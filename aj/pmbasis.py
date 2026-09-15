@@ -11,7 +11,7 @@ matrix products with 16-bit-limb float64 BLAS matmuls; NTT primes below 2^31).
 
     sage -python pmbasis.py JSON ORDER --dmax=D [--cells=FILE] --windows=W [--sigma-extra=E] [--prime=i] [--out=FILE]
 """
-import sys, json, time, re
+import sys, json, time, re, os
 import numpy as np
 
 # NTT primes p = c 2^k + 1 < 2^31 with k >= 21 and a primitive root
@@ -26,7 +26,7 @@ def inv_vec(x, p):
         b = (b * b) % p; e >>= 1
     return r
 
-NTHREADS = 8
+NTHREADS = int(os.environ.get('PM_THREADS', '8'))
 from concurrent.futures import ThreadPoolExecutor
 _POOL = [None]
 def pool():
@@ -139,7 +139,8 @@ def fold(A, L, p):
         blk = A[s:s + L]; out[:blk.shape[0]] = (out[:blk.shape[0]] + blk) % p
     return out
 
-MEM_ENTRIES = int(2.5e8)     # ~2 GB of int64 per big transform buffer
+import os
+MEM_ENTRIES = int(float(os.environ.get('PM_MEM', '2.5e8')))     # int64 entries per big transform buffer (PM_MEM env)
 
 def polymul_rows(ntt, A, B, out_deg, rows=None):
     """C = A*B for A (dA+1, m, k), B (dB+1, k, n), using that row i of C has degree <= out_deg[i]: each row group
