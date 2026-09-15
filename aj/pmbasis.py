@@ -26,17 +26,26 @@ def inv_vec(x, p):
         b = (b * b) % p; e >>= 1
     return r
 
+NTHREADS = 8
+from concurrent.futures import ThreadPoolExecutor
+_POOL = [None]
+def pool():
+    if _POOL[0] is None: _POOL[0] = ThreadPoolExecutor(NTHREADS)
+    return _POOL[0]
+
 def matmul_mod(p, X, Y, lchunk=None):
-    """Batched (L,a,b)@(L,b,c) (or 2-D) over GF(p), p < 2^31, b <= 4096: three exact float64 matmuls on 16-bit limbs."""
+    """Batched (L,a,b)@(L,b,c) (or 2-D) over GF(p), p < 2^31, b <= 4096: three exact float64 matmuls on 16-bit limbs,
+    L-chunks processed in parallel threads; int32 or int64 inputs."""
     if X.ndim == 2 and Y.ndim == 2:
         return _mm(p, X, Y)
     L = X.shape[0] if X.ndim == 3 else Y.shape[0]
-    if lchunk is None: lchunk = max(1, int(4e7 // (X.shape[-2] * X.shape[-1] + Y.shape[-2] * Y.shape[-1] + 1)))
+    if lchunk is None: lchunk = max(1, int(2e7 // (X.shape[-2] * X.shape[-1] + Y.shape[-2] * Y.shape[-1] + 1)))
     out = np.empty((L, X.shape[-2], Y.shape[-1]), dtype=np.int64)
-    for s in range(0, L, lchunk):
+    def work(s):
         xs = X[s:s + lchunk] if X.ndim == 3 else X
         ys = Y[s:s + lchunk] if Y.ndim == 3 else Y
         out[s:s + lchunk] = _mm(p, xs, ys)
+    list(pool().map(work, range(0, L, lchunk)))
     return out
 
 def _mm(p, X, Y):
@@ -64,19 +73,32 @@ class NTT(object):
             self.cache[key] = (ws, rev)
         return self.cache[key]
     def transform(self, a, inverse=False):
-        """NTT along axis 0 of a (L, ...) int64 array, L a power of two."""
+        """NTT along axis 0 of a (L, ...) int64 array, L a power of two; column blocks in parallel threads."""
+        shp = a.shape[1:]; L = a.shape[0]
+        a2 = a.reshape(L, -1); M = a2.shape[1]
+        if M >= 4 * NTHREADS and L * M > 200000:
+            ch = (M + NTHREADS - 1) // NTHREADS
+            parts = list(pool().map(lambda s: self._transform1(np.ascontiguousarray(a2[:, s:s + ch]), inverse), range(0, M, ch)))
+            return np.concatenate(parts, axis=1).reshape(L, *shp)
+        return self._transform1(a2, inverse).reshape(L, *shp)
+    def _transform1(self, a, inverse):
+        """In-place iterative radix-2 NTT on a (L, M) array (no per-stage allocation beyond one half-size temporary)."""
         p = self.p; L = a.shape[0]; ws, rev = self.roots(L, inverse)
-        shp = a.shape[1:]; a = a.reshape(L, -1)[rev]
+        a = np.ascontiguousarray(a[rev])          # bit-reversed copy, int64
+        M = a.shape[1]
         length = 2
         while length <= L:
             half = length // 2; step = L // length
             w = ws[::step][:half]
-            a = a.reshape(L // length, 2, half, -1)
-            u = a[:, 0]; v = (a[:, 1] * w[None, :, None]) % p
-            a = np.stack([(u + v) % p, (u - v) % p], axis=1)
+            v = a.reshape(L // length, 2, half, M)
+            t = v[:, 1] * w[None, :, None]        # temporary (L/2, M)
+            np.remainder(t, p, out=t)
+            u = v[:, 0]
+            np.subtract(u, t, out=v[:, 1]); np.remainder(v[:, 1], p, out=v[:, 1])
+            np.add(u, t, out=v[:, 0]); np.remainder(v[:, 0], p, out=v[:, 0])
             length *= 2
-        a = a.reshape(L, *shp)
-        if inverse: a = (a * pow(L, p - 2, p)) % p
+        if inverse:
+            np.multiply(a, pow(L, p - 2, p), out=a); np.remainder(a, p, out=a)
         return a
 
 def nextpow2(n):
@@ -104,7 +126,7 @@ def polymul(ntt, A, B, out_lo=0, out_hi=None, achunk=None):
     for s in range(0, m, achunk):
         Ap = np.zeros((L, min(achunk, m - s), k), dtype=np.int64); Ap[:dA + 1] = A[:, s:s + achunk, :]
         At = ntt.transform(Ap)
-        Ct = matmul_mod(p, At, Bt.astype(np.int64))
+        Ct = matmul_mod(p, At, Bt)
         C = ntt.transform(Ct, inverse=True)
         out[:, s:s + achunk, :] = C[out_lo:out_hi]
     return out
@@ -143,7 +165,7 @@ def polymul_rows(ntt, A, B, out_deg, rows=None):
             for s in range(0, len(I), ach):
                 Ii = I[s:s + ach]
                 At = ntt.transform(fold(A[:, Ii, :], L, p))
-                C = ntt.transform(matmul_mod(p, At, Bt.astype(np.int64)), inverse=True)
+                C = ntt.transform(matmul_mod(p, At, Bt), inverse=True)
                 out[:min(L, Dmax + 1), Ii, :] = C[:Dmax + 1]
         else:
             # few rows of A with a large L: transform A rows once, B in column chunks
@@ -207,7 +229,7 @@ def mbasis(F, sigma, rdeg, p):
 
 T0 = [time.time()]
 
-def pmbasis(ntt, F, sigma, rdeg, base=16, depth=0, need_deg=None):
+def pmbasis(ntt, F, sigma, rdeg, base=64, depth=0, need_deg=None):
     """Divide-and-conquer approximant basis at order sigma; F (>= sigma, m, n) int64 mod p."""
     p = ntt.p
     if sigma <= base:
@@ -268,7 +290,7 @@ def main():
             if a.startswith(name): return typ(a[len(name):])
         return default
     DMAX = opt('--dmax=', ORDER + 2); W = opt('--windows=', 0); SIGX = opt('--sigma-extra=', 800)
-    PI = opt('--prime=', 0); OUT = opt('--out=', None, str); CELLS = opt('--cells=', None, str); BASE = opt('--base=', 16)
+    PI = opt('--prime=', 0); OUT = opt('--out=', None, str); CELLS = opt('--cells=', None, str); BASE = opt('--base=', 64)
     p, g = NTT_PRIMES[PI]
     data = json.load(open(path))['values']
     NJ = max(int(k) for k in data); Jseq = [parse_J(data[str(N)]['J_normalised_q']) for N in range(1, NJ + 1)]
