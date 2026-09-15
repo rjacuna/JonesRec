@@ -39,4 +39,7 @@ finds inconsistent q-powers for the same r_i from three tetrahedra on.
   full reconstruction (hundreds of points) is not yet.
 * On 8₉, six of seven skeletal variables fall to substitution and Euclid in
   seconds; the last stalls exactly like Dimofte's 6₁ (apoly/Dimofte.md §8.5):
-  no unit pivot, ansatz kernel empty at m = 0, box m = 1 unfinished in 30 min.
+  no unit pivot, ansatz kernel empty at m = 0, box m = 1 unfinished in 30 min
+  exact and in 40 min over GF(p) with q^{1/2} = 5 (the m = 0 box alone has
+  32465 equations in 256 unknowns). Specialising q does not rescue 8₉ with
+  this engine; the certificate, not the coefficients, is what is large.
