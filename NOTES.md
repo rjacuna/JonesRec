@@ -102,3 +102,28 @@ beyond 8₁ (Levitt's algorithm, hours) and run the existing fit with SkeinA's A
 from the skein module". `twobridge/skein2disk.py` is a start on the resolver for curves
 on the two-bridge sphere (sweep with winding data; trivial, x, y loops verified;
 its trefoil test is not finished); it is what g and the small cables would be built on.
+
+## 5. The skein engine for the coloured Jones polynomial (2026-09-15)
+
+`skein/recoupling.py` computes ⟨S_n(K)⟩ inside the Kauffman bracket skein theory:
+the n-cable carries the Jones–Wenzl idempotent, and instead of resolving the cabled
+diagram term by term the bracket is evaluated by Temperley–Lieb recoupling
+(Kauffman–Lins ch. 9): a coloured crossing in fusion channel c is the twist coefficient
+λ^{ab}_c, a re-association of the fusion tree is a 6j-symbol
+{a b i; c d j} = Tet·Δ_j/(θ(a,d,j)θ(b,c,j)) with the tetrahedron in Kauffman–Lins'
+edge convention, a Markov closure is Σ_j Δ_j·tr on the trees of total label j, and a plat
+closure is the cup/cap matrix element. No quantum-group representation appears; every
+number is a network evaluation. Checks: the 6j orthogonality relation; the braid
+relation and invertibility of the coloured braid action; Markov stabilisation; the kink
+factor (−1)^n A^{n(n+2)}; and the coloured Jones values: with J_K(N) = (−1)^{N−1}⟨S_{N−1}(K)⟩
+for the 0-framed knot (Lê's normalisation, J_unknot = [N]), J_K(N)/[N] at q = A⁻⁴ equals
+Sage's `colored_jones_polynomial(N)` for 3₁ and 4₁ at N = 2, 3, 4, and for 5₂ up to the
+framing monomial (`skein/cjones.py --validate` runs all 26 two-bridge knots).
+
+For a 4-plat the state space collapses: with total label 0 the only free label is the
+channel c of strands (1,2), so the coloured Jones of a two-bridge knot is a product of
+(n+1)×(n+1) matrices (diagonal twists for σ₁, one 6j-sandwich for σ₂) applied to the cup
+vector — the skein-theoretic form of the known two-bridge formulas, and exactly the
+structure of Lê's module. Exact arithmetic in Q(A): 4₁ at N = 10 in 0.3 s, N = 15 in 5 s,
+N = 20 in 34 s; the growth is in the size of the rational functions, and the vectorised
+GF(p) evaluation with interpolation (the CRT machine) is the way past N ≈ 25.
