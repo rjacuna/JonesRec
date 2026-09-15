@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """
-Coloured Jones polynomials by Kauffman–Lins recoupling with the Kauffman variable A
-specialised to K points of GF(p) at once (numpy vectors), then interpolation in q = A^-4
-and Chinese remaindering over primes.  Same skein-theoretic evaluation as recoupling.py
-(twists, 6j-symbols, Markov / plat closures), no rational-function arithmetic.
+Coloured Jones polynomials by Kauffman-Lins recoupling with the Kauffman variable A specialised to
+K points of GF(p) at once (numpy vectors), interpolation in q = A^-4, Chinese remaindering over primes.
+Same skein-theoretic evaluation as recoupling.py (twists, 6j-symbols, Markov / plat closures).
 
-    python3 modjones.py --braid "-1 2 2 2 -1 2 2 2" --strands 3 --nmax 20 --out 8_5.json
-    python3 modjones.py --bridge 6_2 --nmax 30                 # 4-plat route
+Fast path (default):
+  * the 6j matrices U[c,e] = {n n c; n j e} are built row by row from the three-term recurrence in c
+        x(e) U[c,e] = a_c U[c+2,e] + b_c U[c,e] + g_c U[c-2,e],   x(e) = A^{2e+2} + A^{-2e-2}
+    (tridiagonality of the (2,3)-Casimir in the (1,2)-fusion basis); the coefficients are solved per
+    evaluation point from three directly computed entries and every row is verified against a fourth;
+  * sigma_2 = U diag(w) U^T diag(D) (the inverse 6j matrix is U rescaled by theta/Delta weights);
+  * braid words act by batched matrix products over GF(p) done as three float64 BLAS matmuls (16-bit limbs);
+  * interpolation is vectorised Newton on an explicit q-degree window (--qdeg) or Le's breadth bound.
+
+    sage -python modjones.py --braid "-1 2 2 2 -1 2 2 2" --strands 3 --nmax 40 --qdeg="-1,3,-2,3,-1,-2" --jobs 4 --out 8_5.json
+    sage -python modjones.py --bridge 6_1 --nmax 40
 
 Output per N: J_K(N)/[N] as an integer Laurent polynomial in q (Sage's convention, J_unknot = 1),
 in Le's normalisation J_K(N) = [N] * that (q = A^-4).
@@ -14,7 +22,22 @@ in Le's normalisation J_K(N) = [N] * that (q = A^-4).
 import sys, json, time, argparse, random
 import numpy as np
 
-PRIMES = [2147483647, 2147483629, 2147483587, 2147483579, 2147483563, 2147483549, 2147483543, 2147483497]
+PRIMES = [2147483647, 2147483629, 2147483587, 2147483579, 2147483563, 2147483549, 2147483543, 2147483497,
+          2147483489, 2147483477, 2147483423, 2147483399]
+
+def inv_vec(x, p):
+    e = p - 2; r = np.ones_like(x); b = x % p
+    while e:
+        if e & 1: r = (r * b) % p
+        b = (b * b) % p; e >>= 1
+    return r
+
+def pow_vec(x, e, p):
+    r = np.ones_like(x); b = x % p
+    while e:
+        if e & 1: r = (r * b) % p
+        b = (b * b) % p; e >>= 1
+    return r
 
 class ModPoints(object):
     """Arithmetic on numpy vectors over GF(p): all quantities are vectors indexed by the evaluation point."""
@@ -26,26 +49,15 @@ class ModPoints(object):
     def add(self, x, y): return (x + y) % self.p
     def sub(self, x, y): return (x - y) % self.p
     def neg(self, x): return (-x) % self.p
-    def inv(self, x):
-        """x^(p-2) by square-and-multiply on the whole vector."""
-        e = self.p - 2; r = np.ones_like(x); b = x % self.p
-        while e:
-            if e & 1: r = (r * b) % self.p
-            b = (b * b) % self.p; e >>= 1
-        return r
+    def inv(self, x): return inv_vec(x, self.p)
     def scal(self, c): return np.full(self.K, c % self.p, dtype=np.int64)
     def apow(self, k):
         key = ('apow', k)
         if key not in self.cache:
             base = self.a if k >= 0 else self.ainv
-            self.cache[key] = self.powv(base, abs(k))
+            self.cache[key] = pow_vec(base, abs(k), self.p)
         return self.cache[key]
-    def powv(self, x, e):
-        r = np.ones(self.K, dtype=np.int64); b = x.copy()
-        while e:
-            if e & 1: r = (r * b) % self.p
-            b = (b * b) % self.p; e >>= 1
-        return r
+    def powv(self, x, e): return pow_vec(x, e, self.p)
     def qint(self, n):
         key = ('qint', n)
         if key not in self.cache:
@@ -57,8 +69,7 @@ class ModPoints(object):
     def qfact(self, n):
         key = ('qfact', n)
         if key not in self.cache:
-            r = np.ones(self.K, dtype=np.int64)
-            for k in range(1, n + 1): r = self.mul(r, self.qint(k))
+            r = np.ones(self.K, dtype=np.int64) if n == 0 else self.mul(self.qfact(n - 1), self.qint(n))
             self.cache[key] = r
         return self.cache[key]
     def qfact_inv(self, n):
@@ -68,6 +79,10 @@ class ModPoints(object):
     def Delta(self, n):
         v = self.qint(n + 1)
         return v if n % 2 == 0 else self.neg(v)
+    def Delta_inv(self, n):
+        key = ('Deltai', n)
+        if key not in self.cache: self.cache[key] = self.inv(self.Delta(n))
+        return self.cache[key]
     def theta(self, a, b, c):
         key = ('theta', a, b, c)
         if key not in self.cache:
@@ -82,6 +97,7 @@ class ModPoints(object):
         if key not in self.cache: self.cache[key] = self.inv(self.theta(a, b, c))
         return self.cache[key]
     def tet(self, a, b, e, c, d, f):
+        """Kauffman-Lins tetrahedron Tet[a b e; c d f], faces (a,d,e),(b,c,e),(a,b,f),(c,d,f)."""
         key = ('tet', a, b, e, c, d, f)
         if key in self.cache: return self.cache[key]
         a_i = [(a + d + e) // 2, (b + c + e) // 2, (a + b + f) // 2, (c + d + f) // 2]
@@ -121,7 +137,7 @@ class ModPoints(object):
             self.cache[key] = v
         return self.cache[key]
     def fsandwich(self, x, y, n, sign):
-        """sigma acting on the label c between x and y (all strands n): dict (c_old, c_new) -> vector."""
+        """(slow reference) sigma acting on the label c between x and y (all strands n): dict (c_old, c_new) -> vector."""
         key = ('F', x, y, n, sign)
         if key in self.cache: return self.cache[key]
         cs = [c for c in range(abs(x - n), x + n + 1, 2) if adm(c, n, y)]
@@ -142,8 +158,140 @@ class ModPoints(object):
 def adm(a, b, c):
     return (a + b + c) % 2 == 0 and abs(a - b) <= c <= a + b
 
+# ----------------------------------------------------------------------------------------------
+# fast path
+FALLBACKS = [0]
+
+def sixj_rows(mp, n, j):
+    """U[c,e] = {n n c; n j e} = recouple(n,n,c,n,j,e) as an int64 array (B, B', K), rows built by the
+    three-term recurrence in c (see module docstring); returns (cs, es, U)."""
+    p = mp.p; K = mp.K
+    cs = [c for c in range(0, 2 * n + 1, 2) if adm(c, n, j)]
+    es = [e for e in range(0, 2 * n + 1, 2) if adm(n, e, j)]
+    B, Bp = len(cs), len(es)
+    U = np.zeros((B, Bp, K), dtype=np.int64)
+    direct = lambda c, e: mp.recouple(n, n, c, n, j, e)
+    if B <= 2 or Bp < 4:
+        for a, c in enumerate(cs):
+            for b, e in enumerate(es): U[a, b] = direct(c, e)
+        return cs, es, U
+    for a in (0, 1):
+        for b, e in enumerate(es): U[a, b] = direct(cs[a], e)
+    x = np.stack([mp.add(mp.apow(2 * e + 2), mp.apow(-2 * e - 2)) for e in es])   # (Bp, K)
+    sel = (0, 1, 2); ver = Bp - 1
+    for a in range(2, B):
+        c = cs[a]
+        A1 = [direct(c, es[b]) for b in sel]                    # U[c, e_i]   (unknown coefficient a_c)
+        B1 = [U[a - 1, b] for b in sel]                         # U[c-2, e_i] (b_c)
+        G1 = [U[a - 2, b] for b in sel]                         # U[c-4, e_i] (g_c)
+        R1 = [mp.mul(x[b], U[a - 1, b]) for b in sel]
+        # Cramer's rule, vectorised over the points
+        def det3(m):
+            (m11, m12, m13), (m21, m22, m23), (m31, m32, m33) = m
+            t1 = mp.mul(m11, mp.sub(mp.mul(m22, m33), mp.mul(m23, m32)))
+            t2 = mp.mul(m12, mp.sub(mp.mul(m21, m33), mp.mul(m23, m31)))
+            t3 = mp.mul(m13, mp.sub(mp.mul(m21, m32), mp.mul(m22, m31)))
+            return mp.add(mp.sub(t1, t2), t3)
+        rows = [(A1[i], B1[i], G1[i]) for i in range(3)]
+        D = det3(rows)
+        Da = det3([(R1[i], B1[i], G1[i]) for i in range(3)])
+        Db = det3([(A1[i], R1[i], G1[i]) for i in range(3)])
+        Dg = det3([(A1[i], B1[i], R1[i]) for i in range(3)])
+        bad = (D == 0) | (Da == 0)
+        if bad.any():
+            FALLBACKS[0] += 1
+            for b, e in enumerate(es): U[a, b] = direct(c, e)
+            continue
+        Dinv = mp.inv(D)
+        ca = mp.mul(Da, Dinv); cb = mp.mul(Db, Dinv); cg = mp.mul(Dg, Dinv)
+        cainv = mp.inv(ca)
+        # U[c,e] = (x(e) U[c-2,e] - b U[c-2,e] - g U[c-4,e]) / a
+        row = (x * U[a - 1] - cb[None, :] * U[a - 1]) % p
+        row = (row - cg[None, :] * U[a - 2]) % p
+        row = (row * cainv[None, :]) % p
+        if not np.array_equal(row[ver], direct(c, es[ver])):
+            FALLBACKS[0] += 1
+            for b, e in enumerate(es): U[a, b] = direct(c, e)
+            continue
+        U[a] = row
+    return cs, es, U
+
+def matmul_mod(p, X, Y):
+    """Batched (…,B,C)@(…,C,D) over GF(p), p < 2^31, C <= 2^12, via three exact float64 matmuls on 16-bit limbs."""
+    Xh = (X >> 16).astype(np.float64); Xl = (X & 0xFFFF).astype(np.float64)
+    Yh = (Y >> 16).astype(np.float64); Yl = (Y & 0xFFFF).astype(np.float64)
+    Phh = Xh @ Yh; Pll = Xl @ Yl; Pm = (Xh + Xl) @ (Yh + Yl) - Phh - Pll
+    Phh = Phh.astype(np.int64) % p; Pll = Pll.astype(np.int64) % p; Pm = Pm.astype(np.int64) % p
+    return (Phh * ((1 << 32) % p) + Pm * 65536 + Pll) % p
+
+class BraidRep(object):
+    """rho_j of the 3-strand (or 4-plat sigma_2) braid generators on the (1,2)-fusion basis, colour n, total label j,
+    as batched (K, B, B) matrices over GF(p)."""
+    def __init__(self, mp, n, j):
+        self.mp = mp; self.p = mp.p; self.n = n; self.j = j
+        cs, es, U = sixj_rows(mp, n, j)
+        self.cs = cs; self.B = len(cs)
+        self.Ut = np.ascontiguousarray(U.transpose(2, 0, 1)) if cs else None       # (K, B, Bp)
+        self.es = es
+        self.D2 = np.stack([mp.mul(mp.Delta(c), mp.mul(mp.theta_inv(n, n, c), mp.theta_inv(n, j, c))) for c in cs]).T if cs else None  # (K,B)
+        self.F = {}; self.d1 = {}
+    def diag1(self, sign):
+        if sign not in self.d1:
+            self.d1[sign] = np.stack([self.mp.twist(self.n, self.n, c, sign) for c in self.cs]).T    # (K,B)
+        return self.d1[sign]
+    def sigma2(self, sign, r=1):
+        key = (sign, r)
+        if key not in self.F:
+            if r == 1:
+                mp, n, j = self.mp, self.n, self.j
+                w = np.stack([mp.mul(mp.twist(n, n, e, sign), mp.mul(mp.theta(n, j, e), mp.mul(mp.theta(n, n, e), mp.Delta_inv(e)))) for e in self.es]).T  # (K,Bp)
+                M = matmul_mod(self.p, (self.Ut * w[:, None, :]) % self.p, np.ascontiguousarray(self.Ut.transpose(0, 2, 1)))
+                self.F[key] = (M * self.D2[:, None, :]) % self.p
+            else:
+                self.F[key] = matmul_mod(self.p, self.sigma2(sign, r - 1), self.sigma2(sign, 1))
+        return self.F[key]
+    def act_word(self, R, word):
+        """Right-multiply the (K, B, B) matrix R (or None = identity) by rho(word); sigma_1 = diagonal, sigma_2 = dense."""
+        i = 0; L = len(word)
+        while i < L:
+            letter = word[i]; k = abs(letter); s = 1 if letter > 0 else -1
+            r = 1
+            while i + r < L and word[i + r] == letter: r += 1
+            if k in (1, 3):
+                d = pow_vec(self.diag1(s), r, self.p) if r > 1 else self.diag1(s)
+                R = d[:, None, :].copy() * np.eye(self.B, dtype=np.int64)[None] if R is None else (R * d[:, None, :]) % self.p
+            else:
+                Fr = self.sigma2(s, r)
+                R = Fr.copy() if R is None else matmul_mod(self.p, R, Fr)
+            i += r
+        return R
+
+def markov_closure_fast(mp, word, n):
+    """Markov closure of a 3-strand braid, colour n: sum_j Delta_j tr rho_j(beta)."""
+    total = np.zeros(mp.K, dtype=np.int64)
+    for j in range((3 * n) % 2, 3 * n + 1, 2):
+        rep = BraidRep(mp, n, j)
+        if rep.B == 0: continue
+        R = rep.act_word(None, word)
+        if R is None: tr = mp.scal(rep.B)
+        else: tr = np.einsum('kii->k', R) % mp.p
+        total = mp.add(total, mp.mul(mp.Delta(j), tr))
+    return total
+
+def plat_closure_fast(mp, word, n):
+    """4-plat, colour n: state = row vector over the channel c of strands (1,2), total label 0."""
+    rep = BraidRep(mp, n, n)
+    B = rep.B; K = mp.K
+    vec = np.zeros((K, 1, B), dtype=np.int64); vec[:, 0, 0] = 1
+    for letter in word:
+        k = abs(letter); s = 1 if letter > 0 else -1
+        if k in (1, 3): vec = (vec * rep.diag1(s)[:, None, :]) % mp.p
+        else: vec = matmul_mod(mp.p, vec, rep.sigma2(s))
+    return mp.mul(vec[:, 0, 0], mp.mul(mp.Delta(n), mp.Delta(n)))
+
+# ----------------------------------------------------------------------------------------------
+# slow reference closures (v1)
 def plat_closure_mod(mp, word, n):
-    """4-plat, colour n: state = vector over the channel c of strands (1,2); total label 0."""
     cs = list(range(0, 2 * n + 1, 2))
     vec = {0: np.ones(mp.K, dtype=np.int64)}
     for letter in word:
@@ -164,10 +312,8 @@ def plat_closure_mod(mp, word, n):
     return mp.mul(v0, mp.mul(mp.Delta(n), mp.Delta(n)))
 
 def markov_closure_mod(mp, word, m, n):
-    """Markov closure of an m-strand braid (m <= 3), colour n: sum_j Delta_j tr rho_j(beta)."""
     total = np.zeros(mp.K, dtype=np.int64)
-    if m == 1:
-        return mp.Delta(n)
+    if m == 1: return mp.Delta(n)
     if m == 2:
         for j in range(0, 2 * n + 1, 2):
             v = np.ones(mp.K, dtype=np.int64)
@@ -178,8 +324,6 @@ def markov_closure_mod(mp, word, m, n):
     for j in range((3 * n) % 2, 3 * n + 1, 2):
         basis = [c for c in range(0, 2 * n + 1, 2) if adm(c, n, j)]
         if not basis: continue
-        # rho_j(beta) as a dict matrix over basis, columns = starting basis element
-        # propagate each basis vector; sigma_1 diagonal (twist in c), sigma_2 = fsandwich(x=n, y=j)
         Fpos = mp.fsandwich(n, j, n, 1)[1]; Fneg = mp.fsandwich(n, j, n, -1)[1]
         tr = np.zeros(mp.K, dtype=np.int64)
         for c0 in basis:
@@ -202,6 +346,7 @@ def markov_closure_mod(mp, word, m, n):
         total = mp.add(total, mp.mul(mp.Delta(j), tr))
     return total
 
+# ----------------------------------------------------------------------------------------------
 def plat_writhe(word, m=4):
     L = len(word)
     def step(pos, letter):
@@ -222,41 +367,33 @@ def plat_writhe(word, m=4):
         k = abs(letter); w += (1 if letter > 0 else -1) * (1 if orient[(i, k)] == orient[(i, k + 1)] else -1)
     return w
 
-def interpolate_laurent(mp, q_pts, values, E):
-    """Find the Laurent polynomial P(q) = sum_{e=-E}^{E} p_e q^e through (q_pts, values) mod p:
-    solve for the polynomial Q(q) = q^E P(q) of degree <= 2E by Newton interpolation on the
-    first 2E+1 points; return coefficients dict and the residual on the remaining points."""
-    p = mp.p; n = 2 * E + 1
+def interpolate_window(p, q_pts, values, lo, hi):
+    """Laurent polynomial P(q) = sum_{e=lo}^{hi} p_e q^e through (q_pts, values) mod p, by vectorised Newton
+    interpolation of Q = q^{-lo} P on the first hi-lo+1 points; verified on the remaining points (None if it fails)."""
+    n = hi - lo + 1
     assert len(q_pts) >= n + 1, "need more points"
-    xs = [int(x) for x in q_pts[:n]]; ys = [int((v * pow(int(x), E, p)) % p) for x, v in zip(q_pts[:n], values[:n])]
-    # Newton divided differences (scalar loop over n, vectorised inner)
-    coef = list(ys)
-    xs_np = np.array(xs, dtype=object)
+    xs = np.array(q_pts, dtype=np.int64); vs = np.array(values, dtype=np.int64)
+    shift = pow_vec(xs, -lo, p) if lo <= 0 else inv_vec(pow_vec(xs, lo, p), p)
+    ys = (vs * shift) % p
+    coef = ys[:n].copy(); x = xs[:n]
     for k in range(1, n):
-        for i in range(n - 1, k - 1, -1):
-            den = (xs[i] - xs[i - k]) % p
-            coef[i] = ((coef[i] - coef[i - 1]) * pow(den, p - 2, p)) % p
-    # expand Newton form to monomial coefficients
-    poly = [0] * n
-    poly[0] = coef[n - 1]
-    deg = 0
+        num = (coef[k:] - coef[k - 1:n - 1]) % p
+        den = (x[k:] - x[:n - k]) % p
+        coef[k:] = (num * inv_vec(den, p)) % p
+    poly = np.zeros(1, dtype=np.int64); poly[0] = coef[n - 1]
     for i in range(n - 2, -1, -1):
-        # poly = poly*(q - xs[i]) + coef[i]
-        new = [0] * (deg + 2)
-        for d in range(deg + 1):
-            new[d + 1] = (new[d + 1] + poly[d]) % p
-            new[d] = (new[d] - poly[d] * xs[i]) % p
+        new = np.zeros(len(poly) + 1, dtype=np.int64)
+        new[1:] = poly
+        new[:-1] = (new[:-1] - (poly * x[i]) % p) % p
         new[0] = (new[0] + coef[i]) % p
-        poly = new; deg += 1
-    # check on the extra points
-    for x, v in zip(q_pts[n:], values[n:]):
-        x = int(x); acc = 0
-        for d in range(deg, -1, -1): acc = (acc * x + poly[d]) % p
-        if acc != int((v * pow(x, E, p)) % p): return None
-    return {d - E: c for d, c in enumerate(poly) if c}
+        poly = new
+    xe = xs[n:]; ve = ys[n:]
+    acc = np.zeros(len(xe), dtype=np.int64)
+    for d in range(len(poly) - 1, -1, -1): acc = (acc * xe + poly[d]) % p
+    if not np.array_equal(acc, ve): return None
+    return {d + lo: int(c) for d, c in enumerate(poly) if c}
 
 def crt_lift(residues, primes):
-    """residues: list of dicts e -> coeff mod p_i; returns dict e -> symmetric integer."""
     from functools import reduce
     Mtot = reduce(lambda x, y: x * y, primes)
     out = {}
@@ -271,44 +408,61 @@ def crt_lift(residues, primes):
         if x: out[e] = x
     return out
 
-def coloured_jones_mod(word, m, n_colour, route, primes, E, extra=8, seed=1):
-    """P = J/[N] with N = n_colour+1, as integer Laurent polynomial in q via CRT; returns (dict, band)."""
+def points_for_prime(pi, N, count, seed):
+    rng = random.Random(seed * 1000003 + pi)
+    pts = []; qs = set()
+    while len(pts) < count:
+        a = rng.randrange(2, pi - 1)
+        q = pow(a, pi - 1 - 4, pi)
+        if q in qs or pow(a, 4, pi) == 1: continue
+        # q^k != 1 for k <= 3N+3  (no quantum integer up to [3N+3] vanishes)
+        if any(pow(q, k, pi) == 1 for k in range(1, 3 * N + 4)): continue
+        qs.add(q); pts.append(a)
+    return pts
+
+def residue_for_prime(args):
+    """P = J/[N] mod p as a dict e -> coefficient, or None if the interpolation window is too small."""
+    word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast = args
     N = n_colour + 1
     w = plat_writhe(word) if route == 'plat' else sum(1 if l > 0 else -1 for l in word)
-    residues = []
-    for pi in primes:
-        rng = random.Random(seed * 1000003 + pi)
-        pts = []; qs = set()
-        while len(pts) < 2 * E + 1 + extra:
-            a = rng.randrange(2, pi - 1)
-            q = pow(a, pi - 1 - 4, pi)       # a^-4
-            if q in qs or pow(a, 4, pi) == 1: continue
-            # [k](a) != 0 for k <= 3N+3: a^{4k} != 1
-            qs.add(q); pts.append(a)
-        mp = ModPoints(pi, pts)
-        # exclude points where some needed quantum integer vanishes
-        ok = np.ones(mp.K, dtype=bool)
-        for k in range(1, 3 * N + 4): ok &= (mp.qint(k) != 0)
-        if not ok.all():
-            mp = ModPoints(pi, [a for a, o in zip(pts, ok) if o])
-        val = plat_closure_mod(mp, word, n_colour) if route == 'plat' else markov_closure_mod(mp, word, m, n_colour)
-        # J = (-1)^n * val * framing^{-w},  framing kink = (-1)^n A^{n(n+2)}
+    pts = points_for_prime(pi, N, hi - lo + 1 + extra, seed)
+    Pvals = []; q_pts = []
+    for s in range(0, len(pts), chunk):
+        mp = ModPoints(pi, pts[s:s + chunk])
+        if route == 'plat': val = plat_closure_fast(mp, word, n_colour) if fast else plat_closure_mod(mp, word, n_colour)
+        else: val = markov_closure_fast(mp, word, n_colour) if (fast and m == 3) else markov_closure_mod(mp, word, m, n_colour)
         J = mp.mul(val, mp.apow(-w * n_colour * (n_colour + 2)))
         if (n_colour * (w + 1)) % 2: J = mp.neg(J)
         P = mp.mul(J, mp.inv(mp.qint(N)))
-        q_pts = [pow(int(a), pi - 1 - 4, pi) for a in mp.a]
-        res = interpolate_laurent(mp, q_pts, [int(v) for v in P], E)
-        if res is None: return None
-        residues.append(res)
-        if len(residues) >= 2:
-            lift_prev = crt_lift(residues[:-1], primes[:len(residues) - 1]); lift_now = crt_lift(residues, primes[:len(residues)])
-            if lift_prev == lift_now: return lift_now, len(residues)
+        Pvals += [int(v) for v in P]; q_pts += [pow(int(a), pi - 1 - 4, pi) for a in mp.a]
+    return interpolate_window(pi, q_pts, Pvals, lo, hi)
+
+def coloured_jones_mod(word, m, n_colour, route, primes, lo, hi, extra=8, seed=1, chunk=4096, jobs=1, fast=True):
+    """P = J/[N] with N = n_colour+1, as integer Laurent polynomial in q via CRT; returns (dict, nprimes) or None."""
+    residues = []
+    def stable():
+        if len(residues) < 2: return None
+        a = crt_lift(residues[:-1], primes[:len(residues) - 1]); b = crt_lift(residues, primes[:len(residues)])
+        return b if a == b else None
+    todo = list(primes)
+    while todo:
+        batch = todo[:max(1, jobs)]; todo = todo[len(batch):]
+        argl = [(word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast) for pi in batch]
+        if len(batch) > 1:
+            import multiprocessing as mproc
+            with mproc.get_context('fork').Pool(len(batch)) as pool: res = pool.map(residue_for_prime, argl)
+        else:
+            res = [residue_for_prime(a) for a in argl]
+        for r in res:
+            if r is None: return None
+            residues.append(r)
+            s = stable()
+            if s is not None: return s, len(residues)
     return crt_lift(residues, primes[:len(residues)]), len(residues)
 
 def degree_bound(N, crossings):
-    """Le, Prop. 2.1: the breadth of J_K(N) in t = A is at most 2k(N-1)^2 + 2(N-1)(k+2) for a
-    k-crossing diagram; in q = A^-4 that is a quarter of it.  The polynomial need not be centred,
-    so the window [-E, E] takes E = the full q-breadth (plus a margin)."""
+    """Le, Prop. 2.1: breadth of J_K(N) in A is at most 2k(N-1)^2 + 2(N-1)(k+2) for a k-crossing diagram;
+    in q = A^-4 a quarter of it; window [-E, E] with E = full breadth plus a margin."""
     k = crossings
     return (2 * k * (N - 1) ** 2 + 2 * (N - 1) * (k + 2)) // 4 + N + 2
 
@@ -335,6 +489,10 @@ if __name__ == '__main__':
     ap.add_argument('--braid'); ap.add_argument('--strands', type=int); ap.add_argument('--bridge')
     ap.add_argument('--nmax', type=int, default=6); ap.add_argument('--nmin', type=int, default=1)
     ap.add_argument('--out'); ap.add_argument('--crossings', type=int, help='crossing number for the degree bound (default: length of the word)')
+    ap.add_argument('--qdeg', help='exact q-degree window "a2,a1,a0,b2,b1,b0": min deg a2 N^2+a1 N+a0, max deg b2 N^2+b1 N+b0')
+    ap.add_argument('--jobs', type=int, default=1, help='primes evaluated in parallel processes')
+    ap.add_argument('--chunk', type=int, default=4096, help='evaluation points per vectorised chunk')
+    ap.add_argument('--slow', action='store_true', help='use the v1 dictionary-based closures')
     args = ap.parse_args()
     if args.bridge:
         p_, q_ = BRIDGE[args.bridge] if args.bridge in BRIDGE else [int(x) for x in args.bridge.split()]
@@ -342,18 +500,28 @@ if __name__ == '__main__':
     else:
         word = [int(x) for x in args.braid.split()]; m = args.strands or max(abs(x) for x in word) + 1; route = 'markov'
     c = args.crossings or len(word)
+    qd = [int(x) for x in args.qdeg.split(',')] if args.qdeg else None
     results = {}
     if args.out:
         try: results = json.load(open(args.out))['values']
         except Exception: results = {}
     for N in range(args.nmin, args.nmax + 1):
         if str(N) in results: continue
-        t0 = time.time(); E = degree_bound(N, c)
-        out = coloured_jones_mod(word, m, N - 1, route, PRIMES, E)
+        t0 = time.time()
+        if qd: lo, hi = qd[0] * N * N + qd[1] * N + qd[2], qd[3] * N * N + qd[4] * N + qd[5]
+        else: E = degree_bound(N, c); lo, hi = -E, E
+        FALLBACKS[0] = 0
+        out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow)
+        if out is None and qd:
+            print("N=%d: interpolation failed on the --qdeg window, retrying with Le's bound" % N, flush=True)
+            E = degree_bound(N, c); lo, hi = -E, E
+            out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow)
         if out is None: print("N=%d: interpolation failed (raise the degree bound)" % N); break
         P, nprimes = out
         dt = time.time() - t0
-        results[str(N)] = {'J_normalised_q': fmt(P), 'terms': len(P), 'primes': nprimes, 'seconds': round(dt, 1), 'points': 2 * E + 9}
-        print("N=%2d: %6.1f s, %d terms, %d primes, %d points" % (N, dt, len(P), nprimes, 2 * E + 9), flush=True)
+        results[str(N)] = {'J_normalised_q': fmt(P), 'terms': len(P), 'primes': nprimes, 'seconds': round(dt, 1), 'points': hi - lo + 9,
+                           'qdeg': [min(P), max(P)]}
+        print("N=%2d: %6.1f s, %d terms, %d primes, %d points, q-degrees [%d, %d]%s" % (N, dt, len(P), nprimes, hi - lo + 9, min(P), max(P),
+              (", %d recurrence fallbacks" % FALLBACKS[0]) if FALLBACKS[0] else ""), flush=True)
         if args.out:
             json.dump({'word': word, 'strands': m, 'route': route, 'values': results}, open(args.out, 'w'), indent=1)
