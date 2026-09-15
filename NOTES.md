@@ -251,3 +251,13 @@ combinations of the equal-degree rows.
 
 5₂ (70 cells, 14 windows, σ = 1738): the row of degree 42 is Â₅₂ (262 terms, equal mod p
 to the dense result, `aj/compare_modp.py`), the 55 spurious rows have degree 82; 18 s.
+
+6₁ (174 cells = full rectangle order 5 × qN-degree ≤ 28, 36 windows, σ = 6700, 670 s): 138 exact
+kernel rows; 13 of degree 59 — the minimal operator and its twelve M-shifts (qN-degree 16 in a
+box of 28) — and spurious ones of degree 471–606; the minimal-M-degree combination equals the
+dense result (734 terms) mod p. Degree structure: the m − W kernel rows stay small while the
+W non-kernel rows absorb Σ rdeg = Wσ, i.e. reach degree ≈ σ; so the products P₂·P₁ are done
+row-group-wise with cyclic convolutions of length nextpow2(rdeg_i + 1) (the aliasing of the
+individual products cancels in the sum, since deg(row i) ≤ rdeg_i), the few high rows with the
+right factor transformed in column chunks, and at the top level only the candidate kernel rows
+(rdeg ≤ σ − deg F − 1) are formed.

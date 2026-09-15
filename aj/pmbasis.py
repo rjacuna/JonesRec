@@ -109,6 +109,55 @@ def polymul(ntt, A, B, out_lo=0, out_hi=None, achunk=None):
         out[:, s:s + achunk, :] = C[out_lo:out_hi]
     return out
 
+
+def fold(A, L, p):
+    """A (d+1, ...) -> A mod (x^L - 1) as an (L, ...) array."""
+    out = np.zeros((L,) + A.shape[1:], dtype=np.int64)
+    for s in range(0, A.shape[0], L):
+        blk = A[s:s + L]; out[:blk.shape[0]] = (out[:blk.shape[0]] + blk) % p
+    return out
+
+MEM_ENTRIES = int(2.5e8)     # ~2 GB of int64 per big transform buffer
+
+def polymul_rows(ntt, A, B, out_deg, rows=None):
+    """C = A*B for A (dA+1, m, k), B (dB+1, k, n), using that row i of C has degree <= out_deg[i]: each row group
+    is computed with a cyclic convolution of length nextpow2(out_deg+1) (aliasing of the individual products cancels
+    in the sum).  rows: subset of rows to compute (default all).  Returns C as (max deg + 1, m, n) with other rows 0."""
+    p = ntt.p
+    m, k = A.shape[1], A.shape[2]; n = B.shape[2]
+    rows = list(range(m)) if rows is None else list(rows)
+    Dmax = max(int(out_deg[i]) for i in rows)
+    out = np.zeros((Dmax + 1, m, n), dtype=np.int64)
+    groups = {}
+    for i in rows: groups.setdefault(nextpow2(int(out_deg[i]) + 1), []).append(i)
+    for L in sorted(groups):
+        I = np.array(groups[L])
+        if L * k * n <= MEM_ENTRIES:
+            # transform the folded B once, A in row chunks
+            Bt = np.empty((L, k, n), dtype=np.int32)
+            cch = max(1, MEM_ENTRIES // (L * k) // 4)
+            Bf = fold(B, L, p)
+            for s in range(0, n, cch): Bt[:, :, s:s + cch] = ntt.transform(np.ascontiguousarray(Bf[:, :, s:s + cch]))
+            del Bf
+            ach = max(1, MEM_ENTRIES // (L * k) // 4)
+            for s in range(0, len(I), ach):
+                Ii = I[s:s + ach]
+                At = ntt.transform(fold(A[:, Ii, :], L, p))
+                C = ntt.transform(matmul_mod(p, At, Bt.astype(np.int64)), inverse=True)
+                out[:min(L, Dmax + 1), Ii, :] = C[:Dmax + 1]
+        else:
+            # few rows of A with a large L: transform A rows once, B in column chunks
+            ach = max(1, MEM_ENTRIES // (L * k) // 2)
+            for s in range(0, len(I), ach):
+                Ii = I[s:s + ach]
+                At = ntt.transform(fold(A[:, Ii, :], L, p))
+                cch = max(1, MEM_ENTRIES // (L * k) // 2)
+                for t in range(0, n, cch):
+                    Bt = ntt.transform(fold(np.ascontiguousarray(B[:, :, t:t + cch]), L, p))
+                    C = ntt.transform(matmul_mod(p, At, Bt), inverse=True)
+                    out[:min(L, Dmax + 1), Ii, t:t + cch] = C[:Dmax + 1]
+    return out
+
 def rref_mod(M, p):
     """Reduced row echelon form of M (r x c) over GF(p) (vectorised); returns (R, pivot columns)."""
     R = M.copy() % p; r, c = R.shape; piv = []; row = 0
@@ -156,18 +205,27 @@ def mbasis(F, sigma, rdeg, p):
         while P.shape[0] > 1 and not P[-1].any(): P = P[:-1]
     return P, rdeg
 
-def pmbasis(ntt, F, sigma, rdeg, base=16, depth=0):
+T0 = [time.time()]
+
+def pmbasis(ntt, F, sigma, rdeg, base=16, depth=0, need_deg=None):
     """Divide-and-conquer approximant basis at order sigma; F (>= sigma, m, n) int64 mod p."""
     p = ntt.p
     if sigma <= base:
         return mbasis(F, sigma, rdeg, p)
     s1 = sigma // 2
     P1, rdeg1 = pmbasis(ntt, F[:s1], s1, rdeg, base, depth + 1)
+    print("    depth %d: first half order %d done, P1 degree %d, %.0fs" % (depth, s1, P1.shape[0] - 1, time.time() - T0[0]), flush=True) if depth <= 1 else None
     d1 = P1.shape[0] - 1
     lo = max(0, s1 - d1)
     G = polymul(ntt, P1, F[lo:sigma], out_lo=s1 - lo, out_hi=sigma - lo)     # coefficients s1..sigma-1 of P1*F
     P2, rdeg2 = pmbasis(ntt, G, sigma - s1, rdeg1, base, depth + 1)
-    P = polymul(ntt, P2, P1)
+    del G
+    rows = None
+    if depth == 0 and need_deg is not None:
+        rows = [i for i in range(len(rdeg2)) if rdeg2[i] <= need_deg]      # only candidate kernel rows at the top
+        print("    top level: computing %d candidate rows (rdeg <= %d) of %d" % (len(rows), need_deg, len(rdeg2)), flush=True)
+    P = polymul_rows(ntt, P2, P1, rdeg2, rows)
+    del P1, P2
     while P.shape[0] > 1 and not P[-1].any(): P = P[:-1]
     if depth <= 1: print("    pmbasis depth %d order %d done: P degree %d, rdeg min/max %d/%d" % (depth, sigma, P.shape[0] - 1, rdeg2.min(), rdeg2.max()), flush=True)
     return P, rdeg2
@@ -229,7 +287,8 @@ def main():
         path, NJ, m, W, Wall - W, degF, sigma, p, W * sigma / m), flush=True)
     ntt = NTT(p, g)
     Fpad = np.zeros((sigma, m, W), dtype=np.int64); Fpad[:degF + 1] = F
-    P, rdeg = pmbasis(ntt, Fpad, sigma, np.zeros(m, dtype=np.int64), base=BASE)
+    T0[0] = time.time()
+    P, rdeg = pmbasis(ntt, Fpad, sigma, np.zeros(m, dtype=np.int64), base=BASE, need_deg=sigma - degF - 1)
     print("approximant basis: P degree %d, sum rdeg %d (n*sigma = %d), %.0fs" % (P.shape[0] - 1, rdeg.sum(), W * sigma, time.time() - t0), flush=True)
     # actual row degrees
     nzdeg = np.array([max([d for d in range(P.shape[0]) if P[d, i].any()] or [-1]) for i in range(m)])
