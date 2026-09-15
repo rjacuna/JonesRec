@@ -261,3 +261,34 @@ row-group-wise with cyclic convolutions of length nextpow2(rdeg_i + 1) (the alia
 individual products cancels in the sum, since deg(row i) ≤ rdeg_i), the few high rows with the
 right factor transformed in column chunks, and at the top level only the candidate kernel rows
 (rdeg ≤ σ − deg F − 1) are formed.
+
+## 8. Brown–Jordan's ideal in J-coordinates: the dictionary, and a bug in the elimination driver (2026-09-16)
+
+Testing the eliminated elements on the coloured Jones data (`aj/jcoords.py`, `aj/bj_normalise.py`)
+instead of trusting the classical limit:
+
+* **The exporter is right, `torus_elim.sage` was wrong.** Redoing the trefoil elimination by hand in
+  an ordered-monomial torus (`aj/ordered_torus.py`: Y·B₂ mod ⟨Y + Y₁⟩ with B₁ = q^{7}r⁻¹(Y + Y₁),
+  then r → q^{5}) gives q^{−1/2}·(q^{11/2}M⁴ + L)(q^{3/2}M⁶ − L), their (1.7) exactly. The driver's
+  output had the same classical limit but wrong q-powers: it converted Brown–Jordan's ordered
+  monomials (order M, L, r₁…, Y₁…) to the engine's symmetric monomials with the engine's generator
+  order (Y's before r's), which is off by q^{±cd} on every monomial containing both r^c and Y^d.
+  Fixed (`to_ordered_bj`); the first 3₁ element is now (1.7) up to a monomial. The earlier 5₂
+  elements over GF(p) (§2) came from the buggy driver and are being recomputed.
+* **The dictionary** (found by the trefoil, checked on all four fixed 3₁ elements, whose residuals
+  become exponential sums with order-1 annihilators of x-degree 4, 6, 8, 10): their qrt2 = τ is our
+  q^{1/4}, i.e. their q is our q^{1/2} (so "q → q²" converts, as guessed); their M acts as
+  q^{N/2} = τ^{2N} (M² ↔ q^N, consistent with LM = τ²ML = q^{1/2}ML for L a unit shift); their L
+  acts as −τ^{−5}·(N → N+1); the function is the *unnormalised* coloured Jones J_Lê(N) = [N]·(J/[N])
+  (J_unknot = [N]), annihilated only up to an inhomogeneous term: their ideal is the non-abelian one.
+  Equivalently Â_BJ annihilates (−1)^N q^{−5N/4} J_Lê(N) modulo the abelian part.
+* **Our own data says the same without the ideal.** `aj/inhom_fit.py` fits the minimal inhomogeneous
+  recurrence Σ α_b(q^N) f(N+b) = β(q^N): for the trefoil with f = (q^N−1)/(q−1)·J/[N] it returns
+  q^{−2}f(N+1) + q^{3N}f(N) = β, i.e. (q²M⁶ + L)·f, the pure factor (our normalisation: content
+  (1 − M²) sits on the right: P = (q²M⁶ + L)(1 − M²) on J/[N]); the mismatch between q² here and
+  Brown–Jordan's q^{3/2} is the τ^{−5} gauge. For 4₁ the order-2 non-abelian factor comes out the
+  same way (x-degree 6 on the unnormalised J).
+* **What J-input can and cannot buy.** It cannot shorten the trefoil (instant anyway) and it does
+  not shrink the certificate of a big elimination; it gives the target operator directly (the
+  inhomogeneous fit or the PM-Basis fit) and turns the elimination into a membership check with a
+  known right-hand side, and it catches normalisation bugs the classical limit cannot see.
