@@ -58,3 +58,47 @@ finds inconsistent q-powers for the same r_i from three tetrahedra on.
   eight symmetry variants. Fixed (state resets when a gamma is seen twice); the
   classical-point run is being repeated as the correctness test of the whole
   pipeline on three tetrahedra.
+
+## 4. Computing the pairing ⟨∅, S_n(K)⟩: what it is, what exists, what the module adds (2026-09-15)
+
+**Structure (Lê, math/0407521, Thm 2, Prop 6.1, Thm 3).** For a two-bridge knot b(p,m)
+the exterior is X = X₁ ∪ (2-handle along ω) with X₁ a thickened two-punctured disk, so
+K(X₁) = R[x, x′, y] is a commutative algebra and K(X) = R[x, y]/(g): x = x′ the meridian,
+y the loop around both bridges, g the sliding relation of y-degree (p+1)/2 with unit
+leading coefficient. K(X) is free over R[x] on 1, y, …, y^{(p−1)/2}; the filling map to
+K(S³) = R sends x, y ↦ −t² − t⁻²; the meridian acts by multiplication by x; at t = −1,
+g is the Riley polynomial in Fricke coordinates. The coloured Jones is
+J_K(n+1) = (−1)ⁿ φ((0,n)_T · ∅), the n-cable of the longitude on the boundary torus
+pushed into X₁ and reduced modulo g — and that cable is *not* the algebra product
+S_n(ℓ) of the longitude element, because parallel copies on ∂X are not stacked copies
+in F × I. What the module buys is Lê's Proposition 6.1: the elements (0,a)_T · ∅ for
+a ≤ (p+3)/2 are dependent over R(M), the dependence is the peripheral polynomial
+β_K ∈ P of L-degree ≤ (p+1)/2, β_K is divisible by the recurrence polynomial α_K, and
+ε(β_K) is M-essentially (L − 1)A_K. So the recurrence is determined by finitely many
+cabled brackets, bounded by p not by n — but computing those brackets is recoupling
+theory (Masbaum's 2003 twist-knot computation is exactly this), not something the
+relation g alone provides.
+
+**What exists.** `apoly/Jones Recurrence` already does the fit this suggests, and calls
+it AJ-reconstruction (AHAT_FROM_A.md): order = 1 + deg_L A_K (for two-bridge knots this is
+Lê's (p+1)/2), the q = 1 slice pinned to content(M)·(L − 1)·A_K with the content free,
+unknown q-band fitted over F_p from a few coloured Jones windows, multi-prime CRT.
+Stored `A`-recurrences: 3₁, 4₁, 5₁, 5₂, 6₁, 6₂, 6₃, 7₂, 8₁ — all two-bridge. Coloured
+Jones values in the cache: those knots plus 8₅ (n ≤ 13).
+
+**What the module adds, honestly.** (i) An unconditional order bound, (p+1)/2, that
+does not depend on AJ; it coincides with 1 + deg_L A_K for every two-bridge knot since
+deg_L of the Riley polynomial is (p−1)/2 whether or not it is irreducible. (ii) Nothing
+about the content: Lê's equality is M-essential. (iii) The correction that matters comes
+from SkeinA rather than from the module: the order must be 1 + deg_L of the *full*
+A-polynomial, all components, not of Culler's geometric factors — for 8₅ that is 13,
+not 9, and the 13 cached values cannot support it; the only 8₅ reconstruction ever
+attempted there was the Habiro C-recurrence (order 6), which failed validation.
+
+**What would be new.** Either (a) generate coloured Jones values for a two-bridge knot
+beyond 8₁ (Levitt's algorithm, hours) and run the existing fit with SkeinA's A, or
+(b) implement the recoupling evaluation of the cabled longitude in F × I, which computes
+β_K from the module with no coloured Jones input at all — the genuine "Jones recurrence
+from the skein module". `twobridge/skein2disk.py` is a start on the resolver for curves
+on the two-bridge sphere (sweep with winding data; trivial, x, y loops verified;
+its trefoil test is not finished); it is what g and the small cables would be built on.
