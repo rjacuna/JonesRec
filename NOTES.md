@@ -43,3 +43,18 @@ finds inconsistent q-powers for the same r_i from three tetrahedra on.
   exact and in 40 min over GF(p) with q^{1/2} = 5 (the m = 0 box alone has
   32465 equations in 256 unknowns). Specialising q does not rescue 8₉ with
   this engine; the certificate, not the coefficients, is what is large.
+
+## 3. Second-stage engines on 5₂, and a bug in the thread substitution
+
+* Plural (Singular's `eliminate`) on the stage-2 ideal alone, five generators
+  (Y₁, M, L, r₁, r₂ — the threads are not yet central after stage 1), over
+  GF(2³¹−1) with q^{1/2} = 5: no result in 30 min. The linear ansatz at box
+  m = 2 (16–20 min per point) is the only engine that closes this stage.
+* The staged driver tries several gamma orders; my thread-substitution callback
+  kept its "already eliminated" state across attempts, so on the second order
+  it substituted threads before their skeletal partners were gone, which is not
+  legal (they do not commute). The elements from the first classical-point run
+  (q^{1/2} = −1 in GF(p)) were consequently not multiples of A₅₂ in any of the
+  eight symmetry variants. Fixed (state resets when a gamma is seen twice); the
+  classical-point run is being repeated as the correctness test of the whole
+  pipeline on three tetrahedra.

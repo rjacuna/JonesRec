@@ -96,6 +96,8 @@ def subs_one(g, j):
 class Subs(object):
     def __init__(self): self.gone = set(); self.done = set()
     def __call__(self, g, j):
+        if gidx[j] in self.gone:          # the engine restarted with another gamma order: start afresh
+            self.gone = set(); self.done = set(); print("  (new elimination order)")
         self.gone.add(gidx[j])
         for r in rs:
             kr = pos[r]
