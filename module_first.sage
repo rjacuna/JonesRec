@@ -36,6 +36,10 @@ for a in args:
         for kv in args[args.index(a) + 1].split(','): nm, v = kv.split('='); kap[nm] = int(v)
 print("thread values seen:", kap_all, "-> using", kap)
 keep = [g for g in base if not g.startswith('r')]          # M, L, Y_j  (threads become scalars)
+YORDER = opt('--yorder', None, str)                        # e.g. Y3,Y1,Y2 : order of the skeletal variables in the ring
+if YORDER:
+    ys = YORDER.split(','); keep = [g for g in keep if not g.startswith('Y')] + ys
+    assert sorted(ys) == sorted(g for g in base if g.startswith('Y')), ys
 var = []                                                  # (name, base generator, sign)
 for g in keep: var += [(g, g, 1), (inv[g], g, -1)]
 names = [v[0] for v in var]

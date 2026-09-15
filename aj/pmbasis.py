@@ -338,15 +338,24 @@ def main():
     if not ex: print("no exact row survives held-out verification"); return
     dmin = min(nzdeg[ex]); lowrows = [i for i in ex if nzdeg[i] == dmin]
     jm = None
-    from sage.all import GF, matrix
-    Fp = GF(p)
+    def left_kernel_mod(rows_list):
+        """basis of {v : v * Mtx = 0} over GF(p) for Mtx given as a list of rows (numpy int64), via rref of the transpose"""
+        Mt = np.array(rows_list, dtype=np.int64).T % p                      # columns = rows of Mtx
+        R, piv = rref_mod(Mt, p)
+        free = [j for j in range(Mt.shape[1]) if j not in piv]
+        basis = []
+        for f in free:
+            v = np.zeros(Mt.shape[1], dtype=np.int64); v[f] = 1
+            for r_i, pc in enumerate(piv): v[pc] = (-R[r_i, f]) % p
+            basis.append(v)
+        return basis
     for jtry in range(DMAX + 1):
         cols_hi = [c for c, (b, j) in enumerate(cells) if j > jtry]
-        if not cols_hi: jm = jtry; comb = matrix(Fp, [[1] + [0] * (len(lowrows) - 1)]); break
-        Mtx = matrix(Fp, [[int(P[d, i, c]) for c in cols_hi for d in range(dmin + 1)] for i in lowrows])
-        K = Mtx.left_kernel()
-        if K.dimension() > 0: jm = jtry; comb = K.basis_matrix(); break
-    print("minimal M-degree among %d lowest-degree exact rows: qN-deg %d, combination space dim %d" % (len(lowrows), jm, comb.nrows()))
+        if not cols_hi: jm = jtry; comb = [np.array([1] + [0] * (len(lowrows) - 1), dtype=np.int64)]; break
+        rows_list = [[int(P[d, i, c]) for c in cols_hi for d in range(dmin + 1)] for i in lowrows]
+        K = left_kernel_mod(rows_list)
+        if K: jm = jtry; comb = K; break
+    print("minimal M-degree among %d lowest-degree exact rows: qN-deg %d, combination space dim %d" % (len(lowrows), jm, len(comb)))
     vec = np.zeros((dmin + 1, m), dtype=np.int64)
     for t, i in enumerate(lowrows):
         vec = (vec + int(comb[0][t]) * P[:dmin + 1, i, :]) % p
