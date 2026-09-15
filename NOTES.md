@@ -292,3 +292,30 @@ instead of trusting the classical limit:
   not shrink the certificate of a big elimination; it gives the target operator directly (the
   inhomogeneous fit or the PM-Basis fit) and turns the elimination into a membership check with a
   known right-hand side, and it catches normalisation bugs the classical limit cannot see.
+
+## 9. Module first, ideal second; gluing order; the 8₅ package (2026-09-16)
+
+* **Module first.** `module_first.sage` builds the localised module A′/I′ (threads specialised in normal order,
+  inverse generators adjoined with x·x⁻¹ = 1) as a G-algebra in Plural and computes a *left Gröbner basis in a
+  degree ordering* (no elimination ordering), then the quantum A-ideal as the kernel of C_q[M^±, L] → A′/I′ on a
+  box of monomials M^aL^b by linear algebra over GF(p) (normal forms via the GB). 3₁: 0.0 s. 4₁: 0.0 s, and the
+  box kernel contains 7-term order-2 elements, i.e. the non-abelian factor itself, where the elimination ordering
+  returned order-4 non-principal output. 5₂: 1.1 s for 14-term order-3 elements, against 20 min for the blind
+  box ansatz and an unfinished Plural elimination. The degree ordering is the whole difference; the elimination
+  ordering is what made the Gröbner route unaffordable.
+* **Classical control** (`aj/classical_check.py`, commutative elimination at q^{1/4} = −1 with all thread signs and
+  16 symmetry variants): 3₁ and 4₁ give A_K; **5₂ does not** — its eliminant (12 terms, coefficients ±4) is not
+  A₅₂ in any variant. The exported 5₂ thread relations are mutually inconsistent (r₁ = q^{3/2} and q², and
+  r₁r₂ = q^{−3/2} and q^{−1} from the two-thread entries), and the bulk relations already fail at q = 1. So the
+  exporter is wrong from three tetrahedra on, as its own warning about inconsistent thread q-powers suggested;
+  every 5₂ and 8₉ Brown–Jordan result in §2–3 and above is void until `bj_export.sage` is fixed against their
+  §4.3. (The quantum J-coordinates test of the 4₁ module-first element also fails for every thread value
+  0..16 while its classical limit is right; unresolved.)
+* **Gluing order.** `module_first.sage --yorder` orders the skeletal variables in the degrevlex ring; for 8₉ the
+  incidence counts of Y_j in the bulk relations are {Y1:5, Y2:3, Y3:6, Y4:5, Y5:5, Y6:6, Y7:4}, and runs with
+  most-local-first (Y2,Y7,Y1,Y4,Y5,Y3,Y6), most-global-first and the default order were started; moot until the
+  export is fixed, but they measure the ordering effect on the Gröbner cost.
+* **8₅ on a faster machine.** The PM-Basis fit was killed at the user's request (the first attempt had been
+  killed by the OS at hour five under memory pressure). `pmbasis.py` is now pure numpy (`PM_THREADS`, `PM_MEM`
+  environment variables); `pkg/` and `jonesrec_8_5_pmbasis.tar.gz` hold the solver, J₈₅(1..70), the cell lists,
+  `crt_pm.py` and `README_RUN.md` with the exact commands (one prime per run; CRT with Sage afterwards).
