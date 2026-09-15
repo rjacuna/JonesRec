@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""
+Recurrence fitting as a Hermite-Pade / minimal approximant basis problem over GF(p)  (PM-Basis in numpy).
+
+The ansatz  sum_{(b,j) in cells} u_{bj}(q) q^{jk} J[k+b](q) = 0  for windows k = 0..W-1  says that the vector
+(u_c(q))_c of polynomials is a left kernel vector of the m x W polynomial matrix F with F[c, k] = q^{jk} J[k+b]
+(each column normalised to non-negative exponents).  A minimal approximant basis P (m x m) of F at order
+sigma > deg F + deg u contains the exact kernel vectors of small degree as its lowest-degree rows, with no
+guess about the q-support of the u_c needed (Giorgi-Jeannerod-Villard M-Basis / PM-Basis; NTT-based polynomial
+matrix products with 16-bit-limb float64 BLAS matmuls; NTT primes below 2^31).
+
+    sage -python pmbasis.py JSON ORDER --dmax=D [--cells=FILE] --windows=W [--sigma-extra=E] [--prime=i] [--out=FILE]
+"""
+import sys, json, time, re
+import numpy as np
+
+# NTT primes p = c 2^k + 1 < 2^31 with k >= 21 and a primitive root
+NTT_PRIMES = [(2013265921, 31), (1811939329, 13), (469762049, 3), (2113929217, 5), (1711276033, 29),
+              (167772161, 3), (754974721, 11), (1224736769, 3), (998244353, 3), (897581057, 3), (985661441, 3),
+              (943718401, 7), (935329793, 3), (924844033, 5), (1004535809, 3)]
+
+def inv_vec(x, p):
+    e = p - 2; r = np.ones_like(x); b = x % p
+    while e:
+        if e & 1: r = (r * b) % p
+        b = (b * b) % p; e >>= 1
+    return r
+
+def matmul_mod(p, X, Y, lchunk=None):
+    """Batched (L,a,b)@(L,b,c) (or 2-D) over GF(p), p < 2^31, b <= 4096: three exact float64 matmuls on 16-bit limbs."""
+    if X.ndim == 2 and Y.ndim == 2:
+        return _mm(p, X, Y)
+    L = X.shape[0] if X.ndim == 3 else Y.shape[0]
+    if lchunk is None: lchunk = max(1, int(4e7 // (X.shape[-2] * X.shape[-1] + Y.shape[-2] * Y.shape[-1] + 1)))
+    out = np.empty((L, X.shape[-2], Y.shape[-1]), dtype=np.int64)
+    for s in range(0, L, lchunk):
+        xs = X[s:s + lchunk] if X.ndim == 3 else X
+        ys = Y[s:s + lchunk] if Y.ndim == 3 else Y
+        out[s:s + lchunk] = _mm(p, xs, ys)
+    return out
+
+def _mm(p, X, Y):
+    Xh = (X >> 16).astype(np.float64); Xl = (X & 0xFFFF).astype(np.float64)
+    Yh = (Y >> 16).astype(np.float64); Yl = (Y & 0xFFFF).astype(np.float64)
+    Phh = Xh @ Yh; Pll = Xl @ Yl; Pm = (Xh + Xl) @ (Yh + Yl) - Phh - Pll
+    Phh = Phh.astype(np.int64) % p; Pll = Pll.astype(np.int64) % p; Pm = Pm.astype(np.int64) % p
+    return (Phh * ((1 << 32) % p) + Pm * 65536 + Pll) % p
+
+class NTT(object):
+    def __init__(self, p, g):
+        self.p = p; self.g = g; self.cache = {}
+    def roots(self, L, inverse):
+        key = (L, inverse)
+        if key not in self.cache:
+            p = self.p; w = pow(self.g, (p - 1) // L, p)
+            if inverse: w = pow(w, p - 2, p)
+            ws = np.empty(L, dtype=np.int64); ws[0] = 1
+            for i in range(1, L): ws[i] = (ws[i - 1] * w) % p
+            rev = np.zeros(L, dtype=np.int64); bits = L.bit_length() - 1
+            for i in range(L):
+                r = 0; x = i
+                for _ in range(bits): r = (r << 1) | (x & 1); x >>= 1
+                rev[i] = r
+            self.cache[key] = (ws, rev)
+        return self.cache[key]
+    def transform(self, a, inverse=False):
+        """NTT along axis 0 of a (L, ...) int64 array, L a power of two."""
+        p = self.p; L = a.shape[0]; ws, rev = self.roots(L, inverse)
+        shp = a.shape[1:]; a = a.reshape(L, -1)[rev]
+        length = 2
+        while length <= L:
+            half = length // 2; step = L // length
+            w = ws[::step][:half]
+            a = a.reshape(L // length, 2, half, -1)
+            u = a[:, 0]; v = (a[:, 1] * w[None, :, None]) % p
+            a = np.stack([(u + v) % p, (u - v) % p], axis=1)
+            length *= 2
+        a = a.reshape(L, *shp)
+        if inverse: a = (a * pow(L, p - 2, p)) % p
+        return a
+
+def nextpow2(n):
+    L = 1
+    while L < n: L *= 2
+    return L
+
+def polymul(ntt, A, B, out_lo=0, out_hi=None, achunk=None):
+    """A: (dA+1, m, k), B: (dB+1, k, n) polynomial matrices over GF(p); returns coefficients out_lo..out_hi-1 of A*B.
+    NTT length nextpow2(dA+dB+1); B transformed once (int32 storage), A transformed in row chunks."""
+    p = ntt.p
+    dA, m, k = A.shape[0] - 1, A.shape[1], A.shape[2]
+    dB, n = B.shape[0] - 1, B.shape[2]
+    D = dA + dB + 1
+    if out_hi is None: out_hi = D
+    out_hi = min(out_hi, D)
+    L = nextpow2(D)
+    Bt = np.empty((L, k, n), dtype=np.int32)
+    cch = max(1, int(3e7 // (L * k)))
+    for s in range(0, n, cch):
+        Bp = np.zeros((L, k, min(cch, n - s)), dtype=np.int64); Bp[:dB + 1] = B[:, :, s:s + cch]
+        Bt[:, :, s:s + cch] = ntt.transform(Bp)
+    out = np.empty((out_hi - out_lo, m, n), dtype=np.int64)
+    if achunk is None: achunk = max(1, int(3e7 // (L * k)))
+    for s in range(0, m, achunk):
+        Ap = np.zeros((L, min(achunk, m - s), k), dtype=np.int64); Ap[:dA + 1] = A[:, s:s + achunk, :]
+        At = ntt.transform(Ap)
+        Ct = matmul_mod(p, At, Bt.astype(np.int64))
+        C = ntt.transform(Ct, inverse=True)
+        out[:, s:s + achunk, :] = C[out_lo:out_hi]
+    return out
+
+def rref_mod(M, p):
+    """Reduced row echelon form of M (r x c) over GF(p) (vectorised); returns (R, pivot columns)."""
+    R = M.copy() % p; r, c = R.shape; piv = []; row = 0
+    for col in range(c):
+        if row >= r: break
+        nz = np.nonzero(R[row:, col])[0]
+        if len(nz) == 0: continue
+        i = row + nz[0]
+        if i != row: R[[row, i]] = R[[i, row]]
+        R[row] = (R[row] * pow(int(R[row, col]), p - 2, p)) % p
+        others = np.nonzero(R[:, col])[0]; others = others[others != row]
+        if len(others):
+            R[others] = (R[others] - R[others, col][:, None] * R[row][None, :]) % p
+        piv.append(col); row += 1
+    return R, piv
+
+def mbasis(F, sigma, rdeg, p):
+    """Iterative M-Basis: F (>= sigma, m, n) mod x^sigma, rdeg (m,) shifts. Returns P (dP+1, m, m), new rdeg."""
+    m, n = F.shape[1], F.shape[2]
+    P = np.zeros((1, m, m), dtype=np.int64); P[0] = np.eye(m, dtype=np.int64)
+    Fr = F[:sigma].copy()                       # residual P*F mod x^sigma
+    rdeg = rdeg.copy()
+    for k in range(sigma):
+        R = Fr[k]                               # (m, n) coefficient of x^k of P*F
+        if not R.any(): continue
+        perm = np.argsort(rdeg, kind='stable')
+        Rt = np.ascontiguousarray(R[perm].T)    # (n, m) columns in sorted row order
+        E, pivcols = rref_mod(Rt, p)
+        piv_sorted = pivcols; r = len(piv_sorted)
+        pivot_rows = perm[piv_sorted]           # original indices
+        nonpiv_sorted = [i for i in range(m) if i not in set(piv_sorted)]
+        nonpivot_rows = perm[nonpiv_sorted]
+        # combination coefficients: R[nonpiv i] = sum_l E[row(l), i] R[pivot l]
+        C = E[:r][:, nonpiv_sorted].T           # (m - r, r) : c[i, l]
+        if C.any():
+            # P[nonpivot] -= C @ P[pivot]; Fr[nonpivot] -= C @ Fr[pivot]
+            P[:, nonpivot_rows, :] = (P[:, nonpivot_rows, :] - matmul_mod(p, C, P[:, pivot_rows, :])) % p
+            Fr[:, nonpivot_rows, :] = (Fr[:, nonpivot_rows, :] - matmul_mod(p, C, Fr[:, pivot_rows, :])) % p
+        # pivot rows: multiply by x
+        P = np.concatenate([P, np.zeros((1, m, m), dtype=np.int64)], axis=0)
+        P[1:, pivot_rows, :] = P[:-1, pivot_rows, :]; P[0, pivot_rows, :] = 0
+        Fr[1:, pivot_rows, :] = Fr[:-1, pivot_rows, :]; Fr[0, pivot_rows, :] = 0
+        rdeg[pivot_rows] += 1
+        # trim leading zero coefficient blocks
+        while P.shape[0] > 1 and not P[-1].any(): P = P[:-1]
+    return P, rdeg
+
+def pmbasis(ntt, F, sigma, rdeg, base=16, depth=0):
+    """Divide-and-conquer approximant basis at order sigma; F (>= sigma, m, n) int64 mod p."""
+    p = ntt.p
+    if sigma <= base:
+        return mbasis(F, sigma, rdeg, p)
+    s1 = sigma // 2
+    P1, rdeg1 = pmbasis(ntt, F[:s1], s1, rdeg, base, depth + 1)
+    d1 = P1.shape[0] - 1
+    lo = max(0, s1 - d1)
+    G = polymul(ntt, P1, F[lo:sigma], out_lo=s1 - lo, out_hi=sigma - lo)     # coefficients s1..sigma-1 of P1*F
+    P2, rdeg2 = pmbasis(ntt, G, sigma - s1, rdeg1, base, depth + 1)
+    P = polymul(ntt, P2, P1)
+    while P.shape[0] > 1 and not P[-1].any(): P = P[:-1]
+    if depth <= 1: print("    pmbasis depth %d order %d done: P degree %d, rdeg min/max %d/%d" % (depth, sigma, P.shape[0] - 1, rdeg2.min(), rdeg2.max()), flush=True)
+    return P, rdeg2
+
+# ------------------------------------------------------------------------------------------------
+def parse_J(s):
+    d = {}
+    for term in s.split(' + '):
+        term = term.strip()
+        mm = re.match(r'^(-?\d+)\*q\^(-?\d+)$', term)
+        if mm: d[int(mm.group(2))] = int(mm.group(1))
+        else: d[0] = int(term)
+    return d
+
+def build_F(Jseq, cells, W, p):
+    """F[c, k] = q^{j k} J[k+b], per window normalised to min exponent 0; returns (F array (deg+1, m, W), shifts)."""
+    m = len(cells); mins = []; maxs = []
+    for k in range(W):
+        lo = min(j * k + min(Jseq[k + b]) for (b, j) in cells); hi = max(j * k + max(Jseq[k + b]) for (b, j) in cells)
+        mins.append(lo); maxs.append(hi)
+    D = max(h - l for h, l in zip(maxs, mins))
+    F = np.zeros((D + 1, m, W), dtype=np.int64)
+    for k in range(W):
+        for c, (b, j) in enumerate(cells):
+            for e, v in Jseq[k + b].items():
+                F[e + j * k - mins[k], c, k] = v % p
+    return F, mins
+
+def evaluate_rows(P_rows, x0, p):
+    """Horner: P_rows (d+1, r, m) -> (r, m) values at x0."""
+    acc = np.zeros(P_rows.shape[1:], dtype=np.int64)
+    for d in range(P_rows.shape[0] - 1, -1, -1): acc = (acc * x0 + P_rows[d]) % p
+    return acc
+
+def main():
+    args = sys.argv[1:]
+    path, ORDER = args[0], int(args[1])
+    def opt(name, default, typ=int):
+        for a in args[2:]:
+            if a.startswith(name): return typ(a[len(name):])
+        return default
+    DMAX = opt('--dmax=', ORDER + 2); W = opt('--windows=', 0); SIGX = opt('--sigma-extra=', 800)
+    PI = opt('--prime=', 0); OUT = opt('--out=', None, str); CELLS = opt('--cells=', None, str); BASE = opt('--base=', 16)
+    p, g = NTT_PRIMES[PI]
+    data = json.load(open(path))['values']
+    NJ = max(int(k) for k in data); Jseq = [parse_J(data[str(N)]['J_normalised_q']) for N in range(1, NJ + 1)]
+    if CELLS:
+        allowed = set(tuple(c) for c in json.load(open(CELLS)))
+        cells = [(b, j) for b in range(ORDER + 1) for j in range(DMAX + 1) if (b, j) in allowed]
+    else:
+        cells = [(b, j) for b in range(ORDER + 1) for j in range(DMAX + 1)]
+    if W == 0: W = NJ - ORDER - 4
+    Wall = NJ - ORDER
+    t0 = time.time()
+    F, mins = build_F(Jseq, cells, W, p)
+    degF = F.shape[0] - 1; sigma = degF + SIGX
+    m = len(cells)
+    print("%s: J(1..%d); %d cells, %d fit windows (+%d held out); deg F = %d, sigma = %d, p = %d; generic row degree ~ %.0f" % (
+        path, NJ, m, W, Wall - W, degF, sigma, p, W * sigma / m), flush=True)
+    ntt = NTT(p, g)
+    Fpad = np.zeros((sigma, m, W), dtype=np.int64); Fpad[:degF + 1] = F
+    P, rdeg = pmbasis(ntt, Fpad, sigma, np.zeros(m, dtype=np.int64), base=BASE)
+    print("approximant basis: P degree %d, sum rdeg %d (n*sigma = %d), %.0fs" % (P.shape[0] - 1, rdeg.sum(), W * sigma, time.time() - t0), flush=True)
+    # actual row degrees
+    nzdeg = np.array([max([d for d in range(P.shape[0]) if P[d, i].any()] or [-1]) for i in range(m)])
+    order_rows = np.argsort(nzdeg)
+    print("lowest row degrees:", sorted(nzdeg)[:12], " ... generic ~", int(np.median(nzdeg)))
+    exact = [i for i in range(m) if 0 <= nzdeg[i] and nzdeg[i] + degF < sigma]
+    print("rows that are exact kernel vectors (deg + deg F < sigma): %d, degrees %s" % (len(exact), sorted(nzdeg[exact])[:12]))
+    if not exact:
+        print("no exact kernel vector: increase --windows or --sigma-extra"); return
+    # verify on all windows (fit + held out) at random points
+    rng = np.random.RandomState(1)
+    Fall, minsall = build_F(Jseq, cells, Wall, p)
+    good = []
+    for i in exact:
+        ok = True
+        for x0 in rng.randint(2, p - 1, size=3):
+            u = evaluate_rows(P[:, i:i + 1, :], int(x0), p)[0]                # (m,)
+            Fv = evaluate_rows(Fall, int(x0), p)                              # (m, Wall)
+            if ((u @ Fv.astype(object)) % p).any() if False else (((u[:, None] * Fv) % p).sum(axis=0) % p).any(): ok = False; break
+        good.append((i, ok))
+    print("held-out verification:", [(int(i), int(nzdeg[i]), ok) for i, ok in good][:12])
+    # minimal element in M-degree among the exact rows: constant combinations killing the cells with j > jm
+    ex = [i for i, ok in good if ok]
+    if not ex: print("no exact row survives held-out verification"); return
+    dmin = min(nzdeg[ex]); lowrows = [i for i in ex if nzdeg[i] == dmin]
+    jm = None
+    from sage.all import GF, matrix
+    Fp = GF(p)
+    for jtry in range(DMAX + 1):
+        cols_hi = [c for c, (b, j) in enumerate(cells) if j > jtry]
+        if not cols_hi: jm = jtry; comb = matrix(Fp, [[1] + [0] * (len(lowrows) - 1)]); break
+        Mtx = matrix(Fp, [[int(P[d, i, c]) for c in cols_hi for d in range(dmin + 1)] for i in lowrows])
+        K = Mtx.left_kernel()
+        if K.dimension() > 0: jm = jtry; comb = K.basis_matrix(); break
+    print("minimal M-degree among %d lowest-degree exact rows: qN-deg %d, combination space dim %d" % (len(lowrows), jm, comb.nrows()))
+    vec = np.zeros((dmin + 1, m), dtype=np.int64)
+    for t, i in enumerate(lowrows):
+        vec = (vec + int(comb[0][t]) * P[:dmin + 1, i, :]) % p
+    terms = [(cells[c][0], cells[c][1], d, int(vec[d, c])) for c in range(m) for d in range(dmin + 1) if vec[d, c]]
+    used = {(b, j) for b, j, d, v in terms}
+    print("operator mod p: order %d, qN-deg %d, q-degree %d, %d terms in %d cells; total %.0fs" % (
+        max(b for b, j in used), max(j for b, j in used), dmin, len(terms), len(used), time.time() - t0), flush=True)
+    if OUT:
+        json.dump({'p': p, 'order': ORDER, 'cells': cells, 'qdeg': int(dmin), 'Mdeg': int(jm), 'terms': terms,
+                   'row_degrees_sorted': sorted(int(x) for x in nzdeg)[:50], 'windows': W, 'sigma': int(sigma)}, open(OUT, 'w'))
+        print("wrote", OUT)
+
+if __name__ == '__main__':
+    main()

@@ -159,3 +159,95 @@ normalisation, J_unknot = 1, variable q) after each N; `skein/compare_cache.py 8
 out/8_5_cjones.json` re-checks the stored values. The exact Q(A) engine (`recoupling.py`)
 is slower than Levitt from N ≈ 15 on because of rational-function arithmetic; the
 GF(p)+CRT engine is the one to use.
+
+## 7. The Â reconstruction: fast engine, solver port, and the size of the 8₅ problem (2026-09-15/16)
+
+### 7.1 Engine speed-up (`skein/modjones.py`, v1 kept as `modjones_v1.py`)
+
+Profiling the N = 28 run of 8₅ (338 s) showed two O(N⁴)-numpy-call bottlenecks: the
+Kauffman–Lins 6j symbols (one tetrahedral sum per (j, c, e)) and the dictionary-based
+braid propagation. Both are gone:
+
+* **6j matrices by a three-term recurrence.** For fixed colour n and total label j the
+  matrix U[c,e] = {n n c; n j e} satisfies x(e)·U[c,e] = a_c U[c+2,e] + b_c U[c,e] +
+  g_c U[c−2,e] with x(e) = A^{2e+2} + A^{−2e−2} (tridiagonality of the (2,3)-Casimir —
+  a colour-1 loop around strands 2,3, eigenvalue S_{1,e}/Δ_e — in the (1,2)-fusion
+  basis). Tested numerically against the tet formula for all (n ≤ 6, j); the candidates
+  A^{4e+4}+A^{−4e−4} and A^{e+1}+A^{−e−1} fail. The engine computes the first two rows
+  and three entries per further row by the tet formula (these are one-term sums at the
+  extreme labels), solves (a,b,g) per evaluation point by Cramer, propagates the row and
+  verifies it against a fourth directly computed entry (fallback to the direct row on any
+  mismatch; none occurred). The inverse 6j matrix is U rescaled: f2[e,c] = f1[c,e]·
+  Δ_c θ(n,j,e) θ(n,n,e) / (Δ_e θ(n,n,c) θ(n,j,c)) (same tetrahedron), so σ₂ =
+  U·diag(w)·Uᵀ·diag(D).
+* **Batched GF(p) matrix products** (K, B, B) over the evaluation points as three float64
+  BLAS matmuls on 16-bit limbs (exact for p < 2³¹, inner dimension ≤ 2¹²); runs of equal
+  letters use cached powers.
+* **Exact q-degree window.** J_{8₅}(N)/[N] has q-degrees exactly [−(N−1)(N−2),
+  (3N+2)(N−1)] (constant second differences −2 and 6 from N = 1 on); `--qdeg` uses such a
+  window instead of Lê's bound, halving the evaluation points, with the interpolation
+  still verified on 8 extra points. Vectorised Newton interpolation, `--jobs` primes in
+  parallel processes.
+
+Timings (8₅, 3-strand Markov closure): N = 28: 338.6 s → 12.7 s single process; with
+`--jobs 4`: N = 42 in 35 s, N = 55 in 128 s. Every value equals the v1 value.
+
+The degrees give the Jones slopes 4·3 = 12 and 4·(−1) = −4; the Newton polygon of
+(L−1)·A₈₅ has boundary edges of slope ±12 and 4 in (deg_L, deg_M), i.e. the slope
+conjecture data are consistent (up to the mirror convention).
+
+### 7.2 The A-polynomial of 8₅ and the order of Â
+
+SkeinA's A₈₅ (deg_L 12, deg_M 106) factors as (L − M¹²)·F₁·F₂² with F₁ of (deg_L, deg_M)
+= (5, 50) and F₂ = (3, 22). Culler's A₈₅ is F₁F₂ in the mirrored convention. The factor
+L − M¹² is the pull-back of the trefoil character variety under the epimorphism
+8₅ → 3₁; F₂ appears with multiplicity two in the scheme computed by SkeinA. The reduced
+A has deg_L 9, so the AJ order is 10 (not 13 as first estimated from the non-reduced
+output, and not 9 as Culler's polynomial suggests). `out/8_5_polygon10.json` holds the
+Newton polygon of (L−1)·A_red in (b, j = deg_{M²}): 157 lattice points.
+
+### 7.3 The ported solver (`aj/rec_a.py`) on 5₂ and 6₁
+
+* 5₂: order 4, qN-degree 13, 262 q-terms in 52 cells from our J values (N ≤ 22, fit on
+  16), equal to the stored Jones Recurrence operator (`aj/compare_stored.py`).
+* 6₁: order 5, fit on 24 values, held out 8: the minimal element has **qN-degree 16**,
+  734 q-terms in 82 cells, classical limit (L−1)(M²−1)⁴(M²+1)⁴·A₆₁, annihilating all 27
+  windows. The stored operator has qN-degree 28, 2048 terms and content
+  M⁴(M²−1)⁸(M²+1)¹⁰; it is not a multiple c(q,M)·(ours) with a common c, so the stored
+  6₁ operator is a non-minimal annihilator. Its content (and probably those of the stored
+  6₂, 6₃, 7₂, 8₁) overestimates the minimal content.
+
+### 7.4 Why the dense fit cannot do 8₅: the lens
+
+`aj/support3d.py`, `aj/lens.py`, `aj/calibrate.py` on the stored operators: for each
+L-power b the q-support of the cells (b, j) is bounded by a convex parabola from below
+and a concave one from above (a lens closing at both ends of the j-range), half-width
+≈ κ (j − j_min)(j_max − j) with κ ≈ 0.09–0.12 for the 40-wide rows of 8₁ and 6₃ and
+0.16–0.29 for the short rows of the minimal 6₁ operator; chord slopes 2–5 vary with the
+knot and the row. The q-Pochhammer bases (x;q)_k, (x;q⁻¹)_k in x = q^N make the support
+~10× larger (`aj/basis_test.py`), so the monomial basis is the sparsest. For 8₅ (rows
+40–50 wide once a content margin is added) the exact support alone is ≳ 30–60k q-terms
+and a safe band 60–100k unknowns; a dense GF(p) kernel at that size needs 30–80 GB.
+The tilted band of the original solver (SLOPE 4.8, W 20) would not even contain the
+stored 6₃ or 8₁ operators (max deviation 31).
+
+### 7.5 PM-Basis: the fit as a Hermite–Padé problem (`aj/pmbasis.py`)
+
+The ansatz Σ_{(b,j)} u_{bj}(q) q^{jk} J[k+b] = 0 for windows k = 0..W−1 says that the
+vector (u_c(q))_cells is a left kernel vector of the m × W polynomial matrix
+F[c,k] = q^{jk} J[k+b]. A minimal approximant basis of F at order σ > deg F + deg u
+(Giorgi–Jeannerod–Villard M-Basis / divide-and-conquer PM-Basis) contains the exact
+kernel vectors of small degree as its lowest-degree rows — no guess about the q-support
+of any cell is needed; the cost is Õ(m^{ω−1} W σ) instead of (cells × spread)³.
+Implementation in numpy over NTT primes below 2³¹: vectorised radix-2 NTT along the
+degree axis, polynomial-matrix products as pointwise limb-split float64 matmuls
+(transforms of the right factor stored once as int32, the left factor in row chunks),
+M-Basis base case with the pivot rows found by an RREF of the transposed residual (the
+greedy independent rows in increasing row-degree order), residuals by middle products.
+The kernel module of an m × W matrix has rank m − W, so the basis has m − W exact kernel
+rows; the true operator must have smaller degree than the spurious ones and is selected
+by held-out windows (random-point evaluation) and then minimised in M-degree by constant
+combinations of the equal-degree rows.
+
+5₂ (70 cells, 14 windows, σ = 1738): the row of degree 42 is Â₅₂ (262 terms, equal mod p
+to the dense result, `aj/compare_modp.py`), the 55 spurious rows have degree 82; 18 s.
