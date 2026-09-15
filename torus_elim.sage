@@ -108,6 +108,26 @@ class Subs(object):
 subs = Subs()
 order = [pos[nm] for nm in order_names] if order_names else None
 t0 = time.time()
+if '--dump-after' in args:
+    # run the cheap engines for the first k gammas only, dump the remaining ideal generators
+    k = int(args[args.index('--dump-after') + 1])
+    od = order if order else sorted(gidx, key=lambda kk: max(a[kk] for g in bulk for a in g.d) - min(a[kk] for g in bulk for a in g.d))
+    gens_now = list(bulk)
+    for kk in od[:k]:
+        got = E.eliminate_by_substitution(T, gens_now, kk, pool=[], verbose=True)
+        if got is None:
+            eu, red = E.eliminate_euclid(T, gens_now, kk, pool=[], budget=20.0, verbose=True)
+            if not eu: raise SystemExit("stage for %s needs a heavy engine; dump aborted" % names[kk])
+            gens_now = eu
+        else:
+            gens_now = got[0]
+        j = [i for i, c in enumerate(gidx) if c == kk][0]
+        gens_now = [subs(g, j) for g in gens_now]
+    dump = {'names': names, 'Lam': [[str(x) for x in row] for row in Lam.rows()], 'remaining_gammas': [names[kk] for kk in od[k:]],
+            'gens': [[{'e': [int(x) for x in a], 'c': str(g.d[a] * T.to_ordered(a))} for a in sorted(g.d)] for g in gens_now]}
+    json.dump(dump, open(args[0].replace('.json', '_stage%d.json' % k), 'w'))
+    print("dumped %d generators after %d stages to %s" % (len(gens_now), k, args[0].replace('.json', '_stage%d.json' % k)))
+    raise SystemExit
 out = E.eliminate_staged(T, bulk, subs, order=order, invert='none', verbose=True)
 print("staged elimination done in %.1f s; %d elements" % (time.time() - t0, len(out)))
 # print in ordered form, and the classical limits
