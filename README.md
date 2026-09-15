@@ -26,3 +26,23 @@ combinatorial.
 * `elim.sage out/KNOT.json` — staged elimination; prints the ideal in `M, L`.
 
 Requires SageMath with SnapPy (`sage -pip install snappy`), Singular's Plural.
+
+## Status (2026-09-15)
+
+| knot | tetrahedra | Brown–Jordan's own elimination | ours (Dimofte engine, exact over Q(q^{1/2})) |
+|---|---|---|---|
+| 3₁ | 2 | 4 s, principal ideal (their (1.7)) | 0.0 s, same generator up to a left unit, by substitution |
+| 4₁ | 2 | 3 s, two generators (their (1.9)) | 0.1 s, same two generators, Plural on a 3-generator torus |
+| 5₂ | 3 | stalls (> 12 min, killed) | stage 1 by substitution instantly; stage 2 has no unit pivot: Euclid nothing, linear ansatz empty at m = 0, 1, Plural fallback > 10 min |
+| 8₉ | 8 | never attempted by them | stages 1–6 by substitution and Euclid in seconds; the last skeletal variable has no unit pivot (16 generators of up to 600 terms) — the same wall as Dimofte's 6₁ |
+
+Two things to know about the input. First, the exporter shows that for three or
+more tetrahedra the thread relations assign *different* q-powers to the same
+generator (5₂: r₁ = q³ and r₁ = q⁴), because the paired thread monodromies of
+their Lemma 4.5 are identified in the quotient lattice without their q-shift;
+their code silently keeps the last assignment (`--threads last` reproduces it,
+`--threads first` the other choice). The classical limit is unaffected, the
+quantum ideal is not. Second, `elim.sage` (plain Plural on their full algebra
+with inverse generators, one skeletal variable at a time) stalls on 5₂ exactly
+like their one-shot elimination; the torus engine is what makes the early
+stages free.
