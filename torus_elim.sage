@@ -61,9 +61,19 @@ def elt(terms):
         for nm in names:
             e[pos[nm]] = t['mono'].get(bjname[nm], 0) - t['mono'].get(inv[nm], 0)
         e = tuple(e)
-        c = coeffF(t['coeff']) / T.to_ordered(e)         # ordered monomial -> symmetric X^e
+        c = coeffF(t['coeff']) / to_ordered_bj(e)        # BJ-ordered monomial -> symmetric X^e
         tot = tot + T.monomial(e, c)
     return tot
+# Brown-Jordan's monomials are ordered products in the order of D['gens'] (M, L, r_1, r_2, ..., Y_1, Y_2, ...), which is
+# not the QTorus generator order (the Y's come before the r's there); the prefactor must use BJ's order.
+bjorder = [g for g in D['gens'] if not (g.startswith('Mi') or g.startswith('Li') or g.startswith('ri') or g.startswith('Yi'))]
+bjpos = {nm: bjorder.index(bjname[nm]) for nm in names}
+def to_ordered_bj(e):
+    s = QQ(0)
+    for i in range(n):
+        for j in range(n):
+            if bjpos[names[i]] < bjpos[names[j]]: s += Lam[i, j] * e[i] * e[j]
+    return T.q(-s / 2)
 bulk = [elt(b) for b in D['bulk']]
 # thread values
 thread_val = {}
