@@ -131,3 +131,31 @@ vector — the skein-theoretic form of the known two-bridge formulas, and exactl
 structure of Lê's module. Exact arithmetic in Q(A): 4₁ at N = 10 in 0.3 s, N = 15 in 5 s,
 N = 20 in 34 s; the growth is in the size of the rational functions, and the vectorised
 GF(p) evaluation with interpolation (the CRT machine) is the way past N ≈ 25.
+
+## 6. Faster than Levitt's Mathematica code, and the coloured Jones function of 8₅ (2026-09-15)
+
+`skein/modjones.py` runs the same recoupling evaluation with the Kauffman variable
+specialised to K points of GF(p) at once (numpy int64 vectors, p < 2³¹ so products stay
+exact), interpolates J_K(N)/[N] as a Laurent polynomial in q = A⁻⁴ from 2E + 9 points with
+E the q-breadth bound of Lê's Proposition 2.1 (the extra points verify the interpolant),
+and lifts the coefficients by Chinese remaindering over the eight largest primes below
+2³¹ until the symmetric lift is stable. For a 3-strand braid the Markov trace is a sum over
+the total label j of traces of products of (d_j × d_j) matrices, d_j ≈ n/2, so the cost
+is polynomial in the colour, against Levitt's walk enumeration which is exponential.
+
+8₅ (braid −1 2 2 2 −1 2 2 2), values equal to the cache of `apoly/Jones Recurrence`
+(Levitt's ColorJones.wl) for every stored N:
+
+| N | Levitt (s) | this engine (s) | terms |
+|---|---:|---:|---:|
+| 7 | 32.6 | 0.6 | 163 |
+| 10 | 414.8 | 2.5 | 350 |
+| 12 | 1578.1 | 5.3 | 516 |
+| 13 | 3062.3 | 7.3 | 612 |
+| 14 | — (never computed) | 10.1 | 714 |
+
+The run continues to N = 60 in the background, writing `out/8_5_cjones.json` (Sage's
+normalisation, J_unknot = 1, variable q) after each N; `skein/compare_cache.py 8_5
+out/8_5_cjones.json` re-checks the stored values. The exact Q(A) engine (`recoupling.py`)
+is slower than Levitt from N ≈ 15 on because of rational-function arithmetic; the
+GF(p)+CRT engine is the one to use.
