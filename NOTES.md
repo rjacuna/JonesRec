@@ -118,7 +118,11 @@ relation and invertibility of the coloured braid action; Markov stabilisation; t
 factor (−1)^n A^{n(n+2)}; and the coloured Jones values: with J_K(N) = (−1)^{N−1}⟨S_{N−1}(K)⟩
 for the 0-framed knot (Lê's normalisation, J_unknot = [N]), J_K(N)/[N] at q = A⁻⁴ equals
 Sage's `colored_jones_polynomial(N)` for 3₁ and 4₁ at N = 2, 3, 4, and for 5₂ up to the
-framing monomial (`skein/cjones.py --validate` runs all 26 two-bridge knots).
+framing monomial before the oriented plat writhe was used, exactly after
+(`skein/cjones.py --validate` runs all 26 two-bridge knots through 8 crossings against
+Sage at N = 2, 3; the first eight — 3₁, 4₁, 5₁, 5₂, 6₁, 6₂, 6₃, 7₁ — agree exactly, the
+chiral ones up to the mirror image because SnapPy's braid words and our 4-plats pick
+opposite chiralities; the rest are running, Sage's reference being the slow side).
 
 For a 4-plat the state space collapses: with total label 0 the only free label is the
 channel c of strands (1,2), so the coloured Jones of a two-bridge knot is a product of
