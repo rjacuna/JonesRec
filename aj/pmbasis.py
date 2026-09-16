@@ -47,7 +47,8 @@ else:
     def host(a): return a
 GPU_MEM = int(float(os.environ.get('PM_GPU_MEM', '6e9')))       # bytes of device memory a resident transform may take
 NTHREADS = int(os.environ.get('PM_THREADS', '8'))
-MEM_ENTRIES = int(float(os.environ.get('PM_MEM', '2.5e8')))      # int64 entries per big host transform buffer
+MEM_ENTRIES = int(float(os.environ.get('PM_MEM', '2.5e8')))      # int64 entries a resident (right-factor) transform may take
+WORK_ENTRIES = int(float(os.environ.get('PM_WORK', '4e7')))       # int64 entries per streamed chunk (left factor / column chunk)
 from concurrent.futures import ThreadPoolExecutor
 _POOL = [None]
 def pool():
@@ -434,7 +435,7 @@ def fold(A, L, p):
 
 def _resident_transform(ntt, Bf, L, k, n):
     """Transform of a folded/padded right factor (L, k, n) stored as int32 on the compute device, built in column blocks."""
-    cch = max(1, int(budget_entries() // (L * k) // 4))
+    cch = max(1, int(WORK_ENTRIES // (L * k)))
     if MLXB:
         parts = [ntt.transform_dev(dev(np.ascontiguousarray(Bf[:, :, s:s + cch]))).astype(xp.int32) for s in range(0, n, cch)]
         Bt = parts[0] if len(parts) == 1 else xp.concatenate(parts, axis=2)
@@ -460,7 +461,7 @@ def polymul(ntt, A, B, out_lo=0, out_hi=None, achunk=None):
         L = nextpow2(Dg)
         Bf = np.zeros((L, k, n), dtype=np.int64); Bf[:dB + 1] = B
         Bt = _resident_transform(ntt, Bf, L, k, n); del Bf
-        ach = achunk or max(1, int(budget_entries() // (L * k) // 4))
+        ach = achunk or max(1, int(WORK_ENTRIES // (L * k)))
         for s in range(0, len(rows), ach):
             Ii = rows[s:s + ach]
             Ap = np.zeros((L, len(Ii), k), dtype=np.int64); Ap[:dA + 1] = C[:, s:s + ach, :]
@@ -490,7 +491,7 @@ def polymul_rows(ntt, A, B, out_deg, rows=None, dense_out=False):
         Cout = np.zeros((Dg, len(I), n), dtype=np.int64)
         if L * k * n // 2 <= BE:
             Bt = _resident_transform(ntt, B.folded_cols(L, p, 0, n), L, k, n)
-            ach = max(1, int(BE // (L * k) // 4))
+            ach = max(1, int(WORK_ENTRIES // (L * k)))
             for s in range(0, len(I), ach):
                 Ii = I[s:s + ach]
                 At = ntt.transform_dev(dev(fold(A.rows_dense(Ii), L, p)))
@@ -498,7 +499,7 @@ def polymul_rows(ntt, A, B, out_deg, rows=None, dense_out=False):
                 Cout[:, s:s + ach, :] = Cg[:Dg]
             del Bt
         else:
-            ach = max(1, int(BE // (L * k) // 2)); cch = max(1, int(BE // (L * k) // 2))
+            ach = max(1, int(WORK_ENTRIES // (L * k))); cch = max(1, int(WORK_ENTRIES // (L * k)))
             for s in range(0, len(I), ach):
                 Ii = I[s:s + ach]
                 At = ntt.transform_dev(dev(fold(A.rows_dense(Ii), L, p)))
