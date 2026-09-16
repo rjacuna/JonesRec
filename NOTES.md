@@ -331,3 +331,12 @@ NTT 0.45 ns per element-stage (2048 x 29093 columns, forward+inverse); FLINT's f
 thread, so a FLINT/Haskell port would gain at most ~2x overall; MLX (Apple GPU) has no fp64 and is out.
 `pkg/bench_kernels.py` and the 6₁ calibration fit are in the package so a rented machine can be checked before
 the 8₅ run.
+
+### 9.2 Fused NTT kernel for the cupy backend (2026-09-16)
+
+On the GPU the NTT butterflies of one stage are a single `RawKernel` (one read and one write per element, Barrett
+reduction with `__umul64hi`, mu = floor(2^64/p)); a second tiny kernel scales the inverse. A pure-Python mirror of the
+kernel's indexing and arithmetic (`barrett_stage_reference`) reproduces the elementwise transform stage by stage and
+the inverse roundtrip, which is all that can be checked without CUDA. Expected effect on an A100: the NTT share falls
+from ~19% to ~4% of the laptop time, ~3.5x overall per prime; the host-side parts (base case, folding, transfers,
+bookkeeping, ~26%) then dominate and the card model stops mattering.

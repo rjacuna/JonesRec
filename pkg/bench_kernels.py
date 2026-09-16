@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import pmbasis as pm
 p, g = pm.NTT_PRIMES[0]
-print("backend:", pm.BACKEND, "| threads:", pm.NTHREADS, "| GPU:", pm.GPU)
+print("backend:", pm.BACKEND, "| threads:", pm.NTHREADS, "| GPU:", pm.GPU, "| NTT:", pm.NTT_MODE)
 if pm.GPU:
     import cupy
     d = cupy.cuda.Device(); print("device:", cupy.cuda.runtime.getDeviceProperties(d.id)['name'].decode() if isinstance(cupy.cuda.runtime.getDeviceProperties(d.id)['name'], bytes) else cupy.cuda.runtime.getDeviceProperties(d.id)['name'], "| memory GB:", d.mem_info[1] / 1e9)

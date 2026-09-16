@@ -41,6 +41,10 @@ Needs an fp64-capable NVIDIA card (V100 / A100 / H100; not T4, A10G, L4, L40S) a
     python3 compare_modp.py 6_1_gpu.json 6_1_pm.json                   # must print "proportional mod p: True"
 
 `PM_GPU_MEM` is the device-memory budget (bytes) for one resident transform; keep it at most half the card's memory.
+On the GPU the NTT runs as one fused CUDA kernel per stage (Barrett reduction, `PM_NTT=fused`, the default there);
+`PM_NTT=elementwise` falls back to plain cupy operations if the kernel fails to compile on an unusual toolkit.
+The fused kernel's arithmetic is verified against a pure-Python mirror, but it has not run on real CUDA hardware:
+the `bench_kernels.py` roundtrip line and the 6_1 comparison are the acceptance tests.
 The 6_1 fit is the end-to-end calibration: 734-term operator, 510 s on the development laptop with 8 CPU threads;
 its time on the new machine divided by 510 s is the scaling factor for the 8_5 run (about 4 h per prime here).
 Then the 8_5 command from above with `PM_BACKEND=cupy`.  On the GPU backend `PM_THREADS` is irrelevant and

@@ -84,9 +84,72 @@ def mm_dev(p, X, Y):
         out[s:s + lchunk] = _mm(p, X[s:s + lchunk], Y[s:s + lchunk], xp)
     return out
 
+NTT_MODE = os.environ.get('PM_NTT', 'fused' if GPU else 'elementwise')
+_NTT_CUDA_SRC = r"""
+extern "C" __global__
+void ntt_stage(long long* a, const long long* ws, const unsigned long long p, const unsigned long long mu,
+               const int M, const int half, const int step, const unsigned long long n)
+{
+    unsigned long long idx = blockIdx.x * (unsigned long long)blockDim.x + threadIdx.x;
+    if (idx >= n) return;
+    int col = (int)(idx % (unsigned long long)M);
+    unsigned long long pair = idx / (unsigned long long)M;
+    unsigned long long blk = pair / (unsigned long long)half;
+    int j = (int)(pair % (unsigned long long)half);
+    unsigned long long lo = (blk * 2ULL * (unsigned long long)half + (unsigned long long)j) * (unsigned long long)M + (unsigned long long)col;
+    unsigned long long hi = lo + (unsigned long long)half * (unsigned long long)M;
+    unsigned long long w = (unsigned long long)ws[(unsigned long long)j * (unsigned long long)step];
+    unsigned long long x = (unsigned long long)a[hi];
+    unsigned long long prod = x * w;                       /* < 2^62 for p < 2^31 */
+    unsigned long long q = __umul64hi(prod, mu);           /* Barrett: mu = floor(2^64 / p) */
+    unsigned long long t = prod - q * p;
+    if (t >= p) t -= p;
+    if (t >= p) t -= p;
+    unsigned long long u = (unsigned long long)a[lo];
+    unsigned long long s = u + t; if (s >= p) s -= p;
+    unsigned long long d = u + p - t; if (d >= p) d -= p;
+    a[lo] = (long long)s; a[hi] = (long long)d;
+}
+extern "C" __global__
+void scale_mod(long long* a, const unsigned long long c, const unsigned long long p, const unsigned long long mu, const unsigned long long n)
+{
+    unsigned long long idx = blockIdx.x * (unsigned long long)blockDim.x + threadIdx.x;
+    if (idx >= n) return;
+    unsigned long long prod = (unsigned long long)a[idx] * c;
+    unsigned long long q = __umul64hi(prod, mu);
+    unsigned long long t = prod - q * p;
+    if (t >= p) t -= p;
+    if (t >= p) t -= p;
+    a[idx] = (long long)t;
+}
+"""
+
+def barrett_stage_reference(a, ws, p, half, step):
+    """Pure-Python mirror of the fused kernel's index and Barrett arithmetic, for testing on the CPU: a (L, M) int64."""
+    L, M = a.shape; mu = (1 << 64) // p; n = (L // 2) * M
+    out = a.copy()
+    for idx in range(n):
+        col = idx % M; pair = idx // M; blk = pair // half; j = pair % half
+        lo = (blk * 2 * half + j) * M + col; hi = lo + half * M
+        w = int(ws[j * step]); x = int(a.flat[hi]); prod = x * w
+        q = (prod * mu) >> 64; t = prod - q * p
+        if t >= p: t -= p
+        if t >= p: t -= p
+        u = int(a.flat[lo]); s = u + t
+        if s >= p: s -= p
+        d = u + p - t
+        if d >= p: d -= p
+        out.flat[lo] = s; out.flat[hi] = d
+    return out
+
 class NTT(object):
     def __init__(self, p, g):
         self.p = p; self.g = g; self.cache = {}
+        self.mu = (1 << 64) // p
+        self.kern = None
+        if GPU and NTT_MODE == 'fused':
+            mod = xp.RawModule(code=_NTT_CUDA_SRC)
+            self.kern = (mod.get_function('ntt_stage'), mod.get_function('scale_mod'))
     def roots(self, L, inverse):
         key = (L, inverse)
         if key not in self.cache:
@@ -124,6 +187,18 @@ class NTT(object):
         p = self.p; L = a.shape[0]; ws, rev = self.roots(L, inverse)
         a = xp.ascontiguousarray(a[rev])
         M = a.shape[1]
+        if self.kern is not None:
+            stage, scale = self.kern
+            n = (L // 2) * M; threads = 256; blocks = (n + threads - 1) // threads
+            length = 2
+            while length <= L:
+                half = length // 2; step = L // length
+                stage((blocks,), (threads,), (a, ws, np.uint64(p), np.uint64(self.mu), np.int32(M), np.int32(half), np.int32(step), np.uint64(n)))
+                length *= 2
+            if inverse:
+                nn = L * M; blocks2 = (nn + threads - 1) // threads
+                scale((blocks2,), (threads,), (a, np.uint64(pow(L, p - 2, p)), np.uint64(p), np.uint64(self.mu), np.uint64(nn)))
+            return a
         length = 2
         while length <= L:
             half = length // 2; step = L // length
@@ -329,10 +404,17 @@ def main():
         return default
     DMAX = opt('--dmax=', ORDER + 2); W = opt('--windows=', 0); SIGX = opt('--sigma-extra=', 800)
     PI = opt('--prime=', 0); OUT = opt('--out=', None, str); CELLS = opt('--cells=', None, str); BASE = opt('--base=', 64)
+    PILOT = opt('--cells-from=', None, str)      # take the cells and qN-degree from a finished run's output (another prime)
     p, g = NTT_PRIMES[PI]
     data = json.load(open(path))['values']
     NJ = max(int(k) for k in data); Jseq = [parse_J(data[str(N)]['J_normalised_q']) for N in range(1, NJ + 1)]
-    if CELLS:
+    if PILOT:
+        pil = json.load(open(PILOT))
+        allowed = {(b, j) for b, j, e, c in pil['terms']}
+        DMAX = max(j for b, j in allowed)
+        cells = sorted(allowed)
+        print("cells taken from the pilot %s: %d cells, qN-degree %d" % (PILOT, len(cells), DMAX), flush=True)
+    elif CELLS:
         allowed = set(tuple(c) for c in json.load(open(CELLS)))
         cells = [(b, j) for b in range(ORDER + 1) for j in range(DMAX + 1) if (b, j) in allowed]
     else:
