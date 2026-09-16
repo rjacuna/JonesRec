@@ -30,11 +30,17 @@ def inv_vec(x, p):
 # backend: numpy (threads over chunks) or cupy (PM_BACKEND=cupy; batched fp64 GEMMs on cuBLAS, elementwise NTT on the GPU,
 # the stored right-factor transforms kept resident on the device when they fit PM_GPU_MEM bytes)
 BACKEND = os.environ.get('PM_BACKEND', 'numpy').lower()
+MLXB = BACKEND == 'mlx'
 if BACKEND == 'cupy':
     import cupy as xp
     GPU = True
     def dev(a): return a if isinstance(a, xp.ndarray) else xp.asarray(a)
     def host(a): return xp.asnumpy(a) if isinstance(a, xp.ndarray) else a
+elif MLXB:
+    import mlx.core as xp
+    GPU = True                                   # device-resident products; the Apple GPU (unified memory)
+    def dev(a): return a if isinstance(a, xp.array) else xp.array(np.ascontiguousarray(a))
+    def host(a): return np.array(a) if isinstance(a, xp.array) else a
 else:
     xp = np; GPU = False
     def dev(a): return a
@@ -73,10 +79,33 @@ def matmul_mod(p, X, Y, lchunk=None):
     list(pool().map(work, range(0, L, lchunk)))
     return out
 
+def _mm_mlx(p, X, Y):
+    """(L,a,b)@(L,b,c) over GF(p), p < 2^31, on the Apple GPU: 8-bit limbs multiplied in fp32 with the inner dimension
+    blocked at 256 (partial sums < 2^24, exact), recombined mod p in int64."""
+    mx = xp; b = X.shape[-1]
+    Xl = [((X >> (8 * i)) & 255).astype(mx.float32) for i in range(4)]
+    Yl = [((Y >> (8 * j)) & 255).astype(mx.float32) for j in range(4)]
+    acc = None
+    for k0 in range(0, b, 256):
+        k1 = min(k0 + 256, b)
+        for i in range(4):
+            for j in range(4):
+                P = (Xl[i][..., :, k0:k1] @ Yl[j][..., k0:k1, :]).astype(mx.int64) % p
+                term = (P * ((1 << (8 * (i + j))) % p)) % p
+                acc = term if acc is None else (acc + term) % p
+    mx.eval(acc)
+    return acc
+
 def mm_dev(p, X, Y):
     """Device-side batched (L,a,b)@(L,b,c): cupy arrays on the GPU backend (chunked over L to bound temporaries),
-    the threaded host product on the numpy backend."""
+    mlx arrays with the fp32 limb product on the mlx backend, the threaded host product on the numpy backend."""
     if not GPU: return matmul_mod(p, X, Y)
+    if MLXB:
+        L = X.shape[0]; a, b = X.shape[1], X.shape[2]; c = Y.shape[2]
+        lchunk = max(1, int(budget_entries() // (12 * (a * b + b * c + a * c))))
+        parts = [_mm_mlx(p, X[s:s + lchunk], Y[s:s + lchunk]) for s in range(0, L, lchunk)]
+        out = parts[0] if len(parts) == 1 else xp.concatenate(parts, axis=0)
+        xp.eval(out); return out
     L = X.shape[0]; a, b = X.shape[1], X.shape[2]; c = Y.shape[2]
     lchunk = max(1, int(budget_entries() // (6 * (a * b + b * c + a * c))))
     out = xp.empty((L, a, c), dtype=xp.int64)
@@ -251,7 +280,7 @@ class NTT(object):
         self.p = p; self.g = g; self.cache = {}
         self.mu = (1 << 64) // p
         self.kern = None
-        if GPU and NTT_MODE == 'fused':
+        if BACKEND == 'cupy' and NTT_MODE == 'fused':
             mod = xp.RawModule(code=_NTT_CUDA_SRC)
             self.kern = (mod.get_function('ntt_stage'), mod.get_function('scale_mod'))
     def roots(self, L, inverse):
@@ -271,6 +300,8 @@ class NTT(object):
     def transform_dev(self, a, inverse=False):
         """NTT along axis 0 of an (L, ...) array on the compute device (numpy: host, column blocks in threads)."""
         shp = a.shape[1:]; L = a.shape[0]
+        if MLXB:
+            return self._transform_mlx_dev(dev(a), inverse).reshape(L, *shp)
         a2 = a.reshape(L, -1); M = a2.shape[1]
         if not GPU and NTT_MODE in ('fused', 'mlx', 'c') and (_load_mlx() is not None or _load_ntt_c() is not None):
             return self._transform1(a2, inverse).reshape(L, *shp)          # the compiled kernels parallelise themselves
@@ -282,12 +313,34 @@ class NTT(object):
     def transform(self, a, inverse=False):
         """Host in, host out; on the GPU backend the columns are streamed through the device in blocks."""
         if not GPU: return self.transform_dev(a, inverse)
+        if MLXB: return host(self.transform_dev(a, inverse))
         shp = a.shape[1:]; L = a.shape[0]; a2 = a.reshape(L, -1); M = a2.shape[1]
         cols = max(1, int(budget_entries() // (4 * L)))
         out = np.empty_like(a2)
         for s in range(0, M, cols):
             out[:, s:s + cols] = host(self._transform1(dev(np.ascontiguousarray(a2[:, s:s + cols])), inverse))
         return out.reshape(L, *shp)
+    def _transform_mlx_dev(self, d, inverse):
+        """Device in, device out (mlx backend): bit-reversal, fused stages and scaling on the Apple GPU."""
+        mx, stage, scale = _load_mlx(); p = self.p; L = d.shape[0]; M = int(d.size // L)
+        ws, rev = self.roots(L, inverse)
+        key = ('mlxrev', L)
+        if key not in self.cache: self.cache[key] = mx.array(np.ascontiguousarray(host(rev), dtype=np.int32))
+        wkey = ('mlxws', L, inverse)
+        if wkey not in self.cache: self.cache[wkey] = mx.array(np.ascontiguousarray(host(ws), dtype=np.int64))
+        d = mx.take(d.reshape(L, M).astype(mx.int64), self.cache[key], axis=0).reshape(-1)
+        wsd = self.cache[wkey]; n = (L // 2) * M; tg = 256
+        length = 2
+        while length <= L:
+            half = length // 2; step = L // length
+            prm = mx.array(np.array([p, self.mu, half, step, M, n], dtype=np.int64))
+            d = stage(inputs=[d, wsd, prm], grid=(n, 1, 1), threadgroup=(tg, 1, 1), output_shapes=[d.shape], output_dtypes=[mx.int64])[0]
+            length *= 2
+        if inverse:
+            prm = mx.array(np.array([p, self.mu, pow(L, p - 2, p), 0, M, L * M], dtype=np.int64))
+            d = scale(inputs=[d, prm], grid=(L * M, 1, 1), threadgroup=(tg, 1, 1), output_shapes=[d.shape], output_dtypes=[mx.int64])[0]
+        mx.eval(d)
+        return d.reshape(L, M)
     def _transform_mlx(self, a, inverse, rev):
         """Fused Metal butterflies on the Apple GPU (one kernel launch per stage, Barrett reduction); a is the
         (L, M) int64 host array in natural order; bit-reversal, stages and scaling run on the device; returns a host array."""
@@ -381,8 +434,12 @@ def fold(A, L, p):
 
 def _resident_transform(ntt, Bf, L, k, n):
     """Transform of a folded/padded right factor (L, k, n) stored as int32 on the compute device, built in column blocks."""
-    Bt = xp.empty((L, k, n), dtype=xp.int32)
     cch = max(1, int(budget_entries() // (L * k) // 4))
+    if MLXB:
+        parts = [ntt.transform_dev(dev(np.ascontiguousarray(Bf[:, :, s:s + cch]))).astype(xp.int32) for s in range(0, n, cch)]
+        Bt = parts[0] if len(parts) == 1 else xp.concatenate(parts, axis=2)
+        xp.eval(Bt); return Bt
+    Bt = xp.empty((L, k, n), dtype=xp.int32)
     for s in range(0, n, cch):
         Bt[:, :, s:s + cch] = ntt.transform_dev(dev(np.ascontiguousarray(Bf[:, :, s:s + cch]))).astype(xp.int32)
     return Bt

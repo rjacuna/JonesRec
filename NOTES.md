@@ -350,3 +350,10 @@ stage as a Metal kernel through MLX on the M5 Pro's 20-core GPU runs at 0.094 ns
 five times the C kernel, but each transform must be copied to the device and back because the exact pointwise
 products stay on the AMX unit (no fp64 on Metal); the copies cancel the gain (0.20 ns end to end) and it
 collapses on the widest transforms, so it is opt-in (`PM_NTT=mlx`). Local estimate for the 8₅ pilot: ~2 h.
+`PM_BACKEND=mlx` keeps the whole polynomial-matrix product on the Apple GPU: transforms resident, pointwise
+products as sixteen fp32 matmuls on 8-bit limbs with the inner dimension blocked at 256 (exact), recombined mod p
+in int64. It is exact (polymul, polymul_rows and the 619-cell products agree with the CPU backend) but 4–7x
+slower on realistic products (174 cells, degree 1500: 15.0 s vs 2.2 s; 619 cells, degree 300: 70.6 s vs 16.4 s):
+the limb matmuls run far below the GPU's fp32 peak at these batched shapes and the int64 recombination passes
+cost more than the CPU's three fp64 AMX matmuls. Left in as an experiment; the CPU backend with the C kernel is
+the local default.
