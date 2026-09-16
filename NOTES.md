@@ -357,3 +357,15 @@ slower on realistic products (174 cells, degree 1500: 15.0 s vs 2.2 s; 619 cells
 the limb matmuls run far below the GPU's fp32 peak at these batched shapes and the int64 recombination passes
 cost more than the CPU's three fp64 AMX matmuls. Left in as an experiment; the CPU backend with the C kernel is
 the local default.
+
+### 9.4 Memory: grouped storage, checkpoints, and the 8₅ pilot on the laptop (2026-09-16)
+
+Two local pilot runs of 8₅ (619 cells, 52 windows, order 18070) were killed by the OS at the first half of the top
+level: the approximant basis was stored dense as (degree+1) × 619 × 619, 12.5 GB at degree 4077 although only the
+52 non-kernel rows are long. `GPoly` now stores the basis by row groups (each kept to its own degree; 1.4 GB at
+the same point), residual products use a transform length per group, and the streamed chunks are sized by a
+working-set budget (`PM_WORK`) separate from the resident-buffer cap (`PM_MEM`), which had also shrunk the chunks
+to a few rows and left the products Python-bound. `--ckpt` saves the completed halves at depth 0 and 1 (keyed by
+the recursion path) and reuses them on restart. The third pilot run (grouped storage, old chunking) reached the
+first half of the top level in 8066 s at 7.7 GB resident, with row degrees 400–8595: the kernel rows, Â₈₅ among
+them, are near degree 400, far below the ~1500 of the spurious rows.

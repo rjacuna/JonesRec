@@ -43,7 +43,7 @@ for knot in knots:
         subprocess.run(['sage', '-python', 'skein/modjones.py', '--bridge', knot, '--crossings', knot.split('_')[0], '--nmax', str(NMAX), '--jobs', '2', '--out', jfile], check=True)
         NJ = NMAX
     W = NJ - order - 6
-    cmd = ['/usr/bin/time', '-l', 'sage', '-python', 'aj/pmbasis.py', jfile, str(order), '--dmax=%d' % (dP + dM2), '--cells=%s' % cfile, '--windows=%d' % W, '--out=out/ladder/%s_pm.json' % knot]
+    cmd = ['/usr/bin/time', '-l', 'sage', '-python', 'aj/pmbasis.py', jfile, str(order), '--dmax=%d' % (dP + dM2), '--cells=%s' % cfile, '--windows=%d' % W, '--ckpt=out/ladder/ck_%s' % knot, '--out=out/ladder/%s_pm.json' % knot]
     t0 = time.time()
     r = subprocess.run(cmd, capture_output=True, text=True, env=dict(os.environ, PM_MEM=MEM, PYTHONUNBUFFERED='1'))
     dt = time.time() - t0

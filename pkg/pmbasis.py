@@ -30,18 +30,25 @@ def inv_vec(x, p):
 # backend: numpy (threads over chunks) or cupy (PM_BACKEND=cupy; batched fp64 GEMMs on cuBLAS, elementwise NTT on the GPU,
 # the stored right-factor transforms kept resident on the device when they fit PM_GPU_MEM bytes)
 BACKEND = os.environ.get('PM_BACKEND', 'numpy').lower()
+MLXB = BACKEND == 'mlx'
 if BACKEND == 'cupy':
     import cupy as xp
     GPU = True
     def dev(a): return a if isinstance(a, xp.ndarray) else xp.asarray(a)
     def host(a): return xp.asnumpy(a) if isinstance(a, xp.ndarray) else a
+elif MLXB:
+    import mlx.core as xp
+    GPU = True                                   # device-resident products; the Apple GPU (unified memory)
+    def dev(a): return a if isinstance(a, xp.array) else xp.array(np.ascontiguousarray(a))
+    def host(a): return np.array(a) if isinstance(a, xp.array) else a
 else:
     xp = np; GPU = False
     def dev(a): return a
     def host(a): return a
 GPU_MEM = int(float(os.environ.get('PM_GPU_MEM', '6e9')))       # bytes of device memory a resident transform may take
 NTHREADS = int(os.environ.get('PM_THREADS', '8'))
-MEM_ENTRIES = int(float(os.environ.get('PM_MEM', '2.5e8')))      # int64 entries per big host transform buffer
+MEM_ENTRIES = int(float(os.environ.get('PM_MEM', '2.5e8')))      # int64 entries a resident (right-factor) transform may take
+WORK_ENTRIES = int(float(os.environ.get('PM_WORK', '4e7')))       # int64 entries per streamed chunk (left factor / column chunk)
 from concurrent.futures import ThreadPoolExecutor
 _POOL = [None]
 def pool():
@@ -73,10 +80,33 @@ def matmul_mod(p, X, Y, lchunk=None):
     list(pool().map(work, range(0, L, lchunk)))
     return out
 
+def _mm_mlx(p, X, Y):
+    """(L,a,b)@(L,b,c) over GF(p), p < 2^31, on the Apple GPU: 8-bit limbs multiplied in fp32 with the inner dimension
+    blocked at 256 (partial sums < 2^24, exact), recombined mod p in int64."""
+    mx = xp; b = X.shape[-1]
+    Xl = [((X >> (8 * i)) & 255).astype(mx.float32) for i in range(4)]
+    Yl = [((Y >> (8 * j)) & 255).astype(mx.float32) for j in range(4)]
+    acc = None
+    for k0 in range(0, b, 256):
+        k1 = min(k0 + 256, b)
+        for i in range(4):
+            for j in range(4):
+                P = (Xl[i][..., :, k0:k1] @ Yl[j][..., k0:k1, :]).astype(mx.int64) % p
+                term = (P * ((1 << (8 * (i + j))) % p)) % p
+                acc = term if acc is None else (acc + term) % p
+    mx.eval(acc)
+    return acc
+
 def mm_dev(p, X, Y):
     """Device-side batched (L,a,b)@(L,b,c): cupy arrays on the GPU backend (chunked over L to bound temporaries),
-    the threaded host product on the numpy backend."""
+    mlx arrays with the fp32 limb product on the mlx backend, the threaded host product on the numpy backend."""
     if not GPU: return matmul_mod(p, X, Y)
+    if MLXB:
+        L = X.shape[0]; a, b = X.shape[1], X.shape[2]; c = Y.shape[2]
+        lchunk = max(1, int(budget_entries() // (12 * (a * b + b * c + a * c))))
+        parts = [_mm_mlx(p, X[s:s + lchunk], Y[s:s + lchunk]) for s in range(0, L, lchunk)]
+        out = parts[0] if len(parts) == 1 else xp.concatenate(parts, axis=0)
+        xp.eval(out); return out
     L = X.shape[0]; a, b = X.shape[1], X.shape[2]; c = Y.shape[2]
     lchunk = max(1, int(budget_entries() // (6 * (a * b + b * c + a * c))))
     out = xp.empty((L, a, c), dtype=xp.int64)
@@ -251,7 +281,7 @@ class NTT(object):
         self.p = p; self.g = g; self.cache = {}
         self.mu = (1 << 64) // p
         self.kern = None
-        if GPU and NTT_MODE == 'fused':
+        if BACKEND == 'cupy' and NTT_MODE == 'fused':
             mod = xp.RawModule(code=_NTT_CUDA_SRC)
             self.kern = (mod.get_function('ntt_stage'), mod.get_function('scale_mod'))
     def roots(self, L, inverse):
@@ -271,6 +301,8 @@ class NTT(object):
     def transform_dev(self, a, inverse=False):
         """NTT along axis 0 of an (L, ...) array on the compute device (numpy: host, column blocks in threads)."""
         shp = a.shape[1:]; L = a.shape[0]
+        if MLXB:
+            return self._transform_mlx_dev(dev(a), inverse).reshape(L, *shp)
         a2 = a.reshape(L, -1); M = a2.shape[1]
         if not GPU and NTT_MODE in ('fused', 'mlx', 'c') and (_load_mlx() is not None or _load_ntt_c() is not None):
             return self._transform1(a2, inverse).reshape(L, *shp)          # the compiled kernels parallelise themselves
@@ -282,12 +314,34 @@ class NTT(object):
     def transform(self, a, inverse=False):
         """Host in, host out; on the GPU backend the columns are streamed through the device in blocks."""
         if not GPU: return self.transform_dev(a, inverse)
+        if MLXB: return host(self.transform_dev(a, inverse))
         shp = a.shape[1:]; L = a.shape[0]; a2 = a.reshape(L, -1); M = a2.shape[1]
         cols = max(1, int(budget_entries() // (4 * L)))
         out = np.empty_like(a2)
         for s in range(0, M, cols):
             out[:, s:s + cols] = host(self._transform1(dev(np.ascontiguousarray(a2[:, s:s + cols])), inverse))
         return out.reshape(L, *shp)
+    def _transform_mlx_dev(self, d, inverse):
+        """Device in, device out (mlx backend): bit-reversal, fused stages and scaling on the Apple GPU."""
+        mx, stage, scale = _load_mlx(); p = self.p; L = d.shape[0]; M = int(d.size // L)
+        ws, rev = self.roots(L, inverse)
+        key = ('mlxrev', L)
+        if key not in self.cache: self.cache[key] = mx.array(np.ascontiguousarray(host(rev), dtype=np.int32))
+        wkey = ('mlxws', L, inverse)
+        if wkey not in self.cache: self.cache[wkey] = mx.array(np.ascontiguousarray(host(ws), dtype=np.int64))
+        d = mx.take(d.reshape(L, M).astype(mx.int64), self.cache[key], axis=0).reshape(-1)
+        wsd = self.cache[wkey]; n = (L // 2) * M; tg = 256
+        length = 2
+        while length <= L:
+            half = length // 2; step = L // length
+            prm = mx.array(np.array([p, self.mu, half, step, M, n], dtype=np.int64))
+            d = stage(inputs=[d, wsd, prm], grid=(n, 1, 1), threadgroup=(tg, 1, 1), output_shapes=[d.shape], output_dtypes=[mx.int64])[0]
+            length *= 2
+        if inverse:
+            prm = mx.array(np.array([p, self.mu, pow(L, p - 2, p), 0, M, L * M], dtype=np.int64))
+            d = scale(inputs=[d, prm], grid=(L * M, 1, 1), threadgroup=(tg, 1, 1), output_shapes=[d.shape], output_dtypes=[mx.int64])[0]
+        mx.eval(d)
+        return d.reshape(L, M)
     def _transform_mlx(self, a, inverse, rev):
         """Fused Metal butterflies on the Apple GPU (one kernel launch per stage, Barrett reduction); a is the
         (L, M) int64 host array in natural order; bit-reversal, stages and scaling run on the device; returns a host array."""
@@ -381,70 +435,135 @@ def fold(A, L, p):
 
 def _resident_transform(ntt, Bf, L, k, n):
     """Transform of a folded/padded right factor (L, k, n) stored as int32 on the compute device, built in column blocks."""
+    cch = max(1, int(WORK_ENTRIES // (L * k)))
+    if MLXB:
+        parts = [ntt.transform_dev(dev(np.ascontiguousarray(Bf[:, :, s:s + cch]))).astype(xp.int32) for s in range(0, n, cch)]
+        Bt = parts[0] if len(parts) == 1 else xp.concatenate(parts, axis=2)
+        xp.eval(Bt); return Bt
     Bt = xp.empty((L, k, n), dtype=xp.int32)
-    cch = max(1, int(budget_entries() // (L * k) // 4))
     for s in range(0, n, cch):
         Bt[:, :, s:s + cch] = ntt.transform_dev(dev(np.ascontiguousarray(Bf[:, :, s:s + cch]))).astype(xp.int32)
     return Bt
 
 def polymul(ntt, A, B, out_lo=0, out_hi=None, achunk=None):
-    """A: (dA+1, m, k), B: (dB+1, k, n) host polynomial matrices over GF(p); coefficients out_lo..out_hi-1 of A*B.
-    B is transformed once and kept resident on the compute device; A goes through in row chunks."""
+    """A: (dA+1, m, k) dense or a GPoly; B: (dB+1, k, n) dense host polynomial matrix; coefficients out_lo..out_hi-1 of A*B.
+    B is transformed once per row group of A (its length set by that group's degree) and kept resident; A rows stream through."""
     p = ntt.p
-    dA, m, k = A.shape[0] - 1, A.shape[1], A.shape[2]
-    dB, n = B.shape[0] - 1, B.shape[2]
-    D = dA + dB + 1
+    if not isinstance(A, GPoly): A = GPoly.from_dense(A)
+    m, k = A.m, A.n; dB, n = B.shape[0] - 1, B.shape[2]
+    D = A.degree() + dB + 1
     if out_hi is None: out_hi = D
     out_hi = min(out_hi, D)
-    L = nextpow2(D)
-    Bf = np.zeros((L, k, n), dtype=np.int64); Bf[:dB + 1] = B
-    Bt = _resident_transform(ntt, Bf, L, k, n); del Bf
-    out = np.empty((out_hi - out_lo, m, n), dtype=np.int64)
-    if achunk is None: achunk = max(1, int(budget_entries() // (L * k) // 4))
-    for s in range(0, m, achunk):
-        Ap = np.zeros((L, min(achunk, m - s), k), dtype=np.int64); Ap[:dA + 1] = A[:, s:s + achunk, :]
-        At = ntt.transform_dev(dev(Ap))
-        C = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
-        out[:, s:s + achunk, :] = C[out_lo:out_hi]
-    del Bt
+    out = np.zeros((out_hi - out_lo, m, n), dtype=np.int64)
+    for rows, C in A.groups:
+        dA = C.shape[0] - 1; Dg = dA + dB + 1
+        if out_lo >= Dg: continue
+        L = nextpow2(Dg)
+        Bf = np.zeros((L, k, n), dtype=np.int64); Bf[:dB + 1] = B
+        Bt = _resident_transform(ntt, Bf, L, k, n); del Bf
+        ach = achunk or max(1, int(WORK_ENTRIES // (L * k)))
+        for s in range(0, len(rows), ach):
+            Ii = rows[s:s + ach]
+            Ap = np.zeros((L, len(Ii), k), dtype=np.int64); Ap[:dA + 1] = C[:, s:s + ach, :]
+            At = ntt.transform_dev(dev(Ap))
+            Cg = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
+            hi = min(out_hi, Dg)
+            out[:hi - out_lo, Ii, :] = Cg[out_lo:hi]
+        del Bt
     return out
 
-def polymul_rows(ntt, A, B, out_deg, rows=None):
-    """C = A*B for A (dA+1, m, k), B (dB+1, k, n) host, using that row i of C has degree <= out_deg[i]: each row group
-    is computed with a cyclic convolution of length nextpow2(out_deg+1) (aliasing of the individual products cancels
-    in the sum).  rows: subset of rows to compute (default all).  Returns C as (max deg + 1, m, n) with other rows 0."""
+def polymul_rows(ntt, A, B, out_deg, rows=None, dense_out=False):
+    """C = A*B for A (m x k) and B (k x n) polynomial matrices (dense (d+1, ., .) arrays or GPoly), using that row i of C
+    has degree <= out_deg[i]: each row group is computed with a cyclic convolution of length nextpow2(out_deg+1)
+    (the aliasing of the individual products cancels in the sum).  rows: subset of rows to compute (default all).
+    Returns a GPoly grouped by out_deg (or, with dense_out, a dense (max deg + 1, m, n) array with other rows 0)."""
     p = ntt.p
-    m, k = A.shape[1], A.shape[2]; n = B.shape[2]
+    if not isinstance(A, GPoly): A = GPoly.from_dense(A)
+    if not isinstance(B, GPoly): B = GPoly.from_dense(B)
+    m, k, n = A.m, A.n, B.n
     rows = list(range(m)) if rows is None else list(rows)
-    Dmax = max(int(out_deg[i]) for i in rows)
-    out = np.zeros((Dmax + 1, m, n), dtype=np.int64)
     groups = {}
     for i in rows: groups.setdefault(nextpow2(int(out_deg[i]) + 1), []).append(i)
     BE = budget_entries()
+    pieces = []
     for L in sorted(groups):
-        I = np.array(groups[L])
+        I = np.array(groups[L]); Dg = min(L, max(int(out_deg[i]) for i in I) + 1)
+        Cout = np.zeros((Dg, len(I), n), dtype=np.int64)
         if L * k * n // 2 <= BE:
-            # resident transform of the folded B (int32 = half an entry each), A in row chunks
-            Bt = _resident_transform(ntt, fold(B, L, p), L, k, n)
-            ach = max(1, int(BE // (L * k) // 4))
+            Bt = _resident_transform(ntt, B.folded_cols(L, p, 0, n), L, k, n)
+            ach = max(1, int(WORK_ENTRIES // (L * k)))
             for s in range(0, len(I), ach):
                 Ii = I[s:s + ach]
-                At = ntt.transform_dev(dev(fold(A[:, Ii, :], L, p)))
-                C = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
-                out[:min(L, Dmax + 1), Ii, :] = C[:Dmax + 1]
+                At = ntt.transform_dev(dev(fold(A.rows_dense(Ii), L, p)))
+                Cg = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
+                Cout[:, s:s + ach, :] = Cg[:Dg]
             del Bt
         else:
-            # few rows of A with a large L: transform A rows once, B in column chunks
-            ach = max(1, int(BE // (L * k) // 2))
+            ach = max(1, int(WORK_ENTRIES // (L * k))); cch = max(1, int(WORK_ENTRIES // (L * k)))
             for s in range(0, len(I), ach):
                 Ii = I[s:s + ach]
-                At = ntt.transform_dev(dev(fold(A[:, Ii, :], L, p)))
-                cch = max(1, int(BE // (L * k) // 2))
+                At = ntt.transform_dev(dev(fold(A.rows_dense(Ii), L, p)))
                 for t in range(0, n, cch):
-                    Bt = ntt.transform_dev(dev(fold(np.ascontiguousarray(B[:, :, t:t + cch]), L, p)))
-                    C = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
-                    out[:min(L, Dmax + 1), Ii, t:t + cch] = C[:Dmax + 1]
-    return out
+                    Bt = ntt.transform_dev(dev(B.folded_cols(L, p, t, min(t + cch, n))))
+                    Cg = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
+                    Cout[:, s:s + ach, t:t + cch] = Cg[:Dg]
+        while Cout.shape[0] > 1 and not Cout[-1].any(): Cout = Cout[:-1]
+        pieces.append((I, Cout))
+    G = GPoly(pieces, m, n)
+    return G.to_dense() if dense_out else G
+
+class GPoly(object):
+    """Polynomial matrix stored by row groups: groups = [(rows: int array, C: (d_g+1, |rows|, n) int64 host array)].
+    Rows of very different degrees (the W non-kernel rows of an approximant basis reach the order, the others stay
+    small) are kept only to their own degree, which bounds memory and shortens the transforms of the short rows."""
+    def __init__(self, groups, m, n):
+        self.groups = [(np.asarray(r, dtype=np.int64), C) for r, C in groups if len(r)]; self.m = m; self.n = n
+    @staticmethod
+    def from_dense(P):
+        return GPoly([(np.arange(P.shape[1]), P)], P.shape[1], P.shape[2])
+    def degree(self): return max(C.shape[0] - 1 for _, C in self.groups)
+    def row_degrees(self):
+        d = np.zeros(self.m, dtype=np.int64)
+        for r, C in self.groups: d[r] = C.shape[0] - 1
+        return d
+    def rows_dense(self, I):
+        """(dmax+1, |I|, n) dense array of the rows I (in the given order)"""
+        I = np.asarray(I); pos = {int(i): t for t, i in enumerate(I)}
+        d = max(C.shape[0] for r, C in self.groups if np.isin(r, I).any())
+        out = np.zeros((d, len(I), self.n), dtype=np.int64)
+        for r, C in self.groups:
+            sel = [t for t, i in enumerate(r) if int(i) in pos]
+            if sel: out[:C.shape[0], [pos[int(r[t])] for t in sel], :] = C[:, sel, :]
+        return out
+    def folded_cols(self, L, p, c0, c1):
+        """(L, m, c1-c0): all rows, columns c0..c1-1, reduced mod x^L - 1"""
+        out = np.zeros((L, self.m, c1 - c0), dtype=np.int64)
+        for r, C in self.groups:
+            for s in range(0, C.shape[0], L):
+                blk = C[s:s + L, :, c0:c1]; out[:blk.shape[0], r, :] = (out[:blk.shape[0], r, :] + blk) % p
+        return out
+    def to_dense(self):
+        d = self.degree() + 1; out = np.zeros((d, self.m, self.n), dtype=np.int64)
+        for r, C in self.groups: out[:C.shape[0], r, :] = C
+        return out
+    def nbytes(self): return sum(C.nbytes for _, C in self.groups)
+
+def regroup(rows_and_arrays, m, n, rdeg):
+    """Build a GPoly from (rows, dense array) pieces, splitting rows by nextpow2(rdeg+1) and trimming each group's
+    trailing zero coefficients."""
+    groups = {}
+    for r, C in rows_and_arrays:
+        for t, i in enumerate(r):
+            groups.setdefault(nextpow2(int(rdeg[i]) + 1), ([], []))
+            groups[nextpow2(int(rdeg[i]) + 1)][0].append(int(i)); groups[nextpow2(int(rdeg[i]) + 1)][1].append(C[:, t, :])
+    out = []
+    for L in sorted(groups):
+        idx, cols = groups[L]; d = max(c.shape[0] for c in cols)
+        C = np.zeros((d, len(idx), n), dtype=np.int64)
+        for t, c in enumerate(cols): C[:c.shape[0], t, :] = c
+        while C.shape[0] > 1 and not C[-1].any(): C = C[:-1]
+        out.append((np.array(idx), C))
+    return GPoly(out, m, n)
 
 def rref_mod(M, p):
     """Reduced row echelon form of M (r x c) over GF(p) (vectorised); returns (R, pivot columns)."""
@@ -494,31 +613,42 @@ def mbasis(F, sigma, rdeg, p):
     return P, rdeg
 
 T0 = [time.time()]
+CKPT = [None]          # checkpoint file prefix (set from --ckpt in main)
 
-def pmbasis(ntt, F, sigma, rdeg, base=64, depth=0, need_deg=None):
-    """Divide-and-conquer approximant basis at order sigma; F (>= sigma, m, n) int64 mod p."""
+def pmbasis(ntt, F, sigma, rdeg, base=64, depth=0, need_deg=None, path=''):
+    """Divide-and-conquer approximant basis at order sigma; F (>= sigma, m, n) int64 mod p.
+    Returns (P, rdeg): P a GPoly (rows grouped by degree), or at depth 0 with need_deg a dense array of the candidate rows."""
     p = ntt.p
     if sigma <= base:
-        return mbasis(F, sigma, rdeg, p)
+        P, r = mbasis(F, sigma, rdeg, p)
+        return regroup([(np.arange(P.shape[1]), P)], P.shape[1], P.shape[2], r), r
     s1 = sigma // 2
-    P1, rdeg1 = pmbasis(ntt, F[:s1], s1, rdeg, base, depth + 1)
-    print("    depth %d: first half order %d done, P1 degree %d, %.0fs" % (depth, s1, P1.shape[0] - 1, time.time() - T0[0]), flush=True) if depth <= 1 else None
-    d1 = P1.shape[0] - 1
+    ck = CKPT[0] if depth <= 1 else None                       # checkpoint the completed halves at depth 0 and 1
+    tag = '%s_%s_s%d' % (ck, path or 'root', sigma) if ck else None
+    if tag and os.path.exists(tag + '_rdeg1.npy'):
+        rdeg1 = np.load(tag + '_rdeg1.npy'); gr = np.load(tag + '_P1.npz')
+        P1 = GPoly([(gr['r%d' % i], gr['C%d' % i]) for i in range(int(gr['ngroups']))], F.shape[1], F.shape[1])
+        print("    depth %d: first half order %d loaded from checkpoint %s" % (depth, s1, tag), flush=True)
+    else:
+        P1, rdeg1 = pmbasis(ntt, F[:s1], s1, rdeg, base, depth + 1, path=path + 'a')
+        if tag:
+            np.savez(tag + '_P1.npz', ngroups=len(P1.groups), **{'r%d' % i: r for i, (r, C) in enumerate(P1.groups)}, **{'C%d' % i: C for i, (r, C) in enumerate(P1.groups)})
+            np.save(tag + '_rdeg1.npy', rdeg1)
+    print("    depth %d: first half order %d done, P1 degree %d (%.1f GB grouped), %.0fs" % (depth, s1, P1.degree(), P1.nbytes() / 1e9, time.time() - T0[0]), flush=True) if depth <= 1 else None
+    d1 = P1.degree()
     lo = max(0, s1 - d1)
     G = polymul(ntt, P1, F[lo:sigma], out_lo=s1 - lo, out_hi=sigma - lo)     # coefficients s1..sigma-1 of P1*F
-    P2, rdeg2 = pmbasis(ntt, G, sigma - s1, rdeg1, base, depth + 1)
+    P2, rdeg2 = pmbasis(ntt, G, sigma - s1, rdeg1, base, depth + 1, path=path + 'b')
     del G
     rows = None
     if depth == 0 and need_deg is not None:
         rows = [i for i in range(len(rdeg2)) if rdeg2[i] <= need_deg]      # only candidate kernel rows at the top
         print("    top level: computing %d candidate rows (rdeg <= %d) of %d" % (len(rows), need_deg, len(rdeg2)), flush=True)
-    P = polymul_rows(ntt, P2, P1, rdeg2, rows)
+    P = polymul_rows(ntt, P2, P1, rdeg2, rows, dense_out=(rows is not None))
     del P1, P2
-    while P.shape[0] > 1 and not P[-1].any(): P = P[:-1]
-    if depth <= 1: print("    pmbasis depth %d order %d done: P degree %d, rdeg min/max %d/%d" % (depth, sigma, P.shape[0] - 1, rdeg2.min(), rdeg2.max()), flush=True)
+    if depth <= 1: print("    pmbasis depth %d order %d done: rdeg min/max %d/%d, %.0fs" % (depth, sigma, rdeg2.min(), rdeg2.max(), time.time() - T0[0]), flush=True)
     return P, rdeg2
 
-# ------------------------------------------------------------------------------------------------
 def parse_J(s):
     d = {}
     for term in s.split(' + '):
@@ -558,6 +688,8 @@ def main():
     DMAX = opt('--dmax=', ORDER + 2); W = opt('--windows=', 0); SIGX = opt('--sigma-extra=', 800)
     PI = opt('--prime=', 0); OUT = opt('--out=', None, str); CELLS = opt('--cells=', None, str); BASE = opt('--base=', 64)
     PILOT = opt('--cells-from=', None, str)      # take the cells and qN-degree from a finished run's output (another prime)
+    CK = opt('--ckpt=', None, str)               # checkpoint prefix: completed halves at depth 0/1 are saved and reused on restart
+    if CK: CKPT[0] = CK; os.makedirs(os.path.dirname(CK) or '.', exist_ok=True)
     p, g = NTT_PRIMES[PI]
     data = json.load(open(path))['values']
     NJ = max(int(k) for k in data); Jseq = [parse_J(data[str(N)]['J_normalised_q']) for N in range(1, NJ + 1)]
@@ -584,6 +716,7 @@ def main():
     Fpad = np.zeros((sigma, m, W), dtype=np.int64); Fpad[:degF + 1] = F
     T0[0] = time.time()
     P, rdeg = pmbasis(ntt, Fpad, sigma, np.zeros(m, dtype=np.int64), base=BASE, need_deg=sigma - degF - 1)
+    if isinstance(P, GPoly): P = P.to_dense()
     print("approximant basis: P degree %d, sum rdeg %d (n*sigma = %d), %.0fs" % (P.shape[0] - 1, rdeg.sum(), W * sigma, time.time() - t0), flush=True)
     # actual row degrees
     nzdeg = np.array([max([d for d in range(P.shape[0]) if P[d, i].any()] or [-1]) for i in range(m)])
