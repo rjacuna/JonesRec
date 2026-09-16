@@ -26,16 +26,41 @@ def inv_vec(x, p):
         b = (b * b) % p; e >>= 1
     return r
 
+# ----------------------------------------------------------------------------------------------
+# backend: numpy (threads over chunks) or cupy (PM_BACKEND=cupy; batched fp64 GEMMs on cuBLAS, elementwise NTT on the GPU,
+# the stored right-factor transforms kept resident on the device when they fit PM_GPU_MEM bytes)
+BACKEND = os.environ.get('PM_BACKEND', 'numpy').lower()
+if BACKEND == 'cupy':
+    import cupy as xp
+    GPU = True
+    def dev(a): return a if isinstance(a, xp.ndarray) else xp.asarray(a)
+    def host(a): return xp.asnumpy(a) if isinstance(a, xp.ndarray) else a
+else:
+    xp = np; GPU = False
+    def dev(a): return a
+    def host(a): return a
+GPU_MEM = int(float(os.environ.get('PM_GPU_MEM', '6e9')))       # bytes of device memory a resident transform may take
 NTHREADS = int(os.environ.get('PM_THREADS', '8'))
+MEM_ENTRIES = int(float(os.environ.get('PM_MEM', '2.5e8')))      # int64 entries per big host transform buffer
 from concurrent.futures import ThreadPoolExecutor
 _POOL = [None]
 def pool():
     if _POOL[0] is None: _POOL[0] = ThreadPoolExecutor(NTHREADS)
     return _POOL[0]
+def budget_entries():
+    """entries (8 bytes) a resident transform buffer may take on the compute device"""
+    return GPU_MEM // 8 if GPU else MEM_ENTRIES
+
+def _mm(p, X, Y, mod=np):
+    """(…,a,b)@(…,b,c) over GF(p), p < 2^31, b <= 2^12: three exact float64 matmuls on 16-bit limbs (numpy or cupy arrays)."""
+    Xh = (X >> 16).astype(mod.float64); Xl = (X & 0xFFFF).astype(mod.float64)
+    Yh = (Y >> 16).astype(mod.float64); Yl = (Y & 0xFFFF).astype(mod.float64)
+    Phh = Xh @ Yh; Pll = Xl @ Yl; Pm = (Xh + Xl) @ (Yh + Yl) - Phh - Pll
+    Phh = Phh.astype(mod.int64) % p; Pll = Pll.astype(mod.int64) % p; Pm = Pm.astype(mod.int64) % p
+    return (Phh * ((1 << 32) % p) + Pm * 65536 + Pll) % p
 
 def matmul_mod(p, X, Y, lchunk=None):
-    """Batched (L,a,b)@(L,b,c) (or 2-D) over GF(p), p < 2^31, b <= 4096: three exact float64 matmuls on 16-bit limbs,
-    L-chunks processed in parallel threads; int32 or int64 inputs."""
+    """Host (numpy) batched (L,a,b)@(L,b,c) (or 2-D, or 2-D x 3-D) over GF(p); L-chunks in parallel threads."""
     if X.ndim == 2 and Y.ndim == 2:
         return _mm(p, X, Y)
     L = X.shape[0] if X.ndim == 3 else Y.shape[0]
@@ -48,12 +73,16 @@ def matmul_mod(p, X, Y, lchunk=None):
     list(pool().map(work, range(0, L, lchunk)))
     return out
 
-def _mm(p, X, Y):
-    Xh = (X >> 16).astype(np.float64); Xl = (X & 0xFFFF).astype(np.float64)
-    Yh = (Y >> 16).astype(np.float64); Yl = (Y & 0xFFFF).astype(np.float64)
-    Phh = Xh @ Yh; Pll = Xl @ Yl; Pm = (Xh + Xl) @ (Yh + Yl) - Phh - Pll
-    Phh = Phh.astype(np.int64) % p; Pll = Pll.astype(np.int64) % p; Pm = Pm.astype(np.int64) % p
-    return (Phh * ((1 << 32) % p) + Pm * 65536 + Pll) % p
+def mm_dev(p, X, Y):
+    """Device-side batched (L,a,b)@(L,b,c): cupy arrays on the GPU backend (chunked over L to bound temporaries),
+    the threaded host product on the numpy backend."""
+    if not GPU: return matmul_mod(p, X, Y)
+    L = X.shape[0]; a, b = X.shape[1], X.shape[2]; c = Y.shape[2]
+    lchunk = max(1, int(budget_entries() // (6 * (a * b + b * c + a * c))))
+    out = xp.empty((L, a, c), dtype=xp.int64)
+    for s in range(0, L, lchunk):
+        out[s:s + lchunk] = _mm(p, X[s:s + lchunk], Y[s:s + lchunk], xp)
+    return out
 
 class NTT(object):
     def __init__(self, p, g):
@@ -70,35 +99,44 @@ class NTT(object):
                 r = 0; x = i
                 for _ in range(bits): r = (r << 1) | (x & 1); x >>= 1
                 rev[i] = r
-            self.cache[key] = (ws, rev)
+            self.cache[key] = (dev(ws), dev(rev))
         return self.cache[key]
-    def transform(self, a, inverse=False):
-        """NTT along axis 0 of a (L, ...) int64 array, L a power of two; column blocks in parallel threads."""
+    def transform_dev(self, a, inverse=False):
+        """NTT along axis 0 of an (L, ...) array on the compute device (numpy: host, column blocks in threads)."""
         shp = a.shape[1:]; L = a.shape[0]
         a2 = a.reshape(L, -1); M = a2.shape[1]
-        if M >= 4 * NTHREADS and L * M > 200000:
+        if not GPU and M >= 4 * NTHREADS and L * M > 200000:
             ch = (M + NTHREADS - 1) // NTHREADS
             parts = list(pool().map(lambda s: self._transform1(np.ascontiguousarray(a2[:, s:s + ch]), inverse), range(0, M, ch)))
             return np.concatenate(parts, axis=1).reshape(L, *shp)
         return self._transform1(a2, inverse).reshape(L, *shp)
+    def transform(self, a, inverse=False):
+        """Host in, host out; on the GPU backend the columns are streamed through the device in blocks."""
+        if not GPU: return self.transform_dev(a, inverse)
+        shp = a.shape[1:]; L = a.shape[0]; a2 = a.reshape(L, -1); M = a2.shape[1]
+        cols = max(1, int(budget_entries() // (4 * L)))
+        out = np.empty_like(a2)
+        for s in range(0, M, cols):
+            out[:, s:s + cols] = host(self._transform1(dev(np.ascontiguousarray(a2[:, s:s + cols])), inverse))
+        return out.reshape(L, *shp)
     def _transform1(self, a, inverse):
-        """In-place iterative radix-2 NTT on a (L, M) array (no per-stage allocation beyond one half-size temporary)."""
+        """In-place iterative radix-2 NTT on an (L, M) array of the backend's type."""
         p = self.p; L = a.shape[0]; ws, rev = self.roots(L, inverse)
-        a = np.ascontiguousarray(a[rev])          # bit-reversed copy, int64
+        a = xp.ascontiguousarray(a[rev])
         M = a.shape[1]
         length = 2
         while length <= L:
             half = length // 2; step = L // length
             w = ws[::step][:half]
             v = a.reshape(L // length, 2, half, M)
-            t = v[:, 1] * w[None, :, None]        # temporary (L/2, M)
-            np.remainder(t, p, out=t)
+            t = v[:, 1] * w[None, :, None]
+            xp.remainder(t, p, out=t)
             u = v[:, 0]
-            np.subtract(u, t, out=v[:, 1]); np.remainder(v[:, 1], p, out=v[:, 1])
-            np.add(u, t, out=v[:, 0]); np.remainder(v[:, 0], p, out=v[:, 0])
+            xp.subtract(u, t, out=v[:, 1]); xp.remainder(v[:, 1], p, out=v[:, 1])
+            xp.add(u, t, out=v[:, 0]); xp.remainder(v[:, 0], p, out=v[:, 0])
             length *= 2
         if inverse:
-            np.multiply(a, pow(L, p - 2, p), out=a); np.remainder(a, p, out=a)
+            xp.multiply(a, pow(L, p - 2, p), out=a); xp.remainder(a, p, out=a)
         return a
 
 def nextpow2(n):
@@ -106,9 +144,24 @@ def nextpow2(n):
     while L < n: L *= 2
     return L
 
+def fold(A, L, p):
+    """A (d+1, ...) host -> A mod (x^L - 1) as an (L, ...) host array."""
+    out = np.zeros((L,) + A.shape[1:], dtype=np.int64)
+    for s in range(0, A.shape[0], L):
+        blk = A[s:s + L]; out[:blk.shape[0]] = (out[:blk.shape[0]] + blk) % p
+    return out
+
+def _resident_transform(ntt, Bf, L, k, n):
+    """Transform of a folded/padded right factor (L, k, n) stored as int32 on the compute device, built in column blocks."""
+    Bt = xp.empty((L, k, n), dtype=xp.int32)
+    cch = max(1, int(budget_entries() // (L * k) // 4))
+    for s in range(0, n, cch):
+        Bt[:, :, s:s + cch] = ntt.transform_dev(dev(np.ascontiguousarray(Bf[:, :, s:s + cch]))).astype(xp.int32)
+    return Bt
+
 def polymul(ntt, A, B, out_lo=0, out_hi=None, achunk=None):
-    """A: (dA+1, m, k), B: (dB+1, k, n) polynomial matrices over GF(p); returns coefficients out_lo..out_hi-1 of A*B.
-    NTT length nextpow2(dA+dB+1); B transformed once (int32 storage), A transformed in row chunks."""
+    """A: (dA+1, m, k), B: (dB+1, k, n) host polynomial matrices over GF(p); coefficients out_lo..out_hi-1 of A*B.
+    B is transformed once and kept resident on the compute device; A goes through in row chunks."""
     p = ntt.p
     dA, m, k = A.shape[0] - 1, A.shape[1], A.shape[2]
     dB, n = B.shape[0] - 1, B.shape[2]
@@ -116,34 +169,20 @@ def polymul(ntt, A, B, out_lo=0, out_hi=None, achunk=None):
     if out_hi is None: out_hi = D
     out_hi = min(out_hi, D)
     L = nextpow2(D)
-    Bt = np.empty((L, k, n), dtype=np.int32)
-    cch = max(1, int(3e7 // (L * k)))
-    for s in range(0, n, cch):
-        Bp = np.zeros((L, k, min(cch, n - s)), dtype=np.int64); Bp[:dB + 1] = B[:, :, s:s + cch]
-        Bt[:, :, s:s + cch] = ntt.transform(Bp)
+    Bf = np.zeros((L, k, n), dtype=np.int64); Bf[:dB + 1] = B
+    Bt = _resident_transform(ntt, Bf, L, k, n); del Bf
     out = np.empty((out_hi - out_lo, m, n), dtype=np.int64)
-    if achunk is None: achunk = max(1, int(3e7 // (L * k)))
+    if achunk is None: achunk = max(1, int(budget_entries() // (L * k) // 4))
     for s in range(0, m, achunk):
         Ap = np.zeros((L, min(achunk, m - s), k), dtype=np.int64); Ap[:dA + 1] = A[:, s:s + achunk, :]
-        At = ntt.transform(Ap)
-        Ct = matmul_mod(p, At, Bt)
-        C = ntt.transform(Ct, inverse=True)
+        At = ntt.transform_dev(dev(Ap))
+        C = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
         out[:, s:s + achunk, :] = C[out_lo:out_hi]
+    del Bt
     return out
-
-
-def fold(A, L, p):
-    """A (d+1, ...) -> A mod (x^L - 1) as an (L, ...) array."""
-    out = np.zeros((L,) + A.shape[1:], dtype=np.int64)
-    for s in range(0, A.shape[0], L):
-        blk = A[s:s + L]; out[:blk.shape[0]] = (out[:blk.shape[0]] + blk) % p
-    return out
-
-import os
-MEM_ENTRIES = int(float(os.environ.get('PM_MEM', '2.5e8')))     # int64 entries per big transform buffer (PM_MEM env)
 
 def polymul_rows(ntt, A, B, out_deg, rows=None):
-    """C = A*B for A (dA+1, m, k), B (dB+1, k, n), using that row i of C has degree <= out_deg[i]: each row group
+    """C = A*B for A (dA+1, m, k), B (dB+1, k, n) host, using that row i of C has degree <= out_deg[i]: each row group
     is computed with a cyclic convolution of length nextpow2(out_deg+1) (aliasing of the individual products cancels
     in the sum).  rows: subset of rows to compute (default all).  Returns C as (max deg + 1, m, n) with other rows 0."""
     p = ntt.p
@@ -153,31 +192,29 @@ def polymul_rows(ntt, A, B, out_deg, rows=None):
     out = np.zeros((Dmax + 1, m, n), dtype=np.int64)
     groups = {}
     for i in rows: groups.setdefault(nextpow2(int(out_deg[i]) + 1), []).append(i)
+    BE = budget_entries()
     for L in sorted(groups):
         I = np.array(groups[L])
-        if L * k * n <= MEM_ENTRIES:
-            # transform the folded B once, A in row chunks
-            Bt = np.empty((L, k, n), dtype=np.int32)
-            cch = max(1, MEM_ENTRIES // (L * k) // 4)
-            Bf = fold(B, L, p)
-            for s in range(0, n, cch): Bt[:, :, s:s + cch] = ntt.transform(np.ascontiguousarray(Bf[:, :, s:s + cch]))
-            del Bf
-            ach = max(1, MEM_ENTRIES // (L * k) // 4)
+        if L * k * n // 2 <= BE:
+            # resident transform of the folded B (int32 = half an entry each), A in row chunks
+            Bt = _resident_transform(ntt, fold(B, L, p), L, k, n)
+            ach = max(1, int(BE // (L * k) // 4))
             for s in range(0, len(I), ach):
                 Ii = I[s:s + ach]
-                At = ntt.transform(fold(A[:, Ii, :], L, p))
-                C = ntt.transform(matmul_mod(p, At, Bt), inverse=True)
+                At = ntt.transform_dev(dev(fold(A[:, Ii, :], L, p)))
+                C = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
                 out[:min(L, Dmax + 1), Ii, :] = C[:Dmax + 1]
+            del Bt
         else:
             # few rows of A with a large L: transform A rows once, B in column chunks
-            ach = max(1, MEM_ENTRIES // (L * k) // 2)
+            ach = max(1, int(BE // (L * k) // 2))
             for s in range(0, len(I), ach):
                 Ii = I[s:s + ach]
-                At = ntt.transform(fold(A[:, Ii, :], L, p))
-                cch = max(1, MEM_ENTRIES // (L * k) // 2)
+                At = ntt.transform_dev(dev(fold(A[:, Ii, :], L, p)))
+                cch = max(1, int(BE // (L * k) // 2))
                 for t in range(0, n, cch):
-                    Bt = ntt.transform(fold(np.ascontiguousarray(B[:, :, t:t + cch]), L, p))
-                    C = ntt.transform(matmul_mod(p, At, Bt), inverse=True)
+                    Bt = ntt.transform_dev(dev(fold(np.ascontiguousarray(B[:, :, t:t + cch]), L, p)))
+                    C = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
                     out[:min(L, Dmax + 1), Ii, t:t + cch] = C[:Dmax + 1]
     return out
 

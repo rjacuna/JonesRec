@@ -319,3 +319,15 @@ instead of trusting the classical limit:
   killed by the OS at hour five under memory pressure). `pmbasis.py` is now pure numpy (`PM_THREADS`, `PM_MEM`
   environment variables); `pkg/` and `jonesrec_8_5_pmbasis.tar.gz` hold the solver, J₈₅(1..70), the cell lists,
   `crt_pm.py` and `README_RUN.md` with the exact commands (one prime per run; CRT with Sage afterwards).
+
+### 9.1 Backend switch for the solver (2026-09-16)
+
+`aj/pmbasis.py` now runs its two kernels on numpy (threads over chunks; Accelerate/OpenBLAS GEMMs) or on cupy
+(`PM_BACKEND=cupy`: cuBLAS batched fp64 GEMMs on 16-bit limbs, elementwise int64 NTT on the device, the folded
+right-factor transforms kept resident on the GPU within `PM_GPU_MEM`, the left factor streamed in row chunks).
+The numpy path exercises the identical code and reproduces 5₂ exactly; the cupy path is untested here (no CUDA).
+Micro-benchmarks on this machine: batched GEMM mod p 196 GFLOPS single thread / 241 with the pool on 64 x 619²;
+NTT 0.45 ns per element-stage (2048 x 29093 columns, forward+inverse); FLINT's fft_small does 0.38 ns single
+thread, so a FLINT/Haskell port would gain at most ~2x overall; MLX (Apple GPU) has no fp64 and is out.
+`pkg/bench_kernels.py` and the 6₁ calibration fit are in the package so a rented machine can be checked before
+the 8₅ run.

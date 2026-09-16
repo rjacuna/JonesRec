@@ -30,3 +30,28 @@ and can go on a separate machine. Then, on a machine with Sage:
 which CRTs the coefficients, rationally reconstructs, clears denominators and writes the rec_a.py format
 (`coefficients: [[b, j, e, c]]`); the printed "largest coefficient N bits" tells whether more primes are needed
 (the modulus must exceed about twice the coefficient size).
+
+## GPU (cupy) backend — untested on real CUDA hardware, validated only through the shared numpy code path
+
+Needs an fp64-capable NVIDIA card (V100 / A100 / H100; not T4, A10G, L4, L40S) and CUDA 12:
+
+    pip install cupy-cuda12x numpy
+    PM_BACKEND=cupy PM_GPU_MEM=8e9 python3 bench_kernels.py          # two-minute kernel check, prints device and GFLOPS
+    PM_BACKEND=cupy PM_GPU_MEM=8e9 python3 pmbasis.py 6_1_cjones.json 5 --dmax=28 --windows=36 --out=6_1_gpu.json
+    python3 compare_modp.py 6_1_gpu.json 6_1_pm.json                   # must print "proportional mod p: True"
+
+`PM_GPU_MEM` is the device-memory budget (bytes) for one resident transform; keep it at most half the card's memory.
+The 6_1 fit is the end-to-end calibration: 734-term operator, 510 s on the development laptop with 8 CPU threads;
+its time on the new machine divided by 510 s is the scaling factor for the 8_5 run (about 4 h per prime here).
+Then the 8_5 command from above with `PM_BACKEND=cupy`.  On the GPU backend `PM_THREADS` is irrelevant and
+`PM_MEM` only bounds host-side buffers.
+
+## CPU knobs and concurrency
+
+* `--windows=40` instead of 52 halves the order (about 2x cheaper; spurious row degree ~870, still well above the
+  expected true degree of a few hundred; the held-out check reports any failure).
+* `--dmax=72 --cells=8_5_cells10_m30.json` (487 cells) is about 2x cheaper than the 619-cell box but assumes the
+  content of A-hat has M^2-degree <= 30; if no exact row survives, rerun with the 619-cell box.
+* Primes are independent processes: run k of them concurrently with k <= min(RAM/10 GB, cores/8, bandwidth/60 GB/s),
+  each with `PM_THREADS=8` and `OPENBLAS_NUM_THREADS=1` (or `MKL_NUM_THREADS=1`) so BLAS does not oversubscribe.
+* Prefer AVX-512 CPUs (c7i/c7a) and count physical cores, not vCPUs.
