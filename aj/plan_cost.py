@@ -7,7 +7,7 @@ Time of one prime on hardware h with k primes sharing it and W fit windows (Amda
   rho   : fraction of a prime's time spent on the accelerator at k=1 (so k*rho >= 1 saturates it)
   C     : cores available to the host-side Python parts (2 per prime); sat(x) = smooth max(1, x)
   scale(W): W * sigma(W) / (W_ref * sigma(W_ref)), sigma(W) = 4 (W+order)^2 + Mdeg*W + 800   (order of the approximant)
-Constraint (separation): generic row degree W*sigma(W)/m >= 2*D_true, as a log-barrier.
+Constraint (separation): equations over unknowns W*degF(W)/m >= 2*D_true (degF = q-breadth of the largest window), as a log-barrier.
 Objective per hardware: cost per prime = price * T(k, W) / k  (k primes share the hourly price), minimised over (k, W).
 Then: total cost and wall time for one pilot (full box) + n reduced primes (cells from the pilot), over the hardware list.
     sage -python plan_cost.py [--primes 12]
@@ -39,7 +39,8 @@ tot = g + nt + h; KNOTS['8_5']['f'] = (nt / tot, g / tot, h / tot)
 def softmax1(x, beta=8.0):
     """smooth max(1, x)"""
     return np.logaddexp(0.0, beta * (x - 1.0)) / beta + 1.0
-def sigma(W, K): return 4.0 * (W + K['order']) ** 2 + K['Mdeg'] * W + 800.0
+def degF(W, K): return 4.0 * (W + K['order']) ** 2 + K['Mdeg'] * W        # q-breadth of the largest window's column
+def sigma(W, K): return degF(W, K) + 800.0
 def T_prime(k, W, hw, K, cells_scale=1.0):
     price, r_ntt, r_gemm, r_host, C, kmax = hw[1:7]
     f_ntt, f_gemm, f_host = K['f']
@@ -55,7 +56,7 @@ def objective(x, hw, K, cells_scale):
     k, W = np.exp(x[0]), np.exp(x[1])
     price, kmax = hw[1], hw[6]
     cost = (price if price > 0 else 0.02) * T_prime(k, W, hw, K, cells_scale) / 3600.0 / k       # laptop: nominal 2c/h
-    gen = W * sigma(W, K) / (K['m'] * cells_scale); need = 2.0 * K['Dtrue']
+    gen = W * degF(W, K) / (K['m'] * cells_scale); need = 2.0 * K['Dtrue']      # equations (W windows x q-breadth) vs unknowns (cells x degree), factor 2 for separation
     barrier = -1e-3 * (np.log(np.maximum(gen - need, 1e-9)) + np.log(np.maximum(kmax + 0.5 - k, 1e-9)) + np.log(np.maximum(k - 0.5, 1e-9)))
     return np.log(cost) + barrier          # log-cost: scale-free, so the barrier weight means the same for every price
 def grad_descent(hw, K, cells_scale, iters=4000, lr=0.05):
@@ -68,7 +69,7 @@ def grad_descent(hw, K, cells_scale, iters=4000, lr=0.05):
         x -= lr * gvec / (1.0 + np.linalg.norm(gvec))
     k = int(round(min(max(np.exp(x[0]), 1), hw[6]))); W = int(round(np.exp(x[1])))
     # keep W feasible after rounding
-    while W * sigma(W, K) / (K['m'] * cells_scale) < 2 * K['Dtrue']: W += 1
+    while W * degF(W, K) / (K['m'] * cells_scale) < 2 * K['Dtrue']: W += 1
     return k, W
 for name, K in KNOTS.items():
     print("\n=== %s: T0 = %.0f s on the laptop (W=%d, %d cells), fractions ntt/gemm/host = %.2f/%.2f/%.2f, D_true ~ %d, %d reduced primes after the pilot" % (
