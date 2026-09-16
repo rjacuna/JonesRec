@@ -340,3 +340,13 @@ kernel's indexing and arithmetic (`barrett_stage_reference`) reproduces the elem
 the inverse roundtrip, which is all that can be checked without CUDA. Expected effect on an A100: the NTT share falls
 from ~19% to ~4% of the laptop time, ~3.5x overall per prime; the host-side parts (base case, folding, transfers,
 bookkeeping, ~26%) then dominate and the card model stops mattering.
+
+### 9.3 Fused NTT on the CPU and on the Apple GPU (2026-09-16)
+
+The butterfly stage as one compiled pass (C via ctypes, compiled on the fly, Barrett reduction with the 128-bit
+high multiply, columns split over 8 threads) runs at 0.16–0.22 ns per element-stage against 0.42–0.57 for the
+numpy transform: 2.6x on the NTT, and the 6₁ fit drops from 510–573 s to 318 s (operator unchanged). The same
+stage as a Metal kernel through MLX on the M5 Pro's 20-core GPU runs at 0.094 ns per element-stage (170 GB/s),
+five times the C kernel, but each transform must be copied to the device and back because the exact pointwise
+products stay on the AMX unit (no fp64 on Metal); the copies cancel the gain (0.20 ns end to end) and it
+collapses on the widest transforms, so it is opt-in (`PM_NTT=mlx`). Local estimate for the 8₅ pilot: ~2 h.
