@@ -613,8 +613,9 @@ def mbasis(F, sigma, rdeg, p):
     return P, rdeg
 
 T0 = [time.time()]
+CKPT = [None]          # checkpoint file prefix (set from --ckpt in main)
 
-def pmbasis(ntt, F, sigma, rdeg, base=64, depth=0, need_deg=None):
+def pmbasis(ntt, F, sigma, rdeg, base=64, depth=0, need_deg=None, path=''):
     """Divide-and-conquer approximant basis at order sigma; F (>= sigma, m, n) int64 mod p.
     Returns (P, rdeg): P a GPoly (rows grouped by degree), or at depth 0 with need_deg a dense array of the candidate rows."""
     p = ntt.p
@@ -622,12 +623,22 @@ def pmbasis(ntt, F, sigma, rdeg, base=64, depth=0, need_deg=None):
         P, r = mbasis(F, sigma, rdeg, p)
         return regroup([(np.arange(P.shape[1]), P)], P.shape[1], P.shape[2], r), r
     s1 = sigma // 2
-    P1, rdeg1 = pmbasis(ntt, F[:s1], s1, rdeg, base, depth + 1)
+    ck = CKPT[0] if depth <= 1 else None                       # checkpoint the completed halves at depth 0 and 1
+    tag = '%s_%s_s%d' % (ck, path or 'root', sigma) if ck else None
+    if tag and os.path.exists(tag + '_rdeg1.npy'):
+        rdeg1 = np.load(tag + '_rdeg1.npy'); gr = np.load(tag + '_P1.npz')
+        P1 = GPoly([(gr['r%d' % i], gr['C%d' % i]) for i in range(int(gr['ngroups']))], F.shape[1], F.shape[1])
+        print("    depth %d: first half order %d loaded from checkpoint %s" % (depth, s1, tag), flush=True)
+    else:
+        P1, rdeg1 = pmbasis(ntt, F[:s1], s1, rdeg, base, depth + 1, path=path + 'a')
+        if tag:
+            np.savez(tag + '_P1.npz', ngroups=len(P1.groups), **{'r%d' % i: r for i, (r, C) in enumerate(P1.groups)}, **{'C%d' % i: C for i, (r, C) in enumerate(P1.groups)})
+            np.save(tag + '_rdeg1.npy', rdeg1)
     print("    depth %d: first half order %d done, P1 degree %d (%.1f GB grouped), %.0fs" % (depth, s1, P1.degree(), P1.nbytes() / 1e9, time.time() - T0[0]), flush=True) if depth <= 1 else None
     d1 = P1.degree()
     lo = max(0, s1 - d1)
     G = polymul(ntt, P1, F[lo:sigma], out_lo=s1 - lo, out_hi=sigma - lo)     # coefficients s1..sigma-1 of P1*F
-    P2, rdeg2 = pmbasis(ntt, G, sigma - s1, rdeg1, base, depth + 1)
+    P2, rdeg2 = pmbasis(ntt, G, sigma - s1, rdeg1, base, depth + 1, path=path + 'b')
     del G
     rows = None
     if depth == 0 and need_deg is not None:
@@ -677,6 +688,8 @@ def main():
     DMAX = opt('--dmax=', ORDER + 2); W = opt('--windows=', 0); SIGX = opt('--sigma-extra=', 800)
     PI = opt('--prime=', 0); OUT = opt('--out=', None, str); CELLS = opt('--cells=', None, str); BASE = opt('--base=', 64)
     PILOT = opt('--cells-from=', None, str)      # take the cells and qN-degree from a finished run's output (another prime)
+    CK = opt('--ckpt=', None, str)               # checkpoint prefix: completed halves at depth 0/1 are saved and reused on restart
+    if CK: CKPT[0] = CK; os.makedirs(os.path.dirname(CK) or '.', exist_ok=True)
     p, g = NTT_PRIMES[PI]
     data = json.load(open(path))['values']
     NJ = max(int(k) for k in data); Jseq = [parse_J(data[str(N)]['J_normalised_q']) for N in range(1, NJ + 1)]
