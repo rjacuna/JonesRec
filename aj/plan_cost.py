@@ -25,6 +25,13 @@ HW = [
     ('RunPod H100 PCIe (16 vCPU)',           2.0, 28.0, 90.0,  0.9,  16, 8,  ''),
     ('RunPod H100 SXM (24 vCPU)',            2.7, 35.0,110.0,  0.9,  24, 10, ''),
     ('Colab Pro A100 (PAYG units, 1 sess.)', 1.25,15.0, 50.0,  0.7,   4, 1,  'one session, no packing'),
+    # AWS (us-east-1, list prices from memory; P4/P5 were cut in 2025; spot ~30-40% of list). Host ratio: x86 server cores ~0.6-0.8 of the laptop core.
+    ('AWS p3.2xlarge on-demand (1 V100, 4 cores)',   3.06, 10.0, 25.0, 0.6,   4, 2,  'V100: fp64 7.8 TF, 900 GB/s; 16 GB -> PM_GPU_MEM 6e9'),
+    ('AWS p3.2xlarge spot (1 V100, 4 cores)',        1.0,  10.0, 25.0, 0.6,   4, 2,  ''),
+    ('AWS p4d per GPU, spot (A100 40GB, 6 cores)',   1.4,  15.0, 50.0, 0.7,   6, 5,  'p4d.24xlarge spot ~$11/h / 8 GPUs; needs >=8 primes to use the box'),
+    ('AWS p4d per GPU, on-demand',                   4.1,  15.0, 50.0, 0.7,   6, 5,  ''),
+    ('AWS c7a.16xlarge spot (32 cores, CPU only)',   1.2,  1.8,  1.6,  0.8,  32, 6,  ''),
+    ('AWS c7a.48xlarge spot (96 cores, CPU only)',   3.6,  2.6,  4.0,  0.8,  96, 12, 'bandwidth-bound NTT: ~460 GB/s shared'),
 ]
 KNOTS = {
     # name: T0 at laptop (s, k=1, W_ref), fractions (ntt, gemm, host), order, Mdeg, cells m, W_ref, D_true, pilot/reduced cell ratio
