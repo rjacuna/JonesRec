@@ -8,10 +8,11 @@
 #   PILOT_URI     s3://.../8_5_p0.json  optional: use --cells-from=<pilot> (drops --dmax/--cells from ARGS)
 #   PAR           concurrent primes in this pod (default 1);  PM_BACKEND (default cupy), PM_GPU_MEM (default 80e9/(PAR+1))
 #   TAG           result-file prefix (default 8_5_pm);  STOP_WHEN_DONE=1 removes the pod at the end (needs RUNPOD_API_KEY)
+#   PYTHON        interpreter for pmbasis.py (default python3; e.g. "sage -python" for a local test)
 set -uo pipefail
 : "${PACKAGE_URI:?}" "${RESULTS_URI:?}" "${PRIMES:?}"
 KNOT_JSON=${KNOT_JSON:-8_5_cjones.json}; ORDER=${ORDER:-10}; ARGS=${ARGS:---dmax=84 --cells=8_5_cells10_m42.json --windows=52}
-PAR=${PAR:-1}; TAG=${TAG:-8_5_pm}; export PM_BACKEND=${PM_BACKEND:-cupy}
+PAR=${PAR:-1}; TAG=${TAG:-8_5_pm}; export PM_BACKEND=${PM_BACKEND:-cupy}; PYTHON=${PYTHON:-python3}
 export PM_GPU_MEM=${PM_GPU_MEM:-$(python3 -c "print(int(80e9/($PAR+1)))")}
 WORK=${WORK:-/workspace/jonesrec}; mkdir -p "$WORK" && cd "$WORK"
 copy() {   # copy SRC DST, either side may be s3://
@@ -31,12 +32,13 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader 2>/dev/null || tr
 run_one() {
   i=$1; out="${TAG}_p${i}.json"; log="${TAG}_p${i}.log"
   echo "[$(date -u +%FT%TZ)] prime $i start" >> "$log"
-  python3 pmbasis.py "$KNOT_JSON" "$ORDER" $ARGS --prime="$i" --out="$out" >> "$log" 2>&1
-  echo "[$(date -u +%FT%TZ)] prime $i exit $?" >> "$log"
+  $PYTHON pmbasis.py "$KNOT_JSON" "$ORDER" $ARGS --prime="$i" --out="$out" >> "$log" 2>&1
+  rc=$?
+  echo "[$(date -u +%FT%TZ)] prime $i exit $rc" >> "$log"
   [ -f "$out" ] && copy "$out" "${RESULTS_URI%/}/$out"
   copy "$log" "${RESULTS_URI%/}/$log"
 }
-export -f run_one copy; export KNOT_JSON ORDER ARGS TAG RESULTS_URI
+export -f run_one copy; export KNOT_JSON ORDER ARGS TAG RESULTS_URI PYTHON
 echo $PRIMES | tr ' ' '\n' | xargs -P "$PAR" -I{} bash -c 'run_one {}'
 echo "all primes done on $(hostname)"
 if [ "${STOP_WHEN_DONE:-0}" = 1 ] && [ -n "${RUNPOD_POD_ID:-}" ]; then runpodctl remove pod "$RUNPOD_POD_ID" || true; fi

@@ -59,3 +59,25 @@ Then the 8_5 command from above with `PM_BACKEND=cupy`.  On the GPU backend `PM_
 * Primes are independent processes: run k of them concurrently with k <= min(RAM/10 GB, cores/8, bandwidth/60 GB/s),
   each with `PM_THREADS=8` and `OPENBLAS_NUM_THREADS=1` (or `MKL_NUM_THREADS=1`) so BLAS does not oversubscribe.
 * Prefer AVX-512 CPUs (c7i/c7a) and count physical cores, not vCPUs.
+
+## RunPod launcher (A100 80 GB community pods)
+
+`runpod/launch.py` + `runpod/pod_run.sh`: a pilot prime, then a batch of reduced primes on the pilot's cells, each pod
+running several primes concurrently and removing itself when done; results go to an S3 prefix.
+
+    pip install runpod awscli
+    export RUNPOD_API_KEY=... AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=... AWS_DEFAULT_REGION=...
+    aws s3 cp jonesrec_8_5_pmbasis.tar.gz s3://mybucket/jonesrec/
+    python3 runpod/launch.py pilot --bucket s3://mybucket/jonesrec                             # 1 pod, prime 0, W=52
+    python3 runpod/launch.py status
+    python3 runpod/launch.py collect --bucket s3://mybucket/jonesrec --dest 8_5_primes      # once 8_5_pm_p0.json is there
+    python3 runpod/launch.py batch --bucket s3://mybucket/jonesrec --pilot 8_5_pm_p0.json --primes 1-12 --pods 2 --par 6 --windows 39
+    python3 runpod/launch.py collect --bucket s3://mybucket/jonesrec --dest 8_5_primes
+    sage -python crt_pm.py 8_5_recA.json 8_5_primes/8_5_pm_p*.json                          # locally
+
+`--dry-run` prints the pod specifications without creating anything.  The pod image is RunPod's PyTorch/CUDA 12.4
+image; `pod_run.sh` installs numpy, cupy and awscli at boot, fetches the package and, for the batch, the pilot file
+(`--cells-from`), runs its primes `PAR` at a time with `PM_GPU_MEM = 80e9/(PAR+1)`, uploads every result and log as it
+lands, and calls `runpodctl remove pod` at the end.  `pod_run.sh` also runs locally (`SKIP_INSTALL=1 PM_BACKEND=numpy
+PYTHON="sage -python"`, local paths instead of s3://); the 5_2 inputs are in the package for that test, which passes
+end to end (pilot, batch on the pilot's cells, CRT equal to the reference operator).
