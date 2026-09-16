@@ -84,7 +84,7 @@ def mm_dev(p, X, Y):
         out[s:s + lchunk] = _mm(p, X[s:s + lchunk], Y[s:s + lchunk], xp)
     return out
 
-NTT_MODE = os.environ.get('PM_NTT', 'fused')     # fused: CUDA kernel on cupy, C kernel on numpy; 'elementwise': plain array ops
+NTT_MODE = os.environ.get('PM_NTT', 'fused')     # fused: CUDA kernel on cupy, compiled C kernel on numpy; 'mlx': Apple GPU; 'elementwise': plain array ops
 _NTT_CUDA_SRC = r"""
 extern "C" __global__
 void ntt_stage(long long* a, const long long* ws, const unsigned long long p, const unsigned long long mu,
@@ -156,6 +156,56 @@ void scale_mod(int64_t* a, uint64_t c, uint64_t p, uint64_t mu, int64_t n0, int6
     for (int64_t i = n0; i < n1; i++) a[i] = (int64_t)mulmod((uint64_t)a[i], c, p, mu);
 }
 """
+_MLX = [None]
+def _load_mlx():
+    """MLX (Apple GPU) butterfly kernels; None if mlx is not importable or no GPU."""
+    if _MLX[0] is not None: return _MLX[0] or None
+    try:
+        import mlx.core as mx
+        header = r"""
+        inline ulong mulhi64(ulong a, ulong b) {
+            ulong a0 = a & 0xffffffffUL, a1 = a >> 32, b0 = b & 0xffffffffUL, b1 = b >> 32;
+            ulong p00 = a0 * b0, p01 = a0 * b1, p10 = a1 * b0, p11 = a1 * b1;
+            ulong mid = (p00 >> 32) + (p01 & 0xffffffffUL) + (p10 & 0xffffffffUL);
+            return p11 + (p01 >> 32) + (p10 >> 32) + (mid >> 32);
+        }
+        inline ulong mulmod64(ulong x, ulong w, ulong p, ulong mu) {
+            ulong prod = x * w;                       /* < 2^62 for p < 2^31 */
+            ulong q = mulhi64(prod, mu);              /* Barrett, mu = floor(2^64 / p) */
+            ulong t = prod - q * p;
+            if (t >= p) t -= p;
+            if (t >= p) t -= p;
+            return t;
+        }
+        """
+        stage_src = r"""
+        uint idx = thread_position_in_grid.x;
+        ulong n = (ulong)prm[5];
+        if ((ulong)idx >= n) return;
+        ulong p = (ulong)prm[0]; ulong mu = (ulong)prm[1]; ulong hf = (ulong)prm[2]; ulong stp = (ulong)prm[3]; ulong mc = (ulong)prm[4];
+        ulong col = idx % mc; ulong pair = idx / mc; ulong blk = pair / hf; ulong j = pair % hf;
+        ulong lo = (blk * 2 * hf + j) * mc + col; ulong hi = lo + hf * mc;
+        ulong w = (ulong)ws[j * stp];
+        ulong t = mulmod64((ulong)a[hi], w, p, mu);
+        ulong u = (ulong)a[lo];
+        ulong s = u + t; if (s >= p) s -= p;
+        ulong d = u + p - t; if (d >= p) d -= p;
+        out[lo] = (int64_t)s; out[hi] = (int64_t)d;
+        """
+        scale_src = r"""
+        uint idx = thread_position_in_grid.x;
+        ulong n = (ulong)prm[5];
+        if ((ulong)idx >= n) return;
+        out[idx] = (int64_t)mulmod64((ulong)a[idx], (ulong)prm[2], (ulong)prm[0], (ulong)prm[1]);
+        """
+        stage = mx.fast.metal_kernel(name="ntt_stage", input_names=["a", "ws", "prm"], output_names=["out"], source=stage_src, header=header)
+        scale = mx.fast.metal_kernel(name="ntt_scale", input_names=["a", "prm"], output_names=["out"], source=scale_src, header=header)
+        _MLX[0] = (mx, stage, scale)
+    except Exception as ex:
+        _MLX[0] = False
+        if os.environ.get('PM_DEBUG'): print("MLX NTT kernel unavailable:", ex)
+    return _MLX[0] or None
+
 _NTT_C = [None]
 def _load_ntt_c():
     """Compile (once, cached in ~/.cache/jonesrec) and load the C butterfly kernel; None if no compiler."""
@@ -222,8 +272,8 @@ class NTT(object):
         """NTT along axis 0 of an (L, ...) array on the compute device (numpy: host, column blocks in threads)."""
         shp = a.shape[1:]; L = a.shape[0]
         a2 = a.reshape(L, -1); M = a2.shape[1]
-        if not GPU and NTT_MODE != 'elementwise' and _load_ntt_c() is not None:
-            return self._transform1(a2, inverse).reshape(L, *shp)          # the C kernel parallelises over columns itself
+        if not GPU and NTT_MODE in ('fused', 'mlx', 'c') and (_load_mlx() is not None or _load_ntt_c() is not None):
+            return self._transform1(a2, inverse).reshape(L, *shp)          # the compiled kernels parallelise themselves
         if not GPU and M >= 4 * NTHREADS and L * M > 200000:
             ch = (M + NTHREADS - 1) // NTHREADS
             parts = list(pool().map(lambda s: self._transform1(np.ascontiguousarray(a2[:, s:s + ch]), inverse), range(0, M, ch)))
@@ -238,6 +288,29 @@ class NTT(object):
         for s in range(0, M, cols):
             out[:, s:s + cols] = host(self._transform1(dev(np.ascontiguousarray(a2[:, s:s + cols])), inverse))
         return out.reshape(L, *shp)
+    def _transform_mlx(self, a, inverse, rev):
+        """Fused Metal butterflies on the Apple GPU (one kernel launch per stage, Barrett reduction); a is the
+        (L, M) int64 host array in natural order; bit-reversal, stages and scaling run on the device; returns a host array."""
+        mx, stage, scale = _load_mlx(); p = self.p; L, M = a.shape
+        ws, _ = self.roots(L, inverse)
+        key = ('mlxrev', L)
+        if key not in self.cache: self.cache[key] = mx.array(np.ascontiguousarray(host(rev), dtype=np.int32))
+        d = mx.take(mx.array(a), self.cache[key], axis=0).reshape(-1)
+        wkey = ('mlxws', L, inverse)
+        if wkey not in self.cache: self.cache[wkey] = mx.array(np.ascontiguousarray(host(ws), dtype=np.int64))
+        wsd = self.cache[wkey]
+        n = (L // 2) * M; tg = 256
+        length = 2
+        while length <= L:
+            half = length // 2; step = L // length
+            prm = mx.array(np.array([p, self.mu, half, step, M, n], dtype=np.int64))
+            d = stage(inputs=[d, wsd, prm], grid=(n, 1, 1), threadgroup=(tg, 1, 1), output_shapes=[d.shape], output_dtypes=[mx.int64])[0]
+            length *= 2
+        if inverse:
+            prm = mx.array(np.array([p, self.mu, pow(L, p - 2, p), 0, M, L * M], dtype=np.int64))
+            d = scale(inputs=[d, prm], grid=(L * M, 1, 1), threadgroup=(tg, 1, 1), output_shapes=[d.shape], output_dtypes=[mx.int64])[0]
+        mx.eval(d)
+        return np.array(d, dtype=np.int64).reshape(L, M)
     def _transform_c(self, a, inverse, ws):
         """Fused C butterflies (one pass per stage, Barrett reduction), column blocks in parallel threads."""
         import ctypes
@@ -261,9 +334,11 @@ class NTT(object):
     def _transform1(self, a, inverse):
         """In-place iterative radix-2 NTT on an (L, M) array of the backend's type."""
         p = self.p; L = a.shape[0]; ws, rev = self.roots(L, inverse)
+        if not GPU and NTT_MODE == 'mlx' and _load_mlx() is not None:
+            return self._transform_mlx(a, inverse, rev)              # Apple GPU path (opt-in: copies to/from the CPU eat its gain)
         a = xp.ascontiguousarray(a[rev])
         M = a.shape[1]
-        if not GPU and NTT_MODE != 'elementwise' and _load_ntt_c() is not None:
+        if not GPU and NTT_MODE in ('fused', 'c') and _load_ntt_c() is not None:
             return self._transform_c(a, inverse, ws)
         if self.kern is not None:
             stage, scale = self.kern
