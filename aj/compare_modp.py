@@ -1,8 +1,13 @@
 """Compare a pmbasis.py output (operator mod p) with a rec_a.py output (integer operator) up to a scalar mod p."""
 import sys, json
 a = json.load(open(sys.argv[1])); b = json.load(open(sys.argv[2])); p = a['p']
-A = {(bb, j, e): v % p for bb, j, e, v in a['terms']}
-B = {(bb, j, e): v % p for bb, j, e, v in b['coefficients']}
+def terms(d):
+    """pmbasis output ('terms', mod its own prime) or rec_a/crt output ('coefficients', integers)"""
+    if 'terms' in d:
+        assert d['p'] == p, "the two pmbasis outputs use different primes (%d vs %d)" % (d['p'], p)
+        return {(bb, j, e): v % p for bb, j, e, v in d['terms']}
+    return {(bb, j, e): v % p for bb, j, e, v in d['coefficients']}
+A = terms(a); B = terms(b)
 # align q-exponents (pmbasis fixes the minimum exponent per its own normalisation)
 ea = min(e for (_, _, e) in A); eb = min(e for (_, _, e) in B)
 A = {(bb, j, e - ea): v for (bb, j, e), v in A.items()}; B = {(bb, j, e - eb): v for (bb, j, e), v in B.items()}
