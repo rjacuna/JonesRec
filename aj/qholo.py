@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 MARGIN = 10          # extra windows beyond the unknown count in every detection / extraction system
 GUARD = 8            # the reconstructed exponent support must stay this far from the band edges
 NUSE_EXTRA = 60      # windows beyond the cell count for the Ahat nullspace (ahat_extract's choice)
+MAX_POINTS = 2400    # widest interpolation band tried with one reference cell before switching to the next candidate
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -413,14 +414,18 @@ def minimal_vector(B, cells, p):
         B = Y @ B % p; t += 1
     return B[0] if B.shape[0] == 1 else None
 
-def pick_ref(basis, cells, p):
-    """Reference cell for normalisation: a corner of the (b, j) support with maximal j first (the monomial-corner lesson),
-    nonzero in the kernel vector."""
-    order = max(b for (b, _) in cells)
-    pref = sorted(range(len(cells)), key=lambda c: (-cells[c][1], min(cells[c][0], order - cells[c][0]), cells[c][0]))
-    for c in pref:
-        if basis[c] % p: return c
-    raise RuntimeError("kernel vector vanishes on every cell")
+def ref_candidates(basis, cells, p):
+    """Reference cells for normalisation, in order of preference: corners of the (b, j) support (extreme j first, then
+    extreme b), nonzero in the kernel vector.  Only a MONOMIAL cell gives Laurent ratios u_c / u_ref (the monomial-corner
+    lesson); that cannot be seen at a point, so the extraction tries the candidates in turn until the interpolation of
+    the ratios extends to spare points."""
+    order = max(b for (b, _) in cells); jmax = max(j for (_, j) in cells); jmin = min(j for (_, j) in cells)
+    pref = sorted(range(len(cells)), key=lambda c: (-max(cells[c][1] - jmin, jmax - cells[c][1]), -max(cells[c][0], order - cells[c][0]), cells[c]))
+    out = [c for c in pref if basis[c] % p]
+    if not out: raise RuntimeError("kernel vector vanishes on every cell")
+    return out
+
+def pick_ref(basis, cells, p): return ref_candidates(basis, cells, p)[0]
 
 def solve_points_task(args):
     """Pool task: normalised kernel vectors at a chunk of points. Returns (p, q (K,), vecs (K, ncell), alive mask)."""
@@ -441,9 +446,14 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
     """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
     Returns ({(b, j, e): c} primitive integer operator, info)."""
     ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
-    ELO, EHI = band; ref = None
+    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band
     while True:
         es = list(range(ELO, EHI + 1)); npts = len(es) + 8
+        if npts > MAX_POINTS:
+            # a band this wide means the ratios are not Laurent: the reference cell is not a monomial; try the next one
+            if refs is None or len(refs) <= 1: raise RuntimeError("band exceeds %d points with every reference cell" % MAX_POINTS)
+            refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; es = list(range(ELO, EHI + 1)); npts = len(es) + 8; fails = 0
+            if verbose: print("  switching the reference cell to (b, j) = %s" % (cells[ref],), flush=True)
         if verbose: print("  %s: %d cells, %d windows, band [%d, %d] (%d points per prime), primes %s" % (label, ncell, nrows, ELO, EHI, npts, primes), flush=True)
         residues = []; t0 = time.time(); widen = False
         for p in primes:
@@ -453,7 +463,7 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
                 B = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p)
                 v0 = minimal_vector(B, cells, p)
                 if v0 is None: raise RuntimeError("kernel dimension %d at the probe point does not reduce to 1 by peeling j-layers" % B.shape[0])
-                ref = pick_ref(v0, cells, p)
+                refs = ref_candidates(v0, cells, p); ref = refs[0]
                 if verbose: print("  kernel dimension %d at the probe point (translate slack %d); reference cell (b, j) = %s" % (B.shape[0], B.shape[0] - 1, cells[ref]), flush=True)
             K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows, ref) for s in range(0, q.shape[0], K)]
             from multiprocessing import get_context
@@ -465,6 +475,12 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
             if qg.shape[0] < npts: raise RuntimeError("only %d/%d good points at p=%d" % (qg.shape[0], npts, p))
             X, ok = vandermonde_solve(qg[:npts], Y[:npts], es, p)
             if not ok:
+                fails += 1
+                if fails >= 3 and refs is not None and len(refs) > 1:
+                    # three consecutive failures: the reference cell is probably not a monomial; next candidate, band reset
+                    refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; fails = 0
+                    if verbose: print("  p=%d: interpolation keeps failing: switching the reference cell to (b, j) = %s" % (p, cells[ref]), flush=True)
+                    widen = 'reset'; break
                 if verbose: print("  p=%d: interpolation does not extend to the spare points: widening the band" % p, flush=True)
                 widen = True; break
             residues.append(X)
@@ -474,6 +490,7 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
             supp = [e for (_, _, e) in u]
             if u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD and fails == 0: break
             if verbose: print("  support [%d, %d] touches the band guard or %d rational reconstructions failed: widening" % (min(supp) if supp else 0, max(supp) if supp else 0, fails), flush=True)
+        if widen == 'reset': continue
         w = max(16, len(es) // 4); ELO, EHI = ELO - w, EHI + w
     info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u)}
     return u, info
