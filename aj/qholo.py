@@ -313,19 +313,26 @@ def load_J(knot):
     return J, (d.get('word'), d.get('strands'), d.get('route'))
 
 def knot_word(knot, meta):
-    """(word list, strands, route) for the skein engine: the braid recorded with the values, else the two-bridge plat."""
-    word, strands, route = meta
+    """(word, strands, route, extra) for the skein engine, where extra carries the plat pairings and the diagram writhe of
+    a general 2b-plat presentation: the presentation recorded with the values, else the two-bridge plat."""
+    word, strands, route = meta[0], meta[1], meta[2]
+    extra = {}
+    if route == 'plat2b':
+        from jdb import JDB
+        m = JDB().knot_meta(knot) or {}
+        extra = {'bottom': [list(x) for x in np.asarray(m['plat_bottom']).reshape(-1, 2)],
+                 'top': [list(x) for x in np.asarray(m['plat_top']).reshape(-1, 2)], 'writhe': int(m['writhe'])}
     if word:
         w = [int(x) for x in (word.split() if isinstance(word, str) else word)]
-        return w, int(strands or 3), route or 'braid'
+        return w, int(strands or 3), route or 'markov', extra
     import modjones as mj
-    pq = mj.BRIDGE[knot]; return mj.plat_word(mj.cont_frac_odd(*pq)), 4, 'plat'
+    pq = mj.BRIDGE[knot]; return mj.plat_word(mj.cont_frac_odd(*pq)), 4, 'plat', extra
 
 def engine_points_task(args):
     """Pool task: J(N)|_q for N in (nmin, nmax] at a chunk of Kauffman points with the skein engine."""
-    knot, word, m, route, p, apts, nmin, nmax = args
+    knot, word, m, route, p, apts, nmin, nmax = args[:8]; extra = args[8] if len(args) > 8 else {}
     import modjones as mj
-    out = mj.jones_at_points(word, m, route, p, apts, nmax, nmin=nmin)
+    out = mj.jones_at_points(word, m, route, p, apts, nmax, nmin=nmin, **extra)
     return p, apts, out
 
 def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=True, chunk=48):
@@ -347,7 +354,7 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
     valid = np.where((cJ < 0).any(axis=0), (cJ < 0).argmax(axis=0), rows) if cJ.shape[1] else np.zeros(0, dtype=np.int64)   # known colours per point
     import modjones as mj
     if mj.MJ_BACKEND == 'mlx': procs = 1; chunk = max(chunk, 256)            # one process owns the GPU; chunk cost is overhead-bound
-    word, m, route = knot_word(knot, meta)
+    word, m, route, extra = knot_word(knot, meta)
     def run(tasks):
         if procs <= 1 or len(tasks) == 1: return [engine_points_task(t) for t in tasks]
         from multiprocessing import get_context
@@ -360,14 +367,14 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
         if a in have and valid[have[a]] < nmax: short.setdefault(int(valid[have[a]]), []).append(a)
     for n0, pts in short.items():
         t0 = time.time(); pts = np.array(pts, dtype=np.int64)
-        for _, a_c, J_c in run([(knot, word, m, route, p, pts[s:s + chunk], n0, nmax) for s in range(0, len(pts), chunk)]):
+        for _, a_c, J_c in run([(knot, word, m, route, p, pts[s:s + chunk], n0, nmax, extra) for s in range(0, len(pts), chunk)]):
             cols = [have[int(a)] for a in a_c]; cJ[n0:nmax, cols] = J_c[n0:nmax]
         changed = True
         if verbose: print("  %s: skein engine J(%d..%d) at %d cached points, p=%d: %.0fs" % (knot, n0 + 1, nmax, len(pts), p, time.time() - t0), flush=True)
     missing = [i for i in range(K) if int(apts[i]) not in have]
     if missing:
         t0 = time.time(); ma = apts[missing]
-        res = run([(knot, word, m, route, p, ma[s:s + chunk], NJ, nmax) for s in range(0, len(ma), chunk)])
+        res = run([(knot, word, m, route, p, ma[s:s + chunk], NJ, nmax, extra) for s in range(0, len(ma), chunk)])
         new_a = np.concatenate([r[1] for r in res]); new_J = np.full((rows, new_a.shape[0]), -1, dtype=np.int64)
         new_J[:nmax] = np.concatenate([r[2] for r in res], axis=1)[:nmax]
         new_J[:NJ] = eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]
