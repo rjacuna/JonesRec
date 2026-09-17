@@ -337,12 +337,17 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir='out/qholo', verb
     missing = [i for i in range(K) if int(apts[i]) not in have or cJ.shape[0] < nmax]
     if missing:
         word, m, route = knot_word(knot, meta); t0 = time.time()
+        import modjones as mj
+        if mj.MJ_BACKEND == 'mlx': procs = 1; chunk = max(chunk, 256)        # one process owns the GPU; chunk cost is overhead-bound
         ma = apts[missing]; chunks = [ma[s:s + chunk] for s in range(0, len(ma), chunk)]
         tasks = [(knot, word, m, route, p, c, NJ, nmax) for c in chunks]
-        from multiprocessing import get_context
         new_a, new_J = [], []
-        with get_context('fork').Pool(min(procs, len(tasks))) as pool:
-            for _, a_c, J_c in pool.imap_unordered(engine_points_task, tasks): new_a.append(a_c); new_J.append(J_c)
+        if procs <= 1 or len(tasks) == 1:
+            for t in tasks: _, a_c, J_c = engine_points_task(t); new_a.append(a_c); new_J.append(J_c)
+        else:
+            from multiprocessing import get_context
+            with get_context('fork').Pool(min(procs, len(tasks))) as pool:
+                for _, a_c, J_c in pool.imap_unordered(engine_points_task, tasks): new_a.append(a_c); new_J.append(J_c)
         new_a = np.concatenate(new_a); new_J = np.concatenate(new_J, axis=1)
         new_J[:NJ] = eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]
         if cJ.shape[0] >= nmax and cJ.shape[1]:
@@ -564,8 +569,8 @@ def _precompute_one(args):
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd')
     pc = sub.add_parser('precompute'); pc.add_argument('knot'); pc.add_argument('--nmax', type=int, required=True); pc.add_argument('--points', type=int, default=180); pc.add_argument('--primes', type=int, default=3)
-    c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=8)
-    c.add_argument('--max-degree', type=int, default=16); c.add_argument('--primes', type=int, default=3); c.add_argument('--procs', type=int, default=8); c.add_argument('--band', type=int, default=64)
+    c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=12)
+    c.add_argument('--max-degree', type=int, default=30); c.add_argument('--primes', type=int, default=3); c.add_argument('--procs', type=int, default=8); c.add_argument('--band', type=int, default=64)
     h = sub.add_parser('ahat'); h.add_argument('knot'); h.add_argument('--order', type=int, default=0); h.add_argument('--qdeg', type=int, default=0)
     h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--margin-auto', action='store_true'); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
     h.add_argument('--primes', type=int, default=3); h.add_argument('--procs', type=int, default=8)
