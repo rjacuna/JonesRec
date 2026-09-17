@@ -463,21 +463,30 @@ def sixj_rows_fast(mp, n, j):
         U[a] = row
     return cs, es, U
 
+SIXJ_ENTRY_BUDGET = int(float(_os.environ.get('MJ_TABLE_ENTRIES', '2e7')))   # int64 entries of 6j tables held per group
+
 def sixj_tables_batch(mp, n, js, tuple_budget=24000):
-    """All 6j tables {n n c; n j e} of a colour for the labels js, with the tetrahedra and the inversions batched across
-    tables (groups of tables up to tuple_budget tetrahedra); the row recurrences stay per table.  Fills mp.sixj_cache[j]
-    = (cs, es, U) exactly as sixj_rows would."""
-    p = mp.p; K = mp.K; mp.sixj_cache = {}
+    """All 6j tables of a colour into mp.sixj_cache (tests and small colours); see sixj_table_groups."""
+    mp.sixj_cache = {}
+    for group in sixj_table_groups(mp, n, js, tuple_budget, entry_budget=None):
+        for j, cs, es, U in group: mp.sixj_cache[j] = (cs, es, U)
+
+def sixj_table_groups(mp, n, js, tuple_budget=24000, entry_budget=SIXJ_ENTRY_BUDGET):
+    """The 6j tables {n n c; n j e} of a colour for the labels js, yielded in groups of (j, cs, es, U): within a group the
+    tetrahedra and the inversions are batched across tables (up to tuple_budget tetrahedra and entry_budget table
+    entries, which bounds the memory), the row recurrences stay per table.  Exactly sixj_rows's output per table."""
+    p = mp.p; K = mp.K
     specs = []
     for j in js:
         cs = [c for c in range(0, 2 * n + 1, 2) if adm(c, n, j)]; es = [e for e in range(0, 2 * n + 1, 2) if adm(n, e, j)]
-        if len(cs) <= 2 or len(es) < 4: mp.sixj_cache[j] = sixj_rows(mp, n, j); continue
+        if len(cs) <= 2 or len(es) < 4: yield [(j,) + tuple(sixj_rows(mp, n, j))]; continue
         specs.append((j, cs, es))
     i = 0
     while i < len(specs):
-        batch, count = [], 0
-        while i < len(specs) and (not batch or count + 4 * len(specs[i][1]) + 2 * len(specs[i][2]) <= tuple_budget):
-            batch.append(specs[i]); count += 4 * len(specs[i][1]) + 2 * len(specs[i][2]); i += 1
+        batch, count, ents = [], 0, 0
+        while i < len(specs) and (not batch or (count + 4 * len(specs[i][1]) + 2 * len(specs[i][2]) <= tuple_budget and
+                                                (entry_budget is None or ents + len(specs[i][1]) * len(specs[i][2]) * K <= entry_budget))):
+            batch.append(specs[i]); count += 4 * len(specs[i][1]) + 2 * len(specs[i][2]); ents += len(specs[i][1]) * len(specs[i][2]) * K; i += 1
         labs, offs = [], []
         for j, cs, es in batch:
             sel = (0, 1, 2); ver = len(es) - 1; cols = list(sel) + [ver]
@@ -501,7 +510,7 @@ def sixj_tables_batch(mp, n, js, tuple_budget=24000):
             D = det3m(A1, B1, G1); Da = det3m(R1, B1, G1); Db = det3m(A1, R1, G1); Dg = det3m(A1, B1, R1)
             per.append((j, cs, es, th, De, x, ref, rows01, D, Da, Db, Dg, cols, ver))
             to_inv += [th, np.where(D == 0, 1, D), np.where(Da == 0, 1, Da)]
-        inv_all = inv_vec(np.concatenate(to_inv), p); pos = 0
+        inv_all = inv_vec(np.concatenate(to_inv), p); pos = 0; done = []
         for (j, cs, es, th, De, x, ref, rows01, D, Da, Db, Dg, cols, ver) in per:
             B, Bp = len(cs), len(es)
             thi = inv_all[pos:pos + Bp]; Dinv = inv_all[pos + Bp:pos + Bp + B - 2]; Dainv = inv_all[pos + Bp + B - 2:pos + Bp + 2 * (B - 2)]; pos += Bp + 2 * (B - 2)
@@ -524,7 +533,8 @@ def sixj_tables_batch(mp, n, js, tuple_budget=24000):
                     for b, e in enumerate(es): U[a, b] = direct(cs[a], e)
                     continue
                 U[a] = row
-            mp.sixj_cache[j] = (cs, es, U)
+            done.append((j, cs, es, U))
+        yield done
 
 def matmul_mod(p, X, Y):
     """Batched (…,B,C)@(…,C,D) over GF(p), p < 2^31, C <= 2^12, via three exact float64 matmuls on 16-bit limbs."""
@@ -537,9 +547,10 @@ def matmul_mod(p, X, Y):
 class BraidRep(object):
     """rho_j of the 3-strand (or 4-plat sigma_2) braid generators on the (1,2)-fusion basis, colour n, total label j,
     as batched (K, B, B) matrices over GF(p)."""
-    def __init__(self, mp, n, j):
+    def __init__(self, mp, n, j, table=None):
         self.mp = mp; self.p = mp.p; self.n = n; self.j = j
-        if hasattr(mp, 'sixj_cache') and j in mp.sixj_cache: cs, es, U = mp.sixj_cache[j]
+        if table is not None: cs, es, U = table
+        elif hasattr(mp, 'sixj_cache') and j in mp.sixj_cache: cs, es, U = mp.sixj_cache[j]
         else: cs, es, U = (sixj_rows_fast if SIXJ_FAST else sixj_rows)(mp, n, j)
         self.cs = cs; self.B = len(cs)
         self.Ut = dev(np.ascontiguousarray(U.transpose(2, 0, 1))) if cs else None   # (K, B, Bp), device-resident
@@ -588,16 +599,19 @@ def markov_closure_fast(mp, word, n):
     """Markov closure of a 3-strand braid, colour n: sum_j Delta_j tr rho_j(beta)."""
     total = np.zeros(mp.K, dtype=np.int64)
     js = list(range((3 * n) % 2, 3 * n + 1, 2))
+    def use(j, table):
+        nonlocal total
+        rep = BraidRep(mp, n, j, table=table)
+        if rep.B == 0: return
+        R = rep.act_word(None, word)
+        tr = mp.scal(rep.B) if R is None else trace_dev(R, mp.p)
+        total = mp.add(total, mp.mul(mp.Delta(j), tr))
     if SIXJ_FAST:
         if not hasattr(mp, 'qftab_L'): mp.qftab_L = 3 * n + 4
-        sixj_tables_batch(mp, n, js)
-    for j in js:
-        rep = BraidRep(mp, n, j)
-        if rep.B == 0: continue
-        R = rep.act_word(None, word)
-        if R is None: tr = mp.scal(rep.B)
-        else: tr = trace_dev(R, mp.p)
-        total = mp.add(total, mp.mul(mp.Delta(j), tr))
+        for group in sixj_table_groups(mp, n, js):          # memory bounded by the group budget; tables freed after use
+            for j, cs, es, U in group: use(j, (cs, es, U))
+    else:
+        for j in js: use(j, None)
     return total
 
 def plat_closure_fast(mp, word, n):

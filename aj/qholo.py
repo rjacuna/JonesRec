@@ -334,11 +334,24 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir='out/qholo', verb
     if os.path.exists(key):
         z = np.load(key); ca, cJ = z['a'], z['J']
     have = {int(a): i for i, a in enumerate(ca)}
+    import modjones as mj
+    if mj.MJ_BACKEND == 'mlx': procs = 1; chunk = max(chunk, 256)            # one process owns the GPU; chunk cost is overhead-bound
+    if cJ.shape[1] and 0 < cJ.shape[0] < nmax and all(int(a) in have for a in apts):
+        # extend the cached points to more colours instead of recomputing them (each colour is independent)
+        word, m, route = knot_word(knot, meta); t0 = time.time(); n0 = cJ.shape[0]
+        ext = np.zeros((nmax, ca.shape[0]), dtype=np.int64); ext[:n0] = cJ
+        chunks = [ca[s:s + chunk] for s in range(0, len(ca), chunk)]; tasks = [(knot, word, m, route, p, c, n0, nmax) for c in chunks]
+        res = [engine_points_task(t) for t in tasks] if procs <= 1 or len(tasks) == 1 else None
+        if res is None:
+            from multiprocessing import get_context
+            with get_context('fork').Pool(min(procs, len(tasks))) as pool: res = list(pool.imap_unordered(engine_points_task, tasks))
+        for _, a_c, J_c in res:
+            cols = [have[int(a)] for a in a_c]; ext[n0:, cols] = J_c[n0:]
+        cJ = ext; np.savez_compressed(key, a=ca, J=cJ)
+        if verbose: print("  %s: skein engine J(%d..%d) at %d cached points, p=%d: %.0fs" % (knot, n0 + 1, nmax, len(ca), p, time.time() - t0), flush=True)
     missing = [i for i in range(K) if int(apts[i]) not in have or cJ.shape[0] < nmax]
     if missing:
         word, m, route = knot_word(knot, meta); t0 = time.time()
-        import modjones as mj
-        if mj.MJ_BACKEND == 'mlx': procs = 1; chunk = max(chunk, 256)        # one process owns the GPU; chunk cost is overhead-bound
         ma = apts[missing]; chunks = [ma[s:s + chunk] for s in range(0, len(ma), chunk)]
         tasks = [(knot, word, m, route, p, c, NJ, nmax) for c in chunks]
         new_a, new_J = [], []
