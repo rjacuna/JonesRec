@@ -300,6 +300,11 @@ def load_J(knot):
     """Honest J values {e: c} (Laurent dicts) for N = 1..NJ from out/<knot>_cjones.json (or the ladder copy), and the
     braid/plat description for the skein engine."""
     from import_cache import parse
+    from jdb import JDB
+    db = JDB(); J = db.honest(knot)
+    if J:
+        meta = db.knot_meta(knot) or {}
+        return J, (meta.get('word'), meta.get('strands'), meta.get('route'))
     for path in ('out/%s_cjones.json' % knot, 'out/ladder/%s_cjones.json' % knot):
         if os.path.exists(path): break
     else: raise FileNotFoundError("no J values for %s" % knot)
@@ -323,53 +328,57 @@ def engine_points_task(args):
     out = mj.jones_at_points(word, m, route, p, apts, nmax, nmin=nmin)
     return p, apts, out
 
-def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir='out/qholo', verbose=True, chunk=48):
+def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=True, chunk=48):
     """J(N)|_q for N = 1..nmax at the points q = a^-4: honest values evaluated exactly for N <= NJ, the skein engine for
-    the rest.  Engine values are cached per (knot, prime) in out/qholo and reused point by point (the engine's cost per
-    chunk is overhead-bound, so chunks of ~48 points cost little more than one point)."""
-    q = pow_mod(apts, p - 1 - 4, p); NJ = len(J); K = apts.shape[0]
+    the rest.  Engine values live in the HDF5 store per knot and prime as a matrix (colours x points) padded with -1
+    where a point's colours have not been computed yet, so points with different colour counts coexist; cached points
+    are reused, extended to more colours where needed (each colour is independent), never recomputed; new points are
+    appended.  The engine's cost per chunk is overhead-bound below ~100 points, so chunks of ~48 cost little more than 1."""
+    from jdb import JDB
+    db = JDB(); q = pow_mod(apts, p - 1 - 4, p); NJ = len(J); K = apts.shape[0]
     out = np.zeros((nmax, K), dtype=np.int64); out[:NJ] = eval_laurent(J, q, p)[:nmax]
     if nmax <= NJ: return q, out
-    os.makedirs(cache_dir, exist_ok=True); key = '%s/%s_p%d_engine.npz' % (cache_dir, knot, p)
-    ca, cJ = (np.zeros(0, dtype=np.int64), np.zeros((0, 0), dtype=np.int64))
-    if os.path.exists(key):
-        z = np.load(key); ca, cJ = z['a'], z['J']
+    ca, cJ = db.points(knot, p)
+    if ca is None: ca, cJ = np.zeros(0, dtype=np.int64), np.zeros((0, 0), dtype=np.int64)
+    rows = max(nmax, cJ.shape[0])
+    if cJ.shape[0] < rows:                                   # pad the store matrix to the requested colours
+        pad = np.full((rows, cJ.shape[1]), -1, dtype=np.int64); pad[:cJ.shape[0]] = cJ; cJ = pad
     have = {int(a): i for i, a in enumerate(ca)}
+    valid = np.where((cJ < 0).any(axis=0), (cJ < 0).argmax(axis=0), rows) if cJ.shape[1] else np.zeros(0, dtype=np.int64)   # known colours per point
     import modjones as mj
     if mj.MJ_BACKEND == 'mlx': procs = 1; chunk = max(chunk, 256)            # one process owns the GPU; chunk cost is overhead-bound
-    if cJ.shape[1] and 0 < cJ.shape[0] < nmax and all(int(a) in have for a in apts):
-        # extend the cached points to more colours instead of recomputing them (each colour is independent)
-        word, m, route = knot_word(knot, meta); t0 = time.time(); n0 = cJ.shape[0]
-        ext = np.zeros((nmax, ca.shape[0]), dtype=np.int64); ext[:n0] = cJ
-        chunks = [ca[s:s + chunk] for s in range(0, len(ca), chunk)]; tasks = [(knot, word, m, route, p, c, n0, nmax) for c in chunks]
-        res = [engine_points_task(t) for t in tasks] if procs <= 1 or len(tasks) == 1 else None
-        if res is None:
-            from multiprocessing import get_context
-            with get_context('fork').Pool(min(procs, len(tasks))) as pool: res = list(pool.imap_unordered(engine_points_task, tasks))
-        for _, a_c, J_c in res:
-            cols = [have[int(a)] for a in a_c]; ext[n0:, cols] = J_c[n0:]
-        cJ = ext; np.savez_compressed(key, a=ca, J=cJ)
-        if verbose: print("  %s: skein engine J(%d..%d) at %d cached points, p=%d: %.0fs" % (knot, n0 + 1, nmax, len(ca), p, time.time() - t0), flush=True)
-    missing = [i for i in range(K) if int(apts[i]) not in have or cJ.shape[0] < nmax]
+    word, m, route = knot_word(knot, meta)
+    def run(tasks):
+        if procs <= 1 or len(tasks) == 1: return [engine_points_task(t) for t in tasks]
+        from multiprocessing import get_context
+        with get_context('fork').Pool(min(procs, len(tasks))) as pool: return list(pool.imap_unordered(engine_points_task, tasks))
+    changed = False
+    # cached points short of colours: extend from their own known count (grouped by that count)
+    short = {}
+    for i in range(K):
+        a = int(apts[i])
+        if a in have and valid[have[a]] < nmax: short.setdefault(int(valid[have[a]]), []).append(a)
+    for n0, pts in short.items():
+        t0 = time.time(); pts = np.array(pts, dtype=np.int64)
+        for _, a_c, J_c in run([(knot, word, m, route, p, pts[s:s + chunk], n0, nmax) for s in range(0, len(pts), chunk)]):
+            cols = [have[int(a)] for a in a_c]; cJ[n0:nmax, cols] = J_c[n0:nmax]
+        changed = True
+        if verbose: print("  %s: skein engine J(%d..%d) at %d cached points, p=%d: %.0fs" % (knot, n0 + 1, nmax, len(pts), p, time.time() - t0), flush=True)
+    missing = [i for i in range(K) if int(apts[i]) not in have]
     if missing:
-        word, m, route = knot_word(knot, meta); t0 = time.time()
-        ma = apts[missing]; chunks = [ma[s:s + chunk] for s in range(0, len(ma), chunk)]
-        tasks = [(knot, word, m, route, p, c, NJ, nmax) for c in chunks]
-        new_a, new_J = [], []
-        if procs <= 1 or len(tasks) == 1:
-            for t in tasks: _, a_c, J_c = engine_points_task(t); new_a.append(a_c); new_J.append(J_c)
-        else:
-            from multiprocessing import get_context
-            with get_context('fork').Pool(min(procs, len(tasks))) as pool:
-                for _, a_c, J_c in pool.imap_unordered(engine_points_task, tasks): new_a.append(a_c); new_J.append(J_c)
-        new_a = np.concatenate(new_a); new_J = np.concatenate(new_J, axis=1)
+        t0 = time.time(); ma = apts[missing]
+        res = run([(knot, word, m, route, p, ma[s:s + chunk], NJ, nmax) for s in range(0, len(ma), chunk)])
+        new_a = np.concatenate([r[1] for r in res]); new_J = np.full((rows, new_a.shape[0]), -1, dtype=np.int64)
+        new_J[:nmax] = np.concatenate([r[2] for r in res], axis=1)[:nmax]
         new_J[:NJ] = eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]
-        if cJ.shape[0] >= nmax and cJ.shape[1]:
-            ca = np.concatenate([ca, new_a]); cJ = np.concatenate([cJ[:nmax], new_J], axis=1)
-        else: ca, cJ = new_a, new_J
-        np.savez_compressed(key, a=ca, J=cJ); have = {int(a): i for i, a in enumerate(ca)}
+        ca = np.concatenate([ca, new_a]); cJ = np.concatenate([cJ, new_J], axis=1) if cJ.shape[1] else new_J
+        have = {int(a): i for i, a in enumerate(ca)}; changed = True
         if verbose: print("  %s: skein engine J(%d..%d) at %d points, p=%d: %.0fs" % (knot, NJ + 1, nmax, len(ma), p, time.time() - t0), flush=True)
+    if changed:
+        db.put_points(knot, p, ca, cJ, seed=1, backend=mj.MJ_BACKEND, route=route, word=word)
+        db.log(event='engine_points', knot=knot, prime=p, nmax=int(nmax), npoints=int(ca.shape[0]), backend=mj.MJ_BACKEND)
     for i in range(K): out[NJ:, i] = cJ[NJ:nmax, have[int(apts[i])]]
+    assert (out[NJ:] >= 0).all()
     return q, out
 
 
@@ -535,6 +544,7 @@ def cmd_recC(a):
     print("  rec_C(%s): order %d, qk-degree %d, %d q-monomials; annihilates all %d honest C windows: %s; Laurent extension: %s; %.0fs" % (a.knot, r, d, len(u), nwin, ok, lau, time.time() - t0), flush=True)
     os.makedirs('out/qholo', exist_ok=True)
     json.dump({'knot': a.knot, 'kind': 'C', 'order': r, 'degree': d, 'cells': [[b, j, e, c] for (b, j, e), c in sorted(u.items())], 'valid': bool(ok and lau), 'info': info, 'n_values': NJ}, open('out/qholo/%s_recC.json' % a.knot, 'w'))
+    from jdb import JDB; JDB().put_op(a.knot, 'C', u, valid=bool(ok and lau), n_values=NJ, info=info, certificates={'annihilates_windows': nwin, 'laurent_extension': bool(lau)})
     print("  -> out/qholo/%s_recC.json (valid: %s)" % (a.knot, ok and lau))
 
 def load_recC(knot):
@@ -580,6 +590,7 @@ def cmd_ahat(a):
         a.knot, max(b for (b, _, _) in u), max(j for (_, j, _) in u), len(u), len({(b, j) for (b, j, _) in u}), nwin, ok, time.time() - t0), flush=True)
     os.makedirs('out/qholo', exist_ok=True)
     json.dump({'knot': a.knot, 'kind': 'A', 'order': int(order), 'coefficients': [[b, j, e, c] for (b, j, e), c in sorted(u.items())], 'valid': bool(ok), 'info': info, 'n_values': NJ, 'cells': cells}, open('out/qholo/%s_ahat.json' % a.knot, 'w'))
+    from jdb import JDB; JDB().put_op(a.knot, 'A', u, valid=bool(ok), n_values=NJ, info=info, certificates={'annihilates_windows': nwin}, cells=len(cells), orientation=orient if not (a.order and a.qdeg) else 'box')
     print("  -> out/qholo/%s_ahat.json (valid: %s)" % (a.knot, ok))
 
 def cmd_precompute(a):
@@ -595,6 +606,16 @@ def cmd_precompute(a):
 def _precompute_one(args):
     knot, p, points, nmax = args; J, meta = load_J(knot); mmax = 3 * nmax + 4
     ap = kauffman_points(p, points, mmax, seed=1); J_at_points(knot, J, meta, p, ap, nmax, 1, chunk=points); return p
+
+def points_status(knot, primes):
+    """(known colours, points) per prime in the store."""
+    from jdb import JDB
+    db = JDB(); out = {}
+    for p in primes:
+        a, Jm = db.points(knot, p)
+        if a is None: out[p] = (0, 0); continue
+        valid = np.where((Jm < 0).any(axis=0), (Jm < 0).argmax(axis=0), Jm.shape[0]); out[p] = (int(valid.min()) if valid.size else 0, int(a.shape[0]))
+    return out
 
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd')
