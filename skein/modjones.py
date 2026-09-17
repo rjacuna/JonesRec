@@ -236,6 +236,7 @@ def sixj_rows(mp, n, j):
 # The 6j tables are still built on the CPU (sixj_rows) and copied once per (colour, j).
 import os as _os
 MJ_BACKEND = _os.environ.get('MJ_BACKEND', 'numpy').lower()
+MJ_TET = _os.environ.get('MJ_TET', 'dev' if MJ_BACKEND in ('mlx', 'cupy', 'cupy_sim') else 'host')   # tetrahedra on the device?
 if MJ_BACKEND == 'mlx':
     import mlx.core as mx
     def dev(a): return a if isinstance(a, mx.array) else mx.array(np.ascontiguousarray(a))
@@ -269,6 +270,42 @@ if MJ_BACKEND == 'mlx':
         if (K, B) not in _EYE: _EYE[(K, B)] = mx.array(np.broadcast_to(np.eye(B, dtype=np.int64)[None], (K, B, B)).copy())
         return _EYE[(K, B)]
     def trace_dev(R, p): return host(mx.sum(mx.sum(R * eye_dev(R.shape[0], R.shape[1]), axis=2), axis=1) % p)   # int64 diagonal gather is unsupported on the GPU
+    class _MXOps:
+        """the array operations the device tetrahedra need, mlx flavour"""
+        @staticmethod
+        def take(tab, idx): return mx.take(tab, mx.array(idx.astype(np.int32)), axis=0)
+        @staticmethod
+        def where(mask, a, b): return mx.where(mx.array(mask), a, b)
+        @staticmethod
+        def const(arr): return mx.array(np.ascontiguousarray(arr))
+        @staticmethod
+        def eval(*a): mx.eval(*a)
+    XOPS = _MXOps
+elif MJ_BACKEND in ('cupy', 'cupy_sim'):
+    if MJ_BACKEND == 'cupy': import cupy as cp
+    else: cp = np                                            # numpy standing in for cupy: exercises the same code path
+    def dev(a): return a if isinstance(a, cp.ndarray) else cp.asarray(np.ascontiguousarray(a))
+    def host(a): return (cp.asnumpy(a) if MJ_BACKEND == 'cupy' else a) if isinstance(a, cp.ndarray) else a
+    def matmul_dev(p, X, Y):
+        """(K,a,b)@(K,b,c) mod p on CUDA: three exact fp64 products on 16-bit limbs (cuBLAS batched dgemm), b <= 2^12."""
+        Xh = (X >> 16).astype(cp.float64); Xl = (X & 0xFFFF).astype(cp.float64)
+        Yh = (Y >> 16).astype(cp.float64); Yl = (Y & 0xFFFF).astype(cp.float64)
+        Phh = Xh @ Yh; Pll = Xl @ Yl; Pm = (Xh + Xl) @ (Yh + Yl) - Phh - Pll
+        Phh = Phh.astype(cp.int64) % p; Pll = Pll.astype(cp.int64) % p; Pm = Pm.astype(cp.int64) % p
+        return (Phh * ((1 << 32) % p) + Pm * 65536 + Pll) % p
+    def transpose12(a): return cp.ascontiguousarray(a.transpose(0, 2, 1))
+    def trace_dev(R, p): return host(cp.einsum('kii->k', R) % p)
+    def eye_dev(K, B): return cp.broadcast_to(cp.eye(B, dtype=cp.int64)[None], (K, B, B))
+    class _CPOps:
+        @staticmethod
+        def take(tab, idx): return tab[cp.asarray(idx)]
+        @staticmethod
+        def where(mask, a, b): return cp.where(cp.asarray(mask), a, b)
+        @staticmethod
+        def const(arr): return cp.asarray(np.ascontiguousarray(arr))
+        @staticmethod
+        def eval(*a): pass
+    XOPS = _CPOps
 else:
     def dev(a): return a
     def host(a): return a
@@ -276,6 +313,41 @@ else:
     def transpose12(a): return np.ascontiguousarray(a.transpose(0, 2, 1))
     def trace_dev(R, p): return np.einsum('kii->k', R) % p
     def eye_dev(K, B): return np.broadcast_to(np.eye(B, dtype=np.int64)[None], (K, B, B))
+    XOPS = None
+
+def tet_batch_dev(mp, lab, kmax_allowed=6):
+    """tet_batch with the table gathers and the modular products on the device (the factorial tables live there for the
+    colour); the label arithmetic stays on the host.  Returns host values (T, K) and the ok mask, exactly as tet_batch."""
+    p = mp.p; K = mp.K; T = lab.shape[0]
+    a, b, e, c, d, f = [lab[:, i] for i in range(6)]
+    ai = np.stack([(a + d + e) // 2, (b + c + e) // 2, (a + b + f) // 2, (c + d + f) // 2], axis=1)
+    bj = np.stack([(b + d + e + f) // 2, (a + c + e + f) // 2, (a + b + c + d) // 2], axis=1)
+    m = ai.max(axis=1); M = bj.min(axis=1); rng = M - m
+    adm_ = rng >= 0; ok = adm_ & (rng <= kmax_allowed)
+    L = int(max(bj.max() + 2, lab.max() + 1)); L = max(L, getattr(mp, 'qftab_L', 0)); Q, Qi = qfact_tables(mp, L)
+    key = ('qftab_dev', L)
+    if key not in mp.cache: mp.cache[key] = (dev(Q), dev(Qi))
+    Qd, Qid = mp.cache[key]
+    g = lambda tab, idx: XOPS.take(tab, np.clip(idx, 0, L))
+    I = None
+    for j_ in range(3):
+        for i_ in range(4):
+            v = g(Qd, bj[:, j_] - ai[:, i_]); I = v if I is None else I * v % p
+    E = None
+    for x in (a, b, c, d, e, f):
+        v = g(Qid, x); E = v if E is None else E * v % p
+    s = None; kmax = int(max(rng.max(), 0)); zero = XOPS.const(np.zeros((T, K), dtype=np.int64))
+    for t_ in range(min(kmax, kmax_allowed) + 1):
+        k = m + t_; live = np.repeat((t_ <= rng)[:, None], K, axis=1)
+        term = g(Qd, k + 1)
+        for i_ in range(4): term = term * g(Qid, k - ai[:, i_]) % p
+        for j_ in range(3): term = term * g(Qid, bj[:, j_] - k) % p
+        sign = XOPS.const(np.repeat(np.where(k % 2 == 0, 1, p - 1)[:, None], K, axis=1).astype(np.int64))
+        term = XOPS.where(live, term * sign % p, zero)
+        s = term if s is None else (s + term) % p
+    v = I * E % p * s % p; XOPS.eval(v)
+    v = host(v); v[~adm_] = 0
+    return v, ok
 
 def qfact_tables(mp, L):
     """[x]! and 1/[x]! for x = 0..L as (L+1, K) arrays (one batched inversion), cached on the ModPoints instance."""
@@ -329,7 +401,7 @@ def sixj_rows_fast(mp, n, j):
     sel = (0, 1, 2); ver = Bp - 1; cols = list(sel) + [ver]
     # reference entries: (rows x 4 columns) tetrahedra in one batch; first two rows fully
     lab = np.array([(n, j, c, n, n, es[b]) for c in cs for b in cols] + [(n, j, cs[a], n, n, e) for a in (0, 1) for e in es], dtype=np.int64)
-    vals, ok = tet_batch(mp, lab)
+    vals, ok = (tet_batch_dev if MJ_TET == 'dev' and XOPS is not None else tet_batch)(mp, lab)
     if not ok.all():
         for t_ in np.nonzero(~ok)[0]: vals[t_] = mp.tet(*[int(x) for x in lab[t_]])
     # recouple = tet * Delta_e / (theta(n,n,e) theta(n,j,e)): per-column factors, one batched inversion
@@ -394,7 +466,7 @@ def sixj_tables_batch(mp, n, js, tuple_budget=24000):
             sel = (0, 1, 2); ver = len(es) - 1; cols = list(sel) + [ver]
             offs.append(len(labs))
             labs += [(n, j, c, n, n, es[b]) for c in cs for b in cols] + [(n, j, cs[a], n, n, e) for a in (0, 1) for e in es]
-        lab = np.array(labs, dtype=np.int64); vals, ok = tet_batch(mp, lab)
+        lab = np.array(labs, dtype=np.int64); vals, ok = (tet_batch_dev if MJ_TET == 'dev' and XOPS is not None else tet_batch)(mp, lab)
         for t_ in np.nonzero(~ok)[0]: vals[t_] = mp.tet(*[int(x) for x in lab[t_]])
         # per table: reference entries, Cramer determinants; gather everything to invert
         per = []; to_inv = []
