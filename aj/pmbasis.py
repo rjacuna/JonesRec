@@ -304,7 +304,7 @@ class NTT(object):
         if MLXB:
             return self._transform_mlx_dev(dev(a), inverse).reshape(L, *shp)
         a2 = a.reshape(L, -1); M = a2.shape[1]
-        if not GPU and NTT_MODE in ('fused', 'mlx', 'c') and (_load_mlx() is not None or _load_ntt_c() is not None):
+        if not GPU and ((NTT_MODE in ('fused', 'c') and _load_ntt_c() is not None) or (NTT_MODE == 'mlx' and _load_mlx() is not None)):
             return self._transform1(a2, inverse).reshape(L, *shp)          # the compiled kernels parallelise themselves
         if not GPU and M >= 4 * NTHREADS and L * M > 200000:
             ch = (M + NTHREADS - 1) // NTHREADS
@@ -445,9 +445,26 @@ def _resident_transform(ntt, Bf, L, k, n):
         Bt[:, :, s:s + cch] = ntt.transform_dev(dev(np.ascontiguousarray(Bf[:, :, s:s + cch]))).astype(xp.int32)
     return Bt
 
+def _resident_transform_padded(ntt, B, L, k, n, dB):
+    """Transform of the (dB+1, k, n) host array B zero-padded (or folded) to length L, stored int32 on the device, built in
+    column blocks without materialising the padded array."""
+    cch = max(1, int(WORK_ENTRIES // (L * k)))
+    parts = []
+    for s in range(0, n, cch):
+        blk = np.zeros((L, k, min(cch, n - s)), dtype=np.int64)
+        for t in range(0, dB + 1, L):
+            piece = B[t:t + L, :, s:s + cch]; blk[:piece.shape[0]] = (blk[:piece.shape[0]] + piece) % ntt.p
+        parts.append(ntt.transform_dev(dev(blk)).astype(xp.int32))
+    if MLXB:
+        Bt = parts[0] if len(parts) == 1 else xp.concatenate(parts, axis=2); xp.eval(Bt); return Bt
+    Bt = xp.empty((L, k, n), dtype=xp.int32)
+    for s, part in zip(range(0, n, cch), parts): Bt[:, :, s:s + cch] = part
+    return Bt
+
 def polymul(ntt, A, B, out_lo=0, out_hi=None, achunk=None):
     """A: (dA+1, m, k) dense or a GPoly; B: (dB+1, k, n) dense host polynomial matrix; coefficients out_lo..out_hi-1 of A*B.
-    B is transformed once per row group of A (its length set by that group's degree) and kept resident; A rows stream through."""
+    Middle product per row group of A: only B[out_lo - dA_g : out_hi] can contribute to the wanted range, so the group's
+    transform length is nextpow2(dA_g + out_hi - out_lo) and its right factor is transformed once and kept resident."""
     p = ntt.p
     if not isinstance(A, GPoly): A = GPoly.from_dense(A)
     m, k = A.m, A.n; dB, n = B.shape[0] - 1, B.shape[2]
@@ -458,17 +475,18 @@ def polymul(ntt, A, B, out_lo=0, out_hi=None, achunk=None):
     for rows, C in A.groups:
         dA = C.shape[0] - 1; Dg = dA + dB + 1
         if out_lo >= Dg: continue
-        L = nextpow2(Dg)
-        Bf = np.zeros((L, k, n), dtype=np.int64); Bf[:dB + 1] = B
-        Bt = _resident_transform(ntt, Bf, L, k, n); del Bf
+        hi = min(out_hi, Dg)
+        b0 = max(0, out_lo - dA)                   # B coefficients below b0 cannot reach output index out_lo
+        Bs = B[b0:hi]; dBs = Bs.shape[0] - 1       # product A * Bs has output index t' = t - b0
+        L = nextpow2(dA + dBs + 1)
+        Bt = _resident_transform_padded(ntt, Bs, L, k, n, dBs)
         ach = achunk or max(1, int(WORK_ENTRIES // (L * k)))
         for s in range(0, len(rows), ach):
             Ii = rows[s:s + ach]
             Ap = np.zeros((L, len(Ii), k), dtype=np.int64); Ap[:dA + 1] = C[:, s:s + ach, :]
             At = ntt.transform_dev(dev(Ap))
             Cg = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
-            hi = min(out_hi, Dg)
-            out[:hi - out_lo, Ii, :] = Cg[out_lo:hi]
+            out[:hi - out_lo, Ii, :] = Cg[out_lo - b0:hi - b0]
         del Bt
     return out
 
@@ -498,13 +516,27 @@ def polymul_rows(ntt, A, B, out_deg, rows=None, dense_out=False):
                 Cg = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
                 Cout[:, s:s + ach, :] = Cg[:Dg]
             del Bt
-        else:
-            ach = max(1, int(WORK_ENTRIES // (L * k))); cch = max(1, int(WORK_ENTRIES // (L * k)))
+        elif L * k * len(I) // 2 <= BE:
+            # few left rows (the high-degree group): keep their transform resident as int32 and stream the right
+            # factor's columns, each transformed exactly once
+            ach = max(1, int(WORK_ENTRIES // (L * k)))
+            Ats = []
             for s in range(0, len(I), ach):
-                Ii = I[s:s + ach]
-                At = ntt.transform_dev(dev(fold(A.rows_dense(Ii), L, p)))
-                for t in range(0, n, cch):
-                    Bt = ntt.transform_dev(dev(B.folded_cols(L, p, t, min(t + cch, n))))
+                Ats.append((s, ntt.transform_dev(dev(fold(A.rows_dense(I[s:s + ach]), L, p))).astype(xp.int32)))
+            cch = max(1, int(WORK_ENTRIES // (L * k)))
+            for t in range(0, n, cch):
+                Bt = ntt.transform_dev(dev(B.folded_cols(L, p, t, min(t + cch, n))))
+                for s, At in Ats:
+                    Cg = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
+                    Cout[:, s:s + ach, t:t + cch] = Cg[:Dg]
+            del Ats
+        else:
+            # neither operand fits: right factor's columns outermost (transformed once), left rows re-transformed inside
+            cch = max(1, int(WORK_ENTRIES // (L * k))); ach = max(1, int(WORK_ENTRIES // (L * k)))
+            for t in range(0, n, cch):
+                Bt = ntt.transform_dev(dev(B.folded_cols(L, p, t, min(t + cch, n))))
+                for s in range(0, len(I), ach):
+                    At = ntt.transform_dev(dev(fold(A.rows_dense(I[s:s + ach]), L, p)))
                     Cg = host(ntt.transform_dev(mm_dev(p, At, Bt), inverse=True))
                     Cout[:, s:s + ach, t:t + cch] = Cg[:Dg]
         while Cout.shape[0] > 1 and not Cout[-1].any(): Cout = Cout[:-1]
@@ -584,8 +616,8 @@ def rref_mod(M, p):
 def mbasis(F, sigma, rdeg, p):
     """Iterative M-Basis: F (>= sigma, m, n) mod x^sigma, rdeg (m,) shifts. Returns P (dP+1, m, m), new rdeg."""
     m, n = F.shape[1], F.shape[2]
-    P = np.zeros((1, m, m), dtype=np.int64); P[0] = np.eye(m, dtype=np.int64)
-    Fr = F[:sigma].copy()                       # residual P*F mod x^sigma
+    P = np.zeros((sigma + 1, m, m), dtype=np.int64); P[0] = np.eye(m, dtype=np.int64); dP = 0
+    Fr = np.array(F[:sigma], dtype=np.int64)     # residual P*F mod x^sigma (coefficients < k are zero after step k)
     rdeg = rdeg.copy()
     for k in range(sigma):
         R = Fr[k]                               # (m, n) coefficient of x^k of P*F
@@ -593,24 +625,20 @@ def mbasis(F, sigma, rdeg, p):
         perm = np.argsort(rdeg, kind='stable')
         Rt = np.ascontiguousarray(R[perm].T)    # (n, m) columns in sorted row order
         E, pivcols = rref_mod(Rt, p)
-        piv_sorted = pivcols; r = len(piv_sorted)
-        pivot_rows = perm[piv_sorted]           # original indices
-        nonpiv_sorted = [i for i in range(m) if i not in set(piv_sorted)]
+        r = len(pivcols); pivset = set(pivcols)
+        pivot_rows = perm[pivcols]              # original indices
+        nonpiv_sorted = [i for i in range(m) if i not in pivset]
         nonpivot_rows = perm[nonpiv_sorted]
-        # combination coefficients: R[nonpiv i] = sum_l E[row(l), i] R[pivot l]
-        C = E[:r][:, nonpiv_sorted].T           # (m - r, r) : c[i, l]
+        C = E[:r][:, nonpiv_sorted].T           # (m - r, r): R[nonpiv i] = sum_l C[i, l] R[pivot l]
         if C.any():
-            # P[nonpivot] -= C @ P[pivot]; Fr[nonpivot] -= C @ Fr[pivot]
-            P[:, nonpivot_rows, :] = (P[:, nonpivot_rows, :] - matmul_mod(p, C, P[:, pivot_rows, :])) % p
-            Fr[:, nonpivot_rows, :] = (Fr[:, nonpivot_rows, :] - matmul_mod(p, C, Fr[:, pivot_rows, :])) % p
+            P[:dP + 1, nonpivot_rows, :] = (P[:dP + 1, nonpivot_rows, :] - matmul_mod(p, C, P[:dP + 1, pivot_rows, :])) % p
+            Fr[k:, nonpivot_rows, :] = (Fr[k:, nonpivot_rows, :] - matmul_mod(p, C, Fr[k:, pivot_rows, :])) % p
         # pivot rows: multiply by x
-        P = np.concatenate([P, np.zeros((1, m, m), dtype=np.int64)], axis=0)
-        P[1:, pivot_rows, :] = P[:-1, pivot_rows, :]; P[0, pivot_rows, :] = 0
-        Fr[1:, pivot_rows, :] = Fr[:-1, pivot_rows, :]; Fr[0, pivot_rows, :] = 0
+        P[1:dP + 2, pivot_rows, :] = P[:dP + 1, pivot_rows, :]; P[0, pivot_rows, :] = 0; dP += 1
+        Fr[k + 1:, pivot_rows, :] = Fr[k:-1, pivot_rows, :]; Fr[k, pivot_rows, :] = 0
         rdeg[pivot_rows] += 1
-        # trim leading zero coefficient blocks
-        while P.shape[0] > 1 and not P[-1].any(): P = P[:-1]
-    return P, rdeg
+    while dP > 0 and not P[dP].any(): dP -= 1
+    return P[:dP + 1].copy(), rdeg
 
 T0 = [time.time()]
 CKPT = [None]          # checkpoint file prefix (set from --ckpt in main)
@@ -659,17 +687,19 @@ def parse_J(s):
     return d
 
 def build_F(Jseq, cells, W, p):
-    """F[c, k] = q^{j k} J[k+b], per window normalised to min exponent 0; returns (F array (deg+1, m, W), shifts)."""
-    m = len(cells); mins = []; maxs = []
-    for k in range(W):
-        lo = min(j * k + min(Jseq[k + b]) for (b, j) in cells); hi = max(j * k + max(Jseq[k + b]) for (b, j) in cells)
-        mins.append(lo); maxs.append(hi)
-    D = max(h - l for h, l in zip(maxs, mins))
+    """F[c, k] = q^{j k} J[k+b], per window normalised to min exponent 0; returns (F array (deg+1, m, W) int64, shifts).
+    Vectorised per (window, order): the cells sharing an order b place the same polynomial J[k+b] at different shifts."""
+    m = len(cells)
+    jmin = [min(J) for J in Jseq]; jmax = [max(J) for J in Jseq]
+    mins = [min(j * k + jmin[k + b] for (b, j) in cells) for k in range(W)]
+    D = max(max(j * k + jmax[k + b] for (b, j) in cells) - mins[k] for k in range(W))
     F = np.zeros((D + 1, m, W), dtype=np.int64)
+    by_b = {}
+    for c, (b, j) in enumerate(cells): by_b.setdefault(b, []).append((c, j))
     for k in range(W):
-        for c, (b, j) in enumerate(cells):
-            for e, v in Jseq[k + b].items():
-                F[e + j * k - mins[k], c, k] = v % p
+        for b, cj in by_b.items():
+            J = Jseq[k + b]; es = np.fromiter(J.keys(), dtype=np.int64, count=len(J)); vs = np.fromiter((v % p for v in J.values()), dtype=np.int64, count=len(J))
+            for c, j in cj: F[es + j * k - mins[k], c, k] = vs
     return F, mins
 
 def evaluate_rows(P_rows, x0, p):
@@ -713,10 +743,13 @@ def main():
     print("%s: J(1..%d); %d cells, %d fit windows (+%d held out); deg F = %d, sigma = %d, p = %d; generic row degree ~ %.0f" % (
         path, NJ, m, W, Wall - W, degF, sigma, p, W * sigma / m), flush=True)
     ntt = NTT(p, g)
-    Fpad = np.zeros((sigma, m, W), dtype=np.int64); Fpad[:degF + 1] = F
+    Fpad = np.zeros((sigma, m, W), dtype=np.int64); Fpad[:degF + 1] = F; del F
+    if CKPT[0]:   # key the checkpoints by the input so a rerun with other cells/windows/prime cannot pick up stale halves
+        import hashlib; CKPT[0] += '_' + hashlib.md5(Fpad[:2].tobytes() + Fpad[degF].tobytes() + str((sigma, m, W, p)).encode()).hexdigest()[:8]
     T0[0] = time.time()
     P, rdeg = pmbasis(ntt, Fpad, sigma, np.zeros(m, dtype=np.int64), base=BASE, need_deg=sigma - degF - 1)
     if isinstance(P, GPoly): P = P.to_dense()
+    del Fpad
     print("approximant basis: P degree %d, sum rdeg %d (n*sigma = %d), %.0fs" % (P.shape[0] - 1, rdeg.sum(), W * sigma, time.time() - t0), flush=True)
     # actual row degrees
     nzdeg = np.array([max([d for d in range(P.shape[0]) if P[d, i].any()] or [-1]) for i in range(m)])
@@ -729,13 +762,15 @@ def main():
     # verify on all windows (fit + held out) at random points
     rng = np.random.RandomState(1)
     Fall, minsall = build_F(Jseq, cells, Wall, p)
+    xs = [int(x) for x in rng.randint(2, p - 1, size=3)]
+    Fvs = [evaluate_rows(Fall, x0, p) for x0 in xs]                          # (m, Wall) per point, once
+    del Fall
     good = []
     for i in exact:
         ok = True
-        for x0 in rng.randint(2, p - 1, size=3):
-            u = evaluate_rows(P[:, i:i + 1, :], int(x0), p)[0]                # (m,)
-            Fv = evaluate_rows(Fall, int(x0), p)                              # (m, Wall)
-            if ((u @ Fv.astype(object)) % p).any() if False else (((u[:, None] * Fv) % p).sum(axis=0) % p).any(): ok = False; break
+        for x0, Fv in zip(xs, Fvs):
+            u = evaluate_rows(P[:, i:i + 1, :], x0, p)[0]                    # (m,)
+            if (((u[:, None] * Fv) % p).sum(axis=0) % p).any(): ok = False; break
         good.append((i, ok))
     print("held-out verification:", [(int(i), int(nzdeg[i]), ok) for i, ok in good][:12])
     # minimal element in M-degree among the exact rows: constant combinations killing the cells with j > jm

@@ -369,3 +369,43 @@ to a few rows and left the products Python-bound. `--ckpt` saves the completed h
 the recursion path) and reuses them on restart. The third pilot run (grouped storage, old chunking) reached the
 first half of the top level in 8066 s at 7.7 GB resident, with row degrees 400–8595: the kernel rows, Â₈₅ among
 them, are near degree 400, far below the ~1500 of the spurious rows.
+
+### 9.5 Code review of the solver; regressions 5₂/5₁/6₁; the ladder's mirrored cells (2026-09-17)
+
+A full read of `aj/pmbasis.py` found no wrong-answer bugs and seven performance-class ones, all fixed and checked
+bit-for-bit against the previous version on random inputs with planted kernels (`mbasis`, `polymul`, `pmbasis`, every
+branch of `polymul_rows`, `build_F` on 5₂ data):
+
+1. The streaming branch of `polymul_rows` re-transformed the right factor once per chunk of left rows (the 9-hour
+   quarter of the 8₅ pilot). Now the smaller operand is kept resident as int32 and the other is streamed once; when
+   neither fits, the right factor's column loop is outermost.
+2. The held-out verification re-evaluated the whole F matrix at the three random points for every candidate row.
+   Hoisted: three Horner passes total.
+3. `build_F` was a pure-Python triple loop (≈4·10⁸ dict iterations for 8₅); now one vectorised assignment per (window,
+   order, cell).
+4. The residual product used the largest group's degree for every row group. With per-group middle-product slicing
+   the short rows get half the transform length, and the padded right factor (8 GB at the top level for 8₅) is never
+   materialised: its transform is built in column blocks straight from F.
+5. `F` and `Fpad` were both alive through the recursion, and `Fall` through the verification (≈9 GB for 8₅); freed.
+6. The M-Basis base case reallocated P every step, updated the residual over all σ coefficients when only those ≥ k
+   can be nonzero, and rebuilt a set per row. Preallocated, restricted, hoisted.
+7. `transform_dev` imported and compiled the Metal kernels on every machine that has MLX, even in the default mode.
+
+Also: checkpoints are now keyed by a hash of the input (a rerun with other cells, windows or prime cannot pick up
+stale halves), and the three backup copies of the solver were removed (they are in the git history). The lean test
+is `aj/test_pmbasis.py` (products, grouped storage, chunked mode, PM-Basis on a known kernel), plus the three knot
+regressions below; `aj/stored_to_json.py` exports an operator from the Jones Recurrence cache in the integer format
+that `aj/compare_modp.py` reads.
+
+**The ladder's cells were mirrored.** `aj/ladder.py` builds the cells from the Newton polygon of (L−1)A(M, L) with a
+content margin, but the solver's shift index runs opposite to the L-exponent: cell b ↔ L-exponent deg_L − b. With the
+unreflected cells the operators' supports fell outside the cells for 5₁ and 6₁ (the polygon is symmetric only at its
+ends), no kernel existed, and the solver correctly reported no exact row. Reflected, the ladder reproduces:
+
+| knot | cells | windows | time | peak RSS | result |
+|---|---|---|---|---|---|
+| 5₂ (`4 --dmax=13 --windows=14`) | 70 | 14 | 6 s | — | 262 terms, ≡ `out/5_2_pm.json` and the integer `out/5_2_recA.json` |
+| 5₁ (ladder, J ≤ 50) | 23 | 42 | 11 s | 2.1 GB | 16 terms, ≡ the cache operator |
+| 6₁ (ladder, J ≤ 50) | 82 | 39 | 74 s | 6.9 GB | 734 terms, ≡ `out/6_1_pm.json` and `out/6_1_recA.json` |
+
+(The earlier 6₁ timings of 318–670 s used 174 hand-made cells; the ladder's 82 SkeinA cells are the tighter set.)

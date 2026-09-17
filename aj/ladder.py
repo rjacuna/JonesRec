@@ -24,8 +24,9 @@ def cells_for(Ared, margin):
     cells = []
     for b in range(bmin, bmax + 1):
         js = [j for j in range(jmin, jmax + 1) if poly.contains((b, j))]
-        if js: cells += [(b, j) for j in range(min(js), max(js) + margin + 1)]
-    return cells, P.degree(L), P.degree(M) // 2
+        # the solver's shift index runs opposite to the L-exponent of A(M, L): cell b <-> L-exponent deg_L P - b
+        if js: cells += [(bmax - b, j) for j in range(min(js), max(js) + margin + 1)]
+    return sorted(cells), P.degree(L), P.degree(M) // 2
 os.makedirs('out/ladder', exist_ok=True)
 tsv = 'out/ladder.tsv'
 if not os.path.exists(tsv): open(tsv, 'w').write("knot\torder\tdegM2\tmargin\tcells\tNJ\twindows\tseconds\tmaxrss_GB\tresult\n")
