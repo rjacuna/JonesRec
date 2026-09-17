@@ -451,11 +451,35 @@ def solve_points_task(args):
     v = v * inv_mod(np.where(v[:, ref] == 0, 1, v[:, ref]), p)[:, None] % p
     return p, q, v, alive, 1
 
+def clear_denominator(p, qg, Y, ref, hold=24, verbose=True):
+    """When no cell of the operator is a monomial, the ratios u_c / u_ref are rational functions and no band fits.
+    Reconstruct their common denominator D (u_ref up to a unit and the content) by rational reconstruction of a few
+    witness cells (Cauchy interpolation, verified on held-out points), and multiply it out: (Y * D(q)) is then made of
+    Laurent polynomials.  Returns (Y cleared, deg D, D as int list) or None."""
+    from sage.all import GF, PolynomialRing, lcm
+    R = PolynomialRing(GF(p), 'x'); x = R.gen(); n = qg.shape[0]; fit, held = n - hold, hold
+    ncell = Y.shape[1]; step = max(1, ncell // 7)
+    witness = [c for c in range(0, ncell, step) if c != ref and np.count_nonzero(Y[:, c]) > 0.9 * n][:8]
+    D = R(1); used = 0
+    for c in witness:
+        pts = [(int(qg[i]), int(Y[i, c])) for i in range(fit)]
+        F = R.lagrange_polynomial(pts); M = R.prod(x - a for a, _ in pts)
+        try: num, den = F.rational_reconstruction(M, fit // 2 - 1, fit // 2 - 1)
+        except Exception: continue
+        okh = all(den(int(qg[i])) != 0 and num(int(qg[i])) == Y[i, c] * den(int(qg[i])) for i in range(fit, n))
+        if not okh: continue
+        D = lcm(D, den.monic()); used += 1
+        if used >= 4: break
+    if used == 0: return None
+    Dv = np.array([int(D(int(g))) for g in qg], dtype=np.int64)
+    if verbose: print("  p=%d: common denominator of degree %d cleared (%d witness cells verified on %d held-out points)" % (p, D.degree(), used, held), flush=True)
+    return Y * Dv[:, None] % p, int(D.degree())
+
 def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None):
     """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
     Returns ({(b, j, e): c} primitive integer operator, info)."""
     ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
-    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band
+    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False
     while True:
         es = list(range(ELO, EHI + 1)); npts = len(es) + 8
         if npts > MAX_POINTS:
@@ -482,12 +506,25 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
                     qs.append(qc[alive]); vs.append(vc[alive])
             qg = np.concatenate(qs); Y = np.concatenate(vs)
             if qg.shape[0] < npts: raise RuntimeError("only %d/%d good points at p=%d" % (qg.shape[0], npts, p))
+            if clear:
+                cl = clear_denominator(p, qg, Y, ref, verbose=verbose)
+                if cl is None:
+                    if verbose: print("  p=%d: denominator reconstruction failed" % p, flush=True)
+                    widen = True; fails += 1; break
+                Y, degD = cl
+                if degD > EHI - band0[1]:           # first time (or a larger denominator): make room for the numerators
+                    ELO, EHI = band0[0] - degD, band0[1] + degD; widen = 'reset'; break
             X, ok = vandermonde_solve(qg[:npts], Y[:npts], es, p)
+            if not ok and not clear and fails >= 1:
+                # ratios not Laurent with this reference: try clearing a common denominator before giving up on it
+                cl = clear_denominator(p, qg, Y, ref, verbose=verbose)
+                if cl is not None:
+                    clear = True; _, degD = cl; ELO, EHI = band0[0] - degD, band0[1] + degD; widen = 'reset'; fails = 0; break
             if not ok:
                 fails += 1
                 if fails >= 3 and refs is not None and len(refs) > 1:
                     # three consecutive failures: the reference cell is probably not a monomial; next candidate, band reset
-                    refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; fails = 0
+                    refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; fails = 0; clear = False
                     if verbose: print("  p=%d: interpolation keeps failing: switching the reference cell to (b, j) = %s" % (p, cells[ref]), flush=True)
                     widen = 'reset'; break
                 if verbose: print("  p=%d: interpolation does not extend to the spare points: widening the band" % p, flush=True)
@@ -501,7 +538,7 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
             if verbose: print("  support [%d, %d] touches the band guard or %d rational reconstructions failed: widening" % (min(supp) if supp else 0, max(supp) if supp else 0, fails), flush=True)
         if widen == 'reset': continue
         w = max(16, len(es) // 4); ELO, EHI = ELO - w, EHI + w
-    info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u)}
+    info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u), 'denominator_cleared': clear}
     return u, info
 
 
