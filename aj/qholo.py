@@ -322,29 +322,36 @@ def engine_points_task(args):
     out = mj.jones_at_points(word, m, route, p, apts, nmax, nmin=nmin)
     return p, apts, out
 
-def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir='out/qholo', verbose=True):
+def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir='out/qholo', verbose=True, chunk=48):
     """J(N)|_q for N = 1..nmax at the points q = a^-4: honest values evaluated exactly for N <= NJ, the skein engine for
-    the rest (cached per prime and point set in out/qholo)."""
-    q = pow_mod(apts, p - 1 - 4, p); NJ = len(J)
-    out = np.zeros((nmax, apts.shape[0]), dtype=np.int64); out[:NJ] = eval_laurent(J, q, p)[:nmax]
+    the rest.  Engine values are cached per (knot, prime) in out/qholo and reused point by point (the engine's cost per
+    chunk is overhead-bound, so chunks of ~48 points cost little more than one point)."""
+    q = pow_mod(apts, p - 1 - 4, p); NJ = len(J); K = apts.shape[0]
+    out = np.zeros((nmax, K), dtype=np.int64); out[:NJ] = eval_laurent(J, q, p)[:nmax]
     if nmax <= NJ: return q, out
-    os.makedirs(cache_dir, exist_ok=True)
-    key = '%s/%s_p%d_h%08x.npz' % (cache_dir, knot, p, hash(tuple(int(a) for a in apts)) & 0xffffffff)
-    have = None
+    os.makedirs(cache_dir, exist_ok=True); key = '%s/%s_p%d_engine.npz' % (cache_dir, knot, p)
+    ca, cJ = (np.zeros(0, dtype=np.int64), np.zeros((0, 0), dtype=np.int64))
     if os.path.exists(key):
-        z = np.load(key)
-        if np.array_equal(z['a'], apts) and z['J'].shape[0] >= nmax: have = z['J']
-    if have is not None: out[NJ:] = have[NJ:nmax]; return q, out
-    word, m, route = knot_word(knot, meta); t0 = time.time()
-    chunks = [apts[s:s + 8] for s in range(0, len(apts), 8)]
-    tasks = [(knot, word, m, route, p, c, NJ, nmax) for c in chunks]
-    from multiprocessing import get_context
-    with get_context('fork').Pool(min(procs, len(tasks))) as pool:
-        for _, a_c, J_c in pool.imap_unordered(engine_points_task, tasks):
-            cols = np.searchsorted(apts, a_c) if np.all(np.diff(apts) > 0) else [int(np.nonzero(apts == a)[0][0]) for a in a_c]
-            out[NJ:, cols] = J_c[NJ:]
-    if verbose: print("  %s: skein engine J(%d..%d) at %d points, p=%d: %.0fs" % (knot, NJ + 1, nmax, len(apts), p, time.time() - t0), flush=True)
-    np.savez_compressed(key, a=apts, J=out); return q, out
+        z = np.load(key); ca, cJ = z['a'], z['J']
+    have = {int(a): i for i, a in enumerate(ca)}
+    missing = [i for i in range(K) if int(apts[i]) not in have or cJ.shape[0] < nmax]
+    if missing:
+        word, m, route = knot_word(knot, meta); t0 = time.time()
+        ma = apts[missing]; chunks = [ma[s:s + chunk] for s in range(0, len(ma), chunk)]
+        tasks = [(knot, word, m, route, p, c, NJ, nmax) for c in chunks]
+        from multiprocessing import get_context
+        new_a, new_J = [], []
+        with get_context('fork').Pool(min(procs, len(tasks))) as pool:
+            for _, a_c, J_c in pool.imap_unordered(engine_points_task, tasks): new_a.append(a_c); new_J.append(J_c)
+        new_a = np.concatenate(new_a); new_J = np.concatenate(new_J, axis=1)
+        new_J[:NJ] = eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]
+        if cJ.shape[0] >= nmax and cJ.shape[1]:
+            ca = np.concatenate([ca, new_a]); cJ = np.concatenate([cJ[:nmax], new_J], axis=1)
+        else: ca, cJ = new_a, new_J
+        np.savez_compressed(key, a=ca, J=cJ); have = {int(a): i for i, a in enumerate(ca)}
+        if verbose: print("  %s: skein engine J(%d..%d) at %d points, p=%d: %.0fs" % (knot, NJ + 1, nmax, len(ma), p, time.time() - t0), flush=True)
+    for i in range(K): out[NJ:, i] = cJ[NJ:nmax, have[int(apts[i])]]
+    return q, out
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -476,8 +483,8 @@ def cmd_recC(a):
     t0 = time.time(); C_exact = habiro_C_exact(J); print("  exact C(0..%d) in %.0fs" % (NJ - 1, time.time() - t0), flush=True)
     p = PRIMES[0]; mmax = 3 * nmax + 4
     # detection at two points
-    apts = kauffman_points(p, 2, mmax, seed=1); q, Jp = J_at_points(a.knot, J, meta, p, apts, nmax, a.procs)
-    Cp = habiro_C_at(Jp, q, p); corner_search.q = q
+    apts = kauffman_points(p, 2 if nmax == NJ else 48, mmax, seed=1); q, Jp = J_at_points(a.knot, J, meta, p, apts, nmax, a.procs)
+    q, Jp = q[:2], Jp[:, :2]; Cp = habiro_C_at(Jp, q, p); corner_search.q = q
     corner, proved, gaps = corner_search(Cp, p, a.max_order, a.max_degree)
     if corner is None:
         print("  no rec_C within order <= %d, degree <= %d; orders proved empty %s; data gaps %s" % (a.max_order, a.max_degree, proved, gaps)); return
@@ -485,7 +492,7 @@ def cmd_recC(a):
     if dim != 1: print("  corner kernel dimension %d: not handled (needs the canonical-slice extraction)" % dim); return
     cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]
     def seq_at(pp, npts):
-        ap = kauffman_points(pp, npts, mmax, seed=2); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax, a.procs)
+        ap = kauffman_points(pp, npts, mmax, seed=1); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax, a.procs)
         return qq, habiro_C_at(Jq, qq, pp)
     u, info = extract(a.knot, seq_at, cells, PRIMES[:a.primes], (-a.band, a.band), a.procs, label='rec_C(%s) order %d degree %d' % (a.knot, r, d),
                       nrows=min(nmax - r, len(cells) + NUSE_EXTRA))
@@ -511,14 +518,26 @@ def cmd_ahat(a):
         orient = a.orient if a.orient != 'auto' else (jones_orientation(a.knot, jf) or 'plain')
         cells, _, _ = cells_for(Ared, dM2, orient == 'mirror')
         print("%s: SkeinA cells: order %d, margin %d, %d cells, orientation %s" % (a.knot, order, dM2, len(cells), orient), flush=True)
-    nrows = len(cells) + NUSE_EXTRA; nmax = nrows + order + 2
-    rec = load_recC(a.knot) if nmax > NJ else None
-    if rec: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)
-    t0 = time.time(); mmax = 2 * nmax + 4
-    def seq_at(p, npts):
-        ap = kauffman_points(p, npts, mmax, seed=3); q = pow_mod(ap, p - 1 - 4, p); Jq = eval_laurent(J, q, p)
-        if nmax <= NJ: return q, Jq
-        Cq = habiro_C_at(Jq, q, p); Cq = extend_C_at(Cq, rec, q, p, nmax); return q, J_from_C_at(Cq, q, p, nmax)
+    rec = load_recC(a.knot) if os.path.exists('out/qholo/%s_recC.json' % a.knot) else None
+    t0 = time.time()
+    def make_seq_at(cells):
+        nrows = len(cells) + NUSE_EXTRA; nmax = nrows + order + 2; mmax = 2 * nmax + 4
+        if nmax > NJ and rec is None: raise ValueError("%d colours needed at the points, %d honest values and no certified rec_C" % (nmax, NJ))
+        def seq_at(p, npts):
+            ap = kauffman_points(p, npts, mmax, seed=3); q = pow_mod(ap, p - 1 - 4, p); Jq = eval_laurent(J, q, p)
+            if nmax <= NJ: return q, Jq
+            Cq = habiro_C_at(Jq, q, p); Cq = extend_C_at(Cq, rec, q, p, nmax); return q, J_from_C_at(Cq, q, p, nmax)
+        return seq_at, nrows, nmax
+    if a.margin_auto and not (a.order and a.qdeg):
+        # content margin by probing: widen the cells until the kernel at one point is nonzero (cheap: one nullspace)
+        for extra in range(0, 41, 2):
+            cells, _, _ = cells_for(Ared, dM2 + extra, orient == 'mirror'); seq_at, nrows, nmax = make_seq_at(cells)
+            q, seq = seq_at(PRIMES[0], 2); dim = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], PRIMES[0], nrows)[0], PRIMES[0]).shape[0]
+            print("  margin %d (+%d): %d cells, kernel dimension %d at a point" % (dM2 + extra, extra, len(cells), dim), flush=True)
+            if dim: dM2 += extra; break
+        else: raise RuntimeError("no kernel up to margin +40")
+    seq_at, nrows, nmax = make_seq_at(cells)
+    if nmax > NJ: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)
     qdeg = max(j for (_, j) in cells); span = 8 * (qdeg + 1); band = (-(2 * span) // 3 - GUARD, span // 3 + GUARD) if not a.band else tuple(a.band)
     u, info = extract(a.knot, seq_at, cells, PRIMES[:a.primes], band, a.procs, label='Ahat(%s)' % a.knot)
     ok, nwin = annihilates_exactly(u, J)
@@ -533,7 +552,7 @@ def main():
     c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=8)
     c.add_argument('--max-degree', type=int, default=12); c.add_argument('--primes', type=int, default=3); c.add_argument('--procs', type=int, default=8); c.add_argument('--band', type=int, default=64)
     h = sub.add_parser('ahat'); h.add_argument('knot'); h.add_argument('--order', type=int, default=0); h.add_argument('--qdeg', type=int, default=0)
-    h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
+    h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--margin-auto', action='store_true'); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
     h.add_argument('--primes', type=int, default=3); h.add_argument('--procs', type=int, default=8)
     a = ap.parse_args()
     if a.cmd == 'recC': cmd_recC(a)

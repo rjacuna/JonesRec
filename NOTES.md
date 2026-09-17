@@ -409,3 +409,42 @@ ends), no kernel existed, and the solver correctly reported no exact row. Reflec
 | 6₁ (ladder, J ≤ 50) | 82 | 39 | 74 s | 6.9 GB | 734 terms, ≡ `out/6_1_pm.json` and `out/6_1_recA.json` |
 
 (The earlier 6₁ timings of 318–670 s used 174 hand-made cells; the ladder's 82 SkeinA cells are the tighter set.)
+
+## 10. The q-holonomic solver at points, ported onto the skein engine (2026-09-17, branch `qholo`)
+
+The Jones Recurrence project (`~/Projects/apoly/Jones Recurrence`, journals 2026-07-02 and 07-06) had replaced ore_algebra
+and every band search by one idea: a q-holonomic sequence specialised at q = g in GF(p) is a plain numerical sequence,
+and its annihilating operator at g is the nullspace of a (#windows × #cells) matrix, one scalar equation per colour.
+Detection of the corner (order, degree) is a rank jump at two points; extraction normalises the null vector by a monomial
+corner cell, collects it at as many points as the operator's q-band is wide, interpolates each cell by a Vandermonde
+solve, CRTs over primes and rationally reconstructs; the certificates are exact annihilation of every honest window over
+Z, the Laurent-extension oracle for rec_C, and the AJ slice.  The production scripts were `ahat_detect.py`,
+`ahat_extract.py` (numpy workers in `modp_batch.py`, primes < 2²³ because Sage's LinBox path needs them) and `qholo.py`.
+Their wall was colours: the pointwise system needs about as many colours as cells, and the only source beyond Levitt was
+rec_C, the Habiro-coefficient recurrence, which for 8₅ could not be pinned by the 14 available values.
+
+`aj/qholo.py` is that pipeline on this project's data with three changes.  (i) Colours come from the skein engine
+evaluated at points: `skein/modjones.py: jones_at_points` runs the closure at Kauffman points a with q = a⁻⁴ and never
+interpolates, so J₈₅(N) for N ≤ 120 at 64 points costs 222 s (cost per colour grows like N³–N⁴, per chunk it is
+overhead-bound: 2 points 13 s, 64 points 22 s at N ≤ 60).  rec_C is then detected and extracted from pointwise C(k),
+and rec_C at a point extends C, hence J, to any colour in scalar arithmetic — that is what feeds the Â nullspace.
+(ii) 31-bit primes with int64 elimination (products < 2⁶², reduced after every rank-one update), which halves the primes
+the CRT needs; `batched_nullspace` eliminates a block of points at once with a shared pivot profile (points are generic;
+deviants are dropped).  (iii) The cells for Â are SkeinA's polygon cells with the content margin and the Jones-test
+orientation (§9.5), not the full (order+1)(qdeg+1) box; translate slack (margin above the true content degree) shows up
+as a kernel of dimension 1 + slack and is removed by peeling the top j-layers of the cells — the pointwise form of the
+minimal-M-degree choice in `pmbasis.py`.  Everything is parallel over (prime, point-chunk) with a fork pool.
+
+Results (this laptop, 3 primes, 6–8 processes; every operator annihilates all honest windows exactly over Z):
+
+| knot | honest J | rec_C (order, qk-deg, monomials) | Â (order, qN-deg, monomials) | time | reference |
+|---|---|---|---|---|---|
+| 5₂ | 94 | (2, 3, 7) | (4, 13, 262) | 7 s + 3 s | = cache operator |
+| 6₁ | 50 | (2, 2, 7) | (5, 16, 734) | 2 s + 1 s | = PM-Basis result (74 s); cache's (5, 28) is non-minimal |
+| 6₂ | 60 | (5, 6, 41) | (6, 31, 3076) | 2 s + 5 s | = cache operator; PM-Basis took 658 s |
+| 7₂ | 40 | (3, 5, 24) | (6, 21, 1774) | 2 s + 2 s | cache's (6, 37, 4910) is non-minimal |
+| 8₁ | 40 | (3, 4, 24) | (7, 24, 3502) | 2 s + 4 s | cache's (7, 43, 10246) is non-minimal |
+
+Where the PM-Basis solver (§7–9) extracts its equations from the q-dependence of few colours (48 windows × ~10⁴
+q-powers for 6₂) and pays m^ω·σ polynomial-matrix algebra, the pointwise solver pays one small nullspace per point and
+gets its equations from colours, which rec_C makes free.  The ladder now has `--solver qholo`.

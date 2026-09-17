@@ -8,7 +8,7 @@ import sys, os, json, subprocess, re, time
 KNOTS = ['6_2', '6_3', '7_1', '7_2', '7_3', '7_4', '7_5', '7_6', '7_7', '8_1', '8_2', '8_3', '8_4']
 args = sys.argv[1:]
 def opt(name, default, typ=str): return typ(args[args.index(name) + 1]) if name in args else default
-DRY = '--dry-run' in args; knots = opt('--knots', ','.join(KNOTS)).split(','); NMAX = opt('--nmax', 0, int); MEM = opt('--mem', '8e7'); ORIENT = opt('--orient', 'auto'); SIGX = opt('--sigma-extra', 800, int); MARGX = opt('--margin-extra', 0, int)
+DRY = '--dry-run' in args; knots = opt('--knots', ','.join(KNOTS)).split(','); NMAX = opt('--nmax', 0, int); MEM = opt('--mem', '8e7'); ORIENT = opt('--orient', 'auto'); SIGX = opt('--sigma-extra', 800, int); MARGX = opt('--margin-extra', 0, int); SOLVER = opt('--solver', 'pmbasis'); HONEST = opt('--honest', 30, int)
 sys.path.insert(0, 'aj'); from knotcells import apoly, cells_for, jones_orientation, stored_orientation, SKEINA, BIN, R, M, L
 os.makedirs('out/ladder', exist_ok=True)
 tsv = 'out/ladder.tsv'
@@ -29,12 +29,25 @@ for knot in knots:
     print("%s: order %d (deg_L A = %d), deg_{M^2} A = %d, margin %d -> %d cells, dmax %d; J up to %d, fit windows %d; orientation %s%s" % (
         knot, order, order - 1, dM2 - MARGX, dM2, len(cells), dP + dM2, NJ, W, orient, '' if len(orients) == 1 else ' (decided once J values exist, else both)'), flush=True)
     if DRY: continue
-    if NJ < (NMAX or (60 if NJ == 0 else 0)):
+    if SOLVER != 'qholo' and NJ < (NMAX or (60 if NJ == 0 else 0)):
         jfile = 'out/ladder/%s_cjones.json' % knot
         subprocess.run(['sage', '-python', 'skein/modjones.py', '--bridge', knot, '--crossings', knot.split('_')[0], '--nmax', str(NMAX or 60), '--jobs', '2', '--out', jfile], check=True)
         NJ = NMAX or 60
     W = NJ - order - 6
     orient, orients = decide()
+    if SOLVER == 'qholo':
+        # honest polynomial values (for the exact certificates) only to --honest (default 30); the engine supplies the
+        # rest pointwise
+        if NJ < HONEST:
+            jfile = 'out/ladder/%s_cjones.json' % knot
+            subprocess.run(['sage', '-python', 'skein/modjones.py', '--bridge', knot, '--crossings', knot.split('_')[0], '--nmax', str(HONEST), '--jobs', '2', '--out', jfile], check=True); NJ = HONEST
+        t0 = time.time(); logs = ''
+        for cmd in (['recC', knot, '--nmax', str(NMAX or NJ), '--procs', '8'], ['ahat', knot, '--orient', orient, '--margin-extra', str(MARGX), '--margin-auto', '--procs', '8']):
+            r = subprocess.run(['sage', '-python', 'aj/qholo.py'] + cmd, capture_output=True, text=True); logs += r.stdout + r.stderr
+        dt = time.time() - t0; open('out/ladder/%s_qholo.log' % knot, 'w').write(logs)
+        res = re.search(r'Ahat\(%s\): (.*)' % knot, logs); res = res.group(1) if res else 'no result'
+        open(tsv, 'a').write("%s\t%d\t%d\t%d\t%d\t%d\t%d\t%.0f\t%.2f\t%s\t%s\n" % (knot, order, dM2 - MARGX, dM2, len(cells), NJ, W, dt, float('nan'), orient, 'qholo: ' + res))
+        print("   -> qholo: %.0f s: %s" % (dt, res), flush=True); continue
     for orient in orients:
         cells, _, _ = cells_for(Ared, dM2, orient == 'mirror'); json.dump(cells, open(cfile, 'w'))
         cmd = ['/usr/bin/time', '-l', 'sage', '-python', 'aj/pmbasis.py', jfile, str(order), '--dmax=%d' % (dP + dM2), '--cells=%s' % cfile, '--windows=%d' % W,
