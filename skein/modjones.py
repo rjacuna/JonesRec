@@ -525,3 +525,22 @@ if __name__ == '__main__':
               (", %d recurrence fallbacks" % FALLBACKS[0]) if FALLBACKS[0] else ""), flush=True)
         if args.out:
             json.dump({'word': word, 'strands': m, 'route': route, 'values': results}, open(args.out, 'w'), indent=1)
+
+# ----------------------------------------------------------------------------------------------
+def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0):
+    """Pointwise generator for the q-holonomic solver: J_K(N)/[N] (unknot = 1, q = A^-4) for N = 1..nmax at the
+    Kauffman points A = apts (int64 array in GF(p)); returns an int64 array (nmax, K) with row N-1 = J(N) at q = A^-4.
+    No interpolation: each colour costs one closure evaluation per point (cost grows like N^4 for the 3-braid route)."""
+    apts = np.asarray(apts, dtype=np.int64); K = len(apts)
+    w = plat_writhe(word) if route == 'plat' else sum(1 if l > 0 else -1 for l in word)
+    out = np.empty((nmax, K), dtype=np.int64)
+    for s in range(0, K, chunk):
+        mp = ModPoints(p, apts[s:s + chunk])
+        for N in range(nmin + 1, nmax + 1):
+            n = N - 1
+            if route == 'plat': val = plat_closure_fast(mp, word, n)
+            else: val = markov_closure_fast(mp, word, n) if m == 3 else markov_closure_mod(mp, word, m, n)
+            J = mp.mul(val, mp.apow(-w * n * (n + 2)))
+            if (n * (w + 1)) % 2: J = mp.neg(J)
+            out[N - 1, s:s + chunk] = mp.mul(J, mp.inv(mp.qint(N)))
+    return out

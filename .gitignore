@@ -3,3 +3,4 @@ out/*.log
 __pycache__/
 out/ladder/ck_*
 out/*_cjones_ext.json
+out/qholo/*.npz

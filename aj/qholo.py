@@ -1,0 +1,543 @@
+"""q-holonomic solver at points: recurrences of q-holonomic sequences by specialising q -> g in GF(p).
+
+Port of the Jones Recurrence eval-at-g pipeline (ahat_detect / ahat_extract / modp_batch / qholo / derive_box in
+~/Projects/apoly/Jones Recurrence) onto the skein engine, with 31-bit primes and batched elimination over points:
+
+  * a sequence s(0), s(1), ... of Laurent polynomials in q is q-holonomic; an operator T = sum_{b<=r, j<=d} u_{bj}(q) x^j E^b
+    annihilates it iff  sum_{b,j} u_{bj}(q) q^{jk} s(k+b) = 0  for every window k >= 0 (x acts as q^k at index k, E shifts).
+    Two instances: s(k) = C(k), the Habiro coefficients (rec_C), and s(k) = J(k+1), the coloured Jones values (Ahat),
+    i.e. the meridian is M = q^{colour-1} as in the Jones Recurrence database and in aj/pmbasis.py.
+  * at a point q = g every cell (b, j) collapses to one unknown number and every window gives one scalar equation, so a
+    nullspace of a (#windows x #cells) matrix over GF(p) gives the operator at g up to a scalar; normalised by a monomial
+    corner cell, the per-cell values over many points are the values of Laurent polynomials, recovered by a Vandermonde
+    solve on a band of exponents, CRT over primes and rational reconstruction.  Colours are the cheap resource here:
+    the skein engine evaluates J(N) at points directly (no interpolation), and rec_C extends C(k), hence J(N), at a
+    point to any colour in scalar arithmetic.
+  * certificates: kernel dimension agreeing at every point; band guards; exact annihilation of every honest window over
+    Z (Sage/FLINT); for rec_C the Laurent-extension oracle (extending with the candidate must stay in Z[q, 1/q]).
+
+    sage -python aj/qholo.py recC KNOT [--nmax N] [--max-order R] [--max-degree D] [--primes k] [--procs P]
+    sage -python aj/qholo.py ahat KNOT [--order r --qdeg d | cells from SkeinA] [--primes k] [--procs P]
+"""
+import sys, os, json, time, math, argparse, random
+import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+MARGIN = 10          # extra windows beyond the unknown count in every detection / extraction system
+GUARD = 8            # the reconstructed exponent support must stay this far from the band edges
+NUSE_EXTRA = 60      # windows beyond the cell count for the Ahat nullspace (ahat_extract's choice)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# primes and points
+# ----------------------------------------------------------------------------------------------------------------------
+def _is_prime(n):
+    if n < 2 or n % 2 == 0: return n == 2
+    d = 3
+    while d * d <= n:
+        if n % d == 0: return False
+        d += 2
+    return True
+
+PRIMES = [c * (1 << 24) + 1 for c in range(127, 0, -1) if _is_prime(c * (1 << 24) + 1)]   # 31-bit, 2^24 | p-1
+
+def pow_mod(a, e, p):
+    """a^e mod p for an int64 array a and integer e >= 0."""
+    x = np.ones_like(a); b = a % p
+    while e:
+        if e & 1: x = x * b % p
+        b = b * b % p; e >>= 1
+    return x
+
+def inv_mod(a, p): return pow_mod(a, p - 2, p)
+
+def kauffman_points(p, count, mmax, seed):
+    """Kauffman points a in GF(p) with q = a^-4 pairwise distinct and q^m != 1 for 1 <= m <= mmax (no quantum integer,
+    Habiro factor or twist can vanish for colours up to ~mmax/3)."""
+    rng = random.Random(seed * 1000003 + p); apts, qs = [], set()
+    while len(apts) < count:
+        a = rng.randrange(2, p - 1); q = pow(a, p - 1 - 4, p)
+        if q in qs or q == 1: continue
+        x, ok = 1, True
+        for m in range(1, mmax + 1):
+            x = x * q % p
+            if x == 1: ok = False; break
+        if ok: qs.add(q); apts.append(a)
+    return np.array(apts, dtype=np.int64)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# sequences at points (all arrays (len, K) int64, values in [0, p))
+# ----------------------------------------------------------------------------------------------------------------------
+def eval_laurent(polys, q, p):
+    """polys: list of {e: c} integer Laurent polynomials -> (len(polys), K) values at the points q."""
+    K = q.shape[0]; emax = max((max(abs(e) for e in d) for d in polys if d), default=0)
+    pos = np.empty((emax + 1, K), dtype=np.int64); pos[0] = 1
+    for e in range(1, emax + 1): pos[e] = pos[e - 1] * q % p
+    qi = inv_mod(q, p); neg = np.empty((emax + 1, K), dtype=np.int64); neg[0] = 1
+    for e in range(1, emax + 1): neg[e] = neg[e - 1] * qi % p
+    out = np.zeros((len(polys), K), dtype=np.int64)
+    for i, d in enumerate(polys):
+        if not d: continue
+        es = np.fromiter(d.keys(), dtype=np.int64, count=len(d)); cs = np.fromiter((c % p for c in d.values()), dtype=np.int64, count=len(d))
+        pw = np.where(es[:, None] >= 0, pos[np.abs(es)], neg[np.abs(es)])          # (terms, K)
+        acc = np.zeros(K, dtype=np.int64)
+        for s in range(0, len(es), 4096): acc = (acc + (cs[s:s + 4096, None] * pw[s:s + 4096] % p).sum(axis=0)) % p
+        out[i] = acc
+    return out
+
+def habiro_C_at(J, q, p):
+    """Habiro coefficients at points: J (n, K) with J[N-1] = J(N)|_q -> C (n, K) with C[k] = C(k)|_q, from
+    J(N) = sum_{k<N} C(k) sigma_k(N), sigma_k(N) = prod_{j=1..k} (q^N + q^-N - q^j - q^-j)."""
+    n, K = J.shape; qi = inv_mod(q, p)
+    qp = np.empty((n + 1, K), dtype=np.int64); qn = np.empty((n + 1, K), dtype=np.int64); qp[0] = qn[0] = 1
+    for m in range(1, n + 1): qp[m] = qp[m - 1] * q % p; qn[m] = qn[m - 1] * qi % p
+    A = (qp + qn) % p                                            # A[N] = q^N + q^-N
+    C = np.zeros((n, K), dtype=np.int64)
+    for k in range(n):
+        N = k + 1
+        # sigma_kk(N) for kk = 0..k as a running product over j
+        pr = np.ones(K, dtype=np.int64); s = np.zeros(K, dtype=np.int64)
+        for kk in range(k):
+            s = (s + C[kk] * pr) % p
+            pr = pr * ((A[N] - qp[kk + 1] - qn[kk + 1]) % p) % p
+        C[k] = (J[k] - s) % p * inv_mod(pr, p) % p
+    return C
+
+def extend_C_at(C, rec, q, p, kmax):
+    """Extend C (n, K) to (kmax+1, K) with rec_C at the points: rec = (order r, cells {(b, j): {e: c}}), the identity
+    sum_{b<=r, j} u_{bj}(q) q^{jm} C(m+b) = 0 solved for C(m+r)."""
+    r, cells = rec; n, K = C.shape
+    jmax = max(j for (_, j) in cells)
+    U = {bj: eval_laurent([d], q, p)[0] for bj, d in cells.items()}         # u_{bj}(q) at the points
+    out = np.zeros((kmax + 1, K), dtype=np.int64); out[:n] = C
+    qm = pow_mod(q, n - r, p)                                                # q^m for the first new window m = n - r
+    for m in range(n - r, kmax + 1 - r):
+        qmj = [np.ones(K, dtype=np.int64)]
+        for j in range(1, jmax + 1): qmj.append(qmj[-1] * qm % p)
+        a = [np.zeros(K, dtype=np.int64) for _ in range(r + 1)]
+        for (b, j), u in U.items(): a[b] = (a[b] + u * qmj[j]) % p
+        s = np.zeros(K, dtype=np.int64)
+        for b in range(r): s = (s + a[b] * out[m + b]) % p
+        if np.any(a[r] == 0): raise ZeroDivisionError("rec_C leading coefficient vanishes at a point (window %d)" % m)
+        out[m + r] = (p - s) % p * inv_mod(a[r], p) % p
+        qm = qm * q % p
+    return out
+
+def J_from_C_at(C, q, p, nmax):
+    """J(N)|_q for N = 1..nmax from C (>= nmax, K): J(N) = sum_{k<N} C(k) sigma_k(N), vectorised over N."""
+    K = q.shape[0]; qi = inv_mod(q, p)
+    Ns = np.arange(1, nmax + 1)
+    qp = np.empty((nmax + 1, K), dtype=np.int64); qn = np.empty((nmax + 1, K), dtype=np.int64); qp[0] = qn[0] = 1
+    for m in range(1, nmax + 1): qp[m] = qp[m - 1] * q % p; qn[m] = qn[m - 1] * qi % p
+    A = (qp[1:] + qn[1:]) % p                                    # (nmax, K): q^N + q^-N
+    J = np.zeros((nmax, K), dtype=np.int64); pr = np.ones((nmax, K), dtype=np.int64)
+    for k in range(nmax):
+        live = Ns > k                                            # sigma_k(N) = 0 for k >= N
+        J[live] = (J[live] + C[k][None, :] * pr[live]) % p
+        pr = pr * ((A - qp[k + 1][None, :] - qn[k + 1][None, :]) % p) % p
+    return J
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# linear algebra mod p
+# ----------------------------------------------------------------------------------------------------------------------
+def rref_mod(A, p):
+    """RREF of an int64 matrix mod p (values < 2^31 so products fit int64). Returns (R, pivot columns)."""
+    A = A % p; R, C = A.shape; piv = []; r = 0
+    for col in range(C):
+        if r >= R: break
+        nz = np.nonzero(A[r:, col])[0]
+        if nz.size == 0: continue
+        pr = r + nz[0]
+        if pr != r: A[[r, pr]] = A[[pr, r]]
+        A[r] = A[r] * pow(int(A[r, col]), p - 2, p) % p
+        rows = np.nonzero(A[:, col])[0]; rows = rows[rows != r]
+        if rows.size: A[rows] = (A[rows] - np.outer(A[rows, col], A[r])) % p
+        piv.append(col); r += 1
+    return A, piv
+
+def nullspace_mod(A, p):
+    """Right nullspace basis of A mod p as an (dim, C) array."""
+    R, piv = rref_mod(A, p); C = A.shape[1]; pset = set(piv); free = [c for c in range(C) if c not in pset]
+    B = np.zeros((len(free), C), dtype=np.int64)
+    for t, f in enumerate(free):
+        B[t, f] = 1
+        for i, pc in enumerate(piv): B[t, pc] = (-R[i, f]) % p
+    return B
+
+def batched_nullspace(M, p):
+    """Nullspaces of a batch of matrices M (K, R, C) mod p sharing the generic pivot profile (points are generic).
+    Returns (basis (K, dim, C), alive mask): points whose profile deviates from the majority are marked dead."""
+    A = M % p; K, R, C = A.shape; piv = []; r = 0; alive = np.ones(K, dtype=bool); idx = np.arange(K)
+    for col in range(C):
+        if r >= R: break
+        nz = A[:, r:, col] != 0; has = nz.any(axis=1)
+        if has.sum() * 2 <= K:                                   # majority: free column
+            alive &= ~has; continue
+        alive &= has
+        pr = r + nz.argmax(axis=1); pr = np.where(has, pr, r)
+        rowr = A[idx, r].copy(); A[idx, r] = A[idx, pr]; A[idx, pr] = rowr
+        inv = inv_mod(np.where(A[:, r, col] == 0, 1, A[:, r, col]), p)
+        A[:, r] = A[:, r] * inv[:, None] % p
+        f = A[:, :, col].copy(); f[:, r] = 0
+        A = (A - f[:, :, None] * A[:, r, :][:, None, :]) % p
+        piv.append(col); r += 1
+    pset = set(piv); free = [c for c in range(C) if c not in pset]
+    B = np.zeros((K, len(free), C), dtype=np.int64)
+    for t, fcol in enumerate(free):
+        B[:, t, fcol] = 1
+        for i, pc in enumerate(piv): B[:, t, pc] = (-A[:, i, fcol]) % p
+    return B, alive
+
+def point_matrices(seq, cells, q, p, nrows):
+    """Annihilation matrices at the points: M[k, c] = q^{j k} seq[k + b] for cells c = (b, j), windows k < nrows.
+    seq: (>= nrows + max b, K). Returns (K, nrows, ncell)."""
+    K = q.shape[0]; jmax = max(j for (_, j) in cells)
+    qk = np.empty((nrows, K), dtype=np.int64); qk[0] = 1
+    for k in range(1, nrows): qk[k] = qk[k - 1] * q % p
+    qkj = [np.ones((nrows, K), dtype=np.int64)]
+    for j in range(1, jmax + 1): qkj.append(qkj[-1] * qk % p)
+    M = np.empty((nrows, len(cells), K), dtype=np.int64)
+    for c, (b, j) in enumerate(cells): M[:, c, :] = qkj[j] * seq[b:b + nrows] % p
+    return np.ascontiguousarray(M.transpose(2, 0, 1))
+
+def vandermonde_solve(q, Y, es, p):
+    """Coefficients c_e (e in es) with sum_e c_e q_i^e = Y[i, :] for the first len(es) points; returns (len(es), ncell)
+    and the residual check on the remaining points (True if they all agree)."""
+    n = len(es); qi = inv_mod(q, p)
+    V = np.empty((q.shape[0], n), dtype=np.int64)
+    for t, e in enumerate(es): V[:, t] = pow_mod(q, e, p) if e >= 0 else pow_mod(qi, -e, p)
+    R, piv = rref_mod(np.concatenate([V[:n], Y[:n] % p], axis=1), p)
+    if piv[:n] != list(range(n)): raise RuntimeError("singular Vandermonde system")
+    X = R[:n, n:]
+    ok = True
+    if q.shape[0] > n:
+        pred = np.zeros((q.shape[0] - n, Y.shape[1]), dtype=np.int64)
+        for t in range(n): pred = (pred + V[n:, t:t + 1] * X[t:t + 1, :] % p) % p
+        ok = np.array_equal(pred, Y[n:] % p)
+    return X, ok
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# CRT, rational reconstruction, exact certificates
+# ----------------------------------------------------------------------------------------------------------------------
+def crt_pair(residues, primes):
+    """residues: list over primes of int arrays (same shape) -> Python-int object array of CRT lifts in [0, prod)."""
+    from functools import reduce
+    Mtot = reduce(lambda a, b: a * b, primes); out = np.zeros(residues[0].shape, dtype=object)
+    for r, pi in zip(residues, primes):
+        Mi = Mtot // pi; yi = pow(Mi, pi - 2, pi); out = out + r.astype(object) * (Mi * yi)
+    return out % Mtot, Mtot
+
+def ratrec(x, Mtot):
+    """Rational reconstruction of x mod Mtot (Wang): (num, den) with |num|, den < sqrt(Mtot/2), or None."""
+    bound = math.isqrt(Mtot // 2)
+    r0, r1 = Mtot, x % Mtot; t0, t1 = 0, 1
+    while r1 > bound:
+        qq = r0 // r1; r0, r1 = r1, r0 - qq * r1; t0, t1 = t1, t0 - qq * t1
+    if t1 == 0 or abs(t1) > bound: return None
+    if t1 < 0: t1, r1 = -t1, -r1
+    return r1, t1
+
+def reconstruct_operator(residues, primes, cells, es):
+    """residues: list over primes of (len(es), ncell) int64 arrays -> {(b, j, e): integer coefficient} primitive."""
+    from math import gcd
+    X, Mtot = crt_pair(residues, primes); fails = 0; num = {}; den_l = 1
+    for t, e in enumerate(es):
+        for c, bj in enumerate(cells):
+            x = int(X[t, c])
+            if x == 0: continue
+            rr = ratrec(x, Mtot)
+            if rr is None: fails += 1; rr = ((x - Mtot) if x > Mtot // 2 else x, 1)
+            num[(bj[0], bj[1], e)] = rr; den_l = den_l * rr[1] // gcd(den_l, rr[1])
+    u = {k: n * (den_l // d) for k, (n, d) in num.items()}
+    g = 0
+    for v in u.values(): g = gcd(g, abs(v))
+    if g > 1: u = {k: v // g for k, v in u.items()}
+    return u, fails
+
+def to_sage(u):
+    """{(b, j, e): c} -> {(b, j): Laurent polynomial over ZZ}."""
+    from sage.all import LaurentPolynomialRing, ZZ
+    Rq = LaurentPolynomialRing(ZZ, 'q'); cells = {}
+    for (b, j, e), c in u.items(): cells[(b, j)] = cells.get((b, j), Rq(0)) + c * Rq.gen() ** e
+    return Rq, cells
+
+def annihilates_exactly(u, seq_polys):
+    """Exact check over Z: sum_{b,j} u_{bj}(q) q^{jk} s(k+b) = 0 for every window k of the honest sequence."""
+    Rq, cells = to_sage(u); q = Rq.gen(); r = max(b for (b, _) in cells)
+    S = [Rq(d) for d in seq_polys]
+    for k in range(len(S) - r):
+        acc = Rq(0)
+        for (b, j), ub in cells.items(): acc += ub * q ** (j * k) * S[k + b]
+        if acc != 0: return False, k
+    return True, len(S) - r
+
+def laurent_extension_ok(u, C_polys, steps=12):
+    """rec_C oracle: extending the honest C(k) with the candidate must stay in Z[q, 1/q] (spurious fits break at once)."""
+    from sage.all import PolynomialRing, QQ, ZZ
+    Rq, cells = to_sage(u); q = Rq.gen(); r = max(b for (b, _) in cells); P = PolynomialRing(QQ, 'q')
+    C = [Rq(d) for d in C_polys]
+    for m in range(len(C) - r, len(C) - r + steps):
+        a = [Rq(0) for _ in range(r + 1)]
+        for (b, j), ub in cells.items(): a[b] += ub * q ** (j * m)
+        rhs = -sum(a[b] * C[m + b] for b in range(r))
+        if a[r] == 0: return False
+        sh = min(a[r].exponents()); dn = P(a[r] * q ** (-sh)); shn = min(rhs.exponents()) if rhs != 0 else 0; nu = P(rhs * q ** (-shn))
+        quo, rem = nu.quo_rem(dn)
+        if rem != 0 or any(c.denominator() != 1 for c in quo.coefficients()): return False
+        C.append(Rq(quo) * q ** (shn - sh))
+    return True
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# knot data
+# ----------------------------------------------------------------------------------------------------------------------
+def load_J(knot):
+    """Honest J values {e: c} (Laurent dicts) for N = 1..NJ from out/<knot>_cjones.json (or the ladder copy), and the
+    braid/plat description for the skein engine."""
+    from import_cache import parse
+    for path in ('out/%s_cjones.json' % knot, 'out/ladder/%s_cjones.json' % knot):
+        if os.path.exists(path): break
+    else: raise FileNotFoundError("no J values for %s" % knot)
+    d = json.load(open(path)); vals = d['values']; NJ = max(int(k) for k in vals)
+    J = [parse(vals[str(N)]['J_normalised_q']) for N in range(1, NJ + 1)]
+    return J, (d.get('word'), d.get('strands'), d.get('route'))
+
+def knot_word(knot, meta):
+    """(word list, strands, route) for the skein engine: the braid recorded with the values, else the two-bridge plat."""
+    word, strands, route = meta
+    if word:
+        w = [int(x) for x in (word.split() if isinstance(word, str) else word)]
+        return w, int(strands or 3), route or 'braid'
+    import modjones as mj
+    pq = mj.BRIDGE[knot]; return mj.plat_word(mj.cont_frac_odd(*pq)), 4, 'plat'
+
+def engine_points_task(args):
+    """Pool task: J(N)|_q for N in (nmin, nmax] at a chunk of Kauffman points with the skein engine."""
+    knot, word, m, route, p, apts, nmin, nmax = args
+    import modjones as mj
+    out = mj.jones_at_points(word, m, route, p, apts, nmax, nmin=nmin)
+    return p, apts, out
+
+def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir='out/qholo', verbose=True):
+    """J(N)|_q for N = 1..nmax at the points q = a^-4: honest values evaluated exactly for N <= NJ, the skein engine for
+    the rest (cached per prime and point set in out/qholo)."""
+    q = pow_mod(apts, p - 1 - 4, p); NJ = len(J)
+    out = np.zeros((nmax, apts.shape[0]), dtype=np.int64); out[:NJ] = eval_laurent(J, q, p)[:nmax]
+    if nmax <= NJ: return q, out
+    os.makedirs(cache_dir, exist_ok=True)
+    key = '%s/%s_p%d_h%08x.npz' % (cache_dir, knot, p, hash(tuple(int(a) for a in apts)) & 0xffffffff)
+    have = None
+    if os.path.exists(key):
+        z = np.load(key)
+        if np.array_equal(z['a'], apts) and z['J'].shape[0] >= nmax: have = z['J']
+    if have is not None: out[NJ:] = have[NJ:nmax]; return q, out
+    word, m, route = knot_word(knot, meta); t0 = time.time()
+    chunks = [apts[s:s + 8] for s in range(0, len(apts), 8)]
+    tasks = [(knot, word, m, route, p, c, NJ, nmax) for c in chunks]
+    from multiprocessing import get_context
+    with get_context('fork').Pool(min(procs, len(tasks))) as pool:
+        for _, a_c, J_c in pool.imap_unordered(engine_points_task, tasks):
+            cols = np.searchsorted(apts, a_c) if np.all(np.diff(apts) > 0) else [int(np.nonzero(apts == a)[0][0]) for a in a_c]
+            out[NJ:, cols] = J_c[NJ:]
+    if verbose: print("  %s: skein engine J(%d..%d) at %d points, p=%d: %.0fs" % (knot, NJ + 1, nmax, len(apts), p, time.time() - t0), flush=True)
+    np.savez_compressed(key, a=apts, J=out); return q, out
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# detection: the corner (order, degree) by kernel dimensions at two points
+# ----------------------------------------------------------------------------------------------------------------------
+def corner_search(seq2, p, max_order, max_degree, verbose=True):
+    """seq2: (nvals, 2) values of the sequence at two points. Orders ascending with the full degree horizon; the first
+    (r, d) with a kernel (agreeing at both points) is the corner. Returns (corner or None, proved_empty, gaps)."""
+    nvals = seq2.shape[0]; proved, gaps = [], []
+    for r in range(1, max_order + 1):
+        d_ok = 0
+        for d in range(1, max_degree + 1):
+            need = (r + 1) * (d + 1) + r + MARGIN
+            if nvals < need: gaps.append((r, d, need)); break
+            cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]; W = nvals - r
+            Ms = point_matrices(seq2, cells, corner_search.q, p, W)
+            dims = [nullspace_mod(Ms[i], p).shape[0] for i in range(2)]
+            if dims[0] != dims[1]: gaps.append((r, d, 'point disagreement %s' % dims)); break
+            if dims[0] == 0: d_ok = d; continue
+            if verbose: print("  corner: order %d, degree %d, kernel dim %d (orders %s empty)" % (r, d, dims[0], proved), flush=True)
+            return (r, d, dims[0]), proved, gaps
+        if d_ok: proved.append((r, d_ok))
+    return None, proved, gaps
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# extraction at points: nullspaces, normalisation, interpolation
+# ----------------------------------------------------------------------------------------------------------------------
+def minimal_vector(B, cells, p):
+    """Translate slack: if the cells leave room above the operator's true qN-degree, x T, x^2 T, ... are kernel elements
+    too (x = qN acts as a left multiple).  The minimal element is the kernel vector vanishing on the top j-layers of the
+    cells; peel layers (per b the highest remaining j) until the kernel is one-dimensional.  B: (dim, ncell) -> (ncell,)
+    or None (dimension does not reach 1: a genuinely larger kernel, e.g. an amphichiral pair)."""
+    if B.shape[0] == 1: return B[0]
+    order = max(b for (b, _) in cells); jmax = {b: max(j for (bb, j) in cells if bb == b) for b in range(order + 1)}
+    layer = np.array([jmax[b] - j for (b, j) in cells]); t = 0
+    while B.shape[0] > 1 and t <= layer.max():
+        S = B[:, layer <= t] % p                                 # (dim, m): combinations y with y S = 0
+        Y = nullspace_mod(np.ascontiguousarray(S.T), p)          # (dim', dim)
+        if Y.shape[0] == 0: return None
+        B = Y @ B % p; t += 1
+    return B[0] if B.shape[0] == 1 else None
+
+def pick_ref(basis, cells, p):
+    """Reference cell for normalisation: a corner of the (b, j) support with maximal j first (the monomial-corner lesson),
+    nonzero in the kernel vector."""
+    order = max(b for (b, _) in cells)
+    pref = sorted(range(len(cells)), key=lambda c: (-cells[c][1], min(cells[c][0], order - cells[c][0]), cells[c][0]))
+    for c in pref:
+        if basis[c] % p: return c
+    raise RuntimeError("kernel vector vanishes on every cell")
+
+def solve_points_task(args):
+    """Pool task: normalised kernel vectors at a chunk of points. Returns (p, q (K,), vecs (K, ncell), alive mask)."""
+    p, q, seq, cells, nrows, ref = args
+    M = point_matrices(seq, cells, q, p, nrows)
+    B, alive = batched_nullspace(M, p)
+    v = np.zeros((q.shape[0], len(cells)), dtype=np.int64)
+    for i in range(q.shape[0]):
+        if not alive[i]: continue
+        vi = minimal_vector(B[i], cells, p)
+        if vi is None: alive[i] = False
+        else: v[i] = vi
+    alive &= v[:, ref] % p != 0
+    v = v * inv_mod(np.where(v[:, ref] == 0, 1, v[:, ref]), p)[:, None] % p
+    return p, q, v, alive, 1
+
+def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None):
+    """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
+    Returns ({(b, j, e): c} primitive integer operator, info)."""
+    ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
+    ELO, EHI = band; ref = None
+    while True:
+        es = list(range(ELO, EHI + 1)); npts = len(es) + 8
+        if verbose: print("  %s: %d cells, %d windows, band [%d, %d] (%d points per prime), primes %s" % (label, ncell, nrows, ELO, EHI, npts, primes), flush=True)
+        residues = []; t0 = time.time(); widen = False
+        for p in primes:
+            q, seq = seq_at(p, int(npts * 1.15) + 8)
+            if seq.shape[0] < nrows + order: raise ValueError("need %d colours at the points, have %d" % (nrows + order, seq.shape[0]))
+            if ref is None:   # probe one point for the kernel dimension and the reference cell
+                B = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p)
+                v0 = minimal_vector(B, cells, p)
+                if v0 is None: raise RuntimeError("kernel dimension %d at the probe point does not reduce to 1 by peeling j-layers" % B.shape[0])
+                ref = pick_ref(v0, cells, p)
+                if verbose: print("  kernel dimension %d at the probe point (translate slack %d); reference cell (b, j) = %s" % (B.shape[0], B.shape[0] - 1, cells[ref]), flush=True)
+            K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows, ref) for s in range(0, q.shape[0], K)]
+            from multiprocessing import get_context
+            qs, vs = [], []
+            with get_context('fork').Pool(min(procs, len(tasks))) as pool:
+                for _, qc, vc, alive, dim in pool.imap_unordered(solve_points_task, tasks):
+                    qs.append(qc[alive]); vs.append(vc[alive])
+            qg = np.concatenate(qs); Y = np.concatenate(vs)
+            if qg.shape[0] < npts: raise RuntimeError("only %d/%d good points at p=%d" % (qg.shape[0], npts, p))
+            X, ok = vandermonde_solve(qg[:npts], Y[:npts], es, p)
+            if not ok:
+                if verbose: print("  p=%d: interpolation does not extend to the spare points: widening the band" % p, flush=True)
+                widen = True; break
+            residues.append(X)
+            if verbose: print("  p=%d: %d points solved and interpolated (%.0fs)" % (p, npts, time.time() - t0), flush=True)
+        if not widen:
+            u, fails = reconstruct_operator(residues, primes, cells, es)
+            supp = [e for (_, _, e) in u]
+            if u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD and fails == 0: break
+            if verbose: print("  support [%d, %d] touches the band guard or %d rational reconstructions failed: widening" % (min(supp) if supp else 0, max(supp) if supp else 0, fails), flush=True)
+        w = max(16, len(es) // 4); ELO, EHI = ELO - w, EHI + w
+    info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u)}
+    return u, info
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# drivers
+# ----------------------------------------------------------------------------------------------------------------------
+def habiro_C_exact(J):
+    """Exact Habiro coefficients (Laurent dicts) from honest J values."""
+    from sage.all import LaurentPolynomialRing, ZZ, PolynomialRing, QQ
+    Rq = LaurentPolynomialRing(ZZ, 'q'); q = Rq.gen(); P = PolynomialRing(QQ, 'q')
+    Js = [Rq(d) for d in J]; C = []
+    for k in range(len(Js)):
+        N = k + 1; A = q ** N + q ** (-N); pr = Rq(1); s = Rq(0)
+        for kk in range(k): s += C[kk] * pr; pr *= (A - q ** (kk + 1) - q ** (-(kk + 1)))
+        num = Js[k] - s; sh = min(pr.exponents()); dn = P(pr * q ** (-sh)); shn = min(num.exponents()) if num != 0 else 0
+        quo, rem = P(num * q ** (-shn)).quo_rem(dn); assert rem == 0 and all(c.denominator() == 1 for c in quo.coefficients()), "C(%d) not Laurent" % k
+        C.append(Rq(quo) * q ** (shn - sh))
+    return [dict((int(e), int(c)) for e, c in d.dict().items()) for d in C]
+
+def cmd_recC(a):
+    J, meta = load_J(a.knot); NJ = len(J); nmax = max(a.nmax, NJ)
+    print("%s: %d honest J values%s" % (a.knot, NJ, '' if nmax == NJ else ', skein engine to N=%d' % nmax), flush=True)
+    t0 = time.time(); C_exact = habiro_C_exact(J); print("  exact C(0..%d) in %.0fs" % (NJ - 1, time.time() - t0), flush=True)
+    p = PRIMES[0]; mmax = 3 * nmax + 4
+    # detection at two points
+    apts = kauffman_points(p, 2, mmax, seed=1); q, Jp = J_at_points(a.knot, J, meta, p, apts, nmax, a.procs)
+    Cp = habiro_C_at(Jp, q, p); corner_search.q = q
+    corner, proved, gaps = corner_search(Cp, p, a.max_order, a.max_degree)
+    if corner is None:
+        print("  no rec_C within order <= %d, degree <= %d; orders proved empty %s; data gaps %s" % (a.max_order, a.max_degree, proved, gaps)); return
+    r, d, dim = corner
+    if dim != 1: print("  corner kernel dimension %d: not handled (needs the canonical-slice extraction)" % dim); return
+    cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]
+    def seq_at(pp, npts):
+        ap = kauffman_points(pp, npts, mmax, seed=2); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax, a.procs)
+        return qq, habiro_C_at(Jq, qq, pp)
+    u, info = extract(a.knot, seq_at, cells, PRIMES[:a.primes], (-a.band, a.band), a.procs, label='rec_C(%s) order %d degree %d' % (a.knot, r, d),
+                      nrows=min(nmax - r, len(cells) + NUSE_EXTRA))
+    ok, nwin = annihilates_exactly(u, C_exact); lau = ok and laurent_extension_ok(u, C_exact)
+    print("  rec_C(%s): order %d, qk-degree %d, %d q-monomials; annihilates all %d honest C windows: %s; Laurent extension: %s; %.0fs" % (a.knot, r, d, len(u), nwin, ok, lau, time.time() - t0), flush=True)
+    os.makedirs('out/qholo', exist_ok=True)
+    json.dump({'knot': a.knot, 'kind': 'C', 'order': r, 'degree': d, 'cells': [[b, j, e, c] for (b, j, e), c in sorted(u.items())], 'valid': bool(ok and lau), 'info': info, 'n_values': NJ}, open('out/qholo/%s_recC.json' % a.knot, 'w'))
+    print("  -> out/qholo/%s_recC.json (valid: %s)" % (a.knot, ok and lau))
+
+def load_recC(knot):
+    d = json.load(open('out/qholo/%s_recC.json' % knot)); assert d['valid'], "rec_C(%s) is not certified" % knot
+    cells = {}
+    for b, j, e, c in d['cells']: cells.setdefault((b, j), {})[e] = c
+    return d['order'], cells
+
+def cmd_ahat(a):
+    J, meta = load_J(a.knot); NJ = len(J)
+    if a.order and a.qdeg: cells = [(b, j) for b in range(a.order + 1) for j in range(a.qdeg + 1)]; order = a.order
+    else:
+        from knotcells import apoly, cells_for, jones_orientation, L, M
+        Ared = apoly(a.knot); order = Ared.degree(L) + 1; dM2 = Ared.degree(M) // 2 + a.margin_extra
+        jf = 'out/%s_cjones.json' % a.knot if os.path.exists('out/%s_cjones.json' % a.knot) else 'out/ladder/%s_cjones.json' % a.knot
+        orient = a.orient if a.orient != 'auto' else (jones_orientation(a.knot, jf) or 'plain')
+        cells, _, _ = cells_for(Ared, dM2, orient == 'mirror')
+        print("%s: SkeinA cells: order %d, margin %d, %d cells, orientation %s" % (a.knot, order, dM2, len(cells), orient), flush=True)
+    nrows = len(cells) + NUSE_EXTRA; nmax = nrows + order + 2
+    rec = load_recC(a.knot) if nmax > NJ else None
+    if rec: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)
+    t0 = time.time(); mmax = 2 * nmax + 4
+    def seq_at(p, npts):
+        ap = kauffman_points(p, npts, mmax, seed=3); q = pow_mod(ap, p - 1 - 4, p); Jq = eval_laurent(J, q, p)
+        if nmax <= NJ: return q, Jq
+        Cq = habiro_C_at(Jq, q, p); Cq = extend_C_at(Cq, rec, q, p, nmax); return q, J_from_C_at(Cq, q, p, nmax)
+    qdeg = max(j for (_, j) in cells); span = 8 * (qdeg + 1); band = (-(2 * span) // 3 - GUARD, span // 3 + GUARD) if not a.band else tuple(a.band)
+    u, info = extract(a.knot, seq_at, cells, PRIMES[:a.primes], band, a.procs, label='Ahat(%s)' % a.knot)
+    ok, nwin = annihilates_exactly(u, J)
+    print("  Ahat(%s): order %d, qN-degree %d, %d q-monomials in %d cells; annihilates all %d honest J windows (exact over Z): %s; %.0fs" % (
+        a.knot, max(b for (b, _, _) in u), max(j for (_, j, _) in u), len(u), len({(b, j) for (b, j, _) in u}), nwin, ok, time.time() - t0), flush=True)
+    os.makedirs('out/qholo', exist_ok=True)
+    json.dump({'knot': a.knot, 'kind': 'A', 'order': int(order), 'coefficients': [[b, j, e, c] for (b, j, e), c in sorted(u.items())], 'valid': bool(ok), 'info': info, 'n_values': NJ, 'cells': cells}, open('out/qholo/%s_ahat.json' % a.knot, 'w'))
+    print("  -> out/qholo/%s_ahat.json (valid: %s)" % (a.knot, ok))
+
+def main():
+    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd')
+    c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=8)
+    c.add_argument('--max-degree', type=int, default=12); c.add_argument('--primes', type=int, default=3); c.add_argument('--procs', type=int, default=8); c.add_argument('--band', type=int, default=64)
+    h = sub.add_parser('ahat'); h.add_argument('knot'); h.add_argument('--order', type=int, default=0); h.add_argument('--qdeg', type=int, default=0)
+    h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
+    h.add_argument('--primes', type=int, default=3); h.add_argument('--procs', type=int, default=8)
+    a = ap.parse_args()
+    if a.cmd == 'recC': cmd_recC(a)
+    elif a.cmd == 'ahat': cmd_ahat(a)
+    else: print(__doc__)
+
+if __name__ == '__main__': main()
