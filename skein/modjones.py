@@ -516,6 +516,11 @@ if __name__ == '__main__':
             print("N=%d: interpolation failed on the --qdeg window, retrying with Le's bound" % N, flush=True)
             E = degree_bound(N, c); lo, hi = -E, E
             out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow)
+        for widen in (2, 4, 8):          # asymmetric supports (torus knots) can exceed the symmetric Le window: widen
+            if out is not None: break
+            E = degree_bound(N, c) * widen; lo, hi = -E, E
+            print("N=%d: interpolation failed, retrying with the window widened %dx" % (N, widen), flush=True)
+            out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow)
         if out is None: print("N=%d: interpolation failed (raise the degree bound)" % N); break
         P, nprimes = out
         dt = time.time() - t0

@@ -45,7 +45,7 @@ for knot in knots:
         for cmd in (['recC', knot, '--nmax', str(NMAX or NJ), '--procs', '8'], ['ahat', knot, '--orient', orient, '--margin-extra', str(MARGX), '--margin-auto', '--procs', '8']):
             r = subprocess.run(['sage', '-python', 'aj/qholo.py'] + cmd, capture_output=True, text=True); logs += r.stdout + r.stderr
         dt = time.time() - t0; open('out/ladder/%s_qholo.log' % knot, 'w').write(logs)
-        res = re.search(r'Ahat\(%s\): (.*)' % knot, logs); res = res.group(1) if res else 'no result'
+        res = re.search(r'Ahat\(%s\): (order .*)' % knot, logs); res = res.group(1) if res else 'no result'
         open(tsv, 'a').write("%s\t%d\t%d\t%d\t%d\t%d\t%d\t%.0f\t%.2f\t%s\t%s\n" % (knot, order, dM2 - MARGX, dM2, len(cells), NJ, W, dt, float('nan'), orient, 'qholo: ' + res))
         print("   -> qholo: %.0f s: %s" % (dt, res), flush=True); continue
     for orient in orients:
