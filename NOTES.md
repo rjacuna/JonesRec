@@ -448,3 +448,22 @@ Results (this laptop, 3 primes, 6–8 processes; every operator annihilates all 
 Where the PM-Basis solver (§7–9) extracts its equations from the q-dependence of few colours (48 windows × ~10⁴
 q-powers for 6₂) and pays m^ω·σ polynomial-matrix algebra, the pointwise solver pays one small nullspace per point and
 gets its equations from colours, which rec_C makes free.  The ladder now has `--solver qholo`.
+
+### 10.1 The MLX fork and the engine at points (2026-09-17, branch `mlx`)
+
+Measured on the batched modular GEMM alone (180 points, B×B matrices), the Metal path with 8-bit limbs in fp32, int32
+group sums and one compiled int64 recombination is exact and 3–4× faster than the CPU (B=150: 16 ms against 54 ms
+single-thread, 43 ms with 8 threads).  Inside the engine that gain is invisible below B≈100: the per-call GPU
+synchronisation costs more than the small products save (4₁ as a 3-braid, N ≤ 40, 180 points: 6.5 s CPU, 9.9 s MLX;
+6₃ end to end 26 s CPU, 30 s MLX).  The fork is therefore opt-in (`MJ_BACKEND=mlx`) for the large-B regime.
+
+Profiling with small cases (N ≤ 40, 180 points) showed the real fixed cost of the Markov route to be the 6j
+construction's scalar-vector arithmetic: per table row two modular inversions by exponentiation, a 3×3 Cramer solve
+and four tetrahedral sums.  Since the reference entries live in the three lowest columns, where the sums have at most
+three terms, the construction was rewritten: tetrahedra batched over all tables of a colour (`tet_batch`,
+`sixj_tables_batch`), Cramer vectorised over rows, all inversions of a colour in one Montgomery batch, only the row
+recurrence sequential — bit-identical to the row-by-row version on every case, no fallbacks.  The engine's 6j share
+fell from 0.43 s to 0.04 s on the 4₁ profile; what remains is products (30%), tetrahedra (17%) and the row loops.
+
+Frontier through the pointwise solver (plat colours from the engine, 300 per knot, seconds each): 7₁ Â (2, 10, 16
+monomials); 7₃ rec_C (10, 16, 803 monomials, band ±216, 400 s) and Â (7, 52, 9336 monomials, 27 s), both new.

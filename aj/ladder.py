@@ -41,10 +41,11 @@ for knot in knots:
         if NJ < HONEST:
             jfile = 'out/ladder/%s_cjones.json' % knot
             subprocess.run(['sage', '-python', 'skein/modjones.py', '--bridge', knot, '--crossings', knot.split('_')[0], '--nmax', str(HONEST), '--jobs', '2', '--out', jfile], check=True); NJ = HONEST
-        t0 = time.time(); logs = ''
-        for cmd in (['recC', knot, '--nmax', str(NMAX or NJ), '--procs', '8'], ['ahat', knot, '--orient', orient, '--margin-extra', str(MARGX), '--margin-auto', '--procs', '8']):
-            r = subprocess.run(['sage', '-python', 'aj/qholo.py'] + cmd, capture_output=True, text=True); logs += r.stdout + r.stderr
-        dt = time.time() - t0; open('out/ladder/%s_qholo.log' % knot, 'w').write(logs)
+        t0 = time.time(); logf = 'out/ladder/%s_qholo.log' % knot
+        with open(logf, 'w') as f:   # streamed live, so progress is visible while the solver runs
+            for cmd in (['recC', knot, '--nmax', str(NMAX or NJ), '--procs', '8'], ['ahat', knot, '--orient', orient, '--margin-extra', str(MARGX), '--margin-auto', '--procs', '8']):
+                subprocess.run(['sage', '-python', 'aj/qholo.py'] + cmd, stdout=f, stderr=subprocess.STDOUT, text=True, env=dict(os.environ, PYTHONUNBUFFERED='1'))
+        logs = open(logf).read(); dt = time.time() - t0
         res = re.search(r'Ahat\(%s\): (order .*)' % knot, logs); res = res.group(1) if res else 'no result'
         open(tsv, 'a').write("%s\t%d\t%d\t%d\t%d\t%d\t%d\t%.0f\t%.2f\t%s\t%s\n" % (knot, order, dM2 - MARGX, dM2, len(cells), NJ, W, dt, float('nan'), orient, 'qholo: ' + res))
         print("   -> qholo: %.0f s: %s" % (dt, res), flush=True); continue
