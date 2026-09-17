@@ -26,7 +26,18 @@ PRIMES = [2147483647, 2147483629, 2147483587, 2147483579, 2147483563, 2147483549
           2147483489, 2147483477, 2147483423, 2147483399]
 
 def inv_vec(x, p):
-    e = p - 2; r = np.ones_like(x); b = x % p
+    """Modular inverses of an int64 array (nonzero entries).  Large arrays use Montgomery's batch trick along the first
+    axis: one exponentiation per column of the last row of prefix products, three multiplications per element."""
+    x = x % p
+    if x.ndim >= 2 and x.shape[0] >= 8:
+        T = x.shape[0]; pre = np.empty_like(x); pre[0] = x[0]
+        for i in range(1, T): pre[i] = pre[i - 1] * x[i] % p
+        inv = inv_vec(pre[-1], p); out = np.empty_like(x)
+        for i in range(T - 1, 0, -1):
+            out[i] = inv * pre[i - 1] % p; inv = inv * x[i] % p
+        out[0] = inv
+        return out
+    e = p - 2; r = np.ones_like(x); b = x
     while e:
         if e & 1: r = (r * b) % p
         b = (b * b) % p; e >>= 1
@@ -285,7 +296,7 @@ def tet_batch(mp, lab, kmax_allowed=6):
     bj = np.stack([(b + d + e + f) // 2, (a + c + e + f) // 2, (a + b + c + d) // 2], axis=1)              # (T, 3)
     m = ai.max(axis=1); M = bj.min(axis=1); rng = M - m
     adm_ = rng >= 0; ok = adm_ & (rng <= kmax_allowed)
-    L = int(max(bj.max() + 2, lab.max() + 1)); Q, Qi = qfact_tables(mp, L)
+    L = int(max(bj.max() + 2, lab.max() + 1)); L = max(L, mp.qftab_L) if hasattr(mp, 'qftab_L') else L; Q, Qi = qfact_tables(mp, L)
     def g(tab, idx): return tab[np.clip(idx, 0, L)]
     I = np.ones((T, K), dtype=np.int64)
     for j_ in range(3):
@@ -322,12 +333,12 @@ def sixj_rows_fast(mp, n, j):
     if not ok.all():
         for t_ in np.nonzero(~ok)[0]: vals[t_] = mp.tet(*[int(x) for x in lab[t_]])
     # recouple = tet * Delta_e / (theta(n,n,e) theta(n,j,e)): per-column factors, one batched inversion
-    th = np.stack([mp.mul(mp.theta(n, n, e), mp.theta(n, j, e)) for e in es]); thi = inv_vec(th, p)          # (Bp, K)
-    De = np.stack([mp.Delta(e) for e in es]); colf = De * thi % p                                            # (Bp, K)
-    ref = vals[:B * 4].reshape(B, 4, K) * colf[cols][None] % p                                              # U[c, cols]
-    U = np.zeros((B, Bp, K), dtype=np.int64)
-    U[0] = vals[B * 4:B * 4 + Bp] * colf % p; U[1] = vals[B * 4 + Bp:] * colf % p
+    th = np.stack([mp.mul(mp.theta(n, n, e), mp.theta(n, j, e)) for e in es])                                # (Bp, K)
+    De = np.stack([mp.Delta(e) for e in es])
     x = np.stack([mp.add(mp.apow(2 * e + 2), mp.apow(-2 * e - 2)) for e in es])                              # (Bp, K)
+    # the recurrence coefficients are invariant under the per-column scaling U[c, e] -> U[c, e] * colf[e] (it acts on
+    # every row alike), so Cramer runs on the unscaled tetrahedra and the scaling is applied afterwards
+    ref = vals[:B * 4].reshape(B, 4, K)
     A1 = ref[2:, :3]; B1 = ref[1:-1, :3]; G1 = ref[:-2, :3]; R1 = x[list(sel)][None] * B1 % p               # (B-2, 3, K)
     def det3(c0, c1, c2):
         return ((c0[:, 0] * (c1[:, 1] * c2[:, 2] - c1[:, 2] * c2[:, 1]) % p) - (c0[:, 1] * (c1[:, 0] * c2[:, 2] % p - c1[:, 2] * c2[:, 0] % p) % p)
@@ -339,8 +350,13 @@ def sixj_rows_fast(mp, n, j):
         return (t1 - t2 + t3) % p
     D = det3m(A1, B1, G1); Da = det3m(R1, B1, G1); Db = det3m(A1, R1, G1); Dg = det3m(A1, B1, R1)
     bad_rows = ((D == 0) | (Da == 0)).any(axis=1)
-    Dinv = inv_vec(np.where(D == 0, 1, D), p); ca = Da * Dinv % p; cb = Db * Dinv % p; cg = Dg * Dinv % p
-    cainv = inv_vec(np.where(ca == 0, 1, ca), p)
+    # one batched inversion for the column factors, the determinants and the leading coefficients (Da/D inverted as D/Da)
+    inv_all = inv_vec(np.concatenate([th, np.where(D == 0, 1, D), np.where(Da == 0, 1, Da)]), p)
+    thi = inv_all[:Bp]; Dinv = inv_all[Bp:Bp + B - 2]; Dainv = inv_all[Bp + B - 2:]
+    colf = De * thi % p; ref = ref * colf[cols][None] % p                                                    # U[c, cols]
+    U = np.zeros((B, Bp, K), dtype=np.int64)
+    U[0] = vals[B * 4:B * 4 + Bp] * colf % p; U[1] = vals[B * 4 + Bp:] * colf % p
+    ca = Da * Dinv % p; cb = Db * Dinv % p; cg = Dg * Dinv % p; cainv = D * Dainv % p
     direct = lambda c, e: mp.recouple(n, n, c, n, j, e)
     for a in range(2, B):
         i = a - 2
@@ -358,6 +374,69 @@ def sixj_rows_fast(mp, n, j):
         U[a] = row
     return cs, es, U
 
+def sixj_tables_batch(mp, n, js, tuple_budget=24000):
+    """All 6j tables {n n c; n j e} of a colour for the labels js, with the tetrahedra and the inversions batched across
+    tables (groups of tables up to tuple_budget tetrahedra); the row recurrences stay per table.  Fills mp.sixj_cache[j]
+    = (cs, es, U) exactly as sixj_rows would."""
+    p = mp.p; K = mp.K; mp.sixj_cache = {}
+    specs = []
+    for j in js:
+        cs = [c for c in range(0, 2 * n + 1, 2) if adm(c, n, j)]; es = [e for e in range(0, 2 * n + 1, 2) if adm(n, e, j)]
+        if len(cs) <= 2 or len(es) < 4: mp.sixj_cache[j] = sixj_rows(mp, n, j); continue
+        specs.append((j, cs, es))
+    i = 0
+    while i < len(specs):
+        batch, count = [], 0
+        while i < len(specs) and (not batch or count + 4 * len(specs[i][1]) + 2 * len(specs[i][2]) <= tuple_budget):
+            batch.append(specs[i]); count += 4 * len(specs[i][1]) + 2 * len(specs[i][2]); i += 1
+        labs, offs = [], []
+        for j, cs, es in batch:
+            sel = (0, 1, 2); ver = len(es) - 1; cols = list(sel) + [ver]
+            offs.append(len(labs))
+            labs += [(n, j, c, n, n, es[b]) for c in cs for b in cols] + [(n, j, cs[a], n, n, e) for a in (0, 1) for e in es]
+        lab = np.array(labs, dtype=np.int64); vals, ok = tet_batch(mp, lab)
+        for t_ in np.nonzero(~ok)[0]: vals[t_] = mp.tet(*[int(x) for x in lab[t_]])
+        # per table: reference entries, Cramer determinants; gather everything to invert
+        per = []; to_inv = []
+        for (j, cs, es), off in zip(batch, offs):
+            B, Bp = len(cs), len(es); sel = (0, 1, 2); ver = Bp - 1; cols = list(sel) + [ver]
+            th = np.stack([mp.mul(mp.theta(n, n, e), mp.theta(n, j, e)) for e in es]); De = np.stack([mp.Delta(e) for e in es])
+            x = np.stack([mp.add(mp.apow(2 * e + 2), mp.apow(-2 * e - 2)) for e in es])
+            ref = vals[off:off + B * 4].reshape(B, 4, K); rows01 = vals[off + B * 4:off + B * 4 + 2 * Bp].reshape(2, Bp, K)
+            A1 = ref[2:, :3]; B1 = ref[1:-1, :3]; G1 = ref[:-2, :3]; R1 = x[list(sel)][None] * B1 % p
+            def det3m(m0, m1, m2):
+                t1 = m0[:, 0] * ((m1[:, 1] * m2[:, 2] - m1[:, 2] * m2[:, 1]) % p) % p
+                t2 = m0[:, 1] * ((m1[:, 0] * m2[:, 2] - m1[:, 2] * m2[:, 0]) % p) % p
+                t3 = m0[:, 2] * ((m1[:, 0] * m2[:, 1] - m1[:, 1] * m2[:, 0]) % p) % p
+                return (t1 - t2 + t3) % p
+            D = det3m(A1, B1, G1); Da = det3m(R1, B1, G1); Db = det3m(A1, R1, G1); Dg = det3m(A1, B1, R1)
+            per.append((j, cs, es, th, De, x, ref, rows01, D, Da, Db, Dg, cols, ver))
+            to_inv += [th, np.where(D == 0, 1, D), np.where(Da == 0, 1, Da)]
+        inv_all = inv_vec(np.concatenate(to_inv), p); pos = 0
+        for (j, cs, es, th, De, x, ref, rows01, D, Da, Db, Dg, cols, ver) in per:
+            B, Bp = len(cs), len(es)
+            thi = inv_all[pos:pos + Bp]; Dinv = inv_all[pos + Bp:pos + Bp + B - 2]; Dainv = inv_all[pos + Bp + B - 2:pos + Bp + 2 * (B - 2)]; pos += Bp + 2 * (B - 2)
+            colf = De * thi % p; ref = ref * colf[cols][None] % p
+            U = np.zeros((B, Bp, K), dtype=np.int64); U[0] = rows01[0] * colf % p; U[1] = rows01[1] * colf % p
+            bad_rows = ((D == 0) | (Da == 0)).any(axis=1)
+            ca = Da * Dinv % p; cb = Db * Dinv % p; cg = Dg * Dinv % p; cainv = D * Dainv % p
+            direct = lambda c, e: mp.recouple(n, n, c, n, j, e)
+            for a in range(2, B):
+                i_ = a - 2
+                if bad_rows[i_]:
+                    FALLBACKS[0] += 1
+                    for b, e in enumerate(es): U[a, b] = direct(cs[a], e)
+                    continue
+                row = (x * U[a - 1] - cb[i_][None, :] * U[a - 1]) % p
+                row = (row - cg[i_][None, :] * U[a - 2]) % p
+                row = row * cainv[i_][None, :] % p
+                if not np.array_equal(row[ver], ref[a, 3]):
+                    FALLBACKS[0] += 1
+                    for b, e in enumerate(es): U[a, b] = direct(cs[a], e)
+                    continue
+                U[a] = row
+            mp.sixj_cache[j] = (cs, es, U)
+
 def matmul_mod(p, X, Y):
     """Batched (…,B,C)@(…,C,D) over GF(p), p < 2^31, C <= 2^12, via three exact float64 matmuls on 16-bit limbs."""
     Xh = (X >> 16).astype(np.float64); Xl = (X & 0xFFFF).astype(np.float64)
@@ -371,7 +450,8 @@ class BraidRep(object):
     as batched (K, B, B) matrices over GF(p)."""
     def __init__(self, mp, n, j):
         self.mp = mp; self.p = mp.p; self.n = n; self.j = j
-        cs, es, U = (sixj_rows_fast if SIXJ_FAST else sixj_rows)(mp, n, j)
+        if hasattr(mp, 'sixj_cache') and j in mp.sixj_cache: cs, es, U = mp.sixj_cache[j]
+        else: cs, es, U = (sixj_rows_fast if SIXJ_FAST else sixj_rows)(mp, n, j)
         self.cs = cs; self.B = len(cs)
         self.Ut = dev(np.ascontiguousarray(U.transpose(2, 0, 1))) if cs else None   # (K, B, Bp), device-resident
         self.es = es
@@ -418,7 +498,11 @@ class BraidRep(object):
 def markov_closure_fast(mp, word, n):
     """Markov closure of a 3-strand braid, colour n: sum_j Delta_j tr rho_j(beta)."""
     total = np.zeros(mp.K, dtype=np.int64)
-    for j in range((3 * n) % 2, 3 * n + 1, 2):
+    js = list(range((3 * n) % 2, 3 * n + 1, 2))
+    if SIXJ_FAST:
+        if not hasattr(mp, 'qftab_L'): mp.qftab_L = 3 * n + 4
+        sixj_tables_batch(mp, n, js)
+    for j in js:
         rep = BraidRep(mp, n, j)
         if rep.B == 0: continue
         R = rep.act_word(None, word)
@@ -693,6 +777,7 @@ def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0):
         for N in range(nmin + 1, nmax + 1):
             n = N - 1
             mp.cache = {k: v for k, v in mp.cache.items() if k[0] in ('apow', 'qint', 'qfact', 'qfacti')}   # drop per-colour 6j/tet/theta entries
+            mp.qftab_L = 3 * n + 4; qfact_tables(mp, mp.qftab_L)                                                   # one factorial table (and inversion) per colour
             if route == 'plat': val = plat_closure_fast(mp, word, n)
             else: val = markov_closure_fast(mp, word, n) if m == 3 else markov_closure_mod(mp, word, m, n)
             J = mp.mul(val, mp.apow(-w * n * (n + 2)))
