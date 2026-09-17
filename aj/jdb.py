@@ -95,6 +95,11 @@ class JDB:
     def put_points(self, knot, p, a, J, **attrs):
         """Store (replace) the points a (K,) and values J (nmax, K) for a prime, resizable for later extension."""
         a = np.asarray(a, dtype=np.int64); J = np.asarray(J, dtype=np.int64)
+        have_a, have_J = self.points(knot, p)
+        if have_a is not None and not attrs.pop('force', False):   # colours and points only ever grow
+            if J.shape[0] < have_J.shape[0] or not set(have_a.tolist()) <= set(a.tolist()):
+                raise ValueError("%s p=%d: refusing to shrink the stored points (%d x %d -> %d x %d)" % (
+                    knot, p, have_J.shape[0], have_a.shape[0], J.shape[0], a.shape[0]))
         with self._open('a') as f:
             g = f.require_group('knots/%s/points/p%d' % (knot, p))
             for name in ('a', 'J'):
@@ -105,8 +110,17 @@ class JDB:
             for k, v in attrs.items():
                 if v is not None: g.attrs[k] = v
 
-    # ---- operators
+    # ---- operators (append-only record in aj/opstore.py; the HDF5 copies below are the pre-migration history)
     def op(self, knot, kind):
+        from opstore import OpStore
+        u, meta = OpStore().best(knot, kind)
+        if u is not None: return u, meta
+        return self._op_h5(knot, kind)
+    def put_op(self, knot, kind, u, **attrs):
+        from opstore import OpStore
+        OpStore().put(knot, kind, u, valid=bool(attrs.get('valid')), info={k: v for k, v in attrs.items() if k != 'valid'},
+                      source=attrs.get('source') or 'qholo')
+    def _op_h5(self, knot, kind):
         """kind 'C' or 'A' -> (cells {(b, j, e): c} with Python-int coefficients, attrs) or (None, None)."""
         with self._open('a') as f:
             g = f.get('knots/%s/ops/%s' % (knot, kind))
@@ -114,7 +128,7 @@ class JDB:
             cells = g['cells'][()]; coefs = g['coefs'][()]
             u = {(int(b), int(j), int(e)): int(c.decode() if isinstance(c, bytes) else c) for (b, j, e), c in zip(cells, coefs)}
             return u, {k: (v.decode() if isinstance(v, bytes) else v) for k, v in g.attrs.items()}
-    def put_op(self, knot, kind, u, **attrs):
+    def _put_op_h5(self, knot, kind, u, **attrs):
         with self._open('a') as f:
             path = 'knots/%s/ops/%s' % (knot, kind)
             if path in f: del f[path]
