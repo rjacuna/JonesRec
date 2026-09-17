@@ -1,0 +1,5 @@
+knot	order	degM2	margin	cells	NJ	windows	seconds	maxrss_GB	orientation	result
+5_1	2	5	5	23	50	42	13	2.54	no result (rc 1)
+5_1	2	5	5	23	50	42	11	2.13	mirror	order 2, qN-deg 8, q-degree 18, 16 terms in 16 cells; total 10s
+6_1	5	8	8	82	50	39	74	6.86	mirror	order 5, qN-deg 16, q-degree 59, 734 terms in 82 cells; total 74s
+6_2	6	15	15	157	60	48	618	10.16	mirror	no result (rc 1)
