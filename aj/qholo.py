@@ -261,6 +261,83 @@ def reconstruct_operator(residues, primes, cells, es):
     if g > 1: u = {k: v // g for k, v in u.items()}
     return u, fails
 
+# ----------------------------------------------------------------------------------------------------------------------
+# the operator module: an annihilator is {(b, j, e): c} meaning sum c q^e (q^k)^j s(k+b).  Left multiplication by q^k
+# (the variable x) shifts j, left multiplication by the shift E sends (b, j, e) -> (b+1, j, e+j) (rewrite the identity at
+# window k+1), and both preserve annihilation -- which is all the Euclidean reduction below needs.
+# ----------------------------------------------------------------------------------------------------------------------
+def op_order(u): return max(b for (b, _, _) in u) if u else -1
+def op_degree(u): return max(j for (_, j, _) in u) if u else -1
+
+def op_mulE(u, times=1):
+    for _ in range(times): u = {(b + 1, j, e + j): c for (b, j, e), c in u.items()}
+    return u
+
+def op_mul_poly(u, poly):
+    """poly: {(j, e): c} standing for sum c q^e (q^k)^j."""
+    out = {}
+    for (b, j, e), c in u.items():
+        for (j2, e2), c2 in poly.items():
+            k = (b, j + j2, e + e2); out[k] = out.get(k, 0) + c * c2
+    return {k: v for k, v in out.items() if v}
+
+def op_sub(u, v):
+    out = dict(u)
+    for k, c in v.items():
+        out[k] = out.get(k, 0) - c
+        if not out[k]: del out[k]
+    return out
+
+def op_top(u):
+    """The coefficient of the highest shift, as a {(j, e): c} polynomial."""
+    b0 = op_order(u); return {(j, e): c for (b, j, e), c in u.items() if b == b0}
+
+def op_primitive(u):
+    """Divide out the content: the integer gcd, the q^e and x^j monomial factors, and the polynomial content over
+    Z[q, x] shared by every shift coefficient (a polynomial left factor would otherwise hide the minimal operator)."""
+    if not u: return u
+    from sage.all import PolynomialRing, ZZ, gcd
+    R = PolynomialRing(ZZ, ['q', 'x']); qv, xv = R.gens()
+    e0 = min(e for (_, _, e) in u); j0 = min(j for (_, j, _) in u)
+    polys = {}
+    for (b, j, e), c in u.items(): polys[b] = polys.get(b, R(0)) + c * qv ** (e - e0) * xv ** (j - j0)
+    G = R(0)
+    for P in polys.values(): G = gcd(G, P)
+    if G.degree() > 0 or G != 1:
+        try: polys = {b: R(P // G) for b, P in polys.items()} if G != 0 and all((P % G) == 0 for P in polys.values()) else polys
+        except Exception: pass
+    out = {}
+    for b, P in polys.items():
+        for mono, c in zip(P.monomials(), P.coefficients()):
+            out[(b, int(mono.degree(xv)), int(mono.degree(qv)))] = int(c)
+    g = 0
+    for v in out.values(): g = gcd(g, abs(v))
+    if g > 1: out = {k: v // int(g) for k, v in out.items()}
+    return out
+
+def op_remainder(A, B):
+    """Cancel the top shift of A against B until its order drops below B's (left division in the Ore algebra, using only
+    left multiplication by polynomials in q^k and by the shift, so the result still annihilates)."""
+    while A and op_order(A) >= op_order(B):
+        h = op_mulE(B, op_order(A) - op_order(B))
+        A = op_primitive(op_sub(op_mul_poly(A, op_top(h)), op_mul_poly(h, op_top(A))))
+    return A
+
+def reduce_module(gens, verbose=True):
+    """Greatest common right divisor of the generators: the minimal-order annihilator they generate.  A box whose kernel
+    has dimension > 1 holds several multiples of an operator of LOWER order and higher degree (6_3's (8, 31) pair reduced
+    to (7, 38) in the Jones Recurrence notes); this recovers it."""
+    gens = [op_primitive(g) for g in gens if g]
+    gens.sort(key=lambda g: (op_order(g), op_degree(g)))
+    G = gens[0]
+    for H in gens[1:]:
+        A, B = (H, G) if op_order(H) >= op_order(G) else (G, H)
+        while B:
+            A, B = B, op_remainder(A, B)
+        G = A
+        if verbose: print("  reduced a generator pair to order %d, degree %d, %d monomials" % (op_order(G), op_degree(G), len(G)), flush=True)
+    return G
+
 def to_sage(u):
     """{(b, j, e): c} -> {(b, j): Laurent polynomial over ZZ}."""
     from sage.all import LaurentPolynomialRing, ZZ
@@ -482,14 +559,16 @@ def solve_points_task(args):
     return p, q, v, alive, 1
 
 def clear_denominator(p, qg, Y, ref, hold=24, verbose=True):
+    skip = ref if isinstance(ref, (set, frozenset)) else {ref}
     """When no cell of the operator is a monomial, the ratios u_c / u_ref are rational functions and no band fits.
     Reconstruct their common denominator D (u_ref up to a unit and the content) by rational reconstruction of a few
     witness cells (Cauchy interpolation, verified on held-out points), and multiply it out: (Y * D(q)) is then made of
     Laurent polynomials.  Returns (Y cleared, deg D, D as int list) or None."""
     from sage.all import GF, PolynomialRing, lcm
     R = PolynomialRing(GF(p), 'x'); x = R.gen(); n = qg.shape[0]; fit, held = n - hold, hold
+    if fit < 8: return None
     ncell = Y.shape[1]; step = max(1, ncell // 7)
-    witness = [c for c in range(0, ncell, step) if c != ref and np.count_nonzero(Y[:, c]) > 0.9 * n][:8]
+    witness = [c for c in range(0, ncell, step) if c not in skip and np.count_nonzero(Y[:, c]) > 0.9 * n][:8]
     D = R(1); used = 0
     for c in witness:
         pts = [(int(qg[i]), int(Y[i, c])) for i in range(fit)]
@@ -505,16 +584,105 @@ def clear_denominator(p, qg, Y, ref, hold=24, verbose=True):
     if verbose: print("  p=%d: common denominator of degree %d cleared (%d witness cells verified on %d held-out points)" % (p, D.degree(), used, held), flush=True)
     return Y * Dv[:, None] % p, int(D.degree())
 
+def ref_minor(B, cells, p, dim):
+    """`dim` cells whose minor of the kernel basis is invertible, preferring the Newton-polygon corners (highest qN-degree
+    first, then the extreme shifts) -- the monomial-corner lesson, applied to a whole slice."""
+    pref = sorted(range(len(cells)), key=lambda c: (-cells[c][1], -cells[c][0]))
+    refs = []
+    for c in pref:
+        S = B[:, refs + [c]] % p
+        if len(rref_mod(np.ascontiguousarray(S.T.copy()), p)[1]) == len(refs) + 1:
+            refs.append(c)
+            if len(refs) == dim: return refs
+    raise RuntimeError("no invertible %dx%d reference minor" % (dim, dim))
+
+def slice_points_task(args):
+    """Pool task: the canonical (adjugate) slice of the kernel at a chunk of points, flattened to (K, dim * ncell)."""
+    p, q, seq, cells, nrows, refs = args
+    dim = len(refs)
+    B, alive = batched_nullspace(point_matrices(seq, cells, q, p, nrows), p)
+    out = np.zeros((q.shape[0], dim * len(cells)), dtype=np.int64)
+    if B.shape[1] != dim: return p, q, out, np.zeros_like(alive), B.shape[1]
+    for i in range(q.shape[0]):
+        if not alive[i]: continue
+        S = B[i][:, refs] % p
+        R, piv = rref_mod(np.concatenate([S.T.copy(), np.eye(dim, dtype=np.int64)], axis=1), p)
+        if piv[:dim] != list(range(dim)): alive[i] = False; continue
+        out[i] = ((R[:, dim:].T @ B[i]) % p).reshape(-1)
+    return p, q, out, alive, dim
+
+def extract_module(knot, seq_at, cells, primes, band, procs, dim, verbose=True, label='', nrows=None, max_points=6000):
+    """A box whose kernel is `dim`-dimensional: normalise the kernel on a minor of corner cells, so every cell becomes a
+    ratio of minors of the true generators with one common denominator (the determinant of that minor); reconstruct that
+    denominator from witness cells by rational interpolation verified on held-out points, clear it, interpolate all `dim`
+    generators, and reduce them to the minimal-order annihilator they generate."""
+    ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
+    ELO, EHI = band; refs = None; band0 = band
+    while True:
+        es = list(range(ELO, EHI + 1)); npts = len(es) + 8
+        if npts > max_points: raise RuntimeError("the slice needs more than %d points per prime" % max_points)
+        if verbose: print("  %s: %d cells, kernel dimension %d, band [%d, %d] (%d points per prime)" % (label, ncell, dim, ELO, EHI, npts), flush=True)
+        residues = []; widen = False; t0 = time.time()
+        for p in primes:
+            q, seq = seq_at(p, int(npts * 1.15) + 8)
+            if refs is None:
+                B = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p)
+                if B.shape[0] != dim: raise RuntimeError("kernel dimension %d at the probe point, expected %d" % (B.shape[0], dim))
+                refs = ref_minor(B, cells, p, dim)
+                if verbose: print("  reference minor %s" % [cells[c] for c in refs], flush=True)
+            K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows, refs) for s in range(0, q.shape[0], K)]
+            from multiprocessing import get_context
+            qs, vs = [], []
+            with get_context('fork').Pool(min(procs, len(tasks))) as pool:
+                for _, qc, vc, alive, d_ in pool.imap_unordered(slice_points_task, tasks):
+                    if d_ != dim: raise RuntimeError("kernel dimension %d in a point batch, expected %d" % (d_, dim))
+                    qs.append(qc[alive]); vs.append(vc[alive])
+            qg = np.concatenate(qs); Y = np.concatenate(vs)
+            if qg.shape[0] < npts: raise RuntimeError("only %d/%d good points at p=%d" % (qg.shape[0], npts, p))
+            skip = {g * ncell + refs[g2] for g in range(dim) for g2 in range(dim)}
+            cl = clear_denominator(p, qg, Y, skip, verbose=verbose)
+            if cl is None: raise RuntimeError("denominator reconstruction failed at p=%d" % p)
+            Yc, degD = cl
+            if degD > EHI - band0[1]:                     # make room for the cleared numerators, then restart
+                ELO, EHI = band0[0] - degD - 8, band0[1] + degD + 8; widen = True; break
+            X, ok = vandermonde_solve(qg[:npts], Yc[:npts], es, p)
+            if not ok:
+                ELO, EHI = ELO - max(16, len(es) // 4), EHI + max(16, len(es) // 4); widen = True
+                if verbose: print("  p=%d: cleared values still do not interpolate: widening the band" % p, flush=True)
+                break
+            residues.append(X)
+            if verbose: print("  p=%d: %d points solved, denominator degree %d cleared, interpolated (%.0fs)" % (p, npts, degD, time.time() - t0), flush=True)
+        if widen: continue
+        gens = []
+        for g in range(dim):
+            u, fails = reconstruct_operator([R[:, g * ncell:(g + 1) * ncell] for R in residues], primes, cells, es)
+            if fails: gens = None; break
+            gens.append(u)
+        if gens is None:
+            ELO, EHI = ELO - max(16, len(es) // 4), EHI + max(16, len(es) // 4)
+            if verbose: print("  rational reconstruction failed: widening the band", flush=True)
+            continue
+        if verbose:
+            for g, u in enumerate(gens): print("  generator %d: order %d, degree %d, %d monomials" % (g, op_order(u), op_degree(u), len(u)), flush=True)
+        G = reduce_module(gens, verbose)
+        return G, {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'kernel_dim': dim,
+                   'minor': [list(cells[c]) for c in refs], 'generators': [len(u) for u in gens], 'terms': len(G)}
+
 def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None):
     """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
     Returns ({(b, j, e): c} primitive integer operator, info)."""
     ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
-    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False; zero = []
+    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False; zero = []; dim0 = 1
     while True:
         es = list(range(ELO, EHI + 1)); npts = len(es) + 8
         if npts > MAX_POINTS:
-            # a band this wide means the ratios are not Laurent: the reference cell is not a monomial; try the next one
-            if refs is None or len(refs) <= 1: raise RuntimeError("band exceeds %d points with every reference cell" % MAX_POINTS)
+            # a band this wide means the ratios are not Laurent: the reference cell is not a monomial; try the next one,
+            # and when the candidates run out fall back to the adjugate slice of the whole kernel
+            if refs is None or len(refs) <= 1:
+                if dim0 > 1:
+                    if verbose: print("  no reference cell keeps the ratios Laurent: falling back to the adjugate slice of the %d-dimensional kernel" % dim0, flush=True)
+                    return extract_module(knot, seq_at, cells, primes, band0, procs, dim0, verbose, label, nrows)
+                raise RuntimeError("band exceeds %d points with every reference cell" % MAX_POINTS)
             refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; es = list(range(ELO, EHI + 1)); npts = len(es) + 8; fails = 0
             if verbose: print("  switching the reference cell to (b, j) = %s" % (cells[ref],), flush=True)
         if verbose: print("  %s: %d cells, %d windows, band [%d, %d] (%d points per prime), primes %s" % (label, ncell, nrows, ELO, EHI, npts, primes), flush=True)
@@ -523,8 +691,8 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
             q, seq = seq_at(p, int(npts * 1.15) + 8)
             if seq.shape[0] < nrows + order: raise ValueError("need %d colours at the points, have %d" % (nrows + order, seq.shape[0]))
             if ref is None:   # probe one point for the kernel dimension, the constraints and the reference cell
-                B0 = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p)
-                zero = constrain_to_line(seq[:, :1], cells, q[:1], p, nrows, verbose) if B0.shape[0] > 1 else []
+                B0 = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p); dim0 = B0.shape[0]
+                zero = constrain_to_line(seq[:, :1], cells, q[:1], p, nrows, verbose) if dim0 > 1 else []
                 B = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows, zero)[0], p)
                 if B.shape[0] != 1: raise RuntimeError("kernel dimension %d at the probe point could not be cut to a line" % B.shape[0])
                 refs = ref_candidates(B[0], cells, p); ref = refs[0]
@@ -602,6 +770,11 @@ def cmd_recC(a):
     if corner is None:
         print("  no rec_C within order <= %d, degree <= %d; orders proved empty %s; data gaps %s" % (a.max_order, a.max_degree, proved, gaps)); return
     r, d, dim = corner
+    below = [g for g in gaps if isinstance(g[2], int) and g[0] <= r]
+    if dim > 1 and below:
+        need = min(g[2] for g in below)
+        print("  the corner is provisional: kernel dimension %d and orders %s were data-limited, so the minimal operator may"
+              " have lower order and higher degree (needs >= %d colours to test)" % (dim, sorted({g[0] for g in below}), need), flush=True)
     cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]
     def seq_at(pp, npts):
         ap = kauffman_points(pp, npts, mmax, seed=1); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax, a.procs)
