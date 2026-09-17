@@ -286,8 +286,25 @@ elif MJ_BACKEND in ('cupy', 'cupy_sim'):
     else: cp = np                                            # numpy standing in for cupy: exercises the same code path
     def dev(a): return a if isinstance(a, cp.ndarray) else cp.asarray(np.ascontiguousarray(a))
     def host(a): return (cp.asnumpy(a) if MJ_BACKEND == 'cupy' else a) if isinstance(a, cp.ndarray) else a
+    MJ_CUDA_FP32 = _os.environ.get('MJ_CUDA_FP32', '0') == '1'      # GPUs with slow fp64 (A10G, L4): 8-bit limbs in fp32
     def matmul_dev(p, X, Y):
-        """(K,a,b)@(K,b,c) mod p on CUDA: three exact fp64 products on 16-bit limbs (cuBLAS batched dgemm), b <= 2^12."""
+        """(K,a,b)@(K,b,c) mod p on CUDA: three exact fp64 products on 16-bit limbs (cuBLAS batched dgemm), b <= 2^12;
+        with MJ_CUDA_FP32=1 sixteen fp32 products on 8-bit limbs (inner dimension blocked at 256, int32 group sums,
+        int64 recombination), for GPUs whose fp64 rate is a small fraction of fp32."""
+        if MJ_CUDA_FP32:
+            b = X.shape[-1]
+            Xl = [((X >> (8 * i)) & 255).astype(cp.float32) for i in range(4)]; Yl = [((Y >> (8 * j)) & 255).astype(cp.float32) for j in range(4)]
+            acc = None
+            for k0 in range(0, b, 256):
+                k1 = min(k0 + 256, b); G = [None] * 7
+                for i in range(4):
+                    for j in range(4):
+                        P = (Xl[i][..., :, k0:k1] @ Yl[j][..., k0:k1, :]).astype(cp.int32); G[i + j] = P if G[i + j] is None else G[i + j] + P
+                r = None
+                for s_, g in enumerate(G):
+                    term = (g.astype(cp.int64) % p) * ((1 << (8 * s_)) % p) % p; r = term if r is None else (r + term) % p
+                acc = r if acc is None else (acc + r) % p
+            return acc
         Xh = (X >> 16).astype(cp.float64); Xl = (X & 0xFFFF).astype(cp.float64)
         Yh = (Y >> 16).astype(cp.float64); Yl = (Y & 0xFFFF).astype(cp.float64)
         Phh = Xh @ Yh; Pll = Xl @ Yl; Pm = (Xh + Xl) @ (Yh + Yl) - Phh - Pll
