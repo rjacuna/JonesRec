@@ -956,14 +956,17 @@ def points_for_prime(pi, N, count, seed):
 
 def residue_for_prime(args):
     """P = J/[N] mod p as a dict e -> coefficient, or None if the interpolation window is too small."""
-    word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast = args
+    word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast = args[:11]
+    pres = args[11] if len(args) > 11 else None
     N = n_colour + 1
-    w = plat_writhe(word) if route == 'plat' else sum(1 if l > 0 else -1 for l in word)
+    w = (pres or {}).get('writhe') if pres else None
+    if w is None: w = plat_writhe(word) if route == 'plat' else sum(1 if l > 0 else -1 for l in word)
     pts = points_for_prime(pi, N, hi - lo + 1 + extra, seed)
     Pvals = []; q_pts = []
     for s in range(0, len(pts), chunk):
         mp = ModPoints(pi, pts[s:s + chunk])
         if route == 'plat': val = plat_closure_fast(mp, word, n_colour) if fast else plat_closure_mod(mp, word, n_colour)
+        elif route == 'plat2b': val = plat_closure_general(mp, word, m // 2, n_colour, pres.get('bottom'), pres.get('top'))
         else: val = markov_closure_fast(mp, word, n_colour) if (fast and m == 3) else markov_closure_mod(mp, word, m, n_colour)
         J = mp.mul(val, mp.apow(-w * n_colour * (n_colour + 2)))
         if (n_colour * (w + 1)) % 2: J = mp.neg(J)
@@ -971,7 +974,7 @@ def residue_for_prime(args):
         Pvals += [int(v) for v in P]; q_pts += [pow(int(a), pi - 1 - 4, pi) for a in mp.a]
     return interpolate_window(pi, q_pts, Pvals, lo, hi)
 
-def coloured_jones_mod(word, m, n_colour, route, primes, lo, hi, extra=8, seed=1, chunk=4096, jobs=1, fast=True):
+def coloured_jones_mod(word, m, n_colour, route, primes, lo, hi, extra=8, seed=1, chunk=4096, jobs=1, fast=True, pres=None):
     """P = J/[N] with N = n_colour+1, as integer Laurent polynomial in q via CRT; returns (dict, nprimes) or None."""
     residues = []
     def stable():
@@ -981,7 +984,7 @@ def coloured_jones_mod(word, m, n_colour, route, primes, lo, hi, extra=8, seed=1
     todo = list(primes)
     while todo:
         batch = todo[:max(1, jobs)]; todo = todo[len(batch):]
-        argl = [(word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast) for pi in batch]
+        argl = [(word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast, pres) for pi in batch]
         if len(batch) > 1:
             import multiprocessing as mproc
             with mproc.get_context('fork').Pool(len(batch)) as pool: res = pool.map(residue_for_prime, argl)
@@ -1021,6 +1024,7 @@ def fmt(P):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--braid'); ap.add_argument('--strands', type=int); ap.add_argument('--bridge')
+    ap.add_argument('--plat2b', help='knot name: use its spherogram bridge (2b-plat) presentation')
     ap.add_argument('--nmax', type=int, default=6); ap.add_argument('--nmin', type=int, default=1)
     ap.add_argument('--out'); ap.add_argument('--crossings', type=int, help='crossing number for the degree bound (default: length of the word)')
     ap.add_argument('--qdeg', help='exact q-degree window "a2,a1,a0,b2,b1,b0": min deg a2 N^2+a1 N+a0, max deg b2 N^2+b1 N+b0')
@@ -1028,7 +1032,13 @@ if __name__ == '__main__':
     ap.add_argument('--chunk', type=int, default=4096, help='evaluation points per vectorised chunk')
     ap.add_argument('--slow', action='store_true', help='use the v1 dictionary-based closures')
     args = ap.parse_args()
-    if args.bridge:
+    pres = None
+    if args.plat2b:
+        sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+        from bridgepres import bridge_presentation
+        word, bottom, top, b_, wr = bridge_presentation(args.plat2b)
+        m = 2 * b_; route = 'plat2b'; pres = {'bottom': bottom, 'top': top, 'writhe': wr}
+    elif args.bridge:
         p_, q_ = BRIDGE[args.bridge] if args.bridge in BRIDGE else [int(x) for x in args.bridge.split()]
         word = plat_word(cont_frac_odd(p_, q_)); m = 4; route = 'plat'
     else:
@@ -1045,16 +1055,16 @@ if __name__ == '__main__':
         if qd: lo, hi = qd[0] * N * N + qd[1] * N + qd[2], qd[3] * N * N + qd[4] * N + qd[5]
         else: E = degree_bound(N, c); lo, hi = -E, E
         FALLBACKS[0] = 0
-        out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow)
+        out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow, pres=pres)
         if out is None and qd:
             print("N=%d: interpolation failed on the --qdeg window, retrying with Le's bound" % N, flush=True)
             E = degree_bound(N, c); lo, hi = -E, E
-            out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow)
+            out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow, pres=pres)
         for widen in (2, 4, 8):          # asymmetric supports (torus knots) can exceed the symmetric Le window: widen
             if out is not None: break
             E = degree_bound(N, c) * widen; lo, hi = -E, E
             print("N=%d: interpolation failed, retrying with the window widened %dx" % (N, widen), flush=True)
-            out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow)
+            out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow, pres=pres)
         if out is None: print("N=%d: interpolation failed (raise the degree bound)" % N); break
         P, nprimes = out
         dt = time.time() - t0
@@ -1063,7 +1073,7 @@ if __name__ == '__main__':
         print("N=%2d: %6.1f s, %d terms, %d primes, %d points, q-degrees [%d, %d]%s" % (N, dt, len(P), nprimes, hi - lo + 9, min(P), max(P),
               (", %d recurrence fallbacks" % FALLBACKS[0]) if FALLBACKS[0] else ""), flush=True)
         if args.out:
-            json.dump({'word': word, 'strands': m, 'route': route, 'values': results}, open(args.out, 'w'), indent=1)
+            json.dump({'word': word, 'strands': m, 'route': route, 'values': results, **({'plat': pres} if pres else {})}, open(args.out, 'w'), indent=1)
 
 # ----------------------------------------------------------------------------------------------
 def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0, bottom=None, top=None, writhe=None):

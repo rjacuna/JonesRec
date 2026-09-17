@@ -21,19 +21,33 @@ def catalogue(max_crossings=9):
         tb = k[k.items.two_bridge_notation]; braid = [int(x) for x in k.braid_notation()]
         if brd == 2 and tb:
             pq = [int(x) for x in str(tb).strip('[]').split(',')]; word = mj.plat_word(mj.cont_frac_odd(pq[0], pq[1])); route, strands = 'plat', 4
-        elif bri == 3: word, route, strands = braid, 'markov', 3
-        else: word, route, strands = braid, 'unsupported', bri
+        elif bri == 3: word, route, strands = braid, 'markov', 3          # 3-braid Markov closure: n^2 states
+        else: word, route, strands = None, 'plat2b', 2 * brd              # general 2b-plat closure: n^{2b-3} states
         rows.append({'knot': name, 'crossings': cr, 'braid_index': bri, 'bridge_index': brd, 'two_bridge': tb, 'braid': braid, 'route': route, 'word': word, 'strands': strands})
     return rows
 
 def presentation(knot, rows=None):
-    """(word, strands, route) for the engine: the store's recorded presentation if honest values exist, else KnotInfo's."""
+    """(word, strands, route, extra) for the engine, where extra carries a general plat presentation's pairings and the
+    diagram writhe: the store's recorded presentation if honest values exist, else KnotInfo's (two-bridge plat, 3-braid)
+    or spherogram's bridge position (2b-plat)."""
     from jdb import JDB
-    meta = JDB().knot_meta(knot)
-    if meta and meta.get('word') and JDB().honest(knot): return list(meta['word']), int(meta.get('strands') or 3), meta.get('route') or 'markov'
+    db = JDB(); meta = db.knot_meta(knot)
+    if meta and meta.get('word') and db.honest(knot):
+        extra = {}
+        if meta.get('route') == 'plat2b':
+            import numpy as np
+            extra = {'bottom': np.asarray(meta['plat_bottom']).reshape(-1, 2).tolist(),
+                     'top': np.asarray(meta['plat_top']).reshape(-1, 2).tolist(), 'writhe': int(meta['writhe'])}
+        return list(meta['word']), int(meta.get('strands') or 3), meta.get('route') or 'markov', extra
     for r in (rows or catalogue()):
-        if r['knot'] == knot: return r['word'], r['strands'], r['route']
-    raise KeyError(knot)
+        if r['knot'] != knot: continue
+        if r['route'] != 'plat2b': return r['word'], r['strands'], r['route'], {}
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
+        from bridgepres import bridge_presentation
+        b = bridge_presentation(knot)
+        if b is None: raise LookupError("%s: no bridge position found" % knot)
+        word, bottom, top, nb, wr = b
+        return word, 2 * nb, 'plat2b', {'bottom': bottom, 'top': top, 'writhe': wr}
 
 if __name__ == '__main__':
     from jdb import JDB

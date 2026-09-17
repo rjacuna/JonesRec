@@ -16,7 +16,7 @@ import qholo
 ap = argparse.ArgumentParser(); ap.add_argument('--nmax', type=int, default=400); ap.add_argument('--points', type=int, default=180); ap.add_argument('--primes', type=int, default=3)
 ap.add_argument('--honest', type=int, default=30); ap.add_argument('--only', default=''); ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--max-crossings', type=int, default=9)
 a = ap.parse_args(); db = JDB(); rows = catalogue(a.max_crossings)
-order = {'plat': 0, 'markov': 1, 'unsupported': 2}
+order = {'plat': 0, 'markov': 1, 'plat2b': 2}
 rows.sort(key=lambda r: (order[r['route']], r['crossings'], r['knot']))
 todo = []
 for r in rows:
@@ -24,20 +24,22 @@ for r in rows:
     uC, aC = db.op(r['knot'], 'C')
     if uC and aC.get('valid'): continue
     todo.append(r)
-print("%d knots without a certified rec_C (%s)" % (len(todo), ', '.join('%s:%d' % (k, sum(1 for r in todo if r['route'] == k)) for k in ('plat', 'markov', 'unsupported'))), flush=True)
+print("%d knots without a certified rec_C (%s)" % (len(todo), ', '.join('%s:%d' % (k, sum(1 for r in todo if r['route'] == k)) for k in ('plat', 'markov', 'plat2b'))), flush=True)
 for r in todo:
-    knot = r['knot']; word, strands, route = presentation(knot, rows)
+    knot = r['knot']; word, strands, route, extra = presentation(knot, rows)
     st = qholo.points_status(knot, qholo.PRIMES[:a.primes]); NJ = len(db.honest(knot))
     print("%-5s %-11s honest N<=%d, points %s" % (knot, route, NJ, {p: v for p, v in st.items() if v[1]}), flush=True)
-    if route == 'unsupported' or a.dry_run: continue
+    if a.dry_run: continue
     t0 = time.time()
     if NJ < a.honest:                                       # honest values from the same presentation, via the engine's CLI
         tmp = 'out/ladder/%s_cjones.json' % knot
         if route == 'plat': cmd = ['sage', '-python', 'skein/modjones.py', '--bridge', '%d %d' % tuple(int(x) for x in str(r['two_bridge']).strip('[]').split(',')), '--crossings', str(r['crossings']), '--nmax', str(a.honest), '--jobs', '2', '--out', tmp]
+        elif route == 'plat2b': cmd = ['sage', '-python', 'skein/modjones.py', '--plat2b', knot, '--crossings', str(max(r['crossings'], len(word))), '--nmax', str(a.honest), '--jobs', '2', '--out', tmp]
         else: cmd = ['sage', '-python', 'skein/modjones.py', '--braid', ' '.join(str(x) for x in word), '--strands', str(strands), '--crossings', str(r['crossings']), '--nmax', str(a.honest), '--jobs', '2', '--out', tmp]
         subprocess.run(cmd, check=True, capture_output=True, text=True)
         d = json.load(open(tmp)); from import_cache import parse
-        db.set_knot_meta(knot, crossings=r['crossings'], route=route, word=word, strands=strands, source='knottable/KnotInfo', two_bridge=str(r['two_bridge'] or ''), braid_index=r['braid_index'], bridge_index=r['bridge_index'])
+        db.set_knot_meta(knot, crossings=r['crossings'], route=route, word=word, strands=strands, source='knottable/KnotInfo', two_bridge=str(r['two_bridge'] or ''), braid_index=r['braid_index'], bridge_index=r['bridge_index'],
+                         **({'plat_bottom': [x for pr in extra['bottom'] for x in pr], 'plat_top': [x for pr in extra['top'] for x in pr], 'writhe': extra['writhe']} if route == 'plat2b' else {}))
         for N in range(1, a.honest + 1):
             v = d['values'].get(str(N))
             if v is None: break
