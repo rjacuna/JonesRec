@@ -192,16 +192,18 @@ def batched_nullspace(M, p):
         for i, pc in enumerate(piv): B[:, t, pc] = (-A[:, i, fcol]) % p
     return B, alive
 
-def point_matrices(seq, cells, q, p, nrows):
-    """Annihilation matrices at the points: M[k, c] = q^{j k} seq[k + b] for cells c = (b, j), windows k < nrows.
-    seq: (>= nrows + max b, K). Returns (K, nrows, ncell)."""
+def point_matrices(seq, cells, q, p, nrows, zero_cells=()):
+    """Annihilation matrices at the points: M[k, c] = q^{j k} seq[k + b] for cells c = (b, j), windows k < nrows,
+    followed by one row per cell in zero_cells forcing that coefficient to vanish.  seq: (>= nrows + max b, K).
+    Returns (K, nrows + |zero_cells|, ncell)."""
     K = q.shape[0]; jmax = max(j for (_, j) in cells)
     qk = np.empty((nrows, K), dtype=np.int64); qk[0] = 1
     for k in range(1, nrows): qk[k] = qk[k - 1] * q % p
     qkj = [np.ones((nrows, K), dtype=np.int64)]
     for j in range(1, jmax + 1): qkj.append(qkj[-1] * qk % p)
-    M = np.empty((nrows, len(cells), K), dtype=np.int64)
-    for c, (b, j) in enumerate(cells): M[:, c, :] = qkj[j] * seq[b:b + nrows] % p
+    M = np.empty((nrows + len(zero_cells), len(cells), K), dtype=np.int64)
+    for c, (b, j) in enumerate(cells): M[:nrows, c, :] = qkj[j] * seq[b:b + nrows] % p
+    for r, c in enumerate(zero_cells): M[nrows + r] = 0; M[nrows + r, c, :] = 1
     return np.ascontiguousarray(M.transpose(2, 0, 1))
 
 def vandermonde_solve(q, Y, es, p):
@@ -415,6 +417,25 @@ def corner_search(seq2, p, max_order, max_degree, verbose=True):
 # ----------------------------------------------------------------------------------------------------------------------
 # extraction at points: nullspaces, normalisation, interpolation
 # ----------------------------------------------------------------------------------------------------------------------
+def constrain_to_line(seq, cells, q, p, nrows, verbose=True):
+    """Cells to force to zero so that the kernel at a point is one-dimensional.  The annihilator of the sequence inside a
+    box is rarely a single line: shifts x^a E^b T of a smaller operator give translate slack, and the module can need
+    more than one generator in the box (6_3's pair in the Jones Recurrence notes, 7_5 here).  Zeroing the extreme cells
+    one at a time -- highest q^N-degree first, then highest shift -- cuts the space down to the minimal element, and
+    because the cells are fixed once here every point and prime then solves the SAME system, which is what makes the
+    per-cell values across points the values of one rational function."""
+    order = max(b for (b, _) in cells)
+    pref = sorted(range(len(cells)), key=lambda c: (-cells[c][1], -cells[c][0]))
+    zero = []
+    for _ in range(len(cells)):
+        B = nullspace_mod(point_matrices(seq, cells, q, p, nrows, zero)[0], p)
+        if B.shape[0] <= 1: break
+        live = [c for c in pref if c not in zero and (B[:, c] % p).any()]
+        if not live: break
+        zero.append(live[0])
+    if zero and verbose: print("  kernel cut to a line by zeroing %d extreme cells, the largest (b, j) = %s" % (len(zero), cells[zero[0]]), flush=True)
+    return zero
+
 def minimal_vector(B, cells, p):
     """Translate slack: if the cells leave room above the operator's true qN-degree, x T, x^2 T, ... are kernel elements
     too (x = qN acts as a left multiple).  The minimal element is the kernel vector vanishing on the top j-layers of the
@@ -445,15 +466,17 @@ def pick_ref(basis, cells, p): return ref_candidates(basis, cells, p)[0]
 
 def solve_points_task(args):
     """Pool task: normalised kernel vectors at a chunk of points. Returns (p, q (K,), vecs (K, ncell), alive mask)."""
-    p, q, seq, cells, nrows, ref = args
-    M = point_matrices(seq, cells, q, p, nrows)
+    p, q, seq, cells, nrows, ref = args[:6]; zero = args[6] if len(args) > 6 else ()
+    M = point_matrices(seq, cells, q, p, nrows, zero)
     B, alive = batched_nullspace(M, p)
     v = np.zeros((q.shape[0], len(cells)), dtype=np.int64)
-    for i in range(q.shape[0]):
-        if not alive[i]: continue
-        vi = minimal_vector(B[i], cells, p)
-        if vi is None: alive[i] = False
-        else: v[i] = vi
+    if B.shape[1] == 1: v[:] = B[:, 0, :]
+    else:
+        for i in range(q.shape[0]):
+            if not alive[i]: continue
+            vi = minimal_vector(B[i], cells, p)
+            if vi is None: alive[i] = False
+            else: v[i] = vi
     alive &= v[:, ref] % p != 0
     v = v * inv_mod(np.where(v[:, ref] == 0, 1, v[:, ref]), p)[:, None] % p
     return p, q, v, alive, 1
@@ -486,7 +509,7 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
     """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
     Returns ({(b, j, e): c} primitive integer operator, info)."""
     ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
-    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False
+    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False; zero = []
     while True:
         es = list(range(ELO, EHI + 1)); npts = len(es) + 8
         if npts > MAX_POINTS:
@@ -499,13 +522,14 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
         for p in primes:
             q, seq = seq_at(p, int(npts * 1.15) + 8)
             if seq.shape[0] < nrows + order: raise ValueError("need %d colours at the points, have %d" % (nrows + order, seq.shape[0]))
-            if ref is None:   # probe one point for the kernel dimension and the reference cell
-                B = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p)
-                v0 = minimal_vector(B, cells, p)
-                if v0 is None: raise RuntimeError("kernel dimension %d at the probe point does not reduce to 1 by peeling j-layers" % B.shape[0])
-                refs = ref_candidates(v0, cells, p); ref = refs[0]
-                if verbose: print("  kernel dimension %d at the probe point (translate slack %d); reference cell (b, j) = %s" % (B.shape[0], B.shape[0] - 1, cells[ref]), flush=True)
-            K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows, ref) for s in range(0, q.shape[0], K)]
+            if ref is None:   # probe one point for the kernel dimension, the constraints and the reference cell
+                B0 = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p)
+                zero = constrain_to_line(seq[:, :1], cells, q[:1], p, nrows, verbose) if B0.shape[0] > 1 else []
+                B = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows, zero)[0], p)
+                if B.shape[0] != 1: raise RuntimeError("kernel dimension %d at the probe point could not be cut to a line" % B.shape[0])
+                refs = ref_candidates(B[0], cells, p); ref = refs[0]
+                if verbose: print("  kernel dimension %d at the probe point; reference cell (b, j) = %s" % (B0.shape[0], cells[ref]), flush=True)
+            K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows, ref, zero) for s in range(0, q.shape[0], K)]
             from multiprocessing import get_context
             qs, vs = [], []
             with get_context('fork').Pool(min(procs, len(tasks))) as pool:
@@ -545,7 +569,8 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
             if verbose: print("  support [%d, %d] touches the band guard or %d rational reconstructions failed: widening" % (min(supp) if supp else 0, max(supp) if supp else 0, fails), flush=True)
         if widen == 'reset': continue
         w = max(16, len(es) // 4); ELO, EHI = ELO - w, EHI + w
-    info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u), 'denominator_cleared': clear}
+    info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u),
+            'denominator_cleared': clear, 'cells_zeroed': [list(cells[c]) for c in zero]}
     return u, info
 
 
@@ -577,7 +602,6 @@ def cmd_recC(a):
     if corner is None:
         print("  no rec_C within order <= %d, degree <= %d; orders proved empty %s; data gaps %s" % (a.max_order, a.max_degree, proved, gaps)); return
     r, d, dim = corner
-    if dim != 1: print("  corner kernel dimension %d: not handled (needs the canonical-slice extraction)" % dim); return
     cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]
     def seq_at(pp, npts):
         ap = kauffman_points(pp, npts, mmax, seed=1); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax, a.procs)
