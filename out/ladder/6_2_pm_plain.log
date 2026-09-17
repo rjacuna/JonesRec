@@ -1,0 +1,33 @@
+out/ladder/6_2_cjones.json: J(1..60); 164 cells, 48 fit windows (+6 held out); deg F = 9338, sigma = 10138, p = 2013265921; generic row degree ~ 2967
+    depth 1: first half order 2534 done, P1 degree 2408 (0.2 GB grouped), 58s
+    pmbasis depth 1 order 5069 done: rdeg min/max 126/4943, 190s
+    depth 0: first half order 5069 done, P1 degree 4943 (0.4 GB grouped), 190s
+    depth 1: first half order 2534 done, P1 degree 2534 (0.3 GB grouped), 366s
+    pmbasis depth 1 order 5069 done: rdeg min/max 126/10012, 656s
+    top level: computing 1 candidate rows (rdeg <= 799) of 164
+    pmbasis depth 0 order 10138 done: rdeg min/max 126/10012, 656s
+approximant basis: P degree 126, sum rdeg 469667 (n*sigma = 486624), 657s
+lowest row degrees: [np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1)]  ... generic ~ -1
+rows that are exact kernel vectors (deg + deg F < sigma): 1, degrees [np.int64(126)]
+held-out verification: [(66, 126, True)]
+minimal M-degree among 1 lowest-degree exact rows: qN-deg 31, combination space dim 1
+operator mod p: order 6, qN-deg 31, q-degree 126, 3076 terms in 164 cells; total 657s
+wrote out/ladder/6_2_pm.json
+      657.66 real      2202.42 user       149.90 sys
+          9898541056  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            93988410  page reclaims
+                 100  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 111  voluntary context switches
+             4110447  involuntary context switches
+      28148945923074  instructions retired
+       9966709734641  cycles elapsed
+         16286331600  peak memory footprint

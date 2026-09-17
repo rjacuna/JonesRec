@@ -1,0 +1,33 @@
+out/ladder/5_1_cjones.json: J(1..50); 23 cells, 42 fit windows (+6 held out); deg F = 4937, sigma = 5737, p = 2013265921; generic row degree ~ 10476
+    depth 1: first half order 1434 done, P1 degree 1432 (0.0 GB grouped), 1s
+    pmbasis depth 1 order 2868 done: rdeg min/max 18/2866, 3s
+    depth 0: first half order 2868 done, P1 degree 2866 (0.0 GB grouped), 3s
+    depth 1: first half order 1434 done, P1 degree 1434 (0.0 GB grouped), 6s
+    pmbasis depth 1 order 2869 done: rdeg min/max 18/5735, 10s
+    top level: computing 3 candidate rows (rdeg <= 799) of 23
+    pmbasis depth 0 order 5737 done: rdeg min/max 18/5735, 10s
+approximant basis: P degree 18, sum rdeg 113567 (n*sigma = 240954), 10s
+lowest row degrees: [np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1), np.int64(-1)]  ... generic ~ -1
+rows that are exact kernel vectors (deg + deg F < sigma): 3, degrees [np.int64(18), np.int64(18), np.int64(18)]
+held-out verification: [(14, 18, True), (15, 18, True), (16, 18, True)]
+minimal M-degree among 3 lowest-degree exact rows: qN-deg 8, combination space dim 1
+operator mod p: order 2, qN-deg 8, q-degree 18, 16 terms in 16 cells; total 10s
+wrote out/ladder/5_1_pm.json
+       10.55 real        24.72 user         1.67 sys
+          2126233600  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              149391  page reclaims
+                   4  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+              322861  involuntary context switches
+        294663715289  instructions retired
+        110624148239  cycles elapsed
+          2114078808  peak memory footprint

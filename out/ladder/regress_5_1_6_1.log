@@ -1,0 +1,4 @@
+5_1: order 2 (deg_L A = 1), deg_{M^2} A = 5, margin 5 -> 23 cells, dmax 10; J up to 50, fit windows 42
+   -> 11 s, peak 2.13 GB: order 2, qN-deg 8, q-degree 18, 16 terms in 16 cells; total 10s
+6_1: order 5 (deg_L A = 4), deg_{M^2} A = 8, margin 8 -> 82 cells, dmax 16; J up to 50, fit windows 39
+   -> 74 s, peak 6.86 GB: order 5, qN-deg 16, q-degree 59, 734 terms in 82 cells; total 74s

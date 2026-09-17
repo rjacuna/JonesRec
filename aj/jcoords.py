@@ -67,3 +67,15 @@ def test_elements(els, seq, gammas=range(-10, 11), dmax=12, kappa=4, mscale=2):
                 score = max(degs)
                 if best is None or score < best[0]: best = (score, e2, gamma, degs)
     return best
+def poly_in_x(g, kmin=-4, kmax=24, p=P0, t0=T0, kappa=4):
+    """is g(N) = sum_{k=kmin}^{kmax} c_k x^k with x = q0^N (an exponential sum with integer exponents)?  Returns the number of
+    nonzero c_k or None."""
+    F = GF(p); q0 = pow(t0, kappa, p); Ns = sorted(g)
+    if all(v == 0 for v in g.values()): return 0
+    if len(Ns) < kmax - kmin + 3: raise ValueError('need at least %d values' % (kmax - kmin + 3))
+    rows = [[pow(q0, (k * N) % (p - 1), p) for k in range(kmin, kmax + 1)] for N in Ns]
+    A = matrix(F, rows); y = vector(F, [g[N] for N in Ns])
+    try: c = A.solve_right(y)
+    except ValueError: return None
+    return sum(1 for v in c if v)
+from sage.all import vector

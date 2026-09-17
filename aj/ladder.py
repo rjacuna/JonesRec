@@ -8,7 +8,7 @@ import sys, os, json, subprocess, re, time
 KNOTS = ['6_2', '6_3', '7_1', '7_2', '7_3', '7_4', '7_5', '7_6', '7_7', '8_1', '8_2', '8_3', '8_4']
 args = sys.argv[1:]
 def opt(name, default, typ=str): return typ(args[args.index(name) + 1]) if name in args else default
-DRY = '--dry-run' in args; knots = opt('--knots', ','.join(KNOTS)).split(','); NMAX = opt('--nmax', 0, int); MEM = opt('--mem', '8e7'); ORIENT = opt('--orient', 'auto'); SIGX = opt('--sigma-extra', 800, int)
+DRY = '--dry-run' in args; knots = opt('--knots', ','.join(KNOTS)).split(','); NMAX = opt('--nmax', 0, int); MEM = opt('--mem', '8e7'); ORIENT = opt('--orient', 'auto'); SIGX = opt('--sigma-extra', 800, int); MARGX = opt('--margin-extra', 0, int)
 SKEINA = os.path.expanduser('~/Projects/SkeinA'); BIN = SKEINA + '/dist-newstyle/build/aarch64-osx/ghc-9.10.3/skeina-0.1.0.0/x/skeina/build/skeina/skeina'
 from sage.all import PolynomialRing, QQ, factor, Polyhedron
 R = PolynomialRing(QQ, 'M,L'); M, L = R.gens()
@@ -64,7 +64,7 @@ os.makedirs('out/ladder', exist_ok=True)
 tsv = 'out/ladder.tsv'
 if not os.path.exists(tsv): open(tsv, 'w').write("knot\torder\tdegM2\tmargin\tcells\tNJ\twindows\tseconds\tmaxrss_GB\torientation\tresult\n")
 for knot in knots:
-    Ared = apoly(knot); order = Ared.degree(L) + 1; dM2 = Ared.degree(M) // 2
+    Ared = apoly(knot); order = Ared.degree(L) + 1; dM2 = Ared.degree(M) // 2 + MARGX   # content margin: deg_{M^2} A (+ extra)
     cells_plain, ord2, dP = cells_for(Ared, dM2, False)
     cfile = 'out/ladder/%s_cells.json' % knot
     jfile = 'out/ladder/%s_cjones.json' % knot
@@ -77,7 +77,7 @@ for knot in knots:
         return (o, [o]) if o else ('plain', ['plain', 'mirror'])
     orient, orients = decide(); cells, _, _ = cells_for(Ared, dM2, orient == 'mirror'); json.dump(cells, open(cfile, 'w'))
     print("%s: order %d (deg_L A = %d), deg_{M^2} A = %d, margin %d -> %d cells, dmax %d; J up to %d, fit windows %d; orientation %s%s" % (
-        knot, order, order - 1, dM2, dM2, len(cells), dP + dM2, NJ, W, orient, '' if len(orients) == 1 else ' (decided once J values exist, else both)'), flush=True)
+        knot, order, order - 1, dM2 - MARGX, dM2, len(cells), dP + dM2, NJ, W, orient, '' if len(orients) == 1 else ' (decided once J values exist, else both)'), flush=True)
     if DRY: continue
     if NJ < (NMAX or (60 if NJ == 0 else 0)):
         jfile = 'out/ladder/%s_cjones.json' % knot
@@ -96,6 +96,6 @@ for knot in knots:
         rss = re.search(r'(\d+)\s+maximum resident set size', log); rss = int(rss.group(1)) / 1e9 if rss else float('nan')
         res = re.search(r'operator mod p: (.*)', log); res = res.group(1) if res else ('OOM/killed' if r.returncode < 0 or 'Killed' in log else 'no result (rc %d)' % r.returncode)
         rd = re.search(r'depth 0 order \d+ done: rdeg min/max (\d+)', log)
-        open(tsv, 'a').write("%s\t%d\t%d\t%d\t%d\t%d\t%d\t%.0f\t%.2f\t%s\t%s\n" % (knot, order, dM2, dM2, len(cells), NJ, W, dt, rss, orient, res + ('' if 'operator' in res or not rd else '; min row degree %s' % rd.group(1))))
+        open(tsv, 'a').write("%s\t%d\t%d\t%d\t%d\t%d\t%d\t%.0f\t%.2f\t%s\t%s\n" % (knot, order, dM2 - MARGX, dM2, len(cells), NJ, W, dt, rss, orient, res + ('' if 'operator' in res or not rd else '; min row degree %s' % rd.group(1))))
         print("   -> %s orientation: %.0f s, peak %.2f GB: %s" % (orient, dt, rss, res), flush=True)
         if 'operator' in res or 'OOM' in res: break
