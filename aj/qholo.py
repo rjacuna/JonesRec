@@ -524,7 +524,7 @@ def extract_one(knot, seq_at, cells, primes, band, procs, verbose=True, label=''
     """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
     Returns ({(b, j, e): c} primitive integer operator, info)."""
     ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
-    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False
+    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False; clear_tries = 0
     while True:
         es = list(range(ELO, EHI + 1)); npts = len(es) + 8
         if npts > MAX_POINTS:
@@ -561,15 +561,22 @@ def extract_one(knot, seq_at, cells, primes, band, procs, verbose=True, label=''
                     ELO, EHI = band0[0] - degD, band0[1] + degD; widen = 'reset'; break
             X, ok = vandermonde_solve(qg[:npts], Y[:npts], es, p)
             if not ok and not clear and fails >= 1:
-                # ratios not Laurent with this reference: try clearing a common denominator before giving up on it
+                # The ratios are not Laurent with this reference cell, which means it is not a monomial of the operator:
+                # reconstruct the denominator they share and clear it.  That reconstruction needs about twice its own
+                # degree in points, and the degree can run into the hundreds, so a failure here means too few points --
+                # widen hard and try the SAME reference again before giving up on it.
                 cl = clear_denominator(p, qg, Y, ref, verbose=verbose)
                 if cl is not None:
                     clear = True; _, degD = cl; ELO, EHI = band0[0] - degD, band0[1] + degD; widen = 'reset'; fails = 0; break
+                if clear_tries < 3:
+                    clear_tries += 1; w = (EHI - ELO); ELO, EHI = ELO - w, EHI + w; widen = True
+                    if verbose: print("  p=%d: the denominator does not fit in %d points: doubling the band" % (p, npts), flush=True)
+                    break
             if not ok:
                 fails += 1
                 if fails >= 3 and refs is not None and len(refs) > 1:
-                    # three consecutive failures: the reference cell is probably not a monomial; next candidate, band reset
-                    refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; fails = 0; clear = False
+                    # this reference cell is hopeless: next candidate, band and denominator state reset
+                    refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; fails = 0; clear = False; clear_tries = 0
                     if verbose: print("  p=%d: interpolation keeps failing: switching the reference cell to (b, j) = %s" % (p, cells[ref]), flush=True)
                     widen = 'reset'; break
                 if verbose: print("  p=%d: interpolation does not extend to the spare points: widening the band" % p, flush=True)
