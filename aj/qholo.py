@@ -547,15 +547,31 @@ def cmd_ahat(a):
     json.dump({'knot': a.knot, 'kind': 'A', 'order': int(order), 'coefficients': [[b, j, e, c] for (b, j, e), c in sorted(u.items())], 'valid': bool(ok), 'info': info, 'n_values': NJ, 'cells': cells}, open('out/qholo/%s_ahat.json' % a.knot, 'w'))
     print("  -> out/qholo/%s_ahat.json (valid: %s)" % (a.knot, ok))
 
+def cmd_precompute(a):
+    """Engine colours at points for several primes in parallel (one chunk per prime: the engine's chunk cost is
+    overhead-bound, so one chunk of --points points costs about the same as one point)."""
+    J, meta = load_J(a.knot); mmax = 3 * a.nmax + 4
+    from multiprocessing import get_context
+    def one(p):
+        ap = kauffman_points(p, a.points, mmax, seed=1); J_at_points(a.knot, J, meta, p, ap, a.nmax, 1, chunk=a.points); return p
+    with get_context('fork').Pool(a.primes) as pool:
+        for p in pool.imap_unordered(_precompute_one, [(a.knot, p, a.points, a.nmax) for p in PRIMES[:a.primes]]): print("  p=%d done" % p, flush=True)
+
+def _precompute_one(args):
+    knot, p, points, nmax = args; J, meta = load_J(knot); mmax = 3 * nmax + 4
+    ap = kauffman_points(p, points, mmax, seed=1); J_at_points(knot, J, meta, p, ap, nmax, 1, chunk=points); return p
+
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd')
+    pc = sub.add_parser('precompute'); pc.add_argument('knot'); pc.add_argument('--nmax', type=int, required=True); pc.add_argument('--points', type=int, default=180); pc.add_argument('--primes', type=int, default=3)
     c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=8)
     c.add_argument('--max-degree', type=int, default=16); c.add_argument('--primes', type=int, default=3); c.add_argument('--procs', type=int, default=8); c.add_argument('--band', type=int, default=64)
     h = sub.add_parser('ahat'); h.add_argument('knot'); h.add_argument('--order', type=int, default=0); h.add_argument('--qdeg', type=int, default=0)
     h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--margin-auto', action='store_true'); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
     h.add_argument('--primes', type=int, default=3); h.add_argument('--procs', type=int, default=8)
     a = ap.parse_args()
-    if a.cmd == 'recC': cmd_recC(a)
+    if a.cmd == 'precompute': cmd_precompute(a)
+    elif a.cmd == 'recC': cmd_recC(a)
     elif a.cmd == 'ahat': cmd_ahat(a)
     else: print(__doc__)
 
