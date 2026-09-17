@@ -544,6 +544,95 @@ def sixj_table_groups(mp, n, js, tuple_budget=24000, entry_budget=SIXJ_ENTRY_BUD
 # and sigma_{2b-1} is the twist on e = c_{2b-3} (c_{2b-2} = n forces e = c_{2b-3}).  The cups (2i-1, 2i) -> 0 are the single
 # basis state c_odd = 0, c_even = n, and the closure is Delta_n^b times the (cup, cup) matrix element (the b = 2 case is
 # plat_closure_fast).  Vector propagation only: the state is a dense tensor over the free labels c_1..c_{2b-3}.
+def sixj_families_batch(mp, pairs, n, tuple_budget=24000):
+    """{(x, z): (ys, es, F)} for many neighbour-label pairs at once: the reference tetrahedra of every family in one
+    batch, the column and Cramer inversions of a group in one batched inversion, only the row recurrences per family.
+    Identical output to sixj_family pair by pair."""
+    p = mp.p; K = mp.K; out = {}; specs = []
+    for (x, z) in pairs:
+        if (x, z) in out or (x, z) in [(s[0], s[1]) for s in specs]: continue
+        ys = [y for y in range((x + n) % 2, min(x, z) + n + 1, 2) if adm(x, n, y) and adm(y, n, z)]
+        es = [e for e in range(0, min(2 * n, x + z) + 1, 2) if adm(n, n, e) and adm(x, e, z)]
+        if len(ys) <= 2 or len(es) < 4: out[(x, z)] = sixj_family(mp, x, z, n); continue
+        specs.append((x, z, ys, es))
+    i = 0
+    while i < len(specs):
+        batch, count = [], 0
+        while i < len(specs) and (not batch or count + 4 * len(specs[i][2]) + 2 * len(specs[i][3]) <= tuple_budget):
+            batch.append(specs[i]); count += 4 * len(specs[i][2]) + 2 * len(specs[i][3]); i += 1
+        labs, offs = [], []
+        for (x, z, ys, es) in batch:
+            cols = [0, 1, 2, len(es) - 1]; offs.append(len(labs))
+            labs += [(x, z, y, n, n, es[b]) for y in ys for b in cols] + [(x, z, ys[a], n, n, e) for a in (0, 1) for e in es]
+        lab = np.array(labs, dtype=np.int64)
+        vals, ok = (tet_batch_dev if MJ_TET == 'dev' and XOPS is not None else tet_batch)(mp, lab)
+        for t_ in np.nonzero(~ok)[0]: vals[t_] = mp.tet(*[int(v) for v in lab[t_]])
+        per, to_inv = [], []
+        for (x, z, ys, es), off in zip(batch, offs):
+            B, Bp = len(ys), len(es); sel = (0, 1, 2); ver = Bp - 1; cols = list(sel) + [ver]
+            th = np.stack([mp.mul(mp.theta(x, z, e), mp.theta(n, n, e)) for e in es]); De = np.stack([mp.Delta(e) for e in es])
+            xv = np.stack([mp.add(mp.apow(2 * e + 2), mp.apow(-2 * e - 2)) for e in es])
+            ref = vals[off:off + B * 4].reshape(B, 4, K); rows01 = vals[off + B * 4:off + B * 4 + 2 * Bp].reshape(2, Bp, K)
+            A1 = ref[2:, :3]; B1 = ref[1:-1, :3]; G1 = ref[:-2, :3]; R1 = xv[list(sel)][None] * B1 % p
+            def det3m(m0, m1, m2):
+                t1 = m0[:, 0] * ((m1[:, 1] * m2[:, 2] - m1[:, 2] * m2[:, 1]) % p) % p
+                t2 = m0[:, 1] * ((m1[:, 0] * m2[:, 2] - m1[:, 2] * m2[:, 0]) % p) % p
+                t3 = m0[:, 2] * ((m1[:, 0] * m2[:, 1] - m1[:, 1] * m2[:, 0]) % p) % p
+                return (t1 - t2 + t3) % p
+            D = det3m(A1, B1, G1); Da = det3m(R1, B1, G1); Db = det3m(A1, R1, G1); Dg = det3m(A1, B1, R1)
+            per.append((x, z, ys, es, De, xv, ref, rows01, D, Da, Db, Dg, cols, ver))
+            to_inv += [th, np.where(D == 0, 1, D), np.where(Da == 0, 1, Da)]
+        inv_all = inv_vec(np.concatenate(to_inv), p); pos = 0
+        for (x, z, ys, es, De, xv, ref, rows01, D, Da, Db, Dg, cols, ver) in per:
+            B, Bp = len(ys), len(es)
+            thi = inv_all[pos:pos + Bp]; Dinv = inv_all[pos + Bp:pos + Bp + B - 2]; Dainv = inv_all[pos + Bp + B - 2:pos + Bp + 2 * (B - 2)]
+            pos += Bp + 2 * (B - 2)
+            colf = De * thi % p; refs = ref * colf[cols][None] % p
+            F = np.zeros((B, Bp, K), dtype=np.int64); F[0] = rows01[0] * colf % p; F[1] = rows01[1] * colf % p
+            bad = ((D == 0) | (Da == 0)).any(axis=1)
+            ca = Da * Dinv % p; cb = Db * Dinv % p; cg = Dg * Dinv % p; cainv = D * Dainv % p
+            direct = lambda y, e: mp.recouple(x, n, y, n, z, e)
+            for a in range(2, B):
+                i_ = a - 2
+                if bad[i_]:
+                    FALLBACKS[0] += 1
+                    for b, e in enumerate(es): F[a, b] = direct(ys[a], e)
+                    continue
+                row = (xv * F[a - 1] - cb[i_][None, :] * F[a - 1]) % p
+                row = (row - cg[i_][None, :] * F[a - 2]) % p
+                row = row * cainv[i_][None, :] % p
+                if not np.array_equal(row[ver], refs[a, 3]):
+                    FALLBACKS[0] += 1
+                    for b, e in enumerate(es): F[a, b] = direct(ys[a], e)
+                    continue
+                F[a] = row
+            out[(x, z)] = (ys, es, F)
+    return out
+
+def generator_blocks_batch(mp, pairs, n, sign):
+    """{(x, z): (ys, R)} for many neighbour-label pairs at once, with the families and the theta / Delta inversions
+    batched.  Identical output to generator_block pair by pair."""
+    p = mp.p; fams = sixj_families_batch(mp, pairs, n); to_inv = []; per = []
+    for (x, z) in fams:
+        ys, es, F = fams[(x, z)]
+        if not ys or not es: per.append((x, z, ys, es, F, None, None)); continue
+        De = np.stack([mp.Delta(e) for e in es]); TH = np.stack([mp.mul(mp.theta(x, n, y), mp.theta(y, n, z)) for y in ys])
+        per.append((x, z, ys, es, F, len(to_inv), len(De))); to_inv += [De, TH]
+    inv_all = inv_vec(np.concatenate(to_inv), p) if to_inv else None
+    off = 0; pos = {}
+    for k, arr in enumerate(to_inv): pos[k] = off; off += arr.shape[0]
+    out = {}
+    for (x, z, ys, es, F, k0, nDe) in per:
+        if k0 is None: out[(x, z)] = (ys, None); continue
+        DeI = inv_all[pos[k0]:pos[k0] + nDe]; THI = inv_all[pos[k0 + 1]:pos[k0 + 1] + len(ys)]
+        tw = np.stack([mp.twist(n, n, e, sign) for e in es])
+        wE = np.stack([mp.mul(mp.theta(x, e, z), mp.theta(n, n, e)) for e in es]) * DeI % p
+        Dy = np.stack([mp.Delta(y) for y in ys]) * THI % p
+        Ft = np.ascontiguousarray(F.transpose(2, 0, 1))
+        M = matmul_dev(p, dev((Ft * (tw * wE % p).T[:, None, :]) % p), transpose12(dev(Ft)))
+        out[(x, z)] = (ys, (M * dev(Dy.T)[:, None, :]) % p)
+    return out
+
 def sixj_family(mp, x, z, n):
     """F[y, e] = recouple(x, n, y, n, z, e) for y in adm(x, n) & adm(n, z), e in adm(n, n) & adm(x, z), as (B_y, B_e, K);
     rows by the three-term recurrence in y (coefficients from the three lowest e columns, verified at the highest),
@@ -709,11 +798,12 @@ def plat_closure_general(mp, word, b, n, bottom=None, top=None):
             V = V * tw.reshape((-1,) + (1,) * (nfree - 1) + (K,)) % p; continue
         xv, xa = _label_values(k - 2, n, L, axes); yv, ya = _label_values(k - 1, n, L, axes); zv, za = _label_values(k, n, L, axes)
         Vn = np.zeros_like(V)
+        need = [(x, z) for x in xv for z in zv if (x, z, s) not in cache]
+        if need:
+            for (x, z), v in generator_blocks_batch(mp, need, n, s).items(): cache[(x, z, s)] = v
         for x in xv:
             for z in zv:
-                key = (x, z, s)
-                if key not in cache: cache[key] = generator_block(mp, x, z, n, s)
-                ys, R = cache[key]
+                ys, R = cache[(x, z, s)]
                 if R is None or not ys: continue
                 sl = [slice(None)] * (nfree + 1)
                 if xa is not None: sl[xa] = idx[xa][x]
