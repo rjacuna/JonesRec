@@ -11,3 +11,5 @@ knot	order	degM2	margin	cells	NJ	windows	seconds	maxrss_GB	orientation	result
 7_1	2	7	7	31	30	22	57	nan	mirror	qholo: order 2, qN-degree 10, 16 q-monomials in 16 cells; annihilates all 28 honest J windows (exact over Z): True; 0s
 7_3	7	26	26	286	30	17	15	nan	mirror	qholo: no result
 7_3	7	26	26	286	30	187	427	nan	mirror	qholo: order 7, qN-degree 52, 9336 q-monomials in 286 cells; rec_C order 10 degree 16 (803 monomials, 300 plat colours, 400 s); annihilates all 23 honest J windows exactly
+7_4	6	11	11	131	30	18	708	nan	mirror	qholo: no result
+7_4	6	11	15	159	30	18	1200	nan	mirror	qholo: order 6, qN-degree 25, 3364 q-monomials in 159 cells; rec_C order 3 degree 9 (76 monomials); common denominator of degree 9 cleared; annihilates all 18 honest J windows exactly

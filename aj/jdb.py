@@ -40,7 +40,14 @@ def parse_poly(s):
 
 class JDB:
     def __init__(self, path=None): self.path = path or DEFAULT; os.makedirs(os.path.dirname(self.path), exist_ok=True)
-    def _open(self, mode='r'): return h5py.File(self.path, mode, locking=True)
+    def _open(self, mode='r', wait=600):
+        """Single writer: another process holding the file makes h5py raise; retry for up to `wait` seconds."""
+        t0 = time.time()
+        while True:
+            try: return h5py.File(self.path, mode, locking=True)
+            except (OSError, BlockingIOError) as e:
+                if time.time() - t0 > wait: raise
+                time.sleep(0.2 + 0.3 * np.random.rand())
 
     # ---- knots
     def knots(self):

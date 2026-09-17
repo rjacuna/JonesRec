@@ -467,3 +467,23 @@ fell from 0.43 s to 0.04 s on the 4₁ profile; what remains is products (30%), 
 
 Frontier through the pointwise solver (plat colours from the engine, 300 per knot, seconds each): 7₁ Â (2, 10, 16
 monomials); 7₃ rec_C (10, 16, 803 monomials, band ±216, 400 s) and Â (7, 52, 9336 monomials, 27 s), both new.
+
+### 10.2 The store, the catalogue, and the frontier (2026-09-17)
+
+Everything now lives in one HDF5 file, `out/jonesrec.h5` (`aj/jdb.py`): per knot the presentation, the honest values
+(lossless strings), the engine values at points per prime as a colours × points int64 matrix padded with −1 where a
+point's colours are not yet computed (so points with different colour counts coexist, nothing is dropped or recomputed:
+cached points are extended colour by colour, new points appended), and the operators with their certificates.  HDF5
+because the bulk is dense integer matrices growing along both axes.  `aj/jdb_migrate.py` imported the JSON/npz data;
+`aj/knottable.py` builds the catalogue of the 84 Rolfsen knots to 9 crossings from KnotInfo: 50 two-bridge (plat
+route), 9 with braid index 3 (Markov route: 8₅, 8₁₀, 8₁₆–8₂₁, 9₁₆), 25 with bridge index 3 and braid index ≥ 4, which
+the engine has no fast route for yet.  `aj/precompute_all.py` runs one knot at a time, skipping knots with a certified
+rec_C, honest values first, then 180 points × 400 colours per prime into the store.
+
+Two extraction failures taught two rules.  7₄'s rec_C ran an unbounded band widening (12 737 points on one prime)
+because the chosen reference cell was not a monomial: the extraction now cycles through corner candidates with a cap on
+the band.  7₄'s Â then failed with every candidate: none of its cells is a monomial, so the ratios are rational
+functions; the extraction reconstructs their common denominator (rational reconstruction on witness cells, verified on
+held-out points; here degree 9), multiplies it out and interpolates — the same step ahat_extract used for 6₃'s
+two-dimensional slice.  Results: rec_C(7₄) (3, 9, 76 monomials); Â(7₄) (6, 25, 3364 monomials), exact on all honest
+windows.
