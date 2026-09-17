@@ -536,6 +536,132 @@ def sixj_table_groups(mp, n, js, tuple_budget=24000, entry_budget=SIXJ_ENTRY_BUD
             done.append((j, cs, es, U))
         yield done
 
+# ----------------------------------------------------------------------------------------------
+# general plat closure: 2b strands, left-comb fusion basis (((1 2) 3) 4) ... 2b with internal labels c_1..c_{2b-2}, c_0 = n
+# (strand 1), c_{2b-2} = n (total 0).  sigma_1 is the twist on c_1; sigma_k (k >= 2) acts on c_{k-1} inside the block
+# (c_{k-2}, c_k) through the 6j family F[y, e] = {x n y; n z e} (x = c_{k-2}, z = c_k, e the label of strands k, k+1):
+#     rho(sigma_k)[y, y'] = sum_e F[y, e] tw(e) F[y', e] theta(x,e,z) theta(n,n,e) Delta_y' / (Delta_e theta(x,n,y') theta(y',n,z))
+# and sigma_{2b-1} is the twist on e = c_{2b-3} (c_{2b-2} = n forces e = c_{2b-3}).  The cups (2i-1, 2i) -> 0 are the single
+# basis state c_odd = 0, c_even = n, and the closure is Delta_n^b times the (cup, cup) matrix element (the b = 2 case is
+# plat_closure_fast).  Vector propagation only: the state is a dense tensor over the free labels c_1..c_{2b-3}.
+def sixj_family(mp, x, z, n):
+    """F[y, e] = recouple(x, n, y, n, z, e) for y in adm(x, n) & adm(n, z), e in adm(n, n) & adm(x, z), as (B_y, B_e, K);
+    rows by the three-term recurrence in y (coefficients from the three lowest e columns, verified at the highest),
+    exactly as sixj_rows_fast, which is the case x = n.  Returns (ys, es, F)."""
+    p = mp.p; K = mp.K
+    ys = [y for y in range(0, 2 * n + 1, 2) if adm(x, n, y) and adm(y, n, z)]
+    es = [e for e in range(0, 2 * n + 1, 2) if adm(n, n, e) and adm(x, e, z)]
+    B, Bp = len(ys), len(es)
+    if B == 0 or Bp == 0: return ys, es, np.zeros((B, Bp, K), dtype=np.int64)
+    direct = lambda y, e: mp.recouple(x, n, y, n, z, e)
+    if B <= 2 or Bp < 4:
+        F = np.zeros((B, Bp, K), dtype=np.int64)
+        for a, y in enumerate(ys):
+            for b, e in enumerate(es): F[a, b] = direct(y, e)
+        return ys, es, F
+    sel = (0, 1, 2); ver = Bp - 1; cols = list(sel) + [ver]
+    # tet(x, z, y, n, n, e) = the tetrahedron behind recouple(x, n, y, n, z, e); column factors Delta_e / (theta(x,z,e) theta(n,n,e))
+    lab = np.array([(x, z, y, n, n, es[b]) for y in ys for b in cols] + [(x, z, ys[a], n, n, e) for a in (0, 1) for e in es], dtype=np.int64)
+    vals, ok = (tet_batch_dev if MJ_TET == 'dev' and XOPS is not None else tet_batch)(mp, lab)
+    for t_ in np.nonzero(~ok)[0]: vals[t_] = mp.tet(*[int(v) for v in lab[t_]])
+    th = np.stack([mp.mul(mp.theta(x, z, e), mp.theta(n, n, e)) for e in es]); De = np.stack([mp.Delta(e) for e in es])
+    xv = np.stack([mp.add(mp.apow(2 * e + 2), mp.apow(-2 * e - 2)) for e in es])
+    ref = vals[:B * 4].reshape(B, 4, K); rows01 = vals[B * 4:].reshape(2, Bp, K)
+    A1 = ref[2:, :3]; B1 = ref[1:-1, :3]; G1 = ref[:-2, :3]; R1 = xv[list(sel)][None] * B1 % p
+    def det3m(m0, m1, m2):
+        t1 = m0[:, 0] * ((m1[:, 1] * m2[:, 2] - m1[:, 2] * m2[:, 1]) % p) % p
+        t2 = m0[:, 1] * ((m1[:, 0] * m2[:, 2] - m1[:, 2] * m2[:, 0]) % p) % p
+        t3 = m0[:, 2] * ((m1[:, 0] * m2[:, 1] - m1[:, 1] * m2[:, 0]) % p) % p
+        return (t1 - t2 + t3) % p
+    D = det3m(A1, B1, G1); Da = det3m(R1, B1, G1); Db = det3m(A1, R1, G1); Dg = det3m(A1, B1, R1)
+    inv_all = inv_vec(np.concatenate([th, np.where(D == 0, 1, D), np.where(Da == 0, 1, Da)]), p)
+    thi = inv_all[:Bp]; Dinv = inv_all[Bp:Bp + B - 2]; Dainv = inv_all[Bp + B - 2:]
+    colf = De * thi % p; ref = ref * colf[cols][None] % p
+    F = np.zeros((B, Bp, K), dtype=np.int64); F[0] = rows01[0] * colf % p; F[1] = rows01[1] * colf % p
+    bad_rows = ((D == 0) | (Da == 0)).any(axis=1)
+    ca = Da * Dinv % p; cb = Db * Dinv % p; cg = Dg * Dinv % p; cainv = D * Dainv % p
+    for a in range(2, B):
+        i = a - 2
+        if bad_rows[i]:
+            FALLBACKS[0] += 1
+            for b, e in enumerate(es): F[a, b] = direct(ys[a], e)
+            continue
+        row = (xv * F[a - 1] - cb[i][None, :] * F[a - 1]) % p
+        row = (row - cg[i][None, :] * F[a - 2]) % p
+        row = row * cainv[i][None, :] % p
+        if not np.array_equal(row[ver], ref[a, 3]):
+            FALLBACKS[0] += 1
+            for b, e in enumerate(es): F[a, b] = direct(ys[a], e)
+            continue
+        F[a] = row
+    return ys, es, F
+
+def generator_block(mp, x, z, n, sign):
+    """rho(sigma) on the label y between x and z (both n-strands crossing): (ys, R (K, B_y, B_y)) in the left-comb basis."""
+    p = mp.p; ys, es, F = sixj_family(mp, x, z, n)
+    B, Bp = len(ys), len(es)
+    if B == 0: return ys, None
+    tw = np.stack([mp.twist(n, n, e, sign) for e in es])                                                    # (Bp, K)
+    wE = np.stack([mp.mul(mp.theta(x, e, z), mp.theta(n, n, e)) for e in es]); DeI = inv_vec(np.stack([mp.Delta(e) for e in es]), p)
+    wE = wE * DeI % p                                                                                        # theta theta / Delta_e
+    Dy = np.stack([mp.Delta(y) for y in ys]); thy = inv_vec(np.stack([mp.mul(mp.theta(x, n, y), mp.theta(y, n, z)) for y in ys]), p)
+    Dy = Dy * thy % p                                                                                        # Delta_y / (theta theta)
+    Ft = np.ascontiguousarray(F.transpose(2, 0, 1))                                                          # (K, B, Bp)
+    M = matmul_dev(p, dev((Ft * (tw * wE % p).T[:, None, :]) % p), transpose12(dev(Ft)))                     # sum_e F[y,e] tw wE F[y',e]
+    R = (M * dev(Dy.T)[:, None, :]) % p                                                                      # (K, B, B), columns scaled by Dy'
+    return ys, R
+
+def plat_closure_general(mp, word, b, n):
+    """Plat closure of a 2b-strand braid word (letters +-k, 1 <= k <= 2b-1), colour n: <cups| rho(word) |cups> Delta_n^b."""
+    p = mp.p; K = mp.K; L = 2 * b; nfree = L - 3                                  # free labels c_1 .. c_{L-3}
+    labels = list(range(0, 2 * n + 1, 2)); idx = {c: i for i, c in enumerate(labels)}; nl = len(labels)
+    if b == 2:                                                                     # one free label: the existing path
+        return plat_closure_fast(mp, word, n)
+    shape = (nl,) * nfree + (K,)
+    V = np.zeros(shape, dtype=np.int64)
+    cup = tuple(idx[0] if (i % 2 == 1) else idx[n] for i in range(1, nfree + 1)); V[cup] = 1
+    def label_of(k):   # c_k for k in 0..L-2 as either a fixed value or an axis index
+        if k == 0 or k == L - 2: return ('fixed', n)
+        return ('axis', k - 1)
+    cache = {}
+    for letter in word:
+        k = abs(letter); s = 1 if letter > 0 else -1
+        if k == 1:
+            tw = np.stack([mp.twist(n, n, c, s) for c in labels])                  # (nl, K) on axis 0
+            V = V * tw.reshape((nl,) + (1,) * (nfree - 1) + (K,)) % p; continue
+        if k == L - 1:
+            tw = np.stack([mp.twist(n, n, c, s) for c in labels])                  # on the last free label c_{L-3}
+            V = V * tw.reshape((1,) * (nfree - 1) + (nl, K)) % p; continue
+        ax = k - 2                                                                  # acting label c_{k-1} -> axis k-2
+        left, right = label_of(k - 2), label_of(k)
+        xs = [n] if left[0] == 'fixed' else labels; zs = [n] if right[0] == 'fixed' else labels
+        Vn = np.zeros_like(V)
+        for x in xs:
+            for z in zs:
+                key = (x, z, s)
+                if key not in cache: cache[key] = generator_block(mp, x, z, n, s)
+                ys, R = cache[key]
+                if R is None: continue
+                yi = [idx[y] for y in ys]
+                sl = [slice(None)] * (nfree + 1)
+                if left[0] == 'axis': sl[left[1]] = idx[x]
+                if right[0] == 'axis': sl[right[1]] = idx[z]
+                sl[ax] = yi
+                block = V[tuple(sl)]                                                # (..., B, ..., K) with the y axis at position ax'
+                # move the y axis to the front, flatten the rest as columns
+                axes = [i for i in range(block.ndim) if block.shape[i] != K or i != block.ndim - 1]
+                bl = np.moveaxis(block, block.ndim - 1, 0)                          # (K, ..., B, ...)
+                ypos = ax - sum(1 for a_ in (left, right) if a_[0] == 'axis' and a_[1] < ax) + 1
+                bl = np.moveaxis(bl, ypos, 1)                                       # (K, B, rest...)
+                rest = bl.shape[2:]; bl = np.ascontiguousarray(bl.reshape(K, len(ys), -1))
+                out = host(matmul_dev(p, R, dev(bl)))                               # (K, B, M)
+                out = out.reshape((K, len(ys)) + rest); out = np.moveaxis(out, 1, ypos); out = np.moveaxis(out, 0, -1)
+                Vn[tuple(sl)] = out
+        V = Vn
+    val = V[cup]
+    for _ in range(b): val = mp.mul(val, mp.Delta(n))
+    return val
+
 def matmul_mod(p, X, Y):
     """Batched (…,B,C)@(…,C,D) over GF(p), p < 2^31, C <= 2^12, via three exact float64 matmuls on 16-bit limbs."""
     Xh = (X >> 16).astype(np.float64); Xl = (X & 0xFFFF).astype(np.float64)
@@ -873,7 +999,7 @@ def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0):
     Kauffman points A = apts (int64 array in GF(p)); returns an int64 array (nmax, K) with row N-1 = J(N) at q = A^-4.
     No interpolation: each colour costs one closure evaluation per point (cost grows like N^4 for the 3-braid route)."""
     apts = np.asarray(apts, dtype=np.int64); K = len(apts)
-    w = plat_writhe(word) if route == 'plat' else sum(1 if l > 0 else -1 for l in word)
+    w = plat_writhe(word) if route == 'plat' else (plat_writhe(word, m) if route == 'plat2b' else sum(1 if l > 0 else -1 for l in word))
     out = np.empty((nmax, K), dtype=np.int64)
     for s in range(0, K, chunk):
         mp = ModPoints(p, apts[s:s + chunk])
@@ -882,6 +1008,7 @@ def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0):
             mp.cache = {k: v for k, v in mp.cache.items() if k[0] in ('apow', 'qint', 'qfact', 'qfacti')}   # drop per-colour 6j/tet/theta entries
             mp.qftab_L = 3 * n + 4; qfact_tables(mp, mp.qftab_L)                                                   # one factorial table (and inversion) per colour
             if route == 'plat': val = plat_closure_fast(mp, word, n)
+            elif route == 'plat2b': val = plat_closure_general(mp, word, m // 2, n)
             else: val = markov_closure_fast(mp, word, n) if m == 3 else markov_closure_mod(mp, word, m, n)
             J = mp.mul(val, mp.apow(-w * n * (n + 2)))
             if (n * (w + 1)) % 2: J = mp.neg(J)
