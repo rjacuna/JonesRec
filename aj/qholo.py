@@ -663,15 +663,19 @@ def cmd_ahat(a):
             Cq = habiro_C_at(Jq, q, p); Cq = extend_C_at(Cq, rec, q, p, nmax); return q, J_from_C_at(Cq, q, p, nmax)
         return seq_at, nrows, nmax
     if a.margin_auto and not (a.order and a.qdeg):
-        # content margin by probing: widen the cells until the kernel at one point is nonzero (cheap: one nullspace)
-        first = None
-        for extra in range(0, 61):
-            cells, _, _ = cells_for(Ared, dM2 + extra, orient == 'mirror'); seq_at, nrows, nmax = make_seq_at(cells)
+        # The content margin is a bound like any other, and deg_{M^2} A is only an estimate of it: scan the margin from
+        # below and take the SMALLEST box whose kernel at a point is a line.  Too small a box has no kernel; too large a
+        # box holds a module -- every q^N-multiple of the operator fits, so the dimension grows with the margin (9_1 is
+        # already at dimension 7 with the estimated margin) -- and any element picked out of it is non-minimal.
+        first = None; chosen = None; hi = dM2 + 60
+        for m in range(max(0, a.margin_extra), hi + 1):
+            cells, _, _ = cells_for(Ared, m, orient == 'mirror'); seq_at, nrows, nmax = make_seq_at(cells)
             q, seq = seq_at(PRIMES[0], 2); dim = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], PRIMES[0], nrows)[0], PRIMES[0]).shape[0]
-            if dim or extra % 4 == 0: print("  margin %d (+%d): %d cells, kernel dimension %d at a point" % (dM2 + extra, extra, len(cells), dim), flush=True)
-            if dim == 1: dM2 += extra; break
-            if dim > 1 and first is None: first = (dM2 + extra, dim)
-        else: raise RuntimeError("no margin up to +60 gives a one-dimensional kernel%s" % ('' if first is None else "; the smallest with a kernel is %d at dimension %d" % first))
+            if dim or m % 8 == 0: print("  margin %d: %d cells, kernel dimension %d at a point" % (m, len(cells), dim), flush=True)
+            if dim == 1: chosen = m; break
+            if dim > 1 and first is None: first = (m, dim)
+        if chosen is None: raise RuntimeError("no margin up to %d gives a one-dimensional kernel%s" % (hi, '' if first is None else "; the smallest with a kernel is %d at dimension %d" % first))
+        dM2 = chosen; cells, _, _ = cells_for(Ared, dM2, orient == 'mirror')
     seq_at, nrows, nmax = make_seq_at(cells)
     if nmax > NJ: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)
     qdeg = max(j for (_, j) in cells); span = 8 * (qdeg + 1); band = (-(2 * span) // 3 - GUARD, span // 3 + GUARD) if not a.band else tuple(a.band)
