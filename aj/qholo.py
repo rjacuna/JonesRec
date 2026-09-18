@@ -53,6 +53,33 @@ def pow_mod(a, e, p):
 
 def inv_mod(a, p): return pow_mod(a, p - 2, p)
 
+def order_ok(qv, p, mmax):
+    """Mask of q values with q^m != 1 for 1 <= m <= mmax, so no quantum integer, Habiro factor or twist vanishes up to
+    that colour.  Used to re-validate stored points when the colour count grows."""
+    x = qv.copy() % p; ok = np.ones(qv.shape[0], dtype=bool)
+    for _ in range(mmax):
+        ok &= x != 1; x = x * qv % p
+    return ok
+
+def points_for(knot, p, count, nmax, seed=1):
+    """A point set of the requested size that reuses what the store already holds.  Growing the colour count tightens the
+    condition a point must satisfy, so stored points are re-validated rather than regenerated: those that survive are
+    kept (only a q of small multiplicative order is dropped) and the deterministic stream tops the rest up.  This is what
+    makes growth cheap -- a kept point needs only the colours it is missing, never the ones already computed."""
+    from jdb import JDB
+    mmax = 3 * nmax + 4
+    a_st, _ = JDB().points(knot, p)
+    keep = []
+    if a_st is not None and a_st.shape[0]:
+        ok = order_ok(pow_mod(a_st % p, p - 1 - 4, p), p, mmax)
+        keep = [int(a) for a, o in zip(a_st, ok) if o]
+    out = keep[:count]; seen = set(out)
+    if len(out) < count:
+        for a in kauffman_points(p, count + len(keep), mmax, seed):
+            if len(out) >= count: break
+            if int(a) not in seen: out.append(int(a)); seen.add(int(a))
+    return np.array(out[:count], dtype=np.int64)
+
 def kauffman_points(p, count, mmax, seed):
     """Kauffman points a in GF(p) with q = a^-4 pairwise distinct and q^m != 1 for 1 <= m <= mmax (no quantum integer,
     Habiro factor or twist can vanish for colours up to ~mmax/3)."""
@@ -631,14 +658,30 @@ def habiro_C_exact(J):
     return [dict((int(e), int(c)) for e, c in d.dict().items()) for d in C]
 
 def cmd_recC(a):
-    J, meta = load_J(a.knot); NJ = len(J); nmax = max(a.nmax, NJ)
+    J, meta = load_J(a.knot); NJ = len(J)
+    stored = max([v[0] for v in points_status(a.knot, PRIMES[:1]).values()] or [0])
+    nmax = max(a.nmax, NJ, stored)          # start from the colours the store already holds, not from the honest count
     print("%s: %d honest J values%s" % (a.knot, NJ, '' if nmax == NJ else ', skein engine to N=%d' % nmax), flush=True)
     t0 = time.time(); C_exact = habiro_C_exact(J); print("  exact C(0..%d) in %.0fs" % (NJ - 1, time.time() - t0), flush=True)
-    p = PRIMES[0]; mmax = 3 * nmax + 4
-    # detection at two points
-    apts = kauffman_points(p, 2 if nmax == NJ else 48, mmax, seed=1); q, Jp = J_at_points(a.knot, J, meta, p, apts, nmax, a.procs)
-    q, Jp = q[:2], Jp[:, :2]; Cp = habiro_C_at(Jp, q, p); corner_search.q = q
-    corner, proved, gaps, multi = corner_search(Cp, p, a.max_order, a.max_degree)
+    p = PRIMES[0]
+    # Detection needs two points only, so when the search runs out of colours the next block is computed for THOSE two
+    # points and the search repeats; the full point set is extended later, once there is a corner worth extracting.
+    while True:
+        apts = points_for(a.knot, p, 2 if nmax == NJ else max(2, a.points), nmax)[:2]
+        q, Jp = J_at_points(a.knot, J, meta, p, apts, nmax, a.procs)
+        Cp = habiro_C_at(Jp, q, p); corner_search.q = q
+        corner, proved, gaps, multi = corner_search(Cp, p, a.max_order, a.max_degree)
+        if corner is not None or not a.grow: break
+        need = min((g[2] for g in gaps if isinstance(g[2], int)), default=0)
+        if need <= nmax or need > a.max_colours:
+            print("  colour-limited: the next untested box needs %d colours%s" % (need, '' if need <= a.max_colours else
+                  " (beyond the --max-colours cap of %d)" % a.max_colours), flush=True); break
+        step = max(need + 20, int(nmax * 1.25))
+        print("  colour-limited at %d colours: the next untested box needs %d; growing the two search points to %d"
+              % (nmax, need, step), flush=True)
+        t1 = time.time(); nmax = step
+        J_at_points(a.knot, J, meta, p, points_for(a.knot, p, 2, nmax)[:2], nmax, a.procs, verbose=False)
+        print("  grown to %d colours (%.0fs)" % (nmax, time.time() - t1), flush=True)
     if corner is None:
         print("  no rec_C with a one-dimensional kernel within order <= %d%s; orders proved empty %s" % (
             a.max_order, '' if a.max_degree <= 0 else ', degree <= %d' % a.max_degree, proved))
@@ -651,7 +694,7 @@ def cmd_recC(a):
     r, d, dim = corner
     cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]
     def seq_at(pp, npts):
-        ap = kauffman_points(pp, npts, mmax, seed=1); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax, a.procs)
+        ap = points_for(a.knot, pp, npts, nmax); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax, a.procs)
         return qq, habiro_C_at(Jq, qq, pp)
     u, info = extract(a.knot, seq_at, cells, PRIMES[:a.primes], (-a.band, a.band), a.procs, label='rec_C(%s) order %d degree %d' % (a.knot, r, d),
                       nrows=min(nmax - r, len(cells) + NUSE_EXTRA))
@@ -684,7 +727,7 @@ def cmd_ahat(a):
         nrows = len(cells) + NUSE_EXTRA; nmax = nrows + order + 2; mmax = 2 * nmax + 4
         if nmax > NJ and rec is None: raise ValueError("%d colours needed at the points, %d honest values and no certified rec_C" % (nmax, NJ))
         def seq_at(p, npts):
-            ap = kauffman_points(p, npts, mmax, seed=3); q = pow_mod(ap, p - 1 - 4, p); Jq = eval_laurent(J, q, p)
+            ap = points_for(a.knot, p, npts, nmax); q = pow_mod(ap, p - 1 - 4, p); Jq = eval_laurent(J, q, p)
             if nmax <= NJ: return q, Jq
             Cq = habiro_C_at(Jq, q, p); Cq = extend_C_at(Cq, rec, q, p, nmax); return q, J_from_C_at(Cq, q, p, nmax)
         return seq_at, nrows, nmax
@@ -729,19 +772,16 @@ def _precompute_one(args):
     ap = kauffman_points(p, points, mmax, seed=1); J_at_points(knot, J, meta, p, ap, nmax, 1, chunk=points); return p
 
 def points_status(knot, primes):
-    """(known colours, points) per prime in the store."""
+    """(colours every stored point has, number of points) per prime, straight from the store."""
     from jdb import JDB
-    db = JDB(); out = {}
-    for p in primes:
-        a, Jm = db.points(knot, p)
-        if a is None: out[p] = (0, 0); continue
-        valid = np.where((Jm < 0).any(axis=0), (Jm < 0).argmax(axis=0), Jm.shape[0]); out[p] = (int(valid.min()) if valid.size else 0, int(a.shape[0]))
-    return out
+    db = JDB(); return {p: db.points_status(knot, p) for p in primes}
 
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd')
     pc = sub.add_parser('precompute'); pc.add_argument('knot'); pc.add_argument('--nmax', type=int, required=True); pc.add_argument('--points', type=int, default=180); pc.add_argument('--primes', type=int, default=3)
     c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=12)
+    c.add_argument('--grow', action='store_true', help='compute more colours when the corner search runs out of them')
+    c.add_argument('--max-colours', type=int, default=1200); c.add_argument('--points', type=int, default=2)
     c.add_argument('--max-degree', type=int, default=0, help='0: as wide as the data allows'); c.add_argument('--primes', type=int, default=3); c.add_argument('--procs', type=int, default=8); c.add_argument('--band', type=int, default=64)
     h = sub.add_parser('ahat'); h.add_argument('knot'); h.add_argument('--order', type=int, default=0); h.add_argument('--qdeg', type=int, default=0)
     h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--margin-auto', action='store_true'); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
