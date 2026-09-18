@@ -16,7 +16,7 @@ import qholo
 ap = argparse.ArgumentParser()
 ap.add_argument('--only', default=''); ap.add_argument('--skip', default=''); ap.add_argument('--extend', type=int, default=0, help='colours to extend to after a failed attempt (0: never extend)')
 ap.add_argument('--points', type=int, default=180); ap.add_argument('--primes', type=int, default=3); ap.add_argument('--procs', type=int, default=3)
-ap.add_argument('--max-order', type=int, default=16); ap.add_argument('--max-degree', type=int, default=32); ap.add_argument('--max-crossings', type=int, default=9)
+ap.add_argument('--max-order', type=int, default=18); ap.add_argument('--max-degree', type=int, default=0); ap.add_argument('--max-crossings', type=int, default=9)
 ap.add_argument('--min-colours', type=int, default=60, help='skip knots with fewer colours in the store than this')
 a = ap.parse_args(); db = JDB(); rows = catalogue(a.max_crossings)
 order = {'plat': 0, 'markov': 1, 'plat2b': 2}
@@ -45,7 +45,8 @@ for r in rows:
     for attempt in (0, 1):
         if not haveC:
             res, log = run(['aj/qholo.py', 'recC', knot, '--nmax', str(nc), '--max-order', str(a.max_order),
-                            '--max-degree', str(a.max_degree), '--procs', str(a.procs)], r'rec_C\(%s\): .*' % knot)
+                            '--max-degree', str(a.max_degree), '--procs', str(a.procs)]
+                           + (['--grow', '--max-colours', str(a.extend)] if a.extend else []), r'rec_C\(%s\): .*' % knot)
             if res: haveC = True; note.append(res.split(';')[0])
             else:
                 empty = re.search(r'no rec_C within[^;]*', log); note.append((empty.group(0)[:60] + '...') if empty else 'rec_C failed')
