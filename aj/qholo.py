@@ -239,29 +239,42 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
         from multiprocessing import get_context
         with get_context('fork').Pool(min(procs, len(tasks))) as pool: return list(pool.imap_unordered(engine_points_task, tasks))
     changed = False
+    # Every batch is persisted as soon as it is computed, not at the end.  put_points stores, per point, only the
+    # colours beyond what that point already holds, and ignores a block it already has, so writing often is cheap and
+    # repeating a batch after a crash costs nothing.  A run that carries hundreds of points to hundreds of colours takes
+    # many hours, and holding all of it in memory until the end means a crash at hour fifteen loses hour one.
+    def persist():
+        db.put_points(knot, p, ca, cJ, seed=1, backend=mj.MJ_BACKEND, route=route, word=word)
     # cached points short of colours: extend from their own known count (grouped by that count)
     short = {}
     for i in range(K):
         a = int(apts[i])
         if a in have and valid[have[a]] < nmax: short.setdefault(int(valid[have[a]]), []).append(a)
+    group = chunk * max(1, procs)
     for n0, pts in short.items():
-        t0 = time.time(); pts = np.array(pts, dtype=np.int64)
-        for _, a_c, J_c in run([(knot, word, m, route, p, pts[s:s + chunk], n0, nmax, extra) for s in range(0, len(pts), chunk)]):
-            cols = [have[int(a)] for a in a_c]; cJ[n0:nmax, cols] = J_c[n0:nmax]
-        changed = True
-        if verbose: print("  %s: skein engine J(%d..%d) at %d cached points, p=%d: %.0fs" % (knot, n0 + 1, nmax, len(pts), p, time.time() - t0), flush=True)
+        pts = np.array(pts, dtype=np.int64)
+        for s0 in range(0, len(pts), group):
+            t0 = time.time(); grp = pts[s0:s0 + group]
+            for _, a_c, J_c in run([(knot, word, m, route, p, grp[t:t + chunk], n0, nmax, extra) for t in range(0, len(grp), chunk)]):
+                cols = [have[int(a)] for a in a_c]; cJ[n0:nmax, cols] = J_c[n0:nmax]
+            changed = True; persist()
+            if verbose: print("  %s: skein engine J(%d..%d) at %d cached points (%d/%d), p=%d: %.0fs" % (
+                knot, n0 + 1, nmax, len(grp), min(s0 + group, len(pts)), len(pts), p, time.time() - t0), flush=True)
     missing = [i for i in range(K) if int(apts[i]) not in have]
     if missing:
-        t0 = time.time(); ma = apts[missing]
-        res = run([(knot, word, m, route, p, ma[s:s + chunk], NJ, nmax, extra) for s in range(0, len(ma), chunk)])
-        new_a = np.concatenate([r[1] for r in res]); new_J = np.full((rows, new_a.shape[0]), -1, dtype=np.int64)
-        new_J[:nmax] = np.concatenate([r[2] for r in res], axis=1)[:nmax]
-        new_J[:NJ] = eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]
-        ca = np.concatenate([ca, new_a]); cJ = np.concatenate([cJ, new_J], axis=1) if cJ.shape[1] else new_J
-        have = {int(a): i for i, a in enumerate(ca)}; changed = True
-        if verbose: print("  %s: skein engine J(%d..%d) at %d points, p=%d: %.0fs" % (knot, NJ + 1, nmax, len(ma), p, time.time() - t0), flush=True)
+        ma = apts[missing]
+        for s0 in range(0, len(ma), group):
+            t0 = time.time(); grp = ma[s0:s0 + group]
+            res = run([(knot, word, m, route, p, grp[t:t + chunk], NJ, nmax, extra) for t in range(0, len(grp), chunk)])
+            new_a = np.concatenate([r[1] for r in res]); new_J = np.full((rows, new_a.shape[0]), -1, dtype=np.int64)
+            new_J[:nmax] = np.concatenate([r[2] for r in res], axis=1)[:nmax]
+            new_J[:NJ] = eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]
+            ca = np.concatenate([ca, new_a]); cJ = np.concatenate([cJ, new_J], axis=1) if cJ.shape[1] else new_J
+            have = {int(a): i for i, a in enumerate(ca)}; changed = True; persist()
+            if verbose: print("  %s: skein engine J(%d..%d) at %d points (%d/%d), p=%d: %.0fs" % (
+                knot, NJ + 1, nmax, len(grp), min(s0 + group, len(ma)), len(ma), p, time.time() - t0), flush=True)
     if changed:
-        db.put_points(knot, p, ca, cJ, seed=1, backend=mj.MJ_BACKEND, route=route, word=word)
+        persist()
         db.log(event='engine_points', knot=knot, prime=p, nmax=int(nmax), npoints=int(ca.shape[0]), backend=mj.MJ_BACKEND)
     for i in range(K): out[NJ:, i] = cJ[NJ:nmax, have[int(apts[i])]]
     assert (out[NJ:] >= 0).all()
