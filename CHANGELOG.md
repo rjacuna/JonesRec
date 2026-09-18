@@ -1,0 +1,96 @@
+# Changelog
+
+## Versioning
+
+[Semantic Versioning 2.0.0](https://semver.org): `MAJOR.MINOR.PATCH`, tagged `vX.Y.Z`.
+
+* **MAJOR** — the stored data or the command interface changes in a way that existing databases or scripts cannot
+  follow (a new store layout, a renamed command, a different operator convention).
+* **MINOR** — new capability that leaves existing data and commands working (a new knot route, a new solver mode).
+* **PATCH** — fixes and speed-ups with no change to what the code can do or to what it stores.
+
+Everything before `v1.0.0` is `v0.x`: it worked, and much of it is still here, but its answers were not certified
+minimal and its stores could be corrupted by ordinary use.
+
+---
+
+## v1.0.0 — 2026-09-18
+
+The first version whose operators are certified **minimal** rather than merely valid, and whose stores no process can
+damage. 19 of the 84 knots to 9 crossings are closed, meaning both a Habiro-coefficient recurrence `rec_C` and a
+quantum A-polynomial `Ahat` that annihilate every honest window exactly over the integers: 3_1, 4_1, 5_1, 5_2, 6_1,
+6_2, 6_3, 7_1, 7_2, 7_3, 7_4, 7_5, 7_6, 7_7, 8_1, 8_2, 8_3, 8_4, 9_1.
+
+### Why the code is shaped the way it is
+
+Each of these was learned the hard way; none of them is arbitrary.
+
+**1. Colours are produced, not guessed.** The coloured Jones values are the raw material, and the pointwise solver
+needs far more of them than any table holds. `skein/modjones.py` evaluates `J_K(N)` directly at points of a finite
+field with no interpolation, and `rec_C` extends that to any colour by scalar arithmetic. The cost of a colour grows
+like `N^3`, which is why almost every wall in this project is a colour wall.
+
+**2. A kernel of dimension greater than one is never extracted from.** The Ore algebra over the rational function
+field is a left principal ideal domain, so two independent annihilators of the same order force the minimal operator
+to have *lower order and higher degree* — outside the box being searched. Picking any element out of such a box
+returns a non-minimal operator: 6_3's `(8, 31)` box yields a 35394-monomial generator where the answer is the
+8988-monomial operator at `(7, 38)`. The cure is to widen the bounds, not to reduce inside a wrong box.
+
+**3. The bounds adapt, in both directions.** The corner search scans each order to the widest degree the data allows,
+with no fixed degree cap, and accepts only a one-dimensional kernel. The `Ahat` content margin is scanned *from
+below* for the smallest box whose kernel is a line, because too small a box has no kernel while too large a box holds
+a module — 9_1 is already at dimension 7 with the margin that `deg_{M^2} A` predicts, and only grows from there.
+A degree cap of 30 had previously hidden 8_2's corner at `(15, 22)` entirely.
+
+**4. Extraction is restricted to the operator's real support.** A cell whose coefficient is a nonzero Laurent
+polynomial cannot vanish at several independent points, so the cells that vanish everywhere are zero in the operator.
+Dropping them shrinks the system and, more importantly, makes the reference cell a corner of the true Newton polygon
+instead of a corner of an arbitrary rectangle. This turned 7_5 from a seven-hour runaway into a 22-minute extraction.
+
+**5. The reference cell is measured, not guessed.** Normalising the kernel vector by cell `c` makes every other cell
+the ratio `u_x / u_c`, which is a Laurent polynomial exactly when `u_c` is a monomial — and that cannot be read off
+the box. `--ref-mode measured` rationally reconstructs a few witness ratios for each candidate and verifies them on
+held-out points; a monomial reference scores denominator degree 0. On 8_2 this found a reference needing a degree-136
+denominator and finished in 146 s, where taking the first positional candidate had not converged at 681 points per
+prime. When a reference measures clean it is kept rather than cycled, because every switch throws the band away.
+
+**6. Colours grow where they are cheap.** Detection needs two evaluation points, extraction needs hundreds. So when
+the corner search runs out of colours it computes the next block *for those two points only*, and the full point set
+is extended later, once there is a corner worth extracting. Stored points are re-validated against the larger colour
+count rather than regenerated, so a kept point computes only the colours it is missing.
+
+**7. The stores are append-only, and any process may write at any time.** Operators live in `out/jonesrec_ops.sqlite`
+(`aj/opstore.py`) where `UPDATE` and `DELETE` raise from a trigger: every extraction is an immutable revision and the
+current answer is chosen at read time — certified first, then minimal order, then fewest monomials — so a worse later
+result is recorded in full but cannot hide a better earlier one. This exists because an extraction once overwrote a
+better operator. Engine values live in `out/jonesrec.sqlite` (`aj/jdb.py`) as immutable blocks, one row per
+(knot, prime, point, colour range): a writer commits in milliseconds, where the single HDF5 file it replaces handed
+one writer the whole store and left a solver waiting 20 minutes behind two precomputes.
+
+**8. Every knot to 9 crossings has a route.** Two-bridge knots use the 4-plat closure, braid index 3 uses the Markov
+closure, and the remaining 25 use a general `2b`-plat closure in the left-comb fusion basis with arbitrary
+non-crossing cup and cap pairings, from spherogram bridge positions. Verified three ways: `b = 2` reproduces the old
+closure exactly, all 25 bridge-3 knots reproduce their Jones polynomial at `N = 2`, and 8_5 agrees between its plat
+and Markov routes at every colour to 6.
+
+### Removed in this version
+
+A Popov/GCRD reduction and an adjugate-slice extraction for higher-dimensional kernels were implemented and verified
+against 6_3's historical generator pair, then **deleted**. They answer the wrong question: a dimension above one means
+the search bounds are wrong, and the same operator falls out of a correctly bounded search with no reduction at all.
+The git history holds them if they are ever wanted.
+
+---
+
+## v0.x — before 2026-09-18
+
+* Brown-Jordan ideal export and torus elimination; abandoned when the 5_2 export proved classically wrong.
+* The skein coloured Jones engines: exact recoupling, then the modular one with batched `GF(p)` matrix products.
+* `aj/pmbasis.py`, a PM-Basis (Hermite-Pade) AJ solver over NTT primes, reviewed and made several times faster. It
+  needs only honest values and no `rec_C`, and it reproduced 5_1, 5_2, 6_1 and 6_2 — one to two orders of magnitude
+  slower than the pointwise solver, and kept for that independence.
+* `aj/qholo.py`, the pointwise q-holonomic solver, ported from the user's Jones Recurrence project: specialise `q` in
+  `GF(p)`, take a per-point nullspace, interpolate, CRT, reconstruct rationally, certify exactly.
+* The HDF5 store and the JSON outputs that the SQLite stores replaced.
+
+The prose record of all of it is in `NOTES.md`, sections 1 to 10.2.
