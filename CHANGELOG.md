@@ -52,10 +52,12 @@ settled, and the solver falls back rather than invent a shape the data does not 
 
 Two things about this are worth keeping in mind.
 
-**It is an estimate, not a bound.** Measured against every certified operator in the store the predicted width lands
-between 0.80x and 2.53x of the truth. The reactive widening is therefore still what makes the answer correct; the
-prediction only decides where the search starts. For 8_5 that is the difference between starting at 129 points and
-starting near the 760 the operator actually needs, with every intermediate widening recomputing colours.
+**It is an estimate, not a bound.** Measured against the 16 certified `rec_C` operators in the store, the predicted
+width runs from 1.00x to 4.60x of the truth, median 2.36x. It did not fall short on any of them — but 7_6 and 7_7 come
+within a unit of the truth, so nothing here guarantees it never will, and the raw envelope without the guard slack
+*does* fall short on three of them. The reactive widening therefore still decides correctness; the prediction only
+decides where the search starts. For 8_5 that is the difference between starting at 129 points and starting near the
+760 the operator actually needs, with every intermediate widening recomputing colours at more points.
 
 **Only the width is predictable in advance.** An operator's overall power of `q` is a gauge that normalisation fixes,
 so the envelope's absolute position means nothing until a reference cell is chosen. The extraction therefore predicts

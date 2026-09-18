@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import qhsolve as qh
-from qhsolve import (MARGIN, GUARD, NUSE_EXTRA, MAX_POINTS, pow_mod, inv_mod, eval_laurent,
+from qhsolve import (PRIMES, MARGIN, GUARD, NUSE_EXTRA, MAX_POINTS, pow_mod, inv_mod, eval_laurent,
                      rref_mod, nullspace_mod, batched_nullspace, point_matrices, vandermonde_solve,
                      crt_pair, ratrec, reconstruct_operator, to_sage, annihilates_exactly,
                      corner_search, minimal_vector, ref_candidates, pick_ref, best_reference,
@@ -33,18 +33,8 @@ from qhsolve import (MARGIN, GUARD, NUSE_EXTRA, MAX_POINTS, pow_mod, inv_mod, ev
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# primes and points
+# points (the primes themselves belong to the solver)
 # ----------------------------------------------------------------------------------------------------------------------
-def _is_prime(n):
-    if n < 2 or n % 2 == 0: return n == 2
-    d = 3
-    while d * d <= n:
-        if n % d == 0: return False
-        d += 2
-    return True
-
-PRIMES = [c * (1 << 24) + 1 for c in range(127, 0, -1) if _is_prime(c * (1 << 24) + 1)]   # 31-bit, 2^24 | p-1
-
 def order_ok(qv, p, mmax):
     """Mask of q values with q^m != 1 for 1 <= m <= mmax, so no quantum integer, Habiro factor or twist vanishes up to
     that colour.  Used to re-validate stored points when the colour count grows."""

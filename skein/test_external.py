@@ -13,6 +13,16 @@ from sage.all import ZZ, QQ, LaurentPolynomialRing, alarm, cancel_alarm, AlarmIn
 from sage.knots.knotinfo import KnotInfo
 import numpy as np
 import modjones as mj
+
+def cancel():
+    """Cancel a pending alarm without letting it fire on the way out.
+
+    cysignals delivers the alarm at the next interrupt check, which can be inside cancel_alarm() itself -- so a plain
+    cancel_alarm() in an except clause can raise AlarmInterrupt again and escape the handler.  Retrying until it is
+    really gone is the only safe way to leave a timed block."""
+    for _ in range(8):
+        try: cancel_alarm(); return
+        except AlarmInterrupt: continue
 from qholo import kauffman_points, PRIMES, eval_laurent
 from jdb import JDB
 from knottable import catalogue
@@ -37,9 +47,9 @@ for knot in knots:
         if N > len(J): break
         t = time.time()
         try:
-            alarm(budget); P = link.colored_jones_polynomial(N); cancel_alarm()
+            alarm(budget); P = link.colored_jones_polynomial(N); cancel()
         except (AlarmInterrupt, Exception) as exc:
-            cancel_alarm(); break
+            cancel(); break
         dt = time.time() - t
         d = {int(e): int(c) for e, c in Rq(P).dict().items()}
         mine = J[N - 1]
@@ -65,9 +75,9 @@ for knot in knots:
                 if route == 'markov': val = ex.markov_closure(word, m, col); w = sum(1 if l > 0 else -1 for l in word)
                 else: val = ex.plat_closure(word, m, col); w = mj.plat_writhe(word, m)
                 v = (-1) ** col * val * ex.framing_factor(col, w)
-                cancel_alarm()
+                cancel()
             except (AlarmInterrupt, Exception):
-                cancel_alarm(); break
+                cancel(); break
             dt = time.time() - t
             lp = ex.to_laurent(v / ex.qint(N))            # Le's J divided by [N]: unknot -> 1, in A
             dA = {int(e): int(c) for e, c in lp.dict().items()}

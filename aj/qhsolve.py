@@ -35,6 +35,16 @@ FALLBACK_BAND = 64   # starting half-band when the degrees cannot be continued a
 # ----------------------------------------------------------------------------------------------------------------------
 # arithmetic mod p
 # ----------------------------------------------------------------------------------------------------------------------
+def _is_prime(n):
+    if n < 2 or n % 2 == 0: return n == 2
+    d = 3
+    while d * d <= n:
+        if n % d == 0: return False
+        d += 2
+    return True
+
+PRIMES = [c * (1 << 24) + 1 for c in range(127, 0, -1) if _is_prime(c * (1 << 24) + 1)]   # 31-bit, 2^24 | p-1
+
 def pow_mod(a, e, p):
     """a^e mod p for an int64 array a and integer e >= 0."""
     x = np.ones_like(a); b = a % p
@@ -227,10 +237,11 @@ def envelope(polys, cells, nwin, slack=GUARD):
     best such constraint over the windows gives a tropical (min-plus) envelope, per cell.  Returns (top, bot) dicts
     keyed by cell, or None when the degrees cannot be continued far enough to evaluate it.
 
-    This is an ESTIMATE, not a bound.  Measured against every certified operator in the store, the width it predicts
-    lands between 0.80x and 2.53x of the truth, so an extraction still has to widen reactively; what the estimate buys
-    is the starting point.  Its absolute position is meaningful only relative to a reference cell, because the
-    operator's overall power of q is a gauge that normalisation fixes.
+    This is an ESTIMATE, not a bound.  Measured against the 16 certified rec_C operators in the store the width it
+    predicts runs from 1.00x to 4.60x of the truth, median 2.36x -- it did not fall short on any of them, but 7_6 and
+    7_7 land within one unit of the truth, so nothing here guarantees it never will.  The extraction therefore keeps
+    widening reactively, and the estimate only decides where the search starts.  Its absolute position is meaningful
+    only relative to a reference cell, because the operator's overall power of q is a gauge that normalisation fixes.
 
     `slack` is added on each side because the extraction only accepts a fit whose reconstructed support clears the band
     edges by GUARD; a band predicted exactly to the support would be rejected by that test and widened anyway."""
@@ -285,15 +296,15 @@ def corner_search(seq2, q2, p, max_order, max_degree, verbose=True):
 
     for r in range(1, max_order + 1):
         hi = min(cap, (nvals - r - MARGIN) // (r + 1) - 1)
-        if hi < 1:
-            gaps.append((r, 1, (r + 1) * 2 + r + MARGIN)); continue
+        if hi < 0:
+            gaps.append((r, 0, (r + 1) + r + MARGIN)); continue
         if hi < cap: gaps.append((r, hi + 1, (r + 1) * (hi + 2) + r + MARGIN))   # the data stops here, not the box
         top = dim_at(r, hi)
         if top is None: gaps.append((r, hi, 'point disagreement')); continue
         if top == 0:
             proved.append((r, hi)); continue
-        lo = 1
-        while lo < hi:                                   # smallest degree that holds anything
+        lo = 0                                           # degree 0 is a box like any other: an operator need not
+        while lo < hi:                                   # involve the index at all.  Smallest degree that holds anything:
             mid = (lo + hi) // 2
             dm = dim_at(r, mid)
             if dm is None: gaps.append((r, mid, 'point disagreement')); break

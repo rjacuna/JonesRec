@@ -1,0 +1,127 @@
+"""The general q-holonomic solver, tested on sequences that have nothing to do with knots, plus the one claim the band
+predictor makes about itself.
+
+    sage -python aj/test_qhsolve.py
+
+Three checks:
+
+  synthetic   sequences whose annihilator is known in closed form are solved from their values alone.  These are the
+              test that the solver is general: they are built here out of powers of q, never touch the skein engine,
+              the store or a knot, and the solver is handed nothing but a callable.
+  degrees     `extend_degrees` continues a degree array exactly, checked by hiding the tail of a real one and asking
+              for it back, and refuses when the second differences have not settled.
+  calibration the documented claim -- that the predicted band width did not fall short of the truth on any certified
+              operator in the store -- re-measured rather than trusted.  Skipped when the store is not there.
+"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
+import numpy as np
+import qhsolve as qh
+
+fails = []
+
+
+def check(name, ok, detail=''):
+    print("  %-12s %s%s" % (name, 'ok' if ok else 'FAILED', '  ' + detail if detail else ''))
+    if not ok: fails.append(name)
+
+
+def random_points(p, npts, seed=11):
+    """q values of large multiplicative order, so no quantum integer that might appear can vanish."""
+    import random
+    rng = random.Random(seed * 7919 + p); out = []; seen = set()
+    while len(out) < npts:
+        g = rng.randrange(2, p - 1)
+        if g in seen or g == 1: continue
+        seen.add(g); out.append(g)
+    return np.array(out, dtype=np.int64)
+
+
+def sequence_from_polys(polys):
+    """A `Sequence` over a list of exact Laurent polynomials {e: c} -- the solver needs nothing else."""
+    def fn(p, npts):
+        q = random_points(p, max(npts, 2))
+        return q, qh.eval_laurent(polys, q, p)
+    return qh.ArraySequence(fn, terms=len(polys), polys=polys)
+
+
+def test_synthetic():
+    """Sequences with a known annihilator, solved from their values.
+
+    s(k) = q^(k^2):  s(k+1) = q^(2k+1) s(k), and x acts as q^k, so (E - q x^2) s = 0 -- order 1, degree 2.
+    s(k) = q^(3k):   s(k+1) = q^3 s(k), so (E - q^3) s = 0 -- order 1, degree 0.
+    s(k) = k-th term of  s(k+2) = (q^k + 1) s(k+1) - s(k)  -- order 2, degree 1, built by running the recurrence."""
+    p = qh.PRIMES[0]
+
+    sq = [{k * k: 1} for k in range(120)]
+    u, info = qh.solve(sequence_from_polys(sq), qh.PRIMES[:2], procs=2, max_order=4, verbose=False, label='q^(k^2)')
+    cells = sorted({(b, j) for (b, j, _) in u}) if u else []
+    check('q^(k^2)', u is not None and info.get('corner') == [1, 2] and len(cells) == 2,
+          'corner %s, cells %s' % (info.get('corner'), cells))
+
+    lin = [{3 * k: 1} for k in range(120)]
+    u, info = qh.solve(sequence_from_polys(lin), qh.PRIMES[:2], procs=2, max_order=4, verbose=False, label='q^(3k)')
+    check('q^(3k)', u is not None and info.get('corner') == [1, 0], 'corner %s' % (info.get('corner'),))
+
+    from sage.all import LaurentPolynomialRing, ZZ
+    Rq = LaurentPolynomialRing(ZZ, 'q'); q = Rq.gen()
+    S = [Rq(1), Rq(1)]
+    for k in range(118): S.append((q ** k + 1) * S[k + 1] - S[k])
+    three = [dict((int(e), int(c)) for e, c in s.dict().items()) for s in S]
+    u, info = qh.solve(sequence_from_polys(three), qh.PRIMES[:2], procs=2, max_order=5, verbose=False, label='three-term')
+    ok = u is not None and info.get('corner') == [2, 1]
+    if ok: ok, _ = qh.annihilates_exactly(u, three)
+    check('three-term', ok, 'corner %s' % (info.get('corner'),))
+
+
+def test_degrees():
+    """Continuing a degree array is exact when the second differences have settled, and refused when they have not."""
+    true = [3 * k * k + 2 * k - 1 for k in range(40)]
+    got = qh.extend_degrees(true[:12], 40)
+    check('extend exact', got is not None and got == true, 'quadratic continued from 12 terms to 40')
+
+    import random
+    rng = random.Random(3)
+    noisy = [rng.randrange(0, 50) for _ in range(20)]
+    check('extend refuses', qh.extend_degrees(noisy, 60) is None, 'unsettled second differences give no prediction')
+
+    short = [1, 4, 9]
+    check('extend short', qh.extend_degrees(short, 30) is None or len(qh.extend_degrees(short, 30)) >= 3)
+
+
+def test_calibration():
+    """The predicted width against every certified rec_C in the store: the documented claim is that it did not fall
+    short on any of them.  A failure here means the claim in `envelope` and in the changelog needs updating, not that
+    an answer is wrong -- the extraction widens reactively regardless."""
+    try:
+        from jdb import JDB
+        import qholo
+        db = JDB()
+    except Exception as e:
+        print("  %-12s skipped (%s)" % ('calibration', e)); return
+    ratios = []
+    for knot in ('5_1', '6_1', '6_2', '6_3', '7_1', '7_2', '7_3', '7_4', '7_5', '7_6', '7_7', '8_1', '8_2', '8_3', '8_4', '9_1'):
+        try:
+            u, meta = db.op(knot, 'C')
+            if u is None or not meta.get('valid'): continue
+            es = [e for (_, _, e) in u]; tw = max(es) - min(es) + 1
+            cells = sorted({(b, j) for (b, j, _) in u})
+            C = qholo.habiro_C_exact(db.honest(knot))
+            nwin = min(len(C) - meta['ord'], len(cells) + qh.NUSE_EXTRA)
+            band, ok = qh.predict_band(C, cells, nwin)
+            if ok: ratios.append((knot, (band[1] - band[0] + 1) / tw))
+        except Exception: continue
+    if not ratios:
+        print("  %-12s skipped (no certified operators in the store)" % 'calibration'); return
+    worst = min(ratios, key=lambda t: t[1])
+    check('calibration', worst[1] >= 1.0,
+          '%d operators, ratio %.2f (%s) to %.2f, median %.2f' % (
+              len(ratios), worst[1], worst[0], max(r for _, r in ratios), sorted(r for _, r in ratios)[len(ratios) // 2]))
+
+
+if __name__ == '__main__':
+    print("qhsolve:")
+    test_synthetic(); test_degrees(); test_calibration()
+    print("\n%s" % ('all qhsolve checks pass' if not fails else 'FAILED: ' + ', '.join(fails)))
+    sys.exit(1 if fails else 0)
