@@ -504,6 +504,22 @@ class KernelNotALine(RuntimeError):
     """The box holds a whole module, not one operator: the bounds are wrong and must be adapted, not worked around."""
     def __init__(self, dim): super().__init__("kernel dimension %d at a point" % dim); self.dim = dim
 
+def support_cells(seq_at, cells, p, nrows, npts=4, verbose=True):
+    """The cells the operator actually occupies.  A cell whose coefficient is a nonzero Laurent polynomial cannot vanish
+    at several independent points, so the cells that are zero in the kernel vector at all of them are zero in the
+    operator.  Restricting to this support matters twice over: it shrinks the system, and it makes the reference cell a
+    corner of the real Newton polygon (hence a monomial, whose ratios stay Laurent) instead of a corner of the box."""
+    q, seq = seq_at(p, npts)
+    live = np.zeros(len(cells), dtype=bool)
+    for i in range(min(npts, q.shape[0])):
+        B = nullspace_mod(point_matrices(seq[:, i:i + 1], cells, q[i:i + 1], p, nrows)[0], p)
+        if B.shape[0] != 1: return None
+        live |= (B[0] % p) != 0
+    keep = [c for c in range(len(cells)) if live[c]]
+    if verbose and len(keep) < len(cells):
+        print("  support: %d of %d cells carry the operator" % (len(keep), len(cells)), flush=True)
+    return keep
+
 def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None):
     """The annihilator of the sequence inside the given cells, which must be a line at a point.
 
@@ -512,8 +528,11 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
     order and HIGHER degree, outside the box.  Picking an element of such a box returns a non-minimal operator (6_3's
     (8, 31) box gives a 35394-monomial generator where the answer is the 8988-monomial operator at (7, 38)).  The cure
     is to adapt the bounds -- widen the degree window, and the data behind it -- which is what the callers do."""
-    dim = probe_dim(seq_at, cells, primes[0], nrows or len(cells) + NUSE_EXTRA)
+    nrows = nrows or len(cells) + NUSE_EXTRA
+    dim = probe_dim(seq_at, cells, primes[0], nrows)
     if dim > 1: raise KernelNotALine(dim)
+    keep = support_cells(seq_at, cells, primes[0], nrows, verbose=verbose)
+    if keep and len(keep) < len(cells): cells = [cells[c] for c in keep]
     return extract_one(knot, seq_at, cells, primes, band, procs, verbose, label, nrows)
 
 def probe_dim(seq_at, cells, p, nrows):
