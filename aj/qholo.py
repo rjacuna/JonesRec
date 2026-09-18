@@ -833,18 +833,34 @@ def cmd_ahat(a):
     print("  -> out/qholo/%s_ahat.json (valid: %s)" % (a.knot, ok))
 
 def cmd_precompute(a):
-    """Engine colours at points for several primes in parallel (one chunk per prime: the engine's chunk cost is
-    overhead-bound, so one chunk of --points points costs about the same as one point)."""
+    """Engine colours at points for several primes (one chunk per prime: the engine's chunk cost is overhead-bound, so
+    one chunk of --points points costs about the same as one point).
+
+    The primes run in separate processes only on the CPU backend.  A GPU backend must not be forked: each child opens
+    its own Metal/CUDA context for a device that is already the bottleneck, so the processes contend rather than
+    overlap, and on Metal they lose the shader compiler outright ("Unable to load kernel ... MTLCompilerService is no
+    longer active") and abort.  A Pool whose worker aborts in C++ never returns, so that failure used to hang the
+    parent instead of reporting; ProcessPoolExecutor raises BrokenProcessPool instead."""
     J, meta = load_J(a.knot); mmax = 3 * a.nmax + 4
+    primes = PRIMES[:a.primes]
+    chunk = a.chunk or a.points
+    gpu = os.environ.get('MJ_BACKEND', 'numpy').lower() in ('mlx', 'cupy')
+    if gpu or a.primes == 1:
+        if gpu and a.primes > 1: print("  %s backend: %d primes run in this process (a GPU is not forkable)"
+                                       % (os.environ.get('MJ_BACKEND'), a.primes), flush=True)
+        for p in primes:
+            ap = kauffman_points(p, a.points, mmax, seed=1)
+            J_at_points(a.knot, J, meta, p, ap, a.nmax, 1, chunk=chunk); print("  p=%d done" % p, flush=True)
+        return
+    from concurrent.futures import ProcessPoolExecutor
     from multiprocessing import get_context
-    def one(p):
-        ap = kauffman_points(p, a.points, mmax, seed=1); J_at_points(a.knot, J, meta, p, ap, a.nmax, 1, chunk=a.points); return p
-    with get_context('fork').Pool(a.primes) as pool:
-        for p in pool.imap_unordered(_precompute_one, [(a.knot, p, a.points, a.nmax) for p in PRIMES[:a.primes]]): print("  p=%d done" % p, flush=True)
+    with ProcessPoolExecutor(len(primes), mp_context=get_context('fork')) as ex:
+        for p in ex.map(_precompute_one, [(a.knot, p, a.points, a.nmax, chunk) for p in primes]): print("  p=%d done" % p, flush=True)
 
 def _precompute_one(args):
-    knot, p, points, nmax = args; J, meta = load_J(knot); mmax = 3 * nmax + 4
-    ap = kauffman_points(p, points, mmax, seed=1); J_at_points(knot, J, meta, p, ap, nmax, 1, chunk=points); return p
+    knot, p, points, nmax = args[:4]; chunk = args[4] if len(args) > 4 else points
+    J, meta = load_J(knot); mmax = 3 * nmax + 4
+    ap = kauffman_points(p, points, mmax, seed=1); J_at_points(knot, J, meta, p, ap, nmax, 1, chunk=chunk); return p
 
 def points_status(knot, primes):
     """(colours every stored point has, number of points) per prime, straight from the store."""
@@ -854,6 +870,7 @@ def points_status(knot, primes):
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd')
     pc = sub.add_parser('precompute'); pc.add_argument('knot'); pc.add_argument('--nmax', type=int, required=True); pc.add_argument('--points', type=int, default=180); pc.add_argument('--primes', type=int, default=3)
+    pc.add_argument('--chunk', type=int, default=0, help='points held in memory at once (0: all of them); lower it when several primes run at once')
     c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=12)
     c.add_argument('--grow', action='store_true', help='compute more colours when the corner search runs out of them')
     c.add_argument('--max-colours', type=int, default=1200); c.add_argument('--points', type=int, default=2)
