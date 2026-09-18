@@ -751,11 +751,28 @@ def cmd_recC(a):
         return
     r, d, dim = corner
     cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]
+    full_rows = min(nmax - r, len(cells) + NUSE_EXTRA)
+    # The corner is a rectangle, but the operator occupies only part of it, and it is the occupied part that decides how
+    # many windows the system needs -- hence how many colours EVERY point must be carried to, which is the whole cost of
+    # the extraction.  The two search points already reach far enough to see the support, so it is found here, before
+    # anything is sized: 8_5's box of 703 cells holds an operator on 392 of them, which is the difference between
+    # needing 781 colours at every point and needing about 470.
+    live = np.zeros(len(cells), dtype=bool); ok = True
+    for i in range(min(2, q.shape[0])):
+        B = nullspace_mod(point_matrices(Cp[:, i:i + 1], cells, q[i:i + 1], p, full_rows)[0], p)
+        if B.shape[0] != 1: ok = False; break
+        live |= (B[0] % p) != 0
+    if ok and 0 < int(live.sum()) < len(cells):
+        cells = [cells[c] for c in range(len(cells)) if live[c]]
+        print("  support: %d of %d cells carry the operator" % (len(cells), (r + 1) * (d + 1)), flush=True)
+    nrows_fit = min(nmax - r, len(cells) + NUSE_EXTRA)
+    nmax_fit = min(nmax, nrows_fit + r + 2)
+    if nmax_fit < nmax: print("  the extraction needs %d colours per point, not %d" % (nmax_fit, nmax), flush=True)
     def seq_at(pp, npts):
-        ap = points_for(a.knot, pp, npts, nmax); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax, a.procs)
+        ap = points_for(a.knot, pp, npts, nmax_fit); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax_fit, a.procs)
         return qq, habiro_C_at(Jq, qq, pp)
     u, info = extract(a.knot, seq_at, cells, PRIMES[:a.primes], (-a.band, a.band), a.procs, label='rec_C(%s) order %d degree %d' % (a.knot, r, d),
-                      nrows=min(nmax - r, len(cells) + NUSE_EXTRA), ref_mode=a.ref_mode)
+                      nrows=nrows_fit, ref_mode=a.ref_mode)
     ok, nwin = annihilates_exactly(u, C_exact); lau = ok and laurent_extension_ok(u, C_exact)
     print("  rec_C(%s): order %d, qk-degree %d, %d q-monomials; annihilates all %d honest C windows: %s; Laurent extension: %s; %.0fs" % (a.knot, r, d, len(u), nwin, ok, lau, time.time() - t0), flush=True)
     os.makedirs('out/qholo', exist_ok=True)
