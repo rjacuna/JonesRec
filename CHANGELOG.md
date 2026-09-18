@@ -14,6 +14,73 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.1.0 — 2026-09-18
+
+The solver becomes a general q-holonomic solver, and the last bound it was guessing is now measured.
+
+### The solver no longer knows what a knot is
+
+`aj/qholo.py` had grown into one file where the mathematics of finding a recurrence sat inside the command that
+computes coloured Jones values. The two are now separate:
+
+* **`aj/qhsolve.py`** — the solver. It takes a `Sequence`: something it can evaluate at specialisations `q -> g` in
+  `GF(p)`, that can say how many terms it can reach, grow when asked, and hand over its exact Laurent polynomials when
+  it has them. It returns the minimal annihilating operator. Nothing in it mentions knots, Jones values or Habiro
+  coefficients, and its four stages — detect the corner, restrict to the support, plan the band, extract — are
+  callable separately for callers that already know part of the answer.
+* **`aj/qholo.py`** — everything that *is* about knots: the skein engine at points, the store, the Habiro transform,
+  the two sequences worth solving (`HabiroSequence` for `rec_C`, `JonesSequence` for `Ahat`), and the certificates
+  that only make sense for them. It re-exports the solver's names, so existing imports keep working.
+
+The point of the split is that every bound the solver uses is now measured from the data it was handed rather than
+assumed from the shape of the problem it was written for. `Ahat` used to start from a hand-rolled band formula in
+terms of its own `qN`-degree; that formula is gone, and both sequences go through the same predictor.
+
+### The band is predicted instead of discovered
+
+The support of an operator was already measured, and the number of terms each point needs was already derived from it.
+The remaining guess was the interpolation band, and therefore the number of points: extraction began at a fixed `±64`
+and widened 25 to 45 percent whenever the fit failed, each widening recomputing colours at more points — the expensive
+part of the whole pipeline.
+
+`envelope` predicts it instead. A term `u_{bj} q^e (q^k)^j s(k+b)` contributes `q`-powers in a window that the
+annihilation identity must cancel, so no term may stick out beyond every other term's reach; taking the best such
+constraint over the windows bounds each cell's exponents by a tropical envelope of the sequence's own degree arrays.
+Those arrays are eventually quadratic, so their second differences settle to a constant and continuing them past the
+terms actually held is exact arithmetic rather than a fit — `extend_degrees` refuses to extrapolate when they have not
+settled, and the solver falls back rather than invent a shape the data does not show.
+
+Two things about this are worth keeping in mind.
+
+**It is an estimate, not a bound.** Measured against every certified operator in the store the predicted width lands
+between 0.80x and 2.53x of the truth. The reactive widening is therefore still what makes the answer correct; the
+prediction only decides where the search starts. For 8_5 that is the difference between starting at 129 points and
+starting near the 760 the operator actually needs, with every intermediate widening recomputing colours.
+
+**Only the width is predictable in advance.** An operator's overall power of `q` is a gauge that normalisation fixes,
+so the envelope's absolute position means nothing until a reference cell is chosen. The extraction therefore predicts
+once without a reference, and sharpens the band the moment the reference cell is measured, jumping to the new band in
+one step instead of crawling outward.
+
+### Fixed
+
+* **`precompute` no longer forks a GPU backend.** Each forked child opened its own Metal context for a device that is
+  already the bottleneck, and on Metal they lost the shader compiler outright and aborted. Worse, a `Pool` whose
+  worker aborts in C++ never returns, so the parent waited on dead children indefinitely — an 8_5 run sat that way
+  with two corpses and no output. GPU backends now run their primes in one process, only the CPU backend forks (where
+  three parallel `numpy` primes beat serial MLX by about 2.5x on an 18-core machine), and `ProcessPoolExecutor`
+  reports worker death instead of hanging.
+* **`--chunk`** caps how many points are held in memory at once, so several primes can run side by side without
+  exhausting the machine.
+
+### Known
+
+`extend_degrees` assumes the degree arrays are eventually quadratic, which is what every sequence here does and what
+the second-difference check verifies before extrapolating. A sequence whose degrees grow otherwise gets no prediction
+and the old fixed starting band, which is correct but slow.
+
+---
+
 ## v1.0.0 — 2026-09-18
 
 The first version whose operators are certified **minimal** rather than merely valid, and whose stores no process can

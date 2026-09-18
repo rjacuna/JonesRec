@@ -1,0 +1,674 @@
+"""A q-holonomic solver: the minimal recurrence of a sequence, from its values at specialisations q -> g in GF(p).
+
+Nothing here knows what the sequence means.  A sequence s(0), s(1), ... of Laurent polynomials in q is q-holonomic when
+some operator  T = sum_{b <= r, j <= d} u_{bj}(q) x^j E^b  annihilates it, where E shifts the index and x acts as q^k at
+index k:
+
+    sum_{b, j} u_{bj}(q) q^{jk} s(k + b) = 0   for every window k >= 0.
+
+At a point q = g each cell (b, j) collapses to one unknown and each window to one scalar equation, so the operator at g
+is the nullspace of a (#windows x #cells) matrix over GF(p).  Normalised by a reference cell, the per-cell values across
+many points are the values of Laurent polynomials in q, recovered by a Vandermonde solve on a band of exponents, CRT
+across primes and rational reconstruction.
+
+The caller supplies a `Sequence`: something that can evaluate the sequence at points, say how many terms it can reach,
+and (when it can) hand over the exact Laurent polynomials, which are what the band predictor and the certificates use.
+`solve` then runs the four stages -- detect the corner, restrict to the support, plan the band, extract -- and every
+bound it uses is measured from the data rather than assumed, because the shape of one sequence's operator says nothing
+about another's.
+
+The governing rule, and the reason nothing here ever "handles" a larger kernel: the Ore algebra over the rational
+function field is a left principal ideal domain, so two independent annihilators of the same order force the minimal one
+to have LOWER order and HIGHER degree -- outside the box being looked at.  A kernel of dimension > 1 therefore means the
+bounds are wrong, and the answer is to adapt them, never to pick an element out of the module.
+"""
+import math, time
+import numpy as np
+
+MARGIN = 10          # extra windows beyond the unknown count in every detection / extraction system
+GUARD = 8            # the reconstructed exponent support must stay this far from the band edges
+NUSE_EXTRA = 60      # windows beyond the cell count in an extraction system
+MAX_POINTS = 2400    # widest interpolation band tried with one reference cell before switching to the next candidate
+FALLBACK_BAND = 64   # starting half-band when the degrees cannot be continued and nothing can be predicted
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# arithmetic mod p
+# ----------------------------------------------------------------------------------------------------------------------
+def pow_mod(a, e, p):
+    """a^e mod p for an int64 array a and integer e >= 0."""
+    x = np.ones_like(a); b = a % p
+    while e:
+        if e & 1: x = x * b % p
+        b = b * b % p; e >>= 1
+    return x
+
+def inv_mod(a, p): return pow_mod(a, p - 2, p)
+
+def eval_laurent(polys, q, p):
+    """polys: list of {e: c} integer Laurent polynomials -> (len(polys), K) values at the points q."""
+    K = q.shape[0]; emax = max((max(abs(e) for e in d) for d in polys if d), default=0)
+    pos = np.empty((emax + 1, K), dtype=np.int64); pos[0] = 1
+    for e in range(1, emax + 1): pos[e] = pos[e - 1] * q % p
+    qi = inv_mod(q, p); neg = np.empty((emax + 1, K), dtype=np.int64); neg[0] = 1
+    for e in range(1, emax + 1): neg[e] = neg[e - 1] * qi % p
+    out = np.zeros((len(polys), K), dtype=np.int64)
+    for i, d in enumerate(polys):
+        if not d: continue
+        es = np.fromiter(d.keys(), dtype=np.int64, count=len(d)); cs = np.fromiter((c % p for c in d.values()), dtype=np.int64, count=len(d))
+        pw = np.where(es[:, None] >= 0, pos[np.abs(es)], neg[np.abs(es)])          # (terms, K)
+        acc = np.zeros(K, dtype=np.int64)
+        for s in range(0, len(es), 4096): acc = (acc + (cs[s:s + 4096, None] * pw[s:s + 4096] % p).sum(axis=0)) % p
+        out[i] = acc
+    return out
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# linear algebra mod p
+# ----------------------------------------------------------------------------------------------------------------------
+def rref_mod(A, p):
+    """RREF of an int64 matrix mod p (values < 2^31 so products fit int64). Returns (R, pivot columns)."""
+    A = A % p; R, C = A.shape; piv = []; r = 0
+    for col in range(C):
+        if r >= R: break
+        nz = np.nonzero(A[r:, col])[0]
+        if nz.size == 0: continue
+        pr = r + nz[0]
+        if pr != r: A[[r, pr]] = A[[pr, r]]
+        A[r] = A[r] * pow(int(A[r, col]), p - 2, p) % p
+        rows = np.nonzero(A[:, col])[0]; rows = rows[rows != r]
+        if rows.size: A[rows] = (A[rows] - np.outer(A[rows, col], A[r])) % p
+        piv.append(col); r += 1
+    return A, piv
+
+def nullspace_mod(A, p):
+    """Right nullspace basis of A mod p as an (dim, C) array."""
+    R, piv = rref_mod(A, p); C = A.shape[1]; pset = set(piv); free = [c for c in range(C) if c not in pset]
+    B = np.zeros((len(free), C), dtype=np.int64)
+    for t, f in enumerate(free):
+        B[t, f] = 1
+        for i, pc in enumerate(piv): B[t, pc] = (-R[i, f]) % p
+    return B
+
+def batched_nullspace(M, p):
+    """Nullspaces of a batch of matrices M (K, R, C) mod p sharing the generic pivot profile (points are generic).
+    Returns (basis (K, dim, C), alive mask): points whose profile deviates from the majority are marked dead."""
+    A = M % p; K, R, C = A.shape; piv = []; r = 0; alive = np.ones(K, dtype=bool); idx = np.arange(K)
+    for col in range(C):
+        if r >= R: break
+        nz = A[:, r:, col] != 0; has = nz.any(axis=1)
+        if has.sum() * 2 <= K:                                   # majority: free column
+            alive &= ~has; continue
+        alive &= has
+        pr = r + nz.argmax(axis=1); pr = np.where(has, pr, r)
+        rowr = A[idx, r].copy(); A[idx, r] = A[idx, pr]; A[idx, pr] = rowr
+        inv = inv_mod(np.where(A[:, r, col] == 0, 1, A[:, r, col]), p)
+        A[:, r] = A[:, r] * inv[:, None] % p
+        f = A[:, :, col].copy(); f[:, r] = 0
+        A = (A - f[:, :, None] * A[:, r, :][:, None, :]) % p
+        piv.append(col); r += 1
+    pset = set(piv); free = [c for c in range(C) if c not in pset]
+    B = np.zeros((K, len(free), C), dtype=np.int64)
+    for t, fcol in enumerate(free):
+        B[:, t, fcol] = 1
+        for i, pc in enumerate(piv): B[:, t, pc] = (-A[:, i, fcol]) % p
+    return B, alive
+
+def point_matrices(seq, cells, q, p, nrows, zero_cells=()):
+    """Annihilation matrices at the points: M[k, c] = q^{j k} seq[k + b] for cells c = (b, j), windows k < nrows,
+    followed by one row per cell in zero_cells forcing that coefficient to vanish.  seq: (>= nrows + max b, K).
+    Returns (K, nrows + |zero_cells|, ncell)."""
+    K = q.shape[0]; jmax = max(j for (_, j) in cells)
+    qk = np.empty((nrows, K), dtype=np.int64); qk[0] = 1
+    for k in range(1, nrows): qk[k] = qk[k - 1] * q % p
+    qkj = [np.ones((nrows, K), dtype=np.int64)]
+    for j in range(1, jmax + 1): qkj.append(qkj[-1] * qk % p)
+    M = np.empty((nrows + len(zero_cells), len(cells), K), dtype=np.int64)
+    for c, (b, j) in enumerate(cells): M[:nrows, c, :] = qkj[j] * seq[b:b + nrows] % p
+    for r, c in enumerate(zero_cells): M[nrows + r] = 0; M[nrows + r, c, :] = 1
+    return np.ascontiguousarray(M.transpose(2, 0, 1))
+
+def vandermonde_solve(q, Y, es, p):
+    """Coefficients c_e (e in es) with sum_e c_e q_i^e = Y[i, :] for the first len(es) points; returns (len(es), ncell)
+    and the residual check on the remaining points (True if they all agree)."""
+    n = len(es); qi = inv_mod(q, p)
+    V = np.empty((q.shape[0], n), dtype=np.int64)
+    for t, e in enumerate(es): V[:, t] = pow_mod(q, e, p) if e >= 0 else pow_mod(qi, -e, p)
+    R, piv = rref_mod(np.concatenate([V[:n], Y[:n] % p], axis=1), p)
+    if piv[:n] != list(range(n)): raise RuntimeError("singular Vandermonde system")
+    X = R[:n, n:]
+    ok = True
+    if q.shape[0] > n:
+        pred = np.zeros((q.shape[0] - n, Y.shape[1]), dtype=np.int64)
+        for t in range(n): pred = (pred + V[n:, t:t + 1] * X[t:t + 1, :] % p) % p
+        ok = np.array_equal(pred, Y[n:] % p)
+    return X, ok
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# CRT, rational reconstruction, exact certificates
+# ----------------------------------------------------------------------------------------------------------------------
+def crt_pair(residues, primes):
+    """residues: list over primes of int arrays (same shape) -> Python-int object array of CRT lifts in [0, prod)."""
+    from functools import reduce
+    Mtot = reduce(lambda a, b: a * b, primes); out = np.zeros(residues[0].shape, dtype=object)
+    for r, pi in zip(residues, primes):
+        Mi = Mtot // pi; yi = pow(Mi, pi - 2, pi); out = out + r.astype(object) * (Mi * yi)
+    return out % Mtot, Mtot
+
+def ratrec(x, Mtot):
+    """Rational reconstruction of x mod Mtot (Wang): (num, den) with |num|, den < sqrt(Mtot/2), or None."""
+    bound = math.isqrt(Mtot // 2)
+    r0, r1 = Mtot, x % Mtot; t0, t1 = 0, 1
+    while r1 > bound:
+        qq = r0 // r1; r0, r1 = r1, r0 - qq * r1; t0, t1 = t1, t0 - qq * t1
+    if t1 == 0 or abs(t1) > bound: return None
+    if t1 < 0: t1, r1 = -t1, -r1
+    return r1, t1
+
+def reconstruct_operator(residues, primes, cells, es):
+    """residues: list over primes of (len(es), ncell) int64 arrays -> {(b, j, e): integer coefficient} primitive."""
+    from math import gcd
+    X, Mtot = crt_pair(residues, primes); fails = 0; num = {}; den_l = 1
+    for t, e in enumerate(es):
+        for c, bj in enumerate(cells):
+            x = int(X[t, c])
+            if x == 0: continue
+            rr = ratrec(x, Mtot)
+            if rr is None: fails += 1; rr = ((x - Mtot) if x > Mtot // 2 else x, 1)
+            num[(bj[0], bj[1], e)] = rr; den_l = den_l * rr[1] // gcd(den_l, rr[1])
+    u = {k: n * (den_l // d) for k, (n, d) in num.items()}
+    g = 0
+    for v in u.values(): g = gcd(g, abs(v))
+    if g > 1: u = {k: v // g for k, v in u.items()}
+    return u, fails
+
+def to_sage(u):
+    """{(b, j, e): c} -> {(b, j): Laurent polynomial over ZZ}."""
+    from sage.all import LaurentPolynomialRing, ZZ
+    Rq = LaurentPolynomialRing(ZZ, 'q'); cells = {}
+    for (b, j, e), c in u.items(): cells[(b, j)] = cells.get((b, j), Rq(0)) + c * Rq.gen() ** e
+    return Rq, cells
+
+def annihilates_exactly(u, seq_polys):
+    """Exact check over Z: sum_{b,j} u_{bj}(q) q^{jk} s(k+b) = 0 for every window k of the honest sequence."""
+    Rq, cells = to_sage(u); q = Rq.gen(); r = max(b for (b, _) in cells)
+    S = [Rq(d) for d in seq_polys]
+    for k in range(len(S) - r):
+        acc = Rq(0)
+        for (b, j), ub in cells.items(): acc += ub * q ** (j * k) * S[k + b]
+        if acc != 0: return False, k
+    return True, len(S) - r
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# the band, predicted from the sequence's own degrees
+# ----------------------------------------------------------------------------------------------------------------------
+def extend_degrees(vals, need):
+    """Continue a degree array past the terms actually held, or None if it cannot be done honestly.
+
+    The q-degrees of a q-holonomic sequence are eventually quadratic in the index, so the second differences settle to a
+    constant.  Once they have, continuing the array is exact arithmetic on that recurrence rather than a fit -- 8_5's
+    top degrees have second difference 4 and its bottom degrees 0, both exactly, over every term held.  When they have
+    NOT settled this returns None, so the caller falls back rather than extrapolating a shape the data does not show."""
+    v = [int(x) for x in vals]
+    if len(v) < 6 or need <= len(v): return v[:max(need, len(v))]
+    d2 = [v[k + 2] - 2 * v[k + 1] + v[k] for k in range(len(v) - 2)]
+    if len(set(d2[-4:])) != 1: return None
+    c = d2[-1]
+    while len(v) < need: v.append(2 * v[-1] - v[-2] + c)
+    return v
+
+def envelope(polys, cells, nwin, slack=GUARD):
+    """Per-cell q-exponent bounds for the operator's coefficients, from the sequence's degrees alone.
+
+    The term u_{bj} q^e (q^k)^j s(k+b) contributes q-powers in [e + kj + bot(k+b), e + kj + top(k+b)] at window k.  The
+    windows cancel, so no term may stick out above every other term's top, nor below every other's bottom; taking the
+    best such constraint over the windows gives a tropical (min-plus) envelope, per cell.  Returns (top, bot) dicts
+    keyed by cell, or None when the degrees cannot be continued far enough to evaluate it.
+
+    This is an ESTIMATE, not a bound.  Measured against every certified operator in the store, the width it predicts
+    lands between 0.80x and 2.53x of the truth, so an extraction still has to widen reactively; what the estimate buys
+    is the starting point.  Its absolute position is meaningful only relative to a reference cell, because the
+    operator's overall power of q is a gauge that normalisation fixes.
+
+    `slack` is added on each side because the extraction only accepts a fit whose reconstructed support clears the band
+    edges by GUARD; a band predicted exactly to the support would be rejected by that test and widened anyway."""
+    order = max(b for (b, _) in cells)
+    tops = extend_degrees([max(d) for d in polys], nwin + order + 1)
+    bots = extend_degrees([min(d) for d in polys], nwin + order + 1)
+    if tops is None or bots is None or len(tops) < nwin + order + 1: return None
+    Gt = [max(k * j + tops[k + b] for (b, j) in cells) for k in range(nwin)]
+    Gb = [min(k * j + bots[k + b] for (b, j) in cells) for k in range(nwin)]
+    top = {(b, j): min(Gt[k] - k * j - tops[k + b] for k in range(nwin)) + slack for (b, j) in cells}
+    bot = {(b, j): max(Gb[k] - k * j - bots[k + b] for k in range(nwin)) - slack for (b, j) in cells}
+    return top, bot
+
+def predict_band(polys, cells, nwin, ref=None, fallback=FALLBACK_BAND, verbose=False):
+    """A starting interpolation band for the extraction.
+
+    Without a reference cell the envelope's own span is used, which is the band on some unknown normalisation.  Once the
+    extraction has chosen its reference cell the band sharpens to the exponents the ratios u_c / u_ref can occupy,
+    [min_c bot(c) - top(ref), max_c top(c) - bot(ref)], which is the quantity actually interpolated.  Returns the
+    fallback band when the degrees will not support a prediction."""
+    env = envelope(polys, cells, nwin) if polys else None
+    if env is None: return (-fallback, fallback), False
+    top, bot = env
+    if ref is None: return (min(bot.values()), max(top.values())), True
+    return (min(bot.values()) - top[ref], max(top.values()) - bot[ref]), True
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# detection: the corner (order, degree) by kernel dimensions at two points
+# ----------------------------------------------------------------------------------------------------------------------
+def corner_search(seq2, q2, p, max_order, max_degree, verbose=True):
+    """seq2: (nvals, 2) values of the sequence at the two points q2.  Finds the first box whose kernel is a LINE,
+    scanning orders upward and, within an order, degrees upward.
+
+    A kernel of dimension > 1 is not a corner (see the module docstring): cutting the degree window short is what
+    manufactures such boxes -- 6_3's (8, 31) dim-2 corner came of stopping at degree 36, and scanning further gives
+    (7, 38) with dimension 1.  So a dim > 1 box is recorded and the search goes on; only the data horizon ends it.
+
+    Within an order the dimension is non-decreasing in the degree, because a wider box contains the narrower one.  So
+    one test at the widest degree the data allows settles the whole order when it comes back empty, and otherwise a
+    binary search finds the smallest degree that holds anything -- a few tests per order instead of hundreds.
+
+    Returns (corner or None, proved_empty, gaps, multi)."""
+    nvals = seq2.shape[0]; proved, gaps, multi = [], [], []
+    cap = max_degree if max_degree > 0 else nvals
+
+    def dim_at(r, d):
+        cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]; W = nvals - r
+        Ms = point_matrices(seq2, cells, q2, p, W)
+        a, b = (nullspace_mod(Ms[i], p).shape[0] for i in range(2))
+        return a if a == b else None
+
+    for r in range(1, max_order + 1):
+        hi = min(cap, (nvals - r - MARGIN) // (r + 1) - 1)
+        if hi < 1:
+            gaps.append((r, 1, (r + 1) * 2 + r + MARGIN)); continue
+        if hi < cap: gaps.append((r, hi + 1, (r + 1) * (hi + 2) + r + MARGIN))   # the data stops here, not the box
+        top = dim_at(r, hi)
+        if top is None: gaps.append((r, hi, 'point disagreement')); continue
+        if top == 0:
+            proved.append((r, hi)); continue
+        lo = 1
+        while lo < hi:                                   # smallest degree that holds anything
+            mid = (lo + hi) // 2
+            dm = dim_at(r, mid)
+            if dm is None: gaps.append((r, mid, 'point disagreement')); break
+            if dm >= 1: hi = mid
+            else: lo = mid + 1
+        else:
+            dm = dim_at(r, lo)
+            if dm == 1:
+                if verbose: print("  corner: order %d, degree %d, kernel dim 1 (orders %s empty)" % (r, lo, proved), flush=True)
+                return (r, lo, 1), proved, gaps, multi
+            multi.append((r, lo, dm))
+            if verbose: print("  order %d, degree %d: kernel dimension %s, so the minimal operator has lower order and"
+                              " higher degree: continuing" % (r, lo, dm), flush=True)
+    return None, proved, gaps, multi
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# extraction at points: nullspaces, normalisation, interpolation
+# ----------------------------------------------------------------------------------------------------------------------
+class KernelNotALine(RuntimeError):
+    """The box holds a whole module, not one operator: the bounds are wrong and must be adapted, not worked around."""
+    def __init__(self, dim): super().__init__("kernel dimension %d at a point" % dim); self.dim = dim
+
+def minimal_vector(B, cells, p):
+    """Translate slack: if the cells leave room above the operator's true qN-degree, x T, x^2 T, ... are kernel elements
+    too (x = qN acts as a left multiple).  The minimal element is the kernel vector vanishing on the top j-layers of the
+    cells; peel layers (per b the highest remaining j) until the kernel is one-dimensional.  B: (dim, ncell) -> (ncell,)
+    or None (dimension does not reach 1: a genuinely larger kernel, e.g. an amphichiral pair)."""
+    if B.shape[0] == 1: return B[0]
+    order = max(b for (b, _) in cells); jmax = {b: max(j for (bb, j) in cells if bb == b) for b in range(order + 1)}
+    layer = np.array([jmax[b] - j for (b, j) in cells]); t = 0
+    while B.shape[0] > 1 and t <= layer.max():
+        S = B[:, layer <= t] % p                                 # (dim, m): combinations y with y S = 0
+        Y = nullspace_mod(np.ascontiguousarray(S.T), p)          # (dim', dim)
+        if Y.shape[0] == 0: return None
+        B = Y @ B % p; t += 1
+    return B[0] if B.shape[0] == 1 else None
+
+def ref_candidates(basis, cells, p):
+    """Reference cells for normalisation, in order of preference: corners of the (b, j) support (extreme j first, then
+    extreme b), nonzero in the kernel vector.  Only a MONOMIAL cell gives Laurent ratios u_c / u_ref (the monomial-corner
+    lesson); that cannot be seen at a point, so the extraction tries the candidates in turn until the interpolation of
+    the ratios extends to spare points."""
+    order = max(b for (b, _) in cells); jmax = max(j for (_, j) in cells); jmin = min(j for (_, j) in cells)
+    pref = sorted(range(len(cells)), key=lambda c: (-max(cells[c][1] - jmin, jmax - cells[c][1]), -max(cells[c][0], order - cells[c][0]), cells[c]))
+    out = [c for c in pref if basis[c] % p]
+    if not out: raise RuntimeError("kernel vector vanishes on every cell")
+    return out
+
+def pick_ref(basis, cells, p): return ref_candidates(basis, cells, p)[0]
+
+def best_reference(p, qg, V, cands, cells, verbose=True, nwit=3, hold=24):
+    """Choose the reference cell by MEASURING it rather than by its position.  This is the default: on 8_2 it found a
+    reference needing a degree-136 denominator and finished in 146 s, where taking the first positional candidate and
+    clearing whatever denominator it carried had not converged at 681 points per prime.  Normalising the kernel vector by cell c
+    makes every other cell the ratio u_x / u_c, which is a Laurent polynomial exactly when u_c is a monomial -- and that
+    cannot be read off the box, only measured.  So for each candidate a few witness ratios are rationally reconstructed
+    from the values at the points and verified on held-out ones: a monomial reference gives denominators of degree 0,
+    and the candidate with the smallest denominator wins."""
+    from sage.all import GF, PolynomialRing
+    R = PolynomialRing(GF(p), 'x'); x = R.gen(); n = qg.shape[0]; fit = n - hold
+    if fit < 12: return cands[0], None
+    ncell = V.shape[1]; step = max(1, ncell // 11)
+    best = (cands[0], None)
+    for c in cands:
+        col = V[:, c] % p
+        if int((col != 0).sum()) < n - 2: continue
+        Y = V * inv_mod(np.where(col == 0, 1, col), p)[:, None] % p
+        wit = [w for w in range(0, ncell, step) if w != c and np.count_nonzero(Y[:, w]) > 0.9 * n][:nwit]
+        degs = []
+        for w in wit:
+            pts = [(int(qg[i]), int(Y[i, w])) for i in range(fit)]
+            try:
+                num, den = R.lagrange_polynomial(pts).rational_reconstruction(R.prod(x - aa for aa, _ in pts), fit // 2 - 1, fit // 2 - 1)
+            except Exception: continue
+            if all(den(int(qg[i])) != 0 and num(int(qg[i])) == Y[i, w] * den(int(qg[i])) for i in range(fit, n)):
+                degs.append(int(den.degree()))
+        if not degs: continue
+        score = max(degs)
+        if best[1] is None or score < best[1]: best = (c, score)
+        if score == 0: break
+    if verbose:
+        print("  measured reference (b, j) = %s: witness denominators of degree %s" % (cells[best[0]], best[1]), flush=True)
+    return best
+
+def solve_points_task(args):
+    """Pool task: RAW kernel vectors at a chunk of points, on the common scaling that the shared pivot profile fixes.
+    Normalising by a reference cell happens in the caller, which may first measure which cell to use."""
+    p, q, seq, cells, nrows = args[:5]
+    B, alive = batched_nullspace(point_matrices(seq, cells, q, p, nrows), p)
+    v = np.zeros((q.shape[0], len(cells)), dtype=np.int64)
+    if B.shape[1] == 1: v[:] = B[:, 0, :]        # batched_nullspace fixes one pivot profile, so the scaling is common
+    else: alive[:] = False
+    return p, q, v, alive, B.shape[1]
+
+def clear_denominator(p, qg, Y, ref, hold=24, verbose=True, nwit=8, nkeep=4):
+    """When no cell of the operator is a monomial, the ratios u_c / u_ref are rational functions and no band fits.
+    Reconstruct their common denominator D (u_ref up to a unit and the content) by rational reconstruction of a few
+    witness cells (Cauchy interpolation, verified on held-out points), and multiply it out: (Y * D(q)) is then made of
+    Laurent polynomials.  Returns (Y cleared, deg D) or None."""
+    from sage.all import GF, PolynomialRing, lcm
+    skip = ref if isinstance(ref, (set, frozenset)) else {ref}
+    R = PolynomialRing(GF(p), 'x'); x = R.gen(); n = qg.shape[0]; fit, held = n - hold, hold
+    if fit < 8: return None
+    ncell = Y.shape[1]; step = max(1, ncell // (nwit + 1))
+    witness = [c for c in range(0, ncell, step) if c not in skip and np.count_nonzero(Y[:, c]) > 0.9 * n][:nwit]
+    D = R(1); used = 0
+    for c in witness:
+        pts = [(int(qg[i]), int(Y[i, c])) for i in range(fit)]
+        F = R.lagrange_polynomial(pts); M = R.prod(x - a for a, _ in pts)
+        try: num, den = F.rational_reconstruction(M, fit // 2 - 1, fit // 2 - 1)
+        except Exception: continue
+        okh = all(den(int(qg[i])) != 0 and num(int(qg[i])) == Y[i, c] * den(int(qg[i])) for i in range(fit, n))
+        if not okh: continue
+        D = lcm(D, den.monic()); used += 1
+        if used >= nkeep: break
+    if used == 0: return None
+    Dv = np.array([int(D(int(g))) for g in qg], dtype=np.int64)
+    if verbose: print("  p=%d: common denominator of degree %d cleared (%d witness cells verified on %d held-out points)" % (p, D.degree(), used, held), flush=True)
+    return Y * Dv[:, None] % p, int(D.degree())
+
+def probe_dim(seq_at, cells, p, nrows):
+    q, seq = seq_at(p, 2)
+    return nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p).shape[0]
+
+def support_cells(seq_at, cells, p, nrows, npts=4, verbose=True):
+    """The cells the operator actually occupies.  A cell whose coefficient is a nonzero Laurent polynomial cannot vanish
+    at several independent points, so the cells that are zero in the kernel vector at all of them are zero in the
+    operator.  Restricting to this support matters twice over: it shrinks the system, and it makes the reference cell a
+    corner of the real Newton polygon (hence a monomial, whose ratios stay Laurent) instead of a corner of the box."""
+    q, seq = seq_at(p, npts)
+    live = np.zeros(len(cells), dtype=bool)
+    for i in range(min(npts, q.shape[0])):
+        B = nullspace_mod(point_matrices(seq[:, i:i + 1], cells, q[i:i + 1], p, nrows)[0], p)
+        if B.shape[0] != 1: return None
+        live |= (B[0] % p) != 0
+    keep = [c for c in range(len(cells)) if live[c]]
+    if verbose and len(keep) < len(cells):
+        print("  support: %d of %d cells carry the operator" % (len(keep), len(cells)), flush=True)
+    return keep
+
+def extract(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None):
+    """The annihilator of the sequence inside the given cells, which must be a line at a point.
+
+    A kernel of dimension > 1 is never extracted from (see the module docstring): picking an element of such a box
+    returns a non-minimal operator -- 6_3's (8, 31) box gives a 35394-monomial generator where the answer is the
+    8988-monomial operator at (7, 38).  The cure is to adapt the bounds, which is what the callers do."""
+    nrows = nrows or len(cells) + NUSE_EXTRA
+    dim = probe_dim(seq_at, cells, primes[0], nrows)
+    if dim > 1: raise KernelNotALine(dim)
+    keep = support_cells(seq_at, cells, primes[0], nrows, verbose=verbose)
+    if keep and len(keep) < len(cells): cells = [cells[c] for c in keep]
+    return extract_one(seq_at, cells, primes, band, procs, verbose, label, nrows, ref_mode, polys)
+
+def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None):
+    """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
+    Returns ({(b, j, e): c} primitive integer operator, info).
+
+    `band` may be None, in which case the starting band is predicted from the sequence's degrees in `polys`; once the
+    reference cell has been chosen the prediction is sharpened to that cell and the band jumps there in one step rather
+    than crawling outward.  Prediction never replaces the reactive widening below, which is what makes the result
+    correct: the envelope is an estimate and can fall short."""
+    ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
+    predicted = False
+    if band is None:
+        band, predicted = predict_band(polys, cells, nrows, ref=None)
+        if verbose: print("  %s: starting band [%d, %d] %s" % (label, band[0], band[1],
+                          "predicted from the sequence's degrees" if predicted else "(degrees give no prediction)"), flush=True)
+    sharpened = not predicted
+    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False; clear_tries = 0
+    while True:
+        es = list(range(ELO, EHI + 1)); npts = len(es) + 8
+        if npts > MAX_POINTS:
+            # a band this wide means the ratios are not Laurent: the reference cell is not a monomial; try the next one,
+            # and when the candidates run out fall back to the adjugate slice of the whole kernel
+            if refs is None or len(refs) <= 1: raise RuntimeError("band exceeds %d points with every reference cell" % MAX_POINTS)
+            refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; es = list(range(ELO, EHI + 1)); npts = len(es) + 8; fails = 0
+            if verbose: print("  switching the reference cell to (b, j) = %s" % (cells[ref],), flush=True)
+        if verbose: print("  %s: %d cells, %d windows, band [%d, %d] (%d points per prime), primes %s" % (label, ncell, nrows, ELO, EHI, npts, primes), flush=True)
+        residues = []; t0 = time.time(); widen = False
+        for p in primes:
+            q, seq = seq_at(p, int(npts * 1.15) + 8)
+            if seq.shape[0] < nrows + order: raise ValueError("need %d terms at the points, have %d" % (nrows + order, seq.shape[0]))
+            K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows) for s in range(0, q.shape[0], K)]
+            from multiprocessing import get_context
+            qs, vs = [], []
+            with get_context('fork').Pool(min(procs, len(tasks))) as pool:
+                for _, qc, vc, alive, kdim in pool.imap_unordered(solve_points_task, tasks):
+                    if kdim != 1: raise KernelNotALine(kdim)
+                    qs.append(qc[alive]); vs.append(vc[alive])
+            qg = np.concatenate(qs); V = np.concatenate(vs)
+            if qg.shape[0] < npts: raise RuntimeError("only %d/%d good points at p=%d" % (qg.shape[0], npts, p))
+            if ref is None:
+                cands = ref_candidates(V[0], cells, p)
+                if ref_mode == 'measured':
+                    ref, sc = best_reference(p, qg, V, cands[:16], cells, verbose)
+                    # a reference measured to give Laurent ratios (denominator degree 0) is a monomial of the operator:
+                    # there is then nothing to gain from switching, and every switch throws the band away and restarts
+                    refs = [ref] if sc == 0 else [ref] + [c for c in cands if c != ref]
+                else:
+                    refs = cands; ref = refs[0]
+                    if verbose: print("  reference cell (b, j) = %s" % (cells[ref],), flush=True)
+                if ref_mode == 'rational': clear = True
+            if not sharpened:
+                # the band the ratios really occupy depends on which cell normalises them, and that is now known
+                sharpened = True
+                nb, ok_pred = predict_band(polys, cells, nrows, ref=cells[ref])
+                if ok_pred and (nb[0] < ELO or nb[1] > EHI):
+                    ELO, EHI = min(ELO, nb[0]), max(EHI, nb[1]); band0 = (ELO, EHI); widen = 'reset'
+                    if verbose: print("  band sharpened for reference (b, j) = %s: [%d, %d] (%d points per prime)"
+                                      % (cells[ref], ELO, EHI, EHI - ELO + 9), flush=True)
+                    break
+            keep = V[:, ref] % p != 0
+            qg = qg[keep]; V = V[keep]
+            if qg.shape[0] < npts: raise RuntimeError("the reference cell vanishes at too many points at p=%d" % p)
+            Y = V * inv_mod(V[:, ref], p)[:, None] % p
+            if clear:
+                cl = clear_denominator(p, qg, Y, ref, verbose=verbose)
+                if cl is None:
+                    if verbose: print("  p=%d: denominator reconstruction failed" % p, flush=True)
+                    widen = True; fails += 1; break
+                Y, degD = cl
+                if degD > EHI - band0[1]:           # first time (or a larger denominator): make room for the numerators
+                    ELO, EHI = band0[0] - degD, band0[1] + degD; widen = 'reset'; break
+            X, ok = vandermonde_solve(qg[:npts], Y[:npts], es, p)
+            if not ok and not clear and fails >= 1:
+                # The ratios are not Laurent with this reference cell, which means it is not a monomial of the operator:
+                # reconstruct the denominator they share and clear it.  That reconstruction needs about twice its own
+                # degree in points, and the degree can run into the hundreds, so a failure here means too few points --
+                # widen hard and try the SAME reference again before giving up on it.
+                cl = clear_denominator(p, qg, Y, ref, verbose=verbose)
+                if cl is not None:
+                    clear = True; _, degD = cl; ELO, EHI = band0[0] - degD, band0[1] + degD; widen = 'reset'; fails = 0; break
+                if clear_tries < 3:
+                    clear_tries += 1; w = (EHI - ELO); ELO, EHI = ELO - w, EHI + w; widen = True
+                    if verbose: print("  p=%d: the denominator does not fit in %d points: doubling the band" % (p, npts), flush=True)
+                    break
+            if not ok:
+                fails += 1
+                if fails >= 3 and refs is not None and len(refs) > 1:
+                    # this reference cell is hopeless: next candidate, band and denominator state reset
+                    refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; fails = 0; clear = False; clear_tries = 0
+                    if verbose: print("  p=%d: interpolation keeps failing: switching the reference cell to (b, j) = %s" % (p, cells[ref]), flush=True)
+                    widen = 'reset'; break
+                if verbose: print("  p=%d: interpolation does not extend to the spare points: widening the band" % p, flush=True)
+                widen = True; break
+            residues.append(X)
+            if verbose: print("  p=%d: %d points solved and interpolated (%.0fs)" % (p, npts, time.time() - t0), flush=True)
+        if not widen:
+            u, fails = reconstruct_operator(residues, primes, cells, es)
+            supp = [e for (_, _, e) in u]
+            if u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD and fails == 0: break
+            if verbose: print("  support [%d, %d] touches the band guard or %d rational reconstructions failed: widening" % (min(supp) if supp else 0, max(supp) if supp else 0, fails), flush=True)
+        if widen == 'reset': continue
+        # with a reference known to be a monomial the only thing missing is width, so grow faster than the cautious step
+        w = max(16, int(len(es) * (0.45 if (refs is not None and len(refs) == 1) else 0.25)))
+        ELO, EHI = ELO - w, EHI + w
+    info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u),
+            'denominator_cleared': clear, 'ref_mode': ref_mode, 'band_predicted': predicted}
+    return u, info
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# the sequence the solver is handed, and the four stages run over it
+# ----------------------------------------------------------------------------------------------------------------------
+class Sequence:
+    """What the solver needs of a q-holonomic sequence.  Subclasses decide where the values come from; the solver never
+    asks what they mean.
+
+      at(p, npts)  -> (q (K,), s (n, K)) values at K >= npts points over GF(p), each column one specialisation
+      terms        -> how many terms s(0..terms-1) are currently reachable at a point
+      grow(n)      -> make n terms reachable and return how many were achieved (None if the source cannot grow)
+      cap(n)       -> stop producing more than n terms per point (the extraction usually needs far fewer than
+                      detection reached, and for a costly source that difference is the whole bill)
+      polys        -> the exact Laurent polynomials {e: c} of the terms held, or None
+    """
+    def at(self, p, npts): raise NotImplementedError
+    @property
+    def terms(self): raise NotImplementedError
+    def grow(self, n): return None
+    def cap(self, n): pass
+    @property
+    def polys(self): return None
+
+
+class ArraySequence(Sequence):
+    """A sequence backed by a callable, for callers that already have one."""
+    def __init__(self, fn, terms, polys=None, grow=None):
+        self._fn = fn; self._terms = terms; self._polys = polys; self._grow = grow; self._cap = terms
+    def at(self, p, npts): return self._fn(p, npts)
+    @property
+    def terms(self): return self._terms
+    def grow(self, n):
+        if self._grow is None: return None
+        self._terms = self._grow(n); self._cap = self._terms; return self._terms
+    def cap(self, n): self._cap = min(self._terms, max(n, 2))
+    @property
+    def polys(self): return self._polys
+
+
+def detect(seq, p, max_order=12, max_degree=0, grow_to=0, verbose=True):
+    """Stage one: the corner (order, degree) whose kernel is a line, growing the sequence when the search runs out of
+    terms.  Detection needs two points only, so growth here is cheap: it extends those two, not the whole point set.
+    Returns (corner, q2, s2, proved, gaps, multi)."""
+    while True:
+        q2, s2 = seq.at(p, 2)
+        corner, proved, gaps, multi = corner_search(s2[:, :2], q2[:2], p, max_order, max_degree, verbose)
+        if corner is not None or not grow_to: return corner, q2, s2, proved, gaps, multi
+        need = min((g[2] for g in gaps if isinstance(g[2], int)), default=0)
+        if need <= seq.terms or need > grow_to:
+            if verbose: print("  term-limited: the next untested box needs %d terms%s" % (need, '' if need <= grow_to else
+                              " (beyond the cap of %d)" % grow_to), flush=True)
+            return corner, q2, s2, proved, gaps, multi
+        step = max(need + 20, int(seq.terms * 1.25))
+        if verbose: print("  term-limited at %d: the next untested box needs %d; growing to %d" % (seq.terms, need, step), flush=True)
+        if seq.grow(step) is None: return corner, q2, s2, proved, gaps, multi
+
+
+def restrict(corner, q2, s2, p, terms, windows_extra=NUSE_EXTRA, verbose=True):
+    """Stage two: the cells inside the corner box that the operator actually occupies, and the system size that follows.
+
+    The corner is a rectangle but the operator occupies only part of it, and it is the occupied part that decides how
+    many windows the system needs -- hence how many terms EVERY point must be carried to, which is the whole cost of the
+    extraction.  The two detection points already reach far enough to see the support, so it is found here, before
+    anything is sized: 8_5's box of 703 cells holds an operator on 392 of them, the difference between needing 781 terms
+    at every point and needing about 470.  Returns (cells, nrows, terms_needed)."""
+    r, d = corner[0], corner[1]
+    cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]
+    full_rows = min(terms - r, len(cells) + windows_extra)
+    live = np.zeros(len(cells), dtype=bool); ok = True
+    for i in range(min(2, q2.shape[0])):
+        B = nullspace_mod(point_matrices(s2[:, i:i + 1], cells, q2[i:i + 1], p, full_rows)[0], p)
+        if B.shape[0] != 1: ok = False; break
+        live |= (B[0] % p) != 0
+    if ok and 0 < int(live.sum()) < len(cells):
+        cells = [cells[c] for c in range(len(cells)) if live[c]]
+        if verbose: print("  support: %d of %d cells carry the operator" % (len(cells), (r + 1) * (d + 1)), flush=True)
+    nrows = min(terms - r, len(cells) + windows_extra)
+    return cells, nrows, min(terms, nrows + r + 2)
+
+
+def plan(seq, cells, nrows, verbose=True):
+    """Stage three: what the extraction will cost, before it is paid.
+
+    The band is predicted from the sequence's own degrees (see `envelope`), which turns the number of points from
+    something discovered by repeated widening -- each widening recomputing terms at more points -- into something known
+    up front.  It is an estimate, so this reports rather than binds."""
+    band, predicted = predict_band(seq.polys, cells, nrows, ref=None)
+    npts = band[1] - band[0] + 9
+    if verbose:
+        if predicted: print("  plan: %d cells, %d windows, predicted band [%d, %d] -> about %d points per prime"
+                            % (len(cells), nrows, band[0], band[1], npts), flush=True)
+        else: print("  plan: %d cells, %d windows; the degrees give no band prediction, starting at +-%d"
+                    % (len(cells), nrows, FALLBACK_BAND), flush=True)
+    return band, npts, predicted
+
+
+def solve(seq, primes, procs=8, max_order=12, max_degree=0, band=None, ref_mode='measured',
+          windows_extra=NUSE_EXTRA, grow_to=0, verbose=True, label=''):
+    """The whole pipeline over one sequence: detect the corner, restrict to the support, plan the band, extract.
+
+    Returns (u, info) with u = {(b, j, e): integer coefficient}, or (None, info) when no corner is found, in which case
+    info carries what was proved empty and where the data ran out."""
+    p = primes[0]
+    corner, q2, s2, proved, gaps, multi = detect(seq, p, max_order, max_degree, grow_to, verbose)
+    if corner is None:
+        return None, {'corner': None, 'proved_empty': proved, 'gaps': gaps, 'higher_dimensional': multi}
+    r, d, _ = corner
+    cells, nrows, terms_needed = restrict(corner, q2, s2, p, seq.terms, windows_extra, verbose)
+    if terms_needed < seq.terms:
+        if verbose: print("  the extraction needs %d terms per point, not %d" % (terms_needed, seq.terms), flush=True)
+        seq.cap(terms_needed)
+    pband, npts, predicted = plan(seq, cells, nrows, verbose)
+    u, info = extract_one(seq.at, cells, primes, band if band is not None else pband, procs, verbose,
+                          label or 'operator order %d degree %d' % (r, d), nrows, ref_mode, seq.polys)
+    info |= {'corner': [r, d], 'cells': len(cells), 'windows': nrows, 'terms_needed': terms_needed,
+             'proved_empty': proved, 'predicted_points': npts}
+    return u, info
