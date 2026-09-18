@@ -484,24 +484,49 @@ def ref_candidates(basis, cells, p):
 
 def pick_ref(basis, cells, p): return ref_candidates(basis, cells, p)[0]
 
-def solve_points_task(args):
-    """Pool task: normalised kernel vectors at a chunk of points. Returns (p, q (K,), vecs (K, ncell), alive mask)."""
-    p, q, seq, cells, nrows, ref = args[:6]; zero = args[6] if len(args) > 6 else ()
-    M = point_matrices(seq, cells, q, p, nrows, zero)
-    B, alive = batched_nullspace(M, p)
-    v = np.zeros((q.shape[0], len(cells)), dtype=np.int64)
-    if B.shape[1] == 1: v[:] = B[:, 0, :]
-    else:
-        for i in range(q.shape[0]):
-            if not alive[i]: continue
-            vi = minimal_vector(B[i], cells, p)
-            if vi is None: alive[i] = False
-            else: v[i] = vi
-    alive &= v[:, ref] % p != 0
-    v = v * inv_mod(np.where(v[:, ref] == 0, 1, v[:, ref]), p)[:, None] % p
-    return p, q, v, alive, 1
+def best_reference(p, qg, V, cands, cells, verbose=True, nwit=3, hold=24):
+    """Choose the reference cell by MEASURING it rather than by its position.  Normalising the kernel vector by cell c
+    makes every other cell the ratio u_x / u_c, which is a Laurent polynomial exactly when u_c is a monomial -- and that
+    cannot be read off the box, only measured.  So for each candidate a few witness ratios are rationally reconstructed
+    from the values at the points and verified on held-out ones: a monomial reference gives denominators of degree 0,
+    and the candidate with the smallest denominator wins."""
+    from sage.all import GF, PolynomialRing
+    R = PolynomialRing(GF(p), 'x'); x = R.gen(); n = qg.shape[0]; fit = n - hold
+    if fit < 12: return cands[0], None
+    ncell = V.shape[1]; step = max(1, ncell // 11)
+    best = (cands[0], None)
+    for c in cands:
+        col = V[:, c] % p
+        if int((col != 0).sum()) < n - 2: continue
+        Y = V * inv_mod(np.where(col == 0, 1, col), p)[:, None] % p
+        wit = [w for w in range(0, ncell, step) if w != c and np.count_nonzero(Y[:, w]) > 0.9 * n][:nwit]
+        degs = []
+        for w in wit:
+            pts = [(int(qg[i]), int(Y[i, w])) for i in range(fit)]
+            try:
+                num, den = R.lagrange_polynomial(pts).rational_reconstruction(R.prod(x - aa for aa, _ in pts), fit // 2 - 1, fit // 2 - 1)
+            except Exception: continue
+            if all(den(int(qg[i])) != 0 and num(int(qg[i])) == Y[i, w] * den(int(qg[i])) for i in range(fit, n)):
+                degs.append(int(den.degree()))
+        if not degs: continue
+        score = max(degs)
+        if best[1] is None or score < best[1]: best = (c, score)
+        if score == 0: break
+    if verbose:
+        print("  measured reference (b, j) = %s: witness denominators of degree %s" % (cells[best[0]], best[1]), flush=True)
+    return best
 
-def clear_denominator(p, qg, Y, ref, hold=24, verbose=True):
+def solve_points_task(args):
+    """Pool task: RAW kernel vectors at a chunk of points, on the common scaling that the shared pivot profile fixes.
+    Normalising by a reference cell happens in the caller, which may first measure which cell to use."""
+    p, q, seq, cells, nrows = args[:5]
+    B, alive = batched_nullspace(point_matrices(seq, cells, q, p, nrows), p)
+    v = np.zeros((q.shape[0], len(cells)), dtype=np.int64)
+    if B.shape[1] == 1: v[:] = B[:, 0, :]        # batched_nullspace fixes one pivot profile, so the scaling is common
+    else: alive[:] = False
+    return p, q, v, alive, B.shape[1]
+
+def clear_denominator(p, qg, Y, ref, hold=24, verbose=True, nwit=8, nkeep=4):
     skip = ref if isinstance(ref, (set, frozenset)) else {ref}
     """When no cell of the operator is a monomial, the ratios u_c / u_ref are rational functions and no band fits.
     Reconstruct their common denominator D (u_ref up to a unit and the content) by rational reconstruction of a few
@@ -510,8 +535,8 @@ def clear_denominator(p, qg, Y, ref, hold=24, verbose=True):
     from sage.all import GF, PolynomialRing, lcm
     R = PolynomialRing(GF(p), 'x'); x = R.gen(); n = qg.shape[0]; fit, held = n - hold, hold
     if fit < 8: return None
-    ncell = Y.shape[1]; step = max(1, ncell // 7)
-    witness = [c for c in range(0, ncell, step) if c not in skip and np.count_nonzero(Y[:, c]) > 0.9 * n][:8]
+    ncell = Y.shape[1]; step = max(1, ncell // (nwit + 1))
+    witness = [c for c in range(0, ncell, step) if c not in skip and np.count_nonzero(Y[:, c]) > 0.9 * n][:nwit]
     D = R(1); used = 0
     for c in witness:
         pts = [(int(qg[i]), int(Y[i, c])) for i in range(fit)]
@@ -521,7 +546,7 @@ def clear_denominator(p, qg, Y, ref, hold=24, verbose=True):
         okh = all(den(int(qg[i])) != 0 and num(int(qg[i])) == Y[i, c] * den(int(qg[i])) for i in range(fit, n))
         if not okh: continue
         D = lcm(D, den.monic()); used += 1
-        if used >= 4: break
+        if used >= nkeep: break
     if used == 0: return None
     Dv = np.array([int(D(int(g))) for g in qg], dtype=np.int64)
     if verbose: print("  p=%d: common denominator of degree %d cleared (%d witness cells verified on %d held-out points)" % (p, D.degree(), used, held), flush=True)
@@ -547,7 +572,7 @@ def support_cells(seq_at, cells, p, nrows, npts=4, verbose=True):
         print("  support: %d of %d cells carry the operator" % (len(keep), len(cells)), flush=True)
     return keep
 
-def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None):
+def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner'):
     """The annihilator of the sequence inside the given cells, which must be a line at a point.
 
     A kernel of dimension > 1 is never extracted from: the Ore algebra over the rational function field is a left
@@ -560,13 +585,13 @@ def extract(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nr
     if dim > 1: raise KernelNotALine(dim)
     keep = support_cells(seq_at, cells, primes[0], nrows, verbose=verbose)
     if keep and len(keep) < len(cells): cells = [cells[c] for c in keep]
-    return extract_one(knot, seq_at, cells, primes, band, procs, verbose, label, nrows)
+    return extract_one(knot, seq_at, cells, primes, band, procs, verbose, label, nrows, ref_mode)
 
 def probe_dim(seq_at, cells, p, nrows):
     q, seq = seq_at(p, 2)
     return nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p).shape[0]
 
-def extract_one(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None):
+def extract_one(knot, seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner'):
     """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
     Returns ({(b, j, e): c} primitive integer operator, info)."""
     ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
@@ -584,19 +609,27 @@ def extract_one(knot, seq_at, cells, primes, band, procs, verbose=True, label=''
         for p in primes:
             q, seq = seq_at(p, int(npts * 1.15) + 8)
             if seq.shape[0] < nrows + order: raise ValueError("need %d colours at the points, have %d" % (nrows + order, seq.shape[0]))
-            if ref is None:   # probe one point for the kernel dimension, the constraints and the reference cell
-                B = nullspace_mod(point_matrices(seq[:, :1], cells, q[:1], p, nrows)[0], p)
-                if B.shape[0] != 1: raise KernelNotALine(B.shape[0])
-                refs = ref_candidates(B[0], cells, p); ref = refs[0]
-                if verbose: print("  reference cell (b, j) = %s" % (cells[ref],), flush=True)
-            K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows, ref) for s in range(0, q.shape[0], K)]
+            K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows) for s in range(0, q.shape[0], K)]
             from multiprocessing import get_context
             qs, vs = [], []
             with get_context('fork').Pool(min(procs, len(tasks))) as pool:
-                for _, qc, vc, alive, dim in pool.imap_unordered(solve_points_task, tasks):
+                for _, qc, vc, alive, kdim in pool.imap_unordered(solve_points_task, tasks):
+                    if kdim != 1: raise KernelNotALine(kdim)
                     qs.append(qc[alive]); vs.append(vc[alive])
-            qg = np.concatenate(qs); Y = np.concatenate(vs)
+            qg = np.concatenate(qs); V = np.concatenate(vs)
             if qg.shape[0] < npts: raise RuntimeError("only %d/%d good points at p=%d" % (qg.shape[0], npts, p))
+            if ref is None:
+                cands = ref_candidates(V[0], cells, p)
+                if ref_mode == 'measured':
+                    ref, sc = best_reference(p, qg, V, cands[:16], cells, verbose); refs = [ref] + [c for c in cands if c != ref]
+                else:
+                    refs = cands; ref = refs[0]
+                    if verbose: print("  reference cell (b, j) = %s" % (cells[ref],), flush=True)
+                if ref_mode == 'rational': clear = True
+            keep = V[:, ref] % p != 0
+            qg = qg[keep]; V = V[keep]
+            if qg.shape[0] < npts: raise RuntimeError("the reference cell vanishes at too many points at p=%d" % p)
+            Y = V * inv_mod(V[:, ref], p)[:, None] % p
             if clear:
                 cl = clear_denominator(p, qg, Y, ref, verbose=verbose)
                 if cl is None:
@@ -637,7 +670,7 @@ def extract_one(knot, seq_at, cells, primes, band, procs, verbose=True, label=''
         if widen == 'reset': continue
         w = max(16, len(es) // 4); ELO, EHI = ELO - w, EHI + w
     info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u),
-            'denominator_cleared': clear}
+            'denominator_cleared': clear, 'ref_mode': ref_mode}
     return u, info
 
 
@@ -697,7 +730,7 @@ def cmd_recC(a):
         ap = points_for(a.knot, pp, npts, nmax); qq, Jq = J_at_points(a.knot, J, meta, pp, ap, nmax, a.procs)
         return qq, habiro_C_at(Jq, qq, pp)
     u, info = extract(a.knot, seq_at, cells, PRIMES[:a.primes], (-a.band, a.band), a.procs, label='rec_C(%s) order %d degree %d' % (a.knot, r, d),
-                      nrows=min(nmax - r, len(cells) + NUSE_EXTRA))
+                      nrows=min(nmax - r, len(cells) + NUSE_EXTRA), ref_mode=a.ref_mode)
     ok, nwin = annihilates_exactly(u, C_exact); lau = ok and laurent_extension_ok(u, C_exact)
     print("  rec_C(%s): order %d, qk-degree %d, %d q-monomials; annihilates all %d honest C windows: %s; Laurent extension: %s; %.0fs" % (a.knot, r, d, len(u), nwin, ok, lau, time.time() - t0), flush=True)
     os.makedirs('out/qholo', exist_ok=True)
@@ -748,7 +781,7 @@ def cmd_ahat(a):
     seq_at, nrows, nmax = make_seq_at(cells)
     if nmax > NJ: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)
     qdeg = max(j for (_, j) in cells); span = 8 * (qdeg + 1); band = (-(2 * span) // 3 - GUARD, span // 3 + GUARD) if not a.band else tuple(a.band)
-    u, info = extract(a.knot, seq_at, cells, PRIMES[:a.primes], band, a.procs, label='Ahat(%s)' % a.knot)
+    u, info = extract(a.knot, seq_at, cells, PRIMES[:a.primes], band, a.procs, label='Ahat(%s)' % a.knot, ref_mode=a.ref_mode)
     ok, nwin = annihilates_exactly(u, J)
     print("  Ahat(%s): order %d, qN-degree %d, %d q-monomials in %d cells; annihilates all %d honest J windows (exact over Z): %s; %.0fs" % (
         a.knot, max(b for (b, _, _) in u), max(j for (_, j, _) in u), len(u), len({(b, j) for (b, j, _) in u}), nwin, ok, time.time() - t0), flush=True)
@@ -782,10 +815,12 @@ def main():
     c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=12)
     c.add_argument('--grow', action='store_true', help='compute more colours when the corner search runs out of them')
     c.add_argument('--max-colours', type=int, default=1200); c.add_argument('--points', type=int, default=2)
+    c.add_argument('--ref-mode', default='corner', choices=['corner', 'measured', 'rational'])
     c.add_argument('--max-degree', type=int, default=0, help='0: as wide as the data allows'); c.add_argument('--primes', type=int, default=3); c.add_argument('--procs', type=int, default=8); c.add_argument('--band', type=int, default=64)
     h = sub.add_parser('ahat'); h.add_argument('knot'); h.add_argument('--order', type=int, default=0); h.add_argument('--qdeg', type=int, default=0)
     h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--margin-auto', action='store_true'); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
     h.add_argument('--primes', type=int, default=3); h.add_argument('--procs', type=int, default=8)
+    h.add_argument('--ref-mode', default='corner', choices=['corner', 'measured', 'rational'])
     a = ap.parse_args()
     if a.cmd == 'precompute': cmd_precompute(a)
     elif a.cmd == 'recC': cmd_recC(a)
