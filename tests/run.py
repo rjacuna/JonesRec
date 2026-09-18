@@ -1,0 +1,52 @@
+"""The JonesRec test suite.
+
+    sage -python tests/run.py                      # the default pass
+    sage -python tests/run.py --colours 12 --seconds 120 --knots 6_1,7_2
+    sage -python tests/run.py --quick              # unit checks only, no external verifier
+
+Four layers, cheapest first:
+
+  unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py)
+  exact      the identities that define the recoupling calculus, symbolically over Q(A): for the colours covered each
+             one is a theorem (skein/test_identities_exact.py)
+  points     the same identities through the fast engine's own code paths, at points of a finite field, plus the plat
+             closures against the braid closure (skein/test_identities.py)
+  external   stored colours against Sage's colored_jones_polynomial and against the exact Q(A) engine
+             (skein/test_external.py)
+
+The external layer is the one that needs a budget: Sage's implementation is exponentially slower than ours, so beyond
+about six colours on a two-bridge knot -- and at all on 7_4 -- it cannot answer within any sensible time.  --seconds is
+its per-colour allowance and --knots restricts which knots it is asked about; the other layers do not depend on it.
+"""
+import sys, os, subprocess, time, argparse
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--colours', type=int, default=6, help='highest colour for the identity layers')
+ap.add_argument('--seconds', type=int, default=20, help='per-colour budget for the external verifier')
+ap.add_argument('--knots', default='3_1,4_1,5_1,5_2,6_1', help='knots the external verifier is asked about')
+ap.add_argument('--quick', action='store_true', help='unit checks only')
+ap.add_argument('--skip-external', action='store_true')
+a = ap.parse_args()
+cols = [str(n) for n in range(1, a.colours + 1)]
+
+layers = [('unit', ['aj/test_pmbasis.py'])]
+if not a.quick:
+    layers += [('exact', ['skein/test_identities_exact.py'] + cols),
+               ('points', ['skein/test_identities.py'] + cols)]
+    if not a.skip_external:
+        layers += [('external', ['skein/test_external.py', '--seconds', str(a.seconds), '--knots', a.knots])]
+
+fails = []
+for name, cmd in layers:
+    t = time.time()
+    r = subprocess.run(['sage', '-python'] + cmd, cwd=ROOT, capture_output=True, text=True)
+    out = '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'Warning' not in l and 'warn' not in l.lower())
+    bad = r.returncode != 0 or 'FAILED' in out or 'DIFFERS' in out or 'False' in out
+    print("[%-8s] %-7s %5.0fs   %s" % (name, 'FAIL' if bad else 'ok', time.time() - t,
+                                       out.strip().splitlines()[-1][:90] if out.strip() else ''))
+    if bad:
+        fails.append(name)
+        for line in out.strip().splitlines()[-12:]: print("             " + line[:150])
+print("\n%s" % ("all layers pass" if not fails else "FAILED: " + ', '.join(fails)))
+sys.exit(1 if fails else 0)
