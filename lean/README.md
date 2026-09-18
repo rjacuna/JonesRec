@@ -19,6 +19,11 @@ induction, with Mathlib as the ambient library.
 
 All of them depend on nothing beyond Lean's three standard axioms; each file prints its own `#print axioms`.
 
+* `JonesRec/KauffmanLins.lean`
+  * `orth_Y`, `orth_E` — the two fusion bases are orthogonal, with the squared norms `θ(x,n,y) θ(y,n,z) / Δ y` and
+    `θ(x,e,z) θ(n,n,e) / Δ e`, **derived** from the local moves rather than posited.
+  * `sixj_inverse_of_moves` — the engine's identity from the bubble move, the theta net and the recoupling theorem.
+
 ### What `SixJ.lean` assumes, and what it proves
 
 Assumed, as published Kauffman–Lins theory and deliberately not rebuilt: the recoupling theorem (the two fusion trees
@@ -29,6 +34,16 @@ pairing, with squared norms `θ(x,n,y) θ(y,n,z) / Δ y` and `θ(x,e,z) θ(n,n,e
 Proved: the inverse relation itself.  The content is that orthogonality plus a change of basis forces the matrix to be
 inverted by its weighted transpose — which is exactly why the engine may use `w` and `D` as the inverse recoupling,
 and it holds for all colours, not only the ten the Python suite reaches.
+
+`KauffmanLins.lean` then pushes the first assumption down a level.  Instead of positing that the bases are orthogonal
+with those particular norms, it assumes only the two local moves of the calculus — the bubble move (gluing two
+`(a,b;c)` and `(a,b;c')` vertices gives zero unless `c = c'`, and then `θ a b c / Δ c` times the identity edge) and
+the theta net (closing a glued pair evaluates to `θ a b c`) — and *computes* the norms from them.  So the only things
+taken on published authority are the two local moves and the recoupling theorem; the shape `θ θ / Δ` that the engine
+divides by is a consequence, not an input.
+
+What is still not formalised is the diagrammatic calculus that proves those local moves from the Jones–Wenzl
+idempotents.  That is a much larger undertaking, and it is what the directive to assume published mathematics is for.
 
 ## Building
 

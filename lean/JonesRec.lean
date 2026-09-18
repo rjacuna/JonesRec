@@ -1,2 +1,3 @@
 import JonesRec.QuantumInteger
 import JonesRec.SixJ
+import JonesRec.KauffmanLins
