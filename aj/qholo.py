@@ -623,7 +623,10 @@ def extract_one(knot, seq_at, cells, primes, band, procs, verbose=True, label=''
             if ref is None:
                 cands = ref_candidates(V[0], cells, p)
                 if ref_mode == 'measured':
-                    ref, sc = best_reference(p, qg, V, cands[:16], cells, verbose); refs = [ref] + [c for c in cands if c != ref]
+                    ref, sc = best_reference(p, qg, V, cands[:16], cells, verbose)
+                    # a reference measured to give Laurent ratios (denominator degree 0) is a monomial of the operator:
+                    # there is then nothing to gain from switching, and every switch throws the band away and restarts
+                    refs = [ref] if sc == 0 else [ref] + [c for c in cands if c != ref]
                 else:
                     refs = cands; ref = refs[0]
                     if verbose: print("  reference cell (b, j) = %s" % (cells[ref],), flush=True)
@@ -670,7 +673,9 @@ def extract_one(knot, seq_at, cells, primes, band, procs, verbose=True, label=''
             if u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD and fails == 0: break
             if verbose: print("  support [%d, %d] touches the band guard or %d rational reconstructions failed: widening" % (min(supp) if supp else 0, max(supp) if supp else 0, fails), flush=True)
         if widen == 'reset': continue
-        w = max(16, len(es) // 4); ELO, EHI = ELO - w, EHI + w
+        # with a reference known to be a monomial the only thing missing is width, so grow faster than the cautious step
+        w = max(16, int(len(es) * (0.45 if (refs is not None and len(refs) == 1) else 0.25)))
+        ELO, EHI = ELO - w, EHI + w
     info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u),
             'denominator_cleared': clear, 'ref_mode': ref_mode}
     return u, info
