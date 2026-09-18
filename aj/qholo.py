@@ -422,36 +422,54 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
 # detection: the corner (order, degree) by kernel dimensions at two points
 # ----------------------------------------------------------------------------------------------------------------------
 def corner_search(seq2, p, max_order, max_degree, verbose=True):
-    """seq2: (nvals, 2) values of the sequence at two points. Orders ascending, each to the widest degree the data can
-    test (max_degree <= 0 means exactly that horizon), and the first (r, d) whose kernel is a LINE is the corner.
+    """seq2: (nvals, 2) values of the sequence at two points.  Finds the first box whose kernel is a LINE, scanning
+    orders upward and, within an order, degrees upward.
 
-    A kernel of dimension > 1 is not a corner: the Ore algebra over the rational function field is a left principal ideal
-    domain, so two independent annihilators of the same order force the minimal one to have LOWER order and HIGHER
-    degree -- outside the box being looked at.  Cutting the degree window short is what manufactures such boxes (6_3's
-    (8, 31) dim-2 corner came from stopping at degree 36; scanning further gives (7, 38) with dimension 1).  So a
-    dim > 1 box is recorded and the search keeps going; only the data horizon ends it.
+    A kernel of dimension > 1 is not a corner: the Ore algebra over the rational function field is a left principal
+    ideal domain, so two independent annihilators of the same order force the minimal one to have LOWER order and
+    HIGHER degree -- outside the box being looked at.  Cutting the degree window short is what manufactures such boxes
+    (6_3's (8, 31) dim-2 corner came of stopping at degree 36; scanning further gives (7, 38) with dimension 1).  So a
+    dim > 1 box is recorded and the search goes on; only the data horizon ends it.
+
+    Within an order the dimension is non-decreasing in the degree, because a wider box contains the narrower one.  So
+    one test at the widest degree the data allows settles the whole order when it comes back empty, and otherwise a
+    binary search finds the smallest degree that holds anything -- a few tests per order instead of hundreds.
+
     Returns (corner or None, proved_empty, gaps, multi)."""
     nvals = seq2.shape[0]; proved, gaps, multi = [], [], []
-    for r in range(1, max_order + 1):
-        d_ok = 0
-        for d in range(1, (max_degree if max_degree > 0 else nvals) + 1):
-            need = (r + 1) * (d + 1) + r + MARGIN
-            if nvals < need: gaps.append((r, d, need)); break
-            cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]; W = nvals - r
-            Ms = point_matrices(seq2, cells, corner_search.q, p, W)
-            dims = [nullspace_mod(Ms[i], p).shape[0] for i in range(2)]
-            if dims[0] != dims[1]: gaps.append((r, d, 'point disagreement %s' % dims)); break
-            if dims[0] == 0: d_ok = d; continue
-            if dims[0] > 1:
-                multi.append((r, d, dims[0]))
-                if verbose: print("  order %d, degree %d: kernel dimension %d, so the minimal operator has lower order and"
-                                  " higher degree: continuing" % (r, d, dims[0]), flush=True)
-                break
-            if verbose: print("  corner: order %d, degree %d, kernel dim 1 (orders %s empty)" % (r, d, proved), flush=True)
-            return (r, d, 1), proved, gaps, multi
-        if d_ok: proved.append((r, d_ok))
-    return None, proved, gaps, multi
+    cap = max_degree if max_degree > 0 else nvals
 
+    def dim_at(r, d):
+        cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]; W = nvals - r
+        Ms = point_matrices(seq2, cells, corner_search.q, p, W)
+        a, b = (nullspace_mod(Ms[i], p).shape[0] for i in range(2))
+        return a if a == b else None
+
+    for r in range(1, max_order + 1):
+        hi = min(cap, (nvals - r - MARGIN) // (r + 1) - 1)
+        if hi < 1:
+            gaps.append((r, 1, (r + 1) * 2 + r + MARGIN)); continue
+        if hi < cap: gaps.append((r, hi + 1, (r + 1) * (hi + 2) + r + MARGIN))   # the data stops here, not the box
+        top = dim_at(r, hi)
+        if top is None: gaps.append((r, hi, 'point disagreement')); continue
+        if top == 0:
+            proved.append((r, hi)); continue
+        lo = 1
+        while lo < hi:                                   # smallest degree that holds anything
+            mid = (lo + hi) // 2
+            dm = dim_at(r, mid)
+            if dm is None: gaps.append((r, mid, 'point disagreement')); break
+            if dm >= 1: hi = mid
+            else: lo = mid + 1
+        else:
+            dm = dim_at(r, lo)
+            if dm == 1:
+                if verbose: print("  corner: order %d, degree %d, kernel dim 1 (orders %s empty)" % (r, lo, proved), flush=True)
+                return (r, lo, 1), proved, gaps, multi
+            multi.append((r, lo, dm))
+            if verbose: print("  order %d, degree %d: kernel dimension %s, so the minimal operator has lower order and"
+                              " higher degree: continuing" % (r, lo, dm), flush=True)
+    return None, proved, gaps, multi
 
 # ----------------------------------------------------------------------------------------------------------------------
 # extraction at points: nullspaces, normalisation, interpolation

@@ -91,6 +91,16 @@ against 6_3's historical generator pair, then **deleted**. They answer the wrong
 the search bounds are wrong, and the same operator falls out of a correctly bounded search with no reduction at all.
 The git history holds them if they are ever wanted.
 
+### Planned
+
+* **Formalise the Kauffman–Lins local moves.** `lean/JonesRec/KauffmanLins.lean` derives the fusion-basis norms, and
+  hence the 6j inverse relation, from the bubble move and the theta net, which are assumed as published.  Deriving
+  *those* from the Jones–Wenzl idempotents needs Temperley–Lieb diagrams, the idempotents and their closure values
+  formalised in Lean — a project in its own right, deliberately deferred.
+* **The braid relations for all colours**, the other identity the test suite checks numerically.
+* **A CUDA run.** `pkg_qholo/` and `aws/` are staged for it; the P-instance quota is approved at 8 vCPUs, which no P
+  type fits, and the appeal for 16 is in `aws/quota_appeal.md`.
+
 ---
 
 ## v0.x — before 2026-09-18
