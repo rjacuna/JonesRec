@@ -67,7 +67,18 @@ better operator. Engine values live in `out/jonesrec.sqlite` (`aj/jdb.py`) as im
 (knot, prime, point, colour range): a writer commits in milliseconds, where the single HDF5 file it replaces handed
 one writer the whole store and left a solver waiting 20 minutes behind two precomputes.
 
-**8. Every knot to 9 crossings has a route.** Two-bridge knots use the 4-plat closure, braid index 3 uses the Markov
+**8. The engine is audited against the identities that define the calculus, not only against other programs.**
+`skein/test_identities_exact.py` verifies, symbolically over `Q(A)` so that each check is a theorem rather than a
+probability: the quantum-integer recursion and loop values, theta's symmetry and special values, the 6j inverse
+relation that the braid generator is built on, the braid relations on every fusion tree, twists as units, invariance
+of the closure under conjugation, and stabilisation multiplying the closure by exactly the framing factor that the
+writhe normalisation divides out.  The last two are the Markov moves, so together with the unknot normalising to 1
+they are what make the answer a link invariant.  All hold for colours 1 to 10 (35 s).  `skein/test_identities.py` runs
+the same checks at points of a finite field, which is fast enough to cover the fast engine's own code paths, and
+`skein/test_external.py` compares stored colours against Sage's `colored_jones_polynomial` and against the exact
+`Q(A)` engine.
+
+**9. Every knot to 9 crossings has a route.** Two-bridge knots use the 4-plat closure, braid index 3 uses the Markov
 closure, and the remaining 25 use a general `2b`-plat closure in the left-comb fusion basis with arbitrary
 non-crossing cup and cap pairings, from spherogram bridge positions. Verified three ways: `b = 2` reproduces the old
 closure exactly, all 25 bridge-3 knots reproduce their Jones polynomial at `N = 2`, and 8_5 agrees between its plat
@@ -94,3 +105,10 @@ The git history holds them if they are ever wanted.
 * The HDF5 store and the JSON outputs that the SQLite stores replaced.
 
 The prose record of all of it is in `NOTES.md`, sections 1 to 10.2.
+
+### Known convention trap
+
+`skein/recoupling.py`'s `coloured_jones_le` applies the *braid* writhe even when asked for a plat closure, where the
+plat writhe is the orientation-dependent one.  Callers must supply the diagram's own writhe for plat words; the fast
+engine does.  This is what made the exact engine appear to disagree with the fast one on 4_1, 5_2 and 6_1 until it was
+called correctly.
