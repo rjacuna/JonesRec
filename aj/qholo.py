@@ -485,7 +485,9 @@ def ref_candidates(basis, cells, p):
 def pick_ref(basis, cells, p): return ref_candidates(basis, cells, p)[0]
 
 def best_reference(p, qg, V, cands, cells, verbose=True, nwit=3, hold=24):
-    """Choose the reference cell by MEASURING it rather than by its position.  Normalising the kernel vector by cell c
+    """Choose the reference cell by MEASURING it rather than by its position.  This is the default: on 8_2 it found a
+    reference needing a degree-136 denominator and finished in 146 s, where taking the first positional candidate and
+    clearing whatever denominator it carried had not converged at 681 points per prime.  Normalising the kernel vector by cell c
     makes every other cell the ratio u_x / u_c, which is a Laurent polynomial exactly when u_c is a monomial -- and that
     cannot be read off the box, only measured.  So for each candidate a few witness ratios are rationally reconstructed
     from the values at the points and verified on held-out ones: a monomial reference gives denominators of degree 0,
@@ -815,12 +817,12 @@ def main():
     c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=12)
     c.add_argument('--grow', action='store_true', help='compute more colours when the corner search runs out of them')
     c.add_argument('--max-colours', type=int, default=1200); c.add_argument('--points', type=int, default=2)
-    c.add_argument('--ref-mode', default='corner', choices=['corner', 'measured', 'rational'])
+    c.add_argument('--ref-mode', default='measured', choices=['corner', 'measured', 'rational'])
     c.add_argument('--max-degree', type=int, default=0, help='0: as wide as the data allows'); c.add_argument('--primes', type=int, default=3); c.add_argument('--procs', type=int, default=8); c.add_argument('--band', type=int, default=64)
     h = sub.add_parser('ahat'); h.add_argument('knot'); h.add_argument('--order', type=int, default=0); h.add_argument('--qdeg', type=int, default=0)
     h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--margin-auto', action='store_true'); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
     h.add_argument('--primes', type=int, default=3); h.add_argument('--procs', type=int, default=8)
-    h.add_argument('--ref-mode', default='corner', choices=['corner', 'measured', 'rational'])
+    h.add_argument('--ref-mode', default='measured', choices=['corner', 'measured', 'rational'])
     a = ap.parse_args()
     if a.cmd == 'precompute': cmd_precompute(a)
     elif a.cmd == 'recC': cmd_recC(a)
