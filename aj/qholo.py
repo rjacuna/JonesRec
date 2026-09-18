@@ -33,6 +33,41 @@ from qhsolve import (PRIMES, MARGIN, GUARD, NUSE_EXTRA, MAX_POINTS, pow_mod, inv
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+# how much memory a batch may use
+# ----------------------------------------------------------------------------------------------------------------------
+def _ram_gb():
+    try: return os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES') / 2 ** 30
+    except Exception:
+        import subprocess
+        try: return int(subprocess.run(['sysctl', '-n', 'hw.memsize'], capture_output=True, text=True).stdout) / 2 ** 30
+        except Exception: return 0.0
+
+def _rss_gb():
+    """This process's resident size, in GB.  Current, not peak: the point is to see the batch size take effect."""
+    try:
+        if sys.platform.startswith('linux'):
+            with open('/proc/self/statm') as f: return int(f.read().split()[1]) * os.sysconf('SC_PAGE_SIZE') / 2 ** 30
+        import subprocess
+        out = subprocess.run(['ps', '-o', 'rss=', '-p', str(os.getpid())], capture_output=True, text=True).stdout.strip()
+        return int(out) * 1024 / 2 ** 30
+    except Exception: return 0.0
+
+def mem_budget_gb(ways=1, share=0.55):
+    """What one engine process may hold before its batches are made smaller.
+
+    The engine's working set is the fusion basis at the current colour times the points in the batch, so it grows with
+    both, and the colour is not negotiable -- the batch is.  `ways` is how many of these processes run side by side
+    (one per prime), and the share left over is what keeps the machine off swap: paging costs far more than the
+    smaller batches do.  JR_MEM_BUDGET_GB overrides the whole calculation."""
+    env = os.environ.get('JR_MEM_BUDGET_GB')
+    if env:
+        try: return float(env)
+        except ValueError: pass
+    ram = _ram_gb()
+    return max(1.0, ram * share / max(1, ways)) if ram else 0.0
+
+
+# ----------------------------------------------------------------------------------------------------------------------
 # points (the primes themselves belong to the solver)
 # ----------------------------------------------------------------------------------------------------------------------
 def order_ok(qv, p, mmax):
@@ -204,7 +239,7 @@ def engine_points_task(args):
     out = mj.jones_at_points(word, m, route, p, apts, nmax, nmin=nmin, **extra)
     return p, apts, out
 
-def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=True, chunk=48):
+def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=True, chunk=48, mem_budget=None):
     """J(N)|_q for N = 1..nmax at the points q = a^-4: honest values evaluated exactly for N <= NJ, the skein engine for
     the rest.  Engine values live in the store per knot and prime as a matrix (colours x points) padded with -1
     where a point's colours have not been computed yet, so points with different colour counts coexist; cached points
@@ -235,34 +270,47 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
     # many hours, and holding all of it in memory until the end means a crash at hour fifteen loses hour one.
     def persist():
         db.put_points(knot, p, ca, cJ, seed=1, backend=mj.MJ_BACKEND, route=route, word=word)
+    budget = mem_budget if mem_budget is not None else mem_budget_gb()
+    def shrink(chunk):
+        """Batches are sized against measured memory, not a guess.  A batch that has just pushed this process past its
+        budget is evidence the next one should be smaller; the run then slows a little instead of paging or dying, and
+        because every batch is already persisted nothing is lost either way."""
+        if not budget or chunk <= 4: return chunk
+        rss = _rss_gb()
+        if rss <= budget: return chunk
+        new = max(4, chunk // 2)
+        if verbose: print("  memory %.1f GB is past the %.1f GB budget: batches drop from %d points to %d"
+                          % (rss, budget, chunk, new), flush=True)
+        return new
     # cached points short of colours: extend from their own known count (grouped by that count)
     short = {}
     for i in range(K):
         a = int(apts[i])
         if a in have and valid[have[a]] < nmax: short.setdefault(int(valid[have[a]]), []).append(a)
-    group = chunk * max(1, procs)
     for n0, pts in short.items():
-        pts = np.array(pts, dtype=np.int64)
-        for s0 in range(0, len(pts), group):
-            t0 = time.time(); grp = pts[s0:s0 + group]
+        pts = np.array(pts, dtype=np.int64); s0 = 0
+        while s0 < len(pts):
+            t0 = time.time(); grp = pts[s0:s0 + chunk * max(1, procs)]
             for _, a_c, J_c in run([(knot, word, m, route, p, grp[t:t + chunk], n0, nmax, extra) for t in range(0, len(grp), chunk)]):
                 cols = [have[int(a)] for a in a_c]; cJ[n0:nmax, cols] = J_c[n0:nmax]
-            changed = True; persist()
+            changed = True; persist(); s0 += len(grp)
             if verbose: print("  %s: skein engine J(%d..%d) at %d cached points (%d/%d), p=%d: %.0fs" % (
-                knot, n0 + 1, nmax, len(grp), min(s0 + group, len(pts)), len(pts), p, time.time() - t0), flush=True)
+                knot, n0 + 1, nmax, len(grp), s0, len(pts), p, time.time() - t0), flush=True)
+            chunk = shrink(chunk)
     missing = [i for i in range(K) if int(apts[i]) not in have]
     if missing:
-        ma = apts[missing]
-        for s0 in range(0, len(ma), group):
-            t0 = time.time(); grp = ma[s0:s0 + group]
+        ma = apts[missing]; s0 = 0
+        while s0 < len(ma):
+            t0 = time.time(); grp = ma[s0:s0 + chunk * max(1, procs)]
             res = run([(knot, word, m, route, p, grp[t:t + chunk], NJ, nmax, extra) for t in range(0, len(grp), chunk)])
             new_a = np.concatenate([r[1] for r in res]); new_J = np.full((rows, new_a.shape[0]), -1, dtype=np.int64)
             new_J[:nmax] = np.concatenate([r[2] for r in res], axis=1)[:nmax]
             new_J[:NJ] = eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]
             ca = np.concatenate([ca, new_a]); cJ = np.concatenate([cJ, new_J], axis=1) if cJ.shape[1] else new_J
-            have = {int(a): i for i, a in enumerate(ca)}; changed = True; persist()
+            have = {int(a): i for i, a in enumerate(ca)}; changed = True; persist(); s0 += len(grp)
             if verbose: print("  %s: skein engine J(%d..%d) at %d points (%d/%d), p=%d: %.0fs" % (
-                knot, NJ + 1, nmax, len(grp), min(s0 + group, len(ma)), len(ma), p, time.time() - t0), flush=True)
+                knot, NJ + 1, nmax, len(grp), s0, len(ma), p, time.time() - t0), flush=True)
+            chunk = shrink(chunk)
     if changed:
         persist()
         db.log(event='engine_points', knot=knot, prime=p, nmax=int(nmax), npoints=int(ca.shape[0]), backend=mj.MJ_BACKEND)
@@ -434,22 +482,28 @@ def cmd_precompute(a):
     primes = PRIMES[:a.primes]
     chunk = a.chunk or a.points
     gpu = os.environ.get('MJ_BACKEND', 'numpy').lower() in ('mlx', 'cupy')
+    ways = 1 if (gpu or a.primes == 1) else len(primes)
+    budget = mem_budget_gb(ways=ways)
+    print("  %.0f GB of memory, %d engine process(es): batch budget %.1f GB each, starting at %d points"
+          % (_ram_gb(), ways, budget, chunk), flush=True)
     if gpu or a.primes == 1:
         if gpu and a.primes > 1: print("  %s backend: %d primes run in this process (a GPU is not forkable)"
                                        % (os.environ.get('MJ_BACKEND'), a.primes), flush=True)
         for p in primes:
             ap = kauffman_points(p, a.points, mmax, seed=1)
-            J_at_points(a.knot, J, meta, p, ap, a.nmax, 1, chunk=chunk); print("  p=%d done" % p, flush=True)
+            J_at_points(a.knot, J, meta, p, ap, a.nmax, 1, chunk=chunk, mem_budget=budget); print("  p=%d done" % p, flush=True)
         return
     from concurrent.futures import ProcessPoolExecutor
     from multiprocessing import get_context
     with ProcessPoolExecutor(len(primes), mp_context=get_context('fork')) as ex:
-        for p in ex.map(_precompute_one, [(a.knot, p, a.points, a.nmax, chunk) for p in primes]): print("  p=%d done" % p, flush=True)
+        for p in ex.map(_precompute_one, [(a.knot, p, a.points, a.nmax, chunk, budget) for p in primes]): print("  p=%d done" % p, flush=True)
 
 def _precompute_one(args):
     knot, p, points, nmax = args[:4]; chunk = args[4] if len(args) > 4 else points
+    budget = args[5] if len(args) > 5 else None
     J, meta = load_J(knot); mmax = 3 * nmax + 4
-    ap = kauffman_points(p, points, mmax, seed=1); J_at_points(knot, J, meta, p, ap, nmax, 1, chunk=chunk); return p
+    ap = kauffman_points(p, points, mmax, seed=1)
+    J_at_points(knot, J, meta, p, ap, nmax, 1, chunk=chunk, mem_budget=budget); return p
 
 
 def main():
