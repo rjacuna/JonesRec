@@ -1,0 +1,1 @@
+{"knot": "3_1", "kind": "C", "order": 1, "degree": 1, "cells": [[0, 1, 0, 1], [1, 0, -2, 1]], "valid": true, "info": {"band": [-64, 64], "points_per_prime": 137, "primes": [2130706433, 2113929217, 2013265921], "ref": [0, 1], "terms": 2, "denominator_cleared": false, "cells_zeroed": []}, "n_values": 80}
