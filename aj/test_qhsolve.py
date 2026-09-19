@@ -109,6 +109,48 @@ def test_interpolation():
               'both methods recover the exact coefficients, exponents from %d' % lo)
 
 
+
+def test_degenerate_point():
+    """batched_nullspace at a point whose pivot profile deviates from the majority.
+
+    The solver relies on every live point sharing one pivot profile, so the kernel vectors it returns are on a
+    common scaling and can be interpolated against each other.  A point where that fails must be marked dead, not
+    returned with a vector on a different scaling.  Nothing tested that branch: the synthetic sequences are tiny and
+    generic, so it never fired."""
+    p = qh.PRIMES[0]; rng = np.random.default_rng(5)
+    K, R, C = 12, 30, 8
+    M = rng.integers(1, p, size=(K, R, C), dtype=np.int64)
+    M[:, :, C - 1] = 0                      # a genuinely free last column: kernel dimension 1 for every point
+    M[3, :, 2] = 0                          # point 3 alone loses a pivot: its profile deviates
+    B, alive = qh.batched_nullspace(M, p)
+    ok = (not alive[3]) and alive.sum() >= K - 2 and B.shape[1] == 1
+    resid = [int(np.abs((M[k] @ B[k, 0]) % p).max()) for k in range(K) if alive[k]]
+    check('degenerate pt', ok and max(resid) == 0,
+          'deviating point marked dead, %d live points all annihilated exactly' % sum(alive))
+
+
+def test_store_contract():
+    """The store's promises: blocks are immutable, gaps read as not-computed, and a gap is repaired not stacked on.
+
+    This is the contract the checkpointing depends on, and a violation strands computed colours in an append-only
+    table.  It had no test at all."""
+    import tempfile, os
+    from jdb import JDB
+    db = JDB(os.path.join(tempfile.mkdtemp(), 't.sqlite')); pr = 101
+    db.put_blocks('K', pr, [7], 0, np.arange(10, dtype=np.int64).reshape(10, 1))
+    db.put_blocks('K', pr, [7], 20, np.arange(20, 30, dtype=np.int64).reshape(10, 1))   # a lost checkpoint
+    top = db.points_status('K', pr)[0]
+    db.put_points('K', pr, [7], np.arange(30, dtype=np.int64).reshape(30, 1))           # the parent's later write
+    a, J = db.points('K', pr)
+    readable = int(np.argmax(J[:, 0] < 0)) if (J[:, 0] < 0).any() else J.shape[0]
+    check('store gap', top == 10 and readable == 30 and np.array_equal(J[:30, 0], np.arange(30)),
+          'gap reported as 10 colours, repaired to 30, values exact')
+    try:
+        db.put_blocks('K', pr, [7, 9], 0, np.zeros((5, 1), dtype=np.int64)); shape_ok = False
+    except ValueError: shape_ok = True
+    check('store shape', shape_ok, 'a values/points mismatch raises instead of truncating')
+
+
 def test_calibration():
     """The predicted width against every certified rec_C in the store: the documented claim is that it did not fall
     short on any of them.  A failure here means the claim in `envelope` and in the changelog needs updating, not that
@@ -141,6 +183,6 @@ def test_calibration():
 
 if __name__ == '__main__':
     print("qhsolve:")
-    test_synthetic(); test_degrees(); test_interpolation(); test_calibration()
+    test_synthetic(); test_degrees(); test_interpolation(); test_degenerate_point(); test_store_contract(); test_calibration()
     print("\n%s" % ('all qhsolve checks pass' if not fails else 'FAILED: ' + ', '.join(fails)))
     sys.exit(1 if fails else 0)

@@ -44,7 +44,14 @@ def inv_vec(x, p):
     """Modular inverses of an int64 array (nonzero entries).  Large arrays use Montgomery's batch trick along the first
     axis: one exponentiation per column of the last row of prefix products, three multiplications per element."""
     x = x % p
-    if x.ndim >= 2 and x.shape[0] >= 8:
+    # The batch branch below multiplies a prefix chain, so ONE zero poisons every entry after it rather than just
+    # its own -- the scalar branch would return 0 for that entry alone.  Callers guarantee non-zero (the Kauffman
+    # points are chosen so no quantum integer vanishes up to the colour in use), but the guarantee lives three
+    # modules away, so check it here where the assumption is actually made.
+    # The threshold is on T*K, not T: the prefix chain is T sequential numpy calls on K-vectors, and against one
+    # vectorised exponentiation it only pays once K is large.  Measured crossover is around K = 24 to 32.
+    if x.ndim >= 2 and x.shape[0] * x.shape[1] >= 256 and x.shape[0] >= 8:
+        if not x.all(): raise ZeroDivisionError("inv_vec: batch inversion of an array containing zero")
         T = x.shape[0]; pre = np.empty_like(x); pre[0] = x[0]
         for i in range(1, T): pre[i] = pre[i - 1] * x[i] % p
         inv = inv_vec(pre[-1], p); out = np.empty_like(x)

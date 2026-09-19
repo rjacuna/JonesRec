@@ -134,7 +134,7 @@ for knot, (pq, braid) in {'4_1': ((5, 2), None), '5_2': ((7, 3), None), '6_2': (
 _words = [[], [1], [2], [1, 1, 1], [2, 2], [1, 2], [2, 1], [-1, 2, 2, 2, -1, 2, 2, 2],
           [2, -1, 2], [1, -1], [-2, -2, 1], [1, 2, 1, 2]]
 _bad = []
-for _n in range(0, min(max(colours), 6) + 1):
+for _n in range(0, max(colours) + 1):
     _mp = mj.ModPoints(p, ap); _mp.qftab_L = 3 * _n + 4; mj.qfact_tables(_mp, _mp.qftab_L)
     for _j in range((3 * _n) % 2, 3 * _n + 1, 2):
         _rep = mj.BraidRep(_mp, _n, _j)
@@ -144,7 +144,7 @@ for _n in range(0, min(max(colours), 6) + 1):
             _want = _mp.scal(_rep.B) if _R is None else mj.host(mj.trace_dev(_R, p))
             _got = mj.host(_rep.trace_word(_w))
             if not np.array_equal(np.asarray(_want) % p, np.asarray(_got) % p): _bad.append((_n, _j, tuple(_w)))
-report("trace_word == act_word for %d words, colours 0..%d" % (len(_words), min(max(colours), 6)),
+report("trace_word == act_word for %d words, colours 0..%d" % (len(_words), max(colours)),
        not _bad, '' if not _bad else str(_bad[:3]))
 
 print("\nall identities hold" if ok_all else "\nSOME IDENTITIES FAILED")

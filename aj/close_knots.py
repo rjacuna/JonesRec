@@ -52,7 +52,10 @@ for r in rows:
                            + (['--grow', '--max-colours', str(a.extend)] if a.extend else []), r'rec_C\(%s\): .*' % knot)
             if res: haveC = True; note.append(res.split(';')[0])
             else:
-                empty = re.search(r'no rec_C within[^;]*', log); note.append((empty.group(0)[:60] + '...') if empty else 'rec_C failed')
+                # the engine prints 'no rec_C with a one-dimensional kernel within order <= N'; the old
+                # pattern required 'no rec_C within' and so never matched, discarding the one diagnostic
+                # this driver exists to surface
+                empty = re.search(r'no rec_C[^;]*', log); note.append((empty.group(0)[:60] + '...') if empty else 'rec_C failed')
                 open('out/close_%s_recC.log' % knot, 'w').write(log)
         if haveC and not haveA:
             res, log = run(['aj/qholo.py', 'ahat', knot, '--margin-auto', '--procs', str(a.procs)], r'Ahat\(%s\): order.*' % knot)

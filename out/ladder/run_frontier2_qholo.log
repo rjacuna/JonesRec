@@ -1,0 +1,12 @@
+7_5: order 9 (deg_L A = 8), deg_{M^2} A = 34, margin 34 -> 472 cells, dmax 68; J up to 30, fit windows 285; orientation mirror
+   -> qholo: 37 s: no result
+7_6: order 10 (deg_L A = 9), deg_{M^2} A = 27, margin 27 -> 455 cells, dmax 54; J up to 30, fit windows 284; orientation mirror
+   -> qholo: 2567 s: order 10, qN-degree 81, 77448 q-monomials in 752 cells; annihilates all 20 honest J windows (exact over Z): True; 2079s
+7_7: order 8 (deg_L A = 7), deg_{M^2} A = 19, margin 19 -> 279 cells, dmax 38; J up to 30, fit windows 286; orientation plain
+   -> qholo: 898 s: order 8, qN-degree 59, 28876 q-monomials in 468 cells; annihilates all 22 honest J windows (exact over Z): True; 533s
+8_2: order 9 (deg_L A = 8), deg_{M^2} A = 38, margin 38 -> 508 cells, dmax 76; J up to 30, fit windows 285; orientation mirror
+   -> qholo: 60 s: no result
+8_3: order 9 (deg_L A = 8), deg_{M^2} A = 16, margin 16 -> 282 cells, dmax 32; J up to 30, fit windows 285; orientation plain
+   -> qholo: 457 s: order 9, qN-degree 46, 30666 q-monomials in 422 cells; annihilates all 21 honest J windows (exact over Z): True; 248s
+8_4: order 10 (deg_L A = 9), deg_{M^2} A = 29, margin 29 -> 469 cells, dmax 58; J up to 30, fit windows 284; orientation plain
+   -> qholo: 1366 s: order 10, qN-degree 67, 49322 q-monomials in 568 cells; annihilates all 20 honest J windows (exact over Z): True; 830s

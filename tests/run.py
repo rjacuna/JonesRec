@@ -44,7 +44,9 @@ for name, cmd in layers:
     t = time.time()
     r = subprocess.run(['sage', '-python'] + cmd, cwd=ROOT, capture_output=True, text=True)
     out = '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'Warning' not in l and 'warn' not in l.lower())
-    bad = r.returncode != 0 or 'FAILED' in out or 'DIFFERS' in out or 'False' in out
+    # grade on the exit code and explicit failure words.  'False' as a substring used to fail a layer, which
+    # meant a test could not legitimately print a False anywhere -- and a silent test passed by saying nothing.
+    bad = r.returncode != 0 or 'FAILED' in out or 'DIFFERS' in out or 'SOME IDENTITIES FAILED' in out
     print("[%-8s] %-7s %5.0fs   %s" % (name, 'FAIL' if bad else 'ok', time.time() - t,
                                        out.strip().splitlines()[-1][:90] if out.strip() else ''))
     if bad:

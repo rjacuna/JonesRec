@@ -26,12 +26,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import qhsolve as qh
-from qhsolve import (PRIMES, MARGIN, GUARD, NUSE_EXTRA, MAX_POINTS, pow_mod, inv_mod, eval_laurent,
-                     rref_mod, nullspace_mod, batched_nullspace, point_matrices, vandermonde_solve,
-                     crt_pair, ratrec, reconstruct_operator, to_sage, annihilates_exactly,
-                     corner_search, minimal_vector, ref_candidates, pick_ref, best_reference,
-                     solve_points_task, clear_denominator, KernelNotALine, support_cells, probe_dim,
-                     extract, extract_one, envelope, predict_band)
+# Only what this module actually uses.  The previous list re-exported twenty-eight names to use five, which is how
+# an unused helper with an int64 overflow in it kept looking live.  Anything else: reach for it through `qh.`.
+from qhsolve import (PRIMES, GUARD, NUSE_EXTRA, pow_mod, inv_mod, eval_laurent, nullspace_mod, point_matrices,
+                     annihilates_exactly, to_sage, probe_dim, extract, predict_band)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -334,7 +332,7 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
     # repeating a batch after a crash costs nothing.  A run that carries hundreds of points to hundreds of colours takes
     # many hours, and holding all of it in memory until the end means a crash at hour fifteen loses hour one.
     def persist():
-        db.put_points(knot, p, ca, cJ, seed=1, backend=mj.MJ_BACKEND, route=route, word=word)
+        db.put_points(knot, p, ca, cJ, backend=mj.MJ_BACKEND)
     budget = mem_budget if mem_budget is not None else mem_budget_gb()
     def shrink(chunk):
         """Batches are sized against measured memory, not a guess.  A batch that has just pushed this process past its
@@ -369,11 +367,13 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
             t0 = time.time(); grp = ma[s0:s0 + chunk * max(1, procs)]
             # Lay down the honest colours for these fresh points first.  The workers checkpoint from colour NJ
             # upwards, and a block above a gap is ignored by the store, so the range below has to exist already.
-            db.put_blocks(knot, p, grp, 0, eval_laurent(J, pow_mod(grp, p - 1 - 4, p), p)[:NJ], backend=mj.MJ_BACKEND)
+            honest_blk = eval_laurent(J, pow_mod(grp, p - 1 - 4, p), p)[:NJ]
+            db.put_blocks(knot, p, grp, 0, honest_blk, backend=mj.MJ_BACKEND)
             res = run([(knot, word, m, route, p, grp[t:t + chunk], NJ, nmax, extra) for t in range(0, len(grp), chunk)])
             new_a = np.concatenate([r[1] for r in res]); new_J = np.full((rows, new_a.shape[0]), -1, dtype=np.int64)
             new_J[:nmax] = np.concatenate([r[2] for r in res], axis=1)[:nmax]
-            new_J[:NJ] = eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]
+            new_J[:NJ] = honest_blk if new_a.shape[0] == grp.shape[0] and np.array_equal(new_a, grp) else \
+                eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]      # already evaluated for the block below
             ca = np.concatenate([ca, new_a]); cJ = np.concatenate([cJ, new_J], axis=1) if cJ.shape[1] else new_J
             have = {int(a): i for i, a in enumerate(ca)}; changed = True; persist(); s0 += len(grp)
             if verbose: print("  %s: skein engine J(%d..%d) at %d points (%d/%d), p=%d: %.0fs" % (
@@ -383,7 +383,8 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
         persist()
         db.log(event='engine_points', knot=knot, prime=p, nmax=int(nmax), npoints=int(ca.shape[0]), backend=mj.MJ_BACKEND)
     for i in range(K): out[NJ:, i] = cJ[NJ:nmax, have[int(apts[i])]]
-    assert (out[NJ:] >= 0).all()
+    if not (out[NJ:] >= 0).all():        # a real check, not an assert: -O would drop the only guard against a
+        raise RuntimeError("%s p=%d: the store has a gap in the colours requested" % (knot, p))   # store gap
     return q, out
 
 def points_status(knot, primes):

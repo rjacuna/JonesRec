@@ -1,0 +1,29 @@
+6_3: 21 honest J values, skein engine to N=100
+  exact C(0..20) in 1s
+  6_3: skein engine J(22..100) at 48 points, p=2130706433: 2s
+  corner: order 4, degree 8, kernel dim 1 (orders [(1, 12), (2, 12), (3, 12)] empty)
+  rec_C(6_3) order 4 degree 8: 45 cells, 96 windows, band [-64, 64] (137 points per prime), primes [2130706433, 2113929217, 2013265921]
+  6_3: skein engine J(22..100) at 117 points, p=2130706433: 2s
+  kernel dimension 1 at the probe point (translate slack 0); reference cell (b, j) = (2, 8)
+  p=2130706433: 137 points solved and interpolated (2s)
+  6_3: skein engine J(22..100) at 165 points, p=2113929217: 2s
+  p=2113929217: 137 points solved and interpolated (4s)
+  6_3: skein engine J(22..100) at 165 points, p=2013265921: 2s
+  p=2013265921: 137 points solved and interpolated (7s)
+  rec_C(6_3): order 4, qk-degree 8, 72 q-monomials; annihilates all 17 honest C windows: True; Laurent extension: True; 10s
+  -> out/qholo/6_3_recC.json (valid: True)
+6_3: SkeinA cells: order 7, margin 14, 184 cells, orientation plain
+  margin 14 (+0): 184 cells, kernel dimension 0 at a point
+  margin 16 (+2): 200 cells, kernel dimension 0 at a point
+  margin 18 (+4): 216 cells, kernel dimension 0 at a point
+  margin 20 (+6): 232 cells, kernel dimension 0 at a point
+  margin 22 (+8): 248 cells, kernel dimension 0 at a point
+  margin 24 (+10): 264 cells, kernel dimension 1 at a point
+  21 honest J values; colours to 333 from rec_C(6_3) (order 4) at the points
+  Ahat(6_3): 264 cells, 324 windows, band [-216, 112] (337 points per prime), primes [2130706433, 2113929217, 2013265921]
+  kernel dimension 1 at the probe point (translate slack 0); reference cell (b, j) = (3, 38)
+  p=2130706433: 337 points solved and interpolated (3s)
+  p=2113929217: 337 points solved and interpolated (7s)
+  p=2013265921: 337 points solved and interpolated (10s)
+  Ahat(6_3): order 7, qN-degree 38, 8988 q-monomials in 264 cells; annihilates all 14 honest J windows (exact over Z): True; 10s
+  -> out/qholo/6_3_ahat.json (valid: True)

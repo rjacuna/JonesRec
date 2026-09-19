@@ -1,0 +1,67 @@
+7_6: 30 honest J values, skein engine to N=300
+  exact C(0..29) in 1s
+  7_6: skein engine J(31..300) at 48 points, p=2130706433: 20s
+  corner: order 9, degree 23, kernel dim 1 (orders [(1, 30), (2, 30), (3, 30), (4, 30), (5, 30), (6, 30), (7, 30), (8, 30)] empty)
+  rec_C(7_6) order 9 degree 23: 240 cells, 291 windows, band [-64, 64] (137 points per prime), primes [2130706433, 2113929217, 2013265921]
+  7_6: skein engine J(31..300) at 117 points, p=2130706433: 28s
+  kernel dimension 1 at the probe point (translate slack 0); reference cell (b, j) = (9, 0)
+  p=2130706433: interpolation does not extend to the spare points: widening the band
+  rec_C(7_6) order 9 degree 23: 240 cells, 291 windows, band [-96, 96] (201 points per prime), primes [2130706433, 2113929217, 2013265921]
+  7_6: skein engine J(31..300) at 74 points, p=2130706433: 40s
+  p=2130706433: common denominator of degree 31 cleared (3 witness cells verified on 24 held-out points)
+  rec_C(7_6) order 9 degree 23: 240 cells, 291 windows, band [-95, 95] (199 points per prime), primes [2130706433, 2113929217, 2013265921]
+  p=2130706433: common denominator of degree 31 cleared (3 witness cells verified on 24 held-out points)
+  p=2130706433: interpolation does not extend to the spare points: widening the band
+  rec_C(7_6) order 9 degree 23: 240 cells, 291 windows, band [-142, 142] (293 points per prime), primes [2130706433, 2113929217, 2013265921]
+  7_6: skein engine J(31..300) at 105 points, p=2130706433: 44s
+  p=2130706433: common denominator of degree 31 cleared (4 witness cells verified on 24 held-out points)
+  p=2130706433: interpolation does not extend to the spare points: widening the band
+  rec_C(7_6) order 9 degree 23: 240 cells, 291 windows, band [-213, 213] (435 points per prime), primes [2130706433, 2113929217, 2013265921]
+  7_6: skein engine J(31..300) at 164 points, p=2130706433: 52s
+  p=2130706433: common denominator of degree 31 cleared (4 witness cells verified on 24 held-out points)
+  p=2130706433: 435 points solved and interpolated (57s)
+  7_6: skein engine J(31..300) at 508 points, p=2113929217: 136s
+  p=2113929217: common denominator of degree 31 cleared (4 witness cells verified on 24 held-out points)
+  p=2113929217: 435 points solved and interpolated (199s)
+  7_6: skein engine J(31..300) at 508 points, p=2013265921: 128s
+  p=2013265921: common denominator of degree 31 cleared (4 witness cells verified on 24 held-out points)
+  p=2013265921: 435 points solved and interpolated (333s)
+  rec_C(7_6): order 9, qk-degree 23, 5996 q-monomials; annihilates all 21 honest C windows: True; Laurent extension: True; 482s
+  -> out/qholo/7_6_recC.json (valid: True)
+7_6: SkeinA cells: order 10, margin 27, 455 cells, orientation mirror
+  margin 27 (+0): 455 cells, kernel dimension 0 at a point
+  margin 29 (+2): 477 cells, kernel dimension 0 at a point
+  margin 31 (+4): 499 cells, kernel dimension 0 at a point
+  margin 33 (+6): 521 cells, kernel dimension 0 at a point
+  margin 35 (+8): 543 cells, kernel dimension 0 at a point
+  margin 37 (+10): 565 cells, kernel dimension 0 at a point
+  margin 39 (+12): 587 cells, kernel dimension 0 at a point
+  margin 41 (+14): 609 cells, kernel dimension 0 at a point
+  margin 43 (+16): 631 cells, kernel dimension 0 at a point
+  margin 45 (+18): 653 cells, kernel dimension 0 at a point
+  margin 47 (+20): 675 cells, kernel dimension 0 at a point
+  margin 49 (+22): 697 cells, kernel dimension 0 at a point
+  margin 51 (+24): 719 cells, kernel dimension 0 at a point
+  margin 53 (+26): 741 cells, kernel dimension 0 at a point
+  margin 55 (+28): 763 cells, kernel dimension 2 at a point
+  30 honest J values; colours to 835 from rec_C(7_6) (order 9) at the points
+  Ahat(7_6): 763 cells, 823 windows, band [-451, 229] (689 points per prime), primes [2130706433, 2113929217, 2013265921]
+  kernel dimension 2 at the probe point (translate slack 1); reference cell (b, j) = (8, 0)
+  p=2130706433: interpolation does not extend to the spare points: widening the band
+  Ahat(7_6): 763 cells, 823 windows, band [-621, 399] (1029 points per prime), primes [2130706433, 2113929217, 2013265921]
+  p=2130706433: common denominator of degree 2 cleared (4 witness cells verified on 24 held-out points)
+  Ahat(7_6): 763 cells, 823 windows, band [-453, 231] (693 points per prime), primes [2130706433, 2113929217, 2013265921]
+  p=2130706433: common denominator of degree 2 cleared (4 witness cells verified on 24 held-out points)
+  p=2130706433: interpolation does not extend to the spare points: widening the band
+  Ahat(7_6): 763 cells, 823 windows, band [-624, 402] (1035 points per prime), primes [2130706433, 2113929217, 2013265921]
+  p=2130706433: common denominator of degree 2 cleared (4 witness cells verified on 24 held-out points)
+  p=2130706433: interpolation does not extend to the spare points: widening the band
+  Ahat(7_6): 763 cells, 823 windows, band [-880, 658] (1547 points per prime), primes [2130706433, 2113929217, 2013265921]
+  p=2130706433: common denominator of degree 2 cleared (4 witness cells verified on 24 held-out points)
+  p=2130706433: 1547 points solved and interpolated (383s)
+  p=2113929217: common denominator of degree 2 cleared (4 witness cells verified on 24 held-out points)
+  p=2113929217: 1547 points solved and interpolated (774s)
+  p=2013265921: common denominator of degree 2 cleared (4 witness cells verified on 24 held-out points)
+  p=2013265921: 1547 points solved and interpolated (1162s)
+  Ahat(7_6): order 10, qN-degree 81, 77448 q-monomials in 752 cells; annihilates all 20 honest J windows (exact over Z): True; 2079s
+  -> out/qholo/7_6_ahat.json (valid: True)

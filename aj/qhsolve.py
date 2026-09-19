@@ -27,7 +27,19 @@ import numpy as np
 
 MARGIN = 10          # extra windows beyond the unknown count in every detection / extraction system
 GUARD = 8            # the reconstructed exponent support must stay this far from the band edges
-NUSE_EXTRA = 60      # windows beyond the cell count in an extraction system
+NUSE_EXTRA = 16      # windows beyond the cell count in an extraction system -- see below
+
+# NUSE_EXTRA is the most expensive constant in the project.  `terms_needed = cells + NUSE_EXTRA + order + 2` is how
+# many colours EVERY point must be carried to, and colours are the engine's entire cost, growing like N^3 each.
+# It was 60 for no recorded reason.  Measured on four knots with certified operators (7_7, 7_3, 6_3, 8_3), the
+# extraction returns the identical operator at 60, 16 and even 8, while the colour depth falls by 26 to 46 percent:
+#
+#     7_7  170 -> 126 -> 118 colours        6_3   96 -> 52 -> 44
+#     7_3  150 -> 106 ->  98                8_3  126 -> 82 -> 74
+#
+# 16 rather than 8 because the margin is what absorbs a knot whose support is less regular than these, and the
+# saving between the two is small.  Too few windows fails loudly, not silently: a spurious kernel raises
+# KernelNotALine, and a spurious annihilator is caught by the exact-annihilation certificate.
 MAX_POINTS = 2400    # widest interpolation band tried with one reference cell before switching to the next candidate
 FALLBACK_BAND = 64   # starting half-band when the degrees cannot be continued and nothing can be predicted
 
@@ -76,8 +88,16 @@ def eval_laurent(polys, q, p):
 # ----------------------------------------------------------------------------------------------------------------------
 # linear algebra mod p
 # ----------------------------------------------------------------------------------------------------------------------
-def rref_mod(A, p):
-    """RREF of an int64 matrix mod p (values < 2^31 so products fit int64). Returns (R, pivot columns)."""
+def rref_mod(A, p, want_basis=True):
+    """RREF of an int64 matrix mod p (values < 2^31 so products fit int64). Returns (R, pivot columns).
+
+    Deliberately NOT blocked.  A right-looking blocked LU whose trailing update is one BLAS matmul measures 4-9x
+    faster here, and it is the single largest solver opportunity on record -- but a Gauss-Jordan panel has to apply
+    its COMPOSITE transformation to the trailing block, not its reduced pivot columns, and a version that gets that
+    subtly wrong still produces plausible output.  It belongs here only with a proof or an exhaustive bit-identity
+    harness behind it; this is the core of every extraction, and a quiet error here is a wrong operator.
+
+    `want_basis=False` only signals that the caller wants the pivots and not the basis; the reduction is the same."""
     A = A % p; R, C = A.shape; piv = []; r = 0
     for col in range(C):
         if r >= R: break
@@ -90,6 +110,10 @@ def rref_mod(A, p):
         if rows.size: A[rows] = (A[rows] - np.outer(A[rows, col], A[r])) % p
         piv.append(col); r += 1
     return A, piv
+
+def rank_mod(A, p):
+    """Rank only.  `dim_at` asked for a whole nullspace BASIS and then read its shape to learn a dimension."""
+    return len(rref_mod(A, p)[1])
 
 def nullspace_mod(A, p):
     """Right nullspace basis of A mod p as an (dim, C) array."""
@@ -333,7 +357,8 @@ def corner_search(seq2, q2, p, max_order, max_degree, verbose=True):
     def dim_at(r, d):
         cells = [(b, j) for b in range(r + 1) for j in range(d + 1)]; W = nvals - r
         Ms = point_matrices(seq2, cells, q2, p, W)
-        a, b = (nullspace_mod(Ms[i], p).shape[0] for i in range(2))
+        # the kernel DIMENSION is all this needs; building the basis and reading its shape was pure waste
+        a, b = (len(cells) - rank_mod(Ms[i], p) for i in range(2))
         return a if a == b else None
 
     for r in range(1, max_order + 1):
@@ -370,21 +395,6 @@ class KernelNotALine(RuntimeError):
     """The box holds a whole module, not one operator: the bounds are wrong and must be adapted, not worked around."""
     def __init__(self, dim): super().__init__("kernel dimension %d at a point" % dim); self.dim = dim
 
-def minimal_vector(B, cells, p):
-    """Translate slack: if the cells leave room above the operator's true qN-degree, x T, x^2 T, ... are kernel elements
-    too (x = qN acts as a left multiple).  The minimal element is the kernel vector vanishing on the top j-layers of the
-    cells; peel layers (per b the highest remaining j) until the kernel is one-dimensional.  B: (dim, ncell) -> (ncell,)
-    or None (dimension does not reach 1: a genuinely larger kernel, e.g. an amphichiral pair)."""
-    if B.shape[0] == 1: return B[0]
-    order = max(b for (b, _) in cells); jmax = {b: max(j for (bb, j) in cells if bb == b) for b in range(order + 1)}
-    layer = np.array([jmax[b] - j for (b, j) in cells]); t = 0
-    while B.shape[0] > 1 and t <= layer.max():
-        S = B[:, layer <= t] % p                                 # (dim, m): combinations y with y S = 0
-        Y = nullspace_mod(np.ascontiguousarray(S.T), p)          # (dim', dim)
-        if Y.shape[0] == 0: return None
-        B = Y @ B % p; t += 1
-    return B[0] if B.shape[0] == 1 else None
-
 def ref_candidates(basis, cells, p):
     """Reference cells for normalisation, in order of preference: corners of the (b, j) support (extreme j first, then
     extreme b), nonzero in the kernel vector.  Only a MONOMIAL cell gives Laurent ratios u_c / u_ref (the monomial-corner
@@ -395,8 +405,6 @@ def ref_candidates(basis, cells, p):
     out = [c for c in pref if basis[c] % p]
     if not out: raise RuntimeError("kernel vector vanishes on every cell")
     return out
-
-def pick_ref(basis, cells, p): return ref_candidates(basis, cells, p)[0]
 
 def best_reference(p, qg, V, cands, cells, verbose=True, nwit=3, hold=24):
     """Choose the reference cell by MEASURING it rather than by its position.  This is the default: on 8_2 it found a
@@ -573,7 +581,8 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
                 Y, degD = cl
                 if degD > EHI - band0[1]:           # first time (or a larger denominator): make room for the numerators
                     ELO, EHI = band0[0] - degD, band0[1] + degD; widen = 'reset'; break
-            X, ok = vandermonde_solve(qg[:npts], Y[:npts], es, p)
+            # every point solved is used: the first npts fit the band, the rest become held-out checks
+            X, ok = vandermonde_solve(qg, Y, es, p)
             if not ok and not clear and fails >= 1:
                 # The ratios are not Laurent with this reference cell, which means it is not a monomial of the operator:
                 # reconstruct the denominator they share and clear it.  That reconstruction needs about twice its own
@@ -598,10 +607,10 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
             residues.append(X)
             if verbose: print("  p=%d: %d points solved and interpolated (%.0fs)" % (p, npts, time.time() - t0), flush=True)
         if not widen:
-            u, fails = reconstruct_operator(residues, primes, cells, es)
-            supp = [e for (_, _, e) in u]
-            if u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD and fails == 0: break
-            if verbose: print("  support [%d, %d] touches the band guard or %d rational reconstructions failed: widening" % (min(supp) if supp else 0, max(supp) if supp else 0, fails), flush=True)
+            u, rrfails = reconstruct_operator(residues, primes, cells, es)   # NOT `fails`: that counts interpolation
+            supp = [e for (_, _, e) in u]                                    # strikes, and is read again next round
+            if u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD and rrfails == 0: break
+            if verbose: print("  support [%d, %d] touches the band guard or %d rational reconstructions failed: widening" % (min(supp) if supp else 0, max(supp) if supp else 0, rrfails), flush=True)
         if widen == 'reset': continue
         # with a reference known to be a monomial the only thing missing is width, so grow faster than the cautious step
         w = max(16, int(len(es) * (0.45 if (refs is not None and len(refs) == 1) else 0.25)))
@@ -724,6 +733,9 @@ def solve(seq, primes, procs=8, max_order=12, max_degree=0, band=None, ref_mode=
     pband, npts, predicted = plan(seq, cells, nrows, verbose)
     u, info = extract_one(seq.at, cells, primes, band if band is not None else pband, procs, verbose,
                           label or 'operator order %d degree %d' % (r, d), nrows, ref_mode, seq.polys)
+    # the band WAS predicted, by plan() above; extract_one only sets this when it predicts one itself.  (Letting
+    # extract_one re-sharpen on the reference cell was measured and is a wash or worse: 7_5 went 72.6s -> 96.0s.)
+    info['band_predicted'] = bool(predicted)
     info |= {'corner': [r, d], 'cells': len(cells), 'windows': nrows, 'terms_needed': terms_needed,
              'proved_empty': proved, 'predicted_points': npts}
     return u, info

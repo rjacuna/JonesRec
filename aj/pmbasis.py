@@ -287,7 +287,11 @@ class NTT(object):
     def roots(self, L, inverse):
         key = (L, inverse)
         if key not in self.cache:
-            p = self.p; w = pow(self.g, (p - 1) // L, p)
+            p = self.p
+            if (p - 1) % L: raise ValueError(
+                "NTT length %d does not divide p-1 for p=%d (2-adic valuation %d): the root would be wrong and the "
+                "transform would return silently incorrect values" % (L, p, (p - 1 & -(p - 1)).bit_length() - 1))
+            w = pow(self.g, (p - 1) // L, p)
             if inverse: w = pow(w, p - 2, p)
             ws = np.empty(L, dtype=np.int64); ws[0] = 1
             for i in range(1, L): ws[i] = (ws[i - 1] * w) % p
