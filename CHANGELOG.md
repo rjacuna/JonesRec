@@ -14,6 +14,50 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.2.1 — 2026-09-19
+
+What an independent review of v1.2.0 found. Two of these were introduced by v1.2.0 itself.
+
+**The store computed a point's top from `MAX(nhi)` rather than the contiguous top.** `points` fills gaps with the −1
+sentinel and readers stop at the first one, so a point holding `[0,10)` and `[20,30)` holds ten colours, not thirty.
+After a single lost checkpoint the parent's own write was sized against the wrong number: it either wrote nothing or
+wrote another block *above* the gap, stranding the colours it had just computed, while `points_status` went on
+reporting the higher figure and inflating the colour count the solver believed it had. It self-healed on a later
+run, after discarding that run's work. `put_points` and `points_status` now both walk the contiguous chain.
+
+**`qint_table` was keyed per colour**, so the per-colour cache purge — which v1.2.0 had just taught to keep it —
+retained one whole `(2n+2, K)` table for every colour. About 114 MB of dead cache per worker at the 8_5 shape: a
+quadratic leak introduced in the release whose motivating failure was resource exhaustion. Now one extensible table,
+as `qfact_tables` already is.
+
+**The single-matmul route test could overflow.** `(p−1)²` evaluated in a numpy integer wraps int64 negative, the
+test passes, and the inexact route is taken silently — every entry wrong. Latent, since the shipped primes are
+Python ints, but one removed `int()` away from live.
+
+Also: `theta_batch` indexed the factorial tables from the wrong end on non-admissible triples instead of raising;
+two branches of `trace_word` returned a device array where every other branch returns host (mlx tolerates this,
+cupy would not); the BLAS cap missed two in-process drivers that import numpy before `qholo` and two launch
+scripts; `import_cache` created a directory at import while its comment claimed nothing ran on import.
+
+### Closed, from the review's improvement list
+
+* Failed checkpoints are logged rather than silently swallowed — the `pass` made the bug above undiagnosable.
+* `put_blocks` validates its shape instead of truncating silently.
+* `test_identities` now checks `trace_word` against `act_word` over twelve words covering every branch. `act_word`
+  is the reference and is called from nowhere else, so the production path and its reference could have drifted
+  apart unnoticed. This is the test that would have caught a sidedness slip, and it did not exist.
+
+### The known limitation is closed
+
+`plan_chunk` sizes the batch **before** anything runs, from the measured working set:
+
+    peak GB per worker = 0.096 + 7.19e-7 * colour^2 * points_in_chunk     (residuals under 0.06 GB, colours 100..400)
+
+The reactive guard could only shrink a batch after one had finished, which is no help when the first batch is the
+one that does not fit — and on a deep colour range the first batch is hours. It stays as the backstop.
+
+---
+
 ## v1.2.0 — 2026-09-19
 
 A run on rented hardware burned $11.50 over 6.6 hours and stored nothing. This version is the diagnosis and
@@ -97,7 +141,10 @@ whatever is added later.
 **A re-derived operator is accepted when it matches up to a unit.** The minimal annihilator generates a left ideal
 and is unique only up to a nonzero element of the base field, so over `Z[q, 1/q]` primitive that is `±q^n`. Which
 representative comes out depends on which reference cell the extraction measures, so a gauge change is not a
-regression. `aj/regress_all.py` checks for it explicitly; 17 of the 19 came back identical and 2 up to a unit.
+regression. `aj/regress_all.py` checks for it explicitly. In the v1.2.0 regression run, of the 19 knots re-derived, 17 matched
+the stored operator byte for byte and 2 (7_6, 8_4) matched up to a unit. That count is over that run's own
+comparisons; comparing the `out/qholo/*.json` artefacts against their previously committed state gives a different
+and larger number of unit-shifts, because those files had already been rewritten by an earlier regression.
 
 **The checkpoint interval is 25 colours by default** (`JR_CHECKPOINT_COLOURS`). It is a granularity choice, not a
 tuning parameter: small enough that an interrupted run loses minutes rather than hours, large enough that the
