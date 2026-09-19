@@ -494,6 +494,15 @@ def cmd_precompute(a):
     J, meta = load_J(a.knot); mmax = 3 * a.nmax + 4
     primes = PRIMES[:a.primes]
     chunk = a.chunk or a.points
+    # The point stream is deterministic in (prime, seed), so a machine can take its own slice of it with no
+    # coordinator and no shared state: shard i of k computes every k-th point.  The slices are disjoint and cover
+    # the whole set, and since each point's colours are written as their own immutable block, the results merge by
+    # union whatever order they arrive in.
+    shard = None
+    if a.shard:
+        i, k = (int(x) for x in a.shard.split('/'))
+        if not (0 <= i < k): raise SystemExit("--shard i/k needs 0 <= i < k")
+        shard = (i, k)
     gpu = os.environ.get('MJ_BACKEND', 'numpy').lower() in ('mlx', 'cupy')
     # Points are independent, so the work is parallel to whatever width the machine has: one process per prime, and
     # within each of those a pool over the batches.  Sizing it by the prime count alone leaves a large machine idle --
@@ -502,25 +511,31 @@ def cmd_precompute(a):
     per = 1 if gpu else max(1, cores // max(1, len(primes)))
     ways = 1 if (gpu or a.primes == 1) else len(primes)
     budget = mem_budget_gb(ways=ways)
-    print("  %.0f GB of memory, %d core(s): %d engine process(es) x %d worker(s), batch budget %.1f GB, %d points per batch"
-          % (_ram_gb(), cores, ways, per, budget, chunk), flush=True)
+    print("  %.0f GB of memory, %d core(s): %d engine process(es) x %d worker(s), batch budget %.1f GB, %d points per batch%s"
+          % (_ram_gb(), cores, ways, per, budget, chunk,
+             '' if shard is None else "; shard %d of %d" % (shard[0], shard[1])), flush=True)
     if gpu or a.primes == 1:
         if gpu and a.primes > 1: print("  %s backend: %d primes run in this process (a GPU is not forkable)"
                                        % (os.environ.get('MJ_BACKEND'), a.primes), flush=True)
         for p in primes:
-            ap = kauffman_points(p, a.points, mmax, seed=1)
+            ap = shard_points(kauffman_points(p, a.points, mmax, seed=1), shard)
             J_at_points(a.knot, J, meta, p, ap, a.nmax, per, chunk=chunk, mem_budget=budget); print("  p=%d done" % p, flush=True)
         return
     from concurrent.futures import ProcessPoolExecutor
     from multiprocessing import get_context
     with ProcessPoolExecutor(len(primes), mp_context=get_context('fork')) as ex:
-        for p in ex.map(_precompute_one, [(a.knot, p, a.points, a.nmax, chunk, budget, per) for p in primes]): print("  p=%d done" % p, flush=True)
+        for p in ex.map(_precompute_one, [(a.knot, p, a.points, a.nmax, chunk, budget, per, shard) for p in primes]): print("  p=%d done" % p, flush=True)
+
+def shard_points(ap, shard):
+    """This machine's slice of a deterministic point set: every k-th point starting at i."""
+    return ap if shard is None else ap[shard[0]::shard[1]]
 
 def _precompute_one(args):
     knot, p, points, nmax = args[:4]; chunk = args[4] if len(args) > 4 else points
     budget = args[5] if len(args) > 5 else None; per = args[6] if len(args) > 6 else 1
+    shard = args[7] if len(args) > 7 else None
     J, meta = load_J(knot); mmax = 3 * nmax + 4
-    ap = kauffman_points(p, points, mmax, seed=1)
+    ap = shard_points(kauffman_points(p, points, mmax, seed=1), shard)
     J_at_points(knot, J, meta, p, ap, nmax, per, chunk=chunk, mem_budget=budget); return p
 
 
@@ -529,6 +544,7 @@ def main():
     pc = sub.add_parser('precompute'); pc.add_argument('knot'); pc.add_argument('--nmax', type=int, required=True); pc.add_argument('--points', type=int, default=180); pc.add_argument('--primes', type=int, default=3)
     pc.add_argument('--chunk', type=int, default=0, help='points held in memory at once (0: all of them); lower it when several primes run at once')
     pc.add_argument('--procs', type=int, default=0, help='total worker processes, shared out across the primes (0: one per core)')
+    pc.add_argument('--shard', default='', help='i/k: compute only every k-th point starting at i, for splitting one point set across machines')
     c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=12)
     c.add_argument('--grow', action='store_true', help='compute more colours when the corner search runs out of them')
     c.add_argument('--max-colours', type=int, default=1200); c.add_argument('--points', type=int, default=2)
