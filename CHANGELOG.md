@@ -14,6 +14,83 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.3.0 — 2026-09-20
+
+Re-deriving all nineteen certified operators went from 7280 s of work to 2322 s, **3.14x**, with every one of the
+nineteen coming back byte-identical to the record — not merely equal up to a unit.
+
+| knot | v1.2.0 | v1.3.0 | | knot | v1.2.0 | v1.3.0 |
+|---|---|---|---|---|---|---|
+| 7_6 | 2936 s | 73 s | **40x** | 8_2 | 635 s | 536 s | 1.2x |
+| 7_5 | 1371 s | 90 s | **15x** | 8_3 | 435 s | 385 s | 1.1x |
+| 7_7 | 543 s | 43 s | **13x** | 8_4 | 1071 s | 948 s | 1.1x |
+
+The very large wins are the knots whose extraction was dominated by window count; the modest ones are dominated by
+the exact certificate over the integers, which nothing here touches.
+
+### The blocked elimination, and why it is proved rather than tested
+
+`rref_mod` now eliminates a panel of columns and brings the whole trailing block up to date with one matrix product
+instead of one rank-one pass per pivot. The first attempt at this was wrong on four of eighteen shapes and was
+reverted, because it read the panel's transformation off its reduced pivot columns. That is not what it is.
+
+Gauss-Jordan only ever adds multiples of a **pivot** row to other rows and scales pivot rows, and a pivot row is
+itself only modified by other pivot rows. So the transformation a panel performs stays inside the span of that
+panel's original pivot rows: it has the form `I + U E` with `E` selecting them. Such matrices are closed under
+multiplication for a fixed `E`, so the panel's composite has the same shape, and `(I + U E) X = X + U (E X)` is what
+makes the deferred update exact and a single GEMM. `U` must be **accumulated** as the operations happen, which is
+what the implementation's `Z` array is. Row swaps are permutations, outside that shape, so they are applied
+immediately to the whole row and never deferred.
+
+`lean/JonesRec/BlockedElimination.lean` proves this: `blocked_update`, `mulOfForm` (closure), `ofForm_one/mul/prod`
+(any finite composite), `prod_blocked_update`, and `scale_row_form` / `add_multiple_form` showing both elementary
+operations have the shape with the same selector. Six theorems, no `sorry`, only Mathlib's three standard axioms.
+
+Measured at 1.54x (452×392), 2.34x (660×600), 1.62x (770×400) — **below the 4–9x the review projected**, because
+maintaining `Z` costs about what it defers, where that estimate assumed a right-looking LU with a triangular solve.
+Below 100k elements the simple loop is faster and is used instead; blocking was 0.46x on small matrices before that
+threshold. Verified bit-identical on 1344 random matrices across shapes, degeneracies, three primes and four panel
+sizes, and on the real solver matrices for four knots at two primes including the batched path. Ninety of those
+comparisons are a permanent test, because this is the one place a quiet error becomes a wrong operator.
+
+### The other half of the speed-up was a constant
+
+`NUSE_EXTRA` 60 → 16. It decides how many colours **every point** must reach, and colours are the engine's whole
+cost. It was 60 for no recorded reason. Verified on four knots with certified operators: the identical operator at
+60, 16 and even 8, with colour depth down 26–46 % (7_7 170→126, 6_3 96→52). 16 rather than 8 to keep margin. Too
+few windows fails loudly — a spurious kernel raises, a spurious annihilator fails the certificate.
+
+### Fixed
+
+* **int64 overflow** in `minimal_vector` (`Y @ B % p`, two products of residues below 2³¹). Deleted with `pick_ref`;
+  both unused here, and the only live caller was a stale package, now gone. `qholo` re-exported 28 names to use 5,
+  which is how a dead overflowing helper kept looking alive.
+* **A counter clobbered by another counter**: `reconstruct_operator`'s rational-reconstruction failures were
+  assigned to the interpolation strike count and read back as it, so a run could switch reference cells early and
+  discard its band. Answers were never wrong; the control flow was.
+* **`pmbasis.NTT` returned silently wrong values** when the transform length did not divide `p−1`; five of the
+  fifteen primes only carry 2²¹. Now raises.
+* **`inv_vec`'s batch branch** poisons every entry after a zero where the scalar branch returns zero for that entry
+  alone; the guarantee lived three modules away and now the check lives where the assumption is made. Its threshold
+  also keyed on `T` alone and is now on `T·K`, the measured crossover.
+* `info['band_predicted']` was false on every stored `rec_C`; `close_knots`' diagnostic regex never matched;
+  the only guard against a store gap was an `assert`, which `-O` removes; honest values were evaluated twice per
+  batch; `dim_at` built a whole nullspace basis to read its shape; the 15 % point oversample was discarded rather
+  than used as extra held-out checks.
+
+### Removed
+
+`skein/modjones_v1.py`, `aj/orig/*.py`, a 12 MB tracked tarball, and the stale `pkg_qholo/`.
+
+### Tests
+
+The `trace_word` vs `act_word` cross-check added in v1.2.1 was itself hard-capped at colour 6, so it never ran where
+the matrices are large — uncapped. New: the blocked-elimination bit-identity harness, a degenerate-point test for
+`batched_nullspace`'s pivot-profile branch, and a store-contract test for gap reporting, gap repair and shape
+validation. `tests/run.py` graded a layer on the substring `False` appearing anywhere in its output.
+
+---
+
 ## v1.2.1 — 2026-09-19
 
 What an independent review of v1.2.0 found. Two of these were introduced by v1.2.0 itself.
