@@ -25,6 +25,10 @@ curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o /tmp/awsc
 unzip -q /tmp/awscli.zip -d /tmp && /tmp/aws/install >/dev/null 2>&1
 AWS=$(command -v aws || echo /usr/local/bin/aws)
 
+# One BLAS thread per worker: this job runs one process per batch of points, and Debian's numpy links pthread
+# OpenBLAS, so without this each of the ~30 workers opens its own pool of 32 spinning threads with a GEMM buffer each.
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+
 W=/home/ubuntu/jr; mkdir -p $W; cd $W
 $AWS s3 cp $BUCKET/jonesrec_8_5_run.tar.gz pkg.tar.gz || { echo "PACKAGE DOWNLOAD FAILED"; shutdown -h now; }
 tar xzf pkg.tar.gz

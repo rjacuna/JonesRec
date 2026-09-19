@@ -133,6 +133,24 @@ class JDB:
             n = len(rows)
         return n
 
+    def put_blocks(self, knot, p, apts, nlo, arr, backend=''):
+        """Store one colour range for many points at once: arr is (nhi - nlo, K) for the points apts.
+
+        This is what lets a long engine run checkpoint inside a colour range instead of only when a whole batch of
+        points is finished.  Blocks must stay contiguous per point -- `points` fills gaps with the -1 sentinel and
+        `J_at_points` treats the first -1 as the end of what a point holds, so a block written above a gap would be
+        ignored rather than trusted.  Insertion is idempotent on (knot, prime, apt, nlo), so a worker that is killed
+        and re-run costs nothing."""
+        arr = np.asarray(arr, dtype=np.int64); apts = np.asarray(apts, dtype=np.int64)
+        nhi = int(nlo) + arr.shape[0]
+        if nhi <= int(nlo): return 0
+        now = time.time()
+        rows = [(knot, int(p), int(pt), int(nlo), nhi, arr[:, i].tobytes(), backend, now) for i, pt in enumerate(apts)]
+        with self._con() as con:
+            con.executemany("INSERT OR IGNORE INTO jblocks (knot, prime, apt, nlo, nhi, data, backend, created)"
+                            " VALUES (?,?,?,?,?,?,?,?)", rows)
+        return len(rows)
+
     def points_status(self, knot, p):
         with self._con() as con:
             rows = [r['top'] for r in con.execute(

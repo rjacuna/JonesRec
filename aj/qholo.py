@@ -19,6 +19,8 @@ rec_C extends C(k), hence J(N), at a point to any colour in scalar arithmetic.
     sage -python aj/qholo.py ahat KNOT [--order r --qdeg d | cells from SkeinA] [--primes k] [--procs P]
 """
 import sys, os, json, time, argparse, random
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS'):
+    os.environ.setdefault(_v, '1')        # before numpy loads; see the note in skein/modjones.py
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -245,11 +247,26 @@ def knot_word(knot, meta):
     import modjones as mj
     pq = mj.BRIDGE[knot]; return mj.plat_word(mj.cont_frac_odd(*pq)), 4, 'plat', extra
 
+CHECKPOINT_COLOURS = int(os.environ.get('JR_CHECKPOINT_COLOURS', '25'))
+
 def engine_points_task(args):
-    """Pool task: J(N)|_q for N in (nmin, nmax] at a chunk of Kauffman points with the skein engine."""
+    """Pool task: J(N)|_q for N in (nmin, nmax] at a chunk of Kauffman points with the skein engine.
+
+    The worker writes its own colour blocks to the store as it goes rather than only handing them back at the end.
+    A deep colour range is many hours of work, and the parent cannot see inside it; a task killed at any point would
+    otherwise return nothing at all.  The store is built for concurrent writers and insertion is idempotent, so the
+    parent writing the same blocks again afterwards is harmless."""
     knot, word, m, route, p, apts, nmin, nmax = args[:8]; extra = args[8] if len(args) > 8 else {}
     import modjones as mj
-    out = mj.jones_at_points(word, m, route, p, apts, nmax, nmin=nmin, **extra)
+    cb = None
+    if knot and CHECKPOINT_COLOURS > 0:
+        from jdb import JDB
+        db = JDB()
+        def cb(pts, nlo, vals):
+            try: db.put_blocks(knot, p, pts, nlo, vals, backend=mj.MJ_BACKEND)
+            except Exception: pass          # a checkpoint that fails must never lose the run; the parent still writes
+    out = mj.jones_at_points(word, m, route, p, apts, nmax, nmin=nmin, on_block=cb,
+                             block_colours=CHECKPOINT_COLOURS, **extra)
     return p, apts, out
 
 def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=True, chunk=48, mem_budget=None):
@@ -315,6 +332,9 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
         ma = apts[missing]; s0 = 0
         while s0 < len(ma):
             t0 = time.time(); grp = ma[s0:s0 + chunk * max(1, procs)]
+            # Lay down the honest colours for these fresh points first.  The workers checkpoint from colour NJ
+            # upwards, and a block above a gap is ignored by the store, so the range below has to exist already.
+            db.put_blocks(knot, p, grp, 0, eval_laurent(J, pow_mod(grp, p - 1 - 4, p), p)[:NJ], backend=mj.MJ_BACKEND)
             res = run([(knot, word, m, route, p, grp[t:t + chunk], NJ, nmax, extra) for t in range(0, len(grp), chunk)])
             new_a = np.concatenate([r[1] for r in res]); new_J = np.full((rows, new_a.shape[0]), -1, dtype=np.int64)
             new_J[:nmax] = np.concatenate([r[2] for r in res], axis=1)[:nmax]

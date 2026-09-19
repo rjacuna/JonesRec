@@ -20,6 +20,14 @@ Output per N: J_K(N)/[N] as an integer Laurent polynomial in q (Sage's conventio
 in Le's normalisation J_K(N) = [N] * that (q = A^-4).
 """
 import sys, json, time, argparse, random
+import os as _env
+# One BLAS thread per process, unless the caller says otherwise.  This engine's parallelism is one process per batch
+# of points, and OpenBLAS reads these variables when it loads, so a run that forks thirty workers on a thirty-two
+# core machine would otherwise start thirty thread pools of thirty-two spinning threads each, with a GEMM buffer per
+# thread.  Accelerate on macOS ignores them, which is why the effect only shows up on Linux hosts.  Set
+# OMP_NUM_THREADS yourself before importing if you are running a single worker and want threaded BLAS.
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS'):
+    _env.environ.setdefault(_v, '1')
 import numpy as np
 
 PRIMES = [2147483647, 2147483629, 2147483587, 2147483579, 2147483563, 2147483549, 2147483543, 2147483497,
@@ -1206,15 +1214,21 @@ if __name__ == '__main__':
             json.dump({'word': word, 'strands': m, 'route': route, 'values': results, **({'plat': pres} if pres else {})}, open(args.out, 'w'), indent=1)
 
 # ----------------------------------------------------------------------------------------------
-def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0, bottom=None, top=None, writhe=None):
+def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0, bottom=None, top=None, writhe=None,
+                    on_block=None, block_colours=0):
     """Pointwise generator for the q-holonomic solver: J_K(N)/[N] (unknot = 1, q = A^-4) for N = 1..nmax at the
     Kauffman points A = apts (int64 array in GF(p)); returns an int64 array (nmax, K) with row N-1 = J(N) at q = A^-4.
-    No interpolation: each colour costs one closure evaluation per point (cost grows like N^4 for the 3-braid route)."""
+    No interpolation: each colour costs one closure evaluation per point (cost grows like N^4 for the 3-braid route).
+
+    `on_block(apts_chunk, nlo, values)` is called every `block_colours` colours with the slice just finished, so a
+    caller can persist progress WITHIN a colour range.  Without it the only unit of progress is the whole call, which
+    for a deep range is many hours -- a run that is interrupted then has nothing to show, however long it ran.  The
+    per-colour caches live across the whole call either way, so checkpointing costs nothing but the callback."""
     apts = np.asarray(apts, dtype=np.int64); K = len(apts)
     w = writhe if writhe is not None else (plat_writhe(word) if route == 'plat' else sum(1 if l > 0 else -1 for l in word))
-    out = np.empty((nmax, K), dtype=np.int64)
+    out = np.full((nmax, K), -1, dtype=np.int64)     # -1, not empty: rows below nmin are the store's "not computed" sentinel
     for s in range(0, K, chunk):
-        mp = ModPoints(p, apts[s:s + chunk])
+        mp = ModPoints(p, apts[s:s + chunk]); done = nmin
         for N in range(nmin + 1, nmax + 1):
             n = N - 1
             mp.cache = {k: v for k, v in mp.cache.items() if k[0] in ('apow', 'qint', 'qfact', 'qfacti')}   # drop per-colour 6j/tet/theta entries
@@ -1225,4 +1239,7 @@ def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0, bottom=Non
             J = mp.mul(val, mp.apow(-w * n * (n + 2)))
             if (n * (w + 1)) % 2: J = mp.neg(J)
             out[N - 1, s:s + chunk] = mp.mul(J, mp.inv(mp.qint(N)))
+            if on_block and block_colours and (N - nmin) % block_colours == 0:
+                on_block(apts[s:s + chunk], done, out[done:N, s:s + chunk]); done = N
+        if on_block and done < nmax: on_block(apts[s:s + chunk], done, out[done:nmax, s:s + chunk])
     return out
