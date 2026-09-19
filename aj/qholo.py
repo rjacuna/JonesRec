@@ -43,13 +43,26 @@ def _ram_gb():
         except Exception: return 0.0
 
 def _rss_gb():
-    """This process's resident size, in GB.  Current, not peak: the point is to see the batch size take effect."""
+    """Resident size of this process AND everything it has forked, in GB.
+
+    The workers hold the memory, not the parent, so a parent that measures only itself sees nothing and never shrinks
+    its batches.  Current rather than peak, because the point is to watch a smaller batch take effect."""
+    import subprocess
     try:
-        if sys.platform.startswith('linux'):
-            with open('/proc/self/statm') as f: return int(f.read().split()[1]) * os.sysconf('SC_PAGE_SIZE') / 2 ** 30
-        import subprocess
-        out = subprocess.run(['ps', '-o', 'rss=', '-p', str(os.getpid())], capture_output=True, text=True).stdout.strip()
-        return int(out) * 1024 / 2 ** 30
+        out = subprocess.run(['ps', '-eo', 'pid=,ppid=,rss='], capture_output=True, text=True).stdout
+        kids = {}; rss = {}
+        for line in out.splitlines():
+            f = line.split()
+            if len(f) != 3: continue
+            try: pid, ppid, r = int(f[0]), int(f[1]), int(f[2])
+            except ValueError: continue
+            kids.setdefault(ppid, []).append(pid); rss[pid] = r
+        tot = 0; stack = [os.getpid()]; seen = set()
+        while stack:
+            pid = stack.pop()
+            if pid in seen: continue
+            seen.add(pid); tot += rss.get(pid, 0); stack.extend(kids.get(pid, []))
+        return tot * 1024 / 2 ** 30
     except Exception: return 0.0
 
 def mem_budget_gb(ways=1, share=0.55):
@@ -482,34 +495,40 @@ def cmd_precompute(a):
     primes = PRIMES[:a.primes]
     chunk = a.chunk or a.points
     gpu = os.environ.get('MJ_BACKEND', 'numpy').lower() in ('mlx', 'cupy')
+    # Points are independent, so the work is parallel to whatever width the machine has: one process per prime, and
+    # within each of those a pool over the batches.  Sizing it by the prime count alone leaves a large machine idle --
+    # three cores of it, however many it has.
+    cores = a.procs or (os.cpu_count() or 4)
+    per = 1 if gpu else max(1, cores // max(1, len(primes)))
     ways = 1 if (gpu or a.primes == 1) else len(primes)
     budget = mem_budget_gb(ways=ways)
-    print("  %.0f GB of memory, %d engine process(es): batch budget %.1f GB each, starting at %d points"
-          % (_ram_gb(), ways, budget, chunk), flush=True)
+    print("  %.0f GB of memory, %d core(s): %d engine process(es) x %d worker(s), batch budget %.1f GB, %d points per batch"
+          % (_ram_gb(), cores, ways, per, budget, chunk), flush=True)
     if gpu or a.primes == 1:
         if gpu and a.primes > 1: print("  %s backend: %d primes run in this process (a GPU is not forkable)"
                                        % (os.environ.get('MJ_BACKEND'), a.primes), flush=True)
         for p in primes:
             ap = kauffman_points(p, a.points, mmax, seed=1)
-            J_at_points(a.knot, J, meta, p, ap, a.nmax, 1, chunk=chunk, mem_budget=budget); print("  p=%d done" % p, flush=True)
+            J_at_points(a.knot, J, meta, p, ap, a.nmax, per, chunk=chunk, mem_budget=budget); print("  p=%d done" % p, flush=True)
         return
     from concurrent.futures import ProcessPoolExecutor
     from multiprocessing import get_context
     with ProcessPoolExecutor(len(primes), mp_context=get_context('fork')) as ex:
-        for p in ex.map(_precompute_one, [(a.knot, p, a.points, a.nmax, chunk, budget) for p in primes]): print("  p=%d done" % p, flush=True)
+        for p in ex.map(_precompute_one, [(a.knot, p, a.points, a.nmax, chunk, budget, per) for p in primes]): print("  p=%d done" % p, flush=True)
 
 def _precompute_one(args):
     knot, p, points, nmax = args[:4]; chunk = args[4] if len(args) > 4 else points
-    budget = args[5] if len(args) > 5 else None
+    budget = args[5] if len(args) > 5 else None; per = args[6] if len(args) > 6 else 1
     J, meta = load_J(knot); mmax = 3 * nmax + 4
     ap = kauffman_points(p, points, mmax, seed=1)
-    J_at_points(knot, J, meta, p, ap, nmax, 1, chunk=chunk, mem_budget=budget); return p
+    J_at_points(knot, J, meta, p, ap, nmax, per, chunk=chunk, mem_budget=budget); return p
 
 
 def main():
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd')
     pc = sub.add_parser('precompute'); pc.add_argument('knot'); pc.add_argument('--nmax', type=int, required=True); pc.add_argument('--points', type=int, default=180); pc.add_argument('--primes', type=int, default=3)
     pc.add_argument('--chunk', type=int, default=0, help='points held in memory at once (0: all of them); lower it when several primes run at once')
+    pc.add_argument('--procs', type=int, default=0, help='total worker processes, shared out across the primes (0: one per core)')
     c = sub.add_parser('recC'); c.add_argument('knot'); c.add_argument('--nmax', type=int, default=0); c.add_argument('--max-order', type=int, default=12)
     c.add_argument('--grow', action='store_true', help='compute more colours when the corner search runs out of them')
     c.add_argument('--max-colours', type=int, default=1200); c.add_argument('--points', type=int, default=2)
