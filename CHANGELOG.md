@@ -14,6 +14,86 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.2.0 — 2026-09-19
+
+A run on rented hardware burned $11.50 over 6.6 hours and stored nothing. This version is the diagnosis and
+everything the diagnosis turned up.
+
+### Why that run produced nothing
+
+Not slowness, and not the cloud. **The checkpoint interval was longer than the run.** Results were persisted only
+when a whole group of `chunk × workers` points had finished the whole colour range, because `run` wrapped
+`imap_unordered` in `list(...)` and discarded the incremental yields it exists to provide. With 8 points per worker
+that first checkpoint was due at about 6.7 hours against a 7 hour cap. It could never have saved anything, and about
+180 point-primes were computed and thrown away at termination.
+
+Two measured multipliers put it there, neither of which I had measured before choosing the parameters:
+
+* **30 concurrent workers cost 3.20x per worker.** Aggregate throughput saturates near 9.4x and is *worse* at 30
+  workers than at 16. This work does not scale with cores.
+* **No BLAS thread cap.** Debian's numpy links pthread OpenBLAS, so thirty workers on thirty-two cores were each free
+  to open a pool of thirty-two spinning threads with a GEMM buffer apiece. Accelerate ignores those variables, which
+  is why no measurement on the development machine could ever have shown it.
+
+The small `--chunk` I had blamed first cost 6.5% integrated over the colour range, not the 48% a measurement at low
+colours suggested. Generalising from the wrong end of a range is how that error was made.
+
+### Faster
+
+Measured over a full colour range at 8 points, same script, against v1.1.0:
+
+    colours 1..150   57.58s -> 34.04s   (1.69x)
+    colours 1..220  231.04s -> 124.57s  (1.85x)
+
+The margin grows with colour because the saving scales with matrix size. Re-deriving all 19 certified operators is
+1.18x faster end to end.
+
+**One matmul per j in the 3-braid closure, was five.** σ₂ is diagonalised by the 6j matrix and the middle of a
+product collapses, so `σ₂^r = U diag(tw^r g) U^T diag(D2)` — one matmul for any r, where the code had been
+multiplying σ₂ by itself r−1 times. The trace needs no final product either, since `tr(RM) = Σ R_ab M_ba`, and a
+diagonal factor is not a matmul at all. Matmul count at colour 400: 3005 → 599. This is general for any 3-braid word.
+
+**Batched θ and Δ**, gathered from the factorial tables rather than a Python call per label; one colour was asking
+for θ four hundred thousand times. **The factorial table extends instead of rebuilding**, removing a
+quadratic-in-colour cost. **`qint` caches the inverse of its constant denominator**, previously a full exponentiation
+per index. **The plat closure's linear index scan** inside three nested loops became a dictionary. **`crt_lift`
+hoists its cofactors** out of the exponent loop.
+
+### Fixed
+
+* **Checkpointing inside the colour range.** The engine reports every `JR_CHECKPOINT_COLOURS` colours (default 25)
+  and the worker writes those blocks itself. The store was always built for this — concurrent writers, immutable
+  (point, colour range) blocks, idempotent insertion — only the engine had no way to hand over a partial range.
+* **BLAS threads capped to one per process**, before numpy loads, in both entry points and the launch script.
+* **Every `Pool` on a hot path is now a `ProcessPoolExecutor`.** A Pool whose worker is killed never yields that
+  result and never raises, so the parent waits for ever. That is indistinguishable from slow, and it is what made the
+  failure above so hard to read.
+* **`put_points` reads and writes in one `IMMEDIATE` transaction.** Two writers could both see the same top, and the
+  second block — possibly the longer one — was dropped by `INSERT OR IGNORE`, silently losing colours. Reachable now
+  that runs can shard.
+* **`jones_at_points` fills with −1, not `np.empty`**, so rows below `nmin` are the store's sentinel rather than
+  uninitialised memory that a future refactor could write into an append-only table.
+* **A dead determinant helper deleted**: its first minor was unreduced before multiplication, which overflows int64.
+* `--shard i/k` splits one deterministic point set across machines with no coordinator.
+
+### Measured and declined
+
+Both were expected to win and neither does. They ship as options with tests, so the conclusions can be rechecked.
+
+* **von zur Gathen & Gerhard interpolation** (`aj/fastinterp.py`, Alg. 10.3/10.5/10.9/10.11, with a real NTT) is
+  exact and **5.5x slower** at 760 points and 400 cells. This caller has one point set and many right-hand sides; a
+  single elimination shares its whole cost across them as vectorised numpy, while tree interpolation shares only the
+  tree and pays a Python recursion per column.
+* **21-bit primes and a single exact matmul** are 3.70x faster per matmul and **12% worse per bit**. The σ₂ change
+  removed four fifths of the matmuls, so 3.7x on what remains buys 1.32x overall, less than the 1.48x more primes a
+  21-bit modulus costs. The two optimisations were estimated independently and the first ate the second's payoff.
+  `matmul_mod` still picks the single-matmul route per call whenever `C(p−1)² < 2⁵³`, since that is free and correct.
+
+Mixing prime sizes is safe and verified: CRT needs only distinct moduli, so residues already in the store stay usable
+whatever is added later.
+
+---
+
 ## v1.1.0 — 2026-09-18
 
 The solver becomes a general q-holonomic solver, and the last bound it was guessing is now measured.
