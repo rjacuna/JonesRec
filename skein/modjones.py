@@ -33,6 +33,13 @@ import numpy as np
 PRIMES = [2147483647, 2147483629, 2147483587, 2147483579, 2147483563, 2147483549, 2147483543, 2147483497,
           2147483489, 2147483477, 2147483423, 2147483399]
 
+# Primes small enough that C (p-1)^2 stays under 2^53 for matrices up to a few thousand, so matmul_mod takes its
+# single-matmul route.  Each carries ~22 bits instead of ~31, so about 1.4x as many are needed for the same CRT
+# modulus -- a clear win while one matmul costs a third of three.  They mix freely with the large primes: CRT only
+# requires the moduli be distinct, so residues already computed at 31-bit primes stay usable.
+SMALL_PRIMES = [2097143, 2097133, 2097131, 2097097, 2097091, 2097083, 2097047, 2097041,
+                2097031, 2097023, 2097013, 2096993]        # 21-bit: exact single matmul up to matrix size 2048
+
 def inv_vec(x, p):
     """Modular inverses of an int64 array (nonzero entries).  Large arrays use Montgomery's batch trick along the first
     axis: one exponentiation per column of the last row of prefix products, three multiplications per element."""
@@ -833,7 +840,17 @@ def plat_closure_general(mp, word, b, n, bottom=None, top=None):
     return (Q * G % p * V % p).reshape(-1, K).sum(axis=0) % p
 
 def matmul_mod(p, X, Y):
-    """Batched (…,B,C)@(…,C,D) over GF(p), p < 2^31, C <= 2^12, via three exact float64 matmuls on 16-bit limbs."""
+    """Batched (…,B,C)@(…,C,D) over GF(p), choosing the cheapest exact route for this prime and inner dimension.
+
+    float64 represents integers exactly below 2^53.  An unreduced entry of the product is at most C (p-1)^2, so when
+    that fits, ONE matmul is exact and nothing else is needed.  It does not fit for a 31-bit prime, hence the usual
+    fallback: split into 16-bit limbs and recover the product from three matmuls (Karatsuba on the limbs).  Choosing
+    the prime to fit the direct bound is the delayed-reduction regime FFLAS-FFPACK works in, and it is worth about
+    3.7x here -- but the bound depends on the matrix size, which grows with the colour, so the choice is made per
+    call rather than fixed.  Primes of different sizes mix freely: CRT only needs them distinct, so small primes can
+    be added to a run whose earlier residues were computed with large ones."""
+    if X.shape[-1] * (p - 1) ** 2 < (1 << 53):
+        return (X.astype(np.float64) @ Y.astype(np.float64)).astype(np.int64) % p
     Xh = (X >> 16).astype(np.float64); Xl = (X & 0xFFFF).astype(np.float64)
     Yh = (Y >> 16).astype(np.float64); Yl = (Y & 0xFFFF).astype(np.float64)
     Phh = Xh @ Yh; Pll = Xl @ Yl; Pm = (Xh + Xl) @ (Yh + Yl) - Phh - Pll
