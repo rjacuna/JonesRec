@@ -92,6 +92,47 @@ Both were expected to win and neither does. They ship as options with tests, so 
 Mixing prime sizes is safe and verified: CRT needs only distinct moduli, so residues already in the store stay usable
 whatever is added later.
 
+### Decisions worth knowing about
+
+**A re-derived operator is accepted when it matches up to a unit.** The minimal annihilator generates a left ideal
+and is unique only up to a nonzero element of the base field, so over `Z[q, 1/q]` primitive that is `±q^n`. Which
+representative comes out depends on which reference cell the extraction measures, so a gauge change is not a
+regression. `aj/regress_all.py` checks for it explicitly; 17 of the 19 came back identical and 2 up to a unit.
+
+**The checkpoint interval is 25 colours by default** (`JR_CHECKPOINT_COLOURS`). It is a granularity choice, not a
+tuning parameter: small enough that an interrupted run loses minutes rather than hours, large enough that the
+per-block SQLite write is lost in the noise. The per-colour caches live across the whole call regardless, so
+checkpointing costs nothing but the callback.
+
+**Workers write their own blocks.** The parent cannot see inside a running task, so a checkpoint in the colour
+direction has to come from the worker. The store was already built for concurrent writers with idempotent insertion,
+so the parent writing the same blocks again at the end is harmless.
+
+**Settings that the measurements imply, for whoever runs this next.** Aggregate throughput saturates near 16 workers
+and is *worse* at 30, so `--procs` should not simply track the core count on a large machine. `--chunk` should be
+large — 64 is fine, 8 costs 6.5% — because the fixed per-chunk cost is amortised over the points in it. These are
+the two parameters that produced the failure above, and neither is guessable from the hardware.
+
+### Known limitation
+
+**The memory guard still cannot act within the first batch.** `shrink()` is consulted only after a batch completes,
+so a run whose very first batch exceeds the budget has no mechanism to notice. The guard was written to react, and
+reacting needs something to have finished. Sizing the batch up front from the measured working set
+(`~160 MB + 5.1e-3·n²·(K/8)`) would fix it properly; that is not done here. In the meantime the budget is
+conservative and `--chunk` can be set explicitly, and it is worth saying plainly that this is the one item from the
+review that is documented rather than solved.
+
+### Prior art considered and not adopted
+
+Sage's `ore_algebra` solves the same guessing problem. `guess_raw` builds one large matrix over the coefficient
+field and calls a nullspace routine; its ansatz expands the polynomial coefficients into unknowns rather than
+evaluating at points, so there is nothing in `guessing.py` to reuse. One module over, `nullspace.lagrange` *is* the
+evaluation-and-interpolation scheme this solver implements by hand, down to requiring the subsolver return a normal
+form so images share a preimage — which is why `batched_nullspace` pins one pivot profile. Its fast interpolation is
+the genuinely borrowable part, and it is the part measured above as slower here. Two places this code is better than
+the library and should stay: it predicts the band from the sequence's own degrees instead of doubling the point
+count blindly, and it measures which reference cell gives Laurent ratios instead of relying on a generic normal form.
+
 ---
 
 ## v1.1.0 — 2026-09-18
