@@ -855,17 +855,59 @@ class BraidRep(object):
             self.d1[key] = dev(pow_vec(d, r, self.p) if r > 1 else d)
         return self.d1[key]
     def sigma2(self, sign, r=1):
+        """rho_j(sigma_2^r) as a (K, B, B) matrix -- ONE matmul for any r.
+
+        sigma_2 = U diag(tw * g) U^T diag(D2) with g_e = theta(n,j,e) theta(n,n,e) / Delta_e, and U diag(g) is the
+        inverse of U^T diag(D2), so U^T diag(D2) U = diag(g)^-1 and the middle of a product collapses:
+
+            sigma_2^2 = U diag(tw g) [diag(g)^-1] diag(tw g) U^T diag(D2) = U diag(tw^2 g) U^T diag(D2),
+
+        and inductively sigma_2^r = U diag(tw^r g) U^T diag(D2).  Raising the twist eigenvalues to the r-th power is
+        O(B) per point; the old recursion cost r - 1 extra B x B x B products for the same answer."""
         key = (sign, r)
         if key not in self.F:
-            if r == 1:
-                mp, n, j = self.mp, self.n, self.j
-                De = np.stack([mp.Delta(e) for e in self.es]); Dei = inv_vec(De, mp.p)                       # one batched inversion
-                w = dev((np.stack([mp.mul(mp.twist(n, n, e, sign), mp.mul(mp.theta(n, j, e), mp.theta(n, n, e))) for e in self.es]) * Dei % mp.p).T)  # (K,Bp)
-                M = matmul_dev(self.p, (self.Ut * w[:, None, :]) % self.p, transpose12(self.Ut))
-                self.F[key] = (M * self.D2[:, None, :]) % self.p
-            else:
-                self.F[key] = matmul_dev(self.p, self.sigma2(sign, r - 1), self.sigma2(sign, 1))
+            mp, n, j = self.mp, self.n, self.j
+            De = np.stack([mp.Delta(e) for e in self.es]); Dei = inv_vec(De, mp.p)                       # one batched inversion
+            tw = np.stack([mp.twist(n, n, e, sign) for e in self.es])
+            if r > 1: tw = pow_vec(tw, r, mp.p)
+            w = dev((np.stack([mp.mul(t, mp.mul(mp.theta(n, j, e), mp.theta(n, n, e))) for t, e in zip(tw, self.es)]) * Dei % mp.p).T)  # (K,Bp)
+            M = matmul_dev(self.p, (self.Ut * w[:, None, :]) % self.p, transpose12(self.Ut))
+            self.F[key] = (M * self.D2[:, None, :]) % self.p
         return self.F[key]
+    def trace_word(self, word):
+        """tr rho_j(word), without forming the last product.
+
+        tr(R M) = sum_{a,b} R_ab M_ba and tr(R diag(d)) = sum_a R_aa d_a, so the final factor never needs a matmul.
+        The sum is over B^2 unreduced residues below p: B < 2^11 and p < 2^31 here, so it stays well inside int64."""
+        runs = []; i = 0; L = len(word)
+        while i < L:
+            letter = word[i]; k = abs(letter); s = 1 if letter > 0 else -1
+            r = 1
+            while i + r < L and word[i + r] == letter: r += 1
+            runs.append(('d', self.diag1(s, r)) if k in (1, 3) else ('m', self.sigma2(s, r)))
+            i += r
+        if not runs: return self.mp.scal(self.B)
+        # A diagonal factor is never a matmul: diag(v) M scales rows and M diag(v) scales columns.  Carrying a pending
+        # diagonal instead of materialising diag(v) as a matrix is what removes the last product for an alternating
+        # word -- sigma_1^a sigma_2^b sigma_1^c sigma_2^d then costs one matmul per j, the one that builds sigma_2^b.
+        kind_R, R = None, None                                     # None | ('d', vector) | ('m', matrix)
+        for kind, F in runs[:-1]:
+            if kind == 'd':
+                if kind_R is None: kind_R, R = 'd', F
+                elif kind_R == 'd': R = R * F % self.p
+                else: R = (R * F[:, None, :]) % self.p
+            else:
+                if kind_R is None: kind_R, R = 'm', F
+                elif kind_R == 'd': kind_R, R = 'm', (F * R[:, :, None]) % self.p
+                else: R = matmul_dev(self.p, R, F)
+        kind, F = runs[-1]
+        if kind_R is None:                                         # a single factor: trace it directly
+            return trace_dev(F, self.p) if kind == 'm' else F.sum(axis=1) % self.p
+        if kind_R == 'd':                                          # diag(R) times the last factor
+            if kind == 'd': return (R * F % self.p).sum(axis=1) % self.p
+            return (host(R) * host(F)[:, np.arange(self.B), np.arange(self.B)] % self.p).sum(axis=1) % self.p
+        if kind == 'd': return (host(R)[:, np.arange(self.B), np.arange(self.B)] * host(F) % self.p).sum(axis=1) % self.p
+        return (host(R) * host(transpose12(F)) % self.p).reshape(self.mp.K, -1).sum(axis=1) % self.p
     def act_word(self, R, word):
         """Right-multiply the (K, B, B) matrix R (or None = identity) by rho(word); sigma_1 = diagonal, sigma_2 = dense.
         Device-resident on the mlx backend."""
@@ -891,9 +933,7 @@ def markov_closure_fast(mp, word, n):
         nonlocal total
         rep = BraidRep(mp, n, j, table=table)
         if rep.B == 0: return
-        R = rep.act_word(None, word)
-        tr = mp.scal(rep.B) if R is None else trace_dev(R, mp.p)
-        total = mp.add(total, mp.mul(mp.Delta(j), tr))
+        total = mp.add(total, mp.mul(mp.Delta(j), rep.trace_word(word)))
     if SIXJ_FAST:
         if not hasattr(mp, 'qftab_L'): mp.qftab_L = 3 * n + 4
         for group in sixj_table_groups(mp, n, js):          # memory bounded by the group budget; tables freed after use
