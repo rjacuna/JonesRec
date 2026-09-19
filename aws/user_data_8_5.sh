@@ -28,6 +28,14 @@ AWS=$(command -v aws || echo /usr/local/bin/aws)
 W=/home/ubuntu/jr; mkdir -p $W; cd $W
 $AWS s3 cp $BUCKET/jonesrec_8_5_run.tar.gz pkg.tar.gz || { echo "PACKAGE DOWNLOAD FAILED"; shutdown -h now; }
 tar xzf pkg.tar.gz
+# Resume.  A run is one block of bounded length, and a long job is a chain of them: state.sqlite is whatever the last
+# block reached, always a superset of the packaged store, and a point already at the target colour count is skipped
+# rather than recomputed.  So a block that is cut off by its own budget cap costs the next one nothing.
+if $AWS s3 cp $BUCKET/state.sqlite out/jonesrec.sqlite --only-show-errors 2>/dev/null; then
+  echo "resumed from state.sqlite"
+else
+  echo "no previous state; starting from the packaged store"
+fi
 python3 -c "import numpy; print('numpy', numpy.__version__)"
 echo "shard $SHARD started $(date -u) on $(nproc) cores" > status.txt
 $AWS s3 cp status.txt $BUCKET/$TAG.status
@@ -42,7 +50,7 @@ EOF
 
 ( while true; do
     sleep $SYNCSEC
-    snapshot && $AWS s3 cp /tmp/snap.sqlite $BUCKET/$TAG.sqlite --only-show-errors
+    snapshot && $AWS s3 cp /tmp/snap.sqlite $BUCKET/state.sqlite --only-show-errors
     $AWS s3 cp run.log $BUCKET/$TAG.log --only-show-errors 2>/dev/null
   done ) &
 SYNC=$!
@@ -52,7 +60,7 @@ python3 aj/qholo.py precompute 8_5 --nmax $NMAX --points $POINTS --primes $PRIME
 RC=$?
 
 kill $SYNC 2>/dev/null
-snapshot && $AWS s3 cp /tmp/snap.sqlite $BUCKET/$TAG.sqlite
+snapshot && $AWS s3 cp /tmp/snap.sqlite $BUCKET/state.sqlite
 $AWS s3 cp run.log $BUCKET/$TAG.log
 echo "shard $SHARD finished rc=$RC $(date -u)" >> status.txt
 $AWS s3 cp status.txt $BUCKET/$TAG.status
