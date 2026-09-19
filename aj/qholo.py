@@ -71,6 +71,28 @@ def _rss_gb():
         return tot * 1024 / 2 ** 30
     except Exception: return 0.0
 
+# Peak working set of one engine worker, measured on 8_5 over colours 100..400 and two chunk sizes:
+#     peak GB  =  MEM_BASE + MEM_PER * colour^2 * points_in_chunk      (residuals under 0.06 GB)
+# The n^2 is the fusion basis, which has about n labels on each side; the linear factor is the points sharing it.
+MEM_BASE, MEM_PER = 0.096, 7.19e-07
+
+def plan_chunk(nmax, budget, per, requested):
+    """The largest batch that fits the budget, computed BEFORE anything runs.
+
+    The reactive guard can only shrink a batch after one has finished, which is no help when the first batch is the
+    one that does not fit -- and on a deep colour range the first batch is hours.  This sizes it from the measured
+    model instead, and the guard stays as the backstop for whatever the model gets wrong."""
+    if not budget or nmax <= 0: return requested
+    fit = int((budget / max(1, per) - MEM_BASE) / (MEM_PER * nmax * nmax))
+    if fit < 1:
+        print("  memory budget %.1f GB over %d worker(s) does not fit one point at colour %d; using 1"
+              % (budget, per, nmax), flush=True)
+        return 1
+    if fit >= requested: return requested
+    print("  batch sized to %d points (not %d): %d worker(s) at colour %d need about %.2f GB each, budget %.1f GB"
+          % (fit, requested, per, nmax, MEM_BASE + MEM_PER * nmax * nmax * fit, budget), flush=True)
+    return fit
+
 def mem_budget_gb(ways=1, share=0.55):
     """What one engine process may hold before its batches are made smaller.
 
@@ -267,8 +289,12 @@ def engine_points_task(args):
         from jdb import JDB
         db = JDB()
         def cb(pts, nlo, vals):
+            # A failed checkpoint must never take the run down with it, but it must not be invisible either: a gap
+            # costs the colours above it until a later run refills them, and silence made that undiagnosable.
             try: db.put_blocks(knot, p, pts, nlo, vals, backend=mj.MJ_BACKEND)
-            except Exception: pass          # a checkpoint that fails must never lose the run; the parent still writes
+            except Exception as e:
+                print("  checkpoint at colours [%d, %d) failed, continuing: %s" % (nlo, nlo + vals.shape[0], e),
+                      file=sys.stderr, flush=True)
     out = mj.jones_at_points(word, m, route, p, apts, nmax, nmin=nmin, on_block=cb,
                              block_colours=CHECKPOINT_COLOURS, **extra)
     return p, apts, out
@@ -540,6 +566,9 @@ def cmd_precompute(a):
     per = 1 if gpu else max(1, cores // max(1, len(primes)))
     ways = 1 if (gpu or a.primes == 1) else len(primes)
     budget = mem_budget_gb(ways=ways)
+    if not a.chunk:
+        chunk = plan_chunk(a.nmax, budget, per, chunk)
+    
     print("  %.0f GB of memory, %d core(s): %d engine process(es) x %d worker(s), batch budget %.1f GB, %d points per batch%s"
           % (_ram_gb(), cores, ways, per, budget, chunk,
              '' if shard is None else "; shard %d of %d" % (shard[0], shard[1])), flush=True)

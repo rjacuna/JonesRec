@@ -2,6 +2,7 @@
 # JonesRec: engine colours of 8_5 at points on the GPU (precompute for the q-holonomic solver); uploads and terminates.
 exec > /var/log/jonesrec.log 2>&1
 set -u
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1   # one BLAS thread per worker process
 source /opt/conda/etc/profile.d/conda.sh 2>/dev/null && conda activate pytorch 2>/dev/null || true
 export WORK=/home/ubuntu/jonesrec PACKAGE_URI=s3://jonesrec-037997917226-usw2/jonesrec_qholo.tar.gz RESULTS_URI=s3://jonesrec-037997917226-usw2/results/qholo/
 export NMAX=${NMAX:-400} POINTS=${POINTS:-480} FP32=${FP32:-1}

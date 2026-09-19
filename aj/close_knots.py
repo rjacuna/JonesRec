@@ -6,6 +6,9 @@ colours and try once more.  Colours are the expensive resource, so nothing is ex
 
 Every result lands in the store (out/jonesrec.h5) through aj/qholo.py; this driver only sequences the attempts and
 prints one line per knot."""
+import os as _env   # cap BLAS threads BEFORE numpy loads: this driver calls the engine in-process, and
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
+    _env.environ.setdefault(_v, '1')   # OpenBLAS reads these once, at load, so a later setdefault is inert
 import sys, os, time, argparse, subprocess, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
 import numpy as np

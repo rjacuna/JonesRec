@@ -34,10 +34,10 @@ def parse(s):
     return {e: c for e, c in d.items() if c}
 def fmt(d): return ' + '.join(('%d*q^%d' % (c, e)) if e else '%d' % c for e, c in sorted(d.items()))
 # Imported for parse/fmt only when not run as a script.  (This used to read `sys.exit` with no call, which did
-# nothing; the migration below is guarded by __name__ and the cache connection is lazy, so nothing runs on import.)
+# nothing; the migration below is guarded by __name__ and the cache connection is lazy.)
 knots = [k for (k,) in _con().execute("select distinct knot from jones order by knot")] if __name__ == '__main__' else []
 if ONLY: knots = [k for k in knots if k in ONLY.split(',')]
-os.makedirs('out', exist_ok=True)
+if __name__ == '__main__': os.makedirs('out', exist_ok=True)   # the migration's output dir; importing parse must not touch the filesystem
 for knot in knots:
     genuine = {int(N): parse(v) for N, v in _con().execute("select N, value from jones where knot=?", (knot,))}
     ext = {int(N): parse(v) for N, v in _con().execute("select N, value from jones_ext where knot=?", (knot,))}

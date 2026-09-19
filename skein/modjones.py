@@ -401,7 +401,7 @@ def qfact_tables(mp, L):
     Qi = np.empty_like(Q)
     if ent is not None: Qi[:ent[1].shape[0]] = ent[1]
     lo = 0 if ent is None else ent[1].shape[0]
-    if lo < L + 1: Qi[lo:] = inv_vec(Q[lo:], mp.p) if L + 1 - lo >= 8 else inv_vec(Q[lo:], mp.p)
+    if lo < L + 1: Qi[lo:] = inv_vec(Q[lo:], mp.p)      # inv_vec batches the inversion itself when it pays
     mp.cache[('qftab',)] = (Q, Qi)
     return Q, Qi
 
@@ -414,6 +414,8 @@ def theta_batch(mp, A, B, C):
     p = mp.p
     A = np.asarray(A, dtype=np.int64); B = np.asarray(B, dtype=np.int64); C = np.asarray(C, dtype=np.int64)
     m = (A + B - C) // 2; n_ = (B + C - A) // 2; q_ = (A + C - B) // 2
+    if (m < 0).any() or (n_ < 0).any() or (q_ < 0).any():        # would index the tables from the wrong end
+        raise ValueError("theta_batch called with a non-admissible label triple")
     need = int(max((m + n_ + q_).max() + 1, (m + n_).max(), (n_ + q_).max(), (m + q_).max()))
     Q, Qi = qfact_tables(mp, max(need, getattr(mp, 'qftab_L', 0)))
     v = Q[m + n_ + q_ + 1] * Q[m] % p * Q[n_] % p * Q[q_] % p
@@ -423,13 +425,19 @@ def theta_batch(mp, A, B, C):
     return v
 
 def qint_table(mp, L):
-    """[k] for k = 0..L as an (L+1, K) array, cached: Delta and the twist tables are gathers off this."""
-    key = ('qinttab', L)
-    if key not in mp.cache:
-        T = np.empty((L + 1, mp.K), dtype=np.int64)
-        for k in range(L + 1): T[k] = mp.qint(k)
-        mp.cache[key] = T
-    return mp.cache[key]
+    """[k] for k = 0..L as an (L+1, K) array, EXTENDED not rebuilt, and kept under one key.
+
+    Keying this per L retained a whole (2n+2, K) table for every colour of a run -- about 114 MB per worker at the
+    8_5 shape, the largest cache component and a quadratic-in-colour leak in the very release that was about
+    resource failures.  One growing table, exactly as qfact_tables does."""
+    ent = mp.cache.get(('qinttab',))
+    if ent is not None and ent.shape[0] >= L + 1: return ent[:L + 1]
+    T = np.empty((L + 1, mp.K), dtype=np.int64)
+    have = 0
+    if ent is not None: T[:ent.shape[0]] = ent; have = ent.shape[0]
+    for k in range(have, L + 1): T[k] = mp.qint(k)
+    mp.cache[('qinttab',)] = T
+    return T
 
 def delta_batch(mp, E):
     """Delta_e = (-1)^e [e+1] for an array of labels."""
@@ -898,7 +906,9 @@ def matmul_mod(p, X, Y):
     3.7x here -- but the bound depends on the matrix size, which grows with the colour, so the choice is made per
     call rather than fixed.  Primes of different sizes mix freely: CRT only needs them distinct, so small primes can
     be added to a run whose earlier residues were computed with large ones."""
-    if X.shape[-1] * (p - 1) ** 2 < (1 << 53):
+    # int(), deliberately: with a numpy integer p, (p-1)**2 overflows int64 to a negative number, the test passes
+    # and the inexact route is taken silently.  Python ints do not overflow.
+    if int(X.shape[-1]) * (int(p) - 1) ** 2 < (1 << 53):
         return (X.astype(np.float64) @ Y.astype(np.float64)).astype(np.int64) % p
     Xh = (X >> 16).astype(np.float64); Xl = (X & 0xFFFF).astype(np.float64)
     Yh = (Y >> 16).astype(np.float64); Yl = (Y & 0xFFFF).astype(np.float64)
@@ -978,9 +988,9 @@ class BraidRep(object):
                 else: R = matmul_dev(self.p, R, F)
         kind, F = runs[-1]
         if kind_R is None:                                         # a single factor: trace it directly
-            return trace_dev(F, self.p) if kind == 'm' else F.sum(axis=1) % self.p
+            return trace_dev(F, self.p) if kind == 'm' else host(F).sum(axis=1) % self.p
         if kind_R == 'd':                                          # diag(R) times the last factor
-            if kind == 'd': return (R * F % self.p).sum(axis=1) % self.p
+            if kind == 'd': return (host(R) * host(F) % self.p).sum(axis=1) % self.p
             return (host(R) * host(F)[:, np.arange(self.B), np.arange(self.B)] % self.p).sum(axis=1) % self.p
         if kind == 'd': return (host(R)[:, np.arange(self.B), np.arange(self.B)] * host(F) % self.p).sum(axis=1) % self.p
         return (host(R) * host(transpose12(F)) % self.p).reshape(self.mp.K, -1).sum(axis=1) % self.p

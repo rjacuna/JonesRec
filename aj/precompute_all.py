@@ -6,6 +6,9 @@ then 3-braid knots (Markov, ~N^3 per colour), unsupported knots are listed and s
 
     MJ_BACKEND=mlx sage -python aj/precompute_all.py --nmax 400 --points 180 --primes 3 [--only 8_5,9_16] [--dry-run]
 """
+import os as _env   # cap BLAS threads BEFORE numpy loads: this driver calls the engine in-process, and
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
+    _env.environ.setdefault(_v, '1')   # OpenBLAS reads these once, at load, so a later setdefault is inert
 import sys, os, json, time, argparse, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
 import numpy as np

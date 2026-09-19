@@ -2,6 +2,7 @@
 # JonesRec 8_5: pilot prime (full box) then the batch on the pilot's cells, all on this box; terminates itself at the end.
 exec > /var/log/jonesrec.log 2>&1
 set -u
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1   # one BLAS thread per worker process
 source /opt/conda/etc/profile.d/conda.sh 2>/dev/null && conda activate pytorch 2>/dev/null || true
 export PM_BACKEND=cupy PYTHON=python3 WORK=/home/ubuntu/jonesrec
 export PACKAGE_URI=s3://jonesrec-037997917226-usw2/jonesrec_8_5_pmbasis.tar.gz RESULTS_URI=s3://jonesrec-037997917226-usw2/results/8_5/

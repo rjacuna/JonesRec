@@ -123,8 +123,17 @@ class JDB:
             # would let two writers both see the same top, and the second block -- possibly the longer one -- would be
             # dropped by INSERT OR IGNORE on the (apt, nlo) key, silently losing the colours it alone had.
             con.execute("BEGIN IMMEDIATE")
-            have = {r['apt']: r['top'] for r in con.execute(
-                "SELECT apt, MAX(nhi) top FROM jblocks WHERE knot=? AND prime=? GROUP BY apt", (knot, int(p)))}
+            # The CONTIGUOUS top, not MAX(nhi).  `points` fills gaps with the -1 sentinel and readers stop at the
+            # first one, so a point holding [0,10) and [20,30) holds ten colours, not thirty.  Taking MAX here meant
+            # that after one lost checkpoint the parent's own write was computed against 30, so it either wrote
+            # nothing or wrote another block above the gap -- stranding the colours it had just computed, while
+            # points_status went on reporting the higher figure.
+            chain = {}
+            for r in con.execute("SELECT apt, nlo, nhi FROM jblocks WHERE knot=? AND prime=? ORDER BY apt, nlo",
+                                 (knot, int(p))):
+                t = chain.get(r['apt'], 0)
+                if r['nlo'] <= t: chain[r['apt']] = max(t, r['nhi'])
+            have = chain
             now = time.time(); rows = []
             for i, pt in enumerate(a):
                 col = J[:, i]; valid = int(np.argmax(col < 0)) if bool((col < 0).any()) else int(col.shape[0])
@@ -146,6 +155,8 @@ class JDB:
         ignored rather than trusted.  Insertion is idempotent on (knot, prime, apt, nlo), so a worker that is killed
         and re-run costs nothing."""
         arr = np.asarray(arr, dtype=np.int64); apts = np.asarray(apts, dtype=np.int64)
+        if arr.ndim != 2 or arr.shape[1] != apts.shape[0]:      # too few columns raises later, too many truncates
+            raise ValueError("put_blocks: values are %s but %d points were given" % (arr.shape, apts.shape[0]))
         nhi = int(nlo) + arr.shape[0]
         if nhi <= int(nlo): return 0
         now = time.time()
@@ -156,9 +167,15 @@ class JDB:
         return len(rows)
 
     def points_status(self, knot, p):
+        """(colours every point actually holds, number of points).  Contiguous top per point, for the reason in
+        put_points: a block above a gap is not readable, so counting it would overstate what the store can serve."""
+        chain = {}
         with self._con() as con:
-            rows = [r['top'] for r in con.execute(
-                "SELECT apt, MAX(nhi) top FROM jblocks WHERE knot=? AND prime=? GROUP BY apt", (knot, int(p)))]
+            for r in con.execute("SELECT apt, nlo, nhi FROM jblocks WHERE knot=? AND prime=? ORDER BY apt, nlo",
+                                 (knot, int(p))):
+                t = chain.get(r['apt'], 0)
+                if r['nlo'] <= t: chain[r['apt']] = max(t, r['nhi'])
+        rows = list(chain.values())
         return (min(rows) if rows else 0, len(rows))
 
     # ---- operators live in the append-only record
