@@ -90,6 +90,25 @@ def test_degrees():
     check('extend short', qh.extend_degrees(short, 30) is None or len(qh.extend_degrees(short, 30)) >= 3)
 
 
+def test_interpolation():
+    """Both interpolation methods must return the same coefficients: the elimination that ships, and the
+    subproduct-tree interpolation kept as an option.  The default is the elimination because it measures faster at
+    every shape this solver meets (see the note on `vandermonde_solve`), not because the other one is wrong."""
+    p = qh.PRIMES[0]; rng = np.random.default_rng(3)
+    for (n, ncell, lo) in ((40, 9, 0), (64, 12, -20)):
+        u = np.array(sorted(rng.choice(np.arange(2, p - 2), size=n + 12, replace=False)), dtype=np.int64)
+        es = list(range(lo, lo + n))
+        C = rng.integers(0, p, size=(n, ncell), dtype=np.int64)
+        qi = qh.inv_mod(u, p); Y = np.zeros((len(u), ncell), dtype=np.int64)
+        for t, e in enumerate(es):
+            w = qh.pow_mod(u, e, p) if e >= 0 else qh.pow_mod(qi, -e, p)
+            Y = (Y + w[:, None] * C[t][None, :]) % p
+        Xa, oka = qh.vandermonde_solve(u, Y, es, p, method='rref')
+        Xb, okb = qh.vandermonde_solve(u, Y, es, p, method='fast')
+        check('interp n=%d' % n, oka and okb and np.array_equal(Xa, C) and np.array_equal(Xb, C),
+              'both methods recover the exact coefficients, exponents from %d' % lo)
+
+
 def test_calibration():
     """The predicted width against every certified rec_C in the store: the documented claim is that it did not fall
     short on any of them.  A failure here means the claim in `envelope` and in the changelog needs updating, not that
@@ -122,6 +141,6 @@ def test_calibration():
 
 if __name__ == '__main__':
     print("qhsolve:")
-    test_synthetic(); test_degrees(); test_calibration()
+    test_synthetic(); test_degrees(); test_interpolation(); test_calibration()
     print("\n%s" % ('all qhsolve checks pass' if not fails else 'FAILED: ' + ', '.join(fails)))
     sys.exit(1 if fails else 0)

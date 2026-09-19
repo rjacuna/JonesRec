@@ -138,9 +138,51 @@ def point_matrices(seq, cells, q, p, nrows, zero_cells=()):
     for r, c in enumerate(zero_cells): M[nrows + r] = 0; M[nrows + r, c, :] = 1
     return np.ascontiguousarray(M.transpose(2, 0, 1))
 
-def vandermonde_solve(q, Y, es, p):
+INTERP_METHOD = 'rref'   # 'rref' or 'fast' (von zur Gathen & Gerhard); see the note below
+
+def _vandermonde_fast(q, Y, es, p):
+    """The same solve by subproduct-tree interpolation.  The exponents es are consecutive, so dividing the values by
+    q^es[0] turns the Laurent fit into an ordinary polynomial interpolation of degree < len(es)."""
+    import fastinterp as fi
+    n = len(es); u = q[:n] % p
+    ntt = fi._ntt_for(p)
+    shift = inv_mod(pow_mod(u, es[0], p) if es[0] >= 0 else pow_mod(inv_mod(u, p), -es[0], p), p)
+    tree = fi.subproduct_tree(u, p, ntt); si = fi.interp_weights(u, p, ntt, tree)
+    X = np.zeros((n, Y.shape[1]), dtype=np.int64)
+    for c in range(Y.shape[1]):
+        co = fi.interpolate(u, Y[:n, c] * shift % p, p, ntt, tree, si)
+        X[:len(co), c] = co
+    ok = True
+    if q.shape[0] > n:                                    # the same held-out check the elimination does
+        V = np.empty((q.shape[0] - n, n), dtype=np.int64); qi = inv_mod(q[n:], p)
+        for t, e in enumerate(es): V[:, t] = pow_mod(q[n:], e, p) if e >= 0 else pow_mod(qi, -e, p)
+        pred = np.zeros((q.shape[0] - n, Y.shape[1]), dtype=np.int64)
+        for t in range(n): pred = (pred + V[:, t:t + 1] * X[t:t + 1, :] % p) % p
+        ok = np.array_equal(pred, Y[n:] % p)
+    return X, ok
+
+def vandermonde_solve(q, Y, es, p, method=None):
     """Coefficients c_e (e in es) with sum_e c_e q_i^e = Y[i, :] for the first len(es) points; returns (len(es), ncell)
-    and the residual check on the remaining points (True if they all agree)."""
+    and the residual check on the remaining points (True if they all agree).
+
+    Two methods, and the default was chosen by measurement, not by asymptotics.  `rref` solves the augmented
+    Vandermonde system by one Gaussian elimination, O(n^2 (n + ncell)).  `fast` uses subproduct-tree interpolation
+    (aj/fastinterp.py, von zur Gathen & Gerhard Alg. 10.11), O(M(n) log n) per column, with a real NTT underneath.
+    The asymptotics favour `fast`; the measurements do not, at any shape this solver meets:
+
+        points  cells   rref    fast
+           128     64   0.01s   0.19s
+           256    128   0.05s   0.78s
+           512    256   0.39s   3.17s
+           760    400   1.31s   7.43s
+
+    The reason is that this caller has ONE point set and MANY right-hand sides.  The elimination shares its whole
+    cost across all of them and runs as vectorised numpy over the columns, while tree interpolation shares only the
+    tree and pays a Python-level recursion of small polynomial products per column.  `fast` would need the tree
+    operations batched across columns to compete, and at 1.3 seconds against an engine that runs for hours there is
+    nothing here worth winning.  Kept as an option, and tested, so the conclusion can be rechecked rather than
+    retold."""
+    if (method or INTERP_METHOD) == 'fast': return _vandermonde_fast(q, Y, es, p)
     n = len(es); qi = inv_mod(q, p)
     V = np.empty((q.shape[0], n), dtype=np.int64)
     for t, e in enumerate(es): V[:, t] = pow_mod(q, e, p) if e >= 0 else pow_mod(qi, -e, p)
