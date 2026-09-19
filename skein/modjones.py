@@ -89,8 +89,11 @@ class ModPoints(object):
         if key not in self.cache:
             if n == 0: self.cache[key] = np.zeros(self.K, dtype=np.int64)
             else:
-                num = self.sub(self.apow(2 * n), self.apow(-2 * n)); den = self.sub(self.apow(2), self.apow(-2))
-                self.cache[key] = self.mul(num, self.inv(den))
+                # the denominator does not depend on n; inverting it is a full p-2 exponentiation, so do it once
+                dkey = ('qint_den_inv',)
+                if dkey not in self.cache: self.cache[dkey] = self.inv(self.sub(self.apow(2), self.apow(-2)))
+                num = self.sub(self.apow(2 * n), self.apow(-2 * n))
+                self.cache[key] = self.mul(num, self.cache[dkey])
         return self.cache[key]
     def qfact(self, n):
         key = ('qfact', n)
@@ -382,13 +385,58 @@ def tet_batch_dev(mp, lab, kmax_allowed=6):
     return v, ok
 
 def qfact_tables(mp, L):
-    """[x]! and 1/[x]! for x = 0..L as (L+1, K) arrays (one batched inversion), cached on the ModPoints instance."""
-    key = ('qftab', L)
+    """[x]! and 1/[x]! for x = 0..L as (L+1, K) arrays, EXTENDED rather than rebuilt.
+
+    The table a colour needs runs to 3n+4, three entries longer than the previous colour's, so rebuilding it from
+    scratch each time makes the whole run quadratic in the colour for no reason.  Only the new rows are multiplied
+    out, and only they are inverted -- inv_vec batches those, so the extension costs one exponentiation however many
+    rows it adds."""
+    ent = mp.cache.get(('qftab',))
+    if ent is not None and ent[0].shape[0] >= L + 1: return ent[0][:L + 1], ent[1][:L + 1]
+    have = 0 if ent is None else ent[0].shape[0]
+    Q = np.empty((L + 1, mp.K), dtype=np.int64)
+    if have: Q[:have] = ent[0]
+    else: Q[0] = 1; have = 1
+    for x in range(have, L + 1): Q[x] = mp.mul(Q[x - 1], mp.qint(x))
+    Qi = np.empty_like(Q)
+    if ent is not None: Qi[:ent[1].shape[0]] = ent[1]
+    lo = 0 if ent is None else ent[1].shape[0]
+    if lo < L + 1: Qi[lo:] = inv_vec(Q[lo:], mp.p) if L + 1 - lo >= 8 else inv_vec(Q[lo:], mp.p)
+    mp.cache[('qftab',)] = (Q, Qi)
+    return Q, Qi
+
+def theta_batch(mp, A, B, C):
+    """theta(a, b, c) for whole arrays of labels, by gathering the factorial tables.
+
+    Same formula as ModPoints.theta, but the per-tuple Python call and its six cache lookups are replaced by table
+    indexing, exactly as tet_batch does for the tetrahedra.  A colour of 8_5 asked for theta four hundred thousand
+    times through the scalar path."""
+    p = mp.p
+    A = np.asarray(A, dtype=np.int64); B = np.asarray(B, dtype=np.int64); C = np.asarray(C, dtype=np.int64)
+    m = (A + B - C) // 2; n_ = (B + C - A) // 2; q_ = (A + C - B) // 2
+    need = int(max((m + n_ + q_).max() + 1, (m + n_).max(), (n_ + q_).max(), (m + q_).max()))
+    Q, Qi = qfact_tables(mp, max(need, getattr(mp, 'qftab_L', 0)))
+    v = Q[m + n_ + q_ + 1] * Q[m] % p * Q[n_] % p * Q[q_] % p
+    v = v * Qi[m + n_] % p * Qi[n_ + q_] % p * Qi[m + q_] % p
+    odd = ((m + n_ + q_) % 2).astype(bool)
+    if odd.any(): v[odd] = (p - v[odd]) % p
+    return v
+
+def qint_table(mp, L):
+    """[k] for k = 0..L as an (L+1, K) array, cached: Delta and the twist tables are gathers off this."""
+    key = ('qinttab', L)
     if key not in mp.cache:
-        Q = np.empty((L + 1, mp.K), dtype=np.int64); Q[0] = 1
-        for x in range(1, L + 1): Q[x] = mp.mul(Q[x - 1], mp.qint(x))
-        mp.cache[key] = (Q, inv_vec(Q, mp.p))
+        T = np.empty((L + 1, mp.K), dtype=np.int64)
+        for k in range(L + 1): T[k] = mp.qint(k)
+        mp.cache[key] = T
     return mp.cache[key]
+
+def delta_batch(mp, E):
+    """Delta_e = (-1)^e [e+1] for an array of labels."""
+    E = np.asarray(E, dtype=np.int64); T = qint_table(mp, int(E.max()) + 1)
+    v = T[E + 1].copy(); odd = (E % 2).astype(bool)
+    if odd.any(): v[odd] = (mp.p - v[odd]) % mp.p
+    return v
 
 def tet_batch(mp, lab, kmax_allowed=6):
     """Kauffman-Lins tetrahedra for a batch of label tuples lab (T, 6) = (a, b, e, c, d, f), vectorised over the tuples
@@ -444,9 +492,6 @@ def sixj_rows_fast(mp, n, j):
     # every row alike), so Cramer runs on the unscaled tetrahedra and the scaling is applied afterwards
     ref = vals[:B * 4].reshape(B, 4, K)
     A1 = ref[2:, :3]; B1 = ref[1:-1, :3]; G1 = ref[:-2, :3]; R1 = x[list(sel)][None] * B1 % p               # (B-2, 3, K)
-    def det3(c0, c1, c2):
-        return ((c0[:, 0] * (c1[:, 1] * c2[:, 2] - c1[:, 2] * c2[:, 1]) % p) - (c0[:, 1] * (c1[:, 0] * c2[:, 2] % p - c1[:, 2] * c2[:, 0] % p) % p)
-                + (c0[:, 2] * (c1[:, 0] * c2[:, 1] % p - c1[:, 1] * c2[:, 0] % p) % p)) % p
     def det3m(m0, m1, m2):   # columns of the 3x3 systems as (B-2, 3, K): rows i give (m0[i], m1[i], m2[i])
         t1 = m0[:, 0] * ((m1[:, 1] * m2[:, 2] - m1[:, 2] * m2[:, 1]) % p) % p
         t2 = m0[:, 1] * ((m1[:, 0] * m2[:, 2] - m1[:, 2] * m2[:, 0]) % p) % p
@@ -513,7 +558,8 @@ def sixj_table_groups(mp, n, js, tuple_budget=24000, entry_budget=SIXJ_ENTRY_BUD
         per = []; to_inv = []
         for (j, cs, es), off in zip(batch, offs):
             B, Bp = len(cs), len(es); sel = (0, 1, 2); ver = Bp - 1; cols = list(sel) + [ver]
-            th = np.stack([mp.mul(mp.theta(n, n, e), mp.theta(n, j, e)) for e in es]); De = np.stack([mp.Delta(e) for e in es])
+            ea = np.array(es, dtype=np.int64)
+            th = theta_batch(mp, n, n, ea) * theta_batch(mp, n, j, ea) % p; De = delta_batch(mp, ea)
             x = np.stack([mp.add(mp.apow(2 * e + 2), mp.apow(-2 * e - 2)) for e in es])
             ref = vals[off:off + B * 4].reshape(B, 4, K); rows01 = vals[off + B * 4:off + B * 4 + 2 * Bp].reshape(2, Bp, K)
             A1 = ref[2:, :3]; B1 = ref[1:-1, :3]; G1 = ref[:-2, :3]; R1 = x[list(sel)][None] * B1 % p
@@ -825,9 +871,12 @@ def plat_closure_general(mp, word, b, n, bottom=None, top=None):
                 if za is not None: sl[za] = idx[za][z]
                 if ya is None:                             # y fixed (k = L-1): the block is 1x1, a diagonal factor
                     Vn[tuple(sl)] = (V[tuple(sl)] * R[:, 0, 0].reshape((1,) * (V[tuple(sl)].ndim - 1) + (K,))) % p; continue
+                # ys.index inside this loop is a linear scan per kept label, inside a loop over (x, z) pairs, inside
+                # a loop over braid letters -- one dict built once replaces all of it
+                ypos = {y: t for t, y in enumerate(ys)}
                 keep = [y for y in ys if y in idx[ya]]
                 if not keep: continue
-                sl[ya] = [idx[ya][y] for y in keep]; rows = [ys.index(y) for y in keep]
+                sl[ya] = [idx[ya][y] for y in keep]; rows = [ypos[y] for y in keep]
                 sub = V[tuple(sl)]                                              # y axis kept, x/z axes dropped
                 q = ya - sum(1 for a in (xa, za) if a is not None and a < ya)    # position of the y axis in sub
                 W = np.moveaxis(np.moveaxis(sub, sub.ndim - 1, 0), q + 1, 1)     # (K, B, rest...)
@@ -869,7 +918,8 @@ class BraidRep(object):
         self.Ut = dev(np.ascontiguousarray(U.transpose(2, 0, 1))) if cs else None   # (K, B, Bp), device-resident
         self.es = es
         if cs:   # D2[c] = Delta_c / (theta(n,n,c) theta(n,j,c)): one batched inversion for the whole table
-            th = np.stack([mp.mul(mp.theta(n, n, c), mp.theta(n, j, c)) for c in cs]); De = np.stack([mp.Delta(c) for c in cs])
+            ca = np.array(cs, dtype=np.int64)
+            th = theta_batch(mp, n, n, ca) * theta_batch(mp, n, j, ca) % mp.p; De = delta_batch(mp, ca)
             self.D2 = dev((De * inv_vec(th, mp.p) % mp.p).T)
         else: self.D2 = None
         self.F = {}; self.d1 = {}
@@ -892,10 +942,11 @@ class BraidRep(object):
         key = (sign, r)
         if key not in self.F:
             mp, n, j = self.mp, self.n, self.j
-            De = np.stack([mp.Delta(e) for e in self.es]); Dei = inv_vec(De, mp.p)                       # one batched inversion
+            ea = np.array(self.es, dtype=np.int64)
+            De = delta_batch(mp, ea); Dei = inv_vec(De, mp.p)                                  # one batched inversion
             tw = np.stack([mp.twist(n, n, e, sign) for e in self.es])
             if r > 1: tw = pow_vec(tw, r, mp.p)
-            w = dev((np.stack([mp.mul(t, mp.mul(mp.theta(n, j, e), mp.theta(n, n, e))) for t, e in zip(tw, self.es)]) * Dei % mp.p).T)  # (K,Bp)
+            w = dev((tw * theta_batch(mp, n, j, ea) % mp.p * theta_batch(mp, n, n, ea) % mp.p * Dei % mp.p).T)   # (K,Bp)
             M = matmul_dev(self.p, (self.Ut * w[:, None, :]) % self.p, transpose12(self.Ut))
             self.F[key] = (M * self.D2[:, None, :]) % self.p
         return self.F[key]
@@ -1087,11 +1138,11 @@ def crt_lift(residues, primes):
     Mtot = reduce(lambda x, y: x * y, primes)
     out = {}
     exps = set().union(*[set(r) for r in residues])
+    cof = [(Mtot // pi) * pow(Mtot // pi, pi - 2, pi) for pi in primes]   # per prime, not per exponent
     for e in exps:
         x = 0
-        for r, pi in zip(residues, primes):
-            Mi = Mtot // pi; yi = pow(Mi, pi - 2, pi)
-            x += r.get(e, 0) * Mi * yi
+        for r, c in zip(residues, cof):
+            x += r.get(e, 0) * c
         x %= Mtot
         if x > Mtot // 2: x -= Mtot
         if x: out[e] = x
@@ -1142,7 +1193,10 @@ def coloured_jones_mod(word, m, n_colour, route, primes, lo, hi, extra=8, seed=1
         argl = [(word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast, pres) for pi in batch]
         if len(batch) > 1:
             import multiprocessing as mproc
-            with mproc.get_context('fork').Pool(len(batch)) as pool: res = pool.map(residue_for_prime, argl)
+            from concurrent.futures import ProcessPoolExecutor
+            # a Pool worker that is killed never returns and never raises; this reports instead of hanging
+            with ProcessPoolExecutor(len(batch), mp_context=mproc.get_context('fork')) as ex:
+                res = list(ex.map(residue_for_prime, argl))
         else:
             res = [residue_for_prime(a) for a in argl]
         for r in res:
@@ -1248,7 +1302,7 @@ def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0, bottom=Non
         mp = ModPoints(p, apts[s:s + chunk]); done = nmin
         for N in range(nmin + 1, nmax + 1):
             n = N - 1
-            mp.cache = {k: v for k, v in mp.cache.items() if k[0] in ('apow', 'qint', 'qfact', 'qfacti')}   # drop per-colour 6j/tet/theta entries
+            mp.cache = {k: v for k, v in mp.cache.items() if k[0] in ('apow', 'qint', 'qfact', 'qfacti', 'qftab', 'qinttab', 'qint_den_inv')}   # drop per-colour 6j/tet/theta entries, keep the tables that only grow
             mp.qftab_L = 3 * n + 4; qfact_tables(mp, mp.qftab_L)                                                   # one factorial table (and inversion) per colour
             if route == 'plat': val = plat_closure_fast(mp, word, n)
             elif route == 'plat2b': val = plat_closure_general(mp, word, m // 2, n, bottom, top)

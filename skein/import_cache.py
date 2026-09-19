@@ -33,7 +33,8 @@ def parse(s):
         d[e] = d.get(e, 0) + c
     return {e: c for e, c in d.items() if c}
 def fmt(d): return ' + '.join(('%d*q^%d' % (c, e)) if e else '%d' % c for e, c in sorted(d.items()))
-if __name__ != '__main__': sys.exit  # (imported for parse/fmt only)
+# Imported for parse/fmt only when not run as a script.  (This used to read `sys.exit` with no call, which did
+# nothing; the migration below is guarded by __name__ and the cache connection is lazy, so nothing runs on import.)
 knots = [k for (k,) in _con().execute("select distinct knot from jones order by knot")] if __name__ == '__main__' else []
 if ONLY: knots = [k for k in knots if k in ONLY.split(',')]
 os.makedirs('out', exist_ok=True)

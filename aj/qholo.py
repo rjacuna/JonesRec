@@ -48,7 +48,11 @@ def _rss_gb():
     """Resident size of this process AND everything it has forked, in GB.
 
     The workers hold the memory, not the parent, so a parent that measures only itself sees nothing and never shrinks
-    its batches.  Current rather than peak, because the point is to watch a smaller batch take effect."""
+    its batches.  Current rather than peak, because the point is to watch a smaller batch take effect.
+
+    Summing RSS across a fork tree counts shared copy-on-write pages once per process, so this OVER-reports, by the
+    size of the parent's untouched pages times the worker count.  That is the safe direction for a guard whose job is
+    to make batches smaller, and the alternative (Pss from smaps_rollup) is Linux-only and much slower to read."""
     import subprocess
     try:
         out = subprocess.run(['ps', '-eo', 'pid=,ppid=,rss='], capture_output=True, text=True).stdout
@@ -290,9 +294,14 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
     if mj.MJ_BACKEND == 'mlx': procs = 1; chunk = max(chunk, 256)            # one process owns the GPU; chunk cost is overhead-bound
     word, m, route, extra = knot_word(knot, meta)
     def run(tasks):
+        # ProcessPoolExecutor, not Pool: a Pool whose worker is killed (the OOM killer, a shutdown signal, a C-level
+        # abort) never produces that job's result and never raises, so the parent waits for ever with no error.  This
+        # is the hot path where that matters most, and it is exactly how a silent run looks from outside.
         if procs <= 1 or len(tasks) == 1: return [engine_points_task(t) for t in tasks]
+        from concurrent.futures import ProcessPoolExecutor
         from multiprocessing import get_context
-        with get_context('fork').Pool(min(procs, len(tasks))) as pool: return list(pool.imap_unordered(engine_points_task, tasks))
+        with ProcessPoolExecutor(min(procs, len(tasks)), mp_context=get_context('fork')) as ex:
+            return list(ex.map(engine_points_task, tasks))
     changed = False
     # Every batch is persisted as soon as it is computed, not at the end.  put_points stores, per point, only the
     # colours beyond what that point already holds, and ignores a block it already has, so writing often is cheap and

@@ -531,10 +531,12 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
             q, seq = seq_at(p, int(npts * 1.15) + 8)
             if seq.shape[0] < nrows + order: raise ValueError("need %d terms at the points, have %d" % (nrows + order, seq.shape[0]))
             K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows) for s in range(0, q.shape[0], K)]
+            from concurrent.futures import ProcessPoolExecutor
             from multiprocessing import get_context
             qs, vs = [], []
-            with get_context('fork').Pool(min(procs, len(tasks))) as pool:
-                for _, qc, vc, alive, kdim in pool.imap_unordered(solve_points_task, tasks):
+            # ProcessPoolExecutor raises BrokenProcessPool when a worker dies; Pool would hang the parent silently.
+            with ProcessPoolExecutor(min(procs, len(tasks)), mp_context=get_context('fork')) as ex:
+                for _, qc, vc, alive, kdim in ex.map(solve_points_task, tasks):
                     if kdim != 1: raise KernelNotALine(kdim)
                     qs.append(qc[alive]); vs.append(vc[alive])
             qg = np.concatenate(qs); V = np.concatenate(vs)

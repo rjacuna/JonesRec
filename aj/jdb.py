@@ -119,6 +119,10 @@ class JDB:
         """Store whatever of J is new: per point, the contiguous colours beyond what that point already holds."""
         a = np.asarray(a, dtype=np.int64); J = np.asarray(J, dtype=np.int64); n = 0
         with self._con() as con:
+            # One transaction: read what each point holds and insert the extension inside it.  Reading `have` outside
+            # would let two writers both see the same top, and the second block -- possibly the longer one -- would be
+            # dropped by INSERT OR IGNORE on the (apt, nlo) key, silently losing the colours it alone had.
+            con.execute("BEGIN IMMEDIATE")
             have = {r['apt']: r['top'] for r in con.execute(
                 "SELECT apt, MAX(nhi) top FROM jblocks WHERE knot=? AND prime=? GROUP BY apt", (knot, int(p)))}
             now = time.time(); rows = []
