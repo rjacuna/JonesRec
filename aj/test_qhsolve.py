@@ -151,6 +151,30 @@ def test_store_contract():
     check('store shape', shape_ok, 'a values/points mismatch raises instead of truncating')
 
 
+
+def test_blocked_elimination():
+    """The blocked elimination against the unblocked one it replaces.
+
+    A wrong blocked update still returns a matrix in reduced form with the right pivots and only the wrong VALUES,
+    so this compares element by element, across panel boundaries and degeneracies.  `panel=1` forces the simple
+    path through the blocked code, which is the reference here; the correctness argument itself is proved in
+    lean/JonesRec/BlockedElimination.lean."""
+    p = qh.PRIMES[0]; rng = np.random.default_rng(7); bad = 0; n = 0
+    for (R, C) in ((47, 49), (48, 48), (49, 47), (96, 48), (150, 150), (200, 60)):
+        for kind in range(5):
+            M = rng.integers(0, p, size=(R, C), dtype=np.int64)
+            if kind == 1: M[:, 2] = 0
+            elif kind == 2 and R > 2: M[R // 2:] = M[:R - R // 2]
+            elif kind == 3: M[0] = 0
+            elif kind == 4: M = M % 3
+            A1, p1 = qh.rref_mod(M.copy(), p, panel=1)
+            for pan in (2, 48, 10 ** 6):
+                A2, p2 = qh.rref_mod(M.copy(), p, panel=pan)
+                n += 1
+                if p1 != p2 or not np.array_equal(A1 % p, A2 % p): bad += 1
+    check('blocked elim', bad == 0, '%d comparisons across panel sizes and degeneracies, bit-identical' % n)
+
+
 def test_calibration():
     """The predicted width against every certified rec_C in the store: the documented claim is that it did not fall
     short on any of them.  A failure here means the claim in `envelope` and in the changelog needs updating, not that
@@ -183,6 +207,6 @@ def test_calibration():
 
 if __name__ == '__main__':
     print("qhsolve:")
-    test_synthetic(); test_degrees(); test_interpolation(); test_degenerate_point(); test_store_contract(); test_calibration()
+    test_synthetic(); test_degrees(); test_interpolation(); test_degenerate_point(); test_store_contract(); test_blocked_elimination(); test_calibration()
     print("\n%s" % ('all qhsolve checks pass' if not fails else 'FAILED: ' + ', '.join(fails)))
     sys.exit(1 if fails else 0)

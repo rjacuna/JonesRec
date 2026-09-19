@@ -88,27 +88,81 @@ def eval_laurent(polys, q, p):
 # ----------------------------------------------------------------------------------------------------------------------
 # linear algebra mod p
 # ----------------------------------------------------------------------------------------------------------------------
-def rref_mod(A, p, want_basis=True):
-    """RREF of an int64 matrix mod p (values < 2^31 so products fit int64). Returns (R, pivot columns).
+def gemm_mod(p, X, Y):
+    """X @ Y over GF(p) through BLAS.  float64 is exact on integers below 2^53 and an unreduced entry of the product
+    is at most C (p-1)^2, so one matmul suffices when that fits and three on 16-bit limbs otherwise."""
+    if X.shape[-1] == 0: return np.zeros((X.shape[0], Y.shape[1]), dtype=np.int64)
+    if int(X.shape[-1]) * (int(p) - 1) ** 2 < (1 << 53):
+        return (X.astype(np.float64) @ Y.astype(np.float64)).astype(np.int64) % p
+    Xh = (X >> 16).astype(np.float64); Xl = (X & 0xFFFF).astype(np.float64)
+    Yh = (Y >> 16).astype(np.float64); Yl = (Y & 0xFFFF).astype(np.float64)
+    Phh = Xh @ Yh; Pll = Xl @ Yl; Pm = (Xh + Xl) @ (Yh + Yl) - Phh - Pll
+    Phh = Phh.astype(np.int64) % p; Pll = Pll.astype(np.int64) % p; Pm = Pm.astype(np.int64) % p
+    return (Phh * ((1 << 32) % p) + Pm * 65536 + Pll) % p
 
-    Deliberately NOT blocked.  A right-looking blocked LU whose trailing update is one BLAS matmul measures 4-9x
-    faster here, and it is the single largest solver opportunity on record -- but a Gauss-Jordan panel has to apply
-    its COMPOSITE transformation to the trailing block, not its reduced pivot columns, and a version that gets that
-    subtly wrong still produces plausible output.  It belongs here only with a proof or an exhaustive bit-identity
-    harness behind it; this is the core of every extraction, and a quiet error here is a wrong operator.
+PANEL = 48          # columns eliminated before the trailing submatrix is brought up to date in one product
+BLOCK_MIN = 100000  # elements below which the simple loop is faster than maintaining the panel's transformation
 
-    `want_basis=False` only signals that the caller wants the pivots and not the basis; the reduction is the same."""
-    A = A % p; R, C = A.shape; piv = []; r = 0
-    for col in range(C):
-        if r >= R: break
-        nz = np.nonzero(A[r:, col])[0]
-        if nz.size == 0: continue
-        pr = r + nz[0]
-        if pr != r: A[[r, pr]] = A[[pr, r]]
-        A[r] = A[r] * pow(int(A[r, col]), p - 2, p) % p
-        rows = np.nonzero(A[:, col])[0]; rows = rows[rows != r]
-        if rows.size: A[rows] = (A[rows] - np.outer(A[rows, col], A[r])) % p
-        piv.append(col); r += 1
+def rref_mod(A, p, panel=None):
+    """RREF of an int64 matrix mod p. Returns (R, pivot columns).
+
+    BLOCKED, and the reason it is correct is worth stating because getting it wrong is easy and quiet.
+
+    Gauss-Jordan only ever adds multiples of a PIVOT row to other rows, and a pivot row is itself only ever modified
+    by other pivot rows.  So the whole transformation a panel performs stays inside the span of the panel's original
+    pivot rows: it is `I + U E`, where E selects those rows and U is (rows x panel width).  Matrices of that shape
+    are closed under multiplication for a fixed E, which is what makes the composite of the panel's elementary
+    operations have the same shape, and `(I + U E) X = X + U (E X)` is what makes the deferred update exact.  Both
+    facts are proved in lean/JonesRec/BlockedElimination.lean.
+
+    U cannot be read off the reduced pivot columns afterwards -- that is the wrong version, and it still produces
+    plausible output -- so it is accumulated here as `Z` alongside the panel, by applying every operation to it too.
+    Row swaps are not of that shape, so they are applied to the whole row immediately and never deferred.
+
+    The payoff is that the O(n^3) work moves out of one full-array numpy pass per pivot and into one GEMM per panel."""
+    A = A % p; R, C = A.shape; piv = []; r = 0; col = 0
+    nb = panel or PANEL
+    # Accumulating Z costs about as much per pivot as the elimination it defers, so blocking only pays once the
+    # trailing block it saves is large.  Measured crossover is near 300x300; below it the simple loop wins.
+    if panel is None and R * C < BLOCK_MIN:
+        for c in range(C):
+            if r >= R: break
+            nz = np.nonzero(A[r:, c])[0]
+            if nz.size == 0: continue
+            pr = r + nz[0]
+            if pr != r: A[[r, pr]] = A[[pr, r]]
+            A[r] = A[r] * pow(int(A[r, c]), p - 2, p) % p
+            rows = np.nonzero(A[:, c])[0]; rows = rows[rows != r]
+            if rows.size: A[rows] = (A[rows] - np.outer(A[rows, c], A[r])) % p
+            piv.append(c); r += 1
+        return A, piv
+    while col < C and r < R:
+        top = min(col + nb, C); prow = r; width = top - col
+        Z = np.zeros((R, width), dtype=np.int64)     # new_row_i = old_row_i + Z[i] . (original pivot rows)
+        prows = []
+        for c in range(col, top):
+            if r >= R: break
+            nz = np.nonzero(A[r:, c])[0]
+            if nz.size == 0: continue
+            pr = r + nz[0]
+            if pr != r:                               # a swap is a permutation, not of the form I + U E: do it now,
+                A[[r, pr]] = A[[pr, r]]; Z[[r, pr]] = Z[[pr, r]]      # to the whole row, and to the record
+            k = len(prows); prows.append(r)
+            sc = pow(int(A[r, c]), p - 2, p)
+            A[r, col:top] = A[r, col:top] * sc % p
+            Z[r] = Z[r] * sc % p; Z[r, k] = (Z[r, k] + sc - 1) % p    # scaling row r: I + (s-1) e_r e_r^T
+            rows = np.nonzero(A[:, c])[0]; rows = rows[rows != r]
+            if rows.size:
+                m = A[rows, c].copy()
+                A[np.ix_(rows, np.arange(col, top))] = (A[np.ix_(rows, np.arange(col, top))]
+                                                        - np.outer(m, A[r, col:top])) % p
+                Z[rows] = (Z[rows] - np.outer(m, Z[r])) % p
+                Z[rows, k] = (Z[rows, k] - m) % p
+            piv.append(c); r += 1
+        if prows and top < C:                          # ---- one product brings the trailing block up to date
+            S = A[np.array(prows), top:].copy()        # still the ORIGINAL rows: nothing deferred has touched them
+            A[:, top:] = (A[:, top:] + gemm_mod(p, Z[:, :len(prows)], S)) % p
+        col = top
     return A, piv
 
 def rank_mod(A, p):
