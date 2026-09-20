@@ -1,5 +1,5 @@
 """Sequential precompute of engine colours at points for every catalogue knot without a certified rec_C, one knot at a
-time, everything in the store (out/jonesrec.h5): honest values to --honest (skein engine, exact, for the certificates),
+time, everything in the store (out/jonesrec.sqlite): honest values to --honest (skein engine, exact, for the certificates),
 then J at --points Kauffman points per prime for --primes primes up to --nmax colours.  Nothing is recomputed: points
 and colours already in the store are reused and extended.  Order: two-bridge knots (plat, cheap) by crossing number,
 then 3-braid knots (Markov, ~N^3 per colour), unsupported knots are listed and skipped.

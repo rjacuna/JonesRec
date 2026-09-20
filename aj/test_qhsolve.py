@@ -185,7 +185,7 @@ def test_calibration():
         db = JDB()
     except Exception as e:
         print("  %-12s skipped (%s)" % ('calibration', e)); return
-    ratios = []
+    ratios = []; skipped = []
     for knot in ('5_1', '6_1', '6_2', '6_3', '7_1', '7_2', '7_3', '7_4', '7_5', '7_6', '7_7', '8_1', '8_2', '8_3', '8_4', '9_1'):
         try:
             u, meta = db.op(knot, 'C')
@@ -196,11 +196,13 @@ def test_calibration():
             nwin = min(len(C) - meta['ord'], len(cells) + qh.NUSE_EXTRA)
             band, ok = qh.predict_band(C, cells, nwin)
             if ok: ratios.append((knot, (band[1] - band[0] + 1) / tw))
-        except Exception: continue
+        except Exception as e:
+            skipped.append((knot, type(e).__name__))      # count them: silently skipping turns this check off
     if not ratios:
         print("  %-12s skipped (no certified operators in the store)" % 'calibration'); return
+    if skipped: print("  %-12s %d knot(s) skipped: %s" % ('calib skips', len(skipped), skipped[:4]))
     worst = min(ratios, key=lambda t: t[1])
-    check('calibration', worst[1] >= 1.0,
+    check('calibration', worst[1] >= 1.0 and not skipped,
           '%d operators, ratio %.2f (%s) to %.2f, median %.2f' % (
               len(ratios), worst[1], worst[0], max(r for _, r in ratios), sorted(r for _, r in ratios)[len(ratios) // 2]))
 

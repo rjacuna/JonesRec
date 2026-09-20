@@ -150,6 +150,9 @@ def interp_weights(u, p, ntt=None, tree=None):
     """1 / m'(u_i) for m = prod (x - u_i): the part of interpolation that depends only on the points."""
     u = np.asarray(u, dtype=np.int64)
     if tree is None: tree = subproduct_tree(u, p, ntt)
+    if len(set(int(x) % p for x in u)) != len(u):
+        raise ValueError("fastinterp: the evaluation points must be distinct; m'(u_i) vanishes on a repeat and the "
+                         "interpolation would return silent garbage")
     m = tree[-1][0]
     deriv = (np.arange(1, len(m), dtype=np.int64) * m[1:]) % p
     d = multipoint_eval(deriv, u, p, tree, ntt)

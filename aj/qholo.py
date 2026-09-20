@@ -559,15 +559,19 @@ def cmd_precompute(a):
     J, meta = load_J(a.knot); mmax = 3 * a.nmax + 4
     primes = PRIMES[:a.primes]
     chunk = a.chunk or a.points
-    # The point stream is deterministic in (prime, seed), so a machine can take its own slice of it with no
-    # coordinator and no shared state: shard i of k computes every k-th point.  The slices are disjoint and cover
-    # the whole set, and since each point's colours are written as their own immutable block, the results merge by
-    # union whatever order they arrive in.
+    # The point stream is deterministic in (prime, seed, NMAX) -- not just (prime, seed), because kauffman_points
+    # rejects a point whose q has order below 3*nmax+4, so a larger nmax yields a different stream.  Shards must
+    # therefore agree on --nmax as well as --points, or they compute different point sets and merge into a union
+    # that covers neither.  Given that, shard i of k takes every k-th point with no coordinator and no shared
+    # state: the slices are disjoint and cover the set, and each point's colours are an immutable block, so the
+    # results merge by union in any order.
     shard = None
     if a.shard:
         i, k = (int(x) for x in a.shard.split('/'))
         if not (0 <= i < k): raise SystemExit("--shard i/k needs 0 <= i < k")
         shard = (i, k)
+        print("  shard %d of %d: every shard of this run MUST use the same --nmax (%d) and --points (%d), or the "
+              "point streams differ" % (i, k, a.nmax, a.points), flush=True)
     gpu = os.environ.get('MJ_BACKEND', 'numpy').lower() in ('mlx', 'cupy')
     # Points are independent, so the work is parallel to whatever width the machine has: one process per prime, and
     # within each of those a pool over the batches.  Sizing it by the prime count alone leaves a large machine idle --

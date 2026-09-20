@@ -182,19 +182,53 @@ def batched_nullspace(M, p):
     """Nullspaces of a batch of matrices M (K, R, C) mod p sharing the generic pivot profile (points are generic).
     Returns (basis (K, dim, C), alive mask): points whose profile deviates from the majority are marked dead."""
     A = M % p; K, R, C = A.shape; piv = []; r = 0; alive = np.ones(K, dtype=bool); idx = np.arange(K)
-    for col in range(C):
-        if r >= R: break
-        nz = A[:, r:, col] != 0; has = nz.any(axis=1)
-        if has.sum() * 2 <= K:                                   # majority: free column
-            alive &= ~has; continue
-        alive &= has
-        pr = r + nz.argmax(axis=1); pr = np.where(has, pr, r)
-        rowr = A[idx, r].copy(); A[idx, r] = A[idx, pr]; A[idx, pr] = rowr
-        inv = inv_mod(np.where(A[:, r, col] == 0, 1, A[:, r, col]), p)
-        A[:, r] = A[:, r] * inv[:, None] % p
-        f = A[:, :, col].copy(); f[:, r] = 0
-        A = (A - f[:, :, None] * A[:, r, :][:, None, :]) % p
-        piv.append(col); r += 1
+    if R * C < BLOCK_MIN:                      # maintaining the record costs about what it defers; see rref_mod
+        for col in range(C):
+            if r >= R: break
+            nz = A[:, r:, col] != 0; has = nz.any(axis=1)
+            if has.sum() * 2 <= K: alive &= ~has; continue
+            alive &= has
+            pr = r + nz.argmax(axis=1); pr = np.where(has, pr, r)
+            rowr = A[idx, r].copy(); A[idx, r] = A[idx, pr]; A[idx, pr] = rowr
+            inv = inv_mod(np.where(A[:, r, col] == 0, 1, A[:, r, col]), p)
+            A[:, r] = A[:, r] * inv[:, None] % p
+            f = A[:, :, col].copy(); f[:, r] = 0
+            A = (A - f[:, :, None] * A[:, r, :][:, None, :]) % p
+            piv.append(col); r += 1
+        pset = set(piv); free = [c for c in range(C) if c not in pset]
+        B = np.zeros((K, len(free), C), dtype=np.int64)
+        for t, fcol in enumerate(free):
+            B[:, t, fcol] = 1
+            for i, pc in enumerate(piv): B[:, t, pc] = (-A[:, i, fcol]) % p
+        return B, alive
+    nb = PANEL
+    col0 = 0
+    while col0 < C and r < R:
+        top = min(col0 + nb, C); Z = np.zeros((K, R, top - col0), dtype=np.int64); prows = []
+        for col in range(col0, top):
+            if r >= R: break
+            nz = A[:, r:, col] != 0; has = nz.any(axis=1)
+            if has.sum() * 2 <= K:                                   # majority: free column
+                alive &= ~has; continue
+            alive &= has
+            pr = r + nz.argmax(axis=1); pr = np.where(has, pr, r)
+            # the swap is a permutation, and a different one per point: apply it now, to the whole row and to the
+            # record, so that everything deferred below is of the form I + U E (see BlockedElimination.lean)
+            rowr = A[idx, r].copy(); A[idx, r] = A[idx, pr]; A[idx, pr] = rowr
+            zrow = Z[idx, r].copy(); Z[idx, r] = Z[idx, pr]; Z[idx, pr] = zrow
+            k = len(prows); prows.append(r)
+            inv = inv_mod(np.where(A[:, r, col] == 0, 1, A[:, r, col]), p)
+            A[:, r, col0:top] = A[:, r, col0:top] * inv[:, None] % p
+            Z[:, r] = Z[:, r] * inv[:, None] % p; Z[:, r, k] = (Z[:, r, k] + inv - 1) % p
+            f = A[:, :, col].copy(); f[:, r] = 0
+            A[:, :, col0:top] = (A[:, :, col0:top] - f[:, :, None] * A[:, r, col0:top][:, None, :]) % p
+            Z = (Z - f[:, :, None] * Z[:, r, :][:, None, :]) % p
+            Z[:, :, k] = (Z[:, :, k] - f) % p
+            piv.append(col); r += 1
+        if prows and top < C:                    # one batched product brings the trailing block up to date
+            S = A[:, np.array(prows), top:]
+            A[:, :, top:] = (A[:, :, top:] + gemm_mod(p, Z[:, :, :len(prows)], S)) % p
+        col0 = top
     pset = set(piv); free = [c for c in range(C) if c not in pset]
     B = np.zeros((K, len(free), C), dtype=np.int64)
     for t, fcol in enumerate(free):
@@ -223,6 +257,9 @@ def _vandermonde_fast(q, Y, es, p):
     q^es[0] turns the Laurent fit into an ordinary polynomial interpolation of degree < len(es)."""
     import fastinterp as fi
     n = len(es); u = q[:n] % p
+    if n > 1 and any(es[i + 1] - es[i] != 1 for i in range(n - 1)):
+        raise ValueError("_vandermonde_fast needs consecutive exponents: it divides by q^es[0] to turn the Laurent "
+                         "fit into an ordinary interpolation of degree < len(es)")
     ntt = fi._ntt_for(p)
     shift = inv_mod(pow_mod(u, es[0], p) if es[0] >= 0 else pow_mod(inv_mod(u, p), -es[0], p), p)
     tree = fi.subproduct_tree(u, p, ntt); si = fi.interp_weights(u, p, ntt, tree)
@@ -489,7 +526,7 @@ def ref_candidates(basis, cells, p):
     if not out: raise RuntimeError("kernel vector vanishes on every cell")
     return out
 
-def best_reference(p, qg, V, cands, cells, verbose=True, nwit=3, hold=24):
+def best_reference(p, qg, V, cands, cells, verbose=True, nwit=3, hold=24):   # see the note on the cap at the call site
     """Choose the reference cell by MEASURING it rather than by its position.  This is the default: on 8_2 it found a
     reference needing a degree-136 denominator and finished in 146 s, where taking the first positional candidate and
     clearing whatever denominator it carried had not converged at 681 points per prime.  Normalising the kernel vector by cell c
@@ -638,7 +675,14 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
             if ref is None:
                 cands = ref_candidates(V[0], cells, p)
                 if ref_mode == 'measured':
+                    # Look past the first sixteen candidates when none of them is a monomial.  A reference whose
+                    # witness denominators have degree 0 IS a monomial of the operator, and it makes the ratios
+                    # Laurent, which avoids denominator clearing and the band oscillation that follows it -- 7_7's
+                    # Ahat settles for a degree-1 reference and spends most of its time on exactly that.  The scan
+                    # stops at the first degree-0 candidate, so widening the list is free when one is found early
+                    # and bounded when it is not.
                     ref, sc = best_reference(p, qg, V, cands[:16], cells, verbose)
+                    if sc: ref, sc = best_reference(p, qg, V, cands[:64], cells, verbose)
                     # a reference measured to give Laurent ratios (denominator degree 0) is a monomial of the operator:
                     # there is then nothing to gain from switching, and every switch throws the band away and restarts
                     refs = [ref] if sc == 0 else [ref] + [c for c in cands if c != ref]

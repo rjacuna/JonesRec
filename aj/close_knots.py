@@ -4,7 +4,7 @@ colours and try once more.  Colours are the expensive resource, so nothing is ex
 
     sage -python aj/close_knots.py [--only 8_6,9_13] [--extend 600] [--max-order 18] [--max-degree 34] [--procs 3]
 
-Every result lands in the store (out/jonesrec.h5) through aj/qholo.py; this driver only sequences the attempts and
+Every result lands in the store (out/jonesrec.sqlite) through aj/qholo.py; this driver only sequences the attempts and
 prints one line per knot."""
 import os as _env   # cap BLAS threads BEFORE numpy loads: this driver calls the engine in-process, and
 for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):

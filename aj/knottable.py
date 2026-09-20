@@ -48,6 +48,9 @@ def presentation(knot, rows=None):
         if b is None: raise LookupError("%s: no bridge position found" % knot)
         word, bottom, top, nb, wr = b
         return word, 2 * nb, 'plat2b', {'bottom': bottom, 'top': top, 'writhe': wr}
+    # falling off the loop means the knot is not in the catalogue; returning None here gave the caller a
+    # TypeError at the unpack, three frames from the actual problem
+    raise LookupError("%s is not in the catalogue" % knot)
 
 if __name__ == '__main__':
     from jdb import JDB
