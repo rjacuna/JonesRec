@@ -401,6 +401,21 @@ def points_status(knot, primes):
     from jdb import JDB
     db = JDB(); return {p: db.points_status(knot, p) for p in primes}
 
+def deepest_depth(knot, p, n=2):
+    """Colours available at the n-th DEEPEST stored point.
+
+    Detection uses two points and needs them deep: the degree horizon of the corner search is
+    (colours - order - MARGIN)/(order + 1) - 1, so it is the depth of those two that decides whether a corner is
+    reachable at all.  Sizing the sequence by points_status -- the depth EVERY point has -- throws that away.  8_5
+    holds two points at 781 colours and the rest at 472; at 472 the horizon for order 18 is degree 22 and its
+    corner at degree 36 cannot be seen, so the search returns nothing while the data to find it sits in the store."""
+    from jdb import JDB
+    import numpy as _np
+    a, J = JDB().points(knot, p)
+    if a is None or not a.shape[0]: return 0
+    d = _np.sort(_np.where((J < 0).any(axis=0), (J < 0).argmax(axis=0), J.shape[0]))[::-1]
+    return int(d[min(n, len(d)) - 1])
+
 
 # ----------------------------------------------------------------------------------------------------------------------
 # the two sequences worth solving
@@ -466,7 +481,10 @@ class JonesSequence(qh.Sequence):
 # ----------------------------------------------------------------------------------------------------------------------
 def cmd_recC(a):
     J, meta = load_J(a.knot); NJ = len(J)
-    stored = max([v[0] for v in points_status(a.knot, PRIMES[:1]).values()] or [0])
+    # the DEEPEST two points, not the shallowest: detection only uses two, and their depth is what bounds the
+    # degree horizon (see deepest_depth).  The extraction is sized separately, by restrict(), and capped down.
+    stored = max(max([v[0] for v in points_status(a.knot, PRIMES[:1]).values()] or [0]),
+                 deepest_depth(a.knot, PRIMES[0], 2))
     nmax = max(a.nmax, NJ, stored)          # start from the colours the store already holds, not from the honest count
     print("%s: %d honest J values%s" % (a.knot, NJ, '' if nmax == NJ else ', skein engine to N=%d' % nmax), flush=True)
     t0 = time.time(); C_exact = habiro_C_exact(J); print("  exact C(0..%d) in %.0fs" % (NJ - 1, time.time() - t0), flush=True)
@@ -557,6 +575,9 @@ def cmd_precompute(a):
     longer active") and abort.  A Pool whose worker aborts in C++ never returns, so that failure used to hang the
     parent instead of reporting; ProcessPoolExecutor raises BrokenProcessPool instead."""
     J, meta = load_J(a.knot); mmax = 3 * a.nmax + 4
+    # points_for, not kauffman_points: it re-validates and REUSES what the store already holds, deepest first, and
+    # only tops up from the deterministic stream.  kauffman_points regenerates from scratch against mmax = 3*nmax+4,
+    # so a run at a different --nmax could pick a different set and recompute points already on disk.
     primes = PRIMES[:a.primes]
     chunk = a.chunk or a.points
     # The point stream is deterministic in (prime, seed, NMAX) -- not just (prime, seed), because kauffman_points
@@ -590,7 +611,7 @@ def cmd_precompute(a):
         if gpu and a.primes > 1: print("  %s backend: %d primes run in this process (a GPU is not forkable)"
                                        % (os.environ.get('MJ_BACKEND'), a.primes), flush=True)
         for p in primes:
-            ap = shard_points(kauffman_points(p, a.points, mmax, seed=1), shard)
+            ap = shard_points(points_for(a.knot, p, a.points, a.nmax), shard)   # reuse stored points
             J_at_points(a.knot, J, meta, p, ap, a.nmax, per, chunk=chunk, mem_budget=budget); print("  p=%d done" % p, flush=True)
         return
     from concurrent.futures import ProcessPoolExecutor
@@ -607,7 +628,7 @@ def _precompute_one(args):
     budget = args[5] if len(args) > 5 else None; per = args[6] if len(args) > 6 else 1
     shard = args[7] if len(args) > 7 else None
     J, meta = load_J(knot); mmax = 3 * nmax + 4
-    ap = shard_points(kauffman_points(p, points, mmax, seed=1), shard)
+    ap = shard_points(points_for(knot, p, points, nmax), shard)                 # reuse stored points
     J_at_points(knot, J, meta, p, ap, nmax, per, chunk=chunk, mem_budget=budget); return p
 
 
