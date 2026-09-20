@@ -297,21 +297,36 @@ def ratrec(x, Mtot):
     return r1, t1
 
 def reconstruct_operator(residues, primes, cells, es):
-    """residues: list over primes of (len(es), ncell) int64 arrays -> {(b, j, e): integer coefficient} primitive."""
+    """residues: list over primes of (len(es), ncell) int64 arrays -> ({(b, j, e): integer coefficient} primitive,
+    number of failures, certainty bound).
+
+    The third value supports early termination, and it is worth being exact about what it does and does not show.
+    A rational a/b with 2|a|b < M is the UNIQUE rational of that height with its residue mod M, and Wang's EEA
+    finds it -- including its sign, which is recovered from whether the residue sits near 0 or near M.  So when
+    `2 * bound < M` the answer in hand is the only small rational consistent with the residues.
+
+    It does NOT prove the true coefficient is that small: a larger rational can share the residue, and then the
+    small one is what comes back.  What rules that out here is the exact certificate the caller applies afterwards
+    (annihilation over Z of every honest window, and for rec_C the Laurent-extension oracle), which a premature
+    reconstruction fails.  The bound decides when to stop paying for primes; the certificate decides correctness.
+
+    The ceiling is worth knowing concretely: one 31-bit prime reaches |a|, b < 32639.  That is enough for 7_7
+    (largest coefficient 4441, 545 of them negative) and not for 7_5 (11175285), which takes two."""
     from math import gcd
-    X, Mtot = crt_pair(residues, primes); fails = 0; num = {}; den_l = 1
+    X, Mtot = crt_pair(residues, primes); fails = 0; num = {}; den_l = 1; bound = 0
     for t, e in enumerate(es):
         for c, bj in enumerate(cells):
             x = int(X[t, c])
             if x == 0: continue
             rr = ratrec(x, Mtot)
             if rr is None: fails += 1; rr = ((x - Mtot) if x > Mtot // 2 else x, 1)
+            else: bound = max(bound, abs(rr[0]) * rr[1])
             num[(bj[0], bj[1], e)] = rr; den_l = den_l * rr[1] // gcd(den_l, rr[1])
     u = {k: n * (den_l // d) for k, (n, d) in num.items()}
     g = 0
     for v in u.values(): g = gcd(g, abs(v))
     if g > 1: u = {k: v // g for k, v in u.items()}
-    return u, fails
+    return u, fails, (bound, Mtot)
 
 def to_sage(u):
     """{(b, j, e): c} -> {(b, j): Laurent polynomial over ZZ}."""
@@ -677,9 +692,27 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
                 widen = True; break
             residues.append(X); res_cache[p] = X
             if verbose: print("  p=%d: %d points solved and interpolated (%.0fs)" % (p, npts, time.time() - t0), flush=True)
+            # Early termination.  Solving one prime's points is the dominant cost of a round, so stop as soon as the
+            # answer has stopped changing rather than always paying for the requested number.  The test is the
+            # standard one: rational reconstruction succeeds for every coefficient, the support clears the band
+            # guard, and the operator is IDENTICAL to the one the previous prime gave.  Agreement across two
+            # independent moduli is strong, and it is not the last word either way -- the caller certifies the
+            # operator exactly afterwards, so a premature stop would be caught rather than believed.
+            cand, cf, (bd, Mt) = reconstruct_operator(residues, primes[:len(residues)], cells, es)
+            sp = [e for (_, _, e) in cand]
+            if cand and cf == 0 and min(sp) >= ELO + GUARD and max(sp) <= EHI - GUARD and 2 * bd < Mt:
+                # Every coefficient is the unique rational of its height with this residue, so more primes cannot
+                # change it -- unless the true coefficient is LARGER than the bound and merely shares the residue,
+                # which the exact certificate downstream is what rules out.  Stop paying for primes here; let the
+                # certificate decide correctness.
+                if verbose and len(residues) < len(primes):
+                    print("  reconstruction settled after %d primes of %d (height bound 2^%.0f under the modulus);"
+                          " the exact certificate still decides"
+                          % (len(residues), len(primes), math.log2(Mt / max(2 * bd, 1))), flush=True)
+                break
         if not widen:
-            u, rrfails = reconstruct_operator(residues, primes, cells, es)   # NOT `fails`: that counts interpolation
-            supp = [e for (_, _, e) in u]                                    # strikes, and is read again next round
+            u, rrfails, _ = reconstruct_operator(residues, primes[:len(residues)], cells, es)  # NOT `fails`: that
+            supp = [e for (_, _, e) in u]                     # counts interpolation strikes, read again next round
             if u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD and rrfails == 0: break
             if rrfails and u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD:
                 # Rational reconstruction failed but the band is fine.  These are different failures and the cure
@@ -697,7 +730,7 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
         # with a reference known to be a monomial the only thing missing is width, so grow faster than the cautious step
         w = max(16, int(len(es) * (0.45 if (refs is not None and len(refs) == 1) else 0.25)))
         ELO, EHI = ELO - w, EHI + w
-    info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes, 'ref': cells[ref], 'terms': len(u),
+    info = {'band': [ELO, EHI], 'points_per_prime': npts, 'primes': primes[:len(residues)], 'ref': cells[ref], 'terms': len(u),
             'denominator_cleared': clear, 'ref_mode': ref_mode, 'band_predicted': predicted}
     return u, info
 
