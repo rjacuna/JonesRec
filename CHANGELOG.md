@@ -14,6 +14,80 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.3.1 — 2026-09-20
+
+All nineteen operators reproduce; the full regression goes from 6449 s of work to 2305 s, **2.80x**, and this time
+the speed-up lands exactly where the mechanism predicts.
+
+| knot | before | now | |  | knot | before | now | |
+|---|---|---|---|---|---|---|---|---|
+| 7_6 | 2847 s | 879 s | 3.24x | | 8_2 | 459 s | 177 s | 2.59x |
+| 7_5 | 1328 s | 428 s | 3.10x | | 7_7 | 435 s | 172 s | 2.53x |
+| 8_4 | 838 s | 313 s | 2.68x | | 8_3 | 346 s | 154 s | 2.25x |
+
+The six expensive knots gain 2.25–3.24x and the small ones are flat, which is precisely the profile of the change
+below: 2.6–3.6x measured on the shapes those six build, and no blocking at all below the threshold.
+
+### Correcting v1.3.0's headline
+
+**v1.3.0's "3.14x, 40x on 7_6" was inflated by store state, not earned by the code.** Cross-run regression timings
+are not a valid version comparison: the extraction path depends on the stored point set, and every run mutates it.
+Controlled test on one store, 7_7's Ahat: v1.3.0's code **exceeded 1500 s and did not finish**, where the code here
+takes 172 s. Version comparisons need a frozen store snapshot; the v1.3.0 table should be read with that caveat.
+
+### The blocked elimination was only half done
+
+`batched_nullspace` is a separate implementation from `rref_mod`, and it is where the large Ahat knots spend their
+time — which is why 8_2, 8_3 and 8_4 gained only 1.1x in v1.3.0 while that work was described as finished. It is
+now blocked by the same argument and the same proof in `lean/JonesRec/BlockedElimination.lean`: the panel's
+transformation is `I + U E`, `U` is accumulated rather than read off the reduced columns, and the per-point row
+swaps are applied immediately because a permutation is not of that shape. Bit-identical on real solver matrices.
+
+### Two control-flow bugs of my own making
+
+`fails` counts CONSECUTIVE rounds in which interpolation failed and drives two escalations. The old code reset it
+by accident, via `reconstruct_operator`'s unrelated return value landing in the same name. Removing that clobber
+left it accumulating across *successful* rounds, so the escalations fired on noise — 10–39x slower on 7_5, 7_6 and
+7_7. Scoping it per band instead removed the escalation entirely and made 7_7 widen without limit. It resets when
+a round succeeds, which is what "consecutive" meant.
+
+`points_for` took stored points in whatever order the store returned, choosing an arbitrary subset rather than the
+best-computed one: for 7_7 at 300 colours, 149 under-computed points selected while 351 deep enough ones sat
+unused. Engine time paid to avoid reading data already on disk, and worse every run, since each run adds points
+only as deep as it needed. Deepest first now.
+
+### Reconstruction: stop when the height bound says more primes cannot help
+
+A rational `a/b` with `2|a|b < M` is the unique rational of that height with its residue mod `M`, and Wang's EEA
+finds it, **sign included** — the sign comes from whether the residue sits near 0 or near `M`. `reconstruct_operator`
+returns the largest `|numerator| * denominator` it produced, and the extraction stops adding primes once twice that
+is under the modulus. Seven knots finish on ONE 31-bit prime instead of three, because their coefficients (9 to
+4441) sit far below that prime's ceiling of 32639; 7_7's operator has 545 negative coefficients out of 1079 and
+reconstructs exactly. 7_5 and 7_6 take two, as they must, at 11175285 and 602428.
+
+Precisely what the bound shows: the answer is the only *small* rational consistent with the residues. It does not
+prove the true coefficient is small — a larger one could share the residue. The exact certificate downstream is
+what rules that out. The bound decides when to stop paying for primes; the certificate decides correctness.
+
+Relatedly, a rational-reconstruction failure now **adds a prime** instead of widening the interpolation band. Those
+are different failures with opposite cures, and the old response could not fix the one it was given.
+
+### Also
+
+The exact certificate is 4–10x faster, by factoring the sum by shift before multiplying: one product per shift
+rather than one per cell, since `q^{jk}` is an exponent shift. Same sum, reassociated. It was never the bottleneck,
+contrary to what v1.3.0's notes implied.
+
+`best_reference` looked at sixteen candidates; it now looks at sixty-four when none of those is a monomial, since a
+degree-0 reference avoids the denominator clearing that is most of 7_7's cost. `knottable.presentation` returned
+`None` for an unknown knot; `fastinterp` returned silent garbage on repeated points; `_vandermonde_fast`'s
+consecutive-exponent requirement was unchecked; `test_calibration` swallowed exceptions and could turn the suite's
+strongest check off silently; a row-degree scan was a Python double loop 58x slower than one vectorised operation;
+and the `--shard` note claimed the point stream depends on `(prime, seed)` when it also depends on `nmax`, so
+shards disagreeing on that would compute different points and merge into a union covering neither.
+
+---
+
 ## v1.3.0 — 2026-09-20
 
 Re-deriving all nineteen certified operators went from 7280 s of work to 2322 s, **3.14x**, with every one of the
