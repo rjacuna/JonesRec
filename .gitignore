@@ -1,10 +1,11 @@
 *.sage.py
-out/*.log
 __pycache__/
-out/ladder/ck_*
+lean/.lake/
+out/*.log
 out/*_cjones_ext.json
-out/qholo/*.npz
 out/jonesrec.h5
 out/jonesrec.sqlite*
 out/jonesrec_ops.sqlite*
-lean/.lake/
+out/ladder/ck_*
+out/qholo/*.npz
+out/snapshots/
