@@ -667,8 +667,11 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
                 Y, degD = cl
                 if degD > EHI - band0[1]:           # first time (or a larger denominator): make room for the numerators
                     ELO, EHI = band0[0] - degD, band0[1] + degD; widen = 'reset'; break
-            # every point solved is used: the first npts fit the band, the rest become held-out checks
-            X, ok = vandermonde_solve(qg, Y, es, p)
+            # Eight held-out points, not the whole oversample.  Passing every solved point makes the residual
+            # check stricter, but a wrong fit already survives eight random points with probability about p^-8,
+            # which is 10^-75 here -- there is no confidence left to buy, and the extra residual arithmetic is
+            # not free.  (Measured: it was not the cause of the 7_7 slowdown either, so it buys nothing at all.)
+            X, ok = vandermonde_solve(qg[:npts], Y[:npts], es, p)
             if not ok and not clear and fails >= 1:
                 # The ratios are not Laurent with this reference cell, which means it is not a monomial of the operator:
                 # reconstruct the denominator they share and clear it.  That reconstruction needs about twice its own
@@ -711,6 +714,14 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
                           % (len(residues), len(primes), math.log2(Mt / max(2 * bd, 1))), flush=True)
                 break
         if not widen:
+            # Interpolation succeeded for every prime this round, so the reference cell is doing its job: the
+            # strike count starts again.  `fails` counts CONSECUTIVE failed rounds, and it drives two escalations
+            # (clear the denominator at 1, abandon the reference cell at 3) that must not be reached by adding up
+            # unrelated failures from before a widening that fixed them.  The old code got this reset by accident,
+            # via reconstruct_operator's unrelated return value landing in the same name; removing that clobber
+            # without restoring the reset cost 10-39x on 7_5, 7_6 and 7_7, and scoping the counter per band
+            # instead removed the escalation altogether and made 7_7 widen without limit.
+            fails = 0
             u, rrfails, _ = reconstruct_operator(residues, primes[:len(residues)], cells, es)  # NOT `fails`: that
             supp = [e for (_, _, e) in u]                     # counts interpolation strikes, read again next round
             if u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD and rrfails == 0: break

@@ -124,11 +124,20 @@ def points_for(knot, p, count, nmax, seed=1):
     makes growth cheap -- a kept point needs only the colours it is missing, never the ones already computed."""
     from jdb import JDB
     mmax = 3 * nmax + 4
-    a_st, _ = JDB().points(knot, p)
+    a_st, J_st = JDB().points(knot, p)
     keep = []
     if a_st is not None and a_st.shape[0]:
         ok = order_ok(pow_mod(a_st % p, p - 1 - 4, p), p, mmax)
-        keep = [int(a) for a, o in zip(a_st, ok) if o]
+        # DEEPEST FIRST.  The store holds points at many depths, and extending a shallow one costs engine time
+        # while a fully computed one costs nothing.  Taking them in stored order picked an arbitrary subset: for
+        # 7_7 at 300 colours that was 149 short points chosen while 351 deep enough ones sat unused, and it gets
+        # worse every run, because each run adds points only as deep as it needed.  That is engine work paid to
+        # avoid reading data already on disk.
+        depth = np.where((J_st < 0).any(axis=0), (J_st < 0).argmax(axis=0), J_st.shape[0]) if J_st is not None \
+            else np.zeros(a_st.shape[0], dtype=np.int64)
+        cand = [(int(d), int(a)) for a, o, d in zip(a_st, ok, depth) if o]
+        cand.sort(key=lambda t: -t[0])
+        keep = [a for _, a in cand]
     out = keep[:count]; seen = set(out)
     if len(out) < count:
         for a in kauffman_points(p, count + len(keep), mmax, seed):
