@@ -101,3 +101,11 @@ theorem add_multiple_form (i l : m) (j : k) (c : R) :
 end Elementary
 
 end JonesRec.BlockedElimination
+
+-- No `sorry`: these print only Lean's standard axioms.
+#print axioms JonesRec.BlockedElimination.blocked_update
+#print axioms JonesRec.BlockedElimination.mulOfForm
+#print axioms JonesRec.BlockedElimination.ofForm_prod
+#print axioms JonesRec.BlockedElimination.prod_blocked_update
+#print axioms JonesRec.BlockedElimination.scale_row_form
+#print axioms JonesRec.BlockedElimination.add_multiple_form

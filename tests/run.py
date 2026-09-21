@@ -15,6 +15,9 @@ Five layers, cheapest first:
              closures against the braid closure (skein/test_identities.py)
   external   stored colours against Sage's colored_jones_polynomial and against the exact Q(A) engine
              (skein/test_external.py)
+  lean       the fast engine against its executable Lean specification, number for number at a point of GF(65537):
+             lean/JonesRec/Engine/Algorithm.lean defines the whole per-colour computation and proves its
+             optimisations; this layer checks that the Python computes the same values (skein/test_lean_engine.py)
 
 The external layer is the one that needs a budget: Sage's implementation is exponentially slower than ours, so beyond
 about six colours on a two-bridge knot -- and at all on 7_4 -- it cannot answer within any sensible time.  --seconds is
@@ -29,6 +32,7 @@ ap.add_argument('--seconds', type=int, default=20, help='per-colour budget for t
 ap.add_argument('--knots', default='3_1,4_1,5_1,5_2,6_1', help='knots the external verifier is asked about')
 ap.add_argument('--quick', action='store_true', help='unit checks only')
 ap.add_argument('--skip-external', action='store_true')
+ap.add_argument('--skip-lean', action='store_true', help='skip the engine-vs-Lean-specification comparison (needs the Lean toolchain)')
 a = ap.parse_args()
 cols = [str(n) for n in range(1, a.colours + 1)]
 
@@ -38,6 +42,8 @@ if not a.quick:
                ('points', ['skein/test_identities.py'] + cols)]
     if not a.skip_external:
         layers += [('external', ['skein/test_external.py', '--seconds', str(a.seconds), '--knots', a.knots])]
+    if not a.skip_lean:
+        layers += [('lean', ['skein/test_lean_engine.py'])]
 
 fails = []
 for name, cmd in layers:

@@ -2,3 +2,8 @@ import JonesRec.QuantumInteger
 import JonesRec.SixJ
 import JonesRec.KauffmanLins
 import JonesRec.BlockedElimination
+import JonesRec.Engine.TraceWord
+import JonesRec.Engine.SigmaPower
+import JonesRec.Engine.RowRecurrence
+import JonesRec.Engine.Bridge
+import JonesRec.Engine.Algorithm

@@ -14,6 +14,77 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.4.0 — 2026-09-21
+
+The engine's algorithm is formalised: what `skein/modjones.py` does to produce one colour is now a set of Lean
+definitions with the optimisations it makes proved as theorems, and a differential test shows the Python computes the
+same numbers as those definitions, number for number. Nothing about a knot is changed by this release; it is the
+correctness argument for the code that was already there.
+
+### What is proved (`lean/JonesRec/Engine/`, 14 theorems, standard axioms only, no `sorry`)
+
+* **The 6j tables by the row recurrence** (`RowRecurrence.lean`) — `sixj_rows_fast`, row for row. Given the one
+  published fact the construction rests on — the Casimir of strands (2, 3) is tridiagonal in the fusion basis, so the
+  three-term coefficients are column-independent — `rowsRec_eq` says the table the construction produces (sample
+  columns, Cramer solve, propagation, verification column, fallbacks) equals the directly computed one, every row
+  and every column, whichever branch each row took. Along the way: with a nonsingular sample system Cramer's rule
+  returns the true coefficients (`cramerCoeff_eq`, uniqueness); the engine's `Da == 0` guard is exactly the
+  vanishing of the leading coefficient (`Da_eq`); and the column scaling the fast path applies afterwards leaves
+  the recurrence unchanged (`rec_colscale`). Consequence worth stating: the verification column can only fail if
+  the assumption or the arithmetic fails. It guards those, not the algebra.
+* **σ₂ to any power in one product** (`SigmaPower.lean`, `Bridge.lean`) — `σ₂ʳ = U diag(tʳ·g) Uᵀ diag(D)` for
+  every `r ≥ 1`, and the hypothesis it needs is the 6j inverse relation of `SixJ.lean` in matrix form, so the
+  collapse holds for the generator built from any square recoupling.
+* **`trace_word`** (`TraceWord.lean`) — runs of equal letters as powers, diagonal generators carried as vectors that
+  scale rows or columns, the trace read off the last factor without forming it: equal to the trace of the plain
+  product, for every word and every basis size. The test suite had checked this on twelve words; it is now a
+  theorem.
+* **The specification runs** (`Algorithm.lean`, `Check.lean`) — quantum integers, factorials, loop values, θ, Tet,
+  the recoupling coefficients, twists, the tables (direct and by recurrence), the generators, the Markov closure and
+  the normalisation to `J(N)/[N]`, as computable definitions over any field with a chosen `A`; `sixjRec_eq` (the
+  recurrence table is the direct table); and an evaluation layer proved equal to the definitions it evaluates.
+
+### What is assumed, and what this does not show
+
+Assumed, as published Kauffman–Lins theory: tridiagonality of the Casimir (stated as `Tridiag`), and — as in
+`SixJ.lean` — the recoupling theorem and the bubble and theta moves. The Markov closure, the framing correction and
+the division by `[N]` are the definition of the algorithm's output; that this is the coloured Jones polynomial is the
+Reshetikhin–Turaev theory the Python suite checks against Sage and the exact `ℚ(A)` engine, and is not rebuilt.
+
+No theorem reaches the Python: there is no Lean semantics of numpy. The bridge from "the algorithm is verified" to
+"this code implements it" is `skein/test_lean_engine.py` (the `lean` layer of `tests/run.py`): the definitions are
+written to mirror the Python line for line so the correspondence can be audited by reading, and the test checks the
+audit — the same numbers at `p = 65537`, `A = 2376`, for every layer from `[n]` to `J(N)/[N]` on three braid words,
+16 comparisons, 17 s. That is evidence, not proof, and it is as strong as "implements" gets without a verified
+compiler. What it does not cover is where this project's bugs have actually lived: the 16-bit-limb matmul (a 21-bit
+prime takes the single-matmul route, so the production limb path is not even exercised), the batched nullspace, the
+store, the solver's control flow. Those need targeted tests against slow exact references, not Lean.
+
+### Two facts about Lean's compiler, measured because they cost an afternoon
+
+A definition whose body is `let t := …; fun i k => …` is eta-expanded and re-evaluates the `let` on **every call**,
+through a shared partial application too (20 calls: 2.63 s; the value passed explicitly: 0.16 s). And a definition
+returning a function type is expanded likewise. A `Matrix` is a function, so a lazily evaluated product of eight
+generators cost `B^8` entry evaluations per trace entry, each re-deriving the 6j table: the first run of the check
+did not finish in 40 minutes. The evaluation layer therefore carries every matrix as a value (`Tbl`), computed in
+definitions that return values, and reads it back through `ofTbl`; `ofTbl ∘ toTbl` is the identity, which is all the
+theorems need. Same check: 16.8 s.
+
+### Also
+
+* `lean/.lake/packages` is JonesRec's own APFS clone of the pinned Mathlib checkout, not a symlink into another
+  project's. The symlink shared one `lake` lock between two projects, so a build in either could hang the other's
+  `lake` without ever spawning `lean` — four hung invocations in one afternoon before the cause was found.
+* `lake build` is proofs only, 24 s from a warm cache; the `#eval`s live in `Check.lean`, outside the root import,
+  run by the test.
+* Every theorem file, `BlockedElimination.lean` included, now ends with its own `#print axioms` lines, so the
+  "standard axioms only" claim is checked inside the repo rather than asserted in this file.
+* `report.md`: an independent review of v1.3.1 — five high and six medium findings with file:line references,
+  evidence and fixes. Its first three (a discarded denominator degree, a fixed 48-point chunk, a one-prime early
+  stop with no retry path) are the next correctness work; none is changed in this release.
+
+---
+
 ## v1.3.1 — 2026-09-20
 
 All nineteen operators reproduce; the full regression goes from 6449 s of work to 2305 s, **2.80x**, and this time
