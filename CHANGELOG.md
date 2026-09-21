@@ -14,6 +14,26 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## 8_5 closed — 2026-09-22
+
+The twentieth knot, and the first whose extraction needed everything the last five releases built.
+
+* **rec_C(8_5)**: order 18, qk-degree 36, 55 329 q-monomials; annihilates all 52 honest C windows over ℤ; Laurent
+  extension holds. Three primes — the largest coefficient is 1.9×10¹⁰, beyond the two-prime ceiling of about
+  1.5×10⁹, which is what the 2047 reconstruction failures at 62 bits were saying. 7.5 hours wall on the relaunch of
+  v1.4.2, all of it the third prime's engine phase at 16 workers on 5-point batches (0.56 GB peak per worker); the
+  first two primes were in the store. The certified operator's exponent span is 644 wide against the envelope's
+  769, so the envelope never fell short on 8_5 — the 993-point band was the degree-108 denominator of the reference
+  cell, exactly as the measurement said; `test_calibration` passes on 17 operators with 8_5 included.
+* **Â(8_5)**: order 10, qN-degree 103, 97 522 q-monomials in 828 cells (the margin scan settled at margin 61
+  where the A-polynomial's estimate was 42, a ratio of 1.45, in the range the hard knots had shown); annihilates all
+  60 honest J windows exactly over ℤ. **415 seconds**, no engine at all: with rec_C certified, J is extended at
+  every point in scalar arithmetic, which is the reason the pipeline goes through rec_C. The reference cell (1, 103)
+  carried a degree-435 denominator, which the measurement reported as unknown (its witnesses were out of reach) and
+  `clear_denominator` then found at the first failure, before any widening — v1.4.2's path, working as written.
+
+---
+
 ## v1.4.2 — 2026-09-21
 
 One of v1.4.1's fixes was wrong and the relaunched 8_5 showed it within ten minutes.  The seven knots whose extractions go through denominators and reference switches (6_3, 7_3, 7_5, 7_7, 8_2, 8_3, 8_4) reproduce their certified operators, 2 of them up to a unit — a different reference cell chosen by the stricter measurement, which is a gauge, not a change; the timings of that run are not comparable, since it shared the machine with the relaunched 8_5.
