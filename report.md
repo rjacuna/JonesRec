@@ -162,7 +162,7 @@ with the packager uncommitted that cannot be checked.
 
 ### M2. The 15 % point oversample is paid at full engine depth and mostly unused — `qhsolve.py:662`, `:718`
 
-**Resolved in v1.4.1** — a flat `OVERSAMPLE = 32` points beyond the band's need.
+**Resolved in v1.4.1, reverted in v1.4.2** — the flat 32 starved `best_reference`, whose witness reconstructions need headroom proportional to the band; on 8_5 it called a reference with a degree-108 denominator a monomial and the extraction widened by 45% on the strength of it. The oversample is proportional again (15%, at least 32), and the measurement now reports a candidate only when every witness reconstructs and verifies. This finding was wrong about the consumer's needs.
 
 `seq_at(p, int(npts * 1.15) + 8)` asked the engine for 156 points beyond the 993 the band needs, at 428 colours:
 about **1 h** of this run. Its consumers are `best_reference` (fits on `n − 24` points) and `clear_denominator`

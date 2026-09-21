@@ -42,7 +42,8 @@ NUSE_EXTRA = 16      # windows beyond the cell count in an extraction system -- 
 # KernelNotALine, and a spurious annihilator is caught by the exact-annihilation certificate.
 MAX_POINTS = 2400    # widest interpolation band tried with one reference cell before switching to the next candidate
 FALLBACK_BAND = 64   # starting half-band when the degrees cannot be continued and nothing can be predicted
-OVERSAMPLE = 32      # points solved beyond the band's need, see extract_one; this was a 15% multiple
+OVERSAMPLE = 0.15    # points solved beyond the band's need, as a fraction of it (at least 32): see best_reference
+                     # for why it must scale with the band -- a flat 32 starved the reference measurement
 MIN_PRIMES = 2       # primes whose reconstructions must agree before the extraction stops adding primes
 
 
@@ -559,15 +560,21 @@ def best_reference(p, qg, V, cands, cells, verbose=True, nwit=3, hold=24):   # s
         if int((col != 0).sum()) < n - 2: continue
         Y = V * inv_mod(np.where(col == 0, 1, col), p)[:, None] % p
         wit = [w for w in range(0, ncell, step) if w != c and np.count_nonzero(Y[:, w]) > 0.9 * n][:nwit]
-        degs = []
+        degs = []; complete = True
         for w in wit:
             pts = [(int(qg[i]), int(Y[i, w])) for i in range(fit)]
             try:
                 num, den = R.lagrange_polynomial(pts).rational_reconstruction(R.prod(x - aa for aa, _ in pts), fit // 2 - 1, fit // 2 - 1)
-            except Exception: continue
+            except Exception: complete = False; break
             if all(den(int(qg[i])) != 0 and num(int(qg[i])) == Y[i, w] * den(int(qg[i])) for i in range(fit, n)):
                 degs.append(int(den.degree()))
-        if not degs: continue
+            else: complete = False; break
+        # A witness that does not reconstruct within reach is not "no evidence": it is a ratio whose numerator or
+        # denominator exceeds what these points can show, which is exactly what a non-monomial reference produces.
+        # Scoring a candidate on the witnesses that happened to be small called 8_5's reference a monomial
+        # (degree 0) on 809 points where 901 had measured 114, and the extraction then trusted it.  A candidate
+        # is measured only when every witness reconstructs and verifies; otherwise it is unknown.
+        if not complete or not degs: continue
         score = max(degs)
         if best[1] is None or score < best[1]: best = (c, score)
         if score == 0: break
@@ -679,11 +686,13 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
         residues = []; t0 = time.time(); widen = False; prev_cand = None; settled = None
         for p in primes:
             if ckey(p) in res_cache: residues.append(res_cache[ckey(p)]); continue   # this band, this normalisation
-            # OVERSAMPLE points beyond the band's need: the eight the interpolation holds out, and enough for
-            # best_reference and clear_denominator to fit witness ratios with held-out checks.  This was a 15%
-            # multiple, which at 993 points is 148 extra points at full engine depth -- an hour of 8_5's run --
-            # of which the interpolation itself used eight.
-            q, seq = seq_at(p, npts + OVERSAMPLE)
+            # Points beyond the band's need.  The interpolation holds out eight; the rest are for best_reference
+            # and clear_denominator, which reconstruct witness RATIOS u_w / u_ref as rational functions and can only
+            # reach a numerator of degree about half the point count.  Those numerators span up to the band, so the
+            # headroom has to scale with the band: a flat 32 (tried in v1.4.1) left the witnesses that carried 8_5's
+            # denominator out of reach, and the measurement, seeing only the small ones, called the reference a
+            # monomial.  15% is what the measurements that worked had.
+            q, seq = seq_at(p, npts + max(32, int(npts * OVERSAMPLE)))
             if seq.shape[0] < nrows + order: raise ValueError("need %d terms at the points, have %d" % (nrows + order, seq.shape[0]))
             K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows) for s in range(0, q.shape[0], K)]
             from concurrent.futures import ProcessPoolExecutor
@@ -757,11 +766,14 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
             # which is 10^-75 here -- there is no confidence left to buy, and the extra residual arithmetic is
             # not free.  (Measured: it was not the cause of the 7_7 slowdown either, so it buys nothing at all.)
             X, ok = vandermonde_solve(qg[:npts], Y[:npts], es, p)
-            if not ok and not clear and fails >= 1:
-                # The ratios are not Laurent with this reference cell, which means it is not a monomial of the operator:
-                # reconstruct the denominator they share and clear it.  That reconstruction needs about twice its own
-                # degree in points, and the degree can run into the hundreds, so a failure here means too few points --
-                # widen hard and try the SAME reference again before giving up on it.
+            if not ok and not clear:
+                # The ratios are not Laurent with this reference cell -- it is not a monomial of the operator, or the
+                # band is short.  Try to reconstruct the denominator they share from the points in hand and clear it
+                # BEFORE any widening: a widening costs engine points, this costs seconds, and when it succeeds the
+                # band is reset to exactly where the numerators live.  (It used to wait for a second failure, and
+                # the blind 25% widening in between computed 194 surplus points for 8_5.)  If it fails, the points
+                # in hand cannot show the denominator -- reconstruction needs about twice its degree plus the
+                # numerator's -- and widening is the only way to get more.
                 cl = clear_denominator(p, qg, Y, ref, verbose=verbose)
                 if cl is not None:
                     clear = True; _, degD = cl; ELO, EHI = band0[0] - degD, band0[1] + degD; widen = 'reset'; fails = 0; break

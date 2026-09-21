@@ -14,6 +14,31 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.4.2 — 2026-09-21
+
+One of v1.4.1's fixes was wrong and the relaunched 8_5 showed it within ten minutes.  The seven knots whose extractions go through denominators and reference switches (6_3, 7_3, 7_5, 7_7, 8_2, 8_3, 8_4) reproduce their certified operators, 2 of them up to a unit — a different reference cell chosen by the stricter measurement, which is a gauge, not a change; the timings of that run are not comparable, since it shared the machine with the relaunched 8_5.
+
+### The reference measurement could be fooled, and v1.4.1 made it easier
+
+`best_reference` scores a candidate reference cell by rationally reconstructing a few witness ratios `u_w / u_ref`
+and reading off their denominators; a witness whose reconstruction failed was simply skipped, and the score was the
+maximum over the survivors.  So a candidate whose informative witnesses were out of reach — numerator beyond what
+the points can show, which is exactly what a non-monomial reference produces — was scored on whatever small witness
+was left, and reported as a monomial.  v1.4.1 replaced the 15% point oversample with a flat 32, which is what put
+those witnesses out of reach: the same cell that had measured degree 114 on 901 points measured degree 0 on 809.
+The extraction believed it, took the 45% widening reserved for a reference known to be a monomial, and would have
+computed 158 surplus points on prime 1 before `clear_denominator` pulled it back.  It was stopped and relaunched.
+
+Now: a candidate is measured only when EVERY witness reconstructs and verifies on the held-out points, otherwise it
+is unknown and the extraction does not act on it; the oversample is proportional again (15%, at least 32), because
+the witnesses' numerators span up to the band and reconstruction reaches about half the point count — the
+"consumer needs far fewer points" of `report.md` M2 was wrong; and `clear_denominator` is tried on the points in
+hand at the FIRST interpolation failure, before any widening, since it costs seconds and a widening costs engine
+points.  On the relaunch the measurement reported (18, 2) at degree 121 and (18, 6) at degree 108, the extraction
+began at `[-148, 836]` with no failed round, and both stored primes interpolated in under a minute.
+
+---
+
 ## v1.4.1 — 2026-09-21
 
 Every finding of `report.md` closed, the Lean gaps it named closed, and the 8_5 extraction relaunched on the result.
