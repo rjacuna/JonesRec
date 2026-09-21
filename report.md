@@ -1,5 +1,7 @@
 # JonesRec — independent review of v1.3.1 (+ a16571f), 2026-09-21
 
+*Every finding below carries its resolution as of v1.4.1 (same day); the text of the findings is as written for v1.3.1.*
+
 **Scope.** Read in full: `aj/qhsolve.py`, `aj/qholo.py`, `aj/jdb.py`, `aj/opstore.py`, `skein/modjones.py`,
 `aj/fastinterp.py`, `aj/regress_all.py`, `aj/test_qhsolve.py`, `skein/test_identities.py`, `tests/run.py`,
 `lean/JonesRec/*.lean`, `lean/README.md`, `aws/*`, `CHANGELOG.md`, and the regression logs in `out/`.
@@ -44,6 +46,8 @@ below were measured on this run, not inferred.
 
 ### H1. The measured denominator degree is discarded, and a round that cannot succeed is run anyway — `qhsolve.py:684–692`, `:719`, `:786`
 
+**Resolved in v1.4.1** — `extract_one` now clears the measured denominator from the start and begins at `band0 ± sc`, widened if needed so the denominator can be reconstructed; the blind widening round no longer happens.
+
 `best_reference` measured the reference cell's witness denominators at **degree 108** and returned it as `sc`.
 `sc` is then used only to decide whether to keep scanning candidates (`:685`, `:688`); `clear` stays `False`, the
 band stays at the plan's `band0 = [-40, 728]` (777 points), and the round proceeds to `vandermonde_solve` on ratios
@@ -62,6 +66,8 @@ established the denominator). The reset round at 993 then becomes the *first* ro
 
 ### H2. A fixed 48-point chunk idles half the machine on every top-up — `qholo.py:309`, `:365`, `:376`
 
+**Resolved in v1.4.1** — `J_at_points` sizes its chunk from the memory model before anything runs (`plan_chunk`, at the top colour) and caps it by the work per worker; `recC` takes `--chunk`. The memory model was re-measured at 8–48 points: linear in K after all, `0.284 + 5.32e-7·n²·K` GB.
+
 `J_at_points` splits the work into tasks of `chunk = 48` points regardless of how many workers there are. Observed
 on this run: 124 points → 3 tasks → **3 of 16 workers** (8305 s); 442 points → 10 tasks → 10 workers; 372 points
 → 8 tasks → 8 workers at 98 % CPU each, load average 9.25 on 18 cores. The engine's aggregate throughput at 16
@@ -79,6 +85,8 @@ K = 16..64 before trusting `plan_chunk` at large chunks, or it will under-size b
 overhead the CHANGELOG measured at 6.5 %.
 
 ### H3. A false early termination has no recovery path — `qhsolve.py:748–759`, `qholo.py:506–514`
+
+**Resolved in v1.4.1** — the extraction stops adding primes only when the reconstruction from k primes agrees with the one from k−1, k ≥ `--min-primes` (default 2); the vacuous `2·bd < M` test is gone and the docstring states what reconstruction success does and does not show.
 
 The extraction stops adding primes as soon as every coefficient rationally reconstructs (`cf == 0`). This can happen
 after **one** prime. Measured: at one 31-bit prime, `ratrec` returns *some* small rational for **60.8 %** of
@@ -106,6 +114,8 @@ the one the previous prime gave" — no such comparison exists in the code.
 
 ### H4. The cloud runner still carries the parameters that caused the $11.50 failure — `aws/user_data_8_5.sh:16`, `:62–63`
 
+**Resolved in v1.4.1** — `aws/user_data_precompute.sh` carries no numbers of its own: knot, colours, points, primes, workers (16, the measured saturation) and the budget cap are placeholders that `aws/launch.sh` fills from `plan`'s output; the batch size is left to `plan_chunk`.
+
 * `--procs $(nproc)`: a c7a.8xlarge has 32 vCPUs. v1.2.0 *measured* 30 workers at 3.20x per-worker slowdown with
   aggregate throughput worse than 16 workers, and named this as one of the two causes. The script reproduces it.
 * `NMAX=472`: 8_5 needs 428 (`restrict()` on this run). Colour cost is ∝ N⁴ (`modjones.py:1309`; the 4.5 h
@@ -119,6 +129,8 @@ Fix: `--procs 16`, no `--chunk` (let `plan_chunk` size it), and derive `NMAX`/`P
 rather than baking them into the image script.
 
 ### H5. Multi-shard cloud runs overwrite each other's state; the launcher and the merge do not exist in the repo — `aws/user_data_8_5.sh:38`, `:57`, `:67`
+
+**Resolved in v1.4.1** — per-shard state key `state_TAG.sqlite`; `aws/launch.sh` packages a WAL-checkpointed store and substitutes every placeholder; `python3 aj/qholo.py merge PATH` folds a shard's store back in (idempotent, tested); the restore drops any stray `-wal`/`-shm`.
 
 Every shard reads and writes the **same** S3 key, `$BUCKET/state.sqlite`, every 600 s. With two shards the last
 uploader wins and the other shard's blocks vanish from S3 on the next sync; a resume then recovers one shard's work.
@@ -136,6 +148,8 @@ with the packager uncommitted that cannot be checked.
 
 ### M1. IAM policy hygiene, and the policy on disk is not the policy that is live — `aws/agent-policy.json`, `aws/grant_agent.sh`, `aws/launch.sh`
 
+**Resolved in v1.4.1** — `RunInstances` on the instance resource requires `aws:RequestTag/Name = jonesrec-*` and one of five listed instance types, `CreateTags` only as part of a launch; the npz/PM-Basis-era `launch.sh`, `user_data_qholo.sh`, `user_data.sh` are gone. `grant_agent.sh` still has to be run by an administrator for the live policy to change.
+
 * `ec2:RunInstances` and `ec2:CreateTags` are allowed on `*` with no `aws:RequestTag/Name` condition (`:6`), while
   termination requires `ec2:ResourceTag/Name` like `jonesrec-*` (`:8`). An instance launched without that tag cannot
   be stopped by the same principal. Add the request-tag condition to `RunInstances`/`CreateTags`, and an
@@ -148,6 +162,8 @@ with the packager uncommitted that cannot be checked.
 
 ### M2. The 15 % point oversample is paid at full engine depth and mostly unused — `qhsolve.py:662`, `:718`
 
+**Resolved in v1.4.1** — a flat `OVERSAMPLE = 32` points beyond the band's need.
+
 `seq_at(p, int(npts * 1.15) + 8)` asked the engine for 156 points beyond the 993 the band needs, at 428 colours:
 about **1 h** of this run. Its consumers are `best_reference` (fits on `n − 24` points) and `clear_denominator`
 (needs ~2·deg D + 24). With `n = 993` alone, `fit = 969` supports denominators to degree 483; 108 was needed. The
@@ -157,11 +173,15 @@ denominator does not fit.
 
 ### M3. `res_cache` is keyed by prime only — `qhsolve.py:648–651`, `:740`
 
+**Resolved in v1.4.1** — the residue cache is keyed by `(prime, band, reference cell, denominator cleared)`.
+
 A residue depends on the band, the reference cell and whether the denominator was cleared. Today every strike
 (`fails += 1`) is followed by a band change, and a band change clears the cache, so a reference switch can never
 reuse a residue on the old normalisation — safe by accident. Key it by `(p, ELO, EHI, ref, clear)`.
 
 ### M4. The envelope's "never fell short" claim now has a counterexample to explain — `qhsolve.py:426–430`, `aj/test_qhsolve.py:178–207`, CHANGELOG v1.1.0
+
+**Resolved in v1.4.1** — the docstring now says the prediction assumes a monomial reference and names 8_5's degree-108 denominator as the reason its plan was short; 8_5 is in `test_calibration`'s list and will be measured once certified.
 
 8_5 was predicted at 777 points and settled at 993. The mechanism is *not* an envelope error: the envelope predicts
 the band of the Laurent ratios `u_c / u_ref` for a monomial reference; the reference here has a degree-108
@@ -171,6 +191,8 @@ it lands; say in the docstring that the prediction assumes a monomial reference;
 list in `test_calibration` — as written it asserts `ratio ≥ 1.0` and would silently encode a false claim.
 
 ### M5. Lean — what is proved, what is assumed, and what is not connected — `lean/`
+
+**Resolved in v1.4.1** — `ofForm_lift` supplies the missing link; `meaning_scale`, `meaning_add`, `meaning_swap`, `meaning_flush` and `meaning_iff_form` make the code's `Z` bookkeeping a theorem; every theorem file prints its own axioms; the Python test compares against an independent textbook reference and checks exact annihilation.
 
 Verified with `lake env lean` (Lean 4.32.2, Mathlib v4.32.2, `.lake/packages` symlinked to `~/Projects/Witness`):
 all four files compile, and every theorem depends on at most `propext`, `Classical.choice`, `Quot.sound`
@@ -204,6 +226,8 @@ If the brief was "formalise the algorithm to find the colours", this is the arit
 
 ### M6. Documentation that disagrees with the code
 
+**Resolved in v1.4.1** — N⁴ corrected in the CHANGELOG; the comment describes the check that now exists; no second reconstruction at the last prime; `jdb.summary` uses the contiguous top.
+
 * CHANGELOG v1.0.0 §1: "the cost of a colour grows like N³". `modjones.py:1309` says N⁴ for the 3-braid route,
   and the measured top-ups fit N⁴ (basis ~n/2 × ~3n/2 labels × B³ per matmul).
 * `qhsolve.py:745`: the "identical to the previous prime" check is not implemented (§H3).
@@ -212,6 +236,8 @@ If the brief was "formalise the algorithm to find the colours", this is the arit
 * `reconstruct_operator` runs twice at the last prime (`:748` and `:769`): ~4 × 10⁵ EEAs each, seconds; harmless.
 
 ### L. Low
+
+**v1.4.1:** the Vandermonde matrix is built by a running product; dead points no longer vote on the pivot profile. The `points_for` double load and `regress_all`'s defaults are left as they are.
 
 * `points_for` (`qholo.py:120–146`) reloads the `(knot, prime)` slice and re-validates every stored point on every
   `at()` call, and `J_at_points` loads it again — twice per round. Milliseconds to a few hundred; visible in the

@@ -198,9 +198,16 @@ class JDB:
         with self._con() as con:
             knots = [r[0] for r in con.execute("SELECT DISTINCT knot FROM knot_meta ORDER BY knot")]
             for knot in knots:
-                pts = {r['prime']: (r['colours'], r['n']) for r in con.execute(
-                    "SELECT prime, MIN(top) colours, COUNT(*) n FROM (SELECT prime, apt, MAX(nhi) top FROM jblocks"
-                    " WHERE knot=? GROUP BY prime, apt) GROUP BY prime", (knot,))}
+                # the contiguous top per point, as put_points and points_status count it, not MAX(nhi): a block above
+                # a gap is not readable and must not be reported as depth
+                primes = [r[0] for r in con.execute("SELECT DISTINCT prime FROM jblocks WHERE knot=?", (knot,))]
+                pts = {}
+                for p in primes:
+                    chain = {}
+                    for r in con.execute("SELECT apt, nlo, nhi FROM jblocks WHERE knot=? AND prime=? ORDER BY apt, nlo", (knot, int(p))):
+                        t = chain.get(r['apt'], 0)
+                        if r['nlo'] <= t: chain[r['apt']] = max(t, r['nhi'])
+                    if chain: pts[p] = (min(chain.values()), len(chain))
                 meta = self.knot_meta(knot) or {}
                 out.append((knot, meta.get('route', '?'), len(self.honest(knot)), pts))
         return out

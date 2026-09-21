@@ -1,19 +1,149 @@
-{"Version":"2012-10-17","Statement":[
- {"Sid":"Describe","Effect":"Allow","Action":["ec2:Describe*","ec2:GetConsoleOutput","servicequotas:Get*","servicequotas:List*","pricing:GetProducts","sts:GetCallerIdentity","iam:GetInstanceProfile","iam:GetRole","iam:ListInstanceProfiles","ce:GetCostAndUsage"],"Resource":"*"},
-
- {"Sid":"ReadPublicAmiParameters","Effect":"Allow","Action":["ssm:GetParameter","ssm:GetParameters"],"Resource":"arn:aws:ssm:*::parameter/aws/service/*"},
-
- {"Sid":"Launch","Effect":"Allow","Action":["ec2:RunInstances","ec2:CreateTags","ec2:RequestSpotInstances","ec2:CancelSpotInstanceRequests"],"Resource":"*"},
-
- {"Sid":"StopOnlyOurBoxes","Effect":"Allow","Action":["ec2:TerminateInstances","ec2:StopInstances","ec2:StartInstances"],"Resource":"*","Condition":{"StringLike":{"ec2:ResourceTag/Name":"jonesrec-*"}}},
-
- {"Sid":"SpotServiceLinkedRole","Effect":"Allow","Action":"iam:CreateServiceLinkedRole","Resource":"*","Condition":{"StringEquals":{"iam:AWSServiceName":"spot.amazonaws.com"}}},
-
- {"Sid":"PassInstanceRole","Effect":"Allow","Action":"iam:PassRole","Resource":"arn:aws:iam::037997917226:role/jonesrec-ec2","Condition":{"StringEquals":{"iam:PassedToService":"ec2.amazonaws.com"}}},
-
- {"Sid":"JobBucket","Effect":"Allow","Action":["s3:ListBucket"],"Resource":"arn:aws:s3:::jonesrec-037997917226-usw2"},
-
- {"Sid":"JobObjects","Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject","s3:GetObjectTagging","s3:PutObjectTagging"],"Resource":"arn:aws:s3:::jonesrec-037997917226-usw2/*"},
-
- {"Sid":"QuotaRequests","Effect":"Allow","Action":["servicequotas:RequestServiceQuotaIncrease"],"Resource":"*"}
-]}
+{
+ "Version": "2012-10-17",
+ "Statement": [
+  {
+   "Sid": "Describe",
+   "Effect": "Allow",
+   "Action": [
+    "ec2:Describe*",
+    "ec2:GetConsoleOutput",
+    "servicequotas:Get*",
+    "servicequotas:List*",
+    "pricing:GetProducts",
+    "sts:GetCallerIdentity",
+    "iam:GetInstanceProfile",
+    "iam:GetRole",
+    "iam:ListInstanceProfiles",
+    "ce:GetCostAndUsage"
+   ],
+   "Resource": "*"
+  },
+  {
+   "Sid": "ReadPublicAmiParameters",
+   "Effect": "Allow",
+   "Action": [
+    "ssm:GetParameter",
+    "ssm:GetParameters"
+   ],
+   "Resource": "arn:aws:ssm:*::parameter/aws/service/*"
+  },
+  {
+   "Sid": "LaunchInstance",
+   "Effect": "Allow",
+   "Action": "ec2:RunInstances",
+   "Resource": "arn:aws:ec2:*:*:instance/*",
+   "Condition": {
+    "StringLike": {
+     "aws:RequestTag/Name": "jonesrec-*"
+    },
+    "StringEquals": {
+     "ec2:InstanceType": [
+      "c7a.4xlarge",
+      "c7a.8xlarge",
+      "c7a.16xlarge",
+      "c7i.8xlarge",
+      "c7i.16xlarge"
+     ]
+    }
+   }
+  },
+  {
+   "Sid": "LaunchOtherResources",
+   "Effect": "Allow",
+   "Action": "ec2:RunInstances",
+   "Resource": [
+    "arn:aws:ec2:*:*:volume/*",
+    "arn:aws:ec2:*:*:network-interface/*",
+    "arn:aws:ec2:*:*:security-group/*",
+    "arn:aws:ec2:*:*:subnet/*",
+    "arn:aws:ec2:*:*:key-pair/*",
+    "arn:aws:ec2:*::image/*"
+   ]
+  },
+  {
+   "Sid": "TagOnLaunch",
+   "Effect": "Allow",
+   "Action": "ec2:CreateTags",
+   "Resource": "arn:aws:ec2:*:*:*",
+   "Condition": {
+    "StringEquals": {
+     "ec2:CreateAction": "RunInstances"
+    }
+   }
+  },
+  {
+   "Sid": "Spot",
+   "Effect": "Allow",
+   "Action": [
+    "ec2:RequestSpotInstances",
+    "ec2:CancelSpotInstanceRequests"
+   ],
+   "Resource": "*"
+  },
+  {
+   "Sid": "StopOnlyOurBoxes",
+   "Effect": "Allow",
+   "Action": [
+    "ec2:TerminateInstances",
+    "ec2:StopInstances",
+    "ec2:StartInstances"
+   ],
+   "Resource": "*",
+   "Condition": {
+    "StringLike": {
+     "ec2:ResourceTag/Name": "jonesrec-*"
+    }
+   }
+  },
+  {
+   "Sid": "SpotServiceLinkedRole",
+   "Effect": "Allow",
+   "Action": "iam:CreateServiceLinkedRole",
+   "Resource": "*",
+   "Condition": {
+    "StringEquals": {
+     "iam:AWSServiceName": "spot.amazonaws.com"
+    }
+   }
+  },
+  {
+   "Sid": "PassInstanceRole",
+   "Effect": "Allow",
+   "Action": "iam:PassRole",
+   "Resource": "arn:aws:iam::037997917226:role/jonesrec-ec2",
+   "Condition": {
+    "StringEquals": {
+     "iam:PassedToService": "ec2.amazonaws.com"
+    }
+   }
+  },
+  {
+   "Sid": "JobBucket",
+   "Effect": "Allow",
+   "Action": [
+    "s3:ListBucket"
+   ],
+   "Resource": "arn:aws:s3:::jonesrec-037997917226-usw2"
+  },
+  {
+   "Sid": "JobObjects",
+   "Effect": "Allow",
+   "Action": [
+    "s3:GetObject",
+    "s3:PutObject",
+    "s3:DeleteObject",
+    "s3:GetObjectTagging",
+    "s3:PutObjectTagging"
+   ],
+   "Resource": "arn:aws:s3:::jonesrec-037997917226-usw2/*"
+  },
+  {
+   "Sid": "QuotaRequests",
+   "Effect": "Allow",
+   "Action": [
+    "servicequotas:RequestServiceQuotaIncrease"
+   ],
+   "Resource": "*"
+  }
+ ]
+}

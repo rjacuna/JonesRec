@@ -30,6 +30,8 @@ import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Data.Matrix.Basis
 import Mathlib.Tactic.NoncommRing
+import Mathlib.LinearAlgebra.Matrix.RowCol
+import Mathlib.Tactic.Ring
 
 namespace JonesRec.BlockedElimination
 
@@ -100,6 +102,98 @@ theorem add_multiple_form (i l : m) (j : k) (c : R) :
 
 end Elementary
 
+
+section Lift
+
+/-- **Lifting a rank-one selector to the panel's.**  The elementary lemmas above are stated with the selector that
+picks out one pivot row; the panel's selector `E` has one row per pivot.  If row `j` of `E` is that pivot row's
+indicator, a transformation of the elementary shape is of the panel's shape too — with the same `U` placed in
+column `j`.  This is the link between `scale_row_form` / `add_multiple_form` and `ofForm_prod`. -/
+theorem ofForm_lift {E : Matrix k m R} {T : Matrix m m R} {i : m} {j : k}
+    (hE : E j = Pi.single i 1) (h : OfForm (Matrix.single j i (1 : R)) T) : OfForm E T := by
+  obtain ⟨U, rfl⟩ := h
+  refine ⟨Matrix.of fun a b => if b = j then U a j else 0, ?_⟩
+  congr 1
+  ext a c
+  rcases eq_or_ne c i with rfl | hc
+  · simp [Matrix.mul_apply, Matrix.single_apply, Pi.single_apply, hE]
+  · simp [Matrix.mul_apply, Matrix.single_apply, Pi.single_apply, hE, hc, hc.symm]
+
+end Lift
+
+section Deferred
+
+/-! ### The code's bookkeeping
+
+`rref_mod` never touches the trailing block during a panel.  It keeps, alongside the panel, a record `Z` whose
+meaning is
+
+    true trailing block  =  stored trailing block  +  Z * S,
+
+where `S` holds the trailing parts of the panel's pivot rows as stored — which is their value throughout the panel,
+since nothing deferred touches a pivot row's trailing part.  Each elementary operation updates `Z` alone, by the
+rules below, which are the code's rules line for line (`Z[r] *= s; Z[r, kk] += s - 1` for a scaling,
+`Z[i] -= m * Z[r]; Z[i, kk] -= m` for an elimination, and a simultaneous row swap of the stored block and `Z`), and
+each preserves the meaning; the panel ends with `A += Z * S`, which is the meaning read off.  `meaning_iff_form`
+says this is the same fact as `blocked_update`, seen from the data structure rather than from the algebra. -/
+
+variable {n : Type*}
+
+/-- The meaning of the record: the true block `T` is the stored block `A` plus `Z * S`. -/
+def Meaning (A T : Matrix m n R) (Z : Matrix m k R) (S : Matrix k n R) : Prop := T = A + Z * S
+
+/-- The meaning is the closed form of the header, when the stored block is the original one and `S` is its pivot
+rows: `T = (1 + Z E) A₀`. -/
+theorem meaning_iff_form (A₀ T : Matrix m n R) (Z : Matrix m k R) (E : Matrix k m R) :
+    Meaning A₀ T Z (E * A₀) ↔ T = (1 + Z * E) * A₀ := by
+  rw [Meaning, blocked_update]
+
+/-- **Scaling a pivot row.**  Row `r` is the `kk`-th pivot, so `S kk` is its stored trailing part.  Scaling the true
+row by `s` is matched by `Z[r] *= s; Z[r, kk] += s - 1`. -/
+theorem meaning_scale {A T : Matrix m n R} {Z : Matrix m k R} {S : Matrix k n R} (h : Meaning A T Z S)
+    (r : m) (kk : k) (hS : S kk = A r) (s : R) :
+    Meaning A (T.updateRow r (s • T r)) (Z.updateRow r (s • Z r + Pi.single kk (s - 1))) S := by
+  unfold Meaning at h ⊢
+  ext i c
+  by_cases hi : i = r
+  · subst hi
+    simp only [Matrix.updateRow_self, Matrix.add_apply, Matrix.mul_apply, h, Pi.smul_apply, Pi.add_apply,
+      Pi.single_apply, smul_eq_mul, add_mul, mul_add, ite_mul, zero_mul, Finset.sum_add_distrib,
+      Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.mul_sum, mul_assoc, hS]
+    ring
+  · simp [Matrix.updateRow_ne hi, h, Matrix.mul_apply, Matrix.add_apply]
+
+/-- **Eliminating with a pivot row.**  Subtracting `mm` times the true pivot row `r` from the true row `i ≠ r` is
+matched by `Z[i] -= mm * Z[r]; Z[i, kk] -= mm`. -/
+theorem meaning_add {A T : Matrix m n R} {Z : Matrix m k R} {S : Matrix k n R} (h : Meaning A T Z S)
+    (r i : m) (kk : k) (hS : S kk = A r) (mm : R) (hir : i ≠ r) :
+    Meaning A (T.updateRow i (T i - mm • T r)) (Z.updateRow i (Z i - mm • Z r - Pi.single kk mm)) S := by
+  unfold Meaning at h ⊢
+  ext a c
+  by_cases ha : a = i
+  · subst ha
+    simp only [Matrix.updateRow_self, Matrix.add_apply, Matrix.mul_apply, h, Pi.smul_apply, Pi.sub_apply,
+      Pi.single_apply, smul_eq_mul, sub_mul, mul_sub, mul_add, ite_mul, zero_mul, Finset.sum_sub_distrib,
+      Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.mul_sum, mul_assoc, hS]
+    ring
+  · simp [Matrix.updateRow_ne ha, h, Matrix.mul_apply, Matrix.add_apply]
+
+/-- **A row swap is applied to the stored block and to the record together**, and the meaning survives any row
+permutation `σ` applied to both — which is why the code does not defer swaps: they act on `A` and `Z` at once,
+outside the `1 + U E` shape, and leave `S` alone. -/
+theorem meaning_swap {A T : Matrix m n R} {Z : Matrix m k R} {S : Matrix k n R} (h : Meaning A T Z S)
+    (σ : Equiv.Perm m) :
+    Meaning (A.submatrix σ id) (T.submatrix σ id) (Z.submatrix σ id) S := by
+  unfold Meaning at h ⊢
+  ext i c
+  simp [h, Matrix.submatrix_apply, Matrix.mul_apply, Matrix.add_apply]
+
+/-- **The flush.**  At the end of the panel the code does `A[:, top:] += Z @ S`, and that is the true block. -/
+theorem meaning_flush {A T : Matrix m n R} {Z : Matrix m k R} {S : Matrix k n R} (h : Meaning A T Z S) :
+    A + Z * S = T := h.symm
+
+end Deferred
+
 end JonesRec.BlockedElimination
 
 -- No `sorry`: these print only Lean's standard axioms.
@@ -109,3 +203,9 @@ end JonesRec.BlockedElimination
 #print axioms JonesRec.BlockedElimination.prod_blocked_update
 #print axioms JonesRec.BlockedElimination.scale_row_form
 #print axioms JonesRec.BlockedElimination.add_multiple_form
+#print axioms JonesRec.BlockedElimination.ofForm_lift
+#print axioms JonesRec.BlockedElimination.meaning_iff_form
+#print axioms JonesRec.BlockedElimination.meaning_scale
+#print axioms JonesRec.BlockedElimination.meaning_add
+#print axioms JonesRec.BlockedElimination.meaning_swap
+#print axioms JonesRec.BlockedElimination.meaning_flush

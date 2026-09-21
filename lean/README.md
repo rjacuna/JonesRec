@@ -24,6 +24,15 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
     `θ(x,e,z) θ(n,n,e) / Δ e`, **derived** from the local moves rather than posited.
   * `sixj_inverse_of_moves` — the engine's identity from the bubble move, the theta net and the recoupling theorem.
 
+* `JonesRec/BlockedElimination.lean` — why `rref_mod`'s deferred trailing-block update is exact: the panel's
+  transformation has the shape `1 + U E`, that shape is closed under products (`mulOfForm`, `ofForm_prod`), and
+  `(1 + U E) X = X + U (E X)` (`blocked_update`). `ofForm_lift` connects the elementary operations, stated with a
+  rank-one selector, to the panel's selector. And the code's own bookkeeping is a theorem: the record `Z` with the
+  meaning *true block = stored block + Z·S* is preserved by the three rules `rref_mod` applies to it — `Z[r] *= s;
+  Z[r, kk] += s − 1` for a scaling (`meaning_scale`), `Z[i] −= m·Z[r]; Z[i, kk] −= m` for an elimination
+  (`meaning_add`), a simultaneous row permutation of the stored block and `Z` (`meaning_swap`) — and read off by the
+  final `A += Z·S` (`meaning_flush`); `meaning_iff_form` says this is `blocked_update` seen from the data structure.
+
 * `JonesRec/Engine/` — **the algorithm itself**, `skein/modjones.py`'s per-colour computation, as an executable
   specification with its optimisations proved.
   * `TraceWord.lean` — `traceWord_eq`, `traceWord_runs`: the engine's `trace_word` — runs of equal letters as

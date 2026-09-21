@@ -152,13 +152,31 @@ def test_store_contract():
 
 
 
+def rref_plain(M, p):
+    """Textbook Gauss-Jordan mod p, one rank-one update per pivot, nothing deferred: the reference the blocked
+    elimination is measured against.  Written here, not imported, so that it cannot share a mistake with the code
+    under test."""
+    A = M % p; R, C = A.shape; piv = []; r = 0
+    for c in range(C):
+        if r >= R: break
+        rows = [i for i in range(r, R) if A[i, c] % p]
+        if not rows: continue
+        if rows[0] != r: A[[r, rows[0]]] = A[[rows[0], r]]
+        A[r] = A[r] * pow(int(A[r, c]), p - 2, p) % p
+        for i in range(R):
+            if i != r and A[i, c] % p: A[i] = (A[i] - A[i, c] * A[r]) % p
+        piv.append(c); r += 1
+    return A, piv
+
+
 def test_blocked_elimination():
-    """The blocked elimination against the unblocked one it replaces.
+    """The blocked elimination against an independent textbook reference, and against itself at every panel size.
 
     A wrong blocked update still returns a matrix in reduced form with the right pivots and only the wrong VALUES,
-    so this compares element by element, across panel boundaries and degeneracies.  `panel=1` forces the simple
-    path through the blocked code, which is the reference here; the correctness argument itself is proved in
-    lean/JonesRec/BlockedElimination.lean."""
+    so this compares element by element, across panel boundaries and degeneracies.  The reference is `rref_plain`
+    above, not the blocked code at `panel=1`: the earlier version compared the code with itself, which cannot
+    catch an error common to every panel size.  The correctness argument itself is proved in
+    lean/JonesRec/BlockedElimination.lean, including the record's three update rules."""
     p = qh.PRIMES[0]; rng = np.random.default_rng(7); bad = 0; n = 0
     for (R, C) in ((47, 49), (48, 48), (49, 47), (96, 48), (150, 150), (200, 60)):
         for kind in range(5):
@@ -167,12 +185,15 @@ def test_blocked_elimination():
             elif kind == 2 and R > 2: M[R // 2:] = M[:R - R // 2]
             elif kind == 3: M[0] = 0
             elif kind == 4: M = M % 3
-            A1, p1 = qh.rref_mod(M.copy(), p, panel=1)
-            for pan in (2, 48, 10 ** 6):
+            A1, p1 = rref_plain(M.copy(), p)
+            for pan in (1, 2, 48, 10 ** 6):
                 A2, p2 = qh.rref_mod(M.copy(), p, panel=pan)
                 n += 1
                 if p1 != p2 or not np.array_equal(A1 % p, A2 % p): bad += 1
-    check('blocked elim', bad == 0, '%d comparisons across panel sizes and degeneracies, bit-identical' % n)
+            # and the nullspace read off the result annihilates the matrix exactly
+            B = qh.nullspace_mod(M.copy(), p)
+            if B.shape[0] and int(np.abs((M.astype(object) @ B.T.astype(object)) % p).max()) != 0: bad += 1
+    check('blocked elim', bad == 0, '%d comparisons against a textbook reference, plus exact annihilation' % n)
 
 
 def test_calibration():
@@ -186,7 +207,7 @@ def test_calibration():
     except Exception as e:
         print("  %-12s skipped (%s)" % ('calibration', e)); return
     ratios = []; skipped = []
-    for knot in ('5_1', '6_1', '6_2', '6_3', '7_1', '7_2', '7_3', '7_4', '7_5', '7_6', '7_7', '8_1', '8_2', '8_3', '8_4', '9_1'):
+    for knot in ('5_1', '6_1', '6_2', '6_3', '7_1', '7_2', '7_3', '7_4', '7_5', '7_6', '7_7', '8_1', '8_2', '8_3', '8_4', '8_5', '9_1'):
         try:
             u, meta = db.op(knot, 'C')
             if u is None or not meta.get('valid'): continue

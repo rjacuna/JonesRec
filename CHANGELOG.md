@@ -14,6 +14,73 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.4.1 — 2026-09-21
+
+Every finding of `report.md` closed, the Lean gaps it named closed, and the 8_5 extraction relaunched on the result.
+All nineteen certified operators reproduce, every one byte-identical (8_4's `rec_C` had matched only up to a unit before); the full regression is 1947 s of work against v1.3.1's 2305 s, so the agreement rule's second prime on the small knots is invisible and the expensive knots gained from the rest.
+
+### The solver (`aj/qhsolve.py`)
+
+* **The measured denominator degree is used.** `best_reference` had already measured that 8_5's reference cell
+  carries a degree-108 denominator; the extraction then solved at the plan's band anyway, failed, widened blindly by
+  25%, and only on the second failure cleared the denominator and reset to `band0 ± 108` — computing 194 surplus
+  points, two hours of engine time, in the round between. It now clears from the start and begins at `band0 ± sc`,
+  widened if necessary so that a denominator of that degree can be reconstructed at all.
+* **A single prime can no longer end the extraction.** The early stop required every coefficient to reconstruct and
+  `2·max|a|b < M`; the second condition is a tautology (Wang's EEA never returns more than `√(M/2)`), and the first
+  is weaker than it looks: a coefficient LARGER than the modulus's ceiling reconstructs to some wrong small rational
+  61% of the time (measured on 200 000 random residues, at one prime and at two). A run that stopped on that ended
+  with a failed certificate and, being deterministic, no way to retry. The extraction now stops only when the
+  reconstruction from k primes is identical to the one from k−1, with k ≥ `--min-primes` (default 2). Small knots
+  pay one more prime — seconds.
+* A flat `OVERSAMPLE = 32` points beyond the band's need, where a 15% multiple had cost 148 points at full engine
+  depth for eight that were used; the residue cache keyed by (prime, band, reference, cleared), not prime alone —
+  safe before only because every strike widened the band; no second reconstruction at the last prime; the
+  Vandermonde matrix by a running product; dead points excluded from the pivot-profile vote in `batched_nullspace`.
+
+### The engine's batches (`aj/qholo.py`)
+
+`J_at_points` now sizes its chunk from the memory model before anything runs, at the top colour, and caps it by the
+work per worker. The fixed 48-point chunk had left 3, 10 and 8 of 16 workers busy on 8_5's three top-ups, and
+sixteen 48-point workers at colour 220 are 24 GB — the swap storm that stopped the third-prime phase. `recC` takes
+`--chunk`; both `recC` and `ahat` take `--min-primes`. The memory model was re-measured at chunks of 8 to 48 points
+(one colour per fresh process, peak RSS): `0.284 + 5.32e-7·n²·K` GB, linear in K after all. `report.md`'s guess that
+it was sublinear came from reading the workers' resident sizes, which are not their peaks; the old fit had merely
+over-predicted by about 30%.
+
+### The cloud runner (`aws/`)
+
+`user_data_precompute.sh` (was `user_data_8_5.sh`) carries no numbers of its own: knot, colours, points, primes, the
+worker count (16, the measured saturation — it said `$(nproc)`, reproducing the failure the same release had
+diagnosed) and the budget cap are placeholders that `aws/launch.sh` fills from `plan`'s output, and the batch size
+is left to `plan_chunk`. Each shard syncs to its own key `state_TAG.sqlite`: a shared key was overwritten by
+whichever shard synced last, every ten minutes. `aws/launch.sh` checkpoints the store's WAL, packages code and
+store, resolves the current Ubuntu AMI from the public SSM parameter, and launches one tagged spot instance per
+shard (`--dry-run` prints the commands). `python3 aj/qholo.py merge PATH` folds a shard's store back in — blocks
+are immutable and keyed, so it is `INSERT OR IGNORE`, tested on a scratch pair. The agent policy lets
+`RunInstances` create only an instance tagged `jonesrec-*` at launch and only of five listed compute types, with
+`CreateTags` allowed only as part of a launch; `grant_agent.sh` still has to be run by an administrator. The
+npz-era `launch.sh`, `user_data_qholo.sh` and the PM-Basis `user_data.sh` are deleted.
+
+### Lean (`lean/JonesRec/BlockedElimination.lean`)
+
+The review had two gaps: the elementary lemmas were stated with a rank-one selector and nothing lifted them to the
+panel's, and nothing connected the theorem to the code's `Z`. `ofForm_lift` closes the first. For the second, the
+code's own data structure is now the object: the record `Z` with the meaning *true trailing block = stored block +
+Z·S* is preserved by exactly the three rules `rref_mod` applies — `meaning_scale` (`Z[r] *= s; Z[r, kk] += s − 1`),
+`meaning_add` (`Z[i] −= m·Z[r]; Z[i, kk] −= m`), `meaning_swap` (a row permutation of the stored block and `Z`
+together) — and read off by `meaning_flush` (`A += Z·S`); `meaning_iff_form` identifies this with `blocked_update`.
+The Python test compares the blocked code against an independent textbook Gauss–Jordan rather than against itself
+at `panel = 1`, and checks exact annihilation.
+
+### Corrections to earlier entries
+
+v1.0.0 said the cost of a colour grows like N³; it is N⁴ for the 3-braid route, as `modjones.py` says and as the
+8_5 top-ups measured. v1.3.1's "the extraction stops adding primes once twice the height bound is under the modulus"
+described a test that could not fail; see above.
+
+---
+
 ## v1.4.0 — 2026-09-21
 
 The engine's algorithm is formalised: what `skein/modjones.py` does to produce one colour is now a set of Lean

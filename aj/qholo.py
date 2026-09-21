@@ -17,6 +17,7 @@ rec_C extends C(k), hence J(N), at a point to any colour in scalar arithmetic.
     sage -python aj/qholo.py precompute KNOT --nmax N [--points K] [--primes k] [--chunk C]
     sage -python aj/qholo.py recC KNOT [--nmax N] [--max-order R] [--max-degree D] [--primes k] [--procs P]
     sage -python aj/qholo.py ahat KNOT [--order r --qdeg d | cells from SkeinA] [--primes k] [--procs P]
+    sage -python aj/qholo.py merge PATH             # fold a shard's store brought back from S3 into this one
 """
 import sys, os, json, time, argparse, random
 for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS'):
@@ -69,10 +70,14 @@ def _rss_gb():
         return tot * 1024 / 2 ** 30
     except Exception: return 0.0
 
-# Peak working set of one engine worker, measured on 8_5 over colours 100..400 and two chunk sizes:
-#     peak GB  =  MEM_BASE + MEM_PER * colour^2 * points_in_chunk      (residuals under 0.06 GB)
-# The n^2 is the fusion basis, which has about n labels on each side; the linear factor is the points sharing it.
-MEM_BASE, MEM_PER = 0.096, 7.19e-07
+# Peak working set of one engine worker, measured on 8_5 over colours 200..400 and chunks of 8, 16, 32 and 48
+# points (one colour per fresh process, ru_maxrss):
+#     peak GB  =  MEM_BASE + MEM_PER * colour^2 * points_in_chunk      (residuals under 0.13 GB)
+# The n^2 is the fusion basis, which has about n labels on each side; the linear factor is the points sharing it,
+# and it IS linear all the way to 48 points -- an earlier fit at 4 and 8 points had over-predicted large chunks by
+# about 30%, not the several-fold that the workers' RESIDENT sizes suggested, because resident is not peak.  At
+# colour 220 this puts sixteen 48-point workers at 24 GB, which is where a 24 GB machine began to swap.
+MEM_BASE, MEM_PER = 0.284, 5.32e-07
 
 def plan_chunk(nmax, budget, per, requested):
     """The largest batch that fits the budget, computed BEFORE anything runs.
@@ -343,6 +348,12 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
     def persist():
         db.put_points(knot, p, ca, cJ, backend=mj.MJ_BACKEND)
     budget = mem_budget if mem_budget is not None else mem_budget_gb()
+    # Sized BEFORE anything runs, from the measured model at the top colour (plan_chunk used to be wired into
+    # precompute only, so a solver top-up ran 48-point chunks whatever depth it reached: sixteen of them at colour
+    # 220 are 24 GB, which is where a 24 GB machine began to swap), and then capped by the work: a group of 124
+    # points in 48-point chunks is three tasks, which left thirteen of sixteen workers idle for two hours.
+    chunk = plan_chunk(nmax, budget, max(1, procs), chunk)
+    def chunk_for(n_items): return max(1, min(chunk, -(-n_items // max(1, procs))))
     def shrink(chunk):
         """Batches are sized against measured memory, not a guess.  A batch that has just pushed this process past its
         budget is evidence the next one should be smaller; the run then slows a little instead of paging or dying, and
@@ -362,8 +373,8 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
     for n0, pts in short.items():
         pts = np.array(pts, dtype=np.int64); s0 = 0
         while s0 < len(pts):
-            t0 = time.time(); grp = pts[s0:s0 + chunk * max(1, procs)]
-            for _, a_c, J_c in run([(knot, word, m, route, p, grp[t:t + chunk], n0, nmax, extra) for t in range(0, len(grp), chunk)]):
+            t0 = time.time(); c = chunk_for(len(pts) - s0); grp = pts[s0:s0 + c * max(1, procs)]
+            for _, a_c, J_c in run([(knot, word, m, route, p, grp[t:t + c], n0, nmax, extra) for t in range(0, len(grp), c)]):
                 cols = [have[int(a)] for a in a_c]; cJ[n0:nmax, cols] = J_c[n0:nmax]
             changed = True; persist(); s0 += len(grp)
             if verbose: print("  %s: skein engine J(%d..%d) at %d cached points (%d/%d), p=%d: %.0fs" % (
@@ -373,12 +384,12 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
     if missing:
         ma = apts[missing]; s0 = 0
         while s0 < len(ma):
-            t0 = time.time(); grp = ma[s0:s0 + chunk * max(1, procs)]
+            t0 = time.time(); c = chunk_for(len(ma) - s0); grp = ma[s0:s0 + c * max(1, procs)]
             # Lay down the honest colours for these fresh points first.  The workers checkpoint from colour NJ
             # upwards, and a block above a gap is ignored by the store, so the range below has to exist already.
             honest_blk = eval_laurent(J, pow_mod(grp, p - 1 - 4, p), p)[:NJ]
             db.put_blocks(knot, p, grp, 0, honest_blk, backend=mj.MJ_BACKEND)
-            res = run([(knot, word, m, route, p, grp[t:t + chunk], NJ, nmax, extra) for t in range(0, len(grp), chunk)])
+            res = run([(knot, word, m, route, p, grp[t:t + c], NJ, nmax, extra) for t in range(0, len(grp), c)])
             new_a = np.concatenate([r[1] for r in res]); new_J = np.full((rows, new_a.shape[0]), -1, dtype=np.int64)
             new_J[:nmax] = np.concatenate([r[2] for r in res], axis=1)[:nmax]
             new_J[:NJ] = honest_blk if new_a.shape[0] == grp.shape[0] and np.array_equal(new_a, grp) else \
@@ -424,14 +435,14 @@ class HabiroSequence(qh.Sequence):
     """C(k), the Habiro coefficients of a knot's coloured Jones values.  Terms are colours: the skein engine supplies
     J(N) at the points and the Habiro transform turns them into C(k), so growing the sequence means computing more
     colours -- the expensive resource, which is why detection grows only the two points it needs."""
-    def __init__(self, knot, J, meta, procs, nmax, polys=None):
-        self.knot, self.J, self.meta, self.procs = knot, J, meta, procs
+    def __init__(self, knot, J, meta, procs, nmax, polys=None, chunk=48):
+        self.knot, self.J, self.meta, self.procs, self.chunk = knot, J, meta, procs, chunk
         self._terms = nmax; self._polys = polys; self._cap = nmax
 
     def at(self, p, npts):
         n = self._cap
         ap = points_for(self.knot, p, max(npts, 2), n)
-        q, Jq = J_at_points(self.knot, self.J, self.meta, p, ap, n, self.procs)
+        q, Jq = J_at_points(self.knot, self.J, self.meta, p, ap, n, self.procs, chunk=self.chunk)
         return q, habiro_C_at(Jq, q, p)
 
     @property
@@ -488,10 +499,10 @@ def cmd_recC(a):
     nmax = max(a.nmax, NJ, stored)          # start from the colours the store already holds, not from the honest count
     print("%s: %d honest J values%s" % (a.knot, NJ, '' if nmax == NJ else ', skein engine to N=%d' % nmax), flush=True)
     t0 = time.time(); C_exact = habiro_C_exact(J); print("  exact C(0..%d) in %.0fs" % (NJ - 1, time.time() - t0), flush=True)
-    seq = HabiroSequence(a.knot, J, meta, a.procs, nmax, C_exact)
+    seq = HabiroSequence(a.knot, J, meta, a.procs, nmax, C_exact, chunk=a.chunk or 48)
     u, info = qh.solve(seq, PRIMES[:a.primes], a.procs, a.max_order, a.max_degree,
                        band=None if not a.band else (-a.band, a.band), ref_mode=a.ref_mode,
-                       grow_to=(a.max_colours if a.grow else 0), label='rec_C(%s)' % a.knot)
+                       grow_to=(a.max_colours if a.grow else 0), label='rec_C(%s)' % a.knot, min_primes=a.min_primes)
     if u is None:
         print("  no rec_C with a one-dimensional kernel within order <= %d%s; orders proved empty %s" % (
             a.max_order, '' if a.max_degree <= 0 else ', degree <= %d' % a.max_degree, info['proved_empty']))
@@ -555,7 +566,7 @@ def cmd_ahat(a):
     band = tuple(a.band) if a.band else None          # None: predicted from the degrees of J, then sharpened on the reference cell
     if band is None: qh.plan(seq, cells, nrows)
     u, info = extract(seq.at, cells, PRIMES[:a.primes], band, a.procs, label='Ahat(%s)' % a.knot,
-                      nrows=nrows, ref_mode=a.ref_mode, polys=seq.polys)
+                      nrows=nrows, ref_mode=a.ref_mode, polys=seq.polys, min_primes=a.min_primes)
     ok, nwin = annihilates_exactly(u, J)
     print("  Ahat(%s): order %d, qN-degree %d, %d q-monomials in %d cells; annihilates all %d honest J windows (exact over Z): %s; %.0fs" % (
         a.knot, max(b for (b, _, _) in u), max(j for (_, j, _) in u), len(u), len({(b, j) for (b, j, _) in u}), nwin, ok, time.time() - t0), flush=True)
@@ -619,6 +630,22 @@ def cmd_precompute(a):
     with ProcessPoolExecutor(len(primes), mp_context=get_context('fork')) as ex:
         for p in ex.map(_precompute_one, [(a.knot, p, a.points, a.nmax, chunk, budget, per, shard) for p in primes]): print("  p=%d done" % p, flush=True)
 
+def cmd_merge(a):
+    """Fold another store's engine blocks and honest values into this one: a shard's state_TAG.sqlite brought back
+    from S3, or any store built elsewhere.  Blocks are immutable and keyed by (knot, prime, point, colour range), so
+    the union is INSERT OR IGNORE and nothing local is changed or removed; run it once per shard, in any order."""
+    from jdb import JDB
+    db = JDB()
+    with db._con() as con:
+        con.execute("ATTACH DATABASE ? AS remote", (a.path,))
+        con.execute("BEGIN IMMEDIATE")
+        nb = con.execute("INSERT OR IGNORE INTO jblocks (knot, prime, apt, nlo, nhi, data, backend, created)"
+                         " SELECT knot, prime, apt, nlo, nhi, data, backend, created FROM remote.jblocks").rowcount
+        nh = con.execute("INSERT OR IGNORE INTO honest (knot, n, value, terms, source, created)"
+                         " SELECT knot, n, value, terms, source, created FROM remote.honest").rowcount
+    db.log(event='merge', path=a.path, blocks=int(nb), honest=int(nh))
+    print("  merged %d new blocks and %d new honest values from %s" % (nb, nh, a.path))
+
 def shard_points(ap, shard):
     """This machine's slice of a deterministic point set: every k-th point starting at i."""
     return ap if shard is None else ap[shard[0]::shard[1]]
@@ -644,12 +671,17 @@ def main():
     c.add_argument('--ref-mode', default='measured', choices=['corner', 'measured', 'rational'])
     c.add_argument('--max-degree', type=int, default=0, help='0: as wide as the data allows'); c.add_argument('--primes', type=int, default=3); c.add_argument('--procs', type=int, default=8)
     c.add_argument('--band', type=int, default=0, help='0: predict the band from the degrees of the sequence')
+    c.add_argument('--chunk', type=int, default=0, help='points per engine task in a top-up (0: 48, then sized to memory and to the work)')
+    c.add_argument('--min-primes', type=int, default=qh.MIN_PRIMES, help='primes whose reconstructions must agree before the extraction stops adding primes')
     h = sub.add_parser('ahat'); h.add_argument('knot'); h.add_argument('--order', type=int, default=0); h.add_argument('--qdeg', type=int, default=0)
     h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--margin-auto', action='store_true'); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
     h.add_argument('--primes', type=int, default=3); h.add_argument('--procs', type=int, default=8)
     h.add_argument('--ref-mode', default='measured', choices=['corner', 'measured', 'rational'])
+    h.add_argument('--min-primes', type=int, default=qh.MIN_PRIMES, help='primes whose reconstructions must agree before the extraction stops adding primes')
+    mg = sub.add_parser('merge', help='fold another store (a shard brought back from S3) into this one'); mg.add_argument('path')
     a = ap.parse_args()
-    if a.cmd == 'precompute': cmd_precompute(a)
+    if a.cmd == 'merge': cmd_merge(a)
+    elif a.cmd == 'precompute': cmd_precompute(a)
     elif a.cmd == 'recC': cmd_recC(a)
     elif a.cmd == 'ahat': cmd_ahat(a)
     else: print(__doc__)

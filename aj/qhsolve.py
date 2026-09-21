@@ -42,6 +42,8 @@ NUSE_EXTRA = 16      # windows beyond the cell count in an extraction system -- 
 # KernelNotALine, and a spurious annihilator is caught by the exact-annihilation certificate.
 MAX_POINTS = 2400    # widest interpolation band tried with one reference cell before switching to the next candidate
 FALLBACK_BAND = 64   # starting half-band when the degrees cannot be continued and nothing can be predicted
+OVERSAMPLE = 32      # points solved beyond the band's need, see extract_one; this was a 15% multiple
+MIN_PRIMES = 2       # primes whose reconstructions must agree before the extraction stops adding primes
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -186,7 +188,9 @@ def batched_nullspace(M, p):
         for col in range(C):
             if r >= R: break
             nz = A[:, r:, col] != 0; has = nz.any(axis=1)
-            if has.sum() * 2 <= K: alive &= ~has; continue
+            # the majority is taken over the LIVE points: a point already marked dead carries garbage from the
+            # profile it deviated on, and must not sway the vote for the others
+            if (has & alive).sum() * 2 <= alive.sum(): alive &= ~has; continue
             alive &= has
             pr = r + nz.argmax(axis=1); pr = np.where(has, pr, r)
             rowr = A[idx, r].copy(); A[idx, r] = A[idx, pr]; A[idx, pr] = rowr
@@ -208,7 +212,7 @@ def batched_nullspace(M, p):
         for col in range(col0, top):
             if r >= R: break
             nz = A[:, r:, col] != 0; has = nz.any(axis=1)
-            if has.sum() * 2 <= K:                                   # majority: free column
+            if (has & alive).sum() * 2 <= alive.sum():              # majority of the LIVE points: free column
                 alive &= ~has; continue
             alive &= has
             pr = r + nz.argmax(axis=1); pr = np.where(has, pr, r)
@@ -300,7 +304,13 @@ def vandermonde_solve(q, Y, es, p, method=None):
     if (method or INTERP_METHOD) == 'fast': return _vandermonde_fast(q, Y, es, p)
     n = len(es); qi = inv_mod(q, p)
     V = np.empty((q.shape[0], n), dtype=np.int64)
-    for t, e in enumerate(es): V[:, t] = pow_mod(q, e, p) if e >= 0 else pow_mod(qi, -e, p)
+    if n and all(es[t + 1] - es[t] == 1 for t in range(n - 1)):
+        # consecutive exponents, which is every band this solver builds: one running product, not one
+        # exponentiation per column
+        V[:, 0] = pow_mod(q, es[0], p) if es[0] >= 0 else pow_mod(qi, -es[0], p)
+        for t in range(1, n): V[:, t] = V[:, t - 1] * q % p
+    else:
+        for t, e in enumerate(es): V[:, t] = pow_mod(q, e, p) if e >= 0 else pow_mod(qi, -e, p)
     R, piv = rref_mod(np.concatenate([V[:n], Y[:n] % p], axis=1), p)
     if piv[:n] != list(range(n)): raise RuntimeError("singular Vandermonde system")
     X = R[:n, n:]
@@ -337,18 +347,19 @@ def reconstruct_operator(residues, primes, cells, es):
     """residues: list over primes of (len(es), ncell) int64 arrays -> ({(b, j, e): integer coefficient} primitive,
     number of failures, certainty bound).
 
-    The third value supports early termination, and it is worth being exact about what it does and does not show.
-    A rational a/b with 2|a|b < M is the UNIQUE rational of that height with its residue mod M, and Wang's EEA
-    finds it -- including its sign, which is recovered from whether the residue sits near 0 or near M.  So when
-    `2 * bound < M` the answer in hand is the only small rational consistent with the residues.
+    The third value is the largest |numerator| * denominator reconstructed, with the modulus, for the log.  It is
+    NOT a stopping criterion, and an earlier version that used `2 * bound < M` as one was testing a tautology:
+    Wang's EEA only ever returns |a|, b <= sqrt(M/2), so 2|a|b <= M holds for every success.  What is true is
+    weaker and worth stating exactly.  A rational a/b with 2|a|b < M is the unique rational of that height with its
+    residue, and a success is the only small rational consistent with the residues; but a coefficient whose true
+    value is LARGER than the ceiling reconstructs to some wrong small rational about 61% of the time (measured on
+    200 000 random residues at one prime and at two), so success on every coefficient says nothing about a
+    coefficient that is too big for the modulus.  The extraction therefore stops adding primes only when the
+    reconstruction from k primes AGREES with the one from k-1, k >= MIN_PRIMES: two moduli returning the same wrong
+    rational is what is negligible.  The exact certificate downstream decides correctness either way.
 
-    It does NOT prove the true coefficient is that small: a larger rational can share the residue, and then the
-    small one is what comes back.  What rules that out here is the exact certificate the caller applies afterwards
-    (annihilation over Z of every honest window, and for rec_C the Laurent-extension oracle), which a premature
-    reconstruction fails.  The bound decides when to stop paying for primes; the certificate decides correctness.
-
-    The ceiling is worth knowing concretely: one 31-bit prime reaches |a|, b < 32639.  That is enough for 7_7
-    (largest coefficient 4441, 545 of them negative) and not for 7_5 (11175285), which takes two."""
+    The ceiling is worth knowing concretely: one 31-bit prime reaches |a|, b < 32639, two reach about 1.5e9, and
+    8_5 has 2047 coefficients beyond the two-prime ceiling."""
     from math import gcd
     X, Mtot = crt_pair(residues, primes); fails = 0; num = {}; den_l = 1; bound = 0
     for t, e in enumerate(es):
@@ -423,11 +434,15 @@ def envelope(polys, cells, nwin, slack=GUARD):
     best such constraint over the windows gives a tropical (min-plus) envelope, per cell.  Returns (top, bot) dicts
     keyed by cell, or None when the degrees cannot be continued far enough to evaluate it.
 
-    This is an ESTIMATE, not a bound.  Measured against the 16 certified rec_C operators in the store the width it
-    predicts runs from 1.00x to 4.60x of the truth, median 2.36x -- it did not fall short on any of them, but 7_6 and
-    7_7 land within one unit of the truth, so nothing here guarantees it never will.  The extraction therefore keeps
-    widening reactively, and the estimate only decides where the search starts.  Its absolute position is meaningful
-    only relative to a reference cell, because the operator's overall power of q is a gauge that normalisation fixes.
+    This is an ESTIMATE, not a bound, and it estimates the band of the LAURENT ratios u_c / u_ref -- i.e. it assumes
+    the reference cell is a monomial.  When it is not, the quantity actually interpolated is D * u_c / u_ref for the
+    cleared denominator D, wider by deg D on each side: 8_5's plan said 777 points and the extraction settled at
+    993, the whole difference being a degree-108 denominator, not the envelope.  Measured against the 16 certified
+    rec_C operators in the store the width it predicts runs from 1.00x to 4.60x of the truth, median 2.36x -- it
+    did not fall short on any of them, but 7_6 and 7_7 land within one unit of the truth, so nothing here
+    guarantees it never will.  The extraction therefore keeps widening reactively, and the estimate only decides
+    where the search starts.  Its absolute position is meaningful only relative to a reference cell, because the
+    operator's overall power of q is a gauge that normalisation fixes.
 
     `slack` is added on each side because the extraction only accepts a fit whose reconstructed support clears the band
     edges by GUARD; a band predicted exactly to the support would be rejected by that test and widened anyway."""
@@ -616,7 +631,8 @@ def support_cells(seq_at, cells, p, nrows, npts=4, verbose=True):
         print("  support: %d of %d cells carry the operator" % (len(keep), len(cells)), flush=True)
     return keep
 
-def extract(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None):
+def extract(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None,
+            min_primes=MIN_PRIMES):
     """The annihilator of the sequence inside the given cells, which must be a line at a point.
 
     A kernel of dimension > 1 is never extracted from (see the module docstring): picking an element of such a box
@@ -627,9 +643,10 @@ def extract(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=No
     if dim > 1: raise KernelNotALine(dim)
     keep = support_cells(seq_at, cells, primes[0], nrows, verbose=verbose)
     if keep and len(keep) < len(cells): cells = [cells[c] for c in keep]
-    return extract_one(seq_at, cells, primes, band, procs, verbose, label, nrows, ref_mode, polys)
+    return extract_one(seq_at, cells, primes, band, procs, verbose, label, nrows, ref_mode, polys, min_primes)
 
-def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None):
+def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None,
+                min_primes=MIN_PRIMES):
     """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
     Returns ({(b, j, e): c} primitive integer operator, info).
 
@@ -649,6 +666,9 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
     while True:
         es = list(range(ELO, EHI + 1)); npts = len(es) + 8
         if (ELO, EHI) != last_band: res_cache.clear(); last_band = (ELO, EHI)   # residues are band-specific
+        # ... and reference- and denominator-specific: a residue is Y normalised by ONE cell, with or without its
+        # denominator cleared, so the cache key carries all of that, not the prime alone
+        ckey = lambda pp: (pp, ELO, EHI, ref, clear)
         if npts > MAX_POINTS:
             # a band this wide means the ratios are not Laurent: the reference cell is not a monomial; try the next one,
             # and when the candidates run out fall back to the adjugate slice of the whole kernel
@@ -656,10 +676,14 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
             refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; es = list(range(ELO, EHI + 1)); npts = len(es) + 8; fails = 0
             if verbose: print("  switching the reference cell to (b, j) = %s" % (cells[ref],), flush=True)
         if verbose: print("  %s: %d cells, %d windows, band [%d, %d] (%d points per prime), primes %s" % (label, ncell, nrows, ELO, EHI, npts, primes), flush=True)
-        residues = []; t0 = time.time(); widen = False
+        residues = []; t0 = time.time(); widen = False; prev_cand = None; settled = None
         for p in primes:
-            if p in res_cache: residues.append(res_cache[p]); continue      # same band, prime already solved
-            q, seq = seq_at(p, int(npts * 1.15) + 8)
+            if ckey(p) in res_cache: residues.append(res_cache[ckey(p)]); continue   # this band, this normalisation
+            # OVERSAMPLE points beyond the band's need: the eight the interpolation holds out, and enough for
+            # best_reference and clear_denominator to fit witness ratios with held-out checks.  This was a 15%
+            # multiple, which at 993 points is 148 extra points at full engine depth -- an hour of 8_5's run --
+            # of which the interpolation itself used eight.
+            q, seq = seq_at(p, npts + OVERSAMPLE)
             if seq.shape[0] < nrows + order: raise ValueError("need %d terms at the points, have %d" % (nrows + order, seq.shape[0]))
             K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows) for s in range(0, q.shape[0], K)]
             from concurrent.futures import ProcessPoolExecutor
@@ -686,6 +710,23 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
                     # a reference measured to give Laurent ratios (denominator degree 0) is a monomial of the operator:
                     # there is then nothing to gain from switching, and every switch throws the band away and restarts
                     refs = [ref] if sc == 0 else [ref] + [c for c in cands if c != ref]
+                    if sc:
+                        # The measurement already says this reference is NOT a monomial: its witness ratios share a
+                        # denominator of degree sc.  Solving at the plan's band cannot succeed (the ratios are not
+                        # Laurent), and the old flow answered that failure with a blind 25% widening before clearing
+                        # anything -- 8_5 computed 194 surplus points, two hours of engine time, in exactly that round.
+                        # Clear the denominator from the start and make room for the numerators, which is the band
+                        # the extraction settles on anyway; and make sure there are enough points to reconstruct a
+                        # denominator of that degree at all.
+                        clear = True
+                        lo, hi = min(ELO, band0[0] - sc), max(EHI, band0[1] + sc)
+                        short = 2 * sc + 8 - (hi - lo + 1)
+                        if short > 0: lo -= (short + 1) // 2; hi += (short + 1) // 2
+                        if (lo, hi) != (ELO, EHI):
+                            ELO, EHI = lo, hi; widen = 'reset'
+                            if verbose: print("  measured denominator of degree %d: clearing it and starting at band [%d, %d] (%d points per prime)"
+                                              % (sc, ELO, EHI, EHI - ELO + 9), flush=True)
+                            break
                 else:
                     refs = cands; ref = refs[0]
                     if verbose: print("  reference cell (b, j) = %s" % (cells[ref],), flush=True)
@@ -737,26 +778,26 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
                     widen = 'reset'; break
                 if verbose: print("  p=%d: interpolation does not extend to the spare points: widening the band" % p, flush=True)
                 widen = True; break
-            residues.append(X); res_cache[p] = X
+            residues.append(X); res_cache[ckey(p)] = X
             if verbose: print("  p=%d: %d points solved and interpolated (%.0fs)" % (p, npts, time.time() - t0), flush=True)
             # Early termination.  Solving one prime's points is the dominant cost of a round, so stop as soon as the
-            # answer has stopped changing rather than always paying for the requested number.  The test is the
-            # standard one: rational reconstruction succeeds for every coefficient, the support clears the band
-            # guard, and the operator is IDENTICAL to the one the previous prime gave.  Agreement across two
-            # independent moduli is strong, and it is not the last word either way -- the caller certifies the
-            # operator exactly afterwards, so a premature stop would be caught rather than believed.
+            # answer has stopped changing rather than always paying for the requested number.  The test: rational
+            # reconstruction succeeds on every coefficient, the support clears the band guard, and the operator is
+            # IDENTICAL to the one reconstructed from one prime fewer, with at least min_primes primes.  A single
+            # prime cannot be trusted here (see reconstruct_operator: a coefficient beyond the ceiling reconstructs
+            # to a wrong small rational 61% of the time, and a run that stopped on it ended with a failed
+            # certificate and no way to retry); two moduli agreeing on the same wrong rational is what is
+            # negligible.  The caller still certifies the operator exactly afterwards.
             cand, cf, (bd, Mt) = reconstruct_operator(residues, primes[:len(residues)], cells, es)
             sp = [e for (_, _, e) in cand]
-            if cand and cf == 0 and min(sp) >= ELO + GUARD and max(sp) <= EHI - GUARD and 2 * bd < Mt:
-                # Every coefficient is the unique rational of its height with this residue, so more primes cannot
-                # change it -- unless the true coefficient is LARGER than the bound and merely shares the residue,
-                # which the exact certificate downstream is what rules out.  Stop paying for primes here; let the
-                # certificate decide correctness.
+            if cand and cf == 0 and min(sp) >= ELO + GUARD and max(sp) <= EHI - GUARD and \
+                    len(residues) >= min_primes and prev_cand == cand:
+                settled = (cand, cf)
                 if verbose and len(residues) < len(primes):
-                    print("  reconstruction settled after %d primes of %d (height bound 2^%.0f under the modulus);"
-                          " the exact certificate still decides"
-                          % (len(residues), len(primes), math.log2(Mt / max(2 * bd, 1))), flush=True)
+                    print("  reconstruction settled: %d primes agree (height 2^%.0f of a 2^%.0f modulus); the exact"
+                          " certificate still decides" % (len(residues), math.log2(max(bd, 1)), math.log2(Mt)), flush=True)
                 break
+            prev_cand = cand
         if not widen:
             # Interpolation succeeded for every prime this round, so the reference cell is doing its job: the
             # strike count starts again.  `fails` counts CONSECUTIVE failed rounds, and it drives two escalations
@@ -766,8 +807,9 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
             # without restoring the reset cost 10-39x on 7_5, 7_6 and 7_7, and scoping the counter per band
             # instead removed the escalation altogether and made 7_7 widen without limit.
             fails = 0
-            u, rrfails, _ = reconstruct_operator(residues, primes[:len(residues)], cells, es)  # NOT `fails`: that
-            supp = [e for (_, _, e) in u]                     # counts interpolation strikes, read again next round
+            if settled is not None: u, rrfails = settled     # the agreeing reconstruction, not recomputed
+            else: u, rrfails, _ = reconstruct_operator(residues, primes[:len(residues)], cells, es)  # NOT `fails`:
+            supp = [e for (_, _, e) in u]                     # that counts interpolation strikes, read next round
             if u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD and rrfails == 0: break
             if rrfails and u and min(supp) >= ELO + GUARD and max(supp) <= EHI - GUARD:
                 # Rational reconstruction failed but the band is fine.  These are different failures and the cure
@@ -886,7 +928,7 @@ def plan(seq, cells, nrows, verbose=True):
 
 
 def solve(seq, primes, procs=8, max_order=12, max_degree=0, band=None, ref_mode='measured',
-          windows_extra=NUSE_EXTRA, grow_to=0, verbose=True, label=''):
+          windows_extra=NUSE_EXTRA, grow_to=0, verbose=True, label='', min_primes=MIN_PRIMES):
     """The whole pipeline over one sequence: detect the corner, restrict to the support, plan the band, extract.
 
     Returns (u, info) with u = {(b, j, e): integer coefficient}, or (None, info) when no corner is found, in which case
@@ -902,7 +944,7 @@ def solve(seq, primes, procs=8, max_order=12, max_degree=0, band=None, ref_mode=
         seq.cap(terms_needed)
     pband, npts, predicted = plan(seq, cells, nrows, verbose)
     u, info = extract_one(seq.at, cells, primes, band if band is not None else pband, procs, verbose,
-                          label or 'operator order %d degree %d' % (r, d), nrows, ref_mode, seq.polys)
+                          label or 'operator order %d degree %d' % (r, d), nrows, ref_mode, seq.polys, min_primes)
     # the band WAS predicted, by plan() above; extract_one only sets this when it predicts one itself.  (Letting
     # extract_one re-sharpen on the reference cell was measured and is a wash or worse: 7_5 went 72.6s -> 96.0s.)
     info['band_predicted'] = bool(predicted)

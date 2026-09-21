@@ -8,6 +8,11 @@
 #                          not be stopped.  Now a "jonesrec-*" prefix, which still cannot touch anything else.
 #   SpotServiceLinkedRole  spot launches fail outright without this account-level role; the grant is locked to
 #                          spot.amazonaws.com and can create nothing else.
+#   LaunchInstance         RunInstances may only create an instance that is tagged jonesrec-* at launch (otherwise
+#                          the terminate rule below could never reach it) and only of the listed compute types,
+#                          which bounds the hourly rate.  The other resources a launch touches (volume, network
+#                          interface, security group, subnet, key pair, image) carry no tag condition, and
+#                          CreateTags is allowed only as part of RunInstances.
 #   ReadPublicAmiParameters  look up current AMI ids rather than hardcoding one that goes stale.
 #   s3 *ObjectTagging      server-side copies within the job bucket need it.
 #   ce:GetCostAndUsage     read actual spend, so a budget cap can be checked against reality rather than arithmetic.
