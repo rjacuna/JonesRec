@@ -14,6 +14,14 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## 10_1 closed, by the pipeline end to end — 2026-09-22
+
+`sage -python aj/pipeline.py 10_1 --procs 16` on a knot with nothing in the store: honest values 31 s, 180 points ×
+400 colours × 3 primes 115 s, rec_C order 4 / qk-degree 6 / 69 monomials 3 s, Â 21 s (order 9, qN-degree 32, 10808 q-monomials in 274 cells), AJ holds as
+(L − 1) · A_K · ℚ[M]. Under three minutes, no hand-written script. Twenty-three knots closed.
+
+---
+
 ## v1.5.0 — the pipeline is a module — 2026-09-22
 
 `aj/pipeline.py` replaces the per-knot shell scripts (`out/run_8_6.sh`, `out/run_8_8.sh`, deleted). One command,
