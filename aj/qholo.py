@@ -552,14 +552,31 @@ def cmd_ahat(a):
         # below and take the SMALLEST box whose kernel at a point is a line.  Too small a box has no kernel; too large a
         # box holds a module -- every q^N-multiple of the operator fits, so the dimension grows with the margin (9_1 is
         # already at dimension 7 with the estimated margin) -- and any element picked out of it is non-minimal.
-        first = None; chosen = None; hi = dM2 + 60
-        for m in range(max(0, a.margin_extra), hi + 1):
-            cells, _, _ = cells_for(Ared, m, orient == 'mirror'); seq, nrows, nmax = make_seq(cells)
-            dim = probe_dim(seq.at, cells, PRIMES[0], nrows)
-            if dim or m % 8 == 0: print("  margin %d: %d cells, kernel dimension %d at a point" % (m, len(cells), dim), flush=True)
-            if dim == 1: chosen = m; break
-            if dim > 1 and first is None: first = (m, dim)
-        if chosen is None: raise RuntimeError("no margin up to %d gives a one-dimensional kernel%s" % (hi, '' if first is None else "; the smallest with a kernel is %d at dimension %d" % first))
+        # A probe is one nullspace at one point, seconds each.  At margin m the kernel holds (q^N)^i * Ahat for
+        # every i <= m - m0, so its dimension is m - m0 + 1 and the first non-empty probe names the minimal margin
+        # m0 outright.  The guess is verified (dimension 1 at m0, none at m0 - 1); if the picture is not that plain
+        # the margins under the probe are walked one by one.  8_8 needs margin 94 over an estimate of 30, past the
+        # cap of estimate + 60 that used to end the scan with an error.
+        seen = {}
+        def dim_at(m):
+            if m not in seen:
+                cells, _, _ = cells_for(Ared, m, orient == 'mirror'); seq, nrows, nmax = make_seq(cells)
+                seen[m] = probe_dim(seq.at, cells, PRIMES[0], nrows)
+                print("  margin %d: %d cells, kernel dimension %d at a point" % (m, len(cells), seen[m]), flush=True)
+            return seen[m]
+        lo, step, hi = max(0, a.margin_extra), 8, dM2 + 400; chosen = None
+        for m in range(lo, hi + 1, step):
+            d = dim_at(m)
+            if d == 0: continue
+            m0 = max(lo, m - d + 1)
+            if (m0 == lo or dim_at(m0 - 1) == 0) and dim_at(m0) == 1: chosen = m0
+            else:
+                for mm in range(max(lo, m - step + 1), m + 1):
+                    dd = dim_at(mm)
+                    if dd == 1: chosen = mm
+                    if dd: break
+            break
+        if chosen is None: raise RuntimeError("no margin up to %d gives a one-dimensional kernel; probes: %s" % (hi, sorted(seen.items())))
         dM2 = chosen; cells, _, _ = cells_for(Ared, dM2, orient == 'mirror')
     seq, nrows, nmax = make_seq(cells)
     if nmax > NJ: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)

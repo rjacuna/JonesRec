@@ -14,6 +14,24 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.4.5 — 2026-09-22
+
+Two limits met on Ahat(8_8), both in the solver's fixed constants.
+
+* **Margin scan cap.** `ahat --margin-auto` scanned the content margin from 0 to the estimate + 60 one unit at a
+  time and raised when no box had a one-dimensional kernel. 8_8 needs margin 94 over an estimate of 30 (qN-degree
+  124, order 13). The scan now steps by 8 up to the estimate + 400: at margin m the kernel holds (q^N)^i · Â for
+  i ≤ m − m0, so the first non-empty probe names the minimal margin m0 = m − dim + 1, which is verified (dimension
+  1 at m0, none at m0 − 1) or, failing that, found by walking the margins under the probe. 8_8: dimension 3 at 96,
+  0 at 93, 1 at 94.
+* **Points per pool task.** `extract` handed every worker a flat 16 points. At 1590 cells and 1606 windows a point's
+  matrix is 20 MB and a task keeps about five of them per point: sixteen workers at 2 GB each on a 24 GB machine,
+  swap full, every worker at a tenth of a core. `points_per_task` now sizes the batch so the workers fit in 30% of
+  RAM after a 0.3 GB per-worker baseline (half of RAM was tried and still paged: the rest of the machine is not
+  empty). 8_8 at 12 workers: 3 points per task, 0.6 GB each, no swap-ins.
+
+---
+
 ## The AJ conjecture, checked — 2026-09-22
 
 `aj/check_aj.py`: for every certified Â, specialise at q = 1 and divide by SkeinA's A-polynomial. All 21 satisfy

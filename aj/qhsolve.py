@@ -22,6 +22,7 @@ function field is a left principal ideal domain, so two independent annihilators
 to have LOWER order and HIGHER degree -- outside the box being looked at.  A kernel of dimension > 1 therefore means the
 bounds are wrong, and the answer is to adapt them, never to pick an element out of the module.
 """
+import os
 import math, time
 import numpy as np
 
@@ -640,6 +641,22 @@ def best_reference(p, qg, V, cands, cells, verbose=True, nwit=3, hold=24):   # s
         print("  measured reference (b, j) = %s: witness denominators of degree %s" % (cells[best[0]], best[1]), flush=True)
     return best
 
+MEM_FRAC, MEM_WORKER = 0.30, 0.3 * 2 ** 30   # share of RAM the pool may take; a forked worker's own baseline
+
+def points_per_task(nrows, ncell, procs, cap=16):
+    """Points one pool task solves at once, sized so `procs` workers fit in MEM_FRAC of the machine's RAM.
+
+    A task materialises the K point matrices (K x nrows x ncell, int64), reduces a copy, and the elimination keeps
+    two more full-size temporaries: five matrices per point, measured on Ahat(8_8) (7 points of 20 MB each: 1.0 GB
+    a worker, 0.3 GB of which is the worker's baseline).  A flat K = 16 was fine while systems had a few hundred
+    cells; at 1590 cells it put sixteen workers at 2 GB each on a 24 GB machine, swap full and every worker at a
+    tenth of a core.  Half of RAM was tried next and still paged, because the rest of the machine is not empty:
+    30% is the share that ran without swap-ins.  Below the cap the count follows the budget."""
+    try: ram = os.sysconf('SC_PAGE_SIZE') * os.sysconf('SC_PHYS_PAGES')
+    except (ValueError, OSError, AttributeError): return cap
+    per_point = 5 * nrows * ncell * 8
+    return max(1, min(cap, int((MEM_FRAC * ram / max(1, procs) - MEM_WORKER) / per_point)))
+
 def solve_points_task(args):
     """Pool task: RAW kernel vectors at a chunk of points, on the common scaling that the shared pivot profile fixes.
     Normalising by a reference cell happens in the caller, which may first measure which cell to use."""
@@ -754,7 +771,10 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
             # monomial.  15% is what the measurements that worked had.
             q, seq = seq_at(p, npts + max(32, int(npts * OVERSAMPLE)))
             if seq.shape[0] < nrows + order: raise ValueError("need %d terms at the points, have %d" % (nrows + order, seq.shape[0]))
-            K = 16; tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows) for s in range(0, q.shape[0], K)]
+            K = points_per_task(nrows, ncell, procs)
+            if K < 16 and verbose and p == primes[0]: print("  %d points per task: %d workers at %d x %d need about %.2f GB each" % (
+                K, procs, nrows, ncell, (5 * K * nrows * ncell * 8 + MEM_WORKER) / 2 ** 30), flush=True)
+            tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows) for s in range(0, q.shape[0], K)]
             from concurrent.futures import ProcessPoolExecutor
             from multiprocessing import get_context
             qs, vs = [], []
