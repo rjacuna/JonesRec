@@ -1,7 +1,14 @@
 """Knot data shared by the solvers: SkeinA's reduced A-polynomial, the cells of the (L-1)A Newton polygon with a content
 margin, and the orientation of the J data relative to SkeinA's diagram (Jones-polynomial test)."""
 import sys, os, json, subprocess, re
-SKEINA = os.path.expanduser('~/Projects/SkeinA'); BIN = SKEINA + '/dist-newstyle/build/aarch64-osx/ghc-9.10.3/skeina-0.2.0.0/x/skeina/build/skeina/skeina'
+SKEINA = os.path.expanduser('~/Projects/SkeinA')
+def _skeina_binary():
+    """The newest built SkeinA (its version is in the build path, so a bump must not break this side)."""
+    import glob
+    cands = glob.glob(SKEINA + '/dist-newstyle/build/*/ghc-*/skeina-*/x/skeina/build/skeina/skeina')
+    key = lambda f: tuple(int(x) for x in f.split('/skeina-')[1].split('/')[0].split('.'))
+    return max(cands, key=key) if cands else SKEINA + '/dist-newstyle/build/aarch64-osx/ghc-9.10.3/skeina-0.2.1.0/x/skeina/build/skeina/skeina'
+BIN = _skeina_binary()
 from sage.all import PolynomialRing, QQ, factor, Polyhedron
 R = PolynomialRing(QQ, 'M,L'); M, L = R.gens()
 def knot_pd(knot):
