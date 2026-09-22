@@ -215,8 +215,9 @@ def points_done(k, a):
     points of its own depth, which lowers the store's common depth below --colours without any loss)."""
     if op_done(k, 'C'): return True
     import qholo
-    st = qholo.points_status(k.name, qholo.PRIMES[:a.primes])
-    return all(st.get(p, (0, 0))[0] >= a.colours and st.get(p, (0, 0))[1] >= a.points for p in qholo.PRIMES[:a.primes])
+    # at least --points points reaching --colours, per prime.  Not points_status: that is the depth EVERY stored point
+    # has, and an extraction's own points (8_9 holds 2336 at colour 239 beside 180 at 400) drag it down for good
+    return all(qholo.deepest_depth(k.name, p, a.points) >= a.colours for p in qholo.PRIMES[:a.primes])
 
 def stage_points(k, a):
     ok, _ = _run(k.name, 'points', ['sage', '-python', 'aj/qholo.py', 'precompute', k.name, '--nmax', str(a.colours), '--points', str(a.points),
