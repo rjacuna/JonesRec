@@ -504,7 +504,7 @@ def cmd_recC(a):
     seq = HabiroSequence(a.knot, J, meta, a.procs, nmax, C_exact, chunk=a.chunk or 48)
     u, info = qh.solve(seq, PRIMES[:a.primes], a.procs, a.max_order, a.max_degree,
                        band=None if not a.band else (-a.band, a.band), ref_mode=a.ref_mode,
-                       grow_to=(a.max_colours if a.grow else 0), label='rec_C(%s)' % a.knot, min_primes=a.min_primes)
+                       grow_to=(a.max_colours if a.grow else 0), label='rec_C(%s)' % a.knot, min_primes=a.min_primes, max_points=a.max_points)
     if u is None:
         print("  no rec_C with a one-dimensional kernel within order <= %d%s; orders proved empty %s" % (
             a.max_order, '' if a.max_degree <= 0 else ', degree <= %d' % a.max_degree, info['proved_empty']))
@@ -694,6 +694,8 @@ def main():
     c.add_argument('--band', type=int, default=0, help='0: predict the band from the degrees of the sequence')
     c.add_argument('--chunk', type=int, default=0, help='points per engine task in a top-up (0: 48, then sized to memory and to the work)')
     c.add_argument('--min-primes', type=int, default=qh.MIN_PRIMES, help='primes whose reconstructions must agree before the extraction stops adding primes')
+    c.add_argument('--max-points', type=int, default=8000, help='widest band tried with one reference cell before switching to the next.  The old cap of 2400 failed 8_9 after '
+                   'two hours: every reference has a denominator of degree about 1208, so every one needs 2600-odd points, and cycling references only repeats the measurement')
     h = sub.add_parser('ahat'); h.add_argument('knot'); h.add_argument('--order', type=int, default=0); h.add_argument('--qdeg', type=int, default=0)
     h.add_argument('--margin-extra', type=int, default=0); h.add_argument('--margin-auto', action='store_true'); h.add_argument('--orient', default='auto'); h.add_argument('--band', type=int, nargs=2, default=None)
     h.add_argument('--primes', type=int, default=3); h.add_argument('--procs', type=int, default=8)

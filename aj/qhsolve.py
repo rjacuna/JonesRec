@@ -1029,7 +1029,7 @@ def plan(seq, cells, nrows, verbose=True):
 
 
 def solve(seq, primes, procs=8, max_order=12, max_degree=0, band=None, ref_mode='measured',
-          windows_extra=NUSE_EXTRA, grow_to=0, verbose=True, label='', min_primes=MIN_PRIMES):
+          windows_extra=NUSE_EXTRA, grow_to=0, verbose=True, label='', min_primes=MIN_PRIMES, max_points=MAX_POINTS):
     """The whole pipeline over one sequence: detect the corner, restrict to the support, plan the band, extract.
 
     Returns (u, info) with u = {(b, j, e): integer coefficient}, or (None, info) when no corner is found, in which case
@@ -1045,7 +1045,7 @@ def solve(seq, primes, procs=8, max_order=12, max_degree=0, band=None, ref_mode=
         seq.cap(terms_needed)
     pband, npts, predicted = plan(seq, cells, nrows, verbose)
     u, info = extract_one(seq.at, cells, primes, band if band is not None else pband, procs, verbose,
-                          label or 'operator order %d degree %d' % (r, d), nrows, ref_mode, seq.polys, min_primes)
+                          label or 'operator order %d degree %d' % (r, d), nrows, ref_mode, seq.polys, min_primes, max_points)
     # the band WAS predicted, by plan() above; extract_one only sets this when it predicts one itself.  (Letting
     # extract_one re-sharpen on the reference cell was measured and is a wash or worse: 7_5 went 72.6s -> 96.0s.)
     info['band_predicted'] = bool(predicted)

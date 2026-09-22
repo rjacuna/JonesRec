@@ -14,6 +14,17 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.5.2 — rec_C's point cap — 2026-09-22
+
+8_9's rec_C failed after 6641 s with "band exceeds 2400 points with every reference cell". Its common denominator has
+degree 1208 whichever reference cell is chosen (three were measured: 1207, 1208, and a third that ran out of band), so
+the extraction needs about 2600 points per prime, and the 2400 cap, set when points cost Markov-route engine time,
+made the solver cycle three references through the same measurement and give up. `recC --max-points` (default 8000,
+as `ahat` already had) is threaded through `solve`; the points at the extraction's depth (colour 239 here) are cheap
+next to the corner search's growth, and the first prime's 2544 points are in the store for the rerun.
+
+---
+
 ## v1.5.1 — one memory share for every pool — 2026-09-22
 
 The engine's colour batches were still sized to 55% of RAM (13.2 GB here) while the solver's pools had moved to 30%.
