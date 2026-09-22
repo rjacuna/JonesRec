@@ -697,7 +697,7 @@ def support_cells(seq_at, cells, p, nrows, npts=4, verbose=True):
     return keep
 
 def extract(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None,
-            min_primes=MIN_PRIMES):
+            min_primes=MIN_PRIMES, max_points=MAX_POINTS):
     """The annihilator of the sequence inside the given cells, which must be a line at a point.
 
     A kernel of dimension > 1 is never extracted from (see the module docstring): picking an element of such a box
@@ -708,10 +708,10 @@ def extract(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=No
     if dim > 1: raise KernelNotALine(dim)
     keep = support_cells(seq_at, cells, primes[0], nrows, verbose=verbose)
     if keep and len(keep) < len(cells): cells = [cells[c] for c in keep]
-    return extract_one(seq_at, cells, primes, band, procs, verbose, label, nrows, ref_mode, polys, min_primes)
+    return extract_one(seq_at, cells, primes, band, procs, verbose, label, nrows, ref_mode, polys, min_primes, max_points)
 
 def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None,
-                min_primes=MIN_PRIMES):
+                min_primes=MIN_PRIMES, max_points=MAX_POINTS):
     """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
     Returns ({(b, j, e): c} primitive integer operator, info).
 
@@ -734,10 +734,12 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
         # ... and reference- and denominator-specific: a residue is Y normalised by ONE cell, with or without its
         # denominator cleared, so the cache key carries all of that, not the prime alone
         ckey = lambda pp: (pp, ELO, EHI, ref, clear)
-        if npts > MAX_POINTS:
-            # a band this wide means the ratios are not Laurent: the reference cell is not a monomial; try the next one,
-            # and when the candidates run out fall back to the adjugate slice of the whole kernel
-            if refs is None or len(refs) <= 1: raise RuntimeError("band exceeds %d points with every reference cell" % MAX_POINTS)
+        if npts > max_points:
+            # A band this wide with THIS reference means a large denominator; try the next candidate.  `max_points`
+            # is the caller's trade-off between one wide round and a round per candidate: for rec_C the points cost
+            # engine time and the default is modest; for Ahat they are rec_C extensions and the caller raises it --
+            # Ahat(8_6), 1302 cells, needed 2649 points with its first reference and cycled candidates at 2400.
+            if refs is None or len(refs) <= 1: raise RuntimeError("band exceeds %d points with every reference cell" % max_points)
             refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; es = list(range(ELO, EHI + 1)); npts = len(es) + 8; fails = 0
             if verbose: print("  switching the reference cell to (b, j) = %s" % (cells[ref],), flush=True)
         if verbose: print("  %s: %d cells, %d windows, band [%d, %d] (%d points per prime), primes %s" % (label, ncell, nrows, ELO, EHI, npts, primes), flush=True)

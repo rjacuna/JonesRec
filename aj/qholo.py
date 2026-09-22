@@ -565,8 +565,10 @@ def cmd_ahat(a):
     if nmax > NJ: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)
     band = tuple(a.band) if a.band else None          # None: predicted from the degrees of J, then sharpened on the reference cell
     if band is None: qh.plan(seq, cells, nrows)
+    # points cost nullspaces here, not engine colours (rec_C extends J at a point in scalar arithmetic), so a wide
+    # band is cheaper than a round per reference candidate
     u, info = extract(seq.at, cells, PRIMES[:a.primes], band, a.procs, label='Ahat(%s)' % a.knot,
-                      nrows=nrows, ref_mode=a.ref_mode, polys=seq.polys, min_primes=a.min_primes)
+                      nrows=nrows, ref_mode=a.ref_mode, polys=seq.polys, min_primes=a.min_primes, max_points=a.max_points)
     ok, nwin = annihilates_exactly(u, J)
     print("  Ahat(%s): order %d, qN-degree %d, %d q-monomials in %d cells; annihilates all %d honest J windows (exact over Z): %s; %.0fs" % (
         a.knot, max(b for (b, _, _) in u), max(j for (_, j, _) in u), len(u), len({(b, j) for (b, j, _) in u}), nwin, ok, time.time() - t0), flush=True)
@@ -678,6 +680,7 @@ def main():
     h.add_argument('--primes', type=int, default=3); h.add_argument('--procs', type=int, default=8)
     h.add_argument('--ref-mode', default='measured', choices=['corner', 'measured', 'rational'])
     h.add_argument('--min-primes', type=int, default=qh.MIN_PRIMES, help='primes whose reconstructions must agree before the extraction stops adding primes')
+    h.add_argument('--max-points', type=int, default=8000, help='widest band tried with one reference cell before switching to the next (points cost nullspaces only here)')
     mg = sub.add_parser('merge', help='fold another store (a shard brought back from S3) into this one'); mg.add_argument('path')
     a = ap.parse_args()
     if a.cmd == 'merge': cmd_merge(a)
