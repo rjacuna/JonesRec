@@ -59,6 +59,17 @@ def _is_prime(n):
     return True
 
 PRIMES = [c * (1 << 24) + 1 for c in range(127, 0, -1) if _is_prime(c * (1 << 24) + 1)]   # 31-bit, 2^24 | p-1
+# Ten primes is 300 bits, and 8_6's coefficients need more than that.  Nothing in the solver needs 2^24 | p - 1 --
+# that was for the subproduct-tree interpolation kept as an unused option -- so the list continues with the primes
+# just below 2^31, which every route (limb matmul, Kauffman points, CRT) accepts.  The first ten stay first, so
+# stored residues and point sets keep their primes.
+def _more_primes(count, below=(1 << 31) - 1):
+    out = []; n = below
+    while len(out) < count:
+        if _is_prime(n) and n not in PRIMES: out.append(n)
+        n -= 2
+    return out
+PRIMES += _more_primes(50)
 
 def pow_mod(a, e, p):
     """a^e mod p for an int64 array a and integer e >= 0."""
@@ -842,6 +853,11 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
                     if verbose: print("  %d rational reconstructions failed with %d primes (%.0f bits): adding p=%d"
                                       % (rrfails, len(primes) - 1, sum(math.log2(x) for x in primes[:-1]), nxt[0]), flush=True)
                     continue
+                # Widening the band cannot help a reconstruction that fails for size, and re-solves every prime.
+                raise RuntimeError("%d rational reconstructions still fail with all %d primes (%.0f bits): the "
+                                   "coefficients are larger than the prime list reaches, or the residues are on "
+                                   "different normalisations; extend PRIMES or inspect the normalisation"
+                                   % (rrfails, len(primes), sum(math.log2(x) for x in primes)))
             if verbose: print("  support [%d, %d] touches the band guard or %d rational reconstructions failed: widening" % (min(supp) if supp else 0, max(supp) if supp else 0, rrfails), flush=True)
         if widen == 'reset': continue
         # with a reference known to be a monomial the only thing missing is width, so grow faster than the cautious step
