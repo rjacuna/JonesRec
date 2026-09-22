@@ -14,6 +14,16 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## The AJ conjecture, checked — 2026-09-22
+
+`aj/check_aj.py`: for every certified Â, specialise at q = 1 and divide by SkeinA's A-polynomial. All 21 satisfy
+Garoufalidis' conjecture in its precise form, `eps(Â) = (L − 1) · A_K(L, M) · (polynomial in M only)` — the abelian
+factor and an M-only cofactor, nothing L-dependent left over — 8_5 and 8_6 included. This is a computational
+verification, not a proof: the certified Â annihilates the honest values exactly and is the minimal operator in its
+box, and its specialisation is what the conjecture predicts. `out/aj_check.txt` holds the table.
+
+---
+
 ## v1.4.4 and 8_6 closed — 2026-09-22
 
 The twenty-first knot, and the one that broke the assumptions behind three parts of the solver in one morning.
