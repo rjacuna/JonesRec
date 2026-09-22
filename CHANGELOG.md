@@ -14,6 +14,20 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## 8_9 closed — 2026-09-22
+
+Two-bridge b(25, 7), composite p, alone on the machine with 12 workers and the 30% budget; no swap-outs at any check.
+
+* **rec_C(8_9):** order 11, qk-degree 22, 245,684 q-monomials in 210 cells; common denominator of degree 1147
+  (1207–1208 with the other references); band [−1930, 1930], 3869 points per prime; 24 primes (734 bits) — the failed
+  reconstructions drifted 93,632 → 49,152 over the first 18 primes and collapsed to 1,476 at 23, 8_6's pattern;
+  certified on 49 honest C windows; 5620 s.
+* **Â(8_9):** order 13 = deg_L A + 1, qN-degree 130, 400,258 q-monomials in 1678 cells; band [−993, 993], 1995
+  points per prime, 5 primes; annihilates all 47 honest J windows exactly over ℤ; 3001 s.
+* **AJ:** holds, (L − 1) · A_K · ℚ[M]. Twenty-five knots closed.
+
+---
+
 ## v1.5.2 — rec_C's point cap — 2026-09-22
 
 8_9's rec_C failed after 6641 s with "band exceeds 2400 points with every reference cell". Its common denominator has
