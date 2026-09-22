@@ -14,6 +14,53 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.4.4 and 8_6 closed — 2026-09-22
+
+The twenty-first knot, and the one that broke the assumptions behind three parts of the solver in one morning.
+
+* **rec_C(8_6)**: order 14, qk-degree 18, 179 980 q-monomials; all 16 honest C windows annihilated over ℤ; Laurent
+  extension holds. The box is *smaller* than 8_5's, the operator is three times larger, and its coefficients reach
+  **2²⁸¹** — nineteen primes, 579 bits, where no earlier knot had needed more than three. The extraction tried seven
+  reference cells before one whose degree-888 common denominator it could clear, and the envelope, extrapolating
+  from 30 honest values, predicted 463 exponents for a true span of 1084 (0.43×, its first genuine shortfall). None
+  of it cost engine time — 8_6 is a two-bridge knot and colour 233 on the plat route is 9 s per 288 points — but
+  the run was killed twice: once at 38 GB (v1.4.3), once because the solver had ten primes and was about to run
+  out and widen instead.
+* **Â(8_6)**: order 12, qN-degree 113, 236 510 q-monomials in 1302 cells (margin 82 against the A-polynomial's
+  estimate of 31, a ratio of 2.6, the largest yet); all 18 honest J windows annihilated over ℤ. Four primes,
+  7448 s, every second of it nullspaces of 1318×1302 at 1899 points — no engine. The first reference cell carried a
+  degree-688 denominator, which put the band past the 2400-point cap and cost a round; the second was a
+  near-monomial (degree 2).
+
+### Solver changes this forced
+
+* **Sixty primes** (1850 bits), the first ten unchanged so stored residues and point sets keep theirs; the
+  `2²⁴ | p−1` condition was only ever for the unused NTT interpolation. Prime exhaustion now raises instead of
+  widening the band, which cannot help a reconstruction that fails for size and re-solves every prime.
+* **The band cap is a parameter.** `MAX_POINTS = 2400` was sized for rec_C, where points cost engine colours; for
+  Â they cost only nullspaces, so `cmd_ahat` passes 8000 and one wide round beats a round per reference candidate.
+* **A ratio-gauge fallback in `reconstruct_operator`.** After clearing, every coefficient is `aᵢ / lc` with `lc` the
+  reference polynomial's leading coefficient, and when `lc` is large its bits are paid twice in every height.
+  Ratios `xᵢ / x₀ = aᵢ / a₀` do not see it: relative to a small base coefficient the primitive integer vector
+  reconstructs with the bits of the `aᵢ` alone. The base is found by screening 400 candidates on a sample for the
+  fewest failures. Synthetic check: a 2¹⁰⁰ common denominator over 2⁴⁰ integers, exact at three primes where the
+  plain gauge fails at six. It does not engage on 8_6 — measured at 3 to 9 primes — whose coefficients are large in
+  their own right; it engages only when it helps, and the exact certificate decides afterwards either way.
+* **Calibration tells the truth.** The envelope's docstring records 8_6's shortfall and its cause (30 honest values);
+  `test_calibration` allows exactly that one and fails on any other, so a new shortfall on a well-supplied knot is
+  a regression while 8_6's is documentation.
+
+### What the morning measured, for whoever sizes the next knot
+
+Coefficient heights do not scale with the box. 8_5 (order 18, degree 36, 392 cells) has 2³⁴; 8_6 (order 14,
+degree 18, 201 cells) has 2²⁸¹. The reconstruction-failure count per added prime is the diagnostic: it fell by
+~1% per prime through 300 bits and then collapsed between 400 and 580 — the signature of a broad height
+distribution, not of an inconsistency, which the ratio test confirmed (a per-prime scalar mismatch leaves ratios
+consistent, and they were not). The lcm of the "successful" denominators of a failing reconstruction is what
+turns an insufficient modulus into a memory bomb, and it is gone.
+
+---
+
 ## v1.4.3 — 2026-09-22
 
 A memory bomb in `reconstruct_operator`, found by 8_6 forty minutes into its run: the main solver process reached
