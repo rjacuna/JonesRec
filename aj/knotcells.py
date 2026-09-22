@@ -1,7 +1,7 @@
 """Knot data shared by the solvers: SkeinA's reduced A-polynomial, the cells of the (L-1)A Newton polygon with a content
 margin, and the orientation of the J data relative to SkeinA's diagram (Jones-polynomial test)."""
 import sys, os, json, subprocess, re
-SKEINA = os.path.expanduser('~/Projects/SkeinA'); BIN = SKEINA + '/dist-newstyle/build/aarch64-osx/ghc-9.10.3/skeina-0.1.0.0/x/skeina/build/skeina/skeina'
+SKEINA = os.path.expanduser('~/Projects/SkeinA'); BIN = SKEINA + '/dist-newstyle/build/aarch64-osx/ghc-9.10.3/skeina-0.2.0.0/x/skeina/build/skeina/skeina'
 from sage.all import PolynomialRing, QQ, factor, Polyhedron
 R = PolynomialRing(QQ, 'M,L'); M, L = R.gens()
 def knot_pd(knot):
@@ -24,7 +24,10 @@ def apoly(knot, pd=None):
         cwd = tempfile.mkdtemp(prefix='skeina_' + knot + '_'); os.makedirs(os.path.join(cwd, 'data'))
         open(os.path.join(cwd, 'data', 'pd.txt'), 'w').write("%s 1 %s\n" % (knot, ' '.join(','.join(str(x) for x in c) for c in pd)))
         open(os.path.join(cwd, 'data', 'groups.txt'), 'w').write("# no SnapPy presentations here: the diagram above is the input\n")
-    out = subprocess.run([BIN, 'group', knot], capture_output=True, text=True, cwd=cwd, env=dict(os.environ, PATH=os.path.expanduser('~/.ghcup/bin') + ':' + os.environ['PATH'])).stdout
+    # SkeinA keeps every evaluation point, prime and result in its store (v0.2.0); pointing the scratch
+    # directory's run at the real store makes a repeated knot instant and a killed run resumable
+    env = dict(os.environ, PATH=os.path.expanduser('~/.ghcup/bin') + ':' + os.environ['PATH'], SKEINA_STORE=os.path.join(SKEINA, 'store'))
+    out = subprocess.run([BIN, 'group', knot], capture_output=True, text=True, cwd=cwd, env=env).stdout
     lines = [l for l in out.splitlines() if 'A(M,L)' in l]
     if not lines: raise RuntimeError("SkeinA gave no A-polynomial for %s%s: %s" % (knot, ' (own diagram)' if pd is not None else '', out.strip().splitlines()[-1:] or out))
     line = lines[0].split('=', 1)[1]

@@ -14,6 +14,15 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## SkeinA v0.2.0 in the loop — 2026-09-22
+
+`aj/knotcells.apoly` now runs SkeinA v0.2.0 (`~/Projects/SkeinA`, its own repository and changelog since today) and
+hands it `SKEINA_STORE=~/Projects/SkeinA/store`, so a knot SkeinA has already closed is answered from its store and a
+scratch-directory run for a knot outside its tables persists its points and result. The `A(M,L) =` line is unchanged;
+`aj/check_aj.py` and `aj/test_pipeline.py` pass against the new engine.
+
+---
+
 ## 8_9 closed — 2026-09-22
 
 Two-bridge b(25, 7), composite p, alone on the machine with 12 workers and the 30% budget; no swap-outs at any check.
