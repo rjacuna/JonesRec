@@ -373,7 +373,7 @@ def reconstruct_operator(residues, primes, cells, es):
     The ceiling is worth knowing concretely: one 31-bit prime reaches |a|, b < 32639, two reach about 1.5e9, and
     8_5 has 2047 coefficients beyond the two-prime ceiling."""
     from math import gcd
-    X, Mtot = crt_pair(residues, primes); fails = 0; num = {}; den_l = 1; bound = 0
+    X, Mtot = crt_pair(residues, primes); fails = 0; num = {}; bound = 0
     for t, e in enumerate(es):
         for c, bj in enumerate(cells):
             x = int(X[t, c])
@@ -383,17 +383,55 @@ def reconstruct_operator(residues, primes, cells, es):
             else: bound = max(bound, abs(rr[0]) * rr[1])
             num[(bj[0], bj[1], e)] = rr
     if fails:
-        # NOT the common denominator.  When the modulus is too small, the reconstructions that "succeed" are wrong
-        # small rationals with RANDOM denominators (see the docstring), and the lcm of hundreds of thousands of
-        # random 30-bit numbers is an integer of millions of bits; scaling every numerator by it made one process
-        # 38 GB on 8_6 (two primes, a degree-888 denominator cleared) and would have taken the machine down.  The
-        # callers only need the exponent support and the failure count in this case, so return the numerators.
+        # The coefficients share ONE denominator: the clearing makes the reference cell's polynomial monic, so every
+        # value is a_i / lc with lc that polynomial's leading coefficient, and when lc is large its bits are paid
+        # twice in every coefficient.  Ratios do not see it: x_i / x_0 = a_i / a_0 for any nonzero base x_0, with
+        # height |a_i| |a_0| -- so relative to a SMALL base coefficient the primitive integer vector reconstructs
+        # with about the bits of the a_i alone.  Which base is small is not known, but a small one is the one
+        # with the fewest failures, so a handful of candidates are screened on a sample and the best is used.
+        # 8_6: 38% of 180 000 coefficients failed at 273 bits in the lc gauge.  A wrong answer is impossible to
+        # accept here: every coefficient must reconstruct, and the exact certificate decides afterwards.
+        import random
+        pos = [(t, c) for t in range(len(es)) for c in range(len(cells)) if int(X[t, c])]
+        rng = random.Random(len(pos)); sample = rng.sample(pos, min(600, len(pos)))
+        bases = rng.sample(pos, min(400, len(pos)))     # a small coefficient is rare; screen many, cheaply
+        best = None
+        for (t0, c0) in bases:
+            inv = pow(int(X[t0, c0]), -1, Mtot)
+            bad = sum(1 for (t, c) in sample if ratrec(int(X[t, c]) * inv % Mtot, Mtot) is None)
+            if best is None or bad < best[0]: best = (bad, t0, c0, inv)
+        bad, t0, c0, inv = best
+        if bad * 4 < len(sample):                         # the base is worth a full pass
+            rfails = 0; rnum = {}
+            for t, e in enumerate(es):
+                for c, bj in enumerate(cells):
+                    x = int(X[t, c])
+                    if x == 0: continue
+                    rr = ratrec(x * inv % Mtot, Mtot)
+                    if rr is None: rfails += 1; rr = (x, 1)
+                    rnum[(bj[0], bj[1], e)] = rr
+            if rfails == 0:
+                L = 1
+                for _, d in rnum.values(): L = L * d // gcd(L, d)
+                u = {k: n * (L // d) for k, (n, d) in rnum.items()}
+                g = 0
+                for v in u.values(): g = gcd(g, abs(v))
+                if g > 1: u = {k: v // g for k, v in u.items()}
+                if u[min(u)] < 0: u = {k: -v for k, v in u.items()}    # a fixed sign, so rounds can be compared
+                return u, 0, (max(abs(n) * d for n, d in rnum.values()), Mtot)
+            fails = min(fails, rfails)
+        # NOT the common denominator of failed reconstructions: those that "succeed" when the modulus is too small
+        # are wrong small rationals with RANDOM denominators, and the lcm of hundreds of thousands of them is an
+        # integer of millions of bits -- one process reached 38 GB on 8_6.  The callers only need the exponent
+        # support and the failure count in this case, so return the numerators.
         return {k: n for k, (n, d) in num.items()}, fails, (bound, Mtot)
+    den_l = 1
     for _, d in num.values(): den_l = den_l * d // gcd(den_l, d)
     u = {k: n * (den_l // d) for k, (n, d) in num.items()}
     g = 0
     for v in u.values(): g = gcd(g, abs(v))
     if g > 1: u = {k: v // g for k, v in u.items()}
+    if u and u[min(u)] < 0: u = {k: -v for k, v in u.items()}
     return u, fails, (bound, Mtot)
 
 def to_sage(u):
@@ -457,11 +495,12 @@ def envelope(polys, cells, nwin, slack=GUARD):
     This is an ESTIMATE, not a bound, and it estimates the band of the LAURENT ratios u_c / u_ref -- i.e. it assumes
     the reference cell is a monomial.  When it is not, the quantity actually interpolated is D * u_c / u_ref for the
     cleared denominator D, wider by deg D on each side: 8_5's plan said 777 points and the extraction settled at
-    993, the whole difference being a degree-108 denominator, not the envelope.  Measured against the 16 certified
-    rec_C operators in the store the width it predicts runs from 1.00x to 4.60x of the truth, median 2.36x -- it
-    did not fall short on any of them, but 7_6 and 7_7 land within one unit of the truth, so nothing here
-    guarantees it never will.  The extraction therefore keeps widening reactively, and the estimate only decides
-    where the search starts.  Its absolute position is meaningful only relative to a reference cell, because the
+    993, the whole difference being a degree-108 denominator, not the envelope.  Measured against the certified
+    rec_C operators in the store the width it predicts runs from 1.00x to 4.60x of the truth, median 2.04x, with
+    ONE genuine shortfall: 8_6, predicted 463 wide against a true span of 1084 (0.44x).  8_6 has 30 honest values,
+    and the degree arrays are continued from however many terms are held, so the prediction is only as good as
+    the honest data it extrapolates -- 8_5, with 70, was not short.  The extraction therefore keeps widening
+    reactively, and the estimate only decides where the search starts.  Its absolute position is meaningful only relative to a reference cell, because the
     operator's overall power of q is a gauge that normalisation fixes.
 
     `slack` is added on each side because the extraction only accepts a fit whose reconstructed support clears the band
