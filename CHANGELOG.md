@@ -14,6 +14,23 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## 8_8 closed — 2026-09-22
+
+Two-bridge b(25, 9), the first 8-crossing knot with composite p (the class where the two-bridge AJ theorems need the
+non-abelian character variety checked separately). From 180 stored points at 400 colours, 16 workers, then Ahat at 12:
+
+* **rec_C(8_8):** order 9, qk-degree 41, 16,193 q-monomials in 368 cells; denominator of degree 233 cleared; band
+  [−376, 286], 671 points per prime, 3 primes; certified (21 honest C windows over ℤ, Laurent extension); 453 s.
+* **Â(8_8):** order 13 = deg_L A + 1, qN-degree 124 (SkeinA estimate 30 + margin 94), 366,168 q-monomials in 1590 cells,
+  coefficients to 2⁷³; reference (4, 124) with a denominator of degree 858 cleared; band [−1572, 1552], 3133 points per
+  prime, 5 primes (155 bits); annihilates all 17 honest J windows exactly over ℤ; 4655 s.
+* **AJ:** `8_8   AJ holds (M->1/M): eps(Ahat) = (L-1) * A_K * [M only]` — the 22nd operator in the (L − 1) · A_K · ℚ[M] form.
+
+The run hit two solver limits on the way, fixed in v1.4.5 below (margin scan cap, pool task memory). Twenty-two
+knots closed: 3_1 … 7_7, 8_1 – 8_6, 8_8, 9_1.
+
+---
+
 ## v1.4.5 — 2026-09-22
 
 Two limits met on Ahat(8_8), both in the solver's fixed constants.
