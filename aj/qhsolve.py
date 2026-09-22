@@ -641,7 +641,11 @@ def best_reference(p, qg, V, cands, cells, verbose=True, nwit=3, hold=24):   # s
         print("  measured reference (b, j) = %s: witness denominators of degree %s" % (cells[best[0]], best[1]), flush=True)
     return best
 
-MEM_FRAC, MEM_WORKER = 0.30, 0.3 * 2 ** 30   # share of RAM the pool may take; a forked worker's own baseline
+# The share of the machine's RAM any pool of workers may take, engine or solver, and a forked worker's own baseline.
+# 30% is what ran without swap-ins on the 24 GB machine while the user's other applications held ten gigabytes; the
+# engine's batches used to be sized to 55% and the two together paged the machine into a state where nothing else ran.
+# JR_MEM_FRAC overrides it for a machine that is otherwise idle.
+MEM_FRAC = float(os.environ.get('JR_MEM_FRAC', '0.30')); MEM_WORKER = 0.3 * 2 ** 30
 
 def points_per_task(nrows, ncell, procs, cap=16):
     """Points one pool task solves at once, sized so `procs` workers fit in MEM_FRAC of the machine's RAM.

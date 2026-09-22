@@ -29,7 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import qhsolve as qh
 # Only what this module actually uses.  The previous list re-exported twenty-eight names to use five, which is how
 # an unused helper with an int64 overflow in it kept looking live.  Anything else: reach for it through `qh.`.
-from qhsolve import (PRIMES, GUARD, NUSE_EXTRA, pow_mod, inv_mod, eval_laurent, nullspace_mod, point_matrices,
+from qhsolve import (PRIMES, GUARD, NUSE_EXTRA, MEM_FRAC, pow_mod, inv_mod, eval_laurent, nullspace_mod, point_matrices,
                      annihilates_exactly, to_sage, probe_dim, extract, predict_band)
 
 
@@ -96,13 +96,15 @@ def plan_chunk(nmax, budget, per, requested):
           % (fit, requested, per, nmax, MEM_BASE + MEM_PER * nmax * nmax * fit, budget), flush=True)
     return fit
 
-def mem_budget_gb(ways=1, share=0.55):
+def mem_budget_gb(ways=1, share=MEM_FRAC):
     """What one engine process may hold before its batches are made smaller.
 
     The engine's working set is the fusion basis at the current colour times the points in the batch, so it grows with
     both, and the colour is not negotiable -- the batch is.  `ways` is how many of these processes run side by side
     (one per prime), and the share left over is what keeps the machine off swap: paging costs far more than the
-    smaller batches do.  JR_MEM_BUDGET_GB overrides the whole calculation."""
+    smaller batches do.  The share is the solver's MEM_FRAC (30%, JR_MEM_FRAC): the 55% this used to take, on top of
+    what the rest of the machine holds, is what swapped the user out of their own computer during the 8_9 run.
+    JR_MEM_BUDGET_GB overrides the whole calculation."""
     env = os.environ.get('JR_MEM_BUDGET_GB')
     if env:
         try: return float(env)

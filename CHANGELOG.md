@@ -14,6 +14,18 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.5.1 — one memory share for every pool — 2026-09-22
+
+The engine's colour batches were still sized to 55% of RAM (13.2 GB here) while the solver's pools had moved to 30%.
+With the user's own applications holding ten gigabytes, the 8_9 rec_C run (16 workers at 0.8 GB) swapped the machine
+hard enough that the pipeline's parent process was killed and the user could not run anything else. `MEM_FRAC`
+(qhsolve, `JR_MEM_FRAC`, default 0.30) is now the one share every pool is sized to, `mem_budget_gb` takes it, the
+pipeline's default is 12 workers (each holds a 0.3 GB baseline before any work) and `--mem-frac` passes a different
+share to every stage. 8_7 closed before the swap: rec_C order 12 / qk-degree 38 / 28,791 monomials (936 s), Â order
+12 / qN-degree 119 / 242,144 monomials in 1328 cells (1297 s), AJ holds. Twenty-four knots closed.
+
+---
+
 ## 10_1 closed, by the pipeline end to end — 2026-09-22
 
 `sage -python aj/pipeline.py 10_1 --procs 16` on a knot with nothing in the store: honest values 31 s, 180 points ×

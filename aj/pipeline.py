@@ -31,6 +31,8 @@ The stages, each skipped when the store already holds its result:
              is not in its tables
 
 Each stage runs as its own process and logs to out/pipeline/<name>_<stage>.log; a failure stops the knot there.
+Knots run one at a time, and every pool of workers -- the engine's colour batches and the solver's nullspaces -- is
+sized to 30% of RAM (--mem-frac / JR_MEM_FRAC) so the machine stays usable while a knot runs.
 """
 import sys, os, re, ast, json, time, hashlib, argparse, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
@@ -263,7 +265,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('specs', nargs='+', help='knots, in any of the notations the module docstring lists')
     ap.add_argument('--name', default='', help='file the (single) knot under this name instead of the canonical one')
-    ap.add_argument('--procs', type=int, default=max(1, (os.cpu_count() or 4) - 2))
+    ap.add_argument('--procs', type=int, default=12, help='workers; each holds a 0.3 GB baseline before any work, and every pool is sized to 30%% of RAM (JR_MEM_FRAC)')
+    ap.add_argument('--mem-frac', type=float, default=0.0, help='share of RAM the workers may take, passed to every stage as JR_MEM_FRAC (default 0.30)')
     ap.add_argument('--honest', type=int, default=30, help='exact colours for the certificates')
     ap.add_argument('--points', type=int, default=180); ap.add_argument('--colours', type=int, default=400); ap.add_argument('--primes', type=int, default=3)
     ap.add_argument('--max-colours', type=int, default=1200); ap.add_argument('--max-order', type=int, default=20)
@@ -272,6 +275,7 @@ def main(argv=None):
     ap.add_argument('--dry-run', action='store_true', help='say which stages would run')
     a = ap.parse_args(argv)
     a.stages = [s for s in STAGES if s in a.stages.split(',')]
+    if a.mem_frac: os.environ['JR_MEM_FRAC'] = str(a.mem_frac)          # inherited by every stage's process
     if a.name and len(a.specs) > 1: ap.error('--name takes a single knot')
     ok_all = True
     for spec in a.specs:
