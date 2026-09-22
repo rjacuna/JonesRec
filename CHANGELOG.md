@@ -14,6 +14,36 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.5.0 — the pipeline is a module — 2026-09-22
+
+`aj/pipeline.py` replaces the per-knot shell scripts (`out/run_8_6.sh`, `out/run_8_8.sh`, deleted). One command,
+one knot in any notation SnapPy accepts:
+
+* **Notations.** KnotInfo's names (`8_8`, `K8_8`, `11a_1`, `K11a_1`), Hoste–Thistlethwaite (`K8a4`, `K13n1`), SnapPy
+  census knot exteriors (`m004`, `o9_37770`, via `exterior_to_link`), torus knots (`T(3,4)`), two-bridge fractions
+  (`b(25,9)`, `25/9`), DT codes (`DT:hahCFHBGAED`, `DT:[6,12,...]`), PD codes (`PD:[[...]]` or the bare list, 0- or
+  1-based), braid words (`braid:[...]`). Links, composites, multi-cusp manifolds and unreadable strings are refused
+  with a reason.
+* **Identity.** The diagram is identified against KnotInfo (prime knots through 13 crossings, `Link.get_knotinfo`),
+  which fixes the canonical store name (`8_8`, `11a_1`) and reports whether the diagram is the mirror of KnotInfo's;
+  spherogram's own `8_8` is. Beyond KnotInfo the knot keeps its given name (`K14n1`) or takes one from its DT code.
+* **Presentation.** The store's recorded one wins (so honest values and points stay consistent); else the two-bridge
+  4-plat, else a 3-strand braid's Markov closure, else spherogram's bridge position of the given diagram
+  (`bridgepres.bridge_presentation(name, link=...)`, 120 variants: proper bridge positions get rarer with size, K14n1
+  needed more than 24).
+* **Stages** honest → points → recC → ahat → aj, each a subprocess logging to `out/pipeline/<name>_<stage>.log`,
+  each skipped when done (a certified rec_C counts the points stage as done: the extraction's own points lower the
+  store's common depth without loss). Flags: `--procs --honest --points --colours --max-colours --max-order --primes
+  --stages --name --identify --dry-run`.
+* **SkeinA on a supplied diagram.** `knotcells.apoly(knot, pd=None)` and `jones_orientation` take the PD the store
+  records for pipeline knots and run `skeina group` in a scratch directory holding that one diagram, so knots outside
+  SkeinA's tables get an A-polynomial and the orientation test compares against the same diagram as the J values.
+* **Test layer** `pipeline` (`aj/test_pipeline.py`): eleven notations of 8_8 resolve to one name with the two-bridge
+  fraction; census, torus, HTW and KnotInfo 11+ names; refusals; SkeinA's table entry equals SkeinA on the supplied
+  diagram; a dry run on a closed knot.
+
+---
+
 ## 8_8 closed — 2026-09-22
 
 Two-bridge b(25, 9), the first 8-crossing knot with composite p (the class where the two-bridge AJ theorems need the

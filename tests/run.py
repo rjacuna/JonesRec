@@ -4,11 +4,14 @@
     sage -python tests/run.py --colours 12 --seconds 120 --knots 6_1,7_2
     sage -python tests/run.py --quick              # unit checks only, no external verifier
 
-Five layers, cheapest first:
+Seven layers, cheapest first:
 
   unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py)
   solver     the general q-holonomic solver on sequences built from powers of q, with no knot anywhere near it, plus
              the band predictor's calibration against the certified operators (aj/test_qhsolve.py)
+  pipeline   the knot resolver: every accepted notation of one knot lands on one canonical name with the right
+             presentation hints, links and composites are refused, SkeinA on a supplied diagram agrees with its
+             table (aj/test_pipeline.py)
   exact      the identities that define the recoupling calculus, symbolically over Q(A): for the colours covered each
              one is a theorem (skein/test_identities_exact.py)
   points     the same identities through the fast engine's own code paths, at points of a finite field, plus the plat
@@ -36,7 +39,7 @@ ap.add_argument('--skip-lean', action='store_true', help='skip the engine-vs-Lea
 a = ap.parse_args()
 cols = [str(n) for n in range(1, a.colours + 1)]
 
-layers = [('unit', ['aj/test_pmbasis.py']), ('solver', ['aj/test_qhsolve.py'])]
+layers = [('unit', ['aj/test_pmbasis.py']), ('solver', ['aj/test_qhsolve.py']), ('pipeline', ['aj/test_pipeline.py'])]
 if not a.quick:
     layers += [('exact', ['skein/test_identities_exact.py'] + cols),
                ('points', ['skein/test_identities.py'] + cols)]

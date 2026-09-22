@@ -480,6 +480,17 @@ route), 9 with braid index 3 (Markov route: 8₅, 8₁₀, 8₁₆–8₂₁, 9�
 the engine has no fast route for yet.  `aj/precompute_all.py` runs one knot at a time, skipping knots with a certified
 rec_C, honest values first, then 180 points × 400 colours per prime into the store.
 
+`aj/pipeline.py SPEC` is the per-knot entry point (2026-09-22): it reads a knot in any notation SnapPy accepts — KnotInfo's
+names (Rolfsen's table through 10 crossings, `11a_1` above), Hoste–Thistlethwaite names (`K11a1`), SnapPy census
+manifolds that are knot exteriors (`m004`), torus knots (`T(3,4)`), two-bridge fractions (`b(25,9)`), DT codes in either
+spelling, PD codes, braid words — identifies the diagram against KnotInfo (prime knots through 13 crossings) to fix the
+canonical name the store files it under and to report chirality, picks the engine's presentation (recorded one, else
+the 4-plat, else a 3-strand braid, else spherogram's bridge position of the given diagram), and runs the stages
+honest → points → recC → ahat → aj, each as its own process logging to `out/pipeline/`, each skipped when the store
+already holds its result.  A knot outside SkeinA's tables is handed to SkeinA as its own diagram (`knotcells.apoly`
+writes a one-line `data/pd.txt` in a scratch directory), so the A-polynomial and the Jones-orientation test see the
+same diagram the J values came from.  `aj/test_pipeline.py` pins the resolver: eleven notations of 8₈ land on one name.
+
 Two extraction failures taught two rules.  7₄'s rec_C ran an unbounded band widening (12 737 points on one prime)
 because the chosen reference cell was not a monomial: the extraction now cycles through corner candidates with a cap on
 the band.  7₄'s Â then failed with every candidate: none of its cells is a monomial, so the ratios are rational

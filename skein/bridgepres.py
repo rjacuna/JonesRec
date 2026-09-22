@@ -24,21 +24,24 @@ def _from_diagram(L):
     bottom = [[a + 1, b + 1] for (a, b) in sorted(B.bottom)]; top = [[a + 1, b + 1] for (a, b) in sorted(B.top)]
     return word, bottom, top, B.width // 2, B.link().writhe()
 
-def bridge_presentation(name, tries=24, seed=1, use_cache=True):
-    """(word, bottom, top, b, writhe) for the knot, searching diagram variants; cached."""
+def bridge_presentation(name, tries=24, seed=1, use_cache=True, link=None):
+    """(word, bottom, top, b, writhe) for the knot, searching diagram variants; cached under `name`.  With `link` (a
+    spherogram Link) the variants start from that diagram rather than from spherogram's table entry for the name,
+    which is how a knot the tables do not have (or a chosen diagram of one they do) gets a presentation."""
     cache = {}
     if use_cache and os.path.exists(CACHE):
         cache = json.load(open(CACHE))
         if name in cache: return tuple(cache[name][:3]) + tuple(cache[name][3:])
     import spherogram
-    variants = [spherogram.Link(name)]
+    base = (lambda: spherogram.Link(link.PD_code())) if link is not None else (lambda: spherogram.Link(name))
+    variants = [base()]
     try:
         from sage.knots.knotinfo import KnotInfo
         variants.append(spherogram.Link([[i for i in c] for c in getattr(KnotInfo, 'K' + name).pd_notation()]))
     except Exception: pass
     rng = random.Random(seed * 7919 + len(name))
     for t in range(tries):
-        L = spherogram.Link(name); L.backtrack(rng.randint(2, 8)); L.simplify('global'); variants.append(L)
+        L = base(); L.backtrack(rng.randint(2, 8)); L.simplify('global'); variants.append(L)
     best = None
     for L in variants:
         r = _from_diagram(L)

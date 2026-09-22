@@ -27,6 +27,19 @@ combinatorial.
 
 Requires SageMath with SnapPy (`sage -pip install snappy`), Singular's Plural.
 
+## Closing a knot (2026-09-22)
+
+```
+sage -python aj/pipeline.py 8_8            # or K8a4, b(25,9), m004, T(3,4), 'DT:hahCFHBGAED', 'braid:[1,-2,1,-2]', a PD
+sage -python aj/pipeline.py K11a1 --procs 12
+sage -python aj/pipeline.py 8_8 --identify  # just say what it is
+```
+
+One command takes a knot in any notation SnapPy accepts through the whole skein route: honest values, points, the
+recurrence of the Habiro coefficients, the non-commutative A-polynomial, and the AJ check against SkeinA, each stage
+skipped when the store already holds it, each logged under `out/pipeline/`.  The knot is identified against KnotInfo
+so that every notation of the same knot files under one name.  `aj/pipeline.py --help` lists the notations and knobs.
+
 ## Status (2026-09-15)
 
 | knot | tetrahedra | Brown–Jordan's own elimination | ours (Dimofte engine, exact over Q(q^{1/2})) |

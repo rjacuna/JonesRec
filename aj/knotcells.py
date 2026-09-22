@@ -4,9 +4,30 @@ import sys, os, json, subprocess, re
 SKEINA = os.path.expanduser('~/Projects/SkeinA'); BIN = SKEINA + '/dist-newstyle/build/aarch64-osx/ghc-9.10.3/skeina-0.1.0.0/x/skeina/build/skeina/skeina'
 from sage.all import PolynomialRing, QQ, factor, Polyhedron
 R = PolynomialRing(QQ, 'M,L'); M, L = R.gens()
-def apoly(knot):
-    out = subprocess.run([BIN, 'group', knot], capture_output=True, text=True, cwd=SKEINA, env=dict(os.environ, PATH=os.path.expanduser('~/.ghcup/bin') + ':' + os.environ['PATH'])).stdout
-    line = [l for l in out.splitlines() if 'A(M,L)' in l][0].split('=', 1)[1]
+def knot_pd(knot):
+    """The 0-based PD code recorded with the knot's honest values in the store (knots the pipeline brought in), else
+    None: those knots are then looked up in SkeinA's own tables by name."""
+    from jdb import JDB
+    m = JDB().knot_meta(knot) or {}
+    pd = m.get('pd')
+    return [pd[i:i + 4] for i in range(0, len(pd), 4)] if pd else None
+
+def apoly(knot, pd=None):
+    """SkeinA's reduced A-polynomial.  With `pd` (a 0-based PD code; by default the one the store records for the
+    knot, if any) SkeinA runs on THAT diagram -- its `group` command reads data/pd.txt from the working directory, so
+    a scratch directory holding one line does it -- which is what makes a knot outside its tables, or a specific
+    diagram of one inside them, work: the Jones-orientation test then compares J against the same diagram."""
+    if pd is None: pd = knot_pd(knot)
+    cwd = SKEINA
+    if pd is not None:
+        import tempfile
+        cwd = tempfile.mkdtemp(prefix='skeina_' + knot + '_'); os.makedirs(os.path.join(cwd, 'data'))
+        open(os.path.join(cwd, 'data', 'pd.txt'), 'w').write("%s 1 %s\n" % (knot, ' '.join(','.join(str(x) for x in c) for c in pd)))
+        open(os.path.join(cwd, 'data', 'groups.txt'), 'w').write("# no SnapPy presentations here: the diagram above is the input\n")
+    out = subprocess.run([BIN, 'group', knot], capture_output=True, text=True, cwd=cwd, env=dict(os.environ, PATH=os.path.expanduser('~/.ghcup/bin') + ':' + os.environ['PATH'])).stdout
+    lines = [l for l in out.splitlines() if 'A(M,L)' in l]
+    if not lines: raise RuntimeError("SkeinA gave no A-polynomial for %s%s: %s" % (knot, ' (own diagram)' if pd is not None else '', out.strip().splitlines()[-1:] or out))
+    line = lines[0].split('=', 1)[1]
     A = R(re.sub(r'\s*\[deg.*', '', line).strip().replace('^', '**'))
     Ared = R(1)
     for f, m in factor(A): Ared *= f
@@ -23,19 +44,28 @@ def cells_for(Ared, margin, mirror):
         js = [j for j in range(jmin, jmax + 1) if poly.contains((b, j))]
         if js: cells += [((bmax - b) if mirror else b, j) for j in range(min(js), max(js) + margin + 1)]
     return sorted(cells), P.degree(L), P.degree(M) // 2
-def jones_orientation(knot, jfile):
-    """Chirality of the J data relative to SkeinA's diagram (data/pd.txt, the crossing cospan behind `skeina group`): the
-    N = 2 value is the Jones polynomial; equal to V(t = q) of SkeinA's diagram -> 'plain', to V(t = 1/q) -> 'mirror'."""
+def jones_orientation(knot, jfile, pd=None):
+    """Chirality of the J data relative to SkeinA's diagram (the store's recorded PD for the knot, else SkeinA's
+    data/pd.txt, the crossing cospan behind `skeina group`): the N = 2 value is the Jones polynomial; equal to
+    V(t = q) of that diagram -> 'plain', to V(t = 1/q) -> 'mirror'.  The N = 2 value comes from `jfile` when it exists,
+    else from the store."""
     from sage.all import Link, LaurentPolynomialRing, ZZ, var
     sys.path.insert(0, 'skein'); from import_cache import parse
-    pd = None
-    for line in open(SKEINA + '/data/pd.txt'):
-        ws = line.split()
-        if len(ws) >= 3 and ws[0] == knot and ws[1] == '1': pd = [[int(x) + 1 for x in c.split(',')] for c in ws[2:]]
+    if pd is None: pd = knot_pd(knot)
+    if pd is not None: pd = [[x + 1 for x in c] for c in pd]
+    else:
+        for line in open(SKEINA + '/data/pd.txt'):
+            ws = line.split()
+            if len(ws) >= 3 and ws[0] == knot and ws[1] == '1': pd = [[int(x) + 1 for x in c.split(',')] for c in ws[2:]]
     if pd is None: return None
     R = LaurentPolynomialRing(ZZ, 't'); V = R(Link(pd).jones_polynomial(variab='t').substitute(t=var('t')))
     Vq = {int(e): int(c) for e, c in V.dict().items()}
-    J2 = parse(json.load(open(jfile))['values']['2']['J_normalised_q'])
+    if os.path.exists(jfile): J2 = parse(json.load(open(jfile))['values']['2']['J_normalised_q'])
+    else:
+        from jdb import JDB
+        J = JDB().honest(knot)
+        if len(J) < 2: return None
+        J2 = J[1]
     if J2 == Vq: return 'plain'
     if J2 == {-e: c for e, c in Vq.items()}: return 'mirror'
     return None
