@@ -370,7 +370,15 @@ def reconstruct_operator(residues, primes, cells, es):
             rr = ratrec(x, Mtot)
             if rr is None: fails += 1; rr = ((x - Mtot) if x > Mtot // 2 else x, 1)
             else: bound = max(bound, abs(rr[0]) * rr[1])
-            num[(bj[0], bj[1], e)] = rr; den_l = den_l * rr[1] // gcd(den_l, rr[1])
+            num[(bj[0], bj[1], e)] = rr
+    if fails:
+        # NOT the common denominator.  When the modulus is too small, the reconstructions that "succeed" are wrong
+        # small rationals with RANDOM denominators (see the docstring), and the lcm of hundreds of thousands of
+        # random 30-bit numbers is an integer of millions of bits; scaling every numerator by it made one process
+        # 38 GB on 8_6 (two primes, a degree-888 denominator cleared) and would have taken the machine down.  The
+        # callers only need the exponent support and the failure count in this case, so return the numerators.
+        return {k: n for k, (n, d) in num.items()}, fails, (bound, Mtot)
+    for _, d in num.values(): den_l = den_l * d // gcd(den_l, d)
     u = {k: n * (den_l // d) for k, (n, d) in num.items()}
     g = 0
     for v in u.values(): g = gcd(g, abs(v))

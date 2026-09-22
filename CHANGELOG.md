@@ -14,6 +14,24 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.4.3 — 2026-09-22
+
+A memory bomb in `reconstruct_operator`, found by 8_6 forty minutes into its run: the main solver process reached
+38 GB and the machine's swap was 97% full when it was killed.
+
+When the CRT modulus is too small — two primes against 8_6's coefficients after clearing a degree-888 denominator —
+about 61% of the coefficients still "reconstruct", to wrong small rationals with random denominators.  The code
+took the lcm of every denominator it saw, an integer of millions of bits when 450 000 of them are random 30-bit
+numbers, and then scaled every numerator by it.  Every earlier knot had escaped this because every reconstruction
+that succeeded was correct, with denominator 1.  The lcm and the scaling now happen only when no reconstruction
+failed; otherwise the callers get the numerators, which is all they use in that case (the exponent support, to tell
+"band fine, add a prime" from "widen").  Reproduced on 448 000 random-residue coefficients: 1.0 s, 0.20 GB.
+
+Also a `merge` note for the record: 8_6's extraction tried seven reference cells before one whose denominator it
+could clear, and the rounds cost minutes, not hours — colour 233 on the plat route is 9 s per 288 points.
+
+---
+
 ## 8_5 closed — 2026-09-22
 
 The twentieth knot, and the first whose extraction needed everything the last five releases built.
