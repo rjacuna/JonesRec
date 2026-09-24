@@ -42,6 +42,11 @@ CREATE TRIGGER IF NOT EXISTS jblocks_ao_d BEFORE DELETE ON jblocks BEGIN SELECT 
 CREATE TRIGGER IF NOT EXISTS meta_ao_u BEFORE UPDATE ON knot_meta BEGIN SELECT RAISE(ABORT, 'append-only'); END;
 CREATE TRIGGER IF NOT EXISTS meta_ao_d BEFORE DELETE ON knot_meta BEGIN SELECT RAISE(ABORT, 'append-only'); END;
 """
+# The solver's kernel store lives here too: every point a rec_C or Ahat extraction solves, keyed by its content, so an
+# interrupted reconstruction resumes instead of re-solving.  The DDL is the solver's own (qhsolve.KERNEL_SCHEMA).
+from qhsolve import KERNEL_SCHEMA, SQLiteKernelStore
+SCHEMA += KERNEL_SCHEMA
+
 
 def fmt_poly(d): return ' + '.join(('%d*q^%d' % (c, e)) if e else '%d' % c for e, c in sorted(d.items()))
 
@@ -60,6 +65,10 @@ class JDB:
         self.path = path or DEFAULT
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
         with self._con() as con: con.executescript(SCHEMA)
+
+    def kernel_store(self):
+        """The permanent kernel store for the solver: the `kernels` table of this database."""
+        return SQLiteKernelStore(self.path)
 
     def _con(self):
         con = sqlite3.connect(self.path, timeout=300); con.row_factory = sqlite3.Row

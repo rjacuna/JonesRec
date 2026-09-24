@@ -663,13 +663,127 @@ def points_per_task(nrows, ncell, procs, cap=16):
 
 def solve_points_task(args):
     """Pool task: RAW kernel vectors at a chunk of points, on the common scaling that the shared pivot profile fixes.
-    Normalising by a reference cell happens in the caller, which may first measure which cell to use."""
+    Normalising by a reference cell happens in the caller, which may first measure which cell to use.  An optional
+    sixth argument (the points' indices in the caller's arrays) is handed back so results can arrive in any order."""
     p, q, seq, cells, nrows = args[:5]
     B, alive = batched_nullspace(point_matrices(seq, cells, q, p, nrows), p)
     v = np.zeros((q.shape[0], len(cells)), dtype=np.int64)
     if B.shape[1] == 1: v[:] = B[:, 0, :]        # batched_nullspace fixes one pivot profile, so the scaling is common
     else: alive[:] = False
-    return p, q, v, alive, B.shape[1]
+    return p, q, v, alive, B.shape[1], (args[5] if len(args) > 5 else None)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# the kernel store: no solved point is computed twice
+# ----------------------------------------------------------------------------------------------------------------------
+# A point's nullspace is the expensive unit of every extraction -- for Ahat, whose terms come cheaply from rec_C, it
+# is nearly the whole cost (Ahat(8_12): 38 minutes a prime) -- and it used to live only in memory, so an interrupted
+# reconstruction lost every point it had solved.  Now every point is looked up in a store before it is solved and
+# written to it as its task completes.
+#
+# THE CALLER DECIDES where that store lives, since only the caller knows whether its sequence is worth keeping: the
+# solver knows nothing about knots and does not choose a location.  A store is anything with
+#     get_many(keys) -> {key: (alive, vector)}     put_many([(key, p, alive, vector), ...])     describe() -> str
+# and two are provided here: `MemoryKernelStore`, the default, which lasts one run (and still saves re-solving across
+# the band widenings of that run), and `SQLiteKernelStore(path)`, permanent, for any sequence.  JonesRec's callers
+# hand the solver the `kernels` table of the rec_C store itself (jdb.JDB.kernel_store), whose schema is KERNEL_SCHEMA.
+#
+# Keys are CONTENT addresses, so a store can be shared by every sequence and can never serve a stale answer: a hash
+# of everything the point's matrix is built from -- the prime, the point, the cells, the number of windows, and the
+# sequence's terms at the point (seq[:nrows + order]).  Different data cannot share a key, and the same data always
+# has the same kernel.  What is stored is the RAW kernel vector: its scaling depends on the pivot profile of the batch
+# it was solved in, which is harmless because every point is normalised by a reference cell before it is used (the
+# chunks of one run already mix profiles the same way).  Dead points -- off the generic profile -- are stored too.
+KERNEL_SCHEMA = """
+CREATE TABLE IF NOT EXISTS kernels (key BLOB PRIMARY KEY, p INTEGER NOT NULL, ncell INTEGER NOT NULL,
+                                    alive INTEGER NOT NULL, vec BLOB NOT NULL, created REAL NOT NULL);
+CREATE TRIGGER IF NOT EXISTS kernels_ao_u BEFORE UPDATE ON kernels BEGIN SELECT RAISE(ABORT, 'append-only'); END;
+CREATE TRIGGER IF NOT EXISTS kernels_ao_d BEFORE DELETE ON kernels BEGIN SELECT RAISE(ABORT, 'append-only'); END;
+"""
+KERNEL_STATS = {'reused': 0, 'solved': 0}
+
+
+class MemoryKernelStore:
+    """Temporary: this process only."""
+    def __init__(self): self._d = {}
+    def get_many(self, keys): return {k: self._d[k] for k in keys if k in self._d}
+    def put_many(self, rows):
+        for k, p, a, v in rows: self._d[k] = (bool(a), np.asarray(v, dtype=np.int64).copy())
+    def describe(self): return "temporary (this run only)"
+
+
+class SQLiteKernelStore:
+    """Permanent: an append-only SQLite table, WAL so any number of processes read and write at once, INSERT OR IGNORE
+    so a point solved by two runs is simply the same row.  `path` may be a database that holds other tables too."""
+    def __init__(self, path):
+        self.path = path
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with self._con() as con: con.executescript(KERNEL_SCHEMA)
+
+    def _con(self):
+        import sqlite3
+        con = sqlite3.connect(self.path, timeout=300)
+        con.execute("PRAGMA journal_mode=WAL"); con.execute("PRAGMA synchronous=NORMAL"); con.execute("PRAGMA busy_timeout=300000")
+        return con
+
+    def get_many(self, keys):
+        if not keys: return {}
+        out = {}
+        with self._con() as con:
+            for s in range(0, len(keys), 500):
+                chunk = keys[s:s + 500]
+                for k, alive, vec in con.execute("SELECT key, alive, vec FROM kernels WHERE key IN (%s)" % ','.join('?' * len(chunk)), chunk):
+                    out[bytes(k)] = (bool(alive), np.frombuffer(vec, dtype=np.uint32).astype(np.int64))
+        return out
+
+    def put_many(self, rows):
+        """One transaction per call, so a batch is stored whole or not at all."""
+        if not rows: return
+        now = time.time()
+        with self._con() as con:
+            con.executemany("INSERT OR IGNORE INTO kernels (key, p, ncell, alive, vec, created) VALUES (?,?,?,?,?,?)",
+                            [(k, int(p), int(np.asarray(v).shape[0]), int(a), np.asarray(v, dtype=np.uint32).tobytes(), now)
+                             for k, p, a, v in rows])
+
+    def describe(self): return "permanent (%s, table kernels)" % os.path.relpath(self.path)
+
+
+def point_keys(p, q, seq, cells, nrows):
+    """The content key of each point: everything point_matrices reads for it."""
+    import hashlib
+    order = max(b for (b, _) in cells)
+    head = hashlib.sha256(b'qh-kernel-v1|%d|%d|%s' % (int(p), int(nrows), repr(sorted(cells)).encode())).digest()
+    cols = np.ascontiguousarray(np.asarray(seq[:nrows + order], dtype=np.int64).T)
+    return [hashlib.sha256(head + int(q[i]).to_bytes(8, 'little') + cols[i].tobytes()).digest() for i in range(q.shape[0])]
+
+
+def solve_points(p, q, seq, cells, nrows, procs, K, store, verbose=False):
+    """Kernel vectors and live mask at every point, reading the store first and writing each task as it completes."""
+    from concurrent.futures import ProcessPoolExecutor, as_completed
+    from multiprocessing import get_context
+    n, ncell = q.shape[0], len(cells)
+    keys = point_keys(p, q, seq, cells, nrows)
+    got = store.get_many(keys)
+    V = np.zeros((n, ncell), dtype=np.int64); alive = np.zeros(n, dtype=bool); have = np.zeros(n, dtype=bool)
+    for i, k in enumerate(keys):
+        if k in got: alive[i], V[i] = got[k]; have[i] = True
+    todo = np.flatnonzero(~have)
+    KERNEL_STATS['reused'] += int(have.sum()); KERNEL_STATS['solved'] += int(todo.shape[0])
+    if verbose and have.any():
+        print("  p=%d: %d of %d points already solved (kernel store), %d to solve" % (p, int(have.sum()), n, todo.shape[0]), flush=True)
+    if todo.shape[0]:
+        tasks = [(p, q[todo[s:s + K]], seq[:, todo[s:s + K]], cells, nrows, todo[s:s + K]) for s in range(0, todo.shape[0], K)]
+        # ProcessPoolExecutor raises BrokenProcessPool when a worker dies; Pool would hang the parent silently.
+        with ProcessPoolExecutor(min(procs, len(tasks)), mp_context=get_context('fork')) as ex:
+            futs = [ex.submit(solve_points_task, t) for t in tasks]
+            for fut in as_completed(futs):
+                _, _, vc, al, kdim, idx = fut.result()
+                if kdim != 1:
+                    for f in futs: f.cancel()
+                    raise KernelNotALine(kdim)
+                V[idx] = vc; alive[idx] = al
+                store.put_many([(keys[i], p, al[t], vc[t]) for t, i in enumerate(idx)])
+    return V, alive
 
 def clear_denominator(p, qg, Y, ref, hold=24, verbose=True, nwit=8, nkeep=4):
     """When no cell of the operator is a monomial, the ratios u_c / u_ref are rational functions and no band fits.
@@ -718,7 +832,7 @@ def support_cells(seq_at, cells, p, nrows, npts=4, verbose=True):
     return keep
 
 def extract(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None,
-            min_primes=MIN_PRIMES, max_points=MAX_POINTS):
+            min_primes=MIN_PRIMES, max_points=MAX_POINTS, store=None):
     """The annihilator of the sequence inside the given cells, which must be a line at a point.
 
     A kernel of dimension > 1 is never extracted from (see the module docstring): picking an element of such a box
@@ -729,10 +843,11 @@ def extract(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=No
     if dim > 1: raise KernelNotALine(dim)
     keep = support_cells(seq_at, cells, primes[0], nrows, verbose=verbose)
     if keep and len(keep) < len(cells): cells = [cells[c] for c in keep]
-    return extract_one(seq_at, cells, primes, band, procs, verbose, label, nrows, ref_mode, polys, min_primes, max_points)
+    return extract_one(seq_at, cells, primes, band, procs, verbose, label, nrows, ref_mode, polys, min_primes, max_points,
+                       store=store)
 
 def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrows=None, ref_mode='corner', polys=None,
-                min_primes=MIN_PRIMES, max_points=MAX_POINTS):
+                min_primes=MIN_PRIMES, max_points=MAX_POINTS, store=None):
     """seq_at(p, npts) -> (q (npts,), seq (n, npts)) at fresh points for the prime; cells: list of (b, j).
     Returns ({(b, j, e): c} primitive integer operator, info).
 
@@ -742,6 +857,8 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
     correct: the envelope is an estimate and can fall short."""
     ncell = len(cells); order = max(b for (b, _) in cells); nrows = nrows or ncell + NUSE_EXTRA
     predicted = False
+    store = store if store is not None else MemoryKernelStore()      # the caller chooses; see the kernel store
+    if verbose: print("  %s: kernel store %s" % (label, store.describe()), flush=True)
     if band is None:
         band, predicted = predict_band(polys, cells, nrows, ref=None)
         if verbose: print("  %s: starting band [%d, %d] %s" % (label, band[0], band[1],
@@ -778,16 +895,10 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
             K = points_per_task(nrows, ncell, procs)
             if K < 16 and verbose and p == primes[0]: print("  %d points per task: %d workers at %d x %d need about %.2f GB each" % (
                 K, procs, nrows, ncell, (5 * K * nrows * ncell * 8 + MEM_WORKER) / 2 ** 30), flush=True)
-            tasks = [(p, q[s:s + K], seq[:, s:s + K], cells, nrows) for s in range(0, q.shape[0], K)]
-            from concurrent.futures import ProcessPoolExecutor
-            from multiprocessing import get_context
-            qs, vs = [], []
-            # ProcessPoolExecutor raises BrokenProcessPool when a worker dies; Pool would hang the parent silently.
-            with ProcessPoolExecutor(min(procs, len(tasks)), mp_context=get_context('fork')) as ex:
-                for _, qc, vc, alive, kdim in ex.map(solve_points_task, tasks):
-                    if kdim != 1: raise KernelNotALine(kdim)
-                    qs.append(qc[alive]); vs.append(vc[alive])
-            qg = np.concatenate(qs); V = np.concatenate(vs)
+            # every point is looked up in the kernel store first and written to it as its task completes, so an
+            # interrupted extraction resumes where it stopped instead of re-solving (see KernelStore)
+            Vall, alive = solve_points(p, q, seq, cells, nrows, procs, K, store, verbose=verbose)
+            qg = q[alive]; V = Vall[alive]
             if qg.shape[0] < npts: raise RuntimeError("only %d/%d good points at p=%d" % (qg.shape[0], npts, p))
             if ref is None:
                 cands = ref_candidates(V[0], cells, p)
@@ -1029,7 +1140,8 @@ def plan(seq, cells, nrows, verbose=True):
 
 
 def solve(seq, primes, procs=8, max_order=12, max_degree=0, band=None, ref_mode='measured',
-          windows_extra=NUSE_EXTRA, grow_to=0, verbose=True, label='', min_primes=MIN_PRIMES, max_points=MAX_POINTS):
+          windows_extra=NUSE_EXTRA, grow_to=0, verbose=True, label='', min_primes=MIN_PRIMES, max_points=MAX_POINTS,
+          store=None):
     """The whole pipeline over one sequence: detect the corner, restrict to the support, plan the band, extract.
 
     Returns (u, info) with u = {(b, j, e): integer coefficient}, or (None, info) when no corner is found, in which case
@@ -1045,7 +1157,8 @@ def solve(seq, primes, procs=8, max_order=12, max_degree=0, band=None, ref_mode=
         seq.cap(terms_needed)
     pband, npts, predicted = plan(seq, cells, nrows, verbose)
     u, info = extract_one(seq.at, cells, primes, band if band is not None else pband, procs, verbose,
-                          label or 'operator order %d degree %d' % (r, d), nrows, ref_mode, seq.polys, min_primes, max_points)
+                          label or 'operator order %d degree %d' % (r, d), nrows, ref_mode, seq.polys, min_primes, max_points,
+                          store=store)
     # the band WAS predicted, by plan() above; extract_one only sets this when it predicts one itself.  (Letting
     # extract_one re-sharpen on the reference cell was measured and is a wash or worse: 7_5 went 72.6s -> 96.0s.)
     info['band_predicted'] = bool(predicted)

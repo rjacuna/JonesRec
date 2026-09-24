@@ -14,6 +14,71 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.6.0 — no solved point is lost; boxes with a repeated factor — 2026-09-25
+
+### The kernel store: an interrupted reconstruction resumes
+
+A point's nullspace is the expensive unit of every extraction. For `Â`, whose terms come cheaply from `rec_C`, it is
+nearly the whole cost: 38 minutes a prime for 8_12. It lived only in memory, so an interrupted extraction lost every
+point it had solved. Stopping 8_12's `Â` one prime from the end threw away seven primes, about 4.5 hours. The engine's
+points were always persisted (`jblocks`); the solver's were not.
+
+`qhsolve` now looks every point up in a store before solving it and writes each task's points as the task completes.
+A kill loses only the tasks in flight.
+
+* **The caller chooses the store.** The solver knows nothing about knots and picks no location. A store is anything
+  with `get_many` and `put_many`. `MemoryKernelStore` is the default and lasts one run, which still saves re-solving
+  across the band widenings of that run. `SQLiteKernelStore(path)` is permanent, for any sequence. `qholo` passes the
+  permanent one for both `rec_C` and `Â`.
+* **It lives in the rec_C store.** The permanent store is a `kernels` table in `out/jonesrec.sqlite`, beside `jblocks`,
+  append-only by trigger and WAL like the rest. `jdb` adds the solver's own DDL (`qhsolve.KERNEL_SCHEMA`) to its
+  schema, and `JDB().kernel_store()` hands it out.
+* **Keys are content addresses.** The key is a hash of everything a point's matrix reads: the prime, the point, the
+  cells, the number of windows and the sequence's terms there. One store can therefore serve every sequence and can
+  never serve a stale kernel. Raw kernel vectors are stored, because every point is normalised by the reference cell
+  before use.
+
+`aj/test_qhsolve.py` gains the check: an extraction interrupted after its first prime stores exactly the points it
+solved; the rerun reads them back and gives the operator a temporary store gives; a third run solves nothing; and the
+table refuses UPDATE and DELETE. At full size, `Â(6_1)` run twice against the JDB-backed store solves 494 points the
+first time and none the second, with an identical operator.
+
+### The `Â` box may need a factor of `A_K` twice
+
+The box is the Newton polygon of `(L − 1)·A_K`, with `A_K` squarefree as CCGLS define it. That is the order
+`deg_L A_K + 1` the AJ conjecture predicts. 8_11 = b(27, 10) is the first knot it fails for. Its A-polynomial (equal
+to Culler's) has the trefoil factor `M⁶L + 1`, from the epimorphism onto 3_1 (3 | 27). No margin of the squarefree
+polygon, up to 433, holds an operator. With that factor squared the kernel has dimension 0 at margin 107 and exactly
+1 at 108: `Â(8_11)` has order 13, not 12.
+
+`cmd_ahat` now treats the shape as a bound like the margin. When a shape holds nothing, it raises multiplicities one
+factor at a time, least added L-degree first, and scans the margin in the first shape that holds an operator.
+
+Each shape is judged by one probe at its cap. The boxes of one shape are nested in the margin, so an empty kernel
+there means an empty kernel below it. The cap probe also names the minimal margin, as `cap − dim + 1`, which is then
+verified. 8_11 goes from a 55-probe dead end to 4 probes; 3_1 and 8_8 still choose their recorded margins, 3 and 94.
+
+`aj/check_aj.py` names an L-dependent cofactor instead of reporting "L-degree left over". When the cofactor is made
+of `A_K`'s own factors it says so: that is the AJ conjecture up to multiplicity. The result for 8_11 waits on its
+extraction.
+
+### The queue of 2026-09-24
+
+The queue ran at 16 workers and 40% of RAM, with a watchdog ready to stop it if free memory fell below 15%; it never
+fired.
+
+* **8_11 `rec_C`:** order 16, qk-degree 22, 548,943 q-monomials. The failed reconstructions drifted slowly and then
+  collapsed, as 8_6's and 8_9's did, and it took 34 primes (about 1040 bits) and 18,399 s. It annihilates all 14
+  honest C windows. It is the tallest recurrence in the store.
+* **9_2 closed.** `rec_C` has order 4 and qk-degree 7, 69 monomials, in 2 s. `Â` has order 8 and qN-degree 29,
+  6,496 monomials in 216 cells, in 5 s. AJ holds (M → 1/M).
+* **8_12 `rec_C`:** order 11, qk-degree 58, 55,174 q-monomials, 4 primes, 9,801 s. It needed colours to 683, past
+  the 400 precomputed, so every point went through the engine. Its `Â` (order 15, margin 136, 2,552 cells) reached 7
+  primes, with 3,688 reconstructions still failing, and was stopped on request before the kernel store existed. Its
+  `rec_C` is kept; its `Â` restarts.
+
+---
+
 ## SkeinA v0.2.0 in the loop — 2026-09-22
 
 `aj/knotcells.apoly` now runs SkeinA v0.2.0 (`~/Projects/SkeinA`, its own repository and changelog since today) and

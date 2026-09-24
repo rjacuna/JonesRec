@@ -45,9 +45,22 @@ if __name__ == '__main__':
         if not ok: bad.append(k); print("%-5s AJ FAILS: A_K is not a factor of eps(Ahat) in any orientation" % k); continue
         q2, r2 = q.quo_rem(Lv - 1); ab = r2 == 0
         if ab: q = q2
-        print("%-5s AJ holds%s: eps(Ahat) = %sA_K * [%s]%s" % (
+        # An L-dependent cofactor is named: when it is made of A_K's own factors, eps(Ahat) is (L-1) A_K with those
+        # factors repeated -- the AJ conjecture up to multiplicity, which 8_11's trefoil factor (M^6 L + 1)^2 needs.
+        # With the orientation found above, each factor f of A_K is compared in the same (L, M^2) coordinates.
+        rep = ''
+        if q.degree(Lv) > 0:
+            lo, mo = ori
+            Afs = [f for f, _ in R(apoly(k)).factor()]
+            again = []
+            for f, e in q.factor():
+                if f.degree(Lv) == 0: continue
+                again.append('(%s)%s%s' % (f, '^%d' % e if e > 1 else '', ' [a factor of A_K, repeated]' if any(
+                    (f / g).numerator().degree() == 0 and (f / g).denominator().degree() == 0 for g in Afs) else ' [NOT a factor of A_K]'))
+            rep = ' * '.join(again)
+        print("%-5s AJ holds%s: eps(Ahat) = %sA_K * %s[%s]%s" % (
             k, '' if ori == (1, 1) else ' (%s%s)' % ('L->1/L ' if ori[0] < 0 else '', 'M->1/M' if ori[1] < 0 else ''),
-            '(L-1) * ' if ab else '', 'M only' if q.degree(Lv) == 0 else 'L-degree %d LEFT OVER' % q.degree(Lv),
-            '' if q.degree(Lv) == 0 else '  <-- not the expected form'))
+            '(L-1) * ' if ab else '', rep + ' * ' if rep else '', 'M only' if q.degree(Lv) == 0 else 'M only after that',
+            '' if q.degree(Lv) == 0 else '  <-- up to multiplicity' if 'NOT' not in rep else '  <-- not the expected form'))
     print("\n%s" % ("the AJ conjecture holds, in the form (L-1) * A_K * Q[M], for all %d certified operators" % len(knots) if not bad else "FAILED: " + ' '.join(bad)))
     sys.exit(1 if bad else 0)

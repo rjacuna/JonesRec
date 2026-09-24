@@ -502,9 +502,11 @@ def cmd_recC(a):
     print("%s: %d honest J values%s" % (a.knot, NJ, '' if nmax == NJ else ', skein engine to N=%d' % nmax), flush=True)
     t0 = time.time(); C_exact = habiro_C_exact(J); print("  exact C(0..%d) in %.0fs" % (NJ - 1, time.time() - t0), flush=True)
     seq = HabiroSequence(a.knot, J, meta, a.procs, nmax, C_exact, chunk=a.chunk or 48)
+    from jdb import JDB
     u, info = qh.solve(seq, PRIMES[:a.primes], a.procs, a.max_order, a.max_degree,
                        band=None if not a.band else (-a.band, a.band), ref_mode=a.ref_mode,
-                       grow_to=(a.max_colours if a.grow else 0), label='rec_C(%s)' % a.knot, min_primes=a.min_primes, max_points=a.max_points)
+                       grow_to=(a.max_colours if a.grow else 0), label='rec_C(%s)' % a.knot, min_primes=a.min_primes, max_points=a.max_points,
+                       store=JDB().kernel_store())   # permanent: an interrupted extraction resumes, see qhsolve's kernel store
     if u is None:
         print("  no rec_C with a one-dimensional kernel within order <= %d%s; orders proved empty %s" % (
             a.max_order, '' if a.max_degree <= 0 else ', degree <= %d' % a.max_degree, info['proved_empty']))
@@ -559,26 +561,59 @@ def cmd_ahat(a):
         # m0 outright.  The guess is verified (dimension 1 at m0, none at m0 - 1); if the picture is not that plain
         # the margins under the probe are walked one by one.  8_8 needs margin 94 over an estimate of 30, past the
         # cap of estimate + 60 that used to end the scan with an error.
-        seen = {}
-        def dim_at(m):
-            if m not in seen:
-                cells, _, _ = cells_for(Ared, m, orient == 'mirror'); seq, nrows, nmax = make_seq(cells)
-                seen[m] = probe_dim(seq.at, cells, PRIMES[0], nrows)
-                print("  margin %d: %d cells, kernel dimension %d at a point" % (m, len(cells), seen[m]), flush=True)
-            return seen[m]
-        lo, step, hi = max(0, a.margin_extra), 8, dM2 + 400; chosen = None
-        for m in range(lo, hi + 1, step):
-            d = dim_at(m)
-            if d == 0: continue
-            m0 = max(lo, m - d + 1)
-            if (m0 == lo or dim_at(m0 - 1) == 0) and dim_at(m0) == 1: chosen = m0
-            else:
-                for mm in range(max(lo, m - step + 1), m + 1):
-                    dd = dim_at(mm)
-                    if dd == 1: chosen = mm
-                    if dd: break
+        #
+        # The SHAPE is a bound too.  The box is the Newton polygon of (L-1) * A_K with A_K squarefree (CCGLS), and
+        # that is the order deg_L A_K + 1 the AJ conjecture predicts -- but eps(Ahat) may carry a factor of A_K more
+        # than once.  8_11 = b(27, 10) is the first: its trefoil factor M^6 L + 1 (from the epimorphism onto 3_1,
+        # 3 | 27) occurs twice, the order is 13, and no margin of the squarefree polygon holds it (dimension 0 up to
+        # 433).  So when a shape holds nothing, the multiplicities are raised one factor at a time, least added
+        # L-degree first, and the margin is scanned in the first shape that holds an operator.  A shape is judged by
+        # ONE probe at its cap: the boxes of one shape are nested in the margin, so an empty kernel at the cap means
+        # an empty kernel at every margin below it, and the 55-probe walk is spent only where there is something.
+        facs = sorted([f for f, _ in Ared.factor()], key=lambda f: (f.degree(L), f.degree(M)))
+        def shapes():
+            yield (), Ared
+            from itertools import combinations_with_replacement
+            for k in (1, 2):
+                for extra in sorted(combinations_with_replacement(range(len(facs)), k),
+                                    key=lambda ix: (sum(facs[i].degree(L) for i in ix), sum(facs[i].degree(M) for i in ix))):
+                    P = Ared
+                    for i in extra: P *= facs[i]
+                    yield extra, P
+        chosen = None
+        for extra, P in shapes():
+            seen = {}; dP = P.degree(M) // 2 + a.margin_extra; order = P.degree(L) + 1
+            def dim_at(m, P=P, seen=seen):
+                if m not in seen:
+                    cells, _, _ = cells_for(P, m, orient == 'mirror'); seq, nrows, nmax = make_seq(cells)
+                    seen[m] = probe_dim(seq.at, cells, PRIMES[0], nrows)
+                    print("  margin %d: %d cells, kernel dimension %d at a point" % (m, len(cells), seen[m]), flush=True)
+                return seen[m]
+            lo, step, hi = max(0, a.margin_extra), 8, dP + 400
+            if extra:
+                print("%s: raising the multiplicity of %s: order %d" % (a.knot, ' * '.join('(%s)' % facs[i] for i in extra), order), flush=True)
+            dcap = dim_at(hi)
+            if dcap == 0:
+                print("  no operator in this shape at any margin up to %d" % hi, flush=True); continue
+            # the cap probe names the minimal margin as the first probe of the walk would: hi - dim + 1, verified
+            m0 = max(lo, hi - dcap + 1)
+            if (m0 == lo or dim_at(m0 - 1) == 0) and dim_at(m0) == 1:
+                chosen = m0; Ared = P; break
+            for m in range(lo, hi + 1, step):
+                d = dim_at(m)
+                if d == 0: continue
+                m0 = max(lo, m - d + 1)
+                if (m0 == lo or dim_at(m0 - 1) == 0) and dim_at(m0) == 1: chosen = m0
+                else:
+                    for mm in range(max(lo, m - step + 1), m + 1):
+                        dd = dim_at(mm)
+                        if dd == 1: chosen = mm
+                        if dd: break
+                break
+            if chosen is None: raise RuntimeError("the shape %s holds an operator but no margin up to %d gives a one-dimensional kernel; probes: %s" % (extra, hi, sorted(seen.items())))
+            Ared = P
             break
-        if chosen is None: raise RuntimeError("no margin up to %d gives a one-dimensional kernel; probes: %s" % (hi, sorted(seen.items())))
+        if chosen is None: raise RuntimeError("no shape up to two extra factors of A_K gives an operator (factors %s)" % [str(f) for f in facs])
         dM2 = chosen; cells, _, _ = cells_for(Ared, dM2, orient == 'mirror')
     seq, nrows, nmax = make_seq(cells)
     if nmax > NJ: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)
@@ -586,8 +621,10 @@ def cmd_ahat(a):
     if band is None: qh.plan(seq, cells, nrows)
     # points cost nullspaces here, not engine colours (rec_C extends J at a point in scalar arithmetic), so a wide
     # band is cheaper than a round per reference candidate
+    from jdb import JDB
     u, info = extract(seq.at, cells, PRIMES[:a.primes], band, a.procs, label='Ahat(%s)' % a.knot,
-                      nrows=nrows, ref_mode=a.ref_mode, polys=seq.polys, min_primes=a.min_primes, max_points=a.max_points)
+                      nrows=nrows, ref_mode=a.ref_mode, polys=seq.polys, min_primes=a.min_primes, max_points=a.max_points,
+                      store=JDB().kernel_store())
     ok, nwin = annihilates_exactly(u, J)
     print("  Ahat(%s): order %d, qN-degree %d, %d q-monomials in %d cells; annihilates all %d honest J windows (exact over Z): %s; %.0fs" % (
         a.knot, max(b for (b, _, _) in u), max(j for (_, j, _) in u), len(u), len({(b, j) for (b, j, _) in u}), nwin, ok, time.time() - t0), flush=True)
@@ -595,7 +632,8 @@ def cmd_ahat(a):
     json.dump({'knot': a.knot, 'kind': 'A', 'order': int(order), 'coefficients': [[b, j, e, c] for (b, j, e), c in sorted(u.items())],
                'valid': bool(ok), 'info': info, 'n_values': NJ, 'cells': cells}, open('out/qholo/%s_ahat.json' % a.knot, 'w'))
     from jdb import JDB; JDB().put_op(a.knot, 'A', u, valid=bool(ok), n_values=NJ, info=info,
-                                      certificates={'annihilates_windows': nwin}, cells=len(cells), orientation=orient)
+                                      certificates={'annihilates_windows': nwin}, cells=len(cells), orientation=orient,
+                                      shape=str(Ared.factor()) if orient != 'box' else 'box')
     print("  -> out/qholo/%s_ahat.json (valid: %s)" % (a.knot, ok))
 
 def cmd_precompute(a):

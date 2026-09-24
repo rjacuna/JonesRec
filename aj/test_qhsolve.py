@@ -17,6 +17,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
 import numpy as np
+import tempfile
 import qhsolve as qh
 
 fails = []
@@ -108,6 +109,51 @@ def test_interpolation():
         check('interp n=%d' % n, oka and okb and np.array_equal(Xa, C) and np.array_equal(Xb, C),
               'both methods recover the exact coefficients, exponents from %d' % lo)
 
+
+
+def test_kernel_store():
+    """No solved point is lost to an interruption, and none is solved twice -- when the caller asks for a permanent store.
+
+    An extraction is interrupted after its first prime (the sequence refuses the second), then run again: the second
+    run must take the first prime's points from the store and solve only the rest, a third run must solve nothing,
+    and all of them must give the operator a run with the store switched off gives.  The store must also refuse
+    UPDATE and DELETE."""
+    from sage.all import LaurentPolynomialRing, ZZ
+    Rq = LaurentPolynomialRing(ZZ, 'q'); q = Rq.gen()
+    S = [Rq(1), Rq(1)]
+    for k in range(118): S.append((q ** k + 1) * S[k + 1] - S[k])
+    three = [dict((int(e), int(c)) for e, c in s.dict().items()) for s in S]
+    cells = [(b, j) for b in range(3) for j in range(2)]; primes = qh.PRIMES[:3]
+    seq = sequence_from_polys(three)
+    path = os.path.join(tempfile.mkdtemp(prefix='qh_kstore_'), 'k.sqlite')
+
+    def run(store, at=seq.at):
+        qh.KERNEL_STATS.update(reused=0, solved=0)
+        return qh.extract(at, cells, primes, None, 2, verbose=False, polys=three, min_primes=3, store=store)
+
+    def interrupted(p, npts):
+        if p != primes[0]: raise KeyboardInterrupt("simulated interruption after the first prime")
+        return seq.at(p, npts)
+
+    u_off, _ = run(qh.MemoryKernelStore())             # temporary: the default a caller gets without asking
+    try: run(qh.SQLiteKernelStore(path), interrupted); stopped = False
+    except KeyboardInterrupt: stopped = True
+    first = qh.KERNEL_STATS['solved']
+    import sqlite3
+    stored = sqlite3.connect(path).execute("SELECT COUNT(*) FROM kernels").fetchone()[0]
+    u2, _ = run(qh.SQLiteKernelStore(path)); resumed = dict(qh.KERNEL_STATS)
+    u3, _ = run(qh.SQLiteKernelStore(path)); again = dict(qh.KERNEL_STATS)
+    check('interrupted', stopped and first > 0 and stored == first,
+          '%d points solved before the interruption, %d stored' % (first, stored))
+    check('resumed', resumed['reused'] >= first and u2 == u_off,
+          '%d points read back, %d solved; same operator as with a temporary store' % (resumed['reused'], resumed['solved']))
+    check('no re-solve', again['solved'] == 0 and again['reused'] > 0 and u3 == u_off,
+          'a third run solves %d points and reads %d' % (again['solved'], again['reused']))
+    refused = 0
+    for sql in ("UPDATE kernels SET alive = 0", "DELETE FROM kernels"):
+        try: sqlite3.connect(path).execute(sql)
+        except sqlite3.DatabaseError: refused += 1
+    check('append-only', refused == 2, 'UPDATE and DELETE refused')
 
 
 def test_degenerate_point():
@@ -238,6 +284,6 @@ def test_calibration():
 
 if __name__ == '__main__':
     print("qhsolve:")
-    test_synthetic(); test_degrees(); test_interpolation(); test_degenerate_point(); test_store_contract(); test_blocked_elimination(); test_calibration()
+    test_synthetic(); test_degrees(); test_interpolation(); test_kernel_store(); test_degenerate_point(); test_store_contract(); test_blocked_elimination(); test_calibration()
     print("\n%s" % ('all qhsolve checks pass' if not fails else 'FAILED: ' + ', '.join(fails)))
     sys.exit(1 if fails else 0)
