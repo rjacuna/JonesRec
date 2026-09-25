@@ -56,6 +56,22 @@ if os.path.exists(BIN):
     check('SkeinA on a supplied diagram', A_table == A_own, 'degrees %s' % ((A_own.degree(A_own.parent().gens()[0]), A_own.degree(A_own.parent().gens()[1])),))
 else: print("  SkeinA binary missing: the supplied-diagram check is skipped")
 
+# Colour slicing (v1.7.1): two points extended over 16 workers are cut into colour ranges; the values must be the
+# serial ones, for fresh points and for cached points grown further, on the 3-braid and the plat routes.  Each run gets
+# its own temporary store, so nothing is read back from a cache and the permanent store is not touched.
+import tempfile, numpy as np, jdb, qholo as qo
+from qhsolve import PRIMES
+real, tmp, same = jdb.DEFAULT, tempfile.mkdtemp(prefix='jr-slices-'), []
+for knot, n in (('8_10', 60), ('8_9', 60)):
+    jdb.DEFAULT = real; J, meta = qo.load_J(knot)
+    apts = qo.points_for(knot, PRIMES[0], 2, n + 20)[:2]; vals = {}
+    for procs in (1, 8):
+        jdb.DEFAULT = os.path.join(tmp, '%s-%d.sqlite' % (knot, procs))
+        vals[procs] = [qo.J_at_points(knot, J, meta, PRIMES[0], apts, m, procs, verbose=False, mem_budget=4.0)[1] for m in (n, n + 20)]
+    same.append(all(np.array_equal(a, b) for a, b in zip(vals[1], vals[8])) and (vals[8][1] >= 0).all())
+jdb.DEFAULT = real
+check('colour slices = serial', all(same), '8_10 (markov), 8_9 (plat); %s' % qo.colour_slices(400, 500, 4))
+
 r = subprocess.run(['sage', '-python', 'aj/pipeline.py', '8_8', '--dry-run'], cwd=ROOT, capture_output=True, text=True)
 out = '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'Warn' not in l)
 check('dry run on a closed knot', r.returncode == 0 and out.count('done already') == 4 and 'aj     would run' in out, out.strip().splitlines()[-1][:60])

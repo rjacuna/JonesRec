@@ -313,6 +313,14 @@ def engine_points_task(args):
                              block_colours=CHECKPOINT_COLOURS, **extra)
     return p, apts, out
 
+def colour_slices(lo, hi, parts):
+    """Colours (lo, hi] cut into at most `parts` contiguous ranges (a, b] of about equal cost.  Every colour is its own
+    closure evaluation, costing about N^4 (modjones.jones_at_points), so the ranges shrink as the colours rise."""
+    if parts <= 1 or hi - lo <= 1: return [(lo, hi)]
+    w = np.cumsum(np.arange(lo + 1, hi + 1, dtype=np.float64) ** 4)
+    cuts = sorted({lo, hi} | {lo + 1 + int(np.searchsorted(w, w[-1] * k / parts)) for k in range(1, parts)})
+    return [(a, b) for a, b in zip(cuts[:-1], cuts[1:]) if a < b]
+
 def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=True, chunk=48, mem_budget=None):
     """J(N)|_q for N = 1..nmax at the points q = a^-4: honest values evaluated exactly for N <= NJ, the skein engine for
     the rest.  Engine values live in the store per knot and prime as a matrix (colours x points) padded with -1
@@ -342,6 +350,20 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
         from multiprocessing import get_context
         with ProcessPoolExecutor(min(procs, len(tasks)), mp_context=get_context('fork')) as ex:
             return list(ex.map(engine_points_task, tasks))
+    def run_sliced(grp, c, lo, hi):
+        """J rows [lo, hi) at the points grp, in chunks of c points; returns (hi - lo) x len(grp).  When the chunks
+        are fewer than the workers the colour range is cut as well, since every colour is independent: rec_C's
+        detection grows TWO points, and uncut that was two busy workers out of sixteen for hours.  A slice's own
+        checkpoints land only once the slices below it are stored (the store ignores a block above a gap); the
+        parent stores the whole range when the batch returns."""
+        pts = [grp[t:t + c] for t in range(0, len(grp), c)]
+        cuts = colour_slices(lo, hi, max(1, procs // len(pts)))
+        res = run([(knot, word, m, route, p, g, a, b, extra) for g in pts for a, b in cuts])
+        vals = np.full((hi - lo, len(grp)), -1, dtype=np.int64)
+        for i, (_, a_c, J_c) in enumerate(res):
+            (a, b), s = cuts[i % len(cuts)], (i // len(cuts)) * c
+            vals[a - lo:b - lo, s:s + len(a_c)] = J_c[a:b]
+        return vals
     changed = False
     # Every batch is persisted as soon as it is computed, not at the end.  put_points stores, per point, only the
     # colours beyond what that point already holds, and ignores a block it already has, so writing often is cheap and
@@ -376,8 +398,7 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
         pts = np.array(pts, dtype=np.int64); s0 = 0
         while s0 < len(pts):
             t0 = time.time(); c = chunk_for(len(pts) - s0); grp = pts[s0:s0 + c * max(1, procs)]
-            for _, a_c, J_c in run([(knot, word, m, route, p, grp[t:t + c], n0, nmax, extra) for t in range(0, len(grp), c)]):
-                cols = [have[int(a)] for a in a_c]; cJ[n0:nmax, cols] = J_c[n0:nmax]
+            cJ[n0:nmax, [have[int(a)] for a in grp]] = run_sliced(grp, c, n0, nmax)
             changed = True; persist(); s0 += len(grp)
             if verbose: print("  %s: skein engine J(%d..%d) at %d cached points (%d/%d), p=%d: %.0fs" % (
                 knot, n0 + 1, nmax, len(grp), s0, len(pts), p, time.time() - t0), flush=True)
@@ -391,11 +412,8 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
             # upwards, and a block above a gap is ignored by the store, so the range below has to exist already.
             honest_blk = eval_laurent(J, pow_mod(grp, p - 1 - 4, p), p)[:NJ]
             db.put_blocks(knot, p, grp, 0, honest_blk, backend=mj.MJ_BACKEND)
-            res = run([(knot, word, m, route, p, grp[t:t + c], NJ, nmax, extra) for t in range(0, len(grp), c)])
-            new_a = np.concatenate([r[1] for r in res]); new_J = np.full((rows, new_a.shape[0]), -1, dtype=np.int64)
-            new_J[:nmax] = np.concatenate([r[2] for r in res], axis=1)[:nmax]
-            new_J[:NJ] = honest_blk if new_a.shape[0] == grp.shape[0] and np.array_equal(new_a, grp) else \
-                eval_laurent(J, pow_mod(new_a, p - 1 - 4, p), p)[:nmax]      # already evaluated for the block below
+            new_a = grp; new_J = np.full((rows, len(grp)), -1, dtype=np.int64)
+            new_J[NJ:nmax] = run_sliced(grp, c, NJ, nmax); new_J[:NJ] = honest_blk
             ca = np.concatenate([ca, new_a]); cJ = np.concatenate([cJ, new_J], axis=1) if cJ.shape[1] else new_J
             have = {int(a): i for i, a in enumerate(ca)}; changed = True; persist(); s0 += len(grp)
             if verbose: print("  %s: skein engine J(%d..%d) at %d points (%d/%d), p=%d: %.0fs" % (

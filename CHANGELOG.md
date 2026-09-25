@@ -14,6 +14,25 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.7.1 — rec_C's detection uses every worker — 2026-09-26
+
+rec_C's detection grows only two points to more colours. `J_at_points` split its work into point chunks only, so
+that was two tasks: two busy workers out of sixteen, for hours per growth step. On 8₁₀, growing from colour 400 to
+500 ran at 200% CPU with 81% of the machine idle.
+
+`J_at_points` now also cuts the colour range whenever the point chunks are fewer than the workers. This is valid
+because every colour is its own closure evaluation. `colour_slices` makes ranges of about equal cost, a colour
+costing about N⁴. The two-point extension of 8₁₀ from 450 to 562 runs at 1582% CPU.
+
+* Values are identical to the serial run. `test_pipeline.py` checks fresh points and grown cached points in
+  temporary stores, on the 3-braid route (8₁₀) and the plat route (8₉), and the check was run by hand on 8₅ too.
+* A slice's own checkpoints are kept only once the slices below it are stored, because the store ignores a block
+  above a gap. The parent stores the whole range when the batch returns, so an interrupted two-point growth loses
+  more than before, but never more than one batch.
+* Patch release: nothing changes in what is computed or stored.
+
+---
+
 ## 8_12 closed — 2026-09-25
 
 8_12 = b(29, 12), two-bridge with p prime, so no epimorphism onto a smaller knot.
