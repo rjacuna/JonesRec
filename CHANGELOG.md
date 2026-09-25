@@ -14,6 +14,21 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## 8_12 closed — 2026-09-25
+
+8_12 = b(29, 12), two-bridge with p prime, so no epimorphism onto a smaller knot.
+
+* **`rec_C`:** order 11, qk-degree 58, 55,174 q-monomials, 4 primes; recorded under v1.6.0.
+* **`Â`:** order 15, qN-degree 172, **927,668 q-monomials** in 2,552 cells (margin 136, squarefree shape), 8 primes,
+  20,069 s. It annihilates all 15 honest J windows exactly over ℤ. It is the largest operator in the store, and the
+  first `Â` run end to end on the kernel store: the earlier run, stopped at 7 primes, had lost everything.
+* **AJ holds in the squarefree form:** `ε(Â) = (L − 1)·A_K·[M only]`.
+* **Minimality** (`aj/certify_minimal.py`): one order-1 left factor, of type ε(X) = `L − 1`. Its cofactor `R` (order
+  14, degree 355 to 360) does not kill J at `q = 2, 3`, and the order-14 rectangle up to span 344 is empty. This is
+  the same structure as the other 27.
+
+---
+
 ## v1.7.0 — is Â minimal? `aj/certify_minimal.py` — 2026-09-25
 
 A certified Â annihilates J and is the smallest box the solver found; that is not a proof of minimal order.
