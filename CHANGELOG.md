@@ -14,6 +14,28 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.7.0 — is Â minimal? `aj/certify_minimal.py` — 2026-09-25
+
+A certified Â annihilates J and is the smallest box the solver found; that is not a proof of minimal order.
+`aj/certify_minimal.py KNOT...` (all certified knots by default, smallest first) tests the two gaps and writes
+`out/certify_minimal/<knot>.json`:
+
+* **Order r − 1 at any degree.** At `q = g`, the tool computes all of Â's order-1 left factors, which are its
+  adjoint's q-hypergeometric solutions, with `ore_algebra`. It checks `Â = X·R` exactly, applies `R` to the honest J,
+  and types ε(X) by the `q → 1` limit of X's ratio.
+* **Orders below r at bounded degree.** An order-(r − 1) rectangle nullspace probe at two primes.
+
+Run on all 27 certified operators at `q = 2, 3`, with span 2·deg. Every Â has exactly one order-1 left factor, its
+type is ε(X) = `L − 1`, its cofactor `R` never kills J (`R·J` is a nonzero q-hypergeometric term), and every
+rectangle is empty. So Â is `(L − 1)-type factor × inhomogeneous recurrence of order r − 1`, as Garoufalidis and
+Koutschan observed for other knots, and no knot has an annihilator of order r − 1.
+
+For 8₁₁ the inhomogeneous operator `R` (order 12, degree 279 to 284) carries the trefoil factor squared,
+ε(R) = `(M⁶L + 1)²·f₂·B(M)`, where every other knot has `A_K·B(M)`. Orders ≤ r − 2 at unbounded degree stay open; they
+reduce to the irreducibility of `R`. `NOTES.md` §11 has the argument and the caveats.
+
+---
+
 ## 8_11 closed, and the first operator whose AJ needs a multiplicity — v1.6.1 — 2026-09-25
 
 8_11 = b(27, 10), with its trefoil factor `M⁶L + 1` from the epimorphism onto 3_1 (3 | 27).

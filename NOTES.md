@@ -498,3 +498,49 @@ functions; the extraction reconstructs their common denominator (rational recons
 held-out points; here degree 9), multiplies it out and interpolates — the same step ahat_extract used for 6₃'s
 two-dimensional slice.  Results: rec_C(7₄) (3, 9, 76 monomials); Â(7₄) (6, 25, 3364 monomials), exact on all honest
 windows.
+
+## 11. Minimality of Â, and the structure of Â(8₁₁) (2026-09-25)
+
+The solver certifies that its Â annihilates J and that no SMALLER BOX holds one. That is not minimal order: a
+lower-order annihilator of another shape, or of higher degree, lies outside every box looked at. The minimal order
+matters because the AJ conjecture is about the generator of the annihilator ideal. `aj/certify_minimal.py` certifies
+what can be certified.
+
+**The two tests.** Over `Q(q, q^N)` the annihilators of J form a left principal ideal, so a non-minimal Â of order r
+is `Y·A_min` with `Y` of order ≥ 1.
+
+* **Order r − 1, any degree.** An order-(r − 1) annihilator would be the right cofactor of an order-1 LEFT factor of
+  Â. At `q = g` the order-1 left factors are the adjoint's q-hypergeometric solutions, which `ore_algebra` finds
+  completely. For each left factor `X` the cofactor `R` is computed, `Â = X·R` is checked exactly, and `R` is applied
+  to the honest J values at `q = g`.
+* **Orders below r, bounded degree.** One nullspace at a point for the order-(r − 1) RECTANGLE box, every `(b, j)`
+  with `b ≤ r − 1` and `0 ≤ j ≤ span`. It holds every operator of order ≤ r − 1 with q^N-span ≤ span, of any shape.
+
+**Result: every certified Â in the store has the same structure** (27 knots, `q = 2` and `q = 3`, span 2·deg).
+
+* **One left factor.** Â has exactly one order-1 left factor `X`, and its `q → 1` limit is `L − 1`. The type is read
+  from the ratio `−a/b` of `X = a + bE`: equal degrees in `x = q^N`, and a leading coefficient that is a power of q.
+* **`R` does not kill J.** `R·J = h` is a nonzero q-hypergeometric sequence, annihilated by `X`. So no annihilator of
+  order r − 1 exists at either `q`, at any degree.
+* **Lower orders.** The rectangle probes give dimension 0.
+
+This is the inhomogeneous picture Garoufalidis and Koutschan observed: `Â = X·R`, with the abelian factor `L − 1` on
+the left and the inhomogeneous recurrence `R·J = h` of order r − 1. For torus knots `R` has order 1.
+
+**8₁₁.** `Â(8₁₁)` has order 13, degree 144, and ε(Â) = `(L − 1)·A_K·(M⁶L + 1)·B(M)`. Its trefoil factor comes from
+the epimorphism onto 3₁ (3 | 27), and it occurs twice in ε(Â), once in CCGLS's A_K and three times in SkeinA's
+generic fibre. `Â(8₁₁) = X·R` as for every other knot, with ε(X) = `L − 1`. So ε(R) = `(M⁶L + 1)²·f₂·B(M)`: the
+repeated factor is in the inhomogeneous operator, not in how `L − 1` splits off. Every other knot has
+ε(R) = `A_K·B(M)`.
+
+`R(8₁₁)` has order 12 and degree 279 (`q = 2`) or 284 (`q = 3, 5`). The same structure holds at `q = 5`, and order-12
+rectangles up to span 800 are empty at two primes.
+
+**What remains open.** Orders ≤ r − 2 at unbounded degree. An annihilator of order `m ≤ r − 2` would make `R` have a
+right factor `G` of order `m − 1`. The argument: `R` is nonzero in `M = K[E]/Ann(J)`, its annihilator is `K[E]·X`, so
+it spans a one-dimensional submodule, and `gcrd(A_min, R)` has order `m − 1`. Proving `R` irreducible closes the gap.
+Until then, minimality holds at order r − 1 at any degree, and at orders ≤ r − 2 up to the probed span.
+
+Two further caveats. The ε-types of `X` and `R` are inferred from specialisations at `q = 2, 3` and the `q → 1`
+limit of `X`'s ratio, not from a factorisation over `Q(q)`. And a generic annihilator whose leading coefficient
+vanishes at both tested `q` would fall into the lower-order gap at both.
