@@ -240,13 +240,13 @@ def stage_ahat(k, a):
 
 def stage_aj(k, a):
     from jdb import JDB
-    from check_aj import check, Lv
+    from check_aj import check, describe
     u, meta = JDB().op(k.name, 'A')
     ok, ori, q = check(k.name, u)
     if not ok: print("  AJ FAILS: A_K is not a factor of eps(Ahat) in any orientation", flush=True); return False
-    q2, r2 = q.quo_rem(Lv - 1)
-    print("  AJ holds%s: eps(Ahat) = %sA_K * [%s]" % ('' if ori == (1, 1) else ' (%s%s)' % ('L->1/L ' if ori[0] < 0 else '', 'M->1/M' if ori[1] < 0 else ''),
-                                                   '(L-1) * ' if r2 == 0 else '', 'M only' if (q2 if r2 == 0 else q).degree(Lv) == 0 else 'L-dependent cofactor LEFT OVER'), flush=True)
+    text, form = describe(k.name, ori, q)
+    print("  " + text, flush=True)
+    if form == 'other': return False
     return True
 
 DONE = {'honest': honest_done, 'points': points_done, 'recC': lambda k, a: op_done(k, 'C'), 'ahat': lambda k, a: op_done(k, 'A'), 'aj': lambda k, a: False}

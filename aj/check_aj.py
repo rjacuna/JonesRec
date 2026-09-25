@@ -33,34 +33,45 @@ def check(knot, u):
     return False, None, None
 
 
+def describe(knot, ori, q):
+    """(text, form) for a knot whose A_K divides eps(Ahat) with cofactor q: form is 'squarefree' when the cofactor is
+    (L-1) times a polynomial in M -- Garoufalidis' form with A_K squarefree as CCGLS define it -- 'multiplicity' when
+    the rest is made of A_K's own factors, repeated (8_11: its trefoil factor M^6 L + 1 occurs twice in eps(Ahat),
+    once in A_K, three times in SkeinA's generic fibre), and 'other' when an L-dependent factor that is not A_K's is
+    left over."""
+    q2, r2 = q.quo_rem(Lv - 1); ab = r2 == 0
+    if ab: q = q2
+    rep, form = '', 'squarefree'
+    if q.degree(Lv) > 0:
+        Afs = [f for f, _ in R(apoly(knot)).factor()]
+        again = []; form = 'multiplicity'
+        for f, e in q.factor():
+            if f.degree(Lv) == 0: continue
+            mine = any((f / g).numerator().degree() == 0 and (f / g).denominator().degree() == 0 for g in Afs)
+            if not mine: form = 'other'
+            again.append('(%s)%s%s' % (f, '^%d' % e if e > 1 else '', ' [a factor of A_K, repeated]' if mine else ' [NOT a factor of A_K]'))
+        rep = ' * '.join(again)
+    text = "AJ holds%s: eps(Ahat) = %sA_K * %s[%s]%s" % (
+        '' if ori == (1, 1) else ' (%s%s)' % ('L->1/L ' if ori[0] < 0 else '', 'M->1/M' if ori[1] < 0 else ''),
+        '(L-1) * ' if ab else '', rep + ' * ' if rep else '', 'M only' if form == 'squarefree' else 'M only after that',
+        {'squarefree': '', 'multiplicity': '  <-- up to multiplicity', 'other': '  <-- not the expected form'}[form])
+    return text, form
+
+
 if __name__ == '__main__':
     db = JDB()
     knots = sys.argv[1:] or sorted({k for k in db.knots() if (db.op(k, 'A')[1] or {}).get('valid')},
                                    key=lambda k: (int(k.split('_')[0]), int(k.split('_')[1])))
-    bad = []
+    bad = []; forms = {}
     for k in knots:
         u, meta = db.op(k, 'A')
         if u is None or not meta.get('valid'): print("%-5s no certified Ahat" % k); continue
         ok, ori, q = check(k, u)
         if not ok: bad.append(k); print("%-5s AJ FAILS: A_K is not a factor of eps(Ahat) in any orientation" % k); continue
-        q2, r2 = q.quo_rem(Lv - 1); ab = r2 == 0
-        if ab: q = q2
-        # An L-dependent cofactor is named: when it is made of A_K's own factors, eps(Ahat) is (L-1) A_K with those
-        # factors repeated -- the AJ conjecture up to multiplicity, which 8_11's trefoil factor (M^6 L + 1)^2 needs.
-        # With the orientation found above, each factor f of A_K is compared in the same (L, M^2) coordinates.
-        rep = ''
-        if q.degree(Lv) > 0:
-            lo, mo = ori
-            Afs = [f for f, _ in R(apoly(k)).factor()]
-            again = []
-            for f, e in q.factor():
-                if f.degree(Lv) == 0: continue
-                again.append('(%s)%s%s' % (f, '^%d' % e if e > 1 else '', ' [a factor of A_K, repeated]' if any(
-                    (f / g).numerator().degree() == 0 and (f / g).denominator().degree() == 0 for g in Afs) else ' [NOT a factor of A_K]'))
-            rep = ' * '.join(again)
-        print("%-5s AJ holds%s: eps(Ahat) = %sA_K * %s[%s]%s" % (
-            k, '' if ori == (1, 1) else ' (%s%s)' % ('L->1/L ' if ori[0] < 0 else '', 'M->1/M' if ori[1] < 0 else ''),
-            '(L-1) * ' if ab else '', rep + ' * ' if rep else '', 'M only' if q.degree(Lv) == 0 else 'M only after that',
-            '' if q.degree(Lv) == 0 else '  <-- up to multiplicity' if 'NOT' not in rep else '  <-- not the expected form'))
-    print("\n%s" % ("the AJ conjecture holds, in the form (L-1) * A_K * Q[M], for all %d certified operators" % len(knots) if not bad else "FAILED: " + ' '.join(bad)))
-    sys.exit(1 if bad else 0)
+        text, form = describe(k, ori, q); forms[form] = forms.get(form, []) + [k]
+        print("%-5s %s" % (k, text))
+    print("\n%d of %d certified operators satisfy AJ in the form (L-1) * A_K * Q[M] with A_K squarefree" % (len(forms.get('squarefree', [])), len(knots)))
+    if forms.get('multiplicity'): print("%d satisfy it up to multiplicity, a factor of A_K repeated in eps(Ahat): %s" % (len(forms['multiplicity']), ' '.join(forms['multiplicity'])))
+    if forms.get('other'): print("%d leave an L-dependent factor that is not A_K's: %s" % (len(forms['other']), ' '.join(forms['other'])))
+    if bad: print("FAILED (A_K does not divide eps(Ahat)): " + ' '.join(bad))
+    sys.exit(1 if bad or forms.get('other') else 0)

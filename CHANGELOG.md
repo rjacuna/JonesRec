@@ -14,6 +14,37 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## 8_11 closed, and the first operator whose AJ needs a multiplicity — v1.6.1 — 2026-09-25
+
+8_11 = b(27, 10), with its trefoil factor `M⁶L + 1` from the epimorphism onto 3_1 (3 | 27).
+
+* **`rec_C(8_11)`:** order 16, qk-degree 22, 548,943 q-monomials, 34 primes; recorded under v1.6.0.
+* **`Â(8_11)`:** order 13, qN-degree 144, 457,100 q-monomials in 1,802 cells (margin 108 of the shape with the trefoil
+  factor squared, found by v1.6.0's escalation), 6 primes, 5,074 s. It annihilates all 17 honest J windows exactly
+  over ℤ. It is the first `Â` solved against the permanent kernel store.
+* **AJ holds up to multiplicity:** `ε(Â) = (L − 1)·A_K·(M⁶L + 1)·B(M)` (with M → 1/M), with `A_K` squarefree as CCGLS
+  define it and equal to Culler's table. The trefoil factor occurs **twice** in `ε(Â)`. The other factor, of bidegree
+  (60, 10), occurs once.
+
+The multiplicity matches neither standard convention:
+
+| where | multiplicity of `M⁶L + 1` |
+|---|---|
+| `A_K`, CCGLS's defining polynomial (squarefree) | 1 |
+| `ε(Â(8_11))` | 2 |
+| SkeinA's generic fibre, the product over components with their map degrees (Cooper–Long's convention) | 3 |
+
+So Garoufalidis' form `ε(Â) = B(M)·(L − 1)·A_K` fails for 8_11 with either convention for `A_K`, while the zero sets
+agree. Lê and Tran prove AJ for two-bridge knots under conditions that include the universal character ring being
+reduced; a repeated factor is what a non-reduced component would produce. That reading is offered, not checked.
+
+`aj/check_aj.py` gets one `describe()` that the pipeline's AJ stage now shares: it names a repeated factor of `A_K`
+and classifies the form as squarefree, up to multiplicity, or other. Its summary no longer claims the squarefree form
+for every operator. Over the store: 26 of 27 certified operators satisfy the squarefree form, and 8_11 satisfies it up
+to multiplicity. An L-dependent factor that is not `A_K`'s would fail the check.
+
+---
+
 ## v1.6.0 — no solved point is lost; boxes with a repeated factor — 2026-09-25
 
 ### The kernel store: an interrupted reconstruction resumes
