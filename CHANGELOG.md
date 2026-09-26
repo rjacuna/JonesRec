@@ -14,6 +14,22 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## 8_13 closed — 2026-09-27
+
+8_13 = b(29, 8), two-bridge with p prime, so no epimorphism onto a smaller knot.
+
+* **`rec_C`:** order 14, qk-degree 23, **676,039 q-monomials** in 291 cells, the largest `rec_C` in the store. It
+  took **37 primes** (1,137 bits), the most so far. Reconstruction failures fell slowly (261,193 at 6 primes,
+  179,100 at 27) and then collapsed: 98,385 at 34, 36,698 at 36, none at 37. The common denominator has degree
+  2,290. It annihilates all 16 honest C windows exactly. The run took 38,406 s, resumed from the kernel store after
+  the queue stopped at 4 primes.
+* **`Â`:** order 15, qN-degree 164, 850,306 q-monomials in 2,418 cells, 7 primes, 14,294 s. It annihilates all 15
+  honest J windows exactly over ℤ. On the first prime, 2,087 of 3,124 points came from the kernel store.
+* **AJ holds in the squarefree form** (after M → 1/M): `ε(Â) = (L − 1)·A_K·[M only]`.
+* **Minimality:** not yet run. `aj/certify_minimal.py 8_13` waits for a gap in the queue (one job at a time).
+
+---
+
 ## v1.7.1 — rec_C's detection uses every worker — 2026-09-26
 
 rec_C's detection grows only two points to more colours. `J_at_points` split its work into point chunks only, so
