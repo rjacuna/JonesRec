@@ -74,6 +74,16 @@ for knot, n in (('8_10', 60), ('8_9', 60)):
 jdb.DEFAULT = real
 check('colour slices = serial', all(same), '8_10 (markov), 8_9 (plat), with and without the memory cap; %s' % qo.colour_slices(400, 500, 4))
 
+# --stop-on-fail: a knot whose stage fails ends the queue; without the flag the queue moves on
+import pipeline, contextlib, io
+real_close, calls = pipeline.close, []
+pipeline.close = lambda k, a: (calls.append(k.name), k.name != '8_8')[1]      # 8_8 "fails"
+with contextlib.redirect_stdout(io.StringIO()):
+    pipeline.main(['8_8', '8_9', '--stop-on-fail']); stopped = list(calls); calls.clear()
+    pipeline.main(['8_8', '8_9']); moved_on = list(calls)
+pipeline.close = real_close
+check('--stop-on-fail', stopped == ['8_8'] and moved_on == ['8_8', '8_9'], 'with: %s, without: %s' % (stopped, moved_on))
+
 r = subprocess.run(['sage', '-python', 'aj/pipeline.py', '8_8', '--dry-run'], cwd=ROOT, capture_output=True, text=True)
 out = '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'Warn' not in l)
 check('dry run on a closed knot', r.returncode == 0 and out.count('done already') == 4 and 'aj     would run' in out, out.strip().splitlines()[-1][:60])

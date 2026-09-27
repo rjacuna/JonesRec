@@ -14,6 +14,21 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.7.4 — `--stop-on-fail`: a fix is confirmed on its knot before the queue moves on — 2026-09-27
+
+The 2026-09-26 queue moved past 8_14, 9_3, 9_6 and 9_7 as each failed. The fixes (v1.7.2, v1.7.3) were tested, but
+the reruns were scheduled after the queue, so no knot had yet confirmed them. That is the wrong order. A fix counts
+only once the knot that exposed it gets past its failure point.
+
+`aj/pipeline.py --stop-on-fail` ends the queue at the first knot whose stage fails and names the knots not run.
+`test_pipeline.py` checks it with a stub stage: the queue stops with the flag and moves on without it. The queue now
+runs smallest failure first (8_14, 9_3, 9_6, 9_7), then 9_8 to 9_10, with the flag on.
+
+Confirmed so far: 9_3 rerun on v1.7.3 went past colour 1220, where it had crashed, and on to 1525. Its recurrence
+needs more colours.
+
+---
+
 ## v1.7.3 — workers capped by memory at high colours — 2026-09-27
 
 `plan_chunk` sized batches from the memory model but could go no lower than one point per worker. At colour 1220

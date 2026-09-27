@@ -276,6 +276,9 @@ def main(argv=None):
     ap.add_argument('--stages', default=','.join(STAGES), help='comma-separated subset of %s, in this order' % ','.join(STAGES))
     ap.add_argument('--identify', action='store_true', help='resolve and print the knots, nothing else')
     ap.add_argument('--dry-run', action='store_true', help='say which stages would run')
+    ap.add_argument('--stop-on-fail', action='store_true',
+                    help='stop the queue at the first knot that fails, instead of moving on: a fix is confirmed on the knot '
+                         'that exposed it before the queue continues')
     a = ap.parse_args(argv)
     a.stages = [s for s in STAGES if s in a.stages.split(',')]
     if a.mem_frac: os.environ['JR_MEM_FRAC'] = str(a.mem_frac)          # inherited by every stage's process
@@ -286,7 +289,11 @@ def main(argv=None):
         except Exception as e: print("%s: %s" % (spec, e), flush=True); ok_all = False; continue
         print(repr(k), flush=True)
         if a.identify: continue
-        ok_all &= close(k, a)
+        ok = close(k, a); ok_all &= ok
+        if not ok and a.stop_on_fail:
+            rest = a.specs[a.specs.index(spec) + 1:]
+            print("%s failed: stopping the queue (--stop-on-fail)%s" % (k.name, '; not run: ' + ' '.join(rest) if rest else ''), flush=True)
+            break
     return 0 if ok_all else 1
 
 if __name__ == '__main__': sys.exit(main())
