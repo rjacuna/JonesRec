@@ -1,7 +1,7 @@
 """Close a knot: from any notation SnapPy accepts to a certified rec_C and Ahat in the store, with the AJ check.
 
     sage -python aj/pipeline.py SPEC [SPEC ...] [--procs P] [--honest 30] [--points 180] [--colours 400]
-                                [--max-colours 1200] [--max-order 20] [--primes 3] [--stages honest,points,recC,ahat,aj]
+                                [--max-colours 1200] [--max-order 20] [--max-points N] [--primes 3] [--stages honest,points,recC,ahat,aj]
                                 [--name NAME] [--identify] [--dry-run]
 
 SPEC, one knot in any of these notations:
@@ -231,7 +231,8 @@ def op_done(k, kind):
 
 def stage_recC(k, a):
     ok, _ = _run(k.name, 'recC', ['sage', '-python', 'aj/qholo.py', 'recC', k.name, '--grow', '--max-colours', str(a.max_colours),
-                                  '--max-order', str(a.max_order), '--primes', str(a.primes), '--procs', str(a.procs)])
+                                  '--max-order', str(a.max_order), '--primes', str(a.primes), '--procs', str(a.procs)]
+                                  + (['--max-points', str(a.max_points)] if a.max_points else []))
     return ok and op_done(k, 'C')
 
 def stage_ahat(k, a):
@@ -271,6 +272,7 @@ def main(argv=None):
     ap.add_argument('--honest', type=int, default=30, help='exact colours for the certificates')
     ap.add_argument('--points', type=int, default=180); ap.add_argument('--colours', type=int, default=400); ap.add_argument('--primes', type=int, default=3)
     ap.add_argument('--max-colours', type=int, default=1200); ap.add_argument('--max-order', type=int, default=20)
+    ap.add_argument('--max-points', type=int, default=0, help="rec_C's widest band per prime (0: qholo's default, 8000)")
     ap.add_argument('--stages', default=','.join(STAGES), help='comma-separated subset of %s, in this order' % ','.join(STAGES))
     ap.add_argument('--identify', action='store_true', help='resolve and print the knots, nothing else')
     ap.add_argument('--dry-run', action='store_true', help='say which stages would run')

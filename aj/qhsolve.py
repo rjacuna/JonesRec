@@ -864,7 +864,7 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
         if verbose: print("  %s: starting band [%d, %d] %s" % (label, band[0], band[1],
                           "predicted from the sequence's degrees" if predicted else "(degrees give no prediction)"), flush=True)
     sharpened = not predicted
-    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False; clear_tries = 0
+    ELO, EHI = band; ref = None; refs = None; fails = 0; band0 = band; clear = False; clear_tries = 0; wide_cleared = 0
     primes = list(primes); res_cache = {}; last_band = None
     while True:
         es = list(range(ELO, EHI + 1)); npts = len(es) + 8
@@ -877,6 +877,14 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
             # is the caller's trade-off between one wide round and a round per candidate: for rec_C the points cost
             # engine time and the default is modest; for Ahat they are rec_C extensions and the caller raises it --
             # Ahat(8_6), 1302 cells, needed 2649 points with its first reference and cycled candidates at 2400.
+            if clear:
+                # the band overflowed with a denominator already cleared: the numerators are what is wide, and they are
+                # wide for every reference cell (8_14's rec_C: 433 of 433).  Two such cells settle it; cycling through
+                # the rest at full width costs hours and cannot succeed
+                wide_cleared += 1
+                if wide_cleared >= 2:
+                    raise RuntimeError("the numerators need more than %d points per prime with a verified denominator "
+                                       "(%d reference cells): raise max_points (--max-points)" % (max_points, wide_cleared))
             if refs is None or len(refs) <= 1: raise RuntimeError("band exceeds %d points with every reference cell" % max_points)
             refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; es = list(range(ELO, EHI + 1)); npts = len(es) + 8; fails = 0
             if verbose: print("  switching the reference cell to (b, j) = %s" % (cells[ref],), flush=True)
@@ -978,7 +986,11 @@ def extract_one(seq_at, cells, primes, band, procs, verbose=True, label='', nrow
                     break
             if not ok:
                 fails += 1
-                if fails >= 3 and refs is not None and len(refs) > 1:
+                # With the denominator cleared -- reconstructed from the points and verified on held-out ones -- a
+                # failed interpolation means the numerators are wider than the band, which another reference cell does
+                # not change: keep widening, up to max_points.  Switching here sent 8_14's rec_C through all 433 cells
+                # at bands of at most 5798 points for 9.5 hours, when its numerators needed more.
+                if fails >= 3 and not clear and refs is not None and len(refs) > 1:
                     # this reference cell is hopeless: next candidate, band and denominator state reset
                     refs = refs[1:]; ref = refs[0]; ELO, EHI = band0; fails = 0; clear = False; clear_tries = 0
                     if verbose: print("  p=%d: interpolation keeps failing: switching the reference cell to (b, j) = %s" % (p, cells[ref]), flush=True)

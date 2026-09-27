@@ -105,8 +105,15 @@ class ModPoints(object):
     def qfact(self, n):
         key = ('qfact', n)
         if key not in self.cache:
-            r = np.ones(self.K, dtype=np.int64) if n == 0 else self.mul(self.qfact(n - 1), self.qint(n))
-            self.cache[key] = r
+            # upwards from the nearest cached factorial, not by recursion: that took one Python frame per factor, and a
+            # cold start above colour ~1000 (a colour slice starting there, or a long extension) hit the interpreter's
+            # recursion limit of 1000 -- 9_3's growth to colour 1220.  Same products in the same order.
+            k = n
+            while k > 0 and ('qfact', k - 1) not in self.cache: k -= 1
+            if k == 0: self.cache[('qfact', 0)] = np.ones(self.K, dtype=np.int64); k = 1
+            r = self.cache[('qfact', k - 1)]
+            for x in range(k, n + 1):
+                r = self.mul(r, self.qint(x)); self.cache[('qfact', x)] = r
         return self.cache[key]
     def qfact_inv(self, n):
         key = ('qfacti', n)

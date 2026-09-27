@@ -14,6 +14,32 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.7.2 — two failures in the queue, fixed — 2026-09-27
+
+**9_3: `RecursionError` at colour 1220.** `ModPoints.qfact` was recursive, with one Python frame per factor. A cold
+cache above about colour 1000 went past the interpreter's limit of 1000, because theta needs `[n+1]!` at colour n.
+Before v1.7.1 an extension that started that high would have failed the same way. v1.7.1's colour slices made it
+likely, since a slice can start at colour 1100. `qfact` now works upwards from the nearest cached factorial,
+multiplying the same products in the same order. Checked against the recursive definition from a cold and a partly
+filled cache. 8_9's colours 1201..1203 now compute from a cold start at the default limit.
+
+**8_14: `band exceeds 8000 points with every reference cell`, after 9.5 h.** rec_C was found (order 18, degree 29,
+433 cells), but its extraction failed. After 3 failed interpolations the solver switched reference cell, even when
+that cell's denominator had already been reconstructed and verified on held-out points. Such a failure can only mean
+the numerators are wider than the band, and no other reference changes that. So 8_14 cycled through all 433 cells,
+never going past 5,798 points, and a larger `--max-points` would not have helped.
+
+* A reference whose denominator has been cleared and verified now keeps widening, up to `max_points`.
+* If two cleared references both overflow the cap, the solver stops at once with an error that says to raise
+  `--max-points`.
+* Switching still happens as before for references whose denominator could not be cleared.
+* `aj/pipeline.py --max-points N` passes the cap to rec_C.
+
+Both fixes only change failure paths. `test_qhsolve.py` and `test_pipeline.py` pass, and so do the engine's exact
+identity, plat and braid tests.
+
+---
+
 ## 8_13 closed — 2026-09-27
 
 8_13 = b(29, 8), two-bridge with p prime, so no epimorphism onto a smaller knot.
