@@ -14,6 +14,17 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## 9_4 closed — 2026-09-27
+
+9_4 = b(21, 5), two-bridge.
+
+* **`rec_C`:** order 16, qk-degree 34, 36,434 q-monomials, 778 s. It annihilates all 14 honest C windows.
+* **`Â`:** order 11, qN-degree 102, 131,568 q-monomials in 918 cells, 482 s. It annihilates all 19 honest J windows
+  exactly over ℤ.
+* **AJ holds in the squarefree form:** `ε(Â) = (L − 1)·A_K·[M only]`.
+
+---
+
 ## v1.7.2 — two failures in the queue, fixed — 2026-09-27
 
 **9_3: `RecursionError` at colour 1220.** `ModPoints.qfact` was recursive, with one Python frame per factor. A cold
