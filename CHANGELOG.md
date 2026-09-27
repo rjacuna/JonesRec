@@ -14,6 +14,18 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## 9_5 closed — 2026-09-27
+
+9_5 = b(23, 17), two-bridge.
+
+* **`rec_C`:** order 6, qk-degree 25, 2,666 q-monomials, the smallest `rec_C` in the store. Two primes agree, and it
+  certifies against all 24 honest C windows in 8 s.
+* **`Â`:** order 12, qN-degree 65, 113,750 q-monomials in 760 cells, 393 s. It annihilates all 18 honest J windows
+  exactly over ℤ.
+* **AJ holds in the squarefree form:** `ε(Â) = (L − 1)·A_K·[M only]`.
+
+---
+
 ## 9_4 closed — 2026-09-27
 
 9_4 = b(21, 5), two-bridge.
