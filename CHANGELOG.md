@@ -14,6 +14,30 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.8.0 — the Jones–Wenzl idempotents, formalised — 2026-09-28
+
+`lean/JonesRec/JonesWenzl.lean` proves the Jones–Wenzl theory from the Temperley–Lieb relations alone. It works in
+any algebra over a field where `e 1, …, e (N-1)` satisfy them, so it covers every model at once: the Temperley–Lieb
+algebra, the Kauffman bracket skein algebra of the disk, any representation. `f` is Wenzl's recursion. For every
+`n` whose loop values are nonzero:
+
+* `key`: `e n f n e n = (Δ n / Δ (n-1)) • f (n-1) e n`.
+* `main`: `f n` is idempotent, and every cap–cup on its strands kills it from either side.
+* `f_comm`, `absorb`: `f n` commutes with the generators it does not touch and swallows every smaller `f m`.
+* `unique`: `f n` is the only element `1 + (ideal)` that the cap–cups kill from the right.
+* `A_mul_f`: the `n`-strand algebra acts on `f n` by scalars.
+* `trace_f`: under any Markov trace, the closure of `f n` is `Δ n`.
+* `Δ_eq_loop`: with `δ = -(A² + A⁻²)`, `Δ n` is the engine's `loop A n = (-1)^n [n+1]`.
+
+All of it rests on Lean's three standard axioms only, and `lake build` stays proofs only (9 s).
+
+What this does not yet close: `KauffmanLins.lean` still assumes the bubble move, the theta net and the recoupling
+theorem. They follow from the properties above once trivalent vertices exist, and trivalent vertices need morphisms
+between different strand counts, which means a model of the Temperley–Lieb category. `lean/README.md` records the
+state.
+
+---
+
 ## v1.7.4 — `--stop-on-fail`: a fix is confirmed on its knot before the queue moves on — 2026-09-27
 
 The 2026-09-26 queue moved past 8_14, 9_3, 9_6 and 9_7 as each failed. The fixes (v1.7.2, v1.7.3) were tested, but

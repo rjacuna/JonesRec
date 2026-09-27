@@ -24,6 +24,17 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
     `θ(x,e,z) θ(n,n,e) / Δ e`, **derived** from the local moves rather than posited.
   * `sixj_inverse_of_moves` — the engine's identity from the bubble move, the theta net and the recoupling theorem.
 
+* `JonesRec/JonesWenzl.lean` — **the Jones–Wenzl idempotents**, from the Temperley–Lieb relations alone, in any
+  algebra where `e 1, …, e (N-1)` satisfy them (`TL`) — so in every model at once. `f` is Wenzl's recursion
+  `f (n+1) = f n - (Δ (n-1) / Δ n) • f n e n f n`, and for every `n` whose loop values are nonzero:
+  * `key` — `e n f n e n = (Δ n / Δ (n-1)) • f (n-1) e n`, the one real step of the induction;
+  * `main` — `f n` is idempotent and every cap–cup `e i` (`1 ≤ i < n`) kills it from either side;
+  * `f_comm`, `absorb` — `f n` commutes with the `e j` it does not touch and swallows every smaller `f m`;
+  * `unique` — it is the only element of the form `1 + (ideal of the cap–cups)` that the cap–cups kill;
+  * `A_mul_f` — the `n`-strand algebra acts on `f n` by scalars, the fact the bubble move rests on;
+  * `trace_f` — for any Markov trace, the closure of `f n` is the loop value: `δ ^ n τ (f n) = Δ n`;
+  * `Δ_eq_loop` — with `δ = -(A² + A⁻²)` those loop values are the engine's `loop A n = (-1)^n [n+1]`.
+
 * `JonesRec/BlockedElimination.lean` — why `rref_mod`'s deferred trailing-block update is exact: the panel's
   transformation has the shape `1 + U E`, that shape is closed under products (`mulOfForm`, `ofForm_prod`), and
   `(1 + U E) X = X + U (E X)` (`blocked_update`). `ofForm_lift` connects the elementary operations, stated with a
@@ -102,8 +113,12 @@ the theta net (closing a glued pair evaluates to `θ a b c`) — and *computes* 
 taken on published authority are the two local moves and the recoupling theorem; the shape `θ θ / Δ` that the engine
 divides by is a consequence, not an input.
 
-What is still not formalised is the diagrammatic calculus that proves those local moves from the Jones–Wenzl
-idempotents.  That is a much larger undertaking, and it is what the directive to assume published mathematics is for.
+The Jones–Wenzl idempotents themselves are now formalised (`JonesWenzl.lean`): idempotence, annihilation by every
+cap–cup, absorption, uniqueness, the scalar action of the `n`-strand algebra on `f n`, and the closure `Δ n`, which is
+the engine's `loop`. What is still not formalised is the next layer: trivalent vertices built from those idempotents,
+and the local moves proved from them. The bubble move is the scalar action (`A_mul_f`) applied to a morphism
+between different numbers of strands, and the theta net is a trace of three idempotents. Both need morphisms between
+different strand counts, meaning a model of the Temperley–Lieb category, which this repository does not have yet.
 
 ## Building
 
