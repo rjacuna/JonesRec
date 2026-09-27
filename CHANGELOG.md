@@ -14,6 +14,23 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.7.3 — workers capped by memory at high colours — 2026-09-27
+
+`plan_chunk` sized batches from the memory model but could go no lower than one point per worker. At colour 1220
+one point is about 1.07 GB, so sixteen workers are 17 GB against a 9.6 GB budget. Since v1.7.1's colour slices,
+every worker sits near the top colour at the same time. 9_6's detection grew two points to colour 1220 on sixteen
+such workers; it was brief, and the watchdog did not trip, but a rerun at 2000 colours (2.4 GB a point) would have
+swapped.
+
+`J_at_points` now also caps the number of workers at `budget / (MEM_BASE + MEM_PER·n²)`, where n is the top colour.
+That allows 15 workers at colour 781, 12 at 976, 8 at 1220 and 3 at 2000; below about colour 780 nothing changes.
+`test_pipeline.py`'s slice check now also runs under a small budget, and the values are identical.
+
+9_6's rec_C was not found within `--max-colours 1200`. Orders up to 20 are proved empty to their data horizons, and
+the next untested box needs 1221 terms. It needs a higher colour cap, which this fix makes safe to try.
+
+---
+
 ## 9_5 closed — 2026-09-27
 
 9_5 = b(23, 17), two-bridge.

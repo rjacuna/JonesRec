@@ -65,12 +65,14 @@ real, tmp, same = jdb.DEFAULT, tempfile.mkdtemp(prefix='jr-slices-'), []
 for knot, n in (('8_10', 60), ('8_9', 60)):
     jdb.DEFAULT = real; J, meta = qo.load_J(knot)
     apts = qo.points_for(knot, PRIMES[0], 2, n + 20)[:2]; vals = {}
-    for procs in (1, 8):
-        jdb.DEFAULT = os.path.join(tmp, '%s-%d.sqlite' % (knot, procs))
-        vals[procs] = [qo.J_at_points(knot, J, meta, PRIMES[0], apts, m, procs, verbose=False, mem_budget=4.0)[1] for m in (n, n + 20)]
-    same.append(all(np.array_equal(a, b) for a, b in zip(vals[1], vals[8])) and (vals[8][1] >= 0).all())
+    # (8, 4.0): eight workers slice the colours; (8, 0.6): the memory cap (v1.7.3) leaves two of the eight
+    for procs, budget in ((1, 4.0), (8, 4.0), (8, 0.6)):
+        jdb.DEFAULT = os.path.join(tmp, '%s-%d-%s.sqlite' % (knot, procs, budget))
+        vals[procs, budget] = [qo.J_at_points(knot, J, meta, PRIMES[0], apts, m, procs, verbose=False, mem_budget=budget)[1] for m in (n, n + 20)]
+    same.append(all(np.array_equal(a, b) and np.array_equal(a, c) for a, b, c in zip(vals[1, 4.0], vals[8, 4.0], vals[8, 0.6]))
+                and (vals[8, 4.0][1] >= 0).all())
 jdb.DEFAULT = real
-check('colour slices = serial', all(same), '8_10 (markov), 8_9 (plat); %s' % qo.colour_slices(400, 500, 4))
+check('colour slices = serial', all(same), '8_10 (markov), 8_9 (plat), with and without the memory cap; %s' % qo.colour_slices(400, 500, 4))
 
 r = subprocess.run(['sage', '-python', 'aj/pipeline.py', '8_8', '--dry-run'], cwd=ROOT, capture_output=True, text=True)
 out = '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'Warn' not in l)

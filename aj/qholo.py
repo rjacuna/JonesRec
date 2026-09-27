@@ -376,6 +376,15 @@ def J_at_points(knot, J, meta, p, apts, nmax, procs, cache_dir=None, verbose=Tru
     # precompute only, so a solver top-up ran 48-point chunks whatever depth it reached: sixteen of them at colour
     # 220 are 24 GB, which is where a 24 GB machine began to swap), and then capped by the work: a group of 124
     # points in 48-point chunks is three tasks, which left thirteen of sixteen workers idle for two hours.
+    # Workers are capped by memory as well, not only batches: plan_chunk goes down to one point per worker and no
+    # further, and at colour 1220 one point is about 1.07 GB -- sixteen workers are 17 GB.  Colour slices put every
+    # worker near the top colour at once, so this bites harder since v1.7.1 (9_6's growth to 1220 ran sixteen).
+    if budget:
+        wmax = max(1, int(budget / (MEM_BASE + MEM_PER * nmax * nmax)))
+        if wmax < procs:
+            if verbose: print("  memory: %d worker(s) at colour %d, not %d (about %.2f GB each, budget %.1f GB)"
+                              % (wmax, nmax, procs, MEM_BASE + MEM_PER * nmax * nmax, budget), flush=True)
+            procs = wmax
     chunk = plan_chunk(nmax, budget, max(1, procs), chunk)
     def chunk_for(n_items): return max(1, min(chunk, -(-n_items // max(1, procs))))
     def shrink(chunk):
