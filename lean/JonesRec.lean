@@ -9,3 +9,5 @@ import JonesRec.Engine.Bridge
 import JonesRec.Engine.Algorithm
 import JonesRec.JonesWenzl
 import JonesRec.Engine.Tridiagonal
+import JonesRec.QSeries.Basic
+import JonesRec.QSeries.VWP
