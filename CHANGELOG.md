@@ -14,6 +14,33 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.10.0 — layer 4a closed: `SixJFacts` proved, the row recurrence exact at every generic point — 2026-09-28
+
+Layer 4a — the two facts (O) and (P) about the engine's **explicit** 6j formulas, by q-series algebra alone — is now
+a theorem. `lean/JonesRec/Engine/SixJFacts.lean`:
+
+* `sixjFacts_of_generic`: `SixJFacts A n j` for every `A` with `[k] ≠ 0`, `1 ≤ k ≤ 6(2n + j) + 8`.
+* `sixjRec_eq_generic`: at such `A` the recurrence-built table equals the direct one. Nothing is assumed.
+* `sixj_inverse_generic`: `Uᵀ D U G = 1` for `U = sixjRec`, `D = normD`, `G = normG` — the input of
+  `SigmaPower.sigma_pow`, which `Bridge.lean` had derived from the recoupling axioms, now from the formulas.
+
+The proof, over `lean/JonesRec/QSeries/` and `Engine/SixJTable, SixJPoly, SixJOrth, SixJWeights, SixJFacts`:
+
+* the engine's table is `fA(a) gB(b) S(a,b)` with `S` Racah's single sum (`entry_eq`);
+* `S` satisfies a three-term recurrence in the row index, by a creative-telescoping certificate found in Sage and
+  checked in Lean by `ring` (`racah_rec`, and `racah_rec0` for the `a = 0` row);
+* (P): `S(amin + r, b) = S(amin, b) R_r(x(b))`, `deg R_r = r` (`racS_poly`, `sixj_poly`);
+* (O): with the weights `W(b)` the recurrence symmetrises (`symW`), so `V = M D_W` has `V² = λ 1`
+  (`VV_scalar`); the last diagonal entry is a terminating very-well-poised `₆φ₅` sum, proved by a WZ certificate
+  (`vwp_sum`), giving `λ = ([n]!³ [j]!)²` (`VV_last`), which is exactly the inverse relation (`sixj_orth`).
+
+Standard axioms only; `lake build` stays proofs only. `lean/certificates/README.md` records the mathematics and the
+Sage scripts that produced the two certificates.
+
+Next: layer 4b (the explicit formulas are the recoupling coefficients of the diagram calculus), then 3, 2, 1.
+
+---
+
 ## v1.9.0 — `Tridiag` proved, from the layer-4 facts — 2026-09-28
 
 The recoupling theory is being formalised backwards, from the top layer down. Each layer is proved from the

@@ -35,6 +35,15 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   * `trace_f` — for any Markov trace, the closure of `f n` is the loop value: `δ ^ n τ (f n) = Δ n`;
   * `Δ_eq_loop` — with `δ = -(A² + A⁻²)` those loop values are the engine's `loop A n = (-1)^n [n+1]`.
 
+* `JonesRec/QSeries/` — **the q-series behind the 6j table**, in `v = A²`: `qn v m` for `m ∈ ℤ`, `qfac`, the
+  reciprocal factorial `rf m = 1/[m]!` (zero for `m < 0`, so sums need no bounds) and genericity `Generic v L`
+  (`Basic.lean`); Racah's sum `racS` for the tetrahedron and its three-term recurrence in the row index
+  (`racah_rec`, `racah_rec0`), proved by a creative-telescoping certificate (`RacahCert.lean`, a quartic exported
+  verbatim from Sage and checked by `ring`), with the vanishing below the first and above the last row and the
+  reduced symmetrisation identities (`Racah.lean`); and the terminating very-well-poised `₆φ₅` summation `vwp_sum`
+  by a WZ certificate (`VWP.lean`). The Sage scripts that found the certificates, and the mathematics, are in
+  `certificates/`.
+
 * `JonesRec/BlockedElimination.lean` — why `rref_mod`'s deferred trailing-block update is exact: the panel's
   transformation has the shape `1 + U E`, that shape is closed under products (`mulOfForm`, `ofForm_prod`), and
   `(1 + U E) X = X + U (E X)` (`blocked_update`). `ofForm_lift` connects the elementary operations, stated with a
@@ -76,6 +85,26 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
     equal to the direct one from `SixJFacts` alone: (O) the inverse relation for `sixjDirect` with `normG`, `normD`,
     and (P) the q-Racah polynomial structure of the explicit formula in `casimirVec`. `skein/` has checked both
     exactly over `ℚ` at `A = 3/2`, for `n ≤ 5` and every total label (61 rows, 0 failures).
+  * `SixJTable.lean` — **the engine's table as Racah's sum** (layer 4a begins). The channels are `2(amin + r)`,
+    `r < dimc` (`channels_eq`); `θ(n,n,2b)` and `θ(n,j,2b)` in closed form; the tetrahedron is
+    `hpref(a) hpref(b) · ezpref · S(a,b)` (`tet_eq`) with `S` the sum `racS` of `QSeries/Racah.lean`; the entry is
+    `{n n 2a; n j 2b} = fA(a) gB(b) S(a,b)` (`entry_eq`); the Casimir eigenvalue of channel `2b` is `racX v (v^b)`.
+  * `SixJPoly.lean` — **(P) proved**: `racS_poly`, `S(amin + r, b) = S(amin, b) · R_r(x(b))` with `deg R_r = r`, by
+    induction from the three-term recurrence; `sixj_poly` is `SixJFacts.poly` for `sixjDirect` at any `A` generic
+    to order `5(2n + j) + 8`.
+  * `SixJOrth.lean` — the matrices of (O): `M[i,k] = S(amin+i, amin+k)`, the tridiagonal `T` and the diagonal `X`
+    with `T M = M X` (`T_M_eq_M_X`), the symmetry `S(a,b) = S(b,a)`, distinct Casimir eigenvalues (`racX_ne`), and
+    two matrix lemmas — commuting with a diagonal of distinct entries forces diagonal, commuting with an
+    irreducible tridiagonal forces scalar.
+  * `SixJWeights.lean` — the weights `W(b) = fA(b)² Δ_{2b} / (θ θ)`: the closed form `Wt_eq`, the symmetrisation
+    `W(a) α(a) = W(a+1) γ(a+1)` (`symW`), the single-term last row (`racS_last`) and its summand
+    `W(min) W(b) F² = vwpT(b) / vwpR` (`lastrow_term`), and `gB(b)² g[2b] = c² W(b)` (`gB_sq_normG`).
+  * `SixJFacts.lean` — **(O) proved, and `SixJFacts` from genericity**. `V = M D_W` satisfies `V X = T V` and
+    `X V = V T`, so `V²` is scalar (`VV_scalar`); the last diagonal entry is the very-well-poised `₆φ₅` sum, so
+    `λ = ([n]!³ [j]!)²` (`VV_last`); unwinding gives `sixj_orth`, the inverse relation of the engine's table.
+    `sixjFacts_of_generic`, `sixjRec_eq_generic`: at every `A` generic to order `6(2n + j) + 8` the recurrence-built
+    table is the direct one — no hypothesis left. `sixj_inverse_generic`: the identity `Uᵀ D U G = 1` that
+    `SigmaPower.sigma_pow` takes as input, for `U = sixjRec`, from the explicit formulas alone.
   * `Check.lean` — the `#eval`s, deliberately outside the library build so that `lake build` is proofs only: runs
     all of the above over `ZMod 65537` at `A = 2376`, and `skein/test_lean_engine.py` (the `lean` layer of
     `tests/run.py`) compares every printed value with the Python engine at the same point.
@@ -84,12 +113,16 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
 
 Tridiagonality — that the Casimir of strands (2, 3), diagonal on the `e`-basis with eigenvalue
 `x(e) = A^{2e+2} + A^{-2e-2}`, is **tridiagonal** in the `c`-basis, the hypothesis `Tridiag` — is no longer assumed:
-`Tridiagonal.lean` proves it from the layer-4 facts `SixJFacts` (orthogonality and polynomiality of the 6j table).
-What follows describes `rowsRec_eq`, which is stated under `Tridiag`. The engine does not take this on faith at run time:
-it verifies one further column of every row and falls back to the direct formula if that fails; `rowsRec_eq` says
-that under the assumption the fallback never fires and the table is exact, and the verification therefore guards the
-assumption and the arithmetic, not the algebra. Also assumed, as in `SixJ.lean`: the recoupling theorem and the
-bubble and theta moves behind the inverse relation.
+`Tridiagonal.lean` proves it from the layer-4 facts `SixJFacts` (orthogonality and polynomiality of the 6j table),
+and `SixJFacts.lean` proves those facts about the explicit formulas at every point `A` generic to order
+`6(2n + j) + 8`, i.e. with `[k] ≠ 0` for `1 ≤ k ≤ 6(2n + j) + 8` — the engine's own `order_ok` condition on its
+evaluation points, up to the constant. So `sixjRec_eq_generic` has no hypothesis about the table at all.
+`rowsRec_eq` is still stated under `Tridiag`; the engine does not take it on faith at run time either: it verifies
+one further column of every row and falls back to the direct formula if that fails, so the verification guards the
+arithmetic, not the algebra. The one identity `SigmaPower.sigma_pow` needs, `Uᵀ D U G = 1` for the engine's
+`sixjRec`, `normD`, `normG`, is `sixj_inverse_generic`, again from the explicit formulas alone. What `Engine/` still
+takes from published theory is only what `SixJ.lean` and `KauffmanLins.lean` take: that these formulas *are* the
+recoupling coefficients of the Kauffman–Lins calculus (layer 4b, the diagrammatic side).
 
 Proved: everything the engine does *with* those inputs — the Cramer solve and its uniqueness, the row propagation,
 the column scaling, the power collapse, the trace bookkeeping, and that the evaluators are the definitions. The

@@ -8,6 +8,21 @@ layer 4b.
 Every identity below was found and checked in Sage (the `.sage` files; run them with `sage file.sage` from this
 directory). In Lean, each is a polynomial identity checked by `ring` after clearing `v - v⁻¹`.
 
+## Status: all of it is in Lean (v1.10.0)
+
+| here | Lean |
+| --- | --- |
+| Racah's sum, `U = f g S` | `QSeries/Racah.lean` (`racF`, `racS`), `Engine/SixJTable.lean` (`tet_eq`, `entry_eq`) |
+| (1) the recurrence and its certificate | `QSeries/RacahCert.lean` (`racah_cleared`, `racah_scalar`), `Racah.lean` (`racah_rec`, `racah_rec0`) |
+| (P) | `Engine/SixJPoly.lean` (`racS_poly`, `sixj_poly`) |
+| (2) symmetrisation, `U² = λ I` | `Racah.lean` (`symm_scalar`, `symm_scalar0`), `Engine/SixJWeights.lean` (`symW`), `Engine/SixJOrth.lean`, `Engine/SixJFacts.lean` (`VV_scalar`) |
+| (3) the `₆φ₅` sum and its WZ certificate | `QSeries/VWP.lean` (`wz_scalar`, `vwp_sum`), `SixJWeights.lean` (`lastrow_term`), `SixJFacts.lean` (`VV_last`) |
+| (O), `SixJFacts` | `SixJFacts.lean` (`sixj_orth`, `sixjFacts_of_generic`, `sixjRec_eq_generic`, `sixj_inverse_generic`) |
+
+One difference of bookkeeping: the Lean proof keeps the constant `c = 1/([n]!³ [j]!)` of `f` outside the weights,
+so its `λ` is `([n]!³ [j]!)²` and `c² λ = 1`; here `f` carries `c` and `λ = 1`. The genericity order used in Lean is
+`6(2n + j) + 8`, looser than the bound below, to keep the arithmetic side conditions uniform across the files.
+
 ## Notation
 
 * `v = A²`; `[m] = (v^m - v^-m) / (v - v^-1)` for `m ∈ ℤ`; `{m} = v^m + v^-m`.

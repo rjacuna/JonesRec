@@ -16,3 +16,5 @@ import JonesRec.QSeries.Racah
 import JonesRec.Engine.SixJTable
 import JonesRec.Engine.SixJPoly
 import JonesRec.Engine.SixJOrth
+import JonesRec.Engine.SixJWeights
+import JonesRec.Engine.SixJFacts

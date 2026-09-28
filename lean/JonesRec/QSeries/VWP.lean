@@ -292,6 +292,23 @@ theorem vwp_sum (hv : v ≠ 0) (hg : Generic v L) {n p g : ℕ} (hL : 2 * n + 2 
     rw [hS]; unfold vwpR; rw [rf_of_neg v (show (n : ℤ) - g < 0 by omega)]; ring
   · exact vwp_sum_of_le hv hg n hng hL
 
+/-- Over `b = amin + k`, `k < d`, with `amin = g` and `amin + d = min n p + 1`, the sum of `vwpT` is the whole
+`vwpSum`: every term outside that range vanishes. -/
+theorem vwpT_sum_cols (v : K) {n p g d : ℕ} (hd : g + d = min n p + 1) :
+    ∑ k : Fin d, vwpT v n p g (g + k) = vwpSum v n p g := by
+  unfold vwpSum
+  rw [Fin.sum_univ_eq_sum_range (fun k => vwpT v n p g (g + k)) d, show d = (g + d) - g by omega,
+    ← Finset.sum_Ico_eq_sum_range (vwpT v n p g) g (g + d)]
+  apply Finset.sum_subset
+  · intro b hb; rw [Finset.mem_Ico] at hb; rw [Finset.mem_range]; omega
+  · intro b _ hb
+    rw [Finset.mem_Ico] at hb
+    rcases lt_or_ge b g with h | h
+    · exact vwpT_of_lt_g h
+    · rcases lt_or_ge n b with h' | h'
+      · exact vwpT_of_gt h'
+      · unfold vwpT; rw [rf_of_neg v (show (p : ℤ) - b < 0 by omega)]; ring
+
 end QSeries
 end JonesRec
 
