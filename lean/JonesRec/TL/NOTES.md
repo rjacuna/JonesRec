@@ -44,69 +44,77 @@ evaluation of the closure on the right; it is cyclic because every diagram map i
 Not supplied, deliberately: completeness of the presentation, faithfulness, or that trees span the skein module —
 those are normal-form statements and belong to model 2 (non-crossing matchings).
 
-## Layer 2: the vertex (definitions only; the moves are theorems)
+## Layer 2: the vertex (definitions; the moves are theorems)
 
-For `m, n, p : ℕ` put `a = m + p`, `b = m + n`, `c = n + p` (so `m` arcs join legs `a` and `b`, `n` join `b` and
-`c`, `p` join `c` and `a`).  On `N = n + p + 2 m` strands:
+For `m, n, p : ℕ` put `a = p + m`, `b = n + m`, `c = n + p` (so `m` arcs join legs `a` and `b`, `n` join `b` and
+`c`, `p` join `c` and `a`; `p + m` rather than `m + p` so that `p + 0 ≡ p` and `p + (m + 1) ≡ p + m + 1`
+definitionally).  On `N = n + p + 2 * m` strands (`Vertex.lean`):
 
-    CUPS m : Hom (n + p) (n + p + 2 m)   -- m nested cups inserted at position p
-    CUPS 0 = id,  CUPS (m + 1) = cup (n + p + 2 m) (p + m) ∘ CUPS m
-    CAPS m : Hom (n + p + 2 m) (n + p)   -- the mirror image
-    V  m n p := (f N a * fsh N a b) ∘ CUPS m ∘ f (n + p) c        : Hom c (a + b)   (the vertex (a, b; c))
-    V* m n p := f (n + p) c ∘ CAPS m ∘ (f N a * fsh N a b)        : Hom (a + b) c
-    θ m n p := tr (n + p) (V* ∘ V)                                 (the theta net)
+    cupsN n p : (m : ℕ) → Hom (n + p) (n + p + 2 * m)      -- m nested cups at position p
+    cupsN 0 = id,  cupsN (m + 1) = cup (n + p + 2 * m) (p + m) ∘ cupsN m   (the innermost cup is inserted LAST)
+    capsN n p : (m : ℕ) → Hom (n + p + 2 * m) (n + p)      -- the mirror image
+    ff N a b := f N a * fsh N a b                            -- f_a ⊗ f_b, both in End N: no tensor product
+    V  m n p := ff N a b ∘ cupsN m ∘ f c c                   : Hom c N        (the vertex (a, b; c))
+    Vs m n p := f c c ∘ capsN m ∘ ff N a b                   : Hom N c
+    theta m n p := tr c (Vs ∘ V)                             (the theta net)
 
-(`f N a * fsh N a b` is `f_a ⊗ f_b`: no tensor product is needed, both live in `End N`.)
+After `m` cups, arc `i` joins strands `p + i` and `p + 2m + 1 - i`; the `a`-block `1 … a` holds `p` through-strands
+and `m` arc ends, the `b`-block `a + 1 … N` holds `m` arc ends and `n` through-strands.  `V 0 n p = f c c = Vs 0 n p`
+exactly (absorption).  The bubble move is `A_mul_f` applied to `capsN ∘ ff ∘ cupsN ∈ A (tl c) c`; the tetrahedral
+net is `tr` of two vertices and two dual vertices (layer 2 defines it, layer 3 evaluates it).
 
-The bubble move is `A_mul_f` applied to `CAPS ∘ (f_a ⊗ f_b) ∘ CUPS ∈ A (tl c) c`, with the scalar read off by
-`tr`; the theta net is the definition; the tetrahedral net is `tr` of a composite of two vertices and two
-dual vertices (layer 2 defines it, layer 3 evaluates it).
+## Layer 3(a): the theta net, by the cap recursion (`Theta.lean`; proved)
 
-## Layer 3(a): the theta net, by the cap recursion
+Write `cup₀ = cup N a`, `cap₀ = cap N a` for the innermost arc of `V (m + 1)` (`N = n + p + 2m`, `a = p + m`,
+`b = n + m`), `F = ff (N + 2) (a + 1) (b + 1)`, `G = f (N + 2) a * fsh (N + 2) (a + 2) b`.
 
-Write `V' = V (m) n p`, `V = V (m + 1) n p` (one more arc), and `cup₀ = cup (N) (a)`, `cap₀ = cap N a` the
-innermost arc, where `N = n + p + 2 m`, `a = m + p`, so that `CUPS (m + 1) = cup₀ ∘ CUPS m` up to far
-commutation (the innermost cup is inserted last, at the centre).  Then, with `F = f_{a+1} ⊗ f_{b+1}` and
-`F' = f_a ⊗ f_b` (absorption `F ∘ cup₀ ∘ F' = F ∘ cup₀`):
+**Absorption** (`Idempotents.lean`, `Vertex.lean`): `cup₀ ∘ ff N a b = G ∘ cup₀`, `ff N a b ∘ cap₀ = cap₀ ∘ G`
+(intertwining of the Wenzl recursion with a cap or cup placed on other strands, `JW.f_rel`), and `F * G = F = G * F`
+(`JW.absorb` for the `a`-block; for the shifted `b`-block an ideal inclusion `I (tlShift (a + 2)) b ≤
+I (tlShift (a + 1)) (b + 1)` by renaming letters, then `I_mul_f`).  Hence
 
-    V  = F ∘ cup₀ ∘ V'                     (absorption: F swallows F' inside the arcs)
-    V* = V'* ∘ cap₀ ∘ F
-    θ (m + 1) n p = tr (V'* ∘ (cap₀ ∘ F ∘ cup₀) ∘ V')
+    V (m + 1) = F ∘ cup₀ ∘ V m,     Vs (m + 1) = Vs m ∘ cap₀ ∘ F,     theta (m + 1) = tr (Vs m ∘ (cap₀ F cup₀) ∘ V m).
 
-**The key computation** `cap₀ ∘ (f_{a+1} ⊗ f_{b+1}) ∘ cup₀ ∈ End (N)`: expand `f_{a+1}` by Wenzl on its LAST
-strand and `f_{b+1}` by Wenzl on its FIRST strand (the first-strand form is a theorem in `JonesWenzl.lean`
-style: by `unique`, the reflected recursion gives the same idempotent),
+**The key computation** (`Key.lean`, `sand_F`), uniform in `a, b` with `rho 0 = 0`, `rho (k + 1) = Δ k / Δ (k + 1)`:
 
-    f_{a+1} = (f_a ⊗ 1) − ρ_a (f_a ⊗ 1) e_a (f_a ⊗ 1),        ρ_a = Δ (a − 1) / Δ a
-    f_{b+1} = (1 ⊗ f_b) − ρ_b (1 ⊗ f_b) e_{a+2} (1 ⊗ f_b),     ρ_b = Δ (b − 1) / Δ b   (e_{a+2} is the first cap–cup of the b-block)
+    cap₀ ∘ F ∘ cup₀ = (δ − rho a − rho b) • ff N a b + (rho a * rho b) • (ff N a b * e N a * ff N a b).
 
-so with `G = f_a ⊗ 1 ⊗ 1 ⊗ f_b` (which commutes with `cap₀`, `cup₀`, `e_a`, `e_{a+2}` appropriately)
+From `f (N + 2) (a + 1) = f_a − rho a • f_a e_a f_a` (Wenzl on the last strand; `e _ 0 = 0` covers `a = 0`),
+`fsh (N + 2) (a + 1) (b + 1) = f_b' − rho b • f_b' e_{a+2} f_b'` with `f_b' = fsh (N + 2) (a + 2) b` (Wenzl on the
+FIRST strand of the block: the reflected TL structure `JW.TL.refl` has its own `f`, which `unique` identifies with
+`fsh`; `FirstStrand.lean`), the commutations `[f_a, f_b'] = [e_a, f_b'] = [f_a, e_{a+2}] = 0`, and the four planar
+facts (`Planar.lean`) `cap₀ cup₀ = δ`, `cap₀ e_a cup₀ = 1` (`a ≥ 1`), `cap₀ e_{a+2} cup₀ = 1` (`b ≥ 1`),
+`cap₀ e_a e_{a+2} cup₀ = e N a` (`a, b ≥ 1`; from `cup_cap` and two `zag`s).  The boundary cases are exactly where
+`rho` vanishes, so no case split is needed in the statement.
 
-    F = G (1 − ρ_a e_a − ρ_b e_{a+2} + ρ_a ρ_b e_a e_{a+2}) G
+**The cap recursion** (`cap_V`).  `kappa 0 = 0`,
 
-and the four planar facts (each a two-line consequence of `loop`, `zig`, `zag`, `cap_cap`, `cup_cup`)
+    kappa (m + 1) = δ − rho (p + m) − rho (n + m) + rho (p + m) * rho (n + m) * kappa m
 
-    cap₀ ∘ cup₀ = δ,   cap₀ ∘ e_a ∘ cup₀ = 1,   cap₀ ∘ e_{a+2} ∘ cup₀ = 1,   cap₀ ∘ e_a e_{a+2} ∘ cup₀ = e_a'
+(the `rho`s of the labels `a = p + m`, `b = n + m` of the vertex `V m` being landed on), and
 
-(`e_a'` the cap–cup joining the last strand of the a-block to the first of the b-block, on `N` strands) give
+    cap (n + p + 2m) (p + m) ∘ V (m + 1) n p = kappa (m + 1) • V m n p.
 
-    cap₀ ∘ F ∘ cup₀ = F' (δ − ρ_a − ρ_b) F' + ρ_a ρ_b F' e_a' F'.
+Proof by induction on `m`: `cap₀ V (m+1) = (cap₀ F cup₀) V m`; the second term of `sand_F` is
+`ff ∘ e N a ∘ V m`; for `m = 0` it is `0` (`e c p ∘ f c c = 0` by `e_mul_f`, or `e c 0 = 0`, `e c c = 0`); for
+`m = m' + 1`, `e N (p + m' + 1) = cup ∘ cap` with the cap the previous innermost one, the induction hypothesis
+gives `kappa m • V m'`, and `ff ∘ cup ∘ V m' = V m`.  Hence (`theta_succ`, `theta_zero`)
 
-**The cap recursion.**  Define `κ 1 = δ − ρ_{p+1} − ρ_{n+1}` and
-`κ (m + 1) = δ − ρ_{m+p+1} − ρ_{m+n+1} + ρ_{m+p+1} ρ_{m+n+1} κ m`.  Claim: `cap₀ ∘ V (m + 1) = κ (m + 1) • V m`.
-Proof by induction on `m`: `cap₀ ∘ V (m+1) = (cap₀ F cup₀) V m = (δ − ρ − ρ') V m + ρ ρ' F' e_a' V m`, and
-`F' e_a' V m = F' cup₁ (cap₁ V m) = F' cup₁ (κ m • V (m − 1)) = κ m • V m` (with `cap₁ V m` the previous
-innermost cap; for `m = 0` the cap meets two strands of `f_c` and `cap₁ ∘ f_c = 0` by annihilation:
-`cap ∘ f = δ⁻¹ cap ∘ e ∘ f = 0`).  Hence
+    theta (m + 1) n p = kappa (m + 1) · theta m n p,      theta 0 n p = tr (f c c) = Δ (n + p).
 
-    θ (m + 1) n p = κ (m + 1) · θ m n p,      θ 0 n p = tr (f_c) = Δ (n + p).
+**The closed form** (`Kappa.lean`).  The Chebyshev product identity `Δ (x+1) Δ (y+1) − Δ x Δ y = Δ (x + y + 2)`
+gives `kappa (m + 1) · Δ (p + m) Δ (n + m) = Δ m · Δ (m + 1 + n + p)`, and in the engine's variable
+(`Δ k = (−1)^k [k + 1]`, `JW.Δ_eq_loop`) `kappa (m + 1) = −[m+1][m+n+p+2] / ([m+p+1][m+n+1])`, which is exactly the
+ratio `Engine.theta A (m+1+p) (m+1+n) (n+p) / Engine.theta A (m+p) (m+n) (n+p)`; telescoping from
+`Engine.theta A p n (n+p) = loop A (n+p)` gives (`theta_eq`)
 
-**The closed form.**  With `Δ k = (−1)^k [k + 1]` (`Δ_eq_loop`), `κ m = Δ (m − 1) Δ (m + c) / (Δ (a − 1) Δ (b − 1))`
-(a `field_simp; ring` identity in `v = A²` after `qn`-expansion: the three-term identity
-`Δ_{m-1} Δ_{m+c} = δ Δ_{a-1} Δ_{b-1} − Δ_{a-2} Δ_{b-1} − Δ_{b-2} Δ_{a-1} + Δ_{m-2} Δ_{m+c-1}`), and the product
-telescopes to the engine's
+    T.theta m n p = Engine.theta A (m + p) (m + n) (n + p)
 
-    Engine.theta A a b c = (−1)^{m+n+p} [m+n+p+1]! [m]! [n]! [p]! / ([m+n]! [n+p]! [m+p]!).
+for any `T : TLCat K` with `T.δ = −(A² + A⁻²)`, `A ≠ 0`, `A⁴ ≠ 1`, `T.δ ≠ 0`, and `Δ k ≠ 0` for
+`k < max (m+p) (max (m+n) (n+p))` — the nonvanishing of `[m+n]! [n+p]! [m+p]!`.  The derivation was checked
+symbolically (125 label triples over `ℚ(v)`) and against the tensor model in exact arithmetic before it was
+formalised; the first draft of this section had `rho (p + m + 1)` in place of `rho (p + m)`, which those checks
+caught.
 
 ## Layer 3(b): the tetrahedral net
 

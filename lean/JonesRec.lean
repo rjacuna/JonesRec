@@ -21,3 +21,5 @@ import JonesRec.Engine.SixJFacts
 import JonesRec.SixJFormula
 import JonesRec.TL.Cat
 import JonesRec.TL.Tensor
+import JonesRec.TL.Theta
+import JonesRec.TL.ThetaTensor

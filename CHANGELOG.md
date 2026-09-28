@@ -14,6 +14,24 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.13.0 — layer 3(a): the theta net evaluated in the category — 2026-09-28
+
+`lean/JonesRec/TL/Theta.lean` (with `JWExt`, `Planar`, `Kappa`, `Idempotents`, `FirstStrand`, `Key`, `Vertex`,
+`ThetaTensor`): for every Temperley–Lieb category `T : TLCat K`, the trivalent vertex `V m n p` is defined
+(Jones–Wenzl idempotents on the legs over `m` nested cups), and the theta net `theta m n p = tr (Vs ∘ V)` equals
+the engine's explicit `Engine.theta A (m+p) (m+n) (n+p)` when `T.δ = -(A² + A⁻²)` and the loop values involved
+are nonzero (`theta_eq`; `theta_tensor` on the tensor model).
+
+The proof is a cap recursion: capping the innermost arc of `V (m+1)` is `κ (m+1) • V m`, where `κ` comes from
+expanding the two leg idempotents by Wenzl's recursion — on the last strand for one leg and on the **first**
+strand for the other, which needs the reflected Temperley–Lieb structure and the uniqueness theorem of
+`JonesWenzl.lean` — and from four planar facts about a cap–cup sandwich; the closed form is a Chebyshev product
+identity. Before formalisation the derivation was audited, run symbolically over `ℚ(v)` (125 label triples) and
+against the tensor model in exact arithmetic (126 rows): that caught an off-by-one in the first draft of `κ`.
+Standard axioms only; `lake build` gated; the landed modules were reviewed adversarially (no confirmed defects).
+
+---
+
 ## v1.12.0 — the Temperley–Lieb category: the interface, and the m-strands-to-n-strands model — 2026-09-28
 
 Layer 1 begins. `lean/JonesRec/TL/Cat.lean` is the **interface** `TLC.TLCat K`: a Temperley–Lieb category
