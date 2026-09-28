@@ -13,3 +13,4 @@ import JonesRec.QSeries.Basic
 import JonesRec.QSeries.VWP
 import JonesRec.QSeries.RacahCert
 import JonesRec.QSeries.Racah
+import JonesRec.Engine.SixJTable
