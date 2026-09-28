@@ -44,6 +44,32 @@ evaluation of the closure on the right; it is cyclic because every diagram map i
 Not supplied, deliberately: completeness of the presentation, faithfulness, or that trees span the skein module —
 those are normal-form statements and belong to model 2 (non-crossing matchings).
 
+## Layer 1, model 2: non-crossing matchings (`Match.lean`, `Match/`)
+
+`matchCat δ : TLCat K`, for every field `K` and every `δ : K` (including `0`): `Hom n m` is the free `K`-module on
+the non-crossing perfect matchings of `n` bottom and `m` top points, composition is stacking with each closed
+loop replaced by a factor `δ`, and the closure of a diagram is `δ ^ (number of loops of its closure)`.
+Dictionary:
+* `Part α β := Setoid (α ⊕ β)`: a diagram is the partition of its boundary points (bottom `α`, top `β`) into
+  components; `idP`, `cupP n i`, `capP n i` are kernels of ℕ-labellings (labels = positions).
+* `comp x y` (`x` on top of `y`): join the two partitions on the three layers `α ⊕ β ⊕ γ` and restrict to the
+  outer layers. No path following: associativity is "both sides are restrictions of one four-layer join".
+* `nloops x y`: the number of classes of that join that miss the outer layers — the loops created by stacking;
+  `nloops_assoc` makes the `δ`-weighted composition associative.
+* `ncl p`: the number of classes of `p ⊔ closer` (top `j` joined to bottom `j`) — the loops of the closure;
+  `cyclic` (via the annulus of `x ∘ y`) gives `tr_comp`.
+* `pos`: boundary points numbered counterclockwise (bottom left to right, then top right to left); `IsNC p`:
+  every block has exactly two points and no two blocks interleave in `pos`.
+The category is built for any *admissible* family of diagrams (`diagCat`: contains the generators, closed under
+`comp` and `wrP`); `matchCat δ = diagCat admissible_nc δ`. `reach_iff_nc`: the non-crossing perfect matchings are
+exactly the diagrams reachable from the generators, and the reduction peels an innermost arc without ever
+closing a loop, so every basis diagram is a positional word with coefficient `1` (`word_single`) and the
+generators span (`gen_eq_top`) for every `δ`.
+
+Not claimed: completeness of the presentation (a unique linear functor `matchCat δ → T` for every `T` with
+`T.δ = δ`, i.e. a normal form independent of the word). `partCat δ`, the same construction on *all* partitions,
+satisfies every `TLCat` axiom too, so the axioms of `Cat.lean` do not see planarity.
+
 ## Layer 2: the vertex (definitions; the moves are theorems)
 
 For `m, n, p : ℕ` put `a = p + m`, `b = n + m`, `c = n + p` (so `m` arcs join legs `a` and `b`, `n` join `b` and

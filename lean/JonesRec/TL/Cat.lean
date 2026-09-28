@@ -7,7 +7,8 @@ Layers 2 and 3 of the recoupling plan (trivalent vertices and the local moves; t
 nets) are diagram computations. They are written against this interface, a **Temperley–Lieb category** presented by
 its planar generators at positions; layer 1 supplies two models of it: the m-strands-to-n-strands (tensor) model,
 `Tensor.lean`, in which strands are tensor factors of `K²` and morphisms are the diagram maps between tensor
-powers, and (to come) non-crossing matchings.
+powers, and the non-crossing matchings model, `Match.lean`, in which morphisms are the free module on
+non-crossing perfect matchings and stacking replaces each closed loop by `δ`.
 
 Objects are numbers of strands. `cup n i : Hom n (n + 2)` inserts a cup at position `i` (its ends become strands
 `i + 1, i + 2` of the `n + 2`), `cap n i : Hom (n + 2) n` joins strands `i + 1, i + 2`; `wr` adds a strand on the

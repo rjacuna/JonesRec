@@ -40,6 +40,16 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   interface is a `2 × 2` computation propagated by one sum decomposition; no basis theorem, normal form or
   faithfulness is used or claimed (`TL/NOTES.md`).
 
+* `JonesRec/TL/Match.lean`, `TL/Match/` — **layer 1, model 2: the non-crossing matchings model**,
+  `matchCat δ : TLCat K` for every `δ` (including `0`). `Hom n m` is the free `K`-module on the non-crossing perfect
+  matchings of `n + m` boundary points (`diagBasis`); composition is stacking, each closed loop contributing `δ`
+  (`matchCat_comp_single`); the closure of a diagram is `δ` to the number of loops of its closure
+  (`matchCat_tr_single`). Diagrams are setoids on the boundary points (`Match/Part.lean`), and composition is the
+  pull-back of the glued equivalence relation, so there is no path-following to terminate; associativity and the
+  loop counts go through one four-layer partition (`Match/Setoid.lean`). Every diagram is the image of a positional
+  word (`word_single`), so the generators span (`gen_eq_top`); `partCat` (all partitions) satisfies the axioms too,
+  which shows they do not see planarity. Completeness of the relations is not claimed.
+
 * `JonesRec/TL/Theta.lean` and its supporting modules — **layer 3(a): the theta net is the engine's `θ`**, for
   every `T : TLCat K`. `Vertex.lean` defines the trivalent vertex `V m n p : Hom c N` (Jones–Wenzl idempotents
   `f_a ⊗ f_b` on `N = n + p + 2m` strands over `m` nested cups at position `p`, then `f_c`), its dual `Vs`, and

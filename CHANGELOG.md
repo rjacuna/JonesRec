@@ -14,6 +14,23 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.16.0 — layer 1, model 2: the non-crossing matchings model — 2026-09-29
+
+`lean/JonesRec/TL/Match.lean` and `TL/Match/{Setoid,Part,Gens,Relations,DiagCat,NC}.lean` (about 2,900 lines):
+`matchCat δ : TLCat K` for every field `K` and every `δ : K`, including `0`. `Hom n m` is the free module on
+non-crossing perfect matchings, composition is stacking with a factor `δ` per closed loop, the closure counts the
+loops of the closed diagram. A diagram is a setoid on the boundary points; composition is the pull-back of the
+glued equivalence relation (no path-following, so no termination argument), and associativity with additive loop
+counts goes through a single four-layer partition. The category of any family of diagrams closed under the
+generators is built once (`diagCat`); the non-crossing family is shown admissible (reachable ⇔ non-crossing,
+peeling an innermost arc), and `partCat` (all partitions) is a by-product. API: the diagram basis, stacking and
+closure on basis elements, every diagram the image of a positional word (`word_single`, `gen_eq_top`).
+
+Built from a compiled harness whose 38 leaf lemmas were proved in parallel units, merged, split into modules with
+compile gates. Standard axioms only; `lake build` gated. Completeness of the relations is not claimed.
+
+---
+
 ## v1.15.0 — layer 2 closed: the engine's table is the recoupling matrix of any dagger TL calculus — 2026-09-29
 
 Twelve new modules under `lean/JonesRec/TL/` (`Words`, `Schur`, `OneDim`, `Fusion`, `ShiftL`, `Interchange`,
