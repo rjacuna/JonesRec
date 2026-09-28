@@ -416,6 +416,36 @@ theorem racah_rec0 (hv : v ≠ 0) (hg : Generic v L) {n b : ℕ} (hb : b ≤ n) 
   linear_combination E0 * key
 
 
+/-! ### The reduced symmetrisation identities (for the weights of the orthogonality argument) -/
+
+/-- `[2a+1] [p-a] [n-a] [p+a+2] [n+a+2] · α'(a) = [2a+3] [a+1]² [p+a+1-n] [n+a+1-p] · γ'(a+1)`, for `a ≥ 1`. -/
+theorem symm_scalar (v N P Va : K) (hv : v ≠ 0) (hN : N ≠ 0) (hP : P ≠ 0) (hVa : Va ≠ 0) (hd : v - v⁻¹ ≠ 0)
+    (h1 : Q v (v * Va ^ 2) ≠ 0) (h2 : Q v (v ^ 2 * Va ^ 2) ≠ 0) (h3 : Q v (v ^ 3 * Va ^ 2) ≠ 0) :
+    Q v (v * Va ^ 2) * Q v (P / Va) * Q v (N / Va) * Q v (v ^ 2 * P * Va) * Q v (v ^ 2 * N * Va) * racAl v N P Va
+      = Q v (v ^ 3 * Va ^ 2) * Q v (v * Va) ^ 2 * Q v (v * Va * P / N) * Q v (v * Va * N / P) * racGa v N P (v * Va) := by
+  have hd' : v ^ 2 - 1 ≠ 0 := by intro h; apply hd; field_simp; linear_combination h
+  unfold racAl racGa
+  rw [show (v * Va) ^ 2 = v ^ 2 * Va ^ 2 by ring, show v * (v ^ 2 * Va ^ 2) = v ^ 3 * Va ^ 2 by ring]
+  generalize Q v (v * Va ^ 2) = q1 at h1 ⊢
+  generalize Q v (v ^ 2 * Va ^ 2) = q2 at h2 ⊢
+  generalize Q v (v ^ 3 * Va ^ 2) = q3 at h3 ⊢
+  unfold Q
+  field_simp
+
+/-- The same at `a = 0` (`n = p`, `Va = 1`) with `α₀`: `[1] [p] [p] [p+2] [p+2] · α₀ = [3] [1]² [1] [1] · γ'(1)`. -/
+theorem symm_scalar0 (v N : K) (hv : v ≠ 0) (hN : N ≠ 0) (hd : v - v⁻¹ ≠ 0)
+    (h2 : Q v (v ^ 2) ≠ 0) (h3 : Q v (v ^ 3) ≠ 0) :
+    Q v v * Q v N * Q v N * Q v (v ^ 2 * N) * Q v (v ^ 2 * N) * racAl0 v
+      = Q v (v ^ 3) * Q v v ^ 2 * Q v v * Q v v * racGa v N N v := by
+  have hd' : v ^ 2 - 1 ≠ 0 := by intro h; apply hd; field_simp; linear_combination h
+  unfold racAl0 racGa
+  rw [show v * N * v = v ^ 2 * N by ring, show v * N / v = N by field_simp, show v * v ^ 2 = v ^ 3 by ring]
+  generalize Q v (v ^ 2) = q2 at h2 ⊢
+  generalize Q v (v ^ 3) = q3 at h3 ⊢
+  unfold Q
+  field_simp
+
+
 end QSeries
 end JonesRec
 
@@ -423,3 +453,5 @@ end JonesRec
 #print axioms JonesRec.QSeries.racah_rec
 #print axioms JonesRec.QSeries.racS_below
 #print axioms JonesRec.QSeries.a0_scalar
+#print axioms JonesRec.QSeries.symm_scalar
+#print axioms JonesRec.QSeries.symm_scalar0
