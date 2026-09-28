@@ -65,6 +65,29 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   so partial closure by a cap and a cup stays inside the Temperley–Lieb algebra (`cap_word`, `cap_A_cup_mem`,
   `capsN_A_cupsN_mem`). Checked against the tensor model in exact arithmetic as well.
 
+* `JonesRec/TL/Moves.lean` and its supporting modules — **layer 2 closed: fusion trees, their pairing and
+  spanning, and the `KL.Moves` instance**, in any `T : TLCat K` with a dagger. The headline is
+  `recouple_of_TL`: at the engine's labels, each y-tree is the combination of the e-trees with coefficients
+  `Engine.sixjDirect A n j` — the engine's table **is** the recoupling matrix of the diagram calculus — with a
+  single remaining input, the tetrahedral evaluation `hTet` (layer 3(b)). Behind it:
+  * `Words.lean` — generated morphisms (spans of positional words) and the **normal form**: every generated
+    morphism is a combination of cup-words after cap-words (`gen_le_NFs`, by cap sliding);
+  * `Schur.lean`, `OneDim.lean` — sandwiched between idempotents, a generated map `z → z'` is `0` unless `z = z'`
+    and then a multiple of `f_z` (`schur_ne`, `schur_eq`); a generated map into `f_x ⊗ f_y` from `f_z` is a
+    multiple of the vertex (`oneDim`, `oneDim_s`);
+  * `Fusion.lean` — the **fusion identity** `f_a ⊗ f_b = ∑_c (Δ_c/θ(a,b,c)) V_c ∘ Vs_c` (`fusion`), with the
+    labelled vertices `Vg`, `Vsg`;
+  * `ShiftL.lean` — `T.shiftL k`: the same category with `k` extra strands on the left, so left-whiskered
+    vertices inherit every lemma; `Interchange.lean` — right whiskering `wrn` and the interchange lemmas;
+  * `Dagger.lean` — the optional structure `Dagger T` (a contravariant involution with `† cup = cap`,
+    compatible with `wr` and `tr`), `† f = f`, `† V = Vs`; `TensorDagger.lean` — the tensor model's dagger
+    `x ↦ J^{⊗n} xᵀ J^{⊗m}`, `J = diag(1, −1)` (since the cap tensor is minus the transposed cup);
+    `TensorGen.lean` — in the tensor model every morphism is generated;
+  * `Trees.lean` — the two families of fusion trees, the pairing `tr(†w ∘ v)`, `pairY`/`pairE` from the bubble
+    and the theta formula, spanning from fusion and one-dimensionality, and `pair_vY_vE`: a y-tree paired with an
+    e-tree is the tetrahedral network `tetNet` by relabelling alone; `EngineFacts.lean` — symmetries of
+    `Engine.theta`/`Engine.tet` the assembly needs.
+
 * `JonesRec/SixJFormula.lean` — **layer 4(b): the recoupling theorem and the explicit 6j formula, from the local
   moves.** `KL.Moves` takes what layers 2 and 3 are to supply — the bubble move and theta net (`pairY`, `pairE`),
   the tetrahedral net (`pairYE`: a `y`-tree glued to an `e`-tree is `Tet`), that each family of trees spans the

@@ -25,3 +25,15 @@ import JonesRec.TL.Theta
 import JonesRec.TL.ThetaTensor
 import JonesRec.TL.Closure
 import JonesRec.TL.Bubble
+import JonesRec.TL.Words
+import JonesRec.TL.ShiftL
+import JonesRec.TL.Dagger
+import JonesRec.TL.EngineFacts
+import JonesRec.TL.TensorGen
+import JonesRec.TL.TensorDagger
+import JonesRec.TL.Schur
+import JonesRec.TL.OneDim
+import JonesRec.TL.Fusion
+import JonesRec.TL.Interchange
+import JonesRec.TL.Trees
+import JonesRec.TL.Moves

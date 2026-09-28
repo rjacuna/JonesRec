@@ -14,6 +14,28 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.15.0 — layer 2 closed: the engine's table is the recoupling matrix of any dagger TL calculus — 2026-09-29
+
+Twelve new modules under `lean/JonesRec/TL/` (`Words`, `Schur`, `OneDim`, `Fusion`, `ShiftL`, `Interchange`,
+`Dagger`, `TensorGen`, `TensorDagger`, `Trees`, `EngineFacts`, `Moves`). For any `T : TLCat K` with a dagger:
+
+* the normal form of generated morphisms (cup-words after cap-words), Schur's lemma for Jones–Wenzl idempotents,
+  one-dimensionality of the vertex spaces, and the fusion identity `f_a ⊗ f_b = ∑_c (Δ_c/θ) V_c ∘ Vs_c`;
+* the two families of fusion trees at the engine's labels, the pairing `tr(†w ∘ v)`, the bubble and theta
+  pairings, spanning of both families, and the tetrahedral pairing reduced to the network `tetNet` with no
+  isotopy step;
+* `moves`: a complete `KL.Moves` instance, and **`recouple_of_TL`**: every y-tree is the combination of e-trees
+  with coefficients `Engine.sixjDirect A n j`.
+
+The one input still open is `hTet`, the value of the tetrahedral network (layer 3(b), in progress, following
+Masbaum–Vogel). The tensor model has a dagger (`tensorDagger`) and all its morphisms are generated, so the
+theorem applies to it. The development was first compiled end to end in one file by a design workflow, then split
+into modules with compile gates and reviewed; the review strengthened the headline (the first draft's theorem
+only restated scalar fields) and bounded the dagger axiom `dag_cup` to the positions `Cat.lean` constrains.
+Standard axioms only; `lake build` gated.
+
+---
+
 ## v1.14.0 — layer 2 begins: the bubble move, in the category — 2026-09-28
 
 `lean/JonesRec/TL/Bubble.lean`: for every `T : TLCat K`, `Vs m n p ∘ V m n p = (theta m n p / Δ c) • f_c`
