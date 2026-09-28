@@ -20,3 +20,4 @@ import JonesRec.Engine.SixJWeights
 import JonesRec.Engine.SixJFacts
 import JonesRec.SixJFormula
 import JonesRec.TL.Cat
+import JonesRec.TL.Tensor

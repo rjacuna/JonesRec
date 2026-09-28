@@ -14,6 +14,29 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.12.0 — the Temperley–Lieb category: the interface, and the m-strands-to-n-strands model — 2026-09-28
+
+Layer 1 begins. `lean/JonesRec/TL/Cat.lean` is the **interface** `TLC.TLCat K`: a Temperley–Lieb category
+presented by positional generators — `cup n i : Hom n (n+2)`, `cap n i : Hom (n+2) n`, `wr` (a strand added on the
+right), a loop value, a closure `tr` — with the planar relations (loop, two zigzags, four far-commutation families)
+and the trace axioms (cyclic; an added closed strand is a loop; an added strand closed through the last cap–cup
+closes the last strand). Written positionally so that no re-association of strand counts is ever needed. From it:
+`End n` as a `K`-algebra with the cap–cups `e n i` satisfying the Temperley–Lieb relations (so `JonesWenzl.lean`
+applies inside the category, on any block of strands), the closure as a Markov trace, and `tr_f`.
+
+`lean/JonesRec/TL/Tensor.lean` (+ `TL/Tensor/{Basic,Planar,Hom,Trace}.lean`) is **the first model**: strands are
+tensor factors of `K²`, a morphism from `n` to `m` strands is a matrix between bit-string bases restricted to the
+span of the diagram maps, `wr = ⊗ 1`, cup and cap the Kauffman-bracket tensors, loop value `-(A² + A⁻²)` (the
+engine's), closure the quantum trace — cyclic because diagram maps intertwine the pivotal weights, so no basis
+theorem or normal form is used. `tensorCat A hA : TLCat K` for every `A ≠ 0`; standard axioms only.
+
+The design was chosen by a panel of independent proposals and critiques (tensor, syntactic, corner-of-TL-algebras);
+the critiques also caught a defect in the first draft of the interface (`wr_cup`/`wr_cap` were stated for all
+positions and are false at the last one), now fixed. `TL/NOTES.md` records the conventions, the model, and the plan
+for the theta-net evaluation (layer 3).
+
+---
+
 ## v1.11.0 — layer 4b: the recoupling theorem and the explicit 6j formula, from the moves — 2026-09-28
 
 `lean/JonesRec/SixJFormula.lean`. Until now the recoupling theorem was an input (`Recoupling.expand`,

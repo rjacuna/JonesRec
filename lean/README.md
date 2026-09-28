@@ -24,6 +24,22 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
     `θ(x,e,z) θ(n,n,e) / Δ e`, **derived** from the local moves rather than posited.
   * `sixj_inverse_of_moves` — the engine's identity from the bubble move, the theta net and the recoupling theorem.
 
+* `JonesRec/TL/Cat.lean` — **the Temperley–Lieb category, as an interface** (`TLC.TLCat K`): objects are strand
+  counts, `cup n i`, `cap n i` at positions, `wr` adds a strand on the right, a loop value and a closure `tr`, with
+  the planar relations (loop, two zigzags, far commutation) and the trace axioms (cyclic, Markov) — everything
+  positional so that no re-association of strand counts is ever needed. Derived: the algebras `End n` with the
+  cap–cups `e n i` satisfying the Temperley–Lieb relations (`tl n : JW.TL`, and `tlShift` on any block of
+  strands), so `JonesWenzl.lean` applies inside the category; the closure as a Markov trace; `tr_f`, the closure
+  of a Jones–Wenzl idempotent is `δ^(n-m) Δ m`. Layers 2–3 are to be written against this; layer 1 supplies models.
+
+* `JonesRec/TL/Tensor.lean`, `TL/Tensor/` — **layer 1, model 1: the m-strands-to-n-strands (tensor) model**,
+  `tensorCat A hA : TLCat K` for every `A ≠ 0`. Strands are tensor factors of `K²`; a morphism from `n` to `m`
+  strands is a matrix between bit-string bases, restricted to the span of the diagram maps; `wr` is `⊗ 1`; the cup
+  and cap are the Kauffman-bracket tensors; the loop value is `-(A² + A⁻²)` (`tensorCat_δ`, the engine's); the
+  closure is the quantum trace, cyclic because diagram maps intertwine the pivotal weights. Every axiom of the
+  interface is a `2 × 2` computation propagated by one sum decomposition; no basis theorem, normal form or
+  faithfulness is used or claimed (`TL/NOTES.md`).
+
 * `JonesRec/SixJFormula.lean` — **layer 4(b): the recoupling theorem and the explicit 6j formula, from the local
   moves.** `KL.Moves` takes what layers 2 and 3 are to supply — the bubble move and theta net (`pairY`, `pairE`),
   the tetrahedral net (`pairYE`: a `y`-tree glued to an `e`-tree is `Tet`), that each family of trees spans the
@@ -178,13 +194,15 @@ formulas are the 6j symbols of the diagram calculus, from the moves and the span
 
 The Jones–Wenzl idempotents themselves are formalised (`JonesWenzl.lean`): idempotence, annihilation by every
 cap–cup, absorption, uniqueness, the scalar action of the `n`-strand algebra on `f n`, and the closure `Δ n`, which is
-the engine's `loop`. What is still not formalised is what `KL.Moves` asks for: layer 3, the explicit values of the
-theta and tetrahedral nets (`Engine.theta`, `Engine.tet` as evaluations of closed networks — the tetrahedron is the
-largest single computation left); layer 2, trivalent vertices built from the idempotents, the bubble move, the theta
-net, the tetrahedral pairing, and that the trees span; and layer 1, the Temperley–Lieb category itself, in two models
-— maps from `n` to `m` strands inside the TL algebras, and non-crossing matchings. The bubble move is the scalar
-action (`A_mul_f`) applied to a morphism between different numbers of strands, and the theta net is a trace of three
-idempotents; both need morphisms between different strand counts, which is why layer 1 comes last.
+the engine's `loop`. The Temperley–Lieb category itself now exists as an interface (`TL/Cat.lean`) with its first
+model (`TL/Tensor.lean`, the m-strands-to-n-strands model). What is still not formalised is what `KL.Moves` asks
+for: layer 3, the explicit values of the theta and tetrahedral nets (`Engine.theta`, `Engine.tet` as evaluations
+of closed networks in the category — the tetrahedron is the largest single computation left; the plan for the
+theta net is in `TL/NOTES.md`); layer 2, trivalent vertices built from the idempotents, the bubble move, the theta
+net, the tetrahedral pairing, and that the trees span; and the second model of layer 1, non-crossing matchings,
+where spanning and completeness are definitional. The bubble move is the scalar action (`A_mul_f`) applied to a
+morphism between different numbers of strands, and the theta net is a trace of three idempotents; both are now
+expressible, since the category has morphisms between different strand counts.
 
 ## Building
 

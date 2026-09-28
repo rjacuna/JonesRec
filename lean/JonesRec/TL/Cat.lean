@@ -5,8 +5,9 @@ import JonesRec.JonesWenzl
 
 Layers 2 and 3 of the recoupling plan (trivalent vertices and the local moves; the explicit theta and tetrahedral
 nets) are diagram computations. They are written against this interface, a **Temperley–Lieb category** presented by
-its planar generators at positions; layer 1 is to supply two models of it (maps from `n` to `m` strands inside the
-Temperley–Lieb algebras, and non-crossing matchings).
+its planar generators at positions; layer 1 supplies two models of it: the m-strands-to-n-strands (tensor) model,
+`Tensor.lean`, in which strands are tensor factors of `K²` and morphisms are the diagram maps between tensor
+powers, and (to come) non-crossing matchings.
 
 Objects are numbers of strands. `cup n i : Hom n (n + 2)` inserts a cup at position `i` (its ends become strands
 `i + 1, i + 2` of the `n + 2`), `cap n i : Hom (n + 2) n` joins strands `i + 1, i + 2`; `wr` adds a strand on the
@@ -52,8 +53,10 @@ structure TLCat (K : Type*) [Field K] where
   wr_id : ∀ n, wr (id n) = id (n + 1)
   wr_add : ∀ {n m} (x y : Hom n m), wr (x + y) = wr x + wr y
   wr_smul : ∀ {n m} (c : K) (x : Hom n m), wr (c • x) = c • wr x
-  wr_cup : ∀ n i, wr (cup n i) = cup (n + 1) i
-  wr_cap : ∀ n i, wr (cap n i) = cap (n + 1) i
+  /-- Adding a strand on the right commutes with a cup at a position `i ≤ n`. (Not at `i = n + 1`: `wr` keeps the
+  last strand straight, while `cup (n + 1) (n + 1)` bends it.) -/
+  wr_cup : ∀ n i, i ≤ n → wr (cup n i) = cup (n + 1) i
+  wr_cap : ∀ n i, i ≤ n → wr (cap n i) = cap (n + 1) i
   /-- A cap on a cup is a loop. -/
   loop : ∀ n i, i ≤ n → comp (cap n i) (cup n i) = δ • id n
   /-- The zigzag: a cup at `i + 1` then a cap at `i` is straight. -/
@@ -214,7 +217,7 @@ theorem wr_e (n i : ℕ) (h : i < n) : T.wr (T.e n i) = T.e (n + 1) i := by
   | n + 2 =>
     simp only [e]
     split_ifs with h1 h2
-    · rw [T.wr_comp, T.wr_cup, T.wr_cap]
+    · rw [T.wr_comp, T.wr_cup n (i - 1) (by omega), T.wr_cap n (i - 1) (by omega)]
     · omega
     · omega
     · exact T.wr_zero _ _

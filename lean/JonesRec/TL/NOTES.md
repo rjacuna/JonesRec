@@ -25,6 +25,25 @@ Everything is written with the base object on the left and `+ 2 * m`, `+ 1`, …
 `a + b + 2` are not: no re-association casts are ever needed if every strand count is written as
 `base + literal-built term`.
 
+## Layer 1, model 1: the tensor model (`Tensor.lean`, `Tensor/`)
+
+"The m strands to n strands model": a strand is a tensor factor of `V = K²`, so `n` strands is `V^{⊗n}` with basis
+the bit-strings `Fin n → Fin 2`, and a map from `n` strands to `m` strands is a matrix
+`Matrix (Fin m → Fin 2) (Fin n → Fin 2) K` (rows = target, so composition is the matrix product).
+`Hom n m` is the span `HomS` of the diagram maps — identities, the cup and cap tensors on the last two strands,
+closed under `wrM = (· ⊗ 1)` on the last factor and under products — so `End n` is the image of the
+Temperley–Lieb algebra `TL_n` in `End (V^{⊗n})`, Temperley–Lieb's original operators on the spin chain.
+`cupP n i = 1_i ⊗ U ⊗ 1_{n-i}` (by recursion on `n`; positions `i > n` clamp to the last one, a junk range that
+`Cat.lean` never reaches), with `U = ![![0, A], ![-A⁻¹, 0]]` and the cap `C = U⁻¹`; the loop value is
+`-(A² + A⁻²)`, forced by `C = U⁻¹`, and equals the engine's `-(A^(2:ℤ) + A^(-2:ℤ))` (`tensorCat_δ`; with
+`A⁴ ≠ 1` the loop values `JW.Δ` are then the engine's `Engine.loop`, by `JW.Δ_eq_loop`).
+The closure is the quantum trace `Tr (D^{⊗n} ·)` with `D = U Cᵀ = diag (-A², -A⁻²)`, the Kauffman-bracket
+evaluation of the closure on the right; it is cyclic because every diagram map intertwines the weights `D^{⊗·}`
+(`Inter`), so no basis theorem or normal form is needed anywhere. The only hypothesis is `A ≠ 0`.
+
+Not supplied, deliberately: completeness of the presentation, faithfulness, or that trees span the skein module —
+those are normal-form statements and belong to model 2 (non-crossing matchings).
+
 ## Layer 2: the vertex (definitions only; the moves are theorems)
 
 For `m, n, p : ℕ` put `a = m + p`, `b = m + n`, `c = n + p` (so `m` arcs join legs `a` and `b`, `n` join `b` and

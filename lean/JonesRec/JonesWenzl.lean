@@ -407,8 +407,9 @@ theorem trace_f (M : Markov T) (n : ℕ) (hN : n ≤ T.N) (hΔ : Good T n) : T.�
 
 /-! ### In the engine's variable
 
-With `δ = -(A² + A⁻²)` the loop values are the engine's `loop A n = (-1)^n [n + 1]`, so the closure of `f n` is
-exactly the number `skein/modjones.py` divides by. -/
+With `δ = -(A² + A⁻²)`, `A ≠ 0` and `A⁴ ≠ 1` (so that the engine's quantum integers are defined), the loop values
+are the engine's `loop A n = (-1)^n [n + 1]`, so the closure of `f n` is exactly the number `skein/modjones.py`
+divides by. -/
 
 section Engine
 
