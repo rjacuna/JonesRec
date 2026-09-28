@@ -11,3 +11,4 @@ import JonesRec.JonesWenzl
 import JonesRec.Engine.Tridiagonal
 import JonesRec.QSeries.Basic
 import JonesRec.QSeries.VWP
+import JonesRec.QSeries.RacahCert
