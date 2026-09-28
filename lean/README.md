@@ -75,11 +75,30 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   so partial closure by a cap and a cup stays inside the Temperley–Lieb algebra (`cap_word`, `cap_A_cup_mem`,
   `capsN_A_cupsN_mem`). Checked against the tensor model in exact arithmetic as well.
 
+* `JonesRec/TL/TetMain.lean` and its supporting modules — **layer 3(b): the tetrahedral net is the engine's
+  `Tet`**, for every `T : TLCat K`: `tetNet_eq : T.tetNet a b e c d f = Engine.tet A a b e c d f` for admissible
+  labels, `T.δ = -(A² + A⁻²)`, `A ≠ 0`, `A⁴ ≠ 1` and the loop values up to the largest strand count nonzero. The
+  proof follows Masbaum–Vogel (*3-valent graphs and the Kauffman bracket*, Pacific J. Math. 164, 1994), which uses
+  only Wenzl's recursion, but avoids their use of the tetrahedral symmetry: all three recursions come from one face
+  (`HX_Rf`, `HX_Ra`, `HX_Rd`), so `b, c, e` stay fixed and every step is an identity of maps `e → b ⊗ c`, with an
+  induction on `a + d + f` down to base cases that are theta nets (`HX_base_*`). Behind it: `TetNet.lean` (padded
+  vertices `PV` with the strand count free, so every recursion lives in one `Hom` type; interchange lemmas),
+  `TetPlanar.lean` (a Jones–Wenzl box slides around nested cups; nested zigzags straighten), `TetLemma2.lean`,
+  `TetLemma2s.lean` (Masbaum–Vogel's Lemma 2, a strand sliding from one box to another, in its six positional
+  forms), `TetAssembly.lean` (the three recursions and the base), and on the Engine side `TetEngine.lean` (the KL
+  sum restated, its symmetries, the one-term base), `TetCert.lean` (a telescoping certificate for the recursion of
+  the KL sum, closed by `field_simp; ring`), `TetEngineRec.lean` (the recursions for `Engine.tet`).
+
+* `JonesRec/TL/SixJTensor.lean` — **the headline, unconditionally**: `recouple_tensor`: in the tensor model, for
+  `A ≠ 0` with `-(A² + A⁻²) ≠ 0` and `[k] ≠ 0` for `1 ≤ k ≤ 3n + 1`, every y-tree of the four-punctured disk is
+  `∑_k Engine.sixjDirect A n j i k • (e-tree k)`. The engine's 6j table is the recoupling matrix of the diagram
+  calculus, with no hypothesis beyond genericity. `sixjDirect_tensor`, `tetNet_tensor` are the companion forms.
+
 * `JonesRec/TL/Moves.lean` and its supporting modules — **layer 2 closed: fusion trees, their pairing and
   spanning, and the `KL.Moves` instance**, in any `T : TLCat K` with a dagger. The headline is
   `recouple_of_TL`: at the engine's labels, each y-tree is the combination of the e-trees with coefficients
   `Engine.sixjDirect A n j` — the engine's table **is** the recoupling matrix of the diagram calculus — with a
-  single remaining input, the tetrahedral evaluation `hTet` (layer 3(b)). Behind it:
+  single input, the tetrahedral evaluation `hTet`, which `TetMain.tetNet_eq` (layer 3(b)) supplies. Behind it:
   * `Words.lean` — generated morphisms (spans of positional words) and the **normal form**: every generated
     morphism is a combination of cup-words after cap-words (`gen_le_NFs`, by cap sliding);
   * `Schur.lean`, `OneDim.lean` — sandwiched between idempotents, a generated map `z → z'` is `0` unless `z = z'`
@@ -252,14 +271,15 @@ formulas are the 6j symbols of the diagram calculus, from the moves and the span
 
 The Jones–Wenzl idempotents themselves are formalised (`JonesWenzl.lean`): idempotence, annihilation by every
 cap–cup, absorption, uniqueness, the scalar action of the `n`-strand algebra on `f n`, and the closure `Δ n`, which is
-the engine's `loop`. The Temperley–Lieb category itself now exists as an interface (`TL/Cat.lean`) with its first
-model (`TL/Tensor.lean`, the m-strands-to-n-strands model), the trivalent vertex is defined in it
-(`TL/Vertex.lean`), and the theta net is evaluated: `TL/Theta.lean` proves that the closed network built from two
-vertices is the engine's `Engine.theta`, in every model, and the bubble move holds (`TL/Bubble.lean`). What is
-still not formalised is the rest of what `KL.Moves` asks for: layer 3(b), the tetrahedral net (`Engine.tet` as the
-evaluation of the closed network of four vertices — the largest single computation left); the rest of layer 2,
-the trees of the four-punctured disk, their theta and tetrahedral pairings, and that the trees span; and the
-second model of layer 1, non-crossing matchings, where spanning and completeness are definitional.
+the engine's `loop`. **Nothing of the recoupling theory is assumed any more.** The Temperley–Lieb category is an
+interface (`TL/Cat.lean`) with two models (`TL/Tensor.lean`, strands as tensor factors; `TL/Match.lean`,
+non-crossing matchings); in it the vertex is defined, the theta and tetrahedral nets are evaluated (`Theta.lean`,
+`TetMain.lean`), the bubble move, the fusion identity and the spanning of fusion trees are proved (`Bubble.lean`,
+`Fusion.lean`, `Trees.lean`), and together they instantiate every field of `KL.Moves` (`Moves.lean`), so the
+recoupling theorem of `SixJFormula.lean` holds with the engine's explicit coefficients (`recouple_of_TL`, and for
+the tensor model with genericity as the only hypothesis, `recouple_tensor`). Still not claimed: that the relations
+of `Cat.lean` are complete (a unique functor from the matchings model to every model), and anything about the
+coloured Jones polynomial beyond the definition of the algorithm's output (see above).
 
 ## Building
 

@@ -38,3 +38,13 @@ import JonesRec.TL.Interchange
 import JonesRec.TL.Trees
 import JonesRec.TL.Moves
 import JonesRec.TL.Match
+import JonesRec.TL.TetNet
+import JonesRec.TL.TetPlanar
+import JonesRec.TL.TetEngine
+import JonesRec.TL.TetCert
+import JonesRec.TL.TetLemma2
+import JonesRec.TL.TetLemma2s
+import JonesRec.TL.TetEngineRec
+import JonesRec.TL.TetAssembly
+import JonesRec.TL.TetMain
+import JonesRec.TL.SixJTensor

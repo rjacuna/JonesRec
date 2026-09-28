@@ -14,6 +14,31 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.17.0 — layer 3(b): the tetrahedron; the recoupling theory is closed — 2026-09-29
+
+`lean/JonesRec/TL/TetMain.lean` with `TetNet`, `TetPlanar`, `TetLemma2`, `TetLemma2s`, `TetAssembly`, `TetEngine`,
+`TetCert`, `TetEngineRec` (about 4,500 lines): **`tetNet_eq`** — for every `T : TLCat K`, the closed network of four
+vertices is the engine's Kauffman–Lins tetrahedron, `T.tetNet a b e c d f = Engine.tet A a b e c d f`, for
+admissible labels, `T.δ = -(A² + A⁻²)`, `A ≠ 0`, `A⁴ ≠ 1` and nonzero loop values up to the largest strand count.
+It follows Masbaum–Vogel (Pacific J. Math. 164, 1994), who use only Wenzl's recursion, but replaces their appeal to
+the tetrahedral symmetry by three recursions on a single face, each an identity of maps `e → b ⊗ c`; the Engine side
+satisfies the same recursions by a telescoping certificate closed by `field_simp; ring`.
+
+`lean/JonesRec/TL/SixJTensor.lean`: **`recouple_tensor`** — in the tensor model, for `A ≠ 0`, `-(A² + A⁻²) ≠ 0` and
+`[k] ≠ 0` for `1 ≤ k ≤ 3n + 1`, every y-tree of the four-punctured disk is `∑_k Engine.sixjDirect A n j i k •
+(e-tree k)`. With this the layered plan is complete: layer 5 (`Tridiag`) from layer 4, layer 4 (recoupling theorem
+and explicit 6j formula) on both routes, layer 3 (θ and Tet evaluated in the category), layer 2 (vertices, bubble
+move, fusion, trees, spanning), layer 1 (the category, in the tensor and the non-crossing-matchings models). No
+statement of the recoupling theory is an assumption any more; the only hypotheses are genericity of `A`.
+
+Process: the derivation was mapped from the paper onto the positional interface and every statement checked in
+exact arithmetic (tensor model) and symbolically (KL sum) before a line of Lean; implemented in five waves with
+compile gates; reviewed (duplicated certificate and Lemma-2 copies removed by tightening the originals'
+hypotheses; a redundant hypothesis dropped from the tensor headline). Standard axioms only; no `sorry` anywhere in
+the library; `lake build` gated.
+
+---
+
 ## v1.16.0 — layer 1, model 2: the non-crossing matchings model — 2026-09-29
 
 `lean/JonesRec/TL/Match.lean` and `TL/Match/{Setoid,Part,Gens,Relations,DiagCat,NC}.lean` (about 2,900 lines):

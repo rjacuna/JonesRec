@@ -150,9 +150,31 @@ symbolically (125 label triples over `ℚ(v)`) and against the tensor model in e
 formalised; the first draft of this section had `rho (p + m + 1)` in place of `rho (p + m)`, which those checks
 caught.
 
-## Layer 3(b): the tetrahedral net
+## Layer 3(b): the tetrahedral net (`TetMain.lean`; proved)
 
-To be planned after the theta net: the plan is the same recursion (cap the innermost arc between two legs of
-one vertex, express through the idempotent recursions) applied to `Tet`, giving a recursion in one label
-whose coefficients are colour-1 recoupling data, then the explicit sum by a q-series identity; the base case is
-a theta net.  (Kauffman–Lins evaluate the tetrahedron by the chromatic method; Masbaum–Vogel by a recursion.)
+The network (`Trees.tetNet`, fixed numerically against `Engine.tet` on 570 label sextuples before any proof):
+`tetNet a b e c d f = tr_e (Y ∘ H ∘ X)` with `X = V(a,d;e)`, `H = (id_b ⊗ Vs(f,d;c)) ∘ (V(b,f;a) ⊗ id_d)`,
+`Y = Vs(b,c;e)`; `⊗ id_d` is `wrn d`, `id_b ⊗ ·` is `T.shiftL b`, and one `eqH` re-associates `b + (f + d)`.
+Its vertices P = X, R = V(b,f;a), S = Vs(f,d;c), Q = Y; its inner face is PRS with edges a, f, d and corner colours
+m1 (at P), n2 (at R), m3 (at S).
+
+**Source.** Masbaum–Vogel, Pacific J. Math. 164 (1994) 361–381, §3: Wenzl on one edge B of a face gives
+`Tet = κ · Tet(face edges − 1) + λ λ' · Tet(B − 2)`, the first coefficient by their Lemma 4 (our `cap_V`), the
+second by their Lemma 2 (a strand sliding from one box to another, factor `[i]/[i+j−1]`). They then use the
+tetrahedral symmetry and a double induction.
+
+**Our route: one face, no symmetry.** Three recursions on the inner face only — `R_f` (Wenzl on f), `R_a` when
+`m3 = 0`, `R_d` when `n2 = 0` — keep `b, c, e` fixed, so each is an identity of maps `HX = H ∘ X : e → b ⊗ c`
+(`HX_Rf`, `HX_Ra`, `HX_Rd`); `Y` and the trace never enter. The base (two of `m1, n2, m3` zero) is
+`HX = V(b,c;e)`, so `Tet = θ(b,c,e)` by `theta_eq` (`HX_base_*`). Induction on `a + d + f`. The positional
+difficulties are handled by padded vertices `PV C p m a b c` (strand count free, so all `HX` share one `Hom`
+type), six positional forms of Lemma 2 (`TetLemma2`, `TetLemma2s`: no rotation or reflection exists in `TLCat`),
+a box sliding around nested cups and nested zigzags (`TetPlanar`). The Engine side: the KL sum satisfies the same
+recursions by a telescoping certificate (`TetCert.tet_cert_step`, `tetZ_rec`) found in sympy and closed by
+`field_simp; ring`; the base sum has one term, which is `Engine.theta` (`TetEngine`).
+
+**Checks before formalisation.** All 12 Masbaum–Vogel recursions on the network (325/325 sextuples, A = 2) and on
+the KL sum (943 per recursion, labels ≤ 5, over ℚ(v)); the one-face scheme against `Engine.tet` on 7094 sextuples
+(labels ≤ 7); every positional lemma in exact arithmetic on the tensor model. The formalisation found one error in
+the plan (an argument order in the Engine restatement) and one missing hypothesis (`p ≤ k'` in `fsh_PV`), both
+confirmed by counterexamples before being fixed.
