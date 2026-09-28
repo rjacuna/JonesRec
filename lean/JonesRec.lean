@@ -8,3 +8,4 @@ import JonesRec.Engine.RowRecurrence
 import JonesRec.Engine.Bridge
 import JonesRec.Engine.Algorithm
 import JonesRec.JonesWenzl
+import JonesRec.Engine.Tridiagonal

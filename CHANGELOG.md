@@ -14,6 +14,32 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.9.0 — `Tridiag` proved, from the layer-4 facts — 2026-09-28
+
+The recoupling theory is being formalised backwards, from the top layer down. Each layer is proved from the
+statements of the layers under it, and those statements are then proved in turn. The layers:
+5 `Tridiag`; 4 the recoupling theorem and the explicit 6j formula; 3 the explicit θ; 2 trivalent vertices and the
+local moves; 1 the Temperley–Lieb category, eventually in two models (maps from n to m strands inside the TL
+algebras, and non-crossing matchings).
+
+Layer 5 is now a theorem. `lean/JonesRec/Engine/Tridiagonal.lean` has two results:
+
+* `OrthPoly.three_term`: orthogonal rows that are `φ · P_r(x)` with `deg P_r = r` satisfy a three-term recurrence.
+  The argument is the one for orthogonal polynomials, over the finite set of columns.
+* `tridiag_of_facts`, `sixjRec_eq_of_facts`: for the engine's 6j table, `Tridiag` follows from `SixJFacts` alone.
+  So the recurrence-built table equals the direct one without assuming `Tridiag`.
+
+`SixJFacts` bundles the two layer-4 statements:
+
+* (O) the inverse relation for `sixjDirect` with the weights `normG` and `normD`. `KauffmanLins.lean` derives this
+  from the local moves and the recoupling theorem.
+* (P) each row is `φ · P_r(casimir)` with `deg P_r = r`, the q-Racah structure of the explicit formula.
+
+Before building on them, both were checked exactly over `ℚ` at `A = 3/2`, for `n ≤ 5` and every total label: 61
+rows, no failures. Standard axioms only.
+
+---
+
 ## v1.8.0 — the Jones–Wenzl idempotents, formalised — 2026-09-28
 
 `lean/JonesRec/JonesWenzl.lean` proves the Jones–Wenzl theory from the Temperley–Lieb relations alone. It works in

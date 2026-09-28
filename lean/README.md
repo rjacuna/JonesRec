@@ -68,15 +68,24 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
     each piece proved equal to the definition it evaluates. That layer exists because of two measured facts about
     Lean's compiler — a `let` before a `fun` is re-evaluated on every call, and a definition returning a function
     type is eta-expanded — which turned a lazily evaluated product of matrices into hours; as values it is seconds.
+  * `Tridiagonal.lean` — **`Tridiag` proved** (layer 5 of the recoupling plan, from layer 4). `OrthPoly.three_term`:
+    rows that are orthogonal with nonzero norms and are `φ · P_r(x)` with `deg P_r = r` satisfy a three-term
+    recurrence with column-independent coefficients, by the orthogonal-polynomial argument over the finite set of
+    columns (a vector orthogonal to every row is zero; `x · U[r]` pairs to zero with every row two or more away).
+    `tridiag_of_facts` applies it to the engine's table, and `sixjRec_eq_of_facts` makes the recurrence-built table
+    equal to the direct one from `SixJFacts` alone: (O) the inverse relation for `sixjDirect` with `normG`, `normD`,
+    and (P) the q-Racah polynomial structure of the explicit formula in `casimirVec`. `skein/` has checked both
+    exactly over `ℚ` at `A = 3/2`, for `n ≤ 5` and every total label (61 rows, 0 failures).
   * `Check.lean` — the `#eval`s, deliberately outside the library build so that `lake build` is proofs only: runs
     all of the above over `ZMod 65537` at `A = 2376`, and `skein/test_lean_engine.py` (the `lean` layer of
     `tests/run.py`) compares every printed value with the Python engine at the same point.
 
 ### What `Engine/` assumes, and what it proves
 
-Assumed, as published Kauffman–Lins theory: that the Casimir of strands (2, 3), diagonal on the `e`-basis with
-eigenvalue `x(e) = A^{2e+2} + A^{-2e-2}`, is **tridiagonal** in the `c`-basis — stated as the hypothesis `Tridiag`
-(column-independent three-term coefficients in the row label). The engine does not take this on faith at run time:
+Tridiagonality — that the Casimir of strands (2, 3), diagonal on the `e`-basis with eigenvalue
+`x(e) = A^{2e+2} + A^{-2e-2}`, is **tridiagonal** in the `c`-basis, the hypothesis `Tridiag` — is no longer assumed:
+`Tridiagonal.lean` proves it from the layer-4 facts `SixJFacts` (orthogonality and polynomiality of the 6j table).
+What follows describes `rowsRec_eq`, which is stated under `Tridiag`. The engine does not take this on faith at run time:
 it verifies one further column of every row and falls back to the direct formula if that fails; `rowsRec_eq` says
 that under the assumption the fallback never fires and the table is exact, and the verification therefore guards the
 assumption and the arithmetic, not the algebra. Also assumed, as in `SixJ.lean`: the recoupling theorem and the
