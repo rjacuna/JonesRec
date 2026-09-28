@@ -14,6 +14,23 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.14.0 — layer 2 begins: the bubble move, in the category — 2026-09-28
+
+`lean/JonesRec/TL/Bubble.lean`: for every `T : TLCat K`, `Vs m n p ∘ V m n p = (theta m n p / Δ c) • f_c`
+(`bubble`; `bubble_comp` for any continuation; `bubble_engine` with the engine's `Engine.theta / Engine.loop`).
+This is the local move `KauffmanLins.lean` and `SixJFormula.lean` take as input, now a theorem: the scalar action
+of the `c`-strand algebra on its Jones–Wenzl idempotent (`JonesWenzl.lean`, `A_mul_f`), applied to
+`capsN ∘ (f_a ⊗ f_b) ∘ cupsN`, with the scalar read off by the closure and `tr_f`.
+
+`lean/JonesRec/TL/Closure.lean` supplies the fact that makes it apply: partial closure by a cap and a cup stays
+inside the Temperley–Lieb algebra. A cap slides through any word in the cap–cups — past a far letter, absorbing a
+loop, or through a zigzag while drifting one position — so `cap ∘ word ∘ cup` is a scalar times a word on two
+fewer strands (`cap_word`, `cap_A_cup_mem`), iterated over the nested cups (`capsN_A_cupsN_mem`).
+
+Standard axioms only; `lake build` gated; reviewed; checked against the tensor model in exact arithmetic.
+
+---
+
 ## v1.13.0 — layer 3(a): the theta net evaluated in the category — 2026-09-28
 
 `lean/JonesRec/TL/Theta.lean` (with `JWExt`, `Planar`, `Kappa`, `Idempotents`, `FirstStrand`, `Key`, `Vertex`,

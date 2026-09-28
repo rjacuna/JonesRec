@@ -23,3 +23,5 @@ import JonesRec.TL.Cat
 import JonesRec.TL.Tensor
 import JonesRec.TL.Theta
 import JonesRec.TL.ThetaTensor
+import JonesRec.TL.Closure
+import JonesRec.TL.Bubble

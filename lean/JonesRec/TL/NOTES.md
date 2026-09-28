@@ -60,8 +60,16 @@ definitionally).  On `N = n + p + 2 * m` strands (`Vertex.lean`):
 
 After `m` cups, arc `i` joins strands `p + i` and `p + 2m + 1 - i`; the `a`-block `1 … a` holds `p` through-strands
 and `m` arc ends, the `b`-block `a + 1 … N` holds `m` arc ends and `n` through-strands.  `V 0 n p = f c c = Vs 0 n p`
-exactly (absorption).  The bubble move is `A_mul_f` applied to `capsN ∘ ff ∘ cupsN ∈ A (tl c) c`; the tetrahedral
-net is `tr` of two vertices and two dual vertices (layer 2 defines it, layer 3 evaluates it).
+exactly (absorption).
+
+**The bubble move** (`Bubble.lean`, proved): `Vs m n p ∘ V m n p = (theta m n p / Δ c) • f c c`, and for any
+`Y : Hom k c`, `Vs ∘ V ∘ Y = (theta / Δ c) • (f c c ∘ Y)` (`bubble_comp`); at the engine's value the scalar is
+`Engine.theta / Engine.loop` (`bubble_engine`).  It is `A_mul_f` applied to `bub := capsN ∘ ff ∘ cupsN`, an
+element of the `c`-strand algebra `A (tl c) c`, with the scalar read off by `tr` and `tr_f`.  That `bub` lies in
+the algebra is the **partial-closure lemma** (`Closure.lean`): a cap slides through a word in the `e`'s — past a
+far letter, absorbing a loop (`δ`), or through a zigzag, drifting by one position — so `cap ∘ word ∘ cup` is a
+scalar times a word on two fewer strands (`cap_word`, `cap_A_cup_mem`), and iterating over the nested cups gives
+`capsN_A_cupsN_mem`.  The tetrahedral net is `tr` of two vertices and two dual vertices (layer 3(b) evaluates it).
 
 ## Layer 3(a): the theta net, by the cap recursion (`Theta.lean`; proved)
 

@@ -56,6 +56,15 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   two Wenzl recursions). `ThetaTensor.lean` instantiates the theorem on the tensor model. The derivation was
   checked symbolically and against the tensor model in exact arithmetic before it was formalised.
 
+* `JonesRec/TL/Bubble.lean`, `TL/Closure.lean` — **layer 2 begins: the bubble move**, in every `T : TLCat K`.
+  `bubble`: `Vs m n p ∘ V m n p = (theta m n p / Δ c) • f_c` — two vertices glued along two legs are the theta
+  net over the loop value times the idempotent on the third leg — and `bubble_comp` for any continuation `Y`,
+  `bubble_engine` at the engine's value. It is the scalar action `A_mul_f` of `JonesWenzl.lean` on
+  `capsN ∘ (f_a ⊗ f_b) ∘ cupsN`, once that is known to lie in the `c`-strand algebra: `Closure.lean` proves that
+  a cap slides through any word in the cap–cups (past far letters, absorbing loops, drifting through zigzags),
+  so partial closure by a cap and a cup stays inside the Temperley–Lieb algebra (`cap_word`, `cap_A_cup_mem`,
+  `capsN_A_cupsN_mem`). Checked against the tensor model in exact arithmetic as well.
+
 * `JonesRec/SixJFormula.lean` — **layer 4(b): the recoupling theorem and the explicit 6j formula, from the local
   moves.** `KL.Moves` takes what layers 2 and 3 are to supply — the bubble move and theta net (`pairY`, `pairE`),
   the tetrahedral net (`pairYE`: a `y`-tree glued to an `e`-tree is `Tet`), that each family of trees spans the
@@ -213,12 +222,11 @@ cap–cup, absorption, uniqueness, the scalar action of the `n`-strand algebra o
 the engine's `loop`. The Temperley–Lieb category itself now exists as an interface (`TL/Cat.lean`) with its first
 model (`TL/Tensor.lean`, the m-strands-to-n-strands model), the trivalent vertex is defined in it
 (`TL/Vertex.lean`), and the theta net is evaluated: `TL/Theta.lean` proves that the closed network built from two
-vertices is the engine's `Engine.theta`, in every model. What is still not formalised is the rest of what
-`KL.Moves` asks for: layer 3(b), the tetrahedral net (`Engine.tet` as the evaluation of the closed network of four
-vertices — the largest single computation left); layer 2, the bubble move, the theta and tetrahedral pairings of
-trees, and that the trees span; and the second model of layer 1, non-crossing matchings, where spanning and
-completeness are definitional. The bubble move is the scalar action (`A_mul_f`) applied to `capsN ∘ (f_a ⊗ f_b) ∘
-cupsN`, an element of the `c`-strand algebra, so it is within reach of the same toolkit.
+vertices is the engine's `Engine.theta`, in every model, and the bubble move holds (`TL/Bubble.lean`). What is
+still not formalised is the rest of what `KL.Moves` asks for: layer 3(b), the tetrahedral net (`Engine.tet` as the
+evaluation of the closed network of four vertices — the largest single computation left); the rest of layer 2,
+the trees of the four-punctured disk, their theta and tetrahedral pairings, and that the trees span; and the
+second model of layer 1, non-crossing matchings, where spanning and completeness are definitional.
 
 ## Building
 
