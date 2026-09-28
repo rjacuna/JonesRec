@@ -24,6 +24,20 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
     `θ(x,e,z) θ(n,n,e) / Δ e`, **derived** from the local moves rather than posited.
   * `sixj_inverse_of_moves` — the engine's identity from the bubble move, the theta net and the recoupling theorem.
 
+* `JonesRec/SixJFormula.lean` — **layer 4(b): the recoupling theorem and the explicit 6j formula, from the local
+  moves.** `KL.Moves` takes what layers 2 and 3 are to supply — the bubble move and theta net (`pairY`, `pairE`),
+  the tetrahedral net (`pairYE`: a `y`-tree glued to an `e`-tree is `Tet`), that each family of trees spans the
+  skein module (`spanY`, `spanE`), and nonzero norms — and the 6j matrix is no longer data:
+  * `sixj` — `{x n y ; n z e} := Tet · Δ_e / (θ(n,n,e) θ(x,e,z))`, the Kauffman–Lins formula;
+  * `expand` — **the recoupling theorem**: `vY y = ∑ e, sixj y e • vE e`; `sixj_unique` — no other coefficients
+    do; `expand'` — the `e`-trees in the `y`-trees; `sixj_mul_sixj'` — the two 6j matrices are inverse;
+  * `basisY`, `basisE` — both families are bases; `linIndep_Y`, `linIndep_E` from the bubble move alone;
+  * `toPairing`, `sixj_inverse` — the data `KauffmanLins.lean` and `SixJ.lean` assume, now built, so their inverse
+    relation and `Bridge.lean`'s `σ₂` collapse hold for the 6j symbols of the formula;
+  * `sixjDirect_eq` — **the engine's table is the 6j matrix of the calculus**: with `θ`, `Δ`, `Tet` the explicit
+    `Engine.theta`, `Engine.loop`, `Engine.tet` (layer 3) and the trees indexed by `channels n j`,
+    `Engine.sixjDirect A n j = Matrix.of sixj`.
+
 * `JonesRec/JonesWenzl.lean` — **the Jones–Wenzl idempotents**, from the Temperley–Lieb relations alone, in any
   algebra where `e 1, …, e (N-1)` satisfy them (`TL`) — so in every model at once. `f` is Wenzl's recursion
   `f (n+1) = f n - (Δ (n-1) / Δ n) • f n e n f n`, and for every `n` whose loop values are nonzero:
@@ -155,12 +169,22 @@ the theta net (closing a glued pair evaluates to `θ a b c`) — and *computes* 
 taken on published authority are the two local moves and the recoupling theorem; the shape `θ θ / Δ` that the engine
 divides by is a consequence, not an input.
 
-The Jones–Wenzl idempotents themselves are now formalised (`JonesWenzl.lean`): idempotence, annihilation by every
+`SixJFormula.lean` pushes the third assumption down as well. The recoupling theorem's *content* — that the two
+fusion trees are bases of the same space — reduces, given the moves, to the statement that each family spans the
+skein module of the four-punctured disk; the change-of-basis matrix is then forced, and is the explicit formula
+`Tet · Δ / (θ θ)`. So the whole recoupling layer (4) is now theorems, on either route: 4(a) proves the engine's
+`SixJFacts` about its explicit formulas by q-series algebra, with no diagram in sight, and 4(b) proves that those
+formulas are the 6j symbols of the diagram calculus, from the moves and the spanning property.
+
+The Jones–Wenzl idempotents themselves are formalised (`JonesWenzl.lean`): idempotence, annihilation by every
 cap–cup, absorption, uniqueness, the scalar action of the `n`-strand algebra on `f n`, and the closure `Δ n`, which is
-the engine's `loop`. What is still not formalised is the next layer: trivalent vertices built from those idempotents,
-and the local moves proved from them. The bubble move is the scalar action (`A_mul_f`) applied to a morphism
-between different numbers of strands, and the theta net is a trace of three idempotents. Both need morphisms between
-different strand counts, meaning a model of the Temperley–Lieb category, which this repository does not have yet.
+the engine's `loop`. What is still not formalised is what `KL.Moves` asks for: layer 3, the explicit values of the
+theta and tetrahedral nets (`Engine.theta`, `Engine.tet` as evaluations of closed networks — the tetrahedron is the
+largest single computation left); layer 2, trivalent vertices built from the idempotents, the bubble move, the theta
+net, the tetrahedral pairing, and that the trees span; and layer 1, the Temperley–Lieb category itself, in two models
+— maps from `n` to `m` strands inside the TL algebras, and non-crossing matchings. The bubble move is the scalar
+action (`A_mul_f`) applied to a morphism between different numbers of strands, and the theta net is a trace of three
+idempotents; both need morphisms between different strand counts, which is why layer 1 comes last.
 
 ## Building
 

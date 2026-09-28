@@ -18,3 +18,4 @@ import JonesRec.Engine.SixJPoly
 import JonesRec.Engine.SixJOrth
 import JonesRec.Engine.SixJWeights
 import JonesRec.Engine.SixJFacts
+import JonesRec.SixJFormula

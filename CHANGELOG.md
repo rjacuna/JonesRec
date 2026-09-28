@@ -14,6 +14,28 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.11.0 — layer 4b: the recoupling theorem and the explicit 6j formula, from the moves — 2026-09-28
+
+`lean/JonesRec/SixJFormula.lean`. Until now the recoupling theorem was an input (`Recoupling.expand`,
+`Pairing.expand`) with the 6j matrix `F` as data. `KL.Moves` replaces it by what the lower layers will supply: the
+bubble move, the theta net, the tetrahedral net (a `y`-tree glued to an `e`-tree evaluates to `Tet`), and that each
+family of trees spans the skein module. From these:
+
+* `sixj`: the 6j symbol is **defined** by the Kauffman–Lins formula `Tet · Δ_e / (θ(n,n,e) θ(x,e,z))`;
+* `expand`: the recoupling theorem — the `y`-trees expand in the `e`-trees with exactly these coefficients;
+  `sixj_unique`: with no others; `expand'`, `sixj_mul_sixj'`: the reverse expansion, and the two matrices are inverse;
+* `basisY`, `basisE`: both families are bases (independence from the bubble move, spanning assumed);
+* `toPairing`, `sixj_inverse`: the inputs of `KauffmanLins.lean` / `SixJ.lean` are constructed, so the engine's
+  inverse relation and the `σ₂` collapse of `Bridge.lean` hold for the symbols of the formula;
+* `sixjDirect_eq`: when the network values are the engine's explicit `theta`, `loop`, `tet`, the recoupling matrix
+  of the calculus **is** `Engine.sixjDirect A n j`.
+
+Layer 4 is therefore closed on both routes. Left, as the fields of `KL.Moves`: layer 3 (the explicit theta and
+tetrahedral nets as evaluations of closed networks), layer 2 (vertices, moves, spanning), layer 1 (the
+Temperley–Lieb category, two models). Standard axioms only.
+
+---
+
 ## v1.10.0 — layer 4a closed: `SixJFacts` proved, the row recurrence exact at every generic point — 2026-09-28
 
 Layer 4a — the two facts (O) and (P) about the engine's **explicit** 6j formulas, by q-series algebra alone — is now
