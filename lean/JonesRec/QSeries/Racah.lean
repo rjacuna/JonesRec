@@ -326,9 +326,100 @@ theorem a0_scalar (v N X : K) (hv : v ≠ 0) (hN : N ≠ 0) (hX : X ≠ 0) (hd :
   field_simp
   ring
 
+/-! ### The `a = 0` row (`n = p`): a one-term and a two-term sum -/
+
+theorem rf_one (hd : v - v⁻¹ ≠ 0) : rf v 1 = 1 := by
+  have h1 : qn v 1 = 1 := by unfold qn; simp [div_self hd]
+  rw [rf_of_nonneg v (by norm_num)]
+  show (qfac v 1)⁻¹ = 1
+  simp only [qfac_succ, qfac_zero, one_mul, Nat.cast_zero, zero_add, h1, inv_one]
+
+/-- `S(0, b) = F(0, b, n + b)`. -/
+theorem racS_a0 {n b : ℕ} (hb : b ≤ n) : racS v n n 0 b = racF v n n 0 b (n + b) := by
+  unfold racS
+  rw [Finset.sum_eq_single (n + b)]
+  · intro k _ hk; exact racF_a0_support hk
+  · intro h; exact absurd (Finset.mem_range.2 (by omega)) h
+
+/-- `S(1, b) = F(1, b, n + b) + F(1, b, n + b + 1)` (the second term vanishes when `b = n`). -/
+theorem racS_a1 {n b : ℕ} (hb : b ≤ n) : racS v n n 1 b = racF v n n 1 b (n + b) + racF v n n 1 b (n + b + 1) := by
+  unfold racS
+  have hext : ∑ k ∈ Finset.range (n + n + 1), racF v n n 1 b k = ∑ k ∈ Finset.range (n + n + 2), racF v n n 1 b k := by
+    rw [Finset.sum_range_succ _ (n + n + 1)]
+    have : racF v n n 1 b (n + n + 1) = 0 := by
+      unfold racF; rw [rf_of_neg v (show (n : ℤ) + n - ((n + n + 1 : ℕ) : ℤ) < 0 by push_cast; omega)]; ring
+    rw [this, add_zero]
+  rw [hext, Finset.sum_eq_add_of_mem (n + b) (n + b + 1) (Finset.mem_range.2 (by omega)) (Finset.mem_range.2 (by omega))
+    (by omega)]
+  intro k _ hk
+  exact racF_a1_support hk.1 hk.2
+
+/-- The coefficients of the `a = 0` row: `α₀ = (v - v⁻¹)² / [2]` and `β₀ = {n+1}² / {1}`.  (`racBe` at `Va = 1`
+would carry `{0} = 2` in its denominator, which vanishes in characteristic 2; these do not.) -/
+noncomputable def racAl0 (v : K) : K := (v - v⁻¹) ^ 2 / Q v (v ^ 2)
+noncomputable def racBe0 (v N : K) : K := (v * N + (v * N)⁻¹) ^ 2 / (v + v⁻¹)
+
+/-- **The `a = 0` relation** (`n = p`): `x S(0) = α₀ S(1) + β₀ S(0)`. -/
+theorem racah_rec0 (hv : v ≠ 0) (hg : Generic v L) {n b : ℕ} (hb : b ≤ n) (hL : 2 * n + 3 ≤ L) :
+    racX v (v ^ b) * racS v n n 0 b = racAl0 v * racS v n n 1 b + racBe0 v (v ^ n) * racS v n n 0 b := by
+  have hd : v - v⁻¹ ≠ 0 := by
+    have := hg 1 le_rfl (by omega); intro h0; apply this; simp [qn, h0]
+  rw [racS_a0 hb, racS_a1 hb]
+  set N : K := v ^ n
+  set X : K := v ^ b
+  have hN : N ≠ 0 := pow_ne_zero _ hv
+  have hX : X ≠ 0 := pow_ne_zero _ hv
+  have zn : v ^ (n : ℤ) = N := zpow_natCast v n
+  have zb : v ^ (b : ℤ) = X := zpow_natCast v b
+  -- the three terms as multiples of `E0 = F(0, b, n + b)`
+  set E0 : K := racF v n n 0 b (n + b)
+  have hE0 : E0 = (-1) ^ (n + b) * qfac v (n + b + 1) * rf v b * rf v b * rf v ((n : ℤ) - b) := by
+    simp only [E0, racF]
+    push_cast
+    rw [show (n : ℤ) + b - (n + 0) = b by ring, show (n : ℤ) + b - (n + b) = 0 by ring,
+      show (n : ℤ) + 0 + b - (n + b) = 0 by ring, show (n : ℤ) + n - (n + b) = n - b by ring]
+    simp only [rf_zero]; ring
+  have h1 : racF v n n 1 b (n + b) = qn v b ^ 2 * E0 := by
+    rw [hE0]; unfold racF; push_cast
+    rw [show (n : ℤ) + b - (n + 1) = (b - 1 : ℤ) by ring, show (n : ℤ) + b - (n + b) = 0 by ring,
+      show (n : ℤ) + 1 + b - (n + b) = 1 by ring, show (n : ℤ) + n - (n + b) = n - b by ring,
+      rf_shift hg ((b : ℤ) - 1) (by omega), show (b : ℤ) - 1 + 1 = b by ring, rf_one hd, rf_zero]
+    ring
+  have h2 : racF v n n 1 b (n + b + 1) = -(qn v ((n : ℤ) + b + 2) * qn v ((n : ℤ) - b)) * E0 := by
+    rw [hE0]; unfold racF; push_cast
+    rw [show (n : ℤ) + b + 1 - (n + 1) = b by ring, show (n : ℤ) + b + 1 - (n + b) = 1 by ring,
+      show (n : ℤ) + 1 + b - (n + b + 1) = 0 by ring, show (n : ℤ) + n - (n + b + 1) = (n - b - 1 : ℤ) by ring,
+      rf_shift hg ((n : ℤ) - b - 1) (by omega), show (n : ℤ) - b - 1 + 1 = n - b by ring, rf_one hd, rf_zero,
+      show n + b + 1 + 1 = (n + b + 1) + 1 by ring, qfac_succ, pow_succ]
+    push_cast
+    rw [show (n : ℤ) + b + 1 + 1 = n + b + 2 by ring]
+    ring
+  rw [h1, h2]
+  have qb : qn v b = Q v X := by rw [qn_eq_Q, zb]
+  have qn2 : qn v ((n : ℤ) + b + 2) = Q v (v ^ 2 * N * X) := by
+    apply qn_mono
+    rw [show (n : ℤ) + b + 2 = n + b + 1 + 1 by ring, zpow_add₀ hv, zpow_add₀ hv, zpow_add₀ hv, zn, zb, zpow_one]
+    ring
+  have qnb : qn v ((n : ℤ) - b) = Q v (N / X) := qn_mono _ _ (by rw [zpow_sub₀ hv, zn, zb])
+  rw [qb, qn2, qnb]
+  have h2q : Q v (v ^ 2) ≠ 0 := by rw [Q_pow_eq]; exact hg 2 (by omega) (by omega)
+  have h1q : v + v⁻¹ ≠ 0 := by
+    have := sq_sub_one_ne hv (hg 2 (by omega) (by omega))
+    have e : (v ^ 2) ^ 2 - 1 = (v ^ 2 - 1) * (v ^ 2 + 1) := by ring
+    rw [e] at this
+    have hp := (mul_ne_zero_iff.1 this).2
+    intro h; apply hp
+    have : v * (v + v⁻¹) = v ^ 2 + 1 := by field_simp
+    rw [← this, h, mul_zero]
+  have key := a0_scalar v N X hv hN hX hd h2q h1q
+  unfold racX racAl0 racBe0
+  linear_combination E0 * key
+
+
 end QSeries
 end JonesRec
 
+#print axioms JonesRec.QSeries.racah_rec0
 #print axioms JonesRec.QSeries.racah_rec
 #print axioms JonesRec.QSeries.racS_below
 #print axioms JonesRec.QSeries.a0_scalar
