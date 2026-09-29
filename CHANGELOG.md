@@ -32,8 +32,10 @@ positive letter, word order, the engine's basis and row convention — were fixe
 engine in the tensor model before the design; the one risky lemma (`arc`) was piloted first. Reviewed; the review
 narrowed two docstrings to what is proved and made the matchings state sum's loop count explicit.
 
-What remains outside Lean is classical: Kauffman–Lins skein invariant = Reshetikhin–Turaev invariant, its knot
-invariance, completeness of the relations, and the Python interpolation to Laurent polynomials.
+Over `K = ℚ(A)` genericity is automatic and the theorem is an identity in `ℚ(A)`; the engine's
+per-point evaluation mod primes computes the same function faster. What remains outside Lean is classical:
+Kauffman–Lins skein invariant = Reshetikhin–Turaev invariant, its knot invariance, and completeness of the
+relations. The q-holonomic solver is a separate stage, not part of this formalisation.
 Standard axioms only; no `sorry` anywhere in the library; `lake build` gated.
 
 ---

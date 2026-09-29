@@ -294,10 +294,15 @@ the engine's `loop`. **Nothing of the recoupling theory is assumed any more, and
 diagram calculus**: `jones_eq_klJones_of_qint` says the engine computes the Kauffman–Lins skein definition of the
 coloured Jones polynomial, in every Temperley–Lieb category with a dagger — in particular in the non-crossing
 matchings model, where it is the Kauffman bracket of the cabled closure with Jones–Wenzl idempotents, and in the
-tensor model. Still outside Lean, and classical: that the Kauffman–Lins skein invariant is the Reshetikhin–Turaev
-invariant of U_q(sl₂) (Kauffman–Lins, Kirby–Melvin), and that it is a knot invariant; that the relations of
-`Cat.lean` are complete; and the interpolation of per-point values into Laurent polynomials, done by the Python
-solver.
+tensor model. The theorem holds over every field `K`; over `K = ℚ(A)`, with `A` the indeterminate, genericity is
+automatic and `Engine.jones A w n` equals the Kauffman–Lins invariant as an element of `ℚ(A)` (that this element
+is a Laurent polynomial is classical, not proved here). Evaluating at
+many points modulo primes, as `skein/modjones.py` does, is a faster way to compute the same function, not a further
+step of the argument. Still outside Lean, and classical: that the Kauffman–Lins skein invariant is the
+Reshetikhin–Turaev invariant of U_q(sl₂) (Kauffman–Lins, Kirby–Melvin), and that it is a knot invariant; and that
+the relations of `Cat.lean` are complete. The q-holonomic solver (`aj/`), which finds recurrences for these
+sequences, is a separate stage with its own correctness argument (exact certificates) and is not part of this
+formalisation.
 
 ## Building
 
