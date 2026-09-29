@@ -19,6 +19,14 @@ Fast path (default):
     other strand counts) the window is a heuristic: on failure the run falls back to the symmetric window
     (window_kind 'sym'), then to it widened 2x, 4x, 8x ('widened').
 
+Braids on any number of strands: --braid W --strands m evaluates the Markov closure of W.  At m = 3 that is the
+3-strand Markov engine; at every other m it is the plat closure of the same word on 2m strands with nested cups and
+caps (i, 2m+1-i) (markov_to_plat: the same diagram, writhe = exponent sum, b = m bridges for the point filter), by the
+general plat engine.  The plat engine for b >= 3 (and the plat2b route) is plat_closure_sparse, which stores only the
+admissible comb label sequences and gives the same values as the dense plat_closure_general; MJ_PLAT_SIXJ=direct builds
+its 6j families entry by entry (the form of the engine's planned Lean mirror).  Its first window is Le's centred window from the
+nested plat's circle counts (le_window_m); certification is for 3 strands only so far.
+
 Certification (--certify, 3-strand knot words, the scope of lean/JonesRec/Recon): Le's centred window, proved in Lean
 (qLo, qHi), with the proved linear-exponent coefficient bound B = jonesCoeffBoundLin w n = (n+1)^2 3^(n|w|)
 (lean/JonesRec/Recon/CoeffLin.lean), primes until prod p > 2B, every per-prime interpolant checked at all its points
@@ -718,10 +726,11 @@ def sixj_families_batch(mp, pairs, n, tuple_budget=24000):
             out[(x, z)] = (ys, es, F)
     return out
 
-def generator_blocks_batch(mp, pairs, n, sign):
+def generator_blocks_batch(mp, pairs, n, sign, direct=False):
     """{(x, z): (ys, R)} for many neighbour-label pairs at once, with the families and the theta / Delta inversions
-    batched.  Identical output to generator_block pair by pair."""
-    p = mp.p; fams = sixj_families_batch(mp, pairs, n); to_inv = []; per = []
+    batched.  Identical output to generator_block pair by pair.  direct: the 6j families entry by entry
+    (sixj_families_direct) instead of by the row recurrence; the same values."""
+    p = mp.p; fams = (sixj_families_direct if direct else sixj_families_batch)(mp, pairs, n); to_inv = []; per = []
     for (x, z) in fams:
         ys, es, F = fams[(x, z)]
         if not ys or not es: per.append((x, z, ys, es, F, None, None)); continue
@@ -949,6 +958,248 @@ def plat_closure_general(mp, word, b, n, bottom=None, top=None):
     Q = cup_state(mp, n, L, top or std, axes); G = comb_metric(mp, n, L, axes)
     return (Q * G % p * V % p).reshape(-1, K).sum(axis=0) % p
 
+# ----------------------------------------------------------------------------------------------
+# The sparse plat engine.  plat_closure_general stores the state as a dense tensor over the full product of the comb
+# label ranges; on 2b strands only a fraction of those label sequences is admissible (at n = 10: about 1/3, 1/12,
+# 1/74, 1/642 of them for b = 3, 4, 5, 6).  plat_closure_sparse runs the same closure on the admissible sequences
+# only: a state is an (ns, K) array of values on the rows of S, the (ns, L-3) array of admissible free labels
+# c_1 .. c_{L-3}.  A letter +-k acts on the column of c_{k-1}: the states are grouped by the pair of neighbours
+# (c_{k-2}, c_k) and, inside a group, by all their other labels, and each group is one batched product with the
+# generator block of generator_blocks_batch.  The cup and cap vectors are products of cup amplitudes along the peel
+# plan of the pairing (cup_plan), and the metric is the Kauffman-Lins norm of each sequence (comb_metric).  The sum
+# over the sequences of cap vector x metric x state is the closure, the same number as plat_closure_general.
+#
+# direct = True computes every 6j entry {x n y; n z e} of a family from its tetrahedron (sixj_families_direct) instead
+# of by the three-term row recurrence, and acts by sigma_1 through the generator block of the vacuum pair (0, c_1)
+# instead of the twist: every letter by its generator block from directly computed 6j entries, and the cup amplitudes
+# by direct recoupling, the form in which the plat engine is to be mirrored in Lean (no recurrence to prove).  The values
+# are the same field elements either way; the switch is MJ_PLAT_SIXJ=direct, or the argument.
+
+PLAT_SIXJ = _os.environ.get('MJ_PLAT_SIXJ', 'fast').lower()                 # 'fast' (recurrence) or 'direct'
+PLAT_ENGINE = _os.environ.get('MJ_PLAT_ENGINE', 'auto').lower()             # 'auto', 'dense' or 'sparse'
+PLAT_STATE_ENTRIES = int(float(_os.environ.get('MJ_PLAT_ENTRIES', '4e7')))  # int64 entries of a sparse state per batch
+PLAT_DENSE_STATES = int(float(_os.environ.get('MJ_PLAT_DENSE', '4096')))     # dense label tensor size above which
+                                                                            # 'auto' takes the sparse engine at b = 2
+
+def sixj_families_direct(mp, pairs, n, tuple_budget=200000):
+    """{(x, z): (ys, es, F)} with F[y, e] = recouple(x, n, y, n, z, e) = Tet[x z y; n n e] Delta_e / (theta(x, z, e)
+    theta(n, n, e)) computed entry by entry: every tetrahedron of a group of families in one tet_batch (no bound on the
+    length of its alternating sum), the column factors in one batched inversion.  The same labels and the same values
+    as sixj_families_batch, without the row recurrence."""
+    p = mp.p; K = mp.K; out = {}; specs = []; seen = set()
+    for (x, z) in pairs:
+        if (x, z) in seen: continue
+        seen.add((x, z))
+        ys = [y for y in range((x + n) % 2, min(x, z) + n + 1, 2) if adm(x, n, y) and adm(y, n, z)]
+        es = [e for e in range(0, min(2 * n, x + z) + 1, 2) if adm(n, n, e) and adm(x, e, z)]
+        if not ys or not es: out[(x, z)] = (ys, es, np.zeros((len(ys), len(es), K), dtype=np.int64)); continue
+        specs.append((x, z, ys, es))
+    i = 0
+    while i < len(specs):
+        batch, count = [], 0
+        while i < len(specs) and (not batch or count + len(specs[i][2]) * len(specs[i][3]) <= tuple_budget):
+            batch.append(specs[i]); count += len(specs[i][2]) * len(specs[i][3]); i += 1
+        lab = np.array([(x, z, y, n, n, e) for (x, z, ys, es) in batch for y in ys for e in es], dtype=np.int64)
+        vals, ok = tet_batch(mp, lab, kmax_allowed=1 << 30)
+        assert ok[vals.any(axis=1)].all()
+        cf = np.array([(x, z, e) for (x, z, ys, es) in batch for e in es], dtype=np.int64)
+        th = theta_batch(mp, cf[:, 0], cf[:, 1], cf[:, 2]) * theta_batch(mp, np.full(len(cf), n), np.full(len(cf), n), cf[:, 2]) % p
+        colf = delta_batch(mp, cf[:, 2]) * inv_vec(th, p) % p
+        off = cpos = 0
+        for (x, z, ys, es) in batch:
+            B, Bp = len(ys), len(es)
+            F = vals[off:off + B * Bp].reshape(B, Bp, K) * colf[cpos:cpos + Bp][None] % p
+            out[(x, z)] = (ys, es, F); off += B * Bp; cpos += Bp
+    return out
+
+def cup_amplitudes_direct(mp, n, x, ys):
+    """cup_amplitudes with the 6j entry computed directly: A(x, y) = theta(x,0,x) theta(n,n,0) / Delta_0 *
+    recouple(x, n, y, n, x, 0) * Delta_y / (theta(x,n,y) theta(y,n,x))."""
+    out = np.zeros((len(ys), mp.K), dtype=np.int64)
+    w0 = mp.mul(mp.mul(mp.theta(x, 0, x), mp.theta(n, n, 0)), mp.Delta_inv(0))
+    for b, y in enumerate(ys):
+        if not adm(x, n, y): continue
+        Dy = mp.mul(mp.Delta(y), mp.inv(mp.mul(mp.theta(x, n, y), mp.theta(y, n, x))))
+        out[b] = mp.mul(mp.mul(mp.recouple(x, n, y, n, x, 0), w0), Dy)
+    return out
+
+_PLAT_SEQ = {}
+def admissible_sequences(n, L):
+    """The admissible free comb labels (c_1, ..., c_{L-3}) of L = 2b strands of colour n, as an (ns, L-3) int64 array in
+    lexicographic order: c_0 = n, (c_{k-1}, n, c_k) admissible, c_k <= min((k+1) n, (L-1-k) n), and (c_{L-3}, n, n)
+    admissible (c_{L-2} = n, c_{L-1} = 0).  Built column by column; cached per (n, L)."""
+    key = (n, L)
+    if key in _PLAT_SEQ: return _PLAT_SEQ[key]
+    S = np.zeros((1, 0), dtype=np.int64); prev = np.array([n], dtype=np.int64)
+    for k in range(1, L - 2):
+        hi = min((k + 1) * n, (L - 1 - k) * n)
+        lo_ = np.abs(prev - n); up = np.minimum(prev + n, hi)
+        cnt = np.maximum((up - lo_) // 2 + 1, 0)
+        rep = np.repeat(np.arange(len(prev)), cnt)
+        offs = np.arange(int(cnt.sum())) - np.repeat(np.cumsum(cnt) - cnt, cnt)
+        c = lo_[rep] + 2 * offs
+        S = np.concatenate([S[rep], c[:, None]], axis=1); prev = c
+    keep = np.array([adm(int(c), n, n) for c in prev], dtype=bool) if len(prev) else np.zeros(0, dtype=bool)
+    S = np.ascontiguousarray(S[keep])
+    if len(_PLAT_SEQ) > 8: _PLAT_SEQ.clear()
+    _PLAT_SEQ[key] = S
+    return S
+
+def _seq_col(S, k, n, L):
+    """The comb label c_k of every sequence: 0 at k = -1 (vacuum) and k = L-1 (root), n at k = 0 and k = L-2."""
+    if k == -1 or k == L - 1: return np.zeros(len(S), dtype=np.int64)
+    if k == 0 or k == L - 2: return np.full(len(S), n, dtype=np.int64)
+    return S[:, k - 1]
+
+def _pair_lookup(a, b):
+    """(unique (a, b) pairs of non-negative labels as a list of int tuples, index of each row's pair)."""
+    R = int(max(a.max(initial=0), b.max(initial=0))) + 1
+    u, inv = np.unique(a.astype(np.int64) * R + b, return_inverse=True)
+    return [(int(v) // R, int(v) % R) for v in u], inv.reshape(-1)
+
+def _row_ids(A):
+    """Group index of every row of the label array A (equal rows, equal index): one integer key per row in mixed
+    radix when it fits in int64, else numpy's row-wise unique."""
+    if A.shape[1] == 0: return np.zeros(len(A), dtype=np.int64)
+    R = int(A.max(initial=0)) + 1
+    if A.shape[1] * np.log2(R) < 62:
+        key = np.zeros(len(A), dtype=np.int64)
+        for j in range(A.shape[1]): key = key * R + A[:, j]
+        return np.unique(key, return_inverse=True)[1].reshape(-1)
+    return np.unique(A, axis=0, return_inverse=True)[1].reshape(-1)
+
+_PLAT_PAIRS = {}
+def _seq_pairs(S, k1, k2, n, L):
+    """_pair_lookup of the comb labels c_k1, c_k2 of the admissible sequences S = admissible_sequences(n, L), cached."""
+    key = (n, L, k1, k2)
+    if key not in _PLAT_PAIRS:
+        if len(_PLAT_PAIRS) > 256: _PLAT_PAIRS.clear()
+        _PLAT_PAIRS[key] = _pair_lookup(_seq_col(S, k1, n, L), _seq_col(S, k2, n, L))
+    return _PLAT_PAIRS[key]
+
+def cup_vector_sparse(mp, n, L, matching, S, direct=False):
+    """<comb sequence | cups of `matching`> for every row of S: the product, over the peel plan of the pairing, of the
+    cup amplitude A(c_source, c_free), times [c_forced = c_source] (cup_state on the admissible sequences)."""
+    p = mp.p; ns = len(S)
+    V = np.ones((ns, mp.K), dtype=np.int64); alive = np.ones(ns, dtype=bool)
+    amp = cup_amplitudes_direct if direct else cup_amplitudes
+    for f, s, d in cup_plan([frozenset(x) for x in matching], L):
+        alive &= _seq_col(S, d, n, L) == _seq_col(S, s, n, L)
+        pairs, inv = _seq_pairs(S, s, f, n, L)
+        byx = {}
+        for (x, y) in pairs: byx.setdefault(x, []).append(y)
+        tab = {}
+        for x, ys in byx.items():
+            A = amp(mp, n, x, ys)
+            for t, y in enumerate(ys): tab[(x, y)] = A[t]
+        V = V * np.stack([tab[pr] for pr in pairs])[inv] % p
+    V[~alive] = 0
+    return V
+
+def metric_vector_sparse(mp, n, L, S):
+    """The Kauffman-Lins norm Delta_n prod_{k=1}^{L-2} theta(c_{k-1}, n, c_k) / Delta_{c_k} of every row of S."""
+    p = mp.p; G = np.tile(mp.Delta(n) % p, (len(S), 1))
+    for k in range(1, L - 1):
+        pairs, inv = _seq_pairs(S, k - 1, k, n, L)
+        f = np.stack([mp.mul(mp.theta(x, n, y), mp.Delta_inv(y)) for x, y in pairs])
+        G = G * f[inv] % p
+    return G
+
+_PLAT_AXES = {}
+def _letter_groups(S, k, n, L):
+    """For a letter +-k (2 <= k <= L-2): the sequences grouped by their neighbour pair (x, z) = (c_{k-2}, c_k), and
+    inside a pair by all labels other than c_{k-1}: a list of (x, z, rows of S, group index of each, groups, c_{k-1}
+    of each).  Cached per (n, L, k)."""
+    key = (n, L, k)
+    if key in _PLAT_AXES: return _PLAT_AXES[key]
+    ya = k - 2
+    rowid = _row_ids(np.delete(S, ya, axis=1))
+    pairs, pinv = _seq_pairs(S, k - 2, k, n, L)
+    order = np.argsort(pinv, kind='stable'); cuts = np.cumsum(np.bincount(pinv, minlength=len(pairs)))[:-1]
+    out = []
+    for (a, c), sel in zip(pairs, np.split(order, cuts)):
+        ur, inv = np.unique(rowid[sel], return_inverse=True)
+        out.append((a, c, sel, inv.reshape(-1), len(ur), S[sel, ya]))
+    if len(_PLAT_AXES) > 64: _PLAT_AXES.clear()
+    _PLAT_AXES[key] = out
+    return out
+
+def plat_closure_sparse(mp, word, b, n, bottom=None, top=None, direct=None):
+    """plat_closure_general on the admissible comb label sequences only (see above): the same number, with memory
+    and time proportional to the admissible count.  direct (default MJ_PLAT_SIXJ == 'direct'): direct 6j families and
+    sigma_1 by its generator block.  The points are split into batches when the
+    state (sequences x points) would exceed MJ_PLAT_ENTRIES int64 entries."""
+    if direct is None: direct = PLAT_SIXJ == 'direct'
+    if b == 1: return plat_closure_general(mp, word, 1, n, bottom, top)
+    p = mp.p; K = mp.K; L = 2 * b
+    for l in word:
+        if not 1 <= abs(l) <= L - 1: raise ValueError("letter %d outside 1..%d on %d strands" % (l, L - 1, L))
+    S = admissible_sequences(n, L); ns = len(S)
+    if ns * K > PLAT_STATE_ENTRIES and K > 1:
+        step = max(1, PLAT_STATE_ENTRIES // max(ns, 1))
+        parts = []
+        for s in range(0, K, step):
+            sub = ModPoints(p, mp.a[s:s + step])
+            if hasattr(mp, 'qftab_L'): sub.qftab_L = mp.qftab_L
+            parts.append(plat_closure_sparse(sub, word, b, n, bottom, top, direct))
+        return np.concatenate(parts)
+    std = [(2 * i + 1, 2 * i + 2) for i in range(b)]
+    V = cup_vector_sparse(mp, n, L, bottom or std, S, direct)
+    cache = {}
+    def blocks(pairs, s):
+        need = [pr for pr in pairs if pr + (s,) not in cache]
+        if need:
+            for pr, v in generator_blocks_batch(mp, need, n, s, direct=direct).items(): cache[pr + (s,)] = v
+    for letter in word:
+        k = abs(letter); s = 1 if letter > 0 else -1
+        if k == 1 and not direct:                           # strands 1, 2: the twist on c_1
+            cs = np.unique(S[:, 0])
+            tw = np.stack([mp.twist(n, n, int(c), s) for c in cs])
+            V = V * tw[np.searchsorted(cs, S[:, 0])] % p; continue
+        if k == 1 or k == L - 1:                            # c_{k-1} fixed (n): a 1 x 1 block per neighbour pair
+            pairs, inv = _seq_pairs(S, k - 2, k, n, L)
+            blocks(pairs, s)
+            fac = []
+            for pr in pairs:
+                ys, R = cache[pr + (s,)]
+                if R is None or not ys: fac.append(np.zeros(K, dtype=np.int64)); continue
+                assert ys == [n], (pr, ys)
+                fac.append(host(R)[:, 0, 0])
+            V = V * np.stack(fac)[inv] % p; continue
+        groups = _letter_groups(S, k, n, L)
+        blocks([(a, c) for a, c, _, _, _, _ in groups], s)
+        Vn = np.zeros_like(V)
+        for a, c, sel, inv, nr, ylab in groups:
+            ys, R = cache[(a, c, s)]
+            if R is None or not ys: continue
+            pos = np.full(max(ys) + 1, -1, dtype=np.int64); pos[ys] = np.arange(len(ys))
+            cols = pos[ylab]; assert (cols >= 0).all()
+            W = np.zeros((K, nr, len(ys)), dtype=np.int64)
+            W[:, inv, cols] = V[sel].T
+            out = host(matmul_dev(p, dev(W), R))            # out[r, y'] = sum_y W[r, y] R[y, y'] (row vectors)
+            Vn[sel] = out[:, inv, cols].T
+        V = Vn
+    Q = cup_vector_sparse(mp, n, L, top or std, S, direct); G = metric_vector_sparse(mp, n, L, S)
+    return (Q * G % p * V % p).sum(axis=0) % p
+
+def plat_dense_states(n, b):
+    """Size of plat_closure_general's state tensor per point (the product of the comb label ranges)."""
+    return int(np.prod([len(a) for a in comb_axes(n, 2 * b)])) if b >= 2 else 1
+
+def plat_engine_for(n, b, engine=None):
+    """Which plat engine plat_closure runs: MJ_PLAT_ENGINE / engine 'dense' or 'sparse', else ('auto') the sparse one
+    for b >= 3 or a dense state above MJ_PLAT_DENSE labels per point, the dense one otherwise (b <= 2: small)."""
+    engine = (engine or PLAT_ENGINE)
+    if engine in ('dense', 'sparse'): return engine
+    return 'sparse' if b >= 3 or plat_dense_states(n, b) > PLAT_DENSE_STATES else 'dense'
+
+def plat_closure(mp, word, b, n, bottom=None, top=None, engine=None, direct=None):
+    """The plat closure <caps | word | cups> on 2b strands of colour n, by the engine plat_engine_for picks.  Direct 6j
+    families (direct, or MJ_PLAT_SIXJ=direct) are a sparse-engine switch, so they force the sparse engine."""
+    if direct is None: direct = PLAT_SIXJ == 'direct'
+    if direct or plat_engine_for(n, b, engine) == 'sparse': return plat_closure_sparse(mp, word, b, n, bottom, top, direct)
+    return plat_closure_general(mp, word, b, n, bottom, top)
+
 def matmul_mod(p, X, Y):
     """Batched (…,B,C)@(…,C,D) over GF(p), choosing the cheapest exact route for this prime and inner dimension.
 
@@ -1115,7 +1366,11 @@ def plat_closure_mod(mp, word, n):
     return mp.mul(v0, mp.mul(mp.Delta(n), mp.Delta(n)))
 
 def markov_closure_mod(mp, word, m, n):
+    """(slow reference) The Markov closure of an m-strand braid, colour n: sum_j Delta_j tr rho_j(beta) for m <= 3; for
+    m >= 4 the dense plat engine on the same word with nested cups and caps (markov_to_plat), the same closure."""
     total = np.zeros(mp.K, dtype=np.int64)
+    if m >= 4:
+        return plat_closure_general(mp, word, m, n, nested_pairing(m), nested_pairing(m))
     if m == 1: return mp.Delta(n)
     if m == 2:
         for j in range(0, 2 * n + 1, 2):
@@ -1150,6 +1405,136 @@ def markov_closure_mod(mp, word, m, n):
     return total
 
 # ----------------------------------------------------------------------------------------------
+# Markov closures on any number of strands, as plats.  The Markov closure of an m-strand braid is the plat closure of
+# the SAME word on 2m strands with nested cups and caps, bottom = top = (i, 2m+1-i): strand i leaves the top of the
+# braid, its cap takes it to position 2m+1-i, it runs straight down to the right of the braid (the letters only touch
+# strands 1..m) and its cup brings it back to i.  The same diagram, the same crossings, the same blackboard framing:
+# every braid strand points up, so the writhe is the exponent sum, and b = m (lean/JonesRec: Plat.ofBraid).  So the
+# plat engine evaluates any m-strand braid; the 3-strand Markov engine (markov_closure_fast) stays the 3-strand path.
+
+def nested_pairing(m):
+    """The nested cups (and caps) of the Markov closure on m strands drawn as a 2m-plat: (i, 2m+1-i), i = 1..m."""
+    return [[i, 2 * m + 1 - i] for i in range(1, m + 1)]
+
+def markov_to_plat(word, m):
+    """The 2m-plat of the Markov closure of the m-strand braid `word`: {'b': m, 'bottom', 'top' (nested), 'writhe'
+    (the exponent sum)}.  Letters must be in 1..m-1."""
+    if m < 1 or not all(1 <= abs(l) <= m - 1 for l in word):
+        raise ValueError("a braid on %d strands has letters in 1..%d: %s" % (m, m - 1, word))
+    return {'b': m, 'bottom': nested_pairing(m), 'top': nested_pairing(m), 'writhe': sum(1 if l > 0 else -1 for l in word)}
+
+def _plat_step(pos, letter):
+    k = abs(letter)
+    return k + 1 if pos == k else (k if pos == k + 1 else pos)
+
+def plat_traverse(word, bottom, top, L):
+    """Walk the plat closure of an L-strand word with cups `bottom` and caps `top`: (components, orient), orient[(t, i)]
+    = +1 (up) or -1 (down) for the strand segment at position i between letters t-1 and t (t = 0 bottom, |w| top).
+    Each component is entered at its smallest bottom point, going up (so every strand of a Markov closure drawn as a
+    nested plat points up)."""
+    W = len(word); bm = {}; tm = {}
+    for a, b in bottom: bm[a] = b; bm[b] = a
+    for a, b in top: tm[a] = b; tm[b] = a
+    if sorted(bm) != list(range(1, L + 1)) or sorted(tm) != list(range(1, L + 1)):
+        raise ValueError("the pairings must cover 1..%d: %s, %s" % (L, bottom, top))
+    orient = {}; comps = 0
+    for start in range(1, L + 1):
+        if (0, start) in orient: continue
+        comps += 1; level, pos, d = 0, start, 1
+        while (level, pos) not in orient:
+            orient[(level, pos)] = d
+            if d == 1:
+                if level == W: pos = tm[pos]; d = -1
+                else: pos = _plat_step(pos, word[level]); level += 1
+            else:
+                if level == 0: pos = bm[pos]; d = 1
+                else: level -= 1; pos = _plat_step(pos, word[level])
+    assert len(orient) == L * (W + 1)
+    return comps, orient
+
+def plat_writhe_general(word, bottom, top, L):
+    """Writhe of the plat closure with any non-crossing pairings (a knot, or a link oriented by plat_traverse): a
+    positive letter is a positive crossing when both strands run the same way (plat_writhe's convention)."""
+    comps, orient = plat_traverse(word, bottom, top, L)
+    return sum((1 if l > 0 else -1) * (1 if orient[(i, abs(l))] == orient[(i, abs(l) + 1)] else -1)
+               for i, l in enumerate(word))
+
+def is_plat_knot(word, bottom, top, L):
+    """The scope test of a plat presentation: L even, letters in 1..L-1, both pairings non-crossing perfect matchings of
+    1..L (cup_plan peels them), and the closure has one component."""
+    if L < 2 or L % 2 or not all(1 <= abs(l) <= L - 1 for l in word): return False
+    for pr in (bottom, top):
+        if sorted(x for q in pr for x in q) != list(range(1, L + 1)) or any(len(q) != 2 for q in pr): return False
+        try: cup_plan([frozenset(q) for q in pr], L)
+        except ValueError: return False
+    return plat_traverse(word, bottom, top, L)[0] == 1
+
+def word_perm_m(word, m):
+    """The permutation of an m-braid word (letter +-k swaps positions k, k+1), as the image tuple of (0, ..., m-1)."""
+    pos = list(range(m))
+    for l in word:
+        k = abs(l) - 1; pos[k], pos[k + 1] = pos[k + 1], pos[k]
+    return tuple(pos)
+
+def is_knot_word_m(word, m):
+    """Lean's IsKnotWordM (m = k + 1 strands): letters in 1..m-1 and the permutation of the word is one m-cycle, so the
+    Markov closure has one component.  At m = 3 this is is_knot_word3."""
+    if m < 1 or not all(1 <= abs(l) <= m - 1 for l in word): return False
+    perm = word_perm_m(word, m); i, length = perm[0], 1
+    while i != 0: i = perm[i]; length += 1
+    return length == m
+
+def sAM(word, m):
+    """Circles of the all-A state of the Markov (trace) closure of the m-braid `word`: the mirror of Lean's
+    sAM (m - 1) w (lean/JonesRec/Recon/Le/StatesM.lean: stateCirclesM, the smoothings stacked first letter at the
+    bottom, then all m strands closed).  It is also the all-A circle count of the nested 2m-plat the engine evaluates
+    (sAM_plat; skein/test_mstrand.py checks the two agree)."""
+    return state_circles(word, m, 'markov', True)
+
+def sBM(word, m):
+    """Circles of the all-B state of the Markov closure (Lean's sBM)."""
+    return state_circles(word, m, 'markov', False)
+
+def sAM_plat(word, m, allA=True):
+    """The all-A (allA) or all-B circle count of the nested 2m-plat of the m-braid (markov_to_plat)."""
+    return state_circles(word, 2 * m, 'plat2b', allA, nested_pairing(m), nested_pairing(m))
+
+def le_window_m(word, m, n, wr=None):
+    """Le's centred A-window of the m-strand Markov closure (the plan's leLoM, leHiM): with k = |w| and wr the exponent sum,
+    hi = k n^2 + 2n(sAM - 1) - wr(n^2 + 2n), lo = -k n^2 - 2n(sBM - 1) - wr(n^2 + 2n); returns (lo, hi).  At m = 3 it
+    is le_window_a(word, 3, 'markov', ...) (sAM = sA, sBM = sB)."""
+    if wr is None: wr = sum(1 if l > 0 else -1 for l in word)
+    k = len(word); f = wr * (n * n + 2 * n)
+    return -k * n * n - 2 * n * (sBM(word, m) - 1) - f, k * n * n + 2 * n * (sAM(word, m) - 1) - f
+
+def closure_engine(route, m, fast=True, n=0):
+    """The name of the closure engine residue_values / jones_at_points run for (route, m) at colour n (recorded with
+    every run)."""
+    def plat(b):
+        if b == 1: return 'plat_closure_general'
+        if PLAT_SIXJ == 'direct': return 'plat_closure_sparse (direct 6j)'
+        return 'plat_closure_%s' % ('sparse' if plat_engine_for(n, b) == 'sparse' else 'general')
+    if route == 'plat': return 'plat_closure_fast' if fast else 'plat_closure_mod'
+    if route == 'plat2b': return plat(m // 2) if fast else 'plat_closure_general'
+    if m == 3: return 'markov_closure_fast' if fast else 'markov_closure_mod'
+    if not fast: return 'markov_closure_mod' if m <= 2 else 'nested plat, plat_closure_general'
+    return 'nested plat, ' + plat(m)
+
+def closure_values(mp, word, m, route, n, pres=None, fast=True):
+    """The unnormalised closure (bracket with n-coloured strands, no framing correction) at the points of mp, by route:
+    'plat' the 4-plat (plat_closure_fast), 'plat2b' the 2b-plat (m = 2b) with pres's pairings (plat_closure), 'markov'
+    the m-strand Markov closure: markov_closure_fast at m = 3, the nested 2m-plat (markov_to_plat, plat_closure) at any
+    other m.  fast = False takes the v1 / dense reference closures."""
+    if route == 'plat': return plat_closure_fast(mp, word, n) if fast else plat_closure_mod(mp, word, n)
+    if route == 'plat2b':
+        pres = pres or {}
+        f = plat_closure if fast else plat_closure_general
+        return f(mp, word, m // 2, n, pres.get('bottom'), pres.get('top'))
+    if m == 3: return markov_closure_fast(mp, word, n) if fast else markov_closure_mod(mp, word, 3, n)
+    if not fast: return markov_closure_mod(mp, word, m, n)
+    P = markov_to_plat(word, m)
+    return plat_closure(mp, word, m, n, P['bottom'], P['top'])
+
 def plat_writhe(word, m=4):
     L = len(word)
     def step(pos, letter):
@@ -1251,7 +1636,8 @@ def generic_K(N, b=3):
 def closure_bridges(route, m):
     """The number of bridges b of the closure the engine evaluates, for generic_K: route 'plat' is the 4-plat (b = 2),
     'plat2b' a 2b-plat on m = 2b strands, 'markov' an m-strand Markov closure, which is the plat closure of the same
-    word on 2m strands with nested cups and caps (b = m: 3 for the 3-strand engine, 2 for a 2-strand braid)."""
+    word on 2m strands with nested cups and caps (b = m: 3 for the 3-strand engine; every other m is evaluated as that
+    nested plat, closure_values)."""
     if route == 'plat': return 2
     if route == 'plat2b': return m // 2
     return m
@@ -1292,9 +1678,7 @@ def residue_values(word, m, n_colour, route, pi, count, seed, chunk, fast, pres)
     Pvals = []; q_pts = []
     for s in range(0, len(pts), chunk):
         mp = ModPoints(pi, pts[s:s + chunk])
-        if route == 'plat': val = plat_closure_fast(mp, word, n_colour) if fast else plat_closure_mod(mp, word, n_colour)
-        elif route == 'plat2b': val = plat_closure_general(mp, word, m // 2, n_colour, pres.get('bottom'), pres.get('top'))
-        else: val = markov_closure_fast(mp, word, n_colour) if (fast and m == 3) else markov_closure_mod(mp, word, m, n_colour)
+        val = closure_values(mp, word, m, route, n_colour, pres, fast)
         J = mp.mul(val, mp.apow(-w * n_colour * (n_colour + 2)))
         if (n_colour * (w + 1)) % 2: J = mp.neg(J)
         P = mp.mul(J, mp.inv(mp.qint(N)))
@@ -1423,6 +1807,29 @@ def le_window_a(word, m, route, n, wr, bottom=None, top=None):
     k = len(word); f = wr * (n * n + 2 * n)
     sA = state_circles(word, m, route, True, bottom, top); sB = state_circles(word, m, route, False, bottom, top)
     return -k * n * n - 2 * n * (sB - 1) - f, k * n * n + 2 * n * (sA - 1) - f
+
+def first_window_a(word, m, route, n, wr, bottom=None, top=None):
+    """The A-window a run interpolates on first (Le's centred window of the closure actually evaluated): le_window_a
+    for the 3-strand Markov closure and for plats, le_window_m (the nested plat's circle counts, Lean's leLoM / leHiM)
+    for a Markov closure on m != 3 strands."""
+    if route == 'markov' and m != 3: return le_window_m(word, m, n, wr)
+    return le_window_a(word, m, route, n, wr, bottom, top)
+
+def presentation_record(word, m, route, pres=None):
+    """The diagram a run evaluates, as recorded at the top of an --out file: kind 'markov' (m strands; for m != 3 the
+    nested 2m-plat of markov_to_plat) or 'plat' (2b strands, with its cups and caps), the writhe used, whether it is a
+    knot, the number of bridges b of the closure evaluated.  Informational: the resume rule compares word, strands,
+    route and plat only."""
+    if route == 'markov':
+        rec = {'kind': 'markov', 'strands': m, 'word': list(word), 'writhe': sum(1 if l > 0 else -1 for l in word),
+               'knot': is_knot_word_m(word, m), 'bridges': closure_bridges(route, m)}
+        if m != 3: rec.update(L=2 * m, bottom=nested_pairing(m), top=nested_pairing(m), source='markov_to_plat (nested)')
+        return rec
+    bot = (pres or {}).get('bottom') or [[1, 2], [3, 4]]; top = (pres or {}).get('top') or [[1, 2], [3, 4]]
+    L = 4 if route == 'plat' else m
+    return {'kind': 'plat', 'L': L, 'word': list(word), 'bottom': bot, 'top': top, 'writhe': closure_writhe(word, route, pres),
+            'knot': is_plat_knot(word, bot, top, L), 'bridges': closure_bridges(route, m),
+            'source': 'two-bridge (4-plat)' if route == 'plat' else 'plat2b'}
 
 def le_window_q(loA, hiA):
     """An A-window in q = A^-4 (A-exponent e <-> q-exponent -e/4): [ceil(-hi/4), floor(-lo/4)] (Lean's qLo, qHi;
@@ -1681,7 +2088,14 @@ if __name__ == '__main__':
         p_, q_ = BRIDGE[args.bridge] if args.bridge in BRIDGE else [int(x) for x in args.bridge.split()]
         word = plat_word(cont_frac_odd(p_, q_)); m = 4; route = 'plat'
     else:
-        word = [int(x) for x in args.braid.split()]; m = args.strands or max(abs(x) for x in word) + 1; route = 'markov'
+        word = [int(x) for x in args.braid.split()]; m = args.strands or max([abs(x) for x in word] + [0]) + 1; route = 'markov'
+        if m < 1 or not all(1 <= abs(l) <= m - 1 for l in word):
+            print("--braid: a braid on %d strands has letters in 1..%d (got %s)" % (m, m - 1, word), file=sys.stderr); sys.exit(2)
+        if m != 3:
+            pp = markov_to_plat(word, m)
+            print("Markov closure on %d strands, evaluated as the nested %d-plat (b = %d, cups and caps (i, %d-i)), writhe "
+                  "%d; %s" % (m, 2 * m, m, 2 * m + 1, pp['writhe'], 'a knot (one %d-cycle)' % m if is_knot_word_m(word, m)
+                              else 'not a knot (the permutation is not one %d-cycle)' % m), flush=True)
     c = args.crossings or len(word)
     qd = [int(x) for x in args.qdeg.split(',')] if args.qdeg else None
     wr = closure_writhe(word, route, pres)
@@ -1690,7 +2104,10 @@ if __name__ == '__main__':
     eng = engine_switches(args.slow); eng_ok = engine_pinned(args.slow)
     if args.certify:
         why = []
-        if not scope: why.append('the word is not a 3-strand knot word on the braid (markov) route, which is the scope of the Lean theorem')
+        if route == 'markov' and m != 3:
+            why.append('a braid on %d strands: certification is enabled for 3 strands only so far (the m-strand chain is '
+                       'not assembled in Lean yet)' % m)
+        elif not scope: why.append('the word is not a 3-strand knot word on the braid (markov) route, which is the scope of the Lean theorem')
         if args.slow: why.append('--slow (the v1 closures are not the engine Lean specifies)')
         if not SIXJ_FAST: why.append('MJ_SIXJ=slow')
         if MJ_BACKEND != 'numpy': why.append('MJ_BACKEND=%s (certified runs use numpy)' % MJ_BACKEND)
@@ -1768,7 +2185,7 @@ if __name__ == '__main__':
         else:
             if qd: kind = 'qdeg'; lo, hi = qd[0] * N * N + qd[1] * N + qd[2], qd[3] * N * N + qd[4] * N + qd[5]
             elif args.sym_window: kind = 'sym'; E = degree_bound(N, c); lo, hi = -E, E
-            else: kind = 'le'; lo, hi = le_window_q(*le_window_a(word, m, route, n, wr, cups, caps))
+            else: kind = 'le'; lo, hi = le_window_q(*first_window_a(word, m, route, n, wr, cups, caps))
             out = run(lo, hi, PRIMES)
             if out is None and scope and kind == 'le':
                 msg = ("N=%d: interpolation FAILED on Le's centred window [%d, %d] for a 3-strand knot word.  That window is "
@@ -1803,7 +2220,7 @@ if __name__ == '__main__':
                  'qdeg': [min(P), max(P)], 'window': [lo, hi], 'window_kind': kind, 'generic_K': K, 'primes_used': used,
                  'certified': cert, 'cert_theorem': cert_theorem(kind) if cert else None, 'cert_conditions': conds,
                  'bound_bits': (2 * lean_coeff_bound(word, n, cert_level(kind))).bit_length() if scope else None,
-                 'backend': MJ_BACKEND, 'engine': eng}
+                 'backend': MJ_BACKEND, 'engine': dict(eng, closure=closure_engine(route, m, not args.slow, n))}
         if widen_factor: entry['widen_factor'] = widen_factor
         if args.certify: entry['lean_checked'] = lean_checked
         if prev is not None:
@@ -1816,7 +2233,8 @@ if __name__ == '__main__':
               N, dt, len(P), nprimes, hi - lo + 9, min(P), max(P), kind, lo, hi, ", CERTIFIED (%s)" % cert_theorem(kind) if cert else "",
               (", %d recurrence fallbacks" % FALLBACKS[0]) if FALLBACKS[0] else ""), flush=True)
         if args.out:
-            json.dump({'word': word, 'strands': m, 'route': route, 'values': results, **({'plat': pres} if pres else {})}, open(args.out, 'w'), indent=1)
+            json.dump({'word': word, 'strands': m, 'route': route, 'values': results, **({'plat': pres} if pres else {}),
+                       'presentation': presentation_record(word, m, route, pres)}, open(args.out, 'w'), indent=1)
     if status: sys.exit(status)
 
 # ----------------------------------------------------------------------------------------------
@@ -1839,9 +2257,7 @@ def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0, bottom=Non
             n = N - 1
             mp.cache = {k: v for k, v in mp.cache.items() if k[0] in ('apow', 'qint', 'qfact', 'qfacti', 'qftab', 'qinttab', 'qint_den_inv')}   # drop per-colour 6j/tet/theta entries, keep the tables that only grow
             mp.qftab_L = 3 * n + 4; qfact_tables(mp, mp.qftab_L)                                                   # one factorial table (and inversion) per colour
-            if route == 'plat': val = plat_closure_fast(mp, word, n)
-            elif route == 'plat2b': val = plat_closure_general(mp, word, m // 2, n, bottom, top)
-            else: val = markov_closure_fast(mp, word, n) if m == 3 else markov_closure_mod(mp, word, m, n)
+            val = closure_values(mp, word, m, route, n, {'bottom': bottom, 'top': top})
             J = mp.mul(val, mp.apow(-w * n * (n + 2)))
             if (n * (w + 1)) % 2: J = mp.neg(J)
             out[N - 1, s:s + chunk] = mp.mul(J, mp.inv(mp.qint(N)))

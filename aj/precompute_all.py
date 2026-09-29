@@ -48,7 +48,7 @@ for r in todo:
             if v is None: break
             db.put_honest(knot, N, parse(v['J_normalised_q']), source='skein engine', seconds=v.get('seconds'))
         NJ = len(db.honest(knot)); print("   honest values to N=%d (%.0fs)" % (NJ, time.time() - t0), flush=True)
-    J, meta = qholo.load_J(knot); mmax = 3 * a.nmax + 4
+    J, meta = qholo.load_J(knot); mmax = qholo.point_order(knot, a.nmax, meta)
     for p in qholo.PRIMES[:a.primes]:
         t1 = time.time(); pts = qholo.kauffman_points(p, a.points, mmax, seed=1)
         qholo.J_at_points(knot, J, meta, p, pts, a.nmax, 1, chunk=a.points, verbose=False)

@@ -124,13 +124,42 @@ def order_ok(qv, p, mmax):
         ok &= x != 1; x = x * qv % p
     return ok
 
+def knot_bridges(knot, meta=None):
+    """The number of bridges b of the closure the skein engine evaluates for `knot` (modjones.closure_bridges of its
+    route and strand count, from the store's knot_meta, else the values file, else the two-bridge table), or None when
+    the knot has no presentation here."""
+    import modjones as mj
+    route = strands = None
+    if meta is not None: strands, route = meta[1], meta[2]
+    if not route:
+        from jdb import JDB
+        m = JDB().knot_meta(knot) or {}
+        strands, route = m.get('strands'), m.get('route')
+    if not route:
+        for path in ('out/%s_cjones.json' % knot, 'out/ladder/%s_cjones.json' % knot):
+            if os.path.exists(path):
+                d = json.load(open(path)); strands, route = d.get('strands'), d.get('route'); break
+    if not route or route not in ('markov', 'plat', 'plat2b'):
+        return 2 if knot in mj.BRIDGE else None
+    return mj.closure_bridges(route, int(strands or (4 if route == 'plat' else 3)))
+
+def point_order(knot, nmax, meta=None):
+    """The point filter for colours up to nmax: no q with q^m = 1 for m <= this order.  3*nmax + 4 is the store's
+    historical filter; the skein engine needs no [k] = 0 up to modjones.generic_K(nmax, b) for a closure with b
+    bridges ((b+1)(nmax-1)+2 exceeds 3*nmax+4 for b >= 4, where the plat engine would otherwise meet a zero quantum
+    integer and raise), so the order is the larger of the two.  For b <= 3 it differs from 3*nmax+4 only through
+    generic_K's 4n+2 term, from nmax = 7 on; a stored point is dropped only if its q has an order in between."""
+    import modjones as mj
+    b = knot_bridges(knot, meta)
+    return max(3 * nmax + 4, mj.generic_K(nmax, b if b is not None else 3))
+
 def points_for(knot, p, count, nmax, seed=1):
     """A point set of the requested size that reuses what the store already holds.  Growing the colour count tightens the
     condition a point must satisfy, so stored points are re-validated rather than regenerated: those that survive are
     kept (only a q of small multiplicative order is dropped) and the deterministic stream tops the rest up.  This is what
     makes growth cheap -- a kept point needs only the colours it is missing, never the ones already computed."""
     from jdb import JDB
-    mmax = 3 * nmax + 4
+    mmax = point_order(knot, nmax)
     a_st, J_st = JDB().points(knot, p)
     keep = []
     if a_st is not None and a_st.shape[0]:
@@ -671,14 +700,14 @@ def cmd_precompute(a):
     overlap, and on Metal they lose the shader compiler outright ("Unable to load kernel ... MTLCompilerService is no
     longer active") and abort.  A Pool whose worker aborts in C++ never returns, so that failure used to hang the
     parent instead of reporting; ProcessPoolExecutor raises BrokenProcessPool instead."""
-    J, meta = load_J(a.knot); mmax = 3 * a.nmax + 4
+    J, meta = load_J(a.knot); mmax = point_order(a.knot, a.nmax, meta)
     # points_for, not kauffman_points: it re-validates and REUSES what the store already holds, deepest first, and
-    # only tops up from the deterministic stream.  kauffman_points regenerates from scratch against mmax = 3*nmax+4,
+    # only tops up from the deterministic stream.  kauffman_points regenerates from scratch against mmax = point_order(knot, nmax),
     # so a run at a different --nmax could pick a different set and recompute points already on disk.
     primes = PRIMES[:a.primes]
     chunk = a.chunk or a.points
     # The point stream is deterministic in (prime, seed, NMAX) -- not just (prime, seed), because kauffman_points
-    # rejects a point whose q has order below 3*nmax+4, so a larger nmax yields a different stream.  Shards must
+    # rejects a point whose q has order below point_order(knot, nmax), so a larger nmax yields a different stream.  Shards must
     # therefore agree on --nmax as well as --points, or they compute different point sets and merge into a union
     # that covers neither.  Given that, shard i of k takes every k-th point with no coordinator and no shared
     # state: the slices are disjoint and cover the set, and each point's colours are an immutable block, so the
@@ -740,7 +769,7 @@ def _precompute_one(args):
     knot, p, points, nmax = args[:4]; chunk = args[4] if len(args) > 4 else points
     budget = args[5] if len(args) > 5 else None; per = args[6] if len(args) > 6 else 1
     shard = args[7] if len(args) > 7 else None
-    J, meta = load_J(knot); mmax = 3 * nmax + 4
+    J, meta = load_J(knot); mmax = point_order(knot, nmax, meta)
     ap = shard_points(points_for(knot, p, points, nmax), shard)                 # reuse stored points
     J_at_points(knot, J, meta, p, ap, nmax, per, chunk=chunk, mem_budget=budget); return p
 

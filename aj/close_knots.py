@@ -63,7 +63,7 @@ for r in rows:
             else: note.append('Ahat failed'); open('out/close_%s_ahat.log' % knot, 'w').write(log)
         if (haveC and haveA) or attempt or not a.extend or nc >= a.extend: break
         # the box was empty or data-limited at these colours: extend the point sets once, then retry
-        t1 = time.time(); J, meta = qholo.load_J(knot); mmax = 3 * a.extend + 4
+        t1 = time.time(); J, meta = qholo.load_J(knot); mmax = qholo.point_order(knot, a.extend, meta)
         for p in qholo.PRIMES[:a.primes]:
             qholo.J_at_points(knot, J, meta, p, qholo.kauffman_points(p, a.points, mmax, seed=1), a.extend, 1, chunk=a.points, verbose=False)
         nc = colours(knot); note.append('extended to %d colours (%.0fs)' % (nc, time.time() - t1))
