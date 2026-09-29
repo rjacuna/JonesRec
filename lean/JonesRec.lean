@@ -87,3 +87,11 @@ import JonesRec.Recon.CoeffLin
 import JonesRec.Recon.LeCable
 import JonesRec.Recon.LeWindow
 import JonesRec.Recon.SharpSound
+import JonesRec.TL.KLJonesM
+import JonesRec.Recon.MStrand.Merge
+import JonesRec.Recon.MStrand.Cut
+import JonesRec.Recon.MStrand.BaseChange
+import JonesRec.Recon.MStrand.Integrality
+import JonesRec.Recon.MStrand.Bound
+import JonesRec.Recon.Le.CableFunctor
+import JonesRec.Recon.Le.PartialClosure

@@ -4,7 +4,7 @@
     sage -python tests/run.py --colours 12 --seconds 120 --knots 6_1,7_2
     sage -python tests/run.py --quick              # unit checks only, no external verifier
 
-Eight layers, cheapest first:
+Nine layers, cheapest first:
 
   unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py)
   solver     the general q-holonomic solver on sequences built from powers of q, with no knot anywhere near it, plus
@@ -19,6 +19,9 @@ Eight layers, cheapest first:
   sharp      the layer of the engine that ties a run to the Lean theorems: stored colours inside Le's centred
              window, the point filter against EngineGeneric, the run certificate and its all-points / lift checks,
              crt_lift against Lean's crtPair (skein/test_sharp.py; the Lean part is skipped with --skip-lean)
+  mstrand    the point filter for closures with any number of bridges b: generic_K(N, b) contains every quantum
+             integer the plat engine touches for b = 2..5, each route filters with its own b, and the one-bridge
+             plat (the unknot, b = 1) evaluates to Delta_n (skein/test_mstrand.py)
   external   stored colours against Sage's colored_jones_polynomial and against the exact Q(A) engine
              (skein/test_external.py)
   lean       the fast engine against its executable Lean specification, number for number at a point of GF(65537):
@@ -46,7 +49,8 @@ layers = [('unit', ['aj/test_pmbasis.py']), ('solver', ['aj/test_qhsolve.py']), 
 if not a.quick:
     layers += [('exact', ['skein/test_identities_exact.py'] + cols),
                ('points', ['skein/test_identities.py'] + cols),
-               ('sharp', ['skein/test_sharp.py'] + (['--skip-lean'] if a.skip_lean else []))]
+               ('sharp', ['skein/test_sharp.py'] + (['--skip-lean'] if a.skip_lean else [])),
+               ('mstrand', ['skein/test_mstrand.py'])]
     if not a.skip_external:
         layers += [('external', ['skein/test_external.py', '--seconds', str(a.seconds), '--knots', a.knots])]
     if not a.skip_lean:

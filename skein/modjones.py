@@ -894,8 +894,21 @@ def plat_closure_general(mp, word, b, n, bottom=None, top=None):
     """<caps| rho(word) |cups> for a 2b-strand braid word (letters +-k, 1 <= k <= 2b-1) with colour-n strands and
     arbitrary non-crossing cup / cap pairings (default: the adjacent pattern (1,2)(3,4)...).  Vector propagation in the
     left-comb fusion basis: sigma_1 and sigma_{2b-1} are diagonal, sigma_k acts on the label c_{k-1} inside the block
-    (c_{k-2}, c_k) through the general 6j family."""
+    (c_{k-2}, c_k) through the general 6j family.
+
+    b = 1 (two strands, one cup, one cap: the unknot, with a kink per letter +-1) has no free comb label, so it is
+    evaluated directly: the cup state is the vacuum c_1 = 0, sigma_1^{+-1} acts on it by the twist of (n, n; 0), and
+    the metric is Delta_n.  The empty word gives Delta_n."""
     p = mp.p; K = mp.K; L = 2 * b; nfree = L - 3
+    if b == 1:
+        for pr in (bottom, top):
+            if pr is not None and sorted(tuple(sorted(x)) for x in pr) != [(1, 2)]:
+                raise ValueError("a 2-strand plat has the one pairing (1, 2): %s" % (pr,))
+        v = mp.Delta(n) % p
+        for letter in word:
+            if abs(letter) != 1: raise ValueError("letter %d outside 1..1 on 2 strands" % letter)
+            v = mp.mul(v, mp.twist(n, n, 0, 1 if letter > 0 else -1))
+        return v
     std = [(2 * i + 1, 2 * i + 2) for i in range(b)]
     axes = comb_axes(n, L); idx = [{c: a for a, c in enumerate(ax)} for ax in axes]
     V = cup_state(mp, n, L, bottom or std, axes)
@@ -1219,24 +1232,41 @@ def lift_reduces(P, residues, primes, lo, hi):
         if any((P.get(e, 0) - r.get(e, 0)) % pi for e in range(lo, hi + 1)): return False
     return len(residues) == len(primes)
 
-def generic_K(N):
+def generic_K(N, b=3):
     """Order of the point filter: no accepted point has q^k = 1 (equivalently [k] = 0, given a^4 != 1) for k <= K.
-    3N+3 is the historical filter; 4n+2 (n = N-1) is where the engine's own factorial table reaches (tet_batch:
-    L = max b_j + 2 <= 4n+2), so a zero there could only crash the batched inversion.  Both contain Lean's
-    EngineGeneric order 3n+1 (lean_generic_K)."""
+    b is the number of bridges of the closure the engine evaluates: 3 for the 3-strand Markov closure (the default,
+    and the order used before b was an argument), 2 for the 4-plat and for a 2-strand Markov closure, m // 2 for a
+    2b-plat on m strands (closure_bridges).
+    3N+3 is the historical filter; 4n+2 (n = N-1) is where the engine's own factorial table reaches on 3 strands and
+    6-plats (tet_batch: L = max b_j + 2 <= 4n+2), so a zero there could only crash the batched inversion; (b+1)n+2 is
+    the largest [k] plat_closure_general touches on 2b strands for n >= 3 (measured for b = 2..6: its 6j families
+    need tetrahedra with b_j up to (b+1)n, and tet_batch builds the factorial table two further; for n <= 2 it touches
+    less).  For b <= 3 the third term never exceeds the other two, so the 3-strand, 4-plat and 6-plat filters are the
+    ones used before b was an argument, point for point.  All three contain Lean's EngineGeneric order 3n+1
+    (lean_generic_K).  This filter must also stay >= the order Lean's plat engine theorem assumes (platGenOrder b n,
+    not yet fixed): once that exists, take the max with it here, never less."""
     n = N - 1
-    return max(3 * N + 3, 4 * n + 2)
+    return max(3 * N + 3, 4 * n + 2, (b + 1) * n + 2)
+
+def closure_bridges(route, m):
+    """The number of bridges b of the closure the engine evaluates, for generic_K: route 'plat' is the 4-plat (b = 2),
+    'plat2b' a 2b-plat on m = 2b strands, 'markov' an m-strand Markov closure, which is the plat closure of the same
+    word on 2m strands with nested cups and caps (b = m: 3 for the 3-strand engine, 2 for a 2-strand braid)."""
+    if route == 'plat': return 2
+    if route == 'plat2b': return m // 2
+    return m
 
 def small_divisors(m, K):
     """Divisors d of m with 1 <= d <= K."""
     return [d for d in range(1, min(K, m) + 1) if m % d == 0]
 
-def points_for_prime(pi, N, count, seed, K=None):
+def points_for_prime(pi, N, count, seed, K=None, b=3):
     """count Kauffman points a of GF(pi) with distinct q = a^-4, a^4 != 1 and q^k != 1 for 1 <= k <= K (default
-    generic_K(N)).  The test runs over the divisors d <= K of pi - 1 only: if q^k = 1 for some k <= K then
-    d = ord(q) divides pi - 1 and d <= k, so checking q^d != 1 for those d is exactly the condition, and the accepted
-    points (hence the RNG stream) are those of the plain loop over k."""
-    if K is None: K = generic_K(N)
+    generic_K(N, b), b the bridges of the closure evaluated: closure_bridges).  The test runs over the divisors
+    d <= K of pi - 1 only: if q^k = 1 for some k <= K then d = ord(q) divides pi - 1 and d <= k, so checking q^d != 1
+    for those d is exactly the condition, and the accepted points (hence the RNG stream) are those of the plain loop
+    over k."""
+    if K is None: K = generic_K(N, b)
     divs = small_divisors(pi - 1, K)
     rng = random.Random(seed * 1000003 + pi)
     pts = []; qs = set()
@@ -1258,7 +1288,7 @@ def residue_values(word, m, n_colour, route, pi, count, seed, chunk, fast, pres)
     """(q points, values of P = J/[N]) at count accepted points of GF(pi)."""
     N = n_colour + 1
     w = closure_writhe(word, route, pres)
-    pts = points_for_prime(pi, N, count, seed)
+    pts = points_for_prime(pi, N, count, seed, b=closure_bridges(route, m))
     Pvals = []; q_pts = []
     for s in range(0, len(pts), chunk):
         mp = ModPoints(pi, pts[s:s + chunk])
@@ -1721,7 +1751,7 @@ if __name__ == '__main__':
             if bad: print("WARNING: the Lean check failed at N = %s" % bad, file=sys.stderr, flush=True)
     for N in todo:
         prev = results.get(str(N))
-        t0 = time.time(); n = N - 1; K = generic_K(N); widen_factor = None; primes = PRIMES
+        t0 = time.time(); n = N - 1; K = generic_K(N, closure_bridges(route, m)); widen_factor = None; primes = PRIMES
         FALLBACKS[0] = 0
         run = lambda lo, hi, primes, **kw: coloured_jones_mod(word, m, n, route, primes, lo, hi, chunk=args.chunk, jobs=args.jobs,
                                                               fast=not args.slow, pres=pres, **kw)
