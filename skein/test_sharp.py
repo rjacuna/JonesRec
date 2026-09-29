@@ -16,8 +16,9 @@ the point filter, the run certificate and its runtime checks, and the CRT lift.
               check or off the pinned engine; a corrupted residue, a corrupted lift and a wrong crt_lift are all
               caught; a --certify colour of 8_5 equals the stored one, on Le's window with the linear bound and on
               the crude window with the crude bound
-  main        the command line: the unwidened fallback is labelled 'sym'; in scope a failed interpolation on Le's
-              (proved) window raises; out of scope it still falls back
+  main        the command line: the unwidened fallback is labelled 'sym'; in scope (a 3-strand knot word, a plat knot
+              with the plat parity) a failed interpolation on Le's (proved) window raises; out of scope it still falls
+              back
   crt-lean    crt_lift against Lean's crtPair followed by symLift on the fixed inputs of Recon/Check.lean (run with
               `lean` directly, as aj/test_qhsolve.py does; needs the library built; --skip-lean skips it)
   window-lean the mirrors is_knot_word3, state_circles, le_window_a / le_window_q, crude_window_q, lean_generic_K and
@@ -239,8 +240,12 @@ def test_main():
         check("in scope, a failed interpolation on Le's window raises", r.returncode != 0 and 'RuntimeError' in r.stderr
               and 'jonesQ_supportedIn_le' in r.stderr and 'retrying' not in r.stdout)
         r = run_main(['--bridge', '4_1', '--nmin', '3', '--nmax', '3'], patch='le_window_q = lambda loA, hiA: (0, 0)')
+        ok = r.returncode != 0 and 'RuntimeError' in r.stderr and 'jonesQP_supportedIn_le' in r.stderr
+        check("a plat knot is in scope too (Recon/Le/WindowP.lean): it raises", ok, '' if ok else r.stdout[-200:])
+        r = run_main(['--bridge', '4_1', '--nmin', '3', '--nmax', '3'],
+                     patch='le_window_q = lambda loA, hiA: (0, 0)\nplat_scope = lambda *a: False')
         ok = r.returncode == 0 and "window sym" in r.stdout
-        check('out of scope (a plat) it still falls back', ok, '' if ok else r.stdout[-200:])
+        check('out of scope (a plat outside plat_scope) it still falls back', ok, '' if ok else r.stdout[-200:])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

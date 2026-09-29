@@ -15,9 +15,10 @@ Fast path (default):
     circle counts sA, sB of the all-A / all-B states of the closure actually evaluated (le_window_a), about half the
     points of the symmetric breadth window [-E, E] (--sym-window); an explicit window with --qdeg.  For a 3-strand
     knot word the centred window is a theorem (lean/JonesRec/Recon/LeWindow.lean: jonesQ_supportedIn_le), and so is it
-    for a knot word on any other number of strands (Recon/Le/WindowM.lean: jonesQM_supportedIn_le), so a failed
-    interpolation there means the engine is wrong, and it raises (LE_FAILURE_RAISES).  Elsewhere (plats, links) the
-    window is a heuristic: on failure the run falls back to the symmetric window
+    for a knot word on any other number of strands (Recon/Le/WindowM.lean: jonesQM_supportedIn_le) and, as
+    [qLoP, qHiP], for a plat knot with the plat parity (Recon/Le/WindowP.lean: jonesQP_supportedIn_le), so a failed
+    interpolation there means the engine is wrong, and it raises (LE_FAILURE_RAISES).  Elsewhere (links, and plats
+    outside that scope) the window is a heuristic: on failure the run falls back to the symmetric window
     (window_kind 'sym'), then to it widened 2x, 4x, 8x ('widened').
 
 Braids on any number of strands: --braid W --strands m evaluates the Markov closure of W.  At m = 3 that is the
@@ -55,14 +56,22 @@ SharpSoundM.lean and proves Valid k w, IsKnotWordM k w, qLoM / qHiM, each prime,
 2 * jonesCoeffBoundLinM k w n < prod p.  That the Python plat engine computes EngineP.jones is tested
 (skein/test_lean_engine.py), not proved, as for the 3-strand engine.
 
-Plats (--bridge: the two-bridge 4-plat; --plat2b: spherogram's 2b-plat with any non-crossing cups and caps) are not
-certified: Lean has the plat engine EngineP and its Kauffman-Lins theorem, but not yet the polynomial, window and bound
-layers for plats, so --certify refuses these routes (PLAT_CERTIFY_REFUSAL).  --engine-mirror (implied by --certify)
-runs every plat closure on the sparse plat engine with the direct 6j families, EngineP's algorithm; without it the
-4-plat runs plat_closure_fast, the recurrence-based BraidRep engine (the same values: skein/test_plat_cert.py).  The
-plat mirrors a certified run will use are written (le_window_p, crude_window_p, lean_coeff_bound_p, plat_eword; the
-plat data plat_writhe_general, plat_anti, loops_bt of Engine/Plat/Data.lean), and a --plat2b presentation whose
-recorded writhe is not the orientation walk's is refused.
+Plats (--bridge: the two-bridge 4-plat, route 'plat'; --plat2b: spherogram's 2b-plat, and --plat W --bottom ...
+--top ...: a plat given explicitly, both route 'plat2b'; any non-crossing cups and caps).  --engine-mirror (implied by
+--certify) runs every plat closure on the sparse plat engine with the direct 6j families, the algorithm of Lean's
+EngineP (Engine/Plat/Algorithm.lean); without it the 4-plat runs plat_closure_fast, the recurrence-based BraidRep
+engine (the same values: skein/test_plat_cert.py).  Every plat run interpolates first on Le's plat window
+[qLoP, qHiP] (certify_window_p; Recon/Le/WindowP.lean).  --certify on a plat knot (stage C1, CERT_THEOREMS_P): that
+window, the crude plat bound jonesCoeffBoundCrudeP = 3^(|w| n^2) 2^(n |Eword|) 4^((L-1) n) (Recon/Plat/Bound.lean),
+points with [j] != 0 for j <= generic_K(N, b), at least platGenOrder b n = b n + 1 (EngineGenericP; asserted), the
+engine mirror, the all-points and lift checks: the hypotheses of pipeline_sound_q_leP (Recon/Plat/QSound.lean).  Its
+per-run Lean file imports Recon/Plat/QSound.lean and proves IsPlatKnot P, PlatParity P (the plat parity is a
+hypothesis of the plat theorems, decided per run: that every plat knot has it is not proved), platWrithe P = the
+writhe the framing used, qLoP / qHiP, each prime, distinctness and 2 * jonesCoeffBoundCrudeP P n < prod p.  Refused:
+links, pairings that are not non-crossing (--plat refuses them outright), a failing parity, 2-plats, the recurrence
+6j families.  The sharp plat bound is not proved, so certified plat runs are practical to N of about 12-15 (4_1 as
+a 4-plat: 7, 19, 44 primes at N = 6, 10, 15).  That the Python plat engine computes EngineP.jones is tested
+(skein/test_lean_engine.py), not proved.
 
 Certified prime counts (31-bit primes, prod p > 2B) for 8_5 at N = 10, 20, 30, 70: 4, 9, 13, 29 with
 jonesCoeffBoundLin, against 35, 151, 348, 1957 with the crude jonesCoeffBound.
@@ -71,6 +80,8 @@ jonesCoeffBoundLin, against 35, 151, 348, 1957 with the crude jonesCoeffBound.
     sage -python modjones.py --braid "-1 2 2 2 -1 2 2 2" --strands 3 --nmax 8 --certify
     sage -python modjones.py --braid "1 1 2 -1 -3 2 -3" --strands 4 --nmax 6 --certify
     sage -python modjones.py --bridge 6_1 --nmax 40
+    sage -python modjones.py --bridge 4_1 --nmax 6 --certify
+    sage -python modjones.py --plat "1 -4 -3 5 -3 -4 -4 3 -2" --bottom "1 4, 2 3, 5 6" --top "1 2, 3 4, 5 6" --nmax 4 --certify
 
 Output per N: J_K(N)/[N] as an integer Laurent polynomial in q (Sage's convention, J_unknot = 1),
 in Le's normalisation J_K(N) = [N] * that (q = A^-4).
@@ -1507,9 +1518,12 @@ def loops_bt(bottom, top, L):
     return plat_traverse([], bottom, top, L)[0]
 
 def plat_parity(word, bottom, top, L):
-    """The plat parity of the q-variable fact (the plan's platParity_of_knot; not proved in Lean): for a knot,
-    platWrithe + platAnti + loopsBT + 1 is even, so the twist phase (-1)^(n (wr + anti + c0 + 1)) is 1 and the A-exponents
-    of the plat's coloured Jones polynomial are divisible by 4.  Returns whether that sum is even."""
+    """The plat parity in the plan's loops form: platWrithe + platAnti + loopsBT + 1 is even.  Lean's predicate is
+    PlatParity (Recon/Plat/Twist.lean), the same sum with |Eword| in place of loopsBT (plat_parity_lean): the form the
+    q-variable fact uses (the twist phase (-1)^(n (wr + anti + |Eword| + 1)) is 1, so the A-exponents of the plat's
+    coloured Jones polynomial are divisible by 4).  |Eword| = loopsBT (mod 2), hence the two forms agree, on every
+    plat tested (skein/test_plat_cert.py), but that is not proved; neither is that every plat knot has the parity
+    (the plan's platParity_of_knot), which is why --certify has Lean decide PlatParity for the run's plat."""
     return (plat_writhe_general(word, bottom, top, L) + plat_anti(word, bottom, top, L) + loops_bt(bottom, top, L) + 1) % 2 == 0
 
 def _ncp_move(c, i):
@@ -1544,14 +1558,58 @@ def ncp_path(pairing, L):
     while prev[target] is not None: target, i = prev[target]; path.append(i)
     return path[::-1]
 
+def plat_cup_plan(pairing, L):
+    """Lean's planOf L p (Engine/Plat/Data.lean): peel the remaining positions 1..L, each time at the leftmost pair of
+    adjacent remaining positions that `pairing` pairs (either order), recording its index among the remaining
+    positions; None when no remaining adjacent pair is paired (the pairing crosses, or does not cover 1..L).  The
+    indices are cup_plan's peel positions j."""
+    pos = list(range(1, L + 1)); plan = []
+    pr = {frozenset(q) for q in pairing}
+    while pos:
+        j = next((j for j in range(len(pos) - 1) if frozenset((pos[j], pos[j + 1])) in pr), None)
+        if j is None: return None
+        plan.append(j); del pos[j:j + 2]
+    return plan
+
+def eword_plan0(bot, top):
+    """Lean's ewordPlan0 (Recon/Plat/Word.lean), cables from 0, first letter first: for plans m :: bot, t :: top the
+    letters t, ..., 1, then 0, then the word of bot, top shifted by 2, then 1, ..., m; [] when a plan is empty."""
+    if not bot or not top: return []
+    m, t = bot[0], top[0]
+    return [i + 1 for i in reversed(range(t))] + [0] + [i + 2 for i in eword_plan0(bot[1:], top[1:])] + [i + 1 for i in range(m)]
+
 def plat_eword(bottom, top, L):
-    """The cabled cup-cap letters of a plat as a trace-closure word (klm 1(b): plat closure of beta = trace closure of
-    beta ++ Eword on the same L strands, no loop factor): Eword = reversed(ncp_path(top)) ++ [e_1, e_3, ..., e_{L-1}] ++
-    ncp_path(bottom), letters e_j first letter first (bottom to top) as braid words.  [1, 3] for a 4-plat, [1, 3, 5, 2] for
-    9_42's 6-plat.  |Eword| enters the crude plat radius and bound (crude_window_p, lean_coeff_bound_p): a cabled e_j
-    costs (2n, 2^n) there.  Lean's platWord (the plan's Recon/Plat/Word.lean) is not written yet; when it is, this
-    must be its mirror (only the length is used)."""
-    return ncp_path(top, L)[::-1] + list(range(1, L, 2)) + ncp_path(bottom, L)
+    """Lean's Eword P (Recon/Plat/Word.lean): ewordPlan0 of the insertion plans (plat_cup_plan) of the bottom and top
+    pairings, letters shifted to start at 1, first letter first (bottom to top).  platWord P = word ++ Eword: the plat
+    closure of beta is the trace closure of beta ++ Eword on the same L strands, with no loop factor
+    (platBracket_eq_trW).  [1, 3] for a 4-plat, [1, 3, 5, 2] for 9_42's 6-plat, m^2 letters for the nested 2m-plat.
+    |Eword| enters the crude plat radius and bound (plat_radius, lean_coeff_bound_p: a cabled e_j costs (2n, 2^n)) and
+    the plat parity.  Raises ValueError on a pairing that is not a non-crossing perfect pairing of 1..L (Lean's
+    cupPlan falls back to [] there, but IsPlat refuses such a plat)."""
+    plans = [plat_cup_plan(p, L) for p in (bottom, top)]
+    if any(pl is None or 2 * len(pl) != L or 2 * len(p) != L for pl, p in zip(plans, (bottom, top))):
+        raise ValueError("not a non-crossing perfect pairing of 1..%d: %s, %s" % (L, bottom, top))
+    return [i + 1 for i in eword_plan0(*plans)]
+
+def is_plat(word, bottom, top, L):
+    """Lean's IsPlat (Engine/Plat/Data.lean): b = L/2 >= 1, letters in 1..L-1, and both pairings IsNCPairing (L/2
+    pairs, and planOf peels them: plat_cup_plan is not None)."""
+    if bottom is None or top is None: return False
+    return L >= 2 and L % 2 == 0 and all(1 <= abs(l) <= L - 1 for l in word) and \
+        all(2 * len(p) == L and all(len(q) == 2 for q in p) and plat_cup_plan(p, L) is not None for p in (bottom, top))
+
+def plat_parity_lean(word, bottom, top, L):
+    """Lean's PlatParity P (Recon/Plat/Twist.lean): platWrithe + platAnti + |Eword| + 1 is even -- the hypothesis hpar of
+    the plat certification theorems (Recon/Plat/QSound.lean), which the per-run Lean check decides for the run's
+    plat.  For an IsPlat plat only (plat_eword raises otherwise)."""
+    return (plat_writhe_general(word, bottom, top, L) + plat_anti(word, bottom, top, L)
+            + len(plat_eword(bottom, top, L)) + 1) % 2 == 0
+
+def plat_scope(word, bottom, top, L):
+    """The scope of the plat theorems (pipeline_sound_q_leP, jonesQP_supportedIn_le): IsPlatKnot P (is_plat and one
+    component) and PlatParity P, by the Python mirrors; the per-run Lean check decides both again under --certify."""
+    return is_plat(word, bottom, top, L) and plat_traverse(word, bottom, top, L)[0] == 1 and \
+        plat_parity_lean(word, bottom, top, L)
 
 def word_perm_m(word, m):
     """The permutation of an m-braid word (letter +-k swaps positions k, k+1), as the image tuple of (0, ..., m-1)."""
@@ -1611,6 +1669,19 @@ def closure_engine(route, m, fast=True, n=0, pres=None):
     if not markov_nested(m, pres): return 'markov_closure_fast' if fast else 'markov_closure_mod'
     if not fast: return 'markov_closure_mod' if m <= 2 or m == 3 else 'nested plat, plat_closure_general'
     return 'nested plat, ' + plat(m)
+
+def closure_record(route, m, fast=True, n=0, pres=None):
+    """The engine fields recorded with colour n: closure (closure_engine) and, when that closure builds plat 6j
+    families, plat_sixj = the families it actually builds: 'direct' (plat_closure_sparse with direct=True, EngineP's
+    algorithm) or 'fast' (the recurrence rows of plat_closure_sparse / plat_closure_general).  plat_closure_fast (the
+    4-plat without the engine mirror), the 3-strand engine and the v1 closures build none, and record no plat_sixj,
+    whatever MJ_PLAT_SIXJ says."""
+    name = closure_engine(route, m, fast, n, pres); rec = {'closure': name}
+    if '(direct 6j)' in name: rec['plat_sixj'] = 'direct'
+    elif fast and name.split(', ')[-1] in ('plat_closure_sparse', 'plat_closure_general') and \
+            not (route == 'plat2b' and m // 2 == 1) and not (route == 'markov' and m == 1):
+        rec['plat_sixj'] = 'fast'
+    return rec
 
 def closure_values(mp, word, m, route, n, pres=None, fast=True):
     """The unnormalised closure (bracket with n-coloured strands, no framing correction) at the points of mp, by route:
@@ -1840,9 +1911,10 @@ def degree_bound(N, crossings):
     return (2 * k * (N - 1) ** 2 + 2 * (N - 1) * (k + 2)) // 4 + N + 2
 
 # ----------------------------------------------------------------------------------------------
-# Windows, genericity and the run certificate.  Lean's scope is route markov, a knot word: on 3 strands the 3-strand
+# Windows, genericity and the run certificate.  Lean's scope: route markov, a knot word -- on 3 strands the 3-strand
 # engine (lean/JonesRec/Recon/KnotMerge.lean: IsKnotWord), on any other m (or 3 with --nested) the nested plat
-# (TL/KLJonesM.lean: Valid, IsKnotWordM; see below).  The functions below mirror Lean definitions:
+# (TL/KLJonesM.lean: Valid, IsKnotWordM; see below) -- and the plat routes, a plat knot with the plat parity (see the
+# plat block further down).  The functions below mirror Lean definitions:
 #   crude_window_q    jonesRadius (Recon/JonesBound.lean), carried to q = A^-4 by the q-variable fact
 #   le_window_a / _q  Le's degree bound with its centre (leLoA, leHiA, qLo, qHi: Recon/LeWindow.lean, proved)
 #   lean_generic_K    EngineGeneric (Recon/Pipeline.lean): [k] != 0 for 1 <= k <= 3n+1
@@ -1981,23 +2053,24 @@ def lean_coeff_bound(word, n, level='crude', m=3):
     if level == 'lin': return (n + 1) ** (m - 1) * 3 ** (n * k)
     raise ValueError(level)
 
-def cert_theorems(nested=False):
-    """The (window kind, bound level) -> theorem table of the 3-strand engine (CERT_THEOREMS) or, nested, of the
-    m-strand Markov closure on the plat engine (CERT_THEOREMS_M)."""
-    return CERT_THEOREMS_M if nested else CERT_THEOREMS
+def cert_theorems(nested=False, plat=False):
+    """The (window kind, bound level) -> theorem table of the 3-strand engine (CERT_THEOREMS), nested of the m-strand
+    Markov closure on the plat engine (CERT_THEOREMS_M), plat of the plat routes (CERT_THEOREMS_P)."""
+    return CERT_THEOREMS_P if plat else CERT_THEOREMS_M if nested else CERT_THEOREMS
 
-def cert_level(kind, nested=False):
+def cert_level(kind, nested=False, plat=False):
     """The bound level a certified run on window kind `kind` uses: CERT_BOUND_LEVEL when Lean has a theorem for that
-    pair (CERT_THEOREMS, or CERT_THEOREMS_M when nested), else a level it has one for (the crude window has only the
-    crude bound)."""
-    T = cert_theorems(nested)
+    pair (CERT_THEOREMS, CERT_THEOREMS_M when nested, CERT_THEOREMS_P when plat), else a level it has one for (the
+    crude window has only the crude bound; the plat routes have only the crude bound, stage C1)."""
+    T = cert_theorems(nested, plat)
     if (kind, CERT_BOUND_LEVEL) in T: return CERT_BOUND_LEVEL
     return next((lv for k, lv in T if k == kind), CERT_BOUND_LEVEL)
 
-def cert_theorem(kind, level=None, nested=False):
+def cert_theorem(kind, level=None, nested=False, plat=False):
     """The Lean theorem a certified run on window kind `kind` with bound level `level` (default cert_level(kind))
-    instantiates, or None if Lean has none; nested: the m-strand theorem (CERT_THEOREMS_M)."""
-    return cert_theorems(nested).get((kind, level or cert_level(kind, nested)))
+    instantiates, or None if Lean has none; nested: the m-strand theorem (CERT_THEOREMS_M); plat: the plat theorem
+    (CERT_THEOREMS_P)."""
+    return cert_theorems(nested, plat).get((kind, level or cert_level(kind, nested, plat)))
 
 def is_prime32(p):
     """Deterministic Miller-Rabin for p < 2^32 (bases 2, 7, 61)."""
@@ -2045,9 +2118,9 @@ def engine_switches(slow=False):
 
 def engine_pinned(slow=False, nested=False, plat=False):
     """plat (the plat routes 'plat' and 'plat2b'): the numpy backend and the engine mirror (ENGINE_MIRROR, which runs
-    every plat, the 4-plat included, on the sparse engine with the direct 6j families); plat_closure_fast is not the
-    engine Lean's EngineP writes.  No plat run is certified yet (CERT_THEOREMS_P is empty); this is the engine condition
-    a certified plat run will need.
+    every plat, the 4-plat included, on the sparse engine with the direct 6j families: EngineP's algorithm, which
+    skein/test_lean_engine.py compares with EngineP.jones); plat_closure_fast is not the engine Lean's EngineP writes.
+    This is the engine condition of a certified plat run (CERT_THEOREMS_P).
     The paths a certified run may take: the numpy backend with the fast 6j builder and the fast closures, the ones
     skein/test_lean_engine.py compares with Lean's Engine -- at p = 65537 on one point, and through residue_values as
     --certify calls it at 31-bit certification primes on full batches (Karatsuba matmul_mod, batched inv_vec).
@@ -2061,7 +2134,7 @@ def engine_pinned(slow=False, nested=False, plat=False):
     return MJ_BACKEND == 'numpy' and SIXJ_FAST and not slow
 
 def certificate(word, m, route, n, window_kind, generic_K, primes_used, hval=False, engine_ok=False, level=None,
-                nested=False):
+                nested=False, pres=None):
     """The hypotheses of the Lean theorem a run instantiates, checked: (ok, conditions).  level = the bound level
     (default cert_level(window_kind)); scope = IsKnotWord on the markov route with 3 strands; window = Lean has a
     theorem for (window kind, level) (CERT_THEOREMS); generic = the filter order contains EngineGeneric's 3n+1;
@@ -2072,20 +2145,33 @@ def certificate(word, m, route, n, window_kind, generic_K, primes_used, hval=Fal
     the markov route, m >= 2 and IsKnotWordM (Valid and one m-cycle: is_knot_word_m); generic = the filter order
     contains platGenOrder m n = m n + 1 (EngineGenericP); modulus = prod > 2B for B = lean_coeff_bound(word, n, level,
     m); engine = engine_pinned(nested=True).  m = 1 (the empty word, whose 2-plat the Python special-cases) is out of
-    scope."""
+    scope.
+    The plat routes ('plat', 'plat2b'; pres carries the pairings and the writhe of 'plat2b'): the plat theorems
+    (CERT_THEOREMS_P, pipeline_sound_q_leP for --certify): scope = plat_scope (IsPlatKnot and PlatParity), b >= 2 (the
+    2-plat is special-cased in the Python, as m = 1 is) and the writhe the run's framing uses is the orientation
+    walk's (Lean's platWrithe, which EngineP.jones uses); generic = the filter order contains platGenOrder b n = b n + 1
+    (EngineGenericP); modulus = prod > 2B for B = jonesCoeffBoundCrudeP (lean_coeff_bound_p, level 'crude');
+    engine = engine_pinned(plat=True)."""
     from functools import reduce
-    M = reduce(lambda x, y: x * y, primes_used, 1); level = level or cert_level(window_kind, nested)
-    if nested:
+    plat = route in ('plat', 'plat2b')
+    M = reduce(lambda x, y: x * y, primes_used, 1); level = level or cert_level(window_kind, nested, plat)
+    if plat:
+        bo, to, L = plat_pairings(word, m, route, pres)
+        scope = L >= 4 and is_plat(word, bo, to, L) and plat_scope(word, bo, to, L) and \
+            closure_writhe(word, route, pres) == plat_writhe_general(word, bo, to, L)
+        order = lean_generic_K(n, L // 2)
+        B = lean_coeff_bound_p(word, bo, to, L, n, level) if scope else None
+    elif nested:
         scope = route == 'markov' and m >= 2 and is_knot_word_m(word, m)
         order, B = lean_generic_K(n, m), lean_coeff_bound(word, n, level, m)
     else:
         scope = route == 'markov' and m == 3 and is_knot_word3(word)
         order, B = lean_generic_K(n), lean_coeff_bound(word, n, level)
     conds = {'scope': scope,
-             'window': (window_kind, level) in cert_theorems(nested),
+             'window': (window_kind, level) in cert_theorems(nested and not plat, plat),
              'generic': generic_K is not None and generic_K >= order,
              'primes': len(primes_used) > 0 and len(set(primes_used)) == len(primes_used) and all(is_prime32(p) for p in primes_used),
-             'modulus': M > 2 * B,
+             'modulus': B is not None and M > 2 * B,
              'hval': bool(hval), 'engine': bool(engine_ok)}
     return all(conds.values()), conds
 
@@ -2103,24 +2189,34 @@ def certify_window(word, n, kind=None, m=None):
     if kind == 'crude': return crude_window_q(word, n)
     raise ValueError(kind)
 
-# Plats: plat closures on L = 2b strands with any non-crossing cups and caps.  The engine side is in place: Lean's
-# EngineP (Engine/Plat/Algorithm.lean) is the plat engine, proved to compute the Kauffman-Lins plat invariant
-# (TL/KLJonesP.lean: jonesP_eq_klJonesP_of_qint), with its genericity lowered to platGenOrder by
-# Recon/Plat/Specialise.lean (jonesP_eq_eval_of_klJonesP); --engine-mirror runs that engine.  The polynomial layers --
-# jonesPolyP, its q-variable fact, Le's band, the coefficient bound and pipeline_sound_*P -- are not proved, so no plat
-# run is certified (CERT_THEOREMS_P is empty and --certify refuses the plat routes).  The mirrors below are what
-# --certify will use when they are, written from the plan's statements:
-#   plat_sA / plat_sB  platSA / platSB: circles of the all-A / all-B state of the plat closure (state_circles)
-#   le_window_p        leLoP / leHiP (Le's centred band of the plat); le_window_q of it is qLoP / qHiP
-#   plat_radius        jonesRadiusP with the cost of the cup-cap letters: (n^2 + 2n)|wr| + 3|w|n^2 + 4(L-1)n + 2n|Eword|
-#   lean_coeff_bound_p 'crude' jonesCoeffBoundCrudeP = 3^(|w| n^2) 4^((L-1) n) 2^(n |Eword|), 'lin' jonesCoeffBoundP =
-#                      (n+1)^(b-1) 3^(n|w|) (the sharp plat bound: numerics only, the plan's orientation-weighted norm)
-#   lean_generic_K(n, b)  platGenOrder b n (proved: EngineGenericP)
+# Plats: plat closures on L = 2b strands with any non-crossing cups and caps (routes 'plat', the two-bridge 4-plat of
+# --bridge, and 'plat2b', a spherogram 2b-plat of --plat2b or explicit pairings of --plat).  Lean's EngineP
+# (Engine/Plat/Algorithm.lean) is the plat engine, proved to compute the Kauffman-Lins plat invariant
+# (TL/KLJonesP.lean: jonesP_eq_klJonesP_of_qint) at every EngineGenericP point (Recon/Plat/EvalEngine.lean:
+# jonesP_eq_eval_engine); the polynomial is jonesPolyP, in q = A^-4 jonesQP (Recon/Plat/QVariable.lean, under the plat
+# parity PlatParity of Recon/Plat/Twist.lean), Le's band with its centre is proved for plats (Recon/Le/BandP.lean,
+# Recon/Le/WindowP.lean) and so is the crude coefficient bound (Recon/Plat/Bound.lean).  Recon/Plat/QSound.lean
+# assembles them: a plat run is certified at stage C1 on pipeline_sound_q_leP -- a plat knot (IsPlatKnot P) with the
+# plat parity (PlatParity P, a hypothesis the per-run Lean check decides, since that every plat knot has it is not
+# proved), Le's q-window [qLoP P n, qHiP P n], the crude bound jonesCoeffBoundCrudeP P n, points with EngineGenericP
+# g b n ([j] != 0 for j <= platGenOrder b n = b n + 1), the engine mirror (the sparse plat engine with the direct 6j
+# families).  The sharp plat bound (the plan's jonesCoeffBoundP = (n+1)^(b-1) 3^(n|w|), stage C2) is not proved: the
+# crude bound has about |w| n^2 log2(3) bits where the sharp one would have |w| n log2(3), so a certified plat run
+# takes about n times the primes of a braid run under the linear bound (4_1 as a 4-plat: 7, 19, 44 primes at N = 6,
+# 10, 15), and plat certification is practical to N of about 12-15.  The mirrors:
+#   plat_sA / plat_sB  platSA / platSB (Recon/Le/StatesP.lean): circles of the all-A / all-B state of the plat closure
+#   le_window_p        leLoP / leHiP (Recon/Le/BandP.lean); le_window_q of it is qLoP / qHiP (Recon/Le/WindowP.lean)
+#   plat_radius        jonesRadiusP = (n^2 + 2n)|wr| + 3|w|n^2 + 2n|Eword| + 4(L-1)n (Recon/Plat/Bound.lean)
+#   lean_coeff_bound_p 'crude' jonesCoeffBoundCrudeP = 3^(|w| n^2) 2^(n |Eword|) 4^((L-1) n) (proved), 'lin' the
+#                      plan's jonesCoeffBoundP = (n+1)^(b-1) 3^(n|w|) (numerics only; no certified run uses it)
+#   lean_generic_K(n, b)  platGenOrder b n (EngineGenericP)
+#   is_plat, plat_scope, plat_parity_lean  IsPlat, IsPlatKnot and PlatParity (Engine/Plat/Data.lean, Plat/Twist.lean)
 # The crude radius and bound are those of the trace-closure word beta ++ Eword on L - 1 cut cables (plat_eword): a
 # crossing costs (3n^2, 3^(n^2)), a cabled cup-cap e_j costs (2n, 2^n) (it closes up to n loops), each closed strand
 # (4, 4).  A 4-plat with the standard cups (|Eword| = 2, 3 cut cables) pays 16n where a 3-braid pays 8n.
 
-CERT_THEOREMS_P = {}                                   # (window kind, bound level) -> the plat theorem: none proved yet
+CERT_THEOREMS_P = {('le', 'crude'): 'pipeline_sound_q_leP',       # (window kind, bound level) -> the plat theorem
+                   ('crude', 'crude'): 'pipeline_sound_q_crudeP'}  # (Recon/Plat/QSound.lean); stage C1 and C0
 
 def plat_pairings(word, m, route, pres=None):
     """(bottom, top, L) of the plat a plat route evaluates: the 4-plat's standard (1,2)(3,4) for route 'plat', the
@@ -2130,15 +2226,16 @@ def plat_pairings(word, m, route, pres=None):
     raise ValueError("not a plat route: %s" % route)
 
 def plat_sA(word, bottom, top, L, allA=True):
-    """The plan's platSA (allA) / platSB: circles of the all-A / all-B state of the plat closure with cups `bottom` and
-    caps `top` on L strands."""
+    """Lean's platSA (allA) / platSB (Recon/Le/StatesP.lean): circles of the all-A / all-B state of the plat closure
+    with cups `bottom` and caps `top` on L strands."""
     return state_circles(word, L, 'plat2b', allA, bottom, top)
 
 def plat_sB(word, bottom, top, L):
     return plat_sA(word, bottom, top, L, False)
 
 def le_window_p(word, bottom, top, L, n, wr=None):
-    """The plan's (leLoP, leHiP): Le's centred A-window of the plat, k = |w|, wr = platWrithe (plat_writhe_general):
+    """Lean's (leLoP, leHiP) (Recon/Le/BandP.lean: jonesPolyP_supportedIn_le, proved for every IsPlat plat): Le's
+    centred A-window of the plat, k = |w|, wr = platWrithe (plat_writhe_general):
     hi = k n^2 + 2n(platSA - 1) - wr(n^2 + 2n), lo = -k n^2 - 2n(platSB - 1) - wr(n^2 + 2n).  It is le_window_a on the
     plat routes."""
     if wr is None: wr = plat_writhe_general(word, bottom, top, L)
@@ -2147,37 +2244,33 @@ def le_window_p(word, bottom, top, L, n, wr=None):
             k * n * n + 2 * n * (plat_sA(word, bottom, top, L) - 1) - f)
 
 def plat_radius(word, bottom, top, L, n, wr=None):
-    """The crude A-radius of the plat, with the cup-cap letters' cost (see above): R = (n^2 + 2n)|wr| + 3|w| n^2 +
-    4(L-1)n + 2n|Eword|."""
+    """Lean's jonesRadiusP (Recon/Plat/Bound.lean), the crude A-radius of the plat with the cup-cap letters' cost (see
+    above): R = (n^2 + 2n)|wr| + 3|w| n^2 + 4(L-1)n + 2n|Eword|."""
     if wr is None: wr = plat_writhe_general(word, bottom, top, L)
     return (n * n + 2 * n) * abs(wr) + 3 * len(word) * n * n + 4 * (L - 1) * n + 2 * n * len(plat_eword(bottom, top, L))
 
 def crude_window_p(word, bottom, top, L, n, wr=None):
-    """[-(R/4), R/4] in q for R = plat_radius (the plan's jonesRadiusP, corrected by the Ecab costs)."""
+    """[-(R/4), R/4] in q for R = plat_radius (Lean's jonesRadiusP): the q-window of pipeline_sound_q_crudeP (stage C0)."""
     R = plat_radius(word, bottom, top, L, n, wr)
     return -(R // 4), R // 4
 
 def lean_coeff_bound_p(word, bottom, top, L, n, level='crude'):
-    """A bound on every coefficient of the plat's J/[N]: 'crude' = 3^(|w| n^2) 4^((L-1) n) 2^(n |Eword|) (the crude
-    route with the cup-cap letters' cost), 'lin' = (n+1)^(b-1) 3^(n|w|), b = L/2 (the plan's jonesCoeffBoundP; it
-    rests on numerics only).  Neither is proved in Lean yet."""
+    """A bound on every coefficient of the plat's J/[N]: 'crude' = 3^(|w| n^2) 4^((L-1) n) 2^(n |Eword|), Lean's
+    jonesCoeffBoundCrudeP (Recon/Plat/Bound.lean: abs_coeff_jonesPolyP_le, proved; the bound certified plat runs use),
+    'lin' = (n+1)^(b-1) 3^(n|w|), b = L/2 (the plan's sharp jonesCoeffBoundP; numerics only, not proved)."""
     k = len(word)
     if level == 'crude': return 3 ** (k * n * n) * 4 ** ((L - 1) * n) * 2 ** (n * len(plat_eword(bottom, top, L)))
     if level == 'lin': return (n + 1) ** (L // 2 - 1) * 3 ** (n * k)
     raise ValueError(level)
 
 def certify_window_p(word, bottom, top, L, n, kind=None, wr=None):
-    """The q-window a certified plat run would interpolate on: 'le' = [qLoP, qHiP] (le_window_q of le_window_p),
-    'crude' = crude_window_p."""
+    """The q-window of a plat at colour n: 'le' = [qLoP, qHiP] (le_window_q of le_window_p; Recon/Le/WindowP.lean:
+    jonesQP_supportedIn_le, proved for plat knots with the plat parity), the window --certify interpolates on and every
+    plat run's first window; 'crude' = crude_window_p ([-(R/4), R/4], R = jonesRadiusP)."""
     kind = kind or CERT_KIND
     if kind == 'le': return le_window_q(*le_window_p(word, bottom, top, L, n, wr))
     if kind == 'crude': return crude_window_p(word, bottom, top, L, n, wr)
     raise ValueError(kind)
-
-PLAT_CERTIFY_REFUSAL = ("the plat routes (--bridge, --plat2b) are not certifiable yet: the plat engine is Lean's EngineP "
-                        "(--engine-mirror runs it), but jonesPolyP, its q-variable fact, Le's band and the coefficient "
-                        "bound for plats, and pipeline_sound_*P, are not proved (CERT_THEOREMS_P is empty); a knot with a "
-                        "braid word certifies on the braid route (--braid W --strands m)")
 
 # The per-run Lean check.  pipeline_sound_sharp's hypotheses that are facts about the word, the colour and the primes
 # -- IsKnotWord w, the window the Python used is [qLo w n, qHi w n], every prime is prime, the primes are distinct,
@@ -2191,6 +2284,12 @@ LEAN_CHECK_IMPORTS = ('JonesRec.Recon.SharpSound', 'Mathlib.Tactic.NormNum.Prime
 # the last naming pipeline_sound_sharpM; the file imports SharpSoundM.lean.
 LEAN_BOUND_DEF_M = {'crude': 'jonesCoeffBoundCrudeM', 'lin': 'jonesCoeffBoundLinM'}
 LEAN_CHECK_IMPORTS_M = ('JonesRec.Recon.SharpSoundM', 'Mathlib.Tactic.NormNum.Prime')
+# The plat check (routes 'plat', 'plat2b'; P = the plat <b, w, bottom, top>): IsPlatKnot P, PlatParity P (the
+# hypothesis hpar, decided for this plat) and platWrithe P = the writhe the run's framing used, the window
+# [qLoP P n, qHiP P n] (or jonesRadiusP's), the primes, distinctness and 2 * jonesCoeffBoundCrudeP P n < prod p, the
+# last naming pipeline_sound_q_leP; the file imports Recon/Plat/QSound.lean.
+LEAN_BOUND_DEF_P = {'crude': 'jonesCoeffBoundCrudeP'}
+LEAN_CHECK_IMPORTS_P = ('JonesRec.Recon.Plat.QSound', 'Mathlib.Tactic.NormNum.Prime')
 
 def lean_toolchain():
     """(lean executable, lean/ workspace, LEAN_PATH) of this repository's Lean project, or None if the toolchain or
@@ -2208,15 +2307,28 @@ def lean_toolchain():
         paths.append(_os.path.join(pk, d, '.lake', 'build', 'lib', 'lean'))
     return lean, ldir, ':'.join(paths)
 
-def lean_check_source(word, cases, level=None, m=None):
+def lean_plat(word, bottom, top, L):
+    """The Lean term of the plat <L/2, word, bottom, top> (Engine/Plat/Data.lean's Plat, pairings as lists of pairs)."""
+    lp = lambda xs: '[%s]' % ', '.join('(%d, %d)' % tuple(x) for x in xs)
+    return '(⟨%d, %s, %s, %s⟩ : JonesRec.Engine.Plat)' % (L // 2, str(list(word)), lp(bottom), lp(top))
+
+def lean_check_source(word, cases, level=None, m=None, plat=None):
     """The Lean file of lean_check_run: (text, [(first line, label)]).  cases = {n: (kind, lo, hi, primes)}; the bound
     of colour n is that of `level`, default cert_level(kind).  Labels: 'knot', ('prime', p), (n, 'window'),
     (n, 'nodup'), (n, 'modulus') (the modulus theorem also names the certification theorem of (kind, level)).
     With m (the m-strand check, k = m - 1): it imports SharpSoundM.lean and states Valid k w (label 'valid') and
     IsKnotWordM k w ('knot'), the window with qLoM / qHiM (or jonesRadiusM), the bound jonesCoeffBoundLinM (or
-    jonesCoeffBoundCrudeM) k w n, and names the theorem of CERT_THEOREMS_M (pipeline_sound_sharpM)."""
-    w = '(%s : List ℤ)' % str(list(word)); nested = m is not None
-    if nested:
+    jonesCoeffBoundCrudeM) k w n, and names the theorem of CERT_THEOREMS_M (pipeline_sound_sharpM).
+    With plat = (bottom, top, L, wr) (the plat check, P = lean_plat): it imports Recon/Plat/QSound.lean and states
+    IsPlatKnot P ('knot'), PlatParity P ('parity') and platWrithe P = wr ('writhe'), the window with qLoP / qHiP (or
+    jonesRadiusP), the bound jonesCoeffBoundCrudeP P n, and names the theorem of CERT_THEOREMS_P
+    (pipeline_sound_q_leP)."""
+    w = '(%s : List ℤ)' % str(list(word)); nested = m is not None and plat is None
+    if plat is not None:
+        bottom, top, L, wr = plat; imports, bdef = LEAN_CHECK_IMPORTS_P, LEAN_BOUND_DEF_P
+        opens = 'open JonesRec.Recon JonesRec.Recon.Le JonesRec.Engine.Plat'; kw = lean_plat(word, bottom, top, L)
+        what = 'the %d-plat of the word %s with cups %s and caps %s' % (L, str(list(word)), bottom, top)
+    elif nested:
         k = m - 1; imports, bdef = LEAN_CHECK_IMPORTS_M, LEAN_BOUND_DEF_M
         opens = 'open JonesRec.Recon JonesRec.Recon.Le JonesRec.TLC'; kw = '%d %s' % (k, w)
         what = 'the word %s on %d strands (its Markov closure drawn as the nested %d-plat)' % (str(list(word)), m, 2 * m)
@@ -2225,36 +2337,43 @@ def lean_check_source(word, cases, level=None, m=None):
         what = 'the word %s' % str(list(word))
     lines = ['import %s' % x for x in imports] + [
         '', '/-! Generated by skein/modjones.py --certify for %s: the hypotheses of the certification theorem' % what,
-        'that are facts about the word, the colours and the primes of this run. -/', '', opens, '']
+        'that are facts about the %s, the colours and the primes of this run. -/' % ('plat' if plat is not None else 'word'),
+        '', opens, '']
     labels = []
     def thm(label, name, stmt, proof):
         labels.append((len(lines) + 1, label)); lines.append('theorem %s : %s := by %s' % (name, stmt, proof))
-    if nested:
+    if plat is not None:
+        thm('knot', 'run_knot', 'IsPlatKnot %s' % kw, 'decide +kernel')
+        thm('parity', 'run_parity', 'PlatParity %s' % kw, 'decide +kernel')
+        thm('writhe', 'run_writhe', 'platWrithe %s = %d' % (kw, wr), 'decide +kernel')
+    elif nested:
         thm('valid', 'run_valid', 'Valid %s' % kw, 'decide +kernel')
         thm('knot', 'run_knot', 'IsKnotWordM %s' % kw, 'decide +kernel')
     else:
         thm('knot', 'run_knot', 'IsKnotWord %s' % w, 'decide +kernel')
     for i, p in enumerate(sorted({p for _, _, _, ps in cases.values() for p in ps}, reverse=True)):
         thm(('prime', p), 'run_prime_%d' % i, 'Nat.Prime %d' % p, 'norm_num')
-    lo_, hi_, rad = ('qLoM', 'qHiM', 'jonesRadiusM') if nested else ('qLo', 'qHi', 'jonesRadius')
+    lo_, hi_, rad = ('qLoP', 'qHiP', 'jonesRadiusP') if plat is not None else \
+        ('qLoM', 'qHiM', 'jonesRadiusM') if nested else ('qLo', 'qHi', 'jonesRadius')
     for n, (kind, lo, hi, ps) in sorted(cases.items()):
         if kind == 'le': win = '%s %s %d = %d ∧ %s %s %d = %d' % (lo_, kw, n, lo, hi_, kw, n, hi)
         elif kind == 'crude': win = '-((%s %s %d / 4 : ℕ) : ℤ) = %d ∧ ((%s %s %d / 4 : ℕ) : ℤ) = %d' % (rad, kw, n, lo, rad, kw, n, hi)
         else: win = 'False'
-        pl = '(%s : List ℕ)' % str(list(ps)); lv = level or cert_level(kind, nested)
+        pl = '(%s : List ℕ)' % str(list(ps)); lv = level or cert_level(kind, nested, plat is not None)
         thm((n, 'window'), 'run_window_%d' % n, win, 'decide +kernel')
         thm((n, 'nodup'), 'run_nodup_%d' % n, '%s.Nodup' % pl, 'decide +kernel')
-        thm((n, 'modulus'), 'run_modulus_%d' % n, '2 * %s %s %d < %s.prod' % (bdef[lv], kw, n, pl),
-            'have _ := @%s; decide +kernel' % (cert_theorem(kind, lv, nested) or 'no_certification_theorem'))
+        thm((n, 'modulus'), 'run_modulus_%d' % n, '2 * %s %s %d < %s.prod' % (bdef.get(lv, 'noSuchBound'), kw, n, pl),
+            'have _ := @%s; decide +kernel' % (cert_theorem(kind, lv, nested, plat is not None) or 'no_certification_theorem'))
     return '\n'.join(lines) + '\n', labels
 
 _LEAN_FRESH = {}
 
 def lean_library_fresh(lean, ldir, timeout=7200, module=None):
     """True iff `lake build` of the modules the per-run check imports succeeds (once per process and module; module
-    defaults to LEAN_CHECK_IMPORTS[0], the m-strand check passes LEAN_CHECK_IMPORTS_M[0]).  lean itself is run
-    without lake and reads whatever oleans exist, so without this an edited but unrebuilt LeWindow.lean, CoeffLin.lean
-    or SharpSound.lean (WindowM.lean, CoeffLinM.lean, SharpSoundM.lean) would be checked against stale definitions.
+    defaults to LEAN_CHECK_IMPORTS[0], the m-strand check passes LEAN_CHECK_IMPORTS_M[0], the plat check
+    LEAN_CHECK_IMPORTS_P[0]).  lean itself is run without lake and reads whatever oleans exist, so without this an
+    edited but unrebuilt LeWindow.lean, CoeffLin.lean or SharpSound.lean (WindowM.lean, CoeffLinM.lean, SharpSoundM.lean;
+    WindowP.lean, Plat/Bound.lean, Plat/QSound.lean) would be checked against stale definitions.
     Up-to-date builds take seconds."""
     import subprocess
     module = module or LEAN_CHECK_IMPORTS[0]; key = ldir if module == LEAN_CHECK_IMPORTS[0] else (ldir, module)
@@ -2269,15 +2388,20 @@ def lean_library_fresh(lean, ldir, timeout=7200, module=None):
     _LEAN_FRESH[key] = ok
     return ok
 
-def lean_check_run(word, cases, level=None, timeout=7200, m=None):
+def lean_check_run(word, cases, level=None, timeout=7200, m=None, plat=None):
     """Run lean_check_source's file with `lean`: {n: True / False} (True iff every theorem the colour n relies on
     compiled), or None if there is no Lean toolchain or built library (lean_toolchain).  With m: the m-strand check
-    (lean_check_source with m, after `lake build` of SharpSoundM); colour n then also relies on Valid."""
+    (lean_check_source with m, after `lake build` of SharpSoundM); colour n then also relies on Valid.  With plat =
+    (bottom, top, L, wr): the plat check (after `lake build` of Recon/Plat/QSound); colour n then also relies on
+    PlatParity and the writhe."""
     import subprocess, tempfile, shutil, re
     tc = lean_toolchain()
     if tc is None or not cases: return None
     lean, ldir, lpath = tc
-    if m is None:
+    if plat is not None:
+        if not lean_library_fresh(lean, ldir, module=LEAN_CHECK_IMPORTS_P[0]): return None
+        text, labels = lean_check_source(word, cases, level, plat=plat)
+    elif m is None:
         if not lean_library_fresh(lean, ldir): return None
         text, labels = lean_check_source(word, cases, level)
     else:
@@ -2294,14 +2418,15 @@ def lean_check_run(word, cases, level=None, timeout=7200, m=None):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     failed = set(); unplaced = False
-    for m in re.finditer(r':(\d+):\d+: error', out):
-        ln = int(m.group(1)); owner = [lab for start, lab in labels if start <= ln]
+    for mt in re.finditer(r':(\d+):\d+: error', out):
+        ln = int(mt.group(1)); owner = [lab for start, lab in labels if start <= ln]
         if owner: failed.add(owner[-1])
         else: unplaced = True          # an error before the first theorem (e.g. an import): nothing is checked
     if code != 0 and not failed: unplaced = True
     res = {}
     for n, (kind, lo, hi, ps) in cases.items():
-        need = ['knot', (n, 'window'), (n, 'nodup'), (n, 'modulus')] + [('prime', p) for p in ps] + (['valid'] if m is not None else [])
+        need = ['knot', (n, 'window'), (n, 'nodup'), (n, 'modulus')] + [('prime', p) for p in ps] + \
+            (['parity', 'writhe'] if plat is not None else ['valid'] if m is not None else [])
         res[n] = not unplaced and not any(x in failed for x in need)
     return res
 
@@ -2327,6 +2452,10 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--braid'); ap.add_argument('--strands', type=int); ap.add_argument('--bridge')
     ap.add_argument('--plat2b', help='knot name: use its spherogram bridge (2b-plat) presentation')
+    ap.add_argument('--plat', help='a plat given explicitly: the word (letters +-1..+-(L-1)) on L = 2b strands, with its '
+                                   'cups --bottom and caps --top (route plat2b)')
+    ap.add_argument('--bottom', help='--plat: the cups, b pairs of positions 1..L, e.g. "1 4, 2 3, 5 6" or [[1,4],[2,3],[5,6]]')
+    ap.add_argument('--top', help='--plat: the caps (default the standard pairing (1,2)(3,4)... of the cups\' L)')
     ap.add_argument('--nmax', type=int, default=6); ap.add_argument('--nmin', type=int, default=1)
     ap.add_argument('--out'); ap.add_argument('--crossings', type=int, help='crossing number for the fallback degree bound (default: length of the word)')
     ap.add_argument('--qdeg', help='exact q-degree window "a2,a1,a0,b2,b1,b0": min deg a2 N^2+a1 N+a0, max deg b2 N^2+b1 N+b0')
@@ -2337,9 +2466,11 @@ if __name__ == '__main__':
                          "proved in Lean, primes until prod p > 2B, every point and the lift checked (pipeline_sound_sharp "
                          "on 3 strands; pipeline_sound_sharpM on any other number of strands, or with --nested: the nested "
                          "plat on the sparse plat engine with direct 6j families, MJ_PLAT_SIXJ=direct forced, the recurrence "
-                         "families refused), the word's window and "
-                         "the primes re-checked in Lean (without the Lean toolchain and built library nothing is certified); "
-                         "numpy backend and fast paths only; recomputes colours an --out file holds uncertified")
+                         "families refused); plat knots on the plat routes (--bridge, --plat2b, --plat): Le's plat window "
+                         "[qLoP, qHiP] and the crude bound jonesCoeffBoundCrudeP, the plat on the same sparse engine "
+                         "(pipeline_sound_q_leP, stage C1; the plat parity PlatParity decided in Lean per run); the word's "
+                         "window and the primes re-checked in Lean (without the Lean toolchain and built library nothing is "
+                         "certified); numpy backend and fast paths only; recomputes colours an --out file holds uncertified")
     ap.add_argument('--nested', action='store_true',
                     help="a 3-strand braid: evaluate its Markov closure as the nested 6-plat on the plat engine, as every "
                          "other number of strands is, instead of the 3-strand engine (under --certify the run then "
@@ -2363,6 +2494,23 @@ if __name__ == '__main__':
         if is_plat_knot(word, bottom, top, m) and plat_writhe_general(word, bottom, top, m) != wr:
             print("--plat2b %s: the recorded writhe %s is not the orientation walk's %d (plat_writhe_general, Lean's "
                   "platWrithe)" % (args.plat2b, wr, plat_writhe_general(word, bottom, top, m)), file=sys.stderr); sys.exit(2)
+    elif args.plat is not None:
+        import re as _re
+        def pairing(txt):
+            xs = [int(x) for x in _re.findall(r'\d+', txt or '')]
+            if len(xs) % 2: raise ValueError(txt)
+            return [[xs[i], xs[i + 1]] for i in range(0, len(xs), 2)]
+        word = [int(x) for x in args.plat.replace(',', ' ').split()]
+        try: bottom = pairing(args.bottom)
+        except ValueError: bottom = None
+        m = 2 * len(bottom or [])
+        try: top = pairing(args.top) if args.top else [[2 * i + 1, 2 * i + 2] for i in range(m // 2)]
+        except ValueError: top = None
+        if not bottom or top is None or not is_plat(word, bottom, top, m):
+            print("--plat refused: not a plat (Lean's IsPlat): --bottom and --top must be non-crossing perfect pairings of "
+                  "1..L (L = 2b, b >= 1) and the letters must lie in 1..L-1 (got word %s, bottom %s, top %s)"
+                  % (word, args.bottom, args.top), file=sys.stderr); sys.exit(2)
+        route = 'plat2b'; pres = {'bottom': bottom, 'top': top, 'writhe': plat_writhe_general(word, bottom, top, m)}
     elif args.bridge:
         p_, q_ = BRIDGE[args.bridge] if args.bridge in BRIDGE else [int(x) for x in args.bridge.split()]
         word = plat_word(cont_frac_odd(p_, q_)); m = 4; route = 'plat'
@@ -2380,12 +2528,21 @@ if __name__ == '__main__':
         print("--nested applies to --braid (a Markov closure) only", file=sys.stderr); sys.exit(2)
     c = args.crossings or len(word)
     qd = [int(x) for x in args.qdeg.split(',')] if args.qdeg else None
-    wr = closure_writhe(word, route, pres)
+    try:
+        wr = closure_writhe(word, route, pres)
+    except AssertionError:               # plat_writhe orients the closure, so a link stops here, before the scope tests
+        print("the %s closure is not a knot: the plat routes need a knot%s" % (route, ', and --certify refuses links'
+              if args.certify else ''), file=sys.stderr); sys.exit(2)
     cups, caps = (pres or {}).get('bottom'), (pres or {}).get('top')
     # nested: the m-strand Markov closure on the plat engine, the scope of the m-strand theorems (Recon/SharpSoundM.lean)
     nested = route == 'markov' and markov_nested(m, pres)
     scope = route == 'markov' and not nested and is_knot_word3(word)
     scopeM = nested and m >= 2 and is_knot_word_m(word, m)
+    # the plat routes: the scope of the plat theorems (Recon/Plat/QSound.lean), a plat knot with the plat parity whose
+    # framing uses Lean's platWrithe
+    platr = route in ('plat', 'plat2b')
+    pb, pt, pL = plat_pairings(word, m, route, pres) if platr else (None, None, None)
+    scopeP = platr and is_plat(word, pb, pt, pL) and plat_scope(word, pb, pt, pL) and wr == plat_writhe_general(word, pb, pt, pL)
     if args.engine_mirror or args.certify:
         # the engine mirror: every plat closure on the sparse engine with the direct 6j families (Lean's EngineP)
         why = []
@@ -2400,8 +2557,26 @@ if __name__ == '__main__':
             if route != 'markov' or nested: PLAT_SIXJ = 'direct'
     if args.certify:
         why = []
-        if route in ('plat', 'plat2b'):
-            why.append(PLAT_CERTIFY_REFUSAL)
+        if platr:
+            if not is_plat(word, pb, pt, pL):
+                why.append("the plat is not a plat in Lean's sense (IsPlat: non-crossing perfect pairings of 1..%d, letters "
+                           "in 1..%d)" % (pL, pL - 1))
+            elif pL < 4:
+                why.append('a 2-plat (b = 1): the Python special-cases it (plat_closure_general), not the engine compared '
+                           'with Lean\'s EngineP')
+            elif plat_traverse(word, pb, pt, pL)[0] != 1:
+                why.append('the plat is a link (%d components), not a plat knot (IsPlatKnot), which is the scope of the Lean '
+                           'theorem' % plat_traverse(word, pb, pt, pL)[0])
+            elif not plat_parity_lean(word, pb, pt, pL):
+                why.append('the plat parity PlatParity fails (platWrithe + platAnti + |Eword| + 1 is odd), a hypothesis of '
+                           'the plat theorem')
+            elif wr != plat_writhe_general(word, pb, pt, pL):
+                why.append('the writhe the framing uses (%d) is not the orientation walk\'s (%d, Lean\'s platWrithe)'
+                           % (wr, plat_writhe_general(word, pb, pt, pL)))
+            env6j = _os.environ.get('MJ_PLAT_SIXJ')
+            if env6j is not None and env6j.lower() != 'direct':
+                why.append('MJ_PLAT_SIXJ=%s (the recurrence 6j families are not the algorithm Lean\'s EngineP writes; '
+                           'certified plat runs use the direct families)' % env6j)
         elif nested:
             if m == 1:
                 why.append('a braid on 1 strand (the empty word): its 2-plat is special-cased in the Python, not the engine '
@@ -2424,8 +2599,12 @@ if __name__ == '__main__':
             PLAT_SIXJ = 'direct'   # the direct 6j families: plat_closure then runs the sparse engine Lean's EngineP mirrors
             print("--certify on %d strands: the nested %d-plat on the sparse plat engine with the direct 6j families; "
                   "theorem %s" % (m, 2 * m, cert_theorem(CERT_KIND, nested=True)), flush=True)
-    eng = engine_switches(args.slow); eng_ok = engine_pinned(args.slow, nested, plat=route in ('plat', 'plat2b'))
-    if nested or route in ('plat', 'plat2b'): eng['plat_sixj'] = PLAT_SIXJ
+        if platr:
+            PLAT_SIXJ = 'direct'; ENGINE_MIRROR = True
+            print("--certify on the %d-plat (b = %d, cups %s, caps %s, writhe %d): the sparse plat engine with the direct 6j "
+                  "families (Lean's EngineP); theorem %s (stage C1: Le's plat window, the crude bound jonesCoeffBoundCrudeP)"
+                  % (pL, pL // 2, pb, pt, wr, cert_theorem(CERT_KIND, plat=True)), flush=True)
+    eng = engine_switches(args.slow); eng_ok = engine_pinned(args.slow, nested, plat=platr)
     if ENGINE_MIRROR and (args.engine_mirror or nested or route in ('plat', 'plat2b')): eng['engine_mirror'] = True
     if args.engine_mirror:
         print("--engine-mirror: closure engine %s" % closure_engine(route, m, not args.slow, max(args.nmax - 1, 0), pres)
@@ -2470,10 +2649,17 @@ if __name__ == '__main__':
         # the Lean check of this run's word, windows and primes, before any engine work (they depend on N only)
         mw = m if nested else None      # the m-strand window, bound and Lean check (k = m - 1)
         for N in todo:
-            lo, hi = certify_window(word, N - 1, m=mw)
-            cases[N - 1] = (CERT_KIND, lo, hi, cert_primes_for(lean_coeff_bound(word, N - 1, cert_level(CERT_KIND, nested),
-                                                                                *([m] if nested else []))))
-        t0 = time.time(); lean_ok = lean_check_run(word, cases, m=m) if nested else lean_check_run(word, cases)
+            if platr:
+                lo, hi = certify_window_p(word, pb, pt, pL, N - 1, wr=wr)
+                B = lean_coeff_bound_p(word, pb, pt, pL, N - 1, cert_level(CERT_KIND, plat=True))
+            else:
+                lo, hi = certify_window(word, N - 1, m=mw)
+                B = lean_coeff_bound(word, N - 1, cert_level(CERT_KIND, nested), *([m] if nested else []))
+            cases[N - 1] = (CERT_KIND, lo, hi, cert_primes_for(B))
+        t0 = time.time()
+        if platr: lean_ok = lean_check_run(word, cases, plat=(pb, pt, pL, wr))
+        elif nested: lean_ok = lean_check_run(word, cases, m=m)
+        else: lean_ok = lean_check_run(word, cases)
         if lean_ok is None:
             print("Lean check: no Lean toolchain or built library (lean/.lake; run `lake build` there); lean_checked is "
                   "recorded as null and every colour of this run is recorded UNCERTIFIED", flush=True)
@@ -2482,7 +2668,8 @@ if __name__ == '__main__':
         else:
             bad = sorted(n + 1 for n, ok in lean_ok.items() if not ok)
             print("Lean check (%.1f s): %s, %d primes, distinct, 2B < prod p for N = %d..%d: %s" % (
-                  time.time() - t0, 'Valid, IsKnotWordM, qLoM/qHiM' if nested else 'IsKnotWord, qLo/qHi', len({p for c in cases.values() for p in c[3]}), min(todo), max(todo),
+                  time.time() - t0, 'IsPlatKnot, PlatParity, platWrithe, qLoP/qHiP' if platr else
+                  'Valid, IsKnotWordM, qLoM/qHiM' if nested else 'IsKnotWord, qLo/qHi', len({p for c in cases.values() for p in c[3]}), min(todo), max(todo),
                   'all proved' if not bad else 'FAILED at N = %s; those colours will be uncertified' % bad), flush=True)
             if bad: print("WARNING: the Lean check failed at N = %s" % bad, file=sys.stderr, flush=True)
     for N in todo:
@@ -2492,21 +2679,30 @@ if __name__ == '__main__':
         run = lambda lo, hi, primes, **kw: coloured_jones_mod(word, m, n, route, primes, lo, hi, chunk=args.chunk, jobs=args.jobs,
                                                               fast=not args.slow, pres=pres, **kw)
         if args.certify:
-            kind = CERT_KIND; lo, hi = certify_window(word, n, m=m if nested else None)
-            B = lean_coeff_bound(word, n, cert_level(kind, nested), *([m] if nested else [])); primes = cert_primes_for(B)
+            kind = CERT_KIND
+            if platr:
+                lo, hi = certify_window_p(word, pb, pt, pL, n, kind, wr)
+                B = lean_coeff_bound_p(word, pb, pt, pL, n, cert_level(kind, plat=True))
+                # EngineGenericP g b n at every point the filter admits (hgood of pipeline_sound_q_leP)
+                assert K >= lean_generic_K(n, pL // 2), "generic_K(%d, %d) = %d < platGenOrder %d %d" % (N, pL // 2, K, pL // 2, n)
+            else:
+                lo, hi = certify_window(word, n, m=m if nested else None)
+                B = lean_coeff_bound(word, n, cert_level(kind, nested), *([m] if nested else []))
+            primes = cert_primes_for(B)
             if nested:   # EngineGenericP g m n at every point the filter admits (hgood of pipeline_sound_sharpM)
                 assert K >= lean_generic_K(n, m), "generic_K(%d, %d) = %d < platGenOrder %d %d" % (N, m, K, m, n)
             out = run(lo, hi, primes, cert_bound=B, check_all=True)
             if out is None:
                 msg = ("N=%d: --certify FAILED: the engine's values do not fit a Laurent polynomial on the proved window "
-                       "[%d, %d] (%s), so the Python is not computing %s" % (N, lo, hi, cert_theorem(kind, nested=nested),
-                                                                             'EngineP.jones' if nested else 'Engine.jones'))
+                       "[%d, %d] (%s), so the Python is not computing %s" % (N, lo, hi, cert_theorem(kind, nested=nested, plat=platr),
+                                                                             'EngineP.jones' if nested or platr else 'Engine.jones'))
                 print(msg, flush=True); print(msg, file=sys.stderr, flush=True)
                 if LE_FAILURE_RAISES: raise RuntimeError(msg)
                 status = 1; break
         else:
             if qd: kind = 'qdeg'; lo, hi = qd[0] * N * N + qd[1] * N + qd[2], qd[3] * N * N + qd[4] * N + qd[5]
             elif args.sym_window: kind = 'sym'; E = degree_bound(N, c); lo, hi = -E, E
+            elif platr: kind = 'le'; lo, hi = certify_window_p(word, pb, pt, pL, n, 'le', wr)    # [qLoP, qHiP]
             else: kind = 'le'; lo, hi = le_window_q(*first_window_a(word, m, route, n, wr, cups, caps))
             out = run(lo, hi, PRIMES)
             if out is None and scope and kind == 'le':
@@ -2517,7 +2713,11 @@ if __name__ == '__main__':
                 msg = ("N=%d: interpolation FAILED on Le's centred window [%d, %d] for a knot word on %d strands.  That "
                        "window is proved (lean/JonesRec/Recon/Le/WindowM.lean: jonesQM_supportedIn_le), so the engine is "
                        "not computing EngineP.jones on the nested plat (or the window mirror is wrong)." % (N, lo, hi, m))
-            if out is None and (scope or scopeM) and kind == 'le':
+            elif out is None and scopeP and kind == 'le':
+                msg = ("N=%d: interpolation FAILED on Le's plat window [%d, %d] (qLoP, qHiP) for a plat knot with the plat "
+                       "parity.  That window is proved (lean/JonesRec/Recon/Le/WindowP.lean: jonesQP_supportedIn_le), so "
+                       "the engine is not computing EngineP.jones on the plat (or the window mirror is wrong)." % (N, lo, hi))
+            if out is None and (scope or scopeM or scopeP) and kind == 'le':
                 print(msg, flush=True); print(msg, file=sys.stderr, flush=True)
                 if LE_FAILURE_RAISES: raise RuntimeError(msg)
                 print("LE_FAILURE_RAISES is off: falling back, recorded uncertified", flush=True)
@@ -2533,7 +2733,7 @@ if __name__ == '__main__':
         if out is None: print("N=%d: interpolation failed (raise the degree bound)" % N); break
         P, nprimes = out
         used = list(primes[:nprimes])
-        cert, conds = certificate(word, m, route, n, kind, K, used, hval=args.certify, engine_ok=eng_ok, nested=nested)
+        cert, conds = certificate(word, m, route, n, kind, K, used, hval=args.certify, engine_ok=eng_ok, nested=nested, pres=pres)
         lean_checked = None
         if args.certify:
             lean_checked = lean_ok.get(n)
@@ -2545,10 +2745,12 @@ if __name__ == '__main__':
         dt = time.time() - t0
         entry = {'J_normalised_q': fmt(P), 'terms': len(P), 'primes': nprimes, 'seconds': round(dt, 1), 'points': hi - lo + 9,
                  'qdeg': [min(P), max(P)], 'window': [lo, hi], 'window_kind': kind, 'generic_K': K, 'primes_used': used,
-                 'certified': cert, 'cert_theorem': cert_theorem(kind, nested=nested) if cert else None, 'cert_conditions': conds,
+                 'certified': cert, 'cert_theorem': cert_theorem(kind, nested=nested, plat=platr) if cert else None,
+                 'cert_conditions': conds,
                  'bound_bits': (2 * lean_coeff_bound(word, n, cert_level(kind))).bit_length() if scope else
-                               (2 * lean_coeff_bound(word, n, cert_level(kind, True), m)).bit_length() if scopeM else None,
-                 'backend': MJ_BACKEND, 'engine': dict(eng, closure=closure_engine(route, m, not args.slow, n, pres))}
+                               (2 * lean_coeff_bound(word, n, cert_level(kind, True), m)).bit_length() if scopeM else
+                               (2 * lean_coeff_bound_p(word, pb, pt, pL, n, 'crude')).bit_length() if scopeP else None,
+                 'backend': MJ_BACKEND, 'engine': dict(eng, **closure_record(route, m, not args.slow, n, pres))}
         if widen_factor: entry['widen_factor'] = widen_factor
         if args.certify: entry['lean_checked'] = lean_checked
         if prev is not None:
@@ -2558,7 +2760,8 @@ if __name__ == '__main__':
                 print(msg, flush=True); print(msg, file=sys.stderr, flush=True)
         results[str(N)] = entry
         print("N=%2d: %6.1f s, %d terms, %d primes, %d points, q-degrees [%d, %d], window %s [%d, %d]%s%s" % (
-              N, dt, len(P), nprimes, hi - lo + 9, min(P), max(P), kind, lo, hi, ", CERTIFIED (%s)" % cert_theorem(kind, nested=nested) if cert else "",
+              N, dt, len(P), nprimes, hi - lo + 9, min(P), max(P), kind, lo, hi,
+              ", CERTIFIED (%s)" % cert_theorem(kind, nested=nested, plat=platr) if cert else "",
               (", %d recurrence fallbacks" % FALLBACKS[0]) if FALLBACKS[0] else ""), flush=True)
         if args.out:
             json.dump({'word': word, 'strands': m, 'route': route, 'values': results, **({'plat': pres} if pres else {}),

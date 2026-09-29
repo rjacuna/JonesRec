@@ -14,6 +14,32 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.23.0 — plats: the certified chain for every plat knot, and --certify on the 4-plat and 6-plat routes (crude bound) — 2026-09-30
+
+**Lean.** For a plat on 2b strands with any non-crossing cup and cap pairings (`Engine/Plat/Data.lean`):
+- The plat is the trace of its cabled word, braid then the cup-cap word `Eword`, and for a plat knot the 2b projectors merge
+  into one along the single component (`Recon/Plat/{Word,Merge}.lean`).
+- Integrality: one `jonesPolyP P n ∈ ℤ[A, A⁻¹]` is the plat engine's value at every `A` with `[k] ≠ 0` for `k ≤ bn + 1`
+  (`jonesP_eq_eval_engine`), and it is `jonesPolyM` on nested plats.
+- The q-variable fact: every exponent is divisible by 4 under `PlatParity P`, a decidable parity that each certified run
+  proves by `decide +kernel` (`Recon/Plat/{Twist,QVariable}.lean`); a general proof is not attempted.
+- Lê's band with its centre for plats, with the exact cabling lemma `LAP P n = n(platSA P − 1)` and no correction for
+  the caps and cups (`Recon/Le/{StatesP,BandP,WindowP}.lean`).
+- The crude coefficient bound, which charges each cabled cup-cap letter (`Recon/Plat/Bound.lean`), and
+  `pipeline_sound_q_leP` with `jones_integrality_P` (`Recon/Plat/QSound.lean`).
+Standard axioms only; no `sorry`; `lake build` gated. The sharp plat coefficient bound `(n + 1)^{b−1}·3^{n|w|}` is
+not proved: its route needs a coefficient formula that is checked numerically only, so plat certification is practical
+to about N = 12–15 (4_1 needs 7, 19 and 44 primes at N = 6, 10 and 15).
+
+**Python.** `--certify` works on `--bridge` 4-plats, `--plat2b` and the new `--plat W --bottom … --top …`: the sparse
+direct-6j engine that Lean's `EngineP` mirrors (not `plat_closure_fast`), Lê's plat window, primes until
+`∏ p > 2·jonesCoeffBoundCrudeP`, the all-points and lift checks, and a per-run Lean file that proves the plat is a
+knot, the parity, the writhe, the window, the primes and the modulus bound, citing `pipeline_sound_q_leP`. Certified
+and equal to the stored polynomials: 4_1 and 5_2 as 4-plats, 9_42 as a 6-plat. Default plat runs try the proved
+window first and raise when a plat knot fails there. A link on a plat route is refused cleanly.
+
+---
+
 ## v1.22.0 — completeness of the Temperley–Lieb presentation; the tensor model is the non-crossing TL category for every A ≠ 0 — 2026-09-30
 
 **Lean.** Two structural facts about the diagram calculus, over every field and at every loop value, roots of unity

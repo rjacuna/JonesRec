@@ -135,3 +135,8 @@ import JonesRec.Recon.Plat.Integrality
 import JonesRec.Recon.Plat.Bound
 import JonesRec.Recon.Plat.EvalEngine
 import JonesRec.Recon.Le.StatesP
+import JonesRec.Recon.Plat.Twist
+import JonesRec.Recon.Plat.QVariable
+import JonesRec.Recon.Le.BandP
+import JonesRec.Recon.Le.WindowP
+import JonesRec.Recon.Plat.QSound
