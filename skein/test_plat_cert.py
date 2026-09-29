@@ -1,8 +1,10 @@
 """The plat routes of skein/modjones.py and their certification: the plat data, the engine mirror, the plat window and
 bound mirrors, and --certify on plats (plats on 2b strands with any non-crossing cups and caps; route 'plat' = the
 two-bridge 4-plat of --bridge, route 'plat2b' = a spherogram 2b-plat of --plat2b or explicit pairings of --plat).  A
-plat knot certifies at stage C1 on pipeline_sound_q_leP (lean/JonesRec/Recon/Plat/QSound.lean): Le's plat window
-[qLoP, qHiP], the crude bound jonesCoeffBoundCrudeP, the plat parity PlatParity decided in Lean per run.
+plat knot certifies at stage C2 on pipeline_sound_sharpP (lean/JonesRec/Recon/SharpSoundP.lean): Le's plat window
+[qLoP, qHiP], the sharp bound jonesCoeffBoundLinP = (n+1)^(b-1) 3^(n|w|), the plat parity PlatParity decided in Lean
+per run; stage C1 (pipeline_sound_q_leP, the crude bound jonesCoeffBoundCrudeP) is the fallback when
+Recon/SharpSoundP.lean is missing.
 
   data        plat_writhe_general (the orientation walk, Lean's platWrithe) = plat_writhe on every stored 4-plat and
               every BRIDGE entry, = the recorded (spherogram) writhe on the stored 6-plat and on every entry of
@@ -18,7 +20,7 @@ plat knot certifies at stage C1 on pipeline_sound_q_leP (lean/JonesRec/Recon/Pla
   windows     le_window_p (leLoP, leHiP from platSA / platSB) is le_window_a on the plat routes; every stored plat
               colour (the 4-plats and 9_42) lies in [qLoP, qHiP], which lies in the crude window crude_window_p
               (jonesRadiusP with the cup-cap letters' cost 2n|Eword|); its coefficients are at most the sharp plat
-              bound (n+1)^(b-1) 3^(n|w|) (numerics: not proved), which is at most the crude one
+              bound (n+1)^(b-1) 3^(n|w|) (jonesCoeffBoundLinP, proved), which is at most the crude one
               3^(|w| n^2) 4^((L-1) n) 2^(n |Eword|); the crude radius and bound by their formulas on 9_42
   mirror      the engine mirror: the sparse plat engine with the direct 6j families (Lean's EngineP) equals
               plat_closure_fast bit for bit on every stored 4-plat word at N = 1..8 (64 points each); residue_values
@@ -41,18 +43,22 @@ plat knot certifies at stage C1 on pipeline_sound_q_leP (lean/JonesRec/Recon/Pla
               4-plats of 4_1, 5_2, 6_1, 7_7, 8_9, the stored 6-plat of 9_42, 8_5 as a nested 6-plat, a two-component
               plat, a plat with a crossing pairing; n in {0, 1, 2, 5, 9}) against the mirrors: IsPlat, IsPlatKnot,
               PlatParity, platWrithe, platAnti, loopsBT, |Eword|, platSA, platSB, leLoP, leHiP, qLoP, qHiP,
-              jonesRadiusP, platGenOrder, Nat.log2 (2 jonesCoeffBoundCrudeP); the nested plat's window is the Markov
-              one (le_window_m)
-  certify-p   (skipped with --skip-lean) --certify on plats: CERT_THEOREMS_P, certificate() on the plat routes (each
-              condition can fail), is_plat / plat_parity_lean / plat_scope, generic_K(N, b) >= platGenOrder b n; the
-              per-run Lean check (lean_check_source / lean_check_run with plat: IsPlatKnot, PlatParity, platWrithe,
-              qLoP / qHiP, primes, distinctness, 2 jonesCoeffBoundCrudeP < prod p naming pipeline_sound_q_leP): the
-              genuine cases prove, a wrong window / too few primes / a wrong writhe fail, a link fails IsPlatKnot and
-              PlatParity; end to end: --certify --bridge 4_1 (N <= 6), --certify --plat2b 9_42 and the same 6-plat by
-              --plat with explicit pairings (N <= 4) certify with lean_checked true and the stored polynomials, on
-              plat_closure_sparse(direct=True) only; refused: a link, a crossing pairing, a 2-plat, a failing parity,
-              MJ_BACKEND != numpy, MJ_PLAT_SIXJ=fast; a failing Lean check leaves the colour uncertified; the certified
-              prime counts of 4_1, 7_7 and 9_42 at N = 6, 10, 15 (printed)
+              jonesRadiusP, platGenOrder, Nat.log2 (2 jonesCoeffBoundCrudeP), Nat.log2 (2 jonesCoeffBoundLinP); the
+              nested plat's window is the Markov one (le_window_m)
+  certify-p   (skipped with --skip-lean) --certify on plats: CERT_THEOREMS_P (stage C2 pipeline_sound_sharpP, C1, C0),
+              certificate() on the plat routes (each condition can fail), is_plat / plat_parity_lean / plat_scope,
+              generic_K(N, b) >= platGenOrder b n; the per-run Lean check (lean_check_source / lean_check_run with
+              plat: IsPlatKnot, PlatParity, platWrithe, qLoP / qHiP, primes, distinctness, 2 jonesCoeffBoundLinP <
+              prod p naming pipeline_sound_sharpP, importing Recon/SharpSoundP): the genuine cases prove, a wrong
+              window / too few primes / a wrong writhe fail, a link fails IsPlatKnot and PlatParity, the crude level
+              (C1) still proves; end to end: --certify --bridge 4_1 (N <= 12), --certify --plat2b 9_42 and the same
+              6-plat by --plat with explicit pairings (N <= 6) certify on pipeline_sound_sharpP with lean_checked true,
+              cert_bound_level 'lin' and the stored polynomials, on plat_closure_sparse(direct=True) only; the
+              stage-C1 fallback (plat_sharp_available false: the sharp module missing) certifies on
+              pipeline_sound_q_leP importing Recon/Plat/QSound and records cert_fallback; refused: a link, a crossing
+              pairing, a 2-plat, a failing parity, MJ_BACKEND != numpy, MJ_PLAT_SIXJ=fast; a failing Lean check leaves
+              the colour uncertified; the certified prime counts of 4_1, 7_7, 8_9 and 9_42 at N = 10, 20, 30 (sharp,
+              and crude for comparison)
 
     sage -python skein/test_plat_cert.py [--skip-lean]
 """
@@ -229,7 +235,7 @@ def test_windows():
     check('stored plat colours in [qLoP, qHiP] (= le_window_a) inside the crude window', not bad,
           '%d colours, both ends attained in %d%s' % (tot, ends, '' if not bad else ' ' + str(bad[:4])))
     check('stored plat coefficients <= (n+1)^(b-1) 3^(n|w|) <= the crude plat bound', not badb,
-          '%d colours; numerics, not proved%s' % (tot, '' if not badb else ' ' + str(badb[:4])))
+          '%d colours; jonesCoeffBoundLinP%s' % (tot, '' if not badb else ' ' + str(badb[:4])))
     w, bo, to, L, wr = cached_plats()['9_42']
     ok = all(mj.plat_radius(w, bo, to, L, n) == (n * n + 2 * n) * 1 + 27 * n * n + 20 * n + 8 * n
              and mj.lean_coeff_bound_p(w, bo, to, L, n, 'crude') == 3 ** (9 * n * n) * 4 ** (5 * n) * 2 ** (4 * n)
@@ -476,7 +482,8 @@ def test_check_plat():
     check('CheckPlat.lean: every record printed, the plats are the stored words and pairings', src_ok and same_input,
           '%d records' % len(CHECK_P))
     keys = ('IsPlat', 'IsPlatKnot', 'PlatParity', 'platWrithe', 'platAnti', 'loopsBT', '|Eword|', 'platSA', 'platSB',
-            'leLoP', 'leHiP', 'qLoP', 'qHiP', 'jonesRadiusP', 'crude window', 'platGenOrder', 'log2 crude', 'Markov window')
+            'leLoP', 'leHiP', 'qLoP', 'qHiP', 'jonesRadiusP', 'crude window', 'platGenOrder', 'log2 crude', 'log2 lin',
+            'Markov window')
     mism = {k: [] for k in keys}; cases = plats = 0; rows_all = []
     for name, (w, bo, to, L) in CHECK_P.items():
         _, _, _, _, isp, isk, par, wr, anti, loops, elen, sA, sB, rows = LV[name]
@@ -494,14 +501,15 @@ def test_check_plat():
                             ('platSA', sA, mj.plat_sA(w, bo, to, L)), ('platSB', sB, mj.plat_sB(w, bo, to, L))):
             if lv != pv: mism[key].append((name, lv, pv))
         if isk and par != mj.plat_parity(w, bo, to, L): mism['PlatParity'].append((name, 'loops form', par))
-        for n, loA, hiA, qLo, qHi, R, go, lg in rows:
+        for n, loA, hiA, qLo, qHi, R, go, lg, lgl in rows:
             cases += 1; rows_all.append((name, n, loA, hiA, qLo, qHi))
             ploA, phiA = mj.le_window_p(w, bo, to, L, n); pq = mj.le_window_q(ploA, phiA)
             for key, lv, pv in (('leLoP', loA, ploA), ('leHiP', hiA, phiA), ('qLoP', qLo, pq[0]), ('qHiP', qHi, pq[1]),
                                 ('jonesRadiusP', R, mj.plat_radius(w, bo, to, L, n)),
                                 ('crude window', (-(R // 4), R // 4), mj.crude_window_p(w, bo, to, L, n)),
                                 ('platGenOrder', go, mj.lean_generic_K(n, L // 2)),
-                                ('log2 crude', lg, (2 * mj.lean_coeff_bound_p(w, bo, to, L, n, 'crude')).bit_length() - 1)):
+                                ('log2 crude', lg, (2 * mj.lean_coeff_bound_p(w, bo, to, L, n, 'crude')).bit_length() - 1),
+                                ('log2 lin', lgl, (2 * mj.lean_coeff_bound_p(w, bo, to, L, n, 'lin')).bit_length() - 1)):
                 if lv != pv: mism[key].append((name, n, lv, pv))
             if name == '8_5n' and (loA, hiA) != mj.le_window_m(w, 3, n): mism['Markov window'].append((name, n))
     for key in keys:
@@ -534,22 +542,37 @@ def lean_failed_labels(text, labels):
 
 
 # --certify on plats: (name, argv, stored file, plat (word, bottom, top, L))
-CERTIFY_P = [('4_1 as a 4-plat', ['--bridge', '4_1', '--nmax', '6'], 'out/4_1_cjones.json', CHECK_P['4_1']),
-             ('9_42 as its stored 6-plat', ['--plat2b', '9_42', '--nmax', '4'], 'out/ladder/9_42_cjones.json', CHECK_P['9_42']),
+CERTIFY_P = [('4_1 as a 4-plat', ['--bridge', '4_1', '--nmax', '12'], 'out/4_1_cjones.json', CHECK_P['4_1']),
+             ('9_42 as its stored 6-plat', ['--plat2b', '9_42', '--nmax', '6'], 'out/ladder/9_42_cjones.json', CHECK_P['9_42']),
              ('9_42 by explicit pairings', ['--plat', '1 -4 -3 5 -3 -4 -4 3 -2', '--bottom', '1 4, 2 3, 5 6',
-                                            '--top', '1 2, 3 4, 5 6', '--nmax', '4'], 'out/ladder/9_42_cjones.json', CHECK_P['9_42'])]
+                                            '--top', '1 2, 3 4, 5 6', '--nmax', '6'], 'out/ladder/9_42_cjones.json', CHECK_P['9_42'])]
 
 
 def test_certify_p():
-    """--certify on the plat routes: pipeline_sound_q_leP (stage C1)."""
+    """--certify on the plat routes: pipeline_sound_sharpP (stage C2); pipeline_sound_q_leP (stage C1) as the fallback."""
     from functools import reduce
     prod = lambda l: reduce(lambda x, y: x * y, l, 1)
     # the tables and the scope mirrors, in process
-    check('CERT_THEOREMS_P: pipeline_sound_q_leP (le, crude), pipeline_sound_q_crudeP (crude, crude); the others unchanged',
-          mj.CERT_THEOREMS_P == {('le', 'crude'): 'pipeline_sound_q_leP', ('crude', 'crude'): 'pipeline_sound_q_crudeP'}
-          and mj.cert_theorem('le', plat=True) == 'pipeline_sound_q_leP' and mj.cert_level('le', plat=True) == 'crude'
+    check('CERT_THEOREMS_P: pipeline_sound_sharpP (le, lin), pipeline_sound_q_leP (le, crude), pipeline_sound_q_crudeP',
+          mj.CERT_THEOREMS_P == {('le', 'lin'): 'pipeline_sound_sharpP', ('le', 'crude'): 'pipeline_sound_q_leP',
+                                 ('crude', 'crude'): 'pipeline_sound_q_crudeP'}
+          and mj.plat_sharp_available()
+          and mj.cert_theorem('le', plat=True) == 'pipeline_sound_sharpP' and mj.cert_level('le', plat=True) == 'lin'
+          and mj.cert_theorem('le', 'crude', plat=True) == 'pipeline_sound_q_leP'
           and mj.cert_theorem('crude', plat=True) == 'pipeline_sound_q_crudeP' and mj.cert_theorem('sym', plat=True) is None
           and mj.cert_theorem('le') == 'pipeline_sound_sharp' and mj.cert_theorem('le', nested=True) == 'pipeline_sound_sharpM')
+    # the stage-C1 fallback when Recon/SharpSoundP.lean is missing: the plat table less its 'lin' entries
+    saved = mj.plat_sharp_available
+    try:
+        mj.plat_sharp_available = lambda: False
+        fb = (mj.cert_theorems(plat=True) == {('le', 'crude'): 'pipeline_sound_q_leP', ('crude', 'crude'): 'pipeline_sound_q_crudeP'}
+              and mj.cert_level('le', plat=True) == 'crude' and mj.cert_theorem('le', plat=True) == 'pipeline_sound_q_leP'
+              and mj.lean_check_imports_p()[0] == 'JonesRec.Recon.Plat.QSound'
+              and mj.cert_theorem('le') == 'pipeline_sound_sharp' and mj.cert_theorem('le', nested=True) == 'pipeline_sound_sharpM')
+    finally:
+        mj.plat_sharp_available = saved
+    check('without Recon/SharpSoundP.lean: stage C1 (crude, pipeline_sound_q_leP, Plat/QSound import); braids unchanged',
+          fb and mj.lean_check_imports_p()[0] == 'JonesRec.Recon.SharpSoundP')
     plats = [p for p in random_plats(5, 300, 4, 7)] + [v for v in CHECK_P.values()] + \
             [(w, bo, to, L) for w, bo, to, L, _ in cached_plats().values()]
     bad = [p for p in plats if mj.is_plat(*p) != is_plat(*p)
@@ -562,20 +585,22 @@ def test_certify_p():
     check('generic_K(N, b) >= platGenOrder b n, b = 2..6, N <= 40',
           all(mj.generic_K(N, b) >= mj.lean_generic_K(N - 1, b) == b * (N - 1) + 1 for b in range(2, 7) for N in range(1, 41)))
     w, bo, to, L = CHECK_P['9_42']; pres = {'bottom': bo, 'top': to, 'writhe': 1}; n = 3
-    K = mj.generic_K(n + 1, 3); B = mj.lean_coeff_bound_p(w, bo, to, L, n, 'crude'); ps = mj.cert_primes_for(B)
+    K = mj.generic_K(n + 1, 3); B = mj.lean_coeff_bound_p(w, bo, to, L, n, 'lin'); ps = mj.cert_primes_for(B)
+    psC = mj.cert_primes_for(mj.lean_coeff_bound_p(w, bo, to, L, n, 'crude'))
     cert = lambda **kw: mj.certificate(**dict(dict(word=w, m=6, route='plat2b', n=n, window_kind='le', generic_K=K,
                                                    primes_used=ps, hval=True, engine_ok=True, pres=pres), **kw))[0]
     lw, lbo, lto, _ = CHECK_P['link']
     check('certificate(plat): 9_42 certified; each condition can fail',
           cert() and cert(word=[2, 2, -1, 2], m=4, route='plat', pres=None, primes_used=mj.cert_primes_for(
-              mj.lean_coeff_bound_p([2, 2, -1, 2], mj.STD4, mj.STD4, 4, n, 'crude')), generic_K=mj.generic_K(n + 1, 2))
+              mj.lean_coeff_bound_p([2, 2, -1, 2], mj.STD4, mj.STD4, 4, n, 'lin')), generic_K=mj.generic_K(n + 1, 2))
+          and len(ps) < len(psC) and not cert(level='crude') and cert(level='crude', primes_used=psC)
           and not cert(word=lw, pres={'bottom': lbo, 'top': lto, 'writhe': 0})
           and not cert(pres={'bottom': [[1, 3], [2, 4], [5, 6]], 'top': to, 'writhe': 1})
           and not cert(pres=dict(pres, writhe=3)) and not cert(word=[1, 1, 1], m=2, pres={'bottom': [[1, 2]], 'top': [[1, 2]], 'writhe': 3})
           and not cert(generic_K=3 * n) and cert(generic_K=3 * n + 1) and not cert(primes_used=ps[:-1])
           and not cert(primes_used=ps + ps[:1]) and not cert(hval=False) and not cert(engine_ok=False)
-          and not cert(window_kind='sym') and cert(window_kind='crude'),
-          '%d primes, generic_K %d >= platGenOrder %d' % (len(ps), K, 3 * n + 1))
+          and not cert(window_kind='sym') and not cert(window_kind='crude') and cert(window_kind='crude', primes_used=psC),
+          '%d primes (crude %d), generic_K %d >= platGenOrder %d' % (len(ps), len(psC), K, 3 * n + 1))
     check('certify_window_p: [qLoP, qHiP] = le_window_q(le_window_p); crude = [-(R/4), R/4]',
           all(mj.certify_window_p(*p, n) == mj.le_window_q(*mj.le_window_p(*p, n))
               and mj.certify_window_p(*p, n, 'crude') == (-(mj.plat_radius(*p, n) // 4), mj.plat_radius(*p, n) // 4)
@@ -583,16 +608,22 @@ def test_certify_p():
     # the per-run Lean check with plat
     if mj.lean_toolchain() is None:
         check('per-run Lean check: toolchain and built library present', False, 'lean_toolchain() is None'); return
-    pm = lambda p, n: mj.cert_primes_for(mj.lean_coeff_bound_p(*p, n, 'crude'))
+    pm = lambda p, n, lv='lin': mj.cert_primes_for(mj.lean_coeff_bound_p(*p, n, lv))
     P942 = CHECK_P['9_42']; wr = mj.plat_writhe_general(*P942)
     good = {n: ('le',) + mj.certify_window_p(*P942, n) + (pm(P942, n),) for n in (1, 3, 6)}
     src = mj.lean_check_source(w, good, plat=(bo, to, L, wr))[0]
     lit = '(⟨3, [1, -4, -3, 5, -3, -4, -4, 3, -2], [(1, 4), (2, 3), (5, 6)], [(1, 2), (3, 4), (5, 6)]⟩ : JonesRec.Engine.Plat)'
-    check('lean_check_source(plat): Plat/QSound, IsPlatKnot, PlatParity, platWrithe, qLoP, jonesCoeffBoundCrudeP, pipeline_sound_q_leP',
-          'import JonesRec.Recon.Plat.QSound' in src and 'IsPlatKnot %s' % lit in src and 'PlatParity %s' % lit in src
+    check('lean_check_source(plat): SharpSoundP, IsPlatKnot, PlatParity, platWrithe, qLoP, jonesCoeffBoundLinP, pipeline_sound_sharpP',
+          'import JonesRec.Recon.SharpSoundP' in src and 'IsPlatKnot %s' % lit in src and 'PlatParity %s' % lit in src
           and 'platWrithe %s = 1' % lit in src and 'qLoP %s 3 = ' % lit in src and 'qHiP %s 3 = ' % lit in src
-          and '2 * jonesCoeffBoundCrudeP %s 3 < ' % lit in src and '@pipeline_sound_q_leP;' in src and 'Lin' not in src)
+          and '2 * jonesCoeffBoundLinP %s 3 < ' % lit in src and '@pipeline_sound_sharpP;' in src and 'Crude' not in src
+          and 'q_leP' not in src)
     check('lean_check_run(plat): the genuine cases prove', mj.lean_check_run(w, good, plat=(bo, to, L, wr)) == {1: True, 3: True, 6: True})
+    goodC = {n: ('le',) + mj.certify_window_p(*P942, n) + (pm(P942, n, 'crude'),) for n in (1, 3, 6)}
+    srcC = mj.lean_check_source(w, goodC, 'crude', plat=(bo, to, L, wr))[0]
+    check('lean_check_run(plat, level crude): stage C1 still proves (jonesCoeffBoundCrudeP, pipeline_sound_q_leP)',
+          '2 * jonesCoeffBoundCrudeP %s 3 < ' % lit in srcC and '@pipeline_sound_q_leP;' in srcC
+          and mj.lean_check_run(w, goodC, 'crude', plat=(bo, to, L, wr)) == {1: True, 3: True, 6: True})
     lo, hi = good[3][1:3]
     bad = {1: good[1], 3: ('le', lo, hi + 1, good[3][3]), 6: good[6][:3] + (good[6][3][:-1],)}
     check('lean_check_run(plat): a wrong window, too few primes fail only their colour',
@@ -617,9 +648,10 @@ def test_certify_p():
             for N in range(1, Nmax + 1):
                 e = V.get(str(N), {}); n = N - 1
                 if not e: ok = False; continue
-                B = mj.lean_coeff_bound_p(w, bo, to, L, n, 'crude'); used = e['primes_used']
+                B = mj.lean_coeff_bound_p(w, bo, to, L, n, 'lin'); used = e['primes_used']
                 this = (e.get('certified') is True and e.get('lean_checked') is True
-                        and e.get('cert_theorem') == 'pipeline_sound_q_leP'
+                        and e.get('cert_theorem') == 'pipeline_sound_sharpP'
+                        and e.get('cert_bound_level') == 'lin' and 'cert_fallback' not in e
                         and e['window'] == list(mj.certify_window_p(w, bo, to, L, n)) and e['window_kind'] == 'le'
                         and e['generic_K'] >= mj.lean_generic_K(n, L // 2) and prod(used) > 2 * B
                         and (len(used) == 1 or prod(used[:-1]) <= 2 * B)
@@ -631,7 +663,7 @@ def test_certify_p():
                 ok &= this
             pr = d.get('presentation', {})
             ok &= pr.get('kind') == 'plat' and pr.get('L') == L and pr.get('knot') is True and pr.get('bottom') == bo
-            check('--certify %s, N <= %d: pipeline_sound_q_leP, Lean-checked, = stored' % (name, Nmax), ok,
+            check('--certify %s, N <= %d: pipeline_sound_sharpP, Lean-checked, = stored' % (name, Nmax), ok,
                   '' if ok else 'colours %s; %s' % (bad, r.stdout[-300:] + r.stderr[-300:]))
         # the engine that runs is the sparse plat engine with direct families, at every call
         out = os.path.join(tmp, 'spy.json')
@@ -648,6 +680,27 @@ def test_certify_p():
             if os.path.exists(out): os.remove(out)
         check('the engine that runs: sparse plat engine, direct 6j families (4-plat and 6-plat)',
               all(e.get('certified') is True for e in es), '' if all(es) else r.stderr[-300:])
+        # the stage-C1 fallback: Recon/SharpSoundP.lean missing (plat_sharp_available false), recorded per colour
+        out = os.path.join(tmp, 'c1.json')
+        r = run_main(['--bridge', '4_1', '--nmin', '4', '--nmax', '5', '--certify', '--out', out],
+                     patch='plat_sharp_available = lambda: False\n'
+                           '_lcs = lean_check_source\n'
+                           'def lean_check_source(*a, **k):\n'
+                           '    t, l = _lcs(*a, **k)\n'
+                           '    assert "import JonesRec.Recon.Plat.QSound" in t and "SharpSoundP" not in t, "not the C1 import"\n'
+                           '    return t, l')
+        V = json.load(open(out))['values'] if r.returncode == 0 and os.path.exists(out) else {}
+        if os.path.exists(out): os.remove(out)
+        S = json.load(open(os.path.join(ROOT, 'out/4_1_cjones.json')))['values']; p41 = CHECK_P['4_1']
+        ok = len(V) == 2 and all(
+            e.get('certified') is True and e.get('lean_checked') is True and e.get('cert_theorem') == 'pipeline_sound_q_leP'
+            and e.get('cert_bound_level') == 'crude' and 'SharpSoundP.lean missing' in e.get('cert_fallback', '')
+            and e['primes_used'] == mj.cert_primes_for(mj.lean_coeff_bound_p(*p41, int(N) - 1, 'crude'))
+            and e['bound_bits'] == (2 * mj.lean_coeff_bound_p(*p41, int(N) - 1, 'crude')).bit_length()
+            and e['J_normalised_q'] == S[N]['J_normalised_q'] for N, e in V.items()) \
+            and 'stage C1' in r.stdout and 'falling back to stage C1' in r.stderr
+        check('fallback: without SharpSoundP.lean --certify is stage C1 (pipeline_sound_q_leP), recorded', ok,
+              '' if ok else r.stdout[-300:] + r.stderr[-300:])
         # refusals
         link = ['--plat', '-1 5', '--bottom', '1 4, 2 3, 5 6', '--top', '1 4, 2 3, 5 6', '--nmax', '2', '--certify']
         refusals = [('a link (two components)', run_main(link), 'IsPlatKnot'),
@@ -675,17 +728,15 @@ def test_certify_p():
         check('a failing Lean check makes the plat colour uncertified', ok, '' if ok else r.stdout[-300:])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    # the certified prime counts (31-bit primes, prod p > 2 jonesCoeffBoundCrudeP), against the unproved sharp plat bound
-    rows = []
-    for k in ('4_1', '7_7', '9_42'):
-        p = CHECK_P[k]
-        rows.append('%s %s' % (k, ' '.join('N=%d: %d (sharp %d)' % (N, len(mj.cert_primes_for(mj.lean_coeff_bound_p(*p, N - 1, 'crude'))),
-                                                                     len(mj.cert_primes_for(mj.lean_coeff_bound_p(*p, N - 1, 'lin'))))
-                                           for N in (6, 10, 15))))
-    for row in rows: print('    certified primes, ' + row)
-    check('certified prime counts: 4_1 7/19/44, 7_7 11/32/74, 9_42 14/42/97 at N = 6/10/15',
-          [len(mj.cert_primes_for(mj.lean_coeff_bound_p(*CHECK_P[k], N - 1, 'crude'))) for k in ('4_1', '7_7', '9_42') for N in (6, 10, 15)]
-          == [7, 19, 44, 11, 32, 74, 14, 42, 97])
+    # the certified prime counts (31-bit primes, prod p > 2 jonesCoeffBoundLinP), against the crude bound of stage C1
+    cnt = lambda k, N, lv: len(mj.cert_primes_for(mj.lean_coeff_bound_p(*CHECK_P[k], N - 1, lv)))
+    for k in ('4_1', '7_7', '8_9', '9_42'):
+        print('    certified primes, %s %s' % (k, ' '.join('N=%d: %d (crude %d)' % (N, cnt(k, N, 'lin'), cnt(k, N, 'crude'))
+                                                         for N in (10, 20, 30))))
+    check('certified prime counts (sharp): 4_1 2/5/7, 7_7 4/7/11, 8_9 4/8/13, 9_42 5/10/14 at N = 10/20/30',
+          [cnt(k, N, 'lin') for k in ('4_1', '7_7', '8_9', '9_42') for N in (10, 20, 30)]
+          == [2, 5, 7, 4, 7, 11, 4, 8, 13, 5, 10, 14]
+          and [cnt(k, N, 'crude') for k in ('4_1', '9_42') for N in (10, 20, 30)] == [19, 79, 180, 42, 175, 401])
 
 
 if __name__ == '__main__':

@@ -176,14 +176,17 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
     `Recon/CheckMStrand.lean`, outside the build, print the mirrors; `skein/test_lean_engine.py` and
     `skein/test_mstrand.py` compare them with the Python.
 
-* **Plats.** For a plat on `2b` strands with any non-crossing cup and cap pairings, the same chain, except the sharp
-  coefficient bound. The plat is the trace of its cabled word and, for a knot, the projectors merge along the single
-  component (`Recon/Plat/{Word,Merge}.lean`); one `jonesPolyP ∈ ℤ[A, A⁻¹]` is the plat engine's value at every `A`
-  with `[k] ≠ 0` for `k ≤ bn + 1` (`Recon/Plat/{Integrality,EvalEngine}.lean`); its exponents are divisible by 4 under
-  a decidable parity `PlatParity` (`Recon/Plat/QVariable.lean`); Lê's band with its centre (`Recon/Le/BandP.lean`); the
-  crude coefficient bound (`Recon/Plat/Bound.lean`); `pipeline_sound_q_leP` and `jones_integrality_P`
-  (`Recon/Plat/QSound.lean`). `Recon/CheckPlat.lean`, outside the build, prints the mirrors;
-  `skein/test_plat_cert.py` compares them with the Python.
+* **Plats.** For a plat on `2b` strands with any non-crossing cup and cap pairings, the same chain. The plat is the
+  trace of its cabled word and, for a knot, the projectors merge along the single component
+  (`Recon/Plat/{Word,Merge}.lean`); one `jonesPolyP ∈ ℤ[A, A⁻¹]` is the plat engine's value at every `A` with
+  `[k] ≠ 0` for `k ≤ bn + 1` (`Recon/Plat/{Integrality,EvalEngine}.lean`); its exponents are divisible by 4 under a
+  decidable parity `PlatParity` (`Recon/Plat/QVariable.lean`), which each certified run proves; Lê's band with its
+  centre (`Recon/Le/BandP.lean`); coefficients at most `(n + 1)^{b−1}·3^{n|w|}` (`abs_coeff_jonesPolyP_le_lin`,
+  `CoeffLinP.lean`, from the explicit coefficients of a cabled crossing in the q-symmetric basis, `Recon/CoeffP/`),
+  besides the crude bound (`Recon/Plat/Bound.lean`); `pipeline_sound_sharpP` and `jones_integrality_sharpP`
+  (`SharpSoundP.lean`), with the crude-bound stage `pipeline_sound_q_leP` (`Recon/Plat/QSound.lean`).
+  `Recon/CheckPlat.lean`, outside the build, prints the mirrors; `skein/test_plat_cert.py` compares them with the
+  Python.
 
 * `JonesRec/TL/TetMain.lean` and its supporting modules — **layer 3(b): the tetrahedral net is the engine's
   `Tet`**, for every `T : TLCat K`: `tetNet_eq : T.tetNet a b e c d f = Engine.tet A a b e c d f` for admissible

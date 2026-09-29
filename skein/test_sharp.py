@@ -12,10 +12,10 @@ the point filter, the run certificate and its runtime checks, and the CRT lift.
               linear-exponent bound (pipeline_sound_sharp, what --certify uses), with the crude bound
               (pipeline_sound_q_le) or on the crude window with the crude bound (pipeline_sound_q_crude), and never on
               the crude window with the linear bound (no theorem), on --qdeg's, the symmetric one or a widened one,
-              for a link word, on a plat, with a filter below 3n+1, with a repeated prime, without the all-points
-              check or off the pinned engine; a corrupted residue, a corrupted lift and a wrong crt_lift are all
-              caught; a --certify colour of 8_5 equals the stored one, on Le's window with the linear bound and on
-              the crude window with the crude bound
+              for a link word, with a filter below 3n+1, with a repeated prime, without the all-points check or off
+              the pinned engine (a plat route is judged by the plat theorem, pipeline_sound_sharpP); a corrupted
+              residue, a corrupted lift and a wrong crt_lift are all caught; a --certify colour of 8_5 equals the
+              stored one, on Le's window with the linear bound and on the crude window with the crude bound
   main        the command line: the unwidened fallback is labelled 'sym'; in scope (a 3-strand knot word, a plat knot
               with the plat parity) a failed interpolation on Le's (proved) window raises; out of scope it still falls
               back
@@ -155,7 +155,11 @@ def test_certificate():
     for kind in ('qdeg', 'sym', 'widened'):
         check('not certified on the %s window' % kind, not cert(window_kind=kind))
     check('not certified: link word [1, 1, 2]', not cert(word=[1, 1, 2]))
-    check('not certified: plat route', not cert(m=4, route='plat'))
+    # on the plat route the run is judged by the plat theorems (CERT_THEOREMS_P): the 4-plat of this word is a plat knot
+    # with the plat parity, whose sharp bound (n+1) 3^(n|w|) (pipeline_sound_sharpP) the 3-strand primes cover, while
+    # its crude bound (pipeline_sound_q_leP) needs more primes
+    check('plat route: judged by the plat theorem (pipeline_sound_sharpP), not the crude one with these primes',
+          cert(m=4, route='plat') and not cert(m=4, route='plat', level='crude'))
     check('not certified: 2-strand word', not cert(word=[1, 1, 1], m=2))
     check('not certified: filter order 3n < 3n+1', not cert(generic_K=3 * n))
     check('certified at filter order exactly 3n+1', cert(generic_K=3 * n + 1))

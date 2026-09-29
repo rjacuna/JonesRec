@@ -14,6 +14,26 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.24.0 — plats: the sharp coefficient bound; certified plat runs at the stored colours — 2026-09-30
+
+**Lean.** For every plat knot on `2b` strands, `|coefficient of jonesPolyP| ≤ (n + 1)^{b−1}·3^{n|w|}`
+(`abs_coeff_jonesPolyP_le_lin`, `CoeffLinP.lean`), never larger than the crude bound and equal to the Markov bound on
+nested plats; `pipeline_sound_sharpP` and `jones_integrality_sharpP` (`SharpSoundP.lean`). The route
+(`Recon/CoeffP/`): the explicit coefficients of a cabled crossing in the q-symmetric basis, proved in the tensor model
+for both signs and any block sizes (`Xab_place2_pos`, `Xab_place2_neg`), give `3^n` per crossing for every orientation
+of the strands at every `A` on the unit circle (`cross_bound_pos_E`, `cross_bound_neg_E`); the Jones–Wenzl box in
+coordinates and the projected cup as the inverse of the q-binomial cap pairing (`Cup.lean`); the plat's coefficient
+model with cups of weight `n + 1` (`Model.lean`); the value as a sum over `(n + 1)^{b−1}` highest-weight states with
+one cup cut (`Cut.lean`, no projector merge needed, because the image is q-symmetric on every cable); the discrete
+Cauchy bound (`Norm.lean`). About 3,500 new lines; standard axioms only; no `sorry`; `lake build` gated.
+
+**Python.** `--certify` on plats uses the sharp bound and cites `pipeline_sound_sharpP`; the crude-bound stage stays
+only as a recorded fallback. Certified primes at N = 10 / 20 / 30: 4_1 2 / 5 / 7 (crude: 19 / 79 / 180), 7_7
+4 / 7 / 11, 8_9 4 / 8 / 13, 9_42 5 / 10 / 14 (crude: 42 / 175 / 401). Certified and equal to the stored polynomials:
+4_1 to N = 30, 7_7 and 8_9 to N = 20, 9_42 to N = 12. This supersedes v1.23.0's limit of about N = 12–15.
+
+---
+
 ## v1.23.0 — plats: the certified chain for every plat knot, and --certify on the 4-plat and 6-plat routes (crude bound) — 2026-09-30
 
 **Lean.** For a plat on 2b strands with any non-crossing cup and cap pairings (`Engine/Plat/Data.lean`):

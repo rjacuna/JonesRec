@@ -140,3 +140,12 @@ import JonesRec.Recon.Plat.QVariable
 import JonesRec.Recon.Le.BandP
 import JonesRec.Recon.Le.WindowP
 import JonesRec.Recon.Plat.QSound
+import JonesRec.Recon.CoeffP.QBinom
+import JonesRec.Recon.CoeffP.CrossBound
+import JonesRec.Recon.CoeffP.Coeffs
+import JonesRec.Recon.CoeffP.Cup
+import JonesRec.Recon.CoeffP.Model
+import JonesRec.Recon.CoeffP.Cut
+import JonesRec.Recon.CoeffP.Norm
+import JonesRec.Recon.CoeffLinP
+import JonesRec.Recon.SharpSoundP

@@ -1,5 +1,6 @@
 import JonesRec.Recon.Le.WindowP
 import JonesRec.Recon.Plat.Bound
+import JonesRec.Recon.CoeffLinP
 
 /-!
 # Fixed-input evaluation of the plat scope, window and bound definitions (NOT part of the library build)
@@ -21,6 +22,7 @@ mirrors:
 | `jonesRadiusP P n` (`Recon/Plat/Bound.lean`) | `plat_radius`, and `crude_window_p` from it |
 | `platGenOrder P.b n` (`Engine/Plat/Algorithm.lean`) | `lean_generic_K(n, b)` |
 | `Nat.log2 (2 * jonesCoeffBoundCrudeP P n)` (`Recon/Plat/Bound.lean`) | `lean_coeff_bound_p(..., 'crude')` |
+| `Nat.log2 (2 * jonesCoeffBoundLinP P n)` (`Recon/CoeffLinP.lean`) | `lean_coeff_bound_p(..., 'lin')` |
 
 The plats are `4_1`, `5_2`, `6_1`, `7_7`, `8_9` as the stored 4-plats of `out/` and `out/ladder/` (standard cups
 and caps `(1, 2)(3, 4)`), `9_42` as its stored 6-plat, `8_5` as the nested 6-plat `Plat.ofBraid 3 w` of its stored
@@ -44,12 +46,13 @@ def std4 : List (ℕ × ℕ) := [(1, 2), (3, 4)]
 
 /-- One record for the plat `P`: `b`, the word, the pairings, `IsPlat`, `IsPlatKnot`, `PlatParity`, `platWrithe`,
 `platAnti`, `loopsBT`, `|Eword|`, `platSA`, `platSB`, and per colour `n` the tuple `(n, leLoP, leHiP, qLoP, qHiP,
-jonesRadiusP, platGenOrder P.b n, Nat.log2 (2 * jonesCoeffBoundCrudeP))`. -/
+jonesRadiusP, platGenOrder P.b n, Nat.log2 (2 * jonesCoeffBoundCrudeP), Nat.log2 (2 * jonesCoeffBoundLinP))`: the
+crude bound of stage C1 and the sharp bound of stage C2 (`Recon/SharpSoundP.lean`). -/
 def platRecord (P : Plat) :=
   (P.b, P.word, P.bot, P.top, decide (IsPlat P), decide (IsPlatKnot P), decide (PlatParity P), platWrithe P,
     platAnti P, loopsBT P, (Eword P).length, platSA P, platSB P,
     platColours.map fun n => (n, leLoP P n, leHiP P n, qLoP P n, qHiP P n, jonesRadiusP P n, platGenOrder P.b n,
-      Nat.log2 (2 * jonesCoeffBoundCrudeP P n)))
+      Nat.log2 (2 * jonesCoeffBoundCrudeP P n), Nat.log2 (2 * jonesCoeffBoundLinP P n)))
 
 /-- `4_1`, the stored 4-plat. -/
 def p4_1 : Plat := ⟨2, [2, 2, -1, 2], std4, std4⟩
