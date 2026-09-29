@@ -104,6 +104,17 @@ import JonesRec.TL.Plat.CupState
 import JonesRec.TL.Plat.Orth
 import JonesRec.TL.Plat.Glue
 import JonesRec.TL.KLJonesP
+import JonesRec.TL.Fun
+import JonesRec.TL.Match.Skip
+import JonesRec.TL.Complete.Ev
+import JonesRec.TL.Complete.Lift
+import JonesRec.TL.Complete.Expr
+import JonesRec.TL.Complete.Dagger
+import JonesRec.TL.Complete
+import JonesRec.TL.Match.Lead
+import JonesRec.TL.Tensor.Entry
+import JonesRec.TL.Faithful
+import JonesRec.TL.KLJonesIndep
 import JonesRec.Recon.Plat.Specialise
 import JonesRec.Recon.MStrand.Twist
 import JonesRec.Recon.MStrand.Parity

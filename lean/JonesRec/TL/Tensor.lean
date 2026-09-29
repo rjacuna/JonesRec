@@ -10,10 +10,12 @@ import JonesRec.TL.Tensor.Trace
 `(K²)^{⊗n} → (K²)^{⊗m}`, composition is the matrix product, `wr` is `⊗ 1`, the cup and cap are the
 Kauffman-bracket tensors, the loop value is `-(A² + A⁻²)` and the closure is the quantum trace. Every axiom is a
 theorem of `2 × 2` arithmetic propagated by one sum decomposition (`sum_snoc`); the closure is cyclic because every
-diagram map intertwines the pivotal weights. No basis theorem, no normal form, no faithfulness is used or claimed:
-for generic `A` the model is the Temperley–Lieb category itself (quantum Schur–Weyl), and at a root of unity what
-degenerates is the closure form (the Jones–Wenzl closures `Δ k` can vanish, so some idempotents stop existing), not
-the map from diagrams; neither fact is needed by `Cat.lean` or by the Jones–Wenzl theory.
+diagram map intertwines the pivotal weights. No basis theorem, no normal form and no faithfulness is used here.
+Faithfulness is proved separately, in `TL/Faithful.lean`: for every `A ≠ 0`, roots of unity and `δ = 0` included, the
+unique TL-functor from the non-crossing matchings model `matchCat (-(A² + A⁻²))` is bijective on every `Hom`, so the
+model is isomorphic to the non-crossing Temperley–Lieb category (`tensorIso`). At a root of unity what degenerates is
+the closure form (the Jones–Wenzl closures `Δ k` can vanish, so some idempotents stop existing), not the map from
+diagrams. Neither fact is needed by `Cat.lean` or by the Jones–Wenzl theory.
 -/
 
 namespace JonesRec

@@ -4,7 +4,7 @@
     sage -python tests/run.py --colours 12 --seconds 120 --knots 6_1,7_2
     sage -python tests/run.py --quick              # unit checks only, no external verifier
 
-Ten layers, cheapest first:
+Eleven layers, cheapest first:
 
   unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py)
   solver     the general q-holonomic solver on sequences built from powers of q, with no knot anywhere near it, plus
@@ -12,6 +12,12 @@ Ten layers, cheapest first:
   pipeline   the knot resolver: every accepted notation of one knot lands on one canonical name with the right
              presentation hints, links and composites are refused, SkeinA on a supplied diagram agrees with its
              table (aj/test_pipeline.py)
+  tlrank     the tensor model of the Temperley-Lieb category is faithful on non-crossing matchings, the numeric
+             side of the Lean isomorphism matchCat ~ tensorCat: over F_p, for n + m <= 8, the images of all
+             non-crossing matchings (built from the Lean generators cupP / capP, equal to the arc-product state sum)
+             have rank Catalan at A of orders 1..24, 30, 40, 48 (delta = 0, +-1, +-sqrt 2, +-2, [k] = 0) and in
+             characteristic 2, 3, 5; the lead-label triangularity of the Lean proof; the closure of the image of a
+             matching is delta^ncl (skein/test_tl_rank.py)
   exact      the identities that define the recoupling calculus, symbolically over Q(A): for the colours covered each
              one is a theorem (skein/test_identities_exact.py)
   points     the same identities through the fast engine's own code paths, at points of a finite field, plus the plat
@@ -61,7 +67,8 @@ cols = [str(n) for n in range(1, a.colours + 1)]
 
 layers = [('unit', ['aj/test_pmbasis.py']), ('solver', ['aj/test_qhsolve.py']), ('pipeline', ['aj/test_pipeline.py'])]
 if not a.quick:
-    layers += [('exact', ['skein/test_identities_exact.py'] + cols),
+    layers += [('tlrank', ['skein/test_tl_rank.py']),
+               ('exact', ['skein/test_identities_exact.py'] + cols),
                ('points', ['skein/test_identities.py'] + cols),
                ('sharp', ['skein/test_sharp.py'] + (['--skip-lean'] if a.skip_lean else [])),
                ('mstrand', ['skein/test_mstrand.py'] + (['--skip-lean'] if a.skip_lean else [])),

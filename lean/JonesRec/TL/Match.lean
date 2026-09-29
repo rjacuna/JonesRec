@@ -11,9 +11,11 @@ created); the closure of a diagram is `δ ^ ncl p` (`matchCat_tr_single`, `ncl` 
 the loop value is `δ` (`matchCat_δ`).
 
 Every basis diagram is exactly the image of a positional word, with coefficient `1` (`word_single`), so the
-generators span every `Hom` (`gen_eq_top`), for every `δ`. Not claimed: that the relations of `Cat.lean` are
-complete (a unique functor from `matchCat δ` to every `TLCat` with loop value `δ`); `partCat` in `DiagCat.lean`
-satisfies all the axioms as well, so they do not see planarity.
+generators span every `Hom` (`gen_eq_top`), for every `δ`. The relations of `Cat.lean` are complete: `matchCat δ` is
+the initial `TLCat` with loop value `δ`, with exactly one TL-functor to every `T` with `T.δ = δ` (`matchCat_initial`,
+`TL/Complete.lean`). `partCat` in `DiagCat.lean` satisfies all the axioms as well; this does not contradict
+completeness, which concerns the morphisms the generators reach, and in `partCat` those are spanned by the
+non-crossing matchings (`reach_iff_nc`).
 
 Files: `Match/Setoid.lean` (setoid algebra), `Match/Part.lean` (diagrams, stacking, loops, closure),
 `Match/Gens.lean` (generators, local formulas, `wrP`), `Match/Relations.lean` (the relations), `Match/DiagCat.lean`

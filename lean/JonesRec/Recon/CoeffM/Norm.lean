@@ -9,7 +9,7 @@ coordinates of the 3-strand highest-weight sum by `3^{n |w|}` each.  This file d
 coordinates of the `m`-strand sum `hwTraceM` of `CoeffM/HighestWeight.lean`, which gives
 
 `|jonesPolyM k w n (z)| ≤ (n + 1)^k · 3^{n |w|}` at every `z` with `|z| = 1` and `[j] ≠ 0` for
-`1 ≤ j ≤ 2(k + 1)n + 2` (`norm_jonesPolyM_eval_le`),
+`1 ≤ j ≤ n + 2` (`norm_jonesPolyM_eval_le`),
 
 for every knot word `w` on `k + 1` strands, in particular on the grid `exp(i) ω^j` of `Coeff/DFT.lean`
 (`norm_jonesPolyM_eval_expGrid_le`, the form `abs_coeff_le_of_expGrid` consumes).
@@ -373,9 +373,9 @@ end Crossing
 /-! ### The coloured Jones polynomial on the unit circle -/
 
 /-- **The coloured Jones polynomial of a knot word on `k + 1` strands is at most `(n + 1)^k 3^{n |w|}` in modulus at
-every point `z` of the unit circle with `[j] ≠ 0` for `1 ≤ j ≤ 2(k + 1)n + 2`.** -/
+every point `z` of the unit circle with `[j] ≠ 0` for `1 ≤ j ≤ n + 2`.** -/
 theorem norm_jonesPolyM_eval_le (k : ℕ) (w : List ℤ) (hv : Valid k w) (hw : IsKnotWordM k w) (n : ℕ) (z : ℂˣ)
-    (hz : ‖(z : ℂ)‖ = 1) (hq : ∀ j, 1 ≤ j → j ≤ 2 * (k + 1) * n + 2 → Engine.qint (z : ℂ) j ≠ 0) :
+    (hz : ‖(z : ℂ)‖ = 1) (hq : ∀ j, 1 ≤ j → j ≤ n + 2 → Engine.qint (z : ℂ) j ≠ 0) :
     ‖LaurentPolynomial.eval₂ (Int.castRingHom ℂ) z (jonesPolyM k w n)‖ ≤
       (((n + 1) ^ k * 3 ^ (n * w.length) : ℕ) : ℝ) := by
   rw [jonesPolyM_eval_hw_complex k w hv hw n z hq, norm_mul, norm_frame_eq_one hz, one_mul]

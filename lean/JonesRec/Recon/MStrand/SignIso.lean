@@ -1,6 +1,8 @@
 import JonesRec.Recon.MStrand.Twist
 import JonesRec.Recon.MStrand.Cut
 import JonesRec.Recon.MatchAug
+import JonesRec.TL.Fun
+import JonesRec.TL.Match.Skip
 
 /-!
 # The sign isomorphism: the twist of `matchCat δ` is `matchCat (−δ)`
@@ -28,9 +30,10 @@ are an odd distance apart, since the points between them are matched among thems
 * `signIso_compD` (namespace `JonesRec.TLC.Match`): `d ↦ (−1)^{sgnE d} d` turns stacking with loop value `δ` into
   stacking with loop value `−δ`.  Every diagram is a word in cups and caps (`word_single`), and a cup or cap on top
   changes the sign as above (`signIso_compD_cup`, `signIso_compD_cap`).
-* `TLFun` (namespace `JonesRec.TLC`): strict functors of Temperley–Lieb categories (linear, keeping composition,
-  identities, positional cups and caps and `wr`), and their action on the constructions of the `m`-strand
-  invariant: `map_e`, `map_X`, `map_Xab`, `map_crossM`, `map_cableM`, `map_pc`, `map_pcIter`, `map_cutM`.
+* `TLFun` (namespace `JonesRec.TLC`, defined in `TL/Fun.lean`): strict functors of Temperley–Lieb categories
+  (linear, keeping composition, identities, positional cups and caps and `wr`; the loop values are then equal,
+  `TLFun.δ_eq`).  `TL/Fun.lean` has their action on the letters and the cabled braid (`map_e`, `map_X`, `map_Xab`,
+  `map_crossM`, `map_cableM`); this file adds the partial closures: `map_pc`, `map_pcIter`, `map_cutM`.
 * `signFun δ : TLFun ((matchCat δ).twist _) (matchCat (−δ))` and `idCoeff_signFun`: it keeps the identity
   coefficient.
 * `twist_pc`, `twist_pcIter`, `twist_cutM` (namespace `JonesRec.Recon`, any `T` with `OddZero`): a partial closure
@@ -40,7 +43,8 @@ are an odd distance apart, since the points between them are matched among thems
    (−1)^{nk} I^{n²·writhe w} · idCoeff δ (cut of the cabled braid at A in matchCat δ)`.
 
 **Sources.**  Mathlib supplies `Finset`, `Fintype.sum_eq_add`, `Fin.sum_univ_succAbove`, `ZMod 2` and
-`Finsupp.linearCombination`.  From this project: `pos`, `IsNC`, `IsNC.partnerFun`, `IsNC.cap_top`, `comp_cup`,
+`Finsupp.linearCombination`.  From this project: `pos`, `pos_skip`, `skip_cover`, `sum_skip`, `first_iff`
+(`TL/Match/Skip.lean`), `TLFun` (`TL/Fun.lean`), `IsNC`, `IsNC.partnerFun`, `IsNC.cap_top`, `comp_cup`,
 `comp_cap`, `nloops_cup`, `nloops_cap_of_reach`, `nloops_cap_of_not_reach`, `sup_pairS_iff`, `wrP`, `ncdiag_parity`,
 `compD`, `word_single` (`TL/Match/*`, `TL/Match.lean`, `Recon/Twist.lean`), `idCoeff` (`Recon/MatchAug.lean`),
 `pc`, `pcIter` (`Recon/CutOpen.lean`), `cutM` (`Recon/MStrand/Cut.lean`) and `twist_cableM`
@@ -50,15 +54,7 @@ are an odd distance apart, since the points between them are matched among thems
 namespace JonesRec.TLC.Match
 open Function
 
-/-! ### Positions on the boundary circle -/
-
-theorem pos_surj {n m : ℕ} (q : ℕ) (hq : q < n + m) : ∃ u : Fin n ⊕ Fin m, pos u = q := by
-  by_cases h : q < n
-  · exact ⟨Sum.inl ⟨q, h⟩, rfl⟩
-  · exact ⟨Sum.inr ⟨n + m - 1 - q, by omega⟩, by show n + m - 1 - (n + m - 1 - q) = q; omega⟩
-
-theorem pos_inr {n m : ℕ} (j : Fin m) : pos (Sum.inr j : Fin n ⊕ Fin m) = n + m - 1 - j := rfl
-theorem pos_inl {n m : ℕ} (j : Fin n) : pos (Sum.inl j : Fin n ⊕ Fin m) = j := rfl
+/-! ### The two ends of an arc -/
 
 /-- A fixed-point-free involution preserving a finite set: the set has even size. -/
 theorem even_card_of_involutive {V : Type*} [DecidableEq V] (f : V → V) (hf : ∀ x, f (f x) = x)
@@ -133,91 +129,16 @@ theorem IsNC.odd_pos_add {n m : ℕ} {p : Part (Fin n) (Fin m)} (hp : IsNC p) {u
   · exact absurd (pos_inj heq).symm hne
   · rw [add_comm]; exact key w u (p.symm' h) (Ne.symm hne) hgt
 
-/-! ### Skipping two top points -/
+/-! ### Skipping two top points, modulo 2 -/
 
 section Skip
 variable {a n : ℕ}
-
-theorem pos_skip (i : ℕ) (hi : i ≤ n) (v : Fin a ⊕ Fin n) :
-    pos (Sum.map id (skip n i) v : Fin a ⊕ Fin (n + 2)) = if pos v < a + n - i then pos v else pos v + 2 := by
-  rcases v with ⟨j, hj⟩ | ⟨j, hj⟩
-  · simp only [Sum.map_inl, id, pos_inl]; rw [if_pos (by omega)]
-  · simp only [Sum.map_inr, skip, pos_inr]
-    by_cases h : j < i
-    · rw [if_pos h, if_neg (by omega)]; show a + (n + 2) - 1 - j = _; omega
-    · rw [if_neg h, if_pos (by omega)]; show a + (n + 2) - 1 - (j + 2) = _; omega
-
-theorem pos_skip_lt_iff (i : ℕ) (hi : i ≤ n) (v w : Fin a ⊕ Fin n) :
-    pos (Sum.map id (skip n i) v : Fin a ⊕ Fin (n + 2)) < pos (Sum.map id (skip n i) w : Fin a ⊕ Fin (n + 2)) ↔
-      pos v < pos w := by
-  rw [pos_skip i hi, pos_skip i hi]; split_ifs <;> omega
 
 theorem cast_pos_skip (i : ℕ) (hi : i ≤ n) (v : Fin a ⊕ Fin n) :
     ((pos (Sum.map id (skip n i) v : Fin a ⊕ Fin (n + 2)) : ℕ) : ZMod 2) = pos v := by
   rw [pos_skip i hi]; split_ifs
   · rfl
   · push_cast; rw [show (2 : ZMod 2) = 0 from rfl, add_zero]
-
-theorem pos_skip_ne (i : ℕ) (hi : i ≤ n) (v : Fin a ⊕ Fin n) :
-    pos (Sum.map id (skip n i) v : Fin a ⊕ Fin (n + 2)) ≠ a + n - i ∧
-      pos (Sum.map id (skip n i) v : Fin a ⊕ Fin (n + 2)) ≠ a + n - i + 1 := by
-  rw [pos_skip i hi]
-  have := pos_lt v
-  split_ifs with h
-  · omega
-  · refine ⟨by omega, ?_⟩
-    rcases v with ⟨j, hj⟩ | ⟨j, hj⟩
-    · simp only [pos_inl] at h ⊢; omega
-    · simp only [pos_inr] at h ⊢; omega
-
-theorem pos_c0 (i : ℕ) (hi : i ≤ n) :
-    pos (Sum.inr ⟨i, by omega⟩ : Fin a ⊕ Fin (n + 2)) = a + n - i + 1 := by
-  show a + (n + 2) - 1 - i = _; omega
-
-theorem pos_c1 (i : ℕ) (hi : i ≤ n) :
-    pos (Sum.inr ⟨i + 1, by omega⟩ : Fin a ⊕ Fin (n + 2)) = a + n - i := by
-  show a + (n + 2) - 1 - (i + 1) = _; omega
-
-theorem skip_inj (i : ℕ) : Injective (Sum.map id (skip n i) : Fin a ⊕ Fin n → Fin a ⊕ Fin (n + 2)) := by
-  intro v w h
-  have := pos_inj (congrArg pos h)
-  rcases v with ⟨j, hj⟩ | ⟨j, hj⟩ <;> rcases w with ⟨l, hl⟩ | ⟨l, hl⟩ <;>
-    simp only [Sum.map_inl, Sum.map_inr, id, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, skip] at h ⊢
-  · exact h
-  · split_ifs at h <;> simp only [Fin.mk.injEq] at h <;> ext <;> simp <;> omega
-
-theorem skip_cover (i : ℕ) (hi : i ≤ n) (u : Fin a ⊕ Fin (n + 2)) :
-    (∃ v, Sum.map id (skip n i) v = u) ∨ u = Sum.inr ⟨i, by omega⟩ ∨ u = Sum.inr ⟨i + 1, by omega⟩ := by
-  rcases u with b | ⟨j, hj⟩
-  · exact Or.inl ⟨Sum.inl b, rfl⟩
-  · by_cases h1 : j < i
-    · refine Or.inl ⟨Sum.inr ⟨j, by omega⟩, ?_⟩
-      simp only [Sum.map_inr, skip, h1, if_true]
-    · by_cases h2 : j = i
-      · subst h2; exact Or.inr (Or.inl rfl)
-      · by_cases h3 : j = i + 1
-        · subst h3; exact Or.inr (Or.inr rfl)
-        · refine Or.inl ⟨Sum.inr ⟨j - 2, by omega⟩, ?_⟩
-          have h4 : ¬ (j - 2 < i) := by omega
-          simp only [Sum.map_inr, skip, h4, if_false, Sum.inr.injEq, Fin.mk.injEq]
-          omega
-
-theorem sum_skip {M : Type*} [AddCommMonoid M] (i : ℕ) (hi : i ≤ n) (f : Fin a ⊕ Fin (n + 2) → M) :
-    ∑ u, f u = ∑ v : Fin a ⊕ Fin n, f (Sum.map id (skip n i) v) + f (Sum.inr ⟨i, by omega⟩) +
-      f (Sum.inr ⟨i + 1, by omega⟩) := by
-  rw [Fintype.sum_sum_type, Fintype.sum_sum_type]
-  simp only [Sum.map_inl, Sum.map_inr, id]
-  rw [Fin.sum_univ_succAbove (fun j => f (Sum.inr j)) ⟨i, by omega⟩,
-    Fin.sum_univ_succAbove (fun j => f (Sum.inr (Fin.succAbove ⟨i, by omega⟩ j))) ⟨i, by omega⟩]
-  have e1 : (Fin.succAbove (⟨i, by omega⟩ : Fin (n + 2)) ⟨i, by omega⟩ : Fin (n + 2)) = ⟨i + 1, by omega⟩ := by
-    ext; simp [Fin.succAbove]
-  have e2 : ∀ j : Fin n, (Fin.succAbove (⟨i, by omega⟩ : Fin (n + 2))
-      (Fin.succAbove (⟨i, by omega⟩ : Fin (n + 1)) j)) = skip n i j := by
-    intro ⟨j, hj⟩
-    ext
-    simp only [Fin.succAbove, skip, Fin.lt_def, Fin.val_castSucc]
-    split_ifs <;> (simp_all; try omega)
-  rw [e1]; simp only [e2]; abel
 
 end Skip
 
@@ -232,17 +153,6 @@ noncomputable def minSum {n m : ℕ} (p : Part (Fin n) (Fin m)) : ℕ :=
 noncomputable def sgnE {n m : ℕ} (p : Part (Fin n) (Fin m)) : ℕ := minSum p + ∑ j ∈ Finset.range n, j
 
 theorem zmod2_eq {x y : ℕ} (h : x % 2 = y % 2) : (x : ZMod 2) = y := (ZMod.natCast_eq_natCast_iff' x y 2).2 h
-
-/-- For a non-crossing matching with partner function `π`, the first-end test of `u` is `pos u < pos (π u)`. -/
-theorem first_iff {n m : ℕ} {p : Part (Fin n) (Fin m)} {π : Fin n ⊕ Fin m → Fin n ⊕ Fin m}
-    (hπ : ∀ u w, p u w ↔ w = u ∨ w = π u) (u : Fin n ⊕ Fin m) :
-    (∃ w, p u w ∧ pos u < pos w) ↔ pos u < pos (π u) := by
-  constructor
-  · rintro ⟨w, hw, hlt⟩
-    rcases (hπ u w).1 hw with rfl | rfl
-    · omega
-    · exact hlt
-  · intro h; exact ⟨π u, (hπ u _).2 (Or.inr rfl), h⟩
 
 /-- **A cup on top**: `sgnE (cup_i ∘ y) ≡ sgnE y + i` (mod 2). -/
 theorem sgnE_cup {a n : ℕ} (i : ℕ) (hi : i ≤ n) (y : Part (Fin a) (Fin n)) (hy : IsNC y) :
@@ -671,55 +581,13 @@ end Mult
 
 end JonesRec.TLC.Match
 
-/-! ### Strict functors of Temperley–Lieb categories -/
+/-! ### Strict functors: the partial closures (`TLFun` itself is in `TL/Fun.lean`) -/
 
 namespace JonesRec.TLC
 universe u v
 
-/-- A strict functor of Temperley–Lieb categories: linear on each `Hom`, and it keeps composition, identities,
-the positional cups and caps and `wr`.  The loop values may differ. -/
-structure TLFun {K : Type*} [Field K] (T : TLCat.{u} K) (T' : TLCat.{v} K) where
-  F : ∀ n m, T.Hom n m →ₗ[K] T'.Hom n m
-  map_comp : ∀ {n m k : ℕ} (x : T.Hom m k) (y : T.Hom n m), F n k (T.comp x y) = T'.comp (F m k x) (F n m y)
-  map_id : ∀ n, F n n (T.id n) = T'.id n
-  map_cup : ∀ n i, i ≤ n → F n (n + 2) (T.cup n i) = T'.cup n i
-  map_cap : ∀ n i, i ≤ n → F (n + 2) n (T.cap n i) = T'.cap n i
-  map_wr : ∀ {n m : ℕ} (x : T.Hom n m), F (n + 1) (m + 1) (T.wr x) = T'.wr (F n m x)
-
 namespace TLFun
 variable {K : Type*} [Field K] {T : TLCat.{u} K} {T' : TLCat.{v} K} (Φ : TLFun T T')
-
-theorem map_mul {n : ℕ} (x y : T.End n) : Φ.F n n (x * y) = Φ.F n n x * Φ.F n n y := Φ.map_comp x y
-
-theorem map_one (n : ℕ) : Φ.F n n (1 : T.End n) = 1 := Φ.map_id n
-
-theorem map_e : ∀ n i, Φ.F n n (T.e n i) = T'.e n i
-  | 0, _ => map_zero _
-  | 1, _ => map_zero _
-  | n + 2, i => by
-    show Φ.F _ _ (if 1 ≤ i ∧ i ≤ n + 1 then T.comp (T.cup n (i - 1)) (T.cap n (i - 1)) else 0) =
-      (if 1 ≤ i ∧ i ≤ n + 1 then T'.comp (T'.cup n (i - 1)) (T'.cap n (i - 1)) else 0)
-    split_ifs with h
-    · rw [Φ.map_comp, Φ.map_cup _ _ (by omega), Φ.map_cap _ _ (by omega)]
-    · exact map_zero _
-
-theorem map_X (B : K) (n i : ℕ) : Φ.F n n (T.X B n i) = T'.X B n i := by
-  rw [TLCat.X, TLCat.X, map_add, map_smul, map_smul, Φ.map_one, Φ.map_e]
-
-theorem map_sOver (B : K) (n k : ℕ) : ∀ b, Φ.F n n (T.sOver B n k b) = T'.sOver B n k b
-  | 0 => Φ.map_one n
-  | b + 1 => by rw [TLCat.sOver, TLCat.sOver, Φ.map_mul, Φ.map_X, map_sOver B n k b]
-
-theorem map_Xab (B : K) (n k b : ℕ) : ∀ a, Φ.F n n (T.Xab B n k a b) = T'.Xab B n k a b
-  | 0 => Φ.map_one n
-  | a + 1 => by rw [TLCat.Xab_succ, TLCat.Xab_succ, Φ.map_mul, map_Xab B n k b a, Φ.map_sOver]
-
-theorem map_crossM (A : K) (n k : ℕ) (l : ℤ) : Φ.F _ _ (T.crossM A n k l) = T'.crossM A n k l := by
-  unfold TLCat.crossM; exact Φ.map_Xab _ _ _ _ _
-
-theorem map_cableM (A : K) (n k : ℕ) : ∀ w, Φ.F _ _ (T.cableM A n k w) = T'.cableM A n k w
-  | [] => Φ.map_one _
-  | l :: w => by rw [TLCat.cableM, TLCat.cableM, Φ.map_mul, map_cableM A n k w, Φ.map_crossM]
 
 theorem map_pc {m : ℕ} (Z : T.End (m + 1)) : Φ.F m m (Recon.pc T Z) = Recon.pc T' (Φ.F _ _ Z) := by
   rw [Recon.pc, Recon.pc, Φ.map_comp, Φ.map_comp, Φ.map_cap _ _ le_rfl, Φ.map_cup _ _ le_rfl, Φ.map_wr]
@@ -826,7 +694,6 @@ end JonesRec.Recon
 #print axioms JonesRec.TLC.Match.sgnE_wrP
 #print axioms JonesRec.TLC.Match.sgnE_idP
 #print axioms JonesRec.TLC.Match.signIso_compD
-#print axioms JonesRec.TLC.TLFun.map_cableM
 #print axioms JonesRec.TLC.TLFun.map_cutM
 #print axioms JonesRec.Recon.signFun
 #print axioms JonesRec.Recon.idCoeff_signFun

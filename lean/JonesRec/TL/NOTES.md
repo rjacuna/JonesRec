@@ -41,8 +41,16 @@ The closure is the quantum trace `Tr (D^{⊗n} ·)` with `D = U Cᵀ = diag (-A�
 evaluation of the closure on the right; it is cyclic because every diagram map intertwines the weights `D^{⊗·}`
 (`Inter`), so no basis theorem or normal form is needed anywhere. The only hypothesis is `A ≠ 0`.
 
-Not supplied, deliberately: completeness of the presentation, faithfulness, or that trees span the skein module —
-those are normal-form statements and belong to model 2 (non-crossing matchings).
+The construction uses no basis theorem, normal form or faithfulness. Faithfulness is proved afterwards
+(`TL/Faithful.lean`): for every `A ≠ 0`, roots of unity and `δ = 0` included, the unique TL-functor
+`matchCat (-(A² + A⁻²)) → tensorCat A hA` is bijective on every `Hom` (`faithful`, `bijective`). The proof bends each
+matrix entry into a labelling of the boundary points; the image of a diagram is supported on labellings opposite on
+its arcs and is nonzero at a leading labelling (`leadL`, `TL/Match/Lead.lean`), and distinct diagrams have distinct
+leading labellings (`leadL_inj`). So the tensor model is isomorphic to the non-crossing Temperley–Lieb category, by a
+strict isomorphism of TL categories (identity on objects, inverse TL-functor; `tensorIso`, `TLIso` of
+`TL/Fun.lean`), the images of the non-crossing matchings form a basis of every `Hom` (`Tensor.diagBasis`), and an
+identity between expressions in the generators holds in the tensor model iff it holds in every `TLCat` with the same
+loop value (`tensor_eval_eq_iff`). That trees span the skein module is not supplied here.
 
 ## Layer 1, model 2: non-crossing matchings (`Match.lean`, `Match/`)
 
@@ -66,9 +74,16 @@ exactly the diagrams reachable from the generators, and the reduction peels an i
 closing a loop, so every basis diagram is a positional word with coefficient `1` (`word_single`) and the
 generators span (`gen_eq_top`) for every `δ`.
 
-Not claimed: completeness of the presentation (a unique linear functor `matchCat δ → T` for every `T` with
-`T.δ = δ`, i.e. a normal form independent of the word). `partCat δ`, the same construction on *all* partitions,
-satisfies every `TLCat` axiom too, so the axioms of `Cat.lean` do not see planarity.
+**Completeness** (`TL/Complete.lean`): `matchCat δ` is the initial Temperley–Lieb category with loop value `δ`.
+For every `T : TLCat K` with `T.δ = δ` there is exactly one TL-functor `lift hT : TLFun (matchCat δ) T`
+(`matchCat_initial`, `lift_unique`), and there is none when `T.δ ≠ δ` (`TLFun.δ_eq`, `nonempty_fun_iff`). It keeps
+the closure (`map_tr`), which is therefore not part of the functor data, and it intertwines the mirror with any
+dagger of `T` (`lift_dagger`). Equivalently, an identity between expressions in the generators holds in every
+`TLCat` with loop value `δ` iff it holds in `matchCat δ` (`eval_eq_iff`, `tr_eval_eq_iff`). The proof evaluates
+loop-free derivations of diagrams and shows by a diamond lemma that the value does not depend on the derivation
+(`Ev.unique`); no normal form is chosen. `partCat δ`, the same construction on *all* partitions, satisfies every
+`TLCat` axiom too; this is consistent, since completeness concerns the morphisms the generators reach, and in
+`partCat δ` those are spanned by the non-crossing matchings (`reach_iff_nc`).
 
 ## Layer 2: the vertex (definitions; the moves are theorems)
 

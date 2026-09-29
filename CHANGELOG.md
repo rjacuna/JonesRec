@@ -14,6 +14,49 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.22.0 — completeness of the Temperley–Lieb presentation; the tensor model is the non-crossing TL category for every A ≠ 0 — 2026-09-30
+
+**Lean.** Two structural facts about the diagram calculus, over every field and at every loop value, roots of unity
+and `δ = 0` included.
+- **Completeness** (`TL/Complete.lean`, `TL/Complete/`): the non-crossing matchings model `matchCat δ` is the initial
+  Temperley–Lieb category with loop value `δ`. For every `T` with `T.δ = δ` there is exactly one TL-functor
+  `matchCat δ → T` (`matchCat_initial`, `lift`, `lift_unique`), and none when the loop values differ
+  (`nonempty_fun_iff`); it keeps the closure (`map_tr`) and intertwines the mirror with any dagger (`lift_dagger`).
+  Equationally: an identity between expressions in the generators holds in every `TLCat` with loop value `δ` iff it
+  holds in `matchCat δ` (`eval_eq_iff`, `tr_eval_eq_iff`). The proof is a diamond lemma on loop-free derivations of
+  diagrams (`Ev.unique`); no normal form is chosen. `TLCat.trace_eq_on_gen`: on generated morphisms the closure is
+  determined by cyclicity, the Markov property and its value on `id 0`.
+- **The isomorphism** (`TL/Faithful.lean`, with `TL/Match/Lead.lean`, `TL/Tensor/Entry.lean`): for every `A ≠ 0`
+  the unique TL-functor `matchCat (−(A² + A⁻²)) → tensorCat A hA` is injective (`faithful`) and onto, so the tensor
+  model is isomorphic to the non-crossing Temperley–Lieb category (`tensorIso`, a strict isomorphism: identity on
+  objects, inverse TL-functor, keeping the closure both ways; unique, `tensorIso_unique`). The images of the
+  non-crossing matchings form a basis of every tensor `Hom` (`Tensor.diagBasis`, `Tensor.finrank_HomS`), and
+  matrices decide TL identities (`tensor_eval_eq_iff`). The key is a leading labelling of each diagram's image,
+  injective in the diagram (`leadL_inj`).
+- **Functors and isomorphisms** (`TL/Fun.lean`): `TLFun` moves here from `Recon/MStrand/SignIso.lean` with every
+  fully qualified name unchanged, with `TLFun.δ_eq`, `map_tr_of_hom00`, `eq_of_gen`, `surjective`, identities,
+  composition, opposites, `klJonesM_eq`, and the structure `TLIso` (`homEquiv`, `ofBijective`, `refl`, `symm`,
+  `trans`). The matching helpers `SignIso` shared with the new files move to `TL/Match/Skip.lean`, names unchanged.
+- **Model independence without genericity** (`TL/KLJonesIndep.lean`): `klJones`, `klJonesM` and `klJonesP` take the
+  same value in every `T` with `T.δ = δ` as in `matchCat δ` (`Match.klJones_eq_match`, `klJonesM_eq_match`,
+  `klJonesP_eq_match`; `klJones_tensor_eq_match'` and its siblings in the tensor model, every `A ≠ 0`). So the engine
+  theorems hold in every Temperley–Lieb category with loop value `−(A² + A⁻²)`, with no dagger
+  (`TLCat.jones_eq_klJones_any`, `jonesM_eq_klJonesM_any`, `jonesP_eq_klJonesP_any`), at the genericity the engines
+  themselves need.
+- **Weaker hypotheses, same names** (`Recon/CoeffM/`): `klJonesM_tensor_eq_match` drops its validity and
+  `[j] ≠ 0` (`j ≤ 2(k + 1)n + 2`) hypotheses; `jonesPolyM_eval_hw_of_model` and its complex version drop the model
+  hypothesis `hmod`, now a theorem; `jonesPolyM_eval_hw`, its complex version and `norm_jonesPolyM_eval_le` need
+  `[j] ≠ 0` only for `j ≤ n + 2`. Every statement is stronger than before.
+
+Eleven new files, about 2,350 lines including the moved ones; no `TL/` file imports a `Recon/` file. Standard axioms only; no `sorry`; `lake build` gated.
+
+**Tests.** `skein/test_tl_rank.py`, run as the new `tlrank` layer of `tests/run.py` (not with `--quick`): the images
+of the non-crossing matchings in the tensor model have full rank for `n + m ≤ 8` at 33 points (`A` a root of unity
+of order up to 48, `δ = 0`, characteristics 2, 3 and 5, generic points), with the leading-labelling certificate of the
+Lean proof and the closure checked against independent loop counts.
+
+---
+
 ## v1.21.0 — any number of strands: the certified chain for closed braids on m strands, through the plat engine — 2026-09-30
 
 **Lean.** Every v1.20.0 headline now has an analogue for the Markov closure of a braid on any number `m` of strands.

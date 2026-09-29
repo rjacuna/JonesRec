@@ -37,8 +37,9 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   strands is a matrix between bit-string bases, restricted to the span of the diagram maps; `wr` is `⊗ 1`; the cup
   and cap are the Kauffman-bracket tensors; the loop value is `-(A² + A⁻²)` (`tensorCat_δ`, the engine's); the
   closure is the quantum trace, cyclic because diagram maps intertwine the pivotal weights. Every axiom of the
-  interface is a `2 × 2` computation propagated by one sum decomposition; no basis theorem, normal form or
-  faithfulness is used or claimed (`TL/NOTES.md`).
+  interface is a `2 × 2` computation propagated by one sum decomposition; none of this uses a basis theorem, normal
+  form or faithfulness (`TL/NOTES.md`). Faithfulness is proved separately (`TL/Faithful.lean`, below): for every
+  `A ≠ 0` the model is isomorphic to the matchings model (`tensorIso`).
 
 * `JonesRec/TL/Match.lean`, `TL/Match/` — **layer 1, model 2: the non-crossing matchings model**,
   `matchCat δ : TLCat K` for every `δ` (including `0`). `Hom n m` is the free `K`-module on the non-crossing perfect
@@ -48,7 +49,34 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   pull-back of the glued equivalence relation, so there is no path-following to terminate; associativity and the
   loop counts go through one four-layer partition (`Match/Setoid.lean`). Every diagram is the image of a positional
   word (`word_single`), so the generators span (`gen_eq_top`); `partCat` (all partitions) satisfies the axioms too,
-  which shows they do not see planarity. Completeness of the relations is not claimed.
+  which shows they see planarity only through the morphisms the generators reach. The relations are complete:
+  `matchCat δ` is initial (`TL/Complete.lean`, below), so every Kauffman–Lins invariant takes the same value in every
+  model with loop value `δ` (`TL/KLJonesIndep.lean`), without genericity hypotheses.
+
+* `JonesRec/TL/Fun.lean`, `TL/Complete.lean`, `TL/Complete/` — **completeness of the presentation.** `TLFun T T'`
+  is a strict TL-functor (identity on objects, linear on each `Hom`, keeping composition, identities, the positional
+  cups and caps and `wr`); the loop values of its ends agree (`TLFun.δ_eq`), and `TLIso` is a strict isomorphism of
+  TL categories (inverse TL-functors; an isomorphism of categories, not merely an equivalence). `matchCat_initial`:
+  for every field `K`, every `δ : K` and every `T : TLCat K` with `T.δ = δ` there is exactly one TL-functor
+  `lift hT : matchCat δ → T`, and there is none when `T.δ ≠ δ` (`nonempty_fun_iff`). It keeps the closure (`map_tr`)
+  and intertwines the mirror with any dagger of `T` (`lift_dagger`); on generated morphisms the closure is the unique
+  cyclic family of functionals with the Markov property and `τ (id 0) = 1` (`TLCat.trace_eq_on_gen`). Equationally
+  (`eval_eq_iff`, `tr_eval_eq_iff`): an identity between expressions in the generators holds in every `TLCat` with
+  loop value `δ` iff it holds in `matchCat δ`. The proof evaluates loop-free derivations of a diagram in `T` and
+  shows by a diamond lemma that the value does not depend on the derivation (`Ev.unique`,
+  `TL/Complete/Ev.lean`); no normal form is chosen and no relation beyond those of `Cat.lean` is used.
+
+* `JonesRec/TL/Faithful.lean`, with `TL/Match/Lead.lean`, `TL/Tensor/Entry.lean` — **the tensor model is the
+  non-crossing Temperley–Lieb category**, for every `A ≠ 0` of every field (roots of unity, `δ = 0` and every
+  characteristic included). The unique TL-functor `matchCat (-(A² + A⁻²)) → tensorCat A hA` is injective on every
+  `Hom` (`faithful`), hence bijective (`bijective`), so `tensorIso : TLIso (matchCat (loopVal A)) (tensorCat A hA)`,
+  the only such isomorphism (`tensorIso_unique`), keeping the closure both ways. Injectivity: bend a matrix entry into
+  a labelling of the boundary points; the image of a diagram is supported on labellings opposite on its arcs and is
+  nonzero at its leading labelling (`leadL`), and distinct diagrams have distinct leading labellings (`leadL_inj`).
+  Consequences: the images of the non-crossing matchings form a basis of every tensor `Hom` (`Tensor.diagBasis`,
+  `Tensor.finrank_HomS`), and matrices decide TL identities (`tensor_eval_eq_iff`: an identity between expressions
+  in the generators holds in the tensor model at one `A ≠ 0` iff it holds in every `TLCat` with that loop value).
+  `skein/test_tl_rank.py` checks the rank numerically at 33 points, roots of unity and small characteristic included.
 
 * `JonesRec/TL/Theta.lean` and its supporting modules — **layer 3(a): the theta net is the engine's `θ`**, for
   every `T : TLCat K`. `Vertex.lean` defines the trivalent vertex `V m n p : Hom c N` (Jones–Wenzl idempotents
@@ -93,6 +121,12 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   `MatchDagger.lean` (the mirror dagger of the matchings model), `KLJonesModels.lean`. Conventions (which crossing
   is a positive letter, word order, the engine's basis and row convention) were pinned by exact comparison with
   the engine in the tensor model before any proof.
+  **No dagger, no genericity for model independence** (`TL/KLJonesIndep.lean`): along the lift of
+  `TL/Complete.lean`, `klJones`, `klJonesM` and `klJonesP` take the same value in every `T` with `T.δ = δ` as in
+  `matchCat δ` (`Match.klJones_eq_match`, `Match.klJonesM_eq_match`, `Match.klJonesP_eq_match`; in the tensor model
+  `klJones_tensor_eq_match'` and its siblings, for every `A ≠ 0`). So the engine theorems hold in every
+  Temperley–Lieb category with loop value `−(A² + A⁻²)`, dagger or not (`TLCat.jones_eq_klJones_any`,
+  `jonesM_eq_klJonesM_any`, `jonesP_eq_klJonesP_any`), under the genericity the engines themselves need.
 
 * `JonesRec/Recon/` — **integrality, sharp bounds, and the reconstruction arithmetic**, for a 3-braid knot word `w`
   and colour `n` (`N = n + 1`).
@@ -342,7 +376,8 @@ the engine's `loop`. **Nothing of the recoupling theory is assumed any more, and
 diagram calculus**: `jones_eq_klJones_of_qint` says the engine computes the Kauffman–Lins skein definition of the
 coloured Jones polynomial, in every Temperley–Lieb category with a dagger — in particular in the non-crossing
 matchings model, where it is the Kauffman bracket of the cabled closure with Jones–Wenzl idempotents, and in the
-tensor model. The theorem holds over every field `K`; over `K = ℚ(A)`, with `A` the indeterminate, genericity is
+tensor model — and, since the matchings model is initial, in every Temperley–Lieb category with the right loop
+value, dagger or not (`TLCat.jones_eq_klJones_any`). The theorem holds over every field `K`; over `K = ℚ(A)`, with `A` the indeterminate, genericity is
 automatic and `Engine.jones A w n` equals the Kauffman–Lins invariant as an element of `ℚ(A)`. For a knot given as the
 closure of a braid on any number of strands that element is an integral Laurent polynomial in `q = A⁻⁴`, and its value
 modulo every prime is the engine's (`Recon/Specialise.lean`, `Recon/QVariable.lean` for three strands;
@@ -352,7 +387,8 @@ it by interpolation modulo primes and the Chinese remainder theorem under exactl
 (`Recon/SharpSoundM.lean`) for any other number, so a certified run returns the coefficients of the Kauffman–Lins
 coloured Jones polynomial. A default run stops when two successive lifts agree, and is not certified. Still outside
 Lean, and classical: that the Kauffman–Lins skein invariant is the Reshetikhin–Turaev invariant of U_q(sl₂)
-(Kauffman–Lins, Kirby–Melvin), and that it is a knot invariant; and that the relations of `Cat.lean` are complete. The
+(Kauffman–Lins, Kirby–Melvin), and that it is a knot invariant. (That the relations of `Cat.lean` are complete is
+now proved: `TL/Complete.lean`.) The
 q-holonomic solver (`aj/`), which finds recurrences for these sequences, is a separate stage with its own correctness
 argument (exact certificates) and is not part of this formalisation. Only the rational reconstruction it uses is
 proved here, as a statement about numbers (`Recon/Wang.lean`).

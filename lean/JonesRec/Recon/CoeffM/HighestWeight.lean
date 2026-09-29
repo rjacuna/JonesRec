@@ -1,6 +1,7 @@
 import JonesRec.Recon.CoeffM.Cable
 import JonesRec.Recon.MStrand.Integrality
 import JonesRec.TL.KLJonesP
+import JonesRec.TL.KLJonesIndep
 
 /-!
 # The highest-weight trace formula for a braid on `m` strands, in the tensor model
@@ -33,14 +34,14 @@ The chain is the 3-strand one with the three cables replaced by `k + 1`:
 No knot hypothesis is used here.  **Three strands** (`hwTraceM_two`): at `k = 2` the sum is the 3-strand
 `hwTrace`, since `glue` on three cables is `cat3` (`glue_three`) and `tensM` is `tens3` (`tensM_three`).
 
-**The integral polynomial.**  `jonesPolyM_eval_hw_of_model` turns the formula into one for `jonesPolyM`
-(`klJonesM_eq_eval`, a knot word), under the hypothesis that `klJonesM` has the same value in the tensor model as in
-the matching model `matchCat δ`.  That model independence holds wherever `[1], …, [2(k + 1)n + 2] ≠ 0`
-(`klJonesM_tensor_eq_match`): the plat engine on the nested plat of the word computes `klJonesM` in both models
-(`jonesM_eq_klJonesM_tensor`, `jonesM_eq_klJonesM_match` of `TL/KLJonesP.lean`), as the 3-strand engine does for
-3-braids (`jones_eq_klJones_tensor`, `jones_eq_klJones_match`).  Hence the unconditional **`jonesPolyM_eval_hw`** and
-**`jonesPolyM_eval_hw_complex`**, the `m`-strand `jonesPoly_eval_hw(_complex)`, at that genericity (in place of the
-3-strand order `30n + 8`).
+**The integral polynomial.**  `jonesPolyM_eval_hw` turns the formula into one for `jonesPolyM` (`klJonesM_eq_eval`,
+a knot word).  This needs `klJonesM` to have the same value in the tensor model as in the matching model
+`matchCat δ`, which holds unconditionally (`klJonesM_tensor_eq_match`, from `klJonesM_tensor_eq_match'` of
+`TL/KLJonesIndep.lean`: `matchCat δ` is initial, and the functor into the tensor model keeps the closure).  Hence
+**`jonesPolyM_eval_hw`** and **`jonesPolyM_eval_hw_complex`**, the `m`-strand `jonesPoly_eval_hw(_complex)`, at every
+`A` with `[j] ≠ 0` for `1 ≤ j ≤ n + 2` (the genericity of `klJonesM_eq_eval` and `klJonesM_tensor_eq_hw`; the
+3-strand versions still ask for `30n + 8`).  The `_of_model` versions are kept under their old names; their
+model-independence hypothesis is now proved, so they state the same.
 
 Mathlib supplies the matrix algebra, `Fin.cons`, `Fin.snoc`, `Fin.append` and the big operators; the Temperley–Lieb
 facts are the project's own (`MStrand/Merge.lean`, `MStrand/Cut.lean`, `CutOpen.lean`, `Coeff/Sym.lean`,
@@ -453,56 +454,50 @@ theorem hwTraceM_two (n : ℕ) (C : M K (NS n 2) (NS n 2)) : hwTraceM A n 2 C = 
 
 /-! ### The integral polynomial -/
 
-/-- **Highest-weight trace formula for `jonesPolyM`, given model independence.** For a knot word on `k + 1` strands,
-at every `A` with `[j] ≠ 0` for `1 ≤ j ≤ n + 2` at which the Kauffman–Lins values in the tensor model and in the
-matching model agree (the hypothesis `hmod`), `jonesPolyM k w n` evaluates to the framing times the highest-weight sum
-of the cabled braid in the tensor model. -/
+/-- **Model independence on `m` strands.**  For every word on `k + 1` strands (knot or link, valid or not) and every
+`A ≠ 0`, the Kauffman–Lins value `klJonesM` is the same in the tensor model and in the non-crossing matchings model
+(`klJonesM_tensor_eq_match'`: `matchCat δ` is initial and the functor keeps the closure).  No genericity. -/
+theorem klJonesM_tensor_eq_match (hA : A ≠ 0) (k : ℕ) (w : List ℤ) (n : ℕ) :
+    (tensorCat A hA).klJonesM A n k w = (Match.matchCat (-(A ^ (2 : ℤ) + A ^ (-2 : ℤ)))).klJonesM A n k w :=
+  klJonesM_tensor_eq_match' A hA n k w
+
+/-- **Highest-weight trace formula for `jonesPolyM`** (the name is kept from when model independence was a
+hypothesis; it is now `klJonesM_tensor_eq_match`).  For a knot word on `k + 1` strands, at every `A ≠ 0` with
+`[j] ≠ 0` for `1 ≤ j ≤ n + 2`, `jonesPolyM k w n` evaluates to the framing times the highest-weight sum of the cabled
+braid in the tensor model. -/
 theorem jonesPolyM_eval_hw_of_model (k : ℕ) (w : List ℤ) (hv : Valid k w) (hw : IsKnotWordM k w) (n : ℕ)
-    (hA : A ≠ 0) (hq : ∀ j, 1 ≤ j → j ≤ n + 2 → Engine.qint A j ≠ 0)
-    (hmod : (tensorCat A hA).klJonesM A n k w = (Match.matchCat (-(A ^ (2 : ℤ) + A ^ (-2 : ℤ)))).klJonesM A n k w) :
+    (hA : A ≠ 0) (hq : ∀ j, 1 ≤ j → j ≤ n + 2 → Engine.qint A j ≠ 0) :
     LaurentPolynomial.eval₂ (Int.castRingHom K) (Units.mk0 A hA) (jonesPolyM k w n) =
       ((-1) ^ n * A ^ (n ^ 2 + 2 * n)) ^ (-Engine.writhe w) * hwTraceM A n k ((tensorCat A hA).cableM A n k w).1 := by
-  rw [← klJonesM_eq_eval k w hv hw n A hA hq, ← hmod, klJonesM_tensor_eq_hw A hA n k hq w hv]
+  rw [← klJonesM_eq_eval k w hv hw n A hA hq, ← klJonesM_tensor_eq_match A hA k w n,
+    klJonesM_tensor_eq_hw A hA n k hq w hv]
 
-/-- The same over `ℂ`, at a unit `z` (the form the discrete Cauchy bound consumes). -/
+/-- The same over `ℂ`, at a unit `z` (the name is kept from when model independence was a hypothesis). -/
 theorem jonesPolyM_eval_hw_complex_of_model (k : ℕ) (w : List ℤ) (hv : Valid k w) (hw : IsKnotWordM k w) (n : ℕ)
-    (z : ℂˣ) (hq : ∀ j, 1 ≤ j → j ≤ n + 2 → Engine.qint (z : ℂ) j ≠ 0)
-    (hmod : (tensorCat (z : ℂ) z.ne_zero).klJonesM (z : ℂ) n k w =
-      (Match.matchCat (-((z : ℂ) ^ (2 : ℤ) + (z : ℂ) ^ (-2 : ℤ)))).klJonesM (z : ℂ) n k w) :
+    (z : ℂˣ) (hq : ∀ j, 1 ≤ j → j ≤ n + 2 → Engine.qint (z : ℂ) j ≠ 0) :
     LaurentPolynomial.eval₂ (Int.castRingHom ℂ) z (jonesPolyM k w n) =
       ((-1) ^ n * (z : ℂ) ^ (n ^ 2 + 2 * n)) ^ (-Engine.writhe w) *
         hwTraceM (z : ℂ) n k ((tensorCat (z : ℂ) z.ne_zero).cableM (z : ℂ) n k w).1 := by
   have hz : Units.mk0 (z : ℂ) z.ne_zero = z := Units.mk0_val z _
   conv_lhs => rw [← hz]
-  exact jonesPolyM_eval_hw_of_model (z : ℂ) k w hv hw n z.ne_zero hq hmod
-
-/-- **Model independence on `m` strands.**  For every valid word on `k + 1` strands (knot or link), wherever
-`[1], …, [2(k + 1)n + 2] ≠ 0`, the Kauffman–Lins value `klJonesM` is the same in the tensor model and in the
-non-crossing matchings model: both are the plat engine on the nested plat of the word
-(`jonesM_eq_klJonesM_tensor`, `jonesM_eq_klJonesM_match`). -/
-theorem klJonesM_tensor_eq_match (hA : A ≠ 0) (k : ℕ) (w : List ℤ) (hv : Valid k w) (n : ℕ)
-    (hq : ∀ j, 1 ≤ j → j ≤ 2 * (k + 1) * n + 2 → Engine.qint A j ≠ 0) :
-    (tensorCat A hA).klJonesM A n k w = (Match.matchCat (-(A ^ (2 : ℤ) + A ^ (-2 : ℤ)))).klJonesM A n k w := by
-  rw [← jonesM_eq_klJonesM_tensor A hA k w hv n hq, jonesM_eq_klJonesM_match A hA k w hv n hq]
+  exact jonesPolyM_eval_hw_of_model (z : ℂ) k w hv hw n z.ne_zero hq
 
 /-- **Highest-weight trace formula for `jonesPolyM`.**  For a knot word on `k + 1` strands, at every `A ≠ 0` with
-`[j] ≠ 0` for `1 ≤ j ≤ 2(k + 1)n + 2`, `jonesPolyM k w n` evaluates to the framing times the highest-weight sum of
-the cabled braid in the tensor model. -/
+`[j] ≠ 0` for `1 ≤ j ≤ n + 2`, `jonesPolyM k w n` evaluates to the framing times the highest-weight sum of the cabled
+braid in the tensor model. -/
 theorem jonesPolyM_eval_hw (k : ℕ) (w : List ℤ) (hv : Valid k w) (hw : IsKnotWordM k w) (n : ℕ) (hA : A ≠ 0)
-    (hq : ∀ j, 1 ≤ j → j ≤ 2 * (k + 1) * n + 2 → Engine.qint A j ≠ 0) :
+    (hq : ∀ j, 1 ≤ j → j ≤ n + 2 → Engine.qint A j ≠ 0) :
     LaurentPolynomial.eval₂ (Int.castRingHom K) (Units.mk0 A hA) (jonesPolyM k w n) =
       ((-1) ^ n * A ^ (n ^ 2 + 2 * n)) ^ (-Engine.writhe w) * hwTraceM A n k ((tensorCat A hA).cableM A n k w).1 :=
-  jonesPolyM_eval_hw_of_model A k w hv hw n hA (fun j h1 h2 => hq j h1 (by nlinarith))
-    (klJonesM_tensor_eq_match A hA k w hv n hq)
+  jonesPolyM_eval_hw_of_model A k w hv hw n hA hq
 
 /-- The same over `ℂ`, at a unit `z` (the form the discrete Cauchy bound `abs_coeff_le_of_expGrid` consumes). -/
 theorem jonesPolyM_eval_hw_complex (k : ℕ) (w : List ℤ) (hv : Valid k w) (hw : IsKnotWordM k w) (n : ℕ) (z : ℂˣ)
-    (hq : ∀ j, 1 ≤ j → j ≤ 2 * (k + 1) * n + 2 → Engine.qint (z : ℂ) j ≠ 0) :
+    (hq : ∀ j, 1 ≤ j → j ≤ n + 2 → Engine.qint (z : ℂ) j ≠ 0) :
     LaurentPolynomial.eval₂ (Int.castRingHom ℂ) z (jonesPolyM k w n) =
       ((-1) ^ n * (z : ℂ) ^ (n ^ 2 + 2 * n)) ^ (-Engine.writhe w) *
         hwTraceM (z : ℂ) n k ((tensorCat (z : ℂ) z.ne_zero).cableM (z : ℂ) n k w).1 :=
-  jonesPolyM_eval_hw_complex_of_model k w hv hw n z (fun j h1 h2 => hq j h1 (by nlinarith))
-    (klJonesM_tensor_eq_match (z : ℂ) z.ne_zero k w hv n hq)
+  jonesPolyM_eval_hw_complex_of_model k w hv hw n z hq
 
 end JonesRec.Recon.CoeffM
 
@@ -514,8 +509,8 @@ end JonesRec.Recon.CoeffM
 #print axioms JonesRec.Recon.CoeffM.tr_PoutM_eq_hw
 #print axioms JonesRec.Recon.CoeffM.klJonesM_tensor_eq_hw
 #print axioms JonesRec.Recon.CoeffM.hwTraceM_two
+#print axioms JonesRec.Recon.CoeffM.klJonesM_tensor_eq_match
 #print axioms JonesRec.Recon.CoeffM.jonesPolyM_eval_hw_of_model
 #print axioms JonesRec.Recon.CoeffM.jonesPolyM_eval_hw_complex_of_model
-#print axioms JonesRec.Recon.CoeffM.klJonesM_tensor_eq_match
 #print axioms JonesRec.Recon.CoeffM.jonesPolyM_eval_hw
 #print axioms JonesRec.Recon.CoeffM.jonesPolyM_eval_hw_complex

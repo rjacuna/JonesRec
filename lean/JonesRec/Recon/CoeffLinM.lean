@@ -23,7 +23,7 @@ in `n`.  This file proves the bound with an exponent linear in `n`, for every kn
 exponents starting at `-R`, `R = jonesRadiusM k w n` (`jonesPolyM_inBand`).  Take `K = 2R + 1` and
 `ω = exp(2πi / K)`.  Each coefficient is the discrete Fourier average of the values on the grid `exp(i) ω^j`,
 `j < K`, of the unit circle, so it is bounded by the largest of those values (`abs_coeff_le_of_expGrid`).  The grid
-points are generic at every order (`grid_qint_ne_zero`), in particular at the order `2(k + 1)n + 2` of the
+points are generic at every order (`grid_qint_ne_zero`), in particular at the order `n + 2` of the
 `m`-strand highest-weight formula, and at each of them `‖jonesPolyM k w n‖ ≤ (n + 1)^k · 3^{n |w|}`
 (`norm_jonesPolyM_eval_expGrid_le`, `CoeffM/Norm.lean`).
 
