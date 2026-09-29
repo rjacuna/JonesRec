@@ -7,13 +7,16 @@ This test runs that file over GF(65537) at the point A = 2376 and checks that sk
 numbers at the same point.  It then runs the path a --certify run takes -- residue_values at the first two 31-bit
 certification primes, on the batches of points --certify draws (so matmul_mod's Karatsuba branch and inv_vec's batched
 branch) -- for 4_1 and 8_5 at n = 0..4, and checks points spread through each batch against Lean's jonesEval, written
-to a temporary Lean file.  Last the general plat engine: lean/JonesRec/Engine/Plat/Algorithm.lean writes
+to a temporary Lean file.  Then the general plat engine: lean/JonesRec/Engine/Plat/Algorithm.lean writes
 plat_closure_general (any 2b-plat, any non-crossing cups and caps) as EngineP.closure / EngineP.jones; the records
 lean/JonesRec/Engine/Plat/Check.lean prints are checked against the dense and both sparse plat engines, the plat data
 functions and the point filter, and a temporary Lean file evaluates EngineP.jones on 4_1 (4-plat), 8_5 (nested
 6-plat), 9_42 (6-plat) and 6_1 (nested 8-plat) at points --certify would draw and at points where q has order exactly
-platGenOrder - 1, platGenOrder and platGenOrder + 1.  A Lean value is what the mathematics says; a Python value is what the engine computes;
-the test is the bridge between "the algorithm is verified" and "this code implements it".
+platGenOrder - 1, platGenOrder and platGenOrder + 1.  Last the m-strand certified path: residue_values as --certify
+runs it on m != 3 strands (the nested 2m-plat on the sparse plat engine, direct 6j families) at the first two
+certification primes, for knot words on m = 2, 3 (nested), 4, 5 and 6 strands, against Lean's EngineP.jones on
+Plat.ofBraid m w, again in a temporary Lean file.  A Lean value is what the mathematics says; a Python value is what
+the engine computes; the test is the bridge between "the algorithm is verified" and "this code implements it".
 
     sage -python skein/test_lean_engine.py
 """
@@ -274,6 +277,60 @@ report("random and order-(platGenOrder+1) points: == stored J/[N](q)", not store
        ('differs: ' + ', '.join(stored_bad)) if stored_bad else
        '(outside EngineGenericP, not asserted: order G-1 %d/%d, order G %d/%d equal it)'
        % (info['order G-1 stored'], info['order G-1'], info['order G stored'], info['order G']))
+
+# ---------------------------------------------------------------------------------------------------------------
+# The m-strand certified path.  A --certify run on m != 3 strands (and on 3 with --nested) evaluates the Markov closure
+# as the nested 2m-plat (markov_to_plat: cups and caps (i, 2m+1-i)) on the sparse plat engine with the direct 6j
+# families, MJ_PLAT_SIXJ = direct forced -- engine_pinned(nested=True) -- and instantiates pipeline_sound_sharpM, whose
+# hval compares those values with EngineP.jones on Plat.ofBraid (k+1) w.  So here residue_values runs exactly as
+# --certify runs it (certify_window with m, seed 1, chunk 4096, the direct families) at the first two certification
+# primes, for knot words on m = 2, 3 (nested), 4, 5 and 6 strands (plats with b = m = 2..6 bridges), and Lean's
+# EngineP.jones on Plat.ofBraid m w is evaluated at points spread through each batch.  The Karatsuba and batched
+# inversion branches are counted as above.
+M_WORDS = (('3_1 on 2 strands', 2, [1, 1, 1], 3), ('4_1 nested, 3 strands', 3, [1, -2, 1, -2], 3),
+           ('6_1 on 4 strands', 4, [1, 1, 2, -1, -3, 2, -3], 2), ('8_1 on 5 strands', 5, [1, 1, 2, -1, 2, 3, -2, -4, 3, -4], 2),
+           ('10_1 on 6 strands', 6, [1, 1, 2, -1, 2, 3, -2, 3, 4, -3, -5, 4, -5], 1))
+hits = collections.Counter(); mcases = []; engines = set()
+_plat_sixj = mj.PLAT_SIXJ
+mj.inv_vec, mj.matmul_mod, mj.PLAT_SIXJ = counted_inv_vec, counted_matmul_mod, 'direct'
+try:
+    for label, m, w, nm in M_WORDS:
+        pres = {'nested': True} if m == 3 else None
+        assert mj.is_knot_word_m(w, m) and mj.markov_nested(m, pres) and mj.engine_pinned(nested=True)
+        engines.add(mj.closure_engine('markov', m, True, 1, pres))
+        for pc in CERT_P:
+            for n in range(nm + 1):
+                lo, hi = mj.certify_window(w, n, m=m); count = hi - lo + 1 + 8
+                q_pts, vals = mj.residue_values(w, m, n, 'markov', pc, count, 1, 4096, True, pres)
+                pts = mj.points_for_prime(pc, n + 1, count, 1, b=m)
+                assert len(vals) == count and q_pts == [pow(a, pc - 5, pc) for a in pts]
+                idx = sorted({0, 1, count // 2, count - 1})
+                mcases.append(('cert m=%d p=%d %s n=%d K=%d' % (m, pc, label.split()[0], n, count), pc, m, w, n,
+                               [pts[i] for i in idx], [vals[i] for i in idx]))
+finally:
+    mj.inv_vec, mj.matmul_mod, mj.PLAT_SIXJ = _inv_vec, _matmul_mod, _plat_sixj
+print("\nm-strand certified path (residue_values, route markov, MJ_PLAT_SIXJ=direct) vs Lean EngineP.jones (Plat.ofBraid)")
+report("m-strand path: the sparse engine, direct 6j families", engines == {'nested plat, plat_closure_sparse (direct 6j)'},
+       '; '.join(sorted(engines)))
+report("m-strand path: 31-bit primes, Karatsuba matmul", hits['matmul Karatsuba'] > 0 and hits['matmul single'] == 0,
+       '%d matmuls' % hits['matmul Karatsuba'])
+report("m-strand path: batched inv_vec exercised", hits['inv_vec batched'] > 0,
+       '%d batched, %d scalar inversions' % (hits['inv_vec batched'], hits['inv_vec scalar']))
+src = ['import JonesRec.Engine.Plat.Algorithm', 'import Mathlib.Tactic.NormNum.Prime', '', 'namespace JonesRec.Engine.Plat', '']
+for i, pc in enumerate(CERT_P):
+    src += ['abbrev PC%d : ℕ := %d' % (i, pc), 'instance : Fact (Nat.Prime PC%d) := ⟨by norm_num⟩' % i]
+for label, pc, m, w, n, pts, _ in mcases:
+    src.append('#eval ("%s", (%s : List (ZMod PC%d)).map fun a => (EngineP.jones a (Plat.ofBraid %d %s) %d).val)'
+               % (label, str(pts), CERT_P.index(pc), m, str(w), n))
+src += ['', 'end JonesRec.Engine.Plat', '']
+tmp = tempfile.mkdtemp(prefix='jonesrec_certm_'); path = os.path.join(tmp, 'CertCheckM.lean')
+open(path, 'w').write('\n'.join(src))
+try: LM = lean_values(path)
+finally: shutil.rmtree(tmp, ignore_errors=True)
+bad = [label for label, pc, m, w, n, pts, vals in mcases if LM.get(label) != vals]
+report("m-strand path: residue_values == EngineP.jones", not bad,
+       '%d batches, %d points, m = %s%s' % (len(mcases), sum(len(c[5]) for c in mcases),
+                                           ', '.join(str(x[1]) for x in M_WORDS), ('; differs: ' + ', '.join(bad)) if bad else ''))
 
 print("\nthe engine matches its Lean specification" if ok_all else "\nENGINE DIFFERS FROM THE LEAN SPECIFICATION")
 sys.exit(0 if ok_all else 1)

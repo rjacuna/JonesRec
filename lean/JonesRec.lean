@@ -113,3 +113,8 @@ import JonesRec.Recon.Le.StatesM
 import JonesRec.Recon.Le.BandM
 import JonesRec.Recon.CoeffM.Cable
 import JonesRec.Recon.CoeffM.HighestWeight
+import JonesRec.Recon.MStrand.QSound
+import JonesRec.Recon.Le.WindowM
+import JonesRec.Recon.CoeffM.Norm
+import JonesRec.Recon.CoeffLinM
+import JonesRec.Recon.SharpSoundM

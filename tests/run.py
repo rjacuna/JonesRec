@@ -19,14 +19,21 @@ Nine layers, cheapest first:
   sharp      the layer of the engine that ties a run to the Lean theorems: stored colours inside Le's centred
              window, the point filter against EngineGeneric, the run certificate and its all-points / lift checks,
              crt_lift against Lean's crtPair (skein/test_sharp.py; the Lean part is skipped with --skip-lean)
-  mstrand    the point filter for closures with any number of bridges b: generic_K(N, b) contains every quantum
-             integer the plat engine touches for b = 2..5, each route filters with its own b, and the one-bridge
-             plat (the unknot, b = 1) evaluates to Delta_n (skein/test_mstrand.py)
+  mstrand    braids on any number of strands m, evaluated as nested 2m-plats: the point filter generic_K(N, b)
+             contains every quantum integer the plat engine touches and Lean's platGenOrder; the sparse plat engine
+             (recurrence and direct 6j families) equals the dense one and the 3-strand engine; stored runs reproduce on
+             2, 4 and 5 strands; the m-strand window, genericity and bound mirrors against the Lean definitions
+             (Recon/CheckMStrand.lean); --certify on m != 3 strands (pipeline_sound_sharpM, the per-run Lean check)
+             end to end, with its refusals (skein/test_mstrand.py; the Lean parts are skipped with --skip-lean)
   external   stored colours against Sage's colored_jones_polynomial and against the exact Q(A) engine
              (skein/test_external.py)
-  lean       the fast engine against its executable Lean specification, number for number at a point of GF(65537):
-             lean/JonesRec/Engine/Algorithm.lean defines the whole per-colour computation and proves its
-             optimisations; this layer checks that the Python computes the same values (skein/test_lean_engine.py)
+  lean       the engines against their executable Lean specifications, number for number: the 3-strand engine at a
+             point of GF(65537) and through the --certify path at 31-bit certification primes
+             (lean/JonesRec/Engine/Algorithm.lean defines the whole per-colour computation and proves its
+             optimisations), and the general plat engine -- dense, sparse with direct and with recurrence 6j families
+             -- against EngineP.jones (lean/JonesRec/Engine/Plat/Algorithm.lean, the engine the m-strand theorems
+             are about) on 4-, 6- and 8-plats at certification points and at points where q has order
+             platGenOrder - 1, platGenOrder, platGenOrder + 1 (skein/test_lean_engine.py)
 
 The external layer is the one that needs a budget: Sage's implementation is exponentially slower than ours, so beyond
 about six colours on a two-bridge knot -- and at all on 7_4 -- it cannot answer within any sensible time.  --seconds is
@@ -41,7 +48,7 @@ ap.add_argument('--seconds', type=int, default=20, help='per-colour budget for t
 ap.add_argument('--knots', default='3_1,4_1,5_1,5_2,6_1', help='knots the external verifier is asked about')
 ap.add_argument('--quick', action='store_true', help='unit checks only')
 ap.add_argument('--skip-external', action='store_true')
-ap.add_argument('--skip-lean', action='store_true', help='skip the comparisons with Lean (engine specification, crtPair; they need the Lean toolchain)')
+ap.add_argument('--skip-lean', action='store_true', help='skip the comparisons with Lean (engine specifications, crtPair, window mirrors, per-run checks; they need the Lean toolchain)')
 a = ap.parse_args()
 cols = [str(n) for n in range(1, a.colours + 1)]
 
@@ -50,7 +57,7 @@ if not a.quick:
     layers += [('exact', ['skein/test_identities_exact.py'] + cols),
                ('points', ['skein/test_identities.py'] + cols),
                ('sharp', ['skein/test_sharp.py'] + (['--skip-lean'] if a.skip_lean else [])),
-               ('mstrand', ['skein/test_mstrand.py'])]
+               ('mstrand', ['skein/test_mstrand.py'] + (['--skip-lean'] if a.skip_lean else []))]
     if not a.skip_external:
         layers += [('external', ['skein/test_external.py', '--seconds', str(a.seconds), '--knots', a.knots])]
     if not a.skip_lean:

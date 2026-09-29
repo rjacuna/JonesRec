@@ -15,8 +15,8 @@
               its writhe (plat_writhe_general) is the exponent sum, its all-A / all-B circle counts are those of the
               Markov closure (sAM, sBM), le_window_m is the first window and is le_window_a at m = 3, is_knot_word_m is
               is_knot_word3 at m = 3; crossing or partial pairings, out-of-range letters and [2, 2] on 4 strands are
-              refused; the CLI refuses a letter outside 1..m-1 and --certify at m != 3, and records the presentation
-              and the closure engine of a 4-strand run
+              refused; the CLI refuses a letter outside 1..m-1 and --certify on a link word on 4 strands, and records
+              the presentation and the closure engine of a 4-strand run
   engines     the sparse plat engine (recurrence and direct 6j families) equals the dense plat_closure_general bit
               for bit, and on nested 6-plats also the 3-strand Markov engine: 4_1, 8_5, 5_2 (nested 6-plats), 6_1
               (nested 8-plat), 8_1 (nested 10-plat), 9_42 (its 6-plat), the 4-plat of 4_1, all letters on 6 strands,
@@ -31,8 +31,28 @@
   mirrors     the negated word gives P(1/q): the 3-strand engine (8_5), the 4-plat (4_1), the 6-plat (9_42), braids
               on 2, 4 and 5 strands (3_1, 6_1, 8_1)
   aj filter   aj/qholo.point_order is max(3 nmax + 4, generic_K(nmax, b)) with b from the knot's route
+  window-lean the m-strand mirrors against the Lean definitions on the fixed words x colours of
+              Recon/CheckMStrand.lean (run with `lean` and LEAN_PATH, as test_sharp.py test_window_lean; needs the library
+              built; --skip-lean skips it): Valid and IsKnotWordM (is_knot_word_m, is_plat_knot of the nested plat), sAM /
+              sBM (sAM, sBM and sAM_plat), Engine.writhe (closure_writhe, plat_writhe_general), leLoM / leHiM / qLoM / qHiM
+              (le_window_m, le_window_q), jonesRadiusM (crude_window_q with m), platGenOrder (lean_generic_K with b = m;
+              generic_K(n+1, m) is at least it), Nat.log2 (2 * jonesCoeffBoundCrudeM) and Nat.log2 (2 * jonesCoeffBoundLinM)
+              (lean_coeff_bound with m); words on 1..6 strands (3_1, 4_1, the stored 8_5, 6_1, 8_1, 10_1, the empty word,
+              a link word, a word with s s^-1, a letter out of range), n in {0, 1, 2, 5, 9, 19}
+  certify-m   --certify on m != 3 strands (and on 3 with --nested): the nested plat on the sparse engine with the direct
+              6j families, Le's window [qLoM, qHiM], the bound jonesCoeffBoundLinM, primes until prod p > 2B, the
+              all-points and lift checks, generic_K >= platGenOrder m n, cert_theorem pipeline_sound_sharpM (Recon/
+              SharpSoundM.lean).  certificate(nested=True) and engine_pinned(nested=True) condition by condition; the
+              per-run Lean check (lean_check_run with m: Valid, IsKnotWordM, qLoM / qHiM, primes, distinctness,
+              2 jonesCoeffBoundLinM < prod p, naming pipeline_sound_sharpM): the genuine cases prove, a wrong window,
+              too few primes, a link word and a letter out of range fail; end to end 3_1 as a 2-braid (N <= 6), 6_1 as
+              a 4-braid (N <= 4) and 4_1 as the 3-braid [1, -2, 1, -2] with --nested (N <= 5) certify, Lean-checked, and
+              equal the stored runs up to the recorded chirality (4_1 also equals its 3-strand certified run); the
+              engine that ran is the sparse plat engine with direct families at every call; refused: a link word, the
+              recurrence 6j families (MJ_PLAT_SIXJ=fast), a non-numpy backend, one strand; a failing Lean check leaves
+              the colour uncertified (needs the Lean toolchain and the built library; --skip-lean skips it)
 
-    sage -python skein/test_mstrand.py
+    sage -python skein/test_mstrand.py [--skip-lean]
 """
 import sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -220,9 +240,9 @@ def test_converter():
     # the command line: letters outside 1..m-1 and --certify at m != 3 are refused; an m-strand run records its presentation
     exe = [sys.executable, os.path.join(ROOT, 'skein', 'modjones.py')]
     r1 = subprocess.run(exe + ['--braid', '1 1 5', '--strands', '4', '--nmax', '2'], capture_output=True, text=True)
-    r2 = subprocess.run(exe + ['--braid', '1 1 2 -1 -3 2 -3', '--strands', '4', '--nmax', '2', '--certify'], capture_output=True, text=True)
-    check('CLI refuses a letter outside 1..m-1 and --certify on 4 strands',
-          r1.returncode == 2 and 'letters in 1..3' in r1.stderr and r2.returncode == 2 and '3 strands only' in r2.stderr)
+    r2 = subprocess.run(exe + ['--braid', '1 1 2 -3', '--strands', '4', '--nmax', '2', '--certify'], capture_output=True, text=True)
+    check('CLI refuses a letter outside 1..m-1 and --certify on a 4-strand link word',
+          r1.returncode == 2 and 'letters in 1..3' in r1.stderr and r2.returncode == 2 and 'IsKnotWordM' in r2.stderr)
     with tempfile.TemporaryDirectory() as d:
         out = os.path.join(d, 'r.json')
         r3 = subprocess.run(exe + ['--braid', '1 1 2 -1 -3 2 -3', '--strands', '4', '--nmax', '3', '--out', out], capture_output=True, text=True)
@@ -389,6 +409,202 @@ def test_aj_filter():
           qholo.point_order('any', 5, ([1], 5, 'markov')) == 26 and qholo.point_order('any', 5, ([1], 8, 'plat2b')) == 22)
 
 
+# the words of lean/JonesRec/Recon/CheckMStrand.lean: label -> (strands, word); KnotInfo's braid words for 6_1, 8_1, 10_1
+CHECK_M = {'3_1': (2, [1, 1, 1]), '4_1': (3, [1, -2, 1, -2]), '8_5': (3, [-1, 2, 2, 2, -1, 2, 2, 2]),
+           '6_1': (4, [1, 1, 2, -1, -3, 2, -3]), '8_1': (5, [1, 1, 2, -1, 2, 3, -2, -4, 3, -4]),
+           '10_1': (6, [1, 1, 2, -1, 2, 3, -2, 3, 4, -3, -5, 4, -5]), 'unknot1': (1, []), 'link': (4, [1, 1, 2, -3]),
+           'cancel': (4, [1, -1, 1, 2, 3]), 'badletter': (4, [1, 4])}
+
+
+def test_window_lean():
+    """T5: the m-strand mirrors against the Lean definitions on the fixed words and colours of Recon/CheckMStrand.lean."""
+    import json
+    from test_sharp import lean_records
+    r, L = lean_records('JonesRec/Recon/CheckMStrand.lean')
+    if r.returncode != 0 or '8_5' not in L:
+        check('m-strand mirrors vs Lean (CheckMStrand.lean)', False, 'the Lean file did not run: %s' % (r.stdout[-300:] + r.stderr[-300:]))
+        return
+    check('CheckMStrand.lean printed every record', all(k in L for k in CHECK_M), '%d records' % len(L))
+    stored85 = json.load(open(os.path.join(ROOT, 'out', '8_5_cjones.json')))['word']
+    braids = {knot: (m, w) for knot, w, m, f, Nmax, chir in BRAIDS_M}
+    check('CheckMStrand words: the stored 8_5, the braids of test_stored, k = m - 1',
+          all(k in L for k in CHECK_M) and L['8_5'][1] == stored85
+          and all(L[k][1] == braids[k][1] and CHECK_M[k] == braids[k] for k in ('3_1', '6_1', '8_1'))
+          and all(L[k][0] == m - 1 and L[k][1] == w for k, (m, w) in CHECK_M.items()))
+    mism = {k: [] for k in ('Valid', 'knot', 'sAM', 'sBM', 'writhe', 'leLoM', 'leHiM', 'qLoM', 'qHiM', 'jonesRadiusM',
+                            'platGenOrder', 'generic_K', 'log2 crude', 'log2 lin')}
+    cases = words = 0
+    for name, (m, w0) in CHECK_M.items():
+        if name not in L: continue
+        k, w, valid, knot, sA, sB, wr, rows = L[name]
+        pvalid = all(1 <= abs(l) <= m - 1 for l in w)
+        for key, lv, pv in (('Valid', valid, pvalid), ('knot', valid and knot, mj.is_knot_word_m(w, m))):
+            if lv != pv: mism[key].append((name, lv, pv))
+        if not pvalid: continue                  # out of range: only the two scope flags mean anything
+        words += 1
+        bot = top = mj.nested_pairing(m); py_wr = mj.closure_writhe(w, 'markov')
+        for key, lv, pv in (('knot', knot, mj.is_knot_word_m(w, m)), ('knot', knot, mj.is_plat_knot(w, bot, top, 2 * m)),
+                            ('sAM', sA, mj.sAM(w, m)), ('sAM', sA, mj.sAM_plat(w, m, True)),
+                            ('sBM', sB, mj.sBM(w, m)), ('sBM', sB, mj.sAM_plat(w, m, False)),
+                            ('writhe', wr, py_wr), ('writhe', wr, mj.plat_writhe_general(w, bot, top, 2 * m))):
+            if lv != pv: mism[key].append((name, lv, pv))
+        for n, loA, hiA, qLo, qHi, R, go, lg, lgl in rows:
+            cases += 1
+            ploA, phiA = mj.le_window_m(w, m, n, py_wr)
+            pq = mj.le_window_q(ploA, phiA)
+            for key, lv, pv in (('leLoM', loA, ploA), ('leHiM', hiA, phiA), ('qLoM', qLo, pq[0]), ('qHiM', qHi, pq[1]),
+                                ('jonesRadiusM', (-(R // 4), R // 4), mj.crude_window_q(w, n, m)),
+                                ('platGenOrder', go, mj.lean_generic_K(n, m)),
+                                ('log2 crude', lg, (2 * mj.lean_coeff_bound(w, n, 'crude', m)).bit_length() - 1),
+                                ('log2 lin', lgl, (2 * mj.lean_coeff_bound(w, n, 'lin', m)).bit_length() - 1)):
+                if lv != pv: mism[key].append((name, n, lv, pv))
+            if mj.generic_K(n + 1, mj.closure_bridges('markov', m)) < go: mism['generic_K'].append((name, n, go))
+    for key, bad in mism.items():
+        unit = '%d words' % len(CHECK_M) if key in ('Valid', 'knot') else \
+               '%d words' % words if key in ('sAM', 'sBM', 'writhe') else '%d (word, n) cases' % cases
+        check('Lean platGenOrder (k+1) n <= generic_K(n+1, m)' if key == 'generic_K' else 'Lean vs Python: %s' % key,
+              not bad, unit if not bad else str(bad[:3]))
+    rows = [(name, q) for name in CHECK_M if name in L and L[name][2] for q in L[name][7]]
+    check('the fixed cases: m = 1..6, a link, qLoM < 0, qLoM > 0, ends off multiples of 4',
+          {CHECK_M[x][0] for x in CHECK_M} == set(range(1, 7)) and any(L[x][2] and not L[x][3] for x in L)
+          and any(q[3] < 0 for _, q in rows) and any(q[3] > 0 for _, q in rows) and any(q[1] % 4 or q[2] % 4 for _, q in rows))
+
+
+# --certify on m strands: (knot, word, strands, extra flags, colours, stored file, chirality of the stored run)
+CERTIFY_M = [('3_1', [1, 1, 1], 2, [], 6, 'out/3_1_cjones.json', 'same'),
+             ('6_1', [1, 1, 2, -1, -3, 2, -3], 4, [], 4, 'out/6_1_cjones.json', 'mirror'),
+             ('4_1', [1, -2, 1, -2], 3, ['--nested'], 5, 'out/4_1_cjones.json', 'same')]
+
+
+def test_certify_m():
+    """--certify for braids on m != 3 strands (and m = 3 with --nested): pipeline_sound_sharpM on the nested plat."""
+    import json, tempfile, shutil, subprocess
+    from functools import reduce
+    from test_sharp import run_main
+    prod = lambda l: reduce(lambda x, y: x * y, l, 1)
+    W61 = [1, 1, 2, -1, -3, 2, -3]
+    # the tables, the certificate and the pinned engine, in process
+    check('CERT_THEOREMS_M: pipeline_sound_sharpM (le, lin); the 3-strand table unchanged',
+          mj.CERT_THEOREMS_M == {('le', 'lin'): 'pipeline_sound_sharpM', ('le', 'crude'): 'pipeline_sound_q_leM',
+                                 ('crude', 'crude'): 'pipeline_sound_q_crudeM'}
+          and mj.cert_theorem('le', nested=True) == 'pipeline_sound_sharpM' and mj.cert_theorem('le') == 'pipeline_sound_sharp'
+          and mj.cert_level('le', True) == 'lin' and mj.cert_level('crude', True) == 'crude')
+    check('certify_window with m: [qLoM, qHiM] = le_window_q(le_window_m); = the 3-strand window at m = 3',
+          all(mj.certify_window(w, n, m=m) == mj.le_window_q(*mj.le_window_m(w, m, n))
+              and mj.certify_window(w, n, 'crude', m) == mj.crude_window_q(w, n, m)
+              for _, w, m, _, _, _, _ in CERTIFY_M for n in range(8))
+          and all(mj.certify_window([1, -2, 1, -2], n, m=3) == mj.certify_window([1, -2, 1, -2], n) for n in range(8)))
+    n = 3; K = mj.generic_K(n + 1, 4); B = mj.lean_coeff_bound(W61, n, 'lin', 4); ps = mj.cert_primes_for(B)
+    cert = lambda **kw: mj.certificate(**dict(dict(word=W61, m=4, route='markov', n=n, window_kind='le', generic_K=K,
+                                                   primes_used=ps, hval=True, engine_ok=True, nested=True), **kw))[0]
+    check('certificate(nested): 6_1 on 4 strands certified; each condition can fail',
+          cert() and not cert(word=[1, 1, 2, -3]) and not cert(route='plat') and not cert(m=1, word=[])
+          and not cert(generic_K=4 * n) and cert(generic_K=4 * n + 1) and not cert(primes_used=ps[:-1])
+          and not cert(primes_used=ps + ps[:1]) and not cert(hval=False) and not cert(engine_ok=False)
+          and not cert(window_kind='sym') and not cert(window_kind='crude') and not cert(nested=False),
+          '%d primes, generic_K %d >= platGenOrder %d' % (len(ps), K, 4 * n + 1))
+    saved = mj.PLAT_SIXJ
+    try:
+        mj.PLAT_SIXJ = 'fast'; pin_fast = mj.engine_pinned(nested=True)
+        mj.PLAT_SIXJ = 'direct'; pin_direct = mj.engine_pinned(nested=True); pin_slow = mj.engine_pinned(True, nested=True)
+    finally:
+        mj.PLAT_SIXJ = saved
+    check('engine_pinned(nested): the direct 6j families only (not the recurrence, not --slow)',
+          pin_direct and not pin_fast and not pin_slow)
+    check('generic_K(N, m) >= platGenOrder m n = m n + 1, m = 2..8, N <= 40',
+          all(mj.generic_K(N, m) >= mj.lean_generic_K(N - 1, m) == m * (N - 1) + 1 for m in range(2, 9) for N in range(1, 41)))
+    # the per-run Lean check with m
+    if mj.lean_toolchain() is None:
+        check('per-run Lean check: toolchain and built library present', False, 'lean_toolchain() is None'); return
+    pm = lambda w, m, n: mj.cert_primes_for(mj.lean_coeff_bound(w, n, 'lin', m))
+    good = {n: ('le',) + mj.certify_window(W61, n, m=4) + (pm(W61, 4, n),) for n in (1, 3, 6)}
+    src = mj.lean_check_source(W61, good, m=4)[0]
+    check('lean_check_source(m): SharpSoundM, Valid, IsKnotWordM, qLoM, jonesCoeffBoundLinM, pipeline_sound_sharpM',
+          'import JonesRec.Recon.SharpSoundM' in src and 'Valid 3 ([1, 1, 2, -1, -3, 2, -3] : List ℤ)' in src
+          and 'IsKnotWordM 3 (' in src and 'qLoM 3 (' in src and 'qHiM 3 (' in src and '2 * jonesCoeffBoundLinM 3 (' in src
+          and '@pipeline_sound_sharpM;' in src and 'jonesCoeffBoundLin (' not in src)
+    check('lean_check_run(m): the genuine cases prove', mj.lean_check_run(W61, good, m=4) == {1: True, 3: True, 6: True})
+    lo, hi = good[3][1:3]
+    bad = {1: good[1], 3: ('le', lo, hi + 1, good[3][3]), 6: good[6][:3] + (good[6][3][:-1],)}
+    check('lean_check_run(m): a wrong window, too few primes fail only their colour',
+          mj.lean_check_run(W61, bad, m=4) == {1: True, 3: False, 6: False})
+    link = [1, 1, 2, -3]
+    check('lean_check_run(m): a link word and a letter out of range fail',
+          mj.lean_check_run(link, {1: ('le',) + mj.certify_window(link, 1, m=4) + (pm(link, 4, 1),)}, m=4) == {1: False}
+          and mj.lean_check_run([1, 4], {1: ('le', 0, 0, pm([1, 4], 4, 1))}, m=4) == {1: False})
+    # end to end
+    tmp = tempfile.mkdtemp(prefix='test_mstrand_')
+    try:
+        for knot, w, m, flags, Nmax, f, chir in CERTIFY_M:
+            out = os.path.join(tmp, '%s.json' % knot)
+            r = run_main(['--braid', ' '.join(map(str, w)), '--strands', str(m), '--nmax', str(Nmax), '--certify', '--out', out] + flags)
+            d = json.load(open(out)) if r.returncode == 0 and os.path.exists(out) else {}
+            V = d.get('values', {}); S = json.load(open(os.path.join(ROOT, f)))['values']; ok = len(V) == Nmax; bad = []
+            for N in range(1, Nmax + 1):
+                e = V.get(str(N), {}); n = N - 1
+                if not e: ok = False; continue
+                P = parse_q(e['J_normalised_q']); St = parse_q(S[str(N)]['J_normalised_q'])
+                B = mj.lean_coeff_bound(w, n, 'lin', m); used = e['primes_used']
+                this = (e.get('certified') is True and e.get('lean_checked') is True
+                        and e.get('cert_theorem') == 'pipeline_sound_sharpM'
+                        and e['window'] == list(mj.certify_window(w, n, m=m)) and e['window_kind'] == 'le'
+                        and e['generic_K'] >= mj.lean_generic_K(n, m) and prod(used) > 2 * B and prod(used[:-1]) <= 2 * B
+                        and e['bound_bits'] == (2 * B).bit_length() and all(e['cert_conditions'].values())
+                        and e['engine']['closure'] == 'nested plat, plat_closure_sparse (direct 6j)'
+                        and e['engine'].get('plat_sixj') == 'direct' and e['backend'] == 'numpy'
+                        and St == (P if chir == 'same' else mirror_q(P)))
+                if not this: bad.append(N)
+                ok &= this
+            pres = d.get('presentation', {})
+            ok &= pres.get('L') == 2 * m and pres.get('bottom') == nested(m) and pres.get('knot') is True
+            check('--certify %s as a braid on %d strands%s, N <= %d: pipeline_sound_sharpM, Lean-checked, = stored%s'
+                  % (knot, m, ' ' + ' '.join(flags) if flags else '', Nmax, '' if chir == 'same' else ' mirrored'), ok,
+                  '' if ok else 'colours %s; %s' % (bad, r.stdout[-300:] + r.stderr[-300:]))
+            if knot == '4_1':   # the same word on the 3-strand engine: pipeline_sound_sharp, the same polynomials and windows
+                out3 = os.path.join(tmp, '4_1_three.json')
+                r3 = run_main(['--braid', '1 -2 1 -2', '--strands', '3', '--nmax', str(Nmax), '--certify', '--out', out3])
+                V3 = json.load(open(out3))['values'] if r3.returncode == 0 and os.path.exists(out3) else {}
+                ok3 = len(V3) == Nmax and all(V3[s]['cert_theorem'] == 'pipeline_sound_sharp' and V3[s]['certified']
+                                               and V3[s]['J_normalised_q'] == V[s]['J_normalised_q']
+                                               and V3[s]['window'] == V[s]['window'] for s in V3)
+                check('4_1 --nested = the 3-strand certified run (polynomials, windows)', ok3 and d.get('plat') == {'nested': True})
+        # the engine that runs is the sparse plat engine with direct families, at every call
+        out = os.path.join(tmp, 'spy.json')
+        r = run_main(['--braid', ' '.join(map(str, W61)), '--strands', '4', '--nmin', '3', '--nmax', '3', '--certify', '--out', out],
+                     patch='_pcs = plat_closure_sparse\n'
+                           'def plat_closure_sparse(mp, word, b, n, bottom=None, top=None, direct=None):\n'
+                           '    assert direct is True, "not the direct families"\n'
+                           '    return _pcs(mp, word, b, n, bottom, top, direct)\n'
+                           'def plat_closure_general(*a, **k): raise AssertionError("the dense engine ran")\n'
+                           'def markov_closure_fast(*a, **k): raise AssertionError("the 3-strand engine ran")')
+        e = json.load(open(out))['values']['3'] if r.returncode == 0 and os.path.exists(out) else {}
+        check('the engine that runs: sparse plat engine, direct 6j families', e.get('certified') is True,
+              '' if e else r.stderr[-300:])
+        # refusals
+        cmd = lambda w, m, *extra: ['--braid', w, '--strands', str(m), '--nmax', '2', '--certify'] + list(extra)
+        env_run = lambda env, argv: subprocess.run([sys.executable, os.path.join(ROOT, 'skein', 'modjones.py')] + argv,
+                                                   capture_output=True, text=True, cwd=ROOT, env=dict(os.environ, **env))
+        refusals = [('a link word on 4 strands', run_main(cmd('1 1 2 -3', 4)), 'IsKnotWordM'),
+                    ('the recurrence 6j families (MJ_PLAT_SIXJ=fast)', env_run({'MJ_PLAT_SIXJ': 'fast'}, cmd('1 1 1', 2)), 'recurrence'),
+                    ('a non-numpy backend (MJ_BACKEND=cupy_sim)', env_run({'MJ_BACKEND': 'cupy_sim'}, cmd('1 1 1', 2)), 'MJ_BACKEND=cupy_sim'),
+                    ('one strand', run_main(cmd('', 1)), '1 strand'),
+                    ('--nested with --bridge', run_main(['--bridge', '4_1', '--nested', '--nmax', '2', '--certify']), '--nested')]
+        for name, r, why in refusals:
+            okr = r.returncode == 2 and why in r.stderr and 'N=' not in r.stdout
+            check('--certify refused: %s' % name, okr, '' if okr else r.stderr[-200:])
+        # a failing Lean check leaves the colour uncertified
+        out2 = os.path.join(tmp, 'bad.json')
+        r = run_main(['--braid', '1 1 1', '--strands', '2', '--nmin', '3', '--nmax', '3', '--certify', '--out', out2],
+                     patch='_lcs = lean_check_source\n'
+                           'lean_check_source = lambda w, c, level=None, m=None: _lcs(w, {n: (k, lo, hi + 1, p) for n, (k, lo, hi, p) in c.items()}, level, m)')
+        e = json.load(open(out2))['values']['3'] if os.path.exists(out2) else {}
+        ok = (r.returncode == 0 and e.get('lean_checked') is False and e.get('certified') is False and e.get('cert_theorem') is None
+              and 'FAILED at N = [3]' in r.stdout)
+        check('a failing Lean check makes the colour uncertified', ok, '' if ok else r.stdout[-300:])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == '__main__':
     print('filter:'); test_filter()
     print('genericity:'); test_genericity()
@@ -399,5 +615,8 @@ if __name__ == '__main__':
     print('stored:'); test_stored()
     print('mirrors:'); test_mirrors()
     print('aj filter:'); test_aj_filter()
+    if '--skip-lean' not in sys.argv:
+        print('window-lean:'); test_window_lean()
+        print('certify-m:'); test_certify_m()
     print('\n%s' % ('all m-strand checks pass' if not fails else 'FAILED: ' + ', '.join(fails)))
     sys.exit(1 if fails else 0)
