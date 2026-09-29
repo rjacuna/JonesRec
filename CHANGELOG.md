@@ -14,6 +14,54 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.20.0 — sharper certificates: Lê's centred window, a linear coefficient bound, genericity from the engine; modjones --certify — 2026-09-29
+
+**Faster by default.** `skein/modjones.py` interpolates on Lê's degree window with its centre, computed from the
+braid word's all-A and all-B circle counts, instead of a window centred at 0. Measured at N = 20, with identical
+polynomials: 2.3–2.4× faster on 3-braid knots, 3.1× on 4_1 as a plat, and 11.5× on 7_1, which used to widen. On a
+3-braid knot word a failed interpolation on the proved window now raises. The point filter asks `q^k ≠ 1` for
+`k ≤ max(3N + 3, 4n + 2)`.
+
+**Certified runs.** `--certify` meets the hypotheses of `pipeline_sound_sharp`: the proved window, primes until
+`∏ p > 2(n + 1)²3^{n|w|}`, the interpolant checked at every point, the lift checked against every residue, and a
+per-run Lean file that re-proves the word, window, prime and modulus facts after rebuilding the library. It is
+opt-in and numpy-only. Certified primes for 8_5: 4, 9, 13 and 29 at N = 10, 20, 30 and 70; the stored heuristic runs
+used 2–5. The stored runs are not recertified.
+
+**Lean.** Genericity from the engine's own denominators: `[k] ≠ 0` for `k ≤ 3n + 1` instead of `30n + 8`,
+including the σ₂-power shortcut the Python uses; `EngineGeneric` is redefined, and every earlier theorem keeps its
+statement under the weaker hypothesis. The q-variable fact. Lê's band with its centre, with the exact cabling lemma
+`LA w n = n(s_A − 1)`. The coefficient bound `(n + 1)²3^{n|w|}`, down from `3^{|w|n²}16^n`. `pipeline_sound_sharp`
+and `jones_integrality_sharp`. Sixteen new files, about 7,600 lines, one of them outside the library build. Standard
+axioms only; no `sorry`; `lake build` gated.
+
+---
+
+## v1.19.0 — J_K(N) of a 3-braid knot is an integral Laurent polynomial; the reconstruction arithmetic is verified; a ratrec fix — 2026-09-29
+
+**Fix.** `aj/qhsolve.py`'s `ratrec` now rejects a result whose denominator shares a factor with the modulus (von zur
+Gathen–Gerhard, Theorem 5.26). Before, `ratrec(36, 105)` returned `(3, 3)`, and 3/3 is not 36 mod 105. With three
+or more primes the search bound exceeds each prime, so a solver prime could divide a returned denominator. The exact
+certificate rejects any operator built on such a pair, so no certified operator was affected. `aj/test_qhsolve.py`
+has five new checks: the counterexample, the failure mode at the solver's three-prime modulus, soundness, Wang
+completeness, and agreement with the Lean mirrors.
+
+**Integrality.** `lean/JonesRec/Recon/`: for every 3-braid knot word, one `jonesPoly w n ∈ ℤ[A, A⁻¹]` is the
+engine's value at every generic point of every field (`jones_eq_eval`, `jones_zmod`), with explicit exponent and
+coefficient bounds (`jonesPoly_supportedIn`, `abs_coeff_jonesPoly_le`), gathered in `jones_integrality`.
+
+**Reconstruction.** Laurent Lagrange uniqueness, the symmetric Chinese remainder theorem and Wang's rational
+reconstruction, each with a proved mirror of the Python function, composed in `pipeline_sound` and
+`jones_coeff_of_crt_knot`. At this version `skein/modjones.py` did not meet those theorems' run conditions; v1.20.0
+closes that gap.
+
+Fourteen new files, about 3,100 lines, one of them outside the library build. Mathlib had the polynomial Lagrange
+uniqueness, the Vandermonde kernel lemma and `Nat.chineseRemainderOfList`; it has no rational reconstruction, no ℓ¹
+norm on Laurent polynomials, and nothing on Jones or Temperley–Lieb. Standard axioms only; no `sorry`; `lake build`
+gated.
+
+---
+
 ## v1.18.0 — the engine computes the Kauffman–Lins skein coloured Jones polynomial — 2026-09-29
 
 `lean/JonesRec/TL/KLJones.lean`, **`jones_eq_klJones_of_qint`**: for every Temperley–Lieb category with a dagger and
