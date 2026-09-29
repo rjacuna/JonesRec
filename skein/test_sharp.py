@@ -8,13 +8,28 @@ the point filter, the run certificate and its runtime checks, and the CRT lift.
   filter      the divisor test accepts exactly the points of the plain loop over k, the accepted points satisfy
               EngineGeneric ([k] != 0 for k <= 3n+1, computed directly) and a^4 != 1, and their q are distinct --
               at p = 7681, where p - 1 has many small divisors, as well as at the engine's primes
-  certificate a run is certified with exactly primes_needed primes and not one fewer, and never on an unproved
-              window (Le's, --qdeg, the symmetric one, a widened one), for a link word, on a plat, with a filter
-              below 3n+1, with a repeated prime, without the all-points check or off the pinned engine; a corrupted
-              residue, a corrupted lift and a wrong crt_lift are all caught; a --certify colour of 8_5 equals the
-              stored one
+  certificate a run is certified with exactly primes_needed primes and not one fewer, on Le's window with the
+              linear-exponent bound (pipeline_sound_sharp, what --certify uses), with the crude bound
+              (pipeline_sound_q_le) or on the crude window with the crude bound (pipeline_sound_q_crude), and never on
+              the crude window with the linear bound (no theorem), on --qdeg's, the symmetric one or a widened one,
+              for a link word, on a plat, with a filter below 3n+1, with a repeated prime, without the all-points
+              check or off the pinned engine; a corrupted residue, a corrupted lift and a wrong crt_lift are all
+              caught; a --certify colour of 8_5 equals the stored one, on Le's window with the linear bound and on
+              the crude window with the crude bound
+  main        the command line: the unwidened fallback is labelled 'sym'; in scope a failed interpolation on Le's
+              (proved) window raises; out of scope it still falls back
   crt-lean    crt_lift against Lean's crtPair followed by symLift on the fixed inputs of Recon/Check.lean (run with
               `lean` directly, as aj/test_qhsolve.py does; needs the library built; --skip-lean skips it)
+  window-lean the mirrors is_knot_word3, state_circles, le_window_a / le_window_q, crude_window_q, lean_generic_K and
+              lean_coeff_bound against IsKnotWord, sA / sB, leLoA / leHiA / qLo / qHi, jonesRadius, EngineGeneric's
+              order 3n+1, Nat.log2 (2 * jonesCoeffBound) and Nat.log2 (2 * jonesCoeffBoundLin) on the fixed words x
+              colours of Recon/CheckSharp.lean
+              (the stored 8_5, 8_10, 8_20, 4_1, 3_1, T(3,4), a link word, a word with s s^-1, n up to 69)
+  certify-lean the per-run Lean check of --certify (lean_check_run): the genuine cases prove, a wrong window, a
+              composite prime, too few primes for 2B (linear bound) and a link word fail (only their colour), and so
+              does a missing certification theorem; --certify on an --out file recomputes its uncertified colours,
+              certified (pipeline_sound_sharp) and Lean-checked, and a failing Lean check leaves the colour
+              uncertified
 
     sage -python skein/test_sharp.py [--skip-lean]
 """
@@ -115,12 +130,28 @@ def test_filter():
 def test_certificate():
     """T4: the certificate and its runtime checks."""
     w = W85; n = 4; K = mj.generic_K(n + 1); PR = mj.cert_primes(60)
-    B = mj.lean_coeff_bound(w, n, 'crude'); t = mj.primes_needed(B, PR)
-    cert = lambda **kw: mj.certificate(**dict(dict(word=w, m=3, route='markov', n=n, window_kind='crude', generic_K=K,
+    B = mj.lean_coeff_bound(w, n, 'lin'); t = mj.primes_needed(B, PR)
+    Bc = mj.lean_coeff_bound(w, n, 'crude'); tc = mj.primes_needed(Bc, PR)
+    cert = lambda **kw: mj.certificate(**dict(dict(word=w, m=3, route='markov', n=n, window_kind='le', generic_K=K,
                                                    primes_used=PR[:t], hval=True, engine_ok=True), **kw))[0]
-    check('certified with primes_needed primes', cert(), 't = %d' % t)
+    check('--certify: Le window, linear bound, pipeline_sound_sharp', mj.CERT_KIND == 'le' and mj.CERT_BOUND_LEVEL == 'lin'
+          and mj.CERT_THEOREMS == {('le', 'lin'): 'pipeline_sound_sharp', ('le', 'crude'): 'pipeline_sound_q_le',
+                                   ('crude', 'crude'): 'pipeline_sound_q_crude'}
+          and mj.cert_level('le') == 'lin' and mj.cert_level('crude') == 'crude' and mj.cert_theorem('le') == 'pipeline_sound_sharp'
+          and mj.cert_theorem('crude') == 'pipeline_sound_q_crude' and mj.cert_theorem('sym') is None and mj.LE_FAILURE_RAISES)
+    check('lean_coeff_bound lin = (n+1)^2 3^(n|w|)', all(mj.lean_coeff_bound(x, k, 'lin') == (k + 1) ** 2 * 3 ** (k * len(x))
+                                                        for x in (W85, W41, []) for k in range(30)))
+    check('certify_window = le_window_q(le_window_a) on the markov closure',
+          all(mj.certify_window(x, k) == mj.le_window_q(*mj.le_window_a(x, 3, 'markov', k, mj.closure_writhe(x, 'markov')))
+              and mj.certify_window(x, k, 'crude') == mj.crude_window_q(x, k) for x in (W85, W810, W41) for k in range(8)))
+    check('certified with primes_needed primes (linear bound)', cert(), 't = %d (crude bound: %d)' % (t, tc))
+    check('certified on Le window with the crude bound (pipeline_sound_q_le)', cert(level='crude', primes_used=PR[:tc])
+          and not cert(level='crude'))
+    check('certified on the crude window, crude bound (pipeline_sound_q_crude)', cert(window_kind='crude', primes_used=PR[:tc])
+          and not cert(window_kind='crude'))
+    check('not certified: crude window with the linear bound', not cert(window_kind='crude', level='lin', primes_used=PR[:tc]))
     check('not certified one prime short', not cert(primes_used=PR[:t - 1]))
-    for kind in ('le', 'qdeg', 'sym', 'widened'):
+    for kind in ('qdeg', 'sym', 'widened'):
         check('not certified on the %s window' % kind, not cert(window_kind=kind))
     check('not certified: link word [1, 1, 2]', not cert(word=[1, 1, 2]))
     check('not certified: plat route', not cert(m=4, route='plat'))
@@ -166,15 +197,113 @@ def test_certificate():
     finally: mj.crt_lift = real
     check('a wrong crt_lift makes the certified run raise', raised)
     check('cert_bound: too few primes -> None', mj.coloured_jones_mod(W41, 3, n4, 'markov', ps[:-1], lo, hi, cert_bound=B4, check_all=True) is None)
-    # end to end: a certified colour of 8_5 equals the stored one
+    # end to end: a certified colour of 8_5 equals the stored one, on Le's window (linear bound) and on the crude one
     stored = json.load(open(os.path.join(ROOT, 'out', 'ladder', '8_5_cjones.json')))['values']
     ok = True
-    for N in (3, 5):
-        n5 = N - 1; lo, hi = mj.crude_window_q(W85, n5); B5 = mj.lean_coeff_bound(W85, n5, 'crude'); ps = mj.cert_primes_for(B5)
-        P, used = mj.coloured_jones_mod(W85, 3, n5, 'markov', ps, lo, hi, cert_bound=B5, check_all=True)
-        ok &= mj.fmt(P) == stored[str(N)]['J_normalised_q'] and used == len(ps)
-        ok &= mj.certificate(W85, 3, 'markov', n5, 'crude', mj.generic_K(N), ps[:used], hval=True, engine_ok=mj.engine_pinned())[0]
-    check('certified 8_5 at N = 3, 5 equals the stored colours', ok)
+    for kind in ('le', 'crude'):
+        for N in (3, 5):
+            n5 = N - 1; lo, hi = mj.certify_window(W85, n5, kind); B5 = mj.lean_coeff_bound(W85, n5, mj.cert_level(kind))
+            ps = mj.cert_primes_for(B5)
+            P, used = mj.coloured_jones_mod(W85, 3, n5, 'markov', ps, lo, hi, cert_bound=B5, check_all=True)
+            ok &= mj.fmt(P) == stored[str(N)]['J_normalised_q'] and used == len(ps)
+            ok &= mj.certificate(W85, 3, 'markov', n5, kind, mj.generic_K(N), ps[:used], hval=True, engine_ok=mj.engine_pinned())[0]
+    check('certified 8_5 at N = 3, 5 (le + lin, crude + crude) = stored', ok)
+
+
+def run_main(argv, patch=None):
+    """modjones.py's command line in a subprocess (the interpreter running this test); `patch` is Python inserted
+    just before the command-line block, to force a failure."""
+    import subprocess
+    path = os.path.join(ROOT, 'skein', 'modjones.py')
+    if patch is None:
+        return subprocess.run([sys.executable, path] + argv, capture_output=True, text=True, cwd=ROOT)
+    code = ("import sys; sys.argv = %r; src = open(%r).read(); marker = \"if __name__ == '__main__':\"\n"
+            "src = src.replace(marker, %r + '\\n' + marker, 1)\n"
+            "exec(compile(src, %r, 'exec'), {'__name__': '__main__', '__file__': %r})") % (
+            [path] + argv, path, patch, path, path)
+    return subprocess.run([sys.executable, '-c', code], capture_output=True, text=True, cwd=ROOT)
+
+
+def test_main():
+    """P3 on the command line: the 'sym' label of the unwidened fallback, the raise on a failed Le window."""
+    import tempfile, shutil
+    tmp = tempfile.mkdtemp(prefix='test_sharp_')
+    try:
+        out = os.path.join(tmp, 'sym.json')
+        r = run_main(['--braid', '1 1 1', '--strands', '2', '--qdeg', '0,0,0,0,0,0', '--nmin', '3', '--nmax', '3', '--out', out])
+        e = json.load(open(out))['values']['3'] if r.returncode == 0 and os.path.exists(out) else {}
+        check("the unwidened symmetric fallback is labelled 'sym'", e.get('window_kind') == 'sym' and 'widen_factor' not in e
+              and not e.get('certified'), str({k: e.get(k) for k in ('window_kind', 'window', 'widen_factor')}) if e else r.stderr[-300:])
+        r = run_main(['--braid', '1 -2 1 -2', '--strands', '3', '--nmin', '3', '--nmax', '3'],
+                     patch='le_window_q = lambda loA, hiA: (0, 0)')
+        check("in scope, a failed interpolation on Le's window raises", r.returncode != 0 and 'RuntimeError' in r.stderr
+              and 'jonesQ_supportedIn_le' in r.stderr and 'retrying' not in r.stdout)
+        r = run_main(['--bridge', '4_1', '--nmin', '3', '--nmax', '3'], patch='le_window_q = lambda loA, hiA: (0, 0)')
+        ok = r.returncode == 0 and "window sym" in r.stdout
+        check('out of scope (a plat) it still falls back', ok, '' if ok else r.stdout[-200:])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_certify_lean():
+    """The per-run Lean check (lean_check_run) and --certify end to end: a wrong window, a composite prime and a
+    failing check are caught; an uncertified stored colour is recomputed, certified on pipeline_sound_sharp."""
+    if mj.lean_toolchain() is None:
+        check('per-run Lean check: toolchain and built library present', False, 'lean_toolchain() is None'); return
+    ps = lambda n: mj.cert_primes_for(mj.lean_coeff_bound(W41, n, 'lin'))
+    good = {n: ('le',) + mj.certify_window(W41, n) + (ps(n),) for n in (1, 2, 3, 9)}
+    check('lean_check_run: the genuine cases all prove', mj.lean_check_run(W41, good) == {1: True, 2: True, 3: True, 9: True})
+    src = mj.lean_check_source(W41, good)[0]
+    check('lean_check_source: jonesCoeffBoundLin, pipeline_sound_sharp, SharpSound',
+          'import JonesRec.Recon.SharpSound' in src and '2 * jonesCoeffBoundLin' in src and '@pipeline_sound_sharp' in src
+          and '2 * jonesCoeffBound ' not in src)
+    lo, hi = mj.certify_window(W41, 2)
+    bad = {**good, 2: ('le', lo, hi + 1, ps(2)), 3: ('le', lo, hi) + (ps(3)[:-1] + [2147483649],)}
+    check('lean_check_run: a wrong window / a composite prime fail only their colour',
+          mj.lean_check_run(W41, bad) == {1: True, 2: False, 3: False, 9: True})
+    check('lean_check_run: too few primes for 2B fail', mj.lean_check_run(W41, {9: ('le',) + mj.certify_window(W41, 9)
+                                                                               + (ps(9)[:-1],)}) == {9: False})
+    saved = dict(mj.CERT_THEOREMS)
+    try:
+        mj.CERT_THEOREMS[('le', 'lin')] = 'pipeline_sound_missing'
+        check('lean_check_run: a missing certification theorem fails', mj.lean_check_run(W41, {2: good[2]}) == {2: False})
+    finally:
+        mj.CERT_THEOREMS.clear(); mj.CERT_THEOREMS.update(saved)
+    check('lean_check_run: a link word fails', mj.lean_check_run([1, 1, 2], {1: ('le',) + mj.certify_window([1, 1, 2], 1)
+                                                                             + (ps(1),)}) == {1: False})
+    psc = mj.cert_primes_for(mj.lean_coeff_bound(W41, 5, 'crude'))
+    check('lean_check_run: the crude window (crude bound)', mj.lean_check_run(W41, {5: ('crude',) + mj.certify_window(W41, 5, 'crude')
+                                                                                    + (psc,)}) == {5: True}
+          and mj.lean_check_run(W41, {5: ('crude',) + mj.certify_window(W41, 5, 'crude') + (psc[:-1],)}) == {5: False})
+    import tempfile, shutil
+    tmp = tempfile.mkdtemp(prefix='test_sharp_')
+    try:
+        out = os.path.join(tmp, '4_1.json')
+        r = run_main(['--braid', '1 -2 1 -2', '--strands', '3', '--nmax', '3', '--out', out])
+        d0 = json.load(open(out))['values']
+        check('default run: Le window, uncertified', r.returncode == 0 and all(v['window_kind'] == 'le' and not v['certified']
+                                                                          for v in d0.values()), r.stderr[-300:])
+        r = run_main(['--braid', '1 -2 1 -2', '--strands', '3', '--nmax', '4', '--certify', '--out', out])
+        d = json.load(open(out))['values']
+        ok = r.returncode == 0 and all(d[str(N)].get('certified') and d[str(N)].get('lean_checked') is True
+                                       and d[str(N)]['cert_theorem'] == 'pipeline_sound_sharp'
+                                       and d[str(N)]['bound_bits'] == (2 * mj.lean_coeff_bound(W41, N - 1, 'lin')).bit_length()
+                                       and d[str(N)]['window'] == list(mj.certify_window(W41, N - 1)) for N in range(1, 5))
+        ok = ok and 'recomputing' in r.stdout and all(d[s]['agrees_with_stored'] and d[s]['J_normalised_q'] == d0[s]['J_normalised_q']
+                                                       for s in d0)
+        check('--certify recomputes the uncertified colours, Lean-checked', ok, '' if ok else r.stdout[-300:] + r.stderr[-300:])
+        r = run_main(['--braid', '1 -2 1 -2', '--strands', '3', '--nmax', '4', '--certify', '--out', out])
+        ok = r.returncode == 0 and 'Lean check' not in r.stdout and 'N=' not in r.stdout
+        check('--certify skips certified colours', ok, '' if ok else r.stdout[-200:])
+        out2 = os.path.join(tmp, 'bad.json')
+        r = run_main(['--braid', '1 -2 1 -2', '--strands', '3', '--nmin', '2', '--nmax', '2', '--certify', '--out', out2],
+                     patch='_lcs = lean_check_source\n'
+                           'lean_check_source = lambda w, c, level=None: _lcs(w, {n: (k, lo, hi + 1, p) for n, (k, lo, hi, p) in c.items()}, level)')
+        e = json.load(open(out2))['values']['2'] if os.path.exists(out2) else {}
+        ok = r.returncode == 0 and e.get('lean_checked') is False and e.get('certified') is False and 'FAILED at N = [2]' in r.stdout
+        check('a failing Lean check makes the colour uncertified', ok, '' if ok else r.stdout[-300:])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def lean_records(path):
@@ -194,7 +323,7 @@ def lean_records(path):
     out = {}
     for rec in recs:
         t = ast.literal_eval(rec.replace('true', 'True').replace('false', 'False'))
-        out[t[0]] = t[1]
+        out[t[0]] = t[1] if len(t) == 2 else tuple(t[1:])     # Lean prints ("a", (b, c)) as ("a", b, c)
     return r, out
 
 
@@ -213,11 +342,90 @@ def test_crt_lean():
     check('crt_lift vs Lean crtPair + symLift', not mism, '%d inputs agree%s' % (len(L['crtPair']), '; differ: %s' % mism[:3] if mism else ''))
 
 
+def test_window_lean():
+    """T1: the Python mirrors against the Lean definitions on the fixed words and colours of Recon/CheckSharp.lean."""
+    r, L = lean_records('JonesRec/Recon/CheckSharp.lean')
+    if r.returncode != 0 or '8_5' not in L:
+        check('mirrors vs Lean (CheckSharp.lean)', False, 'the Lean file did not run: %s' % (r.stdout[-300:] + r.stderr[-300:]))
+        return
+    names = ('8_5', '8_10', '8_20', '4_1', '3_1', 's1s2s1s2', 'T(3,4)', 'link', 'cancel', 'empty')
+    check('CheckSharp.lean printed every record', all(k in L for k in names), '%d records' % len(L))
+    stored = {os.path.basename(f).split('_cjones')[0]: d['word'] for f, d in stored_runs() if d['route'] == 'markov'}
+    check('CheckSharp words are the stored 8_5, 8_10, 8_20', all(k in stored and L[k][0] == stored[k] for k in ('8_5', '8_10', '8_20'))
+          and L['8_5'][0] == W85 and L['8_10'][0] == W810 and L['4_1'][0] == W41)
+    mism = {k: [] for k in ('knot', 'sA', 'sB', 'writhe', 'leLoA', 'leHiA', 'qLo', 'qHi', 'jonesRadius', 'generic', 'log2',
+                            'log2 lin')}
+    cases = 0
+    for name in names:
+        if name not in L: continue
+        w, knot, sA, sB, wr, rows = L[name]
+        py_wr = mj.closure_writhe(w, 'markov')
+        for key, lv, pv in (('knot', knot, mj.is_knot_word3(w)), ('sA', sA, mj.state_circles(w, 3, 'markov', True)),
+                            ('sB', sB, mj.state_circles(w, 3, 'markov', False)), ('writhe', wr, py_wr)):
+            if lv != pv: mism[key].append((name, lv, pv))
+        for n, loA, hiA, qLo, qHi, R, R4, gen, lg, lgl in rows:
+            cases += 1
+            ploA, phiA = mj.le_window_a(w, 3, 'markov', n, py_wr)
+            pq = mj.le_window_q(ploA, phiA)
+            for key, lv, pv in (('leLoA', loA, ploA), ('leHiA', hiA, phiA), ('qLo', qLo, pq[0]), ('qHi', qHi, pq[1]),
+                                ('jonesRadius', (-R4, R4), mj.crude_window_q(w, n)), ('generic', gen, mj.lean_generic_K(n)),
+                                ('log2', lg, (2 * mj.lean_coeff_bound(w, n, 'crude')).bit_length() - 1),
+                                ('log2 lin', lgl, (2 * mj.lean_coeff_bound(w, n, 'lin')).bit_length() - 1)):
+                if lv != pv: mism[key].append((name, n, lv, pv))
+            if R4 != R // 4: mism['jonesRadius'].append((name, n, 'R/4', R, R4))
+    for key, bad in mism.items():
+        unit = '%d words' % len(names) if key in ('knot', 'sA', 'sB', 'writhe') else '%d (word, n) cases' % cases
+        check('Lean vs Python: %s' % key, not bad, unit if not bad else str(bad[:3]))
+    signs = [(q[3], q[4]) for name in names if name in L for q in L[name][5]]
+    check('the fixed cases include qLo < 0, qLo > 0 and ends off multiples of 4',
+          any(a < 0 for a, _ in signs) and any(a > 0 for a, _ in signs)
+          and any(q[1] % 4 or q[2] % 4 for name in names if name in L for q in L[name][5]))
+
+
+def test_guards():
+    """The guards that keep --certify honest: no Lean toolchain, or a library that does not rebuild, leaves colours
+    uncertified; an --out file of another presentation is refused and left unchanged; a file recording no word is
+    recomputed under --certify, not trusted."""
+    import tempfile, shutil
+    tmp = tempfile.mkdtemp(prefix='test_sharp_')
+    try:
+        args = ['--braid', '1 -2 1 -2', '--strands', '3', '--nmin', '2', '--nmax', '2', '--certify']
+        for name, patch in (('no Lean toolchain', 'lean_toolchain = lambda: None'),
+                            ('a library that does not rebuild', 'lean_library_fresh = lambda lean, ldir, timeout=7200: False')):
+            out = os.path.join(tmp, 'guard.json')
+            if os.path.exists(out): os.remove(out)
+            r = run_main(args + ['--out', out], patch=patch)
+            e = json.load(open(out))['values']['2'] if os.path.exists(out) else {}
+            ok = r.returncode == 0 and e.get('certified') is False and not e.get('lean_checked')
+            check('--certify with %s: uncertified' % name, ok, '' if ok else r.stdout[-200:] + r.stderr[-200:])
+        other = os.path.join(tmp, 'other.json')
+        r = run_main(['--braid', '1 1 1 2', '--strands', '3', '--nmax', '2', '--out', other])
+        before = open(other, 'rb').read() if r.returncode == 0 and os.path.exists(other) else None
+        r = run_main(['--braid', '1 -2 1 -2', '--strands', '3', '--nmax', '3', '--out', other])
+        ok = before is not None and r.returncode == 2 and open(other, 'rb').read() == before
+        check('an --out file of another word is refused and left unchanged', ok, r.stderr[-200:])
+        if mj.lean_toolchain() is not None:
+            bare = os.path.join(tmp, 'bare.json')
+            json.dump({'values': {'2': {'J_normalised_q': '1', 'certified': False}}}, open(bare, 'w'))
+            r = run_main(args + ['--out', bare])
+            d = json.load(open(bare))
+            e = d['values']['2']
+            ok = (r.returncode == 0 and e.get('certified') is True and e.get('lean_checked') is True
+                  and e['J_normalised_q'] != '1' and d.get('word') == [1, -2, 1, -2])
+            check('a file recording no word is recomputed under --certify', ok, '' if ok else r.stdout[-300:])
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 if __name__ == '__main__':
     print('window:'); test_window()
     print('filter:'); test_filter()
     print('certificate:'); test_certificate()
+    print('main:'); test_main()
+    print('guards:'); test_guards()
     if '--skip-lean' not in sys.argv:
         print('crt-lean:'); test_crt_lean()
+        print('window-lean:'); test_window_lean()
+        print('certify-lean:'); test_certify_lean()
     print('\n%s' % ('all sharp checks pass' if not fails else 'FAILED: ' + ', '.join(fails)))
     sys.exit(1 if fails else 0)

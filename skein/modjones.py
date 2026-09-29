@@ -13,14 +13,30 @@ Fast path (default):
   * braid words act by batched matrix products over GF(p) done as three float64 BLAS matmuls (16-bit limbs);
   * interpolation is vectorised Newton on a q-degree window: by default Le's degree bound with its centre, from the
     circle counts sA, sB of the all-A / all-B states of the closure actually evaluated (le_window_a), about half the
-    points of the symmetric breadth window [-E, E] (--sym-window); an explicit window with --qdeg.  If the
-    interpolation fails the window is widened (for a 3-strand knot word with a loud warning: there the centred
-    window is a theorem-to-be, and the run is recorded uncertified).
+    points of the symmetric breadth window [-E, E] (--sym-window); an explicit window with --qdeg.  For a 3-strand
+    knot word the centred window is a theorem (lean/JonesRec/Recon/LeWindow.lean: jonesQ_supportedIn_le), so a failed
+    interpolation there means the engine is wrong, and it raises (LE_FAILURE_RAISES).  Elsewhere (plats, links,
+    other strand counts) the window is a heuristic: on failure the run falls back to the symmetric window
+    (window_kind 'sym'), then to it widened 2x, 4x, 8x ('widened').
 
-Certification (--certify, 3-strand knot words, the scope of lean/JonesRec/Recon): Lean's proved crude window
-(jonesRadius) and coefficient bound (jonesCoeffBound), primes until prod p > 2B, every per-prime interpolant checked at
-all its points and the CRT lift checked against every residue, numpy backend and fast paths only.  Each JSON entry
-records window, window_kind, generic_K, primes_used, certified, cert_theorem, cert_conditions, bound_bits, backend.
+Certification (--certify, 3-strand knot words, the scope of lean/JonesRec/Recon): Le's centred window, proved in Lean
+(qLo, qHi), with the proved linear-exponent coefficient bound B = jonesCoeffBoundLin w n = (n+1)^2 3^(n|w|)
+(lean/JonesRec/Recon/CoeffLin.lean), primes until prod p > 2B, every per-prime interpolant checked at all its points
+and the CRT lift checked against every residue, numpy backend and fast paths only: the hypotheses of
+pipeline_sound_sharp (lean/JonesRec/Recon/SharpSound.lean).  When the Lean toolchain and the built library are
+present, a small Lean file is written for the actual word, colours and primes and run with `lean` (lean_check_run):
+IsKnotWord w and the window values qLo w n, qHi w n by decide, each prime by norm_num, the primes distinct and
+2 * jonesCoeffBoundLin w n < prod p by decide; lean_checked records the outcome (true / false; null without the
+toolchain or the built library), and a colour is certified only when it is true: a failed or missing check leaves it
+uncertified (cert_conditions still shows which Python checks held).  --certify recomputes a colour that an --out file
+holds without certified and lean_checked both true.  An --out file is resumed only if it records this run's word,
+strands, route (and plat presentation); one of another presentation is refused, and one recording no word (another
+tool's) is resumed from with none of its colours counted as certified.  Each JSON entry records window, window_kind,
+generic_K, primes_used, certified, cert_theorem, cert_conditions, bound_bits, backend, and under --certify
+lean_checked.
+
+Certified prime counts (31-bit primes, prod p > 2B) for 8_5 at N = 10, 20, 30, 70: 4, 9, 13, 29 with
+jonesCoeffBoundLin, against 35, 151, 348, 1957 with the crude jonesCoeffBound.
 
     sage -python modjones.py --braid "-1 2 2 2 -1 2 2 2" --strands 3 --nmax 40 --jobs 4 --out 8_5.json
     sage -python modjones.py --braid "-1 2 2 2 -1 2 2 2" --strands 3 --nmax 8 --certify
@@ -1311,17 +1327,23 @@ def degree_bound(N, crossings):
 # Windows, genericity and the run certificate.  Lean's scope is route markov, 3 strands, a knot word
 # (lean/JonesRec/Recon/KnotMerge.lean: IsKnotWord).  The functions below mirror Lean definitions:
 #   crude_window_q    jonesRadius (Recon/JonesBound.lean), carried to q = A^-4 by the q-variable fact
-#   le_window_a / _q  Le's degree bound with its centre (leLoA, leHiA, qLo, qHi) -- not yet proved in Lean
+#   le_window_a / _q  Le's degree bound with its centre (leLoA, leHiA, qLo, qHi: Recon/LeWindow.lean, proved)
 #   lean_generic_K    EngineGeneric (Recon/Pipeline.lean): [k] != 0 for 1 <= k <= 3n+1
-#   lean_coeff_bound  jonesCoeffBound (crude, proved) and jonesCoeffBoundLin (the linear-exponent bound)
-# A run is certified only on a window kind listed in CERT_WINDOWS, with the bound CERT_BOUND_LEVEL: today the
-# crude window and the crude bound, the hypotheses of pipeline_sound_q_crude.  Le's centred window is the fast
-# default, recorded uncertified until Lean proves it.
+#   lean_coeff_bound  jonesCoeffBound (crude: Recon/JonesBound.lean) and jonesCoeffBoundLin (lin: the linear-exponent
+#                     bound, Recon/CoeffLin.lean), both proved
+# skein/test_sharp.py compares them with Lean on fixed inputs (lean/JonesRec/Recon/CheckSharp.lean), and --certify
+# re-checks the values it uses for the word at hand in Lean (lean_check_run).  A run is certified only on a pair
+# (window kind, bound level) listed in CERT_THEOREMS, the Lean theorem whose hypotheses the run meets: --certify uses
+# Le's window and the linear-exponent bound, the hypotheses of pipeline_sound_sharp.  The older pairs stay proved
+# (pipeline_sound_q_le: Le's window, crude bound; pipeline_sound_q_crude: crude window, crude bound).
 
-CERT_WINDOWS = {'crude': 'pipeline_sound_q_crude'}    # window kinds Lean has proved -> the theorem a run instantiates
-CERT_BOUND_LEVEL = 'crude'                             # the coefficient bound Lean has proved
-LE_FAILURE_RAISES = False                              # in scope: a failed interpolation on Le's window raises (True)
-                                                       # or warns loudly and widens, recorded uncertified (False)
+CERT_THEOREMS = {('le', 'lin'): 'pipeline_sound_sharp',       # (window kind, bound level) Lean has proved -> the
+                 ('le', 'crude'): 'pipeline_sound_q_le',      # theorem a run on them instantiates
+                 ('crude', 'crude'): 'pipeline_sound_q_crude'}
+CERT_KIND = 'le'                                       # the window --certify interpolates on
+CERT_BOUND_LEVEL = 'lin'                               # the coefficient bound --certify uses
+LE_FAILURE_RAISES = True                               # in scope: a failed interpolation on Le's (proved) window raises
+                                                       # (True) or warns loudly and widens, recorded uncertified (False)
 
 def word_perm3(word):
     """The permutation of a 3-braid word (letter +-k swaps positions k, k+1), as the image tuple of (0, 1, 2)."""
@@ -1389,11 +1411,22 @@ def lean_generic_K(n):
 
 def lean_coeff_bound(word, n, level='crude'):
     """Lean's bound on every coefficient of jonesPoly w n: 'crude' = jonesCoeffBound = 3^(|w| n^2) 16^n (proved),
-    'lin' = jonesCoeffBoundLin = (n+1)^2 3^(n|w|)."""
+    'lin' = jonesCoeffBoundLin = (n+1)^2 3^(n|w|) (proved for knot words, CoeffLin.lean)."""
     k = len(word)
     if level == 'crude': return 3 ** (k * n * n) * 16 ** n
     if level == 'lin': return (n + 1) ** 2 * 3 ** (n * k)
     raise ValueError(level)
+
+def cert_level(kind):
+    """The bound level a certified run on window kind `kind` uses: CERT_BOUND_LEVEL when Lean has a theorem for that
+    pair (CERT_THEOREMS), else a level it has one for (the crude window has only the crude bound)."""
+    if (kind, CERT_BOUND_LEVEL) in CERT_THEOREMS: return CERT_BOUND_LEVEL
+    return next((lv for k, lv in CERT_THEOREMS if k == kind), CERT_BOUND_LEVEL)
+
+def cert_theorem(kind, level=None):
+    """The Lean theorem a certified run on window kind `kind` with bound level `level` (default cert_level(kind))
+    instantiates, or None if Lean has none."""
+    return CERT_THEOREMS.get((kind, level or cert_level(kind)))
 
 def is_prime32(p):
     """Deterministic Miller-Rabin for p < 2^32 (bases 2, 7, 61)."""
@@ -1445,21 +1478,131 @@ def engine_pinned(slow=False):
     --certify calls it at 31-bit certification primes on full batches (Karatsuba matmul_mod, batched inv_vec)."""
     return MJ_BACKEND == 'numpy' and SIXJ_FAST and not slow
 
-def certificate(word, m, route, n, window_kind, generic_K, primes_used, hval=False, engine_ok=False):
-    """The hypotheses of the Lean theorem a run instantiates, checked: (ok, conditions).  scope = IsKnotWord on the
-    markov route with 3 strands; window = a proved window kind (CERT_WINDOWS); generic = the filter order contains
-    EngineGeneric's 3n+1; primes = distinct primes (Miller-Rabin; Nat.Prime is for Lean to re-check); modulus =
-    prod > 2B for the proved bound B; hval = the interpolants were checked at every point and the lift against every
-    residue; engine = the pinned engine paths."""
+def certificate(word, m, route, n, window_kind, generic_K, primes_used, hval=False, engine_ok=False, level=None):
+    """The hypotheses of the Lean theorem a run instantiates, checked: (ok, conditions).  level = the bound level
+    (default cert_level(window_kind)); scope = IsKnotWord on the markov route with 3 strands; window = Lean has a
+    theorem for (window kind, level) (CERT_THEOREMS); generic = the filter order contains EngineGeneric's 3n+1;
+    primes = distinct primes (Miller-Rabin; Nat.Prime is for Lean to re-check); modulus = prod > 2B for the proved
+    bound B of that level; hval = the interpolants were checked at every point and the lift against every residue;
+    engine = the pinned engine paths."""
     from functools import reduce
-    M = reduce(lambda x, y: x * y, primes_used, 1)
+    M = reduce(lambda x, y: x * y, primes_used, 1); level = level or cert_level(window_kind)
     conds = {'scope': route == 'markov' and m == 3 and is_knot_word3(word),
-             'window': window_kind in CERT_WINDOWS,
+             'window': (window_kind, level) in CERT_THEOREMS,
              'generic': generic_K is not None and generic_K >= lean_generic_K(n),
              'primes': len(primes_used) > 0 and len(set(primes_used)) == len(primes_used) and all(is_prime32(p) for p in primes_used),
-             'modulus': M > 2 * lean_coeff_bound(word, n, CERT_BOUND_LEVEL),
+             'modulus': M > 2 * lean_coeff_bound(word, n, level),
              'hval': bool(hval), 'engine': bool(engine_ok)}
     return all(conds.values()), conds
+
+def certify_window(word, n, kind=None):
+    """(lo, hi) of the window --certify interpolates on, for the 3-strand knot word `word` at colour n: kind 'le' is
+    Le's centred q-window [qLo w n, qHi w n] (LeWindow.lean), 'crude' is [-(R/4), R/4] with R = jonesRadius w n."""
+    kind = kind or CERT_KIND
+    if kind == 'le': return le_window_q(*le_window_a(word, 3, 'markov', n, closure_writhe(word, 'markov')))
+    if kind == 'crude': return crude_window_q(word, n)
+    raise ValueError(kind)
+
+# The per-run Lean check.  pipeline_sound_sharp's hypotheses that are facts about the word, the colour and the primes
+# -- IsKnotWord w, the window the Python used is [qLo w n, qHi w n], every prime is prime, the primes are distinct,
+# 2 * jonesCoeffBoundLin w n < prod p -- are re-proved in Lean for the actual run, so the Python mirrors are not
+# trusted for them.  (hs, hinj, hgood, hval, hQc are the runtime checks of the engine's points and values.)  The file
+# imports SharpSound.lean and names the theorem each colour instantiates, so it also fails if that theorem is missing.
+LEAN_BOUND_DEF = {'crude': 'jonesCoeffBound', 'lin': 'jonesCoeffBoundLin'}
+LEAN_CHECK_IMPORTS = ('JonesRec.Recon.SharpSound', 'Mathlib.Tactic.NormNum.Prime')
+
+def lean_toolchain():
+    """(lean executable, lean/ workspace, LEAN_PATH) of this repository's Lean project, or None if the toolchain or
+    the built library (the olean of LEAN_CHECK_IMPORTS[0]) is missing.  lean is run directly, not through lake, which
+    takes a workspace lock (as skein/test_lean_engine.py does)."""
+    ldir = _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), 'lean')
+    try: tc = open(_os.path.join(ldir, 'lean-toolchain')).read().strip().replace('/', '--').replace(':', '---')
+    except OSError: return None
+    lean = _os.path.expanduser('~/.elan/toolchains/%s/bin/lean' % tc)
+    lib = _os.path.join(ldir, '.lake', 'build', 'lib', 'lean')
+    if not _os.path.isfile(lean) or not _os.path.isfile(_os.path.join(lib, *LEAN_CHECK_IMPORTS[0].split('.')) + '.olean'):
+        return None
+    paths = [lib]; pk = _os.path.join(ldir, '.lake', 'packages')
+    for d in sorted(_os.listdir(pk)) if _os.path.isdir(pk) else []:
+        paths.append(_os.path.join(pk, d, '.lake', 'build', 'lib', 'lean'))
+    return lean, ldir, ':'.join(paths)
+
+def lean_check_source(word, cases, level=None):
+    """The Lean file of lean_check_run: (text, [(first line, label)]).  cases = {n: (kind, lo, hi, primes)}; the bound
+    of colour n is that of `level`, default cert_level(kind).  Labels: 'knot', ('prime', p), (n, 'window'),
+    (n, 'nodup'), (n, 'modulus') (the modulus theorem also names the certification theorem of (kind, level))."""
+    w = '(%s : List ℤ)' % str(list(word))
+    lines = ['import %s' % m for m in LEAN_CHECK_IMPORTS] + [
+        '', '/-! Generated by skein/modjones.py --certify for the word %s: the hypotheses of the certification theorem'
+        % str(list(word)), 'that are facts about the word, the colours and the primes of this run. -/', '',
+        'open JonesRec.Recon', '']
+    labels = []
+    def thm(label, name, stmt, proof):
+        labels.append((len(lines) + 1, label)); lines.append('theorem %s : %s := by %s' % (name, stmt, proof))
+    thm('knot', 'run_knot', 'IsKnotWord %s' % w, 'decide +kernel')
+    for i, p in enumerate(sorted({p for _, _, _, ps in cases.values() for p in ps}, reverse=True)):
+        thm(('prime', p), 'run_prime_%d' % i, 'Nat.Prime %d' % p, 'norm_num')
+    for n, (kind, lo, hi, ps) in sorted(cases.items()):
+        if kind == 'le': win = 'qLo %s %d = %d ∧ qHi %s %d = %d' % (w, n, lo, w, n, hi)
+        elif kind == 'crude': win = '-((jonesRadius %s %d / 4 : ℕ) : ℤ) = %d ∧ ((jonesRadius %s %d / 4 : ℕ) : ℤ) = %d' % (w, n, lo, w, n, hi)
+        else: win = 'False'
+        pl = '(%s : List ℕ)' % str(list(ps)); lv = level or cert_level(kind)
+        thm((n, 'window'), 'run_window_%d' % n, win, 'decide +kernel')
+        thm((n, 'nodup'), 'run_nodup_%d' % n, '%s.Nodup' % pl, 'decide +kernel')
+        thm((n, 'modulus'), 'run_modulus_%d' % n, '2 * %s %s %d < %s.prod' % (LEAN_BOUND_DEF[lv], w, n, pl),
+            'have _ := @%s; decide +kernel' % (cert_theorem(kind, lv) or 'no_certification_theorem'))
+    return '\n'.join(lines) + '\n', labels
+
+_LEAN_FRESH = {}
+
+def lean_library_fresh(lean, ldir, timeout=7200):
+    """True iff `lake build` of the modules the per-run check imports succeeds (once per process).  lean itself is
+    run without lake and reads whatever oleans exist, so without this an edited but unrebuilt LeWindow.lean,
+    CoeffLin.lean or SharpSound.lean would be checked against stale definitions.  Up-to-date builds take seconds."""
+    import subprocess
+    if ldir in _LEAN_FRESH: return _LEAN_FRESH[ldir]
+    lake = _os.path.join(_os.path.dirname(lean), 'lake')
+    try:
+        r = subprocess.run([lake, 'build', LEAN_CHECK_IMPORTS[0]], cwd=ldir, capture_output=True, text=True,
+                           timeout=timeout)
+        ok = r.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        ok = False
+    if not ok: print("per-run Lean check: `lake build %s` failed; colours stay uncertified" % LEAN_CHECK_IMPORTS[0],
+                     flush=True)
+    _LEAN_FRESH[ldir] = ok
+    return ok
+
+def lean_check_run(word, cases, level=None, timeout=7200):
+    """Run lean_check_source's file with `lean`: {n: True / False} (True iff every theorem the colour n relies on
+    compiled), or None if there is no Lean toolchain or built library (lean_toolchain)."""
+    import subprocess, tempfile, shutil, re
+    tc = lean_toolchain()
+    if tc is None or not cases: return None
+    lean, ldir, lpath = tc
+    if not lean_library_fresh(lean, ldir): return None
+    text, labels = lean_check_source(word, cases, level)
+    tmp = tempfile.mkdtemp(prefix='modjones_leancheck_'); path = _os.path.join(tmp, 'RunCheck.lean')
+    open(path, 'w').write(text)
+    try:
+        r = subprocess.run([lean, path], cwd=ldir, capture_output=True, text=True, timeout=timeout,
+                           env=dict(_os.environ, LEAN_PATH=lpath))
+        out, code = r.stdout + r.stderr, r.returncode
+    except subprocess.TimeoutExpired:
+        out, code = 'timeout', -1
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    failed = set(); unplaced = False
+    for m in re.finditer(r':(\d+):\d+: error', out):
+        ln = int(m.group(1)); owner = [lab for start, lab in labels if start <= ln]
+        if owner: failed.add(owner[-1])
+        else: unplaced = True          # an error before the first theorem (e.g. an import): nothing is checked
+    if code != 0 and not failed: unplaced = True
+    res = {}
+    for n, (kind, lo, hi, ps) in cases.items():
+        need = ['knot', (n, 'window'), (n, 'nodup'), (n, 'modulus')] + [('prime', p) for p in ps]
+        res[n] = not unplaced and not any(x in failed for x in need)
+    return res
 
 BRIDGE = {"3_1": (3, 1), "4_1": (5, 2), "5_1": (5, 1), "5_2": (7, 3), "6_1": (9, 2), "6_2": (11, 3), "6_3": (13, 5),
           "7_1": (7, 1), "7_2": (11, 2), "7_3": (13, 3), "7_4": (15, 4), "7_5": (17, 7), "7_6": (19, 7), "7_7": (21, 8),
@@ -1489,8 +1632,11 @@ if __name__ == '__main__':
     ap.add_argument('--sym-window', '--le-window', dest='sym_window', action='store_true',
                     help="the old symmetric window [-E, E] of Le's breadth bound instead of Le's centred window")
     ap.add_argument('--certify', action='store_true',
-                    help="3-strand knot words: Lean's crude proved window and coefficient bound, primes until prod p > 2B, "
-                         "every point and the lift checked (pipeline_sound_q_crude); numpy backend and fast paths only")
+                    help="3-strand knot words: Le's centred window and the linear-exponent coefficient bound, both proved "
+                         "in Lean, primes until prod p > 2B, every point and the lift checked (pipeline_sound_sharp), the "
+                         "word's window and "
+                         "the primes re-checked in Lean (without the Lean toolchain and built library nothing is certified); "
+                         "numpy backend and fast paths only; recomputes colours an --out file holds uncertified")
     ap.add_argument('--jobs', type=int, default=1, help='primes evaluated in parallel processes')
     ap.add_argument('--chunk', type=int, default=4096, help='evaluation points per vectorised chunk')
     ap.add_argument('--slow', action='store_true', help='use the v1 dictionary-based closures')
@@ -1518,27 +1664,76 @@ if __name__ == '__main__':
         if args.slow: why.append('--slow (the v1 closures are not the engine Lean specifies)')
         if not SIXJ_FAST: why.append('MJ_SIXJ=slow')
         if MJ_BACKEND != 'numpy': why.append('MJ_BACKEND=%s (certified runs use numpy)' % MJ_BACKEND)
-        if qd or args.sym_window: why.append('--qdeg / --sym-window (certified runs use the proved crude window)')
+        if qd or args.sym_window: why.append("--qdeg / --sym-window (certified runs use Le's proved window)")
         if why:
             print("--certify refused: " + '; '.join(why), file=sys.stderr); sys.exit(2)
-    results = {}
+    results = {}; foreign = False
     if args.out:
-        try: results = json.load(open(args.out))['values']
-        except Exception: results = {}
+        try: stored = json.load(open(args.out)); results = stored['values']
+        except Exception: stored, results = {}, {}
+        # Resume only from a file of this presentation: its colours are J of the word it records, and under --certify
+        # a stored certified colour is skipped, so a file of another word would be relabelled as this one (and its
+        # certificates with it).  A file that records no word (written by another tool, e.g. aj's cache) is resumed
+        # from, but none of its colours counts as certified: --certify recomputes them, and their flags are cleared.
+        norm = lambda x: json.loads(json.dumps(x))
+        here = {'word': norm(word), 'strands': m, 'route': route, 'plat': norm(pres)}
+        if results and stored.get('word') is not None:
+            there = {'word': stored.get('word'), 'strands': stored.get('strands'), 'route': stored.get('route'),
+                     'plat': stored.get('plat')}
+            diff = [k for k in here if here[k] != there[k]]
+            if diff:
+                print("--out %s refused: it holds colours of another presentation (%s: stored %s, this run %s); use "
+                      "another --out file" % (args.out, ', '.join(diff), '; '.join('%s=%s' % (k, there[k]) for k in diff),
+                                              '; '.join('%s=%s' % (k, here[k]) for k in diff)), file=sys.stderr)
+                sys.exit(2)
+        elif results:
+            foreign = True
+            for v in results.values():
+                if isinstance(v, dict) and v.get('certified'):
+                    v['certified'] = False; v['cert_theorem'] = None
+                    if 'lean_checked' in v: v['lean_checked'] = None
     status = 0
+    todo = []
+    # a stored colour counts as certified only if the per-run Lean check proved its facts (lean_checked true)
+    stored_cert = lambda e: not foreign and bool(e.get('certified')) and e.get('lean_checked') is True
     for N in range(args.nmin, args.nmax + 1):
-        if str(N) in results: continue
+        if str(N) in results:
+            if not (args.certify and not stored_cert(results[str(N)])): continue
+            print("N=%d: the stored colour is not certified with a Lean check; recomputing it under --certify" % N, flush=True)
+        todo.append(N)
+    lean_ok = {}; cases = {}
+    if args.certify and todo:
+        # the Lean check of this run's word, windows and primes, before any engine work (they depend on N only)
+        for N in todo:
+            lo, hi = certify_window(word, N - 1)
+            cases[N - 1] = (CERT_KIND, lo, hi, cert_primes_for(lean_coeff_bound(word, N - 1, cert_level(CERT_KIND))))
+        t0 = time.time(); lean_ok = lean_check_run(word, cases)
+        if lean_ok is None:
+            print("Lean check: no Lean toolchain or built library (lean/.lake; run `lake build` there); lean_checked is "
+                  "recorded as null and every colour of this run is recorded UNCERTIFIED", flush=True)
+            print("WARNING: --certify without the per-run Lean check certifies nothing", file=sys.stderr, flush=True)
+            lean_ok = {}
+        else:
+            bad = sorted(n + 1 for n, ok in lean_ok.items() if not ok)
+            print("Lean check (%.1f s): IsKnotWord, qLo/qHi, %d primes, distinct, 2B < prod p for N = %d..%d: %s" % (
+                  time.time() - t0, len({p for c in cases.values() for p in c[3]}), min(todo), max(todo),
+                  'all proved' if not bad else 'FAILED at N = %s; those colours will be uncertified' % bad), flush=True)
+            if bad: print("WARNING: the Lean check failed at N = %s" % bad, file=sys.stderr, flush=True)
+    for N in todo:
+        prev = results.get(str(N))
         t0 = time.time(); n = N - 1; K = generic_K(N); widen_factor = None; primes = PRIMES
         FALLBACKS[0] = 0
         run = lambda lo, hi, primes, **kw: coloured_jones_mod(word, m, n, route, primes, lo, hi, chunk=args.chunk, jobs=args.jobs,
                                                               fast=not args.slow, pres=pres, **kw)
         if args.certify:
-            kind = 'crude'; lo, hi = crude_window_q(word, n)
-            B = lean_coeff_bound(word, n, CERT_BOUND_LEVEL); primes = cert_primes_for(B)
+            kind = CERT_KIND; lo, hi = certify_window(word, n)
+            B = lean_coeff_bound(word, n, cert_level(kind)); primes = cert_primes_for(B)
             out = run(lo, hi, primes, cert_bound=B, check_all=True)
             if out is None:
-                print("N=%d: --certify FAILED: the engine's values do not fit a Laurent polynomial on the proved window, so "
-                      "the Python is not computing Engine.jones; stopping" % N, flush=True)
+                msg = ("N=%d: --certify FAILED: the engine's values do not fit a Laurent polynomial on the proved window "
+                       "[%d, %d] (%s), so the Python is not computing Engine.jones" % (N, lo, hi, cert_theorem(kind)))
+                print(msg, flush=True); print(msg, file=sys.stderr, flush=True)
+                if LE_FAILURE_RAISES: raise RuntimeError(msg)
                 status = 1; break
         else:
             if qd: kind = 'qdeg'; lo, hi = qd[0] * N * N + qd[1] * N + qd[2], qd[3] * N * N + qd[4] * N + qd[5]
@@ -1546,32 +1741,49 @@ if __name__ == '__main__':
             else: kind = 'le'; lo, hi = le_window_q(*le_window_a(word, m, route, n, wr, cups, caps))
             out = run(lo, hi, PRIMES)
             if out is None and scope and kind == 'le':
-                msg = ("WARNING N=%d: interpolation FAILED on Le's centred window [%d, %d] for a 3-strand knot word.  That window "
-                       "is a theorem once Lean proves it, so this means the engine is not computing Engine.jones (or the "
-                       "window mirror is wrong).  Widening; the result is recorded uncertified, window_kind 'widened'." % (N, lo, hi))
+                msg = ("N=%d: interpolation FAILED on Le's centred window [%d, %d] for a 3-strand knot word.  That window is "
+                       "proved (lean/JonesRec/Recon/LeWindow.lean: jonesQ_supportedIn_le), so the engine is not computing "
+                       "Engine.jones (or the window mirror is wrong)." % (N, lo, hi))
                 print(msg, flush=True); print(msg, file=sys.stderr, flush=True)
                 if LE_FAILURE_RAISES: raise RuntimeError(msg)
-            for widen in (1, 2, 4, 8):   # fallback: Le's symmetric breadth window, then widened (asymmetric supports)
+                print("LE_FAILURE_RAISES is off: falling back, recorded uncertified", flush=True)
+            for widen in (1, 2, 4, 8):   # fallback: Le's symmetric breadth window ('sym'), then widened ('widened')
                 if out is not None: break
                 if widen == 1 and kind == 'sym': continue
                 print("N=%d: interpolation failed on the %s window, retrying with Le's symmetric window%s"
                       % (N, kind, (" widened %dx" % widen) if widen > 1 else ""), flush=True)
-                E = degree_bound(N, c) * widen; lo, hi = -E, E; kind = 'widened'; widen_factor = widen
+                E = degree_bound(N, c) * widen; lo, hi = -E, E
+                if widen == 1: kind = 'sym'
+                else: kind = 'widened'; widen_factor = widen
                 out = run(lo, hi, PRIMES)
         if out is None: print("N=%d: interpolation failed (raise the degree bound)" % N); break
         P, nprimes = out
         used = list(primes[:nprimes])
         cert, conds = certificate(word, m, route, n, kind, K, used, hval=args.certify, engine_ok=eng_ok)
+        lean_checked = None
+        if args.certify:
+            lean_checked = lean_ok.get(n)
+            if lean_checked is not None and cases.get(n) != (kind, lo, hi, used): lean_checked = False  # not what Lean saw
+            conds['lean_checked'] = lean_checked
+            # certified needs the per-run Lean check: without it (null) window, primes and modulus rest on Python
+            # mirrors only; cert_conditions then still shows which Python checks held
+            if lean_checked is not True: cert = False
         dt = time.time() - t0
         entry = {'J_normalised_q': fmt(P), 'terms': len(P), 'primes': nprimes, 'seconds': round(dt, 1), 'points': hi - lo + 9,
                  'qdeg': [min(P), max(P)], 'window': [lo, hi], 'window_kind': kind, 'generic_K': K, 'primes_used': used,
-                 'certified': cert, 'cert_theorem': CERT_WINDOWS[kind] if cert else None, 'cert_conditions': conds,
-                 'bound_bits': (2 * lean_coeff_bound(word, n, CERT_BOUND_LEVEL)).bit_length() if scope else None,
+                 'certified': cert, 'cert_theorem': cert_theorem(kind) if cert else None, 'cert_conditions': conds,
+                 'bound_bits': (2 * lean_coeff_bound(word, n, cert_level(kind))).bit_length() if scope else None,
                  'backend': MJ_BACKEND, 'engine': eng}
         if widen_factor: entry['widen_factor'] = widen_factor
+        if args.certify: entry['lean_checked'] = lean_checked
+        if prev is not None:
+            entry['agrees_with_stored'] = prev.get('J_normalised_q') == entry['J_normalised_q']
+            if not entry['agrees_with_stored']:
+                msg = "WARNING N=%d: the recomputed colour differs from the stored uncertified one" % N
+                print(msg, flush=True); print(msg, file=sys.stderr, flush=True)
         results[str(N)] = entry
         print("N=%2d: %6.1f s, %d terms, %d primes, %d points, q-degrees [%d, %d], window %s [%d, %d]%s%s" % (
-              N, dt, len(P), nprimes, hi - lo + 9, min(P), max(P), kind, lo, hi, ", CERTIFIED (%s)" % CERT_WINDOWS[kind] if cert else "",
+              N, dt, len(P), nprimes, hi - lo + 9, min(P), max(P), kind, lo, hi, ", CERTIFIED (%s)" % cert_theorem(kind) if cert else "",
               (", %d recurrence fallbacks" % FALLBACKS[0]) if FALLBACKS[0] else ""), flush=True)
         if args.out:
             json.dump({'word': word, 'strands': m, 'route': route, 'values': results, **({'plat': pres} if pres else {})}, open(args.out, 'w'), indent=1)

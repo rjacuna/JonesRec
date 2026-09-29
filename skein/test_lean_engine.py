@@ -90,10 +90,10 @@ report("raw Markov closure n=0..3, 4_1", L['closure 4_1'] == cl)
 # ---------------------------------------------------------------------------------------------------------------
 # The certified path.  The checks above run at p = 65537 on one point, where matmul_mod takes its single-matmul branch
 # and inv_vec its scalar one.  A --certify run works at 31-bit primes, where C (p-1)^2 >= 2^53 sends every matmul to
-# the three-limb Karatsuba branch, and on batches of W + 8 points (W the crude window's width), where inv_vec takes
-# its batched prefix-product branch.  So here residue_values -- the function residue_for_prime, hence --certify, calls
-# for the engine's values, framing, sign and division by [N] included -- runs exactly as --certify runs it (crude
-# window, seed 1, chunk 4096) at the first two certification primes, and Lean's jonesEval (= Engine.jones, by
+# the three-limb Karatsuba branch, and on batches of W + 8 points (W the width of certify_window, Le's centred window),
+# where inv_vec takes its batched prefix-product branch.  So here residue_values -- the function residue_for_prime,
+# hence --certify, calls for the engine's values, framing, sign and division by [N] included -- runs exactly as
+# --certify runs it (certify_window, seed 1, chunk 4096) at the first two certification primes, and Lean's jonesEval (= Engine.jones, by
 # jonesEval_eq) is evaluated at points spread through each batch.  The branches taken are counted, so the test
 # fails if it stops exercising them.
 import collections, tempfile, shutil
@@ -115,7 +115,7 @@ try:
     for pc in CERT_P:
         for name, w in CERT_WORDS:
             for n in range(CERT_NMAX + 1):
-                lo, hi = mj.crude_window_q(w, n); count = hi - lo + 1 + 8
+                lo, hi = mj.certify_window(w, n); count = hi - lo + 1 + 8
                 q_pts, vals = mj.residue_values(w, 3, n, 'markov', pc, count, 1, 4096, True, None)
                 pts = mj.points_for_prime(pc, n + 1, count, 1)
                 assert len(vals) == count and q_pts == [pow(a, pc - 5, pc) for a in pts]

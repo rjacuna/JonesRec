@@ -31,16 +31,20 @@ theorem: `JonesSound.lean` proves it (`jonesLaurent`) for the integral Laurent p
 `Integrality.lean` on the band `[-R, R]`, `R = jonesRadius w n`, and `jones_coeff_of_crt_knot` there is
 `jones_coeff_of_crt` with it supplied.  (It stays a named hypothesis here because that file builds on this one.)
 This file and `JonesSound.lean` state the chain in the variable `A`; `skein/modjones.py` interpolates in `q = A⁻⁴`,
-and its runs are matched by the `q`-version, `pipeline_sound_q` and its instance `pipeline_sound_q_crude` in
-`QSound.lean`.  By default the Python interpolates on Le's degree window with its centre (not proved in Lean, and
-widened when interpolation fails), accepts only points with `q^k ≠ 1` for `k ≤ max(3N + 3, 4n + 2)` (which covers the
-orders `EngineGeneric` asks for), and stops adding primes when two successive CRT lifts agree; that output is recorded
-uncertified.  With `--certify` (3-strand knot words only) it uses the crude `q`-window `[-⌊R/4⌋, ⌊R/4⌋]`, adds primes
-until `∏ p > 2 · jonesCoeffBound w n`, checks each per-prime interpolant at every point it sampled and the CRT lift
-against every residue: these are the hypotheses of `pipeline_sound_q_crude`.  That the Python engine computes
-`Engine.jones` is tested (`skein/test_lean_engine.py`), not proved.  `EngineGeneric` is the engine's own condition,
-`[k]_A ≠ 0` for `1 ≤ k ≤ 3n + 1`, sufficient by `jones_eq_eval_engine` (`Specialise.lean`); at a non-generic point the
-Lean engine (where `x / 0 = 0`) can return a wrong value.
+and its runs are matched by the `q`-version, `pipeline_sound_q` in `QSound.lean` and its instances.  The Python
+accepts only points with `q^k ≠ 1` for `k ≤ max(3N + 3, 4n + 2)` (which covers the orders `EngineGeneric` asks for)
+and interpolates on Le's degree window with its centre; for a 3-strand knot word that window is proved,
+`[qLo w n, qHi w n]` (`jonesQ_supportedIn_le`, `LeWindow.lean`).  By default it stops adding primes when two
+successive CRT lifts agree, which no theorem covers, so that output is recorded uncertified.  With `--certify`
+(3-strand knot words only) it interpolates on `[qLo w n, qHi w n]`, adds primes until
+`∏ p > 2 · jonesCoeffBoundLin w n` (the bound `(n + 1)² · 3^{n |w|}` of `CoeffLin.lean`), checks each per-prime
+interpolant at every point it sampled and the CRT lift against every residue, and re-checks in Lean the facts about
+the word and the primes (`IsKnotWord w`, the window, primality, distinctness, the modulus): these are the hypotheses
+of `pipeline_sound_sharp` (`SharpSound.lean`).  The crude instances `pipeline_sound_q_crude` (`QSound.lean`) and
+`pipeline_sound_q_le` (`LeWindow.lean`) stay.  That the Python engine computes `Engine.jones` is tested
+(`skein/test_lean_engine.py`), not proved.  `EngineGeneric` is the engine's own condition,
+`[k]_A ≠ 0` for `1 ≤ k ≤ 3n + 1`, sufficient for knot words (`IsKnotWord w`) by `jones_eq_eval_engine`
+(`Specialise.lean`); at a non-generic point the Lean engine (where `x / 0 = 0`) can return a wrong value.
 -/
 
 namespace JonesRec.Recon
@@ -112,8 +116,9 @@ theorem ratrec_crtPair_sound {rs : List ℤ} {ps : List ℕ} (hlen : rs.length =
 /-! ## 2. `J_K(N)`: from engine values to integer coefficients -/
 
 /-- The engine's genericity condition at `A` for colour `n`: `[1], …, [3n+1] ≠ 0`.  These are the quantum integers
-the engine divides by (the largest is in `θ(n, 3n, 2n)`, which contains `[3n+1]!`); the condition suffices for the
-engine to compute the Jones polynomial by `jones_eq_eval_engine` (`Specialise.lean`). -/
+the engine divides by (the largest is in `θ(n, 3n, 2n)`, which contains `[3n+1]!`).  Together with `A ≠ 0`, the
+condition suffices for the engine to compute the Jones polynomial of a 3-strand knot word `w` (`IsKnotWord w`) by
+`jones_eq_eval_engine` (`Specialise.lean`); that theorem needs `IsKnotWord w`, and says nothing about other words. -/
 def EngineGeneric {K : Type*} [Field K] (A : K) (n : ℕ) : Prop :=
   ∀ k, 1 ≤ k → k ≤ 3 * n + 1 → Engine.qint A k ≠ 0
 

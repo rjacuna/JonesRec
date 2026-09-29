@@ -8,8 +8,8 @@ set_option linter.unusedSimpArgs false
 
 A step of the linear coefficient bound.  In the tensor model `tensorCat A hA` (strands are factors of `K²`, maps are
 matrices indexed by bit-strings, `TL/Tensor/Basic.lean`), the q-symmetric vector of weight `j` on `n` strands is
-`u n j`, defined by the recursion `u_{n+1, j} = A^{2j} u_{n, j} ⊗ e₀ + u_{n, j-1} ⊗ e₁` (as background, not stated in
-Lean: it is `Σ_{|w| = j} A^{2 inv w} e_w`, with `inv w` the number of pairs `1` before `0`).  A single strand
+`u n j`, defined by the recursion `u_{n+1, j} = A^{2j} u_{n, j} ⊗ e₀ + u_{n, j-1} ⊗ e₁` (its closed form
+`Σ_{|w| = j} A^{2 inv w} e_w`, with `inv w` the number of pairs `1` before `0`, is `u_apply` in `Coeff/Sym.lean`).  A single strand
 crossing such a block by one Kauffman crossing per strand, `X = B · 1 + B⁻¹ · e` with `B = A` (positive) or
 `B = A⁻¹` (negative), sends `e_s ⊗ u_j` or `u_j ⊗ e_s` to one monomial multiple of the moved configuration plus at
 most one correction term of the next or previous weight.  Let `S` be the first strand moving right over `n` strands
@@ -74,7 +74,10 @@ def tens {m : ℕ} (v : V K m) (a : Fin 2) : V K (m + 1) :=
 def pre {m : ℕ} (s : Fin 2) (v : V K m) : V K (m + 1) :=
   fun f => if f 0 = s then v (Fin.tail f) else 0
 
-/-- The q-symmetric vector `u_j` on `n` strands, `Σ_{|w| = j} A^{2 inv w} e_w`, built by `snoc`. -/
+/-- The q-symmetric vector `u_j` on `n` strands, defined by the `snoc` recursion
+`u_{n+1, j} = A^{2j} u_{n, j} ⊗ e₀ + u_{n, j-1} ⊗ e₁`.  Its closed form
+`Σ_{|w| = j} A^{2 inv w} e_w`, with `inv w` the number of pairs `1` before `0`, is `u_apply` (`Coeff/Sym.lean`);
+this file uses only the recursion. -/
 def u : (n : ℕ) → ℕ → V K n
   | 0, j => fun _ => if j = 0 then 1 else 0
   | n + 1, j => A ^ (2 * j) • tens (u n j) 0 + (if j = 0 then 0 else tens (u n (j - 1)) 1)

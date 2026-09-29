@@ -36,18 +36,20 @@ run: distinct primes, at least `2R + 1` distinct engine-generic points per prime
   symmetric lift of the CRT combination of the `t`-th entries is the coefficient of `A^{-R + t}` in `jonesPoly w n`.
 
 **What this does not certify.**  These are the conditions for a run in the variable `A`.  `skein/modjones.py`
-interpolates in `q = A⁻⁴`, so its runs are matched by the `q`-version in `QSound.lean` (`pipeline_sound_q`, and its
-instance `pipeline_sound_q_crude` with the crude `q`-window `[-⌊R/4⌋, ⌊R/4⌋]` and the bound `jonesCoeffBound w n`),
-not by the theorems here.  By default the Python interpolates on Le's degree window with its centre (not proved in
-Lean, and widened when interpolation fails) and stops as soon as two successive CRT lifts agree; that output is
-recorded uncertified.  With `--certify` it runs on the crude `q`-window, adds primes until
-`∏ p > 2 · jonesCoeffBound w n`, and checks every per-prime interpolant at all its points and the lift against every
-residue: the hypotheses of `pipeline_sound_q_crude`.  Its point filter excludes `q^k = 1` for
-`k ≤ max(3N + 3, 4n + 2)`, which covers the orders `EngineGeneric` asks for.  The `A`-band here is four times as wide
-as that `q`-window: for the trefoil word `[1, 1, 1, 2]` at `n = 1` the statement here needs at least `65` points in
-`A` (`pipeline_sound_q_crude` needs `17` in `q`), and for a length-8 word at `n = 10` at least `4961` points (writhe
-0; `1241` in `q`).  The bound is the same in both: for that word `2 · jonesCoeffBound w n` needs 43 primes just below
-`2^31`.
+interpolates in `q = A⁻⁴`, so its runs are matched by the `q`-version (`pipeline_sound_q`, `QSound.lean`), not by the
+theorems here.  Its point filter excludes `q^k = 1` for `k ≤ max(3N + 3, 4n + 2)`, which covers the orders
+`EngineGeneric` asks for, and it interpolates on Le's degree window with its centre, which for a 3-strand knot word
+is proved: `[qLo w n, qHi w n]` (`jonesQ_supportedIn_le`, `LeWindow.lean`).  By default it stops as soon as two
+successive CRT lifts agree, which no theorem covers, so that output is recorded uncertified.  With `--certify` it
+interpolates on `[qLo w n, qHi w n]`, adds primes until `∏ p > 2 · jonesCoeffBoundLin w n` (the bound
+`(n + 1)² · 3^{n |w|}` of `CoeffLin.lean`), checks every per-prime interpolant at all its points and the lift against
+every residue, and re-checks in Lean the facts about the word and the primes (`IsKnotWord w`, the window, primality,
+distinctness, the modulus): these are the hypotheses of `pipeline_sound_sharp` (`SharpSound.lean`), whose companion
+`jones_integrality_sharp` sharpens `jones_integrality` below.  The crude band and bound here cost far more: for the
+trefoil word `[1, 1, 1, 2]` at `n = 1` the statement here needs at least `65` points in `A` and
+`pipeline_sound_sharp` needs `5` in `q`; for the writhe-0 word `[1, -2, 1, -2, 1, -2, 1, -2]` at `n = 10` they need
+`4961` and `441` points, and `2 · jonesCoeffBound w n` needs 43 primes just below `2^31` where
+`2 · jonesCoeffBoundLin w n` needs 5.
 
 **The mathematics.**  At one prime, the engine's value at a generic unit `g` is `jonesPoly w n` evaluated at `g`
 (`jones_zmod_unit`, a restatement for units of `jones_zmod_engine` from `Specialise.lean`).  Two integral Laurent
@@ -65,8 +67,9 @@ feeds `jonesLaurent` and the coefficient bound.  New here: `jones_zmod_unit`, `j
 `jonesLaurent`, `coeff_modEq_of_engine`, `pipeline_sound_of_bounds`, `pipeline_sound`, `jones_coeff_of_crt_knot`
 and `jones_integrality`.
 
-**Scope.**  Knots only: `IsKnotWord w` (checked by `decide`, or `decide +kernel` for words longer than about 20 letters) is needed for `jonesPoly w n` to be the engine's
-value.  The bounds `R` and `jonesCoeffBound` are crude structural bounds, sufficient but not sharp.
+**Scope.**  Knots only: `IsKnotWord w` (checked by `decide`, or `decide +kernel` for words longer than about 20
+letters) is needed for `jonesPoly w n` to be the engine's value.  The bounds `R` and `jonesCoeffBound` are crude
+structural bounds, sufficient but not sharp; the sharper window and bound are in `LeWindow.lean` and `CoeffLin.lean`.
 -/
 
 namespace JonesRec.Recon
