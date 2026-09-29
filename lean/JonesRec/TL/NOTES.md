@@ -178,3 +178,24 @@ the KL sum (943 per recursion, labels ≤ 5, over ℚ(v)); the one-face scheme a
 (labels ≤ 7); every positional lemma in exact arithmetic on the tensor model. The formalisation found one error in
 the plan (an argument order in the Engine restatement) and one missing hypothesis (`p ≤ k'` in `fsh_PV`), both
 confirmed by counterexamples before being fixed.
+
+## The engine is the Kauffman–Lins coloured Jones polynomial (`KLJones.lean`; proved)
+
+**Statement** (`jones_eq_klJones_of_qint`): for every `T : TLCat K` with a dagger, `T.δ = −(A² + A⁻²)`,
+`[k] ≠ 0` for `1 ≤ k ≤ 30n+8`, and every word `w`,
+`Engine.jones A w n = ((−1)^n A^{n²+2n})^{−writhe w} · tr_{3n}(f_n ⊗ f_n ⊗ f_n ∘ cable w) / Δ_n` (`klJones`).
+
+**Conventions** (pinned numerically against `Engine.jones` in the tensor model, exact, before any proof): a positive
+letter is the cabled crossing built from `X = A·1 + A⁻¹·e_i`, a negative one from `A⁻¹·1 + A·e_i` (its inverse,
+`cross_inv`); the first letter of the word is applied first; the engine's basis is the y-trees `vY` in channel
+order, and its matrices act in the row convention `β ∘ vY_i = Σ_{i'} ρ[i,i'] vY_{i'}`.
+
+**Route.** Cabled crossings are products of elementary ones (`Braid`), natural with respect to the idempotents and
+satisfying block Yang–Baxter; an arc through a block crossing leaves one kink (`Arc`); hence Masbaum–Vogel's
+half-twist theorem: a crossing on the legs of `V(a,b;c)` is `twist · V(b,a;c)` (`HalfTwist`, induction on the arcs,
+Viro's argument). So σ₁ is diagonal on the y-trees and σ₂ (through `shiftL`) on the e-trees; the recoupling theorem
+(`recouple_of_TL`) and the inverse relation give σ₂'s matrix on the y-trees as `U diag(t·g) Uᵀ D` = `Engine.sigma2`
+(`BraidRep`). The closure: `f_n ⊗ f_n ⊗ f_n = Σ_{j,c} (Δ_c Δ_j/θθ) vY_c ∘ vY_c†` (fusion twice), the Gram identity,
+and Schur give `tr(P ∘ cable w) = Σ_j Δ_j tr ρ_j(w)` = `Engine.closure` (`TreeClosure`, `bracket_eq`); the
+normalisation is `Engine.jones_normalisation`. In `matchCat` the closure trace of a product of crossings is the
+bracket state sum `Σ_s (∏ B^{±1}) δ^{loops(s)}` with the loops counted explicitly (`matchCat_tr_prod_X`).

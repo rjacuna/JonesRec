@@ -75,6 +75,25 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   so partial closure by a cap and a cup stays inside the Temperley–Lieb algebra (`cap_word`, `cap_A_cup_mem`,
   `capsN_A_cupsN_mem`). Checked against the tensor model in exact arithmetic as well.
 
+* `JonesRec/TL/KLJones.lean` and its supporting modules — **the engine computes the Kauffman–Lins skein
+  coloured Jones polynomial.** `jones_eq_klJones_of_qint`: for every Temperley–Lieb category `T` with a dagger and
+  loop value `−(A² + A⁻²)`, with `[1], …, [30n+8] ≠ 0`, and every braid word `w` (letters `±1` on cables 1–2, `±2`
+  on cables 2–3),
+  `Engine.jones A w n = ((−1)^n A^{n²+2n})^{−writhe w} · ⟨closure of the n-cabled braid w, f_n on each cable⟩ / Δ_n`
+  (`klJones`), the cabled crossing being the product of elementary Kauffman crossings `A·1 + A⁻¹·e_i`.
+  `jones_eq_klJones_match` and `jones_eq_klJones_tensor` instantiate it in the non-crossing matchings model (where
+  `⟨·⟩` is the Kauffman bracket; `Match.matchCat_tr_prod_X` gives its state sum, with explicit loop counts, for
+  products of crossings) and in the tensor model; their only hypotheses are `A ≠ 0` and `[k] ≠ 0`. Behind it:
+  `Crossing.lean` (elementary crossings, inverses, the mixed relations with `e`), `Braid.lean` (cabled crossings,
+  naturality: they slide Jones–Wenzl idempotents, block Yang–Baxter), `Arc.lean` (an arc through a block crossing
+  leaves one kink), `HalfTwist.lean` (Masbaum–Vogel's Theorem 3: a crossing on the two legs of a vertex acts by
+  the engine's `twist`), `BraidRep.lean` (σ₁ is diagonal on the y-trees, σ₂ on the e-trees; in the y-basis the
+  cabled crossings act by exactly `Engine.sigma1`, `Engine.sigma2`), `TreeChange.lean`, `TreeClosure.lean` (the
+  closure of the cabled braid decomposes as `Σ_j Δ_j tr ρ_j`, via the fusion identity), `KLArith.lean`,
+  `MatchDagger.lean` (the mirror dagger of the matchings model), `KLJonesModels.lean`. Conventions (which crossing
+  is a positive letter, word order, the engine's basis and row convention) were pinned by exact comparison with
+  the engine in the tensor model before any proof.
+
 * `JonesRec/TL/TetMain.lean` and its supporting modules — **layer 3(b): the tetrahedral net is the engine's
   `Tet`**, for every `T : TLCat K`: `tetNet_eq : T.tetNet a b e c d f = Engine.tet A a b e c d f` for admissible
   labels, `T.δ = -(A² + A⁻²)`, `A ≠ 0`, `A⁴ ≠ 1` and the loop values up to the largest strand count nonzero. The
@@ -271,15 +290,14 @@ formulas are the 6j symbols of the diagram calculus, from the moves and the span
 
 The Jones–Wenzl idempotents themselves are formalised (`JonesWenzl.lean`): idempotence, annihilation by every
 cap–cup, absorption, uniqueness, the scalar action of the `n`-strand algebra on `f n`, and the closure `Δ n`, which is
-the engine's `loop`. **Nothing of the recoupling theory is assumed any more.** The Temperley–Lieb category is an
-interface (`TL/Cat.lean`) with two models (`TL/Tensor.lean`, strands as tensor factors; `TL/Match.lean`,
-non-crossing matchings); in it the vertex is defined, the theta and tetrahedral nets are evaluated (`Theta.lean`,
-`TetMain.lean`), the bubble move, the fusion identity and the spanning of fusion trees are proved (`Bubble.lean`,
-`Fusion.lean`, `Trees.lean`), and together they instantiate every field of `KL.Moves` (`Moves.lean`), so the
-recoupling theorem of `SixJFormula.lean` holds with the engine's explicit coefficients (`recouple_of_TL`, and for
-the tensor model with genericity as the only hypothesis, `recouple_tensor`). Still not claimed: that the relations
-of `Cat.lean` are complete (a unique functor from the matchings model to every model), and anything about the
-coloured Jones polynomial beyond the definition of the algorithm's output (see above).
+the engine's `loop`. **Nothing of the recoupling theory is assumed any more, and the engine's output is a theorem about the
+diagram calculus**: `jones_eq_klJones_of_qint` says the engine computes the Kauffman–Lins skein definition of the
+coloured Jones polynomial, in every Temperley–Lieb category with a dagger — in particular in the non-crossing
+matchings model, where it is the Kauffman bracket of the cabled closure with Jones–Wenzl idempotents, and in the
+tensor model. Still outside Lean, and classical: that the Kauffman–Lins skein invariant is the Reshetikhin–Turaev
+invariant of U_q(sl₂) (Kauffman–Lins, Kirby–Melvin), and that it is a knot invariant; that the relations of
+`Cat.lean` are complete; and the interpolation of per-point values into Laurent polynomials, done by the Python
+solver.
 
 ## Building
 

@@ -14,6 +14,30 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.18.0 — the engine computes the Kauffman–Lins skein coloured Jones polynomial — 2026-09-29
+
+`lean/JonesRec/TL/KLJones.lean`, **`jones_eq_klJones_of_qint`**: for every Temperley–Lieb category with a dagger and
+loop value `−(A² + A⁻²)`, with `[1], …, [30n+8] ≠ 0`, and every braid word `w`,
+`Engine.jones A w n = ((−1)^n A^{n²+2n})^{−writhe w} · ⟨closure of the n-cabled braid w, f_n on each cable⟩ / Δ_n`,
+the cabled crossing being the product of elementary Kauffman crossings `A·1 + A⁻¹·e_i`. Instantiated in the
+non-crossing matchings model (`jones_eq_klJones_match`, with a new mirror dagger `matchDagger`; there `⟨·⟩` is the
+Kauffman bracket, and `matchCat_tr_prod_X` gives the state sum with explicit loop counts for products of crossings)
+and in the tensor model (`jones_eq_klJones_tensor`); their only hypotheses are `A ≠ 0` and `[k] ≠ 0`.
+
+Eleven new files (about 2,300 lines): `Crossing`, `Braid` (cabled crossings, naturality, block Yang–Baxter), `Arc`,
+`HalfTwist` (Masbaum–Vogel's Theorem 3 in the engine's `twist` form), `BraidRep` (the cabled crossings act on the
+y-trees by exactly `Engine.sigma1`, `Engine.sigma2`), `TreeChange`, `TreeClosure` (the closure is
+`Σ_j Δ_j tr ρ_j`), `KLArith`, `KLJones`, `MatchDagger`, `KLJonesModels`. The conventions — which crossing is a
+positive letter, word order, the engine's basis and row convention — were fixed by exact comparison with the
+engine in the tensor model before the design; the one risky lemma (`arc`) was piloted first. Reviewed; the review
+narrowed two docstrings to what is proved and made the matchings state sum's loop count explicit.
+
+What remains outside Lean is classical: Kauffman–Lins skein invariant = Reshetikhin–Turaev invariant, its knot
+invariance, completeness of the relations, and the Python interpolation to Laurent polynomials.
+Standard axioms only; no `sorry` anywhere in the library; `lake build` gated.
+
+---
+
 ## v1.17.0 — layer 3(b): the tetrahedron; the recoupling theory is closed — 2026-09-29
 
 `lean/JonesRec/TL/TetMain.lean` with `TetNet`, `TetPlanar`, `TetLemma2`, `TetLemma2s`, `TetAssembly`, `TetEngine`,

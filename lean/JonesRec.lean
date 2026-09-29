@@ -48,3 +48,14 @@ import JonesRec.TL.TetEngineRec
 import JonesRec.TL.TetAssembly
 import JonesRec.TL.TetMain
 import JonesRec.TL.SixJTensor
+import JonesRec.TL.KLArith
+import JonesRec.TL.Crossing
+import JonesRec.TL.Braid
+import JonesRec.TL.Arc
+import JonesRec.TL.HalfTwist
+import JonesRec.TL.TreeChange
+import JonesRec.TL.TreeClosure
+import JonesRec.TL.BraidRep
+import JonesRec.TL.KLJones
+import JonesRec.TL.MatchDagger
+import JonesRec.TL.KLJonesModels
