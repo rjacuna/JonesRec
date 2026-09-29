@@ -63,3 +63,12 @@ import JonesRec.Recon.LaurentInterp
 import JonesRec.Recon.CRT
 import JonesRec.Recon.Wang
 import JonesRec.Recon.Pipeline
+import JonesRec.Recon.KnotMerge
+import JonesRec.Recon.CutOpen
+import JonesRec.Recon.MatchAug
+import JonesRec.Recon.LaurentL1
+import JonesRec.Recon.BaseChange
+import JonesRec.Recon.Integrality
+import JonesRec.Recon.DiagBound
+import JonesRec.Recon.JonesBound
+import JonesRec.Recon.JonesSound

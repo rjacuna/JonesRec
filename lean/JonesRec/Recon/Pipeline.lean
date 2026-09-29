@@ -6,9 +6,11 @@ import JonesRec.Engine.Algorithm
 /-!
 # The reconstruction chain, end to end
 
-The three files before this one state the steps of `aj/qhsolve.py` one at a time: per-prime interpolation
-(`LaurentInterp.lean`), Chinese remaindering (`CRT.lean`) and rational reconstruction (`Wang.lean`).  This file
-composes them.
+The three files before this one state, one at a time, the steps the Python uses to turn values modulo primes into
+integers or rationals: per-prime interpolation (`LaurentInterp.lean`), Chinese remaindering (`CRT.lean`) and rational
+reconstruction (`Wang.lean`).  This file composes them.  §1 is the chain of `aj/qhsolve.py` for the coefficients of
+a recurrence; §2 is the chain of `skein/modjones.py` for the coefficients of the Jones polynomial (`interpolate_window`
+at each prime, then `crt_lift`, which is `crt_pair` followed by the symmetric lift).
 
 * **`crt_pair` then `ratrec` (§1).**  For distinct odd primes `p_i`, residues `r_i` with `b * r_i ≡ a (mod p_i)`,
   `gcd(a, b) = 1`, `|a| ≤ bound` and `0 < b ≤ bound` (`bound = isqrt (∏ p_i // 2)`), `ratrec` of the CRT lift
@@ -23,15 +25,16 @@ composes them.
   integer coefficient itself, once `|2 c| < ∏ p_i` (`jones_coeff_of_crt`).  That closes the chain from engine values
   to integer coefficients with the one named hypothesis.
 
-**What is not proved here.**  `JonesLaurent` itself — the integrality of the normalised coloured Jones polynomial,
-its exponent band, and the specialisation of the engine's field computation to `GF(p)` — is a hypothesis, not a
-theorem.  The repository proves that the engine computes the Kauffman–Lins coloured Jones invariant over any field at
-generic `A` (`TLC.TLCat.jones_eq_klJones_of_qint`, whose genericity condition is `EngineGeneric` below), but that
-invariant is defined with Jones–Wenzl idempotents, which have denominators.  Integrality needs the Kauffman bracket
-over `ℤ[A, A⁻¹]`, the reduction of the `f_n`-coloured closure to a Chebyshev cabling, and the divisibility by `[N]`
-of the unnormalised invariant; none of that is in Mathlib or in this repository.  The specialisation step needs in
-addition that every denominator the engine divides by is nonzero at `g`; `EngineGeneric` is the engine's own
-condition for that, and at a non-generic point the Lean engine (where `x / 0 = 0`) can return a wrong value.
+**Where the hypothesis is proved, and what is still not covered.**  For every 3-braid knot word, `JonesLaurent` is a
+theorem: `JonesSound.lean` proves it (`jonesLaurent`) for the integral Laurent polynomial `jonesPoly w n` of
+`Integrality.lean` on the band `[-R, R]`, `R = jonesRadius w n`, and `jones_coeff_of_crt_knot` there is
+`jones_coeff_of_crt` with it supplied.  (It stays a named hypothesis here because that file builds on this one.)
+`skein/modjones.py` as written does not meet the conditions of that theorem, so its output is not certified by it:
+it interpolates in `q = A⁻⁴` rather than in `A`, on Le's degree window rather than a proved band, excludes only
+points with `[k] = 0` for `k ≤ 3N + 3` rather than asking `EngineGeneric`, and stops adding primes when two
+successive CRT lifts agree rather than once `∏ p > 2 · jonesCoeffBound w n`.  `JonesSound.lean` gives the numbers.
+`EngineGeneric` is the genericity condition of `TLC.TLCat.jones_eq_klJones_of_qint`; at a non-generic point the
+Lean engine (where `x / 0 = 0`) can return a wrong value.
 -/
 
 namespace JonesRec.Recon
