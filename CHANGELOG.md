@@ -14,6 +14,40 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.21.0 — any number of strands: the certified chain for closed braids on m strands, through the plat engine — 2026-09-30
+
+**Lean.** Every v1.20.0 headline now has an analogue for the Markov closure of a braid on any number `m` of strands.
+The 3-strand theorems are unchanged; compatibility lemmas show they are the case `m = 3`.
+- The plat engine computes the Kauffman–Lins invariant of every plat on `2b` strands, with any cup and cap pattern,
+  in every Temperley–Lieb category with a dagger (`jonesP_eq_klJonesP_of_qint`). A closed `m`-braid is the plat with
+  nested caps, so the `m`-strand statement follows (`jonesM_eq_klJonesM_of_qint`).
+- Integrality, with genericity from the engine's own denominators: `[j] ≠ 0` for `j ≤ mn + 1`
+  (`jonesM_eq_eval_engine`).
+- The q-variable fact (`jonesPolyM_exponent_dvd_four`), Lê's band with its centre (exact cabling lemma on the cable
+  functor of any non-crossing matching), and the coefficient bound `(n + 1)^{m−1}·3^{n|w|}`.
+- `pipeline_sound_sharpM` and `jones_integrality_sharpM`.
+
+Thirty-three new files, about 10,000 lines, two of them outside the library build. Standard axioms only; no `sorry`;
+`lake build` gated.
+
+**Python.** `skein/modjones.py --braid W --strands m` runs any number of strands through the nested plat on a new
+sparse plat engine, bit-identical to the dense one and much faster (8_1 as a 10-plat at N = 5: 0.8 s against 21 s;
+10_1 as a 12-plat is now reachable). Three strands keep the 3-strand engine. `--certify` works for every `m ≠ 3`,
+and for `m = 3` with `--nested`: the direct 6j families the Lean engine mirrors, Lê's window, primes until
+`∏ p > 2(n + 1)^{m−1}3^{n|w|}`, the all-points and lift checks, and a per-run Lean check that cites
+`pipeline_sound_sharpM`. Certified end to end and equal to the stored polynomials: 3_1 on 2 strands, 4_1 on 3
+(nested), 6_1 on 4, 10_1 on 6.
+
+**Fix.** The point filter covers every quantum integer the plat engine divides by: `max(3N + 3, 4n + 2, (b + 1)n + 2)`
+for a plat with `b` bridges. The old filter missed it for 4 or more bridges, and for 6 bridges at n = 2, where the
+engine could raise ZeroDivisionError. The q-holonomic solver's point filters use the same bound. A one-bridge plat no
+longer crashes.
+
+**Data.** The stored 9_42 run and the 7_2 cache are the mirror images of the KnotInfo braid words for those knots;
+the polynomials are right for the presentations they were computed from.
+
+---
+
 ## v1.20.0 — sharper certificates: Lê's centred window, a linear coefficient bound, genericity from the engine; modjones --certify — 2026-09-29
 
 **Faster by default.** `skein/modjones.py` interpolates on Lê's degree window with its centre, computed from the

@@ -121,6 +121,27 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
   * `Check.lean` and `CheckSharp.lean`, outside the library build, print the mirrors on fixed inputs;
     `aj/test_qhsolve.py` and `skein/test_sharp.py` compare them with the Python.
 
+* **Any number of strands.** Every headline of the Recon entry has an analogue for the Markov closure of a braid on
+  `m = k + 1` strands, any `k`; the 3-strand theorems are unchanged, and lemmas named `…_two` show they are the case
+  `m = 3`.
+  * **The engine.** A closed `m`-braid is the plat on `2m` strands with nested caps `(i, 2m + 1 − i)`: the same
+    diagram, no extra crossings. `jonesP_eq_klJonesP_of_qint` (`TL/KLJonesP.lean`, with `Engine/Plat/` and
+    `TL/Plat/`) says the plat engine, the mirror of `skein/modjones.py`'s, computes the Kauffman–Lins invariant of
+    every plat, with any cup and cap pattern, in every Temperley–Lieb category with a dagger;
+    `jonesM_eq_klJonesM_of_qint` is the `m`-strand case (`TL/KLJonesM.lean` defines the invariant).
+  * **Integrality and genericity.** One `jonesPolyM k w n ∈ ℤ[A, A⁻¹]` (`Recon/MStrand/`) is the engine's value at
+    every `A ≠ 0` with `[j] ≠ 0` for `j ≤ mn + 1`, the engine's own denominators (`jonesM_eq_eval_engine`,
+    `Recon/Plat/Specialise.lean`).
+  * **The q-variable.** Every exponent is divisible by 4 (`jonesPolyM_exponent_dvd_four`); the parity comes from
+    the sign of an `m`-cycle.
+  * **Lê's band with its centre** for `m` strands, with the exact cabling lemma `LAM k w n = n(s_A − 1)` on the cable
+    functor of any non-crossing matching (`Recon/Le/`).
+  * **Coefficients** are at most `(n + 1)^{m−1}·3^{n|w|}` (`abs_coeff_jonesPolyM_le_lin`, `Recon/CoeffM/`,
+    `CoeffLinM.lean`).
+  * `pipeline_sound_sharpM` and `jones_integrality_sharpM` (`Recon/SharpSoundM.lean`). `Engine/Plat/Check.lean` and
+    `Recon/CheckMStrand.lean`, outside the build, print the mirrors; `skein/test_lean_engine.py` and
+    `skein/test_mstrand.py` compare them with the Python.
+
 * `JonesRec/TL/TetMain.lean` and its supporting modules — **layer 3(b): the tetrahedral net is the engine's
   `Tet`**, for every `T : TLCat K`: `tetNet_eq : T.tetNet a b e c d f = Engine.tet A a b e c d f` for admissible
   labels, `T.δ = -(A² + A⁻²)`, `A ≠ 0`, `A⁴ ≠ 1` and the loop values up to the largest strand count nonzero. The
@@ -322,17 +343,19 @@ diagram calculus**: `jones_eq_klJones_of_qint` says the engine computes the Kauf
 coloured Jones polynomial, in every Temperley–Lieb category with a dagger — in particular in the non-crossing
 matchings model, where it is the Kauffman bracket of the cabled closure with Jones–Wenzl idempotents, and in the
 tensor model. The theorem holds over every field `K`; over `K = ℚ(A)`, with `A` the indeterminate, genericity is
-automatic and `Engine.jones A w n` equals the Kauffman–Lins invariant as an element of `ℚ(A)`. For a 3-braid knot that
-element is an integral Laurent polynomial in `q = A⁻⁴`, and its value modulo every prime is the engine's
-(`Recon/Specialise.lean`, `Recon/QVariable.lean`). `skein/modjones.py --certify` computes it by interpolation modulo
-primes and the Chinese remainder theorem under exactly the hypotheses of `pipeline_sound_sharp`
-(`Recon/SharpSound.lean`), so a certified run returns the coefficients of the Kauffman–Lins coloured Jones polynomial.
-A default run stops when two successive lifts agree, and is not certified. Still outside Lean, and classical: that the
-Kauffman–Lins skein invariant is the Reshetikhin–Turaev invariant of U_q(sl₂) (Kauffman–Lins, Kirby–Melvin), and that
-it is a knot invariant; and that the relations of `Cat.lean` are complete. The q-holonomic solver (`aj/`), which finds
-recurrences for these sequences, is a separate stage with its own correctness argument (exact certificates) and is not
-part of this formalisation. Only the rational reconstruction it uses is proved here, as a statement about numbers
-(`Recon/Wang.lean`).
+automatic and `Engine.jones A w n` equals the Kauffman–Lins invariant as an element of `ℚ(A)`. For a knot given as the
+closure of a braid on any number of strands that element is an integral Laurent polynomial in `q = A⁻⁴`, and its value
+modulo every prime is the engine's (`Recon/Specialise.lean`, `Recon/QVariable.lean` for three strands;
+`Recon/Plat/Specialise.lean`, `Recon/MStrand/QVariable.lean` for any number). `skein/modjones.py --certify` computes
+it by interpolation modulo primes and the Chinese remainder theorem under exactly the hypotheses of
+`pipeline_sound_sharp` (`Recon/SharpSound.lean`) for three strands and of `pipeline_sound_sharpM`
+(`Recon/SharpSoundM.lean`) for any other number, so a certified run returns the coefficients of the Kauffman–Lins
+coloured Jones polynomial. A default run stops when two successive lifts agree, and is not certified. Still outside
+Lean, and classical: that the Kauffman–Lins skein invariant is the Reshetikhin–Turaev invariant of U_q(sl₂)
+(Kauffman–Lins, Kirby–Melvin), and that it is a knot invariant; and that the relations of `Cat.lean` are complete. The
+q-holonomic solver (`aj/`), which finds recurrences for these sequences, is a separate stage with its own correctness
+argument (exact certificates) and is not part of this formalisation. Only the rational reconstruction it uses is
+proved here, as a statement about numbers (`Recon/Wang.lean`).
 
 ## Building
 
