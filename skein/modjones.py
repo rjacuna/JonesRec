@@ -11,9 +11,19 @@ Fast path (default):
     evaluation point from three directly computed entries and every row is verified against a fourth;
   * sigma_2 = U diag(w) U^T diag(D) (the inverse 6j matrix is U rescaled by theta/Delta weights);
   * braid words act by batched matrix products over GF(p) done as three float64 BLAS matmuls (16-bit limbs);
-  * interpolation is vectorised Newton on an explicit q-degree window (--qdeg) or Le's breadth bound.
+  * interpolation is vectorised Newton on a q-degree window: by default Le's degree bound with its centre, from the
+    circle counts sA, sB of the all-A / all-B states of the closure actually evaluated (le_window_a), about half the
+    points of the symmetric breadth window [-E, E] (--sym-window); an explicit window with --qdeg.  If the
+    interpolation fails the window is widened (for a 3-strand knot word with a loud warning: there the centred
+    window is a theorem-to-be, and the run is recorded uncertified).
 
-    sage -python modjones.py --braid "-1 2 2 2 -1 2 2 2" --strands 3 --nmax 40 --qdeg="-1,3,-2,3,-1,-2" --jobs 4 --out 8_5.json
+Certification (--certify, 3-strand knot words, the scope of lean/JonesRec/Recon): Lean's proved crude window
+(jonesRadius) and coefficient bound (jonesCoeffBound), primes until prod p > 2B, every per-prime interpolant checked at
+all its points and the CRT lift checked against every residue, numpy backend and fast paths only.  Each JSON entry
+records window, window_kind, generic_K, primes_used, certified, cert_theorem, cert_conditions, bound_bits, backend.
+
+    sage -python modjones.py --braid "-1 2 2 2 -1 2 2 2" --strands 3 --nmax 40 --jobs 4 --out 8_5.json
+    sage -python modjones.py --braid "-1 2 2 2 -1 2 2 2" --strands 3 --nmax 8 --certify
     sage -python modjones.py --bridge 6_1 --nmax 40
 
 Output per N: J_K(N)/[N] as an integer Laurent polynomial in q (Sage's convention, J_unknot = 1),
@@ -1131,9 +1141,12 @@ def plat_writhe(word, m=4):
         k = abs(letter); w += (1 if letter > 0 else -1) * (1 if orient[(i, k)] == orient[(i, k + 1)] else -1)
     return w
 
-def interpolate_window(p, q_pts, values, lo, hi):
+def interpolate_window(p, q_pts, values, lo, hi, check_all=False):
     """Laurent polynomial P(q) = sum_{e=lo}^{hi} p_e q^e through (q_pts, values) mod p, by vectorised Newton
-    interpolation of Q = q^{-lo} P on the first hi-lo+1 points; verified on the remaining points (None if it fails)."""
+    interpolation of Q = q^{-lo} P on the first hi-lo+1 points; verified on the remaining points (None if it fails).
+    With check_all the interpolant is evaluated at EVERY point, the interpolation nodes included: that is the
+    hypothesis `hval` of Lean's pipeline_sound_q checked literally (the candidate agrees with the engine at each
+    sampled point), so nothing about Newton's scheme has to be trusted."""
     n = hi - lo + 1
     assert len(q_pts) >= n + 1, "need more points"
     xs = np.array(q_pts, dtype=np.int64); vs = np.array(values, dtype=np.int64)
@@ -1151,11 +1164,16 @@ def interpolate_window(p, q_pts, values, lo, hi):
         new[:-1] = (new[:-1] - (poly * x[i]) % p) % p
         new[0] = (new[0] + coef[i]) % p
         poly = new
-    xe = xs[n:]; ve = ys[n:]
+    xe, ve = (xs, ys) if check_all else (xs[n:], ys[n:])
     acc = np.zeros(len(xe), dtype=np.int64)
     for d in range(len(poly) - 1, -1, -1): acc = (acc * xe + poly[d]) % p
     if not np.array_equal(acc, ve): return None
     return {d + lo: int(c) for d, c in enumerate(poly) if c}
+
+def residue_agrees(p, q_pts, values, residue):
+    """The residue dict e -> c, as a Laurent polynomial mod p, takes the value values[i] at q_pts[i] for every i."""
+    return all(sum(c * pow(int(q), e % (p - 1), p) for e, c in residue.items()) % p == int(v) % p
+               for q, v in zip(q_pts, values))
 
 def crt_lift(residues, primes):
     from functools import reduce
@@ -1172,26 +1190,59 @@ def crt_lift(residues, primes):
         if x: out[e] = x
     return out
 
-def points_for_prime(pi, N, count, seed):
+def lift_reduces(P, residues, primes, lo, hi):
+    """The lifted Q (dict e -> integer) against the per-prime residues it came from: every exponent lies in [lo, hi]
+    (Lean's hQ), |2 Q_e| < prod(primes) (hQc), and every coefficient -- the absent (zero) ones included -- reduces mod
+    each prime to that prime's residue.  With the per-prime all-points check this gives `hval` for Q itself, so no
+    equivalence between crt_lift and Lean's crtPair / symLift is needed."""
+    from functools import reduce
+    M = reduce(lambda x, y: x * y, primes, 1)
+    if any(not lo <= e <= hi or abs(2 * c) >= M for e, c in P.items()): return False
+    for r, pi in zip(residues, primes):
+        if any(not lo <= e <= hi for e in r): return False
+        if any((P.get(e, 0) - r.get(e, 0)) % pi for e in range(lo, hi + 1)): return False
+    return len(residues) == len(primes)
+
+def generic_K(N):
+    """Order of the point filter: no accepted point has q^k = 1 (equivalently [k] = 0, given a^4 != 1) for k <= K.
+    3N+3 is the historical filter; 4n+2 (n = N-1) is where the engine's own factorial table reaches (tet_batch:
+    L = max b_j + 2 <= 4n+2), so a zero there could only crash the batched inversion.  Both contain Lean's
+    EngineGeneric order 3n+1 (lean_generic_K)."""
+    n = N - 1
+    return max(3 * N + 3, 4 * n + 2)
+
+def small_divisors(m, K):
+    """Divisors d of m with 1 <= d <= K."""
+    return [d for d in range(1, min(K, m) + 1) if m % d == 0]
+
+def points_for_prime(pi, N, count, seed, K=None):
+    """count Kauffman points a of GF(pi) with distinct q = a^-4, a^4 != 1 and q^k != 1 for 1 <= k <= K (default
+    generic_K(N)).  The test runs over the divisors d <= K of pi - 1 only: if q^k = 1 for some k <= K then
+    d = ord(q) divides pi - 1 and d <= k, so checking q^d != 1 for those d is exactly the condition, and the accepted
+    points (hence the RNG stream) are those of the plain loop over k."""
+    if K is None: K = generic_K(N)
+    divs = small_divisors(pi - 1, K)
     rng = random.Random(seed * 1000003 + pi)
     pts = []; qs = set()
     while len(pts) < count:
         a = rng.randrange(2, pi - 1)
         q = pow(a, pi - 1 - 4, pi)
         if q in qs or pow(a, 4, pi) == 1: continue
-        # q^k != 1 for k <= 3N+3  (no quantum integer up to [3N+3] vanishes)
-        if any(pow(q, k, pi) == 1 for k in range(1, 3 * N + 4)): continue
+        if any(pow(q, d, pi) == 1 for d in divs): continue
         qs.add(q); pts.append(a)
     return pts
 
-def residue_for_prime(args):
-    """P = J/[N] mod p as a dict e -> coefficient, or None if the interpolation window is too small."""
-    word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast = args[:11]
-    pres = args[11] if len(args) > 11 else None
-    N = n_colour + 1
+def closure_writhe(word, route, pres=None):
+    """The writhe the framing correction uses: the plat writhe for 4-plats, the presentation's for 2b-plats."""
     w = (pres or {}).get('writhe') if pres else None
     if w is None: w = plat_writhe(word) if route == 'plat' else sum(1 if l > 0 else -1 for l in word)
-    pts = points_for_prime(pi, N, hi - lo + 1 + extra, seed)
+    return w
+
+def residue_values(word, m, n_colour, route, pi, count, seed, chunk, fast, pres):
+    """(q points, values of P = J/[N]) at count accepted points of GF(pi)."""
+    N = n_colour + 1
+    w = closure_writhe(word, route, pres)
+    pts = points_for_prime(pi, N, count, seed)
     Pvals = []; q_pts = []
     for s in range(0, len(pts), chunk):
         mp = ModPoints(pi, pts[s:s + chunk])
@@ -1202,10 +1253,24 @@ def residue_for_prime(args):
         if (n_colour * (w + 1)) % 2: J = mp.neg(J)
         P = mp.mul(J, mp.inv(mp.qint(N)))
         Pvals += [int(v) for v in P]; q_pts += [pow(int(a), pi - 1 - 4, pi) for a in mp.a]
-    return interpolate_window(pi, q_pts, Pvals, lo, hi)
+    return q_pts, Pvals
 
-def coloured_jones_mod(word, m, n_colour, route, primes, lo, hi, extra=8, seed=1, chunk=4096, jobs=1, fast=True, pres=None):
-    """P = J/[N] with N = n_colour+1, as integer Laurent polynomial in q via CRT; returns (dict, nprimes) or None."""
+def residue_for_prime(args):
+    """P = J/[N] mod p as a dict e -> coefficient, or None if the interpolation window is too small (or, with
+    check_all, if the interpolant misses any sampled value)."""
+    word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast = args[:11]
+    pres = args[11] if len(args) > 11 else None
+    check_all = args[12] if len(args) > 12 else False
+    q_pts, Pvals = residue_values(word, m, n_colour, route, pi, hi - lo + 1 + extra, seed, chunk, fast, pres)
+    return interpolate_window(pi, q_pts, Pvals, lo, hi, check_all=check_all)
+
+def coloured_jones_mod(word, m, n_colour, route, primes, lo, hi, extra=8, seed=1, chunk=4096, jobs=1, fast=True, pres=None,
+                       cert_bound=None, check_all=False):
+    """P = J/[N] with N = n_colour+1, as integer Laurent polynomial in q via CRT; returns (dict, nprimes) or None.
+    Stop rule: two successive CRT lifts agree (heuristic).  With cert_bound = B every prime of `primes` is used and
+    their product must exceed 2B (Lean's hM), else None.  With check_all each per-prime interpolant is checked at all
+    its points and the lift against every residue (lift_reduces); a failed lift check raises."""
+    from functools import reduce
     residues = []
     def stable():
         if len(residues) < 2: return None
@@ -1214,7 +1279,7 @@ def coloured_jones_mod(word, m, n_colour, route, primes, lo, hi, extra=8, seed=1
     todo = list(primes)
     while todo:
         batch = todo[:max(1, jobs)]; todo = todo[len(batch):]
-        argl = [(word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast, pres) for pi in batch]
+        argl = [(word, m, n_colour, route, pi, lo, hi, extra, seed, chunk, fast, pres, check_all) for pi in batch]
         if len(batch) > 1:
             import multiprocessing as mproc
             from concurrent.futures import ProcessPoolExecutor
@@ -1226,15 +1291,175 @@ def coloured_jones_mod(word, m, n_colour, route, primes, lo, hi, extra=8, seed=1
         for r in res:
             if r is None: return None
             residues.append(r)
-            s = stable()
-            if s is not None: return s, len(residues)
-    return crt_lift(residues, primes[:len(residues)]), len(residues)
+            if cert_bound is None:
+                s = stable()
+                if s is not None: return s, len(residues)
+    used = list(primes[:len(residues)])
+    if cert_bound is not None and reduce(lambda x, y: x * y, used, 1) <= 2 * cert_bound: return None
+    P = crt_lift(residues, used)
+    if check_all and not lift_reduces(P, residues, used, lo, hi):
+        raise RuntimeError("the CRT lift does not reduce to the per-prime residues")
+    return P, len(residues)
 
 def degree_bound(N, crossings):
     """Le, Prop. 2.1: breadth of J_K(N) in A is at most 2k(N-1)^2 + 2(N-1)(k+2) for a k-crossing diagram;
     in q = A^-4 a quarter of it; window [-E, E] with E = full breadth plus a margin."""
     k = crossings
     return (2 * k * (N - 1) ** 2 + 2 * (N - 1) * (k + 2)) // 4 + N + 2
+
+# ----------------------------------------------------------------------------------------------
+# Windows, genericity and the run certificate.  Lean's scope is route markov, 3 strands, a knot word
+# (lean/JonesRec/Recon/KnotMerge.lean: IsKnotWord).  The functions below mirror Lean definitions:
+#   crude_window_q    jonesRadius (Recon/JonesBound.lean), carried to q = A^-4 by the q-variable fact
+#   le_window_a / _q  Le's degree bound with its centre (leLoA, leHiA, qLo, qHi) -- not yet proved in Lean
+#   lean_generic_K    EngineGeneric (Recon/Pipeline.lean): [k] != 0 for 1 <= k <= 3n+1
+#   lean_coeff_bound  jonesCoeffBound (crude, proved) and jonesCoeffBoundLin (the linear-exponent bound)
+# A run is certified only on a window kind listed in CERT_WINDOWS, with the bound CERT_BOUND_LEVEL: today the
+# crude window and the crude bound, the hypotheses of pipeline_sound_q_crude.  Le's centred window is the fast
+# default, recorded uncertified until Lean proves it.
+
+CERT_WINDOWS = {'crude': 'pipeline_sound_q_crude'}    # window kinds Lean has proved -> the theorem a run instantiates
+CERT_BOUND_LEVEL = 'crude'                             # the coefficient bound Lean has proved
+LE_FAILURE_RAISES = False                              # in scope: a failed interpolation on Le's window raises (True)
+                                                       # or warns loudly and widens, recorded uncertified (False)
+
+def word_perm3(word):
+    """The permutation of a 3-braid word (letter +-k swaps positions k, k+1), as the image tuple of (0, 1, 2)."""
+    pos = [0, 1, 2]
+    for l in word:
+        k = abs(l) - 1; pos[k], pos[k + 1] = pos[k + 1], pos[k]
+    return tuple(pos)
+
+def is_knot_word3(word):
+    """Lean's IsKnotWord on the words the engine takes: letters in {+-1, +-2} and a fixed-point-free permutation (the
+    closure has one component).  Lean reads any other letter as sigma_1; such words are not in scope here."""
+    return all(l in (1, -1, 2, -2) for l in word) and all(v != i for i, v in enumerate(word_perm3(word)))
+
+def state_circles(word, m, route, allA, bottom=None, top=None):
+    """Circles of the all-A (allA) or all-B state of the closure actually evaluated: the Markov closure of the m-braid
+    for route markov, the plat closure (cups `bottom` below the word, caps `top` above it, default (1,2)(3,4)...) for
+    the plat routes.  The A-smoothing of a positive letter is the identity and of a negative letter the cup-cap e_k
+    (a positive letter is A*1 + A^-1*e); all-B is the opposite.  Union-find on strand segments."""
+    L = len(word)
+    plat = route in ('plat', 'plat2b')
+    if L == 0 and not plat: return m
+    parent = {}
+    def f(x):
+        while parent.setdefault(x, x) != x: parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    def u(x, y): parent[f(x)] = f(y)
+    nxt = (lambda t: t + 1) if plat else (lambda t: (t + 1) % L)
+    if plat:
+        std = [(2 * i + 1, 2 * i + 2) for i in range(m // 2)]
+        for a, b in (bottom or std): u((0, a), (0, b))
+        for a, b in (top or std): u((L, a), (L, b))
+    for t, l in enumerate(word):
+        k = abs(l)
+        if (l > 0) == allA:
+            for i in range(1, m + 1): u((t, i), (nxt(t), i))
+        else:
+            u((t, k), (t, k + 1)); u((nxt(t), k), (nxt(t), k + 1))
+            for i in range(1, m + 1):
+                if i not in (k, k + 1): u((t, i), (nxt(t), i))
+    for t in range(L + 1 if plat else L):
+        for i in range(1, m + 1): f((t, i))
+    return len({f(x) for x in list(parent)})
+
+def le_window_a(word, m, route, n, wr, bottom=None, top=None):
+    """Le's degree bound with its centre, for jonesPoly w n (variable A, unknot = 1, framing included), k = |w|:
+    hi = k n^2 + 2n(sA - 1) - wr(n^2 + 2n),  lo = -k n^2 - 2n(sB - 1) - wr(n^2 + 2n); returns (lo, hi)."""
+    k = len(word); f = wr * (n * n + 2 * n)
+    sA = state_circles(word, m, route, True, bottom, top); sB = state_circles(word, m, route, False, bottom, top)
+    return -k * n * n - 2 * n * (sB - 1) - f, k * n * n + 2 * n * (sA - 1) - f
+
+def le_window_q(loA, hiA):
+    """An A-window in q = A^-4 (A-exponent e <-> q-exponent -e/4): [ceil(-hi/4), floor(-lo/4)] (Lean's qLo, qHi;
+    Int `/` by 4 is floor, as Python's //)."""
+    return -(hiA // 4), (-loA) // 4
+
+def crude_window_q(word, n):
+    """Lean's jonesRadius R = (n^2 + 2n)|wr| + 3|w|n^2 + 8n (jonesPoly w n lies in [-R, R] in A), in q: [-(R/4), R/4]."""
+    wr = sum(1 if l > 0 else -1 for l in word)
+    R = (n * n + 2 * n) * abs(wr) + 3 * (len(word) * n * n) + 8 * n
+    return -(R // 4), R // 4
+
+def lean_generic_K(n):
+    """Lean's EngineGeneric A n: [k] != 0 for 1 <= k <= 3n + 1 (the engine's own denominators)."""
+    return 3 * n + 1
+
+def lean_coeff_bound(word, n, level='crude'):
+    """Lean's bound on every coefficient of jonesPoly w n: 'crude' = jonesCoeffBound = 3^(|w| n^2) 16^n (proved),
+    'lin' = jonesCoeffBoundLin = (n+1)^2 3^(n|w|)."""
+    k = len(word)
+    if level == 'crude': return 3 ** (k * n * n) * 16 ** n
+    if level == 'lin': return (n + 1) ** 2 * 3 ** (n * k)
+    raise ValueError(level)
+
+def is_prime32(p):
+    """Deterministic Miller-Rabin for p < 2^32 (bases 2, 7, 61)."""
+    if p < 2: return False
+    for sp in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 61):
+        if p % sp == 0: return p == sp
+    d, s = p - 1, 0
+    while d % 2 == 0: d //= 2; s += 1
+    for a in (2, 7, 61):
+        x = pow(a, d, p)
+        if x in (1, p - 1): continue
+        for _ in range(s - 1):
+            x = x * x % p
+            if x == p - 1: break
+        else: return False
+    return True
+
+_CERT_PRIMES = list(PRIMES)
+def cert_primes(count):
+    """The certification primes: PRIMES, then the primes below min(PRIMES) in decreasing order (all 31-bit, distinct,
+    the same list on every host)."""
+    p = _CERT_PRIMES[-1] - 2 if len(_CERT_PRIMES) > len(PRIMES) else min(PRIMES) - 2
+    while len(_CERT_PRIMES) < count:
+        if is_prime32(p): _CERT_PRIMES.append(p)
+        p -= 2
+    return _CERT_PRIMES[:count]
+
+def primes_needed(B, primes):
+    """Least t with prod(primes[:t]) > 2B, or None if the list is too short."""
+    M = 1
+    for t, p in enumerate(primes):
+        M *= p
+        if M > 2 * B: return t + 1
+    return None
+
+def cert_primes_for(B):
+    """The shortest prefix of cert_primes whose product exceeds 2B (Lean's hM)."""
+    count = max(2, (2 * B).bit_length() // 30 + 2)
+    while primes_needed(B, cert_primes(count)) is None: count += 16
+    return cert_primes(primes_needed(B, cert_primes(count)))
+
+def engine_switches(slow=False):
+    """The engine paths this process takes (recorded with every run)."""
+    return {'backend': MJ_BACKEND, 'sixj': 'fast' if SIXJ_FAST else 'slow', 'closures': 'slow' if slow else 'fast'}
+
+def engine_pinned(slow=False):
+    """The paths a certified run may take: the numpy backend with the fast 6j builder and the fast closures, the ones
+    skein/test_lean_engine.py compares with Lean's Engine -- at p = 65537 on one point, and through residue_values as
+    --certify calls it at 31-bit certification primes on full batches (Karatsuba matmul_mod, batched inv_vec)."""
+    return MJ_BACKEND == 'numpy' and SIXJ_FAST and not slow
+
+def certificate(word, m, route, n, window_kind, generic_K, primes_used, hval=False, engine_ok=False):
+    """The hypotheses of the Lean theorem a run instantiates, checked: (ok, conditions).  scope = IsKnotWord on the
+    markov route with 3 strands; window = a proved window kind (CERT_WINDOWS); generic = the filter order contains
+    EngineGeneric's 3n+1; primes = distinct primes (Miller-Rabin; Nat.Prime is for Lean to re-check); modulus =
+    prod > 2B for the proved bound B; hval = the interpolants were checked at every point and the lift against every
+    residue; engine = the pinned engine paths."""
+    from functools import reduce
+    M = reduce(lambda x, y: x * y, primes_used, 1)
+    conds = {'scope': route == 'markov' and m == 3 and is_knot_word3(word),
+             'window': window_kind in CERT_WINDOWS,
+             'generic': generic_K is not None and generic_K >= lean_generic_K(n),
+             'primes': len(primes_used) > 0 and len(set(primes_used)) == len(primes_used) and all(is_prime32(p) for p in primes_used),
+             'modulus': M > 2 * lean_coeff_bound(word, n, CERT_BOUND_LEVEL),
+             'hval': bool(hval), 'engine': bool(engine_ok)}
+    return all(conds.values()), conds
 
 BRIDGE = {"3_1": (3, 1), "4_1": (5, 2), "5_1": (5, 1), "5_2": (7, 3), "6_1": (9, 2), "6_2": (11, 3), "6_3": (13, 5),
           "7_1": (7, 1), "7_2": (11, 2), "7_3": (13, 3), "7_4": (15, 4), "7_5": (17, 7), "7_6": (19, 7), "7_7": (21, 8),
@@ -1259,8 +1484,13 @@ if __name__ == '__main__':
     ap.add_argument('--braid'); ap.add_argument('--strands', type=int); ap.add_argument('--bridge')
     ap.add_argument('--plat2b', help='knot name: use its spherogram bridge (2b-plat) presentation')
     ap.add_argument('--nmax', type=int, default=6); ap.add_argument('--nmin', type=int, default=1)
-    ap.add_argument('--out'); ap.add_argument('--crossings', type=int, help='crossing number for the degree bound (default: length of the word)')
+    ap.add_argument('--out'); ap.add_argument('--crossings', type=int, help='crossing number for the fallback degree bound (default: length of the word)')
     ap.add_argument('--qdeg', help='exact q-degree window "a2,a1,a0,b2,b1,b0": min deg a2 N^2+a1 N+a0, max deg b2 N^2+b1 N+b0')
+    ap.add_argument('--sym-window', '--le-window', dest='sym_window', action='store_true',
+                    help="the old symmetric window [-E, E] of Le's breadth bound instead of Le's centred window")
+    ap.add_argument('--certify', action='store_true',
+                    help="3-strand knot words: Lean's crude proved window and coefficient bound, primes until prod p > 2B, "
+                         "every point and the lift checked (pipeline_sound_q_crude); numpy backend and fast paths only")
     ap.add_argument('--jobs', type=int, default=1, help='primes evaluated in parallel processes')
     ap.add_argument('--chunk', type=int, default=4096, help='evaluation points per vectorised chunk')
     ap.add_argument('--slow', action='store_true', help='use the v1 dictionary-based closures')
@@ -1278,35 +1508,74 @@ if __name__ == '__main__':
         word = [int(x) for x in args.braid.split()]; m = args.strands or max(abs(x) for x in word) + 1; route = 'markov'
     c = args.crossings or len(word)
     qd = [int(x) for x in args.qdeg.split(',')] if args.qdeg else None
+    wr = closure_writhe(word, route, pres)
+    cups, caps = (pres or {}).get('bottom'), (pres or {}).get('top')
+    scope = route == 'markov' and m == 3 and is_knot_word3(word)
+    eng = engine_switches(args.slow); eng_ok = engine_pinned(args.slow)
+    if args.certify:
+        why = []
+        if not scope: why.append('the word is not a 3-strand knot word on the braid (markov) route, which is the scope of the Lean theorem')
+        if args.slow: why.append('--slow (the v1 closures are not the engine Lean specifies)')
+        if not SIXJ_FAST: why.append('MJ_SIXJ=slow')
+        if MJ_BACKEND != 'numpy': why.append('MJ_BACKEND=%s (certified runs use numpy)' % MJ_BACKEND)
+        if qd or args.sym_window: why.append('--qdeg / --sym-window (certified runs use the proved crude window)')
+        if why:
+            print("--certify refused: " + '; '.join(why), file=sys.stderr); sys.exit(2)
     results = {}
     if args.out:
         try: results = json.load(open(args.out))['values']
         except Exception: results = {}
+    status = 0
     for N in range(args.nmin, args.nmax + 1):
         if str(N) in results: continue
-        t0 = time.time()
-        if qd: lo, hi = qd[0] * N * N + qd[1] * N + qd[2], qd[3] * N * N + qd[4] * N + qd[5]
-        else: E = degree_bound(N, c); lo, hi = -E, E
+        t0 = time.time(); n = N - 1; K = generic_K(N); widen_factor = None; primes = PRIMES
         FALLBACKS[0] = 0
-        out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow, pres=pres)
-        if out is None and qd:
-            print("N=%d: interpolation failed on the --qdeg window, retrying with Le's bound" % N, flush=True)
-            E = degree_bound(N, c); lo, hi = -E, E
-            out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow, pres=pres)
-        for widen in (2, 4, 8):          # asymmetric supports (torus knots) can exceed the symmetric Le window: widen
-            if out is not None: break
-            E = degree_bound(N, c) * widen; lo, hi = -E, E
-            print("N=%d: interpolation failed, retrying with the window widened %dx" % (N, widen), flush=True)
-            out = coloured_jones_mod(word, m, N - 1, route, PRIMES, lo, hi, chunk=args.chunk, jobs=args.jobs, fast=not args.slow, pres=pres)
+        run = lambda lo, hi, primes, **kw: coloured_jones_mod(word, m, n, route, primes, lo, hi, chunk=args.chunk, jobs=args.jobs,
+                                                              fast=not args.slow, pres=pres, **kw)
+        if args.certify:
+            kind = 'crude'; lo, hi = crude_window_q(word, n)
+            B = lean_coeff_bound(word, n, CERT_BOUND_LEVEL); primes = cert_primes_for(B)
+            out = run(lo, hi, primes, cert_bound=B, check_all=True)
+            if out is None:
+                print("N=%d: --certify FAILED: the engine's values do not fit a Laurent polynomial on the proved window, so "
+                      "the Python is not computing Engine.jones; stopping" % N, flush=True)
+                status = 1; break
+        else:
+            if qd: kind = 'qdeg'; lo, hi = qd[0] * N * N + qd[1] * N + qd[2], qd[3] * N * N + qd[4] * N + qd[5]
+            elif args.sym_window: kind = 'sym'; E = degree_bound(N, c); lo, hi = -E, E
+            else: kind = 'le'; lo, hi = le_window_q(*le_window_a(word, m, route, n, wr, cups, caps))
+            out = run(lo, hi, PRIMES)
+            if out is None and scope and kind == 'le':
+                msg = ("WARNING N=%d: interpolation FAILED on Le's centred window [%d, %d] for a 3-strand knot word.  That window "
+                       "is a theorem once Lean proves it, so this means the engine is not computing Engine.jones (or the "
+                       "window mirror is wrong).  Widening; the result is recorded uncertified, window_kind 'widened'." % (N, lo, hi))
+                print(msg, flush=True); print(msg, file=sys.stderr, flush=True)
+                if LE_FAILURE_RAISES: raise RuntimeError(msg)
+            for widen in (1, 2, 4, 8):   # fallback: Le's symmetric breadth window, then widened (asymmetric supports)
+                if out is not None: break
+                if widen == 1 and kind == 'sym': continue
+                print("N=%d: interpolation failed on the %s window, retrying with Le's symmetric window%s"
+                      % (N, kind, (" widened %dx" % widen) if widen > 1 else ""), flush=True)
+                E = degree_bound(N, c) * widen; lo, hi = -E, E; kind = 'widened'; widen_factor = widen
+                out = run(lo, hi, PRIMES)
         if out is None: print("N=%d: interpolation failed (raise the degree bound)" % N); break
         P, nprimes = out
+        used = list(primes[:nprimes])
+        cert, conds = certificate(word, m, route, n, kind, K, used, hval=args.certify, engine_ok=eng_ok)
         dt = time.time() - t0
-        results[str(N)] = {'J_normalised_q': fmt(P), 'terms': len(P), 'primes': nprimes, 'seconds': round(dt, 1), 'points': hi - lo + 9,
-                           'qdeg': [min(P), max(P)]}
-        print("N=%2d: %6.1f s, %d terms, %d primes, %d points, q-degrees [%d, %d]%s" % (N, dt, len(P), nprimes, hi - lo + 9, min(P), max(P),
+        entry = {'J_normalised_q': fmt(P), 'terms': len(P), 'primes': nprimes, 'seconds': round(dt, 1), 'points': hi - lo + 9,
+                 'qdeg': [min(P), max(P)], 'window': [lo, hi], 'window_kind': kind, 'generic_K': K, 'primes_used': used,
+                 'certified': cert, 'cert_theorem': CERT_WINDOWS[kind] if cert else None, 'cert_conditions': conds,
+                 'bound_bits': (2 * lean_coeff_bound(word, n, CERT_BOUND_LEVEL)).bit_length() if scope else None,
+                 'backend': MJ_BACKEND, 'engine': eng}
+        if widen_factor: entry['widen_factor'] = widen_factor
+        results[str(N)] = entry
+        print("N=%2d: %6.1f s, %d terms, %d primes, %d points, q-degrees [%d, %d], window %s [%d, %d]%s%s" % (
+              N, dt, len(P), nprimes, hi - lo + 9, min(P), max(P), kind, lo, hi, ", CERTIFIED (%s)" % CERT_WINDOWS[kind] if cert else "",
               (", %d recurrence fallbacks" % FALLBACKS[0]) if FALLBACKS[0] else ""), flush=True)
         if args.out:
             json.dump({'word': word, 'strands': m, 'route': route, 'values': results, **({'plat': pres} if pres else {})}, open(args.out, 'w'), indent=1)
+    if status: sys.exit(status)
 
 # ----------------------------------------------------------------------------------------------
 def jones_at_points(word, m, route, p, apts, nmax, chunk=256, nmin=0, bottom=None, top=None, writhe=None,

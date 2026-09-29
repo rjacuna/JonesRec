@@ -72,3 +72,11 @@ import JonesRec.Recon.Integrality
 import JonesRec.Recon.DiagBound
 import JonesRec.Recon.JonesBound
 import JonesRec.Recon.JonesSound
+import JonesRec.Recon.Specialise
+import JonesRec.Recon.Twist
+import JonesRec.Recon.QVariable
+import JonesRec.Recon.QSound
+import JonesRec.Recon.LeBand
+import JonesRec.Recon.TL3States
+import JonesRec.Recon.Coeff.DFT
+import JonesRec.Recon.Coeff.Pass

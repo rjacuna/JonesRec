@@ -1,5 +1,6 @@
 import JonesRec.Recon.JonesBound
 import JonesRec.Recon.Pipeline
+import JonesRec.Recon.Specialise
 
 /-!
 # Soundness of the modular Jones pipeline for 3-braid knots
@@ -15,13 +16,14 @@ polynomial, `jonesPoly w n`, and bound it.  This file puts the pieces together.
 `J = jonesPoly w n`, `lo = -R` and `len = 2R + 1`, where `R = jonesRadius w n`.  Consequently
 `jones_coeff_of_crt_knot` carries no hypothesis about the Jones polynomial itself; what remains are conditions on the
 run: distinct primes, at least `2R + 1` distinct engine-generic points per prime (`EngineGeneric` asks
-`[k]_A ≠ 0` for `1 ≤ k ≤ 30n + 8`), the Vandermonde solve on the band `[-R, R]`, and `∏ p > 2 · jonesCoeffBound w n`.
+`[k]_A ≠ 0` for `1 ≤ k ≤ 3n + 1`), the Vandermonde solve on the band `[-R, R]`, and `∏ p > 2 · jonesCoeffBound w n`.
 
 **The three final theorems.**
 * **Uniform integrality and specialisation** (`jones_integrality`).  For a 3-braid knot word `w` and colour `n`,
   the single integral Laurent polynomial `jonesPoly w n` has exponents in `[-R, R]` and every coefficient of
   absolute value at most `jonesCoeffBound w n = 3^{|w|n²}·16^n`, and at every nonzero engine-generic point `A` of
-  every field `K` the engine's value `Engine.jones A w n` is `jonesPoly w n` evaluated at `A`.
+  every field `K` the engine's value `Engine.jones A w n` is `jonesPoly w n` evaluated at `A`
+  (`jones_eq_eval_engine`, `Specialise.lean`).
 * **Pipeline soundness** (`pipeline_sound`).  Let `Q` be a candidate integral Laurent polynomial with exponents in
   `[-R, R]`.  Suppose that for each prime `p` of a list of distinct primes it agrees with the engine at more than `2R`
   distinct engine-generic units of `GF(p)`, that `|2 Q_e| < ∏ p` for each of its coefficients, and that
@@ -33,22 +35,29 @@ run: distinct primes, at least `2R + 1` distinct engine-generic points per prime
   vector `c p` solving the band Vandermonde system `bandVandermonde (-R) (q p) *ᵥ c p = (engine values)`, the
   symmetric lift of the CRT combination of the `t`-th entries is the coefficient of `A^{-R + t}` in `jonesPoly w n`.
 
-**What this does not certify.**  These are the conditions a run must meet; `skein/modjones.py` as written does not
-meet them, so its output is not certified by this file.  It interpolates in `q = A⁻⁴` on Le's degree window
-(`degree_bound`, not proved here, and widened 2×, 4× or 8× when interpolation fails) with `hi - lo + 9` points,
-excludes only `q^k = 1` for `k ≤ 3N + 3`, and stops as soon as two successive CRT lifts agree instead of when
-`∏ p > 2 · jonesCoeffBound w n`.  The proved numbers are much larger: for the trefoil word at `n = 1` the Lean
-statement needs at least `65` points in `A` (Python uses `27` in `q`), and for a length-8 word at `n = 10` it needs
-at least `4961` points (writhe 0) and 43 primes just below `2^31`.
+**What this does not certify.**  These are the conditions for a run in the variable `A`.  `skein/modjones.py`
+interpolates in `q = A⁻⁴`, so its runs are matched by the `q`-version in `QSound.lean` (`pipeline_sound_q`, and its
+instance `pipeline_sound_q_crude` with the crude `q`-window `[-⌊R/4⌋, ⌊R/4⌋]` and the bound `jonesCoeffBound w n`),
+not by the theorems here.  By default the Python interpolates on Le's degree window with its centre (not proved in
+Lean, and widened when interpolation fails) and stops as soon as two successive CRT lifts agree; that output is
+recorded uncertified.  With `--certify` it runs on the crude `q`-window, adds primes until
+`∏ p > 2 · jonesCoeffBound w n`, and checks every per-prime interpolant at all its points and the lift against every
+residue: the hypotheses of `pipeline_sound_q_crude`.  Its point filter excludes `q^k = 1` for
+`k ≤ max(3N + 3, 4n + 2)`, which covers the orders `EngineGeneric` asks for.  The `A`-band here is four times as wide
+as that `q`-window: for the trefoil word `[1, 1, 1, 2]` at `n = 1` the statement here needs at least `65` points in
+`A` (`pipeline_sound_q_crude` needs `17` in `q`), and for a length-8 word at `n = 10` at least `4961` points (writhe
+0; `1241` in `q`).  The bound is the same in both: for that word `2 · jonesCoeffBound w n` needs 43 primes just below
+`2^31`.
 
 **The mathematics.**  At one prime, the engine's value at a generic unit `g` is `jonesPoly w n` evaluated at `g`
-(`jones_zmod_unit`, a restatement for units of `jones_zmod` from `Integrality.lean`).  Two integral Laurent polynomials supported
-in `[lo, hi]` that agree at more than `hi - lo` distinct units of `GF(p)` are coefficientwise congruent mod `p`
-(Lagrange uniqueness, `coeff_modEq_of_supportedIn_of_eval_eq` from `LaurentInterp.lean`); so a candidate matching the engine is
-congruent to `jonesPoly w n` coefficientwise (`coeff_modEq_of_engine`).  Over pairwise coprime primes, two integers
-congruent modulo each prime with `|2a|, |2b| < ∏ p` are equal (`eq_of_modEq_list_abs` with
-`pairwise_coprime_of_primes`, from `CRT.lean`); the bound `|2 P_e| < ∏ p` for the true polynomial comes from
-`abs_coeff_jonesPoly_le`, and the band from `jonesPoly_supportedIn` / `jonesPoly_inBand` (both in `JonesBound.lean`).
+(`jones_zmod_unit`, a restatement for units of `jones_zmod_engine` from `Specialise.lean`).  Two integral Laurent
+polynomials supported in `[lo, hi]` that agree at more than `hi - lo` distinct units of `GF(p)` are coefficientwise
+congruent mod `p` (Lagrange uniqueness, `coeff_modEq_of_supportedIn_of_eval_eq` from `LaurentInterp.lean`); so a
+candidate matching the engine is congruent to `jonesPoly w n` coefficientwise (`coeff_modEq_of_engine`).  Over
+pairwise coprime primes, two integers congruent modulo each prime with `|2a|, |2b| < ∏ p` are equal
+(`eq_of_modEq_list_abs` with `pairwise_coprime_of_primes`, from `CRT.lean`); the bound `|2 P_e| < ∏ p` for the true
+polynomial comes from `abs_coeff_jonesPoly_le`, and the band from `jonesPoly_supportedIn` / `jonesPoly_inBand` (both
+in `JonesBound.lean`).
 
 **Sources.**  Mathlib supplies `LaurentPolynomial.ext`, `Units.mk0_val`, `abs_mul` and `abs_two`; everything else
 is from the Recon files named above and from `jones_coeff_of_crt` (`Pipeline.lean`), to which `jones_coeff_of_crt_knot`
@@ -64,11 +73,11 @@ namespace JonesRec.Recon
 open JonesRec.TLC LaurentPolynomial
 open scoped Matrix
 
-/-- The engine at a generic unit of `GF(p)` is `jonesPoly w n` evaluated there (`jones_zmod` for units). -/
+/-- The engine at a generic unit of `GF(p)` is `jonesPoly w n` evaluated there (`jones_zmod_engine` for units). -/
 theorem jones_zmod_unit (p : ℕ) [Fact p.Prime] (w : List ℤ) (hw : IsKnotWord w) (n : ℕ) (g : (ZMod p)ˣ)
     (hq : EngineGeneric (g : ZMod p) n) :
     Engine.jones (g : ZMod p) w n = eval₂ (Int.castRingHom (ZMod p)) g (jonesPoly w n) := by
-  rw [jones_zmod p w hw n (g : ZMod p) g.ne_zero hq, Units.mk0_val]
+  rw [jones_zmod_engine p w hw n (g : ZMod p) g.ne_zero hq, Units.mk0_val]
 
 /-- Any band containing `jonesPoly w n` makes it a witness of `Pipeline.JonesLaurent`. -/
 theorem jonesLaurent_of_inBand (w : List ℤ) (hw : IsKnotWord w) (n : ℕ) {lo : ℤ} {len : ℕ}
@@ -128,8 +137,9 @@ theorem pipeline_sound (w : List ℤ) (hw : IsKnotWord w) (n : ℕ) {Q : ℤ[T;T
 /-- **The interpolation-and-CRT chain, with no integrality hypothesis.**  `Pipeline.jones_coeff_of_crt` with
 `jonesLaurent` and the coefficient bound supplied: given at least `2R + 1` distinct engine-generic units per prime,
 the band Vandermonde solve per prime, CRT and the symmetric lift return the integer coefficients of `jonesPoly w n`
-once `∏ p > 2 · jonesCoeffBound w n`.  These are run conditions; `skein/modjones.py` does not currently meet them
-(see the module docstring). -/
+once `∏ p > 2 · jonesCoeffBound w n`.  These are run conditions in the variable `A`; `skein/modjones.py` works in
+`q = A⁻⁴` and its certified runs instantiate `pipeline_sound_q_crude` (`QSound.lean`) instead (see the module
+docstring). -/
 theorem jones_coeff_of_crt_knot (w : List ℤ) (hw : IsKnotWord w) (n : ℕ) {ps : List ℕ}
     (hps : ∀ p ∈ ps, p.Prime) (hnd : ps.Nodup) (hM : 2 * jonesCoeffBound w n < ps.prod)
     (m : ℕ → ℕ) (q : ∀ p, Fin (m p) → (ZMod p)ˣ) (hq : ∀ p ∈ ps, Function.Injective (q p))
@@ -155,7 +165,7 @@ theorem jones_integrality (w : List ℤ) (hw : IsKnotWord w) (n : ℕ) :
     (∀ e, |(jonesPoly w n).coeff e| ≤ jonesCoeffBound w n) ∧
     ∀ (K : Type) [Field K] [DecidableEq K] (A : K) (hA : A ≠ 0), EngineGeneric A n →
       Engine.jones A w n = eval₂ (Int.castRingHom K) (Units.mk0 A hA) (jonesPoly w n) :=
-  ⟨jonesPoly_supportedIn w n, abs_coeff_jonesPoly_le w n, fun _ _ _ A hA hq => jones_eq_eval w hw n A hA hq⟩
+  ⟨jonesPoly_supportedIn w n, abs_coeff_jonesPoly_le w n, fun _ _ _ A hA hq => jones_eq_eval_engine w hw n A hA hq⟩
 
 
 end JonesRec.Recon

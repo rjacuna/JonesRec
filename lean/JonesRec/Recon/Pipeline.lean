@@ -10,7 +10,8 @@ The three files before this one state, one at a time, the steps the Python uses 
 integers or rationals: per-prime interpolation (`LaurentInterp.lean`), Chinese remaindering (`CRT.lean`) and rational
 reconstruction (`Wang.lean`).  This file composes them.  §1 is the chain of `aj/qhsolve.py` for the coefficients of
 a recurrence; §2 is the chain of `skein/modjones.py` for the coefficients of the Jones polynomial (`interpolate_window`
-at each prime, then `crt_lift`, which is `crt_pair` followed by the symmetric lift).
+at each prime, then `crt_lift`, which is `crt_pair` followed by the symmetric lift), stated in the variable `A` (the
+Python works in `q = A⁻⁴`; see the end of this docstring).
 
 * **`crt_pair` then `ratrec` (§1).**  For distinct odd primes `p_i`, residues `r_i` with `b * r_i ≡ a (mod p_i)`,
   `gcd(a, b) = 1`, `|a| ≤ bound` and `0 < b ≤ bound` (`bound = isqrt (∏ p_i // 2)`), `ratrec` of the CRT lift
@@ -29,11 +30,16 @@ at each prime, then `crt_lift`, which is `crt_pair` followed by the symmetric li
 theorem: `JonesSound.lean` proves it (`jonesLaurent`) for the integral Laurent polynomial `jonesPoly w n` of
 `Integrality.lean` on the band `[-R, R]`, `R = jonesRadius w n`, and `jones_coeff_of_crt_knot` there is
 `jones_coeff_of_crt` with it supplied.  (It stays a named hypothesis here because that file builds on this one.)
-`skein/modjones.py` as written does not meet the conditions of that theorem, so its output is not certified by it:
-it interpolates in `q = A⁻⁴` rather than in `A`, on Le's degree window rather than a proved band, excludes only
-points with `[k] = 0` for `k ≤ 3N + 3` rather than asking `EngineGeneric`, and stops adding primes when two
-successive CRT lifts agree rather than once `∏ p > 2 · jonesCoeffBound w n`.  `JonesSound.lean` gives the numbers.
-`EngineGeneric` is the genericity condition of `TLC.TLCat.jones_eq_klJones_of_qint`; at a non-generic point the
+This file and `JonesSound.lean` state the chain in the variable `A`; `skein/modjones.py` interpolates in `q = A⁻⁴`,
+and its runs are matched by the `q`-version, `pipeline_sound_q` and its instance `pipeline_sound_q_crude` in
+`QSound.lean`.  By default the Python interpolates on Le's degree window with its centre (not proved in Lean, and
+widened when interpolation fails), accepts only points with `q^k ≠ 1` for `k ≤ max(3N + 3, 4n + 2)` (which covers the
+orders `EngineGeneric` asks for), and stops adding primes when two successive CRT lifts agree; that output is recorded
+uncertified.  With `--certify` (3-strand knot words only) it uses the crude `q`-window `[-⌊R/4⌋, ⌊R/4⌋]`, adds primes
+until `∏ p > 2 · jonesCoeffBound w n`, checks each per-prime interpolant at every point it sampled and the CRT lift
+against every residue: these are the hypotheses of `pipeline_sound_q_crude`.  That the Python engine computes
+`Engine.jones` is tested (`skein/test_lean_engine.py`), not proved.  `EngineGeneric` is the engine's own condition,
+`[k]_A ≠ 0` for `1 ≤ k ≤ 3n + 1`, sufficient by `jones_eq_eval_engine` (`Specialise.lean`); at a non-generic point the
 Lean engine (where `x / 0 = 0`) can return a wrong value.
 -/
 
@@ -105,10 +111,17 @@ theorem ratrec_crtPair_sound {rs : List ℤ} {ps : List ℕ} (hlen : rs.length =
 
 /-! ## 2. `J_K(N)`: from engine values to integer coefficients -/
 
-/-- The engine's genericity condition at `A` for colour `n`: `[1], …, [30n+8] ≠ 0`, as in
-`TLC.TLCat.jones_eq_klJones_of_qint`. -/
+/-- The engine's genericity condition at `A` for colour `n`: `[1], …, [3n+1] ≠ 0`.  These are the quantum integers
+the engine divides by (the largest is in `θ(n, 3n, 2n)`, which contains `[3n+1]!`); the condition suffices for the
+engine to compute the Jones polynomial by `jones_eq_eval_engine` (`Specialise.lean`). -/
 def EngineGeneric {K : Type*} [Field K] (A : K) (n : ℕ) : Prop :=
-  ∀ k, 1 ≤ k → k ≤ 30 * n + 8 → Engine.qint A k ≠ 0
+  ∀ k, 1 ≤ k → k ≤ 3 * n + 1 → Engine.qint A k ≠ 0
+
+/-- Nonvanishing up to any order `L ≥ 3n + 1` gives `EngineGeneric`; in particular the order `30n + 8` of
+`TLC.TLCat.jones_eq_klJones_of_qint` and `jones_eq_eval` does. -/
+theorem EngineGeneric.of_le {K : Type*} [Field K] {A : K} {n L : ℕ} (hL : 3 * n + 1 ≤ L)
+    (h : ∀ k, 1 ≤ k → k ≤ L → Engine.qint A k ≠ 0) : EngineGeneric A n :=
+  fun k hk hkn => h k hk (hkn.trans hL)
 
 /-- **The integrality hypothesis (not proved here).**  `J_K(N)/[N]` of the 3-braid word `w`, `N = n + 1`, is the
 integral Laurent polynomial `J` with exponents in `[lo, lo + len)`, and at every generic unit `g` of every `GF(p)`
@@ -156,6 +169,7 @@ theorem jones_coeff_of_crt {w : List ℤ} {n : ℕ} {J : ℤ[T;T⁻¹]} {lo : �
 
 end JonesRec.Recon
 
+#print axioms JonesRec.Recon.EngineGeneric.of_le
 #print axioms JonesRec.Recon.ratrecUnchecked_crtPair
 #print axioms JonesRec.Recon.ratrec_crtPair
 #print axioms JonesRec.Recon.ratrec_crtPair_sound

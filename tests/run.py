@@ -4,7 +4,7 @@
     sage -python tests/run.py --colours 12 --seconds 120 --knots 6_1,7_2
     sage -python tests/run.py --quick              # unit checks only, no external verifier
 
-Seven layers, cheapest first:
+Eight layers, cheapest first:
 
   unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py)
   solver     the general q-holonomic solver on sequences built from powers of q, with no knot anywhere near it, plus
@@ -16,6 +16,9 @@ Seven layers, cheapest first:
              one is a theorem (skein/test_identities_exact.py)
   points     the same identities through the fast engine's own code paths, at points of a finite field, plus the plat
              closures against the braid closure (skein/test_identities.py)
+  sharp      the layer of the engine that ties a run to the Lean theorems: stored colours inside Le's centred
+             window, the point filter against EngineGeneric, the run certificate and its all-points / lift checks,
+             crt_lift against Lean's crtPair (skein/test_sharp.py; the Lean part is skipped with --skip-lean)
   external   stored colours against Sage's colored_jones_polynomial and against the exact Q(A) engine
              (skein/test_external.py)
   lean       the fast engine against its executable Lean specification, number for number at a point of GF(65537):
@@ -35,14 +38,15 @@ ap.add_argument('--seconds', type=int, default=20, help='per-colour budget for t
 ap.add_argument('--knots', default='3_1,4_1,5_1,5_2,6_1', help='knots the external verifier is asked about')
 ap.add_argument('--quick', action='store_true', help='unit checks only')
 ap.add_argument('--skip-external', action='store_true')
-ap.add_argument('--skip-lean', action='store_true', help='skip the engine-vs-Lean-specification comparison (needs the Lean toolchain)')
+ap.add_argument('--skip-lean', action='store_true', help='skip the comparisons with Lean (engine specification, crtPair; they need the Lean toolchain)')
 a = ap.parse_args()
 cols = [str(n) for n in range(1, a.colours + 1)]
 
 layers = [('unit', ['aj/test_pmbasis.py']), ('solver', ['aj/test_qhsolve.py']), ('pipeline', ['aj/test_pipeline.py'])]
 if not a.quick:
     layers += [('exact', ['skein/test_identities_exact.py'] + cols),
-               ('points', ['skein/test_identities.py'] + cols)]
+               ('points', ['skein/test_identities.py'] + cols),
+               ('sharp', ['skein/test_sharp.py'] + (['--skip-lean'] if a.skip_lean else []))]
     if not a.skip_external:
         layers += [('external', ['skein/test_external.py', '--seconds', str(a.seconds), '--knots', a.knots])]
     if not a.skip_lean:
