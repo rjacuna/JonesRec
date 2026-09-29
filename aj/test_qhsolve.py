@@ -12,6 +12,13 @@ Three checks:
               for it back, and refuses when the second differences have not settled.
   calibration the documented claim -- that the predicted band width did not fall short of the truth on any certified
               operator in the store -- re-measured rather than trusted.  Skipped when the store is not there.
+  ratrec      Wang's rational reconstruction with the coprimality check (von zur Gathen–Gerhard 5.26): the old
+              counterexample ratrec(36, 105) = (3, 3) is gone; at the solver's own three-prime modulus, residues whose
+              only small pair has a solver prime in the denominator are rejected (the pre-fix code returned them);
+              every success is sound (0 < b <= bound, |a| <= bound, gcd(b, M) = 1, a = b x mod M); and every small
+              reduced fraction with invertible denominator is recovered exactly (Wang's theorem).
+  ratrec-lean ratrec and crt_pair against their Lean mirrors (lean/JonesRec/Recon/Wang.lean, CRT.lean, where they
+              are proved correct), on the fixed inputs of lean/JonesRec/Recon/Check.lean.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -282,8 +289,109 @@ def test_calibration():
               '; short: %s' % short if short else ''))
 
 
+def _ratrec_prefix(x, M):
+    """qhsolve.ratrec as it was before the coprimality check -- kept here to show the failure mode is real."""
+    import math
+    bound = math.isqrt(M // 2)
+    r0, r1 = M, x % M; t0, t1 = 0, 1
+    while r1 > bound:
+        qq = r0 // r1; r0, r1 = r1, r0 - qq * r1; t0, t1 = t1, t0 - qq * t1
+    if t1 == 0 or abs(t1) > bound: return None
+    if t1 < 0: t1, r1 = -t1, -r1
+    return r1, t1
+
+
+def test_ratrec():
+    """The four properties of the fixed ratrec (see the module docstring), on seeded inputs."""
+    import math, random
+    rng = random.Random(20260929)
+    P3 = qh.PRIMES[:3]; P4 = qh.PRIMES[:4]
+    M3 = P3[0] * P3[1] * P3[2]; M4 = P4[0] * P4[1] * P4[2] * P4[3]
+
+    # 1. the counterexample
+    check('ratrec cex', _ratrec_prefix(36, 105) == (3, 3) and qh.ratrec(36, 105) is None,
+          'pre-fix (3, 3), now None')
+
+    # 2. the failure mode at the solver's own modulus: the only small pair has a solver prime in the denominator
+    p = P3[0]; Mr = M3 // p; bound = math.isqrt(M3 // 2); found = 0; rejected = 0; tries = 0
+    while found < 20 and tries < 20000:
+        tries += 1
+        a1 = rng.randrange(-(bound // p), bound // p + 1); b1 = rng.randrange(1, bound // p + 1)
+        if math.gcd(a1, b1) != 1 or math.gcd(b1, M3) != 1: continue
+        x = (a1 * pow(b1, -1, Mr)) % Mr; r = rng.randrange(p)
+        X = (x * p * pow(p, -1, Mr) + r * Mr * pow(Mr, -1, p)) % M3
+        old = _ratrec_prefix(X, M3)
+        if old is not None and math.gcd(old[1], M3) != 1:
+            found += 1; rejected += qh.ratrec(X, M3) is None
+    check('ratrec p|b', found >= 20 and rejected == found,
+          '%d residues at a 3-prime modulus where the pre-fix code returned a non-invertible denominator; %d rejected'
+          % (found, rejected))
+
+    # 3. soundness of every success, on random residues
+    bad = []; succ = 0
+    for M in (105, 1001, 15015, 3 * 5 * 7 * 11 * 13 * 17 * 19, M3, M4):
+        bound = math.isqrt(M // 2)
+        for _ in range(400):
+            x = rng.randrange(M); rr = qh.ratrec(x, M)
+            if rr is None: continue
+            succ += 1; a, b = rr
+            if not (0 < b <= bound and abs(a) <= bound and math.gcd(b, M) == 1 and (a - b * x) % M == 0):
+                bad.append((x, M, rr))
+    check('ratrec sound', not bad, '%d successes checked%s' % (succ, '; bad: %s' % bad[:3] if bad else ''))
+
+    # 4. completeness (Wang's theorem): every small reduced fraction with invertible denominator comes back
+    miss = []; n = 0
+    for M in (105, 1001, 15015, 3 * 5 * 7 * 11 * 13 * 17 * 19, M3, M4):
+        bound = math.isqrt(M // 2)
+        for _ in range(400):
+            a = rng.randrange(-bound, bound + 1); b = rng.randrange(1, bound + 1)
+            if math.gcd(a, b) != 1 or math.gcd(b, M) != 1: continue
+            n += 1; x = a * pow(b, -1, M) % M
+            if qh.ratrec(x, M) != (a, b): miss.append((a, b, M, qh.ratrec(x, M)))
+    check('ratrec compl', not miss, '%d fractions round-tripped%s' % (n, '; missed: %s' % miss[:3] if miss else ''))
+
+
+def test_ratrec_lean():
+    """ratrec and crt_pair against their proved Lean mirrors on the fixed inputs of lean/JonesRec/Recon/Check.lean.
+    lean is run directly with LEAN_PATH from the workspace (not through lake, which takes a workspace lock), as
+    skein/test_lean_engine.py does; the library must have been built (`lake build`)."""
+    import subprocess, ast
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ldir = os.path.join(root, 'lean')
+    tc = open(os.path.join(ldir, 'lean-toolchain')).read().strip().replace('/', '--').replace(':', '---')
+    lean = os.path.expanduser('~/.elan/toolchains/%s/bin/lean' % tc)
+    paths = [os.path.join(ldir, '.lake', 'build', 'lib', 'lean')]
+    pk = os.path.join(ldir, '.lake', 'packages')
+    for d in sorted(os.listdir(pk)) if os.path.isdir(pk) else []:
+        paths.append(os.path.join(pk, d, '.lake', 'build', 'lib', 'lean'))
+    r = subprocess.run([lean, 'JonesRec/Recon/Check.lean'], cwd=ldir, capture_output=True, text=True,
+                       env=dict(os.environ, LEAN_PATH=':'.join(paths)))
+    recs = []
+    for line in r.stdout.splitlines():
+        if line.startswith('("'): recs.append(line.strip())
+        elif recs and line.startswith(' ') and line.strip(): recs[-1] += ' ' + line.strip()
+    L = {}
+    for rec in recs:
+        t = ast.literal_eval(rec.replace('true', 'True').replace('false', 'False'))
+        L[t[0]] = t[1]
+    if r.returncode != 0 or 'ratrec' not in L or 'crtPair' not in L:
+        check('ratrec-lean', False, 'the Lean mirror did not run: %s' % (r.stdout[-300:] + r.stderr[-300:]))
+        return
+    mism = []
+    for x, M, a, b, ok in L['ratrec']:
+        py = qh.ratrec(x, M)
+        if (py is not None) != ok or (ok and py != (a, b)): mism.append((x, M, (a, b) if ok else None, py))
+    check('ratrec-lean', not mism, '%d inputs agree%s' % (len(L['ratrec']), '; differ: %s' % mism[:3] if mism else ''))
+    mism = []
+    for rs, ps, out, Mtot in L['crtPair']:
+        X, Mt = qh.crt_pair([np.array([r], dtype=object) for r in rs], ps)
+        if int(X[0]) != out or Mt != Mtot: mism.append((rs, ps, out, int(X[0])))
+    check('crt-lean', not mism, '%d inputs agree%s' % (len(L['crtPair']), '; differ: %s' % mism[:3] if mism else ''))
+
+
 if __name__ == '__main__':
     print("qhsolve:")
+    test_ratrec(); test_ratrec_lean()
     test_synthetic(); test_degrees(); test_interpolation(); test_kernel_store(); test_degenerate_point(); test_store_contract(); test_blocked_elimination(); test_calibration()
     print("\n%s" % ('all qhsolve checks pass' if not fails else 'FAILED: ' + ', '.join(fails)))
     sys.exit(1 if fails else 0)

@@ -59,3 +59,7 @@ import JonesRec.TL.BraidRep
 import JonesRec.TL.KLJones
 import JonesRec.TL.MatchDagger
 import JonesRec.TL.KLJonesModels
+import JonesRec.Recon.LaurentInterp
+import JonesRec.Recon.CRT
+import JonesRec.Recon.Wang
+import JonesRec.Recon.Pipeline

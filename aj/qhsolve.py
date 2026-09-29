@@ -347,12 +347,22 @@ def crt_pair(residues, primes):
     return out % Mtot, Mtot
 
 def ratrec(x, Mtot):
-    """Rational reconstruction of x mod Mtot (Wang): (num, den) with |num|, den < sqrt(Mtot/2), or None."""
+    """Rational reconstruction of x mod Mtot (Wang): (num, den) with |num|, den <= isqrt(Mtot/2) and den prime to
+    Mtot, or None.
+
+    The gcd check is von zur Gathen–Gerhard's (Modern Computer Algebra, Theorem 5.26).  Without it a success need
+    not represent x: ratrec(36, 105) returned (3, 3), and 3/3 = 1 is not 36 mod 105, because 3 is not invertible
+    mod 105.  In the pipeline this needs three or more 31-bit primes (then the bound exceeds each prime, so a prime
+    can divide the denominator).  The exact certificate downstream would have rejected any operator built on such
+    a value; with the check it is a reconstruction failure instead, which adds a prime.  This function is mirrored
+    line for line by `ratrec` in lean/JonesRec/Recon/Wang.lean, where it is proved sound and complete (Wang's
+    theorem), and aj/test_qhsolve.py checks the two against each other."""
     bound = math.isqrt(Mtot // 2)
     r0, r1 = Mtot, x % Mtot; t0, t1 = 0, 1
     while r1 > bound:
         qq = r0 // r1; r0, r1 = r1, r0 - qq * r1; t0, t1 = t1, t0 - qq * t1
     if t1 == 0 or abs(t1) > bound: return None
+    if math.gcd(t1, Mtot) != 1: return None
     if t1 < 0: t1, r1 = -t1, -r1
     return r1, t1
 
