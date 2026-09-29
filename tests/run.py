@@ -4,7 +4,7 @@
     sage -python tests/run.py --colours 12 --seconds 120 --knots 6_1,7_2
     sage -python tests/run.py --quick              # unit checks only, no external verifier
 
-Nine layers, cheapest first:
+Ten layers, cheapest first:
 
   unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py)
   solver     the general q-holonomic solver on sequences built from powers of q, with no knot anywhere near it, plus
@@ -25,6 +25,13 @@ Nine layers, cheapest first:
              2, 4 and 5 strands; the m-strand window, genericity and bound mirrors against the Lean definitions
              (Recon/CheckMStrand.lean); --certify on m != 3 strands (pipeline_sound_sharpM, the per-run Lean check)
              end to end, with its refusals (skein/test_mstrand.py; the Lean parts are skipped with --skip-lean)
+  plat       plat closures with any non-crossing cups and caps, on the way to certification: the plat data (writhe
+             by the orientation walk against every stored and cached presentation, antiparallel letters, circles of
+             the pairings, the plat parity), the cup-cap word Eword against an exact state sum, the plat window and
+             bound mirrors on every stored plat colour, the engine mirror (--engine-mirror: every plat on the sparse
+             engine with the direct 6j families, Lean's EngineP; bit for bit the 4-plat engine), --certify refused on
+             the plat routes, and the plat data against Lean's Engine/Plat/Data.lean and Recon/Le/StatesP.lean
+             (skein/test_plat_cert.py; the Lean part is skipped with --skip-lean)
   external   stored colours against Sage's colored_jones_polynomial and against the exact Q(A) engine
              (skein/test_external.py)
   lean       the engines against their executable Lean specifications, number for number: the 3-strand engine at a
@@ -57,7 +64,8 @@ if not a.quick:
     layers += [('exact', ['skein/test_identities_exact.py'] + cols),
                ('points', ['skein/test_identities.py'] + cols),
                ('sharp', ['skein/test_sharp.py'] + (['--skip-lean'] if a.skip_lean else [])),
-               ('mstrand', ['skein/test_mstrand.py'] + (['--skip-lean'] if a.skip_lean else []))]
+               ('mstrand', ['skein/test_mstrand.py'] + (['--skip-lean'] if a.skip_lean else [])),
+               ('plat', ['skein/test_plat_cert.py'] + (['--skip-lean'] if a.skip_lean else []))]
     if not a.skip_external:
         layers += [('external', ['skein/test_external.py', '--seconds', str(a.seconds), '--knots', a.knots])]
     if not a.skip_lean:

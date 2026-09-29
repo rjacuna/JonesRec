@@ -55,6 +55,15 @@ SharpSoundM.lean and proves Valid k w, IsKnotWordM k w, qLoM / qHiM, each prime,
 2 * jonesCoeffBoundLinM k w n < prod p.  That the Python plat engine computes EngineP.jones is tested
 (skein/test_lean_engine.py), not proved, as for the 3-strand engine.
 
+Plats (--bridge: the two-bridge 4-plat; --plat2b: spherogram's 2b-plat with any non-crossing cups and caps) are not
+certified: Lean has the plat engine EngineP and its Kauffman-Lins theorem, but not yet the polynomial, window and bound
+layers for plats, so --certify refuses these routes (PLAT_CERTIFY_REFUSAL).  --engine-mirror (implied by --certify)
+runs every plat closure on the sparse plat engine with the direct 6j families, EngineP's algorithm; without it the
+4-plat runs plat_closure_fast, the recurrence-based BraidRep engine (the same values: skein/test_plat_cert.py).  The
+plat mirrors a certified run will use are written (le_window_p, crude_window_p, lean_coeff_bound_p, plat_eword; the
+plat data plat_writhe_general, plat_anti, loops_bt of Engine/Plat/Data.lean), and a --plat2b presentation whose
+recorded writhe is not the orientation walk's is refused.
+
 Certified prime counts (31-bit primes, prod p > 2B) for 8_5 at N = 10, 20, 30, 70: 4, 9, 13, 29 with
 jonesCoeffBoundLin, against 35, 151, 348, 1957 with the crude jonesCoeffBound.
 
@@ -993,6 +1002,11 @@ PLAT_ENGINE = _os.environ.get('MJ_PLAT_ENGINE', 'auto').lower()             # 'a
 PLAT_STATE_ENTRIES = int(float(_os.environ.get('MJ_PLAT_ENTRIES', '4e7')))  # int64 entries of a sparse state per batch
 PLAT_DENSE_STATES = int(float(_os.environ.get('MJ_PLAT_DENSE', '4096')))     # dense label tensor size above which
                                                                             # 'auto' takes the sparse engine at b = 2
+# The engine mirror (--engine-mirror, and --certify): every plat closure -- the 4-plat route 'plat' as well, which
+# otherwise runs plat_closure_fast (the BraidRep recurrence engine), the 'plat2b' route and nested Markov closures --
+# on plat_closure_sparse with the direct 6j families, the algorithm Lean's EngineP.jones writes out
+# (Engine/Plat/Algorithm.lean).  The 3-strand Markov engine is already the mirror of Lean's Engine.jones.
+ENGINE_MIRROR = _os.environ.get('MJ_ENGINE_MIRROR', '').lower() in ('1', 'true', 'yes')
 
 def sixj_families_direct(mp, pairs, n, tuple_budget=200000):
     """{(x, z): (ys, es, F)} with F[y, e] = recouple(x, n, y, n, z, e) = Tet[x z y; n n e] Delta_e / (theta(x, z, e)
@@ -1482,6 +1496,63 @@ def is_plat_knot(word, bottom, top, L):
         except ValueError: return False
     return plat_traverse(word, bottom, top, L)[0] == 1
 
+def plat_anti(word, bottom, top, L):
+    """Lean's platAnti (Engine/Plat/Data.lean): the number of letters whose two strands run opposite ways in
+    plat_traverse's orientation (the letters plat_writhe_general counts with the opposite of their sign)."""
+    comps, orient = plat_traverse(word, bottom, top, L)
+    return sum(1 for i, l in enumerate(word) if orient[(i, abs(l))] != orient[(i, abs(l) + 1)])
+
+def loops_bt(bottom, top, L):
+    """Lean's loopsBT: the circles of the cups and caps alone (the components of the plat of the empty word)."""
+    return plat_traverse([], bottom, top, L)[0]
+
+def plat_parity(word, bottom, top, L):
+    """The plat parity of the q-variable fact (the plan's platParity_of_knot; not proved in Lean): for a knot,
+    platWrithe + platAnti + loopsBT + 1 is even, so the twist phase (-1)^(n (wr + anti + c0 + 1)) is 1 and the A-exponents
+    of the plat's coloured Jones polynomial are divisible by 4.  Returns whether that sum is even."""
+    return (plat_writhe_general(word, bottom, top, L) + plat_anti(word, bottom, top, L) + loops_bt(bottom, top, L) + 1) % 2 == 0
+
+def _ncp_move(c, i):
+    """The pairing (partner tuple, 1-based) after e_i acts on the cup side of the pairing c: i, i+1 are paired and their
+    old partners are joined.  None when c already pairs i with i+1 (e_i would close a loop)."""
+    if c[i] == i + 1: return None
+    c = list(c); a, b = c[i], c[i + 1]
+    c[i], c[i + 1], c[a], c[b] = i + 1, i, b, a
+    return tuple(c)
+
+_EWORD_PATHS = {}
+def ncp_path(pairing, L):
+    """A shortest sequence of letters e_i taking the standard pairing (1,2)(3,4)... of 1..L to `pairing`: each e_i is
+    stacked on the open ends of the pairing so far, its cap joining the old partners of i and i+1 and its cup pairing
+    i with i+1, and never closes a loop (_ncp_move).  Found by breadth-first search with the moves tried in the order
+    i = 1..L-1, so the sequence is determined by the pairing.  Every non-crossing perfect pairing is reached:
+    (1,4)(2,3) from the standard one by [2], the nested (1,6)(2,5)(3,4) by [2, 4, 3]."""
+    target = [0] * (L + 1)
+    for a, b in pairing: target[a], target[b] = b, a
+    target = tuple(target)
+    if L not in _EWORD_PATHS:
+        std = tuple([0] + [i + 1 if i % 2 else i - 1 for i in range(1, L + 1)])
+        prev = {std: None}; queue = [std]
+        for c in queue:
+            for i in range(1, L):
+                d = _ncp_move(c, i)
+                if d is not None and d not in prev: prev[d] = (c, i); queue.append(d)
+        _EWORD_PATHS[L] = prev
+    prev = _EWORD_PATHS[L]
+    if target not in prev: raise ValueError("not a non-crossing perfect pairing of 1..%d: %s" % (L, pairing))
+    path = []
+    while prev[target] is not None: target, i = prev[target]; path.append(i)
+    return path[::-1]
+
+def plat_eword(bottom, top, L):
+    """The cabled cup-cap letters of a plat as a trace-closure word (klm 1(b): plat closure of beta = trace closure of
+    beta ++ Eword on the same L strands, no loop factor): Eword = reversed(ncp_path(top)) ++ [e_1, e_3, ..., e_{L-1}] ++
+    ncp_path(bottom), letters e_j first letter first (bottom to top) as braid words.  [1, 3] for a 4-plat, [1, 3, 5, 2] for
+    9_42's 6-plat.  |Eword| enters the crude plat radius and bound (crude_window_p, lean_coeff_bound_p): a cabled e_j
+    costs (2n, 2^n) there.  Lean's platWord (the plan's Recon/Plat/Word.lean) is not written yet; when it is, this
+    must be its mirror (only the length is used)."""
+    return ncp_path(top, L)[::-1] + list(range(1, L, 2)) + ncp_path(bottom, L)
+
 def word_perm_m(word, m):
     """The permutation of an m-braid word (letter +-k swaps positions k, k+1), as the image tuple of (0, ..., m-1)."""
     pos = list(range(m))
@@ -1531,9 +1602,11 @@ def closure_engine(route, m, fast=True, n=0, pres=None):
     every run)."""
     def plat(b):
         if b == 1: return 'plat_closure_general'
-        if PLAT_SIXJ == 'direct': return 'plat_closure_sparse (direct 6j)'
+        if PLAT_SIXJ == 'direct' or ENGINE_MIRROR: return 'plat_closure_sparse (direct 6j)'
         return 'plat_closure_%s' % ('sparse' if plat_engine_for(n, b) == 'sparse' else 'general')
-    if route == 'plat': return 'plat_closure_fast' if fast else 'plat_closure_mod'
+    if route == 'plat':
+        if fast and ENGINE_MIRROR: return plat(2)
+        return 'plat_closure_fast' if fast else 'plat_closure_mod'
     if route == 'plat2b': return plat(m // 2) if fast else 'plat_closure_general'
     if not markov_nested(m, pres): return 'markov_closure_fast' if fast else 'markov_closure_mod'
     if not fast: return 'markov_closure_mod' if m <= 2 or m == 3 else 'nested plat, plat_closure_general'
@@ -1544,16 +1617,22 @@ def closure_values(mp, word, m, route, n, pres=None, fast=True):
     'plat' the 4-plat (plat_closure_fast), 'plat2b' the 2b-plat (m = 2b) with pres's pairings (plat_closure), 'markov'
     the m-strand Markov closure: markov_closure_fast at m = 3, the nested 2m-plat (markov_to_plat, plat_closure) at any
     other m, and at m = 3 too when pres asks for it (markov_nested).  fast = False takes the v1 / dense reference
-    closures."""
-    if route == 'plat': return plat_closure_fast(mp, word, n) if fast else plat_closure_mod(mp, word, n)
+    closures.  With ENGINE_MIRROR (--engine-mirror, --certify) every plat closure, the 4-plat route included, is
+    plat_closure_sparse with the direct 6j families (Lean's EngineP); the values are the same field elements."""
+    direct = True if ENGINE_MIRROR else None
+    if route == 'plat':
+        if fast and ENGINE_MIRROR: return plat_closure_sparse(mp, word, 2, n, STD4, STD4, direct=True)
+        return plat_closure_fast(mp, word, n) if fast else plat_closure_mod(mp, word, n)
     if route == 'plat2b':
         pres = pres or {}
-        f = plat_closure if fast else plat_closure_general
-        return f(mp, word, m // 2, n, pres.get('bottom'), pres.get('top'))
+        if not fast: return plat_closure_general(mp, word, m // 2, n, pres.get('bottom'), pres.get('top'))
+        return plat_closure(mp, word, m // 2, n, pres.get('bottom'), pres.get('top'), direct=direct)
     if not markov_nested(m, pres): return markov_closure_fast(mp, word, n) if fast else markov_closure_mod(mp, word, 3, n)
     if not fast: return markov_closure_mod(mp, word, m, n)
     P = markov_to_plat(word, m)
-    return plat_closure(mp, word, m, n, P['bottom'], P['top'])
+    return plat_closure(mp, word, m, n, P['bottom'], P['top'], direct=direct)
+
+STD4 = [[1, 2], [3, 4]]        # the cups and caps of the two-bridge 4-plat (route 'plat', plat_closure_fast)
 
 def plat_writhe(word, m=4):
     L = len(word)
@@ -1864,9 +1943,14 @@ def presentation_record(word, m, route, pres=None):
         return rec
     bot = (pres or {}).get('bottom') or [[1, 2], [3, 4]]; top = (pres or {}).get('top') or [[1, 2], [3, 4]]
     L = 4 if route == 'plat' else m
-    return {'kind': 'plat', 'L': L, 'word': list(word), 'bottom': bot, 'top': top, 'writhe': closure_writhe(word, route, pres),
-            'knot': is_plat_knot(word, bot, top, L), 'bridges': closure_bridges(route, m),
-            'source': 'two-bridge (4-plat)' if route == 'plat' else 'plat2b'}
+    rec = {'kind': 'plat', 'L': L, 'word': list(word), 'bottom': bot, 'top': top, 'writhe': closure_writhe(word, route, pres),
+           'knot': is_plat_knot(word, bot, top, L), 'bridges': closure_bridges(route, m),
+           'source': 'two-bridge (4-plat)' if route == 'plat' else 'plat2b'}
+    if rec['knot']:     # the plat data of Lean's Engine/Plat/Data.lean, and the circle counts of Le's window
+        rec.update(writhe_walk=plat_writhe_general(word, bot, top, L), anti=plat_anti(word, bot, top, L),
+                   loops_bt=loops_bt(bot, top, L), sA=plat_sA(word, bot, top, L), sB=plat_sB(word, bot, top, L),
+                   eword=len(plat_eword(bot, top, L)))
+    return rec
 
 def le_window_q(loA, hiA):
     """An A-window in q = A^-4 (A-exponent e <-> q-exponent -e/4): [ceil(-hi/4), floor(-lo/4)] (Lean's qLo, qHi;
@@ -1959,8 +2043,12 @@ def engine_switches(slow=False):
     """The engine paths this process takes (recorded with every run)."""
     return {'backend': MJ_BACKEND, 'sixj': 'fast' if SIXJ_FAST else 'slow', 'closures': 'slow' if slow else 'fast'}
 
-def engine_pinned(slow=False, nested=False):
-    """The paths a certified run may take: the numpy backend with the fast 6j builder and the fast closures, the ones
+def engine_pinned(slow=False, nested=False, plat=False):
+    """plat (the plat routes 'plat' and 'plat2b'): the numpy backend and the engine mirror (ENGINE_MIRROR, which runs
+    every plat, the 4-plat included, on the sparse engine with the direct 6j families); plat_closure_fast is not the
+    engine Lean's EngineP writes.  No plat run is certified yet (CERT_THEOREMS_P is empty); this is the engine condition
+    a certified plat run will need.
+    The paths a certified run may take: the numpy backend with the fast 6j builder and the fast closures, the ones
     skein/test_lean_engine.py compares with Lean's Engine -- at p = 65537 on one point, and through residue_values as
     --certify calls it at 31-bit certification primes on full batches (Karatsuba matmul_mod, batched inv_vec).
     nested (an m-strand Markov closure on the plat engine): the numpy backend and the sparse plat engine with the
@@ -1968,6 +2056,7 @@ def engine_pinned(slow=False, nested=False):
     EngineP.jones that skein/test_lean_engine.py compares with it (dense, sparse direct and sparse recurrence against
     EngineP at certification points and at points of order platGenOrder - 1, platGenOrder, platGenOrder + 1); the
     recurrence families (the default MJ_PLAT_SIXJ = fast) are not the ones Lean writes, and are refused."""
+    if plat: return MJ_BACKEND == 'numpy' and ENGINE_MIRROR and not slow
     if nested: return MJ_BACKEND == 'numpy' and PLAT_SIXJ == 'direct' and not slow
     return MJ_BACKEND == 'numpy' and SIXJ_FAST and not slow
 
@@ -2013,6 +2102,82 @@ def certify_window(word, n, kind=None, m=None):
     if kind == 'le': return le_window_q(*le_window_a(word, 3, 'markov', n, closure_writhe(word, 'markov')))
     if kind == 'crude': return crude_window_q(word, n)
     raise ValueError(kind)
+
+# Plats: plat closures on L = 2b strands with any non-crossing cups and caps.  The engine side is in place: Lean's
+# EngineP (Engine/Plat/Algorithm.lean) is the plat engine, proved to compute the Kauffman-Lins plat invariant
+# (TL/KLJonesP.lean: jonesP_eq_klJonesP_of_qint), with its genericity lowered to platGenOrder by
+# Recon/Plat/Specialise.lean (jonesP_eq_eval_of_klJonesP); --engine-mirror runs that engine.  The polynomial layers --
+# jonesPolyP, its q-variable fact, Le's band, the coefficient bound and pipeline_sound_*P -- are not proved, so no plat
+# run is certified (CERT_THEOREMS_P is empty and --certify refuses the plat routes).  The mirrors below are what
+# --certify will use when they are, written from the plan's statements:
+#   plat_sA / plat_sB  platSA / platSB: circles of the all-A / all-B state of the plat closure (state_circles)
+#   le_window_p        leLoP / leHiP (Le's centred band of the plat); le_window_q of it is qLoP / qHiP
+#   plat_radius        jonesRadiusP with the cost of the cup-cap letters: (n^2 + 2n)|wr| + 3|w|n^2 + 4(L-1)n + 2n|Eword|
+#   lean_coeff_bound_p 'crude' jonesCoeffBoundCrudeP = 3^(|w| n^2) 4^((L-1) n) 2^(n |Eword|), 'lin' jonesCoeffBoundP =
+#                      (n+1)^(b-1) 3^(n|w|) (the sharp plat bound: numerics only, the plan's orientation-weighted norm)
+#   lean_generic_K(n, b)  platGenOrder b n (proved: EngineGenericP)
+# The crude radius and bound are those of the trace-closure word beta ++ Eword on L - 1 cut cables (plat_eword): a
+# crossing costs (3n^2, 3^(n^2)), a cabled cup-cap e_j costs (2n, 2^n) (it closes up to n loops), each closed strand
+# (4, 4).  A 4-plat with the standard cups (|Eword| = 2, 3 cut cables) pays 16n where a 3-braid pays 8n.
+
+CERT_THEOREMS_P = {}                                   # (window kind, bound level) -> the plat theorem: none proved yet
+
+def plat_pairings(word, m, route, pres=None):
+    """(bottom, top, L) of the plat a plat route evaluates: the 4-plat's standard (1,2)(3,4) for route 'plat', the
+    presentation's pairings on m strands for 'plat2b'."""
+    if route == 'plat': return STD4, STD4, 4
+    if route == 'plat2b': return (pres or {}).get('bottom'), (pres or {}).get('top'), m
+    raise ValueError("not a plat route: %s" % route)
+
+def plat_sA(word, bottom, top, L, allA=True):
+    """The plan's platSA (allA) / platSB: circles of the all-A / all-B state of the plat closure with cups `bottom` and
+    caps `top` on L strands."""
+    return state_circles(word, L, 'plat2b', allA, bottom, top)
+
+def plat_sB(word, bottom, top, L):
+    return plat_sA(word, bottom, top, L, False)
+
+def le_window_p(word, bottom, top, L, n, wr=None):
+    """The plan's (leLoP, leHiP): Le's centred A-window of the plat, k = |w|, wr = platWrithe (plat_writhe_general):
+    hi = k n^2 + 2n(platSA - 1) - wr(n^2 + 2n), lo = -k n^2 - 2n(platSB - 1) - wr(n^2 + 2n).  It is le_window_a on the
+    plat routes."""
+    if wr is None: wr = plat_writhe_general(word, bottom, top, L)
+    k = len(word); f = wr * (n * n + 2 * n)
+    return (-k * n * n - 2 * n * (plat_sB(word, bottom, top, L) - 1) - f,
+            k * n * n + 2 * n * (plat_sA(word, bottom, top, L) - 1) - f)
+
+def plat_radius(word, bottom, top, L, n, wr=None):
+    """The crude A-radius of the plat, with the cup-cap letters' cost (see above): R = (n^2 + 2n)|wr| + 3|w| n^2 +
+    4(L-1)n + 2n|Eword|."""
+    if wr is None: wr = plat_writhe_general(word, bottom, top, L)
+    return (n * n + 2 * n) * abs(wr) + 3 * len(word) * n * n + 4 * (L - 1) * n + 2 * n * len(plat_eword(bottom, top, L))
+
+def crude_window_p(word, bottom, top, L, n, wr=None):
+    """[-(R/4), R/4] in q for R = plat_radius (the plan's jonesRadiusP, corrected by the Ecab costs)."""
+    R = plat_radius(word, bottom, top, L, n, wr)
+    return -(R // 4), R // 4
+
+def lean_coeff_bound_p(word, bottom, top, L, n, level='crude'):
+    """A bound on every coefficient of the plat's J/[N]: 'crude' = 3^(|w| n^2) 4^((L-1) n) 2^(n |Eword|) (the crude
+    route with the cup-cap letters' cost), 'lin' = (n+1)^(b-1) 3^(n|w|), b = L/2 (the plan's jonesCoeffBoundP; it
+    rests on numerics only).  Neither is proved in Lean yet."""
+    k = len(word)
+    if level == 'crude': return 3 ** (k * n * n) * 4 ** ((L - 1) * n) * 2 ** (n * len(plat_eword(bottom, top, L)))
+    if level == 'lin': return (n + 1) ** (L // 2 - 1) * 3 ** (n * k)
+    raise ValueError(level)
+
+def certify_window_p(word, bottom, top, L, n, kind=None, wr=None):
+    """The q-window a certified plat run would interpolate on: 'le' = [qLoP, qHiP] (le_window_q of le_window_p),
+    'crude' = crude_window_p."""
+    kind = kind or CERT_KIND
+    if kind == 'le': return le_window_q(*le_window_p(word, bottom, top, L, n, wr))
+    if kind == 'crude': return crude_window_p(word, bottom, top, L, n, wr)
+    raise ValueError(kind)
+
+PLAT_CERTIFY_REFUSAL = ("the plat routes (--bridge, --plat2b) are not certifiable yet: the plat engine is Lean's EngineP "
+                        "(--engine-mirror runs it), but jonesPolyP, its q-variable fact, Le's band and the coefficient "
+                        "bound for plats, and pipeline_sound_*P, are not proved (CERT_THEOREMS_P is empty); a knot with a "
+                        "braid word certifies on the braid route (--braid W --strands m)")
 
 # The per-run Lean check.  pipeline_sound_sharp's hypotheses that are facts about the word, the colour and the primes
 # -- IsKnotWord w, the window the Python used is [qLo w n, qHi w n], every prime is prime, the primes are distinct,
@@ -2179,6 +2344,10 @@ if __name__ == '__main__':
                     help="a 3-strand braid: evaluate its Markov closure as the nested 6-plat on the plat engine, as every "
                          "other number of strands is, instead of the 3-strand engine (under --certify the run then "
                          "instantiates pipeline_sound_sharpM at k = 2)")
+    ap.add_argument('--engine-mirror', dest='engine_mirror', action='store_true',
+                    help="evaluate every plat closure -- the 4-plat of --bridge too, which otherwise runs "
+                         "plat_closure_fast -- on the sparse plat engine with the direct 6j families, the algorithm of "
+                         "Lean's EngineP (Engine/Plat/Algorithm.lean); the same values.  --certify implies it")
     ap.add_argument('--jobs', type=int, default=1, help='primes evaluated in parallel processes')
     ap.add_argument('--chunk', type=int, default=4096, help='evaluation points per vectorised chunk')
     ap.add_argument('--slow', action='store_true', help='use the v1 dictionary-based closures')
@@ -2189,6 +2358,11 @@ if __name__ == '__main__':
         from bridgepres import bridge_presentation
         word, bottom, top, b_, wr = bridge_presentation(args.plat2b)
         m = 2 * b_; route = 'plat2b'; pres = {'bottom': bottom, 'top': top, 'writhe': wr}
+        # the writhe the framing correction uses is spherogram's, recorded with the presentation; it must be the
+        # orientation walk's (plat_writhe_general, Lean's platWrithe), which is what EngineP.jones uses
+        if is_plat_knot(word, bottom, top, m) and plat_writhe_general(word, bottom, top, m) != wr:
+            print("--plat2b %s: the recorded writhe %s is not the orientation walk's %d (plat_writhe_general, Lean's "
+                  "platWrithe)" % (args.plat2b, wr, plat_writhe_general(word, bottom, top, m)), file=sys.stderr); sys.exit(2)
     elif args.bridge:
         p_, q_ = BRIDGE[args.bridge] if args.bridge in BRIDGE else [int(x) for x in args.bridge.split()]
         word = plat_word(cont_frac_odd(p_, q_)); m = 4; route = 'plat'
@@ -2212,9 +2386,23 @@ if __name__ == '__main__':
     nested = route == 'markov' and markov_nested(m, pres)
     scope = route == 'markov' and not nested and is_knot_word3(word)
     scopeM = nested and m >= 2 and is_knot_word_m(word, m)
+    if args.engine_mirror or args.certify:
+        # the engine mirror: every plat closure on the sparse engine with the direct 6j families (Lean's EngineP)
+        why = []
+        env6j = _os.environ.get('MJ_PLAT_SIXJ')
+        if env6j is not None and env6j.lower() != 'direct' and (route != 'markov' or nested):
+            why.append('MJ_PLAT_SIXJ=%s (the recurrence 6j families are not the algorithm Lean\'s EngineP writes)' % env6j)
+        if args.slow and args.engine_mirror: why.append('--slow (the v1 closures are not the engine Lean specifies)')
+        if why and args.engine_mirror and not args.certify:
+            print("--engine-mirror refused: " + '; '.join(why), file=sys.stderr); sys.exit(2)
+        if not why:
+            ENGINE_MIRROR = True
+            if route != 'markov' or nested: PLAT_SIXJ = 'direct'
     if args.certify:
         why = []
-        if nested:
+        if route in ('plat', 'plat2b'):
+            why.append(PLAT_CERTIFY_REFUSAL)
+        elif nested:
             if m == 1:
                 why.append('a braid on 1 strand (the empty word): its 2-plat is special-cased in the Python, not the engine '
                            'compared with Lean\'s EngineP')
@@ -2236,8 +2424,13 @@ if __name__ == '__main__':
             PLAT_SIXJ = 'direct'   # the direct 6j families: plat_closure then runs the sparse engine Lean's EngineP mirrors
             print("--certify on %d strands: the nested %d-plat on the sparse plat engine with the direct 6j families; "
                   "theorem %s" % (m, 2 * m, cert_theorem(CERT_KIND, nested=True)), flush=True)
-    eng = engine_switches(args.slow); eng_ok = engine_pinned(args.slow, nested)
-    if nested: eng['plat_sixj'] = PLAT_SIXJ
+    eng = engine_switches(args.slow); eng_ok = engine_pinned(args.slow, nested, plat=route in ('plat', 'plat2b'))
+    if nested or route in ('plat', 'plat2b'): eng['plat_sixj'] = PLAT_SIXJ
+    if ENGINE_MIRROR and (args.engine_mirror or nested or route in ('plat', 'plat2b')): eng['engine_mirror'] = True
+    if args.engine_mirror:
+        print("--engine-mirror: closure engine %s" % closure_engine(route, m, not args.slow, max(args.nmax - 1, 0), pres)
+              + (" (the 3-strand engine, itself the mirror of Lean's Engine.jones)" if route == 'markov' and not nested else
+                 " (Lean's EngineP)"), flush=True)
     results = {}; foreign = False
     if args.out:
         try: stored = json.load(open(args.out)); results = stored['values']

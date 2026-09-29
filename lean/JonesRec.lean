@@ -118,3 +118,9 @@ import JonesRec.Recon.Le.WindowM
 import JonesRec.Recon.CoeffM.Norm
 import JonesRec.Recon.CoeffLinM
 import JonesRec.Recon.SharpSoundM
+import JonesRec.Recon.Plat.Word
+import JonesRec.Recon.Plat.Merge
+import JonesRec.Recon.Plat.Integrality
+import JonesRec.Recon.Plat.Bound
+import JonesRec.Recon.Plat.EvalEngine
+import JonesRec.Recon.Le.StatesP
