@@ -2,7 +2,7 @@
 
     sage -python aj/pipeline.py SPEC [SPEC ...] [--procs P] [--honest 30] [--points 180] [--colours 400]
                                 [--max-colours 1200] [--max-order 20] [--max-points N] [--primes 3] [--stages honest,points,recC,ahat,aj]
-                                [--name NAME] [--identify] [--dry-run]
+                                [--name NAME] [--identify] [--dry-run] [--show] [--show-core 60]
 
 SPEC, one knot in any of these notations:
 
@@ -29,6 +29,10 @@ The stages, each skipped when the store already holds its result:
     ahat     the non-commutative A-polynomial from rec_C, margin found by scan (aj/qholo.py ahat --margin-auto)
     aj       eps(Ahat) against SkeinA's A-polynomial (aj/check_aj.py); SkeinA is handed this knot's own diagram when it
              is not in its tables
+
+--show prints the knot's certified rec_C and Ahat at the end in Garoufalidis' E, Q notation (aj/pretty.py: each
+E-coefficient with its (1 - q^a Q^b) factors pulled out, cores longer than --show-core terms abbreviated), and with the
+aj stage eps(Ahat) factored over Z[M, L] in the orientation where A_K divides it.
 
 Each stage runs as its own process and logs to out/pipeline/<name>_<stage>.log; a failure stops the knot there.
 Knots run one at a time, and every pool of workers -- the engine's colour batches and the solver's nullspaces -- is
@@ -247,6 +251,9 @@ def stage_aj(k, a):
     if not ok: print("  AJ FAILS: A_K is not a factor of eps(Ahat) in any orientation", flush=True); return False
     text, form = describe(k.name, ori, q)
     print("  " + text, flush=True)
+    if getattr(a, 'show', False):
+        from pretty import pretty
+        print("  " + pretty(u, 'A', 'EQ', k.name, q1=True, vars='ML', orient=ori), flush=True)
     if form == 'other': return False
     return True
 
@@ -261,7 +268,18 @@ def close(k, a):
         t0 = time.time(); ok = RUN[st](k, a)
         print("  %-6s %s (%.0fs)" % (st, 'ok' if ok else 'FAILED', time.time() - t0), flush=True)
         if not ok: return False
+    if a.show: show(k, a)
     return True
+
+def show(k, a):
+    """The certified operators in Garoufalidis' E, Q notation; a display, it never fails the knot."""
+    from jdb import JDB
+    from pretty import pretty
+    for kind in ('C', 'A'):
+        try:
+            u, meta = JDB().op(k.name, kind)
+            if u: print(pretty(u, kind, 'EQ', k.name, max_core=a.show_core), flush=True)
+        except Exception as e: print("  (%s: no pretty form: %s: %s)" % (kind, type(e).__name__, e), flush=True)
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
@@ -276,6 +294,8 @@ def main(argv=None):
     ap.add_argument('--stages', default=','.join(STAGES), help='comma-separated subset of %s, in this order' % ','.join(STAGES))
     ap.add_argument('--identify', action='store_true', help='resolve and print the knots, nothing else')
     ap.add_argument('--dry-run', action='store_true', help='say which stages would run')
+    ap.add_argument('--show', action='store_true', help="print rec_C, Ahat and eps(Ahat) in Garoufalidis' E, Q notation (aj/pretty.py)")
+    ap.add_argument('--show-core', type=int, default=60, help='with --show: abbreviate coefficient cores longer than this many terms')
     ap.add_argument('--stop-on-fail', action='store_true',
                     help='stop the queue at the first knot that fails, instead of moving on: a fix is confirmed on the knot '
                          'that exposed it before the queue continues')

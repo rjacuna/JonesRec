@@ -583,6 +583,7 @@ def cmd_recC(a):
     from jdb import JDB; JDB().put_op(a.knot, 'C', u, valid=bool(ok and lau), n_values=NJ, info=info,
                                       certificates={'annihilates_windows': nwin, 'laurent_extension': bool(lau)})
     print("  -> out/qholo/%s_recC.json (valid: %s)" % (a.knot, ok and lau))
+    show_op(u, 'C', a.knot)
 
 def load_recC(knot):
     d = json.load(open('out/qholo/%s_recC.json' % knot)); assert d['valid'], "rec_C(%s) is not certified" % knot
@@ -691,6 +692,16 @@ def cmd_ahat(a):
                                       certificates={'annihilates_windows': nwin}, cells=len(cells), orientation=orient,
                                       shape=str(Ared.factor()) if orient != 'box' else 'box')
     print("  -> out/qholo/%s_ahat.json (valid: %s)" % (a.knot, ok))
+    show_op(u, 'A', a.knot)
+
+def show_op(u, kind, knot, max_core=60):
+    """The operator in Garoufalidis' E, Q notation (aj/pretty.py) for the log: every coefficient's binomial factors
+    in full, cores longer than max_core terms abbreviated to their size.  A display only: it can never fail a run."""
+    try:
+        from pretty import pretty
+        print(pretty(u, kind, 'EQ', knot, max_core=max_core, factor='binomial'), flush=True)
+        print("  (full form: sage -python aj/pretty.py %s --kind %s [--style ascii|latex] [--q1 --ML])" % (knot, kind), flush=True)
+    except Exception as e: print("  (pretty form unavailable: %s: %s)" % (type(e).__name__, e), flush=True)
 
 def cmd_precompute(a):
     """Engine colours at points for several primes.

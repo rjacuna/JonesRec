@@ -14,6 +14,23 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.25.0 — operators printed in Garoufalidis' E, Q notation; the minimality checker separates proof from evidence — 2026-09-30
+
+**`aj/pretty.py`.** A q-holonomic operator is printed as `Σ_b a_b(Q, q) E^b` with `(Ef)(N) = f(N+1)`, `(Qf)(N) = q^N f(N)`,
+`EQ = qQE`, Q to the left of E: each `a_b` as sign · `q^a Q^b` · the exact factors `(1 ± q^a Q^b)` and `Φ_n(q^a Q^b)` it
+has · a core grouped by powers of Q (optionally abbreviated with `max_core`). Styles: unicode, ascii (pastes into
+Sage), LaTeX, the stored x-convention, a normalised gauge, and the q = 1 form in M, L as `aj/check_aj.py` orients it.
+Every style parses back to the stored operator (`aj/test_pretty.py`: all 62 stored operators). Wired into the qholo
+logs, `pipeline.py --show`, `check_aj.py --show` and `opstore.py show`. Example:
+`Â(3_1) = (1 - q²Q)(1 - qQ²)E² - q(1 - q²Q²)(1 - qQ + q²(1 - q)Q² - q³Q³ + q⁴Q⁴)E - q³Q³(1 - Q)(1 - q³Q²)`.
+
+**`aj/certify_minimal.py`.** The factor test (order r - 1 at any degree) is a certificate; the rectangle probe
+(lower orders up to a q^N-degree span) is evidence only, because a right factor of Ahat can have larger degree than
+Ahat (desingularization). A knot is reported MINIMAL (certified) only when every lower order is excluded at any degree
+(today r <= 2).
+
+---
+
 ## v1.24.0 — plats: the sharp coefficient bound; certified plat runs at the stored colours — 2026-09-30
 
 **Lean.** For every plat knot on `2b` strands, `|coefficient of jonesPolyP| ≤ (n + 1)^{b−1}·3^{n|w|}`

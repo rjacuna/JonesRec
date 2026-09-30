@@ -4,9 +4,12 @@
     sage -python tests/run.py --colours 12 --seconds 120 --knots 6_1,7_2
     sage -python tests/run.py --quick              # unit checks only, no external verifier
 
-Eleven layers, cheapest first:
+Twelve layers, cheapest first:
 
   unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py)
+  pretty     the E, Q pretty-printer: cyclotomic factors found exactly, known printed forms, and every stored operator
+             up to 5000 q-monomials printed in each style and read back equal (aj/test_pretty.py; run it without
+             --max-terms for all of them)
   solver     the general q-holonomic solver on sequences built from powers of q, with no knot anywhere near it, plus
              the band predictor's calibration against the certified operators (aj/test_qhsolve.py)
   pipeline   the knot resolver: every accepted notation of one knot lands on one canonical name with the right
@@ -65,7 +68,8 @@ ap.add_argument('--skip-lean', action='store_true', help='skip the comparisons w
 a = ap.parse_args()
 cols = [str(n) for n in range(1, a.colours + 1)]
 
-layers = [('unit', ['aj/test_pmbasis.py']), ('solver', ['aj/test_qhsolve.py']), ('pipeline', ['aj/test_pipeline.py'])]
+layers = [('unit', ['aj/test_pmbasis.py']), ('pretty', ['aj/test_pretty.py', '--max-terms', '5000']),
+          ('solver', ['aj/test_qhsolve.py']), ('pipeline', ['aj/test_pipeline.py'])]
 if not a.quick:
     layers += [('tlrank', ['skein/test_tl_rank.py']),
                ('exact', ['skein/test_identities_exact.py'] + cols),

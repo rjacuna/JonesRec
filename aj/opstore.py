@@ -10,6 +10,9 @@ therefore recorded in full but cannot hide a better earlier one.
     from opstore import OpStore
     st = OpStore(); st.put('6_3', 'A', u, valid=True, info={...}, source='qholo ahat')
     u, meta = st.best('6_3', 'A'); st.revisions('6_3', 'A')
+
+    python3 aj/opstore.py [revisions [KNOT [KIND]] | show KNOT [A|C] [unicode|ascii|latex]]
+    (show: the best operator in Garoufalidis' E, Q notation, aj/pretty.py)
 """
 import os, json, sqlite3, time
 
@@ -85,7 +88,14 @@ class OpStore:
 if __name__ == '__main__':
     import sys
     st = OpStore()
-    if len(sys.argv) > 1 and sys.argv[1] == 'revisions':
+    if len(sys.argv) > 2 and sys.argv[1] == 'show':               # show KNOT [A|C] [unicode|ascii|latex]
+        from pretty import pretty
+        for kind in ([sys.argv[3]] if len(sys.argv) > 3 else ['A', 'C']):
+            u, meta = st.best(sys.argv[2], kind)
+            if u is None: print("%s %s: nothing stored" % (sys.argv[2], kind)); continue
+            print("# revision %d, valid %d, %s" % (meta['id'], meta['valid'], meta['source']))
+            print(pretty(u, kind, sys.argv[4] if len(sys.argv) > 4 else 'EQ', sys.argv[2], max_core=200)); print()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'revisions':
         for r in st.revisions(*sys.argv[2:]):
             print("%5d %-5s %-2s order %-3d degree %-3d %7d terms  valid %d  %s" % (
                 r['id'], r['knot'], r['kind'], r['ord'], r['deg'], r['terms'], r['valid'], r['source']))

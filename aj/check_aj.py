@@ -7,7 +7,7 @@ Both orientations of L and of M are tried, since SkeinA's diagram and the J data
 What every closed knot shows so far is the precise form  eps(Ahat) = (L - 1) * A_K * (polynomial in M only):
 the abelian factor and an M-only cofactor, nothing L-dependent left over.
 
-    sage -python aj/check_aj.py [knot ...]
+    sage -python aj/check_aj.py [knot ...] [--show]     # --show: eps(Ahat) factored over Z[M, L] (aj/pretty.py)
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
@@ -60,6 +60,7 @@ def describe(knot, ori, q):
 
 if __name__ == '__main__':
     db = JDB()
+    show = '--show' in sys.argv; sys.argv = [x for x in sys.argv if x != '--show']
     knots = sys.argv[1:] or sorted({k for k in db.knots() if (db.op(k, 'A')[1] or {}).get('valid')},
                                    key=lambda k: (int(k.split('_')[0]), int(k.split('_')[1])))
     bad = []; forms = {}
@@ -70,6 +71,9 @@ if __name__ == '__main__':
         if not ok: bad.append(k); print("%-5s AJ FAILS: A_K is not a factor of eps(Ahat) in any orientation" % k); continue
         text, form = describe(k, ori, q); forms[form] = forms.get(form, []) + [k]
         print("%-5s %s" % (k, text))
+        if show:
+            from pretty import pretty
+            print("      " + pretty(u, 'A', 'EQ', k, q1=True, vars='ML', orient=ori))
     print("\n%d of %d certified operators satisfy AJ in the form (L-1) * A_K * Q[M] with A_K squarefree" % (len(forms.get('squarefree', [])), len(knots)))
     if forms.get('multiplicity'): print("%d satisfy it up to multiplicity, a factor of A_K repeated in eps(Ahat): %s" % (len(forms['multiplicity']), ' '.join(forms['multiplicity'])))
     if forms.get('other'): print("%d leave an L-dependent factor that is not A_K's: %s" % (len(forms['other']), ' '.join(forms['other'])))
