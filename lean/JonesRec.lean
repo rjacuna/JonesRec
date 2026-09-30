@@ -161,3 +161,13 @@ import JonesRec.Ore.Divisors
 import JonesRec.Ore.Casoratian
 import JonesRec.Ore.ExtPow
 import JonesRec.Ore.Minimal
+import JonesRec.Ore.DCurv
+import JonesRec.Ore.DCurvSpec
+import JonesRec.Ore.Rabin
+import JonesRec.Ore.CertFp
+import JonesRec.Ore.Pluecker
+import JonesRec.Ore.Adj
+import JonesRec.Ore.QShiftPow
+import JonesRec.Ore.GaussP
+import JonesRec.Ore.DCurvGlue
+import JonesRec.Ore.Check.DCurv811

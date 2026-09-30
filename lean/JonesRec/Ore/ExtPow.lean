@@ -28,7 +28,10 @@ factor of order `s`, whether or not it kills the sequence at hand.
   a family with nonzero Casoratian (`cas_eq_zero_of_smul`, `eq_zero_of_smul_of_cas_ne_zero`).  For `s - 1 = 1`,
   `W = R` works (`extPowAnn_one`), and `R` has no order-`1` right factor when `P` has none
   (`no_order1_rightFactor_of_mul`).  The dual form of the route (an exterior power of the adjoint of `R`) is not
-  formalised: there is no adjoint here.
+  formalised: there is no adjoint here.  The route is split in two: `exists_rightFactor_of_leftFactor` (a right
+  factor of `P` of order `s` killing `u` gives `R = Q * A` with `A` of exact order `s - 1`), and then either (M6)
+  as above or `not_smul_of_leftFactor_noRightFactor`, when `R` has no right factor of order `s - 1` at all (a
+  d-curvature certificate, `JonesRec/Ore/DCurvGlue.lean`).
 
 All of this holds for any field `K` and any `q` that is neither zero nor a root of unity (`QGeneric q`), in
 particular for `Dg g = QWeyl ℚ g` with `g ∉ {0, 1, -1}` (`QGeneric.of_rat`).
@@ -223,25 +226,23 @@ theorem no_order1_rightFactor_of_mul (P X R : QWeyl K q) (hPXR : P = X * R)
     ∀ (a : QRat K q) (Q : QWeyl K q), R ≠ Q * (monomial 1 1 - C a) :=
   fun a Q h => hno a (X * Q) (by rw [hPXR, h, mul_assoc])
 
-/-- **The cofactor route (GK Thm 4.8).**  Let `P = X * R` with `X` of exact order `1`, `P.coeff 0 ≠ 0`, and
-`R • u ≠ 0`.  If a right factor `G` of `P` of exact order `s ≥ 2` killed `u`, then `R` would have a right factor of
-exact order `s - 1`.  So if `W` satisfies (H∧) for `(R, s - 1)` and has no order-`1` right factor, no right factor
-of `P` of exact order `s` kills `u`.
+/-- **A right factor of order `s` that kills `u` gives a right factor of `R` of order `s - 1`** (the first half of
+the cofactor route).  Let `P = X * R` with `X` of exact order `1`, `P.coeff 0 ≠ 0` and `R • u ≠ 0`.  If `P = Y * G`
+with `G` of exact order `s ≥ 2` and `G • u = 0`, then `R = Q * A` with `A` of exact order `s - 1` and
+`A.coeff 0 ≠ 0`.
 
 The proof: a fundamental system `w` of `G` solves `P`, so every `R • wᵢ` solves `X` and is `cᵢ h` for one germ `h`
 (`exists_const_of_order1`).  If all `cᵢ` vanish, `R` kills a fundamental system of `G`, so `G` right-divides `R`
 and `R • u = 0`.  Otherwise, with `R • w_p ≠ 0`, the `s - 1` sequences `yᵢ = wᵢ - cᵢ w_p` (`i ≠ p`) are killed by
 `R` and by `G`, and `cas y = cas w ≠ 0`.  Their minimal annihilator `A` right-divides `R` and `G`, has order at least
-`s - 1` (`eq_zero_of_smul_of_cas_ne_zero`) and not `s` (else `G` would divide `R`), so exactly `s - 1`; (M6) for
-`R = Q * A` then gives the order-`1` right factor of `W`. -/
-theorem not_smul_of_leftFactor_extPow (P X R W : QWeyl K q) (s : ℕ) (hs : 2 ≤ s) (htc : P.coeff 0 ≠ 0)
-    (hX : ExactOrd X 1) (hPXR : P = X * R) (u : Gm K) (hRu : R • u ≠ 0) (hW : ExtPowAnn q R W (s - 1))
-    (hno : ∀ (a : QRat K q) (Q : QWeyl K q), W ≠ Q * (monomial 1 1 - C a)) :
-    ∀ Yb Gb : QWeyl K q, ExactOrd Gb s → P = Yb * Gb → Gb • u ≠ 0 := by
+`s - 1` (`eq_zero_of_smul_of_cas_ne_zero`) and not `s` (else `G` would divide `R`), so exactly `s - 1`. -/
+theorem exists_rightFactor_of_leftFactor (P X R : QWeyl K q) (s : ℕ) (hs : 2 ≤ s) (htc : P.coeff 0 ≠ 0)
+    (hX : ExactOrd X 1) (hPXR : P = X * R) (u : Gm K) (hRu : R • u ≠ 0) (Y G : QWeyl K q)
+    (hG : ExactOrd G s) (hfac : P = Y * G) (hGu : G • u = 0) :
+    ∃ Q A : QWeyl K q, ExactOrd A (s - 1) ∧ A.coeff 0 ≠ 0 ∧ R = Q * A := by
   classical
-  intro Y G hG hfac hGu
   obtain ⟨s', rfl⟩ : ∃ s', s = s' + 1 := ⟨s - 1, by omega⟩
-  rw [Nat.add_sub_cancel] at hW
+  rw [Nat.add_sub_cancel]
   have hGtc : G.coeff 0 ≠ 0 := fun h => htc (by rw [hfac, coeff_mul_zero, h, mul_zero])
   have hRtc : R.coeff 0 ≠ 0 := fun h => htc (by rw [hPXR, coeff_mul_zero, h, mul_zero])
   obtain ⟨w, hwG, hcas⟩ := exists_fundamentalSystem_germ q G (s' + 1) (by omega) hG hGtc
@@ -253,7 +254,7 @@ theorem not_smul_of_leftFactor_extPow (P X R W : QWeyl K q) (s : ℕ) (hs : 2 �
       fun T hT hTw => eq_zero_of_smul_of_cas_ne_zero q w hcas id Function.injective_id T hT fun k => congrFun hTw k
     obtain ⟨Q, hQ⟩ := rightDvd_of_minimal (f := fun i => (w i : Gm K)) G (s' + 1) hG (funext hwG) hmin R
       (funext hall)
-    exact hRu (by rw [hQ, mul_smul, hGu, smul_zero])
+    exact (hRu (by rw [hQ, mul_smul, hGu, smul_zero])).elim
   push Not at hall
   obtain ⟨p, hp⟩ := hall
   choose c hc using fun i => exists_const_of_order1 q X hX _ _ (hXRw i) (hXRw p) hp
@@ -305,8 +306,35 @@ theorem not_smul_of_leftFactor_extPow (P X R W : QWeyl K q) (s : ℕ) (hs : 2 �
     exact hRu (by rw [hQ, mul_smul, hAu, smul_zero])
   have hA' : ExactOrd A s' := by rwa [show Nat.find hex = s' by omega] at hA
   have hAtc : A.coeff 0 ≠ 0 := fun h0 => hRtc (by rw [hQ, coeff_mul_zero, h0, mul_zero])
-  obtain ⟨Q', hQ'⟩ := extPow_rightFactor_casCoeff q R Q A W s' (by omega) hA' hAtc hQ hW
+  exact ⟨Q, A, hA', hAtc, hQ⟩
+
+/-- **The cofactor route (GK Thm 4.8).**  Let `P = X * R` with `X` of exact order `1`, `P.coeff 0 ≠ 0`, and
+`R • u ≠ 0`.  If a right factor `G` of `P` of exact order `s ≥ 2` killed `u`, then `R` would have a right factor of
+exact order `s - 1`.  So if `W` satisfies (H∧) for `(R, s - 1)` and has no order-`1` right factor, no right factor
+of `P` of exact order `s` kills `u`.
+
+The proof: `exists_rightFactor_of_leftFactor` gives `R = Q * A` with `A` of exact order `s - 1`; (M6) for
+`R = Q * A` then gives the order-`1` right factor of `W`. -/
+theorem not_smul_of_leftFactor_extPow (P X R W : QWeyl K q) (s : ℕ) (hs : 2 ≤ s) (htc : P.coeff 0 ≠ 0)
+    (hX : ExactOrd X 1) (hPXR : P = X * R) (u : Gm K) (hRu : R • u ≠ 0) (hW : ExtPowAnn q R W (s - 1))
+    (hno : ∀ (a : QRat K q) (Q : QWeyl K q), W ≠ Q * (monomial 1 1 - C a)) :
+    ∀ Yb Gb : QWeyl K q, ExactOrd Gb s → P = Yb * Gb → Gb • u ≠ 0 := by
+  intro Y G hG hfac hGu
+  obtain ⟨Q, A, hA, hAtc, hQ⟩ := exists_rightFactor_of_leftFactor q P X R s hs htc hX hPXR u hRu Y G hG hfac hGu
+  obtain ⟨Q', hQ'⟩ := extPow_rightFactor_casCoeff q R Q A W (s - 1) (by omega) hA hAtc hQ hW
   exact hno _ Q' hQ'
+
+/-- **The cofactor route with no right factor of `R` at all.**  Let `P = X * R` with `X` of exact order `1`,
+`P.coeff 0 ≠ 0`, and `R • u ≠ 0`.  If `R` has no right factor of exact order `s - 1` (for instance by a d-curvature
+certificate, `no_rightFactor_of_dcurv`, `JonesRec/Ore/DCurvGlue.lean`), then no right factor of `P` of exact order
+`s ≥ 2` kills `u`. -/
+theorem not_smul_of_leftFactor_noRightFactor (P X R : QWeyl K q) (s : ℕ) (hs : 2 ≤ s) (htc : P.coeff 0 ≠ 0)
+    (hX : ExactOrd X 1) (hPXR : P = X * R) (u : Gm K) (hRu : R • u ≠ 0)
+    (hnoR : ∀ Q A : QWeyl K q, ExactOrd A (s - 1) → R ≠ Q * A) :
+    ∀ Yb Gb : QWeyl K q, ExactOrd Gb s → P = Yb * Gb → Gb • u ≠ 0 := by
+  intro Y G hG hfac hGu
+  obtain ⟨Q, A, hA, -, hQ⟩ := exists_rightFactor_of_leftFactor q P X R s hs htc hX hPXR u hRu Y G hG hfac hGu
+  exact hnoR Q A hA hQ
 
 end Cofactor
 

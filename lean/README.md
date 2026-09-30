@@ -440,10 +440,35 @@ proved is that their output, if correct, settles minimality.
   that no right factor of `Â_{g s}` of exact order `s` kills `f_{g s}`. Discharge lemmas derive that last hypothesis
   from a complete list of order-1 candidates, a complete list of order-`s` factors, or an exterior power.
 
+* `DCurv.lean`, `DCurvSpec.lean`, `QShiftPow.lean`, `GaussP.lean`, `DCurvGlue.lean` — **the d-curvature exclusion**,
+  a way to rule out right factors of an operator over `ℚ(x)` with no factor search at all. Reduce `q = g` mod a prime
+  `p ∤ g`; `ḡ` has some order `d`, so `σ` has order dividing `d` and `E^d` is central
+  (`QRat.smul_eq_self_of_pow_eq_one`, `monomial_central`). A right factor of exact order `k` survives the reduction
+  (`exists_rightFactor_modp`: the p-adic Gauss valuation as a `GaussData`), and then gives a monic factor of degree `k`
+  of the characteristic polynomial of the matrix of `E^d` on `D/DP` (`exists_monic_factor_dmat`; the column companion
+  `C` and `Φ_d = C σ(C) ⋯ σ^{d-1}(C)` — the other product order with the row companion is not sound), which survives
+  scaling by `Δ = ∏ σⁱ(lc P)` and evaluation at any point `x₀` (`smul_dmat_eq_Phi0`, `exists_monic_factor_map`).
+  `no_rightFactor_of_dcurv`: from the integer coefficient lists of `R`, a prime, a point `x₀` and a certificate that
+  the characteristic polynomial of the `n × n` matrix `∏_{i<d} C₀(ḡⁱ x₀)` over `ZMod p` has no divisor of degree `k`,
+  `R` has no right factor of order `k` over `ℚ(x)`. With the cofactor route it discharges `Hs`
+  (`not_smul_of_leftFactor_noRightFactor`, `ExtPow.lean`).
+* `CertFp.lean`, `Rabin.lean` — the certificate layer, all by `decide +kernel`: characteristic polynomials from values
+  with LU certificates (`charpoly_eq_of_LU`), and irreducibility over `ZMod p` by a matrix form of Rabin's test
+  (`irreducible_of_frobenius_matrix`: `A^{p^e} = A` along a chain of powers, and `det(A^{p^{e/ℓ}} - A) ≠ 0`).
+  `Check/DCurv811*.lean`: for one explicit `12 × 12` matrix `M` over `ZMod 89` (the d-curvature of the cofactor `R`
+  of `Â(8_11)` at `q = 2`, `d = 11`, `x₀ = 19`, as computed in Sage), `charpoly M = (X + 47)² f₅ g₅` with `f₅`, `g₅`
+  irreducible, so no divisor has degree 3, 4, 8 or 9. That `M` is the matrix of `R(8_11)` is not yet a Lean fact.
+* `Pluecker.lean`, `Adj.lean` — for the next step: a right factor `G` of order `s` of `P` makes the Plücker vector of
+  `G` a hypergeometric solution of `Λˢ` of the companion system, for every `s` (`projMat_mul_comp`, `pl_hyper`,
+  `pl_first`, `det_comp`), which is the starting point of a complete Casoratian search with no adjoint; `Adj.lean` is
+  the adjoint as an anti-homomorphism (`adj_mul`), kept as a fallback.
+
 Still hypotheses, not theorems: that the candidate lists the factor searches return are complete (qHyper, ore_algebra's
 `right_factors` with `aj/ore_patch.py`), the adjoint route that `certify_minimal.py` takes when `k > n − k`, and the
-per-knot data, so no knot's `Â` is certified minimal in Lean yet. All 427 theorems in `Ore/` use only the three
-standard axioms.
+per-knot data, so no knot's `Â` is certified minimal in Lean yet. The d-curvature exclusion needs neither of the first
+two, but it cannot reach every order: where the reduction mod `p` always has a factor (for `R(8_11)`, orders 1, 2, 10
+and 11 at every prime tried), only a characteristic-0 argument can exclude it. All 1,007 theorems in `Ore/` use only
+the three standard axioms.
 
 ## Building
 

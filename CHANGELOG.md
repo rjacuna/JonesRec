@@ -14,6 +14,37 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.28.0 — Lean: the d-curvature exclusion of right factors, with kernel-checked certificates — 2026-09-30
+
+A right factor of an operator over `ℚ(x)` (`q = g`) survives reduction modulo a prime `p ∤ g`; there `ḡ` has finite
+order `d`, `E^d` is central, and a right factor of order `k` forces a degree-`k` factor of the characteristic
+polynomial of the matrix of `E^d` (the d-curvature, a product of `d` companion matrices), also after evaluation at a
+point. So one matrix over `ZMod p` and its factor degrees exclude orders with no factor search.
+
+**`lean/JonesRec/Ore/`** (14 new files, 1,944 lines; `ExtPow.lean` extended; no `sorry`, no `native_decide`; all 1,007
+theorems in `Ore/` use only propext, Classical.choice and Quot.sound):
+- `DCurv`, `DCurvSpec`: `charpoly_dvd_of_surj` (not in Mathlib), `E^d` central, `D/DP ≅ Fⁿ` by remainders, the
+  d-curvature matrix `dmat` (column companion; the row-companion product in the other order is unsound, found by the
+  controls), `exists_monic_factor_dmat`, and specialisation through Gauss's lemma for monic divisors.
+- `QShiftPow`, `GaussP`: `σ` of finite order when `ḡ^d = 1`; the p-adic Gauss valuation as a `GaussData`, so
+  `exists_rightFactor_modp`.
+- `DCurvGlue`: `no_rightFactor_of_dcurv`, from the integer coefficient lists of `R`, `p`, `x₀` and a charpoly
+  certificate, with a computable matrix `C0L` the kernel evaluates.
+- `CertFp`, `Rabin`: characteristic polynomials by LU certificates; irreducibility over `ZMod p` by a matrix Rabin test.
+- `ExtPow`: the cofactor route split into `exists_rightFactor_of_leftFactor` and the new discharge
+  `not_smul_of_leftFactor_noRightFactor` (the old `not_smul_of_leftFactor_extPow` keeps its statement).
+- `Check/DCurv811*`: the certificate that excludes order 9 for the cofactor `R` of `Â(8_11)` (hence `m = 10`), for the
+  explicit matrix at `p = 89`, `d = 11`, `x₀ = 19`; its link to `R(8_11)` over `ℚ` is not yet in Lean.
+- `Pluecker`, `Adj`: the Plücker vector of a right factor is a hypergeometric solution of the exterior power of the
+  companion system, for every order (the start of the Casoratian search without an adjoint); the adjoint, kept as a
+  fallback.
+
+The certificates were found by a Sage probe: on the open knots the test excludes `m = 10` for `Â(8_11)` and `m = 3, 8`
+for `Â(8_5)` (through the cofactor `R`); on `Â` or `Ĥ` themselves it adds nothing to the `q = 1` step. `R(8_11)`
+keeps a 2-dimensional scalar block modulo every prime tried, so its orders 2 and 10 need a characteristic-0 argument.
+
+---
+
 ## v1.27.0 — Lean: the minimal annihilator of an integral q-holonomic sequence, from a certificate; the checker's windows — 2026-09-30
 
 **`lean/JonesRec/Ore/`** (12 files, 2,928 lines, no `sorry`; all 427 theorems in it use only propext, Classical.choice
