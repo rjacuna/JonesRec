@@ -14,11 +14,20 @@ Ahat = Y * A_min with Y of order >= 1.  Two tests, one per gap:
       denominators, make it primitive over Z[q]), so this also excludes it over Q(q).  Each X is typed by the
       q -> 1 limit of its ratio -a/b (X = a + b E): a degree difference delta in x = q^N and a sign give
       eps(X) ~ L - (sign) M^delta, so an X carrying the abelian factor shows up as L - 1.
-  orders < r, bounded degree.  One nullspace at a point for an order-(r - 1) RECTANGLE box, every cell (b, j) with
-      b <= r - 1 and 0 <= j <= span: it holds every operator of order <= r - 1 whose q^N-degree span is at most
-      `span`, of any shape, so dimension 0 excludes them all.  Lower orders at unbounded degree remain open unless the
-      cofactors are irreducible (8_11: an annihilator of order m <= r - 2 would force R to have a right factor of
-      order m - 1; see NOTES.md 10.3).
+  orders < r, bounded degree (EVIDENCE, not a proof).  One nullspace at a point for an order-(r - 1) RECTANGLE box,
+      every cell (b, j) with b <= r - 1 and 0 <= j <= span: it holds every operator of order <= r - 1 whose q^N-degree
+      span is at most `span`, of any shape, so dimension 0 excludes them all.  Inside Ahat's own degree span this adds
+      nothing: the solver's one-dimensional kernel at order r already excludes every lower-order operator in its box
+      (it would be a second kernel vector).  What the rectangle adds is the part beyond that span, and that is not a
+      proof of minimality: a right factor A_min of Ahat = Y * A_min can have LARGER q^N-degree than Ahat, because Y can
+      cancel apparent singularities of A_min (desingularization; Chen, Jaroschek, Kauers, Singer, ISSAC 2013, for
+      Ore operators including q-shifts).  Lower orders at unbounded degree remain open unless the cofactors are
+      irreducible (8_11: an annihilator of order m <= r - 2 would force R to have a right factor of order m - 1; see
+      NOTES.md 10.3).
+
+Status per knot: 'MINIMAL (certified)' when every lower order is excluded at any degree, i.e. r <= 2 (the only lower
+order is r - 1) and the factor test excludes it at every q tried; 'order r-1 certified, lower orders bounded-degree
+evidence' when the factor test and the rectangle both pass for r >= 3; 'CHECK' otherwise.
 
 Nothing here changes the store; results go to out/certify_minimal/<knot>.json and a summary line per knot.
 
@@ -99,9 +108,19 @@ def certify(knot, qs, span_factor, probe=True, factor=True):
     J, _ = load_J(knot)
     res = {'knot': knot, 'order': r, 'qN_degree': d, 'honest': len(J)}
     if factor: res['factor_tests'] = [factor_test(u, J, QQ(g)) for g in qs]
-    if probe and r >= 2:
+    if probe and r >= 3:                         # at r = 2 the only lower order, 1 = r - 1, is the factor test's
         span = max(int(span_factor * d), d + 20)
-        res['rectangle'] = {'order': r - 1, 'span': span, 'dims': rectangle_probe(knot, r - 1, span, qh.PRIMES[:2])}
+        res['rectangle'] = {'order': r - 1, 'span': span, 'dims': rectangle_probe(knot, r - 1, span, qh.PRIMES[:2]),
+                            'kind': 'evidence: bounded q^N-degree span, not a proof of minimality'}
+    fac_ok = bool(res.get('factor_tests')) and all(ft['order_r_minus_1_excluded'] for ft in res['factor_tests'])
+    rect = res.get('rectangle')
+    rect_ok = rect is not None and rect['dims'] is not None and all(x == 0 for x in rect['dims'])
+    if r <= 1: res['status'] = 'minimal (certified: order 1)'
+    elif r == 2 and fac_ok: res['status'] = 'minimal (certified: order 1 excluded at any degree)'
+    elif fac_ok and rect_ok: res['status'] = 'order r-1 certified; orders <= r-2 excluded only up to span %d (evidence)' % rect['span']
+    elif fac_ok and not probe: res['status'] = 'order r-1 certified; orders <= r-2 not tested'
+    else: res['status'] = 'check'
+    res['certified_minimal'] = res['status'].startswith('minimal')
     return res
 
 
@@ -116,10 +135,11 @@ def summary(res):
             parts.append("q=%s: %d left factor(s) [%s], %s" % (ft['q'], len(lfs), ', '.join('eps(X)=%s, R deg %d' % (lf['eps_X'], lf['R_degree']) for lf in lfs),
                          'no cofactor kills J' if ft['order_r_minus_1_excluded'] else 'A COFACTOR KILLS J: NOT MINIMAL'))
     rect = res.get('rectangle')
-    if rect: parts.append("order <= %d, span <= %d: dims %s" % (rect['order'], rect['span'], rect['dims']))
-    ok = all(ft['order_r_minus_1_excluded'] for ft in res.get('factor_tests', [])) and \
-        (not rect or (rect['dims'] is not None and all(d == 0 for d in rect['dims'])))
-    return "%-5s order %2d  %s  |  %s" % (k, r, 'minimal-consistent' if ok else 'CHECK', ';  '.join(parts)), ok
+    if rect: parts.append("evidence: order <= %d, span <= %d: dims %s" % (rect['order'], rect['span'], rect['dims']))
+    st = res.get('status', 'check')
+    ok = st != 'check'
+    label = 'MINIMAL (certified)' if res.get('certified_minimal') else ('r-1 certified, rest evidence' if ok else 'CHECK')
+    return "%-5s order %2d  %-29s|  %s" % (k, r, label, ';  '.join(parts)), ok
 
 
 if __name__ == '__main__':
@@ -135,7 +155,7 @@ if __name__ == '__main__':
         con = sqlite3.connect(os.path.join(os.path.dirname(OUT), 'jonesrec_ops.sqlite'))
         knots = [k for k, in con.execute("SELECT knot FROM ops WHERE kind='A' AND valid=1 GROUP BY knot ORDER BY MIN(terms)")]
     os.makedirs(OUT, exist_ok=True)
-    bad = []
+    bad = []; cert = []; evid = []
     for k in knots:
         t = time.time()
         res = certify(k, [int(g) for g in a.q.split(',')], a.span_factor, not a.no_probe, not a.no_factor)
@@ -145,4 +165,8 @@ if __name__ == '__main__':
         line, ok = summary(res)
         print(line + "  (%.0fs)" % res['seconds'], flush=True)
         if not ok: bad.append(k)
-    print("\n%s" % ("every knot checked is consistent with Ahat minimal" if not bad else "CHECK: " + ' '.join(bad)))
+        elif res.get('certified_minimal'): cert.append(k)
+        else: evid.append(k)
+    print("\ncertified minimal (every lower order excluded at any degree): %s" % (' '.join(cert) or '-'))
+    print("order r-1 certified, lower orders only bounded-degree evidence: %s" % (' '.join(evid) or '-'))
+    if bad: print("CHECK: " + ' '.join(bad))
