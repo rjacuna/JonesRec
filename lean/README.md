@@ -469,16 +469,33 @@ proved is that their output, if correct, settles minimality.
   `ann_eq_span_of_remaining` ((M7) for 8_11 with only orders 1, 2, 3, 11, 12 left as hypotheses). The hypotheses are
   `PointwiseAnn f` (Â kills `f` at every `N` over `ℚ(q)`: the operator's own certificate, outside this layer) and a
   table of 13 values of `f` at `q = 2`. Generators: `lean/gen/k811/` (regenerate byte-identically).
+* `Sys/` (26 modules, about 9,400 lines) — **the complete Casoratian (system) search**: a finite certificate proves
+  that an operator `P ∈ ℚ(x)[E; x ↦ gx]` has no right factor of exact order `k`. A right factor `G` makes the
+  Plücker vector of `G` a hypergeometric solution of `Λ^k` of the companion system (`Pluecker.lean`), and that vector
+  determines `G` (`PlErase`). Its ratio `c_G = det C_G` is pinned down to finitely many classes: twisted edge
+  polynomials multiply (`Edge*`: `inForm_mul`, the q-analogue of Newton-polygon multiplicativity at 0 and ∞), the pole
+  order at 0 and the degree at ∞ of the Plücker vector are bounded by an elementary tropical bound with integral dual
+  certificates (`Trop`, `ValQ`), and at the finite singular orbits window unimodularity and crude Cauchy–Binet pole
+  bounds give the gauge normal form (`OrbitLA`, `OrbitVal`, `Gauge`, `OrbitCert`; no Smith theory). So a right factor
+  gives, for one class of the certificate, a nonzero polynomial vector of degree `≤ d` solving that class's system
+  (`Thm7`); reduced mod `p` it stays nonzero (`ModP`), and an orbit-evaluation matrix that is nonsingular mod `p` rules
+  it out (`OrbitEval`, `Witness`, `WitnessComp`). `no_rightFactor_of_system` (`System.lean`): from the integer
+  coefficient lists of `P`, a certificate in the format of `aj/MINCERT_FORMAT.md` with kernel-checked hints
+  (`SysHints`, `SysChecks`) and `SysFacts` (irreducibility of the orbit polynomials over `ℚ` and one divisibility per
+  orbit, not yet discharged in Lean for real data), `P` has no right factor of exact order `k`. `Discharge.lean`:
+  `Hs_of_noRightFactor` (order `s` of `Â_g` directly) and `Hs_of_cofactor` (through `Â_g = X R`). No adjoint anywhere:
+  order `r − 1` is order `r − 2` of the cofactor. On 8_11 the kernel has checked every non-witness part of the order-2
+  record and 3 of its 8 witnesses; the rest need less kernel memory per witness (see `out/l7/W3-review.md`).
 * `Pluecker.lean`, `Adj.lean` — for the next step: a right factor `G` of order `s` of `P` makes the Plücker vector of
   `G` a hypergeometric solution of `Λˢ` of the companion system, for every `s` (`projMat_mul_comp`, `pl_hyper`,
   `pl_first`, `det_comp`), which is the starting point of a complete Casoratian search with no adjoint; `Adj.lean` is
   the adjoint as an anti-homomorphism (`adj_mul`), kept as a fallback.
 
-Still hypotheses, not theorems: that the candidate lists the factor searches return are complete (qHyper, ore_algebra's
-`right_factors` with `aj/ore_patch.py`), the adjoint route that `certify_minimal.py` takes when `k > n − k`, and the
-per-knot data, so no knot's `Â` is certified minimal in Lean yet. The d-curvature exclusion needs neither of the first
+What is still missing for a knot's `Â` to be certified minimal in Lean: the per-knot certificate data for the system
+route, the `SysFacts` of each record, and kernel-cheap rank witnesses. The two assumptions of `certify_minimal.py`
+(completeness of ore_algebra's order-1 search and the adjoint route) are no longer needed: `Sys/` replaces both. The d-curvature exclusion needs neither of the first
 two, but it cannot reach every order: where the reduction mod `p` always has a factor (for `R(8_11)`, orders 1, 2, 10
-and 11 at every prime tried), only a characteristic-0 argument can exclude it. All 1,476 theorems in `Ore/` use only
+and 11 at every prime tried), only a characteristic-0 argument can exclude it. All 2,834 theorems in `Ore/` use only
 the three standard axioms.
 
 ## Building

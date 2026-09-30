@@ -14,6 +14,32 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.31.0 — Lean: the complete Casoratian search (no right factor of order k, from a finite certificate) — 2026-10-01
+
+**`lean/JonesRec/Ore/Sys/`** (26 modules, 9,394 lines; no `sorry`, no `native_decide`, no axioms beyond propext,
+Classical.choice and Quot.sound across all 2,834 theorems in `Ore/`; full build passes). The formal version of the
+system route of `aj/mincert.py`: `no_rightFactor_of_system` proves that `P ∈ ℚ(x)[E; x ↦ gx]` has no right factor of
+exact order `k` from the integer coefficients of `P`, a certificate in the `aj/MINCERT_FORMAT.md` format with
+kernel-checked hints, and `SysFacts` (orbit polynomials irreducible over `ℚ`, one `Φ₀` divisibility per orbit).
+- W1: the Plücker vector determines the factor (`pl_erase_eq`); `r_n Λ^k C` is polynomial; reduction mod `p` of the
+  class system (`ModP`); the orbit-evaluation rank witness (`OrbitEval`, `Witness`).
+- W2: twisted edge polynomials multiply at 0 and ∞ (`inForm_mul`, C's Theorem 5), their constants (`edgeData0`,
+  `edgeDataInf`); the tropical bounds with integral duals (`Trop`; 515 certificate cases checked by `decide +kernel`);
+  the finite-orbit gauge normal form from window unimodularity and crude pole bounds (`Gauge`, `OrbitCert`), with
+  orbit separation from irreducible normalised orbit polynomials; no Smith theory.
+- W3: Theorem 7 (`Thm7`), the class regeneration on lists (`Cert`, `Dec`; 1,075 classes, 0 mismatches with the
+  certificates), the bridges (`CertBridge`), the witness on lists equal to `witnessM` (`WitnessComp`), the headline
+  (`System`) and the M7 discharges `Hs_of_noRightFactor`, `Hs_of_cofactor` (`Discharge`).
+
+This replaces both assumptions the checker's ore-based route had (completeness of the order-1 search; the adjoint): the
+same theorem covers `k = 1` and `k = n − 1`. Built as a workflow of 11 agents (four pilots, a critic, three landing waves
+each independently reviewed; nothing blocking). Still to do for 8_11 in Lean: the certificate data for orders 1, 2, 3,
+11, 12, the `SysFacts` (irreducibility over `ℚ` from a Rabin certificate mod `p` needs a transfer lemma; the orbit
+polynomials of 8_11 have degree 66 and 82), and cheaper witnesses: one witness at `d = 30` took 4.7 GB in the kernel,
+and orders 1, 2, 12 need `d` up to 81, 74, 208.
+
+---
+
 ## v1.30.0 — Lean: order 10 of Â(8_11) excluded end to end — 2026-09-30
 
 The first order of a real knot's minimal annihilator excluded entirely in Lean. **`lean/JonesRec/Ore/ListPoly.lean`**:
