@@ -171,3 +171,5 @@ import JonesRec.Ore.QShiftPow
 import JonesRec.Ore.GaussP
 import JonesRec.Ore.DCurvGlue
 import JonesRec.Ore.Check.DCurv811
+import JonesRec.Ore.ListPoly
+import JonesRec.Ore.Check.K811.Order10

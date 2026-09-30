@@ -458,6 +458,17 @@ proved is that their output, if correct, settles minimality.
   `Check/DCurv811*.lean`: for one explicit `12 × 12` matrix `M` over `ZMod 89` (the d-curvature of the cofactor `R`
   of `Â(8_11)` at `q = 2`, `d = 11`, `x₀ = 19`, as computed in Sage), `charpoly M = (X + 47)² f₅ g₅` with `f₅`, `g₅`
   irreducible, so no divisor has degree 3, 4, 8 or 9. That `M` is the matrix of `R(8_11)` is not yet a Lean fact.
+* `ListPoly.lean`, `Check/K811/` — **the first order excluded end to end, for a real knot: order 10 of Â(8_11) at
+  q = 2.** `ListPoly` stores an operator as coefficient lists and checks polynomial identities in the kernel by
+  Kronecker substitution (one evaluation at `x = 2^K` with a proved coefficient bound, `eq_of_kron`; schoolbook list
+  products are far too slow in the kernel). `Check/K811` holds Â(8_11) (`Row00`–`Row13`, 457,100 coefficients), the
+  cofactor `R` at q = 2, the identity `C D · specAt 2 Â = X' · R` (`specAt_eq`), the link from `Check/DCurv811`'s
+  matrix to `R` (`hM`), the q = 1 certificate (`eps_natDegree`; `eps_divisors`: every divisor of `ε(Â)` of degree in
+  `(0, 13)` has degree in `{1, 2, 3, 10, 11, 12}`, via `M = 3` and a Rabin certificate mod 13), and the window.
+  Headlines: `Hs10`; `no_order10_rightFactor` (over `ℚ(q)`: no right factor of order 10 kills `f`);
+  `ann_eq_span_of_remaining` ((M7) for 8_11 with only orders 1, 2, 3, 11, 12 left as hypotheses). The hypotheses are
+  `PointwiseAnn f` (Â kills `f` at every `N` over `ℚ(q)`: the operator's own certificate, outside this layer) and a
+  table of 13 values of `f` at `q = 2`. Generators: `lean/gen/k811/` (regenerate byte-identically).
 * `Pluecker.lean`, `Adj.lean` — for the next step: a right factor `G` of order `s` of `P` makes the Plücker vector of
   `G` a hypergeometric solution of `Λˢ` of the companion system, for every `s` (`projMat_mul_comp`, `pl_hyper`,
   `pl_first`, `det_comp`), which is the starting point of a complete Casoratian search with no adjoint; `Adj.lean` is
@@ -467,7 +478,7 @@ Still hypotheses, not theorems: that the candidate lists the factor searches ret
 `right_factors` with `aj/ore_patch.py`), the adjoint route that `certify_minimal.py` takes when `k > n − k`, and the
 per-knot data, so no knot's `Â` is certified minimal in Lean yet. The d-curvature exclusion needs neither of the first
 two, but it cannot reach every order: where the reduction mod `p` always has a factor (for `R(8_11)`, orders 1, 2, 10
-and 11 at every prime tried), only a characteristic-0 argument can exclude it. All 1,007 theorems in `Ore/` use only
+and 11 at every prime tried), only a characteristic-0 argument can exclude it. All 1,476 theorems in `Ore/` use only
 the three standard axioms.
 
 ## Building

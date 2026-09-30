@@ -14,6 +14,29 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.30.0 — Lean: order 10 of Â(8_11) excluded end to end — 2026-09-30
+
+The first order of a real knot's minimal annihilator excluded entirely in Lean. **`lean/JonesRec/Ore/ListPoly.lean`**:
+operators as coefficient lists, and kernel checks of polynomial identities by Kronecker substitution (one evaluation
+at `x = 2^K`, with a proved coefficient bound, `eq_of_kron`, `kronCheck_spec`); schoolbook list products in the kernel
+took 174 s and 5 GB for one 280 × 280 product, Kronecker substitution a few seconds per identity.
+**`lean/JonesRec/Ore/Check/K811/`** (37 files, 12 MB, mostly generated data):
+- Â(8_11) as data (457,100 coefficients), `IntCoeffs`, exact order 13, `lc` and `tc` nonzero at `q = 2`;
+- the cofactor identity `C D · specAt 2 Â = X' · R` (14 Kronecker checks), `R` of exact order 12;
+- `hM`: the matrix of `Check/DCurv811` is the d-curvature of this `R` at `p = 89`, `d = 11`, `x₀ = 19`, so `R` has no
+  right factor of order 3, 4, 8 or 9 (`no_rightFactor_of_dcurv`);
+- the `q = 1` step: `ε(Â)` has degree 13 and every divisor of degree in `(0, 13)` has degree in `{1, 2, 3, 10, 11, 12}`
+  (`M = 3`, reduction mod 13, `(Y + 11)(Y + 2)² f₁₀` with `f₁₀` irreducible by a degree-10 Rabin certificate);
+- the window: `R f₂ ≠ 0`, from the table of values.
+
+Headlines (`JonesRec.Ore.Check.K811`): `Hs10`, `no_order10_rightFactor` (over `ℚ(q)`), `frequently_ne_zero`, and
+`ann_eq_span_of_remaining`, (M7) for 8_11 with only orders 1, 2, 3, 11, 12 left as hypotheses. Hypotheses:
+`PointwiseAnn f` (Â kills `f` at every `N` over `ℚ(q)`, the operator's own certificate) and 13 values of `f` at
+`q = 2`. No `sorry`, no `native_decide`; all 1,476 theorems in `Ore/` use only the three standard axioms; the full
+build passes. `lean/gen/k811/` regenerates the data byte-identically from the store and `R_8_11_g2.json`.
+
+---
+
 ## v1.29.0 — all 31 stored Â certified minimal at q = 2, by certificates an independent checker re-derives — 2026-09-30
 
 **`aj/mincert.py`** (generator) emits, per knot and per admissible order `m` (from the `q = 1` step), one certificate
