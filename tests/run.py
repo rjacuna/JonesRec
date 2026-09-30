@@ -9,7 +9,8 @@ Twelve layers, cheapest first:
   unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py); the runtime fix of
              ore_algebra 0.5's q-case right_factors that certify_minimal relies on: two regressions (one with a class
              of dimension 3), 0.5's doctests, a stress sample of known q-hypergeometric right factors including
-             classes of dimension > 1, the q in {2, 3, 5} guard (aj/test_ore_patch.py)
+             classes of dimension > 1, the q in {2, 3, 5} guard (aj/test_ore_patch.py); certify_minimal's windows:
+             a nonzero value counts only past the last power-of-g root of tc(Q) (aj/test_certify_window.py)
   pretty     the E, Q pretty-printer: cyclotomic factors found exactly, known printed forms, and every stored operator
              up to 5000 q-monomials printed in each style and read back equal (aj/test_pretty.py; run it without
              --max-terms for all of them)
@@ -71,7 +72,7 @@ ap.add_argument('--skip-lean', action='store_true', help='skip the comparisons w
 a = ap.parse_args()
 cols = [str(n) for n in range(1, a.colours + 1)]
 
-layers = [('unit', [['aj/test_pmbasis.py'], ['aj/test_ore_patch.py']]), ('pretty', ['aj/test_pretty.py', '--max-terms', '5000']),
+layers = [('unit', [['aj/test_pmbasis.py'], ['aj/test_ore_patch.py'], ['aj/test_certify_window.py']]), ('pretty', ['aj/test_pretty.py', '--max-terms', '5000']),
           ('solver', ['aj/test_qhsolve.py']), ('pipeline', ['aj/test_pipeline.py'])]
 if not a.quick:
     layers += [('tlrank', ['skein/test_tl_rank.py']),

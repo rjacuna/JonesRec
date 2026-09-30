@@ -510,6 +510,9 @@ Garoufalidis–Koutschan procedure (AGT 13 (2013)): the q = 1 Newton-polygon arg
 right factor to an L-degree of a divisor of ε(Â), the order-1 right-factor search on Â excludes order 1, and exterior
 powers exclude middle orders where affordable. With it, 28 of the 31 stored Â are certified minimal at every order
 and degree; 7_7, 8_5 and 8_11 remain open (orders {4, 5}, {3..8}, {3, 10, 11}).
+The same day the Lean formalisation (`lean/JonesRec/Ore/`, v1.27.0) showed that "R does not kill J" and "E − a does
+not kill J" need a nonzero value past the last zero of the trailing coefficient of the recurrence the value sequence
+satisfies; the checker now requires that, and no verdict changed.
 
 The solver certifies that its Â annihilates J and that no SMALLER BOX holds one. That is not minimal order: a
 lower-order annihilator of another shape, or of higher degree, lies outside every box looked at. The minimal order

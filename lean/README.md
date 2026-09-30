@@ -402,8 +402,48 @@ Lean, and classical: that the Kauffman–Lins skein invariant is the Reshetikhin
 (Kauffman–Lins, Kirby–Melvin), and that it is a knot invariant. (That the relations of `Cat.lean` are complete is
 now proved: `TL/Complete.lean`.) The
 q-holonomic solver (`aj/`), which finds recurrences for these sequences, is a separate stage with its own correctness
-argument (exact certificates) and is not part of this formalisation. Only the rational reconstruction it uses is
-proved here, as a statement about numbers (`Recon/Wang.lean`).
+argument (exact certificates), and its search is not part of this formalisation. The rational reconstruction it uses
+is proved here, as a statement about numbers (`Recon/Wang.lean`), and so is the criterion by which a recurrence it
+found is shown to be the minimal one (`Ore/`, below).
+
+### `Ore/`: the minimal annihilator of an integral q-holonomic sequence
+
+`f : ℕ → ℤ[q^±]` is a sequence of integral Laurent polynomials, such as the coloured Jones polynomials, and `Â` an
+operator in `Dq = ℚ(q)(x)[E; x ↦ qx]` with coefficients in `ℤ[q][x]` that kills it. Is `Â` the minimal annihilator?
+`JonesRec/Ore/` reduces that to finitely many facts about `Â` at `q = 1` and at rational `q = g`, which
+`aj/certify_minimal.py` computes. Neither the search for `Â` nor the factor searches at `q = g` are formalised; what is
+proved is that their output, if correct, settles minimality.
+
+* `Skew.lean`, `Ann.lean`, `QShift.lean` — Ore polynomials as Mathlib's `SkewPolynomial` over `ℚ(q)(x)` (`Dq`) and,
+  at `q = g`, over `ℚ(x)` (`Dg g`); exact order (`ExactOrd`), right division, no zero divisors. `ann_eq_span`: an
+  annihilator of minimal order generates the annihilator left ideal, and every annihilator is a left multiple of it
+  (`rightDvd_of_minimal`); `ann_eq_span_of_no_rightFactor`: it is enough that no right factor of `Â` of lower order
+  kills `f`.
+* `Germ.lean`, `Seq.lean` — germs of sequences at infinity as a module over the Ore ring (`E` shifts, `x` acts as
+  `qᴺ`), for every `q` that is neither zero nor a root of unity (`QGeneric`); `germQ f`, the values `fAt g f` at
+  `q = g`, and `germ_ne_zero_of_window`: one nonzero value past the last zero of the trailing coefficient of a
+  recurrence the sequence satisfies proves its germ nonzero.
+* `Gauss.lean`, `GaussQ.lean`, `Reduce.lean` — a Gauss lemma for Ore polynomials under reduction, and the two
+  reductions. (M4) `no_rightFactor_of_spec`: if `lc(Â)` does not vanish at `q = g`, a right factor of `Â` of exact
+  order `s` that kills `f` specialises to a right factor of `Â_g` of order `s` that kills `f_g`. (M5)
+  `rightFactor_order_dvd_eps`: if `ε(Â) = Â|_{q=1} ∈ ℚ(M)[L]` keeps degree `r`, the order of a right factor is the
+  degree of a divisor of `ε(Â)` (Garoufalidis–Koutschan, AGT 13 (2013), Prop. 4.3).
+* `Divisors.lean` — the admissible orders: subset sums of the degrees in a factorisation of `ε(Â)` into irreducibles.
+* `Casoratian.lean`, `ExtPow.lean` — Cauchy–Binet (not in Mathlib), Casoratians, their first-order law and their
+  Plücker expansion. (M6) `extPow_rightFactor`: if `P` has a right factor of exact order `s` and `W` kills the
+  Casoratian of every `s` solutions of `P`, then `W` has an order-1 right factor (Bronstein–Petkovšek).
+  `extPowAnn_of_vec` proves that hypothesis on `W` from one vector identity over `ℚ(x)` built from `P`'s companion
+  matrix, so no exterior-power algorithm has to be trusted. `not_smul_of_leftFactor_extPow` is the cofactor route
+  (`Â_g = X R` with `X` of order 1 and `R f_g ≠ 0`; Garoufalidis–Koutschan, Thm. 4.8).
+* `Minimal.lean` — (M7) `ann_eq_span_of_certificates`: `ann(f) = Dq · Â` when `f` is not eventually zero, `ε(Â)` has
+  degree `r`, and for every admissible order `s` there is a `g s ∈ ℚ \ {0, ±1}` with `lc(Â)` nonzero there such
+  that no right factor of `Â_{g s}` of exact order `s` kills `f_{g s}`. Discharge lemmas derive that last hypothesis
+  from a complete list of order-1 candidates, a complete list of order-`s` factors, or an exterior power.
+
+Still hypotheses, not theorems: that the candidate lists the factor searches return are complete (qHyper, ore_algebra's
+`right_factors` with `aj/ore_patch.py`), the adjoint route that `certify_minimal.py` takes when `k > n − k`, and the
+per-knot data, so no knot's `Â` is certified minimal in Lean yet. All 427 theorems in `Ore/` use only the three
+standard axioms.
 
 ## Building
 

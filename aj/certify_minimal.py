@@ -27,7 +27,8 @@ q^N-degree than Ahat) is covered.
       space of first-order right factors) is tested whole: the lclm of its basis must not kill J_g.
   order r-1, ANY degree.  Y_g would be an order-1 LEFT factor, i.e. an order-1 right factor of the adjoint.  For each
       class (it must be one-dimensional: a larger class is a projective family of left factors and is flagged, not
-      silently reduced to its first member) the cofactor R (Ahat_g = X R) is applied to J_g; it must not vanish.
+      silently reduced to its first member) the cofactor R (Ahat_g = X R) is applied to J_g; it must not vanish
+      past its window (below).
       Each X is typed by eps(X) ~ L - (sign) M^delta; the abelian factor shows up as L - 1.
   orders 2..r-2, ANY degree (GK Thm 4.8).  Take one left factor X whose cofactor R has R J_g = h != 0.  In the module
       D / D A_g, D R [1] is nonzero and killed by X, so gcrd(A_g, R) has order m - 1: R has a right factor G of
@@ -37,6 +38,12 @@ q^N-degree than Ahat) is covered.
       default 21, and --ext-seconds) and searched; no order-1 right factor excludes m.  k = 1 is Ahat_g's own
       order-1 search when that found nothing.  Without such an X the same is done with Ahat_g itself and k = m.
       Admissible orders beyond the cap are reported OPEN, not excluded.
+  Windows.  "does not kill J_g" is a statement about the whole tail of a sequence v (v = (E - a) J_g at order 1,
+      v = R J_g at order r - 1 and for the cofactor used at orders 2..r-2), and the honest values are finitely many.
+      v satisfies Q v = 0 with Q the left quotient (Ahat_g = Q P, P the tested factor; Q cleared of denominators), so
+      a zero tail runs backwards to zero at every index past the last root g^k of tc(Q).  A nonzero value counts only
+      past that index (lean/JonesRec/Ore/Seq.lean, germ_ne_zero_of_window); before 2026-09-30 any nonzero value
+      counted.  A factor with nonzero values only before its window excludes nothing and is flagged.
 
 Everything rests on right_factors(order=1) being complete.  ore_algebra 0.5's q-case function is NOT (it misses
 factors whose local data at 0 or oo has x^gamma growth; up to 2026-09-30 this script used it unpatched, so its
@@ -197,16 +204,40 @@ def eps_step(u, knot=None, kind='A'):
 # ----------------------------------------------------------------------------------------------------------------------
 # the searches at q = g
 # ----------------------------------------------------------------------------------------------------------------------
+def last_power_root(p, g):
+    """The largest k >= 0 with p(g^k) = 0 (exact, g an integer > 1), or None; -1 means p = 0 (no window)."""
+    if p == 0: return -1
+    g = int(g); last = None
+    for rt, _ in p.roots(QQ):
+        if rt < 1 or rt.denominator() != 1: continue
+        n = int(rt); k = 0
+        while n % g == 0: n //= g; k += 1
+        if n == 1: last = k if last is None else max(last, k)
+    return last
+
+
+def window_test(L, P, s, g):
+    """v = P J_g for a right factor P of L_g: whether v has a nonzero value past the last root index of tc(Q),
+    Q = the left quotient L_g = Q P with denominators cleared on the left (Q P = d L_g, so Q v = d (L_g J_g) = 0
+    pointwise: a zero tail of v runs backwards to zero at every index past that root)."""
+    P = poly(P); Q, rem = L.quo_rem(P)
+    v = apply_op(P, s, g)
+    rec = {'kills_J': all(x == 0 for x in v), 'windows': len(v)}
+    if rem != 0:
+        rec.update({'window_start': None, 'nonzero_past_window': False, 'note': 'not a right factor'}); return rec
+    last = last_power_root(poly(Q)[0], g)
+    if last == -1:
+        rec.update({'window_start': None, 'nonzero_past_window': False, 'note': 'tc of the left quotient is 0'}); return rec
+    k1 = 0 if last is None else last + 1
+    rec.update({'window_start': k1, 'nonzero_past_window': any(x != 0 for x in v[k1:])})
+    return rec
+
+
 def order0_test(L, s, g):
     """No order-0 annihilator: some honest s[k] != 0 at an index past the last k with tc(L_g)(g^k) = 0."""
-    import math
-    tc = L[0]; ks = []
-    for rt, _ in tc.roots(QQ):
-        if rt >= 1:
-            k = int(round(math.log(float(rt)) / math.log(float(g))))
-            if g ** k == rt: ks.append(k)
-    k1 = max(ks) + 1 if ks else 0
-    return {'last_tc_root_index': k1 - 1 if ks else None, 'excluded': any(v != 0 for v in s[k1:])}
+    last = last_power_root(L[0], g)
+    k1 = 0 if last is None else last + 1
+    return {'last_tc_root_index': last, 'excluded': last != -1 and any(v != 0 for v in s[k1:])}
 
 
 def class_guard(F):
@@ -224,11 +255,12 @@ def right1_test(L, s, g):
     t = time.time(); F = L.right_factors(order=1); groups = []
     for grp in F:
         Lc = grp[0] if len(grp) == 1 else grp[0].lclm(*grp[1:])
-        groups.append({'dim': len(grp), 'exact': all(L % f == 0 for f in grp),
-                       'kills_J': all(v == 0 for v in apply_op(Lc, s, g))})
+        G = {'dim': len(grp), 'exact': all(L % f == 0 for f in grp)}
+        G.update(window_test(L, Lc, s, g))
+        groups.append(G)
     guard = class_guard(F)
     return {'groups': groups, 'guard': guard,
-            'excluded': not guard['suspect'] and all(G['exact'] and not G['kills_J'] for G in groups),
+            'excluded': not guard['suspect'] and all(G['exact'] and G['nonzero_past_window'] for G in groups),
             'none_found': not groups, 'seconds': time.time() - t}
 
 
@@ -246,17 +278,18 @@ def factor_test(L, s, g):
         f = grp[0]
         G, rem = La.quo_rem(f)
         R = G.adjoint(); X, rem2 = L.quo_rem(R)
-        h = apply_op(R, s, g)
+        w = window_test(L, R, s, g)
         delta, sign = eps_type(X, g)
         lf = {'dim': 1, 'exact': bool(rem == 0 and rem2 == 0 and X.order() == 1 and R.order() == L.order() - 1),
-              'R_degree': degop(R), 'R_kills_J': all(v == 0 for v in h), 'windows': len(h),
+              'R_degree': degop(R), 'R_kills_J': w['kills_J'], 'windows': w['windows'],
+              'R_window_start': w['window_start'], 'R_nonzero_past_window': w['nonzero_past_window'],
               'eps_X': 'L %s %s' % ('-' if sign > 0 else '+', '1' if delta == 0 else 'M^%d' % delta)}
         out['left_factors'].append(lf)
-        if Rkeep is None and lf['exact'] and not lf['R_kills_J']: Rkeep = poly(R)
+        if Rkeep is None and lf['exact'] and lf['R_nonzero_past_window']: Rkeep = poly(R)
     out['seconds'] = time.time() - t
     out['guard'] = class_guard(F)
     out['order_r_minus_1_excluded'] = not out['guard']['suspect'] and \
-        all(lf['exact'] and not lf['R_kills_J'] for lf in out['left_factors'])
+        all(lf['exact'] and lf.get('R_nonzero_past_window') for lf in out['left_factors'])
     return out, Rkeep
 
 
@@ -338,6 +371,8 @@ def certify(knot, qs, span_factor, probe=True, factor=True, kind='A', use_eps=Tr
             if 1 in excluded or any(2 <= m <= r - 2 for m in adm):
                 qt['right_order1'] = right1_test(L, s, g)
                 if any(G['kills_J'] for G in qt['right_order1']['groups']): killers.append('q=%s: an order-1 right factor kills the values' % g)
+                if any(not G['kills_J'] and not G['nonzero_past_window'] for G in qt['right_order1']['groups']):
+                    flags.append('q=%s: an order-1 right factor is nonzero on the values only before its window' % g)
                 if qt['right_order1']['guard']['suspect']:
                     flags.append('q=%s: right1 returned a class of dimension > 1 or overlapping classes (%s)' % (g, qt['right_order1']['guard']))
                 if ok_g and 1 in excluded and qt['right_order1']['excluded']: excluded[1].append(str(g))
@@ -346,6 +381,8 @@ def certify(knot, qs, span_factor, probe=True, factor=True, kind='A', use_eps=Tr
             ft['order_r_minus_1_excluded'] = ft['order_r_minus_1_excluded'] and sane
             res['factor_tests'].append(ft)
             if any(lf.get('R_kills_J') for lf in ft['left_factors']): killers.append('q=%s: a cofactor R kills the values' % g)
+            if any(lf.get('R_kills_J') is False and not lf.get('R_nonzero_past_window') for lf in ft['left_factors']):
+                flags.append('q=%s: a cofactor R is nonzero on the values only before its window' % g)
             if any(lf['dim'] != 1 for lf in ft['left_factors']): flags.append('q=%s: a left-factor class of dimension > 1' % g)
             elif ft['guard']['suspect']: flags.append('q=%s: left1 returned overlapping classes (%s)' % (g, ft['guard']))
             if ok_g and r - 1 in excluded and r - 1 >= 1 and ft['order_r_minus_1_excluded']: excluded[r - 1].append(str(g))
@@ -383,9 +420,11 @@ def summary(res):
         bits = []
         if 'right_order1' in qt:
             gr = qt['right_order1']['groups']
-            bits.append('right1: %s' % ('none' if not gr else '%d class(es), %s' % (len(gr), 'none kills' if qt['right_order1']['excluded'] else 'ONE KILLS')))
+            why = ('none kills' if qt['right_order1']['excluded'] else 'ONE KILLS' if any(G['kills_J'] for G in gr)
+                   else 'nonzero only before a window' if any(not G.get('nonzero_past_window') for G in gr) else 'suspect classes')
+            bits.append('right1: %s' % ('none' if not gr else '%d class(es), %s' % (len(gr), why)))
         lfs = ft['left_factors']
-        bits.append('left1: %s' % ('none' if not lfs else ', '.join('eps(X)=%s R deg %s%s' % (lf.get('eps_X'), lf.get('R_degree'), ' KILLS' if lf.get('R_kills_J') else '') for lf in lfs)))
+        bits.append('left1: %s' % ('none' if not lfs else ', '.join('eps(X)=%s R deg %s%s' % (lf.get('eps_X'), lf.get('R_degree'), ' KILLS' if lf.get('R_kills_J') else ' (nonzero only before its window)' if lf.get('R_kills_J') is False and not lf.get('R_nonzero_past_window') else '') for lf in lfs)))
         for m, e in sorted(qt.get('exterior', {}).items(), key=lambda t: int(t[0])):
             bits.append('m=%s %s: %s' % (m, e['operator'], 'excluded' if e.get('excluded') else e.get('note', 'open')))
         parts.append("q=%s: %s" % (qt['q'], '; '.join(bits)))
