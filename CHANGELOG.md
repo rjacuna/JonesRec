@@ -14,6 +14,30 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.26.0 — minimality certified for 28 of 31 knots: a fixed ore_algebra search and the Garoufalidis–Koutschan procedure — 2026-09-30
+
+**`aj/ore_patch.py`.** A runtime patch for ore_algebra 0.5's q-case `right_factors(order=1)`, which is incomplete as
+shipped: the local data at x = 0 and ∞ use the Newton-edge polynomial without the twist `c_b q^(γ·C(b,2))`, the merge at
+infinity ignores γ, and the pruning over-counts when a class of solutions has dimension ≥ 2 (at q = 2, stock 0.5
+returns nothing for `(Q − 3x).lclm(Q − 5x)`). `install()` refuses any other ore_algebra version or changed source, and
+the patched search accepts only q ∈ {2, 3, 5}, where `aj/test_ore_patch.py --full` checks 996 operators: 0 missed
+factors, 0 non-factors, 0 overlapping classes.
+
+**`aj/certify_minimal.py`.** Every step a certificate rests on: lc and tc of Â nonzero at q = g; order 0 and the
+order-1 right-factor search on Â; the order-1 left-factor search (order r − 1); the q = 1 step of Garoufalidis and
+Koutschan (after removing the content, the q = 1 Newton polygon is horizontal, and a right factor's order is an L-degree
+of a divisor of ε(Â), factored in ℚ[M, L]); exterior powers of the cofactor R and of its adjoint for middle orders
+(up to binomial 21); a guard that turns a search with an overlapping or higher-dimensional class into CHECK. Factors
+over ℚ at q = g suffice, because the minimal annihilator of a sequence in ℤ[q^±] is defined over ℚ(q)(x). Also
+`--kind C` for Ĥ (Habiro values computed exactly from the honest J).
+
+**Results.** 28 of 31 stored Â are MINIMAL at every order and degree (7_4 in 28 s, through ∧²R and ∧²R* at q = 2, as
+Garoufalidis–Koutschan do it by hand). Open: 7_7 (orders 4, 5), 8_5 (3–8), 8_11 (3, 10, 11). Ĥ: 26 of 31
+certified; 8_5, 8_6, 8_9, 8_11, 8_13 have open middle orders beyond the exterior-power cap, and none has an order-1
+right or left factor. This supersedes v1.25.0's "(today r <= 2)", which also rested on the unpatched search.
+
+---
+
 ## v1.25.0 — operators printed in Garoufalidis' E, Q notation; the minimality checker separates proof from evidence — 2026-09-30
 
 **`aj/pretty.py`.** A q-holonomic operator is printed as `Σ_b a_b(Q, q) E^b` with `(Ef)(N) = f(N+1)`, `(Qf)(N) = q^N f(N)`,

@@ -6,7 +6,10 @@
 
 Twelve layers, cheapest first:
 
-  unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py)
+  unit       the solver's polynomial arithmetic and grouped storage (aj/test_pmbasis.py); the runtime fix of
+             ore_algebra 0.5's q-case right_factors that certify_minimal relies on: two regressions (one with a class
+             of dimension 3), 0.5's doctests, a stress sample of known q-hypergeometric right factors including
+             classes of dimension > 1, the q in {2, 3, 5} guard (aj/test_ore_patch.py)
   pretty     the E, Q pretty-printer: cyclotomic factors found exactly, known printed forms, and every stored operator
              up to 5000 q-monomials printed in each style and read back equal (aj/test_pretty.py; run it without
              --max-terms for all of them)
@@ -68,7 +71,7 @@ ap.add_argument('--skip-lean', action='store_true', help='skip the comparisons w
 a = ap.parse_args()
 cols = [str(n) for n in range(1, a.colours + 1)]
 
-layers = [('unit', ['aj/test_pmbasis.py']), ('pretty', ['aj/test_pretty.py', '--max-terms', '5000']),
+layers = [('unit', [['aj/test_pmbasis.py'], ['aj/test_ore_patch.py']]), ('pretty', ['aj/test_pretty.py', '--max-terms', '5000']),
           ('solver', ['aj/test_qhsolve.py']), ('pipeline', ['aj/test_pipeline.py'])]
 if not a.quick:
     layers += [('tlrank', ['skein/test_tl_rank.py']),
@@ -85,11 +88,14 @@ if not a.quick:
 fails = []
 for name, cmd in layers:
     t = time.time()
-    r = subprocess.run(['sage', '-python'] + cmd, cwd=ROOT, capture_output=True, text=True)
-    out = '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'Warning' not in l and 'warn' not in l.lower())
-    # grade on the exit code and explicit failure words.  'False' as a substring used to fail a layer, which
-    # meant a test could not legitimately print a False anywhere -- and a silent test passed by saying nothing.
-    bad = r.returncode != 0 or 'FAILED' in out or 'DIFFERS' in out or 'SOME IDENTITIES FAILED' in out
+    out = ''; bad = False
+    for c in (cmd if isinstance(cmd[0], list) else [cmd]):          # a layer may run several scripts
+        r = subprocess.run(['sage', '-python'] + c, cwd=ROOT, capture_output=True, text=True)
+        o = '\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'Warning' not in l and 'warn' not in l.lower())
+        # grade on the exit code and explicit failure words.  'False' as a substring used to fail a layer, which
+        # meant a test could not legitimately print a False anywhere -- and a silent test passed by saying nothing.
+        bad = bad or r.returncode != 0 or 'FAILED' in o or 'DIFFERS' in o or 'SOME IDENTITIES FAILED' in o
+        out = (out + '\n' + o).strip()
     print("[%-8s] %-7s %5.0fs   %s" % (name, 'FAIL' if bad else 'ok', time.time() - t,
                                        out.strip().splitlines()[-1][:90] if out.strip() else ''))
     if bad:

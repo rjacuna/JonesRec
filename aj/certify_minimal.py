@@ -1,63 +1,133 @@
 """Is a certified Ahat the MINIMAL annihilator of J?  The solver finds the smallest box holding an operator, which is
 not a proof of minimal order: a lower-order annihilator of a different shape, or of higher degree, lies outside every
-box it looked at.  This certifies what can be certified, per knot.
+box it looked at.  This certifies what can be certified, per knot, by the procedure of Garoufalidis and Koutschan
+(Irreducibility of q-difference operators and the knot 7_4, AGT 13 (2013) 3261-3286; NOTES.md section 11).
 
-Over K = Q(q, q^N) the annihilators of J form a left principal ideal, so if Ahat (order r) is not minimal then
-Ahat = Y * A_min with Y of order >= 1.  Two tests, one per gap:
+Over K = Q(q, x), x = q^N, the annihilators of J form a principal left ideal K[Q] A_min, so if Ahat (order r) is not
+minimal then Ahat = Y A_min with ord A_min = m < r: A_min is a RIGHT factor of Ahat that kills J.  Every m in 0..r-1
+has to be excluded.  The degree of A_min never enters any step below, so desingularisation (a right factor of larger
+q^N-degree than Ahat) is covered.
 
-  order r - 1, ANY degree.  If A_min had order r - 1, Y would be an order-1 LEFT factor of Ahat and A_min its right
-      cofactor.  Specialised at q = g, the order-1 left factors are the adjoint's order-1 right factors, i.e. its
-      q-hypergeometric solutions, which ore_algebra finds completely (van Hoeij-style local data, so the search stays
-      small even when the leading and trailing coefficients have many factors).  For each left factor X the right
-      cofactor R is computed, Ahat = X * R is checked exactly, and R is applied to the honest J values at q = g: if
-      no R kills J, J has no annihilator of order r - 1 at q = g.  A generic one would specialise to one (clear its
-      denominators, make it primitive over Z[q]), so this also excludes it over Q(q).  Each X is typed by the
-      q -> 1 limit of its ratio -a/b (X = a + b E): a degree difference delta in x = q^N and a sign give
-      eps(X) ~ L - (sign) M^delta, so an X carrying the abelian factor shows up as L - 1.
-  orders < r, bounded degree (EVIDENCE, not a proof).  One nullspace at a point for an order-(r - 1) RECTANGLE box,
-      every cell (b, j) with b <= r - 1 and 0 <= j <= span: it holds every operator of order <= r - 1 whose q^N-degree
-      span is at most `span`, of any shape, so dimension 0 excludes them all.  Inside Ahat's own degree span this adds
-      nothing: the solver's one-dimensional kernel at order r already excludes every lower-order operator in its box
-      (it would be a second kernel vector).  What the rectangle adds is the part beyond that span, and that is not a
-      proof of minimality: a right factor A_min of Ahat = Y * A_min can have LARGER q^N-degree than Ahat, because Y can
-      cancel apparent singularities of A_min (desingularization; Chen, Jaroschek, Kauers, Singer, ISSAC 2013, for
-      Ore operators including q-shifts).  Lower orders at unbounded degree remain open unless the cofactors are
-      irreducible (8_11: an annihilator of order m <= r - 2 would force R to have a right factor of order m - 1; see
-      NOTES.md 10.3).
+  Specialisation at q = g.  All searches run on Ahat_g, Ahat at q = g, over Q(x).  If lc(Ahat) and tc(Ahat) do not
+      vanish at q = g (checked and recorded), a factorisation Ahat = Y A_min over Q(q, x), with Y, A_min made
+      primitive with respect to (q - g) (completely prime in Q[q, x][Q]; the quotient is a domain), specialises to
+      Ahat_g = Y_g A_g with the same orders, and A_g kills J_g, which is not zero.  So one q = g suffices; a second is a
+      cross-check.  g must be 2, 3 or 5: the right-factor search is only trusted there (aj/ore_patch.py).
+  q -> 1 (GK Lemma 4.2, Prop. 4.3).  v = the (q-1)-adic valuation.  GK's hypothesis: P(1, M, L) is well defined and
+      a_0(1, M) a_r(1, M) != 0, i.e. after dividing out the content (q-1)^vmin, every coefficient a_b has v >= 0 and
+      v(a_0) = v(a_r) = 0: the Newton polygon at q = 1 is the horizontal segment [0, r] x 0.  Then by Lemma 4.2
+      (Newton polygons add under products) every factorisation Ahat = Y G reduces to eps(Ahat) = eps(Y) eps(G) in
+      Q(M)[L] with deg_L eps(G) = ord G.  So ord A_min is the L-degree of a divisor of eps(Ahat): a subset sum of the
+      L-degrees of its irreducible factors over Q (with multiplicity).  Only these ADMISSIBLE orders are searched.
+      (Here M = x = q^N; aj/check_aj.py's M^2 convention is used only for recording the AJ orientation.)
+  order 0.  An order-0 annihilator would make J_g eventually zero; running Ahat_g backwards from a zero tail gives zero
+      at every index past the last root g^k of tc(Ahat_g), so one nonzero honest value there excludes it.
+  order 1, ANY degree.  An order-1 A_g is an order-1 right factor of Ahat_g with J_g as a solution: J_g would lie in the
+      span of one class of q-hypergeometric solutions returned by right_factors(order=1).  Every class (a basis of a
+      space of first-order right factors) is tested whole: the lclm of its basis must not kill J_g.
+  order r-1, ANY degree.  Y_g would be an order-1 LEFT factor, i.e. an order-1 right factor of the adjoint.  For each
+      class (it must be one-dimensional: a larger class is a projective family of left factors and is flagged, not
+      silently reduced to its first member) the cofactor R (Ahat_g = X R) is applied to J_g; it must not vanish.
+      Each X is typed by eps(X) ~ L - (sign) M^delta; the abelian factor shows up as L - 1.
+  orders 2..r-2, ANY degree (GK Thm 4.8).  Take one left factor X whose cofactor R has R J_g = h != 0.  In the module
+      D / D A_g, D R [1] is nonzero and killed by X, so gcrd(A_g, R) has order m - 1: R has a right factor G of
+      order k = m - 1.  The Casoratian of a basis of Sol(G) is q-hypergeometric, so the exterior power ext^k R has an
+      order-1 right factor; equivalently, R = H G with ord H = n - k (n = r - 1) makes ext^(n-k) of the adjoint R*
+      have one.  The smaller of the two is built (ore_algebra's exterior_power, capped at binomial(n, k) <= --ext-cap,
+      default 21, and --ext-seconds) and searched; no order-1 right factor excludes m.  k = 1 is Ahat_g's own
+      order-1 search when that found nothing.  Without such an X the same is done with Ahat_g itself and k = m.
+      Admissible orders beyond the cap are reported OPEN, not excluded.
 
-Status per knot: 'MINIMAL (certified)' when every lower order is excluded at any degree, i.e. r <= 2 (the only lower
-order is r - 1) and the factor test excludes it at every q tried; 'order r-1 certified, lower orders bounded-degree
-evidence' when the factor test and the rectangle both pass for r >= 3; 'CHECK' otherwise.
+Everything rests on right_factors(order=1) being complete.  ore_algebra 0.5's q-case function is NOT (it misses
+factors whose local data at 0 or oo has x^gamma growth; up to 2026-09-30 this script used it unpatched, so its
+earlier "no factor found" verdicts were unproven); aj/ore_patch.py fixes it at run time and refuses other versions.
+A first version of the patch also lost factors after a find that returned nested classes (count-based pruning; fixed
+the same day).  As a guard, a search that returned a class of dimension > 1, or classes whose lclm has order below
+their total dimension (overlap), does not exclude anything: the knot is flagged CHECK.  A search that returned nothing
+is not affected (the pruning only acts after a find).
 
-Nothing here changes the store; results go to out/certify_minimal/<knot>.json and a summary line per knot.
+Status per knot: 'MINIMAL (certified)' when every admissible order m < r (0 included) is excluded at some q = g
+whose specialisation hypotheses hold; 'open orders {...}' otherwise (the minimal order is not any of the excluded
+ones: "not r - 1" means no right factor of order r - 1 kills J, not "no annihilator of order r - 1" -- left multiples
+Q^j A_min of a lower-order A_min are annihilators of order r - 1 that do not divide Ahat on the right); 'CHECK' when
+Ahat_g does not kill the honest values, a factor kills them, or a search returned a class that is not one-dimensional
+or overlapping classes.
+  Evidence, not proof: the order-(r-1) rectangle probe (one nullspace at a point for every operator of order <= r-1
+and q^N-degree span <= span, of any shape), kept as before.
 
-    sage -python aj/certify_minimal.py [KNOT ...] [--q 2,3] [--span-factor 2] [--no-probe] [--no-factor]
+--kind C runs the same procedure on rec_C, the recursion of the Habiro coefficients C(k) (out/qholo/<knot>_recC.json,
+the store's kind 'C'), with C(k) at q = g obtained exactly from the honest J values by the Habiro transform
+J(N) = sum_{k<N} C(k) sigma_k(N), sigma_k(N) = prod_{j=1..k} (q^N + q^-N - q^j - q^-j), and x = q^k.
+
+Nothing here changes the store; results go to out/certify_minimal/<knot>.json (<knot>_C.json for rec_C) and a summary
+line per knot.
+
+    sage -python aj/certify_minimal.py [KNOT ...] [--q 2,3] [--kind A|C] [--span-factor 2] [--no-probe] [--no-factor]
+                                       [--no-eps] [--no-ext] [--ext-cap 21] [--ext-seconds 1200] [--cross-check]
 """
-import sys, os, json, time, argparse
+import sys, os, json, time, argparse, itertools, signal
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
-from sage.all import QQ, PolynomialRing
+from sage.all import QQ, ZZ, PolynomialRing, binomial
 from ore_algebra import OreAlgebra
+import ore_patch
+ore_patch.install()                              # before ANY right_factors call: 0.5's q-case search misses factors
 import qhsolve as qh
 from jdb import JDB
 from qholo import load_J, load_recC, JonesSequence
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'out', 'certify_minimal')
+GK = 'Garoufalidis-Koutschan, AGT 13 (2013)'
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# operators and sequences at q = g
+# ----------------------------------------------------------------------------------------------------------------------
+def coeffs_at(u, g):
+    """[a_b(g, x)] for b = 0..r: the q^N-coefficients of u = {(b, j, e): c} at q = g, as polynomials in x."""
+    Rx = PolynomialRing(QQ, 'x'); x = Rx.gen()
+    order = max(b for (b, j, e) in u); emin = min(e for (b, j, e) in u)
+    co = [Rx(0)] * (order + 1)
+    for (b, j, e), c in u.items(): co[b] += c * g ** (e - emin) * x ** j
+    return co
 
 
 def operator_at(u, g):
     """Ahat specialised at q = g, as an ore_algebra q-recurrence operator in x = q^N (coefficients over Q)."""
-    Rx = PolynomialRing(QQ, 'x'); x = Rx.gen()
+    ore_patch.check_q(g)
+    co = coeffs_at(u, g); Rx = co[0].parent(); x = Rx.gen()
     A = OreAlgebra(Rx, ('Q', {x: g * x}, {})); E = A.gen()
-    order = max(b for (b, j, e) in u); emin = min(e for (b, j, e) in u)
-    co = [Rx(0)] * (order + 1)
-    for (b, j, e), c in u.items(): co[b] += c * g ** (e - emin) * x ** j
-    return sum(co[b] * E ** b for b in range(order + 1))
+    return sum(co[b] * E ** b for b in range(len(co)))
 
 
 def apply_op(op, s, g):
     cs = [op[i] for i in range(op.order() + 1)]
     return [sum(cs[i](g ** k) * s[k + i] for i in range(len(cs))) for k in range(len(s) - op.order())]
+
+
+def poly(P):
+    """An ore operator with polynomial coefficients (clear denominators on the left: same right factors)."""
+    return P.numerator() if hasattr(P, 'numerator') else P
+
+
+def degop(P):
+    P = poly(P)
+    return int(max(P[i].degree() for i in range(P.order() + 1)))
+
+
+def J_at(J, g):
+    return [sum(QQ(c) * g ** e for e, c in Jn.items()) for Jn in J]
+
+
+def habiro_at(Jg, g):
+    """C(0..n-1) at q = g, exactly, from J(1..n) at q = g (qholo.habiro_C_at over Q instead of F_p)."""
+    C = []
+    for k in range(len(Jg)):
+        N = k + 1; A = g ** N + g ** (-N); pr = QQ(1); s = QQ(0)
+        for kk in range(k):
+            s += C[kk] * pr; pr *= A - g ** (kk + 1) - g ** (-(kk + 1))
+        C.append((Jg[k] - s) / pr)
+    return C
 
 
 def eps_type(X, g):
@@ -69,26 +139,159 @@ def eps_type(X, g):
     return int(delta), (1 if lc > 0 else -1)
 
 
-def factor_test(u, J, g):
-    L = operator_at(u, g)
-    s = [sum(QQ(c) * g ** e for e, c in Jn.items()) for Jn in J]
-    sane = all(v == 0 for v in apply_op(L, s, g))
+class Timeout(Exception): pass
+
+
+def with_timeout(seconds, f, *a):
+    def handler(signum, frame): raise Timeout()
+    old = signal.signal(signal.SIGALRM, handler); signal.alarm(int(seconds))
+    try: return f(*a)
+    finally: signal.alarm(0); signal.signal(signal.SIGALRM, old)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# q -> 1: the Newton polygon at q = 1 and the admissible orders (GK Lemma 4.2 / Prop. 4.3)
+# ----------------------------------------------------------------------------------------------------------------------
+def eps_step(u, knot=None, kind='A'):
     t = time.time()
-    F = L.adjoint().right_factors(order=1)
-    F = [f[0] if isinstance(f, list) else f for f in F]
-    out = {'q': str(g), 'sane': sane, 'left_factors': [], 'seconds': 0.0}
-    for f in F:
-        G, rem = L.adjoint().quo_rem(f)
+    Pq = PolynomialRing(QQ, 'q'); q = Pq.gen()
+    r = max(b for (b, j, e) in u); emin = min(e for (b, j, e) in u); jmin = min(j for (b, j, e) in u)
+    pj = {}
+    for (b, j, e), c in u.items(): pj[(b, j)] = pj.get((b, j), 0) + QQ(c) * q ** (e - emin)
+    pj = {bj: p for bj, p in pj.items() if p != 0}
+
+    def v1(p):
+        v = 0
+        while p(1) == 0: p = p // (q - 1); v += 1
+        return v
+    vj = {bj: v1(p) for bj, p in pj.items()}
+    vals = [min([vj[(b, j)] for (bb, j) in pj if bb == b], default=None) for b in range(r + 1)]
+    vmin = min(v for v in vals if v is not None)
+    horizontal = vals[0] == vmin and vals[r] == vmin          # after dividing out (q-1)^vmin: v(a_0) = v(a_r) = 0
+    R2 = PolynomialRing(QQ, 'M,L'); M, L = R2.gens()
+    E = sum((p // (q - 1) ** vmin)(1) * M ** (j - jmin) * L ** b for (b, j), p in pj.items())
+    F = E.factor()
+    Lf = [(int(f.degree(L)), int(f.degree(M)), int(m), f) for f, m in F if f.degree(L) > 0]
+    sums = {0}
+    for dL, dM, m, f in Lf: sums = {s + i * dL for s in sums for i in range(m + 1)}
+    admissible = sorted(s for s in sums if s < r) if horizontal else list(range(r))
+    rec = {'hypothesis': "%s Prop. 4.3: after dividing out the content (q-1)^vmin, v_(q-1)(a_b) >= 0 for all b and "
+                         "v(a_0) = v(a_r) = 0 (Newton polygon at q = 1 horizontal)" % GK,
+           'valuations': vals, 'vmin': int(vmin), 'horizontal': bool(horizontal),
+           'eps_L_factors': [{'L_degree': dL, 'M_degree': dM, 'multiplicity': m, 'factor': str(f) if len(str(f)) < 120 else None}
+                             for dL, dM, m, f in Lf],
+           'eps_M_content_degree': int(sum(f.degree(M) * m for f, m in F if f.degree(L) == 0)),
+           'admissible_orders': [int(s) for s in admissible],
+           'note': 'orders m < r a right factor (hence A_min) can have: subset sums of the L-degrees above'
+                   if horizontal else 'hypothesis fails: every order 0..r-1 stays admissible'}
+    if kind == 'A' and knot:                                  # aj/check_aj.py's orientation of eps(Ahat) against A_K
+        try:
+            import check_aj
+            holds, ori, cof = check_aj.check(knot, u)
+            rec['aj'] = check_aj.describe(knot, ori, cof)[0] if holds else 'A_K does not divide eps(Ahat) in any orientation'
+        except Exception as ex: rec['aj'] = 'not checked (%s)' % type(ex).__name__
+    rec['seconds'] = time.time() - t
+    return rec
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# the searches at q = g
+# ----------------------------------------------------------------------------------------------------------------------
+def order0_test(L, s, g):
+    """No order-0 annihilator: some honest s[k] != 0 at an index past the last k with tc(L_g)(g^k) = 0."""
+    import math
+    tc = L[0]; ks = []
+    for rt, _ in tc.roots(QQ):
+        if rt >= 1:
+            k = int(round(math.log(float(rt)) / math.log(float(g))))
+            if g ** k == rt: ks.append(k)
+    k1 = max(ks) + 1 if ks else 0
+    return {'last_tc_root_index': k1 - 1 if ks else None, 'excluded': any(v != 0 for v in s[k1:])}
+
+
+def class_guard(F):
+    """(total dimension, order of the lclm of every returned operator, largest class) of a right_factors(order=1)
+    answer, and whether it is suspect: a class of dimension > 1 or overlapping classes.  Only such answers were hit
+    by the first ore_patch's pruning bug, so a suspect answer excludes nothing."""
+    fs = [f for grp in F for f in grp]
+    rk = 0 if not fs else int((fs[0] if len(fs) == 1 else fs[0].lclm(*fs[1:])).order())
+    mx = max([len(grp) for grp in F], default=0)
+    return {'total_dim': len(fs), 'rank': rk, 'largest_class': mx, 'suspect': bool(mx > 1 or rk < len(fs))}
+
+
+def right1_test(L, s, g):
+    """Order-1 right factors of L_g (whole classes), each class tested on the honest values."""
+    t = time.time(); F = L.right_factors(order=1); groups = []
+    for grp in F:
+        Lc = grp[0] if len(grp) == 1 else grp[0].lclm(*grp[1:])
+        groups.append({'dim': len(grp), 'exact': all(L % f == 0 for f in grp),
+                       'kills_J': all(v == 0 for v in apply_op(Lc, s, g))})
+    guard = class_guard(F)
+    return {'groups': groups, 'guard': guard,
+            'excluded': not guard['suspect'] and all(G['exact'] and not G['kills_J'] for G in groups),
+            'none_found': not groups, 'seconds': time.time() - t}
+
+
+def factor_test(L, s, g):
+    """Order-1 LEFT factors X of L_g (right factors of the adjoint); each cofactor R (L_g = X R) tested on the values.
+    Returns (record, R of the first one-dimensional class whose R does not kill the values, or None)."""
+    t = time.time()
+    La = L.adjoint(); F = La.right_factors(order=1)
+    out = {'q': str(g), 'left_factors': [], 'seconds': 0.0}; Rkeep = None
+    for grp in F:
+        if len(grp) != 1:           # a projective family of left factors: testing one member proves nothing
+            out['left_factors'].append({'dim': len(grp), 'exact': False, 'R_kills_J': None,
+                                        'note': 'class of dimension %d: a family of left factors, not handled' % len(grp)})
+            continue
+        f = grp[0]
+        G, rem = La.quo_rem(f)
         R = G.adjoint(); X, rem2 = L.quo_rem(R)
         h = apply_op(R, s, g)
         delta, sign = eps_type(X, g)
-        out['left_factors'].append({
-            'exact': bool(rem == 0 and rem2 == 0 and X.order() == 1 and R.order() == L.order() - 1),
-            'R_degree': int(max((R[i].numerator().degree() if hasattr(R[i], 'numerator') else R[i].degree()) for i in range(R.order() + 1))),
-            'R_kills_J': all(v == 0 for v in h), 'windows': len(h),
-            'eps_X': 'L - %s%s' % ('' if sign > 0 else '-', '1' if delta == 0 else 'M^%d' % delta)})
+        lf = {'dim': 1, 'exact': bool(rem == 0 and rem2 == 0 and X.order() == 1 and R.order() == L.order() - 1),
+              'R_degree': degop(R), 'R_kills_J': all(v == 0 for v in h), 'windows': len(h),
+              'eps_X': 'L %s %s' % ('-' if sign > 0 else '+', '1' if delta == 0 else 'M^%d' % delta)}
+        out['left_factors'].append(lf)
+        if Rkeep is None and lf['exact'] and not lf['R_kills_J']: Rkeep = poly(R)
     out['seconds'] = time.time() - t
-    out['order_r_minus_1_excluded'] = sane and all(lf['exact'] and not lf['R_kills_J'] for lf in out['left_factors'])
+    out['guard'] = class_guard(F)
+    out['order_r_minus_1_excluded'] = not out['guard']['suspect'] and \
+        all(lf['exact'] and not lf['R_kills_J'] for lf in out['left_factors'])
+    return out, Rkeep
+
+
+def ext_tests(L, R, orders, right1, cap, seconds):
+    """Orders 2..r-2 via exterior powers (GK Thm 4.8): {m: record}."""
+    r = L.order()
+    T, n, shift, name = (R, r - 1, 1, 'R') if R is not None else (L, r, 0, 'Ahat')
+    cache = {}; out = {}
+    for m in orders:
+        k = m - shift
+        kk, dual = (k, False) if k <= n - k else (n - k, True)
+        opname = 'ext^%d %s%s' % (kk, name, '*' if dual else '')
+        rec = {'k': k, 'operator': opname, 'size': int(binomial(n, kk))}
+        if kk == 1 and not dual and right1['none_found']:
+            rec.update({'excluded': True, 'note': 'order-1 right factors of %s are right factors of Ahat_g: none' % name})
+            out[m] = rec; continue
+        if binomial(n, kk) > cap:
+            rec.update({'excluded': False, 'note': 'open: binomial(%d, %d) = %d > cap %d' % (n, kk, binomial(n, kk), cap)})
+            out[m] = rec; continue
+        if opname not in cache:
+            t = time.time()
+            try:
+                def run():
+                    P = poly(T.adjoint()) if dual else T
+                    W = poly(P.exterior_power(kk)) if kk > 1 else P
+                    tb = time.time() - t
+                    F = W.right_factors(order=1)
+                    return {'order': int(W.order()), 'degree': degop(W), 'build_seconds': tb,
+                            'factor_classes': len(F), 'excluded': not F}
+                c = with_timeout(seconds, run)
+            except Timeout: c = {'excluded': False, 'note': 'open: over %ds' % seconds}
+            c['seconds'] = time.time() - t; cache[opname] = c
+        rec.update(cache[opname])
+        if not rec.get('excluded') and 'note' not in rec: rec['note'] = 'open: %s has an order-1 right factor' % opname
+        out[m] = rec
     return out
 
 
@@ -101,72 +304,130 @@ def rectangle_probe(knot, order, span, primes):
     return [qh.probe_dim(seq.at, cells, p, nrows) for p in primes]
 
 
-def certify(knot, qs, span_factor, probe=True, factor=True):
-    u, meta = JDB().op(knot, 'A')
+# ----------------------------------------------------------------------------------------------------------------------
+# per knot
+# ----------------------------------------------------------------------------------------------------------------------
+def certify(knot, qs, span_factor, probe=True, factor=True, kind='A', use_eps=True, ext=True, cap=21, ext_seconds=1200,
+            cross=False):
+    u, meta = JDB().op(knot, kind)
     if u is None or not meta.get('valid'): return None
     r = max(b for (b, j, e) in u); d = max(j for (b, j, e) in u) - min(j for (b, j, e) in u)
     J, _ = load_J(knot)
-    res = {'knot': knot, 'order': r, 'qN_degree': d, 'honest': len(J)}
-    if factor: res['factor_tests'] = [factor_test(u, J, QQ(g)) for g in qs]
-    if probe and r >= 3:                         # at r = 2 the only lower order, 1 = r - 1, is the factor test's
+    res = {'knot': knot, 'kind': kind, 'sequence': 'J(N), x = q^(N-1)' if kind == 'A' else 'Habiro C(k), x = q^k',
+           'order': r, 'qN_degree': d, 'honest': len(J), 'ore_patch': ore_patch.installed()}
+    if use_eps: res['q1'] = eps_step(u, knot, kind)
+    adm = res['q1']['admissible_orders'] if use_eps else list(range(r))
+    res['admissible_orders'] = adm
+    excluded = {m: [] for m in adm}; killers = []; flags = []
+    if factor:
+        res['factor_tests'] = []; res['q_tests'] = []
+        for g in qs:
+            g = ore_patch.check_q(QQ(g))
+            L = operator_at(u, g)
+            s = J_at(J, g)
+            if kind == 'C': s = habiro_at(s, g)
+            co = coeffs_at(u, g)
+            spec = {'lc_nonzero_at_g': bool(co[r] != 0), 'tc_nonzero_at_g': bool(co[0] != 0)}
+            sane = all(v == 0 for v in apply_op(L, s, g))
+            qt = {'q': str(g), 'specialisation': spec, 'sane': sane}
+            ok_g = sane and spec['lc_nonzero_at_g'] and spec['tc_nonzero_at_g']
+            if not sane: flags.append('q=%s: the operator does not kill the honest values' % g)
+            if 0 in excluded:
+                qt['order0'] = order0_test(L, s, g)
+                if ok_g and qt['order0']['excluded']: excluded[0].append(str(g))
+            if 1 in excluded or any(2 <= m <= r - 2 for m in adm):
+                qt['right_order1'] = right1_test(L, s, g)
+                if any(G['kills_J'] for G in qt['right_order1']['groups']): killers.append('q=%s: an order-1 right factor kills the values' % g)
+                if qt['right_order1']['guard']['suspect']:
+                    flags.append('q=%s: right1 returned a class of dimension > 1 or overlapping classes (%s)' % (g, qt['right_order1']['guard']))
+                if ok_g and 1 in excluded and qt['right_order1']['excluded']: excluded[1].append(str(g))
+            ft, R = factor_test(L, s, g)
+            ft['sane'] = sane
+            ft['order_r_minus_1_excluded'] = ft['order_r_minus_1_excluded'] and sane
+            res['factor_tests'].append(ft)
+            if any(lf.get('R_kills_J') for lf in ft['left_factors']): killers.append('q=%s: a cofactor R kills the values' % g)
+            if any(lf['dim'] != 1 for lf in ft['left_factors']): flags.append('q=%s: a left-factor class of dimension > 1' % g)
+            elif ft['guard']['suspect']: flags.append('q=%s: left1 returned overlapping classes (%s)' % (g, ft['guard']))
+            if ok_g and r - 1 in excluded and r - 1 >= 1 and ft['order_r_minus_1_excluded']: excluded[r - 1].append(str(g))
+            mids = [m for m in adm if 2 <= m <= r - 2 and (cross or not excluded[m])]
+            if ext and mids and ok_g:
+                qt['exterior'] = {str(m): v for m, v in ext_tests(L, R, mids, qt['right_order1'], cap, ext_seconds).items()}
+                for m in mids:
+                    if qt['exterior'][str(m)].get('excluded'): excluded[m].append(str(g))
+            res['q_tests'].append(qt)
+    if probe and r >= 3 and kind == 'A':         # at r = 2 the only lower order, 1 = r - 1, is the factor test's
         span = max(int(span_factor * d), d + 20)
         res['rectangle'] = {'order': r - 1, 'span': span, 'dims': rectangle_probe(knot, r - 1, span, qh.PRIMES[:2]),
                             'kind': 'evidence: bounded q^N-degree span, not a proof of minimality'}
-    fac_ok = bool(res.get('factor_tests')) and all(ft['order_r_minus_1_excluded'] for ft in res['factor_tests'])
-    rect = res.get('rectangle')
-    rect_ok = rect is not None and rect['dims'] is not None and all(x == 0 for x in rect['dims'])
-    if r <= 1: res['status'] = 'minimal (certified: order 1)'
-    elif r == 2 and fac_ok: res['status'] = 'minimal (certified: order 1 excluded at any degree)'
-    elif fac_ok and rect_ok: res['status'] = 'order r-1 certified; orders <= r-2 excluded only up to span %d (evidence)' % rect['span']
-    elif fac_ok and not probe: res['status'] = 'order r-1 certified; orders <= r-2 not tested'
-    else: res['status'] = 'check'
-    res['certified_minimal'] = res['status'].startswith('minimal')
+    res['excluded_orders'] = {str(m): v for m, v in excluded.items()}
+    open_orders = [m for m in adm if not excluded[m]]
+    res['open_orders'] = open_orders
+    res['flags'] = killers + flags
+    if killers or flags or not factor: res['status'] = 'CHECK' if (killers or flags) else 'not tested'
+    elif not open_orders: res['status'] = 'MINIMAL (certified)'
+    else: res['status'] = 'open orders {%s}' % ', '.join(str(m) for m in open_orders)
+    res['certified_minimal'] = res['status'] == 'MINIMAL (certified)'
     return res
 
 
 def summary(res):
     k, r = res['knot'], res['order']
     parts = []
-    for ft in res.get('factor_tests', []):
+    q1 = res.get('q1')
+    if q1:
+        parts.append("q=1: %s, eps L-degrees %s -> admissible %s" % (
+            'horizontal' if q1['horizontal'] else 'NOT horizontal',
+            [f['L_degree'] for f in q1['eps_L_factors'] for _ in range(f['multiplicity'])], q1['admissible_orders']))
+    for qt, ft in zip(res.get('q_tests', []), res.get('factor_tests', [])):
+        if not qt['sane']: parts.append("q=%s: operator does NOT kill the honest values" % qt['q']); continue
+        bits = []
+        if 'right_order1' in qt:
+            gr = qt['right_order1']['groups']
+            bits.append('right1: %s' % ('none' if not gr else '%d class(es), %s' % (len(gr), 'none kills' if qt['right_order1']['excluded'] else 'ONE KILLS')))
         lfs = ft['left_factors']
-        if not ft['sane']: parts.append("q=%s: Ahat does NOT kill the honest values -- check the operator" % ft['q']); continue
-        if not lfs: parts.append("q=%s: no order-1 left factor" % ft['q'])
-        else:
-            parts.append("q=%s: %d left factor(s) [%s], %s" % (ft['q'], len(lfs), ', '.join('eps(X)=%s, R deg %d' % (lf['eps_X'], lf['R_degree']) for lf in lfs),
-                         'no cofactor kills J' if ft['order_r_minus_1_excluded'] else 'A COFACTOR KILLS J: NOT MINIMAL'))
+        bits.append('left1: %s' % ('none' if not lfs else ', '.join('eps(X)=%s R deg %s%s' % (lf.get('eps_X'), lf.get('R_degree'), ' KILLS' if lf.get('R_kills_J') else '') for lf in lfs)))
+        for m, e in sorted(qt.get('exterior', {}).items(), key=lambda t: int(t[0])):
+            bits.append('m=%s %s: %s' % (m, e['operator'], 'excluded' if e.get('excluded') else e.get('note', 'open')))
+        parts.append("q=%s: %s" % (qt['q'], '; '.join(bits)))
     rect = res.get('rectangle')
     if rect: parts.append("evidence: order <= %d, span <= %d: dims %s" % (rect['order'], rect['span'], rect['dims']))
-    st = res.get('status', 'check')
-    ok = st != 'check'
-    label = 'MINIMAL (certified)' if res.get('certified_minimal') else ('r-1 certified, rest evidence' if ok else 'CHECK')
-    return "%-5s order %2d  %-29s|  %s" % (k, r, label, ';  '.join(parts)), ok
+    return "%-5s %s order %2d  %-22s|  %s" % (k, res['kind'], r, res['status'], ';  '.join(parts)), res['status'] != 'CHECK'
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('knots', nargs='*')
     ap.add_argument('--q', default='2,3'); ap.add_argument('--span-factor', type=float, default=2.0)
+    ap.add_argument('--kind', default='A', choices=['A', 'C'], help='A: Ahat on J; C: rec_C on the Habiro coefficients')
     ap.add_argument('--no-probe', action='store_true'); ap.add_argument('--no-factor', action='store_true')
+    ap.add_argument('--no-eps', action='store_true', help='skip q -> 1: every order 0..r-1 stays admissible')
+    ap.add_argument('--no-ext', action='store_true', help='skip the exterior powers (orders 2..r-2 stay open)')
+    ap.add_argument('--ext-cap', type=int, default=21); ap.add_argument('--ext-seconds', type=int, default=1200)
+    ap.add_argument('--cross-check', action='store_true', help='repeat the exterior powers at every q (one q suffices)')
     a = ap.parse_args()
+    qs = [QQ(g) for g in a.q.split(',')]
+    for g in qs: ore_patch.check_q(g)
     db = JDB()
     if a.knots: knots = a.knots
     else:                                        # smallest operators first, straight from the operator store
         import sqlite3
         con = sqlite3.connect(os.path.join(os.path.dirname(OUT), 'jonesrec_ops.sqlite'))
-        knots = [k for k, in con.execute("SELECT knot FROM ops WHERE kind='A' AND valid=1 GROUP BY knot ORDER BY MIN(terms)")]
+        knots = [k for k, in con.execute("SELECT knot FROM ops WHERE kind=? AND valid=1 GROUP BY knot ORDER BY MIN(terms)", (a.kind,))]
     os.makedirs(OUT, exist_ok=True)
-    bad = []; cert = []; evid = []
+    bad = []; cert = []; opn = []
     for k in knots:
         t = time.time()
-        res = certify(k, [int(g) for g in a.q.split(',')], a.span_factor, not a.no_probe, not a.no_factor)
-        if res is None: print("%-5s no certified Ahat" % k, flush=True); continue
+        res = certify(k, qs, a.span_factor, not a.no_probe, not a.no_factor, a.kind, not a.no_eps, not a.no_ext,
+                      a.ext_cap, a.ext_seconds, a.cross_check)
+        if res is None: print("%-5s no certified %s" % (k, 'Ahat' if a.kind == 'A' else 'rec_C'), flush=True); continue
         res['seconds'] = time.time() - t
-        json.dump(res, open(os.path.join(OUT, '%s.json' % k), 'w'), indent=1)
+        json.dump(res, open(os.path.join(OUT, '%s%s.json' % (k, '' if a.kind == 'A' else '_C')), 'w'), indent=1, default=str)
         line, ok = summary(res)
         print(line + "  (%.0fs)" % res['seconds'], flush=True)
         if not ok: bad.append(k)
-        elif res.get('certified_minimal'): cert.append(k)
-        else: evid.append(k)
-    print("\ncertified minimal (every lower order excluded at any degree): %s" % (' '.join(cert) or '-'))
-    print("order r-1 certified, lower orders only bounded-degree evidence: %s" % (' '.join(evid) or '-'))
+        elif res['certified_minimal']: cert.append(k)
+        else: opn.append('%s %s' % (k, res['status'][len('open orders '):] if res['status'].startswith('open') else res['status']))
+    print("\ncertified minimal (every admissible lower order excluded at any degree): %s" % (' '.join(cert) or '-'))
+    print("open: %s" % (', '.join(opn) or '-'))
     if bad: print("CHECK: " + ' '.join(bad))
+    sys.exit(1 if bad else 0)

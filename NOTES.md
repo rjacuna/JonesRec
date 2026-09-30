@@ -501,6 +501,16 @@ windows.
 
 ## 11. Minimality of Â, and the structure of Â(8₁₁) (2026-09-25)
 
+**Update (2026-09-30).** Stock ore_algebra 0.5's q-case `right_factors(order=1)` is incomplete: its local data at
+x = 0 and ∞ use the Newton-edge polynomial without the twist `c_b q^(γ·C(b,2))`, its merge at infinity ignores γ, and
+its pruning over-counts when a class of solutions has dimension ≥ 2. So "finds completely" below was not true of the
+stock package. `aj/ore_patch.py` fixes all three (checked at q ∈ {2, 3, 5} on 996 stress operators, 0 misses), and
+every conclusion of this section survives the rerun with the patch. `aj/certify_minimal.py` now also runs the
+Garoufalidis–Koutschan procedure (AGT 13 (2013)): the q = 1 Newton-polygon argument (Prop. 4.3) restricts the order of a
+right factor to an L-degree of a divisor of ε(Â), the order-1 right-factor search on Â excludes order 1, and exterior
+powers exclude middle orders where affordable. With it, 28 of the 31 stored Â are certified minimal at every order
+and degree; 7_7, 8_5 and 8_11 remain open (orders {4, 5}, {3..8}, {3, 10, 11}).
+
 The solver certifies that its Â annihilates J and that no SMALLER BOX holds one. That is not minimal order: a
 lower-order annihilator of another shape, or of higher degree, lies outside every box looked at. The minimal order
 matters because the AJ conjecture is about the generator of the annihilator ideal. `aj/certify_minimal.py` certifies
@@ -511,7 +521,7 @@ is `Y·A_min` with `Y` of order ≥ 1.
 
 * **Order r − 1, any degree.** An order-(r − 1) annihilator would be the right cofactor of an order-1 LEFT factor of
   Â. At `q = g` the order-1 left factors are the adjoint's q-hypergeometric solutions, which `ore_algebra` finds
-  completely. For each left factor `X` the cofactor `R` is computed, `Â = X·R` is checked exactly, and `R` is applied
+  completely only with the patch in `aj/ore_patch.py` (stock 0.5 can miss factors; see the 2026-09-30 update). For each left factor `X` the cofactor `R` is computed, `Â = X·R` is checked exactly, and `R` is applied
   to the honest J values at `q = g`.
 * **Orders below r, bounded degree.** One nullspace at a point for the order-(r − 1) RECTANGLE box, every `(b, j)`
   with `b ≤ r − 1` and `0 ≤ j ≤ span`. It holds every operator of order ≤ r − 1 with q^N-span ≤ span, of any shape.
