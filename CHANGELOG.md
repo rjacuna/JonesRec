@@ -14,6 +14,46 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.29.0 — all 31 stored Â certified minimal at q = 2, by certificates an independent checker re-derives — 2026-09-30
+
+**`aj/mincert.py`** (generator) emits, per knot and per admissible order `m` (from the `q = 1` step), one certificate
+by the cheapest of four routes, and records which one closed each order:
+- **order 0**: a nonzero honest value past the last zero of `tc(Â_g)` at `g^k`;
+- **dcurv** (the d-curvature test of v1.28.0): a prime `p ∤ g`, a point `x₀`, the characteristic polynomial of
+  `Φ₀(x₀) = C₀(x₀) C₀(ḡx₀) ⋯ C₀(ḡ^{d-1}x₀)` over `𝔽_p` and its factor degrees; applied to the cofactor `R`
+  (`Â_g = X R`, order `m` ↔ `k = m − 1`) or to `Â_g`;
+- **squeeze**: a characteristic-0 bound on the degree of `c₀` of any order-`k` right factor (from the local data of the
+  operator: Newton polygons and twisted edge polynomials at 0 and ∞) against the exact degree of the unique order-`k`
+  right factor mod `p` (unique when the characteristic polynomial of `Φ₀(x₀)` has exactly one degree-`k` divisor,
+  coprime to its cofactor), checked by exact right division mod `p`; the mod-`p` factor is an artefact of `ḡ` having
+  finite order, and its degree grows with `d`;
+- **system**: the complete list of candidate classes for hypergeometric solutions of the Plücker system `Λ^k C_R`
+  (Theorem 7 of the design study; tropical pole and degree bounds), each excluded by one orbit-evaluation rank witness
+  mod `p`; a class holding a known factor is resolved by exhibiting it. No adjoint anywhere: order `r − 1` is `k = r − 2`
+  on `R`.
+
+**`aj/mincert_check.py`** (checker) was written from **`aj/MINCERT_FORMAT.md`** and the mathematics alone, without
+reading or importing the generator. From the stored `Â` and the honest `J` it re-derives every number: `Â_g`, `Â_g J_g
+= 0`, `L Â_g = (c₁E + c₀) R` exactly, the windows, `ε(Â)` and its factorisation, each characteristic polynomial, each
+bound, each mod-`p` factor by exact division, and the complete class list for the system route (a missing class
+fails), rebuilding every witness matrix. It uses no ore_algebra. Controls (114): tampered certificates, the cofactor's
+own order, planted factors `Y·G` (116 records, none accepted) and the unsound product order are all rejected.
+
+**Result.** For all 31 stored `Â` at `q = 2`: 31 of 31 certificates generated (32 min) and confirmed by the checker
+(23 s). Of the 106 orders, 31 closed by the order-0 window, 37 by the squeeze, 30 by the d-curvature test and 8 by the
+system search (orders 1 of the torus knots 3_1, 5_1, 7_1, 9_1 and of 8_5, and orders 1, 2, 12 of 8_11). The three
+knots v1.26.0 left open are now certified: 7_7 (orders 1, 4, 5 by the squeeze; 3, 7 by d-curvature), 8_5 and 8_11
+(3, 11 by the squeeze; 10 by d-curvature; 1, 2, 12 by the system search). With the system route alone, every order of
+7_7, 8_5 and 8_11 is excluded again, so each has two independent routes. At `q = 3` the seven knots 3_1, 4_1, 6_2, 7_4,
+7_7, 8_5, 8_11 are also certified and confirmed. `tests/run.py` layer `mincert`: 3_1, 4_1, 7_4 generated and checked.
+
+**Not certified by this layer.** That `Â` annihilates `J` for every `N` (the operator's own certificate); the
+irreducibility of the factors of `ε(Â)` (Sage's factorisation); the paper theorems the routes rest on (the d-curvature
+test is formalised in v1.28.0; the squeeze's degree bound and Theorem 7 are not). The Habiro recursions `Ĥ` are not
+covered: at `q = 2` some of them appear to have lower-order annihilators, which must be settled over `ℚ(q)`.
+
+---
+
 ## v1.28.0 — Lean: the d-curvature exclusion of right factors, with kernel-checked certificates — 2026-09-30
 
 A right factor of an operator over `ℚ(x)` (`q = g`) survives reduction modulo a prime `p ∤ g`; there `ḡ` has finite

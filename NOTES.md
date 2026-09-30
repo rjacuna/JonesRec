@@ -514,6 +514,17 @@ The same day the Lean formalisation (`lean/JonesRec/Ore/`, v1.27.0) showed that 
 not kill J" need a nonzero value past the last zero of the trailing coefficient of the recurrence the value sequence
 satisfies; the checker now requires that, and no verdict changed.
 
+**Update (v1.29.0, 2026-09-30): all 31 stored Â are minimal at q = 2.** `aj/mincert.py` emits a certificate per
+admissible order by one of four routes (order-0 window; the d-curvature test, reducing q = g mod p where ḡ has finite
+order d so that E^d is central; the squeeze, a characteristic-0 degree bound against the unique mod-p factor, whose
+degree grows with d; the complete candidate search for hypergeometric solutions of the Plücker system Λ^k C_R), and
+`aj/mincert_check.py`, written independently, re-derives each one. 7_7, 8_5 and 8_11 are closed without ore_algebra
+and without an adjoint. Why 8_11 needs characteristic 0 for orders 3 and 11: ε(Â(8_11)) contains (L + M³)², and modulo
+every prime its image is a 2-dimensional block on which the d-curvature is the scalar −x^{3d}; so R(8_11) mod p always
+has order-2 and order-10 factors, and only the degree of those factors (4d + 1 for c₀, against a characteristic-0
+bound near 660) shows they do not come from characteristic 0. The design study (units A–E, the plan) is in
+`out/casmin/` (not tracked).
+
 The solver certifies that its Â annihilates J and that no SMALLER BOX holds one. That is not minimal order: a
 lower-order annihilator of another shape, or of higher degree, lies outside every box looked at. The minimal order
 matters because the AJ conjecture is about the generator of the annihilator ideal. `aj/certify_minimal.py` certifies

@@ -45,6 +45,8 @@ Twelve layers, cheapest first:
              engine with the direct 6j families, Lean's EngineP; bit for bit the 4-plat engine), --certify refused on
              the plat routes, and the plat data against Lean's Engine/Plat/Data.lean and Recon/Le/StatesP.lean
              (skein/test_plat_cert.py; the Lean part is skipped with --skip-lean)
+  mincert    minimality certificates (aj/mincert.py) for 3_1, 4_1, 7_4 at q = 2, each re-derived by the independent
+             checker aj/mincert_check.py (which shares no code with the generator)
   external   stored colours against Sage's colored_jones_polynomial and against the exact Q(A) engine
              (skein/test_external.py)
   lean       the engines against their executable Lean specifications, number for number: the 3-strand engine at a
@@ -80,7 +82,9 @@ if not a.quick:
                ('points', ['skein/test_identities.py'] + cols),
                ('sharp', ['skein/test_sharp.py'] + (['--skip-lean'] if a.skip_lean else [])),
                ('mstrand', ['skein/test_mstrand.py'] + (['--skip-lean'] if a.skip_lean else [])),
-               ('plat', ['skein/test_plat_cert.py'] + (['--skip-lean'] if a.skip_lean else []))]
+               ('plat', ['skein/test_plat_cert.py'] + (['--skip-lean'] if a.skip_lean else [])),
+               ('mincert', [['aj/mincert.py', '3_1', '4_1', '7_4', '--q', '2', '--tag', '_test'],
+                            ['aj/mincert_check.py'] + ['out/mincert/%s_g2_test.json' % k for k in ('3_1', '4_1', '7_4')]])]
     if not a.skip_external:
         layers += [('external', ['skein/test_external.py', '--seconds', str(a.seconds), '--knots', a.knots])]
     if not a.skip_lean:
