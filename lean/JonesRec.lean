@@ -376,3 +376,8 @@ import JonesRec.Holonomic.RectangularSeparation
 import JonesRec.Ore.FactorReduction
 
 import JonesRec.Ore.PointwiseMinimal
+
+import JonesRec.Holonomic.QuantitativeOperatorSpace
+import JonesRec.Ore.OperatorSpacePacked
+
+import JonesRec.Ore.Check.Packed.OperatorSpace

@@ -1,5 +1,42 @@
 # Certified reduction to a minimal annihilator
 
+## Whole-family discovery and L9 integration (2026-10-02)
+
+The exact Sage solver now decides a supplied Q(q)-linear coefficient space,
+without bounds on its unknown scalar parameters. It derives a common residual
+recurrence from P by simultaneous Ore remainders, includes the full prefix,
+and computes the entire parameter kernel. Exact right-gcds produce factor
+proposals. The discovery CLI kernel-checks every accepted pointwise reduction
+chain before reporting kernel_checked=true.
+
+Fast discovery avoids the common recurrence when requested: fit a few windows,
+extract exact gcds, then independently certify each retained factor. A fitted
+kernel is not an all-index proof. Modular scouting reuses existing fast Habiro
+transform and Hhat extension under the explicit initial-annihilation assumption.
+For 8_9 at q=2 and 3 modulo 1073754191, order 9/Q-degree 44 has a one-dimensional
+kernel on 591 windows. At q=2,Q-degree 40 has zero kernel. The q=2 factor matches
+the previous modular factor up to scalar. These are discovery evidence only.
+
+```sh
+sage -python aj/factor_discovery.py aj/examples/reduction_planted.json \
+  --E-order 1 --Q-degree 0 --fit-windows 1 --lean /tmp/FoundFactor.lean
+sage -python aj/factor_scout.py 8_9 --E-order 9 --Q-degrees 40,44 \
+  --terms 600 --output /tmp/HhatScout.json
+```
+
+OperatorSpacePacked lifts a packed modular inverse to injectivity of an actual
+polynomial residual matrix over Q(q), with all matrix correspondence and
+specialization obligations retained. factor_family_packed.py generates those
+proofs for arbitrary supplied operator spaces, including Laurent row scaling.
+It proves every nonzero parameter vector has a nonzero actual residual. It does
+not merely verify an inverse detached from the sequence. Altered samples,
+matrices and inverses are rejected by Lean. No global factor cover is claimed.
+
+Remaining global work: symbolic lifting of the Hhat factor; complete degree/pole
+and parameter-class coverage from the input operator; elimination/retention of
+all classes; final all-index minimal-order certificate. The current bounded
+rectangle is not that complete cover. No knot minimality theorem is claimed.
+
 ## Active factor-machine checkpoint (2026-10-01)
 
 The current priority assumes the initial operator annihilates F at every index.
@@ -34,7 +71,8 @@ repair is enabled by default; --no-prefix-repair restricts testing to supplied
 representatives. Existing germ minimality is not the final claim.
 
 
-Implementation checkpoint (2026-10-01): the new Holonomic foundations,
+Historical implementation checkpoint (2026-10-01), superseded by the
+completed qualitative J/C proof in Lean v1.34.0: the new Holonomic foundations,
 centered support/gauge lemmas, symbolic plat and inverse-source bridges,
 determinant support bounds and existential-bounds window theorem are checked
 in commit 6ad1a21. The full default Lean build passed with these imported.

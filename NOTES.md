@@ -1340,3 +1340,43 @@ An early witness rejects the original B, not every scalar-equivalent factor.
 If the oracle literally enumerates all scalar multiples, discarding B is fine;
 repair avoids infinite scalar enumeration. This is a completed supplied-factor
 path, not a global completeness theorem.
+
+
+### Whole-family discovery and packed residual provenance (2026-10-02)
+
+factor_discovery derives a simultaneous residual recurrence from P and the
+supplied operator-space basis by finite Ore remainder dependence. Its exact
+parameter kernel over Q(q) describes all pointwise annihilators in that space,
+including arbitrary nullity; it never labels a bounded rectangle a global cover.
+Exact right-gcds are verified against both P and the discovered operator, then
+sent through pointwise prefix repair and kernel-certified reduction. Accepted
+CLI chains are kernel-checked before publication. factor_certificate also
+exports an individual discovered operator via T G=U P with no right-factor
+assumption. QuantitativeOperatorSpace proves a coefficient-independent window
+for the whole linear space; unknown constant parameter heights never enter it.
+
+factor_fit provides a faster untrusted finite fitting stage, followed by exact
+gcd and the existing independently checked factor window. factor_scout provides
+a generic modular coefficient-space scout and a knot adapter reusing qholo's
+fast pointwise Habiro transform/extension under the assumed input recurrence.
+8_9: source preparation about 0.6 seconds; order 9,Q-degree 40 at q=2 modulo p=1073754191 gives
+kernel dimension 0 on 591 windows, about 3.3 seconds; Q-degree 44 gives kernel dimension 1, about 4.0 seconds. At q=3
+with the same prime, rectangle and window count, kernel dimension 1 in about 3.9 seconds. q=2 agrees
+with the saved modular factor up to scalar. No symbolic lift or global
+annihilation/minimality is inferred from these specializations.
+
+OperatorSpacePacked now connects L9 to an ACTUAL residual matrix: integer
+polynomial matrix specialization, packed inverse, rank lift to Q(q), and exact
+sequence-action correspondence yield a nonzero residual for every nonzero
+parameter vector. factor_family_packed generates the entire proof conditional
+on exact samples of arbitrary f, including Laurent row clearing. Its output
+explicitly quantifies combinations of actual PolyAction operators. The concrete
+F(n)=1+q^n pilot excludes only the constant-Q-degree space spanned by 1,E;
+F has a Q-dependent first-order annihilator, so no global minimality is claimed.
+
+Validation: aggregate Lean build passes 9092 jobs. Exact discovery: 11 Sage tests; fast fitting: 4;
+candidate certificate3, including kernel acceptance; modular scout: 4; packed
+family: 8 with generated 2D and 3D,Laurent-Q proofs and value/matrix/inverse tampering
+rejected. All new Lean theorem dependency audits use standard axioms only.
+This is an integration checkpoint, not the complete generic factor-cover
+algorithm or a tagged knot minimality milestone.

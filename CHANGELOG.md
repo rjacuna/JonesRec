@@ -20,6 +20,20 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased — Whole-family discovery and packed residual certificates
+
+* Decide supplied finite Q(q)-linear operator spaces from the initial all-index
+  P F=0 premise, derive universal residual recurrences, and extract checked
+  right-gcd proposals. The discovery CLI kernel-checks accepted pointwise chains.
+* Add fast finite fitting and modular scouting. Reproduce the suspected order 9
+  8_9 Habiro factor at q=2 and q=3; these are modular discoveries, not symbolic lifts.
+* Connect packed rank certificates to actual residual matrices and operator
+  actions. Generate family-wide exclusion proofs with exact sample provenance,
+  Laurent row scaling and checked modular specialization.
+* Aggregate Lean build passes 9092 jobs; Sage discovery: 11, fitting: 4, candidate: 3,
+  scout: 4 and packed family: 8 tests pass. Tampered samples/matrices/inverses fail.
+  Global factor coverage, symbolic Hhat reduction and knot minimality remain open.
+
 ## Unreleased — Pointwise factor-reduction checkpoint
 
 * Under the explicit initial all-index annihilation premise, verify right-factor
