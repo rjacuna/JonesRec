@@ -372,3 +372,88 @@ runtime and memory use; its source is an unverified experiment, excluded from
 the versioned milestones. Small exported identities are kernel checked. Reuse
 or extend the existing bounded Kronecker checker for large identities instead
 of treating the expanded proof as the production verification path.
+
+
+### Bound-only decision strategy: subagent design review (2026-10-01)
+
+Status: proposed mathematical strategy, independently reviewed by three agents;
+the new bounded-minor and quantitative summation theorems are NOT yet formalized.
+The requested executable interface computes N from the source presentation and
+G, then decides pointwise annihilation by exact residual evaluations at 0..N-1.
+It must not require computing a second scalar annihilator first.
+
+Input contract: an effective structural presentation over symbolic q with exact
+computable values, not an evaluator plus a bare promise of q-holonomicity.
+No uniform evaluator-only algorithm exists: for a machine M, let F_M(n) be 1
+if M halts within n steps and 0 otherwise. Every such sequence is q-holonomic;
+if its first jump is at t>=1 then (Q-q^(t-1))(E-1)F_M=0, and otherwise F_M=0.
+A sufficient initial bound for G=1, followed by evaluation of that prefix,
+would decide nonhalting. Knot presentations supply more structure and are not
+excluded by this obstruction.
+
+**Concrete first theorem (polynomial finite-state presentations).** Let
+v(n+1)=M(q,q^n)v(n), F(n)=c(q,q^n)v(n), with fixed state dimension d,
+Laurent-q/polynomial-Q entries, and a proved interpretation as F. For arbitrary
+polynomial Ore G, form or bound its residual readout h so that GF(n)=h(q,q^n)v(n).
+No annihilation of GF is assumed. Let w_h,w_M be uniform q-exponent spans across
+all entries, and j_h,j_M their maximum Q-degrees. Set
+
+    D_t = w_h + t*w_M + t*j_h + j_M*t*(t-1)/2
+    B   = sum(t=0..d-1) D_t
+        = d*w_h + (w_M+j_h)*d*(d-1)/2 + j_M*d*(d-1)*(d-2)/6
+    N   = B + d + 1.
+
+Then GF(n)=0 for every n<N implies GF=0 at every index. These are residual
+windows; evaluating them may require F through index N-1+ord(G).
+
+Proof obligation: shifted readout rows r_t=σ^t(h)σ^(t-1)(M)...M have q-span
+at most D_t. The first dependent prefix has order r<=d; a nonzero column
+minor of rows r_0,...,r_(r-1) is the leading coefficient of a Cramer relation.
+Its q-span is at most B, so it cannot vanish at Q=q^n for n>B. Existing
+zero-window induction then applies. The relation is used existentially in the
+proof. The executable N computation uses only support bounds: no kernel vector,
+minor determinant, P, or T is computed. Handle a zero readout and d=0 directly.
+Support boxes for h can be propagated from G,c,M without expanding matrix products.
+
+Rational-state extension: write M=B0/D and h=a/e. Past a computable onset s
+where D(q,q^n) and e(q,q^n) are nonzero, scale the state by the product of D
+along its trajectory. The scaled transition is B0 and its readout a differs
+from GF by a nonzero scalar. Apply the polynomial bound to B0,a, using
+N=max(s,B+1)+d and checking the full prefix. Pointwise action at any candidate
+coefficient poles must be defined explicitly; start with polynomial candidates.
+
+Lean dependency plan: SupportBox (support propagation and Laurent normalization)
+-> BoundedMinor (independent rows admit a nonzero column minor, Cramer dependence,
+determinant support bound) -> StateWindow -> RationalStateWindow -> WindowDecision.
+Reuse StateSequence.row_represents, SingularWindow and ZeroWindow. The primary
+new proof is BoundedMinor, not another propagation lemma.
+
+**Generic holonomic/multisum extension.** A possible terminating fallback searches
+source-derived certificate spaces only for positive projection onto recurrence
+coordinates. For coefficient matrix [A|C], the criterion is
+cols(A) > rank([A|C])-rank(C). If the cleared matrix entries have q-degree at most delta and its rank is rho,
+Cramer minors provide a nonzero output relation whose coefficients have degree
+at most rho*delta. With output E-order bound R, a safe prefix length is
+max(sourceOnset,rho*delta+1)+R. Thus rank and degree bounds prove existence
+of the required recurrence without recovering its coefficients.
+Soundness requires a proved source identity, every boundary contribution, and
+quantified handling of specialization poles. Termination requires a complete
+presentation/elimination theorem; the current bounded ansatz search does not
+provide it. This may be expensive even though it avoids reconstructing P.
+
+For knots, fixed-color fusion matrices grow with color and cannot simply be
+passed as a fixed-dimension state system in n. The missing adapter theorem is
+quantitative definite-summation/direct-image closure, including the inverse
+Habiro transform. Garoufalidis–Lê §5.2 explicitly points to a priori initial-data
+bounds from a proper q-hypergeometric summand (Yen for single sums, an extension
+for multisums). Extracting and proving the explicit multisum bound remains
+work; citing qualitative closure alone does not implement N.
+
+Primary references:
+- Garoufalidis–Lê, The colored Jones function is q-holonomic, Theorem 2 and §§4–5:
+  https://arxiv.org/abs/math/0309214
+- Garoufalidis–Lê, A survey of q-holonomic functions, §§7–8:
+  https://people.math.gatech.edu/~stavros/publications/survey.qholonomic.pdf
+
+The earlier TG=UP backend remains an optional verifier for callers already
+holding a proved P. It is not the required route for this bound-only algorithm.

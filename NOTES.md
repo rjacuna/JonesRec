@@ -804,3 +804,32 @@ Reuse those theorems through a compiler/parameter bridge. `c4ea3ee`
 (v1.30.0) already supplies kernel-checked Kronecker substitution in ListPoly;
 the large direct-ring H-source experiment remains unverified and should be
 replaced by that style of checking. Global Hhat elimination is still open.
+
+
+### Three-agent design review: compute a sufficient window without another annihilator
+
+The 2026-10-01 review separates the missing algorithm from the already-proved
+zero-propagation lemma. A q-holonomic evaluator alone cannot admit a uniform
+sufficient-prefix algorithm (a delayed halting-indicator sequence gives an
+order-one counterexample). Require an effective structural presentation.
+
+For a fixed d-dimensional polynomial state presentation and residual readout h,
+uniform q-spans w_h,w_M and Q-degrees j_h,j_M give
+B=d*w_h+(w_M+j_h)*binom(d,2)+j_M*binom(d,3), and N=B+d+1 residual windows
+suffice. The proof uses a bounded Cramer minor existentially; the executable
+bound computes no recurrence or determinant. Rational states reduce to this by
+a scalar denominator gauge, with a finite exceptional prefix.
+
+The general proposed kernel uses a source-derived matrix [A|C]: positive
+output projection is cols(A)>rank([A|C])-rank(C). If its cleared entries have
+q-degree <=delta and its rank is rho, an existential recurrence has q-span
+<=rho*delta. The real remaining proof is a sound, complete, boundary-inclusive
+elimination construction from the admitted presentation language. Knot fusion
+matrices grow with color and do not already instantiate the fixed-dimension
+state theorem. Quantitative summation closure is required for Hhat.
+
+This is a reviewed design, not newly implemented or formalized capability;
+no version bump is justified yet. Full theorem statements, input restrictions,
+Lean module plan and primary references are in aj/ANN_CERT.md under
+"Bound-only decision strategy". Existing TG=UP computation is an optional
+backend, not the required path for this algorithm.
