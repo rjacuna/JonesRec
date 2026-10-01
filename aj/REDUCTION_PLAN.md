@@ -315,3 +315,80 @@ Concrete local boundary discharge, remaining eliminations and the compiler's
 all-index source identification are still required. The generic state route
 now additionally proves the finite prefix when claiming pointwise Ann
 membership. See ANN_CERT.md for replay commands and proof status.
+
+
+### Requested formalization order: J/C holonomicity, then sufficient windows
+
+Planning review (2026-10-01); none of the following new headline theorems is
+claimed proved. Three agent reviews cover source semantics/architecture,
+primary-source quantitative bounds, and the existing support/center proofs.
+
+1. Build checked multivariate action and proper-term syntax over symbolic A:
+   affine factorial/Pochhammer indices, quadratic phases, signs and explicit
+   lattice support. Prove shifts with zero-extension conventions, products,
+   diagonals and substitutions. Transfer to q=A^-4 only after parity and
+   exponent divisibility are established.
+2. Prove proper-multisum holonomicity, following Garoufalidis–Le/Wilf–Zeilberger:
+   finite coefficient-space existence with NONZERO output projection, retaining
+   inhomogeneous boundary terms and eliminating them recursively. A proof of
+   existence is required; a successful bounded search on examples is not it.
+3. Connect that checked syntax to the EXISTING formal plat source for arbitrary
+   plat size/word. Reuse the proved Racah recurrences/endpoints and genericity
+   facts. Derive isQHolonomic_jonesPolyP. Identify the inverse Habiro product
+   weights with the appropriate proper-term formula and derive
+   isQHolonomic_habiroFromPlat, with normalization/index conventions proved.
+4. Formalize bounded-minor dependence and the support-only state bound reviewed
+   in ANN_CERT.md. Prove N=max(onset,B+1)+d, including the full exceptional prefix.
+   The executable computes no scalar annihilator; one is existential in the
+   correctness proof. This first quantitative theorem is for fixed-dimensional
+   state presentations, NOT the color-dependent fusion matrices.
+5. Quantify the proper-multisum proof's finite spaces and boundary recursion to
+   compute d,B,onset from the source presentation. Apply it to the residual
+   expression G F, retaining dependence on G's E-order, Q-degree and q-support.
+6. Reuse exact Laurent reconstruction for the finite checks. Instantiate first
+   on 8_9 Hhat and factors, and measure whether the sufficient bound is usable.
+
+Existing support/center reuse:
+- Recon.Le.jonesPolyP_supportedIn_le and its Markov/3-braid predecessors give
+  the A-support center c(n)=n(sA-sB)-wr*(n^2+2n) and halfwidth
+  |word|*n^2+n*(sA+sB-2).
+- WindowP.jonesQP_supportedIn_le converts the band under its knot/parity
+  hypotheses. Translate n versus color N explicitly before application.
+- For G=sum g_j E^j, propagate the band's shifts and coefficient supports to
+  a rigorous residual-value band. Use the existing coefficient-height/CRT
+  theorems for exact residual evaluations.
+- A quadratic monomial gauge using the center can normalize the source phase
+  and candidate operator; prove the shift-ratio transformation and nonzero
+  gauge before using it in the dimension argument. Compute bounds both before
+  and after centering: source complexity may shrink while G support increases,
+  so an improvement is not automatic.
+- LeBand's intermediate Good/UpTo/DownTo bounds may help bound the finite
+  source-identity matrices. This requires a new bridge: final Laurent support
+  alone does not bound order or leading-coefficient singularities (delayed
+  step sequences already have support in [0,0]).
+
+Literature gate: do not promote the inhomogeneous k-free order bound to a
+homogeneous order bound without the boundary recursion. Garoufalidis–Le §5.2
+points to Yen single-sum bounds and asserts a multisum extension; extracting
+an explicit, hypothesis-correct quantitative theorem remains part of step 5.
+The same checked source must feed qualitative existence, quantitative bounds
+and finite evaluation, avoiding a gap between Python syntax and Lean semantics.
+
+The literature review visually checked the displayed formula in
+Garoufalidis–Le Theorem 5 (printed p.1268): J*=(4*S*T*b^2)^r/r!, with r
+summation variables, S/T numerator/denominator Pochhammer factor counts, and
+b the theorem's bound on affine-index and quadratic-phase coefficients.
+The factorial is a DENOMINATOR. Keep the paper's precise hypotheses; this is
+an order bound for a k-free relation and an inhomogeneous summed recurrence.
+A homogeneous order and leading-coefficient support bound still require the
+boundary/composition construction. §5.2 cites Yen for single-sum singularity
+bounds and describes a multisum extension without supplying an executable
+universal formula in that paragraph.
+
+The quadratic gauge is explicit: if F(n)=q^{c(n)}F0(n), with
+c(n)=alpha*n^2+beta*n+gamma integral in the chosen base variable, the jth
+coefficient of the transported G acquires Q^(2*alpha*j)*q^(alpha*j^2+beta*j).
+For the existing center theorem, initially use A rather than assuming division
+of its exponent by four gives an integer. Both gauges preserve zero residuals
+when their nonzero monomial factor is proved; choose the smaller of two
+independently justified sufficient bounds.

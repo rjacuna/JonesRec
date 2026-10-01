@@ -833,3 +833,26 @@ no version bump is justified yet. Full theorem statements, input restrictions,
 Lean module plan and primary references are in aj/ANN_CERT.md under
 "Bound-only decision strategy". Existing TG=UP computation is an optional
 backend, not the required path for this algorithm.
+
+
+### J/C holonomicity first; quantitative bounds second (agent plan)
+
+User's requested formalization order is now recorded in REDUCTION_PLAN.md:
+proper-term semantics and boundary-complete multisum existence -> all-index
+q-holonomicity of the existing J and inverse-Habiro C definitions -> bounded
+minor theorem and N=B+d+1 -> quantitative multisum closure and executable
+required-window bound for G. No theorem in this new chain is yet claimed proved.
+
+The support audit located the centered A-band for general plats:
+center=n*(sA-sB)-wr*(n^2+2n), halfwidth=|word|*n^2+n*(sA+sB-2).
+Use jonesPolyP_supportedIn_le and its q-window transfer (including PlatParity),
+plus intermediate Good/HiBd/LoBd diagram bounds. These supply exact residual
+support and can improve source coefficient bounds after a proved matrix bridge.
+A quadratic center gauge must transport G as well; compare original and
+centered bounds, as a smaller source phase need not mean a smaller final N.
+
+Literature: Garoufalidis–Le Theorem5 order bound is
+(4*S*T*b^2)^r/r!, visually verified with r! in the denominator. It is not by
+itself a homogeneous recurrence plus singularity bound: retain and eliminate
+boundary terms. The quantitative multisum coefficient-support theorem remains
+a real proof obligation, rather than being supplied by the support of J alone.
