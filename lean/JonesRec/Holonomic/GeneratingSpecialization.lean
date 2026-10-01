@@ -30,6 +30,20 @@ theorem exists_first_family_coefficient (I : Finset ι) (p : ι → R[X])
   by_contra hn
   exact Nat.find_min hex hk ⟨i, hi, hn⟩
 
+/-- Taylor extraction at one does not enlarge an additive coefficient band.
+Taking the band of q-Laurent polynomials supported in a fixed interval shows
+that the nonzero-specialization step preserves the coefficient q-span budget. -/
+theorem taylor_one_coeff_mem (B : AddSubgroup R) (p : R[X])
+    (hp : ∀ k, p.coeff k ∈ B) (d : ℕ) : (taylor 1 p).coeff d ∈ B := by
+  have he : taylor (1 : R) p =
+      ∑ k ∈ p.support, taylor 1 (monomial k (p.coeff k)) := by
+    rw [← map_sum, ← p.as_sum_support]
+  rw [he, finsetSum_coeff]
+  apply B.sum_mem
+  intro k hk
+  simp only [taylor_coeff, hasseDeriv_monomial, eval_monomial, one_pow, mul_one]
+  simpa only [nsmul_eq_mul] using B.nsmul_mem (hp k) (k.choose d)
+
 theorem coeff_mul_of_lower_zero (p f : R[X]) (d : ℕ)
     (hp : ∀ k < d, p.coeff k = 0) :
     (p * f).coeff d = p.coeff d * f.coeff 0 := by
@@ -121,5 +135,31 @@ theorem exists_uniform_eval_one_relation {S α : Type*} [CommRing S]
   refine ⟨fun i => (taylor 1 (p i)).coeff d, hd, ?_⟩
   intro n
   simpa only [taylor_coeff_zero] using he n
+
+/-- The uniform extraction theorem with its coefficient-band preservation.
+Only integer linear combinations are introduced by Taylor expansion at one. -/
+theorem exists_uniform_eval_one_relation_mem {S α : Type*} [CommRing S]
+    (I : Finset ι) (p : ι → R[X]) (specialize : α → R →+* S)
+    (f : α → ι → S[X]) (B : AddSubgroup R)
+    (hB : ∀ i ∈ I, ∀ k, (p i).coeff k ∈ B)
+    (hp : ∃ i ∈ I, p i ≠ 0)
+    (hrel : ∀ n, ∑ i ∈ I, (p i).map (specialize n) * f n i = 0) :
+    ∃ c : ι → R, (∃ i ∈ I, c i ≠ 0) ∧ (∀ i ∈ I, c i ∈ B) ∧
+      ∀ n, ∑ i ∈ I, specialize n (c i) * (f n i).eval 1 = 0 := by
+  have hn : ∃ i ∈ I, taylor 1 (p i) ≠ 0 := by
+    obtain ⟨i, hi, hp⟩ := hp
+    exact ⟨i, hi, fun h => hp (comp_X_add_C_eq_zero_iff.mp h)⟩
+  have hh : ∀ n, ∑ i ∈ I,
+      (taylor 1 (p i)).map (specialize n) * taylor 1 (f n i) = 0 := by
+    intro n
+    have h := congrArg (taylor (1 : S)) (hrel n)
+    simpa only [map_sum, taylor_mul, map_zero, map_taylor, map_one] using h
+  obtain ⟨d, hd, he⟩ := exists_uniform_constant_relation I
+    (fun i => taylor 1 (p i)) specialize (fun n i => taylor 1 (f n i)) hn hh
+  refine ⟨fun i => (taylor 1 (p i)).coeff d, hd, ?_, ?_⟩
+  · intro i hi
+    exact taylor_one_coeff_mem B (p i) (hB i hi) d
+  · intro n
+    simpa only [taylor_coeff_zero] using he n
 
 end JonesRec.Holonomic

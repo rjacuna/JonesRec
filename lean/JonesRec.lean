@@ -227,3 +227,11 @@ import JonesRec.Ore.BoundedKernel
 import JonesRec.Ore.BoundedKernelRank
 import JonesRec.Holonomic.HabiroKernel
 import JonesRec.Holonomic.PlatHabiro
+import JonesRec.Holonomic.HabiroKernelSupport
+import JonesRec.Holonomic.GeneratingTower
+import JonesRec.Holonomic.ClearedRelations
+import JonesRec.Holonomic.ProperEnvelope
+import JonesRec.Ore.BoundedKernelWindow
+import JonesRec.Ore.GeneratingWindowBounds
+import JonesRec.Holonomic.ProperEnvelopeBudget
+import JonesRec.Holonomic.PlatProperAtoms

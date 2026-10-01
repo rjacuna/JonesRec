@@ -902,3 +902,27 @@ rank equality. Independent columns and a nonzero pivot minor are now selected
 inside the proof, not supplied as inputs. This closes the abstract bounded
 linear algebra step; deriving the finite matrix and its rank condition from
 the proper source remains open. No unconditional Hhat membership is claimed.
+
+Third increment: HabiroKernelSupport extends the exact inverse kernel to Z^2,
+proves both support walls and both cleared shifts there, and identifies its
+integer finsum with C. PlatProperAtoms exposes actual theta/inverse-theta
+factorials, twist quadratic phases, admissible half-perimeters, and the actual
+plat block as a finite channel sum of double integer sums. The entire word/cup
+contraction is not yet a compiled proper-multisum presentation.
+
+GeneratingTower extends uniform nonzero specialization to any finite number
+of auxiliary variables. GeneratingWindowBounds preserves a q-degree band
+through those extractions and chooses the highest nonzero E coefficient.
+BoundedKernelWindow proves Q=q^n specialization of nonzero p cannot vanish
+when n>deg_q(p), then joins matrix/degree bounds to N=max(onset,B+1)+d.
+The remaining input is a source-derived generating identity with proved bounds,
+not an already computed scalar annihilator.
+
+ClearedRelations proves nonzero dependence from a finite monomial support box
+and an explicit safe rectangular shift count. ProperEnvelope supplies actual
+boundary-safe common reciprocal-factorial envelopes and polynomial multipliers
+whose degree grows linearly in the offset interval width. ProperEnvelopeBudget
+computes those intervals for affine arguments: width=sum abs(slope_i)*bound_i.
+These are ingredients of the missing source compiler; neither a supplied support
+box nor a generating identity is silently treated as proved for an arbitrary
+knot. General J/C holonomicity and the Hhat application remain open.
