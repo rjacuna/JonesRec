@@ -1430,8 +1430,65 @@ using 21 for fitting and two held out. Every substantive coefficient failed
 the held-out checks; only the forced normalization coefficient passed. No
 symbolic lift or reduction certificate was accepted. These tools are bounded
 discovery experiments, not exhaustive factorization or minimality algorithms.
+The loaded Hhat has 245684 sparse terms, E-order 11, Q-degree 22 and q-support
+[0,1328]. Thus degree-10 interpolation is a deliberately small probe, not a
+justified bound on the normalized cofactor's rational-q coefficients; its
+failure does not exclude a symbolic order-9 factor.
 
 Validation: aggregate Lean build passes 9100 jobs; twelve Sage local-class/quotient/lifting
 tests pass. New audited Lean headlines use standard axioms only. This is a
 local integration checkpoint, without a release tag. Concrete Hhat coverage,
 symbolic factor lifting and generic global minimality remain unfinished.
+
+### Concrete negative-degree and late-witness integration (2026-10-02)
+
+OrbitWidthOne specializes signed-growth polynomiality to a representative
+window [0,1) with D=1: there are no interior pole obligations. This applies
+to the shape of the saved Hhat singularities, once actual source identities,
+the full prime cover and ratio-growth products are verified.
+
+H89OrderTwoClass proves the exact exported endpoint relation
+phiInfinity=phiZero*growthRho*2^(-56), uniqueness of that exponent, and the
+degree bound -56. Existing Theorem 7 excludes this selected class AFTER its
+signed-growth normal form and edge membership are supplied. The other raw
+classes' exhaustive coverage and actual operator provenance remain open;
+this is not yet a theorem excluding every order-two source factor.
+
+FactorRectangleWitness upgrades finite sample independence to germ exclusion
+using actual residual recurrences and trailing regularity, with every sampled
+row past the relevant onset. The rectangle sample-action equality is proved.
+This connects late L9 rank witnesses to the stronger internal factor-cover
+route without misusing an early pointwise rejection as a germ rejection.
+One early nonzero value still rejects its particular operator under AnnAll.
+
+The local-class enumerator now handles arbitrary nonmonic edge factors by
+dividing by their leading coefficients. Its tests check invariance under
+factor scaling, signed growth and preservation of pre-degree compatibility.
+
+RectangleMinimality supplies the end-to-end library theorem: initial AnnAll,
+complete nonzero-scalar rectangle cover at every smaller E-order, exact matrix
+kernel certificates and actual residual propagation data imply pointwise
+minimal E-order. Its certificate structure contains no assumed residual
+vanishing or germ exclusion. Concrete knot data must still instantiate it.
+factor_discovery now exports a backward residual recurrence and onset: remove
+the lowest E-shift, shift its Q-coefficient q-exponents accordingly, verify
+R=E^shift*S exactly, and retain both recurrence onset and trailing singularities.
+These are executable preparation data for late family witnesses, not an
+additional trusted claim. New tests cover the shift identity and a late
+trailing-coefficient zero.
+
+H89OrderTwoCoverage subsequently closes the raw arithmetic coverage obligation
+for the supplied local data: fourteen choices at each endpoint, all four
+allowed signed growth vectors, and all their combinations are kernel-checked.
+Fuchs compatibility leaves only two pairs. Exact rational square-class checks
+exclude growth (0,0); growth (1,-1) forces exponent -56. all_classDegOK and
+no_orderTwo_factor_of_source_data exclude the ENTIRE supplied class universe,
+not just the selected singleton. The remaining hypotheses are actual source
+FinOrbitNF, full EdgeAt0/EdgeAtInf membership and orbit-divisor invariants.
+These have not yet been verified for the loaded Hhat, so source-level order-two
+exclusion and a knot minimality certificate are still not claimed.
+
+Validation of this second checkpoint: aggregate Lean build passes 9105 jobs,
+Sage discovery passes thirteen tests, and the local-class/lifting suite passes
+thirteen tests. Only standard axioms occur in the audited theorem headlines;
+no new native_decide, sorry or custom axioms. No release tag.

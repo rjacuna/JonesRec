@@ -106,6 +106,21 @@ class CoefficientSpaceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             universal_residual_recurrence({(1,0,0):1}, [])
 
+    def test_backward_metadata_removes_shift_exactly(self):
+        from factor_discovery import backward_residual_metadata
+        from reduce_window import multiply
+        R = {(3,0,0):1,(2,1,4):1,(2,0,0):-1}
+        data = backward_residual_metadata(R,5)
+        self.assertEqual(data['backward_shift'],2)
+        self.assertEqual(data['backward_onset'],7)
+        self.assertEqual(multiply({(2,0,0):1},data['backward_recurrence']),R)
+        self.assertEqual(data['backward_recurrence'][(0,1,2)],1)
+
+    def test_backward_metadata_accounts_for_late_trailing_zero(self):
+        from factor_discovery import backward_residual_metadata
+        data = backward_residual_metadata({(1,0,0):1,(0,1,0):1,(0,0,20):-1},0)
+        self.assertEqual(data['backward_onset'],21)
+
 
 if __name__ == '__main__':
     unittest.main()

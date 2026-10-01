@@ -390,3 +390,8 @@ import JonesRec.Ore.Sys.QuadraticEdgeCertificate
 import JonesRec.Ore.Sys.CompatibleZeroGrowth
 import JonesRec.Ore.Sys.OrbitGrowthPolynomial
 import JonesRec.Ore.PointwiseMinimalLocalization
+import JonesRec.Ore.Sys.OrbitWidthOne
+import JonesRec.Ore.Sys.H89OrderTwoClass
+import JonesRec.Ore.Sys.FactorRectangleWitness
+import JonesRec.Ore.Sys.RectangleMinimality
+import JonesRec.Ore.Sys.H89OrderTwoCoverage

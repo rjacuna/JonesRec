@@ -49,7 +49,7 @@ def edge_data(roots, mults, g, n, k, at_inf):
         if not f[0]:
             raise ValueError('nonzero endpoint roots required')
         slopes += [slope] * (t * f.degree())
-        phi *= ((-1) ** f.degree() * f[0]) ** t
+        phi *= ((-1) ** f.degree() * f[0] / f.leading_coefficient()) ** t
     ordered = sorted(slopes, reverse=not at_inf)
     tau = sum(i * v for i, v in enumerate(ordered))
     bound = (n-k) * sum(max(v if at_inf else -v, 0) for v in slopes)

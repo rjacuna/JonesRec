@@ -20,6 +20,21 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased — Late-witness minimality composition
+
+* Compose complete factor-rectangle coverage, exact finite matrix certificates
+  and residual propagation into the all-index minimal E-order theorem.
+* Specialize signed-growth polynomiality to width-one windows with D=1.
+  Verify the Hhat(8_9) order-two selected class's exact exponent -56 and
+  negative degree. Kernel-check the complete supplied order-two edge/growth
+  arithmetic and exclude all its classes after source normal-form hypotheses.
+  Concrete source identities remain explicit obligations.
+* Prepare backward residual recurrences and trailing-regularity onsets in
+  discovery. Handle nonmonic endpoint factors without changing their classes.
+* Sage discovery: 13 tests; local-class and lifting tools: 13 tests pass.
+  Aggregate Lean build passes 9105 jobs, using standard axioms only.
+  Actual Hhat source coverage and symbolic reduction remain unfinished.
+
 ## Unreleased — Factor-cover and signed-growth bridges
 
 * Extract finite polynomial factor rectangles from the existing abstract

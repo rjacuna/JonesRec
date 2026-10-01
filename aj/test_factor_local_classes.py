@@ -47,6 +47,14 @@ class LocalClassTests(unittest.TestCase):
         self.assertEqual(len(fq),1)
         self.assertEqual(fq[0]['d'],-2)
 
+    def test_edge_factor_scaling_preserves_class(self):
+        loc = dict(g=2,n=2,roots0=[(0,7*(self.x-1),1)],
+                   rootsoo=[(0,3*(self.x-4),1)],orbits={})
+        candidates,_ = enumerate_candidates(loc,1)
+        self.assertEqual(len(candidates),1)
+        self.assertEqual(candidates[0]['phi0'],1)
+        self.assertEqual(candidates[0]['d'],2)
+
 
 if __name__ == '__main__':
     unittest.main()

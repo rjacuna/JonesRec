@@ -43,6 +43,28 @@ def _clear(a):
     return polynomial_rows([scalar*p for p in polynomials])
 
 
+def backward_residual_metadata(recurrence, onset):
+    """Remove a leading shift and bound regularity of the trailing coefficient.
+
+    If R u(n)=0 for n>=onset, the returned S satisfies S u(N)=0 for
+    N>=onset+shift, by the exact identity R=E^shift*S. A nonzero residual
+    at/after backward_onset therefore excludes eventual zero as well as
+    all-index zero. This metadata is discovery evidence until kernel-checked.
+    """
+    recurrence = operator(recurrence)
+    if not recurrence or onset < 0:
+        raise ValueError('nonzero recurrence and nonnegative onset required')
+    shift = min(b for b,j,e in recurrence)
+    unshifted = {(b-shift,j,e-shift*j):c for (b,j,e),c in recurrence.items()}
+    if multiply({(shift,0,0):1},unshifted) != recurrence:
+        raise ArithmeticError('backward recurrence shift identity failed')
+    trailing = [(j,e) for b,j,e in unshifted if b == 0]
+    regular = (max(e for j,e in trailing)-min(e for j,e in trailing)+1
+               if len({j for j,e in trailing}) > 1 else 0)
+    return dict(backward_recurrence=unshifted, backward_shift=shift,
+                backward_onset=max(onset+shift,regular))
+
+
 def universal_residual_recurrence(P, basis):
     """Return exact R B_i=U_i P, with order(R)<=order(P)*len(basis).
 
@@ -101,7 +123,8 @@ def universal_residual_recurrence(P, basis):
     start = max(start, onset)
     return dict(recurrence=recurrence, identities=identities,
                 recurrence_onset=onset,
-                window_start=start, window_length=d, cutoff=start+d)
+                window_start=start, window_length=d, cutoff=start+d,
+                **backward_residual_metadata(recurrence,onset))
 
 
 def _value(v):
@@ -303,6 +326,8 @@ def main(argv=None):
             parameter_basis=[[str(a) for a in v] for v in s['parameter_basis']],
             recurrence=_op_rows(cert['recurrence']),
             recurrence_onset=cert['recurrence_onset'], cutoff=cert['cutoff'],
+            backward_recurrence=_op_rows(cert['backward_recurrence']),
+            backward_shift=cert['backward_shift'], backward_onset=cert['backward_onset'],
             candidates=[_op_rows(G) for G in s['operators']],
             factor_proposals=[dict(T=_op_rows(f['proposal'][0]),
                 B=_op_rows(f['proposal'][1]), D=_op_rows(f['proposal'][2])) for f in s['factors']]))
