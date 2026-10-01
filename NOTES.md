@@ -878,3 +878,27 @@ relations. Triangular inversion alone is not a closure theorem: its explicit
 weights must be identified and the finite-summation closure proved. Neither
 J/C holonomicity nor the presentation-derived cutoff nor Hhat membership has
 yet been proved by this checkpoint. Do not label these foundations as completion.
+
+Second increment: HabiroKernel now proves the exact inverse factorial weight
+W_v(k,i)=(-1)^(k+i)*[i+1]_v*[2i+2]_v/(v-v^-1)^(2k)
+          *rf_v(k-i)*rf_v(k+i+2), q=v^2.
+It proves forward reconstruction, inverse_source_proper, both cleared natural
+lattice shifts with the moving boundary, and invariance under v -> v^-1.
+PlatHabiro instantiates the two source identities on the actual formal plat
+Jones sequence at v=X^-2; hence the earlier inverse-weight identification gap
+is closed. The holonomicity closure theorem itself remains open.
+
+FiniteSummation proves lattice shift invariance and zero sum of finitely
+supported divergences. PlatTerms identifies the actual tetrahedron bounded
+sum with the full integer-lattice sum using proved factorial support.
+GeneratingSpecialization proves a uniform nonzero specialization theorem:
+choose the least surviving Taylor coefficient before specializing the color
+parameter. This avoids an auxiliary generating variable erasing every output
+coefficient at 1. Proper-summand relation existence is still needed.
+
+BoundedKernel and BoundedKernelRank construct polynomial relations with a
+nonzero designated output coefficient and degree bounds from column-span
+rank equality. Independent columns and a nonzero pivot minor are now selected
+inside the proof, not supplied as inputs. This closes the abstract bounded
+linear algebra step; deriving the finite matrix and its rank condition from
+the proper source remains open. No unconditional Hhat membership is claimed.

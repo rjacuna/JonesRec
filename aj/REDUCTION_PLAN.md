@@ -1,5 +1,15 @@
 # Certified reduction to a minimal annihilator
 
+Implementation checkpoint (2026-10-01): the new Holonomic foundations,
+centered support/gauge lemmas, symbolic plat and inverse-source bridges,
+determinant support bounds and existential-bounds window theorem are checked
+in commit 6ad1a21. The full default Lean build passed with these imported.
+This is not yet the Garoufalidis–Le holonomicity theorem: proper-multisum
+existence, its nonzero specialization, the complete source compiler and
+quantitative bounds from that compiler remain open. Work is now executing
+on exact Habiro inverse factorial weights, finite-support summation, and
+bounded Cramer relations with nonzero designated output coefficient.
+
 Started 2026-10-01. This supersedes the earlier framing of native versus kernel
 checking as the main product choice. The goal is to reduce an input annihilator
 and certify minimality of the result, using L9 packed kernel arithmetic.

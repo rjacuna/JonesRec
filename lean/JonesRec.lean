@@ -212,3 +212,18 @@ import JonesRec.Ore.HabiroTerm
 import JonesRec.Ore.PlatSource
 import JonesRec.Ore.HabiroInverse
 import JonesRec.Ore.HabiroSource
+
+import JonesRec.Holonomic.MultiAction
+import JonesRec.Holonomic.ProperTerm
+import JonesRec.Holonomic.CenteredSupport
+import JonesRec.Holonomic.PlatSymbolic
+import JonesRec.Ore.MinorSupport
+import JonesRec.Ore.RecurrenceBounds
+import JonesRec.Holonomic.PlatTerms
+import JonesRec.Holonomic.FiniteSummation
+import JonesRec.Holonomic.OutputProjection
+import JonesRec.Holonomic.GeneratingSpecialization
+import JonesRec.Ore.BoundedKernel
+import JonesRec.Ore.BoundedKernelRank
+import JonesRec.Holonomic.HabiroKernel
+import JonesRec.Holonomic.PlatHabiro
