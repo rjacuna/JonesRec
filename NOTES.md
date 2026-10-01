@@ -1196,3 +1196,45 @@ crossing/global residue assembly and framing normalization remain active.
 Checkpoint validation: full `lake build` passes 9042 jobs after root imports
 were added. The new proof targets contain no sorry/admit or new axioms;
 their printed dependency reports contain only the standard three axioms.
+
+
+### Completed J/C all-index q-holonomicity (2026-10-01, v1.34.0)
+
+The preceding checkpoint's unfinished mixed induction and source assembly are
+now closed. `JonesHolonomicity.jones_hasRecurrence P hP` proves
+`HasRecurrence (X^(-4)) ... (PlatSymbolic.jones P)` for every plat knot.
+`CyclotomicHolonomicity.hasRecurrence P hP` proves the corresponding statement
+for the actual `HabiroSource.habiroFromPlat X P`. Here HasRecurrence means
+existence of a nonzero polynomial Ore operator whose action is zero as an
+entire Nat-indexed sequence, including singular indices. The public knot
+statements take only P and IsPlatKnot P, without assuming any recurrence.
+
+The generic mixed summation theorem inducts on the number of internal lattice
+coordinates and generalizes the coefficient field. It derives lower-dimensional
+boundary recurrences, homogenizes in the generating field, and only then
+specializes while preserving a nonzero operator. Arbitrary signed slopes use
+positive-modulus residue substitution; polynomial boundary weights expand into
+finite geometric modes. Finite external exceptions are kept. These are genuine
+source proofs rather than zero-residual hypotheses.
+
+The actual whole Jones source includes every crossing, path/history and metric
+guard, factorial denominator, twist and framing. Fixed lattice coordinates and
+two binary residue refinements give exact source equality and proved finite
+slices. The entire-lattice inverse Habiro recipe supplies C, including zero
+extensions for negative inner indices. Both final recurrences use Q F(n)=q^n F(n),
+q=A^-4; no x operator is introduced for the cyclotomic index.
+
+Validation: full lake build passes 9057 jobs. Final J, C and generic mixed
+closure dependency reports are propext, Classical.choice and Quot.sound only.
+The new route contains no sorry/admit, new axioms or native_decide/ofReduceBool.
+This completes the requested Garoufalidis–Le q-holonomicity step for the existing
+formal knot sequences, not the later quantitative decision step. The existence
+proof does not yet provide an executable operator extractor, a computable mixed
+order/singularity envelope for Ghat F, or certified guessed Hhat annihilation
+and minimality. The reciprocal-only finite-window theorem remains available;
+its quantitative extension to the whole mixed knot source is still required.
+
+Versioning follows the recovered Git convention: checkpoint 344c427 records
+the compiled ingredients; v1.34.0 records the completed Lean capability in the
+shared tag sequence. The separate solver maturity stays at v1.33.0. Unrelated
+experimental certificates and concurrent solver artifacts are excluded.

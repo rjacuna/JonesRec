@@ -551,3 +551,21 @@ all-index source identification, concrete boundary discharge and remaining
 eliminations are unfinished. See `aj/ANN_CERT.md` for the precise proof status.
 The state exporter separately checks a finite prefix before emitting
 `certified_pointwise`; its germ theorem alone is not an all-index claim.
+
+
+### All-index knot q-holonomicity (v1.34.0)
+
+`Holonomic/JonesHolonomicity.lean` proves a nonzero polynomial Ore annihilator
+exists for `PlatSymbolic.jones P`, for every `P` with `IsPlatKnot P`.
+`Holonomic/CyclotomicHolonomicity.lean` proves the corresponding statement for
+`HabiroSource.habiroFromPlat X P`. Both use Q F(n)=q^n F(n), q=A^-4.
+Neither public theorem assumes a source recurrence or a guessed annihilator.
+The exact whole-source lattice recipes and finite supports are proved, and
+`MixedMultisumClosure.lean` completes mixed factorial summation by induction
+with boundary terms retained through specialization. Final dependency audits
+use only the standard three axioms.
+
+This closes formal source identification and all-index recurrence existence.
+The Python local Hhat certificate producer still needs its concrete eliminations
+and boundary proofs. Executable extraction and quantitative mixed-source
+order/singularity bounds for certifying a guessed operator remain separate work.

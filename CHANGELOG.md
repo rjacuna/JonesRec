@@ -20,23 +20,28 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
-## Unreleased — Lean J/C holonomicity proof checkpoints
+## v1.34.0 — Lean: all-index Jones and cyclotomic q-holonomicity — 2026-10-01
 
-* Exact jointly finite lattice presentations of the full Jones and cyclotomic
-  sources; explicit inverse-Habiro mixed recipe at the Jones factorial base.
-* Constructive mixed recipe product and affine-substitution closure, actual
-  path/history/metric guards, and guarded crossing factorial/twist compilation.
-* Arbitrary positive external-base source relations; all-index mixed recurrence
-  existence in dimension zero, with boundary support derived from the source.
-* Positive-modulus boundary elimination for either slope sign, concrete
-  boundary-weight compilation, generating-field homogenization before
-  specialization, and exact Q-parameter inverse/base-power transports.
+* `JonesHolonomicity.jones_hasRecurrence` proves existence of a nonzero
+  polynomial Ore operator annihilating the actual formal Jones sequence for
+  every plat knot presentation. The only input is the presentation and its
+  `IsPlatKnot` proof; no source recurrence or guessed annihilation is assumed.
+* `CyclotomicHolonomicity.hasRecurrence` proves the same for the actual inverse
+  Habiro sequence `HabiroSource.habiroFromPlat`, with all source identities,
+  support, inverse-kernel and framing obligations discharged.
+* `MixedFactorialRelation.source_multisum_hasRecurrence` completes finite-slice
+  summation closure for the mixed factorial/reciprocal grammar, polynomial and
+  geometric weights, and quadratic phases. Boundary terms are retained and
+  annihilated by induction before generating-field specialization.
+* Exact full-source recipes, lattice coordinates, residue assembly and parameter
+  transports use the convention Q F(n)=q^n F(n), with q=A^-4 for both sequences.
 
-These are scoped proof checkpoints after v1.33.0, not a J/C theorem release.
-Validation: full `lake build` passes 9042 jobs; new theorem dependency reports
-contain only propext, Classical.choice and Quot.sound.
-Full mixed-source boundary induction, knot-source assembly and final J/C
-q-holonomicity remain unfinished. Solver maturity and stored data are unchanged.
+Validation: full `lake build` passes 9057 jobs. Final J, C and mixed closure
+axiom reports contain only propext, Classical.choice and Quot.sound; the new
+route uses no sorry/admit, new axioms, native_decide or ofReduceBool.
+This is a Lean maturity milestone; the solver release remains v1.33.0.
+Executable operator extraction, quantitative mixed-source order/singularity
+bounds, guessed Ghat membership and Hhat reduction/minimality remain unfinished.
 
 ---
 

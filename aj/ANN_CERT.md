@@ -457,3 +457,21 @@ Primary references:
 
 The earlier TG=UP backend remains an optional verifier for callers already
 holding a proved P. It is not the required route for this bound-only algorithm.
+
+
+### Lean J/C holonomicity milestone (2026-10-01, v1.34.0)
+
+The full formal knot sources now have unconditional all-index recurrence
+existence proofs: `JonesHolonomicity.jones_hasRecurrence` for the existing formal
+Jones sequence and `CyclotomicHolonomicity.hasRecurrence` for the inverse Habiro
+sequence. Their only knot inputs are P and IsPlatKnot P; all finite support,
+source recipe and boundary obligations are discharged inside Lean. Full build:
+9057 jobs; final axioms: propext, Classical.choice, Quot.sound.
+
+These proofs do not certify a particular CRT-reconstructed operator. To derive
+a computable finite cutoff for Ghat F, the remaining step is a quantitative
+mixed-source recurrence construction or equivalent order/singularity envelope,
+then exact finite-window propagation. Noncomputable existence alone supplies
+no numerical cutoff or executable extraction. The local Hhat algebra producer
+and reduction/minimality work above remain unfinished; this Lean milestone
+changes neither their status nor the solver's v1.33.0 maturity.
