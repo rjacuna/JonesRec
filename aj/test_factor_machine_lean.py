@@ -18,13 +18,16 @@ singular=lean_pointwise_chain(reduce_pointwise(multiply(S,B),lambda n:{n:1},
                             lambda op: [(S,B)] if order(op)>1 else []),'Singular')
 a=classify_factor(multiply(T,B),B,T,lambda n:{n:1}); a['B']=T
 rejection=lean_rejection(a)
+repairT={(1,1,0):1,(1,0,0):-1}
+repair=lean_pointwise_chain(reduce_pointwise(repairT,lambda n:{0:1} if n==1 else {},
+                          lambda _: [(repairT,{(0,0,0):1})]),'Repair')
 # Alter only the declared sample; the independently checked nonzero proof must fail.
 bad_rejection=rejection.replace('then ((1 : RatFunc ℚ) * (q ^ 1))',
                                  'then ((2 : RatFunc ℚ) * (q ^ 0))',1)
 assert bad_rejection != rejection
 with tempfile.TemporaryDirectory(prefix='jr-factor-test-') as tmp:
     for name,source,expected in [('chain',chain,True),('singular',singular,True),
-                                 ('rejection',rejection,True),('bad_rejection',bad_rejection,False)]:
+                                 ('rejection',rejection,True),('repair',repair,True),('bad_rejection',bad_rejection,False)]:
         path=Path(tmp)/(name+'.lean');path.write_text(source)
         proc=subprocess.run(['lake','env','lean',str(path)],cwd=ROOT/'lean',
                             capture_output=True,text=True,timeout=180)

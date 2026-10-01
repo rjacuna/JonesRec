@@ -374,3 +374,5 @@ import JonesRec.Holonomic.ShiftedRecurrenceBudget
 import JonesRec.Holonomic.RectangularSeparation
 
 import JonesRec.Ore.FactorReduction
+
+import JonesRec.Ore.PointwiseMinimal

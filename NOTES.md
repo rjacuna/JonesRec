@@ -1326,3 +1326,17 @@ contract and will not be used as the final minimality claim. The pointwise
 reduction/rejection route above already has the requested semantics. Coverage
 must account for coefficient normalization and entire scalar/parameter families:
 rejecting one normalized representative is not automatically a family exclusion.
+
+
+PointwiseMinimal now defines minimal E-order using canonical polynomial Ore
+operators (duplicate list terms cannot fake nonzero/order), gives the explicit
+complete-cover implication and single-residual rejection, and proves first-order
+minimality from a recurrent nonzero tail. It proves finite-prefix repair preserves
+E-order. The machine now repairs exceptional prefixes by default: first prove a
+zero tail using a shifted cofactor window, build S(Q) from actual nonzero prefix
+residuals, construct a polynomial identity Tnew*(S B)=Dnew*P with every shifted
+S denominator retained, then independently classify and kernel-check S B.
+An early witness rejects the original B, not every scalar-equivalent factor.
+If the oracle literally enumerates all scalar multiples, discarding B is fine;
+repair avoids infinite scalar enumeration. This is a completed supplied-factor
+path, not a global completeness theorem.

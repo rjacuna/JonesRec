@@ -27,9 +27,11 @@ optional bounded monomial family are discovery inputs, not global coverage.
 `factor_coverage.py` checks bookkeeping only through an independently provided
 mathematical backend; there is no default completeness oracle. Parameter
 families, actual orbit-matrix provenance and L9 whole-class exclusion remain
-open. A single early nonzero value rejects pointwise annihilation but does
-not reject germ annihilation. Existing localized minimality proofs concern
-germs; the final theorem must specify which semantics it establishes.
+open. The required Ann(F) semantics is pointwise at every index. One nonzero
+residual rejects the given operator. PointwiseMinimal formalizes minimal
+E-order; the final certificate uses that definition. Scalar-family prefix
+repair is enabled by default; --no-prefix-repair restricts testing to supplied
+representatives. Existing germ minimality is not the final claim.
 
 
 Implementation checkpoint (2026-10-01): the new Holonomic foundations,

@@ -46,6 +46,17 @@ class Machine(unittest.TestCase):
         r = reduce_pointwise(multiply(T, B), lambda n: {n: 1}, lambda _: [])
         self.assertEqual(r['minimality'], 'not_certified')
 
+    def test_prefix_repair_keeps_pointwise_semantics(self):
+        # F is supported at1; (Q−1)E annihilates it. Identity does not,
+        # but Q−q does, and is a proper order-zero reduction.
+        T = {(1,1,0):1,(1,0,0):-1}
+        B = {(0,0,0):1}
+        f = lambda n: {0:1} if n==1 else {}
+        r = reduce_pointwise(T,f,lambda _: [(T,B)],repair_prefix=True)
+        self.assertEqual(r['result'], {(0,1,0):1,(0,0,1):-1})
+        self.assertTrue(r['steps'][0]['prefix_repaired'])
+        self.assertEqual(r['attempts'][0]['status'],'rejected')
+
     def test_missing_value(self):
         def missing(n): raise LookupError(n)
         r = reduce_pointwise(multiply(T, B), missing, lambda _: [(T, B)])

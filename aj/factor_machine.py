@@ -42,7 +42,60 @@ def classify_factor(P, T, B, value, scale=None):
     return dict(status='proved_pointwise_under_input_premise', values=values, check=check)
 
 
-def reduce_pointwise(P, value, oracle):
+
+def repair_prefix_factor(P, T, B, value, scale=None):
+    """Repair a zero-tail factor by killing its finitely many early residuals.
+
+    Returns an exact proposal (Tnew,S*B,Dnew), or None if the sufficient tail
+    window fails. Every scalar shift is retained in the cleared Ore identity.
+    The returned proposal is still checked independently by classify_factor
+    and Lean; no reconstructed residual values are substituted for honest F.
+    """
+    P,T,B=map(operator,(P,T,B))
+    D={(0,0,0):1} if scale is None else operator(scale)
+    if not T or not D or any(b for b,j,e in D) or multiply(T,B)!=multiply(D,P):
+        raise ValueError('invalid original factor identity')
+    d=order(T)
+    lc=[(j,e) for b,j,e in T if b==d]
+    start=(max(e for j,e in lc)-min(e for j,e in lc)+1
+           if len({j for j,e in lc})>1 else 0)
+    low=min(b for b,j,e in T)
+    trailing=[(j,e) for b,j,e in T if b==low]
+    trailing_start=(max(e for j,e in trailing)-min(e for j,e in trailing)+1
+                    if len({j for j,e in trailing})>1 else 0)
+    start=max(start,trailing_start+low)
+    vals={}
+    def at(n):
+        for b,j,e in B:
+            if n+b not in vals: vals[n+b]=value(n+b)
+        return residual(B,vals,n)
+    if any(at(n) for n in range(start,start+d)):
+        return None
+    bad=[n for n in range(start) if at(n)]
+    if not bad:
+        return T,B,D
+    S={(0,0,0):1}
+    for n in bad:
+        S=multiply(S,{(0,1,0):1,(0,0,n):-1})
+    shifts=[{(0,j,e+b*j):c for (_,j,e),c in S.items()} for b in range(d+1)]
+    U={(0,0,0):1}
+    for s in shifts: U=multiply(U,s)
+    Tnew={}
+    for b in range(d+1):
+        part={k:c for k,c in T.items() if k[0]==b}
+        multiplier={(0,0,0):1}
+        for a,s in enumerate(shifts):
+            if a!=b: multiplier=multiply(multiplier,s)
+        for k,c in multiply(multiplier,part).items():
+            Tnew[k]=Tnew.get(k,0)+c
+    Bnew=multiply(S,B)
+    Dnew=multiply(U,D)
+    if multiply(Tnew,Bnew)!=multiply(Dnew,P):
+        raise ArithmeticError('prefix repair identity failed')
+    return operator(Tnew),Bnew,Dnew
+
+
+def reduce_pointwise(P, value, oracle, repair_prefix=True):
     """oracle(P) yields (T,B) or (T,B,D); no completeness is presumed.
 
     All tested factors and rejection witnesses are retained. Accepted operators
@@ -71,7 +124,22 @@ def reduce_pointwise(P, value, oracle):
             attempt = dict(P=current, T=operator(T), B=operator(B), scale=D, **result)
             attempts.append(attempt)
             if result['status'] == 'rejected':
-                continue
+                if not repair_prefix:
+                    continue
+                try:
+                    repaired = repair_prefix_factor(current, T, B, exact, D)
+                    if repaired is None:
+                        continue
+                    T, B, D = repaired
+                    result = classify_factor(current, T, B, exact, D)
+                except LookupError as exc:
+                    return dict(status='needs_values', missing=str(exc), initial=initial,
+                                result=current, steps=steps, attempts=attempts, values=cache,
+                                minimality='not_certified')
+                attempt = dict(P=current, T=T, B=B, scale=D, prefix_repaired=True, **result)
+                attempts.append(attempt)
+                if result['status'] == 'rejected':
+                    raise ArithmeticError('repaired factor unexpectedly failed')
             steps.append(attempt)
             current, accepted = operator(B), True
             break
@@ -184,6 +252,7 @@ def main(argv=None):
     ap.add_argument('--lean', required=True, type=Path, help='accepted pointwise chain; kernel check is mandatory')
     ap.add_argument('--namespace', default='PointwiseReduction')
     ap.add_argument('--rational-division', action='store_true', help='run under Sage for nonmonic candidates')
+    ap.add_argument('--no-prefix-repair', dest='repair_prefix', action='store_false', help='disable scalar-family repair; only test supplied representatives')
     ap.add_argument('--monomial-search', action='store_true', help='also search the explicitly bounded first-order family')
     ap.add_argument('--q-min', type=int, default=-4)
     ap.add_argument('--q-max', type=int, default=4)
@@ -231,7 +300,7 @@ def main(argv=None):
         if args.monomial_search:
             yield from discover_monomial_factors(current, range(args.q_min, args.q_max+1),
                                                  range(args.Q_max+1), (-2,-1,1,2))
-    result = reduce_pointwise(P, value, oracle)
+    result = reduce_pointwise(P, value, oracle, repair_prefix=args.repair_prefix)
     checked = False
     rejections = [a for a in result['attempts'] if a['status'] == 'rejected']
     if result['steps'] or rejections:
