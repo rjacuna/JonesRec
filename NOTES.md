@@ -1014,3 +1014,34 @@ general numerator-factorial boundary induction. Full lake build passed 8976
 jobs; audited declarations use only the standard three axioms. General J/C
 holonomicity, source-derived q-span/window bounds, and Hhat certification remain
 open.
+
+Seventh increment: BoxPolynomialRelation and MixedFactorialRelation derive a
+nonzero k-free INHOMOGENEOUS relation for the actual mixed source, including
+numerator factorials. NumeratorProductBoundary expands the exact correction
+over nonempty subsets of numerator atoms; NumeratorFactorialProduct supplies
+its polynomial envelope and computed degree bound. No boundary term is dropped.
+
+NumeratorBoundarySupport proves every correction term inherits support from
+the actual weighted shifted source under quantum genericity. It also proves
+finsum_boundaryTerm_reduce: a selected atom with nonzero summation slope
+eliminates one coordinate, retaining the exact residue guard and evaluating
+all remaining factors there. The generalized AffineBoundary elimination needs
+only finite support of the whole defect term, not of the residual weight.
+
+OreCommonMultiple proves nonzero common left multiples over a skew polynomial
+field by bounded linear dependence, then finite annihilator-sum closure and
+inhomogeneous homogenization for modules. Connecting this with the actual
+all-index polynomial-Q sequence action is still required; rational-Q evaluation
+at singularities must not be assumed to be a total field homomorphism.
+
+LaurentEnvelopeSupport and ReciprocalBaseSupport prove actual base-v Laurent
+support bounds for the universal reciprocal numerator, specialize it exactly
+to the existing compiler numerator, and give a polynomial representative of
+degree at most twice the computed radius. This is a base-parameter bound,
+distinct from Q-degree. Transport through minors to the resulting recurrence
+and then the singularity/window bound remains under construction.
+
+The full build passed 8984 jobs, with audited declarations using only standard
+axioms. Remaining holonomicity work includes boundary induction (including
+residue interlacing and zero internal slopes), guarded knot-factor assembly,
+and the J/C closure bridge. No final J/C theorem or Hhat certificate is claimed.

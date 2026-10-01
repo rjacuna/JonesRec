@@ -264,3 +264,11 @@ import JonesRec.Holonomic.PolynomialPrefactor
 import JonesRec.Holonomic.ProperMultisum
 import JonesRec.Holonomic.FixedListSum
 import JonesRec.Holonomic.PlatOuterLattice
+import JonesRec.Holonomic.BoxPolynomialRelation
+import JonesRec.Holonomic.NumeratorProductBoundary
+import JonesRec.Holonomic.NumeratorFactorialProduct
+import JonesRec.Holonomic.MixedFactorialRelation
+import JonesRec.Holonomic.NumeratorBoundarySupport
+import JonesRec.Holonomic.OreCommonMultiple
+import JonesRec.Holonomic.LaurentEnvelopeSupport
+import JonesRec.Holonomic.ReciprocalBaseSupport

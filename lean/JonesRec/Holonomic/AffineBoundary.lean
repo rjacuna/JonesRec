@@ -90,7 +90,42 @@ theorem finsum_numeratorDefect_lattice {α : Type*} (v : K) (a : α × ℤ → K
     simpa only [Function.mem_support, not_not] using hz
   exact hx (by simp only [hz', zero_mul, ite_self])
 
+/-- The actual boundary term being finitely supported suffices. In
+particular, the remaining weight need not have finite support by itself. -/
+theorem finsum_numeratorDefect_lattice_of_finiteSupport {α : Type*}
+    (v : K) (a : α × ℤ → K) (s : ℤ) (c : α → ℤ)
+    (lower offset : ℤ) (hs : s ≠ 0) (hl : lower ≤ offset)
+    (hf : Function.HasFiniteSupport (fun p : α × ℤ =>
+      a p * numeratorDefect v (s*p.2+c p.1) lower offset)) :
+    (∑ᶠ p : α × ℤ, a p * numeratorDefect v (s*p.2+c p.1) lower offset) =
+      ∑ j ∈ Finset.range (offset-lower).toNat, ∑ᶠ x : α,
+        if s ∣ -offset+(j:ℤ)-c x then
+          a (x, (-offset+(j:ℤ)-c x)/s) * JonesRec.QSeries.qfac v j else 0 := by
+  classical
+  rw [finsum_curry _ hf]
+  simp_rw [finsum_numeratorDefect_affine v _ s _ lower offset hs hl]
+  apply finsum_sum_comm
+  intro j hj
+  have hj := Finset.mem_range.mp hj
+  have hcomp := hf.fun_comp_of_injective
+    (g := fun x => (x, (-offset+(j:ℤ)-c x)/s))
+    (fun x y h => congrArg Prod.fst h)
+  apply hcomp.subset
+  intro x hx
+  have hd : s ∣ -offset+(j:ℤ)-c x := by
+    by_contra hn
+    exact hx (by simp [hn])
+  have he : s*((-offset+(j:ℤ)-c x)/s)+c x = -offset+(j:ℤ) :=
+    (affine_level_iff s (c x) (-offset+(j:ℤ)) _ hs).mpr ⟨hd,rfl⟩
+  have heval : numeratorDefect v (s*((-offset+(j:ℤ)-c x)/s)+c x)
+      lower offset = JonesRec.QSeries.qfac v j := by
+    rw [he, numeratorDefect,
+      factorialZ_of_neg v (show -offset+(j:ℤ)+lower < 0 by omega)]
+    simp [factorialZ]
+  simpa only [Function.mem_support, heval, if_pos hd] using hx
+
 end JonesRec.Holonomic
 
 #print axioms JonesRec.Holonomic.finsum_numeratorDefect_affine
 #print axioms JonesRec.Holonomic.finsum_numeratorDefect_lattice
+#print axioms JonesRec.Holonomic.finsum_numeratorDefect_lattice_of_finiteSupport
