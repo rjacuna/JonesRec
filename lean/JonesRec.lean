@@ -235,3 +235,8 @@ import JonesRec.Ore.BoundedKernelWindow
 import JonesRec.Ore.GeneratingWindowBounds
 import JonesRec.Holonomic.ProperEnvelopeBudget
 import JonesRec.Holonomic.PlatProperAtoms
+import JonesRec.Holonomic.PlatProperSource
+import JonesRec.Holonomic.ProperMultivariateEnvelope
+import JonesRec.Holonomic.ReciprocalProduct
+import JonesRec.Holonomic.ProperNumeratorEnvelope
+import JonesRec.Ore.BoundedClearedRelations

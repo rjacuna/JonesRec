@@ -926,3 +926,26 @@ computes those intervals for affine arguments: width=sum abs(slope_i)*bound_i.
 These are ingredients of the missing source compiler; neither a supplied support
 box nor a generating identity is silently treated as proved for an arbitrary
 knot. General J/C holonomicity and the Hhat application remain open.
+
+Fourth increment: ReciprocalProduct is an actual compiler for finite products
+of reciprocal factorials at integer-affine indices. It constructs shifted
+polynomial numerators, proves a shared envelope/clearing identity on every
+integer lattice point, proves the clearing factor nonzero, and bounds each
+internal degree by explicit slope/shift-box sums. It transfers polynomial
+relations back to the source without cancelling a possibly zero source or
+envelope. The distinguished external variable still needs separation into
+the coefficient ring for the WZ count.
+
+BoundedClearedRelations now produces bounded polynomial coefficients directly
+from more shift columns than monomial rows; no supplied rank test or pivot is
+needed. PlatProperSource proves the whole word/cup/path contraction expansion,
+with 2b+1+word.length outer coordinates and fixed cup/block factor counts.
+Distributing its nested sums into the final affine proper presentation remains.
+
+ProperNumeratorEnvelope explicitly treats the numerator-factorial boundary
+jump: factorialZ(m+offset) equals its common-lower envelope plus a finite sum
+on levels m=-offset+j, 0<=j<offset-lower. Unit-slope boundary summation is proved
+to eliminate that coordinate by evaluation. A clearing factor vanishing on
+the boundary is never cancelled. General boundary recursion and the full mixed
+proper-term closure theorem remain unproved; these source identities are not
+yet J/C holonomicity or Hhat membership.
