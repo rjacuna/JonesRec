@@ -1075,3 +1075,40 @@ Full lake build passed 8992 jobs. Principal axiom audits passed with only
 propext, Classical.choice and Quot.sound. Residue interlacing and full mixed
 boundary induction, knot-source assembly, J/C holonomicity, the requested
 finite cutoff, and Hhat certification remain unfinished.
+
+Ninth increment: ReciprocalBaseRelation/Semantics/Window now complete the
+source-to-finite-window chain for affine reciprocal-factorial multisums at the
+symbolic parameter RatFunc.X. zero_of_presentation_windows requires only the
+actual presentation, finite-support slices, and zero values for
+n < baseRelationBound+1+relationExternalCount; it concludes zero at every n.
+Neither a recurrence nor a coefficient bound is an input. The proof derives
+universal source support, bounded minors, the actual source relation, finite
+summation/Taylor extraction, regularity, and propagation. This is the restricted
+reciprocal-factorial class, not yet arbitrary residual G F or general J/C.
+
+FactorialRecipe constructs actual mixed-source compiler data; PlatResidueRecipe,
+TetrahedronRecipe, RecoupleRecipe, MetricRecipe and CupRecipe construct the
+respective actual knot-factor atom lists. AffineGuardRecipe encodes any finite
+list of integer-affine inequalities by factorialZ(a)*rf(a), and equality by
+the pair a,-a. AdmissibleRecipe uses explicit label/triangle/parity atoms and
+proves the compiled cup equality on the full lattice without an admissibility
+premise. Whole-knot source assembly remains.
+
+SourceFieldMap proves exact field extension of all mixed factors and finite
+sums. GeneratingSourceLift absorbs an auxiliary generating monomial into the
+geometric bases while preserving support. InhomogeneousGenerating transports
+the complete boundary relation through lattice pushforward and Laurent
+generating series, retaining the boundary on the right-hand side.
+
+AffineSourceSubstitution/AffinePolynomialSubstitution/MixedSourceSubstitution
+construct exact affine pullbacks of the mixed source, including monomial
+clearing absorbed into geometric bases. ResidueRecurrence proves interlacing
+from recurrences with base v^M on each F(Mn+r). The boundary induction still
+needs the correct base after external residue substitution: blindly applying
+the old compiler yields base v, not v^M. External exponent divisibility and
+compression are being proved; this mismatch is not treated as resolved.
+
+Full lake build passed 9010 jobs and principal axiom audits use only the
+standard three axioms. Remaining: guessed-operator residual bounds, general
+mixed boundary induction and base compression, global knot-source assembly,
+J/C holonomicity and the requested Hhat certification.
