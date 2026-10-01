@@ -20,6 +20,19 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased — Pointwise factor-reduction checkpoint
+
+* Under the explicit initial all-index annihilation premise, verify right-factor
+  identities and decide each supplied factor using a sufficient finite residual
+  prefix. Preserve all-index annihilation through recursive reductions.
+* Cache exact values, stop at a single nonzero residual, and kernel-check both
+  accepted chains and rejection witnesses before publishing CLI certificates.
+* Full Lean build passes 9088 jobs. Seventeen machine/coverage unit tests,
+  twelve existing Python reduction tests and two Sage division tests pass.
+  Two-step and singular-prefix certificates pass kernel checking; value
+  tampering is rejected. Generic complete factor search and pointwise minimality
+  remain unfinished; no release tag or knot minimality claim.
+
 ## Unreleased — Lean quantitative source-bound checkpoints
 
 * Prove rational coefficient singularity separation at Q=A^(-4n): coefficient

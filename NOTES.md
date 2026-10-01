@@ -1283,3 +1283,46 @@ native_decide or ofReduceBool. Full quantitative mixed boundary rank induction,
 budget-preserving generating specialization and concrete J/C source assembly
 are still active. No numerical knot cutoff or Hhat/Ahat membership/minimality
 claim is made at this checkpoint, and no new SemVer milestone is tagged.
+
+
+### Pointwise factor reduction under the initial annihilation hypothesis (2026-10-01)
+
+User priority now focuses on reduction/minimality, assuming initial P F=0 for
+all indices. The new aj/factor_machine.py consumes an untrusted candidate
+oracle and an exact value provider. It checks denominator-cleared T B=D P
+exactly, caches values, rejects at the first nonzero residual, and retains B
+only after checking the entire prefix and sufficient propagation window.
+Accepted factors strictly decrease order. No fresh annihilation hypothesis
+is introduced after a reduction. Q F(N)=q^N F(N) throughout.
+
+Ore/FactorReduction proves this supplied-factor finite decision generically
+over a field, using only the original product annihilation, cofactor leading
+regularity and checked values. The Python symbolic backend currently uses
+integer Laurent-q data and polynomial-Q operators; supplied nonmonic factors
+can be divided with the existing Sage rational backend and denominators cleared.
+The CLI requires Lean checking before publishing accepted chains and single
+nonzero residual rejection certificates. It does not use native_decide.
+
+Validation: 17 factor-machine/coverage unit tests passed; generated two-step
+chain, leading-singularity prefix case and nonzero rejection proof kernel-check
+with standard axioms only. Altering the rejection value makes Lean reject.
+Existing reduction window/search tests are retained; Sage-only tests require
+Sage, not plain CPython.
+
+Completeness remains open: existing right_factor_test is a bounded probe; the
+current specialized mincert route does not resolve arbitrary higher-dimensional
+factor families. New factor_coverage is a fail-closed bookkeeping contract,
+not a factorization theorem or a trusted backend. Exhausted bounded search
+never yields minimality. A single nonzero value excludes pointwise annihilation
+but not eventual/germ annihilation; existing localized Ann minimality theorems
+use germs. Actual orbit-matrix provenance and complete packed class exclusion
+are still required before claiming a generic minimality certificate.
+
+
+User clarification: Ann(F) in the requested machine is pointwise at EVERY
+index. Therefore one nonzero residual is a conclusive rejection of the given
+operator. Existing germ-annihilator minimality theorems do not meet this final
+contract and will not be used as the final minimality claim. The pointwise
+reduction/rejection route above already has the requested semantics. Coverage
+must account for coefficient normalization and entire scalar/parameter families:
+rejecting one normalized representative is not automatically a family exclusion.

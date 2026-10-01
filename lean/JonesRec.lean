@@ -372,3 +372,5 @@ import JonesRec.Holonomic.TowerOreResidues
 import JonesRec.Holonomic.GuessedOperatorBudget
 import JonesRec.Holonomic.ShiftedRecurrenceBudget
 import JonesRec.Holonomic.RectangularSeparation
+
+import JonesRec.Ore.FactorReduction

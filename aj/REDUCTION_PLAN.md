@@ -1,5 +1,37 @@
 # Certified reduction to a minimal annihilator
 
+## Active factor-machine checkpoint (2026-10-01)
+
+The current priority assumes the initial operator annihilates F at every index.
+`factor_machine.py` now provides lazy exact right-factor testing, cached values,
+strict-order recursive reduction, and mandatory kernel checking of the generated
+pointwise chain and individual nonzero residual witnesses. General source
+budget assembly is deferred while this priority is active.
+
+`Ore/FactorReduction.lean` proves the finite decision for a supplied factor:
+if P=T B and P F=0, a verified regularity threshold N0 for T and zero
+residuals at every N<N0+ord(T) imply B F=0 for every index. A single
+nonzero residual rejects pointwise annihilation. No residual annihilation
+is assumed.
+
+Run the planted complete *reduction certificate* path:
+
+```
+python3 aj/factor_machine.py aj/examples/reduction_planted.json \
+  --monomial-search --lean /tmp/PointwiseReduction.lean
+python3 aj/test_factor_machine_lean.py
+```
+
+This is not a complete minimality algorithm yet. Supplied candidates and the
+optional bounded monomial family are discovery inputs, not global coverage.
+`factor_coverage.py` checks bookkeeping only through an independently provided
+mathematical backend; there is no default completeness oracle. Parameter
+families, actual orbit-matrix provenance and L9 whole-class exclusion remain
+open. A single early nonzero value rejects pointwise annihilation but does
+not reject germ annihilation. Existing localized minimality proofs concern
+germs; the final theorem must specify which semantics it establishes.
+
+
 Implementation checkpoint (2026-10-01): the new Holonomic foundations,
 centered support/gauge lemmas, symbolic plat and inverse-source bridges,
 determinant support bounds and existential-bounds window theorem are checked
