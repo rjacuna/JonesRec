@@ -1112,3 +1112,37 @@ Full lake build passed 9010 jobs and principal axiom audits use only the
 standard three axioms. Remaining: guessed-operator residual bounds, general
 mixed boundary induction and base compression, global knot-source assembly,
 J/C holonomicity and the requested Hhat certification.
+
+Tenth increment: ReciprocalResidualMatrix/Semantics/Window now prove
+operator_annihilates_iff_windows for an arbitrary supplied polynomial operator
+G with coefficients in Q[Q][v], acting on the actual symbolic reciprocal-factorial
+multisum. The presentation-derived bound includes supplied E-order and computed
+Q/base-v degrees of G. The theorem requires finite-support slices but neither
+a recurrence for G F nor presumed annihilation. PolynomialQShift accounts for
+Q -> v^j Q in shifted coefficients; enlarged envelopes and bounded minors
+produce the residual recurrence and singularity bounds. This is a finite
+determination theorem for this source class; executable finite-slice enumeration
+and the full phase/prefactor/mixed-factor extension remain separate work.
+
+GeneratingDenominators proves one nonzero common x denominator for an entire
+recurrence coefficient family in K(x)[Q]. LaurentRecurrenceSpecialization
+clears it, shifts Laurent sources to polynomials, swaps Q/x, and extracts a
+uniform Taylor coefficient to obtain a nonzero recurrence after x=1. The
+proof never evaluates rational functions at a pole. Its recurrence premise is
+on the generating sequence over K(x); mixed boundary induction still must
+construct that premise from the source.
+
+PlatAffineSelectors compiles actual path/history/cup label selection;
+PhasedFactorialRecipe and TwistRecipe handle crossing phases with A distinct
+from the factorial parameter A^2. BlockFactorRecipe combines actual crossing
+recoupling/weight atom lists. RecipeSubstitution preserves concrete recipes;
+the full build caught and fixed a list-composition simplification in its proof.
+Global full-source assembly remains active.
+
+The general boundary residue proof must track external exponent residue
+components, since solving a boundary equation can destroy simple exponent
+divisibility after external residue substitution. The compiler is being
+extended with the extra finite residue row index; no base identification is
+assumed. Full lake build passed 9022 jobs, and final residual criterion,
+generating specialization and recipe substitution audits use only standard
+axioms. General J/C holonomicity and Hhat membership/minimality remain open.
