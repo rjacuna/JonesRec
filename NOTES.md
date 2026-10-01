@@ -949,3 +949,42 @@ to eliminate that coordinate by evaluation. A clearing factor vanishing on
 the boundary is never cancelled. General boundary recursion and the full mixed
 proper-term closure theorem remain unproved; these source identities are not
 yet J/C holonomicity or Hhat membership.
+
+Fifth increment: ExternalVariable separates the external Q variable from the
+internal monomial variables. ReciprocalRelation now derives a nonzero k-free
+relation from the actual reciprocal-factorial source, with explicit shift
+counts and polynomial-Q degree bounds. ShiftGenerating and MultiShiftGenerating
+turn finite-support shifted source relations into nonzero relations for the
+actual sums, retaining additive coefficient bands. A separating integer linear
+map for the finite shift family is proved to exist internally; collisions in
+the source are summed, and uniform Taylor extraction prevents specialization
+from discarding the entire coefficient family.
+
+ReciprocalMultisum.exists_multisum_recurrence composes these results: an actual
+affine reciprocal-factorial presentation with finite-support slices has a
+nonzero scalar recurrence for all natural indices. Its premises do not include
+a recurrence, a successful guess, or a local relation. The coefficient degree
+bound is in Q, NOT the q-span needed for a numerical singularity/window bound.
+
+QuadraticPhase and PhaseReciprocalProduct compile quadratic phase factors into
+the common polynomial envelope. BoxRelationCompiler derives nonzero relations
+from semantic envelope identities and linear degree growth; PhaseReciprocalRelation
+discharges these premises for phase times reciprocal-factorial products.
+AffineBoundary extends exact numerator-defect elimination to every nonzero
+integer slope, retaining the divisibility guard and exact quotient evaluation.
+These modules passed the full lake build (8967 jobs); audited declarations use
+only propext, Classical.choice, and Quot.sound.
+
+FiniteContraction and the PlatFactorialZ/PlatProperFlat/PlatBlockFlat/PlatWordFlat
+modules also compile. They identify the actual admissible tetrahedron kernel
+with its zero-extended factorial form, flatten cups and braid blocks into
+integer sums with explicit affine/parity channel guards, and combine the full
+history factor into one finitely supported tuple sum. Its internal coordinate
+count is top.length+bot.length+3*word.length. The outer path/history sums still
+require integer-lattice reindexing; the flattening alone is not holonomicity.
+
+Still open: the general mixed numerator-factorial/guard boundary recursion,
+the full source-to-holonomicity theorem for arbitrary knot J and C, the
+presentation-derived q-span bound and finite cutoff, and Hhat membership and
+minimality. The genuine reciprocal-multisum theorem is progress toward those
+requirements, not a replacement for them.
