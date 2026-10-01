@@ -154,6 +154,9 @@ import JonesRec.Ore.Ann
 import JonesRec.Ore.QShift
 import JonesRec.Ore.Germ
 import JonesRec.Ore.Seq
+import JonesRec.Ore.ZeroWindow
+import JonesRec.Ore.SingularWindow
+import JonesRec.Ore.PolyAction
 import JonesRec.Ore.Gauss
 import JonesRec.Ore.GaussQ
 import JonesRec.Ore.Reduce
@@ -199,3 +202,13 @@ import JonesRec.Ore.Sys.ValQ
 import JonesRec.Ore.Sys.Wedge
 import JonesRec.Ore.Sys.Witness
 import JonesRec.Ore.Sys.WitnessComp
+
+import JonesRec.Ore.PackedNat
+import JonesRec.Ore.Sys.WitnessPacked
+import JonesRec.Ore.StateSequence
+import JonesRec.Ore.Telescoping
+
+import JonesRec.Ore.HabiroTerm
+import JonesRec.Ore.PlatSource
+import JonesRec.Ore.HabiroInverse
+import JonesRec.Ore.HabiroSource

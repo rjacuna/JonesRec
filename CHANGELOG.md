@@ -14,6 +14,29 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.32.0 — Lean: constructive zero windows, sequence sources and packed witnesses — 2026-10-01
+
+The generic certification foundations, separately from the recurrence-search implementation:
+
+* `Ore/ZeroWindow`, `SingularWindow`, `PolyAction`: a finite zero window implies a zero tail under a proved
+  recurrence and leading-coefficient condition; a checked prefix gives pointwise zero. Symbolic-q exponent
+  separation supplies a computable singularity bound. Ore composition agrees with the germ action.
+* `Ore/StateSequence`, `Telescoping`: a recurrence follows from shifted-row dependence in a defined finite-state
+  system; finite-sum telescoping carries support and endpoint obligations explicitly.
+* `Ore/HabiroTerm`, `PlatSource`, `HabiroInverse`, `HabiroSource`: the forward kernel's cleared shifts and support,
+  the formal plat source, generic triangular inversion, nonvanishing inverse denominators, inverse support and a
+  cleared shift identity. The inverse-transform source is linked to the formal plat Jones invariant.
+* `Ore/PackedNat`, `Sys/WitnessPacked`: carry-bounded packed modular products and inverse witnesses, with a bridge
+  to the existing system-rank witness. These are foundations for the L9 route, not a completed minimality run.
+
+Validation: full `lake build` passes (8,925 jobs); the build's 1067 axiom reports contain only `propext`,
+`Classical.choice`, and `Quot.sound`. No generated 8_9 local algebra check is included in this milestone.
+Still open: the generated multisum's all-index identification, concrete local boundary discharge and elimination
+for Hhat, generic lifting of its proposed factors, and complete packed minimality integration. These theorems do
+not assert that a reconstructed knot operator annihilates every color.
+
+---
+
 ## v1.31.0 — Lean: the complete Casoratian search (no right factor of order k, from a finite certificate) — 2026-10-01
 
 **`lean/JonesRec/Ore/Sys/`** (26 modules, 9,394 lines; no `sorry`, no `native_decide`, no axioms beyond propext,

@@ -423,6 +423,14 @@ proved is that their output, if correct, settles minimality.
   `qᴺ`), for every `q` that is neither zero nor a root of unity (`QGeneric`); `germQ f`, the values `fAt g f` at
   `q = g`, and `germ_ne_zero_of_window`: one nonzero value past the last zero of the trailing coefficient of a
   recurrence the sequence satisfies proves its germ nonzero.
+* `ZeroWindow.lean` — finite **zero** windows: a pointwise recurrence of order `d` with nonzero leading
+  coefficient from a known `N₀`, plus `d` consecutive zero values there, proves a zero tail
+  (`zero_tail_of_window`, `germ_eq_zero_of_window`). Checking the earlier prefix additionally gives pointwise
+  zero (`zero_of_window_and_prefix`). Applied to the residual `B F` after a factorisation `P = T B`, this is
+  the first step towards certified reduction of an assumed annihilator. `SingularWindow.lean` proves symbolic
+  exponent separation, and `PolyAction.lean` proves pointwise Ore composition and agreement with the existing
+  germ action. `aj/reduce_window.py --lean` exports conditional factor-window certificates; eight examples and
+  a complete planted minimality theorem are in `Check/Reduction/`. See `aj/REDUCTION_PLAN.md`.
 * `Gauss.lean`, `GaussQ.lean`, `Reduce.lean` — a Gauss lemma for Ore polynomials under reduction, and the two
   reductions. (M4) `no_rightFactor_of_spec`: if `lc(Â)` does not vanish at `q = g`, a right factor of `Â` of exact
   order `s` that kills `f` specialises to a right factor of `Â_g` of order `s` that kills `f_g`. (M5)
@@ -516,3 +524,30 @@ pinned revision.
 Mathlib constructs are preferred over bespoke ones, and published mathematics may be assumed rather than rebuilt: the
 Kauffman–Lins recoupling theory is taken as given, and what is formalised is the arithmetic this implementation rests
 on, where the induction is the whole content.
+
+
+The reduction driver `aj/reduce_search.py --lean FILE --check-lean` composes
+successive finite-window reductions with one original annihilation premise.
+It supports bounded first-order discovery and supplied factors (including
+nonmonic factors with Sage denominator clearing), and emits conditional
+minimality for supported first-order outputs. `Ore/PackedNat.lean` proves
+carry-bounded packed modular matrix multiplication and inverse certificates;
+`lean/gen/packed/pilot.py` and `aj/test_packed_lean.py` exercise its kernel checks.
+Full packed orbit-witness construction and higher-order minimality integration
+remain outstanding; no new Habiro order drop is claimed.
+
+
+Constructive annihilator certification is now available via
+`aj/holonomic_state.py`: finite-state descriptions produce complete Lean
+proofs for candidate operators, with the source recurrence and values proved
+from the definition. `Ore/StateSequence.lean` justifies shifted-row elimination;
+`Ore/Telescoping.lean` checks finite-sum telescoping with explicit support and
+boundary hypotheses. `Ore/HabiroInverse.lean` proves triangular inversion,
+inverse-weight support and a cleared shift identity for arbitrary sequences;
+`Ore/HabiroSource.lean` connects it to the formal plat Jones source.
+The Python presentation adapter and generic multivariate certificate search
+exist, with one exact local elimination for the 8_9 H-source. Their full
+all-index source identification, concrete boundary discharge and remaining
+eliminations are unfinished. See `aj/ANN_CERT.md` for the precise proof status.
+The state exporter separately checks a finite prefix before emitting
+`certified_pointwise`; its germ theorem alone is not an all-index claim.
