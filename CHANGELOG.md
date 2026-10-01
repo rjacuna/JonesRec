@@ -20,6 +20,26 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased — Lean J/C holonomicity proof checkpoints
+
+* Exact jointly finite lattice presentations of the full Jones and cyclotomic
+  sources; explicit inverse-Habiro mixed recipe at the Jones factorial base.
+* Constructive mixed recipe product and affine-substitution closure, actual
+  path/history/metric guards, and guarded crossing factorial/twist compilation.
+* Arbitrary positive external-base source relations; all-index mixed recurrence
+  existence in dimension zero, with boundary support derived from the source.
+* Positive-modulus boundary elimination for either slope sign, concrete
+  boundary-weight compilation, generating-field homogenization before
+  specialization, and exact Q-parameter inverse/base-power transports.
+
+These are scoped proof checkpoints after v1.33.0, not a J/C theorem release.
+Validation: full `lake build` passes 9042 jobs; new theorem dependency reports
+contain only propext, Classical.choice and Quot.sound.
+Full mixed-source boundary induction, knot-source assembly and final J/C
+q-holonomicity remain unfinished. Solver maturity and stored data are unchanged.
+
+---
+
 ## v1.33.0 — Solver: constructive Ann certificates, reduction and generic telescoping — 2026-10-01
 
 * `aj/ann_cert.py`: for arbitrary nonzero candidate G, construct and exactly verify T G = U P by Ore linear

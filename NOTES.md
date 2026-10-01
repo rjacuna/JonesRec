@@ -1146,3 +1146,53 @@ extended with the extra finite residue row index; no base identification is
 assumed. Full lake build passed 9022 jobs, and final residual criterion,
 generating specialization and recipe substitution audits use only standard
 axioms. General J/C holonomicity and Hhat membership/minimality remain open.
+
+### Resumed J/C proof execution and history audit (2026-10-01)
+
+The Git history and CHANGELOG confirm one shared SemVer tag sequence with
+separate proof and solver maturity milestones: latest Lean release v1.32.0,
+latest solver release v1.33.0. The ten subsequent holonomicity commits are
+scoped, untagged proof checkpoints. Continue that commit cadence; do not tag
+J/C q-holonomicity until the actual final theorems have been checked.
+
+The Garoufalidis–Le proof remains the dependency chain: actual local weights,
+finite multisum closure with every boundary term retained, then J, then the
+explicit inverse Habiro transform for C. Existing inverse transform identities
+are already proved; their rederivation is not the missing step. The constructive
+mixed summation induction and actual source assembly are the remaining work.
+
+PlatGlobalSource proves the exact whole Jones finite-lattice identity and its
+finite support for arbitrary plat presentations. PlatGlobalRecipe compiles
+actual outer path/history guards and the comb metric. CyclotomicSource proves
+that actual C is one jointly finitely supported lattice sum of the inverse
+kernel and the full Jones source. HabiroInverseRecipe supplies a concrete
+entire-lattice mixed recipe for that kernel at A^2; MixedRecipe proves product,
+list-product and affine-substitution closure of actual recipes.
+
+MixedBasePowerRelation derives a nonzero inhomogeneous source relation for
+every positive external base power. MixedMultisum proves the genuine
+dimension-zero induction base, including finite-support boundary corrections.
+BoundaryRestCompiler constructs the exact mixed grammar for the remaining
+boundary weight and its affine guards. AffinePositiveResidue and
+BoundaryResidueSubstitution use a positive modulus even for negative slopes,
+preserve support of the actual guarded boundary, and turn the universal
+lower-dimensional source induction hypothesis into its boundary recurrence.
+
+LatticeBoundaryClosure annihilates the boundary in the generating field before
+specialization, preserving a nonzero output operator. Its boundary recurrence
+premise must be supplied by the lower-dimensional induction; this is not a
+completed unconditional mixed summation theorem. LatticeLinearWeight supplies
+the finite geometric coefficients of any additive generating weight.
+RecurrenceBaseTransport proves exact inverse/base-power transports for Q.
+GuardedBlockTwistRecipe compiles the full crossing factorial/twist product
+with all six local admissibility guards and both residue refinements.
+
+These results do not yet prove the full J/C q-holonomicity theorems or Hhat
+membership. No recurrence for the target sequence is assumed in the source
+identities or the dimension-zero theorem. New main theorem axiom audits are
+propext, Classical.choice and Quot.sound only. Final mixed boundary induction,
+crossing/global residue assembly and framing normalization remain active.
+
+Checkpoint validation: full `lake build` passes 9042 jobs after root imports
+were added. The new proof targets contain no sorry/admit or new axioms;
+their printed dependency reports contain only the standard three axioms.
