@@ -20,6 +20,31 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased — Lean quantitative source-bound checkpoints
+
+* Prove rational coefficient singularity separation at Q=A^(-4n): coefficient
+  numerator/denominator bounds U,V give eventual regularity after (U+V)/4.
+  The sufficient residual prefix is max(onset,(U+V)/4+1)+order.
+* Bounded bivariate matrix kernels and actual mixed-source coefficient matrices
+  retain both external Q-degree and distinguished A-height, without an input
+  kernel vector or scalar recurrence. Clear finite coefficient families with
+  explicit degree costs; preserve A through arbitrary rational generating towers.
+* Prove bounded Ore common multiples, products, finite sums, polynomial weights,
+  operator residuals, parameter inversion and residue interlacing. Candidate
+  support maxima are read directly from the supplied coefficients; J(n+1) is
+  supported explicitly.
+* Derive the quantitative dimension-zero mixed-source recurrence and onset
+  from actual finite boundary defects. Give an explicit rectangular Kronecker
+  generating weight, avoiding an unspecified separating functional.
+
+Checkpoint validation: full lake build passes 9087 jobs; new audits use only
+propext, Classical.choice and Quot.sound. No new sorry/admit, axioms or native
+verification. This is not a completed Hhat/Ahat cutoff release: full quantitative
+mixed-source boundary induction and final knot-source budget assembly remain
+active. v1.34.0 remains the latest Lean milestone; solver maturity is v1.33.0.
+
+---
+
 ## v1.34.0 — Lean: all-index Jones and cyclotomic q-holonomicity — 2026-10-01
 
 * `JonesHolonomicity.jones_hasRecurrence` proves existence of a nonzero

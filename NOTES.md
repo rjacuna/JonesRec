@@ -1238,3 +1238,48 @@ Versioning follows the recovered Git convention: checkpoint 344c427 records
 the compiled ingredients; v1.34.0 records the completed Lean capability in the
 shared tag sequence. The separate solver maturity stays at v1.33.0. Unrelated
 experimental certificates and concurrent solver artifacts are excluded.
+
+
+### Quantitative Hhat/Ahat work: checked bound ingredients (2026-10-01)
+
+The candidate coefficients are already known. Their exact E-order, Q-degree
+and rational-A support degrees are read from the supplied coefficient array
+by GuessedOperatorBudget, not guessed or bounded by a separate search. The new
+source-derived bounds concern the unknown auxiliary recurrence of Ghat F:
+its leading coefficient must be regular beyond the finite test prefix. Even
+Ghat=1 can miss an arbitrarily late finitely supported sequence, annihilated
+by Q-q^T; Ghat's size alone cannot bound the needed windows.
+
+RatFuncRecurrenceWindow proves that numerator/denominator degrees U,V of a
+nonzero coefficient over Q(A) prevent vanishing at Q=A^(-4n) when 4n>U+V.
+The final cutoff is max(onset,floor((U+V)/4)+1)+order. Height-normalization
+proofs connect witnessed fraction degree bounds to these canonical degrees.
+BudgetRecurrenceWindow and TowerBudgetWindow derive residual bounds from a
+source recurrence budget and arbitrary candidate G, rather than requiring a
+residual recurrence. Candidate_annihilates_iff_windows reads G's data directly;
+ShiftedRecurrenceBudget handles the stored Ahat indexing J(n+1).
+
+MixedSourceHeight and MixedParameterRelation retain source-derived simultaneous
+Q/A bounds in the genuine mixed inhomogeneous relation, with every boundary
+term present. The budgets use finite actual shifted numerator matrices and
+bounded minors; no scalar operator is recovered by the bound computation.
+TowerBaseHeight, ParameterTowerSwap, TowerBoundedKernel, TowerSourceHeight and
+TowerParameterRelation preserve the distinguished A through auxiliary rational
+generating fields. A degree bound in the generating variable is not an A-bound.
+
+Rational and tower Ore common multiples/products have explicit coefficient
+height costs. Recurrence budgets support finite sums, eventual homogenization,
+polynomial/geometric weights, inverse Q parameters and residue interlacing.
+Polynomial weight coefficients are constant scalars and commute with the
+annihilator; only their Q-degree affects that weight-closure budget. The actual
+zero-dimensional source has a proved recurrence budget with a source-derived
+onset; finite external exceptions need not be homogenized merely to derive a
+window bound. RectangularSeparation provides an explicit Kronecker map for all
+internal shifts in the known finite box.
+
+Validation of this checkpoint: full lake build 9087 jobs; new dependency audits
+are propext, Classical.choice and Quot.sound only. No new sorry/admit, axioms,
+native_decide or ofReduceBool. Full quantitative mixed boundary rank induction,
+budget-preserving generating specialization and concrete J/C source assembly
+are still active. No numerical knot cutoff or Hhat/Ahat membership/minimality
+claim is made at this checkpoint, and no new SemVer milestone is tagged.
