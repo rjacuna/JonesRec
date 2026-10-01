@@ -988,3 +988,29 @@ the full source-to-holonomicity theorem for arbitrary knot J and C, the
 presentation-derived q-span bound and finite cutoff, and Hhat membership and
 minimality. The genuine reciprocal-multisum theorem is progress toward those
 requirements, not a replacement for them.
+
+Sixth increment: RectangularMultisum and BoxMultisumCompiler connect the generic
+computed-box relation compiler to actual finite lattice sums. GeometricFactor,
+PolynomialPrefactor, and ProperMultisum extend the proved source class to a
+polynomial in the exponential coordinates times nonzero geometric factors,
+a quadratic phase, and a finite reciprocal-factorial product. The resulting
+all-index scalar recurrence has computed E-order and Q-degree bounds; no local
+or scalar recurrence is assumed. Despite its filename, ProperMultisum does not
+yet cover all mixed proper terms with numerator factorials or arbitrary guards.
+
+AffineBoundary now proves full product-lattice boundary elimination, reducing
+one coordinate to finitely many lower-dimensional sums with divisibility guards.
+AffineResidue proves that a residue substitution makes such a guard constant
+and the eliminated quotient integer-affine. LatticeResidue partitions any
+finite-support integer lattice source exactly into finitely many residue-class
+sums. These are exact identities needed for the boundary induction, not an
+assumption that the boundary sequences already satisfy recurrences.
+
+FixedListSum and PlatOuterLattice remove the outer path/history enumerations:
+the actual closure is an integer sum in 2b+1 path and word.length history
+coordinates, with explicit affine/parity guards and proved finite support.
+The guarded metric/cup/half-label factors still need compilation, as does the
+general numerator-factorial boundary induction. Full lake build passed 8976
+jobs; audited declarations use only the standard three axioms. General J/C
+holonomicity, source-derived q-span/window bounds, and Hhat certification remain
+open.

@@ -255,3 +255,12 @@ import JonesRec.Holonomic.PlatFactorialZ
 import JonesRec.Holonomic.PlatProperFlat
 import JonesRec.Holonomic.PlatBlockFlat
 import JonesRec.Holonomic.PlatWordFlat
+import JonesRec.Holonomic.AffineResidue
+import JonesRec.Holonomic.LatticeResidue
+import JonesRec.Holonomic.RectangularMultisum
+import JonesRec.Holonomic.BoxMultisumCompiler
+import JonesRec.Holonomic.GeometricFactor
+import JonesRec.Holonomic.PolynomialPrefactor
+import JonesRec.Holonomic.ProperMultisum
+import JonesRec.Holonomic.FixedListSum
+import JonesRec.Holonomic.PlatOuterLattice

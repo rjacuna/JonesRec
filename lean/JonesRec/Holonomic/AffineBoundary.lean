@@ -64,6 +64,33 @@ theorem finsum_numeratorDefect_affine (v : K) (a : ℤ → K)
     exact affine_level_finiteSupport (fun k => a k * JonesRec.QSeries.qfac v j)
       s c (-offset+(j:ℤ)) hs
 
+/-- A numerator boundary removes one lattice coordinate. The other coordinates
+are arbitrary, and the affine offset may depend on all of them. -/
+theorem finsum_numeratorDefect_lattice {α : Type*} (v : K) (a : α × ℤ → K)
+    (ha : Function.HasFiniteSupport a) (s : ℤ) (c : α → ℤ)
+    (lower offset : ℤ) (hs : s ≠ 0) (hl : lower ≤ offset) :
+    (∑ᶠ p : α × ℤ, a p * numeratorDefect v (s*p.2+c p.1) lower offset) =
+      ∑ j ∈ Finset.range (offset-lower).toNat, ∑ᶠ x : α,
+        if s ∣ -offset+(j:ℤ)-c x then
+          a (x, (-offset+(j:ℤ)-c x)/s) * JonesRec.QSeries.qfac v j else 0 := by
+  classical
+  have hf : Function.HasFiniteSupport (fun p : α × ℤ =>
+      a p * numeratorDefect v (s*p.2+c p.1) lower offset) := ha.mul_left _
+  rw [finsum_curry _ hf]
+  simp_rw [finsum_numeratorDefect_affine v _ s _ lower offset hs hl]
+  apply finsum_sum_comm
+  intro j _
+  have hcomp : Function.HasFiniteSupport
+      (fun x => a (x, (-offset+(j:ℤ)-c x)/s)) :=
+    ha.fun_comp_of_injective (fun x y h => congrArg Prod.fst h)
+  apply hcomp.subset
+  intro x hx
+  by_contra hz
+  have hz' : a (x, (-offset+(j:ℤ)-c x)/s) = 0 := by
+    simpa only [Function.mem_support, not_not] using hz
+  exact hx (by simp only [hz', zero_mul, ite_self])
+
 end JonesRec.Holonomic
 
 #print axioms JonesRec.Holonomic.finsum_numeratorDefect_affine
+#print axioms JonesRec.Holonomic.finsum_numeratorDefect_lattice
