@@ -16,6 +16,9 @@ operators as sum_b a_b(Q, q) E^b with (E f)(n) = f(n+1), (Q f)(n) = q^n f(n), EQ
     Ahat (kind 'A'): s(k) = J(k+1) (J(1) = 1), so x = q^(N-1) = q^-1 Q on f(N) = J(N):  c q^e x^j  ->  c q^(e-j) Q^j
     rec_C (kind 'C'): s(k) = C(k), the Habiro coefficients, and x = q^k = Q exactly:     c q^e x^j  ->  c q^e Q^j
 
+Q always follows the indexing set: (Q F)(N) = q^N F(N), including (Q C)(k) = q^k C(k).
+The symbol x is an internal coefficient coordinate, not a different Habiro operator.
+
 convention='x' prints the stored form instead (variable x, no shift).  q = 1 (q1=True): the classical limit, with
 E -> L and Q -> M^2 (vars='ML'), the specialisation aj/check_aj.py tests AJ on; `orient` applies its L -> 1/L, M -> 1/M
 reflections (b -> bmax - b, j -> jmax - j).
@@ -657,6 +660,15 @@ def parse_eps(text):
     return {k: c for k, c in out.items() if c}
 
 
+def action_legend(kind='A', convention='Q', style='unicode'):
+    """The multiplication operator follows the sequence's own index."""
+    seq, idx = ('J', 'N') if kind == 'A' else ('C', 'k')
+    variable = 'x' if convention == 'x' else 'Q'
+    exponent = 'N-1' if kind == 'A' and convention == 'x' else idx
+    prefix = '% ' if style == 'latex' else '# '
+    return prefix + '(E {0})({1}) = {0}({1}+1); ({2} {0})({1}) = q^({3}) {0}({1}); E{2} = q{2}E'.format(seq, idx, variable, exponent)
+
+
 def summary(u, kind):
     v = to_Q(u, kind); ex = [i for (_, _, i) in v]
     return "order %d, Q-degree %d, %d q-monomials in %d cells, q-exponents %d..%d (Q-form)" % (
@@ -690,6 +702,7 @@ if __name__ == '__main__':
                 from check_aj import check
                 ok, o, _ = check(knot, u); ori = o if ok else (1, 1)
             print(("%% %s %s: %s" if a.style == 'latex' else "# %s %s: %s") % (knot, 'Ahat' if kind == 'A' else 'rec_C', summary(u, kind)))
+            if not a.q1: print(action_legend(kind, a.convention, a.style))
             print(pretty(u, kind, a.style, knot, q1=a.q1, vars='ML' if a.ML else 'QE', orient=ori, factor=a.factor,
                          convention=a.convention, max_core=a.max_core, lines=not a.one_line, norm=a.normalise,
                          whole=False if a.per_coeff else None))

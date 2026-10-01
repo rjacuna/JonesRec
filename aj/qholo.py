@@ -698,7 +698,8 @@ def show_op(u, kind, knot, max_core=60):
     """The operator in Garoufalidis' E, Q notation (aj/pretty.py) for the log: every coefficient's binomial factors
     in full, cores longer than max_core terms abbreviated to their size.  A display only: it can never fail a run."""
     try:
-        from pretty import pretty
+        from pretty import pretty, action_legend
+        print(action_legend(kind), flush=True)
         print(pretty(u, kind, 'EQ', knot, max_core=max_core, factor='binomial'), flush=True)
         print("  (full form: sage -python aj/pretty.py %s --kind %s [--style ascii|latex] [--q1 --ML])" % (knot, kind), flush=True)
     except Exception as e: print("  (pretty form unavailable: %s: %s)" % (type(e).__name__, e), flush=True)

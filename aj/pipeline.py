@@ -274,11 +274,13 @@ def close(k, a):
 def show(k, a):
     """The certified operators in Garoufalidis' E, Q notation; a display, it never fails the knot."""
     from jdb import JDB
-    from pretty import pretty
+    from pretty import pretty, action_legend
     for kind in ('C', 'A'):
         try:
             u, meta = JDB().op(k.name, kind)
-            if u: print(pretty(u, kind, 'EQ', k.name, max_core=a.show_core), flush=True)
+            if u:
+                print(action_legend(kind), flush=True)
+                print(pretty(u, kind, 'EQ', k.name, max_core=a.show_core), flush=True)
         except Exception as e: print("  (%s: no pretty form: %s: %s)" % (kind, type(e).__name__, e), flush=True)
 
 def main(argv=None):

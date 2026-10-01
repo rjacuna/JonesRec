@@ -74,7 +74,7 @@ ap.add_argument('--skip-lean', action='store_true', help='skip the comparisons w
 a = ap.parse_args()
 cols = [str(n) for n in range(1, a.colours + 1)]
 
-layers = [('unit', [['aj/test_pmbasis.py'], ['aj/test_ore_patch.py'], ['aj/test_certify_window.py']]), ('pretty', ['aj/test_pretty.py', '--max-terms', '5000']),
+layers = [('unit', [['aj/test_pmbasis.py'], ['aj/test_ore_patch.py'], ['aj/test_certify_window.py'], ['aj/test_reduce_window.py'], ['aj/test_reduce_search.py'], ['aj/test_reduce_sage.py'], ['aj/test_ann_cert.py'], ['aj/test_telescoping.py'], ['aj/test_knot_sum.py'], ['aj/test_knot_hypergeom.py'], ['aj/test_habiro_source.py'], ['aj/test_multitelescoping.py'], ['aj/test_rational_identity.py']]), ('pretty', ['aj/test_pretty.py', '--max-terms', '5000']),
           ('solver', ['aj/test_qhsolve.py']), ('pipeline', ['aj/test_pipeline.py'])]
 if not a.quick:
     layers += [('tlrank', ['skein/test_tl_rank.py']),

@@ -9,8 +9,48 @@
 * **MINOR** — new capability that leaves existing data and commands working (a new knot route, a new solver mode).
 * **PATCH** — fixes and speed-ups with no change to what the code can do or to what it stores.
 
+The Lean proof library and the q-holonomic solver have separate maturity milestones within this **shared tag
+sequence**, as in v1.29.0 (solver) and v1.30.0–v1.31.0 (Lean). Keep scoped commits between milestones; tag completed
+capabilities with a changelog entry recording validation, proof hypotheses and unfinished work. Keep experimental
+certificates and unrelated concurrent runs out of a release that does not validate them. Commit locally at tested
+milestones rather than accumulating all work until the entire research program is complete.
+
 Everything before `v1.0.0` is `v0.x`: it worked, and much of it is still here, but its answers were not certified
 minimal and its stores could be corrupted by ordinary use.
+
+---
+
+## v1.33.0 — Solver: constructive Ann certificates, reduction and generic telescoping — 2026-10-01
+
+* `aj/ann_cert.py`: for arbitrary nonzero candidate G, construct and exactly verify T G = U P by Ore linear
+  dependence; no right-factor hypothesis. Report the required residual window and export the conditional proof.
+* `aj/holonomic_state.py`: construct P and exact values from supported polynomial finite-state definitions,
+  including sums, products, shifts, weights and prefix sums. Export proofs with those premises discharged.
+  Check a finite prefix separately before claiming pointwise annihilation; otherwise report a germ theorem.
+* `aj/reduce_window.py`, `reduce_sage.py`, `reduce_search.py`: exact division with denominator clearing, finite
+  residual windows, bounded factor discovery and recursive proof composition from one initial recurrence premise.
+* `aj/telescoping.py`, `multitelescoping.py`, `rational_identity.py`: bounded rational certificate search,
+  modular projection diagnostics, triangular/fraction-free solves, gauge restoration and independent algebra
+  export. No failed bounded ansatz is promoted to nonexistence, and local algebra never implies zero boundary.
+* `aj/knot_sum.py`, `knot_hypergeom.py`, `habiro_source.py`: presentation-derived sums and shift-ratio adapters,
+  including the inverse Habiro source. A local 8_9 H-source identity is verified exactly before and after gauge
+  restoration (114.045 s for discovery). It eliminates one internal sum, not the global Hhat recurrence.
+* The display states Q F(n)=q^n F(n) for each sequence's index, including C(k); stored coordinates are unchanged.
+  Add examples, replay generators, non-knot regressions and independent kernel rejection controls.
+
+Validation: `sage -python tests/run.py --quick` passes all four layers (unit, pretty, solver, pipeline); 31 stored
+operators round-trip through the pretty printer. Kernel acceptance/rejection controls pass for residual windows,
+state definitions, packed inverses, univariate telescoping and generic rational identities. All 20 included generated certificate
+modules pass separate Lean checks (123.92 s); the unfinished `H89LocalAlgebra.lean` is excluded.
+
+Scope: the concrete state exporter requires Laurent-q, polynomial-Q coefficients and exact integer Laurent values.
+General presentation-to-Hhat source identification, concrete boundary closure, remaining eliminations, generic
+factor lifting and full L9 minimality certificates remain open. The generic operator core has no knot assumptions;
+this release does not assert support for every possible constructive q-holonomic presentation.
+
+History audit changes the next implementation step: reuse the already-proved Racah recurrence and endpoints
+(`068588e`, `35bddb8`) and `sixjFacts_of_generic` (`f710fac`, v1.10.0), and use the Kronecker-checking approach in
+`ListPoly` (`c4ea3ee`, v1.30.0) for large algebra instead of an expanded direct-ring proof.
 
 ---
 

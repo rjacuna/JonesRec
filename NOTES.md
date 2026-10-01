@@ -568,3 +568,239 @@ Until then, minimality holds at order r − 1 at any degree, and at orders ≤ r
 Two further caveats. The ε-types of `X` and `R` are inferred from specialisations at `q = 2, 3` and the `q → 1`
 limit of `X`'s ratio, not from a factorisation over `Q(q)`. And a generic annihilator whose leading coefficient
 vanishes at both tested `q` would fall into the lower-order gap at both.
+
+## 12. Reduction machine and sequence-index notation (2026-10-01)
+
+**Convention:** for any q-holonomic sequence F(N), write (Q F)(N) = q^N F(N)
+and (E F)(N) = F(N+1), so EQ = qQE. The same Q is used for the Habiro sequence:
+(Q C)(k) = q^k C(k). It follows the sequence's indexing set, not the name of
+the sequence. Internal x remains a coefficient coordinate. Stored Ahat acts
+on s(k)=J(k+1), so displaying it on J(N) requires x=q^(-1)Q; stored rec_C
+already has x=Q. The printer defaults already respected this; command-line
+output now states the action explicitly. Historical Sage code sometimes
+names the shift generator Q: that is an internal alias for E, not the display
+convention. New explanations use P=T B, reserving Q for multiplication.
+
+**Objective:** reduce an input annihilator to the minimal annihilator of its
+sequence, then certify minimality with packed kernel arithmetic (L9). Assume
+initial pointwise annihilation from a known index until its independent
+certificate is supplied. Do not assume annihilation afresh after each factor:
+from P=T B and P F=0, the residual H=B F satisfies T H=0. Past the leading
+singularities, ord(T) consecutive zero residuals prove a zero tail. This is
+now formalised by Ore.ZeroWindow; a finite-prefix check upgrades it to
+pointwise zero. Seq.germ_ne_zero_of_window supplies the complementary
+trailing-coefficient test for a nonzero germ.
+
+`aj/reduce_window.py` now exports conditional Lean certificates as well as
+preparing exact symbolic factor/window checks. `Ore.SingularWindow` proves
+the exponent-separation bound; `Ore.PolyAction` proves pointwise twisted
+composition and agreement with the localized Ore action on germs. The exporter
+handles Laurent-q coefficients and produces an explicit zero-tail theorem
+for use by the next reduction, as well as germ-annihilator membership.
+Five generated examples compile, and `Check/Reduction/Minimal.lean` proves
+the planted reduction (E-2)(E-q) -> E-q is minimal. Product, value and leading
+witness tampering are rejected by the kernel. Its tests also include a sequence
+which becomes nonzero after a long zero prefix at a leading singularity.
+Bounded monomial-factor discovery and recursive proof composition are now in
+`aj/reduce_search.py`; supplied nonmonic candidates can be divided over Q(q,Q)
+by `aj/reduce_sage.py`, with denominators cleared to T B = D P. The two-step
+pilot preserves threshold 4 through order 3 -> 2 -> 1 and proves minimality
+conditional only on the original recurrence and exact values. The CLI reports
+conditional minimality only after Lean accepts its generated proof; exhaustion
+of the bounded search alone does not establish minimality.
+
+L9 now has a proved arithmetic foundation in `Ore/PackedNat.lean`: carry bounds,
+packed dot products and modular matrix inverse checks. A synthetic 12x12 pilot
+over F_89 kernel-checks in 2.88 seconds on this machine (single run, including
+Lean startup); this is not a measurement of a complete orbit witness. Generic
+factor reconstruction, knot reduction runs, and packed orbit-witness integration
+remain open.
+The active stages, assumptions and remaining work are in
+[aj/REDUCTION_PLAN.md](aj/REDUCTION_PLAN.md). A modular factor or a q=2
+annihilator is discovery evidence, not a smaller generic Jones recurrence.
+
+The system witness now has a packed-inverse bridge in `Sys/WitnessPacked.lean`:
+it still requires proof that the supplied residue matrix equals the actual
+computed orbit witness. Synthetic 66x66 inverse checking over F_65537 passed
+in 21.99 seconds (single run under concurrent load); the inverse and packed-row
+tampering controls both fail as expected. The generator uses proof-producing
+`norm_num` for primality to avoid the costly naive `decide` check. Already-minimal
+first-order inputs are supported as well as outputs of reduction chains.
+
+An actual 8_11/q=2 order-3 class-0 inverse certificate (66x66, p=1082415077,
+d=44) now passes packed kernel checking in 17.84 seconds, standard axioms only.
+`lean/gen/packed/from_mincert.py` reproduces it from the existing local corpus.
+This measures inverse verification only; certifying the orbit matrix and all
+classes remains outstanding.
+
+**Clarification: certification of the first reconstructed operator.** The
+finite-window Lean theorem is complete only given a residual recurrence; it
+does not yet prove that the initial CRT-fitted Hhat/Ahat is an annihilator.
+The user's intended stronger task is an effective stopping bound from the
+braid or plat presentation. Garoufalidis–Le, *The colored Jones function is
+q-holonomic*, Theorem 2 and Sections 3–5, provides the relevant constructive
+literature (including the cyclotomic sequence):
+https://people.mpim-bonn.mpg.de/stavros/publications/holonomic.pdf.
+
+An arbitrary evaluation oracle promised q-holonomic has no general finite
+identity decision: delayed steps defeat any fixed prefix, and a program
+reporting whether a machine halts within N steps gives the halting reduction.
+The finite knot presentation provides more structure. Construct a recurrence
+for the residual Ghat F from its state sum, then use a singularity-safe zero
+window. This yields a theoretical decision procedure; we have not implemented
+or formalised the presentation-to-residual-recurrence step, nor computed its
+numerical bound for these knots.
+
+The stopping count must depend on the candidate or its allowed support as
+well as the presentation. With fixed support S={(b,j)}, a common annihilator
+of q^(j*N)F(N+b) gives one bound for every coefficient choice c_bj(q). This
+would certify an entire CRT reconstruction box without assuming its output
+annihilates. The proof outline and exact window-count convention are in
+`aj/REDUCTION_PLAN.md`.
+
+
+**Habiro probes rerun (2026-10-01):** at q=2, p=1073754191, all three
+right divisions have zero remainder: 8_9 order 11 -> 9 (51/51 zero honest
+windows), 8_13 order 14 -> 11 (19/19), and 8_6 order 14 -> 10 (20/20).
+Witness kernels have dimension one. The random-operator controls fail every
+window. Factors are now saved in `out/reduction_hhat/probe_*_g2.json`;
+`lean/gen/reduction/hhat_probe.py` reproduces the tests. This is a replay of
+the modular discovery stage, not a generic reduction certificate from the
+new driver. Exact generic lifting, initial-annihilation certification and
+minimality certificates remain outstanding. An overstrong consequence in
+`out/casmin/C.md` was corrected accordingly.
+
+**Constructive Ann certifier (first implemented backend).** `aj/ann_cert.py`
+now computes T G=U P for an arbitrary candidate G by exact Ore linear algebra;
+G need not right-divide P. `aj/holonomic_state.py` starts instead from a finite
+state definition and constructs/proves P F=0, then discharges the value and
+recurrence premises of the candidate certificate. `Ore/StateSequence.lean`
+proves the shifted-row construction. The final generated theorem has no
+assumed scalar recurrence. The input DSL supports sums, termwise products,
+shifts, weighting, prefix sums and polynomial finite-state systems.
+
+`Ore/Telescoping.lean` also proves the finite-sum certificate interface with
+explicit support and boundary obligations. Automatic telescoping and the
+braid/plat-to-holonomic-description bridge are still outstanding: this does
+not yet remove the original annihilation hypothesis for the knot runs.
+See `aj/ANN_CERT.md` for commands, exact guarantees and current limitations.
+
+Validation for this backend: seven generated constructive pilots compile,
+plus the zero-operator and initial-E-shift edge cases. Their final axiom
+audits contain only propext, Classical.choice and Quot.sound. The original
+certificate passes; corruptions of the transition, initial state and Ore
+multiplier are rejected. Both CLI paths were exercised with --check-lean.
+The constructive example also exports certified_pointwise; finite-support
+examples correctly claim only germ annihilation.
+
+**Scope of telescoping clarified:** J and C themselves need not be single
+q-hypergeometric terms. The knot route telescopes the q-proper hypergeometric
+summands in their constructive multisum presentations (Garoufalidis–Le,
+Proposition 3.7 and Section 4). General finite-support summation closure is
+available for multivariate q-holonomic functions as well (their survey,
+Theorem 5.3). Our finite-sum certificate checker proves soundness of a supplied
+identity; it does not yet generate these identities or prove termination.
+References and normalisation caveats are recorded in `aj/ANN_CERT.md`.
+
+
+**Telescoping producer milestone (2026-10-01).** `aj/telescoping.py` implements
+bounded rational q-telescoper search, commuting-ratio validation, independent
+exact verification, and Lean export with explicit denominator hypotheses.
+`Ore/Telescoping.lean` now retains the inhomogeneous endpoint contribution and
+proves the boundary-homogenization rule. For the figure-eight product summand,
+order 2 and degree 2 suffice. The boundary is nonzero; homogenization gives
+order 3, exactly proportional to the stored CRT Ahat after the N=n+1 shift.
+The algebra theorem is kernel checked with standard axioms. Four exact
+braid-evaluator colors agree with the sum. Neither observation proves the
+all-color source identification; that and the formal support/specialization
+laws remain open. No new unconditional knot-annihilation or Habiro-minimality
+claim follows yet. Commands and obligations: `aj/ANN_CERT.md`.
+
+**Presentation sources and lessons audit (2026-10-01).** Work now uses 8_9
+and 8_13 generated directly from plat words. `aj/knot_sum.py` produces finite
+recoupling sums; `knot_hypergeom.py` keeps factorial ratios and support guards.
+`Ore/PlatSource.lean` proves an all-color finite-sum presentation of the Lean
+plat engine, with both knots instantiated in `Check/Ann/PlatSources.lean`.
+The Python AST-to-Lean-source identification remains unproved; small exact
+evaluation checks do not replace it. `HabiroTerm.lean` proves cleared shifts
+and support for the universal Habiro kernel.
+
+Read the apoly July 2/6 journals, Jones Recurrence architecture, BENCH1,
+Mathematica brief and reconstruction code alongside our ore study and solver.
+The practical correction is to measure local certificate ansätze over finite
+fields before symbolic solving, keeping certificate poles separate from
+kernel-normalization denominators. The old fast polynomial-solution prototype
+falls back for nonempty RHS; the existing factor patch does not repair
+symbolic-q rational solutions. Historical finite-window/Laurent-extension and
+AJ checks remain evidence, not all-index Ann proofs. The July 6 statement
+equating a hypergeometric summand with an order-one SUM is incorrect.
+
+`aj/multitelescoping.py:Problem.probe` now reports modular kernel dimensions
+and their projection onto telescopers, separately from certificate-only
+identities. On 8_9's generated (e17,z18) component, two points found a line
+at order 3, numerator degree 32, relative denominator degree 24 (~0.16 s
+each). Tested order-two ansätze had no projected solution. Neither result is
+a generic certificate. Four tests pass, including a specialization where
+the projection dimension drops and a pole-rejection case. Replay:
+`sage -python aj/bench/probe_local_telescoping.py --knot 8_9`.
+
+5_2 profiling is task-dependent: warm sample reconstruction takes ~0.030 s
+here versus ~0.136 s in ore_algebra; qZeil/HolonomicFunctions take ~0.006/
+0.068 s on the supplied short C-summand. HF times out at 60 s on a local
+system generated from the plat word. No blanket package-speed conclusion
+follows. Full source audit, replay paths and revised dependencies are in
+`aj/ANN_CERT.md` under "Plat sources and lessons audit".
+
+
+### Effective generic Ann certification and Hhat source (2026-10-01)
+
+Garoufalidis–Lê Theorem 2 and §§4–5 provide an effective construction from a
+knot presentation, including the cyclotomic sequence and sufficient initial
+data bounds. The presentation is the input; the tool must derive its certified
+holonomic description. Requiring the user to supply a separate proven Jones
+recurrence would miss the intended task. See `aj/ANN_CERT.md` for the source
+and the exact implementation boundary.
+
+New formal modules `HabiroInverse` and `HabiroSource` prove generic triangular
+inversion, inverse-weight support/nonvanishing/cleared shift, and the bridge
+to the plat Jones invariant. They do not yet discharge a concrete Hhat
+certificate's local and boundary hypotheses. The generic Python H-source
+adapter passes three tests on 5_2, 8_9 and 8_13. Its all-index identification
+with the formal source is still required.
+
+The 8_9 H-source local certificate is now exact, not merely a modular probe:
+one order-3 internal elimination solved in 114.045 s, checked by exact rational
+substitution before and after gauge restoration. The reusable triangular and
+fraction-free solvers and generic gauge transport pass seven tests. Full
+Hhat annihilation, generic factor lifting and minimality remain unproved.
+
+The constructive state backend now separates all-index annihilation from germ
+annihilation by checking the finite prefix. The singular-prefix positive pilot
+is kernel checked (standard axioms); nonzero finite-support cases correctly
+remain tail-only. Convention throughout: Q F(n)=q^n F(n), also for C(k).
+
+
+### Versioning and lessons recovered from Git (2026-10-01)
+
+The history uses one SemVer tag sequence for two maturity tracks: `lean/`
+proof milestones and `aj/` solver milestones. Before this work, their latest
+milestones were v1.31.0 and v1.29.0 respectively. Keep focused implementation
+commits, pair completed capabilities with CHANGELOG entries and lightweight
+vX.Y.Z tags, and record validation and remaining hypotheses. A failed search,
+modular pilot or unfinished concrete proof is not a completed theorem release.
+Do not gather concurrent native-check experiments or live run outputs into
+these commits merely because they share the worktree.
+
+Useful history: `80803d7` made the solver independent of knots; `74e8841` used
+non-knot sequences to find the missing degree-zero case. `09a5a11` records why
+rational reconstruction must reject noninvertible denominators. `e37db4a`
+separates the skein engine theorem from recurrence-search correctness.
+
+Crucial correction for current work: `068588e`/`35bddb8` already prove the
+Racah recurrence with both boundary terms and the a=0 case; `f710fac`
+(v1.10.0) discharges `SixJFacts`/the engine row recurrence from genericity.
+The abstract RowRecurrence file's hypotheses are not unproved project-wide.
+Reuse those theorems through a compiler/parameter bridge. `c4ea3ee`
+(v1.30.0) already supplies kernel-checked Kronecker substitution in ListPoly;
+the large direct-ring H-source experiment remains unverified and should be
+replaced by that style of checking. Global Hhat elimination is still open.
