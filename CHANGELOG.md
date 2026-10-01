@@ -20,6 +20,25 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased — Factor-cover and signed-growth bridges
+
+* Extract finite polynomial factor rectangles from the existing abstract
+  Theorem 7, with exact coefficient-vector representation and sequence action.
+* Separate actual zero growth from window unimodularity; prove signed orbit
+  growth normalization and polynomiality from explicit source/pole bounds.
+  Preserve negative-degree classes until polynomiality is established.
+  Certify rational quadratic edge factors, including
+  two Hhat(8_9) q=2 lists, with edge-source identities still explicit obligations.
+* Profile specialized order-2 cofactors and test bounded rational-q lifting.
+  All substantive Hhat coefficient fits failed held-out checks; no factor was
+  accepted from this experiment.
+* Prove faithful operator localization and the bridge from complete localized
+  factor exclusion to all-index minimal E-order. Maintain generic local-class
+  enumeration independently of the untracked experiment scripts.
+* Aggregate Lean build passes 9100 jobs; twelve Sage local-class/lifting tests pass.
+  Concrete source coverage, symbolic Hhat reduction and global minimality
+  remain open. No release tag.
+
 ## Unreleased — Whole-family discovery and packed residual certificates
 
 * Decide supplied finite Q(q)-linear operator spaces from the initial all-index

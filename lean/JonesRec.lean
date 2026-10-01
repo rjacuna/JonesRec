@@ -381,3 +381,12 @@ import JonesRec.Holonomic.QuantitativeOperatorSpace
 import JonesRec.Ore.OperatorSpacePacked
 
 import JonesRec.Ore.Check.Packed.OperatorSpace
+
+import JonesRec.Ore.Sys.FactorSpaceCover
+import JonesRec.Ore.Sys.FactorRectangleAction
+import JonesRec.Ore.Sys.OrbitActualGrowth
+import JonesRec.Ore.Sys.OrbitGrowthGauge
+import JonesRec.Ore.Sys.QuadraticEdgeCertificate
+import JonesRec.Ore.Sys.CompatibleZeroGrowth
+import JonesRec.Ore.Sys.OrbitGrowthPolynomial
+import JonesRec.Ore.PointwiseMinimalLocalization

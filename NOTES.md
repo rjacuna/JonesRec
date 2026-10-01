@@ -1380,3 +1380,58 @@ family: 8 with generated 2D and 3D,Laurent-Q proofs and value/matrix/inverse tam
 rejected. All new Lean theorem dependency audits use standard axioms only.
 This is an integration checkpoint, not the complete generic factor-cover
 algorithm or a tagged knot minimality milestone.
+
+### Factor-cover bridges and Hhat lifting checkpoint (2026-10-02)
+
+The abstract Theorem 7 was already formalized in Ore/Sys/Thm7. FactorSpaceCover
+now extracts its complete class-indexed polynomial coefficient rectangles from
+the polynomial Pluecker gauge. FactorRectangleAction proves exact nonzero
+coefficient-vector representation, the Q^j E^i basis expansion, and the sequence
+action formula. Its exclusion theorem requires genuine complete class coverage
+and germ-family exclusion. A finite early nonzero residual is not substituted
+for that stronger hypothesis. Final minimality retains the all-index definition.
+
+OrbitActualGrowth separates actual ratio growth from source-window
+unimodularity. OrbitGrowthGauge proves signed-growth normalization
+c*sigma(F)/F=z*Q^e*Omega by cancelling canonical orbit divisors and extending
+representative windows. OrbitGrowthPolynomial then proves gauged-vector
+polynomiality from explicit source and weighted pole-bound hypotheses while
+retaining arbitrary signed growth. QuadraticEdgeCertificate proves rational quadratic
+primality from nonsquare discriminants, including the two exact quadratic
+lists exported for Hhat(8_9) at q=2. Their identification with the operator's
+edges remains a separate source-identity obligation.
+
+The saved Hhat(8_9) local diagnostic has two degree-10 singular orbits with
+determinant growth +1 and -1; its windows are genuinely nonunimodular. All
+enumerated compatible classes have growth (0,0), but that alone neither proves
+the source windows unimodular nor discharges the actual-ratio hypotheses.
+Orders 1..10 have compatible class counts 0,0,22,0,0,22,0,0,1,0, respectively;
+the degree maxima at orders 3,6,9 are 34,54,56. These are diagnostic results,
+not kernel-verified concrete coverage. The q=1 order filter leaves orders 2,9.
+In particular, before the nonnegative-degree filter, orders 2,5,8 have
+nonzero-growth classes satisfying Fuchs/q-power compatibility. They can be
+excluded only AFTER polynomiality. CompatibleZeroGrowth proves the direct
+Fuchs/q-power-to-zero-growth bridge with that stronger exclusion premise;
+the corresponding concrete diagnostic works at orders 3,6,9. The maintained
+factor_local_classes enumerator exposes both stages and no longer imports
+the untracked casmin prototype. It accepts arbitrary supplied edge factors
+and signed-growth ranges, with all source correctness obligations explicit.
+
+PointwiseMinimalLocalization proves coefficient localization is faithful,
+preserves E-order and respects sequence action. Complete localized right-factor
+exclusion plus the retained operator's all-index annihilation implies the actual
+PointwiseMinimal.Minimal theorem. No germ-to-all-index implication is assumed.
+
+factor_lift_probe verifies specialized right division and profiles the order-2
+left quotient of the suspected order-9 factor. At q=2 and q=3 the primitive
+quotient has three Q-degree-42 coefficients. factor_lift_sample collected 23
+specializations and tried rational-q numerator/denominator degree at most 10,
+using 21 for fitting and two held out. Every substantive coefficient failed
+the held-out checks; only the forced normalization coefficient passed. No
+symbolic lift or reduction certificate was accepted. These tools are bounded
+discovery experiments, not exhaustive factorization or minimality algorithms.
+
+Validation: aggregate Lean build passes 9100 jobs; twelve Sage local-class/quotient/lifting
+tests pass. New audited Lean headlines use standard axioms only. This is a
+local integration checkpoint, without a release tag. Concrete Hhat coverage,
+symbolic factor lifting and generic global minimality remain unfinished.
