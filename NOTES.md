@@ -1045,3 +1045,33 @@ The full build passed 8984 jobs, with audited declarations using only standard
 axioms. Remaining holonomicity work includes boundary induction (including
 residue interlacing and zero internal slopes), guarded knot-factor assembly,
 and the J/C closure bridge. No final J/C theorem or Hhat certificate is claimed.
+
+Eighth increment: PolynomialOreAction constructs the polynomial-Q Ore action
+on full natural-index sequences. PolynomialOreClosure proves nonzero common
+left multiples using the polynomial coefficient matrix kernel, finite-sum
+closure, and inhomogeneous homogenization for that actual all-index action.
+This avoids rational-Q evaluation, germs, or assuming away singular indices.
+
+ExternalBoundary settles the zero-internal-slope boundary cases: constant
+atoms have zero defect; a nonzero external slope has defect only at indices
+n <= |constant|+|lower|+|offset|. FiniteExceptionalAnnihilator constructs the
+nonzero monic product of Q-q^n over the exceptional finite set. BoundaryRecurrence
+connects the resulting summed boundary to the actual polynomial Ore recurrence
+notion, with no recurrence premise.
+
+PlatMixedFactors compiles actual admissible theta/reciprocal-theta, loops,
+metric and recoupling factors into factorialZ/rf identities. Its all-domain
+cup formulas retain inadmissible-label cases and prove finite support.
+The complete guarded source still needs assembly into the compiler grammar.
+
+BasePolynomialMatrix transposes the nested polynomial coefficient matrix and
+transports bounded-minor relations back to polynomial identities.
+ReciprocalBaseDegree proves coordinate support bounds before field specialization,
+and constructs a deterministic polynomial clearing the universal Laurent base
+numerator, retaining both base-degree and Q-coordinate support budgets.
+These are not yet the final recurrence singularity bound.
+
+Full lake build passed 8992 jobs. Principal axiom audits passed with only
+propext, Classical.choice and Quot.sound. Residue interlacing and full mixed
+boundary induction, knot-source assembly, J/C holonomicity, the requested
+finite cutoff, and Hhat certification remain unfinished.

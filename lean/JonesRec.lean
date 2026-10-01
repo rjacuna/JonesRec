@@ -272,3 +272,11 @@ import JonesRec.Holonomic.NumeratorBoundarySupport
 import JonesRec.Holonomic.OreCommonMultiple
 import JonesRec.Holonomic.LaurentEnvelopeSupport
 import JonesRec.Holonomic.ReciprocalBaseSupport
+import JonesRec.Holonomic.FiniteExceptionalAnnihilator
+import JonesRec.Holonomic.ExternalBoundary
+import JonesRec.Holonomic.PlatMixedFactors
+import JonesRec.Holonomic.PolynomialOreAction
+import JonesRec.Holonomic.ReciprocalBaseDegree
+import JonesRec.Ore.BasePolynomialMatrix
+import JonesRec.Holonomic.PolynomialOreClosure
+import JonesRec.Holonomic.BoundaryRecurrence
