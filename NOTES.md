@@ -3519,6 +3519,23 @@ remain in the ledger. Literal full-source bindings, the remaining reductions
 of the fixed Ahat, and aggregate lower faces/birth shells are still required.
 This is a Lean maturity checkpoint, not an all-index annihilation release.
 
+### Component-two complete input checkpoint (2026-10-03)
+
+All782 selected component-two polynomial inputs now pass both literal signed
+source bindings and packed natural computations, in98 paired batches using
+two kernel workers (6937.917s). Their7038 own headline audits comprise3910
+source bindings/bounds and3128 packed computations/bindings, using only the
+standard axioms. Every bundled body and import facade was recovered and its
+original hash checked before this commit. The1760 modules and the tracked
+8_11_component2_input_kernel_checkpoint.json record the concrete inputs.
+
+The64 complete component-two equations are running separately and are not
+claimed by this input checkpoint. The next queue checks the104 closed-source
+laws and all457100 literal stored operator rows, before returning to the old
+component-three queue. The first/second boundary correction recipes, the
+third target search, and aggregate lower/birth boundaries remain outstanding;
+none of these input bindings is an annihilation theorem or a release tag.
+
 ### Boundary-ready physical basis and literal operator normalization (2026-10-03)
 
 Boundary13State811 now defines the exact thirteen incident shapes, their
