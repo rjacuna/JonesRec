@@ -2332,3 +2332,32 @@ The resulting channel states depend on n; StateProblem's existing assumption
 that a source state is independent of the outer color cannot be used here.
 An outer transition must be derived from the explicit partial sums, including
 their newly added upper summand. No residual Jones recurrence is assumed.
+
+The producer aj/bench/newton_channel_stage.py discovers both order-two laws
+from the explicit factorial source shift ratios. Each exact linear solve
+takes approximately 0.13s; the matrices are 24x20 (e) and 26x20 (c).
+Coefficient denominators are cleared and their common content removed;
+every resulting certificate is verified again by independent substitution.
+The e flux multiplier is zero at D=1. The c multiplier need not be zero
+there: its complete regular flux vanishes by factorial support, so merely
+testing the multiplier would falsely reject this valid certificate.
+
+The current-term multipliers, with A=(D^2-v^2 N^2)(v^2 N^2 D^2-1), are
+
+    e: -v D^-4 A (D^2-V^2)(D^2-1)/(v^2 D^4-1)
+    c:  v^7 V^4 D^2 A (D^2-V^2)/(v^2 D^4-1).
+
+After multiplication by the source term, use reciprocal factorials to
+extend the regular flux by zero for channel<=k. These complete fluxes are
+
+    e: -W_e V D^-5 A(D^2-1) [channel+k]! rf(channel-k-1)
+    c:  W_c v^6 V^5 D A [channel+k]! rf(channel-k-1),
+
+where W_e=v^(2 channel(channel+1)),
+W_c=(-1)^channel v^(-3 channel(channel+1)). They vanish at channel=0
+and channel=n+1. Exact replay at v=2 covers n=0..6, k=0..n+2:
+84 summed-law checks and 392 regular pointwise flux checks, including
+all moving support transitions and zero extensions. These checks validate
+discovery and do not replace the outstanding all-index support proof.
+--emit-lean byte-generates the checked regular algebra modules.
+Actual Ahat AnnAll for 5_2 and 8_11 remains unfinished.

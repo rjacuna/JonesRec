@@ -1,8 +1,8 @@
 """Replay a symmetric-factorial form of the proved 5_2 Newton source.
 
-Discovery checks only: the Pochhammer-to-factorial conversion and the final
-operator certificate still need kernel proofs. No guessed recurrence is an input
-to the source comparison.
+The Newton factorial sum conversion is kernel-proved. This script's further
+monomial/twist simplification and the final operator certificate still need
+kernel proofs. No guessed recurrence is an input to the source comparison.
 """
 from pathlib import Path
 import sys
