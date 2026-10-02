@@ -3579,3 +3579,18 @@ closed-source laws are queued on the existing two kernel workers. Those
 families have not yet completed. The exact solver has a boundary-ready142
 second quotient and complete third transport, but the fixed target's third
 certificate search and aggregate lower/birth boundaries remain open.
+
+### First literal double-zero boundary ledger binding (2026-10-03)
+
+Boundary13LedgerPilot811 binds the original color correction, physical basis
+row8, source coordinate12. Every monomial in the serialized flux, remaining
+factor, and upper value is retained literally. The kernel proves the exact
+double-zero factorization and factors the common polynomial denominator.
+All original factors of this fraction are nonzero for k1,k2≤n+1 and any k3;
+the shifted upper value is regular on that domain. The actual source-face
+conclusion removes this entry's correction while retaining an arbitrary
+remaining physical row. It does not claim that the other ledger entries or
+the complete boundary vanish. A nonzero lower-end coefficient is checked
+explicitly. Six fresh imported audits use only standard axioms, and the full
+umbrella passes9208 jobs. Full104 source bindings, the final third-index
+target certificate and aggregate lower/birth cancellation remain required.
