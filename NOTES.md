@@ -3518,3 +3518,47 @@ exported for kernel checking, not yet certified. Nonzero lower-face values
 remain in the ledger. Literal full-source bindings, the remaining reductions
 of the fixed Ahat, and aggregate lower faces/birth shells are still required.
 This is a Lean maturity checkpoint, not an all-index annihilation release.
+
+### Boundary-ready physical basis and literal operator normalization (2026-10-03)
+
+Boundary13State811 now defines the exact thirteen incident shapes, their
+original tensor coordinates, and all fifty-two physical readouts. physical_state
+binds the readouts to the actual weighted sixteen-state source. state_k3 proves
+the complete I13 tensor tail transport directly from actual source identities;
+only k3<n is required. Both base/self poles are absent on every nonnegative
+first-index lattice point, so no k2=0 singular chart is hidden in this basis.
+
+Boundary13Face811 proves the actual upper-face correction vanishes when
+joint-top coefficients have a double upper zero and the other coefficients
+have a single zero. shifted_factor retains exactly one transport-denominator
+factor after X↦v²X, with all v²/v⁴ scalings checked. The source face mask is
+applied before tensor transport. The single- and squared-pole double-normalized
+shapes are factored exactly. This proves the face mechanism; the producer's
+individual serialized flux-factor bindings and remaining coefficient guards
+must still be supplied. Nonzero lower-face values are not erased.
+
+SourceQuotientLift additionally proves that a two-direction quotient
+certificate gives three physical fluxes, including the target correction and
+both connection corrections with their correct signs. Its invariant-row
+lemmas justify restricting a quotient only when the initial row support and
+every outgoing zero coefficient are checked. This supports the solver's
+reachable44 restriction of the physical52 chart without dropping forcing.
+
+LaurentOperatorPayload proves exact monomial normalization of literal sparse
+coefficients under q=v⁻²,Q=q^n=(v^n)⁻². Twenty fresh imported audits across
+these four modules use only standard axioms; the umbrella passes9207 jobs.
+The operator payload producer retains every original integer coefficient and
+reversibly encodes its exponents. For the raw8_11 Ahat, max_e=957,max_Q=144:
+the cleared coefficients use W=v²,H=N² and exponents957-e,144-j; restoring
+the operator multiplies by v⁻¹⁹¹⁴N⁻²⁸⁸. The extrema used for clearing are
+maxima of the original q/Q exponents, or minima after inverse substitution.
+
+All457100 original rows are present in fifteen generated modules (11.77MB).
+An independent decoder of the emitted Lean text reproduces the original
+rows exactly. A signed Laurent fixture with an empty middle E coefficient
+kernel-checks coefficient and action normalization; a changed literal
+coefficient is detected on readback. The full literal payload and the104
+closed-source laws are queued on the existing two kernel workers. Those
+families have not yet completed. The exact solver has a boundary-ready142
+second quotient and complete third transport, but the fixed target's third
+certificate search and aggregate lower/birth boundaries remain open.

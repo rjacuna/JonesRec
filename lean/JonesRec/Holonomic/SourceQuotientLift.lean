@@ -50,8 +50,69 @@ theorem first_axis_flux
       (c ᵥ* F (x + 1)) ⬝ᵥ s (x + 1) - (c ᵥ* F x) ⬝ᵥ s x := by
   rw [hfirst, dotProduct_mulVec, sub_dotProduct]
 
+/-- A quotient certificate in the remaining two directions lifts to three
+physical fluxes. The first-axis flux includes every quotient correction and
+the correction of the target itself, with their required signs. -/
+theorem divergence_lift
+    (B B2Next B3Next F2 F2Next F3 F3Next : Matrix ι κ K)
+    (MFirst M2 M3 : Matrix κ κ K) (T2 T3 : Matrix ι ι K)
+    (target c2 c2Next c3 c3Next : ι → K) (a g gNext : κ → K)
+    (h2 : B2Next * M2 = T2 * B + (F2Next * MFirst - F2))
+    (h3 : B3Next * M3 = T3 * B + (F3Next * MFirst - F3))
+    (htarget : a = target ᵥ* B + (gNext ᵥ* MFirst - g))
+    (hchart : target = (c2Next ᵥ* T2 - c2) + (c3Next ᵥ* T3 - c3)) :
+    a =
+      ((gNext - c2Next ᵥ* F2Next - c3Next ᵥ* F3Next) ᵥ* MFirst -
+        (g - c2Next ᵥ* F2 - c3Next ᵥ* F3)) +
+      ((c2Next ᵥ* B2Next) ᵥ* M2 - c2 ᵥ* B) +
+      ((c3Next ᵥ* B3Next) ᵥ* M3 - c3 ᵥ* B) := by
+  rw [htarget, hchart, add_vecMul]
+  rw [coefficient_difference B B2Next F2 F2Next M2 MFirst T2 c2 c2Next h2,
+    coefficient_difference B B3Next F3 F3Next M3 MFirst T3 c3 c3Next h3]
+  simp only [sub_vecMul]
+  abel
+
 section ColorIteration
 variable [DecidableEq ι]
+
+/-- An invariant set of quotient readouts may be restricted only after every
+outgoing coefficient and the initial row support have been verified. -/
+theorem row_support_vecMul (S : Finset ι) (c : ι → K) (T : Matrix ι ι K)
+    (hc : ∀ i ∉ S, c i = 0)
+    (hT : ∀ i ∈ S, ∀ j ∉ S, T i j = 0) :
+    ∀ j ∉ S, (c ᵥ* T) j = 0 := by
+  intro j hj
+  apply Finset.sum_eq_zero
+  intro i _
+  by_cases hi : i ∈ S
+  · simp [hT i hi j hj]
+  · simp [hc i hi]
+
+/-- The support assertion is preserved through any ordered finite product. -/
+theorem row_support_product (S : Finset ι) (c : ι → K)
+    (Ts : List (Matrix ι ι K)) (hc : ∀ i ∉ S, c i = 0)
+    (hTs : ∀ T ∈ Ts, ∀ i ∈ S, ∀ j ∉ S, T i j = 0) :
+    ∀ j ∉ S, (c ᵥ* Ts.prod) j = 0 := by
+  induction Ts generalizing c with
+  | nil => simpa using hc
+  | cons T Ts ih =>
+    rw [List.prod_cons, ← vecMul_vecMul]
+    apply ih
+    · exact row_support_vecMul S c T hc (hTs T (by simp))
+    · intro M hM
+      exact hTs M (by simp [hM])
+
+omit [DecidableEq ι] in
+/-- Removing zero coefficients changes neither the physical source readout
+nor its value, including physical states outside the retained quotient set. -/
+theorem readout_restrict (S : Finset ι) (c z : ι → K)
+    (hc : ∀ i ∉ S, c i = 0) :
+    c ⬝ᵥ z = ∑ i ∈ S, c i * z i := by
+  change (∑ i, c i * z i) = ∑ i ∈ S, c i * z i
+  symm
+  apply Finset.sum_subset (Finset.subset_univ S)
+  intro i _ hi
+  simp [hc i hi]
 
 /-- Later color transports multiply on the left, as in the actual source. -/
 def colorProduct (T : ℕ → Matrix ι ι K) (n : ℕ) : ℕ → Matrix ι ι K
@@ -88,6 +149,10 @@ end ColorIteration
 #print axioms coefficient_difference
 #print axioms source_difference
 #print axioms first_axis_flux
+#print axioms divergence_lift
 #print axioms color_iteration
+#print axioms row_support_vecMul
+#print axioms row_support_product
+#print axioms readout_restrict
 
 end JonesRec.Holonomic.SourceQuotientLift
