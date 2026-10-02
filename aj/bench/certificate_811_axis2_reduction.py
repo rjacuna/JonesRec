@@ -18,8 +18,13 @@ from certificate_811_local import OUT
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--colors',type=int,default=4)
+    ap.add_argument('--source-colors',type=int,
+                    help='load a larger existing first-axis artifact and reduce only the requested prefix')
+    ap.add_argument('--scale-third',action='store_true',
+                    help='carry f_r(X3) early to cancel source zeros against connection poles')
     args=ap.parse_args();start=time.perf_counter()
-    src=load(str(OUT/f'axis1_source_reduction_formal_colors{args.colors}.sobj'))
+    source_colors=args.source_colors or args.colors
+    src=load(str(OUT/f'axis1_source_reduction_formal_colors{source_colors}.sobj'))
     quotient=load(str(OUT/'axis1_quotient_formal.sobj'))
     B=PolynomialRing(QQ,names=('v','N','X3'));K=B.fraction_field();v,N,X3=map(K,B.gens())
     R=PolynomialRing(K,'X2');X2=R.gen();L=R.fraction_field()
@@ -27,11 +32,14 @@ def main():
     M=quotient['transports'][0].apply_map(lambda f:embed(f,[v,N,X2,X3])).change_ring(L)
     def shift(f):return L(f.numerator()(v**2*X2))/f.denominator()(v**2*X2)
     def difference(b):return b.apply_map(shift)*M-b
-    fr=L(1);records=[];base=1/(v**4*N**2);self_pole=1/v**2
+    fr=L(1);fr3=K(1);records=[];base=1/(v**4*N**2);self_pole=1/v**2
     allowed=(X2-base)*(X2-self_pole)**2
-    for color,record in enumerate(src['source_reductions']):
-        if color:fr*=L(v**(2*color)*N**2-X2)/(v**(2*color+2)*N**2*X2-1)
-        source=vector(L,[embed(c,[v,N,X2])*fr for c in record['remainder']])
+    for color,record in enumerate(src['source_reductions'][:args.colors]):
+        if color:
+            fr*=L(v**(2*color)*N**2-X2)/(v**(2*color+2)*N**2*X2-1)
+            fr3*=(v**(2*color)*N**2-X3)/(v**(2*color+2)*N**2*X3-1)
+        source=vector(L,[embed(c,[v,N,X2])*fr*(fr3 if args.scale_third else 1)
+                         for c in record['remainder']])
         t=source;b=vector(L,2);steps=[]
         for j in range(color+1,2,-1):
             beta=1/(v**(2*j)*N**2);residue=[]
@@ -57,13 +65,14 @@ def main():
                               seconds=time.perf_counter()-start)),flush=True)
     report=dict(knot='8_11',scalar_component=0,formal_characteristic_zero=True,
                 colors=args.colors,exact_independent_matrix_replays=len(records),
-                first_axis_source_artifact=f'axis1_source_reduction_formal_colors{args.colors}.sobj',
+                first_axis_source_artifact=f'axis1_source_reduction_formal_colors{source_colors}.sobj',
+                third_source_factor_included=args.scale_third,
                 quotient_transport_artifact='axis1_quotient_formal.sobj',
                 remaining_poles=['X2=1/(v^4*N^2), order<=1','X2=1/v^2, order<=2'],
                 remaining_dimension_upper_bound=8,third_axis_eliminated=False,
                 target_remainder_zero_proved=False,support_regularization_proved=False,
                 boundaries_certified=False,ann_all_proved=False,seconds=time.perf_counter()-start)
-    stem=f'axis2_source_reduction_formal_colors{args.colors}'
+    stem=f'axis2_source_reduction_formal_{"scaled_" if args.scale_third else ""}colors{args.colors}'
     save(dict(field=K,matrix_connection=M,source_reductions=records,report=report),str(OUT/(stem+'.sobj')))
     (OUT/(stem+'.json')).write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
