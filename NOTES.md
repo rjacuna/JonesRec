@@ -1,5 +1,53 @@
 # Notes
 
+## Smaller-knot extrapolation audit (2026-10-02)
+
+Added aj/small_knot_bounds.py. It compares actual stored Ahat and Habiro
+operators with their Jones presentation metadata and honest Jones values.
+Global q-monomial normalization and heights use the same exact extractor as
+JonesBudget89. Run:
+  sage -python aj/small_knot_bounds.py --output out/holonomic_source/small_knot_extrapolation.json
+
+The cohort has 14 training knots through seven crossings and 12 held-out
+stored eight-crossing knots, for each operator kind. Missing knots such as
+8_10 are not silently inferred. The fixed growth powers are order linear in
+word length c, Q-degree quadratic, and normalized A-height cubic. Constants
+are exact rational maxima of training ratios, not regression estimates.
+
+For Ahat, training gives ceil(10*c/7), ceil(82*c^2/49), and
+ceil(988*c^3/343). These predict (12,108,1475) for 8_9, below the actual
+(13,130,1960). Seven of twelve held-out Ahats exceed at least one envelope.
+The extrapolation therefore falsifies these proposed bounds for the stored
+operators. It does not refute a possible bound on a different, smaller source
+recurrence, nor prove that any stored operator annihilates all indices.
+
+After including eight-crossing data, the smallest integer constants at these
+fixed powers are Ahat: order<=2c, Q-degree<=3c^2, A-height<=6c^3.
+These are useful search-sizing hypotheses ONLY. They include held-out data
+in calibration and are not independently validated or certified source
+budgets. For Habiro operators the analogous constants are (3,1,19); the height
+jump matters: 8_9 has normalized A-height 4752 whereas seven-crossing training
+predicts 932. Do not import either empirical envelope into the Lean cutoff.
+
+The source-support audit provides stronger usable information: for 8_9 all
+60 honest Jones polynomials attain BOTH A-support endpoints
+[-8n^2-8n,8n^2+8n], n=N-1. The existing source bound is already tight on these
+samples. Internal coordinate count is 4b+1+4c, so the four-plat family grows
+as 9+4c and internal residue count as 4^(9+4c). Smaller cases thus identify
+which syntax contributions to bound uniformly, without enumerating residues.
+
+The audit also finds 7_2's recorded presentation center fails its honest-value
+support check, while the reflected center passes every value. This is evidence
+of a mirror/convention mismatch, not a proof of its origin. Recorded data are
+preserved; the report exposes the mismatch and must not certify those values
+against that presentation. Other examined plat support checks pass.
+
+Next proof target: bound each cup/crossing recipe's affine slopes, quadratic
+matrix, coefficient heights and atom counts, then propagate these local bounds
+through source-budget operations using monotonicity. Empirical polynomial
+operator envelopes alone cannot replace that syntax-derived majorant.
+No new numerical source budget, cutoff, AnnAll claim, or release tag.
+
 ## Jones presentation-to-budget bridge and Ahat inputs (2026-10-02)
 
 The source-budget bridge described as missing in the correction below is now
