@@ -3306,3 +3306,31 @@ This milestone proves the retained scalar quotient conditions. It does not
 identify every reduction with the original source, discharge all denominator
 guards, cover other tensor coordinates, or cancel the six faces and color
 shells. It must not be reported as the actual8_11 Jones AnnAll theorem.
+
+### Actual leaf index coefficients and ordered source readouts (2026-10-03)
+
+Component3LeafIndex811 proves the negative leaf's actual local matrix equals
+its nonzero source scalar times upper(1,D01,D11), with
+D11=v^2*(X-v^2*N^2)*(X-1/(v^4*N^2)) and
+D01=-v^8*N^4*X*(X-v^2*N^2)/(v^6*N^4-1). Thus the multiplier of the universal
+last-leaf quotient and its cross term are actual local matrix-entry ratios.
+Its transport law is global in the incident index; both relative multipliers
+vanish at k=n+1. This does not bind the corrected two-axis quotient M0.
+
+OrderedColorSource811 expresses the actual full16 color transport as the
+literal reverse(range r) product C(N*v^(r-1))*...*C(N), then derives the
+actual source readout and target coefficient row. The newest matrix acts on
+the left of column states. A source row cannot generally be updated by
+right-multiplying its preceding readout by that newest matrix. A kernel
+regression gives readout3 in the correct order and4 in the wrong order.
+
+This catches a new coordinate4 producer's mistaken color-product order
+before any of that lane's fixed target was accepted. Wrong-order artifacts
+are explicitly rejected and their jobs stopped; the corrected source is
+compared to actual descending matrix products. Independent characteristic-zero
+comparisons also confirm the previously accepted original0/1/2/3 source rows
+at offsets2 and3. Existing color-one source proofs and diagonal products
+are unaffected. Fourteen independently imported public theorem audits use
+only standard axioms; the full umbrella passes9188 jobs. The source-order
+lesson must accompany the failed artifacts rather than be silently repaired
+in a formula whose provenance was never checked.
