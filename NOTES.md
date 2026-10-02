@@ -3267,3 +3267,19 @@ batches, prepared with base2^167 and stride1553. Its full kernel builds have
 not run yet. Export reports keep kernel_checked and ann_all_proved false.
 The color-one profile exporter independently replays the compact original
 source extraction and reproduces the tracked fixture exactly.
+
+### Actual last-leaf color transport for every offset (2026-10-03)
+
+Holonomic.Component3LeafColor811 binds the exported negative last-leaf TOP
+diagonal to the actual source, with T=v^r for arbitrary offsets r. It derives
+the corresponding actual summand shift and finite product, and proves every
+explicit denominator nonzero on the permitted lattice. The full16-coordinate
+weighted coefficient retains its common color weight; removing that weight
+requires an explicit nonzero hypothesis. The exported c11 is this relative
+TOP diagonal, not a diagonal of the source/Z coordinate. This distinction is
+now expressed in the theorem statements rather than left to producer naming.
+
+The umbrella passes9186 jobs and all eight separately imported theorem
+audits report only propext, Classical.choice and Quot.sound. This binds an
+actual source transport for all offsets, but does not establish the remaining
+quotient charts, face cancellations or the Jones annihilation theorem.

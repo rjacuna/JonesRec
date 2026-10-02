@@ -426,5 +426,6 @@ import JonesRec.Holonomic.ChannelRationalCertificate811
 import JonesRec.Holonomic.ChannelDenominatorFactors
 import JonesRec.Holonomic.Component2ProfileSource811
 import JonesRec.Holonomic.FirstAxisColorOne811
+import JonesRec.Holonomic.Component3LeafColor811
 import JonesRec.Holonomic.ChannelPoleRegularity
 import JonesRec.Holonomic.DominantExponentGuard
