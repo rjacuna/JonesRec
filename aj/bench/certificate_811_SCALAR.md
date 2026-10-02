@@ -307,3 +307,71 @@ Adding1 to the stored a0 coefficient in memory is rejected at exact target
 condition0. The original64zero artifact remains intact; the failed
 regression writes no replacement target certificate. The portable schema
 is unchanged, now with an inferred condition count for32 or64 equations.
+
+## Original-coordinate3 leaf lift: exact target algebra
+
+The actual first-axis restriction to original tensor coordinates0/1/2/3
+has30 exact source quotient rows. After reordering into leaf-bit blocks,
+both remaining index transports and the actual color block split exactly;
+the third-axis corrected quotient is32-dimensional, distinct from the
+original16-coordinate tensor. Every0->3,1->3,2->3 forcing is retained.
+
+The independent fixed GF(1000003)(X3) source replay (v=2,N=3) has a unique
+544-column residual solution (rank544, augmented rank544), agrees exactly
+with the previously computed coordinate1 flux, and has the small
+CL*(X3-v²N²)+CZ*(1/X3-1/(v²N²)) residual form. This fiber is a producer
+regression. The generic characteristic-zero residual map passes512
+coordinate identities; its32-coordinate self-jet inverse is checked on
+both sides. Ten denominator factors satisfy the producer's Nat dominant
+exponent test. Actual kernel denominator guards remain separate.
+
+The source pole inputs reuse the independently matched component2 original
+source profiles (252 fractions,1680 exact QQ(W,H) coefficient comparisons).
+An additional generic exact source check keeps T=v^r formal and proves
+that the actual last-leaf color diagonal equals the closed-product step
+used by the circuit, with no sampled color offsets. Its portable numerator
+identity has degree[14,6,6,0,1], L1mass8 and original denominators retained.
+
+All14 coordinate3 circuit columns normalize over QQ(v,N) in525.76s, with
+256 independent fresh Sage comparisons against the native FLINT backend.
+All64 original-Ahat target numerator circuits then equal zero exactly over
+ZZ[T] in44.82s. In W=v²,H=N² the degree box is[1554,231], L1bound167bits,
+Kronecker stride1555, and common denominator1090terms degree[1319,215].
+There are604 target factors. Portable export has1119 signed integer leaves,
+3530612 monomials and31014667 gzip bytes. Adding1 to a0 is rejected at
+condition0; the original certificate is preserved.
+
+Reproduction: run component3_cut, component3_leaf, component3_fixed,
+component3_universal, component3_selfjet, component3_portable,
+component3_source_profile and component3_circuit, then axis3_normalize
+--component3 --colors14 --square-parameters --flint --sage-parity-colors4,
+axis3_target --component3, and axis3_target_portable --component3 (use spaces
+between each option and its number in the actual commands).
+
+This closes producer algebra for original0/1/2/3 through their quotient
+with explicit correction provenance. It does not close original4..15,
+the source-to-circuit induction in Lean or any finite-sum faces. Coordinate3
+can survive k3=n+1. Rational cancellation at ki=n still requires an actual
+cleared-source face argument; upper-normalized flux alone is insufficient.
+No all-index annihilation or residual-recurrence premise is asserted.
+
+## Next first-axis cut: actual original0/4
+
+The actual negative two-index top changes the first-axis scalar law to
+X1*(X1-v²N²)/((X1-N²)*(v²X1-1)), independentX2/X3. A generic exact rational
+reduction retains both signed moving pole orbits and the original0->4
+forcing. Its top remainder basis is[1,X1,1/(X1-1/(v⁴N²))], adjoining the
+lower two-function basis for a five-coordinate quotient. Exact original
+source replays pass colors0..3 over QQ(v,N,X2,X3)(X1) in0.61s.
+
+The induced k2,k3,color transports have15 independently replayed exact
+original source row identities and3 exact flatness checks (0.34s). All
+first-axis corrections and the original color scale remain in the saved
+artifact. The top3x3 k2 block equals the scalar matrix
+Y*(Y-v²N²)*(v²Y*Z-1)/(Z*(Y-N²)*(v²Y-1)²), reducing the next stage to three
+scalar forced problems. Eliminating its self double pole directly would
+introduce1/(Z-1), singular at actual k3=0; retaining both self-pole
+coordinates and eliminating the infinity constant instead uses2Z-1,
+which is regular at Z=v^(2k) under the dominant-exponent criterion.
+Second-axis closure, fixed target acceptance and all boundaries for this
+new cut remain open.

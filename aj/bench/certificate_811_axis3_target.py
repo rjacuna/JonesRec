@@ -17,10 +17,10 @@ from certificate_811_local import OUT
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--conditions',type=int)
-    ap.add_argument('--component',type=int,choices=[0,1,2],default=0)
+    ap.add_argument('--component',type=int,choices=[0,1,2,3],default=0)
     ap.add_argument('--tamper-constant',action='store_true',help='negative regression: add 1 to a0 in memory')
     args=ap.parse_args();start=time.perf_counter()
-    base=['axis3','component1','component2_third'][args.component]
+    base=['axis3','component1','component2_third','component3'][args.component]
     stem=base+'_target_integer_circuits'
     cols=load(str(OUT/(base+'_normalized_columns_colors14.sobj')))['columns']
     source=load(str(OUT/(base+'_coefficient_circuit_colors14.sobj')))
