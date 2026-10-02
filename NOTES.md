@@ -1,5 +1,27 @@
 # Notes
 
+## Fully normalized actual 5_2 recoupling source (2026-10-02)
+
+Holonomic/StandardCupSource.lean evaluates the zero-outer-color tetrahedron
+for the standard cups, proves cupAmp_standard and cupVec_standard equal
+one, and proves the standard four-cable path metric is loop(n)^2.
+All factorial and loop nonvanishing are discharged at RatFunc.X, including
+color zero. twist_reverse identifies opposite-sign crossing eigenvalues
+as inverses. p52_closure_power reduces the actual terminal closure to a
+powered crossing block times the terminal recoupling coefficient, divided
+by the cube of the y-channel twist.
+
+p52_jones_recoupling identifies this explicit finite sum with the actual
+PlatSymbolic.jones p52 n, including the exact writhe 5 and zero-framing
+normalization. No remaining word fold, cup scalar, sign convention, or
+parameter-genericity premise occurs in that headline. The targeted lake
+build succeeds; all headlines print only standard axioms.
+
+Still NOT proved: equality of this recoupling sum with TwistKernel.source,
+or A52Operator annihilation of the actual knot. That finite-sum bridge is
+now the precise remaining 5_2 source identity. The fixed 8_11 actual-source
+certificate is also unfinished. No release tag is justified yet.
+
 ## Powered crossing blocks connected to the 5_2 prefix (2026-10-02)
 
 TL/RecouplingPower.lean derives the inverse recoupling identity in the
