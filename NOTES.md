@@ -3359,3 +3359,33 @@ two-axis source/projection correspondence, actual lattice denominator guards,
 fixed full-state Ahat matching and aggregate faces/shells remain obligations.
 The local leaf multiplier/cross binding alone does not identify that entire
 quotient connection with the actual16-coordinate source.
+
+### Factored actual source and bounded moving-support tails (2026-10-03)
+
+ChannelTensorProduct proves that function-indexed tensor matrices preserve
+identity and ordered products over a commutative semiring, using Mathlib's
+finite product/sum distribution. FactoredColorSource811 derives the actual
+full16 color transport as its accumulated common scalar times four ordered
+local2-coordinate transports. ColorPrefixSource811 expresses each local
+upper-product cross entry as the sum of preceding diagonal products and
+identifies the negative-leaf diagonal recipe with the verified step at every
+offset. actual_source_prefix evaluates the actual source by four such local
+readouts, retaining the complete weight and the original common-box bounds.
+This avoids an exponential full16-matrix expansion without assuming any
+annihilation or serialized-source correspondence.
+
+TwoIndexChannelTail proves that source(positive,v,n+d,n+t,k), for t<=d and
+k<=n, is an explicit common factor times a sum of exactly d-t+1 rational
+tail terms in v,N=v^n,V=v^k. It derives this from the actual factorial source
+and its moving support, with the -1 two-index weight distinguished from the
+-3 single-leaf weight. Both incident-index orientations are covered, and
+the original rising-product, quantum and factorial denominators are regular
+on that domain. A regression shows why k<=n cannot be dropped: at n=0,k=1,
+d=t=0 the actual source is0 while the purported normalized tail is1.
+
+These identities provide finite symbolic source pieces for the color-created
+boundary strips; their term count depends on the fixed offset rather than
+the outer color. They do not cancel the aggregate boundary or prove that an
+arbitrary residual has a uniform degree/height budget. All22 separately
+imported theorem audits use only standard axioms; the umbrella passes9193
+jobs. Remaining quotient/source bindings and faces/shells stay explicit.

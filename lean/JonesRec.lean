@@ -429,5 +429,9 @@ import JonesRec.Holonomic.FirstAxisColorOne811
 import JonesRec.Holonomic.Component3LeafColor811
 import JonesRec.Holonomic.Component3LeafIndex811
 import JonesRec.Holonomic.OrderedColorSource811
+import JonesRec.Holonomic.ChannelTensorProduct
+import JonesRec.Holonomic.FactoredColorSource811
+import JonesRec.Holonomic.ColorPrefixSource811
+import JonesRec.Holonomic.TwoIndexChannelTail
 import JonesRec.Holonomic.ChannelPoleRegularity
 import JonesRec.Holonomic.DominantExponentGuard
