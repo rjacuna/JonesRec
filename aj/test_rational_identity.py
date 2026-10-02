@@ -34,6 +34,13 @@ class RationalIdentity(unittest.TestCase):
         self.assertIn('theorem algebra (x0 : K)', source)
         self.assertNotIn('x1', source)
 
+    def test_zero_terms(self):
+        S = PolynomialRing(QQ, 'Q'); L = S.fraction_field(); Q = L.gen()
+        source = lean_identity([L(0), 1/(Q-1), -1/(Q-1)])
+        self.assertIn('def n0', source)
+        self.assertIn('((0 : K) / 1)', source)
+        self.assertIn('theorem algebra', lean_identity([L(0)]))
+
     def test_false_identity(self):
         S = PolynomialRing(QQ, 'Q'); L = S.fraction_field(); Q = L.gen()
         with self.assertRaisesRegex(ValueError, 'false'):

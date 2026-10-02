@@ -88,8 +88,8 @@ def lean_identity(terms,namespace='RationalIdentity'):
         missing=[a-b for a,b in zip(powers,es)]
         # Factoring keeps the emitted term small; the final kernel identity
         # still unfolds and checks every polynomial factor.
-        nfs=t.numerator().factor()
-        unit=nfs.unit()
+        nfs=t.numerator().factor() if t else []
+        unit=nfs.unit() if t else QQ(0)
         nchunks=[f'(({unit.numerator()} : K) / {unit.denominator()})']
         for j,(f,e) in enumerate(nfs):
             name=f'nf{i}_{j}'

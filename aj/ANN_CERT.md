@@ -1,5 +1,37 @@
 # Constructive annihilator certification
 
+## Direct fixed-Ahat certification (2026-10-02)
+
+The current requested order is 5_2 Ahat, then 8_11 Ahat only. A direct
+source-sum identity can bypass the numerical budget. Keep the reconstructed
+operator fixed: search only for summation fluxes, then prove their algebra,
+finite support, boundaries and identification with the actual knot source.
+
+`state_telescoping.py` reduces one summation against a source-derived vector
+state. Its transition is a component identity that must be independently
+proved; it is not an assumed annihilator for J or a guessed residual.
+`TwistInner.inner_recurrence` proves the 5_2 pilot's Gaussian component law
+from its finite sum, including endpoints, using only standard Lean axioms.
+
+Replay the fixed order-four, 262-term Ahat pilot:
+
+```
+sage -python aj/bench/ahat_52_symbolic.py --emit-lean
+sage -python aj/bench/ahat_source_audit.py
+```
+
+The exact 19x12 state-flux solve takes about 0.31 seconds. Both flux
+coordinates and the bottom cancellation export to kernel-checked Lean
+algebra. The actual plat-to-compact-sum identification and outer finite-sum
+assembly are unfinished; no actual-knot AnnAll theorem is claimed.
+
+For 8_11, the stored Ahat has order13 and 457100 terms. Source run fusion
+reduces 20 summation variables to12, with support guards retained, by the
+recoupling inverse law behind `SigmaPower.sigma_pow`. The Python source
+compiler itself is not yet identified with Lean's formal source. Formal
+`PlatSources.p52_source` and `p811_source` identify their respective Lean
+finite sources with Jones for every color. These do not assert annihilation.
+
 ## Governing correction (2026-10-02)
 
 Update: JonesQuantitativeBudget now proves the source-budget bridge for every

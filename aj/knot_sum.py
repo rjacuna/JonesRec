@@ -71,10 +71,16 @@ class Compiler:
     def recouple(self,a,b,i,c,d,j):
         return guard(both(adm(a,b,i),adm(c,d,i),adm(a,d,j),adm(b,c,j)),
             self.tet(a,d,i,c,b,j)*delta(j)/(theta(a,d,j)*theta(b,c,j)))
-    def twist(self,a,b,c,sign):
+    def twist(self,a,b,c,sign,power_count=1):
         power=(c*(c+2)-a*(a+2)-b*(b+2))//2
-        return node('sign',(a+b-c)//2)*node('Apow',sign*power)
-    def compile(self,word,strands,closure='plat',writhe=None):
+        return node('sign',power_count*((a+b-c)//2))*node('Apow',sign*power_count*power)
+    def compile(self,word,strands,closure='plat',writhe=None,collapse_runs=False):
+        """Optionally fuse equal signed letters using the recoupling inverse law.
+
+        A run has one pair of recouplings and a powered twist, as in the
+        formal SigmaPower.sigma_pow theorem. No guessed recurrence is used.
+        Python-to-Lean source identification remains a separate obligation.
+        """
         word=list(map(int,word));m=int(strands);n=var('n')
         if m<2 or any(not 1<=abs(l)<m for l in word):
             raise ValueError('invalid braid word or strand count')
@@ -87,16 +93,20 @@ class Compiler:
             if pos==len(word):
                 return guard(both(*(eq(a,b) for a,b in zip(state,start))),expr(1))
             letter=word[pos];k=abs(letter);sign=1 if letter>0 else -1
+            end=pos+1
+            if collapse_runs:
+                while end<len(word) and word[end]==letter: end+=1
+            count=end-pos
             if k==1:
-                return self.twist(n,n,state[0],sign)*walk(pos+1,state,start)
+                return self.twist(n,n,state[0],sign,count)*walk(end,state,start)
             x=n if k==2 else state[k-3]
             y=state[k-1];old=state[k-2]
             new=self.fresh('c');e=self.fresh('e')
             ns=list(state);ns[k-2]=new
-            coefficient=self.recouple(x,n,old,n,y,e)*self.twist(n,n,e,sign)*self.recouple(n,n,e,y,x,new)
+            coefficient=self.recouple(x,n,old,n,y,e)*self.twist(n,n,e,sign,count)*self.recouple(n,n,e,y,x,new)
             block=self.summation(e,0,2*n+1,2,guard(adm(x,e,y),coefficient))
             return self.summation(new,node('abs',x-n),x+n+1,2,
-                guard(adm(new,n,y),block*walk(pos+1,ns,start)))
+                guard(adm(new,n,y),block*walk(end,ns,start)))
         if closure=='plat':
             state=[expr(0) if i%2==0 else n for i in range(m-1)]
             bracket=walk(0,state,state)*times(delta(n) for _ in range(m//2))

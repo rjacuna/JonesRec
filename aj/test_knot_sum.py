@@ -35,6 +35,14 @@ class KnotSum(unittest.TestCase):
             data=serialize(root)
             self.assertTrue(any(x['op']=='sum' for x in data['nodes']))
             self.assertTrue(any(x['op']=='var' and x['args']==['n'] for x in data['nodes']))
+    def test_equal_letter_run_collapse(self):
+        for word in ([2,2,-1,-1,2], [2,2,-1,2,2,-1,-1,2],
+                     [-2,-2,1,1,1,-2], [2,2,1,3,2]):
+            plain=Compiler().compile(word,4,writhe=0)
+            fused=Compiler().compile(word,4,writhe=0,collapse_runs=True)
+            self.assertLess(len(serialize(fused)['nodes']),len(serialize(plain)['nodes']))
+            for n in (0,1,2):
+                self.assertEqual(evaluate(fused,n,QQ(2)),evaluate(plain,n,QQ(2)))
     def test_validation(self):
         with self.assertRaises(ValueError): Compiler().compile([4],4)
         with self.assertRaises(ValueError): Compiler().compile([1],3,'plat')
