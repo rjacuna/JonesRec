@@ -2083,3 +2083,46 @@ TwistKernel/TwistInner compact Gaussian source, or supply a fixed checked
 annihilation certificate directly for this source. The compact-source
 Ahat theorem does not yet establish actual Jones annihilation. 8_11's
 actual-source fixed certificate remains open.
+
+### Racah/Newton bridge: explicit certificate found (2026-10-02)
+
+The missing arithmetic transformation now has a concrete candidate rather
+than an unspecified compact-source identification. For q=A^-4, c,e<=n,
+let P_c(k)=(q^-c;q)_k(q^(c+1);q)_k and D_n(k)=(q;q)_k^2
+(q^-n;q)_k(q^(n+2);q)_k. The proposed expansion is
+
+    Delta_n * tet(n,n,2c,n,n,2e)/(theta_c*theta_e)
+      = sum_{k=0}^{min(c,e)} q^k P_c(k) P_e(k)/D_n(k).
+
+Exact rational-function engine comparisons pass for all thirty channel
+pairs at n=0,1,2,3. These checks are discovery evidence, not an all-color
+proof. The next comparison route is recurrence uniqueness against the
+already proved engine Racah recurrence, with normalization accounted for.
+
+RacahNewtonCert kernel-proves the rational recurrence certificate in five
+independent atoms q,C,E,N,V. Its regular_scalar version uses a common
+product envelope and has no divisors q*C-V or 1-C*V, so it remains valid at
+the artificial poles of the naive ratio argument. Both printed headlines
+use only propext, Classical.choice and Quot.sound.
+
+For f(c,e,k)=q^k P_c(k)P_e(k)/D_n(k), the regular flux is G(0)=0 and
+
+    G(k)=P_c(k-1) P_e(k)/D_n(k-1)   (k>=1).
+
+Thus G(n+1)=0 from the e<=n support, without division by a vanishing
+summand. The coefficients of the c recurrence are
+
+    B_c=(1-qC)(N-C)(1-q^2NC)/(N(1-qC^2)(1+qC)),
+    D_c=(1-C)(1-qNC)(qN-C)/(N(1+C)(1-qC^2)),
+    lambda_e=(1-E)(1-qE)/E,
+
+where C=q^c, E=q^e, N=q^n. The defect
+B_c f(c+1)+D_c f(c-1)-(B_c+D_c+lambda_e)f(c)
+is G(k+1)-G(k). The Sage replay checks 4050 individual identities at
+q=2 and q=2/3 through n=8, including c endpoints and every k endpoint.
+
+Remaining: formal product-envelope assembly and finite-sum recurrence;
+compare its normalization to the engine Racah recurrence to prove the
+expansion for all colors; then finish the twisted finite-sum transformation
+to the compact source. Actual 5_2 and 8_11 AnnAll are still not established.
+No release tag.
