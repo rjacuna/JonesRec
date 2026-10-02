@@ -16,11 +16,11 @@ from certificate_811_local import OUT
 
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--conditions',type=int,default=32)
-    ap.add_argument('--component',type=int,choices=[0,1],default=0)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--conditions',type=int)
+    ap.add_argument('--component',type=int,choices=[0,1,2],default=0)
     ap.add_argument('--tamper-constant',action='store_true',help='negative regression: add 1 to a0 in memory')
     args=ap.parse_args();start=time.perf_counter()
-    base='axis3' if args.component==0 else 'component1'
+    base=['axis3','component1','component2_third'][args.component]
     stem=base+'_target_integer_circuits'
     cols=load(str(OUT/(base+'_normalized_columns_colors14.sobj')))['columns']
     source=load(str(OUT/(base+'_coefficient_circuit_colors14.sobj')))
@@ -32,6 +32,10 @@ def main():
             return P({tuple(int(x)//2 for x in e):ZZ(c*scale) for e,c in p.dict().items()})
         return K(poly(f.numerator()))/poly(f.denominator())
     coefficients=[[halve(f) for f in sum(c['defect_coefficients'],[])] for c in cols]
+    condition_count=len(coefficients[0])
+    if any(len(row)!=condition_count for row in coefficients):raise ArithmeticError('inconsistent target column dimension')
+    requested=condition_count if args.conditions is None else args.conditions
+    if requested<0 or requested>condition_count:ap.error('--conditions exceeds target dimension')
     a=[halve(source['nodes'][nid][1]) for nid in source['operator_nodes']]
     if args.tamper_constant:a[0]+=1
     gamma=[Y**(-2*r)*U**(-r*r)*(U*Y-1)/(U**(r+1)*Y-1) for r in range(14)]
@@ -54,9 +58,9 @@ def main():
     for r in range(14):
         weights.append([leaf(a[r].numerator()),leaf(gamma[r].numerator()),leaf(quotient(D,denominators[r]))])
         numerators.append([[leaf(coefficients[r][j].numerator()),
-                            leaf(quotient(local_den[r],coefficients[r][j].denominator()))] for j in range(32)])
+                            leaf(quotient(local_den[r],coefficients[r][j].denominator()))] for j in range(condition_count)])
     circuits=[];bounds=[]
-    for j in range(32):
+    for j in range(condition_count):
         terms=[weights[r]+numerators[r][j] for r in range(14)]
         degrees=[max(sum(leaf_stats[i]['degree'][axis] for i in term) for term in terms) for axis in range(2)]
         mass=sum(product([ZZ(leaf_stats[i]['l1']) for i in term]) for term in terms)
@@ -76,7 +80,7 @@ def main():
         return z
     common_weights=[mul_packed(ids) for ids in weights]
     checks=[]
-    for j,terms in enumerate(circuits[:args.conditions]):
+    for j,terms in enumerate(circuits[:requested]):
         total=T(0)
         for r,term in enumerate(terms):total+=common_weights[r]*mul_packed(numerators[r][j])
         if total:raise ArithmeticError(f'exact fixed target polynomial condition {j} is nonzero')
@@ -87,8 +91,11 @@ def main():
     report=dict(knot='8_11',component=f'state component{args.component}',variables=['U=v²','Y=N²'],
       polynomial_factors=len(leaves),conditions_exactly_checked=checks,
       exact_characteristic_zero_numerator_replay=True,
-      all32_target_defect_zeros_verified=len(checks)==32,
-      all32_scalar_target_defect_zeros_verified=args.component==0 and len(checks)==32,
+      target_condition_count=condition_count,
+      all_target_defect_zeros_verified=len(checks)==condition_count,
+      all32_target_defect_zeros_verified=condition_count==32 and len(checks)==32,
+      all64_target_defect_zeros_verified=condition_count==64 and len(checks)==64,
+      all32_scalar_target_defect_zeros_verified=args.component==0 and condition_count==32 and len(checks)==32,
       maximum_degree_box=[max(b['degree_box'][i] for b in bounds) for i in range(2)],
       maximum_l1_bound_bits=max(b['l1_bits'] for b in bounds),
       kronecker_stride=stride,common_denominator_terms=len(D.dict()),

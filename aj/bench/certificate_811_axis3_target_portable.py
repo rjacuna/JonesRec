@@ -12,9 +12,9 @@ from certificate_811_local import OUT
 
 
 def main():
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--component',type=int,choices=[0,1],default=0)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--component',type=int,choices=[0,1,2],default=0)
     args=ap.parse_args();start=time.perf_counter()
-    base='axis3' if args.component==0 else 'component1'
+    base=['axis3','component1','component2_third'][args.component]
     d=load(str(OUT/(base+'_target_integer_circuits.sobj')))
     P=d['polynomial_ring'];leaves=list(d['leaves']);stats=list(d['leaf_stats'])
     lookup={p:i for i,p in enumerate(leaves)}
@@ -58,6 +58,7 @@ def main():
     report=dict(portable_path=str(path.relative_to(ROOT)),polynomial_leaves=len(leaves),
         polynomial_monomials=sum(s['monomials'] for s in stats),compressed_bytes=path.stat().st_size,
         all32_exact_char_zero_replay=d['report'].get('all32_target_defect_zeros_verified',d['report']['all32_scalar_target_defect_zeros_verified']),
+        all_target_exact_char_zero_replay=d['report'].get('all_target_defect_zeros_verified',d['report'].get('all32_target_defect_zeros_verified',False)),
         kernel_checked=False,ann_all_proved=False,seconds=time.perf_counter()-start)
     (OUT/(base+'_target_portable_report.json')).write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)

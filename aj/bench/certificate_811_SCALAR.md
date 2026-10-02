@@ -266,3 +266,44 @@ coupled target coordinates over GF(1000003)(X3), v=2,N=3 (12.99s). This
 specialized symbolic replay checks implementation; it is not the required
 characteristic-zero proof. The current third-axis lift additionally audits
 exact global source-gauge linearity before mapping pole residues.
+
+## Characteristic-zero middle-top target algebra and source profile
+
+All14 corrected-chart columns normalize exactly over QQ(v,N) in222.34s;
+256 fresh Sage coefficient comparisons against native arithmetic pass.
+The64 original-Ahat target numerator circuits replay to zero over ZZ[T]
+with an injective monomial encoding (46.78s), not parameter samples.
+There are782 target factors, degree box[1551,229] in W=v²,H=N²,
+L1 bound166bits, stride1552. Common denominator has918 terms,
+degree[1316,213]. The portable circuit has1376 signed integer leaves,
+4299644 monomials and37178217 gzip bytes. Kernel checks are still separate.
+
+This quotient16 chart only concerns original tensor coordinates0 and2,
+with the first-axis two-function rational basis for each. It does not
+cover original coordinate3, where color0→3 and flux/index0→3,1→3,2→3
+remain genuine forcing terms, or any coordinate4..15. The returned
+homogeneous relation removes quotient redundancy, not those tensor states.
+
+Independent native three-variable normalization of all original coupled
+source columns completed167.37s, v,N,X3 formal, with72 early Sage parity
+checks. Every one of252 original rational fractions has denominator degree
+equal to its count of distinct simple negative orbit poles, verified by
+exact sparse Laurent substitution; residues and infinity constants are
+extracted over QQ(W,H). This source profile stage takes162.90s including
+saves. A direct coefficient comparison with the mapped circuit is the
+next producer validation. Actual source/circuit induction in Lean, full
+original row-vector identification, all finite-sum faces and AnnAll remain
+open. No arbitrary annihilation/propagation premise was introduced.
+
+The independent source profile and mapped circuit now match all1680
+initial constant/residue coefficients over QQ(W,H), all14 columns
+(158.88s). This closes producer-level source-pole correspondence, without
+sampling or a reconstructed residual recurrence assumption. The source
+profile/circuit induction remains to be checked in Lean. Original full16
+and boundary flags stayfalse. Coordinate3 is the next genuine forced
+original state; it can survive the k3=n+1 face (incident mask3).
+
+Adding1 to the stored a0 coefficient in memory is rejected at exact target
+condition0. The original64zero artifact remains intact; the failed
+regression writes no replacement target certificate. The portable schema
+is unchanged, now with an inferred condition count for32 or64 equations.
