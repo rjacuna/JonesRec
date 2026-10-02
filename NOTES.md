@@ -2764,3 +2764,35 @@ hide Q^L-1 when every tested p-1 divides L, even for every natural n.
 Operator coefficient bounds alone do not bound a variable-length sequence
 residual; a justified bounded symbolic residual or finite certificate is
 still required. No release tag accompanies this algebra infrastructure.
+
+### Kernel-checked actual 8_11 scalar quotient algebra (2026-10-03)
+
+The six scalar first-axis quotient transport identities (two coordinates for
+each of k2,k3,color) have now been exported and proved in Lean. The original
+portable rational numerators/denominators are retained, and each proposed
+common-denominator clearing is independently verified with ring. The cleared
+sum is checked by kernel reduction of the packed modular circuit. The six
+algebra theorems retain all original and common denominator nonvanishing
+conditions, and depend only on propext, Classical.choice and Quot.sound.
+The joint scoped build passes 8771 jobs; the largest module builds in 23s.
+A separate packed-backend pilot also passes. A changed cleared numerator is
+rejected by both the packed zero-sum check and the cross-identity proof.
+
+Reproducer: aj/bench/certificate_811_lean_quotient.py; tracked input fixture:
+aj/bench/fixtures/8_11_axis1_quotient.json, SHA256
+0cefae6952f8b8f58282ec6328c2c51210ce37abbdbded8335c4697ed24d4532.
+All six generated modules under Ore/Check/Ann/A811Quotient reproduce
+byte-for-byte from that fixture and stay outside the umbrella import, like
+the other certificate check modules. The exporter never claims kernel
+success merely by generating a file. The input's upstream AnnAll/export
+flags remain false: these proofs certify its rational algebra, while the
+identification of every quotient entry with the actual source transports,
+regularity at the support faces, final scalar remainder, all 16 components
+and boundary assembly remain separate obligations.
+
+The solver is still reducing the second scalar direction with v,N formal.
+Its sparse pole update has a generic exact two-row flux identity, and exact
+color prefixes are preserved. Neither the new checker nor the producer
+turns modular samples, an interior quotient identity, or an unresolved
+remainder into an all-index Jones annihilation claim. This checkpoint has
+no release tag for the unfinished 8_11 capability.
