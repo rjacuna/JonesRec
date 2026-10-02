@@ -2361,3 +2361,28 @@ all moving support transitions and zero extensions. These checks validate
 discovery and do not replace the outstanding all-index support proof.
 --emit-lean byte-generates the checked regular algebra modules.
 Actual Ahat AnnAll for 5_2 and 8_11 remains unfinished.
+
+### All-index twisted-channel source laws proved (2026-10-02)
+
+QSeries.TwistedChannel closes the support and endpoint obligations for both
+order-two channel laws. The source is the explicit finite sum
+
+    Z_positive(n,k) = sum_{j=0}^n W_positive(j) [2j+1] [j+k]! rf(j-k),
+
+with the same W_e and W_c as the producer. Reciprocal factorials supply the
+zero extension; no division by a vanishing source term occurs. rf_prev and
+term_k_succ hold across the moving support transition. scalar_indices
+instantiates the regular scalar identity at actual powers; pointwise proves
+the complete certificate identity for every n,k,j. flux_zero and flux_top
+prove both actual endpoint values. recurrence telescopes them to prove
+
+    a0 Z(n,k) + a1 Z(n,k+1) + a2 Z(n,k+2) = 0
+
+for every n,k, including k>=n. a2_ne proves the forward coefficient is
+nonzero for every generic v. source_support proves Z(n,k)=0 when n<k.
+source_n_succ derives the outer transition from the actual added upper
+summand, rather than assuming n-independence or a guessed residual law.
+All printed source/certificate headlines have only propext, Classical.choice
+and Quot.sound. This is a proved source recurrence, not a premise about J
+or the guessed Ahat. Connecting the combined channel state to the fixed
+Ahat and proving its final source action/boundaries remain unfinished.
