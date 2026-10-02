@@ -1,5 +1,38 @@
 # Notes
 
+## Exact support reduction for the Ahat source pilots (2026-10-02)
+
+The generic source compiler now optionally simplifies finite support, while
+retaining guards. A tetrahedron sum whose lower and upper factorial bounds
+share the same index is either that singleton or empty. The closing-channel
+Kronecker condition substitutes the required terminal channel and retains
+both neighboring admissibility constraints. Floors remain opaque when
+recognizing equal affine index expressions; no parity assumption is invented.
+The CLI exposes --collapse-runs and --simplify-support.
+
+With both options, the actual braid-generated 5_2 source has386 DAG nodes,
+5 summation variables and18 color-shift factorial changes (original604/12/43).
+The 8_11 source has582 nodes,9 variables and32 changes (original980/20/71).
+These are general diagram/support transformations, not fitted recurrences or
+knot-specific closed forms. Eight source tests pass, covering the two targets,
+negative runs, mixed generators, a six-strand plat and a Markov closure.
+Sample comparisons validate implementation but do not identify Python with
+Lean for all colors.
+
+SourceSupport.lean kernel-proves the pinned-interval and terminal-channel
+finite-sum identities over an arbitrary additive commutative monoid. The
+proof headlines use only standard axioms. TwistKernel.lean kernel-proves the
+5_2 compact source's total outer-kernel shift laws, all-index support and
+extension to a common sum bound. Backward color ratios divide only by regular
+formal-q factors, never by a summand that becomes zero at the moving edge.
+No input Jones or residual recurrence is used.
+
+The complete compact-source assembly is being checked separately in the new
+A52Data/A52Compact drafts. Do not claim it or actual-knot certification from
+the checked support/shift modules alone. Actual 5_2 compact-to-plat equality
+and the 8_11 fixed-Ahat fluxes remain open. Keep the full goal active.
+
+
 ## Fixed Ahat pilots: 5_2 first, 8_11 next (2026-10-02)
 
 Scope is Ahat only. No Hhat work belongs to this checkpoint.
