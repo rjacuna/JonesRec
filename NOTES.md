@@ -2172,3 +2172,41 @@ initial row, then use recurrence uniqueness to prove the proposed Racah
 expansion for all colors. The twisted finite-sum transformation from that
 expansion to the compact Gaussian source remains afterward. Actual 5_2
 and 8_11 AnnAll are still open.
+
+### Engine/Newton normalization formalized (2026-10-02)
+
+RacahNewtonNormalize replaces the six Sage-only coefficient comparisons
+with kernel proofs: forward, backward, diagonal, Casimir/eigenvalue, and
+the two special channel-zero coefficients. q=v^-2, C=H^-2, N=L^-2.
+The rational equalities retain explicit nonzero-denominator hypotheses;
+no finite samples or annihilation assumptions are used.
+
+RacahNewtonPrefactor proves nonvanishing, cleared forward/backward shifts,
+and both exact quotients for h(c)=(-1)^c [n-c]! [c]!^2/[n+c+1]!.
+The q-number arguments are explicitly cast from Nat: this avoids silently
+changing the truncating factorial indices into integer subtraction during
+Lean elaboration. The proofs include c=0 in the forward shift and use
+c>0 only for the backward shift.
+
+Engine.RacahNewtonSource proves the actual engine identity
+
+    tet(A,n,n,2c,n,n,2e)/(theta_c*theta_e)
+      = h(c) h(e) racS(A^2,n,n,c,e).
+
+Its normalized_racah_recurrence and normalized_racah_initial are derived
+from the existing independently proved racah_rec/racah_rec0, with the
+exact prefactor quotients. normalized_racah_zero proves that multiplication
+by Delta_n makes the initial row exactly one, including color zero.
+These are source identities and source recurrences, not hypotheses about
+the guessed Ahat or its residual.
+
+Validation: `lake build JonesRec.Engine.RacahNewtonSource` passes 8738 jobs;
+all fourteen printed normalization, prefactor and engine-source headlines
+use only propext, Classical.choice and Quot.sound. No release tag.
+
+Remaining source-expansion step: instantiate the coefficient regularity
+conditions at channel powers, combine these engine recurrences with the
+proved Newton recurrences, and use recurrence uniqueness through c<=n.
+The twisted finite-sum transformation to TwistKernel/TwistInner remains
+following that equality. Actual Jones AnnAll for both 5_2 and 8_11 is
+still unfinished; 8_11's fixed source certificate has not been supplied.
