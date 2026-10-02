@@ -1,5 +1,26 @@
 # Notes
 
+## First-strand actions in the actual source (2026-10-02)
+
+Holonomic/FirstStrandSource.lean proves zero_outer_genBlock from the
+independently verified recoupling inverse law: a zero left outer color
+forces the e-channel to be the total right label. blk_diagonal instantiates
+the concrete matching model and proves genericity at RatFunc.X. diagonal_sum
+and first_step connect that scalar action to Ore.PlatSource.step, at either
+crossing sign, on every admissible four-cable path. negative_pair_fold
+eliminates the two negative first-strand crossings after any prefix and any
+source state. terminalClosure_pair gives the resulting reduced source sum.
+All six headlines print only standard axioms; the targeted lake build
+succeeds. No sequence recurrence, finite-window implication, or compact
+source equality is assumed.
+
+This proves the first-strand simplification that the Python source compiler
+already performs, and applies to both target prefixes. The 5_2 prefix now
+has only its first two positive second-strand source steps as a non-diagonal
+fold. Still required: prove their finite recoupling sum equals the Gaussian
+compact expression, or produce a fixed certificate directly for that actual
+source. Neither actual Ahat certification is claimed by this checkpoint.
+
 ## Terminal reduction connected to the actual Jones source (2026-10-02)
 
 Holonomic/FourPlatTerminalSource.lean proves every four-cable path has the
