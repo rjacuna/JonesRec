@@ -2796,3 +2796,61 @@ color prefixes are preserved. Neither the new checker nor the producer
 turns modular samples, an interior quotient identity, or an unresolved
 remainder into an all-index Jones annihilation claim. This checkpoint has
 no release tag for the unfinished 8_11 capability.
+
+### Full actual 8_11 rational transports and source faces (2026-10-03)
+
+ChannelState811Rational proves all four scalar diagonal entries of the
+actual weighted tensor matrices equal the solver's rho1,rho2,rho3,rhoN at
+N=v^n and Xi=(v^ki)^2. The incident matches retain ki<n; color is an entry
+identity independently of the stricter domain for the source equation.
+This does not make the all-zero coordinate an independent scalar sequence:
+the upper-row off-diagonal entries still contribute to its transport.
+
+ChannelLocalRational811 now matches every entry of leafK,nodeK,leafN,nodeN
+to the explicit factored rational formulas used by the solver's [Z,top]
+chart. Incident local matches hold for every natural incident index; divided
+color matches retain k<=n+1 (both indices for a node). The node's second
+index uses the swapped variables, exactly as the actual source state.
+WeightedChannelRational811 combines those matches without 256-case
+expansion: all four formal weighted 16-coordinate matrices equal the actual
+ones, and the actual state equations use them, with ki<n for incident shifts
+and all ki<=n for color shifts. No operator-annihilation premise is used.
+
+ChannelBoundary811 proves source-specific face identities directly from the
+finite defining sums. The positive two-index state at (k,0) equals the
+positive one-index state at k, including its top coordinate. Its base source
+at k=0 is (v^(2(n+1)^2-1)-v^-1)/(v-v^-1). The negative one-twist two-index
+source at (0,0) equals (-1)^n*v^(-n(n+2))*[n+1]. These closed expressions are
+proved by termwise factorial cancellation and exact telescoping, not samples.
+Every actual weighted state coordinate, and any coefficient-weighted sum
+of those coordinates, has finite support in ki<=n+1. The readout's smaller
+ki<=n bound cannot be reused for every flux: a kernel-proved regression at
+v=2,n=0,k1=1 gives a top coordinate2205/8 and readout0. Finite support does
+not assert zero lower-face flux or discharge a pole by itself.
+
+The full umbrella plus boundary regression build passes 9168 jobs. All
+matrix, source-face and support headlines use only propext, Classical.choice
+and Quot.sound. Numeric/regression check modules stay outside the umbrella.
+No new axiom, sorry or native_decide is used for these proofs.
+
+The solver's second-axis representation is now a shared coefficient circuit,
+not repeatedly normalized whole fractions: all14 columns finish in62.96s
+with5016 nodes and332 normalized leaves. There are28 exact QQ(v,N) initial
+source polynomial checks and an exact universal two-row pole-flux rewrite.
+The12 comparisons against independently expanded four-color references are
+specialized modular diagnostics, not characteristic-zero full replays.
+The costly paused expansions were replaced by saved recoverable prefixes.
+
+On the v=2,N=3,mod1000003 fiber, keeping X3 formal, the last moving poles of
+the original457100-term order13 target reduce to a nonzero eight-coordinate
+remainder. That was a partial reduction, not a non-annihilation result.
+The remaining finite rational solve succeeds (344x264,rank264) and
+independently replays the entire residual identity. Its flux simplifies to
+a zero-orbit correction C*(1/X3-1/(v^2*N^2)); this gives a small universal
+map for the next characteristic-zero lift, linear in the original operator
+coefficients. The fiber success is not yet a characteristic-zero or full16
+certificate. The stored operator itself is nonzero at Q=q^n for n=0..16;
+exact integer Laurent grouping confirms early colors cannot simply be
+discarded as common-content zeros. The complete fixed-operator proof,
+other state components, support regularization and all boundary assembly
+still remain. There is no release tag for unfinished AnnAll.

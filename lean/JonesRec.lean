@@ -407,3 +407,7 @@ import JonesRec.Holonomic.BudgetCost89
 import JonesRec.Holonomic.ChannelNetwork811Support
 import JonesRec.Holonomic.ChannelTensorState
 import JonesRec.Holonomic.WeightedChannelState811
+import JonesRec.Holonomic.ChannelState811Rational
+import JonesRec.Holonomic.ChannelLocalRational811
+import JonesRec.Holonomic.WeightedChannelRational811
+import JonesRec.Holonomic.ChannelBoundary811
