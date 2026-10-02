@@ -1,5 +1,74 @@
 # Notes
 
+## Fixed Ahat pilots: 5_2 first, 8_11 next (2026-10-02)
+
+Scope is Ahat only. No Hhat work belongs to this checkpoint.
+
+For the compact double sum
+  F(n)=sum_{k=0}^n q^k (q^{n+2};q)_k (q^{-n};q)_k S(k),
+  S(k)=sum_{j=0}^k q^{j(j+1)} Gaussian(k,j),
+the supplied stored 5_2 Ahat has order4 and262 terms (stored convention
+F(n)=J(n+1), Q=q^n). Its state-flux certificate is found without changing
+any Ahat coefficient: 19x12 exact system, degree5 numerator ansatz, ~0.31s.
+The necessary denominator includes V^2 (V=q^k); dropping it prevents this
+bounded ansatz from working. Both coordinates pass independent rational
+substitution and export to A52State0/1 Lean algebra. Lower flux cancellation
+exports to A52Lower. All three compile using only standard axioms.
+
+Crucially, the state law is independently proved from the Gaussian finite
+sum in TwistInner.lean:
+  S(k+2) + (-1-q+q^{k+2}-q^{2k+4})S(k+1)
+    + q(1-q^{k+1})S(k)=0.
+The proof derives cleared upper/lower binomial identities, proves the local
+flux identity for every summation index, extends all three sums to a common
+bound and telescopes. Both endpoints vanish by Gaussian support. Assumptions
+are q!=0 and q^m!=1 for positive m, as hold for formal q. There is no assumed
+Jones annihilator, no assumed residual recurrence, and no finite-window
+inference in this component proof.
+
+The flux denominator factors are powers of q,Q,V and q^s Q V-1 (2<=s<=5),
+so are regular at Q=q^n,V=q^k for all nonnegative n,k and formal q. The top
+flux has the zero factor of g(n+4,n+5). This gives the mathematical endpoint
+argument for the compact source, but its outer finite-sum assembly has NOT
+yet been connected in Lean. More importantly, the compact double sum has NOT
+been proved equal to the actual plat-defined 5_2 Jones sequence. Sample
+agreement is not that theorem. Neither the stored 5_2 Ahat nor the 8_11 Ahat
+is yet certified as an all-index knot annihilator by this checkpoint.
+
+Added generic StateProblem; arbitrary square component transitions are
+supported. Outputs explicitly retain source_state_law_certified=False and
+boundaries_certified=False because that producer only checks algebra.
+Fixed solve failure is not a non-annihilation claim. Tests corrupt the
+fixed operator and cover wrong dimensions, denominator choices and failed
+ansatzes. Fixed-state tests:2; multitelescoping:9; rational exporter:5
+(including Lean accept/reject checks). Exporter now handles zero summands.
+
+Actual plat sources p52=[2,2,-1,-1,2] and
+p811=[2,2,-1,2,2,-1,-1,2] (four strands) are registered in PlatSources.lean;
+all-color source identities compile with standard axioms. The Python source
+compiler gains optional collapse_runs=True: consecutive equal signed
+crossings share one pair of recouplings and a powered twist. This uses the
+recoupling inverse cancellation proved abstractly in SigmaPower.sigma_pow;
+Python-to-Lean source identification remains separate. Guarded source
+expressions are retained. Targeted Lean build passes8780 jobs. Seven knot-source tests pass, including run fusion
+for positive/negative runs and mixed generators at colors1..3.
+
+Source audit: 5_2 falls from604 DAG nodes/12 summation variables to423/8;
+8_11 falls from980/20 to619/12. The actual stored 8_11 Ahat has order13 and
+457100 terms. No complete 8_11 fixed flux has been found or claimed.
+
+Replay:
+  sage -python aj/bench/ahat_52_symbolic.py --emit-lean
+  sage -python aj/bench/ahat_source_audit.py
+
+Next obligations, in order: identify the 5_2 compact source from its plat or
+obtain fluxes directly for the formal plat sum; assemble the 5_2 finite-sum
+kernel theorem; then obtain the 8_11 fixed-Ahat source fluxes with all guards
+and moving boundaries. Do not replace those with sample checks, an assumed
+Ann premise, or an unrelated newly guessed Jones/residual operator. No
+release tag for this unfinished actual-knot certification capability.
+
+
 ## Direct symbolic residual route, with fixed operators (2026-10-02)
 
 The user redirected certification toward proving Ahat J(n)=0 and Hhat C(k)=0
