@@ -2,6 +2,13 @@
 
 ## Governing correction (2026-10-02)
 
+Update: JonesQuantitativeBudget now proves the source-budget bridge for every
+plat knot; JonesBudget89 instantiates the stored 8_9 presentation. ahat_budget.py
+extracts its operator and presentation data. The exact formal cutoff expression
+is available, but its source-budget numerical fields have not been evaluated
+or efficiently majorized. Keep that task separate from proving actual samples
+and the stored candidate's coefficient bounds. No second recurrence is needed.
+
 The generic certifier must derive a quantitative source budget from the
 constructive presentation and use GuessedOperatorBudget.candidate_annihilates_iff_windows.
 It must not require an externally supplied reference annihilator or a

@@ -1,5 +1,50 @@
 # Notes
 
+## Jones presentation-to-budget bridge and Ahat inputs (2026-10-02)
+
+The source-budget bridge described as missing in the correction below is now
+proved for arbitrary plat knots. MixedRecipeBudget derives a budget from the
+actual mixed recipe and finite support, then accounts for internal residue
+sums, reciprocal base transport and external interlacing. JonesQuantitativeBudget
+applies it to the already identified Jones source and proves an all-index
+candidate/window equivalence. There is no supplied source or residual recurrence
+premise. QuantitativeMultisumClosure and its previously isolated tower boundary
+dependencies are now integrated into the library; incomplete envelope drafts
+and TowerGeneratingCoefficient are not imported.
+
+JonesBudget89 instantiates the stored four-plat
+[2,2,2,-1,2,-1,-1,2] with cups/caps [(1,2),(3,4)], proves it is a knot and
+checks its 41 internal coordinates. Its sourceBudget is an exact formal
+expression computed from that presentation. This does NOT yet mean its four
+numerical fields or a decimal cutoff have been evaluated. Direct residue
+enumeration would involve 4^41=4835703278458516698824704 internal classes;
+an efficient numerical majorant needs a syntax-level uniform envelope.
+
+ahat_budget.py extracts the actual reconstructed operator's bounds, without
+guessing a second recurrence. For stored 8_9 Ahat on F(n)=J(n+1): 400258 sparse
+terms, E-order 13, Q-degree 130 and coefficient A-height 3908, q=A^-4. Multiplying
+by q^-487 yields coefficient height 1960. The extractor minimizes the maximum
+height among global q-monomial scalings; Lean proves this scaling preserves
+every residual zero. Color-N pretty-printer coefficients have different heights
+(3388 unscaled), and must not be mixed with the formal skein-index convention.
+The extraction report is out/holonomic_source/8_9_ahat_budget_inputs.json.
+
+Let (s,r,D,H) be the proved source budget, D*=max(D,130), H*=max(H,1960).
+For normalized Ahat the residual height bound is
+  H_R=(r+15)*((r+15)*D*+1)*(r+14)*(r+15)*(D*+1)*(H*+4*(r+13)*D*).
+The sufficient residual prefix is N=max(s,H_R/2+1)+r (integer division), as
+defined by JonesBudget89.normalizedAhatCutoff. Since each residual uses E^0..E^13,
+checking that prefix requires actual Jones colors 1..N+13. Sixty stored honest
+values support at most 47 consecutive residual windows; no adequacy is claimed
+before evaluating or soundly majorizing the source budget.
+
+The reported E/Q/height bounds are executable extraction results; the concrete
+Lean window theorem retains their exact coefficient-bound obligations for the
+stored candidate. No claim that Ahat belongs to Ann(J), no fabricated numerical
+cutoff and no knot minimality claim. Aggregate Lean build passes 9111 jobs;
+all new theorem dependency audits use standard axioms only. Four extraction
+tests pass, including q-coordinate shifts and monomial-height minimization.
+
 ## Current correction: certify from the presentation-to-budget cutoff (2026-10-02)
 
 This correction supersedes the residual-recurrence candidate-certification

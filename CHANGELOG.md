@@ -20,6 +20,20 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased — Jones presentation-derived budget and Ahat extraction
+
+* Prove the quantitative mixed-recipe and residue assembly bridge and apply
+  it to the actual Jones source of every plat knot. The candidate/window
+  equivalence has no supplied Jones or residual recurrence premise.
+* Instantiate the stored 8_9 plat and its source-budget expression. Extract
+  Ahat's E-order 13, Q-degree 130 and A-height 3908; q^-487 scaling reduces
+  height to 1960, with annihilation equivalence proved in Lean.
+* Keep numerical source-budget evaluation and actual coefficient/sample
+  certificate obligations explicit. Direct 4^41 residue enumeration is not
+  attempted; no numerical cutoff or Ahat annihilation claim is published.
+* Aggregate Lean build passes 9111 jobs; four extraction tests pass.
+  Audited new theorem headlines use standard axioms only. No release tag.
+
 ## Unreleased — Remove the supplied-residual-recurrence certifier detour
 
 * Delete FactorReduction, FactorRectangleWitness and RectangleMinimality and
