@@ -1,5 +1,30 @@
 # Notes
 
+## Fixed 5_2 Ahat annihilates the compact source at every index (2026-10-02)
+
+Completed and checked A52Data, A52Compact, and A52Operator. The polynomial
+operator is the supplied order-four, 262-term Ahat, acting on F(n) with
+Q=q^n and E shifting n. Its coefficients are generated from the stored
+operator, not fitted to the compact source. The generator replays all four
+generated files byte for byte (Data, Proof0, Proof1, Operator).
+
+A52Compact.annihilates_compact proves the all-index finite-sum identity:
+derive the Gaussian state transition from its defining sum; use the checked
+two-coordinate rational flux identity and regular backward color weights;
+extend the shifted colors to one common range; telescope; cancel both
+endpoints. A52Operator.annihilates_compact states it through PolyAction.act
+for the explicit polynomial-coefficient operator. Both headlines print only
+propext, Classical.choice and Quot.sound. No assumed Jones or residual
+annihilator, no native_decide, no finite-window inference.
+
+Verification: lake build JonesRec.Ore.Check.Ann.A52Operator succeeded.
+The slower expanded lower-endpoint proof was replaced with an independently
+checked factored proof; no failed proof or sorry is retained in the modules.
+
+THIS IS NOT YET THE ACTUAL 5_2 KNOT CERTIFICATE. Compact-to-plat equality
+remains unproved. The separate 8_11 fixed-Ahat source certificate remains
+open too. No release tag or completion of the full goal at this checkpoint.
+
 ## Closing-channel scalars and compact-certificate checks (2026-10-02)
 
 Engine/TerminalChannel.lean proves, for every admissible even channel 2c,
