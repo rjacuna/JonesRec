@@ -3141,3 +3141,30 @@ cached wrappers and the generator are kept with the proof. This closes one
 large algebraic condition; the other31 conditions, source-reduction and
 rational-clearing provenance, full16-state correspondence and boundary
 cancellation are not claimed. There is no knot-annihilation release tag.
+
+### Corrected coupled component2 chart checked by the kernel (2026-10-03)
+
+The compact fixture 8_11_component2_corrected_chart.json and all72 generated
+Ore.Check.Ann.A811Component2Corrected modules now pass normal Lean builds.
+Eight identities verify the two added homogeneous second-axis relations;
+the other64 verify the corrected third-axis chart rows. The two-worker run
+took501.348 seconds. Every algebra headline has only the standard three
+axioms. The fixture digest is
+b8b438dd90239233818354734e1a52da04dc7cf3bd0807f1bbdca22183814e31.
+
+The proof checks both the aggregate cleared numerator and each individual
+denominator-clearing correspondence. A one-unit aggregate corruption is
+rejected. A paired +1/-1 corruption preserves the aggregate zero but is
+also rejected, by the individual cross-multiplication proofs. Thus an
+unchecked clearing operation cannot be hidden by cancellation in the final
+sum. These are universal rational chart identities with explicit denominator
+nonvanishing hypotheses, not modular sample checks.
+
+This chart covers original source coordinates0 and2. Its16 quotient
+directions do not comprise the original16 tensor coordinates; in particular,
+coordinate3, with both relevant vertex top terms, is still unresolved.
+The solver separately obtained exact characteristic-zero zeros for all64
+weighted target conditions in this chart. Those large target conditions have
+not yet been checked by Lean. Original source-to-chart correspondence,
+remaining tensor coordinates, all boundary/shell cancellation and actual
+Jones AnnAll remain open. This is a scoped algebra checkpoint, not a release.
