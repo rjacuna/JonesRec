@@ -56,7 +56,25 @@ theorem recouple_terminal (A : K) (n c : ℕ) (hc : c ≤ n)
   rw [tet_terminal A n c hc hn hc0 hd h2c,theta_terminal A n hn,hloop]
   simp only [mul_one,pow_two]
 
+/-- Guarded form matching the source compiler, including rejected channels. -/
+theorem recouple_terminal_guarded (A : K) (n i : ℕ)
+    (hf : ∀ m : ℕ, m ≤ 2*n → qfact A m ≠ 0)
+    (hden : A^(2 : ℤ)-A^(-2 : ℤ) ≠ 0) :
+    recouple A n n i n n 0 =
+      if adm n n i then theta A n n i/(loop A n)^2 else 0 := by
+  by_cases h : adm n n i = true
+  · have hi := h
+    simp only [adm,Bool.and_eq_true,beq_iff_eq,decide_eq_true_eq] at hi
+    have he : i = 2*(i/2) := by omega
+    have hc : i/2 ≤ n := by omega
+    rw [if_pos h,he]
+    exact recouple_terminal A n (i/2) hc
+      (hf n (by omega)) (hf (i/2) (by omega))
+      (hf (n-i/2) (by omega)) (hf (2*(i/2)) (by omega)) hden
+  · simp [recouple,h]
+
 #print axioms tet_terminal
 #print axioms theta_terminal
 #print axioms recouple_terminal
+#print axioms recouple_terminal_guarded
 end JonesRec.Engine

@@ -7,7 +7,9 @@ tet(A,n,n,2c,n,n,0)=theta(A,n,n,2c), theta(A,n,n,0)=loop(A,n), and
 recouple(A,n,n,2c,n,n,0)=theta(A,n,n,2c)/loop(A,n)^2. The proofs unfold
 the actual engine source, pin its finite Racah sum, and cancel nonzero
 quantum factorials. These nonvanishing conditions hold at formal A. All
-three theorem headlines check with only standard Lean axioms.
+three theorem headlines check with only standard Lean axioms. The guarded
+corollary handles an arbitrary channel label, including odd and inadmissible
+labels, and matches the producer's retained support predicate.
 
 The source compiler applies the last identity under --simplify-support,
 retaining every original admissibility guard. Exact source tests pass 8/8.
