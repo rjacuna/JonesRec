@@ -2407,3 +2407,37 @@ vanishes at the support-creation edge k=n+1. Thus the formal theorem includes
 that edge even though a rational matrix transition does not determine the
 newly created value there. Build of TwistedChannel passes 8670 jobs, with
 only propext, Classical.choice and Quot.sound in all printed headlines.
+
+### Combined color-dependent channel-state discovery (2026-10-02)
+
+aj/color_state_telescoping.py extends the exact state-certificate algebra
+to a supplied color transition as well as an index transition. It checks
+their matrix commutation and forms the fixed operator target relative to
+the current scalar source. The existing color-independent StateProblem
+is unchanged. The class does not supply a sequence interpretation.
+
+ahat_52_channel_state.py first found that the naive three-coordinate state
+[Z(n,k),Z(n,k+1),T(k,n+1)] has a rank-one compatibility defect in each
+channel. The constructor rejected the combined nine-coordinate model;
+the check was not disabled. The boundary relation removes the redundant
+coordinate and produces a four-coordinate combined state which passes
+exact matrix compatibility. The independently proved first-order boundary
+relation above now supplies the source justification for this elimination,
+except for dividing at the singular support-creation edge. The cleared
+color_relation includes that edge; the rational matrix does not.
+
+Independent exact finite-sum replay at v=2 checks 33 index transitions
+(including zero extensions) and 21 color transitions on k<=n. No color
+transition at k=n+1 is claimed. The actual scalar source is
+(-1)^k v^(-2n(n+2)) [n-k]! / ([n+1][k]!^2[n+k+1]!), with the same
+stored-operator substitution q=v^-2 and Q=N^-2 as before.
+
+Fixed-operator modular probes at p=1000003, v=2,N=3 are inconsistent for
+the tested ansätze: degree24 gives 146x100, ranks100/101; degree40 with
+extra V poles2,6,10 gives 210x164, ranks164/165 in each case; adding
+back-shifted determinant poles and degree60 gives 290x244, ranks244/245.
+These are bounded specialization diagnostics, not generic nonexistence
+proofs. The costly exact degree24 solve was intentionally interrupted
+after the specialization ruled out its current ansatz. No live solve is
+left running. Need a justified denominator strategy or a source transform;
+no fixed Ahat certificate was obtained at this checkpoint.
