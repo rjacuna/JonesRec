@@ -15,12 +15,12 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--colors',type=int,default=14)
     ap.add_argument('--resume',action='store_true')
     ap.add_argument('--square-parameters',action='store_true')
-    ap.add_argument('--component',type=int,choices=[0,1,2,3],default=0)
+    ap.add_argument('--component',type=int,choices=[0,1,2,3,4],default=0)
     ap.add_argument('--flint',action='store_true',help='use independently cross-checked native FLINT multivariate fractions')
     ap.add_argument('--sage-parity-colors',type=int,default=0,help='independently replay the requested early columns using Sage fractions')
     args=ap.parse_args();start=time.perf_counter()
     if args.flint and not args.square_parameters:ap.error('--flint requires --square-parameters')
-    base=['axis3','component1','component2_third','component3'][args.component]
+    base=['axis3','component1','component2_third','component3','component4'][args.component]
     prefix=base+'_normalized_columns'
     data=load(str(OUT/(base+'_coefficient_circuit_colors14.sobj')));nodes=data['nodes'];K=data['field']
     HP=PolynomialRing(QQ,names=('v2','N2'));H=HP.fraction_field()

@@ -417,3 +417,76 @@ retained. These small exact equations take1.253s over characteristiczero.
 The corrected GF(1000003)(X2,X3) all14 second-source/fixed-Ahat reduction
 passes2.233s and leaves a nonzero third-axis remainder. This is reduction
 progress, not a target annihilation certificate or finite-sum proof.
+
+## Original0/4 six-row third-axis lift
+
+The correctly ordered source leaves a14-function quotient, with the old
+scalar8 functions and6 forced functions. A fixed GF(1000003)(X3) search
+at v=2,N=3 retains all cross forcing and gives a unique258-parameter
+solution of a336-row system (0.371s). This is a fiber diagnostic only.
+
+Its small residual chart has6 zero-pole parameters plus2 half-pole
+parameters. The latter satisfy the exact leftkernel constraint canceling
+the shifted half pole. All48 universal characteristic-zero coordinate
+identities and both inverse products replay exactly (0.878s); portable
+original rational terms, common denominator and clearing polynomials are
+saved. The projector guard2X3-1 remains explicit and requires the actual
+transcendental-parameter guard at X3=v^(2k); QGeneric alone is insufficient.
+
+Native original source profiles prove70 denominator factorizations and
+364 exact local residue equations before the second reduction (18.624s).
+The second coefficient DAG has9248 nodes/638 rational leaves and retains
+60 exact vector moving-pole identities. All14 remaining source columns
+normalize over QQ(v,N,X3) in103.17s, with56 independent Sage comparisons.
+Their third-axis profiles establish196 exact simple-pole/degree/residue
+checks in182.05s, including the half-pole. The two profile stages now use
+distinct artifact names component4_source_pole_profile_colors14 and
+component4_third_source_pole_profile_colors14. The original first profile
+was regenerated from the intact native source after an output-name
+collision; no consumer accepted the temporary colliding output.
+
+These stages do not prove fixed-Ahat characteristic-zero closure yet.
+The new circuit retains the full lower8-to-top6 coupling and exposes all
+original14 residual conditions, including lower constant/half checks.
+Kernel bindings for these source profiles, original tensor states4..15,
+and all finite-source lower/upper/color-birth faces remain unfinished.
+
+The full14 third-axis DAG now passes112 exact lower-zero and2352 exact
+moving-pole coordinate identities over QQ(v,N,X3), with12 two-sided
+inverse checks. All14 columns normalize over QQ(v,N) in267.72s;336
+independent Sage coefficient comparisons pass. All84 fixed-Ahat cleared
+numerator sums are exactlyzero under an injective ZZ[T] encoding in
+71.82s. The771 target factors have degree box[1556,232] in W=v²,H=N²,
+L1 bound171bits, stride1557; commonD has1025terms/degree[1320,215].
+The portable contains1383 signed polynomial leaves including612 clearing
+provenance leaves,4354772monomials,37688684gzipbytes. An a0+1 mutation
+fails exact condition0 and leaves the accepted84 target artifact intact.
+
+An independent original14 quotient replay checks all196 source entries
+over GF(1000003)(X3), retains both flux blocks and detects a corrupted
+flux. All448 lower coefficients match earlier characteristic-zero scalar
+columns, with the zero-pole group negated and the other3 groups identical.
+This permits reuse of scalarzero results only after that signed binding.
+The48 portable universal laws also pass an independent plain-Python
+Fraction replay:384 original-term cross checks,48 cleared zeros,172
+pre-product denominator guards retained and original numerator tampering
+rejected. Kernel checking of these new outputs remains a separate stage.
+
+For Wang-style checking, naive recursive source-DAG rational clearing
+produces degree[1919834326582842,198730772739884] in v,N and
+L1<=2^29203243682967. This valid bound is computationally useless because
+additive paths repeatedly duplicate denominator products. Factor-aware
+LCM catalogues and exact source/pole rewrite bindings are necessary to
+justify the much smaller canonical-column budget above. The latter is
+not yet a source-bound proof merely because the coefficient replay passes.
+
+source_quotient_full16_lifts.json/sobj now records immutable actual physical
+basis rows for both positive0/2 first4 and negative0/4 first5 quotients,
+actual weighted transport tables, literal original source rows and every
+first-axis physical correction.91 nonzero omitted forcing coefficients
+remain explicit;46 restricted-sector equalities pass. The negative14
+second basis is lifted from original20 indices and all3 projector relations
+retain physical k2 flux, k1 correction, higher forcing and2X3-1 guard.
+Restricted quotient matrices do not equal full source laws after the
+higher forcing is dropped. This data is for kernel source integration;
+none of the84 zeros establishes full16 or finite-sum boundary closure.

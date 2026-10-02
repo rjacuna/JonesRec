@@ -13,11 +13,12 @@ from certificate_811_flint_probe import load_backend
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--colors',type=int,default=14)
-    ap.add_argument('--source-colors',type=int,default=14);ap.add_argument('--resume',action='store_true')
+    ap.add_argument('--source-colors',type=int,default=14);ap.add_argument('--component',type=int,choices=[2,4],default=2);ap.add_argument('--resume',action='store_true')
     ap.add_argument('--sage-parity-colors',type=int,default=0)
     args=ap.parse_args();start=time.perf_counter()
-    filename=OUT/f'component2_second_coefficient_circuit_colors{args.source_colors}_compact.sobj'
-    if not filename.exists():filename=OUT/f'component2_second_coefficient_circuit_colors{args.source_colors}.sobj'
+    base=f'component{args.component}_second'
+    filename=OUT/f'{base}_coefficient_circuit_colors{args.source_colors}_compact.sobj'
+    if not filename.exists():filename=OUT/f'{base}_coefficient_circuit_colors{args.source_colors}.sobj'
     data=load(str(filename));nodes=data['nodes'];K=data['field']
     HP=PolynomialRing(QQ,names=('W','H','X3'));H=HP.fraction_field();native=load_backend().RationalContext(3)
     def halve(f):
@@ -33,7 +34,7 @@ def main():
         return native.fraction({e:ZZ(c*scale) for e,c in f.numerator().dict().items()},{e:ZZ(c*scale) for e,c in f.denominator().dict().items()})
     def from_native(f):
         a,b=f.dictionaries();return H(HP(a))/HP(b)
-    columns=[];parity=0;checkpoint=OUT/f'component2_second_normalized_columns_colors{args.colors}_partial.sobj'
+    columns=[];parity=0;checkpoint=OUT/f'{base}_normalized_columns_colors{args.colors}_partial.sobj'
     if args.resume:
         prior=load(str(checkpoint));columns=prior['columns'];parity=prior['report'].get('exact_sage_cross_checks',0)
     for col in data['columns'][len(columns):args.colors]:
@@ -75,7 +76,7 @@ def main():
         report=dict(colors_completed=len(columns),exact_sage_cross_checks=parity,formal_parameters=['v','N','X3'],backend='native FLINT fmpz_mpoly_q',coefficient_circuit_exactly_evaluated=True,fixed_Ahat_zero_checked=False,full16_state_flux_found=False,boundaries_certified=False,ann_all_proved=False,seconds=time.perf_counter()-start)
         save(dict(field=K,columns=columns,report=report),str(checkpoint))
         print(json.dumps(dict(phase='normalized',color=col['color'],term_counts=[len(f.numerator().dict())+len(f.denominator().dict()) for f in coeffs],**report)),flush=True)
-    save(dict(field=K,columns=columns,report=report),str(OUT/f'component2_second_normalized_columns_colors{args.colors}.sobj'))
-    (OUT/f'component2_second_normalized_columns_colors{args.colors}.json').write_text(json.dumps(report,indent=2)+'\n')
+    save(dict(field=K,columns=columns,report=report),str(OUT/f'{base}_normalized_columns_colors{args.colors}.sobj'))
+    (OUT/f'{base}_normalized_columns_colors{args.colors}.json').write_text(json.dumps(report,indent=2)+'\n')
 
 if __name__=='__main__':main()

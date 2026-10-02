@@ -17,13 +17,45 @@ from certificate_811_local import OUT
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--conditions',type=int)
-    ap.add_argument('--component',type=int,choices=[0,1,2,3],default=0)
+    ap.add_argument('--component',type=int,choices=[0,1,2,3,4],default=0)
     ap.add_argument('--tamper-constant',action='store_true',help='negative regression: add 1 to a0 in memory')
     args=ap.parse_args();start=time.perf_counter()
-    base=['axis3','component1','component2_third','component3'][args.component]
+    base=['axis3','component1','component2_third','component3','component4'][args.component]
     stem=base+'_target_integer_circuits'
     cols=load(str(OUT/(base+'_normalized_columns_colors14.sobj')))['columns']
     source=load(str(OUT/(base+'_coefficient_circuit_colors14.sobj')))
+    if args.component==4:
+        # Source-bound structural budgets before canonical fraction
+        # normalization. This models rational pairs recursively, retaining
+        # the original denominator products (no presumed cancellations).
+        raw=[]
+        def degree_add(a,b):return [x+y for x,y in zip(a,b)]
+        for node in source['nodes']:
+            if node[0]=='rational_leaf':
+                f=node[1];scale=lcm([c.denominator() for p in [f.numerator(),f.denominator()] for c in p.coefficients()])
+                ps=[p*scale for p in [f.numerator(),f.denominator()]]
+                degs=[[max(0,int(p.degree(x))) for x in p.parent().gens()] for p in ps]
+                masses=[sum(abs(ZZ(c)) for c in p.coefficients()) for p in ps]
+                bits=[int((m-1).nbits()) if m else 0 for m in masses]
+                raw.append((degs[0],degs[1],bits[0],bits[1],not bool(f)))
+            else:
+                a,b=[raw[i] for i in node[1:]]
+                if node[0]=='mul':
+                    raw.append((degree_add(a[0],b[0]),degree_add(a[1],b[1]),a[2]+b[2],a[3]+b[3],a[4] or b[4]))
+                elif a[4]:raw.append(b)
+                elif b[4]:raw.append(a)
+                else:
+                    left=degree_add(a[0],b[1]);right=degree_add(b[0],a[1])
+                    raw.append(([max(x,y) for x,y in zip(left,right)],degree_add(a[1],b[1]),max(a[2]+b[3],b[2]+a[3])+1,a[3]+b[3],False))
+        retained=[raw[i] for row in source['fixed_target_defect_nodes'] for i in row]
+        structural_budget=dict(conditions=len(retained),variables=['v','N'],
+            numerator_degree_box=[max(x[0][j] for x in retained) for j in range(2)],
+            denominator_degree_box=[max(x[1][j] for x in retained) for j in range(2)],
+            numerator_L1_power_of_two=max(x[2] for x in retained),denominator_L1_power_of_two=max(x[3] for x in retained),
+            guards='all original leaf denominators; recursive sum denominator products retained',
+            exact_structural_bound_before_fraction_cancellation=True,ann_all_proved=False)
+        (OUT/(base+'_raw_circuit_budget.json')).write_text(json.dumps(structural_budget,indent=2)+'\n')
+        print(json.dumps(dict(phase='source_bound_raw_rational_circuit_budget',**structural_budget)),flush=True)
     P=PolynomialRing(ZZ,names=('U','Y'));K=P.fraction_field();U,Y=map(K,P.gens())
     def halve(f):
         scale=lcm([c.denominator() for p in [f.numerator(),f.denominator()] for c in p.coefficients()])
