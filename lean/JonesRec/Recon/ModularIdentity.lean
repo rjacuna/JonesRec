@@ -12,7 +12,10 @@ proved absolute bound. No reconstruction algorithm is trusted.
 `polynomial_mv_eq_zero_of_specializations` additionally permits specializing
 one variable (usually q) while retaining every other variable symbolically.
 It requires more distinct points than the proved degree in that variable.
-One point per prime, or checking only q^n in the finite field, is insufficient.
+One arbitrary point per prime is insufficient with only a coefficient-height
+CRT bound; a separating integer point requires the stronger evaluated-height
+bound (as in `PolynomialCircuit.zero_of_modular`). Checking only q^n in a
+finite field also introduces a periodic index alias.
 These theorems certify algebra; identifying the polynomial with a sequence
 residual, denominator regularity and summation boundaries are separate.
 -/

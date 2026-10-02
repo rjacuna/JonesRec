@@ -3036,3 +3036,79 @@ its regular correspondence with the rational certificate remain inputs to
 be checked; lower faces and color-created support are not covered by this
 module. Its actual supported-face headlines pass the kernel with only the
 standard three axioms; the scoped build passes8832 jobs.
+
+### Symbolic Wang lifting and cached packed inputs (2026-10-03)
+
+Specialization at one arbitrary q-point per prime is not injective under only
+a coefficient-height CRT bound: q-2 is zero at q=2 in every tested field.
+There are two deterministic routes already proved in the algebra library.
+Recon.ModularCircuitSpecialization retains the independent index variable
+symbolically, uses more q-points than the proved q-degree in each field,
+and lifts with a prime product exceeding the cleared coefficient bound.
+Recon.PolynomialCircuit.zero_of_modular instead uses a fixed separating
+integer point derived from the coefficient and degree budgets; it requires
+the stronger bound on the entire evaluated integer before CRT can recover
+zero. Thus one controlled point per prime is possible, but its larger CRT
+budget must not be confused with the coefficient-height budget. Substituting
+Q=g^n in a finite field also introduces periodic index aliases. These routes
+certify a bounded symbolic identity, not an unbounded variable-length sum
+without a proved representation.
+
+Recon.PackedNatCandidate adds an untrusted elaborator that emits a Nat
+literal for a closed Nat computation. It emits no equality proof. A separate
+kernel proof binds that numeral to the retained original coefficient data;
+semantic polynomial bindings are then transported through this equality.
+The small regression rejects a one-unit corrupted candidate. Neither
+native_decide nor ofReduceBool is used. Marking these candidate definitions
+noncomputable preserves kernel reduction and prevents unnecessary executable
+code generation for their enormous numerals.
+
+This representation has been checked on actual scalar 8_11 target leaf0,
+with20853 signed monomials. The normal noncomputable pilot build passed in
+151.91 seconds, exported a6.99 MB olean and only1735 bytes of C. Independent
+import audits show that candidates have no axioms, literal-to-Horner binding
+proofs use only propext, and polynomial bindings use only the standard three
+axioms. The earlier computable pilot exported its proof artifact, which also
+passed an independent audit, but profiling showed more than15 minutes spent
+rendering huge Nat literals to C; only that unnecessary phase was stopped.
+The uncached whole-condition baseline was intentionally stopped after36
+minutes without a target proof artifact to switch to this validated input
+representation. Its source and diagnostic log are retained; it is not a
+successful whole-condition check. Cached wrappers for all46 inputs are now
+checked independently (918.994 seconds with two workers); all184 computation
+and semantic-binding audits contain only standard axioms. A one-unit
+corruption in an actual candidate is rejected by the kernel. The same outer
+symbolic circuit is now being run with these cached inputs.
+Full scalar, full-state, source-provenance and boundary conclusions remain
+separate from these input-binding proofs; actual Jones AnnAll is still open.
+
+### Exact finite-box assembly for the actual Jones source (2026-10-03)
+
+Holonomic.ChannelFiniteBox811 proves a six-face finite-box divergence theorem
+using Mathlib's Finset.sum_range_sub. Three disjoint Ico slabs partition the
+larger box outside the strict interior. Combining the actual color pullback
+and actual weighted source transport gives jones_decomposition: the candidate
+operator action on PlatSymbolic.jones p811 is exactly the six interior faces
+plus the weighted current-boundary and color-created shells. The field
+parameter is RatFunc.X^2, with QGeneric proved from the existing formal
+parameter instance. No guessed recurrence, residual-zero or Ann premise is
+introduced. The full coefficient-row identity is explicit and must still be
+proved for the supplied certificate.
+
+The strict interior ki<n avoids evaluating the divided index chart at its
+singular ki=n face. This does not throw that face away: it occurs explicitly
+in the returned decomposition and shell. To prove annihilation one must
+prove cancellation of the entire returned boundary/shell expression;
+individual contributions need not vanish separately. The separate singular
+face bridge is available if a regular pretransport factorization is proved.
+Neither formal rational cancellation nor upper normalization substitutes for
+that regularity proof. Meaningful regressions retain upper16 minus lower8,
+a finitely supported nonzero lower boundary, and seven newly exposed shell
+terms. The new module and regressions build successfully (8834 jobs), and
+all assembly headlines, including the actual Jones-source theorem, use only
+the standard three axioms. The unrelated FiniteSummation working-tree edit
+was left alone.
+
+The complete umbrella together with the candidate and finite-box regression
+modules passes9180 jobs. This is a Lean foundation/assembly checkpoint, not
+a release asserting that the reconstructed 8_11 operator lies in Ann(J).
