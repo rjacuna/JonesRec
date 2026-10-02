@@ -3439,3 +3439,23 @@ is needed before the smaller budget can be applied to original source
 expressions. All-index Ahat annihilation, the remaining full-state lifts,
 and aggregate faces/shells are still open. This is a Lean maturity checkpoint,
 not an AnnAll release.
+
+### First literal quotient row bound to the actual source (2026-10-03)
+
+PositiveMiddleLiftPilot811 checks positive_middle/k3/basis_index0 from the
+full-source lift export. Its four numerator/denominator definitions retain
+every serialized monomial for source coordinates0,2 and higher forcing1,3.
+The kernel independently factors the denominators, identifies the two
+retained coefficients with the actual node/leaf transport, and checks that
+the two higher coefficients are the retained values times the actual leaf
+cross entry. All four serialized denominators are proved regular at
+N=v^n,Y=v^(2*k2),Z=v^(2*k3) whenever k3<n.
+
+actual_lift therefore gives an actual weighted-source identity with those
+literal exported coefficients. The record's first-axis flux is explicitly
+empty; its zero difference is checked rather than inferred. No quotient
+matrix/source equality or annihilation premise is assumed. The higher
+forcing remains in the identity, and singular faces remain outside the
+domain. Eight independent imported audits use only standard axioms; the
+full umbrella passes9201 jobs. This closes one concrete serialization-to-
+source correspondence, not all corrected chart rows or the aggregate boundary.

@@ -432,6 +432,7 @@ import JonesRec.Holonomic.Component3LeafColor811
 import JonesRec.Holonomic.Component3LeafIndex811
 import JonesRec.Holonomic.Component2SourceRow811
 import JonesRec.Holonomic.FirstAxisSourceRow811
+import JonesRec.Holonomic.PositiveMiddleLiftPilot811
 import JonesRec.Holonomic.OrderedColorSource811
 import JonesRec.Holonomic.ChannelTensorProduct
 import JonesRec.Holonomic.FactoredColorSource811
