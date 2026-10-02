@@ -16,11 +16,11 @@ def audit(knot):
     start=time.perf_counter();word=WORDS[knot];u,_=load(knot,'A')
     report=dict(knot=knot,kind='A',order=max(b for b,j,e in u),operator_terms=len(u),ann_all_proved=False,sources={})
     out=ROOT/'out/holonomic_source';out.mkdir(parents=True,exist_ok=True)
-    for collapse in (False,True):
-        root=Compiler().compile(word,4,collapse_runs=collapse);t=Term(root).unit_lattice()
+    for collapse,support in ((False,False),(True,False),(True,True)):
+        root=Compiler().compile(word,4,collapse_runs=collapse,simplify_support=support);t=Term(root).unit_lattice()
         _,parts=t.ratio_factors('n',1);data=serialize(root)
-        name='fused' if collapse else 'plain'
-        data.update(knot=knot,word=word,strands=4,closure='plat',collapse_runs=collapse,
+        name='reduced' if support else 'fused' if collapse else 'plain'
+        data.update(knot=knot,word=word,strands=4,closure='plat',collapse_runs=collapse,simplify_support=support,
                     python_to_lean_source_identification_proved=False)
         (out/(knot+'_J_'+name+'_source.json')).write_text(json.dumps(data,indent=2)+'\n')
         report['sources'][name]=dict(nodes=len(data['nodes']),summation_variables=t.names[1:],

@@ -47,6 +47,28 @@ def adm(a,b,c): return node('adm',a,b,c)
 def guard(condition,body): return node('guard',condition,body)
 def eq(a,b): return node('eq',a,b)
 def both(*xs): return node('and',*xs)
+def le(a,b): return node('le',a,b)
+
+
+def index_key(e):
+    """An exact affine normal form, treating floors as opaque atoms.
+
+    This recognizes equal integer index expressions without moving a floor
+    through an addition or assuming a parity class.
+    """
+    def linear(e):
+        op,a=e.op,e.args
+        if op=='int': return {('constant',):a[0]}
+        if op in ('add','sub'):
+            out=linear(a[0]);sign=1 if op=='add' else -1
+            for k,c in linear(a[1]).items(): out[k]=out.get(k,0)+sign*c
+            return out
+        if op=='mul':
+            if a[0].op=='int': return {k:a[0].args[0]*c for k,c in linear(a[1]).items()}
+            if a[1].op=='int': return {k:a[1].args[0]*c for k,c in linear(a[0]).items()}
+        atom=(op,tuple(index_key(x) if isinstance(x,Expr) else x for x in a))
+        return {atom:1}
+    return tuple(sorted(((k,c) for k,c in linear(e).items() if c),key=repr))
 
 
 def theta(a,b,c):
@@ -64,24 +86,31 @@ class Compiler:
     def tet(self,a,b,e,c,d,f):
         aa=[(a+d+e)//2,(b+c+e)//2,(a+b+f)//2,(c+d+f)//2]
         bb=[(b+d+e+f)//2,(a+c+e+f)//2,(a+b+c+d)//2]
-        z=self.fresh('z')
+        common=next((u for u in aa if any(index_key(u)==index_key(v) for v in bb)),None)
+        singleton=getattr(self,'simplify_support',False) and common is not None
+        z=common if singleton else self.fresh('z')
         summand=node('sign',z)*qfac(z+1)/times([qfac(z-u) for u in aa]+[qfac(v-z) for v in bb])
+        total=(guard(both(*(le(u,z) for u in aa),*(le(z,v) for v in bb)),summand)
+               if singleton else self.summation(z,node('max',*aa),node('min',*bb)+1,1,summand))
         return (times(qfac(v-u) for v in bb for u in aa)/times(map(qfac,[a,b,c,d,e,f])) *
-            self.summation(z,node('max',*aa),node('min',*bb)+1,1,summand))
+            total)
     def recouple(self,a,b,i,c,d,j):
         return guard(both(adm(a,b,i),adm(c,d,i),adm(a,d,j),adm(b,c,j)),
             self.tet(a,d,i,c,b,j)*delta(j)/(theta(a,d,j)*theta(b,c,j)))
     def twist(self,a,b,c,sign,power_count=1):
         power=(c*(c+2)-a*(a+2)-b*(b+2))//2
         return node('sign',power_count*((a+b-c)//2))*node('Apow',sign*power_count*power)
-    def compile(self,word,strands,closure='plat',writhe=None,collapse_runs=False):
+    def compile(self,word,strands,closure='plat',writhe=None,collapse_runs=False,simplify_support=False):
         """Optionally fuse equal signed letters using the recoupling inverse law.
 
         A run has one pair of recouplings and a powered twist, as in the
         formal SigmaPower.sigma_pow theorem. No guessed recurrence is used.
+        simplify_support pins tetrahedron sums with a common lower/upper
+        index and removes the terminal channel, retaining membership guards.
         Python-to-Lean source identification remains a separate obligation.
         """
         word=list(map(int,word));m=int(strands);n=var('n')
+        self.simplify_support=bool(simplify_support)
         if m<2 or any(not 1<=abs(l)<m for l in word):
             raise ValueError('invalid braid word or strand count')
         if closure not in ('plat','markov') or closure=='plat' and m%2:
@@ -101,10 +130,14 @@ class Compiler:
                 return self.twist(n,n,state[0],sign,count)*walk(end,state,start)
             x=n if k==2 else state[k-3]
             y=state[k-1];old=state[k-2]
-            new=self.fresh('c');e=self.fresh('e')
+            terminal=self.simplify_support and end==len(word)
+            new=start[k-2] if terminal else self.fresh('c')
+            e=self.fresh('e')
             ns=list(state);ns[k-2]=new
             coefficient=self.recouple(x,n,old,n,y,e)*self.twist(n,n,e,sign,count)*self.recouple(n,n,e,y,x,new)
             block=self.summation(e,0,2*n+1,2,guard(adm(x,e,y),coefficient))
+            if terminal:
+                return guard(both(adm(x,n,new),adm(new,n,y)),block*walk(end,ns,start))
             return self.summation(new,node('abs',x-n),x+n+1,2,
                 guard(adm(new,n,y),block*walk(end,ns,start)))
         if closure=='plat':
@@ -172,6 +205,7 @@ def evaluate(root,n,A):
         if op=='max': return max(v)
         if op=='min': return min(v)
         if op=='eq': return v[0]==v[1]
+        if op=='le': return v[0]<=v[1]
         if op=='adm':
             x,y,z=v
             return (x+y+z)%2==0 and abs(x-y)<=z<=x+y
@@ -204,11 +238,15 @@ def main():
     ap.add_argument('--word',required=True,help='comma-separated signed braid generators')
     ap.add_argument('--strands',type=int,required=True)
     ap.add_argument('--closure',choices=['plat','markov'],default='plat')
+    ap.add_argument('--collapse-runs',action='store_true')
+    ap.add_argument('--simplify-support',action='store_true')
     ap.add_argument('--out',type=Path,required=True)
     args=ap.parse_args();word=[int(x) for x in args.word.split(',')]
-    c=Compiler();root=c.compile(word,args.strands,args.closure)
+    c=Compiler();root=c.compile(word,args.strands,args.closure,
+        collapse_runs=args.collapse_runs,simplify_support=args.simplify_support)
     data=serialize(root);data.update(word=word,strands=args.strands,closure=args.closure,
-        status='generated_source_expression',recurrence_certified=False)
+        status='generated_source_expression',recurrence_certified=False,
+        collapse_runs=args.collapse_runs,simplify_support=args.simplify_support)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(data,indent=2)+'\n')
     print(f'{len(data["nodes"])} DAG nodes; {c.counter} bound variables; no fitted recurrence used')

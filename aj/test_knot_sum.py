@@ -43,6 +43,22 @@ class KnotSum(unittest.TestCase):
             self.assertLess(len(serialize(fused)['nodes']),len(serialize(plain)['nodes']))
             for n in (0,1,2):
                 self.assertEqual(evaluate(fused,n,QQ(2)),evaluate(plain,n,QQ(2)))
+    def test_exact_support_reductions(self):
+        from knot_hypergeom import Term
+        for word,expected in (([2,2,-1,-1,2],5),([2,2,-1,2,2,-1,-1,2],9)):
+            fused=Compiler().compile(word,4,collapse_runs=True)
+            reduced=Compiler().compile(word,4,collapse_runs=True,simplify_support=True)
+            self.assertEqual(len(Term(reduced).domains),expected)
+            # Guarded singleton sums and the terminal channel are eliminated.
+            self.assertTrue(any(x['op']=='le' for x in serialize(reduced)['nodes']))
+            for n in (0,1,2):
+                self.assertEqual(evaluate(reduced,n,QQ(2)),evaluate(fused,n,QQ(2)))
+        for m,word,closure in ((6,[2,4,1,3,5,2,4],'plat'),
+                               (3,[1,1,1,2,2,1,-2],'markov')):
+            plain=Compiler().compile(word,m,closure,writhe=0)
+            reduced=Compiler().compile(word,m,closure,writhe=0,simplify_support=True)
+            for n in (0,1):
+                self.assertEqual(evaluate(reduced,n,QQ(2)),evaluate(plain,n,QQ(2)))
     def test_validation(self):
         with self.assertRaises(ValueError): Compiler().compile([4],4)
         with self.assertRaises(ValueError): Compiler().compile([1],3,'plat')
