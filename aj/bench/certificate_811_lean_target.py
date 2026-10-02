@@ -11,12 +11,22 @@ import gzip
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_INPUT = ROOT / "out/holonomic_source/parallel_811/axis3_target_integer_circuits_portable.json.gz"
 DEFAULT_OUTPUT = ROOT / "lean/JonesRec/Ore/Check/Ann/A811TargetLeaves"
 CHECK_PRIME = 1000000007
+
+
+def write_if_changed(target, text):
+    """Preserve build caches for previously verified, unchanged inputs."""
+    existing = target.read_text() if target.exists() else None
+    if existing is not None and existing.startswith("-- Managed by certificate_811_lean_bundle.py;"):
+        raise ValueError(f"Refusing to replace bundled input {target}; use --condition-only and --bundle-manifest")
+    if existing != text:
+        target.write_text(text)
 
 
 def balanced_expr(operation, pieces, empty):
@@ -101,7 +111,8 @@ def checksum(groups, bits, stride, negative):
     return value
 
 
-def export_leaf(leaf, stats, source_sha, output, bits, stride, runtime_check, chunk_size):
+def export_leaf(leaf, stats, source_sha, output, bits, stride, runtime_check, chunk_size,
+                family="A811Target"):
     leaf_id = int(leaf["id"])
     groups = leaf["sparse_horner_H"]
     degree, masses, count = validate_groups(groups)
@@ -117,7 +128,7 @@ def export_leaf(leaf, stats, source_sha, output, bits, stride, runtime_check, ch
 Portable input SHA256: {source_sha}
 Original square variables: W=v^2,H=N^2; stride {stride}, base 2^{bits}.
 These are polynomial bindings, not a Jones annihilation assertion. -/
-namespace JonesRec.Ore.Check.Ann.A811TargetLeaves.L{leaf_id}
+namespace JonesRec.Ore.Check.Ann.{family}Leaves.L{leaf_id}
 open JonesRec.Recon.SparseHornerPolynomial
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -162,11 +173,11 @@ theorem massNegative : polynomialNegative.eval 1 = {masses[1]} := by
   decide
 #print axioms massNegative
 {runtime}
-end JonesRec.Ore.Check.Ann.A811TargetLeaves.L{leaf_id}
+end JonesRec.Ore.Check.Ann.{family}Leaves.L{leaf_id}
 """
     output.mkdir(parents=True, exist_ok=True)
     target = output / f"L{leaf_id}.lean"
-    target.write_text(text)
+    write_if_changed(target, text)
     return {"leaf": leaf_id, "path": str(target), "signed_monomials": count,
             "positive_mass_bits": masses[0].bit_length(), "negative_mass_bits": masses[1].bit_length(),
             "bits": bits, "stride": stride, "runtime_checksum": runtime_check,
@@ -174,7 +185,7 @@ end JonesRec.Ore.Check.Ann.A811TargetLeaves.L{leaf_id}
             "kernel_checked": False, "ann_all_proved": False}
 
 
-def export_packed_leaf(leaf_id, source_sha, output, bits, stride):
+def export_packed_leaf(leaf_id, source_sha, output, bits, stride, family="A811Target"):
     """Cache a candidate numeral with an independent kernel input binding.
 
     The wrapper imports the original signed data; it does not replace them.
@@ -184,43 +195,63 @@ def export_packed_leaf(leaf_id, source_sha, output, bits, stride):
     source = output / f"L{leaf_id}.lean"
     if not source.is_file():
         raise ValueError(f"Generate and check the retained source leaf first: {source}")
-    target_dir = output.parent / "A811TargetPackedLeaves"
+    target_dir = output.parent / f"{family}PackedLeaves"
     target_dir.mkdir(parents=True, exist_ok=True)
     target = target_dir / f"L{leaf_id}.lean"
-    target.write_text(f"""import JonesRec.Recon.PackedNatCandidate
-import JonesRec.Ore.Check.Ann.A811TargetLeaves.L{leaf_id}
+    write_if_changed(target, f"""import JonesRec.Recon.PackedNatCandidate
+import JonesRec.Ore.Check.Ann.{family}Leaves.L{leaf_id}
 
 /-! Untrusted numeral candidates, independently bound to retained signed data.
 Portable input SHA256: {source_sha}
 No target identity or Jones annihilation is asserted here. -/
-namespace JonesRec.Ore.Check.Ann.A811TargetPackedLeaves.L{leaf_id}
-open A811TargetLeaves.L{leaf_id}
+namespace JonesRec.Ore.Check.Ann.{family}PackedLeaves.L{leaf_id}
+open {family}Leaves.L{leaf_id}
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option exponentiation.threshold 100000000
 
-noncomputable def packedPositive : ℕ := packed_nat_candidate% A811TargetLeaves.L{leaf_id}.packedPositive
-noncomputable def packedNegative : ℕ := packed_nat_candidate% A811TargetLeaves.L{leaf_id}.packedNegative
+noncomputable def packedPositive : ℕ := packed_nat_candidate% {family}Leaves.L{leaf_id}.packedPositive
+noncomputable def packedNegative : ℕ := packed_nat_candidate% {family}Leaves.L{leaf_id}.packedNegative
 
-theorem positive_computation : packedPositive = A811TargetLeaves.L{leaf_id}.packedPositive := by decide
-theorem negative_computation : packedNegative = A811TargetLeaves.L{leaf_id}.packedNegative := by decide
+theorem positive_computation : packedPositive = {family}Leaves.L{leaf_id}.packedPositive := by decide
+theorem negative_computation : packedNegative = {family}Leaves.L{leaf_id}.packedNegative := by decide
 theorem packedPositive_binding : packedPositive = polynomialPositive.eval (2^{bits}) :=
-  positive_computation.trans A811TargetLeaves.L{leaf_id}.packedPositive_binding
+  positive_computation.trans {family}Leaves.L{leaf_id}.packedPositive_binding
 theorem packedNegative_binding : packedNegative = polynomialNegative.eval (2^{bits}) :=
-  negative_computation.trans A811TargetLeaves.L{leaf_id}.packedNegative_binding
+  negative_computation.trans {family}Leaves.L{leaf_id}.packedNegative_binding
 
 #print axioms positive_computation
 #print axioms negative_computation
 #print axioms packedPositive_binding
 #print axioms packedNegative_binding
-end JonesRec.Ore.Check.Ann.A811TargetPackedLeaves.L{leaf_id}
+end JonesRec.Ore.Check.Ann.{family}PackedLeaves.L{leaf_id}
 """)
     return {"leaf": leaf_id, "path": str(target), "source_leaf": str(source),
             "bits": bits, "stride": stride, "kernel_checked": False,
             "literal_candidates": True, "ann_all_proved": False}
 
 
-def export_condition(data, condition, source_sha, output, bits, stride, literal_candidates=False):
+def condition_imports(leaf_ids, literal_candidates, bundle_manifest=None, family="A811Target"):
+    leaf_family = f"{family}PackedLeaves" if literal_candidates else f"{family}Leaves"
+    bundled = {}
+    if bundle_manifest is not None:
+        key = "packed_module" if literal_candidates else "source_module"
+        for batch in bundle_manifest["batches"]:
+            module = batch[key]
+            expected = f"{family}PackedBatches" if literal_candidates else f"{family}LeafBatches"
+            if not module.startswith(f"JonesRec.Ore.Check.Ann.{expected}."):
+                raise ValueError(f"Unexpected batch module: {module}")
+            for leaf_id in batch["leaves"]:
+                if leaf_id in bundled:
+                    raise ValueError(f"Duplicate bundled leaf: {leaf_id}")
+                bundled[leaf_id] = module
+    modules = dict.fromkeys(bundled.get(i, f"JonesRec.Ore.Check.Ann.{leaf_family}.L{i}")
+                            for i in leaf_ids)
+    return "\n".join(f"import {module}" for module in modules)
+
+
+def export_condition(data, condition, source_sha, output, bits, stride, literal_candidates=False,
+                     bundle_manifest=None, family="A811Target"):
     terms = data["circuits"][condition]
     leaf_ids = sorted({i for term in terms for i in term})
     indices = {leaf_id: i for i, leaf_id in enumerate(leaf_ids)}
@@ -233,11 +264,11 @@ def export_condition(data, condition, source_sha, output, bits, stride, literal_
             f"(.add (.var {2*indices[i]}) (.mul (.int (-1)) (.var {2*indices[i]+1})))" for i in term], "(.int 1)"))
     signed_expr = balanced_expr("add", signed, "(.int 0)")
     expanded_expr = balanced_expr("add", expanded, "(.int 0)")
-    names = [f"A811TargetLeaves.L{i}" for i in leaf_ids]
+    names = [f"{family}Leaves.L{i}" for i in leaf_ids]
     masses = [validate_groups(data["polynomial_leaves"][i]["sparse_horner_H"])[1] for i in leaf_ids]
     budget = sum(math.prod(sum(masses[indices[i]]) for i in term) for term in terms)
     polynomials = [f"{name}.polynomial{sign}" for name in names for sign in ("Positive", "Negative")]
-    packed_names = [f"A811TargetPackedLeaves.L{i}" for i in leaf_ids] if literal_candidates else names
+    packed_names = [f"{family}PackedLeaves.L{i}" for i in leaf_ids] if literal_candidates else names
     packed = [f"{name}.packed{sign}" for name in packed_names for sign in ("Positive", "Negative")]
     mass_values = [str(a) for pair in masses for a in pair]
     bindings = [f"  · exact {name}.packed{sign}_binding" for name in packed_names for sign in ("Positive", "Negative")]
@@ -258,11 +289,10 @@ def export_condition(data, condition, source_sha, output, bits, stride, literal_
                      for i, name in zip(leaf_ids, names)}
     expanded_value = balanced_arithmetic("+", [balanced_arithmetic("*", [expanded_values[i] for i in term], "1") for term in terms], "0")
     signed_value = balanced_arithmetic("+", [balanced_arithmetic("*", [signed_values[i] for i in term], "1") for term in terms], "0")
-    import_family = "A811TargetPackedLeaves" if literal_candidates else "A811TargetLeaves"
-    imports = "\n".join(f"import JonesRec.Ore.Check.Ann.{import_family}.L{i}" for i in leaf_ids)
-    condition_name = f"A811Target{'Packed' if literal_candidates else ''}Condition{condition}"
+    imports = condition_imports(leaf_ids, literal_candidates, bundle_manifest, family)
+    condition_name = f"{family}{'Packed' if literal_candidates else ''}Condition{condition}"
     target = output.parent / f"{condition_name}.lean"
-    target.write_text(f"""{imports}
+    write_if_changed(target, f"""{imports}
 import JonesRec.Recon.SuppliedPolynomialCircuit
 import Mathlib.Tactic.FinCases
 
@@ -350,16 +380,34 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     ap.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    ap.add_argument("--family-prefix", default="A811Target",
+                    help="Lean namespace prefix for an independent target certificate")
     ap.add_argument("--leaf", type=int, nargs="+", default=[0])
     ap.add_argument("--condition-leaves", type=int)
+    ap.add_argument("--all-condition-leaves", action="store_true",
+                    help="Export the union of inputs used by every scalar condition")
     ap.add_argument("--condition", type=int,
                     help="Export one full cleared scalar condition and its leaves")
+    ap.add_argument("--condition-only", action="store_true",
+                    help="Export the condition without rewriting retained or bundled leaves")
+    ap.add_argument("--bundle-manifest", type=Path,
+                    help="Import checked input batches directly; requires --condition-only")
     ap.add_argument("--runtime-check", action="store_true")
     ap.add_argument("--literal-candidates", action="store_true",
                     help="Export cached Nat candidates bound to existing retained source leaves")
     ap.add_argument("--chunk-size", type=int, default=32,
                     help="Maximum coefficient-list literal length (1 to 32)")
     args = ap.parse_args()
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", args.family_prefix):
+        ap.error("--family-prefix must be a Lean identifier")
+    if args.family_prefix != "A811Target" and args.output == DEFAULT_OUTPUT:
+        args.output = DEFAULT_OUTPUT.parent / f"{args.family_prefix}Leaves"
+    if args.condition_only and args.condition is None:
+        ap.error("--condition-only requires --condition")
+    if args.bundle_manifest is not None and not args.condition_only:
+        ap.error("--bundle-manifest requires --condition-only to preserve bundled inputs")
+    if args.all_condition_leaves and (args.condition is not None or args.condition_leaves is not None):
+        ap.error("--all-condition-leaves cannot be combined with a single condition")
     if not 1 <= args.chunk_size <= 32:
         ap.error("--chunk-size must be between 1 and 32")
     raw = args.input.read_bytes()
@@ -368,7 +416,9 @@ def main():
         raise ValueError("Unsupported portable target schema")
     selected = set(args.leaf)
     condition = args.condition if args.condition is not None else args.condition_leaves
-    if condition is not None:
+    if args.all_condition_leaves:
+        selected = {i for circuit in data["circuits"] for term in circuit for i in term}
+    elif condition is not None:
         if not 0 <= condition < len(data["circuits"]):
             ap.error("Condition index is out of range")
         selected = {i for term in data["circuits"][condition] for i in term}
@@ -379,15 +429,19 @@ def main():
     stride = max(b["degree_box"][0] for b in data["bounds"]) + 2
     bits = max(b["l1_bits"] for b in data["bounds"]) + 1
     sha = hashlib.sha256(raw).hexdigest()
-    if args.literal_candidates:
-        reports = [export_packed_leaf(i, sha, args.output, bits, stride) for i in sorted(selected)]
+    if args.condition_only:
+        reports = []
+    elif args.literal_candidates:
+        reports = [export_packed_leaf(i, sha, args.output, bits, stride, args.family_prefix)
+                   for i in sorted(selected)]
     else:
         reports = [export_leaf(data["polynomial_leaves"][i], data["leaf_stats"][i],
                                sha, args.output, bits, stride, args.runtime_check,
-                               args.chunk_size) for i in sorted(selected)]
+                               args.chunk_size, args.family_prefix) for i in sorted(selected)]
     if args.condition is not None:
+        bundle_manifest = json.loads(args.bundle_manifest.read_text()) if args.bundle_manifest else None
         reports.append(export_condition(data, args.condition, sha, args.output, bits, stride,
-                                        args.literal_candidates))
+                                        args.literal_candidates, bundle_manifest, args.family_prefix))
     print(json.dumps(reports, indent=2))
 
 

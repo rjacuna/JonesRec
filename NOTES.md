@@ -3238,3 +3238,32 @@ cancellation are not covered by this pilot. No guessed annihilation premise
 is introduced. The full umbrella passes9185 jobs; forty independently
 audited denominator/profile/source headlines use only standard Lean axioms.
 This is a concrete source/provenance milestone, not actual Jones AnnAll.
+
+### Batchable target inputs with independent namespaces (2026-10-03)
+
+certificate_811_lean_target.py now exports all required inputs or only a
+whole-condition module. The condition-only mode preserves bundled inputs
+and imports their batch modules directly. A configurable family prefix
+isolates independent target datasets; the original92 checked scalar input
+modules regenerate byte-for-byte unchanged. The generator rejects attempts
+to overwrite managed import facades and preserves unchanged file mtimes.
+
+certificate_811_lean_bundle.py retains each original namespace body in a
+batch and replaces its physical module with an import facade. Cached packed
+batches depend directly on source batches. The manifest records original,
+body and facade digests; repeated bundling changes nothing, and corrupted
+bodies or protected selections are rejected before writes. Both the original
+L5/L6 pilot and an independent component2 namespace pilot pass normal
+source/packed builds and standard-axiom audits. Generic temporary-fixture
+checks reject duplicate membership, body corruption and facade replacement.
+These are producer/build engineering improvements, not a replacement for
+kernel arithmetic or semantic bindings.
+
+The scalar541 inputs are organized as the previously checked46 plus62 new
+batches of495 inputs. Source then packed builds run with two workers;
+remaining whole conditions start only after every input batch passes.
+The component2 dataset has782 inputs and64 whole conditions in98 separate
+batches, prepared with base2^167 and stride1553. Its full kernel builds have
+not run yet. Export reports keep kernel_checked and ann_all_proved false.
+The color-one profile exporter independently replays the compact original
+source extraction and reproduces the tracked fixture exactly.
