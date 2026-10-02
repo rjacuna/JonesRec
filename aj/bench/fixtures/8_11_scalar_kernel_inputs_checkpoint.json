@@ -1,0 +1,11 @@
+{
+  "input_batches": 62,
+  "new_leaves": 495,
+  "expected_own_headlines": 4455,
+  "verified_own_headlines": 4455,
+  "protected_modules_unchanged": 92,
+  "failures": [],
+  "passed": true,
+  "seconds": 3908.322,
+  "ann_all_proved": false
+}

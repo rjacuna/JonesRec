@@ -3283,3 +3283,26 @@ The umbrella passes9186 jobs and all eight separately imported theorem
 audits report only propext, Classical.choice and Quot.sound. This binds an
 actual source transport for all offsets, but does not establish the remaining
 quotient charts, face cancellations or the Jones annihilation theorem.
+
+### All32 scalar target conditions pass the kernel (2026-10-03)
+
+The remaining495 signed source inputs and their packed candidates now pass
+all62 paired batch builds in3908.322 seconds with two workers. An independent
+audit checks the exact4455 expected input theorem names, not counts inflated
+by imported dependencies. All use only the standard three axioms, all retained
+namespace bodies reconstruct their original digests, and the92 previously
+checked protected modules remain byte-identical.
+
+All31 remaining whole scalar target conditions then pass normal kernel
+builds and six separately imported audits each in449.980 seconds. Together
+with the previously checked condition0, all32 scalar third-axis target
+conditions are certified over characteristic zero. Their degree, coefficient
+mass, signed input and packed evaluation bindings remain explicit; no
+native_decide or ofReduceBool is used. The tracked checkpoint records each
+condition source digest, and the tracked input manifest retains batch/body
+and protected-module digests for reproducible reconstruction.
+
+This milestone proves the retained scalar quotient conditions. It does not
+identify every reduction with the original source, discharge all denominator
+guards, cover other tensor coordinates, or cancel the six faces and color
+shells. It must not be reported as the actual8_11 Jones AnnAll theorem.

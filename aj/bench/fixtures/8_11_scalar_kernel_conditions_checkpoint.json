@@ -1,0 +1,235 @@
+{
+  "dataset": "8_11 scalar third-axis target",
+  "operator_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "portable_sha256": "bde0f94a4b231bea89b5faa9a9cde8efce4f6a390504257a8f24d6ff5b5242e1",
+  "conditions_total": 32,
+  "previously_checked_condition": 0,
+  "remaining_conditions": 31,
+  "remaining_audited_headlines": 186,
+  "remaining_seconds": 449.98,
+  "input_seconds": 3908.322,
+  "input_new_audited_headlines": 4455,
+  "remaining_results": [
+    {
+      "condition": 1,
+      "proof_sha256": "101931f37212d5726b293bfedaccfa29360bfaf609a7e4eb5921cd21d145093f",
+      "seconds": 30.701,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 2,
+      "proof_sha256": "28ba65575d30f1937cd2fd974fff103b397054dafe6e0d56ce31b90c53fafacf",
+      "seconds": 30.724,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 3,
+      "proof_sha256": "8a512510621e826b1d179bbf15ae0e31c1d0ec41163f1f240e270dc417c2df6d",
+      "seconds": 31.047,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 4,
+      "proof_sha256": "d399b04b6bfefd702c0d2ee4163ff206ae31aa5b9624bef191ebfa4ec46c19d5",
+      "seconds": 31.048,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 5,
+      "proof_sha256": "583663d8dc14020624537f105504820bb8c31ffddc566aad893f9731f3ba60d4",
+      "seconds": 28.653,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 6,
+      "proof_sha256": "8fdd6765cba568a69d07c13b0c95374ad69461b076d9833b39e3cc170bab7c20",
+      "seconds": 28.655,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 7,
+      "proof_sha256": "7815100dabf3f7d0d2af8d68d1c45794801d28a4bdfe753a2fa5a01c6ee1d6bc",
+      "seconds": 28.303,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 8,
+      "proof_sha256": "4839a4b5e4b7a1508f7b8b391977434bdd162f3e49129cd775c99fb796eedf27",
+      "seconds": 28.274,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 9,
+      "proof_sha256": "541837c779e72e2dcca8f0d034e6a6c33cba938eda5b5929ff90031b61c1dcdd",
+      "seconds": 26.702,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 10,
+      "proof_sha256": "0a15c1480b742ea02c6ea6549f88ad0ce587ae2373b17d78904f235cd289de19",
+      "seconds": 25.9,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 11,
+      "proof_sha256": "ec11a0430fff8063d21237d84be02bdfb16e13a0c18b9f68acd34a4f2c9ad96e",
+      "seconds": 25.682,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 12,
+      "proof_sha256": "7c83539ece532effdab85639f286067f9aa7864f45aea422d157b28b2b05559d",
+      "seconds": 25.648,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 13,
+      "proof_sha256": "cc015c3993f9ce7551ae7a8360e662a3c0090214691a00a8b86583826c2a3dbe",
+      "seconds": 26.223,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 14,
+      "proof_sha256": "3f3f0f39c55fdc505bd6e242d7e0576c6b688e60635c7a7c194b161255bf3dc7",
+      "seconds": 26.496,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 15,
+      "proof_sha256": "e75879fe71d4f744c59222e1103d829e2bdd328d93cb18bcdbc517efb0755d58",
+      "seconds": 26.193,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 16,
+      "proof_sha256": "14417f7c92d88dcf2af17c8b797137081bad9392072f4bdf377bfdd4d38512f8",
+      "seconds": 26.158,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 17,
+      "proof_sha256": "9c551abe607e7d4dd6aa33d4c8fb915bba12ba888d383dad1a0eda4a0d8b936b",
+      "seconds": 26.719,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 18,
+      "proof_sha256": "3dd0aab42e5992128220e4085a577c25b312a009ca7e9ff53f9034d12ba3b363",
+      "seconds": 25.089,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 19,
+      "proof_sha256": "8f3e6e2e51354e0e11b6bb76089fa20596e4722d8839c2fb10f2d98735fdd7a5",
+      "seconds": 26.939,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 20,
+      "proof_sha256": "9565f1408bef0725f66962e5e6b712fb7a098646d6ed90f761841d384fb9c92c",
+      "seconds": 26.334,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 21,
+      "proof_sha256": "c2b16b9c571be5940860ec2662dae03453fe4ace80a7a4a72821df11a7359308",
+      "seconds": 28.17,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 22,
+      "proof_sha256": "a7aade35b95f14717ccefd7df4a633ba207befc47ba8741ed6ad582de3d3e6c7",
+      "seconds": 28.632,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 23,
+      "proof_sha256": "fa7a613aa6bbe023359225d429eed17b539a26ce10e811a1e95c72115927fe27",
+      "seconds": 30.087,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 24,
+      "proof_sha256": "1d50ad32f13f6b385eefc1cefbb73ca6ae2b3aaadd51dcb5e5b32a79504f5420",
+      "seconds": 29.581,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 25,
+      "proof_sha256": "8c63c372f6742f1a32241fa2572a0760d38c39c6d0843b0affd390b526e77fcc",
+      "seconds": 33.172,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 26,
+      "proof_sha256": "90fa7a8bcf5fe29357178ecc4c2436db80c098c33d8872a50e322577464d8d55",
+      "seconds": 33.174,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 27,
+      "proof_sha256": "34e7edd29aa6da881d09d91179b4b7d9547af2a589a8102d53201f2c3888ade3",
+      "seconds": 30.295,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 28,
+      "proof_sha256": "44ff2b2ca8e58c6209f85af14c60c3abbffac042591e238098c2b9db1094dac0",
+      "seconds": 30.25,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 29,
+      "proof_sha256": "f2696c950bab3efb5146f2605d554942522345a3cd33bb824ebe81365ae12bb6",
+      "seconds": 27.787,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 30,
+      "proof_sha256": "cd9240f42303af6f8cbc4a83838242ee5c8a25b5f2d8f872fd6b9058ca15c8df",
+      "seconds": 27.787,
+      "headlines": 6,
+      "passed": true
+    },
+    {
+      "condition": 31,
+      "proof_sha256": "420c48127d8e323e8138101a1d35443447d24f46cdd92597715480ede296da32",
+      "seconds": 24.757,
+      "headlines": 6,
+      "passed": true
+    }
+  ],
+  "boundaries_certified": false,
+  "actual_source_binding_complete": false,
+  "ann_all_proved": false,
+  "all_remaining_passed": true
+}
