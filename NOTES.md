@@ -2261,3 +2261,33 @@ and the endpoint k=c. These proofs assume no annihilation or source equality.
 All printed headlines have only propext, Classical.choice and Quot.sound.
 The actual 5_2 Newton summand still needs the combined conversion and finite
 sum identification; this checkpoint alone does not prove Jones AnnAll.
+
+### 5_2 symmetric-factorial source discovery (2026-10-02)
+
+aj/bench/ahat_52_newton_factorial.py checks the candidate actual-source sum
+
+    sum_{0<=c,e<=n; 0<=k<=min(c,e)}
+      (-1)^(c+k) A^(4e(e+1)-6c(c+1)-4n(n+2))
+      [2e+1][2c+1][c+k]![e+k]![n-k]! /
+      ([n+1][c-k]![e-k]![k]!^2[n+k+1]!).
+
+It agrees exactly as a rational function with the independently compiled
+actual braid source for n=0..3. The script also verifies all four symbolic
+shift ratios against independent Expr/Term extraction. Its interior problem
+uses v=A^2 and N=v^n; the stored operator is substituted with q=v^-2 and
+Q=N^-2, with no physical-color pretty-print shift.
+
+Canceling ratios in a flat QQ polynomial ring before conversion avoids a
+Sage/Singular nested-rational gcd failure observed on raw products of quantum
+integer ratios. This preserves exact independent ratio validation.
+
+Fixed-operator finite-field diagnostics at prime 1000003, v=2, N=3:
+default denominator, degree 2: 1634x30, rank 30, augmented rank 31;
+default denominator, degree 6: 3887x252, rank 252, augmented rank 253 (43s).
+With the natural channel flux factors removed, degree 6: 2354x252,
+rank 252, augmented rank 253 (9s); degree 8: 3250x495, rank 495,
+augmented rank 496 (22s). Each bounded ansatz is inconsistent at this
+specialization. None is a generic nonexistence proof or a boundary proof.
+Need richer certificate poles or a structured finite-sum transformation;
+blindly increasing numerator degree is not yet justified. The candidate's
+combined all-color Lean source conversion and actual AnnAll remain open.
