@@ -2693,3 +2693,40 @@ identities in q,Q and the edge variables once the certificate is supplied.
 Specializing q to finite fields while treating q^n only as a periodic function
 does not bypass its degree/height hypotheses or this source/certificate bridge.
 This checkpoint has no release tag for the unfinished annihilation capability.
+
+### Actual weighted 8_11 state and symbolic scalar reduction (2026-10-02)
+
+TwistedChannelForward now proves the direct one-index [source,top] chart,
+including a global index transport and globally cleared upper-summand law.
+ChannelState811 combines all four actual vertices into 16 coordinates. Its
+three index transports hold globally; color transport retains ki<=n+1.
+ChannelEdge811 proves the exact scalar edge/color and framing ratios.
+WeightedChannelState811 incorporates scale and all three edge weights, proves
+the exact source readout, and retains ki<n for a shifted edge and all ki<=n
+for its color law. The source-state and readout proofs assume no guessed
+operator, residual recurrence or zero residual. Their audits use only the
+standard three axioms. The full umbrella build passes 9161 jobs.
+
+The solver switched from dense 16-coordinate interpolation to the triangular
+component hierarchy. The first scalar component of the stored order-13 Ahat
+(457100 terms, SHA256
+519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41)
+has a specialized rational flux candidate with 898 homogeneous directions.
+It passed 100 fresh modular points and an independent exact polynomial replay
+over F_1000003 at v=2,N=3, retaining all three edge variables symbolically.
+The cleared numerator degree box is [15,17,17] in Xi=Vi^2. This proves the
+specialized scalar algebra identity in the solver; it is not a characteristic
+zero lift or a complete 16-component certificate.
+
+The subsequent pole-orbit reduction retains v,N formal over characteristic
+zero: for each of all 14 color basis elements it derives and independently
+replays f_r=delta_1(b_r)+c_r0+c_r1/(X1-1/(v^4*N^2)). The fixed-target circuit
+is linear in the original Ahat coefficients, avoiding unrelated coefficient
+reconstruction for every flux constant. Artifact:
+out/holonomic_source/parallel_811/axis1_source_reduction_formal_colors14.json.
+All 14 rational identities replayed in 72.7 seconds. This is a solver
+reduction stage: its two-coordinate remainder is still unresolved, the other
+axes and 15 state components remain, and support regularization/boundaries
+still need proofs. No symbolic right factor or all-index annihilation is
+inferred from the specialized order-12 scalar candidate. The goal remains
+actual 8_11 AnnAll, without a release tag for an unfinished capability.

@@ -404,3 +404,4 @@ import JonesRec.Holonomic.BudgetCost89
 
 import JonesRec.Holonomic.ChannelNetwork811Support
 import JonesRec.Holonomic.ChannelTensorState
+import JonesRec.Holonomic.WeightedChannelState811
