@@ -23,10 +23,12 @@ from certificate_811_fixed_probe import weak_compositions
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--degree',type=int,default=0)
-    ap.add_argument('--basis',choices=['plain','color'],default='plain',
+    ap.add_argument('--basis',choices=['plain','color','component'],default='plain',
                     help='color uses source-derived shifted readouts instead of uniform expanded numerators')
     ap.add_argument('--pole-power',type=int,default=0,
                     help='extra Laurent pole in the flux direction; color basis only')
+    ap.add_argument('--cross-poles',action='store_true',
+                    help='include backward orbit poles from adjacent vertex transport determinants')
     ap.add_argument('--prime',type=int,default=1000003)
     ap.add_argument('--v',type=int,default=2)
     ap.add_argument('--N',type=int,default=3)
@@ -49,7 +51,8 @@ def main():
     index=[compile_matrix(M) for M in r['transports'][:3]]
     rn=compiled(r['scalar_color_ratio']);rho=list(map(compiled,r['scalar_index_ratios']))
     powers=[tuple(2*e for e in es) for d in range(args.degree+1) for es in weak_compositions(d,3)]
-    unknowns=48*len(powers)
+    components=[(i,s) for i in range(16) for s in range(16) if i or s==0]
+    unknowns=(3*len(components) if args.basis=='component' else 48)*len(powers)
     print(json.dumps(dict(phase='prepared',dimension=16,order=order,unknowns=unknowns,
                           seconds=time.perf_counter()-start)),flush=True)
     def readouts(xs,count):
@@ -72,12 +75,19 @@ def main():
             for j in range(1,order+2):
                 out*=(V**2-v**(2*j)*n**2)**2*(v**(2*j)*n**2*V**2-1)
         return out
-    rng=random.Random(args.seed);rows=[];rhs=[];points=[];skipped=0
+    def direction_pole(xs,axis):
+        out=xs[axis+2]**args.pole_power
+        if args.cross_poles:
+            if axis in [0,1]:out*=xs[2]**2*xs[3]**2-1
+            if axis in [1,2]:out*=xs[3]**2*xs[4]**2-1
+        return out
+    rng=random.Random(args.seed);rows=[];rhs=[];points=[];skipped=0;readout_rank=None
     samples=ceil(unknowns/16)+4
     while len(points)<samples:
         xs=[v,N]+[F(rng.randrange(2,args.prime-1)) for _ in range(3)]
         try:
-            source_rows=readouts(xs,16 if args.basis=='color' else order+1)
+            source_rows=readouts(xs,16 if args.basis!='plain' else order+1)
+            if readout_rank is None:readout_rank=int(matrix(F,source_rows).rank())
             t=sum((coefficient*row for coefficient,row in zip(a,source_rows)),vector(F,16))
             Di=1/denominator(xs) if args.basis=='plain' else F(1)
             monomials=[prod((X**e for X,e in zip(xs[2:],es)),start=F(1)) for es in powers]
@@ -87,16 +97,21 @@ def main():
                 multiplier=value(rho[axis],xs)
                 if args.basis=='plain':multiplier/=denominator(moved)
                 M=eval_matrix(index[axis],xs)
-                moved_rows=readouts(moved,16) if args.basis=='color' else None
-                for coordinate in range(16):
+                moved_rows=readouts(moved,16) if args.basis!='plain' else None
+                indexed_basis=components if args.basis=='component' else [(None,s) for s in range(16)]
+                for color,coordinate in indexed_basis:
                     for m,es in zip(monomials,powers):
                         if args.basis=='plain':
                             col=multiplier*m*v**es[axis]*M.row(coordinate)
                             col[coordinate]-=m*Di
-                        else:
-                            pole=xs[axis+2]**args.pole_power
+                        elif args.basis=='color':
+                            pole=direction_pole(xs,axis);shifted_pole=direction_pole(moved,axis)
                             col=(multiplier*m*v**es[axis]*(moved_rows[coordinate]*M)/
-                                 (v**args.pole_power*pole)-m*source_rows[coordinate]/pole)
+                                 shifted_pole-m*source_rows[coordinate]/pole)
+                        else:
+                            pole=direction_pole(xs,axis);shifted_pole=direction_pole(moved,axis)
+                            col=multiplier*m*v**es[axis]*moved_rows[color][coordinate]*M.row(coordinate)/shifted_pole
+                            col[coordinate]-=m*source_rows[color][coordinate]/pole
                         columns.append(col)
         except (ZeroDivisionError,ValueError):
             skipped+=1;continue
@@ -111,10 +126,12 @@ def main():
                 parameters=dict(v=args.v,N=args.N),seed=args.seed,
                 flux_basis=args.basis,
                 extra_flux_direction_pole_power=args.pole_power,
+                cross_vertex_poles=args.cross_poles,
                 denominator_strategy=('prod_i Vi^2 prod_j=1..14 (Vi^2-v^(2j)N^2)^2 '
                                      '(v^(2j)N^2Vi^2-1)' if args.basis=='plain' else
                                      'source-derived color shifts0..15; no extra denominator'),
                 matrix_shape=list(map(int,A.dimensions())),rank=int(rank),augmented_rank=int(augmented),
+                color_readout_rank_at_first_sample=readout_rank,
                 consistent=rank==augmented,skipped_poles=skipped,point_coordinates=points,
                 symbolic_certificate_found=False,generic_nonexistence_certified=False,
                 boundaries_certified=False,ann_all_proved=False,seconds=time.perf_counter()-start)
@@ -122,7 +139,7 @@ def main():
         solution=A.solve_right(b)
         if A*solution!=b:raise ArithmeticError('candidate collocation solution failed replay')
         report['candidate_coefficients_mod_prime']=list(map(int,solution))
-    path=OUT/f'state_probe_{args.basis}_pole{args.pole_power}_degree{args.degree}_seed{args.seed}.json'
+    path=OUT/f'state_probe_{args.basis}_pole{args.pole_power}_cross{int(args.cross_poles)}_degree{args.degree}_seed{args.seed}.json'
     path.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:x for k,x in report.items() if k!='point_coordinates'}),flush=True)
 
