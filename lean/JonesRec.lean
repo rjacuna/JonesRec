@@ -67,6 +67,8 @@ import JonesRec.Recon.PolynomialCircuit
 import JonesRec.Recon.PackedModularCircuit
 import JonesRec.Recon.ModularCircuitSpecialization
 import JonesRec.Recon.ModularIndexOrbit
+import JonesRec.Recon.ModularVariableSpecialization
+import JonesRec.Recon.ModularVariableSpecializationCheck
 import JonesRec.Recon.SimplePoleProfile
 import JonesRec.Recon.SuppliedPolynomialCircuit
 import JonesRec.Recon.SparseHornerPolynomial
@@ -428,10 +430,15 @@ import JonesRec.Holonomic.Component2ProfileSource811
 import JonesRec.Holonomic.FirstAxisColorOne811
 import JonesRec.Holonomic.Component3LeafColor811
 import JonesRec.Holonomic.Component3LeafIndex811
+import JonesRec.Holonomic.Component2SourceRow811
+import JonesRec.Holonomic.FirstAxisSourceRow811
 import JonesRec.Holonomic.OrderedColorSource811
 import JonesRec.Holonomic.ChannelTensorProduct
 import JonesRec.Holonomic.FactoredColorSource811
 import JonesRec.Holonomic.ColorPrefixSource811
+import JonesRec.Holonomic.Component3LeafProduct811
+import JonesRec.Holonomic.Component3LeafBranches811
+import JonesRec.Holonomic.ChannelHalfPole811
 import JonesRec.Holonomic.TwoIndexChannelTail
 import JonesRec.Holonomic.ChannelPoleRegularity
 import JonesRec.Holonomic.DominantExponentGuard

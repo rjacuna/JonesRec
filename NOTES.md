@@ -3389,3 +3389,53 @@ the outer color. They do not cancel the aggregate boundary or prove that an
 arbitrary residual has a uniform degree/height budget. All22 separately
 imported theorem audits use only standard axioms; the umbrella passes9193
 jobs. Remaining quotient/source bindings and faces/shells stay explicit.
+
+### Source profiles, full source forcing and symbolic modular lifting (2026-10-03)
+
+Component3LeafProduct811 telescopes the actual negative-leaf color product
+for every offset, retaining every intermediate q-only cancellation guard.
+Component3LeafBranches811 binds the producer's regular-value, omitted-pole
+and infinity branches to that product. The residue has the minus sign from
+the original (alpha-X) factor; its exact polynomial quotient is proved and
+has nonzero evaluation at a distinct pole. The infinity expression is a
+ratio of leading coefficients. These are finite algebraic identities, with
+point-factor regularity and distinctness derived on the actual lattice.
+ChannelHalfPole811 separately rules out the new chart's ghost pole X=1/2
+at every lattice index for the actual parameter RatFunc.X^2. Transcendence,
+rather than QGeneric alone, justifies that rational-value exclusion.
+
+Component2SourceRow811 derives the actual third-index readout from the
+full16 tensor matrix: coordinates0 and2 also force1 and3 through the
+negative-leaf cross entry. FirstAxisSourceRow811 derives the actual first
+index readout: source0 forces0,4,8,12, and source2 forces2,6,10,14.
+Its diagonal is exactly rho1, but lifting a scalar quotient flux also
+creates three explicit higher-coordinate terms. Both modules retain the
+strict interior bounds and contain nonzero omitted-coordinate regressions.
+The producer must carry these terms through its corrections; the projected
+quotient matrix cannot be silently identified with the actual full matrix.
+These five source modules pass34 separately imported theorem audits using
+only the standard axioms.
+
+Recon.ModularVariableSpecialization extends the symbolic interpolation/CRT
+bridge to any finite number of circuit variables and any chosen pivot.
+Only that variable is specialized; all others stay polynomial variables in
+a degree-separated packing. More pivot points than its checked degree in
+each prime field, a prime product larger than the checked circuit mass,
+and the global degree guards force the characteristic-zero identity.
+The same retained circuit supplies its bounds and modular equations.
+ModularVariableSpecializationCheck exercises three variables, specializes
+the middle variable, and lifts via F7 and F11. Five separately imported
+audits use only standard axioms; the complete umbrella passes9200 jobs.
+
+This makes the user's symbolic Wang proposal a sound finite certificate
+for a bounded retained expression. Scalar rational reconstruction uniqueness
+does not replace injective symbolic specialization or the numerator bound.
+An unbounded variable-length sequence residual still needs its source-to-
+certificate correspondence. For the new8_11 quotient, naive recursive
+rational clearing duplicates denominators and gives an unusable degree
+near1.9e15; the canonical coefficient circuit instead has degree1556 in
+W=v^2 and a171-bit mass budget. A source-bound shared factor representation
+is needed before the smaller budget can be applied to original source
+expressions. All-index Ahat annihilation, the remaining full-state lifts,
+and aggregate faces/shells are still open. This is a Lean maturity checkpoint,
+not an AnnAll release.
