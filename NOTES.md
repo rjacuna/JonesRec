@@ -3112,3 +3112,32 @@ was left alone.
 The complete umbrella together with the candidate and finite-box regression
 modules passes9180 jobs. This is a Lean foundation/assembly checkpoint, not
 a release asserting that the reconstructed 8_11 operator lies in Ann(J).
+
+### First large scalar target identity checked by the kernel (2026-10-03)
+
+Ore.Check.Ann.A811TargetPackedCondition0 now proves the first actual cleared
+scalar-target condition as a polynomial identity in independent W,H, and
+then in every commutative ring. It retains46 original signed polynomial
+leaves (529703 monomials), independently binds their cached numeral values,
+and verifies the outer fourteen-term circuit with five factors per term.
+The coefficient-mass budget has163 bits, the packing base is2^166, and
+the separating stride is1548. Both checked degree boxes and the exact
+whole packed-value equality are retained; no coefficient tail is truncated.
+
+The final build passes8861 jobs in20.47 seconds, with a295.5 MB measured
+peak footprint (the much larger RSS includes imported mappings). Independent
+import audits cover the budget, arithmetic check, univariate zero, signed
+binding, bivariate zero and arbitrary-ring value theorem; all six contain
+only the standard three axioms. The exporter uses definitional `change` to
+connect its explicit signed expression with vector entries: a restricted
+dsimp left Fin.induction projections behind and caused a proof-assembly
+failure after the arithmetic check, which was repaired before acceptance.
+
+The retained target digest is519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41;
+the portable input digest isbde0f94a4b231bea89b5faa9a9cde8efce4f6a390504257a8f24d6ff5b5242e1.
+The checked scope and proof-source digest are recorded in the tracked fixture
+8_11_scalar_target_condition0_manifest.json. Original coefficient modules,
+cached wrappers and the generator are kept with the proof. This closes one
+large algebraic condition; the other31 conditions, source-reduction and
+rational-clearing provenance, full16-state correspondence and boundary
+cancellation are not claimed. There is no knot-annihilation release tag.
