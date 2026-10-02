@@ -3168,3 +3168,34 @@ weighted target conditions in this chart. Those large target conditions have
 not yet been checked by Lean. Original source-to-chart correspondence,
 remaining tensor coordinates, all boundary/shell cancellation and actual
 Jones AnnAll remain open. This is a scoped algebra checkpoint, not a release.
+
+### Symbolic modular checks along index orbits (2026-10-03)
+
+Recon.ModularIndexOrbit formalizes the additional guard needed when Q is
+specialized to g^n. For a retained finite circuit H(q,Q), degreeQ+1 distinct
+powers g^i and zero evaluations imply the entire formal-Q polynomial H(g,Q)
+is zero. Mathlib's orderOf injectivity lemma supplies those distinct powers
+when orderOf(g)>degreeQ. More q-points than degreeq, together with the proved
+coefficient mass and a sufficiently large prime product, then give H=0 by
+the existing interpolation/CRT theorem. Both degrees refer to the retained
+residual circuit, not automatically to the guessed operator's degrees.
+
+The regression Q^12-1 is nonzero in characteristic zero yet vanishes for
+every index n at q=2 modulo both5 and7. It fails the required orbit-size
+guard. A separate binomial regression exercises the complete finite checker
+at three q-points in each of F7,F11. All ten independently audited orbit
+headlines use only standard Lean axioms. This supplies a sound finite-field
+index-orbit check for a proved bounded symbolic representation; it does not
+invent such a representation for a variable-length Jones sum.
+
+Holonomic.ChannelRationalCertificate811 connects independently checked
+integer cross-polynomial identities to the actual Jones finite-box formula.
+Its RegularBinding carries the two individual source-expression bindings
+and recursive regularity of every inverse. Equality of the rows follows
+from the checked algebra and is not assumed. Only the strict interior uses
+this interface; all six faces and color-created shells remain explicit.
+The regressions retain a nonzero boundary from a valid local identity and
+reject an internal pole despite a removable final denominator. All five
+independently audited headlines have only standard axioms. The umbrella
+and orbit regressions pass9182 jobs. Actual certificate instantiation,
+remaining tensor coordinates and boundary cancellation are still open.

@@ -66,6 +66,7 @@ import JonesRec.Recon.ModularIdentity
 import JonesRec.Recon.PolynomialCircuit
 import JonesRec.Recon.PackedModularCircuit
 import JonesRec.Recon.ModularCircuitSpecialization
+import JonesRec.Recon.ModularIndexOrbit
 import JonesRec.Recon.SuppliedPolynomialCircuit
 import JonesRec.Recon.SparseHornerPolynomial
 import JonesRec.Recon.SparseBivariateCircuit
@@ -420,5 +421,6 @@ import JonesRec.Holonomic.ChannelFlux811
 import JonesRec.Holonomic.ChannelFluxFace811
 import JonesRec.Holonomic.ChannelColorTarget811
 import JonesRec.Holonomic.ChannelFiniteBox811
+import JonesRec.Holonomic.ChannelRationalCertificate811
 import JonesRec.Holonomic.ChannelPoleRegularity
 import JonesRec.Holonomic.DominantExponentGuard
