@@ -2854,3 +2854,40 @@ exact integer Laurent grouping confirms early colors cannot simply be
 discarded as common-content zeros. The complete fixed-operator proof,
 other state components, support regularization and all boundary assembly
 still remain. There is no release tag for unfinished AnnAll.
+
+### Symbolic specialization adapter and actual color pullback (2026-10-03)
+
+Recon.ModularCircuitSpecialization accepts the solver's integer Expr2(v,N)
+circuits directly. It derives the v-degree and coefficient-height budgets
+from degree and mass, retains N as Polynomial(ZMod p), uses more distinct
+v-points than the proved v-degree in each prime field, then applies CRT and
+the existing injective packing theorem. The conclusion holds in every
+commutative ring. It introduces no sequence-annihilation or residual-recurrence
+premise and does not trust a reconstruction algorithm. The separate Check
+module certifies the existing binomial circuit with primes5,7 and three
+points each. Its q-2 regression vanishes at q=2 in both fields but is nonzero
+over Z and fails the necessary point-count guard. Wang's bounded scalar
+reconstruction alone does not justify one arbitrary q-point per prime.
+
+ChannelFlux811 evaluates all sixteen entries of a certificate row on the
+actual weighted source and proves each of the three interior flux-difference
+identities. ChannelColorTarget811 iterates the full actual color matrices in
+their correct order: a shifted scaled source term is the readout row dotted
+with the initial actual state, and an arbitrary finite operator coefficient
+sum is the corresponding full target row. The bound ki<=n is explicit;
+higher colors can create support beyond this initial box. Neither module
+assumes the target or any residual is zero, and neither asserts boundary
+cancellation. Mathlib's matrix and dot-product lemmas supply the algebra.
+
+The full umbrella, modular specialization regression and actual boundary
+regression build passes9173 jobs. All new headline proofs use standard
+axioms only. The all14 scalar third-axis coefficient circuit has113143 nodes
+and2203 rational leaves; its32 target conditions pass three modular spot
+checks, which remain diagnostics. Exact normalization of individual columns
+preserves linearity in the original457100-term Ahat, instead of expanding a
+whole target fraction. The completed color10 columns have numerator degree
+at most908 in v and164 in N, with small denominators. These are finite
+algebra identities suitable for bounded modular lifting; the coefficients
+of Ahat alone would not bound the variable-length AhatF(n) residual.
+Characteristic-zero fixed-target closure, all sixteen state components and
+complete boundary assembly remain open. No unfinished AnnAll release tag.
