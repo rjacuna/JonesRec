@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "scope": "64exactcomponent-twoquotienttargetpolynomialidentities;fullphysicalsourceandAnnAllnotclaimed",
+  "source_sha256": "4a6fe0c7cbb5ad567100db0533298ad263b7280f7e96dfa5e8ff859a541c2291",
+  "conditions": 64,
+  "input_checkpoint": "8_11_component2_input_kernel_checkpoint.json",
+  "independently_imported_audits": 384,
+  "kernel_seconds": 859.881,
+  "workers": 2,
+  "axioms_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "files": [
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition0.lean",
+      "sha256": "74885bb01d773e0400a6a016c33ac63032655da6f7585619658a1e482ba3976c"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition1.lean",
+      "sha256": "512674f7dba2e4a5b33605fc6182a34e0cd6815b42243e954407dba71bc4ced4"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition10.lean",
+      "sha256": "5df3aaf07605194e24dfbdec8daf3d7f391af8f632e67891a87c6d5fe7a8e7dc"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition11.lean",
+      "sha256": "eaaddaf18c968b3494cf2b4d0642ec9f4d8985416f7862c61a4fb64aaa0a65cd"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition12.lean",
+      "sha256": "05720bf66fe636eb29f89ef9166819f04172097173ae2d59ee49446a78b1d309"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition13.lean",
+      "sha256": "6824de037d86d74e0bdeef9852509057870317d8287ebdea7efd4c927e3a7d24"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition14.lean",
+      "sha256": "74cc09393901a7ca7c919733904637243d078a94427dbf3acb960badea30e205"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition15.lean",
+      "sha256": "eb0faa19376ce712ba9d7c330616a51774392768e345353e21b39261f9492a06"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition16.lean",
+      "sha256": "2939f44ab8a551c36e94bc3ff0eadd36a158b4886be687122ad76f794f30429f"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition17.lean",
+      "sha256": "8561868ea3f06cccaa17bb1a168e556acdd9300a26e605baad27abf410f75e79"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition18.lean",
+      "sha256": "bdf5079108855dd24d9d6b33cb21c6c505516e246bcceda71e868ae512b7b264"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition19.lean",
+      "sha256": "dfcee5430eedc5c24bcf9c6059c666fac94dc59102c2dc5a2e41bbede901cd33"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition2.lean",
+      "sha256": "b612ca3ac13cd94f4109a11d688ec67a16b80879679df1999b0ed5b2012c9d5b"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition20.lean",
+      "sha256": "8a368cb2a153f8b205c6e9537d13a1eff4e8eae2cc70b79ddce228f74a5a09e1"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition21.lean",
+      "sha256": "b8f55a623fec92897cd8c403cd1455c0c926fcb38ece99d615dbc82ba0a1531d"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition22.lean",
+      "sha256": "bbf3334b9e6aa71ea2bcc4a09facfaacda65d2bbf8b798eaaa77bf5faf001780"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition23.lean",
+      "sha256": "9d31ba615485b93e3517832cdbb8ecb9a544bffbcd60930fb5980727b7c26335"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition24.lean",
+      "sha256": "140a49eab3d9c19ae1dfb8bd827703d612c16623b64dc3e23fde67eccf25cc0e"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition25.lean",
+      "sha256": "42a8f3e15e43546f2f13e43dcee71b0c6f5fd5debc52900af61c028a074127c8"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition26.lean",
+      "sha256": "0520c11a5d44bfa5ed65b10c856f107c67152444e13caebc761c8eb442d7b0fe"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition27.lean",
+      "sha256": "6477f386af5233d3c5644097f9021c6cbf64e86ce0f9b12a9ae8b50f090444fc"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition28.lean",
+      "sha256": "307b5303f229d7914dcf6c61335c14266e669317824c8c127547ab70beb73818"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition29.lean",
+      "sha256": "3120e499b51dcbe92457606a098847ba96e7eb896cfb185d11108b085b05ede5"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition3.lean",
+      "sha256": "e60fa14174e370751b84cc9a2aa2ac98179dfc66e04e7844a616633734fc9973"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition30.lean",
+      "sha256": "2bfc770052242d4d0d421da4f77dbb1630ada3c8112130af64f077d2053885d1"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition31.lean",
+      "sha256": "39d90e0eb8e69b6746ac7c663653632cfa54f01e710156cb0e046db6f4df5d7b"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition32.lean",
+      "sha256": "13277e7f5d33258f27b8bc3fc1cea8cb74b89791dffe342784d06b867b1fe28f"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition33.lean",
+      "sha256": "a016572ad7566ec547d61a67280bfbefb89cfd531a49a7125e885d0b56d8d096"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition34.lean",
+      "sha256": "fdf954acf89cd668a7ef1f492d49c63366322c03948f5a91ccb3e98804d861d9"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition35.lean",
+      "sha256": "5310174ccda429d132c86ac73d0fd683fe69ba271fb26944b6f6956e08f45072"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition36.lean",
+      "sha256": "e04dceea930da317e0d08fe407733dd212be7ea7b7ddfc21fdaf0643ea835b17"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition37.lean",
+      "sha256": "2f17cc1c31babe7822425c534d04e60cc6540308bd1c7aa9a6b93c50a771f420"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition38.lean",
+      "sha256": "e5e77b7a4df82a6a39a18e707790965f9b5449d8e95cbbde0deb3e6184364a98"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition39.lean",
+      "sha256": "6c38728e03f953daf19b9c4f0ef58be50caed45d0489ec5eaa2c5863278afa65"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition4.lean",
+      "sha256": "8d6d02077b745f7d3f2885629b3dbedf54d5499e93d9106f5f138f7095cc8187"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition40.lean",
+      "sha256": "538fb1a36f6b4e68b6d3a9158138182bbee991a26c489aafa5a0b10768cf506f"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition41.lean",
+      "sha256": "36569fef4f79e1459c808746a279fcf79b55d9024ce31aad169bf6b0d4d44a71"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition42.lean",
+      "sha256": "7f3daf4dac07bbbc019223500f94e1926e80dc62a21911e0b9a7300129409b4a"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition43.lean",
+      "sha256": "b8190d24ffa0c0954e76c3ecd6e0f9c6f09d84b3d5bef8da89479bf3ac5f9c13"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition44.lean",
+      "sha256": "8e90ba7cb5fdc83be3d37b722b515c846c67bcec7d81c25fdc3aa7c698706fbe"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition45.lean",
+      "sha256": "2421266bfef230f2f3b731be87f259689c2496c55eb57ffcc209cf275da296eb"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition46.lean",
+      "sha256": "8b01924cc1d94f690c5671609b1119e074a30427b3dc295d6fc3af278bdc7e34"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition47.lean",
+      "sha256": "f652194d1d9d0d6c171febd580f2427cff57de8d529614be156e2d708050094f"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition48.lean",
+      "sha256": "bc75812492b386e4c44174bcba55c2b3a4c892c5994a29c482b45c145d56679e"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition49.lean",
+      "sha256": "9d8e1e4d9a17b7a7a313618ab38edd95b185912c37402db963a64e693fed0d69"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition5.lean",
+      "sha256": "9b475225e1ea468466a2684acb522ea4030b6812adf0c9ec5015bfc79405f378"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition50.lean",
+      "sha256": "b2dfd604bd3de4a4d59f672791f8eb268a7ef8a9ddb9b20b69a895cbb906bbf0"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition51.lean",
+      "sha256": "e8421485a12fd40df6b04c0846a50fa6914c974a7d6de973bee8229950838579"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition52.lean",
+      "sha256": "06cc6f9b8de6fd73a68d861c50f44c3a5ee76c454e5deac71e9fc8971333432d"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition53.lean",
+      "sha256": "3f3a6356ad5107e90013c2973b753b0983e35a355ee073a7dee65dc1e798fed4"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition54.lean",
+      "sha256": "7373328aaadabb94f67c41e2075bcf5460d91083fd2c8c9ee3f09a869fd51e53"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition55.lean",
+      "sha256": "d80009f800bef916d4910d83530987e0527ac3a7427151812ff14724f156ab7a"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition56.lean",
+      "sha256": "8e9c3aded764136f67bea2159ae4ab2ea27bac09c9c9ff5f616c79b5893cd7c7"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition57.lean",
+      "sha256": "01559cc91b4f2bc421701c4e8c3cd01bd3bb171cee07b402530d9611e7200e80"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition58.lean",
+      "sha256": "10534db92dacb72a156aa6395863b366e4384a047f84b69dfe40f4c07fb7b5dd"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition59.lean",
+      "sha256": "6a47805e0e01e59f199957ace289a0f478cd1d077045baef44c26ed21e1c8403"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition6.lean",
+      "sha256": "3fce762396c025fa1402bd346842243c4e229cb5c33f98d6b4e48e5eb55f4ce7"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition60.lean",
+      "sha256": "4411416784f1c0da172a34f6fde9d33274015041a66f1ac3068aac35d93d90c0"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition61.lean",
+      "sha256": "d042c545f112eb18fdbcb634bce1d10cc5670b040d898c615f5ec703998a94cc"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition62.lean",
+      "sha256": "f61c7435d97ac6f3246bccc0086ee3ba6344f394f3c6fea6e271a3346256da8c"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition63.lean",
+      "sha256": "38a21f494c49f06d139f08b52ccccde4b29f30ced0c8e8d4ac98ac1487715f2c"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition7.lean",
+      "sha256": "d36bf8cc0a7e8d05fb3e9ee9e3b8d06fdec010158febea55176c7f90f4bb48fb"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition8.lean",
+      "sha256": "568f67079e9cb0f25753d5dbca1a278c71b5f15bdfe3db86bfe156d6b67a20e4"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811Component2TargetPackedCondition9.lean",
+      "sha256": "74d383e4445a5bfb3b1dc302e98ff2ec68324e4eb23ecec0e2aabe62f77b5f55"
+    }
+  ],
+  "full_source_correspondence_proved": false,
+  "ann_all_proved": false
+}
