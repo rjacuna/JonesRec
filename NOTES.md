@@ -2441,3 +2441,69 @@ proofs. The costly exact degree24 solve was intentionally interrupted
 after the specialization ruled out its current ansatz. No live solve is
 left running. Need a justified denominator strategy or a source transform;
 no fixed Ahat certificate was obtained at this checkpoint.
+
+### Corrected noncommuting color composition (2026-10-02)
+
+The preceding fixed-Ahat inconsistency diagnostics used the wrong target:
+ColorStateProblem.target appended A(n+i) on the right of the accumulated
+row. For a column source state the actual transition is
+A(n+i-1) ... A(n), so the row must advance its coefficients in n and then
+multiply A(n). Matrix compatibility alone did not detect this error.
+The lesson is to check the composed operator target against direct shifted
+source evaluations, not just check each individual transition.
+
+The corrected producer passes 21 such actual finite-sum target checks, in
+addition to 33 index and 21 color transition checks. A regression uses
+noncommuting color matrices and independent numerical state evolution.
+All three state-telescoping tests pass. Four stored-Ahat windows from the
+independent braid AST also pass at A=2; they remain samples, not AnnAll.
+
+The previously inconsistent degree24 modular system now has ranks100/100.
+ahat_52_scalar_flux.py scalarizes the specialized vector certificate system
+and reconstructs a rational vector flux at v=2,N=3. It verifies the result
+in the original vector equation. This is certificate discovery only, with
+no genericity or all-index claim. The ore_algebra Factorization conversion
+and negative q-exponent indicial issues are handled locally without editing
+the installed library. The generic exact solve subsequently succeeded:
+the even degree22 ansatz gives a71x48 system; Singular solves it in155s.
+The original vector rational identity and lower endpoint are rechecked
+exactly after solving. The slower Sage solves were intentionally stopped
+after the native exact result passed independent substitution.
+Do not use the earlier failed targets as evidence against a direct source
+certificate or as a reason to require a compact-source transformation.
+
+The benchmark now also checks the transported backward target at27 regular
+cells and explicitly reports24 singular scalar-normalization cells. The
+backward channel laws are regular; scalar factorial normalization is not.
+No global combined target interpretation is inferred from those checks.
+
+ahat_52_channel_boundary.py cancels the common upper-tail factor
+v^(-3n^2-5n) [2n]!/[n]!^2. At k=n+t and color n+d, with0<=t<=d<=4,
+the remaining channel sums have at most5 terms. Exact rational algebra
+proves that the sum of these15 shifted tail terms cancels the flux at k=n.
+90 independent factorial evaluations confirm the normalization. This
+identity supplies an explicit upper-boundary certificate; its source
+normalization and Lean assembly remain obligations, not assumed AnnAll.
+
+ahat_52_channel_data.py replays the generic certificate and emits four
+rational coordinate identities. The generic rational exporter can now
+factor shared numerator content before its final polynomial check. All
+factorizations, including associated factors with opposite signs, are
+checked inside Lean. Its six tests, including kernel acceptance and
+tampering rejection, pass; the three state-certificate tests also pass.
+The first oversized algebra builds were intentionally interrupted and
+replaced by the content-factored export; these modules have not yet passed
+their full build at this checkpoint. No compiled trust is introduced.
+
+### Regular backward channel transitions proved (2026-10-02)
+
+TwistedChannelBackward derives backward color transitions directly from
+the actual first-order channel telescope and the newly added upper term.
+The two-coordinate higher-color state determines the lower-color state
+at every n,k, including support creation. back_den_ne proves that their
+denominators never vanish for generic v. Forward elimination had a zero
+coefficient at k=n+1; backward elimination removes that obstruction.
+The four headline theorems print only propext, Classical.choice and
+Quot.sound. Build passes8671 jobs. No Jones annihilation premise is used.
+The final fixed-operator algebra, full scalar source assembly and outer
+flux endpoints are still required for actual 5_2 AnnAll; 8_11 remains open.

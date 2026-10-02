@@ -5,6 +5,7 @@ This class checks matrix compatibility and never certifies a sequence by itself.
 """
 from sage.all import matrix, vector, GF, PolynomialRing, lcm
 from state_telescoping import StateProblem
+from multitelescoping import Problem
 
 
 class ColorStateProblem(StateProblem):
@@ -29,9 +30,20 @@ class ColorStateProblem(StateProblem):
         for i,a in enumerate(coefficients):
             target+=a*ratio*row
             if i+1<len(coefficients):
-                row=row*self.A.apply_map(lambda x:self.p.advance(x,i))
+                # y(n+i) = A(n+i-1) ... A(n) y(n).  Advancing
+                # the already composed row and appending A(n) preserves
+                # this order; row*A(n+i) reverses noncommuting factors.
+                row=row.apply_map(self.p.sn)*self.A
                 ratio*=self.p.advance(self.p.rn,i)
         return target,self.p.rk[0]
+
+    def backward_reference(self, order):
+        """Use the higher-color scalar/state as the common summation reference.
+
+        This is exact rational algebra. The source's backward transitions
+        and the regularity of their denominators must still be proved.
+        """
+        return BackwardColorReference(self,order)
 
     def probe_fixed(self,coefficients,degree,parameters,prime,denominators):
         """Diagnostic only; specialization never proves generic nonexistence."""
@@ -70,3 +82,31 @@ class ColorStateProblem(StateProblem):
                     matrix_shape=list(map(int,A.dimensions())),rank=int(rank),
                     augmented_rank=int(augmented),consistent=rank==augmented,
                     generic_nonexistence_certified=False,boundaries_certified=False)
+
+
+class BackwardColorReference(StateProblem):
+    def __init__(self,source,order):
+        if not isinstance(order,int) or order<0:
+            raise ValueError('nonnegative reference order required')
+        self.original=source;self.order=order
+        p=source.p
+        advance=lambda x:p.advance(x,order)
+        scalar=Problem(source.R,advance(p.rn),[advance(p.rk[0])],p.sn,p.sk)
+        super().__init__(scalar,source.M.apply_map(advance),source.coordinate)
+        inverse=source.A.inverse()
+        self.to_reference=matrix.identity(source.L,source.d)
+        ratio=source.L(1)
+        for i in range(order):
+            self.to_reference*=inverse.apply_map(lambda x:p.advance(x,i))
+            ratio*=p.advance(p.rn,i)
+        self.to_reference/=ratio
+
+    def target(self,coefficients):
+        coefficients=list(coefficients)
+        if len(coefficients)-1>self.order:
+            raise ValueError('reference color must cover every operator shift')
+        current,_=self.original.target(coefficients)
+        return current*self.to_reference,self.p.rk[0]
+
+    def transport_flux(self,flux):
+        return vector(self.L,flux)*self.to_reference

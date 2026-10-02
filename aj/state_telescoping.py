@@ -6,7 +6,7 @@ outer transition and is not covered by this reduction.
 This is a component law, not an assumed annihilator for the output sequence.
 Only interior algebra is checked here; finite support and endpoints are separate.
 """
-from sage.all import matrix, vector, lcm
+from sage.all import matrix, vector, lcm, PolynomialRing
 
 
 class StateProblem:
@@ -44,14 +44,20 @@ class StateProblem:
         target,rho=self.target(coefficients)
         return self.difference(flux,rho)==target
 
-    def search_fixed(self, coefficients, degree, denominators=None):
+    def search_fixed(self, coefficients, degree, denominators=None, monomial_step=1,
+                     linear_solver='sage'):
         if degree<0: raise ValueError('nonnegative degree required')
+        if not isinstance(monomial_step,int) or monomial_step<1:
+            raise ValueError('positive monomial step required')
+        if linear_solver not in ('sage','singular'):
+            raise ValueError('unknown exact linear solver')
         coefficients=list(map(self.K,coefficients));target,rho=self.target(coefficients)
         rel,_=self.p.relative(len(coefficients)-1)
         ds=denominators or [lcm([x.denominator() for x in rel])]*self.d
         if len(ds)!=self.d or any(not d for d in ds):
             raise ValueError('one nonzero denominator per state coordinate required')
-        V=self.R.gen();bases=[[self.L(V**j)/d for j in range(degree+1)] for d in ds]
+        exponents=range(0,degree+1,monomial_step)
+        V=self.R.gen();bases=[[self.L(V**j)/d for j in exponents] for d in ds]
         cols=[]
         for s,basis in enumerate(bases):
             for b in basis:
@@ -64,14 +70,27 @@ class StateProblem:
             set(rhs[s].dict()).union(*(set(col[s].dict()) for col in polys)))]
         A=matrix(self.K,[[col[s].dict().get(e,0) for col in polys] for s,e in support])
         v=vector(self.K,[rhs[s].dict().get(e,0) for s,e in support])
-        try: solution=A.solve_right(v)
-        except ValueError: return None
+        if linear_solver=='sage':
+            try: solution=A.solve_right(v)
+            except ValueError: return None
+        else:
+            # Singular does elimination over the same exact rational
+            # coefficient field in native code. Free coordinates are set
+            # to zero; the matrix equation is checked independently below.
+            U=PolynomialRing(self.K,names=tuple(f'u{i}' for i in range(A.ncols())))
+            variables=U.gens()
+            equations=[sum((c*x for c,x in zip(row,variables)),U(0))-b
+                       for row,b in zip(A.rows(),v)]
+            G=U.ideal(equations).groebner_basis()
+            if any(g.is_constant() and g for g in G): return None
+            solution=vector(self.K,[x.reduce(G).constant_coefficient() for x in variables])
         if A*solution!=v: raise ArithmeticError('state linear verification failed')
-        width=degree+1
+        width=len(exponents)
         flux=[sum(c*b for c,b in zip(solution[s*width:(s+1)*width],basis))
               for s,basis in enumerate(bases)]
         if not self.verify(coefficients,flux):
             raise ArithmeticError('state rational verification failed')
         return dict(coefficients=coefficients,flux=flux,matrix_shape=A.dimensions(),
+                    linear_solver=linear_solver,monomial_step=monomial_step,
                     status='fixed_operator_state_interior_identity',boundaries_certified=False,
                     source_state_law_certified=False,source_color_invariance_certified=False)
