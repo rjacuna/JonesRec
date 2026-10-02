@@ -549,3 +549,23 @@ integer, preserving original encodings and source guards:8 nontrivial
 scales among384 terms, scales1/2/8. Independent scaling/cross/zero checks
 pass and numerator tampering rejects. This repair does not identify the
 restricted quotient with the full source; omitted forcing remains explicit.
+
+### Literal operator payload export (2026-10-03)
+
+certificate_operator_lean_payload.py is a generic producer for stored sparse
+Ore coefficient JSON. It retains every original integer coefficient and
+encodes q/Q exponents reversibly, with typed128-term chunks for elaboration.
+An independent decoder reads the actual emitted Lean literals and reconstructs
+the original rows. Negative q exponents and an empty intermediate E coefficient
+are exercised by a small generated fixture; its Lean coefficient/action
+normalization proofs pass, and changing one literal coefficient is detected.
+
+For the unchanged raw8_11 Ahat, max_q=957 and max_Q=144 give W=v²,H=N²
+exponents957-e,144-j and restoring factor v⁻¹⁹¹⁴N⁻²⁸⁸. All457100 rows
+are retained in fourteen coefficient modules and one fixed-operator module,
+11.77MB total. The generic Lean normalization is proved for any sequence;
+it assumes neither annihilation nor a residual recurrence. The complete
+raw payload build is queued after the104 closed-incident identities,
+before the old component3 queue, retaining two heavy kernel workers.
+Preparation/readback and the checked small fixture do not certify the full
+payload build or all-index annihilation. No maturity release is claimed.
