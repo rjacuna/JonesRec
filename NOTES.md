@@ -2566,3 +2566,36 @@ alone after suspending the competing checks; it exceeded23 CPU minutes and
 aj/CERTIFICATE_LEAN_AUDIT.md for the generic source/rewrite/operator/boundary
 artifact chain and proof-performance plan. Actual5_2 and8_11 AnnAll remain
 unfinished. This is a tested untagged Lean checkpoint, not a release.
+
+### Direct symbolic-index kernel experiment on actual 5_2 (2026-10-02)
+
+aj/bench/naive_52_kernel.py now makes the previously untested naive route
+reproducible. It reads all262 terms of the stored order-four Ahat, proves
+each coefficient factorization against the literal stored polynomial, and
+identifies its residual with PolyAction.act on the actual braid-defined
+Jones sequence using TwistedSource52.jones_channel_source. The convention is
+F(n)=J(n+1), QF(n)=q^n F(n), q=A^-4. The operator digest is
+4cc545dc410b7f8837a2caa2ed38b2ee1c5e9c932553859802c433ac7226d921.
+The source identification passes the kernel (23.27s wall); its printed
+axioms are only propext, Classical.choice and Quot.sound. This identifies
+the target, and does not prove its value is zero.
+
+The direct unfolding/ring_nf attempt with n symbolic takes20.36s wall,
+including1.722s inside the normalization tactics, and leaves an unsolved
+goal with variable-length shifted and nested sums. Two stronger attempts,
+expanding shifted sum bounds and additionally unfolding quantum factorials,
+each reach the180s wall limit. A separate n=0 control with q still symbolic
+takes122.79s and leaves rational expressions with uncanceled inverse atoms;
+it has not been accepted and gives no all-index evidence. These outcomes
+measure these specific tactics, not an impossibility theorem for a direct
+symbolic proof. In particular the quick direct attempt is missing sum
+identities, not blocked by slow elementary ring normalization alone.
+
+The benchmark records source/probe digests, outcomes and child Lean RSS.
+After a process-group timeout, /usr/bin/time can report lake's RSS rather
+than Lean's; its number must not be attributed to the child in those cases.
+Generated unsuccessful proof attempts and detailed logs remain under
+out/naive_52_kernel, outside the proof library. No telescoping certificate,
+auxiliary recurrence, finite-window propagation, modular checker,
+native_decide or new axiom is used in this experiment. Actual5_2 AnnAll
+remains open. This is a solver diagnostic checkpoint, without a release tag.
