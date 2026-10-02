@@ -25,6 +25,25 @@ class MultiTelescoping(unittest.TestCase):
         self.assertFalse(result['boundaries_certified'])
         bad=list(result['coefficients']);bad[0]+=1
         self.assertFalse(self.p.verify(bad,result['certificates']))
+    def test_fixed_operator_flux_and_independent_check(self):
+        result=self.p.search_fixed([1],0)
+        self.assertIsNotNone(result)
+        self.assertEqual(result['coefficients'],[1])
+        self.assertTrue(self.p.verify([1],result['certificates']))
+        self.assertFalse(result['boundaries_certified'])
+        self.assertFalse(self.p.verify([2],result['certificates']))
+
+    def test_fixed_operator_zero_and_failed_ansatz(self):
+        q,Q=self.B.gens()
+        p=Problem(self.R,Q,[1,1],self.p.sn,self.p.sk)
+        result=p.search_fixed([Q,-1],0)
+        self.assertTrue(result['pointwise_interior_zero'])
+        self.assertTrue(p.verify([Q,-1],result['certificates']))
+        self.assertFalse(result['boundaries_certified'])
+        self.assertIsNone(p.search_fixed([Q,-2],0))
+        for coefficients in ([],[0],[self.R.gen(0)]):
+            with self.assertRaises(ValueError): p.search_fixed(coefficients,0)
+
     def test_bad_dimensions(self):
         self.assertFalse(self.p.verify([1],[1]))
 

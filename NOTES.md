@@ -1,5 +1,65 @@
 # Notes
 
+## Direct symbolic residual route, with fixed operators (2026-10-02)
+
+The user redirected certification toward proving Ahat J(n)=0 and Hhat C(k)=0
+symbolically from the source. A completed direct identity would bypass the
+astronomical numerical cutoff. The source expressions already retain symbolic
+color/index; no input Jones/C annihilator or residual recurrence is needed.
+They are finite sums, so symbolic zero must include sum cancellations and
+moving boundaries, not just a rational identity in the interior.
+
+Added Problem.search_fixed in aj/multitelescoping.py: supplied operator
+coefficients are fixed in the summation-independent coefficient field. Only
+certificate/flux coefficients are unknown, with an inhomogeneous linear solve
+and independent exact rational substitution afterward. A pointwise-interior
+zero has an immediate fast path. A failed degree/denominator ansatz does not
+prove non-annihilation. Every result retains boundaries_certified=False.
+Two new tests distinguish exact zero, nontrivial flux, corrupted operator,
+failed constant-flux ansatz and illegal summation-dependent coefficients;
+all nine multitelescoping tests pass.
+
+The saved 8_9 Habiro e17/z18 LOCAL identity, with A and three other source
+parameters left symbolic, verifies in 0.080 s. Fixing its previously found
+order-three operator and supplying its known denominator/numerator support
+recovers an exact certificate in 0.221 s (9x6 system, numerator degree20,
+six support terms). This is not a fresh-discovery benchmark and is not a
+full Hhat certificate. Replay:
+  sage -python aj/bench/fixed_symbolic_certificate.py --solve
+
+Hhat has an especially useful factorization before source elimination:
+  C(k)=sum_i w(k,i) J(i+1).
+Hhat shifts k, hence only w changes; keep the entire Jones source shared.
+Put Q=q^k, Z=q^i, q=A^-4. On overlapping nonzero support,
+  w(k+1,i)/w(k,i) = -q^2 Q Z / ((Z-q Q)*(1-q^3 Q Z)).
+For H=sum_b h_b(q,Q) E^b of order r, clear the denominator
+  D_r=prod_{s=0}^{r-1}(Z-q^(s+1)Q)*(1-q^(s+3)QZ).
+The weighted numerator is
+  W_H=sum_b h_b(q,Q)*(-1)^b*q^(b*(b+3)/2)*Q^b*Z^b
+      *prod_{s=b}^{r-1}(Z-q^(s+1)Q)*(1-q^(s+3)QZ).
+Its Z-degree is at most2r. This combines every H shift without copying the
+Jones source or evaluating any Jones value. It is an interior/cleared-kernel
+algebra identity; support endpoints require the actual cleared kernel laws.
+Never divide by D_r at its zeros and discard those cases.
+
+aj/hhat_kernel_residual.py profiles this reduction over GF(p)[Z], specializing
+q,Q only. For stored 8_9 Hhat, 245684 input terms reduce to a degree22
+numerator/denominator in 1.208 s at p=8388593,q=2,Q=3. The numerator is nonzero:
+it cannot simply be declared pointwise zero before summing against J(i+1).
+That is NOT a rejection of Hhat C; source-sum cancellations remain essential.
+Two tests independently compare the ratio against quantum-factorial weights
+and the cleared numerator against direct shifted-weight evaluation.
+
+Next complete certificate target: prove the weighted Jones-source sum zero
+for this fixed Hhat using local recoupling/sum identities, retaining exact
+support/boundary corrections. Learn sparse flux support/denominators modularly,
+reconstruct with the existing CRT engine, then check cleared algebra exactly
+and export kernel proofs (L9 packed arithmetic where it helps). Use the proved
+Lean source recipes for identification; Python-source sample agreement alone
+cannot bridge to the formal sequence. The Ahat analogue shifts the color in
+all source factors and should retain a shared source DAG and cached local
+shift ratios. No full Hhat/Ahat symbolic annihilation proof is claimed here.
+
 ## Habiro quantitative bridge and cutoff cost audit (2026-10-02)
 
 The sufficient numerical upper cutoffs for 8_9 Ahat and Hhat are NOT finished.
