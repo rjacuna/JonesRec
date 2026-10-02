@@ -49,7 +49,8 @@ def degree(encoded, r):
     return [max([0] + [int(e[i]) for e, a, _ in encoded if int(a)]) for i in range(r)]
 
 
-def export(identity, variables, source_sha, output, backend):
+def export(identity, variables, source_sha, output, backend,
+           namespace="JonesRec.Ore.Check.A811Quotient"):
     label = f"{identity['direction'].upper()}{identity['component']}"
     m, r = len(identity["terms"]), len(variables)
     polys = [identity["denominator"], *identity["cleared_integer_polynomials"]]
@@ -112,7 +113,7 @@ import Mathlib.Tactic.FinCases
 Portable input SHA256: {source_sha}
 Formal variable order: {', '.join(variables[j] for j in order)}.
 No sequence annihilation or boundary assertion follows from this module. -/
-namespace JonesRec.Ore.Check.A811Quotient.{label}
+namespace {namespace}.{label}
 open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
@@ -148,7 +149,7 @@ theorem algebra {{K : Type*}} [Field K] (xs : Fin {size} → K)
     (cross_zero xs) (cleared_sum_zero xs)
 
 #print axioms algebra
-end JonesRec.Ore.Check.A811Quotient.{label}
+end {namespace}.{label}
 """
     output.mkdir(parents=True, exist_ok=True)
     target = output / f"{label}.lean"
@@ -165,6 +166,8 @@ def main():
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--identity", help="For example k2_0; omit to export all six")
     parser.add_argument("--backend", choices=("ring", "packed"), default="ring")
+    parser.add_argument("--namespace", default="JonesRec.Ore.Check.A811Quotient",
+                        help="Namespace for the generated algebra theorems")
     args = parser.parse_args()
     raw = args.input.read_bytes()
     artifact = json.loads(raw)
@@ -175,7 +178,7 @@ def main():
     if not selected:
         raise ValueError("Requested identity is absent")
     print(json.dumps([export(i, artifact["variables"], hashlib.sha256(raw).hexdigest(),
-                             args.output, args.backend) for i in selected], indent=2))
+                             args.output, args.backend, args.namespace) for i in selected], indent=2))
 
 
 if __name__ == "__main__":

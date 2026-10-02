@@ -2891,3 +2891,28 @@ algebra identities suitable for bounded modular lifting; the coefficients
 of Ahat alone would not bound the variable-length AhatF(n) residual.
 Characteristic-zero fixed-target closure, all sixteen state components and
 complete boundary assembly remain open. No unfinished AnnAll release tag.
+
+### Kernel-checked scalar zero-orbit map (2026-10-03)
+
+The third scalar quotient's universal correction has the form
+B=C*(1/X3-1/(v^2*N^2)). Its eight unit-row identities have64 coordinate
+equations over QQ(v,N,X3). The zero-pole constraint has rank6 in the solver,
+leaving a two-dimensional admissible row space; that rank calculation is
+not a Lean minimality theorem. The64 rational identities themselves now
+have kernel proofs under explicit original and common denominator guards.
+The clearing cross-identities use ring, and the cleared sums use the packed
+kernel checker. The joint64-module build passes8829 jobs, with only standard
+axioms in every algebra headline. A perturbed cleared numerator fails both
+the zero-sum check and its clearing cross-identity.
+
+Reproducer: aj/bench/certificate_811_lean_quotient.py now accepts --namespace;
+the original six quotient modules remain byte-for-byte reproducible. New
+tracked fixture: aj/bench/fixtures/8_11_axis3_zero_orbit.json, SHA256
+2fd4418890949263fc7955ca9bec9d0cae5d1c1b2357bf24149dc142d8a55781.
+All64 generated modules in Ore/Check/Ann/A811ZeroOrbit reproduce exactly
+from this fixture and remain outside the umbrella, like other concrete
+checks. Upstream false export/AnnAll flags are preserved; Lean's independent
+proof is the authority for these algebra identities only. The fixed Ahat
+has not yet been proved to satisfy this universal map's coefficient
+conditions in characteristic zero. Full-state identification, regularity
+at support faces and finite boundary assembly remain required.
