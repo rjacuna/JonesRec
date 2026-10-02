@@ -226,6 +226,117 @@ theorem a2_ne (positive : Bool) (v : K) [Ore.QGeneric v] (n k : ℕ) :
   all_goals
     apply_rules [mul_ne_zero,pow_ne_zero,neg_ne_zero.mpr]
 
+noncomputable def b0 (positive : Bool) (v V : K) : K :=
+  if positive then v*(v^2*V^2-1) else v
+noncomputable def b1 (positive : Bool) (v V : K) : K :=
+  if positive then (v^2-1)^2 else V^2*(v^2-1)^2
+noncomputable def firstCoefficient (positive : Bool) (v V D : K) : K :=
+  if positive then D^(-3 : ℤ)/V*(D^2-1) else -v^4*V^3*D^3
+noncomputable def firstFlux (positive : Bool) (v : K) (k j : ℕ) : K :=
+  weight positive v j*qfac v (j+k)*rf v ((j : ℤ)-k-1)*
+    firstCoefficient positive v (v^k) (v^j)
+
+/-- First-order telescope supplies the missing boundary-coordinate relation. -/
+theorem first_scalar (positive : Bool) (v V D : K)
+    (hv : v ≠ 0) (hV : V ≠ 0) (hD : D ≠ 0) (hd : v-v⁻¹ ≠ 0) :
+    Q v (v*D^2)*(b0 positive v V+b1 positive v V*Q v (v*D*V)*Q v (D/V)) =
+      shiftWeight positive v D*Q v (v*D*V)*firstCoefficient positive v V (v*D) -
+        Q v (D/V)*firstCoefficient positive v V D := by
+  have hv2 : v^2-1 ≠ 0 := by
+    intro hz
+    apply hd
+    field_simp
+    linear_combination hz
+  cases positive <;>
+    simp only [b0,b1,shiftWeight,firstCoefficient,Bool.false_eq_true,
+      ↓reduceIte,zpow_neg,Q] <;>
+    field_simp [hv,hV,hD,hd] <;> ring_nf <;> field_simp [hv2] <;> ring
+
+theorem first_scalar_indices (positive : Bool) (v : K) [Ore.QGeneric v] (k j : ℕ) :
+    qn v (2*(j : ℤ)+1)*(b0 positive v (v^k)+
+      b1 positive v (v^k)*qn v ((j : ℤ)+k+1)*qn v ((j : ℤ)-k)) =
+    shiftWeight positive v (v^j)*qn v ((j : ℤ)+k+1)*
+      firstCoefficient positive v (v^k) (v^(j+1)) -
+        qn v ((j : ℤ)-k)*firstCoefficient positive v (v^k) (v^j) := by
+  have hv : v ≠ 0 := Ore.QGeneric.ne_zero
+  have hd : v-v⁻¹ ≠ 0 := by
+    intro hz
+    have hh := quantum_generic v 1 1 (by omega) (by omega)
+    simp [qn,hz] at hh
+  have hp := qn_sum_nat v hv j k 1
+  have hm := qn_difference_nat v hv j k 0
+  norm_num at hp hm
+  have hpow : v^(j+1)=v*v^j := by rw [pow_succ]; ring
+  rw [qn_double_nat v hv,hp,hm,hpow]
+  exact first_scalar positive v (v^k) (v^j) hv (pow_ne_zero _ hv) (pow_ne_zero _ hv) hd
+
+theorem first_pointwise (positive : Bool) (v : K) [Ore.QGeneric v] (k j : ℕ) :
+    b0 positive v (v^k)*term positive v k j +
+      b1 positive v (v^k)*term positive v (k+1) j =
+      firstFlux positive v k (j+1)-firstFlux positive v k j := by
+  have hv : v ≠ 0 := Ore.QGeneric.ne_zero
+  have hs := first_scalar_indices positive v k j
+  rw [term_k_succ]
+  unfold term firstFlux
+  rw [weight_succ positive v hv]
+  rw [show j+1+k=(j+k)+1 by omega,qfac_succ]
+  simp only [Nat.cast_add,Nat.cast_one]
+  rw [show (j : ℤ)+1-k-1=(j : ℤ)-k by ring,
+    show (j : ℤ)-k-1=((j : ℤ)-k)-1 by ring,rf_prev]
+  linear_combination (weight positive v j*qfac v (j+k)*rf v ((j : ℤ)-k))*hs
+
+theorem first_flux_zero (positive : Bool) (v : K) (k : ℕ) :
+    firstFlux positive v k 0 = 0 := by
+  unfold firstFlux
+  rw [rf_of_neg v (by omega),mul_zero,zero_mul]
+
+/-- Actual finite sums satisfy the first-order boundary relation globally. -/
+theorem first_recurrence (positive : Bool) (v : K) [Ore.QGeneric v] (n k : ℕ) :
+    b0 positive v (v^k)*source positive v n k +
+      b1 positive v (v^k)*source positive v n (k+1) = firstFlux positive v k (n+1) := by
+  calc
+    _ = ∑ j ∈ Finset.range (n+1),
+        (b0 positive v (v^k)*term positive v k j +
+          b1 positive v (v^k)*term positive v (k+1) j) := by
+      simp only [source,Finset.sum_add_distrib,Finset.mul_sum]
+    _ = ∑ j ∈ Finset.range (n+1),
+        (firstFlux positive v k (j+1)-firstFlux positive v k j) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      exact first_pointwise positive v k j
+    _ = firstFlux positive v k (n+1)-firstFlux positive v k 0 := by
+      have ht := Finset.sum_range_sub' (fun j => -firstFlux positive v k j) (n+1)
+      simpa only [neg_sub_neg] using ht
+    _ = _ := by rw [first_flux_zero,sub_zero]
+
+theorem first_flux_boundary (positive : Bool) (v : K) [Ore.QGeneric v] (k j : ℕ) :
+    firstFlux positive v k j*qn v (2*(j : ℤ)+1) =
+      term positive v k j*qn v ((j : ℤ)-k)*firstCoefficient positive v (v^k) (v^j) := by
+  unfold firstFlux term
+  rw [show (j : ℤ)-k-1=((j : ℤ)-k)-1 by ring,rf_prev]
+  ring
+
+noncomputable def boundaryCoefficient (positive : Bool) (v : K) (n k : ℕ) : K :=
+  qn v ((n : ℤ)+1-k)*firstCoefficient positive v (v^k) (v^(n+1))
+
+/-- A cleared outer transition is valid even when its coefficient vanishes.
+It does not divide at the support-creation edge k=n+1. -/
+theorem color_relation (positive : Bool) (v : K) [Ore.QGeneric v] (n k : ℕ) :
+    boundaryCoefficient positive v n k*source positive v (n+1) k =
+      boundaryCoefficient positive v n k*source positive v n k +
+      qn v (2*((n : ℤ)+1)+1) *
+        (b0 positive v (v^k)*source positive v n k +
+          b1 positive v (v^k)*source positive v n (k+1)) := by
+  have hb := first_flux_boundary positive v k (n+1)
+  rw [← first_recurrence positive v n k] at hb
+  rw [source_n_succ]
+  unfold boundaryCoefficient
+  simp only [Nat.cast_add,Nat.cast_one] at hb
+  linear_combination -hb
+
+#print axioms color_relation
+#print axioms first_recurrence
+#print axioms first_scalar
 #print axioms recurrence
 #print axioms a2_ne
 #print axioms scalar

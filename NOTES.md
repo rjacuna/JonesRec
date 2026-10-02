@@ -2386,3 +2386,24 @@ All printed source/certificate headlines have only propext, Classical.choice
 and Quot.sound. This is a proved source recurrence, not a premise about J
 or the guessed Ahat. Connecting the combined channel state to the fixed
 Ahat and proving its final source action/boundaries remain unfinished.
+
+### First-order boundary and cleared color relations (2026-10-02)
+
+TwistedChannel.first_recurrence supplies the boundary-coordinate relation
+independently by a first-order telescope. For e, b0=v(v^2 V^2-1),
+b1=(v^2-1)^2; for c, b0=v, b1=V^2(v^2-1)^2. It proves globally
+
+    b0 Z(n,k)+b1 Z(n,k+1)=firstFlux(k,n+1).
+
+The regular first fluxes use the same W and reciprocal-factorial support:
+
+    e: W_e D^-3/V (D^2-1) [j+k]! rf(j-k-1)
+    c: -W_c v^4 V^3 D^3 [j+k]! rf(j-k-1).
+
+first_flux_boundary connects them to the actual upper summand.
+color_relation combines this with source_n_succ into a cleared outer law
+valid for all n,k. It never divides by the transition coefficient, which
+vanishes at the support-creation edge k=n+1. Thus the formal theorem includes
+that edge even though a rational matrix transition does not determine the
+newly created value there. Build of TwistedChannel passes 8670 jobs, with
+only propext, Classical.choice and Quot.sound in all printed headlines.
