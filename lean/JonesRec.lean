@@ -65,6 +65,8 @@ import JonesRec.Recon.Wang
 import JonesRec.Recon.ModularIdentity
 import JonesRec.Recon.PolynomialCircuit
 import JonesRec.Recon.PackedModularCircuit
+import JonesRec.Recon.RationalCircuit
+import JonesRec.Recon.ClearedRationalIdentity
 import JonesRec.Recon.Pipeline
 import JonesRec.Recon.KnotMerge
 import JonesRec.Recon.CutOpen

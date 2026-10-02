@@ -2730,3 +2730,37 @@ axes and 15 state components remain, and support regularization/boundaries
 still need proofs. No symbolic right factor or all-index annihilation is
 inferred from the specialized order-12 scalar candidate. The goal remains
 actual 8_11 AnnAll, without a release tag for an unfinished capability.
+
+### Rational identity domains and Wang lifting (2026-10-03)
+
+Recon.RationalCircuit now lowers a rational expression tree to integer
+polynomial numerator/denominator circuits and proves the evaluation identity
+under recursive Regular: every inverse argument in the original expression
+must be nonzero. Its eq_of_check combines this lowering with the existing
+kernel packed modular polynomial checker. A proved counterexample shows why
+nonzero final denominators alone are insufficient: at x=0, (1/x+1)^-1=1
+but x/(1+x)=0 in Lean's total field semantics, although their cleared cross
+identity is zero. RationalCircuitCheck kernel-checks the rational identity
+on its regular domain and rejects the internal pole.
+
+Recon.ClearedRationalIdentity verifies a producer's proposed common
+denominator separately for each term. It requires both original and common
+denominators nonzero, checks num_i*common=cleared_i*den_i, then uses the
+zero cleared sum. Its packed-check wrapper permits independent degree and
+coefficient budgets for each cross identity. This avoids expanding a product
+of every original denominator; neither the clearing proposal nor source
+regularity is trusted. No recurrence or residual-annihilation premise occurs.
+The full umbrella and rational regression build passes 9164 jobs.
+
+Wang's existing ratModEq_unique proves scalar rational reconstruction
+uniqueness under 2*N*D<M; it does not prove symbolic identity from one q-value
+per prime. Recon.ModularIdentity already proves the necessary zero-lifting
+theorem: clear to an integer H(q,Q,...) with coefficient bound B and q-degree
+at most d; retain Q and other parameters formally; check more than d distinct
+q-values per prime and product(primes)>B. The root bound recovers the full
+modular polynomial, and CRT gives H=0. For the solver's coordinates, N=v^n
+must likewise remain formal. Interpreting Q only as g^n in a finite field can
+hide Q^L-1 when every tested p-1 divides L, even for every natural n.
+Operator coefficient bounds alone do not bound a variable-length sequence
+residual; a justified bounded symbolic residual or finite certificate is
+still required. No release tag accompanies this algebra infrastructure.
