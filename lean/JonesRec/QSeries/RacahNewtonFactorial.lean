@@ -86,6 +86,121 @@ theorem poch_factorial (v : K) (hv : v ≠ 0)
   have h := poch_qn_product v hv hd 1 k
   simpa only [mul_one, add_comm, qfac_product] using h
 
+theorem linear_power_product (v : K) (hv : v ≠ 0) (h : ℤ) (k : ℕ) :
+    (∏ j ∈ Finset.range k, v^(-((2 : ℤ)*j+h))) =
+      v^(-((k : ℤ)^2+(h-1)*k)) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.prod_range_succ, ih, ← zpow_add₀ hv]
+    congr 1
+    push_cast
+    ring
+
+theorem odd_power_product (v : K) (hv : v ≠ 0) (k : ℕ) :
+    (∏ j ∈ Finset.range k, v^(-((2 : ℤ)*j+1))) = v^(-((k : ℤ)^2)) := by
+  simpa using linear_power_product v hv 1 k
+
+theorem paired_power_product_offset (v : K) (hv : v ≠ 0) (c k : ℕ) (h : ℤ) :
+    (∏ j ∈ Finset.range k, v^(-(-(c : ℤ)+j))) *
+      (∏ j ∈ Finset.range k, v^(-((c : ℤ)+h+j))) =
+        v^(-((k : ℤ)^2+(h-1)*k)) := by
+  rw [← Finset.prod_mul_distrib]
+  calc
+    _ = ∏ j ∈ Finset.range k, v^(-((2 : ℤ)*j+h)) := by
+      apply Finset.prod_congr rfl
+      intro j _
+      rw [← zpow_add₀ hv]
+      congr 1
+      ring
+    _ = _ := linear_power_product v hv h k
+
+/-- Paired Newton products have the same unit for every channel label. -/
+theorem paired_power_product (v : K) (hv : v ≠ 0) (c k : ℕ) :
+    (∏ j ∈ Finset.range k, v^(-(-(c : ℤ)+j))) *
+      (∏ j ∈ Finset.range k, v^(-((c : ℤ)+1+j))) = v^(-((k : ℤ)^2)) := by
+  simpa using paired_power_product_offset v hv c k 1
+
+/-- Exact cleared factorial form of a channel's two Newton products. -/
+theorem paired_poch_factorial (v : K) (hv : v ≠ 0)
+    (hd : v-v⁻¹ ≠ 0) (c k : ℕ) (hk : k ≤ c) :
+    poch (v^(-2 : ℤ)) (v^(2*(c : ℤ))) k *
+      poch (v^(-2 : ℤ)) (v^(-2*((c : ℤ)+1))) k * qfac v (c-k) =
+        (-1)^k*(v-v⁻¹)^(2*k)*v^(-((k : ℤ)^2))*qfac v (c+k) := by
+  rw [show (2 : ℤ)*c = -2*(-(c : ℤ)) by ring,
+    poch_qn_product v hv hd, poch_qn_product v hv hd]
+  have hr := rising_qfac v c k
+  have hf := falling_qfac v c k hk
+  have hp := paired_power_product v hv c k
+  have hpair :
+      (∏ j ∈ Finset.range k, qn v (-(c : ℤ)+j)) *
+      (∏ j ∈ Finset.range k, qn v ((c : ℤ)+1+j)) * qfac v (c-k) =
+        (-1)^k*qfac v (c+k) := by
+    calc
+      _ = (∏ j ∈ Finset.range k, qn v ((c : ℤ)+1+j)) *
+          ((∏ j ∈ Finset.range k, qn v (-(c : ℤ)+j))*qfac v (c-k)) := by ring
+      _ = _ := by
+        rw [hf]
+        rw [show (∏ j ∈ Finset.range k, qn v ((c : ℤ)+1+j)) =
+          (∏ j ∈ Finset.range k, qn v ((c : ℤ)+j+1)) by
+            apply Finset.prod_congr rfl
+            intro j _
+            congr 1
+            ring]
+        rw [mul_left_comm, hr]
+  rw [show (v-v⁻¹)^(2*k) = (v-v⁻¹)^k*(v-v⁻¹)^k by
+    rw [show 2*k=k+k by omega, pow_add]]
+  calc
+    _ = ((v-v⁻¹)^k*(v-v⁻¹)^k) *
+        ((∏ j ∈ Finset.range k, v^(-(-(c : ℤ)+j))) *
+          (∏ j ∈ Finset.range k, v^(-((c : ℤ)+1+j)))) *
+        ((∏ j ∈ Finset.range k, qn v (-(c : ℤ)+j)) *
+          (∏ j ∈ Finset.range k, qn v ((c : ℤ)+1+j)) * qfac v (c-k)) := by ring
+    _ = _ := by rw [hp, hpair]; ring
+
+/-- The pair in the Newton denominator has offset two rather than one. -/
+theorem denominator_pair_factorial (v : K) (hv : v ≠ 0)
+    (hd : v-v⁻¹ ≠ 0) (n k : ℕ) (hk : k ≤ n) :
+    poch (v^(-2 : ℤ)) (v^(2*(n : ℤ))) k *
+      poch (v^(-2 : ℤ)) (v^(-2*((n : ℤ)+2))) k *
+        qfac v (n-k)*qfac v (n+1) =
+      (-1)^k*(v-v⁻¹)^(2*k)*v^(-((k : ℤ)^2+k))*qfac v n*qfac v (n+k+1) := by
+  rw [show (2 : ℤ)*n = -2*(-(n : ℤ)) by ring,
+    poch_qn_product v hv hd, poch_qn_product v hv hd]
+  have hr := rising_qfac v (n+1) k
+  have hf := falling_qfac v n k hk
+  have hp := paired_power_product_offset v hv n k 2
+  simp only [Nat.cast_add, Nat.cast_one] at hr
+  have hpair :
+      (∏ j ∈ Finset.range k, qn v (-(n : ℤ)+j)) *
+      (∏ j ∈ Finset.range k, qn v ((n : ℤ)+2+j)) *
+        qfac v (n-k)*qfac v (n+1) = (-1)^k*qfac v n*qfac v (n+k+1) := by
+    calc
+      _ = ((∏ j ∈ Finset.range k, qn v (-(n : ℤ)+j))*qfac v (n-k)) *
+          ((∏ j ∈ Finset.range k, qn v ((n : ℤ)+2+j))*qfac v (n+1)) := by ring
+      _ = _ := by
+        rw [hf]
+        rw [show (∏ j ∈ Finset.range k, qn v ((n : ℤ)+2+j)) =
+          (∏ j ∈ Finset.range k, qn v ((n : ℤ)+1+j+1)) by
+            apply Finset.prod_congr rfl
+            intro j _
+            congr 1
+            ring]
+        rw [hr]
+        rw [show n+1+k=n+k+1 by omega]
+  rw [show (v-v⁻¹)^(2*k) = (v-v⁻¹)^k*(v-v⁻¹)^k by
+    rw [show 2*k=k+k by omega, pow_add]]
+  calc
+    _ = ((v-v⁻¹)^k*(v-v⁻¹)^k) *
+        ((∏ j ∈ Finset.range k, v^(-(-(n : ℤ)+j))) *
+          (∏ j ∈ Finset.range k, v^(-((n : ℤ)+2+j)))) *
+        ((∏ j ∈ Finset.range k, qn v (-(n : ℤ)+j)) *
+          (∏ j ∈ Finset.range k, qn v ((n : ℤ)+2+j)) *
+            qfac v (n-k)*qfac v (n+1)) := by ring
+    _ = _ := by rw [hp, hpair]; norm_num; ring
+
+#print axioms denominator_pair_factorial
+#print axioms paired_poch_factorial
 #print axioms poch_qn_product
 #print axioms poch_factorial
 #print axioms rising_qfac

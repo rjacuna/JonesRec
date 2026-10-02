@@ -1,5 +1,6 @@
 import JonesRec.Holonomic.RacahSource52
 import JonesRec.Engine.RacahNewtonExpansion
+import JonesRec.QSeries.RacahNewtonFactorialTerm
 /-! The actual 5_2 braid source in the proved Newton basis. This source
 identity still precedes the twisted-sum Gaussian transformation. -/
 namespace JonesRec.Holonomic.NewtonSource52
@@ -66,6 +67,51 @@ theorem jones_source (n : ℕ) :
   intro e he
   exact summand_eq n y e hy he
 
+noncomputable def factorialSummand (n y e : ℕ) : RatFunc ℚ :=
+  ((∑ k ∈ Finset.range (min (y/2) (e/2)+1),
+      (-1)^k * QSeries.qfac (RatFunc.X^2) (y/2+k) *
+      QSeries.qfac (RatFunc.X^2) (e/2+k) *
+      QSeries.qfac (RatFunc.X^2) (n-k) * QSeries.qfac (RatFunc.X^2) (n+1) /
+      (QSeries.qfac (RatFunc.X^2) (y/2-k) * QSeries.qfac (RatFunc.X^2) (e/2-k) *
+        (QSeries.qfac (RatFunc.X^2) k)^2 * QSeries.qfac (RatFunc.X^2) n *
+        QSeries.qfac (RatFunc.X^2) (n+k+1))) *
+    (twist RatFunc.X n n e true)^2 * loop RatFunc.X e * loop RatFunc.X y) /
+    (loop RatFunc.X n * (twist RatFunc.X n n y true)^3)
+
+/-- All-color factorial conversion of each admissible actual source pair. -/
+theorem summand_factorial (n y e : ℕ) (hy : y ∈ chY n n n) (he : e ∈ chE n n n) :
+    summand n y e = factorialSummand n y e := by
+  have hY := (mem_chY.mp hy).1
+  have hE := mem_chE.mp he
+  have hc : y/2 ≤ n := by omega
+  have hd : e/2 ≤ n := by omega
+  letI : Ore.QGeneric ((RatFunc.X : RatFunc ℚ)^2) := generic_power RatFunc.X 2 (by omega)
+  have hp : ((RatFunc.X : RatFunc ℚ)^2)^(-2 : ℤ) = parameter := by
+    have h := parameter_eq
+    norm_num only [zpow_neg, zpow_natCast, inv_pow] at h ⊢
+    exact h
+  have hf := series_factorial ((RatFunc.X : RatFunc ℚ)^2) n (y/2) (e/2) hc hd
+  rw [hp] at hf
+  unfold summand factorialSummand
+  rw [hf]
+
+/-- Exact factorial source for the braid-defined Jones sequence, for every color. -/
+theorem jones_factorial_source (n : ℕ) :
+    PlatSymbolic.jones Ore.Check.PlatSources.p52 n =
+      ((chY n n n).map fun y =>
+        ((chE n n n).map fun e => factorialSummand n y e).sum).sum *
+        RatFunc.X^(-((5 : ℤ)*n*(n+2))) / qint RatFunc.X (n+1) := by
+  rw [jones_source]
+  congr 2
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro y hy
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro e he
+  exact summand_factorial n y e hy he
+
 #print axioms summand_eq
 #print axioms jones_source
+#print axioms jones_factorial_source
 end JonesRec.Holonomic.NewtonSource52

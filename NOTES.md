@@ -2291,3 +2291,26 @@ specialization. None is a generic nonexistence proof or a boundary proof.
 Need richer certificate poles or a structured finite-sum transformation;
 blindly increasing numerator degree is not yet justified. The candidate's
 combined all-color Lean source conversion and actual AnnAll remain open.
+
+### All-color Newton factorial source proved (2026-10-02)
+
+RacahNewtonFactorial now proves the paired channel conversion and the
+offset-two pair in the denominator. RacahNewtonFactorialTerm combines them
+to prove term_factorial: every Newton term on k<=min(c,e,n) is exactly
+
+    (-1)^k [c+k]![e+k]![n-k]![n+1]! /
+      ([c-k]![e-k]![k]!^2[n]![n+k+1]!).
+
+The signs and all powers of v and v-v^-1 are canceled in the kernel.
+series_factorial proves the complete finite sum conversion: every term
+past min(c,e) vanishes by the original channel product support, including
+the endpoints and color zero. No source or annihilation premise is added.
+
+NewtonSource52.summand_factorial applies the conversion at v=RatFunc.X^2.
+jones_factorial_source connects it to the actual braid-defined Jones sequence
+for every color, retaining the original twist units, channel loops, framing,
+and normalization explicitly. The remaining scalar simplification to the
+fully monomial Python candidate is not yet proved. The new term, sum and
+actual-source headlines use only propext, Classical.choice and Quot.sound.
+Actual Ahat AnnAll for 5_2 and 8_11 still remains open: this source identity
+does not discharge the fixed operator's telescoping or boundary obligations.
