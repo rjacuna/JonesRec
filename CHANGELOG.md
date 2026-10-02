@@ -20,6 +20,20 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased — Remove the supplied-residual-recurrence certifier detour
+
+* Delete FactorReduction, FactorRectangleWitness and RectangleMinimality and
+  remove their imports. Remove the standalone candidate exporter and its
+  backward-recurrence preparation interface.
+* Preserve the source-budget finite cutoff theorem and internal propagation
+  lemmas. The generic certifier must prove the actual presentation's budget;
+  a supplied P F=0 premise does not discharge that source obligation.
+* Record the lesson prominently in NOTES.md, ANN_CERT.md and REDUCTION_PLAN.md.
+  Earlier conditional-certificate checkpoints are historical and superseded
+  for generic source certification. No release tag.
+* Validation: aggregate Lean build passes 9102 jobs; 21 Sage discovery,
+  supplied-factor reduction and fitting tests pass.
+
 ## Unreleased — Late-witness minimality composition
 
 * Compose complete factor-rectangle coverage, exact finite matrix certificates

@@ -1,5 +1,42 @@
 # Notes
 
+## Current correction: certify from the presentation-to-budget cutoff (2026-10-02)
+
+This correction supersedes the residual-recurrence candidate-certification
+claims in the historical checkpoints below, especially 0f8c835 and c7316d4.
+The generic task is to certify a reconstructed Ghat for the actual sequence F
+from its constructive presentation, not to request another externally certified
+P or a separately reconstructed recurrence for Ghat F. Repeatedly proposing
+T Ghat=U P with an assumed P F=0 answered the conditional factor-reduction
+problem and failed to close the source-certification problem.
+
+The intended route is presentation -> proved quantitative source budget ->
+candidate-dependent residual budget -> finite zero checks -> Ghat in AnnAll(F).
+candidate_annihilates_iff_windows in Holonomic/GuessedOperatorBudget.lean
+already formalizes the last implication, obtaining candidate bounds from the
+actual coefficient array. The residual recurrence is existential inside the
+correctness proof; it is not an extra guessed operator required by the user.
+The cutoff is max(onset,B+1)+d, reducing to N=B+d+1 when onset<=B+1; the finite
+check includes the exceptional prefix. The missing work is deriving the budget
+from the actual knot presentation and instantiating it for J/C/Hhat/Ahat.
+
+Deleted Ore/FactorReduction.lean, Sys/FactorRectangleWitness.lean and
+Sys/RectangleMinimality.lean, their imports, the standalone supplied-residual
+candidate exporter, and its backward-recurrence metadata. The conditional
+theorems were mathematically valid but their use as the generic certifier
+concealed the missing source argument. Do not recreate that interface as a
+substitute for the presentation-to-budget bridge. Lower-level propagation
+lemmas remain internal proof tools for the cutoff theorem. Actual factor
+search under an explicitly assumed all-index input annihilator remains a
+separate task; it does not establish that premise. Complete source-derived
+finite-state examples also remain restricted examples, not the generic knot
+presentation bridge.
+
+Cleanup validation: aggregate Lean build passes 9102 jobs; 21 Sage discovery,
+factor reduction and fitting tests pass. The presentation-to-budget theorem
+remains imported. This cleanup is a correction, not a completed Hhat source
+budget or an annihilation/minimality certificate.
+
 ## 1. Brown–Jordan's localised quantum A-ideal versus Dimofte's Â (2026-09-15)
 
 Both start from an ideal triangulation with n tetrahedra, build a quantum torus

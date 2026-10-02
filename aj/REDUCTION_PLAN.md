@@ -1,5 +1,17 @@
 # Certified reduction to a minimal annihilator
 
+## Correction governing the generic Ann certifier (2026-10-02)
+
+This file describes conditional factor reduction under an explicit initial
+AnnAll premise. It does not certify a CRT guess for a sequence given by its
+knot presentation. That separate task must use the presentation-to-budget
+bridge and candidate_annihilates_iff_windows, with cutoff
+max(onset,B+1)+d (N=B+d+1 in the regular-onset case). No separately supplied
+residual recurrence is a substitute for the missing quantitative source proof.
+The standalone candidate exporter and Lean residual-recurrence certificate
+wrappers described in older entries have been deleted. Those entries are
+historical. Preserve this separation in implementations and progress reports.
+
 ## Whole-family discovery and L9 integration (2026-10-02)
 
 The exact Sage solver now decides a supplied Q(q)-linear coefficient space,

@@ -1,4 +1,4 @@
-import JonesRec.Ore.FactorReduction
+import JonesRec.Ore.PolyAction
 import JonesRec.Holonomic.PolynomialOreClosure
 
 /-! Minimal E-order for the complete sequence. Operators use canonical

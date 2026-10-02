@@ -1,11 +1,23 @@
 # Constructive annihilator certification
 
+## Governing correction (2026-10-02)
+
+The generic certifier must derive a quantitative source budget from the
+constructive presentation and use GuessedOperatorBudget.candidate_annihilates_iff_windows.
+It must not require an externally supplied reference annihilator or a
+separately reconstructed residual recurrence. The existential residual
+recurrence belongs inside the cutoff proof. Finish the actual knot
+presentation-to-budget bridge, then check the finite prefix through its
+candidate-dependent cutoff. The supplied-recurrence Lean wrappers and
+standalone candidate exporter have been deleted. The source-derived finite
+state examples below are restricted examples, not completion of that bridge.
+
 The candidate is an arbitrary Ore operator G, not necessarily a right factor
 of any supplied operator. Notation is (Q F)(N)=q^N F(N), (E F)(N)=F(N+1).
 The current concrete arithmetic is over Q(q), with integer Laurent sequence
 values and polynomial-in-Q/Laurent-in-q operators after denominator clearing.
 
-## Complete constructive path
+## Verified finite-state special case
 
 ```
 sage -python aj/holonomic_state.py aj/examples/ann_constructed.json \
@@ -43,7 +55,7 @@ produces P=(E-2)(E-q), while the candidate is G=(E-1)(E-q). Here G does NOT
 right-divide P; the producer finds (E-2)G=(E-1)P and proves its one residual
 window is zero. The kernel proves the result from the state definition.
 
-## General verified-recurrence interface
+## Conditional reference-recurrence interface, not the generic certifier
 
 ```
 sage -python aj/ann_cert.py input.json --lean /tmp/Ann.lean --check-lean

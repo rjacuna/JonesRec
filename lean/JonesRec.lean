@@ -373,8 +373,6 @@ import JonesRec.Holonomic.GuessedOperatorBudget
 import JonesRec.Holonomic.ShiftedRecurrenceBudget
 import JonesRec.Holonomic.RectangularSeparation
 
-import JonesRec.Ore.FactorReduction
-
 import JonesRec.Ore.PointwiseMinimal
 
 import JonesRec.Holonomic.QuantitativeOperatorSpace
@@ -392,6 +390,4 @@ import JonesRec.Ore.Sys.OrbitGrowthPolynomial
 import JonesRec.Ore.PointwiseMinimalLocalization
 import JonesRec.Ore.Sys.OrbitWidthOne
 import JonesRec.Ore.Sys.H89OrderTwoClass
-import JonesRec.Ore.Sys.FactorRectangleWitness
-import JonesRec.Ore.Sys.RectangleMinimality
 import JonesRec.Ore.Sys.H89OrderTwoCoverage
