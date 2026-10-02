@@ -3485,3 +3485,36 @@ their original fractions retained. Their384 independent audits are queued
 after the existing component3 target checks, sharing the two heavy kernel
 workers. This records preparation and the checked pilot; it does not claim
 the full48-family has passed or that its source/face correspondence is complete.
+
+### Nonempty physical flux and compact source composition (2026-10-03)
+
+NonzeroFluxLiftData811 retains the literal positive_middle/k2/basis0
+coefficient payload, including both nonzero first-axis correction components
+and all six higher source coordinates4,6,8,10,12,14. Eighteen factorization
+identities and eight cleared coefficient identities are kernel checked.
+NonzeroFluxLiftSource811 binds that payload to the actual K1 and K2
+transports. actual_lift subtracts the difference of the actual two-component
+flux, retaining all higher forcing in its conclusion. Both strict interiors
+k1<n and k2<n are explicit. Nine original denominator factors are proved
+regular on that domain; individual serialized denominators and both shifted
+flux denominators are nonzero. A rational regression checks that the first
+flux coefficient is nonzero, so this is not an empty-correction pilot.
+
+SourceQuotientLift composes an independently verified local quotient law
+with its physical readout by Mathlib matrix associativity and linearity.
+It retains the first-axis correction as an actual flux difference. Its color
+iteration theorem preserves all such corrections through an ordered product,
+using a recursive circuit instead of expanding rational functions. Quotient
+transport matrices have no first-index argument, making the required
+independence explicit. No sequence annihilation or residual recurrence is
+assumed. Fourteen independently imported audits across the three new modules
+use only standard axioms; the complete umbrella passes9204 jobs.
+
+The solver's new boundary13 chart retains the closed original first-incident
+coordinates0,4,8,12, with thirteen first-axis classes and fifty-two physical
+readouts. Its joint-top flux has a double upper zero, and its regular chart
+avoids division by X2-1 at k2=0. Its104 proposed local identities have been
+exported for kernel checking, not yet certified. Nonzero lower-face values
+remain in the ledger. Literal full-source bindings, the remaining reductions
+of the fixed Ahat, and aggregate lower faces/birth shells are still required.
+This is a Lean maturity checkpoint, not an all-index annihilation release.
