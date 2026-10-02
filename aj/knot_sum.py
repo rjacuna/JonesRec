@@ -95,7 +95,14 @@ class Compiler:
         return (times(qfac(v-u) for v in bb for u in aa)/times(map(qfac,[a,b,c,d,e,f])) *
             total)
     def recouple(self,a,b,i,c,d,j):
-        return guard(both(adm(a,b,i),adm(c,d,i),adm(a,d,j),adm(b,c,j)),
+        support=both(adm(a,b,i),adm(c,d,i),adm(a,d,j),adm(b,c,j))
+        if (getattr(self,'simplify_support',False) and j==expr(0)
+                and index_key(a)==index_key(b)==index_key(c)==index_key(d)):
+            # Engine.TerminalChannel.recouple_terminal proves this scalar
+            # identity for every admissible channel and formal A. Retain
+            # all original guards, including parity and triangle bounds.
+            return guard(support,theta(a,b,i)/(delta(a)*delta(a)))
+        return guard(support,
             self.tet(a,d,i,c,b,j)*delta(j)/(theta(a,d,j)*theta(b,c,j)))
     def twist(self,a,b,c,sign,power_count=1):
         power=(c*(c+2)-a*(a+2)-b*(b+2))//2
