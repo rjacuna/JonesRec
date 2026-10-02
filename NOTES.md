@@ -2530,3 +2530,39 @@ identity. The compact-source equality is no longer needed for this route.
 Final semantic linkage of generated certificate algebra, the short
 upper-tail normalization proof and the telescoped actual AnnAll remain
 unfinished; 8_11 is still pending after5_2.
+
+### Two search lanes and certificate proof audit (2026-10-02)
+
+User requested actual-source tests before a generality claim: exactly two
+search workers, one dedicated to8_11 and one ordered by source complexity
+for other knots. Root audits the Lean path in parallel. The8_11 source has
+seven summation variables; the5_2 four-coordinate state is not a generic
+source-to-state compiler. Local elimination certificates must retain a path
+to the fixed stored Ahat, and do not themselves certify its annihilation.
+
+TwistedChannelForward proves actual interior color transitions and their
+denominator nonvanishing under k<=n. TwistedOuter proves actual color/index
+ratios under their stated interior restrictions. TwistedChannelTail proves
+source_tail and window_tail at every outer color, including zero, with the
+common symbolic normalization used by the upper-tail certificate. No
+Jones recurrence or sample-zero premise is used. Removed unused v!=0 from
+factorial_shift and an unnecessary nonvanishing assertion in outer_tail.
+
+Ore.MovingBoundary assembles interior fluxes with every shifted short upper
+tail retained. Ore.FiniteSumCertificate connects an arbitrary-dimensional
+finite-support source divergence directly to the fixed PolyAction operator
+at every natural index. It reuses Holonomic.FiniteSummation and Mathlib's
+finsum transport/commutation; finite support of the flux is required, not
+inferred from source support. FiniteSummation now needs only Ring, using
+Mathlib.mul_finsum' and the supplied support proof instead of a Field
+assumption. The PolyAction-facing API retains its existing Field requirement.
+
+Targeted build passes8820 jobs; audited headlines print only propext,
+Classical.choice and Quot.sound. Six rational-export tests, including kernel
+acceptance and tampering rejection, pass. The upper-boundary algebra passed,
+but the four large interior checks remain unaccepted. Proof0 was resumed
+alone after suspending the competing checks; it exceeded23 CPU minutes and
+4GB RSS, so factored ring expansion still needs engineering. See
+aj/CERTIFICATE_LEAN_AUDIT.md for the generic source/rewrite/operator/boundary
+artifact chain and proof-performance plan. Actual5_2 and8_11 AnnAll remain
+unfinished. This is a tested untagged Lean checkpoint, not a release.

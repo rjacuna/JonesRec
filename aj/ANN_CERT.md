@@ -1,5 +1,27 @@
 # Constructive annihilator certification
 
+## Current generic certificate audit and parallel search (2026-10-02)
+
+The active experiments use two search lanes: actual braid-source 8_11 and
+other knots ordered by collapsed source complexity. The older compact and
+reference-recurrence examples below are historical restricted interfaces;
+they do not establish actual Jones AnnAll or a certificate for every knot.
+See CERTIFICATE_LEAN_AUDIT.md for the current proof/artifact contract.
+
+Ore.FiniteSumCertificate now assembles a fixed PolyAction operator from an
+actual finite-lattice source, proved flux support and an exact local
+divergence. Ore.MovingBoundary retains short shifted upper tails when an
+interior rational flux is not regular at support creation. Neither assumes
+a scalar annihilator or a residual recurrence. Both build kernel-only.
+
+For 5_2, the actual channel source equality, interior forward transitions,
+outer scalar ratios, and all-color short-tail normalization are now proved
+in Lean. Upper-boundary rational algebra has passed; the four generated
+interior identities and their semantic linkage remain unfinished. For 8_11,
+the current support-simplified source has seven summation variables rather
+than the earlier twelve-variable checkpoint. No actual fixed-Ahat AnnAll
+certificate is complete for either knot.
+
 ## Direct fixed-Ahat certification (2026-10-02)
 
 The current requested order is 5_2 Ahat, then 8_11 Ahat only. A direct

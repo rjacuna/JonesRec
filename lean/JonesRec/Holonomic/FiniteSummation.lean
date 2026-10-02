@@ -5,7 +5,7 @@ of finitely supported certificates have zero total sum, including every
 support boundary; no endpoint is silently discarded. -/
 namespace JonesRec.Holonomic
 
-variable {r : ℕ} {K : Type*} [Field K]
+variable {r : ℕ} {K : Type*} [Ring K]
 
 theorem finiteSupport_translate (f : Seq r K) (hf : Function.HasFiniteSupport f)
     (s : Index r) : Function.HasFiniteSupport (translate s f) := by
@@ -48,7 +48,12 @@ theorem relation_of_finiteSupport_divergence {ι κ : Type*}
     (hlocal : ∀ n, ∑ i ∈ I, a i * f i n =
       ∑ j ∈ J, (g j (n + s j) - g j n)) :
     ∑ i ∈ I, a i * (∑ᶠ n, f i n) = 0 := by
-  simp_rw [mul_finsum]
+  have hm : (∑ i ∈ I, a i * (∑ᶠ n, f i n)) =
+      ∑ i ∈ I, (∑ᶠ n, a i * f i n) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    exact mul_finsum' (f i) (a i) (hf i hi)
+  rw [hm]
   have hs : ∀ i ∈ I, Function.HasFiniteSupport (fun n => a i * f i n) := by
     intro i hi
     exact (hf i hi).mul_right (fun _ => a i)
