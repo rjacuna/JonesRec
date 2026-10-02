@@ -78,3 +78,32 @@ parameter denominator guards, lower and created upper faces, shifted-color
 support, and final finite-sum assembly remain necessary. Scalar closure alone
 must not be reported as AnnAll. Failed finite ansätze do not prove
 nonexistence; homogeneous scalar freedoms must be retained when lifting.
+
+## First triangular lift after this checkpoint
+
+Coordinate1 changes only the last source vertex, from Z to its top state.
+The first two scalar quotient directions remain valid. Its exact diagonal
+and cross ratios against coordinate0 are
+
+```
+D11 = v² (X3-v²*N²) (X3-1/(v⁴*N²))
+D01 = -v⁸*N⁴*X3*(X3-v²*N²)/(v⁶*N⁴-1)
+```
+
+The prior degree6 three-variable ansatz, retaining all898 scalar homogeneous
+directions, is inconsistent (rank2718/augmented2719); this is only an ansatz
+failure. A source-derived quotient computation succeeds instead. It removes
+12 negative-N and12 positive-N poles. Positive flux poles lie strictly above
+n+1; their final shifted pole at v²N² cancels against the diagonal connection
+zero. The residual connection tends to v^-2*I at infinity, so a linear flux
+term is necessary. Omitting that term falsely makes the residual ansatz fail.
+
+At GF1000003,v2,N3, with X3 still formal, the corrected336×272 system is
+consistent with rank272 and an exact coupled rational identity. Its flux
+simplifies to C_L*(X3-v²N²)+C_Z*(1/X3-1/(v²N²)); all upper values vanish.
+The corresponding QQ(v,N) universal map has128 exact coordinate identities,
+10 admissible parameters (8 linear plus2 zero-orbit), rank10, and an exact
+10×10 residual inverse. `component1_residual_portable.json` preserves128
+cleared polynomial identities, maximum degree[20,12,0,0,3], coefficient
+height12, L1mass282. Neither these universal identities nor the fiber result
+complete the fixed-target characteristic-zero component1 proof or AnnAll.
