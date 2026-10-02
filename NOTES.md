@@ -1,5 +1,22 @@
 # Notes
 
+## Universal cup slides toward the actual-source bridge (2026-10-02)
+
+TL/CupSlide.lean derives crossing/cup naturality from the project's TL
+relations. sOver_cup slides a strand past an inserted cup at any position;
+Xab_cup does the same for a block; Xab_cupsG slides that block past an
+arbitrary nested cup stack. The two three_cables_cup identities move a
+color-n cup between the two adjacent positions with the appropriate pair
+of block crossings, in both directions. All sizes, including zero, are
+covered. lake build JonesRec.TL.CupSlide succeeds; all five headlines print
+only standard axioms. No guessed sequence recurrence is a premise.
+
+These are bare diagram identities, not yet the proposed weighted terminal
+recoupling identity. To obtain that scalar identity, insert the color
+projectors and extract the coefficients in the independently verified
+recoupling bases. Until that extraction is checked, the compiler continues
+to retain the terminal crossing sum. This bridge is shared by 5_2 and 8_11.
+
 ## Fixed 5_2 Ahat annihilates the compact source at every index (2026-10-02)
 
 Completed and checked A52Data, A52Compact, and A52Operator. The polynomial
