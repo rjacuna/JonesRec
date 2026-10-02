@@ -51,6 +51,88 @@ def degree(encoded, r):
     return [max([0] + [int(e[i]) for e, a, _ in encoded if int(a)]) for i in range(r)]
 
 
+def rational_polynomial(encoded, order):
+    """Retain the original rational coefficients as literal field expressions."""
+    terms = []
+    for exponents, numerator, denominator in encoded:
+        numerator, denominator = int(numerator), int(denominator)
+        if denominator <= 0:
+            raise ValueError("Original rational coefficient denominator must be positive")
+        if not numerator:
+            continue
+        factors = [f"(({numerator} : K) / ({denominator} : K))"]
+        for i, j in enumerate(order):
+            exponent = int(exponents[j])
+            if exponent < 0:
+                raise ValueError("Original Laurent shifts must be cleared before export")
+            if exponent:
+                factors.append(f"(xs {i})" if exponent == 1 else f"(xs {i})^{exponent}")
+        terms.append("(" + " * ".join(factors) + ")")
+    return " + ".join(terms) or "(0 : K)"
+
+
+def original_rational_binding(identity, order, names, size):
+    """Kernel-check joint integer scaling, including every original coefficient.
+
+    These equations bind normalized algebra to the retained original rational
+    terms. Characteristic zero makes each positive integer scale nonzero.
+    They do not discharge the original source-factor denominator guards.
+    """
+    original = identity.get("original_rational_terms")
+    if original is None:
+        return ""
+    scales = [int(s) for s in identity.get("term_integer_scales", [])]
+    m = len(identity["terms"])
+    if len(original) != m or len(scales) != m or any(s <= 0 for s in scales):
+        raise ValueError("Original rational terms require one positive joint scale per term")
+    nums = [rational_polynomial(t["numerator"], order) for t in original]
+    dens = [rational_polynomial(t["denominator"], order) for t in original]
+    unfolded = ", ".join(["originalNumerators", "originalDenominators", "termScales",
+                            "numerators", "denominators", *names, "eval"])
+    return f"""
+/-! The normalized integer fractions are bound to the retained original
+rational fractions here. Source-factor regularity remains a separate obligation. -/
+def termScales : Fin {m} → ℕ := ![{', '.join(map(str, scales))}]
+def originalNumerators {{K : Type*}} [Field K] (xs : Fin {size} → K) : Fin {m} → K :=
+  ![{', '.join(nums)}]
+def originalDenominators {{K : Type*}} [Field K] (xs : Fin {size} → K) : Fin {m} → K :=
+  ![{', '.join(dens)}]
+
+theorem numerator_scaling {{K : Type*}} [Field K] [CharZero K] (xs : Fin {size} → K) :
+    ∀ i, eval xs (numerators i) = (termScales i : K)*originalNumerators xs i := by
+  intro i
+  fin_cases i <;> norm_num [{unfolded}] <;> ring
+
+theorem denominator_scaling {{K : Type*}} [Field K] [CharZero K] (xs : Fin {size} → K) :
+    ∀ i, eval xs (denominators i) = (termScales i : K)*originalDenominators xs i := by
+  intro i
+  fin_cases i <;> norm_num [{unfolded}] <;> ring
+
+theorem scales_ne_zero {{K : Type*}} [Field K] [CharZero K] (i : Fin {m}) :
+    (termScales i : K) ≠ 0 := by
+  fin_cases i <;> norm_num [termScales]
+
+theorem original_rational_algebra {{K : Type*}} [Field K] [CharZero K] (xs : Fin {size} → K)
+    (hden : ∀ i, originalDenominators xs i ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, originalNumerators xs i / originalDenominators xs i = 0 := by
+  have hn := numerator_scaling xs
+  have hd := denominator_scaling xs
+  have hnorm (i : Fin {m}) : eval xs (denominators i) ≠ 0 := by
+    rw [hd i]
+    exact mul_ne_zero (scales_ne_zero i) (hden i)
+  have h := algebra xs hnorm hcommon
+  convert h using 1
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [hn i,hd i,mul_div_mul_left _ _ (scales_ne_zero i)]
+
+#print axioms numerator_scaling
+#print axioms denominator_scaling
+#print axioms original_rational_algebra
+"""
+
+
 def export(identity, variables, source_sha, output, backend,
            namespace="JonesRec.Ore.Check.A811Quotient", indexed_components=False):
     separator = "_C" if indexed_components else ""
@@ -156,6 +238,9 @@ theorem algebra {{K : Type*}} [Field K] (xs : Fin {size} → K)
 #print axioms algebra
 end {namespace}.{label}
 """
+    binding = original_rational_binding(identity, order, names, size)
+    if binding:
+        text = text.replace("\n#print axioms algebra\n", binding + "\n#print axioms algebra\n")
     output.mkdir(parents=True, exist_ok=True)
     target = output / f"{label}.lean"
     target.write_text(text)

@@ -3459,3 +3459,29 @@ forcing remains in the identity, and singular faces remain outside the
 domain. Eight independent imported audits use only standard axioms; the
 full umbrella passes9201 jobs. This closes one concrete serialization-to-
 source correspondence, not all corrected chart rows or the aggregate boundary.
+
+### Original rational fractions retained through integer normalization (2026-10-03)
+
+The new ghost-half-pole quotient produces rational coefficients with
+denominators2 and8. The quotient exporter continues to reject fractional
+coefficients in its integer circuit input. When the producer supplies joint
+integer scaling and the original rational numerator/denominator encodings,
+the exporter now emits separate numerator_scaling, denominator_scaling and
+original_rational_algebra proofs. Every original rational coefficient appears
+literally; CharZero makes each checked positive integer scale nonzero.
+Common-denominator cross identities and the cleared zero sum remain independent.
+Original pre-product source-factor regularity is still a separate obligation.
+
+The actual C4ZROW2/component2 pilot passes a kernel check and standard-axiom
+audits for its normalized and original rational identities. Changing only
+an original numerator is rejected while its unchanged normalized algebra
+continues to pass. The standalone regression also checks scales2/8, rejects
+zero scales and incomplete original encodings, and confirms that the negative
+case leaves the normalized zero certificate unchanged. All six legacy
+integer-only exports remain byte-identical.
+
+All48 new quotient identities have been generated in three batches, with
+their original fractions retained. Their384 independent audits are queued
+after the existing component3 target checks, sharing the two heavy kernel
+workers. This records preparation and the checked pilot; it does not claim
+the full48-family has passed or that its source/face correspondence is complete.
