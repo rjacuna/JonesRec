@@ -2058,3 +2058,28 @@ Validation of this second checkpoint: aggregate Lean build passes 9105 jobs,
 Sage discovery passes thirteen tests, and the local-class/lifting suite passes
 thirteen tests. Only standard axioms occur in the audited theorem headlines;
 no new native_decide, sorry or custom axioms. No release tag.
+
+### Actual 5_2 arithmetic source cancellation (2026-10-02)
+
+RacahSource52 now proves the all-color `jones_source` directly from
+StandardCupSource's actual braid source. Each channel pair cancels the
+recoupling metrics and its zero-channel tetrahedron. Writing Delta_i for
+loop(i), theta_i for theta(n,n,i), and t_i for the positive channel twist,
+the summand is
+
+    tet(n,n,y,n,n,e) * t_e^2 * Delta_e * Delta_y / (theta_e*theta_y*t_y^3).
+
+The two finite channel sums, followed by the existing framing factor and
+qint(n+1) division, equal the actual plat-defined Jones sequence.
+Genericity is discharged at RatFunc.X, including color zero. This is a
+source equality, not an annihilation hypothesis.
+
+Validation: `lake build JonesRec.Holonomic.RacahSource52` succeeds;
+channel_pair, square_terminal and jones_source print only propext,
+Classical.choice and Quot.sound. No release tag.
+
+Remaining 5_2 obligation: transform this explicit Racah sum into the
+TwistKernel/TwistInner compact Gaussian source, or supply a fixed checked
+annihilation certificate directly for this source. The compact-source
+Ahat theorem does not yet establish actual Jones annihilation. 8_11's
+actual-source fixed certificate remains open.
