@@ -1,5 +1,24 @@
 # Notes
 
+## Terminal sum matches the source compiler (2026-10-02)
+
+Engine/TerminalSum.lean proves the equal-outer-label tetrahedron symmetry,
+the explicit inverse-recoupling coefficient identity, and terminal_sum in
+exactly the two-recoupling form used by Compiler.walk. The symbolic-parameter
+specialization in Holonomic/TerminalCrossing discharges genericity. The
+build succeeds and all five headlines print only standard axioms. No
+Jones annihilator or finite-window premise appears.
+
+The compiler reduction is restricted to one positive terminal crossing,
+zero outgoing channel, and equal outer colors. This includes both target
+plats; other powers/signs retain the original sum. All old and new channel
+support guards are retained. Eight exact source tests pass. The 5_2 source
+now has 239 nodes, 3 summation variables, and 11 color-shift factorial
+changes (previous 331/5/18); 8_11 has 435/7/25 (previous 527/9/32).
+These reductions are source preparation, not completion of either actual
+knot annihilation certificate. The compact 5_2 bridge and fixed 8_11 flux
+and boundary certificate are still required.
+
 ## Projected cup slides and the terminal crossing column (2026-10-02)
 
 TL/ProjectedCupSlide.lean completes the projector and coefficient extraction
