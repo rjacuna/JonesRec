@@ -1,5 +1,30 @@
 # Notes
 
+## Closing-channel scalars and compact-certificate checks (2026-10-02)
+
+Engine/TerminalChannel.lean proves, for every admissible even channel 2c,
+tet(A,n,n,2c,n,n,0)=theta(A,n,n,2c), theta(A,n,n,0)=loop(A,n), and
+recouple(A,n,n,2c,n,n,0)=theta(A,n,n,2c)/loop(A,n)^2. The proofs unfold
+the actual engine source, pin its finite Racah sum, and cancel nonzero
+quantum factorials. These nonvanishing conditions hold at formal A. All
+three theorem headlines check with only standard Lean axioms.
+
+The source compiler applies the last identity under --simplify-support,
+retaining every original admissibility guard. Exact source tests pass 8/8.
+The reduced 5_2 source now has 331 DAG nodes and five summation variables;
+8_11 has 527 nodes and nine variables. No crossing sum has been replaced
+by a conjectured identity. The separate proposed weighted terminal-crossing
+identity passed exact colors 0 through 6 but is not proved or enabled.
+
+The new A52Data coordinate identities have checked with standard axioms.
+A factored lower-endpoint proof, the kernel relative-weight identities,
+the Gaussian state transition, and both actual flux endpoints have also
+checked separately. The complete A52Compact build is still running; those
+draft files are not a finished actual-knot certificate. The data generator
+reproduces the semantic coefficients and algebra exports exactly. Still
+required: complete the assembly, prove compact-to-plat equality for 5_2,
+and obtain the fixed 8_11 Ahat source certificate. No release milestone.
+
 ## Exact support reduction for the Ahat source pilots (2026-10-02)
 
 The generic source compiler now optionally simplifies finite support, while
