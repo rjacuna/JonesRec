@@ -2126,3 +2126,10 @@ compare its normalization to the engine Racah recurrence to prove the
 expansion for all colors; then finish the twisted finite-sum transformation
 to the compact source. Actual 5_2 and 8_11 AnnAll are still not established.
 No release tag.
+
+Solver checkpoint for the same bridge: `sage -python
+aj/bench/racah_newton_bridge.py` independently replays both the ordinary
+and regular scalar identities, all 4050 exact finite certificate checks,
+and the thirty rational-function engine comparisons. The script explicitly
+reports that all-color expansion equality and actual Jones AnnAll remain
+unproved. Lean and solver changes are committed separately.
