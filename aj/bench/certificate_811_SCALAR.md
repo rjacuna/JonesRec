@@ -70,10 +70,11 @@ last use and retains only output roots, preserving checkpoint semantics.
 
 ## Explicitly unfinished
 
-These computations concern scalar component0. They do not certify that the
-stored operator annihilates the full16-state network or the Jones sequence.
-The target circuits have not yet passed the kernel checker. The remaining
-15 triangular state equations, source-to-circuit induction, all actual
+The scalar milestone alone does not certify that the stored operator
+annihilates the full16-state network or the Jones sequence. Subsequent work
+below also closes the producer's component1 coefficient conditions. Neither
+fixed-target circuit has yet passed the kernel checker. The remaining
+14 triangular coefficient equations, source-to-circuit induction, all actual
 parameter denominator guards, lower and created upper faces, shifted-color
 support, and final finite-sum assembly remain necessary. Scalar closure alone
 must not be reported as AnnAll. Failed finite ansätze do not prove
@@ -124,16 +125,26 @@ coefficients, source gauge, negative/positive pole fluxes, and32 defect
 conditions (base, zero-orbit, infinity, paddedzero). Three modular parameter
 checks are diagnostics. An independent formal-X3 GF1000003(v2,N3) replay
 matches the separately solved coupled quotient fiber exactly. All14
-QQ(v,N) coefficient columns are being normalized with per-column checkpoints;
-only the eventual exact cleared numerator replay can close the fixed-target
-characteristic-zero component1 conditions. The old generic-minor circuit and
-completed prefix are retained as separate artifacts.
+QQ(v,N) coefficient columns are now exactly normalized, with per-column
+checkpoints. All32 fixed-target component1 defects are exactly zero by the
+independent cleared numerator Kronecker replay (22.31s). The old generic-minor
+circuit and completed prefix are retained as separate artifacts.
+Adding1 to a0 in memory is rejected at exact condition0, leaving the original
+all32-zero artifacts intact.
+
+`component1_target_integer_circuits.sobj/json` retains440 shared target leaves,
+degree budget[1549,229], L1bound166bits and injective stride1550. CommonD has
+918 terms and degree[1314,213]. Portable JSON retains801 signed polynomial
+leaves including original denominator provenance,2445777monomials,21.8MB
+gzip, using the same integer-circuit/Horner schema as scalar0. This remains
+an untrusted coefficient producer result: source/chart induction, kernel
+checks, full16 and finite-sum boundary closure remain necessary.
 
 ```sh
 sage -python aj/bench/certificate_811_component1_selfjet.py
 sage -python aj/bench/certificate_811_component1_circuit.py --colors 14
 sage -python aj/bench/certificate_811_component1_replay.py
-sage -python aj/bench/certificate_811_axis3_normalize.py --component 1 --colors 14 --square-parameters
+sage -python aj/bench/certificate_811_axis3_normalize.py --component 1 --colors 14 --square-parameters --flint
 sage -python aj/bench/certificate_811_axis3_target.py --component 1 --conditions 32
 sage -python aj/bench/certificate_811_axis3_target_portable.py --component 1
 ```
@@ -168,3 +179,35 @@ In particular upper-normalizing a flux at n+1 does not resolve the index
 matrix pole at k=n: the actual index law assumes k<n. Cancellation in a
 rational row product cannot justify evaluating its individual factors at
 that pole. The k=n face requires a cleared actual-source identity.
+
+`component2_color_separable.sobj` additionally checks91 exact rank-one color
+branch identities. For0≤l<r≤13, the actual color readout factor splits over
+X2,X3, with the original a_r and first-axis c_r retained. Multiplying c_r by
+the separable branch may expose positive-N poles that were previously
+cancelled by f_r; the search must retain those poles.
+
+`component2_third_chart.sobj` exactly replays18 original third-axis row
+identities plus2 coupled zero-source identities, with all second-axis flux
+corrections. Its ambient18-coordinate chart comprises scalar0's8 plus a
+10-coordinate top chart retaining1/X2. The second-axis top zero-orbit map
+has rank0, so discarding this basis or inverting the map would be unsound.
+The third-axis top transport is scalar and preserves that finite chart.
+`certificate_811_axis3_zero.py --component 2` derives324 exact universal
+third-axis coefficient identities: rank6 zero constraint, admissible12.
+These are local source/chart identities, not fixed-Ahat component2 closure.
+
+## Native exact fraction engineering
+
+The private Cython `certificate_811_flint_fraction.pyx` binds the bundled
+FLINT fmpz_mpoly_q add/multiply implementation. It installs no dependency and
+builds only against the existing FLINT/GMP headers in the artifact directory.
+This is producer code and adds no trusted axiom. Six roundtrips,72 exact
+binary algebra comparisons, fresh32-coordinate DAG comparisons for each of
+colors2/6, and32 comparisons with the independently saved Sage color11 all
+pass. Color11 takes37.58s natively versus562.53s in Sage (about15×).
+
+The original Sage process/prefix was preserved until the larger parity check
+passed. Its uncheckpointed color12 was then retired; native `--resume --flint`
+redid colors12/13 in159.10s and saved the usual QQ(v,N) output. The original
+log and explicit `component1_normalized_columns_sage_colors12.sobj` remain.
+The subsequent fixed-target zero replay uses the independent ZZ[T] checker.

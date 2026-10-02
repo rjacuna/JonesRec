@@ -73,6 +73,10 @@ def main():
         pole_multiplicities=[j['power'] for j in jets],pole_locations=[str(j['pole']) for j in jets],
         infinity_connection=[str(f) for f in infinity.list()],
         infinity_connection_square_zero=infinity**2==matrix(K,2,2),
+        determinant_numerator_factors=str(M.det().numerator().factor()),
+        determinant_denominator_factors=str(M.det().denominator().factor()),
+        zero_orbit_map_rank=int((M.apply_map(lambda f:at(f,K(0))).change_ring(K)/v**2-matrix.identity(K,2)).rank()),
+        remaining_moving_orbit_anchor='1/(v^4*N^2) is a determinant zero, despite not being a connection pole',
         normalized_flux_creates_no_N_squared_pole=all(not any(row) for item in universal for data in item['jets']
                                                      if data['pole']==N**2 for row in data['coefficients']),
         ambient_remainder_dimension=2*(1+sum(j['power'] for j in jets)),

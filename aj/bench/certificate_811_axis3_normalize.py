@@ -16,11 +16,23 @@ def main():
     ap.add_argument('--resume',action='store_true')
     ap.add_argument('--square-parameters',action='store_true')
     ap.add_argument('--component',type=int,choices=[0,1],default=0)
+    ap.add_argument('--flint',action='store_true',help='use independently cross-checked native FLINT multivariate fractions')
     args=ap.parse_args();start=time.perf_counter()
+    if args.flint and not args.square_parameters:ap.error('--flint requires --square-parameters')
     base='axis3' if args.component==0 else 'component1'
     prefix=base+'_normalized_columns'
     data=load(str(OUT/(base+'_coefficient_circuit_colors14.sobj')));nodes=data['nodes'];K=data['field']
     HP=PolynomialRing(QQ,names=('v2','N2'));H=HP.fraction_field()
+    if args.flint:
+        from certificate_811_flint_probe import load_backend
+        from sage.all import ZZ,lcm
+        native=load_backend().RationalContext(2)
+        def to_native(f):
+            scale=lcm([c.denominator() for p in [f.numerator(),f.denominator()] for c in p.coefficients()])
+            return native.fraction({e:ZZ(c*scale) for e,c in f.numerator().dict().items()},
+                                   {e:ZZ(c*scale) for e,c in f.denominator().dict().items()})
+        def from_native(f):
+            a,b=f.dictionaries();return H(HP(a))/HP(b)
     def halve(f):
         def poly(p):
             if any(any(int(x)%2 for x in e) for e in p.dict()):
@@ -54,7 +66,9 @@ def main():
         for i in roots:remaining[i]=remaining.get(i,0)+1
         for count,i in enumerate(needed):
             node=nodes[i]
-            if node[0]=='rational_leaf':values[i]=halve(node[1]) if args.square_parameters else node[1]
+            if node[0]=='rational_leaf':
+                value=halve(node[1]) if args.square_parameters else node[1]
+                values[i]=to_native(value) if args.flint else value
             elif node[0]=='add':values[i]=values[node[1]]+values[node[2]]
             else:values[i]=values[node[1]]*values[node[2]]
             if node[0]!='rational_leaf':
@@ -64,11 +78,12 @@ def main():
             if count and count%1000==0:
                 print(json.dumps(dict(phase='exact_column_normalize_progress',color=col['color'],
                                       nodes_done=count,nodes_total=len(needed),seconds=time.perf_counter()-start)),flush=True)
-        coefficients=[[restore(values[i]) if args.square_parameters else values[i] for i in row]
+        coefficients=[[restore(from_native(values[i]) if args.flint else values[i]) if args.square_parameters else values[i] for i in row]
                       for row in col['defect_nodes']]
         columns.append(dict(color=col['color'],defect_coefficients=coefficients))
         counts=[len(f.numerator().dict())+len(f.denominator().dict()) for row in coefficients for f in row]
         report=dict(state_coordinate=args.component,colors_completed=len(columns),parameters_formal=['v','N'],
+                    backend='native FLINT fmpz_mpoly_q' if args.flint else 'Sage fraction field',
                     exact_coefficient_circuit_evaluation=True,fixed_Ahat_zero_checked=False,
                     source_third_pole_profile_proved=False,ann_all_proved=False,seconds=time.perf_counter()-start)
         save(dict(field=K,columns=columns,report=report),str(OUT/f'{prefix}_colors{args.colors}_partial.sobj'))
