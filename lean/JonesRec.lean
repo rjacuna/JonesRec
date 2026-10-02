@@ -416,6 +416,7 @@ import JonesRec.Holonomic.ChannelLocalRational811
 import JonesRec.Holonomic.WeightedChannelRational811
 import JonesRec.Holonomic.ChannelBoundary811
 import JonesRec.Holonomic.ChannelFlux811
+import JonesRec.Holonomic.ChannelFluxFace811
 import JonesRec.Holonomic.ChannelColorTarget811
 import JonesRec.Holonomic.ChannelPoleRegularity
 import JonesRec.Holonomic.DominantExponentGuard

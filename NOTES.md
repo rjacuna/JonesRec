@@ -3013,3 +3013,26 @@ tracked fixture aj/bench/fixtures/8_11_component1_residual.json, SHA256
 The resource-bounded build took200.49 seconds. These identities concern
 the universal map; the actual fixed-target coefficient closure and the
 full16-state, source-reduction and boundary assembly are still separate.
+
+### Actual singular-face defect and masked correction (2026-10-03)
+
+Holonomic.ChannelFluxFace811 proves the exact correction between a cancelled
+rational row pullback and the actual weighted flux. With unweighted transport
+t=M*s, row factorization bs=D*c and scalar weights w,w', the defect is
+(D*w'+w)*(c dot t). On the singular k=n face D=0, it is w*(c dot t);
+normalizing the original row to vanish at k=n+1 does not alone eliminate c.
+The proof uses the actual global unweighted tensor transport and weighted
+source definitions, with no annihilation or residual-recurrence premise.
+
+Actual source support kills a tensor coordinate at an upper face when either
+incident vertex uses its source bit. For serialized vertex order
+[leaf+,middle-,middle+,leaf-] and coordinate8*b0+4*b1+2*b2+b3, the smallest
+surviving pair masks are12 at k1,6 at k2 and3 at k3. Consequently a correction
+row supported on coordinates0,1,2 has zero correction on all three faces.
+The support restriction applies to c BEFORE multiplication by the tensor
+matrix: the transported row may reach higher coordinates. The general
+theorem retains the surviving correction. Explicit row factorization and
+its regular correspondence with the rational certificate remain inputs to
+be checked; lower faces and color-created support are not covered by this
+module. Its actual supported-face headlines pass the kernel with only the
+standard three axioms; the scoped build passes8832 jobs.
