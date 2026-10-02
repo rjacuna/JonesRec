@@ -362,7 +362,8 @@ X1*(X1-v²N²)/((X1-N²)*(v²X1-1)), independentX2/X3. A generic exact rational
 reduction retains both signed moving pole orbits and the original0->4
 forcing. Its top remainder basis is[1,X1,1/(X1-1/(v⁴N²))], adjoining the
 lower two-function basis for a five-coordinate quotient. Exact original
-source replays pass colors0..3 over QQ(v,N,X2,X3)(X1) in0.61s.
+source replays pass colors0..3 over QQ(v,N,X2,X3)(X1) in0.126s,
+after correcting the color-matrix order as recorded below.
 
 The induced k2,k3,color transports have15 independently replayed exact
 original source row identities and3 exact flatness checks (0.34s). All
@@ -375,3 +376,44 @@ coordinates and eliminating the infinity constant instead uses2Z-1,
 which is regular at Z=v^(2k) under the dominant-exponent criterion.
 Second-axis closure, fixed target acceptance and all boundaries for this
 new cut remain open.
+
+## Color matrix order audit and corrected negative-channel source
+
+The new0/4 color-prefix producer in e538ba9 initially used forward row
+products. Actual source states are columns: the r-shift pullback is
+C(N*v^(r-1))*...*C(N). At r=2 the correct offdiagonal is1+D(N), whereas the
+rejected prefix used1+D(N*v). The early0/4 prefix timings/source claims
+from that version are invalidated. Its single-step quotient identities,
+transport matrices and flatness checks remain valid.
+
+Rejected prefix artifacts and logs were moved into
+out/holonomic_source/parallel_811/rejected_color_order/ with REJECTED.json.
+Both obsolete paused expansion processes were terminated, reclaiming their
+memory. No fixed-Ahat zero certificate for original4 was accepted from
+those prefixes. The producers now require independent actual ordered
+matrix-product comparison and distinguish the reversed products at r2/r3.
+
+A separate audit uses the actual full network restriction, checking that
+omitted tensor states cannot contribute predecessor paths. All8 older
+original0/1/2/3 readouts at r2/r3 match the accepted source formulas exactly
+over QQ(v,N,X2,X3); all6 live cross entries distinguish reversed order.
+Thus the earlier characteristic-zero targets for0..3 survive this audit.
+The actual leaf diagonal product check is also independent of this bug.
+
+The corrected native4-variable0/4 first-axis producer completes all14
+source columns over QQ(v,N,X1,X2) in84.95s, with28 independent Sage-prefix
+checks of both fluxes and all5remainders. Every completed column is saved.
+Correct order cancels the spurious positive poles responsible for the
+rejected producer's excessive expansion. Native output remains an
+untrusted certificate producer; kernel source/circuit bindings are open.
+
+Exact characteristic-zero source transports show the X1-linear basis
+coordinate is never created from[lower2,top1,topBeta2]. The actual first
+quotient therefore restricts from5 to4 coordinates. The second quotient
+has40 exact universal third/color source-row identities and3 explicit
+linear-flux relations; projection20->17 passes idempotence, then the
+actual invariant restriction gives14 coordinates. The guard2X3-1 is
+retained. These small exact equations take1.253s over characteristiczero.
+The corrected GF(1000003)(X2,X3) all14 second-source/fixed-Ahat reduction
+passes2.233s and leaves a nonzero third-axis remainder. This is reduction
+progress, not a target annihilation certificate or finite-sum proof.

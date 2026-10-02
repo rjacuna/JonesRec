@@ -54,8 +54,11 @@ def main():
             rhs=connections[i].apply_map(lambda f:shift_parameter(f,j))*connections[j]
             flat.append(lhs==rhs)
     if not all(flat):raise ArithmeticError('induced five-state quotient connection is not flat')
-    report=dict(knot='8_11',original_tensor_coordinates=[0,4],first_axis_quotient_dimension=5,exact_original_weighted_source_transport_rows=len(records),formal_parameters=['v','N','X1','X2','X3'],all_0_to_4_corrections_retained=True,exact_quotient_flatness_checks=flat,color_transport_retains_original_scale=True,finite_boundary_state_identification_proved=False,fixed_Ahat_target_zero_checked=False,full16_state_flux_found=False,boundaries_certified=False,ann_all_proved=False,seconds=time.perf_counter()-start)
-    save(dict(field=K,connections=connections,records=records,source_diagonal=rho0,source_cross=cross,top_diagonal=rho4,lower_basis=basis[:2],upper_basis=basis[2:],report=report),str(OUT/'component4_quotient_formal.sobj'))
+    actual_keep=[0,1,2,4]
+    if any(M[i,3] for M in connections for i in actual_keep):raise ArithmeticError('actual four-function source chart is not invariant')
+    actual_connections=[M.matrix_from_rows_and_columns(actual_keep,actual_keep) for M in connections]
+    report=dict(knot='8_11',original_tensor_coordinates=[0,4],first_axis_quotient_dimension=5,actual_invariant_quotient_dimension=4,actual_invariant_basis_indices=actual_keep,exact_original_weighted_source_transport_rows=len(records),formal_parameters=['v','N','X1','X2','X3'],all_0_to_4_corrections_retained=True,exact_quotient_flatness_checks=flat,color_transport_retains_original_scale=True,finite_boundary_state_identification_proved=False,fixed_Ahat_target_zero_checked=False,full16_state_flux_found=False,boundaries_certified=False,ann_all_proved=False,seconds=time.perf_counter()-start)
+    save(dict(field=K,connections=connections,actual_invariant_connections=actual_connections,actual_invariant_basis_indices=actual_keep,records=records,source_diagonal=rho0,source_cross=cross,top_diagonal=rho4,lower_basis=basis[:2],upper_basis=basis[2:],report=report),str(OUT/'component4_quotient_formal.sobj'))
     (OUT/'component4_quotient_formal.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report),flush=True)
 
 if __name__=='__main__':main()

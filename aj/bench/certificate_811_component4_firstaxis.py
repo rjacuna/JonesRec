@@ -80,12 +80,19 @@ def main():
     def delta0(b):return rho0*shift(b)-b
     def delta4(b):return rho4*shift(b)-b
     C=network['transports'][3];Crel=matrix(L,2,2,lambda i,j:square(C[[0,4][i],[0,4][j]]/C[0,0]))
-    raw=L(1);readout=[L(1),L(0)];records=[]
+    raw=L(1);readout=[L(1),L(0)];diagonal=L(1);records=[]
     for color in range(args.colors):
         if color:
             raw*=L(v**(2*color)*N**2-X)/(v**(2*color+2)*N**2*X-1)
             Cr=matrix(L,2,2,lambda i,j:square(C[[0,4][i],[0,4][j]]/C[0,0],N*v**(color-1)))
-            readout=[sum((readout[i]*Cr[i,j] for i in range(2)),L(0)) for j in range(2)]
+            readout=[L(1),readout[1]+diagonal]
+            diagonal*=Cr[1,1]
+            ordered=matrix.identity(L,2);forward=matrix.identity(L,2)
+            for offset in range(color):
+                actual=matrix(L,2,2,lambda i,j:square(C[[0,4][i],[0,4][j]]/C[0,0],N*v**offset))
+                ordered=actual*ordered;forward=forward*actual
+            if readout!=list(ordered.row(0)):raise ArithmeticError('actual ordered source-color readout differs')
+            if color in [2,3] and ordered.row(0)==forward.row(0):raise ArithmeticError('color-order regression failed to distinguish reversed source')
         src0=raw*readout[0];src4=raw*readout[1]
         lower=reduce_first_axis(src0,rho0,v,N,Y,color+1)
         forced=src4-cross*shift(lower['flux'])
@@ -96,7 +103,7 @@ def main():
             raise ArithmeticError('original coupled upper replay failed')
         records.append(dict(color=color,original_source=[src0,src4],lower=lower,upper=upper,all_cross_retained=True))
         print(json.dumps(dict(phase='actual_coupled_first_axis_color',color=color,seconds=time.perf_counter()-start)),flush=True)
-    report=dict(knot='8_11',original_tensor_coordinates=[0,4],formal_parameters=['v','N','X1','X2','X3'] if args.formal else ['X1','X2','X3'],characteristic_zero=args.formal,actual_top_diagonal_identity_verified=True,top_diagonal_independent_X2_X3=True,quotient_dimension=5,exact_original_coupled_source_replays=len(records),full16_state_flux_found=False,boundaries_certified=False,ann_all_proved=False,seconds=time.perf_counter()-start)
+    report=dict(knot='8_11',original_tensor_coordinates=[0,4],formal_parameters=['v','N','X1','X2','X3'] if args.formal else ['X1','X2','X3'],characteristic_zero=args.formal,actual_top_diagonal_identity_verified=True,top_diagonal_independent_X2_X3=True,quotient_dimension=5,exact_original_coupled_source_replays=len(records),actual_ordered_color_readout_independently_checked=True,reversed_color_readout_rejected_at_2_3=True,full16_state_flux_found=False,boundaries_certified=False,ann_all_proved=False,seconds=time.perf_counter()-start)
     stem='component4_firstaxis_'+('formal' if args.formal else 'fiber')+f'_colors{args.colors}'
     save(dict(field=K,source_diagonal=rho0,source_cross=cross,top_diagonal=rho4,top_remainder_basis=[L(1),L(X),L(1)/(X-1/(v**4*N**2))],records=records,report=report),str(OUT/(stem+'.sobj')))
     (OUT/(stem+'.json')).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report),flush=True)
