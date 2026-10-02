@@ -17,16 +17,19 @@ from certificate_811_local import OUT
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--conditions',type=int,default=32)
+    ap.add_argument('--component',type=int,choices=[0,1],default=0)
     ap.add_argument('--tamper-constant',action='store_true',help='negative regression: add 1 to a0 in memory')
     args=ap.parse_args();start=time.perf_counter()
-    cols=load(str(OUT/'axis3_normalized_columns_colors14.sobj'))['columns']
-    source=load(str(OUT/'axis3_coefficient_circuit_colors14.sobj'))
+    base='axis3' if args.component==0 else 'component1'
+    stem=base+'_target_integer_circuits'
+    cols=load(str(OUT/(base+'_normalized_columns_colors14.sobj')))['columns']
+    source=load(str(OUT/(base+'_coefficient_circuit_colors14.sobj')))
     P=PolynomialRing(ZZ,names=('U','Y'));K=P.fraction_field();U,Y=map(K,P.gens())
     def halve(f):
+        scale=lcm([c.denominator() for p in [f.numerator(),f.denominator()] for c in p.coefficients()])
         def poly(p):
             if any(any(int(x)%2 for x in e) for e in p.dict()):raise ArithmeticError('odd target exponent')
-            if any(c.denominator()!=1 for c in p.coefficients()):raise ArithmeticError('nonintegral source polynomial')
-            return P({tuple(int(x)//2 for x in e):ZZ(c) for e,c in p.dict().items()})
+            return P({tuple(int(x)//2 for x in e):ZZ(c*scale) for e,c in p.dict().items()})
         return K(poly(f.numerator()))/poly(f.denominator())
     coefficients=[[halve(f) for f in sum(c['defect_coefficients'],[])] for c in cols]
     a=[halve(source['nodes'][nid][1]) for nid in source['operator_nodes']]
@@ -80,11 +83,12 @@ def main():
         checks.append(j)
         print(json.dumps(dict(phase='exact_Kronecker_zero',condition=j,
                               budget=bounds[j],seconds=time.perf_counter()-start)),flush=True)
-        (OUT/'axis3_target_integer_checks_partial.json').write_text(json.dumps(dict(conditions_exactly_checked=checks,kronecker_stride=stride,bounds=bounds,ann_all_proved=False),indent=2)+'\n')
-    report=dict(knot='8_11',component='scalar component0',variables=['U=v²','Y=N²'],
+        (OUT/(base+'_target_integer_checks_partial.json')).write_text(json.dumps(dict(conditions_exactly_checked=checks,kronecker_stride=stride,bounds=bounds,ann_all_proved=False),indent=2)+'\n')
+    report=dict(knot='8_11',component=f'state component{args.component}',variables=['U=v²','Y=N²'],
       polynomial_factors=len(leaves),conditions_exactly_checked=checks,
       exact_characteristic_zero_numerator_replay=True,
-      all32_scalar_target_defect_zeros_verified=len(checks)==32,
+      all32_target_defect_zeros_verified=len(checks)==32,
+      all32_scalar_target_defect_zeros_verified=args.component==0 and len(checks)==32,
       maximum_degree_box=[max(b['degree_box'][i] for b in bounds) for i in range(2)],
       maximum_l1_bound_bits=max(b['l1_bits'] for b in bounds),
       kronecker_stride=stride,common_denominator_terms=len(D.dict()),
@@ -96,9 +100,9 @@ def main():
     save(dict(polynomial_ring=P,leaves=leaves,leaf_stats=leaf_stats,circuits=circuits,bounds=bounds,
       kronecker_stride=stride,common_denominator=D,original_denominators=denominators,
       local_denominators=local_den,operator_coefficients=a,color_gauge=gamma,
-      source_defect_coefficients=coefficients,report=report),str(OUT/'axis3_target_integer_circuits_new.sobj'))
-    (OUT/'axis3_target_integer_circuits_new.sobj').replace(OUT/'axis3_target_integer_circuits.sobj')
-    (OUT/'axis3_target_integer_circuits.json').write_text(json.dumps(report,indent=2)+'\n')
+      source_defect_coefficients=coefficients,report=report),str(OUT/(stem+'_new.sobj')))
+    (OUT/(stem+'_new.sobj')).replace(OUT/(stem+'.sobj'))
+    (OUT/(stem+'.json')).write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 
 

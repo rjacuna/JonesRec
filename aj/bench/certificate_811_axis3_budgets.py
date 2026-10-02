@@ -1,5 +1,5 @@
 """Exact individual-column polynomial budgets (not fixed target budgets)."""
-import json,sys,time
+import argparse,json,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'aj'),str(ROOT/'aj/bench')]
 from sage.all import load,lcm,ZZ
@@ -7,7 +7,12 @@ from certificate_811_local import OUT
 
 
 def main():
-    start=time.perf_counter();d=load(str(OUT/'axis3_normalized_columns_partial.sobj'));rows=[]
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--component',type=int,choices=[0,1],default=0)
+    args=ap.parse_args();start=time.perf_counter()
+    base='axis3' if args.component==0 else 'component1'
+    path=OUT/(base+'_normalized_columns_colors14_partial.sobj')
+    if not path.exists():path=OUT/(base+'_normalized_columns_partial.sobj')
+    d=load(str(path));rows=[]
     for col in d['columns']:
         fs=sum(col['defect_coefficients'],[]);P=d['field'].ring();xs=P.gens()
         polys=[f.numerator() for f in fs]+[f.denominator() for f in fs]
@@ -25,7 +30,7 @@ def main():
     report=dict(parameters=['v','N'],colors_completed=len(rows),column_budgets=rows,
       common_denominator_computed=False,fixed_target_numerator_budgets_available=False,
       characteristic_zero_fixed_target_zero_proved=False,ann_all_proved=False,seconds=time.perf_counter()-start)
-    (OUT/'axis3_normalized_column_budgets.json').write_text(json.dumps(report,indent=2)+'\n')
+    (OUT/(base+'_normalized_column_budgets.json')).write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 
 

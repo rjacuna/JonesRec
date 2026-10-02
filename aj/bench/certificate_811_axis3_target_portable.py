@@ -4,7 +4,7 @@ Sparse Horner groups retain polynomial sharing across all32 conditions.
 Original rational denominators and the two exact clearing quotient factors
 are retained for a kernel checker. Export itself proves no AnnAll theorem.
 """
-import gzip,json,sys,time
+import argparse,gzip,json,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path[:0]=[str(ROOT/'aj'),str(ROOT/'aj/bench')]
 from sage.all import ZZ,load
@@ -12,7 +12,10 @@ from certificate_811_local import OUT
 
 
 def main():
-    start=time.perf_counter();d=load(str(OUT/'axis3_target_integer_circuits.sobj'))
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--component',type=int,choices=[0,1],default=0)
+    args=ap.parse_args();start=time.perf_counter()
+    base='axis3' if args.component==0 else 'component1'
+    d=load(str(OUT/(base+'_target_integer_circuits.sobj')))
     P=d['polynomial_ring'];leaves=list(d['leaves']);stats=list(d['leaf_stats'])
     lookup={p:i for i,p in enumerate(leaves)}
     def leaf(p):
@@ -34,11 +37,11 @@ def main():
         encoding='shared integer polynomial leaves; each sparse_horner_H group is [H exponent, descending [W exponent,integer coefficient] terms]',
         polynomial_leaf_count=len(leaves),leaf_stats=stats,circuits=d['circuits'],bounds=d['bounds'],
         kronecker_stride=d['kronecker_stride'],rational_clearing_provenance=provenance,
-        source_artifact='axis3_coefficient_circuit_colors14.sobj',
-        normalized_column_artifact='axis3_normalized_columns_colors14.sobj',
-        exact_replay_artifact='axis3_target_integer_circuits.sobj',report=d['report'],
+        source_artifact=base+'_coefficient_circuit_colors14.sobj',
+        normalized_column_artifact=base+'_normalized_columns_colors14.sobj',
+        exact_replay_artifact=base+'_target_integer_circuits.sobj',report=d['report'],
         source_reduction_induction_kernel_checked=False,lean_kernel_checked=False,ann_all_proved=False)
-    path=OUT/'axis3_target_integer_circuits_portable.json.gz'
+    path=OUT/(base+'_target_integer_circuits_portable.json.gz')
     # Stream one leaf at a time, avoiding a second copy of millions of
     # polynomial coefficient records in memory.
     with gzip.open(path,'wt',encoding='utf8',compresslevel=6) as out:
@@ -54,9 +57,9 @@ def main():
         out.write(']}\n')
     report=dict(portable_path=str(path.relative_to(ROOT)),polynomial_leaves=len(leaves),
         polynomial_monomials=sum(s['monomials'] for s in stats),compressed_bytes=path.stat().st_size,
-        all32_exact_char_zero_replay=d['report']['all32_scalar_target_defect_zeros_verified'],
+        all32_exact_char_zero_replay=d['report'].get('all32_target_defect_zeros_verified',d['report']['all32_scalar_target_defect_zeros_verified']),
         kernel_checked=False,ann_all_proved=False,seconds=time.perf_counter()-start)
-    (OUT/'axis3_target_portable_report.json').write_text(json.dumps(report,indent=2)+'\n')
+    (OUT/(base+'_target_portable_report.json')).write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 
 

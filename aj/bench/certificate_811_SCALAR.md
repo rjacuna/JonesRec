@@ -105,5 +105,66 @@ The corresponding QQ(v,N) universal map has128 exact coordinate identities,
 10 admissible parameters (8 linear plus2 zero-orbit), rank10, and an exact
 10×10 residual inverse. `component1_residual_portable.json` preserves128
 cleared polynomial identities, maximum degree[20,12,0,0,3], coefficient
-height12, L1mass282. Neither these universal identities nor the fiber result
+height12, L1mass282. These128 universal identities were kernel checked in
+root's8146897 (standard axioms; numerator mutation rejected). This does not
 complete the fixed-target characteristic-zero component1 proof or AnnAll.
+
+## Component1 coefficient circuit and regular self-jet inverse
+
+The generic10-parameter residual inverse introduced an unnecessary13-term
+pivot denominator. The replacement16×16 inverse solves the complete self1
+and self2 coefficient jets, producing [C_L,C_Z]. Both inverse products are
+exactly identity over QQ(v,N). Its eight denominator factors have at most
+two terms and a unique dominant exponent under N=v^n for every natural n.
+Actual denominator guard applications remain explicit kernel obligations.
+
+`component1_coefficient_circuit_colors14.sobj` uses this self-jet inverse,
+with230645 nodes and5140 rational leaves. It retains all14 original operator
+coefficients, source gauge, negative/positive pole fluxes, and32 defect
+conditions (base, zero-orbit, infinity, paddedzero). Three modular parameter
+checks are diagnostics. An independent formal-X3 GF1000003(v2,N3) replay
+matches the separately solved coupled quotient fiber exactly. All14
+QQ(v,N) coefficient columns are being normalized with per-column checkpoints;
+only the eventual exact cleared numerator replay can close the fixed-target
+characteristic-zero component1 conditions. The old generic-minor circuit and
+completed prefix are retained as separate artifacts.
+
+```sh
+sage -python aj/bench/certificate_811_component1_selfjet.py
+sage -python aj/bench/certificate_811_component1_circuit.py --colors 14
+sage -python aj/bench/certificate_811_component1_replay.py
+sage -python aj/bench/certificate_811_axis3_normalize.py --component 1 --colors 14 --square-parameters
+sage -python aj/bench/certificate_811_axis3_target.py --component 1 --conditions 32
+sage -python aj/bench/certificate_811_axis3_target_portable.py --component 1
+```
+
+## Exact middle-top source cut for component2
+
+Coordinate2 replaces the positive two-index vertex by its top term j=n+1.
+The actual diagonal transport separates the left and right index factors.
+`component2_cut_quotient.sobj` exactly replays12 original-source first-axis
+quotient identities over QQ(v,N,X1,X2,X3), retaining every correction flux
+and the full triangular cross blocks for coordinates[0,2]. Its second-axis
+top2×2 block is independent of X3; its third-axis top block is scalarI2 and
+independent of X2. These are source algebra identities, not target closure.
+
+`component2_second_chart.sobj` further derives the exact second-axis matrix
+partial fractions and two normalized generic moving-pole flux identities.
+The only connection poles are N² (simple) and v^-2 (double); the infinity
+matrix is nilpotent with squarezero. Upper-normalized moving-pole fluxes
+create no N²-pole residue. This retains an ambient eight-coordinate chart;
+no dimension/minimality assertion or source pole induction is inferred.
+
+```sh
+sage -python aj/bench/certificate_811_component2_profile.py
+sage -python aj/bench/certificate_811_component2_cut.py
+sage -python aj/bench/certificate_811_component2_second.py
+```
+
+The fixed-target component2 forcing from scalar flux, its remaining axes,
+the other13 state equations, actual support guards and all boundary assembly
+remain unfinished. No local cut or sampled replay counts as AnnAll.
+In particular upper-normalizing a flux at n+1 does not resolve the index
+matrix pole at k=n: the actual index law assumes k<n. Cancellation in a
+rational row product cannot justify evaluating its individual factors at
+that pole. The k=n face requires a cleared actual-source identity.

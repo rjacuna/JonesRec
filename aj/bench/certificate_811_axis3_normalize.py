@@ -15,8 +15,11 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--colors',type=int,default=14)
     ap.add_argument('--resume',action='store_true')
     ap.add_argument('--square-parameters',action='store_true')
+    ap.add_argument('--component',type=int,choices=[0,1],default=0)
     args=ap.parse_args();start=time.perf_counter()
-    data=load(str(OUT/'axis3_coefficient_circuit_colors14.sobj'));nodes=data['nodes'];K=data['field']
+    base='axis3' if args.component==0 else 'component1'
+    prefix=base+'_normalized_columns'
+    data=load(str(OUT/(base+'_coefficient_circuit_colors14.sobj')));nodes=data['nodes'];K=data['field']
     HP=PolynomialRing(QQ,names=('v2','N2'));H=HP.fraction_field()
     def halve(f):
         def poly(p):
@@ -29,8 +32,8 @@ def main():
         return K(poly(f.numerator()))/poly(f.denominator())
     values={};columns=[]
     if args.resume:
-        checkpoint=OUT/f'axis3_normalized_columns_colors{args.colors}_partial.sobj'
-        if not checkpoint.exists():checkpoint=OUT/'axis3_normalized_columns_partial.sobj'
+        checkpoint=OUT/f'{prefix}_colors{args.colors}_partial.sobj'
+        if not checkpoint.exists() and args.component==0:checkpoint=OUT/'axis3_normalized_columns_partial.sobj'
         columns=load(str(checkpoint))['columns']
     def required(roots):
         todo=list(roots);seen=set()
@@ -65,15 +68,15 @@ def main():
                       for row in col['defect_nodes']]
         columns.append(dict(color=col['color'],defect_coefficients=coefficients))
         counts=[len(f.numerator().dict())+len(f.denominator().dict()) for row in coefficients for f in row]
-        report=dict(colors_completed=len(columns),parameters_formal=['v','N'],
+        report=dict(state_coordinate=args.component,colors_completed=len(columns),parameters_formal=['v','N'],
                     exact_coefficient_circuit_evaluation=True,fixed_Ahat_zero_checked=False,
                     source_third_pole_profile_proved=False,ann_all_proved=False,seconds=time.perf_counter()-start)
-        save(dict(field=K,columns=columns,report=report),str(OUT/f'axis3_normalized_columns_colors{args.colors}_partial.sobj'))
+        save(dict(field=K,columns=columns,report=report),str(OUT/f'{prefix}_colors{args.colors}_partial.sobj'))
         print(json.dumps(dict(phase='exact_column_normalized',color=col['color'],
                               coefficient_term_counts=counts,seconds=report['seconds'])),flush=True)
         values.clear()
-    save(dict(field=K,columns=columns,report=report),str(OUT/f'axis3_normalized_columns_colors{args.colors}.sobj'))
-    (OUT/f'axis3_normalized_columns_colors{args.colors}.json').write_text(json.dumps(report,indent=2)+'\n')
+    save(dict(field=K,columns=columns,report=report),str(OUT/f'{prefix}_colors{args.colors}.sobj'))
+    (OUT/f'{prefix}_colors{args.colors}.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report),flush=True)
 
 
