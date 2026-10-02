@@ -2599,3 +2599,52 @@ out/naive_52_kernel, outside the proof library. No telescoping certificate,
 auxiliary recurrence, finite-window propagation, modular checker,
 native_decide or new axiom is used in this experiment. Actual5_2 AnnAll
 remains open. This is a solver diagnostic checkpoint, without a release tag.
+
+### Symbolic modular lifting and the finite-field index alias (2026-10-02)
+
+Wang's rational reconstruction theorem (already formalized in Recon.Wang)
+provides bounded coefficient uniqueness. It does not make specialization
+injective. In particular, if L is a common multiple of the tested p-1,
+q^(L*n)-1 is zero for all n at every nonzero tested q=g in F_p. It is still
+nonzero in characteristic zero. This already occurs for the q-holonomic
+sequence F(n)=1 and the incorrect candidate Q^L-1, with QF(n)=q^n F(n).
+Recon.ModularIdentityCheck proves both the finite-field alias using Mathlib's
+Fermat theorem and nonvanishing of the independent formal polynomial.
+
+Recon.ModularIdentity now proves the deterministic alternative: after
+clearing rational denominators and Laurent shifts, a polynomial
+H(q,Q,...) with integer coefficients is zero if (1) all coefficients have
+proved absolute bound B, (2) its degree in q is at most d, (3) its evaluation
+is the zero polynomial in the other formal variables at more than d
+distinct q-points modulo each tested prime, and (4) B is strictly smaller
+than the product of the distinct primes. The root bound recovers the full
+polynomial modulo each prime, then CRT forces each integer coefficient to
+zero. For lifting zero, B<product suffices; the general rational-uniqueness
+bound2ND<product is unnecessary after clearing denominators. Alternatively
+keep q as well as Q formal and check full polynomial reduction modulo the
+coprime moduli; then q-point sampling and its degree requirement disappear.
+
+Recon.PolynomialCircuit computes conservative degree and coefficient-mass
+bounds from an integer circuit. Its separating substitution is injective on
+the checked degree box. Recon.PackedModularCircuit compares positive and
+negative polynomial coefficients by carry-free packing, retains the zero
+tail, and lifts with the coefficient bound rather than a huge packed-value
+bound. check_sound yields the identity in every commutative ring, with only
+propext, Classical.choice and Quot.sound. Kernel checks accept a symbolic
+binomial identity and coprime prime-power moduli; they reject changed
+constants, insufficient CRT products, duplicate moduli, degree collisions,
+signed-carry mistakes and truncated coefficient checks. Targeted build
+passes8764 jobs; the complete umbrella build passes9118 jobs after adding
+the three algebra modules. Check.lean-style test code stays out of the
+umbrella import.
+
+This is an algebra checker, not a claimed proof of actual5_2 AnnAll. The
+complete residual still contains n-dependent finite sums; a fixed modular
+check requires a justified bounded symbolic representation or a finite
+certificate with proved source, denominator and boundary semantics. Bounds
+on the operator alone do not bound that residual. The existing5_2 interior
+and upper-tail rational certificate identities are suitable bounded inputs,
+but their exporter integration and final all-index assembly remain open.
+The direct symbolic experiment above did not discharge those obligations.
+No recurrence or annihilation of the residual is assumed in the new modular
+theorems. No release tag is justified for the unfinished knot capability.

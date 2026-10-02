@@ -82,16 +82,31 @@ ansatz bounds and unresolved boundaries are reported as unfinished work.
 ## Proof performance
 
 The current factored rational exporter still expands large polynomials in
-its final ring check. A52ChannelProof0 exceeded 23 CPU minutes and 4 GB RSS
-at this checkpoint; the other three large checks were suspended to avoid
-memory contention on the 24 GB host. A52ChannelTop has passed. No interior
-check has yet been accepted. Six exporter tests, including kernel acceptance
-and deliberate tampering rejection, pass, but do not validate the knot files.
+its final ring check. All four A52ChannelProof checks were intentionally
+terminated without acceptance; Proof0 exceeded29 CPU minutes and4GB RSS.
+A52ChannelTop has passed. No interior check has yet been accepted. Six
+exporter tests, including kernel acceptance and deliberate tampering
+rejection, pass, but do not validate the knot files. No large check from
+that run remains active.
 
 The next scalable exporter should retain the elimination/rewrite DAG, cache
 small polynomial identities and transport them through Polynomial/MvPolynomial
 evaluation homomorphisms. Each stage must refer to the same actual operator
 and source. Huge integer polynomial arithmetic can use the existing PackedNat
-foundation once a verified signed/multivariate evaluation bridge is supplied;
-it is not currently wired into these exports. Replacing kernel checks with
-native_decide would change trust and is outside the requested route.
+foundation through Recon.PolynomialCircuit and Recon.PackedModularCircuit.
+Their signed/multivariate bridge and bounded modular soundness now pass the
+kernel, including rejection tests for degree collisions, insufficient CRT
+height and unchecked coefficient tails. They are not yet wired into the
+actual knot exports. Replacing kernel checks with native_decide would change
+trust and is outside the requested route.
+
+Specializing q=g must not identify a formal Q with the periodic value g^n.
+ModularIdentityCheck proves that g^(L*n)-1 vanishes for every n if p-1 divides
+L, while the formal polynomial Q^L-1 is nonzero for positive L. Valid
+specialized checks keep the other variables formal, use more distinct
+q-points than a proved degree bound, and lift coefficients with a proved
+height bound. A fixed list of such checks needs bounds for the represented
+identity, not merely for the stored operator coefficients. The complete
+variable-length Jones sum has not been encoded as a uniformly bounded
+polynomial identity; the existing finite certificate identities have that
+shape, but still need their source and boundary assembly.
