@@ -2648,3 +2648,48 @@ but their exporter integration and final all-index assembly remain open.
 The direct symbolic experiment above did not discharge those obligations.
 No recurrence or annihilation of the residual is assumed in the new modular
 theorems. No release tag is justified for the unfinished knot capability.
+
+### Actual 8_11 source and regular local channel states (2026-10-02)
+
+The kernel now identifies the actual braid-defined sequence for every natural
+color with the three-edge source used by the solver. This concerns the braid
+[2,2,-1,2,2,-1,-1,2], with writhe four, and the indexing F(n)=J(n+1).
+RacahSource811 proves the four-channel recoupling source directly from the
+braid, including both powered crossing blocks and the closing metrics.
+NewtonSource811 applies the proved all-color Racah-Newton expansion to its
+three edges, with reciprocal factorials retaining their exact support.
+TwistedSource811 proves the parity, twists, loop factors and framing scalar.
+
+ChannelNetwork811.jones_channel_source identifies the actual Jones source
+with scale(v,n) times the triple sum in k1,k2,k3=0..n of
+H(n,k1)H(n,k2)H(n,k3) Z_2(n,k1) Z_-1(n,k1,k2)
+Z_2(n,k2,k3) Z_-3(n,k3), where v=A^2 and (QF)(n)=q^n F(n).
+FiniteChannelNetwork.path_three_contract proves the needed finite
+contraction over an arbitrary commutative semiring, with arbitrary weights;
+there is no recurrence or annihilation premise. ChannelWeights811 matches
+the vertex weights and sums exactly to the certified one-index and two-index
+channel definitions. ChannelNetwork811Support proves the actual terms have
+finite support and that larger common color boxes add only zero terms. Thus
+shifted-color tails cannot be discarded merely from an interior matrix law.
+
+TwoIndexChannel proves both order-two interior telescopes (-1 and +2 twists)
+with regular reciprocal-factorial fluxes, including both moving support
+boundaries. TwoIndexChannelFirst independently proves the simpler first-order
+boundary telescopes and actual [Z,top] source chart. TwoIndexChannelForward
+proves actual index transports globally; its divided top/color transport
+retains k,l<=n+1, while term_j_cleared handles all support cells without
+division. ChannelTensorState reuses Mathlib Finset.prod_univ_sum to combine
+explicit local state equations into a tensor transport, including four binary
+vertices (16 coordinates). It does not assume a Jones recurrence.
+
+The source, support, contraction and local state headlines use only propext,
+Classical.choice and Quot.sound. The full JonesRec build passes 9157 jobs.
+These are source/certificate foundations,
+not a proof that the stored order-13 Ahat annihilates 8_11. The fixed-operator
+flux search and its full support/boundary assembly remain open, as does
+formal identification of every serialized matrix coefficient. The preceding
+bounded symbolic modular checker can verify finite cleared polynomial
+identities in q,Q and the edge variables once the certificate is supplied.
+Specializing q to finite fields while treating q^n only as a periodic function
+does not bypass its degree/height hypotheses or this source/certificate bridge.
+This checkpoint has no release tag for the unfinished annihilation capability.

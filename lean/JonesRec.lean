@@ -401,3 +401,6 @@ import JonesRec.Holonomic.JonesBudget89
 import JonesRec.Holonomic.CyclotomicQuantitativeBudget
 import JonesRec.Holonomic.HabiroBudget89
 import JonesRec.Holonomic.BudgetCost89
+
+import JonesRec.Holonomic.ChannelNetwork811Support
+import JonesRec.Holonomic.ChannelTensorState
