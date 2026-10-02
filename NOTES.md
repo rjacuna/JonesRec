@@ -2247,3 +2247,17 @@ the supplied Ahat directly on this newly proved source). That equality
 has not yet been established. Actual Jones AnnAll for 5_2 and 8_11 remains
 unfinished. The completed tetrahedron expansion must not be reported as
 completion of either knot's annihilation certificate.
+
+### Newton product-to-factorial conversion (2026-10-02)
+
+QSeries.RacahNewtonFactorial proves the exact conversion
+
+    (v^-2; v^-2)_k = (v-v^-1)^k prod_j v^(-(j+1)) [k]!.
+
+Its general poch_qn_product permits any integer starting slot, including
+negative slots. rising_qfac and falling_qfac convert the remaining products
+to symmetric factorials in cleared form; the falling rule includes (-1)^k
+and the endpoint k=c. These proofs assume no annihilation or source equality.
+All printed headlines have only propext, Classical.choice and Quot.sound.
+The actual 5_2 Newton summand still needs the combined conversion and finite
+sum identification; this checkpoint alone does not prove Jones AnnAll.
