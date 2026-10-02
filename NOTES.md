@@ -45,6 +45,14 @@ cutoff and no knot minimality claim. Aggregate Lean build passes 9111 jobs;
 all new theorem dependency audits use standard axioms only. Four extraction
 tests pass, including q-coordinate shifts and monomial-height minimization.
 
+Evaluation probe: direct Lean #reduce of the actual 8_9 recipe's numerator
+and reciprocal lengths and first-level complexity was interrupted after more
+than two minutes without a completed output. This is NOT evidence against the
+proved budget. Raw definition unfolding is unsuitable as its numerical
+evaluator. The next computational bridge must retain shared recipe syntax
+and prove uniform numerical majorants over the residue parameters, rather
+than unfold each of 4^41 recipes or reconstruct a residual recurrence.
+
 ## Current correction: certify from the presentation-to-budget cutoff (2026-10-02)
 
 This correction supersedes the residual-recurrence candidate-certification
