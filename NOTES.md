@@ -2507,3 +2507,26 @@ The four headline theorems print only propext, Classical.choice and
 Quot.sound. Build passes8671 jobs. No Jones annihilation premise is used.
 The final fixed-operator algebra, full scalar source assembly and outer
 flux endpoints are still required for actual 5_2 AnnAll; 8_11 remains open.
+
+### Actual 5_2 monomial and channel source proved (2026-10-02)
+
+Holonomic.TwistedSource52 discharges the remaining scalar source gap.
+twist_even and twist_weight separate the outer-color phase from the
+channel-dependent twist. scalar_normalization cancels the actual loop,
+crossing, framing and quantum-integer factors. chY_standard/chE_standard
+prove the even-label indexing, including color zero. factorial_pair and
+jones_monomial_source identify the discovery producer's monomial triple
+sum with the actual braid-defined Jones sequence for every color.
+
+monomial_factor, pair_as_channels and finite sum rearrangement then prove
+jones_channel_source: actual J(n+1) is channelSource(v,n), with v=A^2,
+the scalar outer(n,k), and the two independently proved twisted channel
+sums. All support transitions are handled by reciprocal factorials and
+finite sums; this equality assumes no recurrence of J or guessed Ahat.
+Build passes8812 jobs. Every printed headline has only propext,
+Classical.choice and Quot.sound (twist_even does not need Classical.choice).
+The direct actual-channel certificate route now has its all-color source
+identity. The compact-source equality is no longer needed for this route.
+Final semantic linkage of generated certificate algebra, the short
+upper-tail normalization proof and the telescoped actual AnnAll remain
+unfinished; 8_11 is still pending after5_2.
