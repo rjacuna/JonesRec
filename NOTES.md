@@ -2941,9 +2941,9 @@ global polynomial denominator, with746 terms, clears every condition. Its
 541 shared signed polynomial factors and original rational denominators,
 color gauge, operator coefficients and target SHA are saved in
 out/holonomic_source/parallel_811/axis3_target_integer_circuits.sobj/json.
-The portable compressed factor artifact contains990 natural positive/negative
-leaves and2935025 monomials. These budget and zero assertions are exact
-producer results, not kernel-certified input facts. Adding1 to the operator's
+The portable compressed factor artifact contains990 signed polynomial leaves
+(including the clearing provenance) and2935025 monomials. These budget and zero
+assertions are exact producer results, not kernel-certified input facts. Adding1 to the operator's
 a0 coefficient is rejected by the exact condition0 replay.
 
 This closes the scalar target coefficient matching in the producer, retaining
@@ -2952,3 +2952,64 @@ the large leaf bindings and circuit conditions need independent kernel
 verification, all source/profile rewrites need their formal bridge, the
 other fifteen state components remain, and every support/boundary contribution
 must be assembled. No release tag for unfinished all-index annihilation.
+
+### Sparse kernel inputs, symbolic separation and support guards (2026-10-03)
+
+Recon.SparseHornerPolynomial gives ordinary polynomial semantics to signed
+sparse coefficient lists. It proves nested Horner packing, the positive and
+negative coefficient split, and coefficient mass at1. Both shift and
+multiplication/power implementations have the same proved semantics. Actual
+profiling corrected an initial diagnosis: Lean4.32.2's kernel optimizes both
+Nat.shiftLeft and Nat.pow. The large pilot spent its time in giant list-literal
+elaboration, not packed arithmetic. Independent coefficient definitions of at
+most32 entries avoid that bottleneck without replacing the semantic inputs.
+The same10000-term diagnostic completed9.89 seconds with chunks; its shift
+and power stages took0.81 and0.93 seconds, respectively. The unchunked
+diagnostic was still elaborating after138 CPU seconds before an intentional
+stop to change its representation. The actual20853-monomial target leaf0
+then passed all signed bindings, masses and packed arithmetic checks.
+
+Recon.SparseBivariateCircuit identifies the same coefficient lists with
+polynomials in the independent square variables W=v^2,H=N^2. Its checked
+degree boxes and circuit degree budgets allow the existing injective packing
+theorem to lift a packed identity back to both symbolic variables. The
+W^3-H regression packs to zero under W=T,H=T^3 but is nonzero symbolically;
+the degree guard rejects it. No periodic finite-field interpretation of n,
+finite sequence samples, guessed recurrence or Ann premise enters this bridge.
+
+Holonomic.ChannelPoleRegularity proves that negative-N poles lie outside all
+nonnegative lattice points, and that positive-N poles with shift j>=2 lie
+outside the full k<=n+1 state support. The excluded j=1 pole is exactly the
+upper support point. Reciprocal, zero-orbit and linear flux normalizations
+vanish at that upper point. These statements do not remove lower faces,
+color-created support cells or other boundary contributions.
+
+Holonomic.DominantExponentGuard proves a generic denominator criterion: a
+nonzero term with strictly greater v exponent and no smaller N exponent is
+a unique leading term after N=v^n for every Nat n. Nonvanishing at a parameter
+requires transcendence, with a RatFunc.X corollary. Root-of-unity exclusion
+alone is insufficient: v-2 passes the exponent guard and vanishes at v=2,
+even though2 is QGeneric. Actual factors from an obsolete generic minor were
+excluded after the solver found a simpler source-derived self-jet inverse.
+These are algebra and regularity foundations; Jones AnnAll remains unfinished.
+
+The umbrella plus all three new regression modules passes9178 jobs. Axiom
+audits of the packing, symbolic separation, support and transcendental-guard
+headlines have only propext, Classical.choice and Quot.sound. The concrete
+large target modules remain outside the umbrella until their independent
+builds finish; no unfinished knot-annihilation release tag is warranted.
+
+### Kernel-checked coupled universal residual map (2026-10-03)
+
+The first additional 8_11 state coordinate has a universal residual map with
+linear-at-infinity and zero-orbit corrections. Its128 exact coordinate
+identities over QQ(v,N,X3) now have kernel proofs under explicit original
+and clearing denominator guards. Their packed zero checks and ring clearing
+identities all pass; a coefficient changed by1 fails both kinds of check.
+Every algebra headline uses only the standard three axioms. The128 generated
+modules in Ore/Check/Ann/A811Component1Residual reproduce from the compact
+tracked fixture aj/bench/fixtures/8_11_component1_residual.json, SHA256
+11db3c10122c58555eca4f3d3bde4af67233d8a94d4bf29fa1355368308d6378.
+The resource-bounded build took200.49 seconds. These identities concern
+the universal map; the actual fixed-target coefficient closure and the
+full16-state, source-reduction and boundary assembly are still separate.
