@@ -31,6 +31,39 @@ def scalar_certificate():
             weight*shifted-regular_flux)
 
 
+def normalized_recurrence():
+    """Compare with the already formalized Racah recurrence, symbolically.
+
+    H=v^c, L=v^n, Y=v^e; q=v^-2. The normalization prefactor is
+    h(c)=(-1)^c [n-c]! [c]!^2/[n+c+1]!. These checks concern coefficients;
+    the factorial-prefactor and source comparison still need Lean proofs.
+    """
+    R = PolynomialRing(QQ, names=('v', 'H', 'L', 'Y'))
+    v, H, L, Y = R.gens()
+    Q = lambda z: (z-1/z)/(v-1/v)
+    q, C, N = v**(-2), H**(-2), L**(-2)
+    rise = (1-q*C)*(N-C)*(1-q**2*N*C)/(N*(1-q*C**2)*(1+q*C))
+    fall = (1-C)*(1-q*N*C)*(q*N-C)/(N*(1+C)*(1-q*C**2))
+    alpha = (v-1/v)**2*Q(v*H)**4/(Q(v*H**2)*Q(v**2*H**2))
+    gamma = ((v-1/v)**2*Q(v*L*H)**2*Q(v*L/H)**2/
+             (Q(H**2)*Q(v*H**2)))
+    beta = 2*(v*L+1/(v*L))**2/((H+1/H)*(v*H+1/(v*H)))
+    # h(c)/h(c+1) and h(c)/h(c-1), respectively.
+    next_prefactor = -Q(L/H)*Q(v**2*L*H)/Q(v*H)**2
+    prev_prefactor = -Q(H)**2/(Q(v*L/H)*Q(v*L*H))
+    assert rise == alpha*next_prefactor/v
+    assert fall == gamma*prev_prefactor/v
+    assert beta/v == 1+q-rise-fall
+    E = Y**(-2)
+    eigen = (1-E)*(1-q*E)/E
+    assert eigen == (v*Y**2+1/(v*Y**2))/v-1-q
+    rise0 = (N-1)*(1-q**2*N)/(N*(1+q))
+    alpha0 = (v-1/v)**2/Q(v**2)
+    beta0 = (v*L+1/(v*L))**2/(v+1/v)
+    assert rise0 == -alpha0*Q(L)*Q(v**2*L)/v
+    assert beta0/v == 1+q-rise0
+
+
 def finite_certificate(q, max_color):
     @lru_cache(None)
     def poch(a, k):
@@ -96,6 +129,8 @@ def engine_comparison(max_color):
 
 if __name__ == '__main__':
     scalar_certificate()
+    normalized_recurrence()
+    print('Six exact symbolic engine/Newton recurrence coefficient comparisons', flush=True)
     count = finite_certificate(QQ(2), 8)
     count += finite_certificate(QQ(2)/3, 8)
     print(f'{count} exact regular-flux checks, including all support endpoints', flush=True)
