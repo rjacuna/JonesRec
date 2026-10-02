@@ -1,5 +1,29 @@
 # Notes
 
+## Terminal reduction connected to the actual Jones source (2026-10-02)
+
+Holonomic/FourPlatTerminalSource.lean proves every four-cable path has the
+form [0,n,y,n,0], and the two standard closing cups vanish for nonzero y.
+standard_terminal_closure connects the proved terminal crossing identity
+to Ore.PlatSource.closureSum for arbitrary standard four-plat words ending
+in +2. terminalJones_source includes the exact existing normalization.
+p52_terminalJones and p811_terminalJones identify these reduced sources
+with PlatSymbolic.jones for the actual repository knot presentations at
+every color. lake build JonesRec.Holonomic.FourPlatTerminalSource succeeds;
+all nine headline theorems print only standard axioms. No recurrence is
+assumed. The remaining prefix fold is retained explicitly, so this is a
+source identity, not either Ahat annihilation theorem.
+
+Next mathematical bridge for 5_2: reduce that explicit prefix fold to the
+compact Gaussian/Habiro kernel already certified by A52Operator. Relevant
+primary derivation: Masbaum, Skein-theoretical derivation of some formulas
+of Habiro, https://arxiv.org/pdf/math/0306345, Sections 4 and 5, Theorems
+4.5 and 5.1. This supplies a skein route to the twist-knot compact expansion;
+it is not a Lean theorem or permission to import the formula as an axiom.
+The paper uses q=A^4, whereas this project uses q=A^-4; twist sign, mirror,
+framing, and the exact stored plat must be matched. 8_11 still requires a
+fixed certificate for its actual source after the shared simplifications.
+
 ## Terminal sum matches the source compiler (2026-10-02)
 
 Engine/TerminalSum.lean proves the equal-outer-label tetrahedron symmetry,
