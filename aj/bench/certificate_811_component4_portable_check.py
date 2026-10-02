@@ -22,8 +22,21 @@ def multiply(a,b):
     return {e:x for e,x in c.items() if x}
 def main():
     st=time.perf_counter();a=json.loads((OUT/'component4_residual_portable.json').read_text());cross=zero=guards=0
+    scaling_checks=0;guard_scaling_checks=0
     for r in a['identities']:
         D=polynomial(r['denominator']);scale=Fraction(r['integer_clearing_scale']);ps=[polynomial(z) for z in r['cleared_integer_polynomials']];s={}
+        for term,original,factor in zip(r['terms'],r['original_rational_terms'],r['term_integer_scales']):
+            factor=int(factor)
+            if factor<=0:raise AssertionError('term scaling not positive')
+            for field in ['numerator','denominator']:
+                scaled={e:c*factor for e,c in polynomial(original[field]).items()}
+                if scaled!=polynomial(term[field]):raise AssertionError('original rational term scaling provenance')
+                if any(c.denominator!=1 for c in polynomial(term[field]).values()):raise AssertionError('term coefficient nonintegral')
+            scaling_checks+=1
+        for guard,original,factor in zip(r['source_factor_denominator_guards'],r['source_factor_denominator_original_guards'],r['source_factor_denominator_integer_scales']):
+            factor=int(factor)
+            if factor<=0 or polynomial(guard)!={e:c*factor for e,c in polynomial(original).items()}:raise AssertionError('original source guard scaling provenance')
+            guard_scaling_checks+=1
         for term,cleared in zip(r['terms'],ps):
             s=add(s,cleared);left=multiply(cleared,polynomial(term['denominator']));right={e:c*scale for e,c in multiply(polynomial(term['numerator']),D).items()}
             if left!=right:raise AssertionError('original-term cross identity')
@@ -36,6 +49,7 @@ def main():
     if left==right:raise AssertionError('tampered original numerator accepted')
     report=dict(independent_sparse_rational_coefficient_replay=True,exact_cleared_zeros=zero,
         exact_original_term_cross_checks=cross,explicit_preproduct_source_guards=guards,
+        exact_term_integer_scaling_checks=scaling_checks,exact_source_guard_integer_scaling_checks=guard_scaling_checks,
         original_numerator_tamper_rejected=True,lean_kernel_checked=False,ann_all_proved=False,seconds=time.perf_counter()-st)
     (OUT/'component4_residual_portable_audit.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 if __name__=='__main__':main()

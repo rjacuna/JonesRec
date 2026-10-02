@@ -490,3 +490,62 @@ retain physical k2 flux, k1 correction, higher forcing and2X3-1 guard.
 Restricted quotient matrices do not equal full source laws after the
 higher forcing is dropped. This data is for kernel source integration;
 none of the84 zeros establishes full16 or finite-sum boundary closure.
+
+
+2026-10-03: complete first-incident source and actual upper-face chart
+
+The closed actual first-incident module has original coordinates0/4/8/12,
+with four physical tail sectors.64 exact transport closure equalities
+identify it in the full16 network. Earlier full48 field algebra used a
+positive-leaf linear/base chart requiring X2-1!=0. It is valid only with
+that guard and cannot cover the actual k2=0 lattice face. Its outputs are
+preserved under guarded_full48_X2_minus1_v1 with an explicit invalidated
+Nat/AnnAll-consumer manifest; they must not be used for unrestricted
+source binding. New output stems include the chart version.
+
+The replacement boundary13 chart uses incident bases:
+0:[1,base],4:[1,X1,base],8:[1,base,self],
+12:[1,X1,base,self,self^2], where
+base=1/(X1-1/(v^4*N^2)) and self=1/(X1-v^-2).
+The positive-leaf infinity step divides only by X2*v^(2d)-1 with d>0.
+The joint-top flux has a double zero at x0=v^2*N^2. Every such flux is
+retained as (X1-x0)^2*c, with c regular at x0; after shifting and dividing
+by X1-N^2 its upper-face value vanishes. This is the required pretransport
+normalization, beyond simply evaluating B12(x0)=0. Other incident states
+have single zeros and rely on the actual source face masks; their full
+finite-sum source/weight binding is a separate kernel obligation.
+
+All14 original color columns replay over GF(1000003)(X1,X2) in2.153s.
+All26 local quotient rows and156 full physical source rows (2496 original
+coordinate equalities) replay exactly over QQ(v,N,X1,X2,X3) in5.161s.
+The portable104 local identities retain1976 original rational terms,1188
+pre-product denominator guards, and23728 cleared monomials; maximum
+degree box[60,30,7,3,0], height45 and L1mass19552. Its207 nonzero upper
+factorizations and lower-face values are explicit. Plain-Python Fraction
+replay independently verifies every original/scaled/cross/zero identity
+and the upper/lower ledger in79.807s, rejects original numerator and upper
+factor tampering, and checks108 joint divided-upper zeros. This is exact
+characteristic-zero algebra, not a Lean/source-bound proof yet.
+
+All three actual full52 quotient matrices preserve a readout-reachable44
+submodule: excluded indices12..15 and36..39 are the incident4/12 linear
+basis functions. Exact outgoing zero entries and initial readout support
+justify this invariant reduction; no original physical forcing is dropped.
+K2 strongly connected blocks have size at most2 and K3 is triangular.
+The full52 metadata remains the source provenance for subsequent44 work.
+
+Expanded QQ color-source normalization was stopped after color7 (78.67s)
+when growth became clear. It did not produce a completed all14 artifact.
+Compact ordered color iteration with explicit first-axis correction flux
+will replace expansion. Future prefix computations checkpoint each color.
+The lower-face ledger contains180 nonzero physical values; no aggregate
+lower-face cancellation or color-created shell certificate has been
+proved. The second/third axes, fixed-Ahat complete flux and AnnAll remain
+open. No release tag or all-index claim is justified.
+
+The separate48 negative-channel universal portable now jointly rescales
+each original rational numerator/denominator by a retained positive
+integer, preserving original encodings and source guards:8 nontrivial
+scales among384 terms, scales1/2/8. Independent scaling/cross/zero checks
+pass and numerator tampering rejects. This repair does not identify the
+restricted quotient with the full source; omitted forcing remains explicit.
