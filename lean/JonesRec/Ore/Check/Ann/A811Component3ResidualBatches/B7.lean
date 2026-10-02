@@ -1,0 +1,919 @@
+import JonesRec.Recon.ClearedRationalIdentity
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FinCases
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 0.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C0
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.pow (.var 1) 2))))
+def p1 : Expr 3 := (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.int 1)
+def p4 : Expr 3 := (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)) (.int (-2)))
+def p5 : Expr 3 := (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)) (.int (-1)))
+def p6 : Expr 3 := (.add (.mul (.pow (.var 0) 4) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.pow (.var 1) 2)))
+def p7 : Expr 3 := (.mul (.int (-1)) (.pow (.var 1) 2))
+def p8 : Expr 3 := (.add (.mul (.pow (.var 0) 2) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.pow (.var 1) 2)))
+def p9 : Expr 3 := (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))))
+def p10 : Expr 3 := (.add (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int 1)))
+def p11 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (-2))))
+def p12 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int 1))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p3, p3, p7, p8, p6]
+def cleared : Fin 6 → Expr 3 := ![p9, p2, p2, p10, p11, p12]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p9 (.add p2 (.add p2 (.add p10 (.add p11 (.add p12 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 7 16 [16] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 11 32 [32] 0 (by decide) xs
+  · exact check_sound _ 5 2 [2] 0 (by decide) xs
+  · exact check_sound _ 5 2 [2] 0 (by decide) xs
+  · exact check_sound _ 5 16 [16] 0 (by decide) xs
+  · exact check_sound _ 9 32 [32] 0 (by decide) xs
+  · exact check_sound _ 9 32 [32] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 7 16 [16] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C0
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 1.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C1
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)))))
+def p1 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 4) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2)))) (.add (.mul (.pow (.var 0) 2) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.pow (.var 2) 2))))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)) (.int (-1)))
+def p4 : Expr 3 := (.add (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)) (.add (.mul (.int (-3)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (2))))
+def p5 : Expr 3 := (.add (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int 1)))
+def p6 : Expr 3 := (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-1)) (.pow (.var 1) 4))))
+def p7 : Expr 3 := (.int 1)
+def p8 : Expr 3 := (.mul (.pow (.var 0) 4) (.pow (.var 1) 4))
+def p9 : Expr 3 := (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)))
+def p10 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2)))) (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)))))
+def p11 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))))) (.add (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int 1))))
+def p12 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 4) (.var 2))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.mul (.mul (.int (-3)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))))) (.add (.mul (.int (3)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (-2)))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p7, p7, p8, p9, p0]
+def cleared : Fin 6 → Expr 3 := ![p10, p2, p2, p11, p12, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p10 (.add p2 (.add p2 (.add p11 (.add p12 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 11 32 [32] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 15 64 [64] 0 (by decide) xs
+  · exact check_sound _ 9 2 [2] 0 (by decide) xs
+  · exact check_sound _ 9 2 [2] 0 (by decide) xs
+  · exact check_sound _ 13 32 [32] 0 (by decide) xs
+  · exact check_sound _ 17 64 [64] 0 (by decide) xs
+  · exact check_sound _ 17 64 [64] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 11 32 [32] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C1
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 2.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C2
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 6))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)))))
+def p1 : Expr 3 := (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.pow (.var 2) 2)))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.int 1)
+def p4 : Expr 3 := (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-2)))
+def p5 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-1))))
+def p6 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 4) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 2) (.pow (.var 1) 6))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 4) (.var 2))) (.pow (.var 1) 4))))
+def p7 : Expr 3 := (.add (.mul (.pow (.var 0) 6) (.pow (.var 1) 6)) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4))))
+def p8 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 6))) (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)))))
+def p9 : Expr 3 := (.add (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))))
+def p10 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (-1))))
+def p11 : Expr 3 := (.add (.add (.mul (.mul (.int (2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (2))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p3, p3, p7, p8, p0]
+def cleared : Fin 6 → Expr 3 := ![p9, p2, p2, p10, p11, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p9 (.add p2 (.add p2 (.add p10 (.add p11 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 9 32 [32] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 15 128 [128] 0 (by decide) xs
+  · exact check_sound _ 11 2 [2] 0 (by decide) xs
+  · exact check_sound _ 11 2 [2] 0 (by decide) xs
+  · exact check_sound _ 11 32 [32] 0 (by decide) xs
+  · exact check_sound _ 15 128 [128] 0 (by decide) xs
+  · exact check_sound _ 19 128 [128] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 9 32 [32] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C2
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 3.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C3
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 14)) (.mul (.pow (.var 1) 8) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 12) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6)))))
+def p1 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.pow (.var 2) 2))))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4))) (.int 1))
+def p4 : Expr 3 := (.add (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))) (.mul (.int (2)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-2))))
+def p5 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 14) (.pow (.var 1) 8)) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))) (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))))) (.add (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-1)))))
+def p6 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 8) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 6)))))
+def p7 : Expr 3 := (.int 1)
+def p8 : Expr 3 := (.add (.mul (.pow (.var 0) 10) (.pow (.var 1) 8)) (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6))))
+def p9 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 10) (.pow (.var 1) 8))) (.add (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6)))))
+def p10 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 14) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)))))
+def p11 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (-1)))))
+def p12 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.int (2)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6)))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-2)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4))))) (.add (.add (.mul (.mul (.int (2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (2)))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p7, p7, p8, p9, p0]
+def cleared : Fin 6 → Expr 3 := ![p10, p2, p2, p11, p12, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p10 (.add p2 (.add p2 (.add p11 (.add p12 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 15 64 [64] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 25 256 [256] 0 (by decide) xs
+  · exact check_sound _ 15 2 [2] 0 (by decide) xs
+  · exact check_sound _ 15 2 [2] 0 (by decide) xs
+  · exact check_sound _ 21 64 [64] 0 (by decide) xs
+  · exact check_sound _ 25 256 [256] 0 (by decide) xs
+  · exact check_sound _ 29 256 [256] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 15 64 [64] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C3
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 4.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C4
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 2) (.pow (.var 1) 2))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int 1))))
+def p1 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 2)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.mul (.pow (.var 0) 4) (.var 2))))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.int (-1))
+def p4 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.add (.mul (.int (-1)) (.pow (.var 0) 2)) (.int (2))))
+def p5 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 6) (.pow (.var 1) 2)) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))) (.add (.mul (.int (-1)) (.pow (.var 0) 2)) (.int 1)))
+def p6 : Expr 3 := (.int 1)
+def p7 : Expr 3 := (.add (.mul (.pow (.var 0) 2) (.pow (.var 1) 2)) (.int (-1)))
+def p8 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 2) (.pow (.var 1) 2))) (.add (.mul (.pow (.var 0) 2) (.var 2)) (.int (-1))))
+def p9 : Expr 3 := (.add (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int 1)))
+def p10 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.var 2))))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.add (.pow (.var 0) 2) (.int (-2)))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p0, p6, p6, p7, p8, p0]
+def cleared : Fin 6 → Expr 3 := ![p1, p2, p2, p9, p10, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p1 (.add p2 (.add p2 (.add p9 (.add p10 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 7 32 [32] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 13 128 [128] 0 (by decide) xs
+  · exact check_sound _ 7 2 [2] 0 (by decide) xs
+  · exact check_sound _ 7 2 [2] 0 (by decide) xs
+  · exact check_sound _ 7 32 [32] 0 (by decide) xs
+  · exact check_sound _ 11 128 [128] 0 (by decide) xs
+  · exact check_sound _ 13 128 [128] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 7 32 [32] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C4
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 5.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C5
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))))
+def p1 : Expr 3 := (.add (.add (.add (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 6) (.var 2))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.var 2))) (.add (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)) (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2)))))) (.add (.add (.mul (.pow (.var 0) 4) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 2) (.mul (.pow (.var 1) 2) (.var 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 2) (.pow (.var 1) 2))) (.add (.mul (.int (-1)) (.pow (.var 2) 2)) (.var 2)))))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 2))) (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)) (.int (-1))))
+def p4 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 12) (.pow (.var 1) 6))) (.add (.mul (.pow (.var 0) 10) (.pow (.var 1) 4)) (.mul (.int (3)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))))) (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 2))) (.mul (.int (-3)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))) (.add (.mul (.int (-1)) (.pow (.var 0) 2)) (.int (2)))))
+def p5 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 12) (.pow (.var 1) 6))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 2)))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.add (.mul (.int (-1)) (.pow (.var 0) 2)) (.int 1))))
+def p6 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 4) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 2) (.pow (.var 1) 4))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.pow (.var 1) 2))))
+def p7 : Expr 3 := (.int 1)
+def p8 : Expr 3 := (.add (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))))
+def p9 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4))) (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))))
+def p10 : Expr 3 := (.add (.add (.add (.mul (.pow (.var 0) 14) (.mul (.pow (.var 1) 6) (.var 2))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 4) (.var 2))))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2))) (.add (.mul (.pow (.var 0) 10) (.pow (.var 1) 4)) (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2)))))) (.add (.add (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 2) (.var 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 2))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.mul (.pow (.var 0) 4) (.var 2))))))
+def p11 : Expr 3 := (.add (.add (.add (.mul (.pow (.var 0) 12) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))))) (.add (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.var 2)))))) (.add (.add (.mul (.mul (.int (2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))))) (.add (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int 1)))))
+def p12 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 14)) (.mul (.pow (.var 1) 6) (.var 2))) (.add (.mul (.pow (.var 0) 12) (.pow (.var 1) 6)) (.mul (.pow (.var 0) 12) (.mul (.pow (.var 1) 4) (.var 2))))) (.add (.add (.mul (.mul (.int (3)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 4)))) (.add (.mul (.int (-3)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.var 2)))))) (.add (.add (.mul (.mul (.int (-3)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.add (.mul (.pow (.var 0) 6) (.pow (.var 1) 2)) (.mul (.int (3)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))))) (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.var 2))) (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2)))) (.add (.pow (.var 0) 2) (.int (-2))))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p7, p7, p8, p9, p0]
+def cleared : Fin 6 → Expr 3 := ![p10, p2, p2, p11, p12, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p10 (.add p2 (.add p2 (.add p11 (.add p12 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 15 64 [64] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 21 256 [256] 0 (by decide) xs
+  · exact check_sound _ 11 2 [2] 0 (by decide) xs
+  · exact check_sound _ 11 2 [2] 0 (by decide) xs
+  · exact check_sound _ 19 128 [128] 0 (by decide) xs
+  · exact check_sound _ 23 256 [256] 0 (by decide) xs
+  · exact check_sound _ 23 256 [256] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 15 64 [64] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C5
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 6.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: .
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C6
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 0 := (.int 1)
+def p1 : Expr 0 := (.int 0)
+
+def numerators : Fin 6 → Expr 0 := ![p1, p1, p1, p1, p1, p1]
+def denominators : Fin 6 → Expr 0 := ![p0, p0, p0, p0, p0, p0]
+def cleared : Fin 6 → Expr 0 := ![p1, p1, p1, p1, p1, p1]
+def common : Expr 0 := p0
+def zeroCircuit : Expr 0 := (.add p1 (.add p1 (.add p1 (.add p1 (.add p1 (.add p1 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 1 2 [2] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 0 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 0 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 1 2 [2] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 0 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C6
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 7.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, X3, N.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C7
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.var 1))) (.mul (.int (-1)) (.pow (.var 0) 2))))
+def p1 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.var 1) (.pow (.var 2) 2)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 3))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))))
+def p2 : Expr 3 := (.add (.mul (.pow (.var 0) 2) (.pow (.var 2) 2)) (.mul (.int (-1)) (.var 1)))
+def p3 : Expr 3 := (.int 0)
+def p4 : Expr 3 := (.add (.pow (.var 0) 2) (.int (-2)))
+def p5 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 2) 2))) (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)))) (.add (.mul (.int (2)) (.pow (.var 0) 2)) (.int (-3))))
+def p6 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 2) 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.add (.pow (.var 0) 2) (.int (-1))))
+def p7 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 1))) (.int (-1))))
+def p8 : Expr 3 := (.int 1)
+def p9 : Expr 3 := (.pow (.var 0) 2)
+def p10 : Expr 3 := (.add (.mul (.pow (.var 0) 4) (.var 1)) (.mul (.int (-1)) (.pow (.var 0) 2)))
+def p11 : Expr 3 := (.add (.mul (.pow (.var 0) 6) (.pow (.var 1) 2)) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.var 1))) (.pow (.var 0) 2)))
+def p12 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.var 1) (.pow (.var 2) 2)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 3))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 2))))
+def p13 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 6)) (.mul (.var 1) (.pow (.var 2) 2))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 3)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.mul (.pow (.var 0) 2) (.var 1)))))
+def p14 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.var 1))))) (.add (.mul (.int (-4)) (.mul (.pow (.var 0) 2) (.var 1))) (.add (.mul (.int (-1)) (.pow (.var 0) 2)) (.int (2)))))
+def p15 : Expr 3 := (.add (.add (.add (.mul (.pow (.var 0) 8) (.mul (.var 1) (.pow (.var 2) 2))) (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.var 1) (.pow (.var 2) 2)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 2) 2))) (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))))) (.add (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.var 1))) (.mul (.int (3)) (.mul (.pow (.var 0) 2) (.var 1)))) (.add (.mul (.int (2)) (.pow (.var 0) 2)) (.int (-3)))))
+def p16 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 6) (.pow (.var 2) 2)) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)))) (.add (.mul (.int (-1)) (.pow (.var 0) 2)) (.int 1)))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p3, p4, p5, p6]
+def denominators : Fin 6 → Expr 3 := ![p7, p8, p8, p9, p10, p11]
+def cleared : Fin 6 → Expr 3 := ![p12, p13, p3, p14, p15, p16]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p12 (.add p13 (.add p3 (.add p14 (.add p15 (.add p16 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 9 64 [64] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 13 64 [64] 0 (by decide) xs
+  · exact check_sound _ 9 32 [32] 0 (by decide) xs
+  · exact check_sound _ 7 2 [2] 0 (by decide) xs
+  · exact check_sound _ 9 32 [32] 0 (by decide) xs
+  · exact check_sound _ 13 128 [128] 0 (by decide) xs
+  · exact check_sound _ 13 64 [64] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 9 64 [64] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C7
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 8.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C8
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 6))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)))))
+def p1 : Expr 3 := (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.pow (.var 2) 2)))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.int 1)
+def p4 : Expr 3 := (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-2)))
+def p5 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-1))))
+def p6 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 4) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 2) (.pow (.var 1) 6))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 4) (.var 2))) (.pow (.var 1) 4))))
+def p7 : Expr 3 := (.add (.mul (.pow (.var 0) 6) (.pow (.var 1) 6)) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4))))
+def p8 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 6))) (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)))))
+def p9 : Expr 3 := (.add (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))))
+def p10 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (-1))))
+def p11 : Expr 3 := (.add (.add (.mul (.mul (.int (2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (2))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p3, p3, p7, p8, p0]
+def cleared : Fin 6 → Expr 3 := ![p9, p2, p2, p10, p11, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p9 (.add p2 (.add p2 (.add p10 (.add p11 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 9 32 [32] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 15 128 [128] 0 (by decide) xs
+  · exact check_sound _ 11 2 [2] 0 (by decide) xs
+  · exact check_sound _ 11 2 [2] 0 (by decide) xs
+  · exact check_sound _ 11 32 [32] 0 (by decide) xs
+  · exact check_sound _ 15 128 [128] 0 (by decide) xs
+  · exact check_sound _ 19 128 [128] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 9 32 [32] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C8
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 9.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C9
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 14)) (.mul (.pow (.var 1) 8) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 12) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6)))))
+def p1 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.pow (.var 2) 2))))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4))) (.int 1))
+def p4 : Expr 3 := (.add (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))) (.mul (.int (2)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-2))))
+def p5 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 14) (.pow (.var 1) 8)) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))) (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))))) (.add (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-1)))))
+def p6 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 8) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 6)))))
+def p7 : Expr 3 := (.int 1)
+def p8 : Expr 3 := (.add (.mul (.pow (.var 0) 10) (.pow (.var 1) 8)) (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6))))
+def p9 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 10) (.pow (.var 1) 8))) (.add (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6)))))
+def p10 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 14) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)))))
+def p11 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (-1)))))
+def p12 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.int (2)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6)))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-2)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4))))) (.add (.add (.mul (.mul (.int (2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (2)))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p7, p7, p8, p9, p0]
+def cleared : Fin 6 → Expr 3 := ![p10, p2, p2, p11, p12, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p10 (.add p2 (.add p2 (.add p11 (.add p12 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 15 64 [64] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 25 256 [256] 0 (by decide) xs
+  · exact check_sound _ 15 2 [2] 0 (by decide) xs
+  · exact check_sound _ 15 2 [2] 0 (by decide) xs
+  · exact check_sound _ 21 64 [64] 0 (by decide) xs
+  · exact check_sound _ 25 256 [256] 0 (by decide) xs
+  · exact check_sound _ 29 256 [256] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 15 64 [64] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C9
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 10.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C10
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 14)) (.mul (.pow (.var 1) 8) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 12) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6))))) (.add (.add (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))))) (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 2) (.pow (.var 1) 2)))))))
+def p1 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 2) (.pow (.var 2) 2)))))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int 1))
+def p4 : Expr 3 := (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.add (.mul (.int (4)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-2))))
+def p5 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 12) (.pow (.var 1) 6)) (.mul (.int (-3)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)))) (.add (.mul (.int (3)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-1))))
+def p6 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 8) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 8))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 6))))) (.add (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))))) (.add (.mul (.pow (.var 0) 2) (.pow (.var 1) 4)) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.pow (.var 1) 2))))))
+def p7 : Expr 3 := (.int 1)
+def p8 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 10) (.pow (.var 1) 8)) (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4))) (.mul (.pow (.var 0) 2) (.pow (.var 1) 2))))
+def p9 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 10) (.pow (.var 1) 8))) (.add (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6))))) (.add (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 2) (.pow (.var 1) 2)))))
+def p10 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 12) (.pow (.var 1) 6))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)))))
+def p11 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (-1)))))
+def p12 : Expr 3 := (.add (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.mul (.mul (.int (4)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))))) (.add (.mul (.int (-4)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (2)))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p7, p7, p8, p9, p0]
+def cleared : Fin 6 → Expr 3 := ![p10, p2, p2, p11, p12, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p10 (.add p2 (.add p2 (.add p11 (.add p12 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 13 64 [64] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 25 512 [512] 0 (by decide) xs
+  · exact check_sound _ 15 2 [2] 0 (by decide) xs
+  · exact check_sound _ 15 2 [2] 0 (by decide) xs
+  · exact check_sound _ 19 128 [128] 0 (by decide) xs
+  · exact check_sound _ 23 512 [512] 0 (by decide) xs
+  · exact check_sound _ 27 512 [512] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 13 64 [64] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C10
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 11.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C11
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 18)) (.mul (.pow (.var 1) 10) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 16)) (.mul (.pow (.var 1) 10) (.var 2))) (.mul (.pow (.var 0) 16) (.mul (.pow (.var 1) 8) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 14) (.pow (.var 1) 10))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 14)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 12) (.pow (.var 1) 8))))) (.add (.add (.mul (.pow (.var 0) 12) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.pow (.var 0) 8) (.pow (.var 1) 6)) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)))))))
+def p1 : Expr 3 := (.add (.add (.add (.mul (.pow (.var 0) 14) (.pow (.var 1) 10)) (.mul (.mul (.int (-2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 8) (.var 2)))) (.add (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.mul (.int (-2)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6))))) (.add (.add (.mul (.mul (.int (4)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.pow (.var 2) 2)))))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.add (.mul (.pow (.var 0) 10) (.pow (.var 1) 6)) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int 1)))
+def p4 : Expr 3 := (.add (.add (.mul (.int (2)) (.mul (.pow (.var 0) 14) (.pow (.var 1) 8))) (.mul (.int (-2)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6)))) (.add (.mul (.int (-4)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.add (.mul (.int (6)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-2)))))
+def p5 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 18) (.pow (.var 1) 10))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 14) (.pow (.var 1) 8))) (.mul (.int (2)) (.mul (.pow (.var 0) 12) (.pow (.var 1) 6))))) (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))) (.mul (.int (-5)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)))) (.add (.mul (.int (4)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-1)))))
+def p6 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 14)) (.mul (.pow (.var 1) 10) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 10) (.var 2))) (.mul (.pow (.var 0) 12) (.mul (.pow (.var 1) 8) (.pow (.var 2) 2))))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 10))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.pow (.var 0) 8) (.pow (.var 1) 8))))) (.add (.add (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.mul (.int (-1)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.pow (.var 2) 2))))) (.add (.mul (.pow (.var 0) 4) (.pow (.var 1) 6)) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 2) (.pow (.var 1) 4)))))))
+def p7 : Expr 3 := (.int 1)
+def p8 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 14) (.pow (.var 1) 10)) (.mul (.int (-1)) (.mul (.pow (.var 0) 12) (.pow (.var 1) 8)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4))))
+def p9 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 16)) (.mul (.pow (.var 1) 10) (.var 2))) (.mul (.pow (.var 0) 14) (.pow (.var 1) 10))) (.add (.mul (.pow (.var 0) 14) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 12) (.pow (.var 1) 8))))) (.add (.add (.mul (.pow (.var 0) 10) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6)))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 6) (.pow (.var 1) 4)))))
+def p10 : Expr 3 := (.add (.add (.add (.mul (.pow (.var 0) 18) (.pow (.var 1) 10)) (.mul (.mul (.int (-2)) (.pow (.var 0) 16)) (.mul (.pow (.var 1) 8) (.var 2)))) (.add (.mul (.pow (.var 0) 14) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.mul (.int (-2)) (.mul (.pow (.var 0) 12) (.pow (.var 1) 6))))) (.add (.add (.mul (.mul (.int (4)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))))))
+def p11 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 14)) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.mul (.mul (.int (2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 6) (.var 2)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))) (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))))) (.add (.add (.mul (.mul (.int (-4)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (2)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (-1))))))
+def p12 : Expr 3 := (.add (.add (.add (.mul (.mul (.int (2)) (.pow (.var 0) 16)) (.mul (.pow (.var 1) 8) (.var 2))) (.mul (.int (-2)) (.mul (.pow (.var 0) 14) (.pow (.var 1) 8)))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 6) (.var 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))) (.mul (.mul (.int (-4)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2)))))) (.add (.add (.mul (.int (4)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.mul (.mul (.int (6)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2)))) (.add (.mul (.int (-6)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (2))))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p7, p7, p8, p9, p0]
+def cleared : Fin 6 → Expr 3 := ![p10, p2, p2, p11, p12, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p10 (.add p2 (.add p2 (.add p11 (.add p12 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 19 128 [128] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 33 1024 [1024] 0 (by decide) xs
+  · exact check_sound _ 19 2 [2] 0 (by decide) xs
+  · exact check_sound _ 19 2 [2] 0 (by decide) xs
+  · exact check_sound _ 29 256 [256] 0 (by decide) xs
+  · exact check_sound _ 33 1024 [1024] 0 (by decide) xs
+  · exact check_sound _ 37 1024 [1024] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 19 128 [128] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C11
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 12.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: .
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C12
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 0 := (.int 1)
+def p1 : Expr 0 := (.int 0)
+
+def numerators : Fin 6 → Expr 0 := ![p1, p1, p1, p1, p1, p1]
+def denominators : Fin 6 → Expr 0 := ![p0, p0, p0, p0, p0, p0]
+def cleared : Fin 6 → Expr 0 := ![p1, p1, p1, p1, p1, p1]
+def common : Expr 0 := p0
+def zeroCircuit : Expr 0 := (.add p1 (.add p1 (.add p1 (.add p1 (.add p1 (.add p1 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 1 2 [2] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 0 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 0 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 1 2 [2] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 0 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C12
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 13.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: v, N, X3.
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C13
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 14)) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))))) (.add (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))))
+def p1 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 6))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 4)))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 4)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.pow (.var 2) 2))))
+def p2 : Expr 3 := (.int 0)
+def p3 : Expr 3 := (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int 1))
+def p4 : Expr 3 := (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.add (.mul (.int (4)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-2))))
+def p5 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 12) (.pow (.var 1) 6)) (.mul (.int (-3)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)))) (.add (.mul (.int (3)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.int (-1))))
+def p6 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 6) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 6) (.pow (.var 1) 6))))) (.add (.mul (.pow (.var 0) 4) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 2)) (.mul (.pow (.var 1) 2) (.var 2))) (.pow (.var 1) 2))))
+def p7 : Expr 3 := (.int 1)
+def p8 : Expr 3 := (.add (.mul (.pow (.var 0) 10) (.pow (.var 1) 6)) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))))
+def p9 : Expr 3 := (.add (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 12)) (.mul (.pow (.var 1) 6) (.var 2))) (.mul (.pow (.var 0) 10) (.pow (.var 1) 6))) (.add (.mul (.pow (.var 0) 6) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))))
+def p10 : Expr 3 := (.add (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 12) (.pow (.var 1) 6))) (.add (.mul (.mul (.int (2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2))) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4)))) (.add (.mul (.mul (.int (-1)) (.pow (.var 0) 8)) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2)))))
+def p11 : Expr 3 := (.add (.add (.mul (.pow (.var 0) 8) (.mul (.pow (.var 1) 2) (.pow (.var 2) 2))) (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2)))) (.add (.mul (.int (-1)) (.mul (.pow (.var 0) 4) (.pow (.var 2) 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (-1)))))
+def p12 : Expr 3 := (.add (.add (.mul (.mul (.int (-2)) (.pow (.var 0) 10)) (.mul (.pow (.var 1) 4) (.var 2))) (.add (.mul (.int (2)) (.mul (.pow (.var 0) 8) (.pow (.var 1) 4))) (.mul (.mul (.int (4)) (.pow (.var 0) 6)) (.mul (.pow (.var 1) 2) (.var 2))))) (.add (.mul (.int (-4)) (.mul (.pow (.var 0) 4) (.pow (.var 1) 2))) (.add (.mul (.int (-2)) (.mul (.pow (.var 0) 2) (.var 2))) (.int (2)))))
+
+def numerators : Fin 6 → Expr 3 := ![p1, p2, p2, p3, p4, p5]
+def denominators : Fin 6 → Expr 3 := ![p6, p7, p7, p8, p9, p0]
+def cleared : Fin 6 → Expr 3 := ![p10, p2, p2, p11, p12, p5]
+def common : Expr 3 := p0
+def zeroCircuit : Expr 3 := (.add p10 (.add p2 (.add p2 (.add p11 (.add p12 (.add p5 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 13 64 [64] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 23 256 [256] 0 (by decide) xs
+  · exact check_sound _ 15 2 [2] 0 (by decide) xs
+  · exact check_sound _ 15 2 [2] 0 (by decide) xs
+  · exact check_sound _ 19 64 [64] 0 (by decide) xs
+  · exact check_sound _ 23 256 [256] 0 (by decide) xs
+  · exact check_sound _ 27 256 [256] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 3 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 13 64 [64] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 3 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C13
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 14.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: .
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C14
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 0 := (.int 1)
+def p1 : Expr 0 := (.int 0)
+
+def numerators : Fin 6 → Expr 0 := ![p1, p1, p1, p1, p1, p1]
+def denominators : Fin 6 → Expr 0 := ![p0, p0, p0, p0, p0, p0]
+def cleared : Fin 6 → Expr 0 := ![p1, p1, p1, p1, p1, p1]
+def common : Expr 0 := p0
+def zeroCircuit : Expr 0 := (.add p1 (.add p1 (.add p1 (.add p1 (.add p1 (.add p1 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 1 2 [2] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 0 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 0 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 1 2 [2] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 0 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C14
+
+
+/-! Exported scalar quotient algebra, C3LROW7 coordinate 15.
+Portable input SHA256: f09e081f77e57db3f019ca62cd5065a87b399d97e003f0eff7162876fe6c4876
+Formal variable order: .
+No sequence annihilation or boundary assertion follows from this module. -/
+namespace JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C15
+open Recon.PolynomialCircuit Recon.ClearedRationalIdentity
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 100000000
+
+def p0 : Expr 0 := (.int 1)
+def p1 : Expr 0 := (.int 0)
+
+def numerators : Fin 6 → Expr 0 := ![p1, p1, p1, p1, p1, p1]
+def denominators : Fin 6 → Expr 0 := ![p0, p0, p0, p0, p0, p0]
+def cleared : Fin 6 → Expr 0 := ![p1, p1, p1, p1, p1, p1]
+def common : Expr 0 := p0
+def zeroCircuit : Expr 0 := (.add p1 (.add p1 (.add p1 (.add p1 (.add p1 (.add p1 (.int 0)))))))
+
+theorem cleared_check : check zeroCircuit 1 2 [2] 0 = true := by
+  decide
+
+theorem cross_zero {K : Type*} [CommRing K] (xs : Fin 0 → K) :
+    ∀ i, eval xs (crossTerm (numerators i) (denominators i) common (cleared i)) = 0 := by
+  intro i
+  fin_cases i
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+  · exact check_sound _ 1 2 [2] 0 (by decide) xs
+
+theorem cleared_sum_zero {K : Type*} [CommRing K] (xs : Fin 0 → K) :
+    ∑ i, eval xs (cleared i) = 0 := by
+  have h := check_sound zeroCircuit 1 2 [2] 0 cleared_check xs
+  simpa [zeroCircuit, cleared, Fin.sum_univ_succ, eval] using h
+
+theorem algebra {K : Type*} [Field K] (xs : Fin 0 → K)
+    (hden : ∀ i, eval xs (denominators i) ≠ 0)
+    (hcommon : eval xs common ≠ 0) :
+    ∑ i, eval xs (numerators i) / eval xs (denominators i) = 0 :=
+  sum_eq_zero_of_cross xs numerators denominators cleared common hden hcommon
+    (cross_zero xs) (cleared_sum_zero xs)
+
+#print axioms algebra
+end JonesRec.Ore.Check.A811Component3Residual.C3LROW7_C15

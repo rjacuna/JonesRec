@@ -3334,3 +3334,28 @@ are unaffected. Fourteen independently imported public theorem audits use
 only standard axioms; the full umbrella passes9188 jobs. The source-order
 lesson must accompany the failed artifacts rather than be silently repaired
 in a formula whose provenance was never checked.
+
+### Kernel-checked last-leaf quotient algebra (2026-10-03)
+
+All512 universal coordinate identities for the original0/1/2/3 last-leaf
+quotient now pass32 ordinary builds and2048 independent imported theorem
+audits in190.089 seconds with two workers. Each identity checks its six
+original rational terms, individual cross-clearing equations, and the sum
+of cleared numerators. The resulting rational equality retains every original
+denominator guard. It covers arbitrary constant-row fluxes of the two shapes
+X3-v^2*N^2 and1/X3-1/(v^2*N^2), not merely one sampled Ahat coefficient row.
+Only propext, Classical.choice and Quot.sound occur in the audits.
+
+The generic quotient exporter can retain16 independent namespaces in one
+batch without changing their equations. Numeric row and component indices
+need a separator: naive concatenation would identify row1/component10 with
+row11/component0. It rejects ambiguous labels before writing and uses _C
+for the new512-family. The original six generated modules remain exactly
+byte-identical, and identical batched regeneration preserves file mtimes.
+
+The original portable rational data and per-module proof digests are tracked.
+This certifies the supplied corrected quotient connection's algebra. Its
+two-axis source/projection correspondence, actual lattice denominator guards,
+fixed full-state Ahat matching and aggregate faces/shells remain obligations.
+The local leaf multiplier/cross binding alone does not identify that entire
+quotient connection with the actual16-coordinate source.

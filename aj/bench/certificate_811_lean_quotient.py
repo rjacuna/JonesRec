@@ -1,4 +1,4 @@
-"""Export the six scalar quotient transport identities for Lean's kernel.
+"""Export supplied quotient transport identities for Lean's kernel.
 
 The portable producer is an oracle.  Its proposed common denominator and
 cleared numerators are checked independently in Lean, with original
@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -50,8 +52,11 @@ def degree(encoded, r):
 
 
 def export(identity, variables, source_sha, output, backend,
-           namespace="JonesRec.Ore.Check.A811Quotient"):
-    label = f"{identity['direction'].upper()}{identity['component']}"
+           namespace="JonesRec.Ore.Check.A811Quotient", indexed_components=False):
+    separator = "_C" if indexed_components else ""
+    label = f"{identity['direction'].upper()}{separator}{identity['component']}"
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", label):
+        raise ValueError("Identity label must be a Lean identifier")
     m, r = len(identity["terms"]), len(variables)
     polys = [identity["denominator"], *identity["cleared_integer_polynomials"]]
     for term in identity["terms"]:
@@ -168,6 +173,10 @@ def main():
     parser.add_argument("--backend", choices=("ring", "packed"), default="ring")
     parser.add_argument("--namespace", default="JonesRec.Ore.Check.A811Quotient",
                         help="Namespace for the generated algebra theorems")
+    parser.add_argument("--indexed-components", action="store_true",
+                        help="Separate numeric row and component indices with _C")
+    parser.add_argument("--batch-size", type=int,
+                        help="Retain several independent namespaces per B<number> module")
     args = parser.parse_args()
     raw = args.input.read_bytes()
     artifact = json.loads(raw)
@@ -177,8 +186,52 @@ def main():
                 args.identity == f"{i['direction']}_{i['component']}"]
     if not selected:
         raise ValueError("Requested identity is absent")
-    print(json.dumps([export(i, artifact["variables"], hashlib.sha256(raw).hexdigest(),
-                             args.output, args.backend, args.namespace) for i in selected], indent=2))
+    if args.batch_size is not None and args.batch_size < 1:
+        parser.error("--batch-size must be positive")
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*", args.namespace):
+        raise ValueError("Namespace must consist of Lean identifiers")
+    separator = "_C" if args.indexed_components else ""
+    labels = [f"{i['direction'].upper()}{separator}{i['component']}" for i in selected]
+    if len(set(labels)) != len(labels):
+        raise ValueError("Identity labels collide; use --indexed-components before exporting")
+    if any(not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", label) for label in labels):
+        raise ValueError("Identity labels must be Lean identifiers")
+    source_sha = hashlib.sha256(raw).hexdigest()
+    if args.batch_size is None:
+        report = [export(i, artifact["variables"], source_sha, args.output, args.backend,
+                         args.namespace, args.indexed_components) for i in selected]
+    else:
+        report = []
+        with tempfile.TemporaryDirectory(prefix="jonesrec-quotient-") as folder:
+            temporary = Path(folder)
+            generated = [export(i, artifact["variables"], source_sha, temporary, args.backend,
+                                args.namespace, args.indexed_components) for i in selected]
+            pending = []
+            for begin in range(0, len(selected), args.batch_size):
+                group = generated[begin:begin+args.batch_size]
+                imports, bodies = [], []
+                for item in group:
+                    lines = Path(item["path"]).read_text().splitlines(keepends=True)
+                    end = 0
+                    while end < len(lines) and lines[end].startswith("import "):
+                        if lines[end] not in imports:
+                            imports.append(lines[end])
+                        end += 1
+                    bodies.append("".join(lines[end:]))
+                content = "".join(imports) + "\n" + "\n".join(bodies)
+                target = args.output / f"B{begin // args.batch_size}.lean"
+                pending.append((target, content))
+                report.append({"path": str(target), "identities": labels[begin:begin+args.batch_size],
+                               "source_sha256": source_sha,
+                               "module_sha256": hashlib.sha256(content.encode()).hexdigest(),
+                               "backend": args.backend, "kernel_build_passed": False,
+                               "ann_all_proved": False})
+            # Construct every module before replacing any output.
+            args.output.mkdir(parents=True, exist_ok=True)
+            for target, content in pending:
+                if not target.exists() or target.read_text() != content:
+                    target.write_text(content)
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
