@@ -2916,3 +2916,39 @@ proof is the authority for these algebra identities only. The fixed Ahat
 has not yet been proved to satisfy this universal map's coefficient
 conditions in characteristic zero. Full-state identification, regularity
 at support faces and finite boundary assembly remain required.
+
+### Supplied polynomial leaves and exact scalar target closure (2026-10-03)
+
+Recon.SuppliedPolynomialCircuit reuses the existing Expr type for a small
+outer sum/product circuit, while its variables stand for dense natural
+polynomial leaves. Each supplied packed literal retains an independent
+binding pa_j=P_j.eval(base); weighted bound(P_j.eval(1)) controls the total
+positive/negative coefficient mass. Carry-free digit checks, CRT and the
+existing packing lemmas prove exact equality in Z[T], then transport it to
+ring evaluation. A SHA or an unbound packed integer is never a substitute
+for a polynomial binding. The dense-square regression checks [1,2,1]=[1,1]^2;
+a changed packed literal fails both the independent binding and digit check.
+The full umbrella and both modular regressions pass9175 jobs; all new
+headlines have only standard axioms. This avoids recreating a giant monomial
+AST inside every target identity, without adding reconstruction to the
+trusted base. The actual large data still needs its bindings and kernel run.
+
+The solver has now replayed all32 fixed scalar Ahat coefficient conditions
+EXACTLY over characteristic zero, in23.57 seconds, by injective Kronecker
+substitution U=T,Y=T^1547 with U=v^2,Y=N^2. The computed target degree box
+is at most[1546,227] and the sum/product L1 budget is at most165bits. One
+global polynomial denominator, with746 terms, clears every condition. Its
+541 shared signed polynomial factors and original rational denominators,
+color gauge, operator coefficients and target SHA are saved in
+out/holonomic_source/parallel_811/axis3_target_integer_circuits.sobj/json.
+The portable compressed factor artifact contains990 natural positive/negative
+leaves and2935025 monomials. These budget and zero assertions are exact
+producer results, not kernel-certified input facts. Adding1 to the operator's
+a0 coefficient is rejected by the exact condition0 replay.
+
+This closes the scalar target coefficient matching in the producer, retaining
+the recorded source/pole-reduction provenance. It is not full Jones AnnAll:
+the large leaf bindings and circuit conditions need independent kernel
+verification, all source/profile rewrites need their formal bridge, the
+other fifteen state components remain, and every support/boundary contribution
+must be assembled. No release tag for unfinished all-index annihilation.

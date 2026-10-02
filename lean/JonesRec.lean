@@ -66,6 +66,7 @@ import JonesRec.Recon.ModularIdentity
 import JonesRec.Recon.PolynomialCircuit
 import JonesRec.Recon.PackedModularCircuit
 import JonesRec.Recon.ModularCircuitSpecialization
+import JonesRec.Recon.SuppliedPolynomialCircuit
 import JonesRec.Recon.RationalCircuit
 import JonesRec.Recon.ClearedRationalIdentity
 import JonesRec.Recon.Pipeline
