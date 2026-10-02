@@ -2210,3 +2210,40 @@ proved Newton recurrences, and use recurrence uniqueness through c<=n.
 The twisted finite-sum transformation to TwistKernel/TwistInner remains
 following that equality. Actual Jones AnnAll for both 5_2 and 8_11 is
 still unfinished; 8_11's fixed source certificate has not been supplied.
+
+### All-color engine/Newton expansion proved (2026-10-02)
+
+Engine.RacahNewtonExpansion.tet_newton_expansion now closes the all-color
+source comparison. For every generic A and 0<=c,e<=n it proves
+
+    Delta_n * tet(A,n,n,2c,n,n,2e)/(theta_c*theta_e)
+      = series(q,q^c,q^e,q^n,n),   q=(A^2)^(-2).
+
+RacahNewtonGeneric discharges the normalization's regularity conditions at
+channel powers. RacahNewtonCompare proves that the actual normalized engine
+source has exactly the Newton recurrence and channel-zero initial relation.
+newton_rise_ne proves its forward coefficient is nonzero for c<n. Strong
+induction then compares the two sources throughout the complete admissible
+channel range. The color-zero case follows from the proved initial row and
+does not call the positive-color initial relation. No sample argument or
+assumed source equality occurs in this theorem.
+
+Holonomic.NewtonSource52 applies this expansion to the actual 5_2 braid
+source at RatFunc.X, with q=X^-4. summand_eq replaces each actual tetrahedron
+by the proved finite Newton sum, and jones_source is an all-color source
+identity for the actual Jones sequence with its existing framing and
+normalization. This lemma is useful for generic source certification and
+also applies to the same tetrahedra appearing in the 8_11 source.
+
+Validation: `lake build JonesRec.Holonomic.NewtonSource52` passes 8807 jobs.
+The expansion and both actual-source headlines print only propext,
+Classical.choice and Quot.sound. No release tag. The replay's status text
+is updated to reflect the now-proved expansion; its finite checks remain
+independent validation, not the proof.
+
+Remaining 5_2 gap: evaluate/transform the twisted channel sums in the
+Newton source to the TwistKernel/TwistInner Gaussian source (or certify
+the supplied Ahat directly on this newly proved source). That equality
+has not yet been established. Actual Jones AnnAll for 5_2 and 8_11 remains
+unfinished. The completed tetrahedron expansion must not be reported as
+completion of either knot's annihilation certificate.
