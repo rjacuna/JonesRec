@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "scope": "Generic tensor lifting retains physical first-index fluxes; actual 8_11 incident/tail matrices and all 52 basis rows are factored. No target or boundary cancellation is claimed.",
+  "files": [
+    {
+      "path": "lean/JonesRec/Holonomic/TensorQuotientLift.lean",
+      "sha256": "3297d8fceceede8da11b0dbd69eea96da281c38df05d50854a6e97ff4ee5aa7d"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/Boundary13Tensor811.lean",
+      "sha256": "f1c2fa7c1b146526f64882b525cf9f750954008583783e3851ea32d41413d4f5"
+    }
+  ],
+  "independently_imported_audits": 7,
+  "axioms_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "headlines": [
+    "JonesRec.Holonomic.Boundary13Tensor811.actual_matrixK1_factor",
+    "JonesRec.Holonomic.Boundary13Tensor811.actual_matrixK2_factor",
+    "JonesRec.Holonomic.Boundary13Tensor811.actual_matrixN_factor",
+    "JonesRec.Holonomic.Boundary13Tensor811.matrixN_gauged",
+    "JonesRec.Holonomic.Boundary13Tensor811.physicalBasis_factor",
+    "JonesRec.Holonomic.TensorQuotientLift.lift",
+    "JonesRec.Holonomic.TensorQuotientLift.lift_scaled"
+  ],
+  "umbrella_jobs": 9210,
+  "full_local_quotient_bindings_proved": false,
+  "aggregate_boundary_cancellation_proved": false,
+  "ann_all_proved": false
+}

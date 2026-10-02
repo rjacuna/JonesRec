@@ -3613,3 +3613,24 @@ the complete boundary vanish. A nonzero lower-end coefficient is checked
 explicitly. Six fresh imported audits use only standard axioms, and the full
 umbrella passes9208 jobs. Full104 source bindings, the final third-index
 target certificate and aggregate lower/birth cancellation remain required.
+
+### Tensor lift with the physical flux retained (2026-10-03)
+
+TensorQuotientLift proves that a local incident quotient identity lifts through
+an arbitrary spectator matrix with its complete first-index flux. The shifted
+flux uses the same spectator matrix, so the independence condition is explicit.
+An outside gauge multiplies both the transition and the whole flux. This step
+requires no nonzero premise; moving a gauge through division retains one.
+
+Boundary13Tensor811 factors the actual sixteen-state source matrices in the
+producer's incident/tail coordinate order and binds every one of the fifty-two
+physical basis rows to the Kronecker basis. Index transport still requires the
+strict interior conditions; color transport retains all three box conditions.
+These factorizations permit the local thirteen-by-four coefficient equations
+to be used without expanding their spectator coordinates individually.
+
+Seven fresh imported audits use only standard axioms; the umbrella passes9210
+jobs. The tracked tensor checkpoint records the literal module hashes. The
+104 local algebra laws still need their complete original-source bindings;
+the final target flux and aggregate faces/birth shells remain open. No
+all-index annihilation conclusion is asserted by this checkpoint.
