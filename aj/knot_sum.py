@@ -139,8 +139,15 @@ class Compiler:
             y=state[k-1];old=state[k-2]
             terminal=self.simplify_support and end==len(word)
             new=start[k-2] if terminal else self.fresh('c')
-            e=self.fresh('e')
             ns=list(state);ns[k-2]=new
+            if (terminal and sign==1 and count==1 and new==expr(0)
+                    and index_key(x)==index_key(n)==index_key(y)):
+                # Engine.TerminalSum.terminal_sum derives this from the
+                # projected cup slide. Keep the old and new channel guards.
+                support=both(adm(x,n,old),adm(old,n,y),adm(x,n,new),adm(new,n,y))
+                coefficient=self.recouple(x,n,old,n,y,new)/self.twist(n,n,old,1)
+                return guard(support,coefficient*walk(end,ns,start))
+            e=self.fresh('e')
             coefficient=self.recouple(x,n,old,n,y,e)*self.twist(n,n,e,sign,count)*self.recouple(n,n,e,y,x,new)
             block=self.summation(e,0,2*n+1,2,guard(adm(x,e,y),coefficient))
             if terminal:

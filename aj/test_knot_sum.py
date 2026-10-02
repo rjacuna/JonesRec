@@ -45,7 +45,7 @@ class KnotSum(unittest.TestCase):
                 self.assertEqual(evaluate(fused,n,QQ(2)),evaluate(plain,n,QQ(2)))
     def test_exact_support_reductions(self):
         from knot_hypergeom import Term
-        for word,expected in (([2,2,-1,-1,2],5),([2,2,-1,2,2,-1,-1,2],9)):
+        for word,expected in (([2,2,-1,-1,2],3),([2,2,-1,2,2,-1,-1,2],7)):
             fused=Compiler().compile(word,4,collapse_runs=True)
             reduced=Compiler().compile(word,4,collapse_runs=True,simplify_support=True)
             self.assertEqual(len(Term(reduced).domains),expected)
