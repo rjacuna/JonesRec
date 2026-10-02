@@ -2133,3 +2133,42 @@ and regular scalar identities, all 4050 exact finite certificate checks,
 and the thirty rational-function engine comparisons. The script explicitly
 reports that all-color expansion equality and actual Jones AnnAll remain
 unproved. Lean and solver changes are committed separately.
+
+### Racah/Newton bridge: finite recurrence formally closed (2026-10-02)
+
+RacahNewtonProduct, RacahNewtonTerm and RacahNewtonSum now assemble the
+scalar certificate into the actual finite product sum. This closes the
+previously open product-envelope and finite-sum recurrence obligations.
+The current/next/previous channel products use one common envelope with
+only fixed channel divisors. envelope_succ identifies the regular flux
+with the endpoint-safe product formula; term_certificate holds at every
+summation index, including artificial poles of the ordinary ratios.
+
+channel_support and flux_top prove the support zeros and upper boundary.
+flux_zero proves the lower boundary. denominator_ne discharges every
+finite-sum denominator at generic q whenever k<=n. channel_recurrence then
+proves the recurrence at every positive channel (e<=n), with all regularity
+obligations discharged. series_at_one proves the initial row is 1.
+channel_initial proves the channel-zero recurrence from the two explicit
+terms of the first positive channel; it does not divide by the zero
+weight 1-C. These are all-color results for the explicit Newton product
+sum, not recurrence assumptions about Jones.
+
+Validation: `lake build JonesRec.QSeries.RacahNewtonSum` passes. All printed
+product, flux, finite-sum, denominator, recurrence and initial-row theorems
+use only propext, Classical.choice and Quot.sound. No release tag.
+
+The next actual-source comparison has also been checked algebraically in
+Sage, not yet Lean. Set v=A^2, q=v^-2 and normalize the already proved
+engine racS by h(c)=(-1)^c [n-c]! [c]!^2/[n+c+1]!. The normalized engine
+coefficient alpha*h(c)/h(c+1)/v equals B_c, and
+ gamma*h(c)/h(c-1)/v equals D_c. beta/v=1+q-B_c-D_c; the Casimir divided by
+v is lambda_e+1+q. The analogous two channel-zero coefficients also
+match. The replay proves these six rational-function identities exactly,
+besides its 4050 regular-flux checks and thirty engine comparisons.
+
+Remaining: formalize this normalization of the engine recurrence and its
+initial row, then use recurrence uniqueness to prove the proposed Racah
+expansion for all colors. The twisted finite-sum transformation from that
+expansion to the compact Gaussian source remains afterward. Actual 5_2
+and 8_11 AnnAll are still open.
