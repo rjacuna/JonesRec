@@ -75,7 +75,7 @@ def main():
     artifact=dict(schema='JonesRec.scalar_quotient.polynomial.v1',variables=list(P.variable_names()),source_artifact=stem+'_formal.sobj',chart_version=data['report']['chart_version'],
         coordinate_order=['incident0','incident4','incident8','incident12'],source_network='actual complete firstincident4 module and all4 physical tailsectors; source quotient corrections carry every original16 component',
         identity_convention='actual local source row - shift_k1(flux)*actualM1 + flux - quotientRow*incidentBasis = 0',identities=identities,
-        physical_full16_basis=physical_basis,full_source_recipe='k2:T12⊗positiveMiddleIndex⊗Ilast; k3:I12⊗actualTail4; color:outsideGauge*T12color⊗actualTailColor4',
+        physical_full16_basis=physical_basis,full_source_recipe=f"k2:T{S.nrows()}⊗positiveMiddleIndex⊗Ilast; k3:I{S.nrows()}⊗actualTail4; color:outsideGauge*T{S.nrows()}color⊗actualTailColor4",
         full_actual_physical_source_replay=data['report'],
         boundary_flux_factor_ledger=boundary_records,lower_face_aggregate_zero_proved=False,birth_shell_aggregate_zero_proved=False,
         unresolved=['kernel literal matrix/basis/source-factor bindings','fixed Ahat remainingaxis certificate','all lower/upper/birth faces'],lean_kernel_export_checked=False,ann_all_proved=False)

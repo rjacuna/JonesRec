@@ -569,3 +569,39 @@ raw payload build is queued after the104 closed-incident identities,
 before the old component3 queue, retaining two heavy kernel workers.
 Preparation/readback and the checked small fixture do not certify the full
 payload build or all-index annihilation. No maturity release is claimed.
+
+### Complete incident-module second/third reductions (2026-10-03)
+
+The new second-axis producer retains the actual full physical16 source,
+ordered color transports and unchanged457100 raw Ahat coefficients.
+Boundary13's reachable44 module yields46 exact residual flux relations
+over QQ(v,N,X3) in4.621s. Its boundary-preserving142-class projector
+replays all176 ambient rows in1.615s; the actual142 third transport
+replays6248 original44 coefficient identities in13.544s. First-axis
+physical corrections are retained when second/third fluxes are lifted.
+The all14 fixed-source fiber replay has558 nonzero lower-ledger entries;
+these must enter aggregate boundary assembly rather than be discarded.
+
+A restricted third-axis flux ansatz fails: normalized boundary142 gives
+rank562 versus augmented563 (1278x568); adding constant flux gives
+704 versus705 (1420x710). Relaxing second upper constraints gives
+130 classes and644 versus645 (1300x650). The coherent Natregular12
+full48/reachable40/unrestricted120 trial completes all8 sequential
+stages in95.193s and gives595 versus596 (1200x600). These are finite
+ansatz failures over one exact rational finite-field fiber, not
+nonexistence claims or proofs of characteristic-zero annihilation.
+Every original source and lower/upper/derivative correction ledger remains.
+Pole/infinity/zero diagnostics are reproducible through the pole producer;
+no formal completeness claim is made. Parent flux at X3=1 remains to audit.
+
+The portable recipe now formats T/I dimensions dynamically. Immutable
+104 identity snapshot bytes are unchanged; its old T12/I12 text is
+explicitly corrected by a separate metadata erratum to T13/I13.
+
+An independent late holdout evaluates the actual braid-defined channel
+finite sums directly, without a guessed sequence recurrence. Unchanged
+raw Ahat vanishes at n31,37,43 over GF(1000003), A=2,v=4, with a
+nonzero operator specialization each time; source values31..56 are
+retained. Runtime3.568s. These are diagnostics only, not AnnAll.
+The full physical fixed-target flux, characteristic-zero lift and
+aggregate six faces/color-birth shells remain unfinished. No release tag.
