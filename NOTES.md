@@ -1,5 +1,69 @@
 # Notes
 
+## Habiro quantitative bridge and cutoff cost audit (2026-10-02)
+
+The sufficient numerical upper cutoffs for 8_9 Ahat and Hhat are NOT finished.
+This checkpoint must not be described as finishing their numerical cutoffs.
+The new source-cost audit shows why simply evaluating the old construction is
+not a practical completion: its residue assembly already forces astronomical
+order budgets, independently of the still-unevaluated coefficient heights.
+
+CyclotomicQuantitativeBudget now derives a proved budget for actual C(k) of
+ANY plat knot from CyclotomicSourceRecipe and its exact inverse Habiro kernel.
+It proves candidate/window all-index equivalence with no supplied annihilator,
+no residual recurrence premise, and no guessed source bounds. HabiroBudget89
+instantiates the stored presentation, proves 42 internal coordinates (Jones
+has 41; the inverse-transform color is the extra one), and supplies Hhat's
+stored/normalized cutoff expressions and scalar-normalization equivalence.
+Actual giant candidate coefficient bounds remain obligations in the concrete
+Lean theorem, as for Ahat; executable extraction does not replace those proofs.
+
+Exact 8_9 Hhat metrics: E-order 11, Q-degree 22, 245684 sparse terms, 210
+coefficient blocks, q-support [0,1328], A-height 5312. Scaling by q^-664 gives
+height 4752. This is optimal among global q-monomial scalings: the E^4 Q^11
+coefficient itself spans 1188 q-exponents, hence A-height cannot fall below
+4752. Exact gcd checks find no nonconstant common factor in q alone; the
+common bivariate (q,Q) coefficient gcd over all E-coefficients is also 1.
+
+The empirical Hhat/C analysis uses the same 14 smaller knots and 12 held-outs
+as the Ahat audit. Seven-crossing envelopes predict (15,34,932) for 8_9,
+while actual values are (11,22,4752): height is underestimated by a factor
+4752/932>5. Eight of twelve held-outs violate at least one envelope. The
+recalibrated search-sizing envelopes are order<=3c, Q-degree<=c^2 and
+height<=19c^3, covering observed candidates only. They are NOT source budgets.
+The height witnesses include 8_6=3664, 8_9=4752, 8_11=7796 and 8_13=9388.
+No empirical number is fed into the all-index cutoff proof.
+
+Exact inverse transformation of 60 honest J values gives 60 honest C values.
+Hhat annihilates all 49 available C windows by exact integer Laurent arithmetic;
+total inversion plus checking was about 8.5 seconds. This establishes the
+finite check, not AnnAll. aj/hhat_budget.py --check-windows reproduces it and
+writes out/holonomic_source/8_9_hhat_budget_inputs.json. Both extraction reports
+keep numerical_source_budget and numerical_cutoff null.
+
+SourceBudgetCost proves order(finiteSum B a n)=n*order(a), every mixed multisum
+budget has order>=M+1, and residueBudget has order>=d*d*d^r*(M+1).
+BudgetCost89 converts the dimension premises 41/42 to numerical LOWER bounds
+on the existing cutoff expressions:
+  Ahat: N >= 696341272098026404630757376
+  Hhat: N >= 2785365088392105618523029504
+These are not sufficient cutoffs. They are costs of the conservative assembly,
+not lower bounds on actual minimal recurrence orders or necessary sample counts.
+Repeated numeric closed-budget elaboration also unfolds the huge residue fold;
+the cost lemmas keep P a parameter, with the already proved dimension equalities.
+
+For Hhat let (s,r,D,H) be its actual proved source budget, D*=max(D,22),
+H*=max(H,4752). The residual height bound remains the explicit expression
+  H_R=(r+13)*((r+13)*D*+1)*(r+12)*(r+13)*(D*+1)*(H*+4*(r+11)*D*).
+Its sufficient prefix is N=max(s,H_R/2+1)+r, and requires C(0)..C(N+10),
+i.e. N+11 honest C values, obtainable from Jones colors 1..N+11.
+The outstanding task is a proved efficient uniform numerical majorant of the
+source syntax, with a tighter residue assembly if the goal is usable windows.
+This is additional mathematical/algorithmic work, not mere decimal formatting.
+Validation: aggregate Lean build passes 9115 jobs; all new headline theorem
+audits use only propext, Classical.choice and Quot.sound. Four extractor tests
+pass; the exact Hhat inversion/window check and both report status audits pass.
+
 ## Smaller-knot extrapolation audit (2026-10-02)
 
 Added aj/small_knot_bounds.py. It compares actual stored Ahat and Habiro

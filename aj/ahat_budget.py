@@ -107,6 +107,10 @@ def main(argv=None):
                 numerical_source_budget=None,numerical_cutoff=None,
                 status='presentation_and_candidate_extracted; source_budget_not_numerically_evaluated',
                 premise='exact constructive Jones presentation; no guessed reference recurrence')
+    if args.knot == '8_9':
+        result.update(current_cutoff_lower_bound=696341272098026404630757376,
+                      lower_bound_theorem='BudgetCost89.ahat_cutoff_floor',
+                      lower_bound_is_sufficient_cutoff=False)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))

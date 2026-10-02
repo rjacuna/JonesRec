@@ -1,4 +1,5 @@
 import JonesRec.Holonomic.MixedRecipeBudget
+import JonesRec.Holonomic.SourceBudgetCost
 import JonesRec.Holonomic.JonesHolonomicity
 import JonesRec.Holonomic.GuessedOperatorBudget
 
@@ -48,6 +49,13 @@ theorem jones_hasBudget (P : Engine.Plat) (hP : Engine.Plat.IsPlatKnot P) :
   have he : Ore.PlatSource.jonesSum (RatFunc.X : RatFunc ℚ) P = PlatSymbolic.jones P :=
     funext (PlatSymbolic.source_eq P hP)
   simpa only [he] using jonesSum_hasBudget P
+
+/-- Cost floor of this conservative residue assembly, not a sufficient cutoff. -/
+theorem source_order_floor (P : Engine.Plat) :
+    4*4*4^(PlatGlobalSource.coordinateCount P)*(8+1) ≤ (sourceBudget P).order := by
+  exact SourceBudgetCost.residue_order_floor (K:=ℚ) (t:=0)
+    (r:=PlatGlobalSource.coordinateCount P) 4 8 4 (by decide) ((RatFunc.X : RatFunc ℚ)^2)
+    (fun rho sigma => recipe4 (RatFunc.X : RatFunc ℚ) P (totalResidue P rho sigma))
 
 def candidateCutoff (P : Engine.Plat) {d : ℕ} (c : Fin d → (RatFunc ℚ)[X]) : ℕ :=
   RatFuncRecurrenceWindow.candidateCutoff (sourceBudget P) c

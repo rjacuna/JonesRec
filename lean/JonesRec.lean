@@ -395,3 +395,6 @@ import JonesRec.Ore.Sys.H89OrderTwoCoverage
 import JonesRec.Holonomic.MixedRecipeBudget
 import JonesRec.Holonomic.JonesQuantitativeBudget
 import JonesRec.Holonomic.JonesBudget89
+import JonesRec.Holonomic.CyclotomicQuantitativeBudget
+import JonesRec.Holonomic.HabiroBudget89
+import JonesRec.Holonomic.BudgetCost89
