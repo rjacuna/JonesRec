@@ -3199,3 +3199,42 @@ reject an internal pole despite a removable final denominator. All five
 independently audited headlines have only standard axioms. The umbrella
 and orbit regressions pass9182 jobs. Actual certificate instantiation,
 remaining tensor coordinates and boundary cancellation are still open.
+
+### Guarded source-profile reconstruction and a concrete color-one bridge (2026-10-03)
+
+Holonomic.ChannelDenominatorFactors proves nonvanishing of finite products
+of v^a-1 under QGeneric when every integer exponent is nonzero. Checked
+polynomial factorization certificates transport this to original denominator
+expressions. The inverseArguments interface retains every nested inverse;
+factoring only a final simplified denominator cannot discharge an internal
+pole. Interior and singular-upper-face regressions are retained.
+
+Recon.SimplePoleProfile checks a supplied partial-fraction profile from
+exact quotient identities, distinct pole roots, local residue values and a
+strict residual-numerator degree bound. Mathlib already supplies general
+partial-fraction existence and uniqueness; this verification interface uses
+its polynomial root-count theorem. Roots of the denominator and the
+derivative/quotient relation are derived from the quotient identities;
+redundant root and decidable-equality premises were removed. Rational
+evaluation keeps the nonzero-denominator condition. Wrong-residue and
+insufficient-root regressions exercise those guards.
+
+The concrete Component2SourceProfilePilot reconstructs the actual exported
+color1 coordinate0 fraction (W*H-Y)/(W^6*H^3*Y-W^4*H^2), with pole
+1/(W^2*H). It proves this pole is absent on every nonnegative actual lattice.
+The compact tracked fixture preserves the original sparse producer data.
+Component2ProfileSource811 identifies that fraction as the third-edge
+factor of the actual color-one transport and proves source_one_profile with
+all16 original state coordinates retained.
+
+FirstAxisColorOne811 additionally checks the original r=1 first-axis
+reduction: the flux is exactly0 and the remainder coefficients are
+-1/(v^4*N^2) and (v^6*N^4-1)/(v^8*N^4). It derives the subsequent constant
+v^(-8)*N^(-4) and binds the resulting row decomposition to the actual
+color-one source on ki<=n. Zero flux makes this case's correction zero;
+color-created shells remain separate. Higher-color reductions, nonzero
+flux corrections, other original tensor coordinates and aggregate boundary
+cancellation are not covered by this pilot. No guessed annihilation premise
+is introduced. The full umbrella passes9185 jobs; forty independently
+audited denominator/profile/source headlines use only standard Lean axioms.
+This is a concrete source/provenance milestone, not actual Jones AnnAll.
