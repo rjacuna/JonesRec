@@ -17,9 +17,13 @@ from certificate_811_local import OUT
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--component',type=int,choices=[0,2],default=0)
+    ap.add_argument('--corrected',action='store_true',help='retain returned homogeneous second-axis flux relations in component2')
     args=ap.parse_args();start=time.perf_counter()
+    if args.corrected and args.component!=2:ap.error('--corrected requires --component 2')
     if args.component==0:
         r=load(str(OUT/'axis3_connection_formal.sobj'));original=r['third_axis_connection'];stem='axis3_zero_orbit_formal'
+    elif args.corrected:
+        r=load(str(OUT/'component2_corrected_chart.sobj'));original=r['third_axis_connection'];stem='component2_corrected_zero_orbit_formal'
     else:
         r=load(str(OUT/'component2_third_chart.sobj'));original=r['third_axis_chart_connection'];stem='component2_zero_orbit_formal'
     dimension=original.nrows()

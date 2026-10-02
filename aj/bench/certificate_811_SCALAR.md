@@ -211,3 +211,58 @@ passed. Its uncheckpointed color12 was then retired; native `--resume --flint`
 redid colors12/13 in159.10s and saved the usual QQ(v,N) output. The original
 log and explicit `component1_normalized_columns_sage_colors12.sobj` remain.
 The subsequent fixed-target zero replay uses the independent ZZ[T] checker.
+
+## Coupled middle-top exact symbolic fiber and corrected chart
+
+The fixed actual Ahat was independently parsed and specialized at
+GF(1000003), v=2,N=3, with both X2 and X3 formal. Its digest is still
+519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41.
+The210 original source-branch identities and full second-axis rational
+replay pass. After24 second-axis and12 third-axis moving-pole updates,
+six residual coordinates remain in the ambient18 chart. These are exactly
+two homogeneous second-axis divergence relations, rather than an
+obstruction. Returning that correction to the second-axis flux gives an
+independent exact original coupled two-index rational replay. The pure
+third-axis-only zero-orbit ansatz remains false; that distinction is saved.
+This is a specialized modular identity, not characteristic-zero closure.
+
+`component2_corrected_chart.sobj` derives the two homogeneous relations over
+QQ(v,N,X2,X3), an idempotent18-coordinate projection, and16 corrected
+third-axis row identities retaining both old and returned second-axis
+fluxes. The corrected chart has dimension16; no claim that this is the
+full sixteen-coordinate source tensor certificate is made. The72 portable
+polynomial identities preserve termwise original denominator guards and
+clearing provenance; maximum degree box[24,16,0,4,2], height6,L1mass764,
+3632 total monomials. Actual support/pole identification, source bindings,
+lower/created upper faces and full AnnAll assembly remain open.
+
+```sh
+sage -python aj/bench/certificate_811_component2_fixed.py --full-replay
+sage -python aj/bench/certificate_811_component2_relations.py
+sage -python aj/bench/certificate_811_component2_portable.py --include-chart
+```
+
+The characteristic-zero source lift uses individual14 color columns with
+original a_r*gamma_r retained outside the DAG. New positive residues are
+computed from the already exactly verified scalar source partial fractions
+and separable color branches. `certificate_811_component2_circuit.py`
+retains normalized pole-flux pieces, exact connection decomposition,
+negative-pole inverse replays, original branch checks and positive-pole
+creation guards. `certificate_811_component2_normalize.py` evaluates that
+DAG using native exact three-variable fractions W=v²,H=N²,X3, with optional
+independent Sage parity. These producer reductions alone do not establish
+fixed-Ahat zero, source-boundary closure or AnnAll.
+
+All14 coupled source columns completed in281.44s with19801 DAGnodes,
+182 new branch checks and28 reused scalar source checks. The full188MB
+expanded source replay artifact is retained; a compact search DAG records
+its path and keeps the moving-flux/source node provenance. Corrected16
+third-axis zero-orbit derivation independently passes256 coordinate
+identities over QQ(v,N), rank6 constraint. Neither stage checks the actual
+weighted target over characteristiczero.
+
+The compact14-column circuit independently matches all18 original weighted
+coupled target coordinates over GF(1000003)(X3), v=2,N=3 (12.99s). This
+specialized symbolic replay checks implementation; it is not the required
+characteristic-zero proof. The current third-axis lift additionally audits
+exact global source-gauge linearity before mapping pole residues.
