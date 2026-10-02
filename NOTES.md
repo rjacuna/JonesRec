@@ -1,5 +1,28 @@
 # Notes
 
+## Projected cup slides and the terminal crossing column (2026-10-02)
+
+TL/ProjectedCupSlide.lean completes the projector and coefficient extraction
+from the universal bare cup slides. The two projected cups are identified
+with the actual zero-channel recoupling trees. Their crossing identity,
+coefficient uniqueness, and channel-metric symmetry give
+R[i,0] = U[i,0] / twist[i]. Nonzero channel metrics are proved before
+cancellation. terminal_column_of_qint instantiates the concrete matching
+category, leaving only A nonzero and the finite quantum-integer genericity
+condition through 4*n+2. This is an all-color source identity, not a guessed
+annihilator premise or a sample check. All headline axioms are standard.
+terminal_blk_of_qint translates the formula to the engine label notation.
+Holonomic/TerminalCrossing.terminal_blk specializes to RatFunc.X and
+discharges every parameter genericity condition. The two targeted lake
+builds succeed; all headlines print only propext, Classical.choice, and
+Quot.sound.
+
+This closes the scalar terminal-column step shared by 5_2 and 8_11. The
+compiler still needs its explicit inverse-recoupling expression matched
+to the proved engine block before removing its terminal crossing sum. The actual plat-to-compact 5_2 bridge
+and the fixed 8_11 Ahat certificate remain unfinished; the compact-source
+5_2 theorem alone does not certify the actual knot.
+
 ## Universal cup slides toward the actual-source bridge (2026-10-02)
 
 TL/CupSlide.lean derives crossing/cup naturality from the project's TL
