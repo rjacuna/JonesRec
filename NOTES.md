@@ -2314,3 +2314,21 @@ fully monomial Python candidate is not yet proved. The new term, sum and
 actual-source headlines use only propext, Classical.choice and Quot.sound.
 Actual Ahat AnnAll for 5_2 and 8_11 still remains open: this source identity
 does not discharge the fixed operator's telescoping or boundary obligations.
+
+### Regular order-two twisted-channel certificate algebra (2026-10-02)
+
+NewtonChannelE.algebra and NewtonChannelC.algebra kernel-check the exact
+interior identities for the two twisted channel sums separately. They use
+v=A^2, N=v^n, V=v^k, D=v^channel. The regular fluxes are expressed relative
+to the current k-term, so the artificial moving poles D=vV and vVD=1
+from the original k+2-reference certificates have canceled. The identities
+have only unit/quantum-integer denominators, and print only propext,
+Classical.choice and Quot.sound. Build of both modules passes 8656 jobs.
+
+These are exact algebra theorems, not yet channel-source recurrence theorems.
+The remaining proof must connect the regular flux to the guarded factorial
+source and its zero extension, prove the endpoint values, and telescope.
+The resulting channel states depend on n; StateProblem's existing assumption
+that a source state is independent of the outer color cannot be used here.
+An outer transition must be derived from the explicit partial sums, including
+their newly added upper summand. No residual Jones recurrence is assumed.
