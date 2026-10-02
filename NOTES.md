@@ -1,5 +1,29 @@
 # Notes
 
+## Powered crossing blocks connected to the 5_2 prefix (2026-10-02)
+
+TL/RecouplingPower.lean derives the inverse recoupling identity in the
+opposite multiplication order and proves that composing two diagonal
+recoupled actions multiplies their eigenvalues. sixj_movesG_eq exposes the
+forward coefficients of the actual block basis. genBlock_square proves
+that two equal crossings use one sum with squared twists, for arbitrary
+outer labels and either crossing sign.
+
+Holonomic/DoubleCrossingSource.lean discharges the diagram model and all
+symbolic genericity assumptions. blk_square gives the label-sum identity;
+second_step and second_step_pair connect it to the actual direct-sum source,
+for arbitrary initial states. p52_prefix uses standard closing-cup support
+to reduce the two initial +2 crossings to the powered block starting in
+channel zero. p52_terminalClosure assembles this with the already proved
+negative first-strand pair and terminal cup slide. Both targeted builds
+succeed; all nine headlines use only standard axioms.
+
+The actual 5_2 source is now formally reduced to the explicit powered-twist
+finite recoupling sum. What is NOT proved is equality of that sum with
+TwistKernel.source, or A52Operator annihilation of the actual knot. The
+remaining bridge is a genuine finite sum identity, not a propagation or
+finite-window claim. 8_11 still needs its fixed actual-source certificate.
+
 ## First-strand actions in the actual source (2026-10-02)
 
 Holonomic/FirstStrandSource.lean proves zero_outer_genBlock from the
