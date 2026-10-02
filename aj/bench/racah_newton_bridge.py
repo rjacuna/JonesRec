@@ -3,7 +3,8 @@
 The scalar flux identity is kernel-proved in QSeries/RacahNewtonCert.lean.
 Finite checks here cover its regular certificate at both support endpoints
 and compare the proposed expansion with the independently evaluated engine.
-They are not an all-color source theorem or an AnnAll certificate.
+The all-color engine expansion is now proved in Engine/RacahNewtonExpansion.lean.
+These replay checks do not prove actual Jones AnnAll.
 """
 from functools import lru_cache
 from math import prod
@@ -36,7 +37,7 @@ def normalized_recurrence():
 
     H=v^c, L=v^n, Y=v^e; q=v^-2. The normalization prefactor is
     h(c)=(-1)^c [n-c]! [c]!^2/[n+c+1]!. These checks concern coefficients;
-    the factorial-prefactor and source comparison still need Lean proofs.
+    the coefficient and factorial-prefactor matches are now also proved in Lean.
     """
     R = PolynomialRing(QQ, names=('v', 'H', 'L', 'Y'))
     v, H, L, Y = R.gens()
@@ -136,4 +137,4 @@ if __name__ == '__main__':
     print(f'{count} exact regular-flux checks, including all support endpoints', flush=True)
     count = engine_comparison(3)
     print(f'{count} exact rational-function engine comparisons', flush=True)
-    print('All-color expansion equality and actual Jones AnnAll remain unproved.', flush=True)
+    print('All-color engine expansion is kernel-proved; actual Jones AnnAll remains unproved.', flush=True)
