@@ -1,5 +1,24 @@
 # Notes
 
+## Original bornC11 physical row is kernel-bound (2026-10-03)
+
+BornPhysicalLiteral811 retains all original signed numerator/denominator
+polynomials for the three distinct fractions in bornC11 row0. Six exact
+signed factor products and rational cancellation identities are proved by
+the kernel. Its literal row covers9 nonzero entries, zeros6/9 and the real
+created child at10. actual_source_row derives its action on the actual born
+finite source at every natural n,k with k<=n; it assumes no source law,
+source zero or Ann assertion. The generator checks all9 pairs against the
+pinned full physical e0 recipe and byte-regenerates the7473B module.
+
+The independent reviewer verified provenance, all six factor identities,
+original signs, guards and true child. Eleven fresh signature/axiom audits
+use standard axioms only. The verified umbrella passes9897 jobs, zero added
+swap. The fixture is8_11_born_physical_literal_kernel_checkpoint.json.
+This closes original physical row0 only: the born diagonalD11, other color
+rows and the final thirteen-transition raw Ahat proof remain open. No
+release/version increment or final annihilation claim is made.
+
 ## Original firstC44 physical row is kernel-bound (2026-10-03)
 
 PhysicalFirstLiteral811 retains and evaluates the three distinct original

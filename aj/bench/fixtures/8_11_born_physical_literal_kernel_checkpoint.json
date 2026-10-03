@@ -1,0 +1,99 @@
+{
+  "schema": "8_11.actual.born.physical.literal.kernel.checkpoint.v1",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/BornPhysicalLiteral811.lean",
+      "sha256": "7a4638a02b2e33fe1009229bb27e352f47d8af9de74025d7dfe60848a1f2bcec",
+      "bytes": 7535
+    }
+  ],
+  "generator": {
+    "path": "aj/bench/certificate_811_born_physical_literal_lean.py",
+    "sha256": "97ee8e1c58682d454b35fd65226b2053518519e070a2f76b4852b9b8e0da8bde",
+    "bytes": 5408
+  },
+  "original_signed_comparison": {
+    "path": "out/holonomic_source/parallel_811/actual_born_physical_C11_original_compact_comparison.json",
+    "sha256": "ef24d5bc0f8824546ae450196a42afc72210377162a433728c473d13f379f677",
+    "bytes": 48262
+  },
+  "full_original_recipe": {
+    "path": "out/holonomic_source/parallel_811/actual_physical_e0_pullback_char0_recipe.json",
+    "sha256": "2a4a41326cd5c818d0a5349861be2ad3ca4d738de9db27e07d4fdca7de4dd6ff",
+    "bytes": 229753
+  },
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "bytes": 14802010
+  },
+  "headlines": [
+    "JonesRec.Holonomic.BornPhysicalLiteral811.numerator0_factor",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.denominator0_factor",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.original0_eq",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.numerator1_factor",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.denominator1_factor",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.original1_eq",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.numerator2_factor",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.denominator2_factor",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.original2_eq",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.actual_row_coefficients",
+    "JonesRec.Holonomic.BornPhysicalLiteral811.actual_source_row"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "guarded_checks": {
+    "811_born_physical_literal_audit": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_born_physical_literal_audit.log",
+        "sha256": "2a10dcd16724f6a5f866bcc8954e3cda5620fb057fcc6ce86653cbc3c1207ba1",
+        "bytes": 4929
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.d5a8ebb3-19e2-426b-b395-feeb0d8e4d8a.status.json",
+        "sha256": "e03f2cf44b0490799316f8c26963453c3df4b165b93e3a6671e53f3dea63cd9a",
+        "bytes": 267
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 970118832,
+      "additional_swap_bytes": 0
+    },
+    "811_born_physical_literal_umbrella": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_born_physical_literal_umbrella.log",
+        "sha256": "42e0e3e6adf5dc4b3fcc0fefef1a5401055daeefd95840f7b42883380bd70482",
+        "bytes": 4116103
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.25497528-8751-4df9-b829-e639dbe7a310.status.json",
+        "sha256": "3b06529a08ebae633a241f3dc1de7dfde6f800d3ad959e7a479a904e7723ec37",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1382786816,
+      "additional_swap_bytes": 0
+    }
+  },
+  "original_literal_signed_fraction_count": 3,
+  "original_nonzero_coordinate_count": 9,
+  "original_zero_coordinates": [
+    6,
+    9
+  ],
+  "true_created_child_coordinate": 10,
+  "six_kernel_signed_polynomial_factorizations": true,
+  "original_literal_bornC11_physical_row0_source_binding_proved": true,
+  "source_scope": "Field/QGeneric v; all natural n,k with k<=n",
+  "generator_byte_regeneration_passed": true,
+  "independent_literal_and_source_review_passed": true,
+  "vanishing_hypothesis": false,
+  "source_transport_hypothesis": false,
+  "ann_hypothesis": false,
+  "diagonal_bornD11_proved": false,
+  "complete_coupled_C174_color_row_proved": false,
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}

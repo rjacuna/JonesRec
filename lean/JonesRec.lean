@@ -549,6 +549,7 @@ import JonesRec.Holonomic.PhysicalColorCompact811
 import JonesRec.Holonomic.BornColorCompact811
 import JonesRec.Holonomic.VerifiedSourceRelations49_811
 import JonesRec.Holonomic.PhysicalFirstLiteral811
+import JonesRec.Holonomic.BornPhysicalLiteral811
 import JonesRec.Holonomic.LowerSymmetryFuturePrimitive811
 import JonesRec.Holonomic.LowerSymmetryFourSource811
 import JonesRec.Holonomic.SelectedMomentAssembly
