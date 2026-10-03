@@ -25,10 +25,11 @@ moments. The two row profiles are still parameters until the retained literal
 tables are exported. This defines the planned actual source presentation; it
 is not yet a completed characteristic-zero source certificate.
 
-Seven named holes remain: certificate data, its actual source color law,
-independently derived source relations, exact invariant-row closure, inclusion
-of the unchanged raw target row, evaluated initial invariants, and the finite
-prefix. In particular, no hole directly asserts the final all-index target,
+Eight named holes remain in the primary projected interface: coefficient
+data, actual functional pullbacks, independent source relations, exact
+invariant-row closure, the literal raw readout, target inclusion, initial
+invariants, and the finite prefix. The full transport interface below is
+legacy compatibility, not a required 1319-by-1319 construction. In particular, no hole directly asserts the final all-index target,
 and no separately guessed recurrence for Ahat J is assumed. The source
 relations must come from actual local primitives and finite-sum faces; using
 the desired Ahat J = 0 as a source relation would be circular.
@@ -37,7 +38,7 @@ The finite invariant rank and the safe starting index are not yet known.
 Typing this interface does not establish that a certificate of this form has
 been found. The matrix induction and final theorem assembly below contain no
 `sorry`; the concrete final theorem still depends on `sorryAx` through those
-seven unresolved leaves. The conditional assembly is audited separately.
+eight unresolved leaves. The conditional assembly is audited separately.
 -/
 
 namespace JonesRec.ProofDrafts.A811Final
@@ -314,56 +315,69 @@ theorem projected_assemble_ann_all (c : CertificateData)
   · exact hinitial
   · exact hprefix
 
-/-! Unfinished concrete certificate leaves. Replace these seven holes with
-literal data and source-derived proofs; do not hide them in an Ann assumption.
-Each hole has a separate declaration for dependency and signature review. -/
+/-! Primary unfinished projected certificate. Eight named holes expose all
+remaining obligations. The legacy full transport above is optional; it is
+not required to construct this certificate. None of these leaves may be
+discharged by assuming the target annihilation assertion. -/
 
-/-- MISSING DATA: exact generic color matrix, retained two source profiles,
-source relation rows and a finite closed invariant family containing the raw
-target. The finite-field pilot is not this characteristic-zero certificate. -/
-def draftCertificate : CertificateData := by
+/-- MISSING DATA: retained literal profiles, selected pullback and invariant
+rows, independent relation rows, and the unchanged raw target row. -/
+def draftCertificate : ProjectedCertificate811.Data := by
   sorry
 
-/-- MISSING SOURCE PROOF: sum the independently checked local color identities
-with their real lower, terminal and newly born source contributions, including
-denominator guards for every index at and above the selected starting index. -/
-theorem missing_source_transport : SourceTransport draftCertificate := by
+/-- MISSING SOURCE PROOF: derive the selected functional pullbacks from
+actual channels and finite sums, retaining every genuine boundary and guard. -/
+theorem missing_actual_pullback :
+    ProjectedCertificate811.ActualPullback draftCertificate := by
   sorry
 
-/-- MISSING SOURCE PROOF: independently telescope each selected local primitive
-and prove its true finite faces and pointwise source constraints. -/
-theorem missing_source_relations : SourceRelations draftCertificate := by
+/-- MISSING SOURCE PROOF: derive each selected relation independently from
+actual local primitives, finite faces and pointwise source constraints. -/
+theorem missing_source_relations :
+    ProjectedCertificate811.ActualRelations draftCertificate := by
   sorry
 
-/-- MISSING COEFFICIENT PROOF: an exact symbolic row closure modulo those
-independently proved source relations, for every permitted color. -/
-theorem missing_row_closure : RowClosure draftCertificate := by
+/-- MISSING COEFFICIENT PROOF: exact generic closure modulo independently
+proved relations; diagnostic modular ranks do not discharge this obligation. -/
+theorem missing_row_closure :
+    ProjectedCertificate811.CoefficientClosure draftCertificate := by
   sorry
 
-/-- MISSING COEFFICIENT PROOF: inclusion of precisely the unchanged raw target
-row computed above, with no divided content or operator replacement. -/
-theorem missing_target_inclusion : TargetInclusion draftCertificate := by
+/-- MISSING READOUT PROOF: bind all fourteen original coefficients and their
+actual shifted physical sums. ProjectedHorner811 supplies a proved assembly
+route, but its concrete selected pullbacks still need to be supplied. -/
+theorem missing_raw_readout :
+    ProjectedCertificate811.RawReadout draftCertificate := by
   sorry
 
-/-- MISSING FINITE CHECK: evaluate the actual source at the starting color and
-check every invariant row there; sampled modular zeros are insufficient. -/
-theorem missing_initial_invariants : InitialInvariants draftCertificate := by
+/-- MISSING COEFFICIENT PROOF: the invariant family contains precisely the
+unchanged raw target; no divided content or replacement operator is allowed. -/
+theorem missing_target_inclusion :
+    ProjectedCertificate811.TargetInclusion draftCertificate := by
   sorry
 
-/-- MISSING FINITE CHECK: directly check every earlier natural color, including
-zero and any color excluded by a coefficient chart. -/
-theorem missing_prefix_checks : PrefixChecks draftCertificate := by
+/-- MISSING FINITE CHECK: evaluate the actual starting source and every
+invariant row exactly; sampled modular zeros are insufficient. -/
+theorem missing_initial_invariants :
+    ProjectedCertificate811.InitialInvariants draftCertificate := by
   sorry
 
-/-- UNVERIFIED concrete final theorem requested by the user. Its proof body
-is complete, but its seven admitted dependencies are listed immediately above.
-This must not be imported by the verified umbrella. -/
+/-- MISSING FINITE CHECK: every natural index below the chosen starting
+index, including zero and indices excluded by a coefficient chart. -/
+theorem missing_prefix_checks :
+    ProjectedCertificate811.PrefixChecks draftCertificate := by
+  sorry
+
+/-- UNVERIFIED final theorem. The proof body assembles the projected
+certificate, but all eight admitted dependencies above remain explicit.
+This draft must not be imported by the verified umbrella. -/
 theorem raw_ahat_ann_all :
     ∀ n : ℕ, A811StoredOperator.action A811StoredBraidAction.formalQ
       A811StoredBraidAction.braidSequence n = 0 := by
-  exact assemble_ann_all draftCertificate missing_source_transport
-    missing_source_relations missing_row_closure missing_target_inclusion
-    missing_initial_invariants missing_prefix_checks
+  exact ProjectedCertificate811.assemble_ann_all draftCertificate
+    missing_actual_pullback missing_row_closure missing_source_relations
+    missing_raw_readout missing_target_inclusion missing_initial_invariants
+    missing_prefix_checks
 
 /-! Audit: the conditional assembly and physical binding must use only
 standard axioms. The concrete draft must honestly report `sorryAx`. -/

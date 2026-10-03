@@ -1,5 +1,38 @@
 # Notes
 
+## Genuine diagonal source and projected proof interface (2026-10-03)
+
+BornDiagonalPhysical811 derives the actual new diagonal born source from
+its defining channels and complete first-index prefix, retaining the genuine
+created child. The old outside weight is independently nonzero. It proves
+actual old eleven-to-eight coordinate recovery and arbitrary row contraction,
+so a stored dense D11 row may be compared through eight actual coordinates.
+BornDiagonalCompact811 derives the diagonal edge and outside ratios from
+factorials and channel shifts, then proves the compact rational gamma and
+its actual source readout for every natural color, including zero. No source
+zero, supplied diagonal recurrence, or Ann premise is used.
+
+Seventeen fresh signature/axiom audits use only standard axioms. The verified
+umbrella passes9903 jobs, peak1361487640B with zero added swap. The fixture
+is8_11_born_diagonal_kernel_checkpoint.json. This is the independently
+derived physical diagonal row; comparison with the original stored D11 row
+still remains. The planned smaller comparison contracts to upper8 and checks
+eight coefficient identities modulo two independently proved constraints.
+The raw order13 operator remains unchanged and its all-index Ann is open.
+
+The independent efficiency review found the full1319-square transport draft
+unnecessarily stronger than the verified projected assembly. A811Final now
+uses ProjectedCertificate811.Data as its primary concrete certificate, with
+eight explicit admitted leaves: data, actual pullbacks, independent relations,
+coefficient closure, literal raw readout, target inclusion, initial checks,
+and prefix checks. Full-matrix conversion is preserved as compatibility.
+The draft typechecks; its final theorem honestly retains sorryAx and remains
+outside the verified umbrella. The extra explicit readout obligation is proof
+debt previously bundled into transport, not a completed certificate. Shared
+rational DAG leaves and opaque polynomial products are preferred to repeated
+nested global expansion. No release/tag or Lean/solver version bump is made.
+
+
 ## Original bornC11 physical row is kernel-bound (2026-10-03)
 
 BornPhysicalLiteral811 retains all original signed numerator/denominator
