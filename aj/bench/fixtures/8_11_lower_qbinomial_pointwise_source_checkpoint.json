@@ -1,0 +1,736 @@
+{
+  "schema": "8_11.actual.lower.qbinomial.pointwise.source.checkpoint.v1",
+  "artifacts": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_qbinomial_color_first8_pilot.json",
+      "sha256": "7b39e0b0484e7b5664dc7a20d0e65037ee22641f19b0c706a2bda6d259e9b24c",
+      "bytes": 20384
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_qbinomial_color_first8_char0.json",
+      "sha256": "bb4fef8133689d87150f683ee7188c5d78a55700b9bddf0f4a755ddfc2c9856f",
+      "bytes": 128670
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_qbinomial_color_first8_char0.sobj",
+      "sha256": "02beeb9a6598a9e168812a4580f4ce3fbb1143c6abb5dae0d03a74df4c151496",
+      "bytes": 380539
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_qbinomial_color_first8_readback.json",
+      "sha256": "7e0b7bee82842a7fea3fb5465453411b5e9f44ebaf25deef5a6848669ea41fef",
+      "bytes": 1665
+    }
+  ],
+  "raw_operator": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "rows": 457100,
+    "divided_content": false,
+    "unchanged": true
+  },
+  "exact_QQ_scope": {
+    "generic_joint_rows": 3,
+    "joint_rank": 3,
+    "pure_source_row_rank": 1,
+    "source_identity": "first8[5] = v^7*N^4*(v^2-1)/((v^4*N^2-1)*(v^6*N^4-1))*genuineChild8[7]",
+    "auxiliary_source_columns_eliminated": [
+      8,
+      9
+    ],
+    "source_seed": "LowerQBinomialSource811.actual_lower_transform",
+    "exact_color_eigenrow": true,
+    "coefficient_original_source_readback": true,
+    "kernel_source_identity_proved": false
+  },
+  "finite_field_scope": {
+    "field": {
+      "prime": 1000003,
+      "v": 4,
+      "n": 2
+    },
+    "source_blocks": [
+      1068,
+      174,
+      55,
+      11,
+      11
+    ],
+    "lifted_rows": 28,
+    "exact_lift_rank": 28,
+    "actual_source_contractions_zero": true,
+    "lower52_rank": 52,
+    "lower52_plus_four_new_rows_rank": 56,
+    "pure_four_lower_rows_outside52": 4,
+    "old_relation_rank": 361,
+    "new_relation_rank": 384,
+    "independent_added_relations": 23,
+    "raw_target_prefix_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "raw_target_projected_nonzero": [
+      288,
+      288,
+      288,
+      288,
+      288,
+      288,
+      288,
+      288
+    ],
+    "literal_lift_recipes": [
+      {
+        "bank": "ordinary0",
+        "bank_start": 0,
+        "tail_coordinate": 0,
+        "actual_self_moment_coordinate": 150,
+        "true_child_coordinate": 158
+      },
+      {
+        "bank": "ordinary0",
+        "bank_start": 0,
+        "tail_coordinate": 1,
+        "actual_self_moment_coordinate": 151,
+        "true_child_coordinate": 159
+      },
+      {
+        "bank": "ordinary0",
+        "bank_start": 0,
+        "tail_coordinate": 2,
+        "actual_self_moment_coordinate": 152,
+        "true_child_coordinate": 160
+      },
+      {
+        "bank": "ordinary0",
+        "bank_start": 0,
+        "tail_coordinate": 3,
+        "actual_self_moment_coordinate": 153,
+        "true_child_coordinate": 161
+      },
+      {
+        "bank": "ordinary1",
+        "bank_start": 174,
+        "tail_coordinate": 0,
+        "actual_self_moment_coordinate": 324,
+        "true_child_coordinate": 332
+      },
+      {
+        "bank": "ordinary1",
+        "bank_start": 174,
+        "tail_coordinate": 1,
+        "actual_self_moment_coordinate": 325,
+        "true_child_coordinate": 333
+      },
+      {
+        "bank": "ordinary1",
+        "bank_start": 174,
+        "tail_coordinate": 2,
+        "actual_self_moment_coordinate": 326,
+        "true_child_coordinate": 334
+      },
+      {
+        "bank": "ordinary1",
+        "bank_start": 174,
+        "tail_coordinate": 3,
+        "actual_self_moment_coordinate": 327,
+        "true_child_coordinate": 335
+      },
+      {
+        "bank": "ordinary2",
+        "bank_start": 348,
+        "tail_coordinate": 0,
+        "actual_self_moment_coordinate": 498,
+        "true_child_coordinate": 506
+      },
+      {
+        "bank": "ordinary2",
+        "bank_start": 348,
+        "tail_coordinate": 1,
+        "actual_self_moment_coordinate": 499,
+        "true_child_coordinate": 507
+      },
+      {
+        "bank": "ordinary2",
+        "bank_start": 348,
+        "tail_coordinate": 2,
+        "actual_self_moment_coordinate": 500,
+        "true_child_coordinate": 508
+      },
+      {
+        "bank": "ordinary2",
+        "bank_start": 348,
+        "tail_coordinate": 3,
+        "actual_self_moment_coordinate": 501,
+        "true_child_coordinate": 509
+      },
+      {
+        "bank": "ordinary3",
+        "bank_start": 522,
+        "tail_coordinate": 0,
+        "actual_self_moment_coordinate": 672,
+        "true_child_coordinate": 680
+      },
+      {
+        "bank": "ordinary3",
+        "bank_start": 522,
+        "tail_coordinate": 1,
+        "actual_self_moment_coordinate": 673,
+        "true_child_coordinate": 681
+      },
+      {
+        "bank": "ordinary3",
+        "bank_start": 522,
+        "tail_coordinate": 2,
+        "actual_self_moment_coordinate": 674,
+        "true_child_coordinate": 682
+      },
+      {
+        "bank": "ordinary3",
+        "bank_start": 522,
+        "tail_coordinate": 3,
+        "actual_self_moment_coordinate": 675,
+        "true_child_coordinate": 683
+      },
+      {
+        "bank": "ordinary4",
+        "bank_start": 696,
+        "tail_coordinate": 0,
+        "actual_self_moment_coordinate": 846,
+        "true_child_coordinate": 854
+      },
+      {
+        "bank": "ordinary4",
+        "bank_start": 696,
+        "tail_coordinate": 1,
+        "actual_self_moment_coordinate": 847,
+        "true_child_coordinate": 855
+      },
+      {
+        "bank": "ordinary4",
+        "bank_start": 696,
+        "tail_coordinate": 2,
+        "actual_self_moment_coordinate": 848,
+        "true_child_coordinate": 856
+      },
+      {
+        "bank": "ordinary4",
+        "bank_start": 696,
+        "tail_coordinate": 3,
+        "actual_self_moment_coordinate": 849,
+        "true_child_coordinate": 857
+      },
+      {
+        "bank": "ordinary5",
+        "bank_start": 870,
+        "tail_coordinate": 0,
+        "actual_self_moment_coordinate": 1020,
+        "true_child_coordinate": 1028
+      },
+      {
+        "bank": "ordinary5",
+        "bank_start": 870,
+        "tail_coordinate": 1,
+        "actual_self_moment_coordinate": 1021,
+        "true_child_coordinate": 1029
+      },
+      {
+        "bank": "ordinary5",
+        "bank_start": 870,
+        "tail_coordinate": 2,
+        "actual_self_moment_coordinate": 1022,
+        "true_child_coordinate": 1030
+      },
+      {
+        "bank": "ordinary5",
+        "bank_start": 870,
+        "tail_coordinate": 3,
+        "actual_self_moment_coordinate": 1023,
+        "true_child_coordinate": 1031
+      },
+      {
+        "bank": "actual_lower174",
+        "bank_start": 1068,
+        "tail_coordinate": 0,
+        "actual_self_moment_coordinate": 1218,
+        "true_child_coordinate": 1226
+      },
+      {
+        "bank": "actual_lower174",
+        "bank_start": 1068,
+        "tail_coordinate": 1,
+        "actual_self_moment_coordinate": 1219,
+        "true_child_coordinate": 1227
+      },
+      {
+        "bank": "actual_lower174",
+        "bank_start": 1068,
+        "tail_coordinate": 2,
+        "actual_self_moment_coordinate": 1220,
+        "true_child_coordinate": 1228
+      },
+      {
+        "bank": "actual_lower174",
+        "bank_start": 1068,
+        "tail_coordinate": 3,
+        "actual_self_moment_coordinate": 1221,
+        "true_child_coordinate": 1229
+      }
+    ]
+  },
+  "independent_readback": {
+    "schema": "actual.lower.first.qbinomial.independent.readback.v1",
+    "source_sha256": "bb4fef8133689d87150f683ee7188c5d78a55700b9bddf0f4a755ddfc2c9856f",
+    "original_lower44_coefficient_comparisons": 32,
+    "exact_joint_source_relay_coordinates": 30,
+    "exact_auxiliary_elimination_coordinates": 10,
+    "exact_rank1_source_color_coordinates": 8,
+    "signed_fraction_factor_pairs": 72,
+    "actual_QQ_source_checks": [
+      {
+        "n": 0,
+        "finite_self_moment_plus_true_child": 0,
+        "first_endpoint_retained": true
+      },
+      {
+        "n": 1,
+        "finite_self_moment_plus_true_child": 0,
+        "first_endpoint_retained": true
+      },
+      {
+        "n": 2,
+        "finite_self_moment_plus_true_child": 0,
+        "first_endpoint_retained": true
+      },
+      {
+        "n": 3,
+        "finite_self_moment_plus_true_child": 0,
+        "first_endpoint_retained": true
+      },
+      {
+        "n": 4,
+        "finite_self_moment_plus_true_child": 0,
+        "first_endpoint_retained": true
+      },
+      {
+        "n": 5,
+        "finite_self_moment_plus_true_child": 0,
+        "first_endpoint_retained": true
+      },
+      {
+        "n": 6,
+        "finite_self_moment_plus_true_child": 0,
+        "first_endpoint_retained": true
+      },
+      {
+        "n": 7,
+        "finite_self_moment_plus_true_child": 0,
+        "first_endpoint_retained": true
+      },
+      {
+        "n": 8,
+        "finite_self_moment_plus_true_child": 0,
+        "first_endpoint_retained": true
+      }
+    ],
+    "all72_reduced_denominators_nonzero_polynomials_at_N1": true,
+    "earlier_conservative_initial_branch_flag_is_guard_obligation_not_evidence_of_a_pole": true,
+    "kernel_actual_source_binding_complete": false,
+    "ann_all_proved": false
+  },
+  "all_index_guard_inventory": [
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "-1",
+          "1"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_minus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 2,
+        "n_multiplier": 1
+      },
+      "minimum_exponent": 2,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "1",
+          "1"
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_plus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 2,
+        "n_multiplier": 1
+      },
+      "minimum_exponent": 2,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "-1",
+          "1"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_minus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 3,
+        "n_multiplier": 2
+      },
+      "minimum_exponent": 3,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "1",
+          "1"
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_plus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 3,
+        "n_multiplier": 2
+      },
+      "minimum_exponent": 3,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "-1",
+          "1"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_minus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 3,
+        "n_multiplier": 1
+      },
+      "minimum_exponent": 3,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "1",
+          "1"
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_plus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 3,
+        "n_multiplier": 1
+      },
+      "minimum_exponent": 3,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            1,
+            0
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "nonzero_parameter",
+      "argument": "v != 0 or N=v^n != 0 under QGeneric"
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            1
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "nonzero_parameter",
+      "argument": "v != 0 or N=v^n != 0 under QGeneric"
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "-1",
+          "1"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_minus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 1,
+        "n_multiplier": 1
+      },
+      "minimum_exponent": 1,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "1",
+          "1"
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_plus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 1,
+        "n_multiplier": 1
+      },
+      "minimum_exponent": 1,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "1",
+          "1"
+        ],
+        [
+          [
+            4,
+            2
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_plus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 4,
+        "n_multiplier": 2
+      },
+      "minimum_exponent": 4,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "-1",
+          "1"
+        ],
+        [
+          [
+            5,
+            2
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_minus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 5,
+        "n_multiplier": 2
+      },
+      "minimum_exponent": 5,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    },
+    {
+      "polynomial": [
+        [
+          [
+            0,
+            0
+          ],
+          "1",
+          "1"
+        ],
+        [
+          [
+            5,
+            2
+          ],
+          "1",
+          "1"
+        ]
+      ],
+      "kind": "positive_power_plus_one",
+      "exponent_at_N_equals_v_pow_n": {
+        "constant": 5,
+        "n_multiplier": 2
+      },
+      "minimum_exponent": 5,
+      "argument": "QGeneric.pow_ne_one at exponent, or at twice exponent for plus one."
+    }
+  ],
+  "original_fraction_denominator_multiplicities_retained_by_reference": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_qbinomial_color_first8_char0.json",
+    "sha256": "bb4fef8133689d87150f683ee7188c5d78a55700b9bddf0f4a755ddfc2c9856f",
+    "bytes": 128670
+  },
+  "all72_reduced_fraction_denominators_nonzero_polynomials_at_N1": true,
+  "legacy_conservative_initial_branch_flag_in_exact_recipe_is_not_evidence_of_a_pole": true,
+  "required_actual_Lean_source_bindings": [
+    {
+      "state": "normalized actual lower-first8",
+      "row": 0,
+      "input_support": [
+        0,
+        3,
+        7
+      ],
+      "color_scope": "every natural n; retain all first finite-sum endpoints and true created child"
+    },
+    {
+      "state": "normalized actual lower-first8",
+      "row": 3,
+      "input_support": [
+        3,
+        5,
+        7
+      ],
+      "color_scope": "every natural n; retain all first finite-sum endpoints and true created child"
+    },
+    {
+      "state": "genuine lower first-child8",
+      "row": 7,
+      "input_support": [
+        7
+      ],
+      "color_scope": "every natural n; original bornWeight and both incident top terms"
+    },
+    {
+      "state": "gauge alpha3 finite source + true top",
+      "dimension": 2,
+      "color_scope": "defining vertexOne(3,n,0) range extension and literal top ratio"
+    },
+    {
+      "state": "actual lower32",
+      "source_scope": "outside scalar times genuine lower-first8 tensor allfour actual tail coordinates; then finite k3 moments"
+    }
+  ],
+  "kernel_guard_proofs_complete": false,
+  "full_actual_color_transition_complete": false,
+  "raw_target_invariant_collection_proved": false,
+  "ann_all_proved": false,
+  "guarded_job": {
+    "id": "54228e09-65bd-47da-9525-46e706737e0e",
+    "peak_physical_footprint_bytes": 466339064,
+    "swap_growth_bytes": 0,
+    "seconds": 1.294674374999886,
+    "exit_code": 0
+  },
+  "producers": [
+    "aj/bench/certificate_811_lower_qbinomial_color_pilot.py",
+    "aj/bench/certificate_811_lower_qbinomial_color_char0.py",
+    "aj/bench/certificate_811_lower_qbinomial_color_readback.py"
+  ]
+}

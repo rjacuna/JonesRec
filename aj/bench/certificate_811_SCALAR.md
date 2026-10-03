@@ -2061,3 +2061,55 @@ These exact QQ coefficient certificates still require kernel reflection of
 the smaller leaves and actual finite-source telescope assembly. They do not
 assume Hgen source zero, close stable terminal12, or prove all-index
 annihilation. The raw457100-row operator remains unchanged.
+
+## Q-binomial lower-first pointwise source relation
+
+The closed52 symmetry family occupies only the actual k3=0 lower174 block.
+Its all-color source span therefore cannot alone supply the fixed raw
+target relation across the1068 moments and genuine born/face sources.
+A new family uses the already kernel-proved actual lower readout transform:
+first8[0]=g(n)*Z3(n,0), g(n)=(-1)^n*v^(-n^2-2n). The auxiliary source
+keeps both this alpha3 finite sum and its true top; its color law is finite
+range extension plus the literal top ratio, with no sequence-zero premise.
+
+The three joint8+2 source/color rows have exactQQ(v,N) rank3. Eliminating
+only their two genuine alpha3 columns yields the pure pointwise relation
+
+`first8[5] = v^7*N^4*(v^2-1)/((v^4*N^2-1)*(v^6*N^4-1))*first8[7]`.
+
+Coordinate5 is the actual self-pole positive-top/negative-closed first
+moment, original incident group6. Coordinate7 is the genuine born{1}
+child, original group10. Both the exact three-row elimination and its
+rank1 original color transport replay overQQ(v,N). The recipe is
+actual_lower_qbinomial_color_first8_char0.json, SHA
+bb4fef8133689d87150f683ee7188c5d78a55700b9bddf0f4a755ddfc2c9856f.
+Its frozen SOBJ is02beeb9a6598a9e168812a4580f4ce3fbb1143c6abb5dae0d03a74df4c151496.
+
+The independent Python sparse Fraction reader verifies32 original lower44
+color/El/outside coefficient comparisons,30 joint relay coordinates,
+10 auxiliary-elimination coordinates,8 source eigenrow coordinates, and72
+signed fraction factor pairs. Direct actual QQ(v=2) finite self moments
+and true child contractions pass n=0..8. All72 denominator polynomials
+remain nonzero at N=1. Their13 guard atoms are v,N and positive-power
+v^a*N^b plus/minus1; the exponent a+b*n has a>0. Exact multiplicities and
+rational units remain in every fraction recipe. The legacy conservative
+initial-branch flag in the exact report is a guard obligation, not evidence
+of a zero-index pole; actual all-natural kernel guard/source proofs remain
+separate.
+
+Tensoring the pointwise row with the four genuine tail coordinates and
+lifting it into the six ordinary1068 banks plus actual lower174 yields28
+rows in the n2,v4,prime1000003 fiber. All actual source contractions pass.
+The four lower174 rows raise the standalone52 specialization to56. The
+full frozen361 relation space rises to384, adding23 independent rows.
+Unchanged raw8 projections shrink from316 to288 nonzero entries each;
+their prefix ranks remain1..8. These rank/projection statements are finite
+field diagnostics, not generic target closure.
+
+The exact job took1.295seconds, peak466,339,064 physical-footprint bytes
+under the default shared6GiB watchdog, with zero swap growth. Fixture:
+fixtures/8_11_lower_qbinomial_pointwise_source_checkpoint.json.
+Kernel derivation requires actual normalized lower-first8 color rows0/3
+and genuine child row7, the alpha3 sum/top color law, and their outside/tail
+factorization. The source relation is not taken as a zero premise. Raw
+target closure, all actual transport/source assembly and AnnAll remain open.
