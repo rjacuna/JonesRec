@@ -819,3 +819,60 @@ This is a source-bound lattice diagnostic, not interpolation or a
 characteristic-zero/all-index annihilation certificate. Symbolic bounded
 target rows, final third flux/faces, original denominator kernel guards
 and full AnnAll assembly remain open.
+
+### Original born23 color-flux endpoint factors (2026-10-03)
+
+`certificate_811_born23_flux_factors.py` reads the literal original source
+binding records15/21/24 (color direction, first basis2/8/11), selects columns1/3
+and substitutesX2=1 in each numerator and denominator separately. It keeps
+every original guard group and the literal shifted-flux denominators. Exact
+QQ polynomial cross products establish `shiftedFlux=D*dividedFlux`, with
+`D=(v²X1-1)²*(N²-X1)*(v⁴N²X1-1)/(N²X1²*(v²-1)^4)`. This division is performed
+over the coefficient field before specialization; no division by the zero
+terminal D is used. The endpoint divided-flux denominators remain explicit.
+
+The export includes independently checked compact named factors, the lower
+flux atX1=1, its negative contraction relative to actual weighted coordinate0,
+the regular cleared incident index matrix, and the canonical terminal row
+obtained by contracting the original rational product beforeX1=N². All three
+divided-flux coordinate1 endpoints are exactlyzero, so their actual terminal
+child coefficients vanish. Records21/24 have zero canonical terminal rows;
+record15 retains a nonzero coordinate0 divided flux and nonzero terminal row.
+The lower fluxes remain nonzero and must enter the finite endpoint argument.
+
+`actual_integrated_born23_flux_factors.json` preserves the complete original
+fractions, specialized preproduct pairs, cross-product witnesses and all27
+guard entries per selected record. Coefficient reconstruction completes
+in0.21s under the default memory guard; peak full-family footprint205194296
+bytes, swap growthzero. The all-index source binding and final annihilation
+remain separate kernel obligations.
+
+The selected original coefficient supports are2/8/11/12 for record15 and
+8/11/12 for records21/24. Their negative lower scalar L satisfies the exact
+QQ identity `L=coefficient12*forcedLowerCoefficient`; this is checked against
+the original coefficient12 fraction, with its preproduct guards retained.
+After the actual square-source identity, every outgoing lower coefficient
+iszero. Record15's nonzero canonical terminal row contracts tozero against
+the genuine single-term endpoint ratio
+`selected0/selected1=(v²-1)/(v²N²*(v⁶N⁴-1))`. This contracts an actual source,
+without declaring its rowzero or discarding the retained face. The producer
+exports these compact square/lower corrections without expanding affine11.
+
+### Actual born2 symbolic target at the n2 fiber (2026-10-03)
+
+`certificate_811_integrated_born2_symbolic_target.py` constructs all13 actual
+bounded raw shell offsets overGF1000003(X3)(X1), atn2,v4,N16. It retains the
+first-axis negative lower flux, canonical upper product and every disjoint
+new-k1 child shell, then eliminates the genuine first primitive and applies
+the pointwise born2-to-terminal12 bridge. Both original first-source rational
+identities and all60 coefficients from three independently saved lattice
+rows replay exactly; no interpolation is used.
+
+The resulting terminal target supports indices0/1/4/5/6/7/10/11. Its four
+even supported coordinates have numerator/denominator degree13; the four
+odd supported coordinates have degree25. Both canonical first-terminal
+coefficients arezero. Artifacts are
+`actual_integrated_born2_symbolic_target_n2.sobj/json`. The default guarded
+job completes in5.27s, peak full-family footprint653641096bytes, swap growth
+zero. These are exact rational fiber budgets, not characteristic-zero bounds;
+the coupled final third-axis flux/faces and all-index AnnAll remain open.
