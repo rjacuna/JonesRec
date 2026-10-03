@@ -4194,3 +4194,19 @@ bytes; no scoped run added swap (one measured an eight-MiB decrease). These
 laws are inputs to the remaining actual second-source finite-sum assembly,
 which is still open. The fixtures keep ann_all_proved=false, and no release
 version tag is added at this partial checkpoint.
+
+### Guarded denominator sweep: retain valid completed evidence (2026-10-03)
+
+The color sweep's batch 153 exporter, kernel build and independent original
+readback had all passed. Its supervisor nevertheless rejected the checkpoint
+because swap_growth_bytes was -8388608: an eight-MiB decrease rather than
+added swap. The validator now accepts completed runs with nonpositive swap
+growth and preserves the measured signed value. It still rejects positive
+growth and guard-stopped jobs. Four evidence-validation cases pass without
+modifying the original status or rerunning the completed computation.
+
+An explicit --resume-validated option reuses a formerly rejected batch only
+after its current module hashes, original readback and standard-only kernel
+audits all validate. It preserves the failed sweep JSON and its hash. This
+does not retry a memory-exhausted or otherwise invalid job, change the shared
+watchdog limit, or replace failed evidence with a success claim.

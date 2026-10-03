@@ -1,0 +1,36 @@
+{
+  "schema": "denominator_guard_evidence_validation_audit_v1",
+  "source_sha256": "06369159567084fe53947536bd8e95fa206c4c0eb08dd9482de775f49c8989ce",
+  "batch": 153,
+  "completed_kernel_proof_and_readback_reused": true,
+  "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.0daba625-9082-406d-834c-f9696ad43aac.status.json",
+  "status_sha256": "08ff5f57c0821bfd90e704244ccf7ffac98c5ef766cb927bc6ba5d1186531874",
+  "original_status_unchanged": true,
+  "cases": [
+    {
+      "case": "observed_swap_decrease",
+      "state": "finished",
+      "swap_growth_bytes": -8388608,
+      "accepted": true
+    },
+    {
+      "case": "zero_added_swap",
+      "state": "finished",
+      "swap_growth_bytes": 0,
+      "accepted": true
+    },
+    {
+      "case": "positive_swap",
+      "state": "finished",
+      "swap_growth_bytes": 1,
+      "accepted": false
+    },
+    {
+      "case": "guard_stopped",
+      "state": "stopped",
+      "swap_growth_bytes": 0,
+      "accepted": false
+    }
+  ],
+  "all_passed": true
+}

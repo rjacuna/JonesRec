@@ -72,7 +72,7 @@ def validate(mode, batch, batch_size):
         return None
     status = re.search(r"memory guard:.*?status ([^\n]+)", text)
     state = json.loads(Path(status[1]).read_text())
-    if state["state"] != "finished" or state["swap_growth_bytes"] != 0:
+    if state["state"] != "finished" or state["swap_growth_bytes"] > 0:
         return None
     return {"batch": batch, "module": manifest["module"], "module_path": manifest["module_path"],
             "module_sha256": manifest["module_sha256"],
@@ -80,24 +80,45 @@ def validate(mode, batch, batch_size):
             "original_denominator_indices": [first, last],
             "coordinate_references": readback["original_coordinate_references_checked"],
             "scoped_printed_audits": len(expected), "all_scoped_audits_standard_only": True,
-            "peak_footprint_bytes": state["peak_footprint_bytes"], "swap_growth_bytes": 0,
+            "peak_footprint_bytes": state["peak_footprint_bytes"],
+            "swap_growth_bytes": state["swap_growth_bytes"],
+            "additional_swap_bytes": max(0, state["swap_growth_bytes"]),
             "build_log": str(log), "kernel_build_passed": True, "independent_readback_passed": True}
 
 
-def sweep(mode, batch_size):
+def sweep(mode, batch_size, resume_validated=False):
     if batch_size < 1:
         raise ValueError("Positive batch size required")
     start = time.monotonic()
     count = (COUNTS[mode] + batch_size-1)//batch_size
     progress_path = OUT / f"{mode}_denominator_kernel_sweep.json"
+    resumed = None
     if progress_path.exists():
         previous = json.loads(progress_path.read_text())
         if previous.get("state") == "failed":
-            raise RuntimeError("Previous sweep failed; inspect and change the failing job before an explicit restart")
+            if not resume_validated:
+                raise RuntimeError("Previous sweep failed; inspect and change the failing job before an explicit restart")
+            if previous.get("source_sha256") != SOURCE_SHA256 or previous.get("mode") != mode or previous.get("batch_size") != batch_size:
+                raise RuntimeError("Cannot resume a different immutable source or batch layout")
+            failed_batch = len(previous["completed"])
+            if failed_batch >= count or validate(mode, failed_batch, batch_size) is None:
+                raise RuntimeError("The failed batch still lacks a completed, matching kernel proof and readback; it will not be retried")
+            raw = progress_path.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            snapshot = progress_path.with_name(progress_path.stem + "_failed_" + digest[:16] + ".json")
+            if snapshot.exists() and snapshot.read_bytes() != raw:
+                raise RuntimeError("Saved failure snapshot differs")
+            if not snapshot.exists():
+                snapshot.write_bytes(raw)
+            resumed = {"failure_snapshot": str(snapshot), "failure_snapshot_sha256": digest,
+                       "previous_error": previous.get("error"), "validated_failed_batch": failed_batch,
+                       "completed_failed_batch_reused_without_retry": True}
     progress = {"source_sha256": SOURCE_SHA256, "mode": mode, "batch_size": batch_size,
                 "batches_total": count, "original_denominators_total": COUNTS[mode],
                 "state": "running", "completed": [], "all_original_denominators_kernel_checked": False,
                 "actual_matrix_transport_kernel_bound": False, "ann_all_proved": False}
+    if resumed is not None:
+        progress["resumed_from_validated_checkpoint"] = resumed
     write_json(progress_path, progress)
     try:
         for batch in range(count):
@@ -142,5 +163,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--group", choices=COUNTS, required=True)
     parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--resume-validated", action="store_true",
+                        help="Resume only when the formerly failed batch now has matching completed proof/readback evidence; preserve its failure snapshot")
     args = parser.parse_args()
-    raise SystemExit(sweep(args.group, args.batch_size))
+    raise SystemExit(sweep(args.group, args.batch_size, args.resume_validated))
