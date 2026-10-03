@@ -6516,3 +6516,16 @@ are separate kernel obligations; no producer claim is an assumption.
 The first-color data job and list/table proof gates wait behind the
 confirmed live changed offset6 PID19486. Drafts are not counted as
 verified sequence samples.
+
+
+### 8_11 offset6 sharded stage completed (2026-10-04)
+
+The changed run completed `born_stage_save` in43seconds at elapsed
+1140.97seconds and entered born reduction. This passes the exact stage
+where the previous monolithic pickle attempt hit guard86. Root independently
+verified every completed parent/coordinate shard hash, all eight vector
+dimensions and both immutable original input hashes; the manifest is pinned
+in offset6_completed_born_stage_shards_root_checkpoint.json. The current
+job is still live under the unchanged watchdog. This saves recoverable
+producer state; born reduction, final1319coordinate symbolic-N readback,
+full output, and any Ann theorem remain unfinished.

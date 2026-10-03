@@ -1,0 +1,22 @@
+{
+  "physical_offset": 6,
+  "inputs": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_parameter_fiber_char0_v_N.sobj",
+      "sha256": "e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930",
+      "bytes": 22027927
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset5.sobj",
+      "sha256": "63a63b47d93f49bacb5e67cd6bb7093a01fae66d66a4b09db421376ed6d1e84b",
+      "bytes": 25357157
+    }
+  ],
+  "ann_all_proved": false,
+  "status": "exact_third_source_state_before_born",
+  "artifact": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset6_born_stage_sharded/manifest.json",
+    "sha256": "04a13687320a9b46194990db699dd92f6bb4e4e935807035c6bd8a0549397a7a",
+    "bytes": 420094
+  }
+}

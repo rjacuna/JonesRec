@@ -1,0 +1,31 @@
+{
+  "status": "all_completed_pre_born_shards_hash_verified",
+  "ann_all_proved": false,
+  "final_offset6_complete": false,
+  "manifest": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset6_born_stage_sharded/manifest.json",
+  "manifest_sha256": "04a13687320a9b46194990db699dd92f6bb4e4e935807035c6bd8a0549397a7a",
+  "vector_dimensions": {
+    "incoming": 1319,
+    "coeff": 1068,
+    "lower": 174,
+    "literal": 174,
+    "flux": 174,
+    "old_box": 11,
+    "old_lower": 11,
+    "old_terminal": 11
+  },
+  "shard_count": 2950,
+  "compressed_shard_bytes": 56779513,
+  "inputs": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_parameter_fiber_char0_v_N.sobj",
+      "sha256": "e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930",
+      "bytes": 22027927
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset5.sobj",
+      "sha256": "63a63b47d93f49bacb5e67cd6bb7093a01fae66d66a4b09db421376ed6d1e84b",
+      "bytes": 25357157
+    }
+  ]
+}
