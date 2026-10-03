@@ -7622,3 +7622,11 @@ This proves cached Laurent identities only; actual Lean Jones-value
 bindings and kernel initial-zero certificates are still absent. Nine
 windows are not declared sufficient until the chart leading-coefficient
 singularity bound is established. No all-index annihilation inferred.
+
+Five further physical second local classes10/12/14/18/22 passed four
+bounded cancelled-DAG kernel stages and independent original-literal
+readbacks. Root independently verified all frozen source/olean/log/guard
+pins and standard-only endpoints. Kernel local coverage10/17; source44
+and full color-row alias assembly remain separate. Local10 reached
+2.57GB physical footprint with zero additional swap; no monolithic
+expanded numerator or unguarded worker introduced.

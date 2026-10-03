@@ -1,0 +1,113 @@
+{
+  "schema": "811.second.local.cancelled.dag.kernel.receipt.v1",
+  "modules": [
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal22Data811.lean",
+        "sha256": "f2e16857f714193b30ebe2042b83a6870d0d2b92b5d4356a40e0f1e293b5968f",
+        "bytes": 166341
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal22Data811.olean",
+        "sha256": "c77c77a415ea06787c4f653688765f5e140708a922f3f305ab7ba972eb66900d",
+        "bytes": 4491288
+      },
+      "elapsed_seconds": 4.007,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal22Polynomial811.lean",
+        "sha256": "031c336828a912a35358833e4adf279b88bedc80cc448866e96e11633f67fae1",
+        "bytes": 16692
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal22Polynomial811.olean",
+        "sha256": "2d6c419942d94eb6cda7e3c161ef5775cd3d984ec4af17b0a2860503a67c8f42",
+        "bytes": 4318672
+      },
+      "elapsed_seconds": 5.424,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal22Guards811.lean",
+        "sha256": "ea03067413d0d0788f1e93a7dd5112e8c476d0f2b8f64ecacf3db3e3dd1a271d",
+        "bytes": 4536
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal22Guards811.olean",
+        "sha256": "5255ef6bf5d3cb00fabc2eae57c4e0b5720414826f22523daaa1b30ccb2dcb3f",
+        "bytes": 156920
+      },
+      "elapsed_seconds": 3.515,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal22Assembly811.lean",
+        "sha256": "aae8f3204f93741fa9f7ff499fbd2977d377f50ce2656100c8db087b52dcdbdf",
+        "bytes": 19569
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal22Assembly811.olean",
+        "sha256": "9e1ef4f6136712bfeabb720562e3a96db209615d29666fb169f640905daf5a82",
+        "bytes": 741944
+      },
+      "elapsed_seconds": 3.465,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    }
+  ],
+  "actual_local_source_binding_proved": false,
+  "original_guard_domain_retained": true,
+  "ann_all_proved": false,
+  "exporter": {
+    "path": "aj/bench/skein_811_second_local_lean.py",
+    "sha256": "dcab196135c9cb6ffd2b0ee075babd1fc2220576928b6f855e7a81dcc26a2463",
+    "bytes": 14424
+  },
+  "gate_runner": {
+    "path": "aj/bench/skein_811_second_local_kernel_gate.py",
+    "sha256": "906fa247e4a384c57a4bf28d0f9069921a459c3e8b369d7b447c482bec89860d",
+    "bytes": 1670
+  },
+  "original_dag": {
+    "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate22.json",
+    "sha256": "677d45f53e155f4bcae68ff8685e43ee56e5751d116508843365d2ed5a828762",
+    "bytes": 87254
+  },
+  "kernel_log": {
+    "path": "/tmp/skein_811_second_local22_kernel.log",
+    "sha256": "ae80a39af90d662b119d5c4086b668280e95637c6b2f0911ed62e54719120558",
+    "bytes": 70290
+  },
+  "kernel_guard": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.347a0941-5159-4bc3-9905-b643360a72f2.status.json",
+    "sha256": "ff1f7d123d59f6b682dce955b2512e6e4bf5af6b0ff46d222d6e58a92151b286",
+    "bytes": 268
+  },
+  "independent_reader": {
+    "path": "aj/bench/skein_811_second_local_readback.py",
+    "sha256": "63e27fd87ab32ec232e22cf78d134ab4f3bbdbf9f03a265c57d31468412078ac",
+    "bytes": 3832
+  },
+  "independent_readback": {
+    "path": "out/holonomic_source/parallel_811/skein_811_second_local22_independent_readback.json",
+    "sha256": "e1915458e955679fb6e4de25fa2e4b8b7ba44e2d04fa4154cf50d041b48be1e9",
+    "bytes": 499
+  },
+  "readback_log": {
+    "path": "/tmp/skein_811_second_local22_independent_readback.log",
+    "sha256": "58de194a52d8e89fbde2b6a5e20744171334f2e3f9aa54521bad672d00834399",
+    "bytes": 633
+  },
+  "readback_guard": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.b66bf591-c7e6-4438-b958-5cc20ffc6772.status.json",
+    "sha256": "a6f6abd3e3dbaaf119e171c1e1c97f7e64ee577ee72ffbb23479f59c2eddb478",
+    "bytes": 266
+  }
+}
