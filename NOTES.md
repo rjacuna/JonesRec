@@ -5829,3 +5829,18 @@ with separate temporary filenames; guarded save/load plus five mutation
 tests must pass before the observed-process-bound coordinator admits the
 changed source continuation. No unchanged retry, cap increase or discarded
 coefficient identity is involved.
+
+The repaired flattened coefficient-gcd backend passed all12 guarded exact
+arithmetic tests, exit0, log /tmp/811_flat_gcd_selftest_etuple_fix.log.
+The observed-process coordinator has admitted one offset2 pilot, currently
+waiting on the shared lane. This verifies the backend's small arithmetic
+cases, not its full physical readout or speed.
+
+FrobeniusNatStep passed its8795-job guarded build with standard axioms
+only. It maps the integer identity to ZMod abstractly in the coefficient
+lists, avoiding repeated simplification of actual ten-thousand-entry
+quotients. R's first four-step compiled chunk passed; A's corrected compact
+chain also removes859,360 redundant trailing-zero constructors. Final
+large-orbit irreducibility is still open. The stable split producer/checker
+scripts are checkpointed; leaf splitting has syntax/structure validation
+only, with its kernel pilot pending. Class exclusions remain8/87.
