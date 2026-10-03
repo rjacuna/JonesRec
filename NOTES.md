@@ -6497,3 +6497,22 @@ for the actual finite-field color proof. Both use the original local
 coefficients and complete boundary factors; intermediate state equality
 checks avoid expanding the whole word repeatedly. Their kernel gates
 and concrete color0/1 pilots are queued, not yet counted as checked.
+
+
+### Coupon canonicalization and circuit folding checkpoint (2026-10-04)
+
+Root rehashed the successful FusionCouponMirror and FusionCouponCanonical
+source/olean/receipt sets: mirrored cap slides and the actual padded
+coupon's identification with existing V/PV are kernel-checked. Global
+projector/coupon routing around p811 remains open. PolynomialCircuitFold
+and PolynomialCircuitRename also passed kernel gates; these let the
+coefficient producer simplify literal unit products before extraction.
+They do not close any new full dense source coefficient identity.
+
+Root additionally drafted a generic direct-recoupling plat table producer
+and a p811/F113-specific Lean exporter. Proposed paths, initial cups,
+eight state transitions and the full final normalized boundary readout
+are separate kernel obligations; no producer claim is an assumption.
+The first-color data job and list/table proof gates wait behind the
+confirmed live changed offset6 PID19486. Drafts are not counted as
+verified sequence samples.

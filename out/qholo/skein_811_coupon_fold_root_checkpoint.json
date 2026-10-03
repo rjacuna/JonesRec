@@ -1,0 +1,43 @@
+{
+  "kernel_checked_local_foundations": true,
+  "global_circulation_proved": false,
+  "ann_all_proved": false,
+  "records": [
+    {
+      "receipt": "out/qholo/skein_811_fusion_coupon_mirror_lean_receipt.json",
+      "log": "out/qholo/skein_811_fusion_coupon_mirror.checked.log",
+      "log_sha256": "d08751d19077b7abc0fd7c7d0882e021c8c96d3674a08b14b7675b7a74869ef0",
+      "source": [
+        {
+          "bytes": 2415,
+          "path": "lean/JonesRec/Skein/FusionCouponMirror.lean",
+          "sha256": "c890068bcb24d64f9bccd21b1ee8e5a8ba8fb507c6dca62024f7ed511a5368cd"
+        }
+      ]
+    },
+    {
+      "receipt": "out/qholo/skein_811_fusion_coupon_canonical_lean_receipt.json",
+      "log": "out/qholo/skein_811_fusion_coupon_canonical.checked.log",
+      "log_sha256": "350f7670636dd0bcafd26067b632e850971fce67863f937f9d459732b06469b6",
+      "source": [
+        {
+          "path": "lean/JonesRec/Skein/FusionCouponCanonical.lean",
+          "bytes": 1172,
+          "sha256": "645efdc03c7bc9da07e429b144d4026f20e7de45df914d321de26500a2499e8b"
+        }
+      ]
+    },
+    {
+      "path": "lean/JonesRec/Recon/PolynomialCircuitFold.lean",
+      "sha256": "50f218778acfccf8efabd0a8f8b119e7b246bff1f6deee7cf57885e6949cda29",
+      "build_log": "out/holonomic_source/parallel_811/actual_PolynomialCircuitFold_kernel_build.log",
+      "log_sha256": "867c573c013353a3a07ef9dbed19de5eb82f625b9a14f4717277f60d98d72c0a"
+    },
+    {
+      "path": "lean/JonesRec/Recon/PolynomialCircuitRename.lean",
+      "sha256": "ccf21441ad71b1534580cf0cbae7be9945943b92f42b70922bd5919a725564cf",
+      "build_log": "out/holonomic_source/parallel_811/actual_PolynomialCircuitRename_kernel_build.log",
+      "log_sha256": "329384bf6bc6286832e4b6d3d6134225364d03a10277d3823be8728e8736dda3"
+    }
+  ]
+}
