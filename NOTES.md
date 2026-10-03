@@ -7321,3 +7321,10 @@ remain open. No annihilation/source-zero hypothesis is used here.
 AllNat Born coefficient binding and full actual oldbox/created-endpoint
 split are integrated into the verified umbrella. One serialized compiled-o
 Lean process passed exit0; logs/source/olean/guard hashes retained.
+
+A actual orbit3 balances0..9 and leading division now root-audited:37
+successful records,51 standard-only endpoints,154 pinned source/manifest/
+receipt/compiled-output/log files. Each balance uses literal actual Factor.A2
+coefficients and saved shifted rows plus actual divisor-bank binding. Last
+three balances and full A orbit window remain pending; this checkpoint does
+not certify full SysFacts or minimality.

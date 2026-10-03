@@ -1,0 +1,27 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift06",
+  "source_sha256": "606dd7c20af06dfdd1b511af45785b3373427a12a22784ef8f116d441dae29b3",
+  "manifest_sha256": "43f5395df4114005bb112d48d3809b33cbc04a305f51ada0a3f499af3b484172",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift06.source_binding",
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift06.mapped_binding"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "a5082a9569db0aee199ee44a1bd3da594b0861b1b3974afb50afdc3bd9129715",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift06.source_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift06.mapped_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
