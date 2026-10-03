@@ -7159,3 +7159,7 @@ Five mutations reject (wrong constant, missing/duplicate leaf, changed source
 index and changed packet hash). Future producer emits exact circuit_constant
 polynomials instead of a default constant0 label. Actual source-role meaning
 still needs Lean bindings; this readback proves only metadata consistency.
+
+Coordinate1 actual scalar and sixfold diagonal structural reuse are integrated
+into the verified umbrella; one guarded compiled-o Lean process passedexit0.
+Both final8_11 annihilation and complete minimality remain unfinished.

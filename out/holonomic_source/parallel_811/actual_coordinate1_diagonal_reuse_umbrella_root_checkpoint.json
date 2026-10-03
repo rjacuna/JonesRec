@@ -1,0 +1,18 @@
+{
+  "source_sha256": "3dfc046954e4c2023a7a10e1aebc31b81497e48664c7d9d3204518dd191465f4",
+  "olean_sha256": "d704e5fcb8f0b39d89813fd5b9628a06720e27cf44951d2296440474cea5cb81",
+  "log_sha256": "833eb22942b06688c994df5fb72195b984c0c437b9a6de4d85e8cde08a5f2e6c",
+  "guard_status": {
+    "state": "finished",
+    "pid": 8333,
+    "guardian_pid": 8334,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1064773072,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791063543.464635
+  },
+  "scope": "coordinate1 actual scalar and sixfold diagonal reuse integrated; full source closure and minimality remain unfinished"
+}
