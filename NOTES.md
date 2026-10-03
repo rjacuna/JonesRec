@@ -6850,3 +6850,30 @@ The completed split certificate resolves the earlier monolithic memory
 stop without changing a proof obligation or raising the memory cap.
 Color12 now uses the same split packaging in a separate serial controller;
 the concrete thirteen-value residual theorem is still pending.
+
+### Actual relative raising endpoints and bounded sample refinement
+
+Root independently audited the positive-color relative raising coupon and
+the literal color-zero endpoint: original source and compiled-output hashes,
+individual successful module build markers, and all nine concrete standard-only
+axiom reports match. The enclosing cup/cap batches failed at other modules;
+these receipts do not claim those batches or the preferred torus embedding
+passed. The new endpoints identify the actual p811 diagram readouts with the
+shifted Jones values. Full all-Nat assembly, peripheral ordering/elimination,
+and raw Ahat membership remain separate obligations.
+
+Color12 Data and Initial passed. The first full transition exhausted the
+default family cap (6,449,127,488 physical bytes, exit86, no extra swap).
+Completed chunks and the failure log are preserved. A new coordinate exporter
+retains the original letterPlain operation for each proposed output path and
+assembles the original stepList equality after each coordinate is checked.
+It never accepts a proposed state equality as a premise; actual path coverage
+is checked during assembly. The first coordinate has passed; the serial
+controller is checking the remainder. No memory cap increase or unchanged
+retry was used. Color12 and the actual residual22 theorem are still pending.
+
+Five frozen previously checked Base.System modules were restored after the
+failed parallel umbrella build removed compiled outputs. Root independently
+verified unchanged source hashes, fresh output hashes, clean logs, and all
+concrete standard-only axiom reports. These are output restorations, not new
+class exclusions. Versions remain Lean1.34.0 / solver1.33.0.

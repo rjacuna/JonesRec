@@ -1,0 +1,64 @@
+{
+  "status": "actual_positive_and_zero_color_raising_endpoints_kernel_checked",
+  "records": [
+    {
+      "module": "JonesRec.Skein.K811RelativePeripheralCoupons",
+      "receipt_sha256": "95d2323d24bec954b0f64bb841e7997529dcf15f90d424c14797dee5e78ec32e",
+      "sources": [
+        {
+          "path": "lean/JonesRec/Skein/K811RelativePeripheralCoupons.lean",
+          "bytes": 12473,
+          "sha256": "dfa0c0314ebed98d1c6834d2996c4b934fb5ca3fec03e4026558071d1aedd0aa"
+        }
+      ],
+      "oleans": [
+        {
+          "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811RelativePeripheralCoupons.olean",
+          "bytes": 652776,
+          "sha256": "43a840965da1d9d0c5374b9b890924fabc69d0761e8a492995de18b7d78e831d"
+        }
+      ],
+      "audited_endpoints": [
+        "actual811_spectral_gap_quantum_torus_coordinate",
+        "actual811_relative_upper_linear_combination",
+        "actual811_upper_filter_kills_lower",
+        "actual811_upper_filter_readout",
+        "actual811_relative_upper_framed_cut",
+        "formal_actual811_relative_upper_jones"
+      ],
+      "log": "out/qholo/skein_811_relative_peripheral_coupons_root_checked.log",
+      "log_sha256": "1ccc39b23dab9aec326b5193dce38d1f214bfb9d5bcd4b91c6b8f410eb5a74c9",
+      "individual_module_passed": true,
+      "batch_passed": false
+    },
+    {
+      "module": "JonesRec.Skein.K811RelativePeripheralZero",
+      "receipt_sha256": "7641d7f6e1c5f12dee4443ebae8b5c97a39ec8214c8339fd7800520a69bc295d",
+      "sources": [
+        {
+          "path": "lean/JonesRec/Skein/K811RelativePeripheralZero.lean",
+          "bytes": 4199,
+          "sha256": "10561ef9c7f313c3faf981c851df3cb34f0e2e4bb78ec22a8afc1b1f95090f15"
+        }
+      ],
+      "oleans": [
+        {
+          "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811RelativePeripheralZero.olean",
+          "bytes": 182152,
+          "sha256": "1f7679f164de83103aef4b0ce66a7866e5cb98ad89fa90b65a920b24b6946073"
+        }
+      ],
+      "audited_endpoints": [
+        "actual811_mixed_fundamental_zero",
+        "formal_actual811_fundamental_parallel_zero",
+        "formal_actual811_raising_readout_zero"
+      ],
+      "log": "out/qholo/skein_811_relative_peripheral_zero_root_checked.log",
+      "log_sha256": "8c7f62773e2caea79928d39d595d08fd62af267c979ba5d53d9130c10de05fda",
+      "individual_module_passed": true,
+      "batch_passed": false
+    }
+  ],
+  "ann_all_proved": false,
+  "preferred_torus_embedding_proved": false
+}

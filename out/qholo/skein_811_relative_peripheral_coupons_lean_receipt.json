@@ -1,0 +1,40 @@
+{
+  "schema": "skein-811-relative_peripheral_coupons-lean-receipt-v1",
+  "checked_modules": [
+    "JonesRec.Skein.K811RelativePeripheralCoupons"
+  ],
+  "batch_exit": 1,
+  "individual_lean_exit": 0,
+  "batch_failure_scope": "Cup/CapCirculation association casts only; selected module built successfully",
+  "standard_axioms_only": true,
+  "log": "/tmp/skein_811_peripheral_and_tours_repair7.log",
+  "guard_status": "out/memory_guard.jsonl.bdb201ba-51fb-4372-a00b-4511b9cc88f6.status.json",
+  "guard_status_data": {
+    "state": "finished",
+    "pid": 75425,
+    "guardian_pid": 75427,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 2901806624,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791061107.329598
+  },
+  "sources": [
+    {
+      "path": "lean/JonesRec/Skein/K811RelativePeripheralCoupons.lean",
+      "bytes": 12473,
+      "sha256": "dfa0c0314ebed98d1c6834d2996c4b934fb5ca3fec03e4026558071d1aedd0aa"
+    }
+  ],
+  "oleans": [
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811RelativePeripheralCoupons.olean",
+      "bytes": 652776,
+      "sha256": "43a840965da1d9d0c5374b9b890924fabc69d0761e8a492995de18b7d78e831d"
+    }
+  ],
+  "explicit_annihilation_claim": false,
+  "scope": "Actual split-bundle upper filter, quantum-torus spectral gap, allNat normalized raising readout; positive central color n+1, no preferred-torus embedding or rawAhat membership claim"
+}
