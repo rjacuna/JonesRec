@@ -2511,3 +2511,33 @@ It performs only pinned sparse preparation, no new expanded coefficient
 check or heavy computation. The actual selected finite source identity,
 raw target closure and all-index annihilation remain open. Fixture:
 fixtures/8_11_physical_e0_second_primitive_source_schema_checkpoint.json.
+
+### Actual genuinely created second face, including the first child
+
+Four kernel source modules now bind serializedSource44(v,n+1,n+1,k3)[0]
+to the actual old terminal16 source and, through independently proved
+terminal recovery, to the actual old retained terminal12 source. Both middle
+channels are forced to their actual single top summands. Removing their
+factorials leaves a genuine new first box: the old prefix uses retained
+first coordinates0,1,3,4 and the new first endpoint uses the true child7.
+The selected first row is[a,b,0,a,b,0,0,1/qn(2n+3)], where
+a=−(v^6*N^4−1)/(v^5*N^4*(v^2−1)) and b=(v^6*N^4−1)/(v^9*N^6).
+
+The cleared source theorem holds for every natural k3 under Field/QGeneric.
+Canceling the independently nonzero actual tail gives the terminal16 readout
+for k3≤n. Its compact quantum coefficient equals
+−v^(-2)*qn(2n+2)*qn(n+k3+1)/(qn(n+1)*qn(n+2)*qn(n+k3+2)),
+and its proved rational profile is
+−(v−v^(-1))*(1+v^2*N^2)*(v^2*N^2*X3−1)/
+((v^4*N^2−1)*(v^4*N^2*X3−1)). The terminal12 theorem adds
+Algebraℚ/Transcendental only through the existing actual terminal recovery.
+No source/color/Cu/zero/Ann hypothesis is supplied, and the singular old
+weighted M2 is never evaluated. This genuine new-color second face remains
+distinct from the canonical same-color primitive top.
+
+All31 fresh imported headlines use only propext, Classical.choice and
+Quot.sound. The verified umbrella passed9901jobs. Successful guarded scoped
+checks peaked1378838344bytes with zero swap growth. Fixture:
+fixtures/8_11_physical_second_created_kernel_checkpoint.json. Original Cu
+coefficient comparison, the canonical primitive top source identity, and
+final raw order13 all-index annihilation remain open.
