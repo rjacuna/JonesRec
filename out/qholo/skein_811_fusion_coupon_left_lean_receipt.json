@@ -1,0 +1,38 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.FusionCouponLeft"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.490f5ff5-c5f7-4f89-a8bf-37de23f24be2.status.json",
+  "guard_status_data": {
+    "state": "finished",
+    "pid": 32428,
+    "guardian_pid": 32429,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 968722472,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791056661.94401
+  },
+  "individual_lean_exit": 0,
+  "log": "/tmp/skein_811_fusion_coupon_left.log",
+  "oleans": [
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/FusionCouponLeft.olean",
+      "bytes": 97112,
+      "sha256": "fdf66046e714631f7f156eb052049e7e24ba3745afa214d0350184c91b945040"
+    }
+  ],
+  "schema": "skein-811-fusion_coupon_left-lean-receipt-v1",
+  "sources": [
+    {
+      "path": "lean/JonesRec/Skein/FusionCouponLeft.lean",
+      "bytes": 1398,
+      "sha256": "2f4339c47eaa8a57aed0973d0b2887a8d581ab22c64d3866e1ce9b3f9d59c7b5"
+    }
+  ],
+  "standard_axioms_only": true
+}

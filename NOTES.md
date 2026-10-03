@@ -6543,3 +6543,19 @@ finished guard status preserve this evidence. This is an untrusted exact
 producer result; ann_all_proved remains false. No automatic offset7 is
 authorized by this checkpoint: first test the changed 87-core action
 backend independently to avoid repeating the 174-dimensional work.
+
+### Generic exact plat table replay and further skein transport (2026-10-04)
+
+ListReplay and TableCertificate passed the guarded 8,717-job Lean build
+with standard axioms only. Exact intermediate tables are checked against
+the existing local braid steps, initial cups and final cap/metric closure.
+The generic equivalence removes repeated recursive state evaluation; it
+assumes no recurrence or annihilation claim. Actual F113 color-one data
+were produced and exported, but their separate kernel gate is pending.
+
+Root rehashed the frozen FusionCouponLeft and K811ProjectorRouting sources
+and oleans, checked successful guard receipts and standard-only logs, and
+preserved durable logs. Left cup-stack transport holds at arbitrary cable
+widths; the actual 8_11 cable routes JW inputs 1,2,3 to outputs 3,1,2 for
+every color. The normalized cut closure and global color-changing skein
+relation remain unfinished. These local results do not assert Ann.
