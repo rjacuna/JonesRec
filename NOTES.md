@@ -5315,3 +5315,32 @@ Six existing factor-machine unit tests passed; fresh planted reduction CLI
 runs both standalone and inside an enclosing guard accepted an order drop
 with kernel_checked=true and minimality=not_certified. No release/version
 bump; this fixes execution safety, not completeness.
+
+8_11 completed external source/target checkpoint (2026-10-03): all215
+third-source primitive directions now have literal QQ(v,N) source rows,
+retaining both faces, the born box and canceled terminal contributions.
+Together with22 born rows and5 terminal rows this is the full242-row bank.
+The checkpoint refresher verifies contiguous non-overlapping shards and
+artifact hashes. This is producer-level exactness, not a claim that all
+serialized rows are proved actual finite-sum relations in Lean.
+
+All22 physical color pullbacks and raw target offsets0..9 are available
+over GF(1000003)(N),v=4. Raw targets retain all457100 input coefficients
+and do not divide content. Fresh N=16,17,19 probes each have source rank239,
+target rank9 before and after adjoining the tenth row, and independently
+replay the resulting raw closure identity in all1319 coordinates. This
+strengthens the candidate; it is neither symbolic-N closure nor a
+characteristic-zero proof. The chosen239x239 source minor has one connected
+support component, so a naive block inversion offers no decomposition.
+
+The complete source denominator inventory contains2150 literal denominators
+and17 proved guard atoms. Rational normalization units can have255524
+decimal digits, while there are only1103 distinct factor multiplicity
+patterns. The new exporter exactly divides out each nonzero integer unit,
+deduplicates normalized polynomials and packs only those polynomial
+identities. Constant multiplication has a separate generic nonvanishing
+lemma. Do not pack the giant normalization units into arithmetic circuits.
+The exporter retains full inventory provenance and explicitly leaves
+serialized source semantics and symbolic target closure unproved.
+
+No release/version bump. The annihilation and minimality goals remain open.

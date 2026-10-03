@@ -4,63 +4,13 @@
   "raw_operator_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
   "source_row_shards": [
     {
-      "chart": "constant_regular_terminal",
-      "start": 0,
-      "count": 1,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_constant_regular_terminal_0_1_char0.sobj",
-        "sha256": "3e2def7b9e346c161fe16814fd5ac0fff0b87c69e1a2629a0bece5dafae911a0",
-        "bytes": 22288
-      }
-    },
-    {
-      "chart": "frame",
-      "start": 0,
-      "count": 1,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_frame_0_1_char0.sobj",
-        "sha256": "3d98db6db8416900b6803640d80c41bed2b182eae652994ee26e277435b1ba90",
-        "bytes": 67586
-      }
-    },
-    {
-      "chart": "linear",
-      "start": 0,
-      "count": 1,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_0_1_char0.sobj",
-        "sha256": "80ad8a8052f080f0e330f9c60933acb93f0dafecda9604c06c5c332178c0769a",
-        "bytes": 192565
-      }
-    },
-    {
       "chart": "zero",
       "start": 0,
       "count": 1,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_0_1_char0.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_0_1_char0.sobj",
         "sha256": "791e3fca1018ef0144aa5a640deca389e1806f302afddf3143e66992872d87f8",
         "bytes": 48501
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 13,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_13_4_char0.sobj",
-        "sha256": "6f6a98dc1c90a4b76e1ccea082c442f0afd35ea3398bf7b428b6fdd49b352827",
-        "bytes": 227717
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 17,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_17_4_char0.sobj",
-        "sha256": "2d289abea58cacc07b88d3bfb86b1efaeb08801b1c8ea3f62862c8f732749bd6",
-        "bytes": 215148
       }
     },
     {
@@ -68,99 +18,9 @@
       "start": 1,
       "count": 4,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_1_4_char0.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_1_4_char0.sobj",
         "sha256": "c638a4a63931bc7fe1754c27a90d55ce8186372605590bc72b049211c40d6a63",
         "bytes": 186972
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 21,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_21_4_char0.sobj",
-        "sha256": "057e0a00dc5d5772c5662e1ce9a04341ddad9f06aebb13e07bcc04b2bfc4444e",
-        "bytes": 92173
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 25,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_25_4_char0.sobj",
-        "sha256": "6c42344a2e5f93f718e6b40688d3e9baceaa0975e20cb2d17aaa49224d29de8b",
-        "bytes": 80681
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 29,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_29_4_char0.sobj",
-        "sha256": "7e19c2e8f23677fcaa670af338935e6c55e0640b3a5c7a527f00f5c6c24e1538",
-        "bytes": 80681
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 33,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_33_4_char0.sobj",
-        "sha256": "1bd611d39e48ef8d958d1243dbbe7484c33fd9acd9ec1758b0343b6a10335d04",
-        "bytes": 80682
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 37,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_37_4_char0.sobj",
-        "sha256": "0df21b1b0d74bde35ac0e2d6a43aa2689e9e3ed68bdb3db85df46785007aa45d",
-        "bytes": 80637
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 41,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_41_4_char0.sobj",
-        "sha256": "95c23788ae84cdc014e16fc9abe76d08a8993aba9d394a74271bed64d259656d",
-        "bytes": 80708
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 45,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_45_4_char0.sobj",
-        "sha256": "b694d97e8c14b30c720d6d07742613b0743069cc9f6c9eb28f026772be1cf8ef",
-        "bytes": 80631
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 49,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_49_4_char0.sobj",
-        "sha256": "3606a87e6199eb5e5d103c92b35060cc93fc6452df3dcd56ed1591a7fc4a1c35",
-        "bytes": 80630
-      }
-    },
-    {
-      "chart": "zero",
-      "start": 53,
-      "count": 4,
-      "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_53_4_char0.sobj",
-        "sha256": "5ab5c9ca332c245c90d2341d39e60fb8a0af66539181767e72094e073c228167",
-        "bytes": 80665
       }
     },
     {
@@ -168,7 +28,7 @@
       "start": 5,
       "count": 4,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_5_4_char0.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_5_4_char0.sobj",
         "sha256": "3626480e25c748c5ffa321b71743e71a9b71e7db73b551d758edbec33b82b19e",
         "bytes": 214944
       }
@@ -178,13 +38,553 @@
       "start": 9,
       "count": 4,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_9_4_char0.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_9_4_char0.sobj",
         "sha256": "0b1907750fb0926c890b06bd5c0323b4d83f65ae55a98b721a262bbf8d2a924c",
         "bytes": 211580
       }
+    },
+    {
+      "chart": "zero",
+      "start": 13,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_13_4_char0.sobj",
+        "sha256": "6f6a98dc1c90a4b76e1ccea082c442f0afd35ea3398bf7b428b6fdd49b352827",
+        "bytes": 227717
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 17,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_17_4_char0.sobj",
+        "sha256": "2d289abea58cacc07b88d3bfb86b1efaeb08801b1c8ea3f62862c8f732749bd6",
+        "bytes": 215148
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 21,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_21_4_char0.sobj",
+        "sha256": "057e0a00dc5d5772c5662e1ce9a04341ddad9f06aebb13e07bcc04b2bfc4444e",
+        "bytes": 92173
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 25,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_25_4_char0.sobj",
+        "sha256": "6c42344a2e5f93f718e6b40688d3e9baceaa0975e20cb2d17aaa49224d29de8b",
+        "bytes": 80681
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 29,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_29_4_char0.sobj",
+        "sha256": "7e19c2e8f23677fcaa670af338935e6c55e0640b3a5c7a527f00f5c6c24e1538",
+        "bytes": 80681
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 33,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_33_4_char0.sobj",
+        "sha256": "1bd611d39e48ef8d958d1243dbbe7484c33fd9acd9ec1758b0343b6a10335d04",
+        "bytes": 80682
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 37,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_37_4_char0.sobj",
+        "sha256": "0df21b1b0d74bde35ac0e2d6a43aa2689e9e3ed68bdb3db85df46785007aa45d",
+        "bytes": 80637
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 41,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_41_4_char0.sobj",
+        "sha256": "95c23788ae84cdc014e16fc9abe76d08a8993aba9d394a74271bed64d259656d",
+        "bytes": 80708
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 45,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_45_4_char0.sobj",
+        "sha256": "b694d97e8c14b30c720d6d07742613b0743069cc9f6c9eb28f026772be1cf8ef",
+        "bytes": 80631
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 49,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_49_4_char0.sobj",
+        "sha256": "3606a87e6199eb5e5d103c92b35060cc93fc6452df3dcd56ed1591a7fc4a1c35",
+        "bytes": 80630
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 53,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_53_4_char0.sobj",
+        "sha256": "5ab5c9ca332c245c90d2341d39e60fb8a0af66539181767e72094e073c228167",
+        "bytes": 80665
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 57,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_57_4_char0.sobj",
+        "sha256": "83b03f2d91f2a71e7c219ea04f58b07b16c502e90048e890a097eb062ce739a9",
+        "bytes": 80709
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 61,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_61_4_char0.sobj",
+        "sha256": "28def1cf202724631edc24262447a5a9b7d45bb4f60d821a1cae18ed26c07ccf",
+        "bytes": 80714
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 65,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_65_4_char0.sobj",
+        "sha256": "a114d46a6fbeee037c5565bc694d61e5c783bb567d353f0c0e8e550222d1f8f2",
+        "bytes": 80714
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 69,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_69_4_char0.sobj",
+        "sha256": "0017af87063758d3cc88a22838aa05dd3ba1d462265ff8b769443729fbdc727d",
+        "bytes": 80719
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 73,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_73_4_char0.sobj",
+        "sha256": "3ab044baf5ced2996f91b691c426792d129247a27fde4efac61c3d1e6e2ad288",
+        "bytes": 80798
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 77,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_77_4_char0.sobj",
+        "sha256": "7936bccbf7957e163753aba2c8aabc7ff6a8f9815d80dab36d8cf4b76897683a",
+        "bytes": 80253
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 81,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_81_4_char0.sobj",
+        "sha256": "7f5e192103e14a69083ef247fbe4e6d346b58d5d9a6b91e0f9d4774e6de144e2",
+        "bytes": 80257
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 85,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_85_4_char0.sobj",
+        "sha256": "052a38c718a744d1ea3bf982d79e1a40be2f31383f45d5b67a1356a3921aa0a1",
+        "bytes": 80257
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 89,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_89_4_char0.sobj",
+        "sha256": "e2896cf8d61a004a8de6cf3546d0a52224b47555b7fb1ce57e69d90f7b9b3805",
+        "bytes": 80283
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 93,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_93_4_char0.sobj",
+        "sha256": "e9075cde8394355dca64c29567cd7556a70bac9703cc603858aef1a0edd74930",
+        "bytes": 79704
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 97,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_97_4_char0.sobj",
+        "sha256": "85a9a0c84f964413c4305b2f277179bf26f31f40136e0e4e142db23ab80f4a88",
+        "bytes": 79667
+      }
+    },
+    {
+      "chart": "zero",
+      "start": 101,
+      "count": 3,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_zero_101_3_char0.sobj",
+        "sha256": "8edb17b8a05bf3a4bef4360169bdb763d198a0474647e0f44f53af8bbbe470a6",
+        "bytes": 60517
+      }
+    },
+    {
+      "chart": "frame",
+      "start": 0,
+      "count": 1,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_frame_0_1_char0.sobj",
+        "sha256": "3d98db6db8416900b6803640d80c41bed2b182eae652994ee26e277435b1ba90",
+        "bytes": 67586
+      }
+    },
+    {
+      "chart": "frame",
+      "start": 1,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_frame_1_4_char0.sobj",
+        "sha256": "e992b16db62b678e20a2b3d1942dea39965da0f9d2fabe830fa7a12a0a392826",
+        "bytes": 263494
+      }
+    },
+    {
+      "chart": "frame",
+      "start": 5,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_frame_5_4_char0.sobj",
+        "sha256": "f4e70c3c87be0ab2212dc02f5183df45a380016e42add8b0f2a236d8c65b4e08",
+        "bytes": 312379
+      }
+    },
+    {
+      "chart": "frame",
+      "start": 9,
+      "count": 3,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_frame_9_3_char0.sobj",
+        "sha256": "23a468ce223efa472d1cafd6066915ac15e63833b36258701ab764b3b4f22c6c",
+        "bytes": 158645
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 0,
+      "count": 1,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_0_1_char0.sobj",
+        "sha256": "80ad8a8052f080f0e330f9c60933acb93f0dafecda9604c06c5c332178c0769a",
+        "bytes": 192565
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 1,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_1_4_char0.sobj",
+        "sha256": "4f3582c5c676c45938597682eedfaecfb6967d5260bfbf3212ad3000be56cc66",
+        "bytes": 392313
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 5,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_5_4_char0.sobj",
+        "sha256": "44f2ad55e6231a985c359e71c8dc9f0abd93370f94d450bc92fdf1a4411877ae",
+        "bytes": 302532
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 9,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_9_4_char0.sobj",
+        "sha256": "e3ecf4f0966fb10bc35c9aa8dda4c0296782567161e90d378bb35a650358a217",
+        "bytes": 127942
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 13,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_13_4_char0.sobj",
+        "sha256": "dd35a19c875fb815f272e1e078a5b94e285b6edad56360cccbe7ee8b96d7e4f4",
+        "bytes": 236303
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 17,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_17_4_char0.sobj",
+        "sha256": "b940c01ecb746ecb734b42a0fa18eddbaa7dd5bcd3b35d175a50332d9e54891c",
+        "bytes": 152121
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 21,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_21_4_char0.sobj",
+        "sha256": "6eadfe5ab9df17ca493ff5a17556ebc68ee0275df3db939ca86dd2f5f4a5a6aa",
+        "bytes": 132546
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 25,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_25_4_char0.sobj",
+        "sha256": "2cc8e69977d1b48a08f96b697446bc338c7768ebec8e44e42cfc33714493d230",
+        "bytes": 254342
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 29,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_29_4_char0.sobj",
+        "sha256": "6c1de38a7dcbf49096b38e8bdab18fa72b2aebec320d0e6abe224277521aee91",
+        "bytes": 179725
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 33,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_33_4_char0.sobj",
+        "sha256": "8e83e0252aed9a8fbdf92883e854f843f874c8081f8e7cdfc3a903c2c9560ede",
+        "bytes": 235275
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 37,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_37_4_char0.sobj",
+        "sha256": "d90b42ceaf0369264f88aaf313ea9d75767b4435dcbb4c36df888acd6ef217c3",
+        "bytes": 170989
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 41,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_41_4_char0.sobj",
+        "sha256": "803c7707f1245e7c7cf537c3c7fb2efa5d693775f62af5e9e3209bd37a2b1970",
+        "bytes": 273213
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 45,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_45_4_char0.sobj",
+        "sha256": "b9287564324a4b6bebc3eaa0566ec90f57399bed5f304fbf9f7acd10fc0cbd1e",
+        "bytes": 155500
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 49,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_49_4_char0.sobj",
+        "sha256": "8ef25e0deb9297133e843c9b7fd70bf2ce54b233c9d95d94fbb882ea88c1db6f",
+        "bytes": 212764
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 53,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_53_4_char0.sobj",
+        "sha256": "b9e4d55113ef5032b78df24515b72ddcbe5ea61b1db90ef842cb86f3ce1b1ed5",
+        "bytes": 193690
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 57,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_57_4_char0.sobj",
+        "sha256": "d3affcefbbff302a55334b09f326eab978a9c70541cd45bbd8233619ee318bf2",
+        "bytes": 119043
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 61,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_61_4_char0.sobj",
+        "sha256": "445f9efb639e99fad65d7099b1fc4b9c1eb3de4a2946e46e2564317b78024c18",
+        "bytes": 117818
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 65,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_65_4_char0.sobj",
+        "sha256": "ecd8a1927600607255df87413d0b797252dba179f3925607ae0066dc5b4825b2",
+        "bytes": 79542
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 69,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_69_4_char0.sobj",
+        "sha256": "c1790be814df588d34cf72b7c860d8e74855b656c546afceef71d4be1057e967",
+        "bytes": 79570
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 73,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_73_4_char0.sobj",
+        "sha256": "e21481c67ff792fc1099229c0475b8c389cefd0153245c4d6bbd3501f906d70b",
+        "bytes": 79544
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 77,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_77_4_char0.sobj",
+        "sha256": "4ba936d5f0714641b55084b9ecbff1e3fe736d2a17dd72fec09b45c289a398fc",
+        "bytes": 79558
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 81,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_81_4_char0.sobj",
+        "sha256": "38275e30554033fb0458e1adcee008f36e8dfa8977564d3488dcc0d253ae2c20",
+        "bytes": 78243
+      }
+    },
+    {
+      "chart": "linear",
+      "start": 85,
+      "count": 2,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_linear_85_2_char0.sobj",
+        "sha256": "5f0e9ea99869deeeeba75d8983cc919203d3c8d92f3f47f68e5f47a6afa5019c",
+        "bytes": 41187
+      }
+    },
+    {
+      "chart": "constant_regular_terminal",
+      "start": 0,
+      "count": 1,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_constant_regular_terminal_0_1_char0.sobj",
+        "sha256": "3e2def7b9e346c161fe16814fd5ac0fff0b87c69e1a2629a0bece5dafae911a0",
+        "bytes": 22288
+      }
+    },
+    {
+      "chart": "constant_regular_terminal",
+      "start": 1,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_constant_regular_terminal_1_4_char0.sobj",
+        "sha256": "2cf5c39b9c618bea9b00f68fcf6921e0c04e22007d6f9d078c545d3421a7068e",
+        "bytes": 76950
+      }
+    },
+    {
+      "chart": "constant_regular_terminal",
+      "start": 5,
+      "count": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_constant_regular_terminal_5_4_char0.sobj",
+        "sha256": "7229830fd4f9db8f0582130d37b856cd0ad9125d3dcd8aca3661b8fad877a88e",
+        "bytes": 76904
+      }
+    },
+    {
+      "chart": "constant_regular_terminal",
+      "start": 9,
+      "count": 3,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_constant_regular_terminal_9_3_char0.sobj",
+        "sha256": "99b7f840275c48f85af3c7ee94bf4acf8202dfd33d829ba421108326d92a1ffd",
+        "bytes": 58615
+      }
     }
   ],
-  "completed_third_source_rows": 60,
+  "completed_third_source_rows": 215,
   "born_source_rows": 22,
   "terminal_source_rows": 5,
   "other_exact_artifacts": [
@@ -201,9 +601,17 @@
   ],
   "physical_readouts": [
     {
+      "offset": 1,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4.sobj",
+        "sha256": "59d64fffd074cf565db0670520426d379b954fb77d39db457610e2dbb9ed6d8a",
+        "bytes": 183578
+      }
+    },
+    {
       "offset": 2,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset2.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset2.sobj",
         "sha256": "6a52781789b78b55b6563079dddf0c75acaaf1000f439d02852d81f3f58a294c",
         "bytes": 1635091
       }
@@ -211,7 +619,7 @@
     {
       "offset": 3,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset3.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset3.sobj",
         "sha256": "3555b5472bc0502a26dbfdef8293a867a8fab8625d1c49260e8a6d9c5366f78d",
         "bytes": 2784019
       }
@@ -219,7 +627,7 @@
     {
       "offset": 4,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset4.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset4.sobj",
         "sha256": "7797c0369ce5b5a6e4e0ef91717a4365c75995f06a36e13dafe52b96151c6260",
         "bytes": 3638334
       }
@@ -227,7 +635,7 @@
     {
       "offset": 5,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset5.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset5.sobj",
         "sha256": "609cb5285f3171b172889f06d5953f702cdb1bcf74e4709a61d32333dceff8b7",
         "bytes": 4496962
       }
@@ -235,7 +643,7 @@
     {
       "offset": 6,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset6.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset6.sobj",
         "sha256": "b63a9c525a3c4ede449e19de1441da452f6b576f9238a66d15d1e614e4a3458f",
         "bytes": 5357320
       }
@@ -243,7 +651,7 @@
     {
       "offset": 7,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset7.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset7.sobj",
         "sha256": "3b1bdb27c630d76d9d0cbba840f638be3101d97a1d76631cc832222a3ace5936",
         "bytes": 6215955
       }
@@ -251,7 +659,7 @@
     {
       "offset": 8,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset8.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset8.sobj",
         "sha256": "5cc38bea407156f6a8cf5b012de245a4d9e47d5dae3ea39a8840dd4f08ac7a32",
         "bytes": 7074219
       }
@@ -259,7 +667,7 @@
     {
       "offset": 9,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset9.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset9.sobj",
         "sha256": "eafd9ff0050c93e76b55161e7c84afd4d26f271662a248ba81a81a51f95809ee",
         "bytes": 7930903
       }
@@ -267,7 +675,7 @@
     {
       "offset": 10,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset10.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset10.sobj",
         "sha256": "57877c77cb20e7f69cac056519692cef0cd5f4a878262c6d05eb664c5320e250",
         "bytes": 8787158
       }
@@ -275,7 +683,7 @@
     {
       "offset": 11,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset11.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset11.sobj",
         "sha256": "0df3fcb8ed9cf23a4dfe01517337ba293b58f7938de00189c60e6899cf3a25d1",
         "bytes": 9643714
       }
@@ -283,7 +691,7 @@
     {
       "offset": 12,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset12.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset12.sobj",
         "sha256": "a1a776964f80ca8309bacdde86282c83aadb2197f34ef229502f8bfc042dba71",
         "bytes": 10500266
       }
@@ -291,9 +699,81 @@
     {
       "offset": 13,
       "artifact": {
-        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset13.sobj",
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset13.sobj",
         "sha256": "b41525e8952486a21b81398e5a04b8949c57e815676b722d7544ba7b3c5b1ce0",
         "bytes": 11354634
+      }
+    },
+    {
+      "offset": 14,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset14.sobj",
+        "sha256": "7c05fa821596eaec1e02d5c375c7fa250534da5e31ae58b97f40c6f197078d91",
+        "bytes": 12217280
+      }
+    },
+    {
+      "offset": 15,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset15.sobj",
+        "sha256": "070d429a32a94ffe768d3fa9e6fcf0865713a4ac4bad5d1d805bf4b49bf42e4f",
+        "bytes": 13073555
+      }
+    },
+    {
+      "offset": 16,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset16.sobj",
+        "sha256": "8f8d629b4e9b5aacaee81f628728d7fe4a92a89c49a88e289d35e586456a887d",
+        "bytes": 13955064
+      }
+    },
+    {
+      "offset": 17,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset17.sobj",
+        "sha256": "a3fff41dbf1ed4e30438842435bd8298172179d8c906dc58c0d72ba4df078dc8",
+        "bytes": 14811652
+      }
+    },
+    {
+      "offset": 18,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset18.sobj",
+        "sha256": "6fc6a75210176b0c3664f873ad1623f0a2a92112ca4e767fb85698e48467619e",
+        "bytes": 15669991
+      }
+    },
+    {
+      "offset": 19,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset19.sobj",
+        "sha256": "eb3407fb9b75c5e9caed51f2b5d81aaccacbc6412715810118bcb9ec612abcc5",
+        "bytes": 16526482
+      }
+    },
+    {
+      "offset": 20,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset20.sobj",
+        "sha256": "df7370fe9a47b6e4cafc84a31ba5951eeeb03d22d5bb774bc3e4505b685061b5",
+        "bytes": 17382828
+      }
+    },
+    {
+      "offset": 21,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset21.sobj",
+        "sha256": "b92a48ab18cfb9bfe29ec221f690827347d451f1e2edb62f2ce630dd7f0c33ed",
+        "bytes": 18238704
+      }
+    },
+    {
+      "offset": 22,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset22.sobj",
+        "sha256": "ad187aa3aa9786cfde88f2f2eb16dab39238e627691eaae089c57150604c8116",
+        "bytes": 19105572
       }
     }
   ],
@@ -316,5 +796,133 @@
   "actual_third_and_born_source_rows_kernel_bound": false,
   "symbolic_target_closure_proved": false,
   "ann_all_proved": false,
-  "release_version_bumped": false
+  "release_version_bumped": false,
+  "complete_external_source_rows": 242,
+  "raw_target_readouts": [
+    {
+      "offset": 0,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset0.sobj",
+        "sha256": "dd357f22162e8459f74a8d08a8c100669ad1f36da93a9aea3558af92389fb92b",
+        "bytes": 7669130
+      }
+    },
+    {
+      "offset": 1,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset1.sobj",
+        "sha256": "2930d46ab63445426a5f3a956b3d25efc9acdef31bfe3fa3916043d83dbad494",
+        "bytes": 8003117
+      }
+    },
+    {
+      "offset": 2,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset2.sobj",
+        "sha256": "6a361fc3b3fdf0b52de7e2a82aca60a3d43d441b3eb7cd6c981d321efc92bfb9",
+        "bytes": 8267893
+      }
+    },
+    {
+      "offset": 3,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset3.sobj",
+        "sha256": "2b69ceecfa8d1210ef0c941b83ca76375dd98ed5c613792e3b4af8f659e3c569",
+        "bytes": 8534295
+      }
+    },
+    {
+      "offset": 4,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset4.sobj",
+        "sha256": "9ac73901b41dd29888465546bcb44fc4c51a2c45b3f03baad7c3ba523757cf44",
+        "bytes": 8799162
+      }
+    },
+    {
+      "offset": 5,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset5.sobj",
+        "sha256": "e3ca987ca17aee9c58e94815616270041dfb82d600ef65c2cc34c393d6915889",
+        "bytes": 9076030
+      }
+    },
+    {
+      "offset": 6,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset6.sobj",
+        "sha256": "1027a9ed12999dc5ce91da170aa3ba958e820b6af93353ba9ae8f6cf2e4c53c8",
+        "bytes": 9340780
+      }
+    },
+    {
+      "offset": 7,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset7.sobj",
+        "sha256": "d367ca8753221716cc5e03094ebb24f8c3a185361c6b4c1c959141211eb06460",
+        "bytes": 9610360
+      }
+    },
+    {
+      "offset": 8,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset8.sobj",
+        "sha256": "7d0ca5006f6bbd6237f7bd976d1ee32e67e173a2c554b067e93235257f56b15b",
+        "bytes": 9873579
+      }
+    },
+    {
+      "offset": 9,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_target_symbolic_N_v4_offset9.sobj",
+        "sha256": "86e1bb7f4245e28a9f6b5b8d16745eeb02270b12cf3d5c1f1993967c938bd8c2",
+        "bytes": 10137727
+      }
+    }
+  ],
+  "fresh_closure_probes": {
+    "artifact": {
+      "path": "out/holonomic_source/parallel_811/actual_raw9_fresh_color_closure_probe_16_17_19.sobj",
+      "sha256": "20713b905aae90fc90b102ca5f587c690d7c13cbd17f49ee0671c8b3cd1f27fe",
+      "bytes": 19876
+    },
+    "specializations": [
+      {
+        "N": 16,
+        "source_rows": 242,
+        "source_rank": 239,
+        "first_nine_rank": 9,
+        "first_ten_rank": 9,
+        "raw_identity_coordinate_checks": 1319
+      },
+      {
+        "N": 17,
+        "source_rows": 242,
+        "source_rank": 239,
+        "first_nine_rank": 9,
+        "first_ten_rank": 9,
+        "raw_identity_coordinate_checks": 1319
+      },
+      {
+        "N": 19,
+        "source_rows": 242,
+        "source_rank": 239,
+        "first_nine_rank": 9,
+        "first_ten_rank": 9,
+        "raw_identity_coordinate_checks": 1319
+      }
+    ],
+    "symbolic_N_closure_proved": false,
+    "characteristic_zero": false
+  },
+  "denominator_inventory": {
+    "path": "out/holonomic_source/parallel_811/actual_raw9_complete_source_denominator_inventory.json",
+    "sha256": "c43ff2f2378d858d641d6c7581b9a7d6f78fba20f3a12e54a5aaf097d40482f8",
+    "bytes": 38026727
+  },
+  "source_projection_minor": {
+    "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_projection_minor_char0.sobj",
+    "sha256": "df832ab9fdd8125cb71207d754326781ad4e85435d938d4d2195b9eddb064de8",
+    "bytes": 5535016
+  }
 }
