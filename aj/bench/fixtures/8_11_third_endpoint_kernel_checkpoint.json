@@ -1,0 +1,45 @@
+{
+  "schema": "JonesRec.third.endpoint.kernel.checkpoint.v1",
+  "modules_sha256": {
+    "ThirdEndpointTail811": "7090a065f62577f617a585516f9a4d01dd02a16ce8f5748413830a6860846c0a",
+    "ThirdEndpointSource811": "56a2443821b54a39422182a2d7d6cae57b0b5a0a1bfd7024df561f23c5c9cb43",
+    "ThirdEndpointRational811": "ddcef86664839b6a0955a09dee77efdcefc05f96f470a268340668cfa4e77b46",
+    "ThirdEndpointBinding811": "dd6d9009956639e57446153243d2ec0f5e3b8c4ed565f2419d6d9bb86534f96e"
+  },
+  "original_endpoint_artifacts_sha256": {
+    "actual_integrated_third_endpoint_bridge.json": "b8898f36c85e1f819f34dc15ed7297d18fc94acc6a912923607ac048470233b1",
+    "actual_integrated_third_endpoint_provenance.json": "a53cee1d10bcdcafff885c76139e2ea7b1b8ffaa8c63e382ec6de6dab8a8e73c"
+  },
+  "fresh_imported_theorem_audits": 37,
+  "all_audits_standard_only": true,
+  "all_headline_signatures_reviewed": true,
+  "natural_source_hypotheses": [
+    "Field K",
+    "QGeneric v",
+    "k2 <= n for pointwise source endpoint"
+  ],
+  "unused_regular_guard_removed": "X_ne",
+  "scoped_build_jobs": 8845,
+  "memory_guard": {
+    "family_cap_bytes": 6442450944,
+    "scoped_build_peak_footprint_bytes": 1238227928,
+    "fresh_import_peak_footprint_bytes": 975115832,
+    "build_swap_growth_bytes": 0,
+    "audit_swap_growth_bytes": 0
+  },
+  "readback": {
+    "original_endpoint_polynomials": 14,
+    "serialized_source44_rows": 44,
+    "lower32_and_terminal12_fraction_cross_products": 44
+  },
+  "actual_source44_to_born3_source11_proved": true,
+  "genuine_affine15_child_retained": true,
+  "finite_second_index_box_preserved": true,
+  "actual_original_lower32_and_terminal12_proved": true,
+  "endpoint_denominator_guards_all_natural": true,
+  "source_binding_premise_required": false,
+  "annihilation_assumption_required": false,
+  "coupled_source174_moment_binding_proved": false,
+  "coupled_third_source_cancelled": false,
+  "ann_all_proved": false
+}

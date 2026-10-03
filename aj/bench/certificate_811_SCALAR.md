@@ -1123,3 +1123,36 @@ and matrix coordinate assignment for subsequent kernel bindings. The next
 missing work is a genuine coupled third flux and born3/born23 cancellation,
 with the original endpoint guards and creation sources retained. AnnAll
 remains open.
+
+### Actual third endpoint kernel bridge (2026-10-03)
+
+`ThirdEndpointTail811`, `ThirdEndpointSource811`,
+`ThirdEndpointRational811` and `ThirdEndpointBinding811` prove the original
+44-source endpoint at `k3=n` from actual finite channel sums. The two
+forced tail tops retain `qfac(2n+1)`, and the weighted factorial identity
+gives `c3*[r2*r3,r2,r3,1]`. The ten original incident groups and the genuine
+born1 child map to born3 affine coordinates
+`[0,1,2,4,5,6,7,8,10,11,15]`.
+
+The four literal nonzero fractions in the original 44-by11 endpoint matrix
+are kernel-bound to that actual source. All endpoint denominator guards
+are discharged for every natural `n,k2`, including both remaining-index
+faces. The unused internal `X2 != 0` field was removed from the rational
+regularity package. The actual source equality requires only `Field`,
+`QGeneric` and `k2 <= n`; it has no source-binding or annihilation premise.
+
+The finite theorem preserves the real `k2=0..n` box under any retained row
+matrix. The original lower32 selectors and terminal12 selectors are proved
+at their true `k2=0` and `k2=n` values, including the genuine affine15 child.
+The scoped build and 37 fresh imported headline audits pass with standard
+axioms only. Sparse readback confirms all 14 original endpoint polynomials,
+all 44 serialized source rows and all 44 lower/terminal fraction comparisons
+against the immutable b8898f36 bridge and a53cee1d provenance exports.
+The small fixture is `fixtures/8_11_third_endpoint_kernel_checkpoint.json`.
+
+Applying this bridge to the actual coupled source174 still requires the
+literal quotient130 moment selectors and their coefficient provenance.
+Those rows are selected from four sparse source44 moment families, so their
+born3 endpoint can retain the unexpanded product `B130*E44x11`. The coupled
+third flux, born3/born23 cancellation and AnnAll remain open; neither the
+old-box target nor the new born3 box is required to vanish independently.
