@@ -1,0 +1,54 @@
+{
+  "status": "independent_sources_manifests_oleans_and_logs_rehashed",
+  "records": [
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonBase/System.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class6CommonBase.System",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonBase/Inverse.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class6CommonBase.Inverse",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Prelude.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class6CommonCached.Prelude",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Data.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class6CommonCached.Data",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Points000_000.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class6CommonCached.Points000_000",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Points001_001.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class6CommonCached.Points001_001",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Points002_002.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class6CommonCached.Points002_002",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Points003_003.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class6CommonCached.Points003_003",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Actual.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class6CommonCached.Actual",
+      "actual_class_exclusion": true
+    }
+  ],
+  "record_count": 9,
+  "completed_actual_classes": 14,
+  "total_actual_classes": 87,
+  "minimality_certified": false
+}

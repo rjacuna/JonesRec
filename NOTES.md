@@ -6594,3 +6594,12 @@ guarded batch; a serial kernel controller checks each immutable module,
 records per-color hashes/audit and stops on any failure including86. It
 is live, so uncompleted colors and the final residual theorem are not
 counted. Both controllers preserve existing evidence and prohibit replacement.
+
+### First actual order-three class exclusion (2026-10-04)
+
+Raw order3 class6 now passes its full 66-dimensional cached kernel
+endpoint. Root independently rehashed nine records (base System/Inverse,
+Prelude/Data, four one-point transitions and Actual), their matching
+manifests, compiled oleans and standard-only checked logs; all newly
+required source imports are retained. The actual exclusion count is now
+14/87. This does not close coverage, exact division or final minimality.

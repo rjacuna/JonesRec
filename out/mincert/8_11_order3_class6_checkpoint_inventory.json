@@ -1,0 +1,60 @@
+{
+  "format": "actual-class-checkpoint-inventory/1",
+  "class_count": 14,
+  "records": [
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonBase/System.lean",
+      "source_sha256": "89f8fe65e2f2cb30139c23287abf706a2701bd3bb844baeab282bc514db7ba07",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_base/System.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_base/manifest.json"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonBase/Inverse.lean",
+      "source_sha256": "6fd0d6c39e1c0363622986c6b9fc8d9104fd0898065a47344a61182dffb654eb",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_base/Inverse.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_base/manifest.json"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Prelude.lean",
+      "source_sha256": "9e9db70725b2ecaea7f37c5f66ea401207460bedf27ed0a7e26ce8bfd36a1221",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/Prelude.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/manifest.json"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Data.lean",
+      "source_sha256": "a1a4d14a28c9b26976fc3695b3021296f0a9d39cd398eb0c909df48ef0f007a7",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/Data.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/manifest.json"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Points000_000.lean",
+      "source_sha256": "bca9837b30a2125cad4451089319346b945ecc134a929b49d0f0d3e8ee29c21a",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/Points000_000.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/manifest.json"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Points001_001.lean",
+      "source_sha256": "6b83acd638fce6931087b6d3a906d27f4833469ac6f7cb9fe3db6eaf6e6cb296",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/Points001_001.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/manifest.json"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Points002_002.lean",
+      "source_sha256": "e2e6acacb30f27e92fe9fcc46d41a5ef9c42f9da0a10f378c73e4b4cbd07fd6c",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/Points002_002.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/manifest.json"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Points003_003.lean",
+      "source_sha256": "0ce714374fc09a19ec02ff16a922825117b6d6c1d9c8872703f1a001e0e32920",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/Points003_003.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/manifest.json"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class6CommonCached/Actual.lean",
+      "source_sha256": "f04eaad21fe811e1b34bf373540799aaab998acecb4960c469acb194a5c1f2e6",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/Actual.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order3_class6_common_cached/manifest.json"
+    }
+  ]
+}
