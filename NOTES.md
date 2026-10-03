@@ -7561,3 +7561,14 @@ premise; physical color Crow identity still remains to bind separately.
 Checked source1319 scalar readout and local08 cancelled-DAG assembly
 are integrated; single guarded compiled-o umbrella check passed exit0.
 Successful source/olean/log/finished status preserved.
+
+Generic primitiveBoundary adapter now kernel-checks all2 primitive kinds,
+22 core rows and2 leaves on k3<=n: actual_boundary_readout writes each
+true upper contraction minus lower flux as a row of actualCoupled174.
+The lower32 selector is serializedLowerMatrix; upper12 selector is the
+original terminal44x16 point matrix times checked16x12 recovery. Original
+endpoint guards are discharged internally, and the130 block is zero.
+No face vanishing, Ann or savedM174 coefficient alias assumption is used.
+All3 endpoints standard-only; immutable successful source/olean/log/guard
+pins retained. This closes actual face-coordinate semantics for both
+phi1/phi2 source identities; saved matrix alias comparisons remain open.
