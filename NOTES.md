@@ -5857,3 +5857,18 @@ coordinator refused source continuation. Initialized sage.all first and
 queued a distinct bootstrap-repaired test/coordinator. The full offset2
 flat-gcd pilot is now observed actually running under its guard; small
 backend tests passed, but its physical row is not yet completed.
+
+Actual born row12 passed its9284-job build and final actual_serialized_row
+audit with standard axioms only. Root checked receipt/source hash
+2bf4532547ced7fee53d767a49192ef15f568305374939a0ca547103e7050c5f
+and stages its complete transitive dependency closure, including Batch119.
+Actual born source bank is16/22; full22 dispatcher remains unverified.
+
+Common primitive191 denominator identities/guards passed their8863-job
+build and separate Den0/95/190 standard-axiom audits. Common zero-support
+passed8912 jobs, proving1738 actual matrix zeros/3476 omitted weights;
+contracted finite helper also passed8912 jobs with standard axioms. The
+finite helper still requires the independently checked canonical coefficient
+and canceled upper identities; it is not a completed88-row source bank.
+These verified modules are checkpointed without the unverified child,
+diagonal, canceled or canonical modules.
