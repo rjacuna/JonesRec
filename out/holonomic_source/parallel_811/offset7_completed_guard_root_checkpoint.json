@@ -1,0 +1,20 @@
+{
+  "status": {
+    "state": "finished",
+    "pid": 40976,
+    "guardian_pid": 40977,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 4022915128,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791059879.818017
+  },
+  "terminal_event": {
+    "time": 1791059879.852399,
+    "event": "runner_finished",
+    "token": "515edb61-df06-4249-a12f-7c3fa791ce83",
+    "exit_code": 0
+  }
+}

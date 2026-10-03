@@ -6719,3 +6719,14 @@ lengths, unique confined paths and both immutable input hashes. Manifest
 SHA256 is20245e9c8a8e997a2aefe28d2885fc3e20402af8a855f10d1274a93e6e2ab411.
 This preserves restartable exact source state without monolithic saving;
 the final offset7 output and annihilation theorem are still incomplete.
+
+### Offset7 exact output completed (2026-10-04)
+
+Offset7 then completed with watchdog exit0 in2654.98 seconds, retaining all
+original flux recipes and passing all1319 symbolic-N readback coordinates.
+Root independently rehashed the1694 final shards (89815608 compressed bytes)
+and all three inputs. Final manifest SHA256 is
+a434098bab1858965b03bded0d65d250808bd60a10e1072dc674e7f1078ed6ee.
+Peak physical footprint was4022915128 bytes with zero added swap. This is
+an exact external source checkpoint, not a kernel annihilation proof.
+No automatic offset8 is admitted; already queued short proof gates may run.
