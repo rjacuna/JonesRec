@@ -3948,3 +3948,18 @@ The moment/square checks peak at1.345/1.222GB with no added swap. The checkpoint
 leaves term-two/term-four flux-matrix comparisons and complete color assembly
 open, as well as the coupled third-source cancellation, raw Ahat payload check
 and all-index AhatJ=0 theorem. No release/version tag is added.
+
+### Original incident flux fractions (2026-10-03)
+
+Born23FluxTerms kernel-checks the five nonzero term-two/term-four original
+fractions against compact canceled fractions. The original scalar circuits
+remain the input; the factors are separately reflected polynomial circuits.
+Original and compact denominator nonvanishing are proved from actual source
+regularity. The compact fractions themselves do not require the extra lower
+transport-pole hypothesis, since that factor has canceled exactly.
+
+Fifteen fresh imported theorem audits use only standard axioms. The producer
+reproduces the checked module bytes. This checkpoint does not yet identify the
+compact fractions with dividedFlux times the selected actual matrix: that
+separate algebraic bridge still requires the explicit lower-pole condition.
+No complete color row or all-index AhatJ=0 is asserted here.

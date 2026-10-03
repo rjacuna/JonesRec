@@ -1,0 +1,46 @@
+{
+  "schema": "JonesRec.born23.flux.terms.kernel.checkpoint.v1",
+  "module_sha256": "9cea08ed0c3ece78c53a3bcc4c77547b3e9b0880078d86c9bb5964f4778f4f0e",
+  "source_sha256": "59d1ecf52e520f34e33d73800b889a8883b713992ba0be85a31372e158a03cf8",
+  "original_flux_fraction_checks": [
+    {
+      "source_index": 61,
+      "term_index": 2,
+      "degree_guard": 31,
+      "base": 64
+    },
+    {
+      "source_index": 63,
+      "term_index": 2,
+      "degree_guard": 45,
+      "base": 1024
+    },
+    {
+      "source_index": 63,
+      "term_index": 4,
+      "degree_guard": 41,
+      "base": 2048
+    },
+    {
+      "source_index": 87,
+      "term_index": 4,
+      "degree_guard": 63,
+      "base": 32768
+    },
+    {
+      "source_index": 99,
+      "term_index": 4,
+      "degree_guard": 79,
+      "base": 262144
+    }
+  ],
+  "kernel_build_passed": true,
+  "fresh_imported_theorem_audits": 15,
+  "all_audits_standard_only": true,
+  "producer_reproduces_checked_bytes": true,
+  "compact_to_actual_matrix_binding_complete": false,
+  "complete_color_row_assembly": false,
+  "coupled_third_source_cancelled": false,
+  "raw_ahat_payload_kernel_checked": false,
+  "ann_all_proved": false
+}
