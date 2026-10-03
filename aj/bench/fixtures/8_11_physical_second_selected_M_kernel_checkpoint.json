@@ -1,0 +1,279 @@
+{
+  "schema": "8_11.physical.second.selected.M.kernel.checkpoint.v1",
+  "raw_operator_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "artifacts": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_selected_M_actual_matrix_recipe.json",
+      "sha256": "85db4155824d7ae1335c46bd19938e24ecc5598a3bccd3eb2ac3f37621bb9d58",
+      "bytes": 372216
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_selected_M_lean_manifest.json",
+      "sha256": "7d939b66043b961e2c3a7f1e4c358b06b58627a8bc0b5243097c5dc0f91b3145",
+      "bytes": 36609
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_selected_M_bounded_kernel_checks.json",
+      "sha256": "fb53831256768212754579578fbab45490744549664e3425ed56dcf4c0f5dda0",
+      "bytes": 33490
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_selected_M_lean_literal_readback.json",
+      "sha256": "904e5b3f8362550a87b01bc3a1740f267a98038acb35baef4b099fb93b2a5f29",
+      "bytes": 3629
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_selected_M_fresh_audit_report.json",
+      "sha256": "1c302bd712cd0a6460f0b65f76a44748a7a08a1a96963d70e3537df533a7b39a",
+      "bytes": 33315
+    }
+  ],
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/Assembly.lean",
+      "sha256": "18b262970cc1e9fd37ba86970e2e61604c2d7735ccc396e33edd8001e994ab27",
+      "bytes": 8091
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/Bindings.lean",
+      "sha256": "d4333ab897686a882c1ad55cc7c5a67af84b92333632ba3c4a66f9c927bea130",
+      "bytes": 20849
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/Data.lean",
+      "sha256": "06c0ced2cac73ced6e5f861a38c16f07c5cee7690f85a82101e36fd947082cbe",
+      "bytes": 105927
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/Guards.lean",
+      "sha256": "8302b703fb22eabef0b1f9c5d17403cd6081f042d395ba0e2eb9dc5ec4ffc34e",
+      "bytes": 6625
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/Polynomial.lean",
+      "sha256": "930d0d1b6a290d07f448229dd92161c32b41f88613443e63f6054e76116e5ea3",
+      "bytes": 16996
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R02.lean",
+      "sha256": "8aecb3c1d8d3d604bfcb195eef4fad4a8a23fc03bbb64dd40efc6738970a4e3b",
+      "bytes": 13244
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R03.lean",
+      "sha256": "43b75efd34b0fc45f9eb7b04392fbfdc383b360cda089def25c3706835eb0e65",
+      "bytes": 13244
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R06.lean",
+      "sha256": "b003a54c7aca1356716bdd60260dc3c8c465e519847b32574e74cf73c317cd09",
+      "bytes": 19493
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R07.lean",
+      "sha256": "24ae4966e8d125a74719795d412661dc027430966f23b9b87e51bb2b5ea14deb",
+      "bytes": 19493
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R08.lean",
+      "sha256": "b3186cb33246f3b4582eab30750b183f0d9c7e43d7a175944174127cf689e905",
+      "bytes": 18880
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R09.lean",
+      "sha256": "99fb02150c245bab290294d3c7186771ed84625b9fe8bdfd31a7c126ef5d547d",
+      "bytes": 18880
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R10.lean",
+      "sha256": "db255cbea480de8d8d3a28b1423cdcf002493dc000ae8433dea5bab8350d38d0",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R11.lean",
+      "sha256": "58e9506ab9bd75973a1c9af6172d8549a8703cdb927998c4d5d6806e73a4a542",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R12.lean",
+      "sha256": "5517ba6cc7d3c97a3537d059ff0782b4fbee4bd0c76d259eceade41e57a9cb5f",
+      "bytes": 18882
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R13.lean",
+      "sha256": "531a513f6e5a492de6d267d0c9379ebe6074b365eed61e4f606f1a7ad8d9f7a8",
+      "bytes": 18882
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R14.lean",
+      "sha256": "17d325698286eb79c2ff4d45fcc52d6c908a0cce14d6f514e19dbe8ee51c985c",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R15.lean",
+      "sha256": "adec7439b75241fa9386c68321adc8062c817b68fbd686c9a6366059a30b3b5d",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R18.lean",
+      "sha256": "73a0a41dae44eb0c5236922e8ef2e3c3230f060cd9879fc667e2ddf8b58f99f6",
+      "bytes": 14165
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R19.lean",
+      "sha256": "b075a2df02aa7a489400b8f852c64debc8d72c2b0b613c8fbb7f4328a671089d",
+      "bytes": 14165
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R22.lean",
+      "sha256": "1546dc76213209e965353bc278c43fd0d28430141764c39ab0460e93a836685c",
+      "bytes": 19496
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R23.lean",
+      "sha256": "9c2abe96f5370254303c3e8c5a3fe19bcd5493c249ee7911fd1bb1cf9b183303",
+      "bytes": 19496
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R26.lean",
+      "sha256": "4292f7ccb37a4d15e3ee1ceb09aa631fc915f9a05a498544f92dd7134ff7daa7",
+      "bytes": 19500
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R27.lean",
+      "sha256": "400a326c1095592b05e09e3921f0f92b4c31f266cc25644eac0216b74ef5bbe7",
+      "bytes": 19500
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R28.lean",
+      "sha256": "76e1d91fbe675c7aaffa1c3d0642dc297241448cc4f8a488ae82224bee00272a",
+      "bytes": 18882
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R29.lean",
+      "sha256": "d97ccd476c9b41a53b2695dc0ea6def723958473d2cd99c7275349190f63c55c",
+      "bytes": 18882
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R30.lean",
+      "sha256": "d20eb8dfcffabcfdb6dfce1e00616dc802b4caa25f52acf4159e1913036f8c3b",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R31.lean",
+      "sha256": "7254325d7b6b316564d456d4edadd51e32b9bfc37b68f9c792701061d5326050",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R32.lean",
+      "sha256": "62e8871f6833adaa15fd6821e035db42d001be0ca3445796c77c6e2087637367",
+      "bytes": 18882
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R33.lean",
+      "sha256": "633fd3f9f87c7548f196d084a41359290fec3fd307e12f4552c8351c5b58a9b4",
+      "bytes": 18882
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R34.lean",
+      "sha256": "b90e692580f77eb54ffe784036dd6179b4d8c4951c8fce4040bdf3a5ef2ee2a1",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R35.lean",
+      "sha256": "14fe76e29e7618449a9b43e02009dee9bc64efa5ba8fc5162160b6f69b49e7bc",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R38.lean",
+      "sha256": "90722da0234c2894d022a24958989e9be35ab096d5bfb001a38027bba4f4a41d",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R39.lean",
+      "sha256": "ad20d4c97daa83e682477e9ea9c571a856c9eaa03532eb14a5a17f32a6c4baf0",
+      "bytes": 18570
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R40.lean",
+      "sha256": "eba647efacc22b605e8f1cf398b1604c78944edf05ec82519dcb7bbda4f3454c",
+      "bytes": 18651
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R41.lean",
+      "sha256": "5da254bc93761fbd614952358e83b5b1081bd85ce0e0772df5273a317e7a6c9d",
+      "bytes": 18651
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R42.lean",
+      "sha256": "7d1cc728ffd8140a062bfd7525f812607ac64bab96cf966dcd474bcfd8554028",
+      "bytes": 18356
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R43.lean",
+      "sha256": "d20af567c6630cb748a484e2900ce71f309c84324b433ce26b1ba01deeb43b7e",
+      "bytes": 18356
+    }
+  ],
+  "selected_original_source_matrix_kernel_bound": true,
+  "source_scope": "Field K;QGeneric v;n,k2,k3 natural;k2<n;k3 has no bound",
+  "source_rows": [
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    18,
+    19,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "original_fraction_pairs": 21,
+  "original_named_expression_aliases": 25,
+  "integer_cancellation_and_factor_leaves": 75,
+  "original_named_fraction_binding_leaves": 50,
+  "original_nonzero_positions": 86,
+  "original_zero_positions": 1322,
+  "independent_literal_polynomials": 127,
+  "independent_mutations_rejected": 3,
+  "headline_apis": [
+    "JonesRec.Holonomic.PhysicalSecondSelectedM811.Assembly.actual_selected_matrix_at",
+    "JonesRec.Holonomic.PhysicalSecondSelectedM811.Assembly.actual_selected_source_k2"
+  ],
+  "actual_source_law_reused": "SecondSourceAssembly811.actual_serialized_k2",
+  "fresh_imported_standard_only_headlines": 193,
+  "bounded_kernel_checks": 17,
+  "maximum_two_row_footprint_bytes": 2259611248,
+  "fresh_audit_footprint_bytes": 809803720,
+  "added_swap_bytes": 0,
+  "byte_regenerated_modules": 37,
+  "raw_second_matrix_at_terminal_evaluated": false,
+  "terminal_coefficient_balance_kernel_closed": false,
+  "all44_local_coefficient_classes_kernel_closed": false,
+  "actual_e0_color_kernel_closed": false,
+  "raw_target_divided": false,
+  "ann_all_proved": false
+}

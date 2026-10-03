@@ -2662,3 +2662,35 @@ guarded checks peak1615322888bytes, with zero added swap. The verified
 umbrella passes9962jobs. Full terminal12 coefficient balance, complete e0
 color pullback and unchanged raw order13 annihilation remain open. Fixture:
 fixtures/8_11_physical_second_primitive_canonical_top_kernel_checkpoint.json.
+
+### Original selected second-index matrix source binding (2026-10-03)
+
+PhysicalSecondSelectedM811 now binds every original M86 entry used by the
+selected e0 primitive to the independently proved actual serialized source44
+matrix. The literal slice contains32 supported source rows,86 nonzero entries,
+1322 literal zeros and21 distinct original fractions. Twenty-five named
+expression aliases preserve the original remaining, direct incident, tail-node
+and genuine child APIs. Seventy-five signed integer cancellation/factor proofs
+and fifty fraction interpretation proofs discharge original denominators
+before deriving reduced denominator nonvanishing.
+
+Assembly.actual_selected_matrix_at and actual_selected_source_k2 have only
+Field/QGeneric assumptions with natural n,k2,k3 and strict k2<n. They reuse
+SecondSourceAssembly.actual_serialized_k2; no source, zero, residual recurrence
+or annihilation premise is supplied, and no singular M2(n) is evaluated.
+All32 row wrappers and their aggregate passed seventeen bounded default-guard
+checks, in pairs of at most two new row modules. The maximum final pair used
+2259611248bytes; the fresh imported193-headline audit used809803720bytes.
+Every headline has only propext, Classical.choice and Quot.sound, with zero
+added swap. Earlier finite-index simplification failures are retained in
+diagnostic logs and were repaired by explicit closed source/tail selectors.
+
+Independent Python literal replay checks127 integer polynomials,21 original
+pairs,25 named API pointers, all1408 sparse positions, all32 actual group/tail
+selectors and the aggregate source map; three coefficient/selector/API
+mutations are rejected. All37 generated Lean modules reproduce byte for byte.
+The frozen source recipe remains85db4155...bb9d58 and raw Ahat remains
+519d9657...b41. This closes the selected M-to-actual-source provenance gap;
+remaining local coefficient classes, the full terminal12 coefficient balance,
+the e0 color pullback and final all-index raw annihilation remain open.
+Fixture: fixtures/8_11_physical_second_selected_M_kernel_checkpoint.json.
