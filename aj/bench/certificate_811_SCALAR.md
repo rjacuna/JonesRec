@@ -943,3 +943,78 @@ AnnAll. The next source simplification must derive genuine relations of the
 actual coupled source, retaining its color-created terminal term and both
 finite faces; source independence and independent quotient-zero premises
 remain excluded.
+
+### Actual coupled color law, residual frame, and third endpoint (2026-10-03)
+
+`certificate_811_integrated_second_source_chart.py` reconstructs the176-class
+source-only chart at actualn2 andn3. Both have relation rank46 and source
+quotient130. All7744 original coordinate identities replay at each color; atn2
+the basis, projection and flux corrections equal the previously retained
+actual chart literally. Actual quotient states come from finite original44
+sums. No raw target placeholder is introduced. Guarded runtimes4.39/4.20s,
+peaks384451760/360547480bytes, swap growthzero.
+
+`certificate_811_integrated_third_color.py` constructs the actual coupled174
+color law. Its old k2 box uses the original first-integrated color44, which
+already retains the new-k1 child. The genuine newk2=n+1 term is
+`B_new(newN²)*E_terminal(newN)*C_terminal(oldN)` and therefore couples to the
+actual terminal12 source. It is not an independent birth source. The reduction
+retains one shifted negative base pole and the positivev⁴N² pole, including
+its order2 when present; all lower and canonical upper faces remain. All130
+original44 rational identities,390 actual old-to-new quotient coordinates,
+390 true new-k2 coordinates and132 face coordinates replay, includingk3=n.
+Guarded runtime25.46s, peak418120928bytes, swap growthzero.
+
+`certificate_811_integrated_third_source_only.py` builds the full174 third
+transport at actualn3 without a target. All130 rational rows and390 actual
+finite source coordinates replay. Runtime12.16s, peak352437400bytes.
+`certificate_811_integrated_third_color_defect.py` compares both literal
+compositions. The complete174-by174 defect iszero overGF1000003(X3), so it
+supplies no extra source relation. The two actual strict source checks pass;
+the terminal diagnostic is separately recorded without inferring a singular
+index law. Runtime2.59s, peak394462384bytes, swap growthzero.
+
+`certificate_811_integrated_third_resonances.py` audits zero and infinity at
+both actual colors. Their characteristic polynomials have only0/q with
+multiplicities70/104 atzero and0/q⁻¹ with multiplicities87/87 atinfinity.
+No higher zero-flux or polynomial-flux orders2..16 occur at either fiber.
+The frame-pole kernel has dimension12. These finite exact spectra do not
+establish a generic degree budget. Runtime0.65s, peak244630608bytes.
+
+`certificate_811_integrated_third_residual_extended.py` adds the12 frame
+difference generators, retaining their original lower and regular upper
+traces. Six add independent relations: exact rank209 leaves661 of870
+residual classes. Base and self kernels arezero. All37410 generator-coordinate
+identities and174 target identities replay. The actual ledger is
+residual64767+upper957665-lower646577=375855 modulo1000003; the separate born3
+box and its true born23 endpoint still contribute624148. No independent
+residual-zero condition is imposed. Runtime3.91s, peak367871176bytes, swapzero.
+
+`certificate_811_integrated_third_endpoint_bridge.py` binds the original
+source44 atk3=n to the unchanged born3 invariant11. WithY=X2, the two
+single-term tail source/top ratios are
+`r2=v⁻⁴N⁻⁴*(v²N²-Y)/(qn(v³N²)*(v²N²Y-1))` and
+`r3=-v⁶N⁶/qn(v³N²)`. The outside factor is
+`c3=-qn(vN)²/qn(v²N²)`, from
+`qfac(2n+1)²*H(n,n)/U(n)=-qn(n+1)²/qn(2n+2)`.
+The tail quadruple is`c3*[r2*r3,r2,r3,1]`. Each of the ten original incident
+volume rows maps its tail quadruple to one of the original born3 rows
+0/1/2/4/5/6/7/8/10/11; the four genuine born1 child rows map to its original
+created coordinate15. All160 original first-integrand coordinates reconstruct
+overQQ and440 actual source44 coordinates replay atn0..3.
+
+The resulting source174 at the third endpoint retains a different real box:
+quotient130 is an actual finite k2 integral of rational11-coordinate born3
+rows, lower32 is its truek2=0 source value, and terminal12 is its truek2=n
+source value. All130 actualn2 quotient endpoint coordinates replay against
+that finite box. Original source artifacts/preproduct guards are retained
+by hash references and in the binary source artifact; derived bridge guards
+are named separately. The endpoint bridge does not justify evaluating an
+arbitrary singular third-flux matrix or discarding either face. Runtime3.44s,
+peak710051256bytes, swap growthzero.
+
+The seven producers and eight exact artifacts are checkpointed in
+`fixtures/8_11_actual_coupled_color_endpoint_checkpoint.json`. The original
+born23-to-born3 endpoint map and created fourth source remain unchanged.
+Full characteristic-zero target reduction, all-index source/guard proofs,
+the final coupled finite-sum certificate and AnnAll remain open.
