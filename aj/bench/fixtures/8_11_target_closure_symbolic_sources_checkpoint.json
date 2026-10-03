@@ -955,5 +955,38 @@
         "bytes": 23119508
       }
     }
-  ]
+  ],
+  "symbolic_modular_sparse_elimination": [
+    {
+      "start": 0,
+      "end": 16,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step16.sobj",
+        "sha256": "a76fe178ec60a83106f504e92866bed6af668499b7ab38bd79fbec1174240feb",
+        "bytes": 597941
+      },
+      "remaining_nonzero": 2893
+    },
+    {
+      "start": 16,
+      "end": 32,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step32.sobj",
+        "sha256": "ac4c45a93f29599f653b81751962915d71202fecf6a84215d1bdb8146be7264a",
+        "bytes": 598399
+      },
+      "remaining_nonzero": 2833
+    },
+    {
+      "start": 32,
+      "end": 48,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step48.sobj",
+        "sha256": "289cea58c90d950801636bfdf13f6d081b22a8c340acf492ac156f23455bca8d",
+        "bytes": 598445
+      },
+      "remaining_nonzero": 2665
+    }
+  ],
+  "characteristic_zero_sparse_elimination": []
 }

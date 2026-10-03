@@ -5474,3 +5474,26 @@ identification; transport with arbitrary seam morphisms does not establish
 that geometric identification or a slide-zero identity. The skein producer
 now retains an eight-letter composition DAG and a completed finite-field
 boundary-word expansion, which remain representation checks only.
+
+Guarded closure continuation (2026-10-03): target_source_sparse_finish is a
+lightweight coordinator bound to the observed live elimination controller's
+PID, start time and command. Once its full239-pivot artifact is present and
+hash-bound, it runs the three solves, quotient closure and independent raw
+readback through memory_guard individually. Missing final data or any failed
+child stops the coordinator; failed logs are not automatically retried.
+Its current run is waiting for the observed controller, not reporting a
+closure success. An independent16-pivot QQ(v,N) pilot is queued to test the
+same sparse strategy without specialization; all exact nonzero entries are
+retained even when zero at the pivot-selection fiber. The checkpoint manifest
+now distinguishes modular and rational-function elimination progress.
+
+Minimality agent's class4 replacement has now kernel-checked all44 witness
+loop transitions/accumulations and witness_rows with the standard three
+axioms, peak2.178GiB physical footprint. This closes the source-bound matrix
+construction that previously hit guard86 at6.66GB; packed nonsingularity and
+the full class exclusion remain separate pending leaves. The skein bridge
+must respect a cyclic module action: a compressing loop's scalar vacuum
+action must NOT be substituted into every boundary-algebra word. Deriving
+vacuum actions geometrically and extending by commutators is the current
+compressed route; algebra compatibility alone does not identify the actual
+boundary curve or its framing. Both final8_11 theorems remain open.

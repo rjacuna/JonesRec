@@ -62,13 +62,32 @@ def main():
         if residual_report['coordinate_count']!=1319 or residual_report['source_free_coordinates_checked']!=423:
             raise ArithmeticError('full raw residual replay missing')
         residuals.append(dict(offset=offset,artifact=item))
+    sparse=[]
+    rational_sparse=[]
+    for prefix,destination,field in [
+        ('actual_raw9_source_sparse_elimination_step',sparse,'GF(1000003)(N)'),
+        ('actual_raw9_source_sparse_char0_step',rational_sparse,'QQ(v,N)')]:
+        for path in OUT.glob(prefix+'*.sobj'):
+            item,sparse_report=checked_artifact(path)
+            if sparse_report['coefficient_field']!=field or sparse_report['full_inverse_formed']:
+                raise ArithmeticError('incorrect sparse elimination field or representation')
+            if not 0<=sparse_report['start']<sparse_report['end']<=239:
+                raise ArithmeticError('invalid sparse checkpoint range')
+            destination.append(dict(start=sparse_report['start'],end=sparse_report['end'],artifact=item,
+                remaining_nonzero=sparse_report['remaining_nonzero']))
+        destination.sort(key=lambda e:e['end'])
+        previous=0
+        for entry in destination:
+            if entry['start']!=previous:raise ArithmeticError('sparse elimination checkpoint gap or overlap')
+            previous=entry['end']
     data.update(source_row_shards=shards,completed_third_source_rows=sum(DIMS.values()),
         complete_external_source_rows=242,physical_readouts=physical,raw_target_readouts=raw_targets,
         fresh_closure_probes=dict(artifact=probe_artifact,specializations=report['specializations'],
             symbolic_N_closure_proved=False,characteristic_zero=False),
         denominator_inventory=artifact(OUT/'actual_raw9_complete_source_denominator_inventory.json'),
         source_projection_minor=artifact(OUT/'actual_raw9_symbolic_source_projection_minor_char0.sobj'),
-        symbolic_modular_free_projection=projection,full_raw_residuals=residuals)
+        symbolic_modular_free_projection=projection,full_raw_residuals=residuals,
+        symbolic_modular_sparse_elimination=sparse,characteristic_zero_sparse_elimination=rational_sparse)
     DEST.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps(dict(source_rows=242,physical_offsets=len(physical),raw_target_offsets=len(raw_targets),
         fresh_specializations=len(report['specializations']),ann_all_proved=False)))
