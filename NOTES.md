@@ -7436,3 +7436,16 @@ Final finite modules disable autoImplicit; the initial unparenthesized sum
 notation bug was corrected before checkpoint. No source-law or Ann premise.
 This closes six finite primitive families, not full174 color transport,
 source-bank closure or final annihilation.
+
+Selected finite primitive moments now kernel-equal the actual130 quotient
+source coordinates and their original coupled174 entries, for every65-row
+selector and both leaves. Root audited three standard-only endpoints and
+compiled/guard pins. The redundant AlgebraQ section assumption was removed;
+these source bindings hold over any Field. Actual serializedSource44 is used
+throughout.
+
+Bank-linkage clarification: local M174 coefficient families2/3/7/8/9/10
+and11..16 are transport families, not the same numbered global target-bank
+rows. They justify coupled_third_transport174 used by SourceFiber.source_row
+for the215 third primitives. Retained239 source labels identify their actual
+kind/index; do not infer bank membership from a local family number.
