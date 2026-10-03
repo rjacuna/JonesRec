@@ -4597,3 +4597,35 @@ comparisons. It still requires the completed local delta comparison before
 its concrete source-zero theorem can be claimed. Generic color/invariant
 closure and the unchanged raw AhatJ=0 target remain open; the final theorem
 draft stays explicitly admitted outside the verified library.
+
+
+Continuation: split terminal first-flux kernel checks (work in progress).
+The final draft ProofDrafts/A811Final.lean rechecks with seven named admitted
+leaves. Its conditional assembly and induction have standard-only axioms;
+raw_ahat_ann_all still honestly reports sorryAx. This is not certification.
+
+The unchanged original 71-fraction recipe is now compared through the pinned
+31-fraction canceled difference and 71-polynomial integer quotient sidecar
+from fe181db. All 57 original/new numerator and denominator binding modules
+passed, followed by all 29 original-to-reduced product links. P15 initially
+failed because simp already closed the equality; applying subsequent clearing
+to remaining goals fixed the tactic error without changing any expression,
+guard or statement. Factors remain opaque during rational comparisons.
+
+The first three common-denominator assemblies pass. The fourth combined
+assembly (E3) was stopped by the guard at6556364512B with zero added swap.
+Its renderer now exports each pure denominator, numerator, cleared addition
+and common-factor comparison as a separate module, followed by a small
+rational assembly. All fourteen E3 pure leaves and its rational assembly now pass. The individual
+polynomial checks peak below2GiB with zero added swap. Later assemblies
+are still checking. Never rerun the memory-heavy
+combined E3 or increase its cap. The authoritative serial progress file is
+/tmp/terminal_first_split_progress.jsonl; its guarded controller stops on the
+first failure. These work-in-progress modules are not yet imported by the
+verified umbrella, and no release/version increment is made.
+
+The complete actual terminal-source vanishing theorem still awaits all twelve
+common sums and the final coefficient assembly. The original raw target,
+source color closure, target-containing invariant closure, initial and prefix
+obligations remain open. Source-only rank52 closure does not contain the raw
+target; it must not be advertised as the final annihilation certificate.
