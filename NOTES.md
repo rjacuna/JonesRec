@@ -6626,3 +6626,14 @@ colors0..6 atF113/A12. Remaining colors7..12 are still running under the
 same live serial controller; no unfinished color or residual-value proof
 is counted. The written residual-value draft uses actual source samples
 and keeps PointwiseAnn only on the conditional nonzero-germ conclusion.
+
+### Audited 87-core producer integration (2026-10-04)
+
+The configured readonly producer binding gate passed and was independently
+rehashed by root. The new opt-in --tensor174-action binds the immutable
+actual source matrix, retains the full174 and born11 fallbacks and reports
+its provenance. Sources are frozen for the live offset7 run under guard
+515edb61-df06-4249-a12f-7c3fa791ce83 (child40976 observed live). Offset7
+uses sharded pre-born/final storage; it has not completed. No automatic
+offset8. Queued Lean gates retain their existing handles while the shared
+computation lane is occupied; no duplicate unguarded computation is run.
