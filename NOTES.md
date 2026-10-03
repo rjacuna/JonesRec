@@ -5349,3 +5349,20 @@ degree guard40. Remaining pattern builds run in individually guarded
 batches; this guard work does not discharge source-row coefficient identities.
 
 No release/version bump. The annihilation and minimality goals remain open.
+
+First concrete born-bank source identity (2026-10-03):
+TargetClosureBornPrimitive811 derives the primitive finite-sum relation
+from actual Born11 transport, retaining the contracted terminal and lower
+face including color0. TargetClosureBornSource811 binds this to the actual
+[1068,174,55,11,11] source layout. TargetClosureBornLinear10_811 proves
+the literal strict and terminal identities for bank row10 and then its
+actual all-index1319-coordinate relation. No target Ann or source-zero
+assumption is used. All three module builds and theorem axiom audits passed
+with only propext,Classical.choice,Quot.sound.
+
+The portable22 coefficient export independently matches all121 immutable
+originalK11 matrix entries, replays726 strict/lower/upper coordinates, and
+rejects22 coefficient mutations. Separate purePython row10 readback binds
+six rational expressions, exact sparse vector schemas and supports, and
+rejects six mutations. This closes one of22 serialized born rows; the
+remaining21, full215 third-source bindings and symbolic closure remain open.
