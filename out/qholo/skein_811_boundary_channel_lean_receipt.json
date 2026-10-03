@@ -1,0 +1,36 @@
+{
+  "checked_modules": [
+    "JonesRec.Skein.BoundaryChannel"
+  ],
+  "exit_code": 0,
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.641eff49-0b59-4ec5-bee1-c1eabc473d2b.status.json",
+  "guard_status_data": {
+    "guardian_pid": 31680,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 967592624,
+    "physical_footprint_bytes": 0,
+    "pid": 31678,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791046711.012994
+  },
+  "oleans": [
+    {
+      "bytes": 166464,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/BoundaryChannel.olean",
+      "sha256": "9502ed1a6308755ff2c3c236f88cf65ac40439cc918fb635a7e083b3064be8da"
+    }
+  ],
+  "schema": "skein-811-boundary-channel-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 3405,
+      "path": "lean/JonesRec/Skein/BoundaryChannel.lean",
+      "sha256": "b7be67e6900b4a9bfade628b0bf166efa172a3c1d8078c061bf8f3ecd16a61df"
+    }
+  ],
+  "standard_axioms_only": true
+}

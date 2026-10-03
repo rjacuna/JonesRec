@@ -48,6 +48,20 @@ class FlatRowAction:
             return self.U([self.F(coefficients.get(i,0)) for i in range(max(coefficients,default=-1)+1)])
         return self.K(lower(f.numerator()))/self.K(lower(f.denominator()))
 
+    def combine(self, left, right, subtract=False):
+        if left.base_ring() != self.K or right.base_ring() != self.K:
+            raise ValueError('row combination has the wrong coefficient field')
+        if len(left) != len(right):
+            raise ValueError('row combination dimensions differ')
+        sign = -1 if subtract else 1
+        return vector(self.K, [self.from_flat(self.to_flat(a)+sign*self.to_flat(b))
+            for a,b in zip(left,right)])
+
+    def equal(self, left, right):
+        if len(left) != len(right):
+            return False
+        return all(self.to_flat(a) == self.to_flat(b) for a,b in zip(left,right))
+
     def __call__(self, row, original):
         started = time.perf_counter()
         def report(stage):
@@ -98,7 +112,10 @@ def self_test():
         assert action(vector(K,3),data) == vector(K,4)
         bad = matrix(K, data); bad[0,0] += 1
         assert action(row,bad) != expected
-        checks += 5
+        assert action.combine(row,row) == 2*row
+        assert action.combine(row,row,subtract=True) == vector(K,3)
+        assert action.equal(row, row) and not action.equal(row, vector(K,3))
+        checks += 8
     print({'flat_matrix_action_checks': checks})
 
 

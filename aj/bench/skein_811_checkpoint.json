@@ -1,7 +1,7 @@
 {
   "Lean_skein_support": {
     "A1Projection811.lean": "PASS; actual 285-event relative expressions and difference_transport; standard axioms only; no slide-zero theorem",
-    "BoundaryChannel.lean": "Actual final-pair loop and derived 6j engine matrix written; awaiting check",
+    "BoundaryChannel.lean": "PASS; actual final-pair loop on vE and derived 6j engine matrix on vY, all colors with explicit guards; standard axioms only",
     "ColoredHopf.lean": "PASS; actual encircling diagram, all-color double-crossing fusion traces, fundamental theta normalization; standard axioms only",
     "EncirclingEvaluation.lean": "PASS; actual all-color positive encircling trace; theta guards derived from \u0394/qint coefficient guards; standard axioms only",
     "EncirclingNaturality.lean": "PASS; actual cup/cap slides, generated-morphism naturality, and bare-loop Vg eigenvalue for all channels, standard axioms only",
@@ -285,7 +285,7 @@
   ],
   "pending": {},
   "pending_checks": [
-    "BoundaryChannel shifted-category/list-index repairs; guarded session95999"
+    "K811BoundaryWord concrete eight-letter braided-loop readout; guarded gate queued"
   ],
   "peripheral_membership_proved": false,
   "peripheral_ports": {
@@ -441,6 +441,10 @@
       132
     ],
     "oriented_writhe": 4
+  },
+  "verified_boundary_channel": {
+    "peripheral_embedding_proved": false,
+    "receipt": "out/qholo/skein_811_boundary_channel_lean_receipt.json"
   },
   "verified_core_batch": {
     "exit_code": 0,

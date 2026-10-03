@@ -53,6 +53,8 @@ import JonesRec.Skein.ColoredHopf
 import JonesRec.Skein.FusionVacuumSupport
 import JonesRec.Skein.EncirclingEvaluation
 import JonesRec.Skein.EncirclingProjector
+import JonesRec.Skein.EncirclingNaturality
+import JonesRec.Skein.VacuumFraming
 import JonesRec.TL.KLArith
 import JonesRec.TL.Crossing
 import JonesRec.TL.Braid
@@ -232,6 +234,8 @@ import JonesRec.Ore.Sys.IntegralReduction
 import JonesRec.Ore.Sys.FrobeniusCheckpoints
 import JonesRec.Ore.Sys.FrobeniusSparse
 import JonesRec.Ore.Sys.FrobeniusPacked
+import JonesRec.Ore.Sys.FrobeniusNatStep
+import JonesRec.Ore.Sys.TwoStepDivisibility
 import JonesRec.Ore.Sys.FactorRectangleMinimality
 import JonesRec.Ore.SpecializedMinimality
 import JonesRec.Ore.StateSequence
@@ -573,10 +577,16 @@ import JonesRec.Holonomic.TargetClosureBornDiagonalZero811
 import JonesRec.Holonomic.TargetClosureBornDense811.R1Assembly
 import JonesRec.Holonomic.TargetClosureBornDense811.R5Assembly
 import JonesRec.Holonomic.TargetClosureBornDense811.R6Assembly
+import JonesRec.Holonomic.TargetClosureBornDense811.R0Assembly
+import JonesRec.Holonomic.TargetClosureBornDense811.R11Assembly
+import JonesRec.Holonomic.TargetClosureBornDense811.R12Assembly
+import JonesRec.Holonomic.TargetClosureBornDense811.R16Assembly
+import JonesRec.Holonomic.TargetClosureBornDense811.R17Assembly
 import JonesRec.Holonomic.ThirdSourceFiniteTransport811
 import JonesRec.Holonomic.SecondSourceTwoPrimitive811
 import JonesRec.Holonomic.SecondSourceOriginalConnection811
 import JonesRec.Holonomic.SecondSourceTwoPrimitiveBindings811
+import JonesRec.Holonomic.SecondSourceTwoPrimitiveCanonical811
 import JonesRec.Holonomic.PhysicalFirstLiteral811
 import JonesRec.Holonomic.BornPhysicalLiteral811
 import JonesRec.Holonomic.PhysicalSecondCreatedRational811

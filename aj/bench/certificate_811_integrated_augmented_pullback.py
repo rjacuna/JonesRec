@@ -52,7 +52,7 @@ class BornFiber:
         if not den:raise ArithmeticError('original born3 pullback coefficient guard fails')
         return self.F(f.numerator()(y))/den
     def shift(self,f):return self.K(f.numerator()(self.q*self.Y))/f.denominator()(self.q*self.Y)
-    def delta(self,b):return self.o.row_multiply(b.apply_map(self.shift),self.M)-b
+    def delta(self,b):return self.o.row_combine(self.o.row_multiply(b.apply_map(self.shift),self.M),b,subtract=True)
     def infinity(self,f):
         a,b=f.numerator(),f.denominator()
         if a.degree()>b.degree():raise ArithmeticError('original born3 index has positive infinity degree')
@@ -65,13 +65,13 @@ class BornFiber:
             if order>2:raise ArithmeticError('born3 pullback negative order exceeds2')
             lead=vector(F,[b if a==order else 0 for a,b in parts]);A=self.M.apply_map(lambda f:self.at(f,negative)).change_ring(F)
             weights=self.o.image(A,q**order*lead);piece=weights.change_ring(K)*(K(1)/(Y-self.p)**order-1/(self.x0-self.p)**order)
-            flux+=piece;remaining-=self.delta(piece)
+            flux=self.o.row_combine(flux,piece);remaining=self.o.row_combine(remaining,self.delta(piece),subtract=True)
         for positive in [x for x in [q*self.p,q*self.x0] if x not in [self.p,self.s,self.x0,F(0)]]:
             while any(not f.denominator()(positive) for f in remaining):
                 parts=[self.o.pole(f,positive) for f in remaining];order=max(a for a,b in parts)
                 if order>3:raise ArithmeticError('born3 pullback positive order exceeds3')
                 weights=-vector(F,[b if a==order else 0 for a,b in parts]);piece=weights.change_ring(K)*(K(1)/(Y-positive)**order-1/(self.x0-positive)**order)
-                flux+=piece;remaining-=self.delta(piece)
+                flux=self.o.row_combine(flux,piece);remaining=self.o.row_combine(remaining,self.delta(piece),subtract=True)
         while True:
             polys=[f.numerator().quo_rem(f.denominator())[0] for f in remaining];order=max(a.degree() for a in polys)
             if order<=1:break
@@ -81,7 +81,7 @@ class BornFiber:
                 if A.rank()!=11:raise ArithmeticError('born3 pullback infinity resonance needs a genuine additional moment')
                 self.infinity_inverse[order]=A.inverse()
             weights=vector(F,[a[order] for a in polys])*self.infinity_inverse[order]
-            piece=weights.change_ring(K)*(Y**order-self.x0**order);flux+=piece;remaining-=self.delta(piece)
+            piece=weights.change_ring(K)*(Y**order-self.x0**order);flux=self.o.row_combine(flux,piece);remaining=self.o.row_combine(remaining,self.delta(piece),subtract=True)
         grouped=[]
         for f in remaining:
             a,_=f.numerator().quo_rem(f.denominator());two=self.at(f*(Y-self.s)**2,self.s)
@@ -90,10 +90,10 @@ class BornFiber:
             grouped.append(cs)
         coeff=vector(F,[cs[j] for j in range(5) for cs in grouped])
         reconstruct=vector(K,[sum((K(coeff[11*j+i])*h for j,h in enumerate(self.shapes)),K(0)) for i in range(11)])
-        if row!=self.delta(flux)+reconstruct:raise ArithmeticError('original born3 pullback row identity fails')
+        if not self.o.row_equal(row,self.o.row_combine(self.delta(flux),reconstruct)):raise ArithmeticError('original born3 pullback row identity fails')
         if any(self.at(f,self.x0) for f in flux):raise ArithmeticError('born3 pullback loses future normalization')
         lower=-flux.apply_map(lambda f:self.at(f,F(1))).change_ring(F)
-        upper=(flux.apply_map(self.shift)*self.M).apply_map(lambda f:self.at(f,self.e)).change_ring(F)
+        upper=self.o.row_multiply(flux.apply_map(self.shift),self.M).apply_map(lambda f:self.at(f,self.e)).change_ring(F)
         return coeff,flux,lower,upper
 
 
@@ -161,7 +161,14 @@ class ActualFiber:
     def row_multiply(self,row,M):
         action=getattr(self,'row_multipliers',{}).get(row.base_ring())
         return row*M if action is None else action(row,M)
-    def delta(self,b):return self.row_multiply(b.apply_map(self.shift),self.M)-b
+    def row_combine(self,left,right,subtract=False):
+        action=getattr(self,'row_multipliers',{}).get(left.base_ring())
+        if action is not None:return action.combine(left,right,subtract=subtract)
+        return left-right if subtract else left+right
+    def row_equal(self,left,right):
+        action=getattr(self,'row_multipliers',{}).get(left.base_ring())
+        return left==right if action is None else action.equal(left,right)
+    def delta(self,b):return self.row_combine(self.row_multiply(b.apply_map(self.shift),self.M),b,subtract=True)
     def pole(self,f,z):
         den=f.denominator();order=0;x=den.parent().gen()
         while not den(z):
@@ -192,13 +199,13 @@ class ActualFiber:
             if order>2:raise ArithmeticError('augmented pullback negative order exceeds2')
             A=self.M.apply_map(lambda f:self.at(f,negative)).change_ring(F);lead=vector(F,[b if a==order else 0 for a,b in parts])
             weights=self.image(A,q**order*lead);piece=weights.change_ring(K)*(K(1)/(Z-self.p)**order-1/(self.x0-self.p)**order)
-            flux+=piece;remaining-=self.delta(piece)
+            flux=self.row_combine(flux,piece);remaining=self.row_combine(remaining,self.delta(piece),subtract=True)
         positive=q*self.x0
         while any(not f.denominator()(positive) for f in remaining):
             parts=[self.pole(f,positive) for f in remaining];order=max(a for a,b in parts)
             if order>2:raise ArithmeticError('augmented pullback positive order exceeds2')
             weights=-vector(F,[b if a==order else 0 for a,b in parts]);piece=weights.change_ring(K)*(K(1)/(Z-positive)**order-1/(self.x0-positive)**order)
-            flux+=piece;remaining-=self.delta(piece)
+            flux=self.row_combine(flux,piece);remaining=self.row_combine(remaining,self.delta(piece),subtract=True)
         while max(a for a,b in [self.pole(f,F(0)) for f in remaining])>1:
             parts=[self.pole(f,F(0)) for f in remaining];order=max(a for a,b in parts)
             if order>3:raise ArithmeticError('augmented pullback zero order exceeds3')
@@ -207,7 +214,7 @@ class ActualFiber:
                 if A.rank()!=174:raise ArithmeticError('higher zero pullback has an unretained resonance')
                 self.zero_inverse[order]=A.inverse()
             weights=vector(F,[b if a==order else 0 for a,b in parts])*self.zero_inverse[order]
-            piece=weights.change_ring(K)*(K(1)/Z**order-1/self.x0**order);flux+=piece;remaining-=self.delta(piece)
+            piece=weights.change_ring(K)*(K(1)/Z**order-1/self.x0**order);flux=self.row_combine(flux,piece);remaining=self.row_combine(remaining,self.delta(piece),subtract=True)
         grouped=[]
         for f in remaining:
             a,_=f.numerator().quo_rem(f.denominator())
@@ -221,17 +228,17 @@ class ActualFiber:
         tw=vector(F,[raw[7*174+i] for i in self.future_cols])*self.future_inverse
         if fw*self.frame_old!=raw[5*174:6*174] or tw*self.future_old!=raw[7*174:8*174]:raise ArithmeticError('augmented pullback outside the retained frame/future source images')
         coeff=vector(F,list(raw[:870])+list(raw[6*174:7*174])+list(fw)+list(tw))
-        if row!=self.delta(flux)+self.weighted(coeff):raise ArithmeticError('original augmented pullback row coefficient identity fails')
+        if not self.row_equal(row,self.row_combine(self.delta(flux),self.weighted(coeff))):raise ArithmeticError('original augmented pullback row coefficient identity fails')
         if any(self.at(f,self.x0) for f in flux):raise ArithmeticError('augmented pullback loses original future normalization')
         lower=-flux.apply_map(lambda f:self.at(f,F(1))).change_ring(F)
-        upper=(flux.apply_map(self.shift)*self.M).apply_map(lambda f:self.at(f,self.e)).change_ring(F)
+        upper=self.row_multiply(flux.apply_map(self.shift),self.M).apply_map(lambda f:self.at(f,self.e)).change_ring(F)
         return coeff,flux,lower,upper
     def pullback(self,incoming):
         F,K=self.F,self.K;b=self.born;KY=b.K;e=self.e
         weighted=self.weighted(incoming[:1068],new=True);literal=self.row_multiply(weighted,self.C)
         coeff,flux,lower,upper=self.reduce(literal);created=weighted.apply_map(lambda f:self.at(f,self.q*e)).change_ring(F)
         created_box=self.row_multiply(self.row_multiply(created[:130].change_ring(KY),self.Bnext),self.Enext)
-        old_box=self.row_multiply(created_box,b.C)+self.row_multiply(self.row_multiply(upper[:130].change_ring(KY),self.B),self.E)
+        old_box=self.row_combine(self.row_multiply(created_box,b.C),self.row_multiply(self.row_multiply(upper[:130].change_ring(KY),self.B),self.E))
         old_lower=created[130:162]*self.Elnext.apply_map(lambda f:b.at(f,F(1))).change_ring(F)*b.C0
         old_lower+=upper[130:162]*self.El.apply_map(lambda f:b.at(f,F(1))).change_ring(F)
         born_top=created_box.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F)
@@ -239,7 +246,7 @@ class ActualFiber:
         old_terminal=born_top*b.D+upper[162:]*self.Eu.apply_map(lambda f:b.at(f,e)).change_ring(F)
         new_born_weight=vector(KY,11)
         for j,h in enumerate(b.next_shapes):new_born_weight+=incoming[1242+11*j:1242+11*(j+1)].change_ring(KY)*h
-        old_box+=self.row_multiply(new_born_weight,b.C)
+        old_box=self.row_combine(old_box,self.row_multiply(new_born_weight,b.C))
         old_terminal+=new_born_weight.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F)*b.D
         birth_coeff,birth_flux,birth_lower,birth_upper=b.reduce(old_box)
         old_lower+=birth_lower+incoming[1297:1308]*b.C0

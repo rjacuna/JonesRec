@@ -5957,3 +5957,26 @@ endpoint. Added save/reload/compare stage logs for the next guarded attempt.
 A coordinator bound to live guard28982 will admit a maximum7 further
 four-pivot batches only if208→212 publishes a valid hash-bound receipt.
 No reduced-batch result is yet claimed.
+
+Root umbrella integration passed10075 jobs with Canonical88, the newly
+checked born assemblies, skein loop naturality/framing, and the generic
+FrobeniusNatStep/TwoStepDivisibility modules.
+
+Reduced char0 source208→212 passed exact literal roundtrip (save9.07s,
+reload12.92s, compare13.22s total), source artifact SHA
+94dab2f8ff9ace688cf84df69e9a2696856db2c8739cca926af67c646bb601af.
+Peak footprint4,144,370,272 bytes, zero swap. Bounded4-pivot continuation
+is queued. The earlier failed224 literal shard remains preserved.
+
+Flat-matrix offset2 completed its first174×174 product in4.85s, second
+in47.16s, then profiling showed nested vector subtraction in the fraction
+tower monopolizing the computation. Root stopped the specific guard safely
+(exit130; logs preserved), extended flat-field addition/subtraction/equality
+and completed16 exact self-tests, including mutations. A distinct full
+flat-row-arithmetic pilot is admitted only after that successful test.
+
+BoundaryChannel individual Lean proof passed; root rehashed source and
+exportedolean against its guard-backed receipt. Concrete knot attaching
+curve embedding remains unproved. All22 born rows are individually checked;
+combined-bank dispatcher gate remains pending at this checkpoint.
+Versions remain Lean1.34.0/solver1.33.0; finalAnn/minimality are open.
