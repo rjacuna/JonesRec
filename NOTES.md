@@ -4247,3 +4247,89 @@ sequence. Actual source44 second transport, complete augmented color/source
 closure and characteristic-zero cancellation of the unchanged raw target
 remain unfinished. All three new proof fixtures retain ann_all_proved=false;
 there is no release/version tag.
+
+### Actual second-source transport and induction scope (2026-10-03)
+
+The actual source44 second-index law is now proved, including all forty volume
+coordinates and four genuine first-born children. Its remaining eight rows
+come from the independently proved original first-index scalar identity,
+finite first-index flux, actual lower source, and rank-four source relation.
+Theorems actual_source_k2 and actual_serialized_k2 require only Field,
+QGeneric, natural indices, and k2<n. No transport equation or annihilation
+appears as a premise. The six-module checkpoint has thirty-three fresh
+standard-only imported audits (commit 900c474).
+
+Born3SecondSource811 extracts the actual eleven-coordinate born3 second-index
+law from the true source44 endpoint, using its nonzero scalar tail-three
+image. It applies for k2<n and includes the actual first-born child. Four
+fresh imported audits use standard axioms only (commit 1a5043f). Binding this
+compact matrix to all original stored born3 coefficients remains separate.
+
+SecondSourceLower811 and SecondSourceLowerBinding811 close the actual lower
+source44-to-32 image and its original El matrix. The final source statements
+require only Field, QGeneric, and natural color/third indices. Independent
+readback checks all 1408 original positions, ten literal polynomials, fifty-six
+nonzero entries, and thirty-two selectors, rejecting sixty-one mutations.
+Sixteen fresh imported audits use standard axioms only (commit 12c4375).
+The terminal source44-to-12 image is still open: its four diagonal-color
+constraints must be proved for the actual source, beyond the pointwise
+source44-to-16 image.
+
+The user suggested induction or strong induction for the final all-index
+annihilation argument. The concrete search now tests a small closed vector
+of identities containing the unchanged raw Ahat action, modulo genuine
+finite-source zero relations. For actual augmented source S(n), the intended
+step has R(n+1)Phi(n)=C(n)R(n)+D(n)H(n), with source transport
+S(n+1)=Phi(n)S(n) and independently proved H(n)S(n)=0. An evaluated base then
+gives ordinary simultaneous induction on R(n)S(n)=0. Strong induction is
+needed only if a certificate actually uses older colors. This is a proposed
+proof organization, not a completed row-closure or all-index theorem. A
+target already in the proved source-relation span would instead give a direct
+identity at arbitrary n. Neither path assumes Ann or restores the deleted
+conditional residual-recurrence route.
+
+The full source color transition, terminal constraints, selected-moment
+instantiations, generic row certificate, singular-color handling, and final
+unchanged raw Ahat/Jones cancellation remain open. Finite-field contraction
+and rank diagnostics do not establish those characteristic-zero identities.
+No release/version tag is added at these partial checkpoints.
+
+### Original remaining M2 rows act on the actual source (2026-10-03)
+
+FirstK2RemainingRows811 retains the original stored rows zero through three
+and sixteen through nineteen from the pinned first-k2 lower/rank-four/child
+recipe. All 352 positions remain explicit: ninety nonzero entries, thirty-nine
+distinct nonzero original fraction pairs, and 262 literal zeros. Independent
+readback decodes all 704 numerator/denominator components, checks the original
+incident/tail selectors and proof pointers, and rejects ninety numerator
+coefficient mutations. Original signed denominator products are preserved.
+
+Eight bounded row modules bind those literals to the actual compact remaining
+source matrix. FirstK2RemainingBinding811 then proves actual_original_rows by
+composing the original coefficient equality with the independently proved
+finite first-axis source transition. The final theorem assumes only Field,
+QGeneric, natural indices, and k2<n. The third index is arbitrary, including
+k3=n; there is no N^2-X3 nonzero or supplied source/Ann premise.
+
+An ordinary proof failure in the tail-two leaf exposed that field_simp can
+reorder multiplicative atoms inside additive denominators. The repair proves
+the same original nonzero guards after commutative normalization, using a
+bounded explicit discharger. Custom field_simp dischargers ignore its argument
+list, so every guard must occur explicitly in the discharger branches. No new
+guard or coefficient is introduced. The unchanged, already proved first two
+pilot leaves are retained; the failed sweep JSON is saved. This was not a
+memory-exhausted retry.
+
+All eight leaves, the aggregate, and the actual source binding pass kernel
+builds. Thirteen fresh imported audits use only standard axioms, and their
+actual theorem signatures have been inspected. The combined umbrella passes
+9558 jobs and now imports the actual full source44 second transition,
+born3 second transition, and original lower44-to-32 source image. The largest
+remaining-row build peaks at 2602705848 physical-footprint bytes; no scoped
+build/readback/audit adds swap under the shared six-GiB watchdog. The tracked
+fixture is 8_11_first_k2_remaining_original_rows_kernel_checkpoint.json.
+
+Complete source color closure, the terminal twelve-coordinate constraints,
+the generic induction/direct-identity certificate, and unchanged raw AhatJ=0
+remain open. This is a partial proof checkpoint, with ann_all_proved=false
+and no release/version tag.
