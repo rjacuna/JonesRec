@@ -4441,6 +4441,19 @@ small generic closure; sampled SCC/support bounds must be checked generically
 before omitting coordinates. Ordinary simultaneous induction is already
 adequate. No release/version increment or final Ann claim is made.
 
+Original terminal Et integration: commit4738f14 independently checks the
+complete unchanged44x12 stored table against the actual retained terminal
+source. TerminalFirstFormalSource811 now instantiates both its source identity
+and arbitrary row contraction at the actual formal Jones parameter. The only
+remaining input is the genuine finite-box bound k3<=n; genericity and
+transcendence are proved internally. The guarded build passes9212jobs and a
+fresh import prints both signatures and standard-only axiom dependencies.
+Peak1296958216B, zero added swap. The original raw operator hash is unchanged;
+8_11_formal_original_Et_kernel_checkpoint.json pins the source, original table
+checkpoint, audit and watchdog evidence. This closes identification of the
+stored Et table with the actual terminal face, not the color boundary or final
+Ann theorem. No release/version increment is made.
+
 Further source progress: LowerDoubleBoxSymmetry811 proves the genuine
 k3=0 weighted-state swap and arbitrary-weight double-box symmetry from
 the defining channel sources. The two positive channels coincide on that

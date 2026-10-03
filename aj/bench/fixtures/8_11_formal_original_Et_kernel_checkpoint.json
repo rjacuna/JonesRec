@@ -1,0 +1,64 @@
+{
+  "schema": "8_11.formal.original.terminal.Et.kernel.checkpoint.v1",
+  "module": {
+    "path": "lean/JonesRec/Holonomic/TerminalFirstFormalSource811.lean",
+    "sha256": "749c913705887f314a28369ff8fdafb272b4eb8cab5c6a25111d0529280600df",
+    "bytes": 3992
+  },
+  "original_Et_checkpoint": {
+    "path": "aj/bench/fixtures/8_11_terminal_original_Et_kernel_checkpoint.json",
+    "sha256": "d9cc7ee5599f338d86307ee6cfd47471e42467b521e22f2a502e8d106806697f",
+    "bytes": 18081
+  },
+  "theorems": [
+    "actual_original_terminal",
+    "actual_original_contraction"
+  ],
+  "namespace": "JonesRec.Holonomic.TerminalFirstFormalSource811",
+  "formal_parameter": "A811StoredBraidAction.formalV = RatFunc.X^2",
+  "scope": "all natural n,k3 with k3<=n; arbitrary contraction coefficients",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_zero_hypothesis": false,
+  "ann_hypothesis": false,
+  "guarded_checks": {
+    "811_formal_original_et_build": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_formal_original_et_build.log",
+        "sha256": "e22a1c19848ce026fce1efb44913f4e02454ca789c49b198daab24a63adf58e5",
+        "bytes": 875779
+      },
+      "status": {
+        "path": "out/memory_guard.jsonl.495f745c-49c1-4142-bc9c-f0160a33e96a.status.json",
+        "sha256": "19b8bdafb21dbee5fbba710d5d4eacc0f2e9b3df7c193848b3c48ba0fc4efda9",
+        "bytes": 267
+      },
+      "peak_physical_footprint_bytes": 1296958216,
+      "additional_swap_bytes": 0
+    },
+    "811_formal_original_et_audit": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_formal_original_et_audit.log",
+        "sha256": "7739b16472ff9a0250907b85de99342d2e82ab09e18a37f3a31fb95973434518",
+        "bytes": 2540
+      },
+      "status": {
+        "path": "out/memory_guard.jsonl.26f39c98-a2bd-47ee-8903-0c0efd9ea93a.status.json",
+        "sha256": "056803b94bb94007cf0a6a264c4b6653e4c506cc5dbc08c47bd089bbb5687786",
+        "bytes": 267
+      },
+      "peak_physical_footprint_bytes": 934051320,
+      "additional_swap_bytes": 0
+    }
+  },
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "bytes": 14802010
+  },
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}
