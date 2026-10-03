@@ -1,0 +1,21 @@
+{
+  "status": "verified_endpoints_umbrella_single_process_compiled",
+  "exit_code": 0,
+  "source_sha256": "0bcdd51537a36e4a2666893cc06551e49c649088a227bce7844dc12d04c936e9",
+  "olean_sha256": "be4517a2d5fb36136088931dfaac0aca79c73f2b2efc8675cc9bd4166f0b88ea",
+  "log_sha256": "96f47c4eaf9c23cdf67e2088c0731d5df25521c19c4d370ab6a09edb8d01171a",
+  "guard_status": {
+    "state": "finished",
+    "pid": 82543,
+    "guardian_pid": 82545,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1046383840,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791061690.301174
+  },
+  "ann_all_proved": false,
+  "minimality_certified": false
+}

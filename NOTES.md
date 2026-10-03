@@ -6898,3 +6898,10 @@ Root independently rehashed all14 source/output/log/receipt records. This
 resolves the exit86 transition by reducing proof size, retaining the same
 actual paths and exact operation. Remaining7 transitions and final closure
 are still checking serially; this is not yet a completed color12 certificate.
+
+The verified endpoint umbrella now compiles successfully in one guarded Lean
+process after restoring the five frozen System outputs. It includes completed
+actual skein transport/raising, color0..11 certificates and all16 checked
+actual factor exclusions. Unverified color12/residual and source/peripheral
+drafts remain excluded. This resolves integration without repeating the
+parallel Lake build that previously exceeded the shared physical-memory cap.
