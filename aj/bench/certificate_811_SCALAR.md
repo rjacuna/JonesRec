@@ -605,3 +605,48 @@ nonzero operator specialization each time; source values31..56 are
 retained. Runtime3.568s. These are diagnostics only, not AnnAll.
 The full physical fixed-target flux, characteristic-zero lift and
 aggregate six faces/color-birth shells remain unfinished. No release tag.
+
+### Actual boundary-dependent target audit (2026-10-03)
+
+Adding parent flux poles X3=1,4,16 to the regular12/unrestricted120
+fiber gives a360-rank residue matrix, with same-parent blocks minusI
+and regular transport/target at each point. Every added coefficient is
+forced zero. Extended1680x960 ansatz still has rank955 versus956.
+This excludes that finite omitted class, not all rational certificates
+or source-specific boundary relations. Singular flux at k3=0 is never
+evaluated. All six actual weighted16 mixed curvatures are identically
+zero over QQ(v,N,V1,V2,V3) (3.374s); curvature yields no extra source
+relations in this source chart.
+
+The actual first-axis lower/birth ledger passes all14 shifted source
+identities at n2,n3 (v4 overGF1000003,4.688s). Its quotient target
+is nonzero:841237 and107149. Lower-flux targets427917 and278026
+and created-shell contributions cancel those values exactly. Demanding
+that the isolated quotient target vanish discards necessary finite-source
+terms. Original rational flux/remainder/upper factors are preserved;
+no sampled all-index claim is made.
+
+The k1=0 source has an exact16-to8 rational embedding using the positive
+primitive and the alpha-minus1 leaf closed form. Its primitive is
+U_j=(-1)^j*v^(-j^2-2j+k)*qfac(j+k+1)*rf(j-k); the qinteger identity
+v^(-j+k)[j+k+1]+v^(j+k+1)[j-k]=[2j+1] telescopes to
+Z_minus1(n,k)=(-1)^n*v^(-n^2-2n+k)*qfac(n+k+1)*rf(n-k).
+All three lower-source transport intertwiners are exact characteristic-zero
+algebra;55 actual source checks pass. Kernel source binding remains open.
+
+For each nonempty born subset S, baseline
+scale(n)*U(n)^card(S)*product_unborn H(n,ki) times vertex source/top,
+where U(n)=(-1)^(n+1)[2n+2]!/[n+1]!^2, yields dimensions4,4,4,2,1,2,1.
+262 actual atom transports and518 bounded-tail source checks pass.
+All original denominators and unborn ki<=n guards are serialized.
+The qinteger weight ratio uses scale exponent -4nd-2d^2-4d; its initial
+missing -4d bug was detected by independent source replay and corrected.
+
+The unchanged raw457100-term Ahat is replayed in all seven disjoint
+born subsets, aggregating every1<=ti<=r<=13 against18 baseline
+coordinates on their own unborn boxes. Per-point target contraction
+matches independently evaluated actual finite source; old volume plus
+all seven nonzero strata gives0 at n2,n3 in3.387s. Portable source
+module/stratum recipes retain exact definitions and source provenance.
+These are finite-field source diagnostics; a characteristic-zero full
+flux, coupled endpoint/birth cancellation and AnnAll remain unfinished.
