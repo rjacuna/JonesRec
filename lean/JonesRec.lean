@@ -220,6 +220,11 @@ import JonesRec.Ore.Sys.WitnessComp
 
 import JonesRec.Ore.PackedNat
 import JonesRec.Ore.Sys.WitnessPacked
+import JonesRec.Ore.Sys.SystemPacked
+import JonesRec.Ore.Sys.SystemCoverage
+import JonesRec.Ore.Sys.KernelIrreducibility
+import JonesRec.Ore.Sys.FactorRectangleMinimality
+import JonesRec.Ore.SpecializedMinimality
 import JonesRec.Ore.StateSequence
 import JonesRec.Ore.Telescoping
 

@@ -5412,3 +5412,40 @@ coordinates. Guarded runs took12.36/12.42/12.55s. Completed artifacts are
 hashed in the checkpoint. Next is actual source-space projection and an
 exact dependence of these three rows modulo the source bank; none is
 assumed zero and no characteristic-zero or kernel closure is claimed.
+
+Sparse projection preparation: the239x239 selected source minor is one
+connected support component, but Markowitz pivot selection at the regular
+retained fiber needs only2480 scalar updates and peaks at2941 nonzero
+entries. Thus connected support does not justify constructing a dense
+inverse. The symbolic GF(1000003)(N) elimination retains all entries,
+including those vanishing at the selected sample, plus original-row
+operation histories for later vector solves. First16 pivots passed exact
+sample consistency; no dense inverse was formed. Remaining pivots run in
+watchdog-guarded16-step checkpoints. This is computational preparation,
+not a checked target closure or a proof of actual source relations.
+
+Conditional minimality checkpoint: SystemPacked separates class/point
+regularity checks from nonsingularity of the actual orbit matrix, allowing
+packed inverse certificates without the old cubic inverse-product checks.
+SystemCoverage separates the complete endpoint/edge/tropical/orbit coverage
+from per-class arithmetic. SpecializedMinimality lifts an actual specialized
+lower bound to generic minimality using the proved Gauss normalization
+route; no bound on a hypothetical annihilator's q-degree is needed.
+These modules and the complete-rectangle conditional wrapper passed standard
+axiom audits and the full umbrella build. They do not discharge8_11 Ann.
+
+Actual q=2 workload has87 classes in raw orders1,2,3,11,12; independently
+checked early leaves bind the actual witness matrices rather than detached
+inverse pilots. Reproducible class and coverage exporters now retain those
+bindings. Order2's22 shared coverage fields passed kernel checks. Full
+per-class integration, large orbit irreducibility and window divisibility
+remain open. Guard86 stopped monolithic class4 and degree66 irreducibility
+checks; failed logs are preserved. Split point checks passed and further
+matrix/Frobenius checkpoints are required, not higher memory caps.
+
+The old remainder-form Rabin predicate compares against unreduced X and
+rejects degree1 polynomials. KernelIrreducibility records this regression,
+handles monic linear orbits directly and restricts the existing Rabin branch
+to degree>=2. This repairs coverage completeness of the arithmetic interface;
+the old predicate's soundness theorem was not false. No native_decide or
+nonstandard axiom was added, and no release/version bump is claimed.
