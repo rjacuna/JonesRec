@@ -6355,3 +6355,17 @@ checked exclusion count to10/87 (eight raw2 classes plus raw1 classes0,2).
 The final minimality endpoint still lacks the remaining classes and other
 assembly obligations. The full R orbit irreducibility bank is now checked;
 root inventory binding and checkpoint are being completed separately.
+
+Root independently rehashed all40 class2/R proof receipt sets against their
+source and olean files, checked logs for failed proofs, and checked endpoint
+axiom audits. The full R canonical orbit bank and class2 exclusion are
+checkpointed, with10/87 actual classes proved. The frozen import closure
+also includes the inherited Native proof libraries (despite their directory
+name, these files contain no native_decide proofs), the literal K811N orbit
+data, KernelIrreducibility and the symbolic FrobeniusFinal bridge. They are
+needed for a reproducible checkout; excluding them would leave untracked
+imports. The historical R3ActualBinding receipt's stale false flag is
+preserved alongside the explicit successful R3ActualEndpoint receipt.
+The generic Rabin adapter covers polynomial degrees, not a claim that every
+rational irreducible polynomial has an irreducible reduction at some prime.
+Final minimality and raw Ann remain open.

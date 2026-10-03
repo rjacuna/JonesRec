@@ -1,14 +1,20 @@
 import JonesRec.Ore.Native.IrrQ
 import JonesRec.Ore.Sys.System
 
-/-! Complete monic orbit irreducibility interface for kernel certificates.
+/-! Degree-complete monic orbit irreducibility interface for kernel certificates.
 
 The existing remainder-form RabinOK compares a Frobenius remainder with the
 unreduced coefficient list [0,1]. That representation is valid for degree ≥2;
 for degree 1 it rejects irreducible polynomials because X is not a reduced
 representative. Linear orbits are therefore handled directly, and the Rabin
 branch explicitly retains its degree restriction. All nonconstant monic
-polynomials have one of these two degrees; no linear orbit is omitted. -/
+polynomials have one of these two degrees; no linear orbit is omitted.
+
+Completeness here concerns degree coverage, not the existence of an irreducible
+mod-prime reduction for every rational irreducible polynomial. That latter
+property need not hold. SysFacts continues to accept an arbitrary independently
+proved rational irreducibility theorem; this adapter is for the actual orbit
+banks whose saved modular certificates satisfy the higher-degree criterion. -/
 namespace JonesRec.Ore.Sys
 open JonesRec.Ore.Native
 

@@ -1,0 +1,417 @@
+{
+  "format": "actual-minimality-checkpoint-inventory/1",
+  "class_count": 10,
+  "class2_base": [
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class2CommonBase/Inverse.lean",
+      "source_sha256": "daaf31188cc3cbb9043669959bc0971a08128ba9f702369026c8f074407b4ed2",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_base/Inverse.checked.json",
+      "receipt_sha256": "f1b04d6b4e911afd4b4416513772eeee3577f0c0d8f756c229618e1733150fca",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_base/Inverse.lean.log",
+      "audits": [
+        "Packed811Order1Class2.nonsingular"
+      ],
+      "kernel_checked": true
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class2CommonBase/System.lean",
+      "source_sha256": "f746c75806b55b816ee21dad4e74b6873f29b5bc5f27b663a90402f492fb1af3",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_base/System.checked.json",
+      "receipt_sha256": "413ff62522d2144eb1106aebf590791dfcec16a461a40aff79526a572d6c657f",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_base/System.lean.log",
+      "audits": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.side_check_2"
+      ],
+      "kernel_checked": true
+    }
+  ],
+  "class2_leaf": [
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class2CommonCached/Actual.lean",
+      "source_sha256": "6185f4608a75513dba6c44834b2e4ae837f6deefcb2563104af4938d1be1207a",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Actual.checked.json",
+      "receipt_sha256": "f91cfad795762f08b0dfbb999967f14b4f456caf0b43e775b708d4917e95f2a4",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Actual.lean.log",
+      "audits": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.class_excluded_2"
+      ],
+      "kernel_checked": true
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class2CommonCached/Data.lean",
+      "source_sha256": "9bf5c758c819eda779de3013634fedf893c23b01d0ae570e7a9d7dd584c2e887",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Data.checked.json",
+      "receipt_sha256": "0157d8f4c45788dadb8610e055fe18e4e017343f1515894abf0b208a14454fdb",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Data.lean.log",
+      "audits": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.cached_rv"
+      ],
+      "kernel_checked": true
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class2CommonCached/Points000_003.lean",
+      "source_sha256": "8e4ff1770f43314c0fe237c42f58f9d54abe0e3b8e3776bdfdc0733427030496",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Points000_003.checked.json",
+      "receipt_sha256": "0a8a91b30e3e08e818f90d68079cab7b236d9891b7e6d37df725925bf7d189a8",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Points000_003.lean.log",
+      "audits": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.vpos3",
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.apos3"
+      ],
+      "kernel_checked": true
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class2CommonCached/Points004_007.lean",
+      "source_sha256": "fa5603942fd7443943a3efa64d3faa678e27060478019ae98361078488f91507",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Points004_007.checked.json",
+      "receipt_sha256": "ab5107f7bb8cce1b456821b74790096cb2cbfc9f75f5d2b183e187d84c9fc3b9",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Points004_007.lean.log",
+      "audits": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.vpos7",
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.apos7"
+      ],
+      "kernel_checked": true
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class2CommonCached/Points008_010.lean",
+      "source_sha256": "3e77a4fdf057027250e3f59fb7ef1d4ba1edadda994e981a2827d87cccb73deb",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Points008_010.checked.json",
+      "receipt_sha256": "3e39abc19d828b7de835ef6fa4e1f231af412c0bc2ac39164da17220ff4130c1",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Points008_010.lean.log",
+      "audits": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.vpos10",
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.apos10"
+      ],
+      "kernel_checked": true
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class2CommonCached/Prelude.lean",
+      "source_sha256": "88f84d6e859337dfae5fc9cf653cdc02b2c3b5d6b10c402a89982c95b13b1276",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Prelude.checked.json",
+      "receipt_sha256": "8af5c38dde17f2bebdb04251d8deee399b0ae0ad9aa4202e41147711e65e486b",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/Prelude.lean.log",
+      "audits": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class2.row_cache_size"
+      ],
+      "kernel_checked": true
+    }
+  ],
+  "class2_manifests": [
+    "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_base/manifest.json",
+    "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_split_order1_class2_common_cached_importrepair/manifest.json"
+  ],
+  "R_orbit_irreducibility": {
+    "R3": [
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Data.lean",
+        "source_sha256": "4894ba02815b00f4c387066a142c9e41375ef8ef1f63d4ec73a80053535b41ed",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Data.checked.json",
+        "receipt_sha256": "a3abdf5b64e80abecdc2bd576b3dc296c8c23882ea08c2250b36dd6d6634620b",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Data.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power0",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps001_004.lean",
+        "source_sha256": "b394188611eccf2dfd1329d9d0d32e93b3748c34d5e5c0e6088e864f2f7ecc0d",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps001_004.checked.json",
+        "receipt_sha256": "3f6c82a22956c7ca59cbcfe757e207e19da861a7023979cce8203247b9c27c54",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps001_004.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power4",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps005_008.lean",
+        "source_sha256": "2e4b9ff81a67fa8f11e5816f17ae37e4d89699519128d689e814a2468a93e4d8",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps005_008.checked.json",
+        "receipt_sha256": "fb6329d11eba02bb23121b1baf7da7e7cb0fc0681e41449393f9753366a100e2",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps005_008.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power8",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps009_012.lean",
+        "source_sha256": "4f2b37fa8f3c30f232fb302fea483be1fed3317f9499a18aeddec0d093a9ea09",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps009_012.checked.json",
+        "receipt_sha256": "699c111871b6b083f9b877ef78192eab6bf9c96eeb5c7de31524ffafea62e8e8",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps009_012.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power12",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps013_016.lean",
+        "source_sha256": "03413293b887a60c25ac6a5fc17260db9822b17ac55cba9d4ce0669826677972",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps013_016.checked.json",
+        "receipt_sha256": "a727f31a334664d8c42bd36ca8503232bc7068c4a27ada21bea75776d63a29c2",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps013_016.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power16",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps017_020.lean",
+        "source_sha256": "7d3e24ed28fca0c3591f294bf71489655cb5f256208c3449f81560e4216c981d",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps017_020.checked.json",
+        "receipt_sha256": "6a5bb9cd974c7b85e0404501a5dd40c326142512bd1909a99252f9abd0a17d19",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps017_020.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power20",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps021_024.lean",
+        "source_sha256": "250b09d78777ae1ffe4e8feffbad8d7f1a78bc082939dc68ed82a006df7ef843",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps021_024.checked.json",
+        "receipt_sha256": "d4bbbde72862bc5d09bb11a8c3976ac2bd12e81bc76d9d90ac4986ee65c82f7f",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps021_024.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power24",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps025_028.lean",
+        "source_sha256": "374d73da150308dceb1c5055eb95f17e8f40b7b0f5ac14e7b8d8da1f5404b452",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps025_028.checked.json",
+        "receipt_sha256": "f468bf9fa8a95f4cbb2799d9d8058be03f56dccd6283fd1d48afa4eea3c367e1",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps025_028.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power28",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps029_032.lean",
+        "source_sha256": "c85fe3f2c167362a61634ba14570702b4dc3b81d0e23e5d62e1c440da08a8824",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps029_032.checked.json",
+        "receipt_sha256": "9bb2ec619f358d408a1cccd6b1bc00dbc9be6e240eba58b637518b0788ebabff",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps029_032.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power32",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps033_036.lean",
+        "source_sha256": "89c8c9bd11214db96a44a2751e2828d38349912de0d57ea6777d00b4cd0b6fa6",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps033_036.checked.json",
+        "receipt_sha256": "fe7eadb5c9a3d896bcce6a229600c17a7838e8b81dda465c599bbec65755ab87",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps033_036.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power36",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps037_040.lean",
+        "source_sha256": "8c314c00ffc15a8533f541f67cdc12ae1183b021647e8647214bcf33119f061a",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps037_040.checked.json",
+        "receipt_sha256": "56b618347ca67fceed1ea22242fcb226adbc29216b6bdaeeebb9f4398e81c767",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps037_040.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power40",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps041_044.lean",
+        "source_sha256": "9841a5f6bc309d12d9050d5e2400badf826970af4eb56380ad0eff7669dcb3c9",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps041_044.checked.json",
+        "receipt_sha256": "c22e65e5d6607b875cdce9aba7f28c8f60547dbbb89a405ace6ffbf696d2271d",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps041_044.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power44",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps045_048.lean",
+        "source_sha256": "9769618109a30f4f5e063dc4f685aa28e3a968e4833c353af1fdd79175e33ed4",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps045_048.checked.json",
+        "receipt_sha256": "ee945add12e55912d6e5377cfe9b5d82e96e63f3900d070fa0ba78dae5ed2ce2",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps045_048.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power48",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps049_052.lean",
+        "source_sha256": "46d7bbaf728a0efacabc22353e92e3814d2e2fa76f303a6b2f86ec98850fe081",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps049_052.checked.json",
+        "receipt_sha256": "dce2ac0cbaa85669939e64a94fe73e3d825bd196e55b7fda50562c10583490b4",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps049_052.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power52",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps053_056.lean",
+        "source_sha256": "667144799f24e03ed7bf3817a7cd9c76f9a22590bdfb987469c7e369809f0de8",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps053_056.checked.json",
+        "receipt_sha256": "593974e7967ef8e78440af3ce8bdcecbb5a95516bcd7515f5b8bfc0a16f6fd64",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps053_056.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power56",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps057_060.lean",
+        "source_sha256": "5f5470ee0979930b04bd164e67acb1940842867351151f505b4920bceeae877e",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps057_060.checked.json",
+        "receipt_sha256": "97caa49120d5773d20ccbf87c54f2e4ef552fde33336b5bb1bc347fc5089ea63",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps057_060.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power60",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3Sparse/Steps061_064.lean",
+        "source_sha256": "bb867e521eccfd213776cad80f08c4662fdf7beccae87185fbbad32fa7d68d46",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps061_064.checked.json",
+        "receipt_sha256": "adeb5ff73d38f494ce129aded7f25469acc05524be409ce477062b8f9bd61ee9",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3/Steps061_064.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power64",
+        "kernel_checked": true
+      }
+    ],
+    "R3TailSplit": [
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3TailSplit/Step065.lean",
+        "source_sha256": "0998519f4efc6d74c62950dcf2a92263d59ca10a415367021c9ca711580f0544",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3TailSplit/Step065.checked.json",
+        "receipt_sha256": "3b7798146e87e52c4552ea47c45b652bb2ef126f5c0e822564dfb03f769fc8da",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3TailSplit/Step065.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power65",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3TailSplit/Step066.lean",
+        "source_sha256": "17928f3c85666c45c72eab86db3d1f5a86bffcc13d32bfd331b6d4006d757bb9",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3TailSplit/Step066.checked.json",
+        "receipt_sha256": "53fc273945189a7c75db69b09e1b464ef7a176973435a325dc4b59e640dd15f5",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3TailSplit/Step066.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.power66",
+        "kernel_checked": true
+      }
+    ],
+    "R3FinalSymbolic": [
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3FinalSymbolic/Bezout11.lean",
+        "source_sha256": "6f97344c80fb930ec01953415c254e69dadab622e02d7b46a1d18d919e370ac0",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3FinalSymbolic/Bezout11.checked.json",
+        "receipt_sha256": "44032a8bf93ba837a11657bb9eebe20b6b909abe6e8489a253520f4d57a14c40",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3FinalSymbolic/Bezout11.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.coprime11",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3FinalSymbolic/Bezout2.lean",
+        "source_sha256": "1d32e545a156a125d22e4862d019c65dae890ff0757a1b6f4b351f4f60075047",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3FinalSymbolic/Bezout2.checked.json",
+        "receipt_sha256": "728758d68aa8dc1d3ff6729d996ef3abe7c8d00c0644e26b52abab1374d3e5fa",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3FinalSymbolic/Bezout2.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.coprime2",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3FinalSymbolic/Bezout3.lean",
+        "source_sha256": "b5e675931af68363cba58f37ccef33e52e8e22f27b692ab6575417bfe398cf90",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3FinalSymbolic/Bezout3.checked.json",
+        "receipt_sha256": "1ecd523cf95ab6751d379103ff9f19f4dea85b0daf3efe8b094aff55cafca1e2",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3FinalSymbolic/Bezout3.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.coprime3",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3FinalSymbolic/Frobenius.lean",
+        "source_sha256": "a7363d0c8979a58cff4a9e2ff645a6cb20358433fca122766a8c42ec266a7877",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3FinalSymbolic/Frobenius.checked.json",
+        "receipt_sha256": "2409270429432262a21fb973ecd376a0383896e059a47a18093e8a3bd45ab8a9",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3FinalSymbolic/Frobenius.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.full_frobenius",
+        "kernel_checked": true
+      }
+    ],
+    "R3RabinDispatch": [
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3RabinDispatch/Monicity.lean",
+        "source_sha256": "d1121e9c842ea0a68365f8e4f1a8f3b9aade0cf43a1f9927f38a52d321b10163",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3RabinDispatch/Monicity.checked.json",
+        "receipt_sha256": "79c09111ce50cd08b3c391646030b60addcf23d0b2843387a438402f66e95853",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3RabinDispatch/Monicity.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.actual_degree",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3RabinDispatch/PrimeCases.lean",
+        "source_sha256": "bf2400f7093d2c91c7a933d8b813caef2bb3bb6ac7e033ce06848b2044ae2936",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3RabinDispatch/PrimeCases.checked.json",
+        "receipt_sha256": "7f8ad93e81eb786dd20ef8f805bfa496727b9489e763888d3b3d084c5021f4d7",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3RabinDispatch/PrimeCases.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.prime_cases",
+        "kernel_checked": true
+      }
+    ],
+    "R3RabinExponentSymbolic": [
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3RabinExponentSymbolic/Rabin.lean",
+        "source_sha256": "37875ca3eb4cf4dd81e4c0af902012fa02e69d1b42bdeec7f00fade0887f0c1c",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3RabinExponentSymbolic/Rabin.checked.json",
+        "receipt_sha256": "7d48d38c6d0ff2f4fe5cf79c91187723cceec2413f5ddf58cbacbb1d973052a2",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3RabinExponentSymbolic/Rabin.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.irreducible_mod",
+        "kernel_checked": true
+      }
+    ],
+    "R3ActualBinding": [
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3ActualBinding.lean",
+        "source_sha256": "74381b9e2f09e50d1f3e43393559c95c9274157257fc24f330598f0c69553c3e",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3ActualBinding/R3ActualBinding.checked.json",
+        "receipt_sha256": "2d60c3ff525892202a0080f0799285c718b4a24cb2e0ea9ccb414f9a808d0fc9",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3ActualBinding/R3ActualBinding.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.irreducible_actualcan",
+        "kernel_checked": true
+      }
+    ],
+    "R3ActualEndpoint": [
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R3ActualEndpoint.lean",
+        "source_sha256": "d63c140f4e1e47728c0f6a0aef6b86515aaf3258b53d3769bfa7d1b713750085",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3ActualEndpoint/R3ActualEndpoint.checked.json",
+        "receipt_sha256": "1f702c45bc671b53c033de32dd8058669e77bfccd336a40f98e9096cc6ba27ff",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/R3ActualEndpoint/R3ActualEndpoint.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbitSparseR.irreducible_actualcan",
+        "kernel_checked": true
+      }
+    ],
+    "RBankChecked": [
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R0.lean",
+        "source_sha256": "cc2136c7219f6bd918e75d139c66dbf3fce67b81bc2e92a1828dca902c6df0a4",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/RBankChecked/R0.checked.json",
+        "receipt_sha256": "07d42be135317dfd0c805c37fa0a8413dc6e52ec00390573d258c7c6eec98a59",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/RBankChecked/R0.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbits.R0.irreducible",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R1.lean",
+        "source_sha256": "4cadd9a2e6127d8a30846f17738dfb2e43741d75fe070e77c2583b0467a41ffc",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/RBankChecked/R1.checked.json",
+        "receipt_sha256": "4e6b340c3574ace6a91c0f81ecd630f435881b5aa086b4ce407a0a122bc2a293",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/RBankChecked/R1.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbits.R1.irreducible",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/R2.lean",
+        "source_sha256": "c1b1df6f210e42a84e992d784446ed9c9f346e4c76c8961d58eff5361ba8b9b5",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/RBankChecked/R2.checked.json",
+        "receipt_sha256": "b4d956d97e8a54e53b0e9add321598e41833b1fce0b3d8a999e102d9eb7d3b05",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/RBankChecked/R2.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbits.R2.irreducible",
+        "kernel_checked": true
+      },
+      {
+        "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/RBankChecked.lean",
+        "source_sha256": "1948c4a69f12b1e3f565f0bfb9fd94ad9d8544d2b09dc74a86fd67cf21166cac",
+        "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/RBankChecked/RBankChecked.checked.json",
+        "receipt_sha256": "3a274b3e9520c471e83ebbb3ee0fcba57bd171a2180918e2ea0c11aa378c09e4",
+        "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/RBankChecked/RBankChecked.lean.log",
+        "audits": "JonesRec.Ore.Check.K811.KernelOrbits.RBankChecked.irreducible_orbits",
+        "kernel_checked": true
+      }
+    ]
+  },
+  "signed_generic": {
+    "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/SignedPackedRelation.lean",
+    "source_sha256": "b2c211c39bf8bf3a2ba734e6fa3566390a835b85c48a7be54421f00adf2e62b1",
+    "log": "/tmp/811_signed_packed_relation_check.log",
+    "log_sha256": "ba3a704de861b1cdde53b849dd2de9a8da11d5188be452d9ad4d50f47e8f2bdb",
+    "theorem": "JonesRec.Ore.Native.relation_of_packed"
+  },
+  "minimality": "not_certified"
+}
