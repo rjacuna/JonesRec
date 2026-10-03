@@ -5341,6 +5341,11 @@ deduplicates normalized polynomials and packs only those polynomial
 identities. Constant multiplication has a separate generic nonvanishing
 lemma. Do not pack the giant normalization units into arithmetic circuits.
 The exporter retains full inventory provenance and explicitly leaves
-serialized source semantics and symbolic target closure unproved.
+serialized source semantics and symbolic target closure unproved. The
+first32 normalized polynomial patterns passed guarded Lean builds, with
+four audited theorems per pattern using only the standard three axioms.
+The largest packing base across the whole bank is20 bits and the largest
+degree guard40. Remaining pattern builds run in individually guarded
+batches; this guard work does not discharge source-row coefficient identities.
 
 No release/version bump. The annihilation and minimality goals remain open.
