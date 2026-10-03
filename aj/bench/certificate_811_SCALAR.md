@@ -1378,3 +1378,81 @@ eight original volume rows still need coefficient, lower-cancellation and
 rank-four actual-source assembly before full source44 k2 transport closes.
 The checkpoint fixture is
 `fixtures/8_11_first_k2_flux_kernel_checkpoint.json`; AnnAll remains open.
+
+### Complete actual third-color fiber and exact born3 color55
+
+The newly recomputed atomic batch now contains all1068 third moment rows,
+67 nonempty immutable shards and185832 original coefficient coordinate
+replays. Every shard has a literal save/load readback and pinned SHA; each
+shared-lane child computed at most64 rows. The full snapshot is
+`actual_integrated_final_color_moment_full_zero_future_n2_shards/snapshot_1068.json`.
+The earlier656 logged rows still supplied zero resumable rows; these1068
+are the completed new atomic batch, including its independently checked
+true born3 boxes, both faces and strict diagonal color folds.
+
+`certificate_811_integrated_first_k2_lower_recipe.py` retains the literal
+rank4 generator's five source slots: two actual volume terms at starts28/36,
+eliminated incident12, lowerT and true child4. All352 original remaining
+M2 entries (rows0..3/16..19),224 generator coordinates and four lower
+scalar identities replay overQQ. Original incident0 has a12=0 and
+b0(1)+Rneg*b1(1)=0; incident5 has
+−b2(1)*positiveTop=a12*literalLower. Here
+Rneg=−(v^6*N^4−1)/(v^4*N^2*(v^2*N^2−X2)) and
+positiveTop=v^2*(v^6*N^4−1)/(v^2−1), against actualsolverBasisT.
+Rank4 substitution retains both volume corrections and
+−a12*literalBirth times the real outside K2 tail into actualchild4.
+The183176-byte recipe has SHA256
+171a3f059a7f9171aea8e3654fcec69477f858adcd9b0578a478f6ae91170339.
+Original preproduct guards and first-endpoint support are preserved.
+
+`certificate_811_integrated_born3_second_source_recipe.py` checks the
+484 original endpoint coefficient identities
+M2_44(v,N,Y,N^2)*E44(v,N,Y)=E44(v,N,v^2*Y)*Kborn3_11(v,N,Y).
+The endpoint tail rows are the literal nonzero scalar c3 times I11, so the
+actual strict source44 law and actual endpoint source can derive the real
+born3 K2 law by injectivity. This is a coefficient computation; the
+kernel source law remains separately required. Artifact SHA256
+0245915ef425b6e13762a2ee9f0e4b8bc2bea3495f01d03ea052f450eb514f19.
+
+`certificate_811_integrated_born3_final_color_pilot.py` closes all55
+born3 moment coefficient rows exactly overQQ(v,N)(Y), retaining weights
+1,Y,1/(Y-p),1/(Y-s),1/(Y-s)^2, where p=1/(v^4*N^2),s=1/v^2.
+The original double-positive principal image and its derivative primitive
+image are exactly zero: no extra born3 future moment is needed.
+All primitives, lower rows and combined true diagonal terminal rows are
+retained. The4.07MB symbolic artifact has SHA256
+7b89a2882e1c9bbbc32ae952cec8865542988921260085b9ecef59f8eef35bb3.
+`certificate_811_integrated_born3_color_recipe.py` replays605 coordinates
+and exports literal fractions plus1695 distinct denominator products,
+with rational units and factor multiplicities. The7.08MB portable JSON
+has SHA25603564a1730675c26aec216eb710458bb78ec880d5e2cab0044305f34ff2651e3.
+These are exact symbolic coefficient certificates, not kernel-instantiated
+source transport or generic denominator proofs.
+
+The same55 chart reduces every1068 actual coupled born3 forcing row in
+bounded atomic readback-verified children. Together,
+`certificate_811_integrated_augmented_color.py` assembles the genuine1319
+state:1068 third moments,174 actual k3=0 source coordinates,55 born3
+remaining-index moments,11 born3 lower coordinates and11 real diagonal
+terminal coordinates. Its196497 nonzero matrix coefficients replay all
+1319 actual n2→n3 coordinates overFp1000003 atv4. The physical coordinate0
+changes727874→414887. Every lower, upper, birth and child term remains.
+The4.11MB module artifact has SHA256
+31f8d670ea48243a8a8a8715a00ed9d8fd6b2208f84de9d1e55953a9400a3201;
+its guard peak was479380776 bytes, with zero swap growth. Born3 symbolic
+and portable jobs peaked440272096/361841864 bytes respectively.
+
+The source-defined initial vector is concrete: atn0 every moment is its
+literal index1 weight times the corresponding genuine singleton source;
+both born3 endpoint states equal the actual11 singleton. Root's actual
+source initial kernel theorem is separate from the generic frame/future
+row-rank and rational starting-specialization obligations.
+
+The complete1319 transition is an exact finite-field diagnostic. The55
+born3 coefficient subsystem is independently exact in characteristiczero.
+The complete augmented characteristic-zero system, kernel source/moment
+instantiation, stable rows containing the fixed raw target, initial
+specialization certificates and all-index annihilation remain open.
+No box is asserted to vanish independently and all457100 raw rows stay
+fixed. Small fixture:
+`fixtures/8_11_complete_actual_augmented_color_checkpoint.json`.
