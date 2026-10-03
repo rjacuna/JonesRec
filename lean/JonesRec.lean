@@ -581,3 +581,4 @@ import JonesRec.Holonomic.BornDiagonalCompact811
 import JonesRec.Holonomic.BornDiagonalAssembly811
 import JonesRec.Holonomic.PhysicalCoupledColorDecomposition811
 import JonesRec.Holonomic.PhysicalSecondScalarAssembly811
+import JonesRec.Holonomic.PhysicalJonesColorAssembly811

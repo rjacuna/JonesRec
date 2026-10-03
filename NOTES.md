@@ -5150,3 +5150,61 @@ open. The original raw order13 operator stays unchanged and its final Ann
 theorem is not proved. No release or version bump is made. In parallel the
 lower k2=0 worker found a tiny direct finite-sum self-moment primitive, so its
 source relation can be proved without assuming the unproved color row3.
+
+
+Actual physical Jones color assembly and independent strategy reviews
+(2026-10-03): PhysicalCoupledRow174811 assembles the quotient130, negative
+lower32 flux, and upper12 including the genuine new second face into the
+actual174 source contraction. PhysicalBornColorDecomposition811 proves the
+actual new outer born face using original signed bornC11 and the separately
+checked original signed D11 contraction, at every natural index. Its formal
+parameter theorem has no hypotheses. No source-zero or Ann premise is used.
+
+PhysicalJonesColorAssembly811 binds these finite boxes and original outer
+face to the actual braid-defined PlatSymbolic.jones p811 (n+1). Its remaining
+premises are explicitly the pure scalar InteriorCoefficient and
+TerminalCoefficient families. This is an assembly theorem, not a proof that
+the original q/f/u data satisfy every coefficient identity and not an Ann
+claim. Both flux faces, finite endpoints and natural zero remain covered.
+Seventeen fresh imported headlines have only propext, Classical.choice and
+Quot.sound; umbrella build passes9921jobs. Fresh audit peak931103256B,
+swap0. Fixture:8_11_physical_jones_color_assembly_kernel_checkpoint.json.
+Original raw order13 Ahat and its hash remain unchanged. Concrete physical
+e0 pullbacks, final target-containing invariant closure, initial/prefix
+checks and all-index annihilation remain open; no release/version bump.
+
+The user requested two independent strategy reviews. Both were read-only;
+neither supplied a new annihilation certificate. Creative-telescoping review:
+prefer a fixed-target certificate-producing Lean tactic over the existing
+source-module checker, with untrusted search producing literal rational flux
+rows, original denominator guards and every finite face. The tactic should
+prove the actual finite-sum identity without accepting Ann/source-zero input.
+Formalizing general Zeilberger search completeness/termination is much larger
+work and existence of some telescope does not identify the pinned guessed
+operator. Current InteriorCoefficient/TerminalCoefficient and checked local
+classes00/02 are practical first regressions. Finite-dimensional state
+methods accommodate sums whose final Jones sequence is not itself a
+q-hypergeometric term. General algorithm formalization is not implemented.
+References: Wilf-Zeilberger multi-sum theory
+https://sites.math.rutgers.edu/~zeilberg/mamarim/mamarimhtml/kadosh/multiwz.html
+and Chyzak's extension
+https://specfun.inria.fr/chyzak/Publications/Chyzak-1997-EZF.pdf .
+
+The second reviewer was explicitly barred from creative telescoping. Its
+alternative is a direct quantum peripheral skein-module certificate for the
+same two-bridge exterior. SkeinA identifies8_11 as27/10; CF[2,1,2,2,1]
+gives the exact original plat word[2,2,-1,2,2,-1,-1,2]. Le's two-bridge
+skein-module theorem supplies14generators over the meridian ring. That rank
+DOES NOT establish membership of the raw order13 operator. Proposed first
+experiment: exact Kauffman smoothing/slide reductions for the necessary
+ordered boundary words, correct reduced-Jones/color-offset/framing/quantum
+parameter binding, then reduction of the unchanged raw boundary expression
+on the empty skein. Export14remainders with rewrite witnesses and reject a
+coefficient mutation. If the raw normal form is nonzero, this stronger
+peripheral route fails; it does not disprove Ann membership. Equality of the
+peripheral and orthogonal ideals is not available for free. An ordinary
+characteristic polynomial also ignores semilinear coefficient shifts.
+SkeinA's present classical character relations cannot simply be quantized.
+This feasibility experiment and its Lean diagram foundations remain
+unimplemented. Reference: Le, Theorem2, section5.7, Proposition6.1 and
+section4.4, https://arxiv.org/pdf/math/0407521 .
