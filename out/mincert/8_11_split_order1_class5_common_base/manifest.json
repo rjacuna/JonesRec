@@ -1,0 +1,153 @@
+{
+  "format": "split-packed-class/1",
+  "target_order": 1,
+  "class_index": 5,
+  "source_sha256": "cc33f41641aa633d767877a285f3adaf26036d17095ccb73d03e56a5acb456c7",
+  "chunk_size": 4,
+  "point_count": 48,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.System",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/System.lean",
+      "sha256": "1d22b5b614fd381a77df3f94208796b35f0858ad11ddab1f58def512bf7dd89d",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.side_check_5"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Inverse",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Inverse.lean",
+      "sha256": "06c916801711af0d8d988acffdb3e91ca993a510a4d9768167a7f2b92bc651fb",
+      "audited_theorems": [
+        "Packed811Order1Class5.nonsingular"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Data",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Data.lean",
+      "sha256": "4b774a7772bc0e2c5016da5573b6fc0de39fd6901c807ffcee9b50171d3b7972",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.cached_rv"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points000_003",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points000_003.lean",
+      "sha256": "a780b8bcf55d17016a5db23554fbc17555c61c858711aaa4297c16028802c766",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos3",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos3"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points004_007",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points004_007.lean",
+      "sha256": "508898c5a610438a06feeb6a5f596bb0e02eb6d58f4a69fd5b66ae248ad5d610",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos7",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos7"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points008_011",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points008_011.lean",
+      "sha256": "a328e776299e6ed94a5536c2d1d68873b08eb14cecb4f3ff73a40ededff169a5",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos11",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos11"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points012_015",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points012_015.lean",
+      "sha256": "f5dc61eec4585ef6dead65e8dcd9f5a6e2550fbbc879b3f3fdc538f6fbbfd8b1",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos15",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos15"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points016_019",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points016_019.lean",
+      "sha256": "5d6485bfe65be2623e6c46aedfe97d0c5bd8dbaae6815b0d312880dfc2d686b3",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos19",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos19"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points020_023",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points020_023.lean",
+      "sha256": "8ea80d73114d1fbd07b46bd41990a738dce067d37cc0bc83c1ec6881eec3f695",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos23",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos23"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points024_027",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points024_027.lean",
+      "sha256": "0c3a9b6e3a9e0b662d110dee5a2c7bf11e6b6219c676f325077215eacd7cbdca",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos27",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos27"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points028_031",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points028_031.lean",
+      "sha256": "ae851934c29391b8d14b82b173149671d80ae27a8d4f7bc568d1e96e369d4b99",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos31",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos31"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points032_035",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points032_035.lean",
+      "sha256": "c31300855ef61788996f50089cea45c8b293484b60801a0811d1732eba231927",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos35",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos35"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points036_039",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points036_039.lean",
+      "sha256": "0c27c52db1f314432ca81c7f7c1b047420da0c6cc3f6f1450f99f93cca81f016",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos39",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos39"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points040_043",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points040_043.lean",
+      "sha256": "53363d316ddad77d6b402e95a17b6e75e45025bc4740c287bd0a248550d1f02e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos43",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos43"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Points044_047",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Points044_047.lean",
+      "sha256": "23aeb345dd6a0dac4f622ce4aacfbdcfda325d082f7974d004cead5728fed1b8",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.vpos47",
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.apos47"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Actual",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Actual.lean",
+      "sha256": "a63a9ecd6fe6c79f82f2b20b0f0af7c11c9736fe6805da2d553f5fc491173290",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order1Class5.class_excluded_5"
+      ]
+    }
+  ],
+  "final_module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Actual",
+  "kernel_checked": false,
+  "actual_theorem": "JonesRec.Ore.Sys.K811Q2Order1Class5.class_excluded_5"
+}

@@ -1,0 +1,94 @@
+{
+  "status": "independent_sources_manifests_oleans_and_logs_rehashed",
+  "records": [
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/System.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.System",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonBase/Inverse.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Inverse",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Prelude.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Prelude",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Data.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Data",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points000_003.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points000_003",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points004_007.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points004_007",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points008_011.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points008_011",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points012_015.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points012_015",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points016_019.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points016_019",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points020_023.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points020_023",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points024_027.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points024_027",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points028_031.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points028_031",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points032_035.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points032_035",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points036_039.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points036_039",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points040_043.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points040_043",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Points044_047.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Points044_047",
+      "actual_class_exclusion": false
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class5CommonCached/Actual.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonCached.Actual",
+      "actual_class_exclusion": true
+    }
+  ],
+  "record_count": 17,
+  "completed_actual_classes": 15,
+  "total_actual_classes": 87,
+  "minimality_certified": false
+}

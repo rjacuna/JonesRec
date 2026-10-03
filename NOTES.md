@@ -6756,3 +6756,12 @@ omissions are covered (2700 scalar,1243 lower-leaf, with overlap). Both
 structural lemma sources are kernel-checked; compiled outputs and their
 concrete finite-index assembly remain separate pending gates. This does
 not yet prove the full22-family source identity or annihilation.
+
+### Actual order-one class5 excluded (2026-10-04)
+
+Root independently rehashed all17 successful class5 source, manifest,
+compiled-output and clean-log records, including the source-bound Actual
+endpoint. All audited theorems use standard axioms only. This increases
+the actual exclusion count to15/87; the unexecuted monolithic base Data
+proposal is excluded from the inventory. Final coverage, division and
+minimality remain incomplete.

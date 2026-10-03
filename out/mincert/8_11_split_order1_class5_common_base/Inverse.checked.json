@@ -1,0 +1,22 @@
+{
+  "format": "split-packed-class-chunk/1",
+  "kernel_checked": true,
+  "target_order": 1,
+  "class_index": 5,
+  "module": "JonesRec.Ore.Check.K811.SplitOrder1Class5CommonBase.Inverse",
+  "source_sha256": "06c916801711af0d8d988acffdb3e91ca993a510a4d9768167a7f2b92bc651fb",
+  "manifest_sha256": "953a7f35a34c990512bcc57c669bf5acd2df49ca04a7ab40417adf9e185ec233",
+  "audited_theorems": [
+    "Packed811Order1Class5.nonsingular"
+  ],
+  "olean_sha256": "a29ef6be9df91976285c0b94b7b28271311392c144d78865cd840b7121af6649",
+  "axioms": {
+    "Packed811Order1Class5.nonsingular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "actual_class_exclusion": false,
+  "minimality": "not_certified"
+}
