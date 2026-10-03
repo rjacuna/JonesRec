@@ -7538,3 +7538,13 @@ Small A windows cannot be discharged by common scalar content alone:
 external diagnostic gcd(A2 coefficient polynomials)=Q, while the three
 windows require powers6/6/6 of degrees6/6/12. That diagnostic guides search,
 and is not a kernel-certified window result.
+
+Physical second local class08 now has four kernel-checked cancelled-DAG
+modules, with explicit rational constants/units over AlgebraQ and original
+strict-index guards retained. Root checked17 frozen pins and116 standard
+axiom reports. Independent original-literal replay checked89 polynomials/
+factors,35 nodes, six signed terms and rejected three mutations. Coverage
+is5/17 local classes; actual44/source and literal Crow alias binding remain
+open. Exporter supports rational units without discarded guard factors.
+Inactive compressed moment banks2/3/5 are also kernel-proved literal zero
+for all174 slots, without a field assumption.

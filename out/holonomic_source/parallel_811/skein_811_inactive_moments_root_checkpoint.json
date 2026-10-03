@@ -1,0 +1,29 @@
+{
+  "schema": "811.inactive.moments.root.checkpoint.v1",
+  "pins": [
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalOffset1Inactive.lean",
+      "sha256": "c6747c102d033bc1187573cd3374761b3d9c005313d4e1964a98a50e2ecc7eef",
+      "bytes": 711
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Inactive.olean",
+      "sha256": "7d0c69d21cbde4fc45ef1aa44a4acf3bc396e3102b4c5ba075ba12b3d36f95c0",
+      "bytes": 17976
+    },
+    {
+      "path": "/tmp/skein_811_offset1_inactive.log",
+      "sha256": "d0c582ed58584e5ee38a4d1bd6546f52f65a4dcaaddbdb69a75acb8227b5284b",
+      "bytes": 365
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.43da1948-9483-4fd3-a4fb-44e8e43c083a.status.json",
+      "sha256": "030222592f740bc9f61c10d253e8b1dfb36e93af48f1f255d9fbdf3d64c09969",
+      "bytes": 268
+    }
+  ],
+  "durable_log": "out/holonomic_source/parallel_811/skein_811_inactive_moments_root_checked.log",
+  "kernel_passed": true,
+  "actual_color_transport_proved": false,
+  "ann_all_proved": false
+}
