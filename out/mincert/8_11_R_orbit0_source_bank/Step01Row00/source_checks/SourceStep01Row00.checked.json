@@ -1,0 +1,51 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00",
+  "source_sha256": "f7f162f72498690a49035fe99af937947b1f7b5ed0da87d7d4d7ffda85cfa198",
+  "manifest_sha256": "9ea181087ef1e43bda5f058de370af49f51112cb5a04393885ef01a523deea97",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.source_binding",
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.mapped_source_binding",
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.divisor_binding",
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.remainder_binding",
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.quotient_relation",
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.actual_source_quotient_binding"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "0ed7a442aa28ea278c20f8c00b0e8b13cf19b7524ed04f3441e37aa85c1799bf",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.source_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.mapped_source_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.divisor_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.remainder_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.quotient_relation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row00.actual_source_quotient_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

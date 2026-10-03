@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Sys.QuotientShiftBinding",
+  "source_sha256": "468d2e6d903695c48686b8da1941648b86512f22d829c8a8d0fdc0b6f27065cc",
+  "manifest_sha256": "6eb877c044e3c2abcada5a234f5aca798606a2fda29896354da6012b015f1694",
+  "audited_theorems": [
+    "JonesRec.Ore.Native.phiM_of_shifted_integer_source"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "1d96e55116eeadd7cde106a0dd5dcb87117ee962acb23032ee7bbe41387195c1",
+  "axioms": {
+    "JonesRec.Ore.Native.phiM_of_shifted_integer_source": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -7527,3 +7527,14 @@ Uniform all174 scalar/actual old-box assembly and twelve actual future
 first-moment source identities are integrated in the verified umbrella.
 Single guarded compiled-o Lean check passed exit0, with source/olean/log/
 finished memory status pinned. Final Ann/minimality remain open.
+
+Small R orbit0 actual quotient-source bank checkpoint extends beyond the
+original pilot: shift0 rows1..9 and shift1 row0 now each have integer
+arithmetic and actual-source bridges; generic QuotientShiftBinding also
+passed. Root audited21 immutable kernel records, preserving all hcs/shift/
+row-transition obligations. This does not certify the full143-source bank
+or whole orbit0 division window.
+Small A windows cannot be discharged by common scalar content alone:
+external diagnostic gcd(A2 coefficient polynomials)=Q, while the three
+windows require powers6/6/6 of degrees6/6/12. That diagnostic guides search,
+and is not a kernel-certified window result.

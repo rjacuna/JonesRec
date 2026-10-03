@@ -1,0 +1,15 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/QuotientShiftBinding.lean",
+      "module": "JonesRec.Ore.Sys.QuotientShiftBinding",
+      "source_sha256": "468d2e6d903695c48686b8da1941648b86512f22d829c8a8d0fdc0b6f27065cc",
+      "audited_theorems": [
+        "JonesRec.Ore.Native.phiM_of_shifted_integer_source"
+      ],
+      "semantic_division": false
+    }
+  ]
+}
