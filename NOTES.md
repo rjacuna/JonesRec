@@ -4010,3 +4010,26 @@ fresh imported theorem audits use standard axioms only; the complete umbrella
 build passed 9254 jobs. The coupled third-source cancellation, complete stored
 raw operator kernel check and final all-index AhatJ=0 theorem remain open.
 The scoped checkpoint does not increment either release version.
+
+### Derived third-source and full color guards (2026-10-03)
+
+DominantExponentCone reduces a two-index leading-exponent certificate to the
+existing one-index theorem by slicing. It is generic in both natural indices
+and uses transcendence explicitly. Mathlib's Transcendental.pow discharges
+that premise for the actual braid parameter RatFunc.X squared. The source
+projection has nine regular factors; index transport has fourteen and requires
+k3<n. Its X3-N squared factor really vanishes at the endpoint, as a separate
+regression theorem records. Full coupled color transport has twenty-one factors
+and remains regular for k3<=n, including its distinct X3-v fourth N squared
+forward factor. No annihilation premise or window inference is used.
+
+All twenty-three exported source guard records have exact literal polynomial
+bindings and natural-lattice nonvanishing proofs. Independent readback checks
+those twenty-three and the complete twenty-one-factor color inventory, detects
+a coefficient change and rejects invalid arithmetic syntax. Sixty-one fresh
+imported audits use standard axioms only; the umbrella passed 9258 jobs.
+Unused Algebra assumptions were removed from the purely algebraic inventory
+and endpoint-zero helpers. Full original denominator product factorizations
+and original preproduct guards are still separate kernel obligations. The raw
+operator payload and final all-index AhatJ=0 theorem remain incomplete. No
+release/version tag is added at this partial proof checkpoint.

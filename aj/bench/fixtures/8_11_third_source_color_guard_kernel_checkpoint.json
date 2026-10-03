@@ -1,0 +1,25 @@
+{
+  "schema": "JonesRec.third.source.color.guards.kernel.checkpoint.v1",
+  "modules_sha256": {
+    "DominantExponentCone": "12dc911864f942638bfefd031fe9351064d86d8ddc1f7a1ef91e698d025f1879",
+    "ThirdSourceGuard811": "71de744a86815d0fcbf84c56c5d4781d22ab47b4b6088875fb4d4c16ee556460",
+    "ThirdSourceGuardFactors811": "9af6becab09b085c5211dced469b721ff8337a76a4a76ba027d38f3f86765053",
+    "ThirdColorGuard811": "7ae9eb87842db41ef6925f8dccf6b552fe06c4d5fd01c870df092a5dd8a37b8e"
+  },
+  "fresh_imported_theorem_audits": 61,
+  "all_audits_standard_only": true,
+  "projection_factor_count": 9,
+  "index_transport_factor_count": 14,
+  "color_factor_count": 21,
+  "source_literal_factor_readbacks": 23,
+  "color_literal_factor_readbacks": 21,
+  "formal_parameter_transcendence_discharged": true,
+  "index_transport_domain": "k3<n",
+  "color_transport_domain": "k3<=n",
+  "denominator_product_factorizations_kernel_checked": false,
+  "original_preproduct_guards_kernel_bound": false,
+  "raw_ahat_payload_kernel_checked": false,
+  "ann_all_proved": false,
+  "umbrella_build_jobs": 9258,
+  "umbrella_build_passed": true
+}

@@ -478,6 +478,10 @@ import JonesRec.Holonomic.Born23LocalCoefficients811
 import JonesRec.Holonomic.Born23FluxBinding811
 import JonesRec.Holonomic.Born23Color811
 import JonesRec.Holonomic.Born23ColorTarget811
+import JonesRec.Holonomic.DominantExponentCone
+import JonesRec.Holonomic.ThirdSourceGuard811
+import JonesRec.Holonomic.ThirdSourceGuardFactors811
+import JonesRec.Holonomic.ThirdColorGuard811
 import JonesRec.Holonomic.SourceCurvature
 import JonesRec.Recon.LaurentOperatorPayload
 import JonesRec.Holonomic.OrderedColorSource811
