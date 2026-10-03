@@ -12,13 +12,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'aj/bench')]
 from sage.all import GF, load, matrix, vector
-from certificate_811_integrated_augmented_source_relations import origin, atomic_save
+from certificate_811_integrated_augmented_source_relations import origin
 from certificate_811_target_source_sparse_solve import solve_from_history, validate_origins
+from monic_fraction_units import normalize_fraction_units
+from literal_serialization_equal import atomic_literal_save
 
 OUT = ROOT / 'out/holonomic_source/parallel_811'
 SOURCE = OUT / 'actual_raw9_symbolic_source_projection_minor_char0.sobj'
 CLOSURE = OUT / 'actual_raw9_source_sparse_target_closure_char0.sobj'
 RAW_SHA = '519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41'
+
+
+def normalized_row(row):
+    return row.apply_map(normalize_fraction_units)
+
+
+def row_difference(left, right):
+    if len(left)!=len(right):raise ValueError('row difference dimensions differ')
+    return vector(left.base_ring(), [normalize_fraction_units(a-b) for a,b in zip(left,right)])
 
 
 def saved(path):
@@ -33,8 +44,10 @@ def preserve(path):
 
 
 def publish(path, payload, report):
+    report['save_replay']='literal_numerators_denominators'
+    report['scalar_units']='monic_denominator'
     payload['report'] = report
-    atomic_save(path, payload)
+    atomic_literal_save(path,payload)
     report['artifact'] = origin(path)
     path.with_suffix('.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report), flush=True)
@@ -67,18 +80,18 @@ def solve(offset, started):
         raise ArithmeticError('incomplete characteristic-zero source elimination')
     if residual['report']['coefficient_field'] != 'QQ(v,N)':
         raise ArithmeticError('wrong target coefficient field')
-    row = residual['row']
+    row = normalized_row(residual['row'])
     F = row.base_ring()
     columns = source['report']['pivot_columns']
-    coefficients = vector(F, solve_from_history(state['pivots'], [row[j] for j in columns], F.zero()))
+    coefficients = vector(F, solve_from_history(state['pivots'], [row[j] for j in columns], F.zero(), normalize_fraction_units))
     replay = [F.zero() for _ in range(1319)]
     original = source['selected_rows']
     if original.base_ring() != F:
         raise ArithmeticError('source and target coefficient fields differ')
     for (i, j), value in original.dict().items():
         if coefficients[i] and value:
-            replay[j] += coefficients[i] * F(value)
-    remainder = row-vector(F, replay)
+            replay[j] = normalize_fraction_units(replay[j]+coefficients[i]*normalize_fraction_units(F(value)))
+    remainder = row_difference(row,vector(F, replay))
     if any(remainder[j] for j in columns):
         raise ArithmeticError('original source minor replay fails')
     free = residual['source_free_columns']
@@ -108,7 +121,7 @@ def close(started):
         raise ArithmeticError('wrong closure coefficient field')
     if any(item['selected_source_rows'] != items[0]['selected_source_rows'] for item in items):
         raise ArithmeticError('source selectors differ')
-    rows = [item['row'] for item in items]
+    rows = [normalized_row(item['row']) for item in items]
     F = rows[0].base_ring()
     fp = GF(1000003)
     def sample(f):
@@ -122,14 +135,17 @@ def close(started):
         raise ArithmeticError('expected two independent residual directions')
     minor = matrix(F, [[row[j] for j in columns] for row in rows[:2]])
     a, b = vector(F, [rows[2][j] for j in columns])*minor.inverse()
-    remainder = rows[2]-a*rows[0]-b*rows[1]
+    a,b=map(normalize_fraction_units,[a,b])
+    remainder = row_difference(row_difference(rows[2],a*rows[0]),b*rows[1])
     if any(remainder):
         raise ArithmeticError('full characteristic-zero quotient identity fails')
     if not all(any(remainder-row) for row in rows[:2]):
         raise ArithmeticError('closure weight mutation is undetectable')
-    weights = vector(F, list(items[2]['raw_base_weights']-
-        a*items[0]['raw_base_weights']-b*items[1]['raw_base_weights'])+[a, b])
-    source_weights = items[2]['source_weights']-a*items[0]['source_weights']-b*items[1]['source_weights']
+    base_weights=row_difference(row_difference(normalized_row(items[2]['raw_base_weights']),
+        a*normalized_row(items[0]['raw_base_weights'])),b*normalized_row(items[1]['raw_base_weights']))
+    weights = vector(F, list(base_weights)+[a, b])
+    source_weights = row_difference(row_difference(normalized_row(items[2]['source_weights']),
+        a*normalized_row(items[0]['source_weights'])),b*normalized_row(items[1]['source_weights']))
     report = dict(status='exact_char0_source_quotient_target_closure',
         coefficient_field='QQ(v,N)', characteristic_zero=True,
         quotient_coordinates_checked=1319, independent_quotient_columns=columns,
@@ -151,13 +167,13 @@ def readback(started):
     paths = [raw_path(i) for i in range(10)]
     target = saved(paths[-1])
     check_raw(target, 9)
-    residual = target['row'].copy()
+    residual = normalized_row(target['row'])
     mutations = 0
     for offset, (path, weight) in enumerate(zip(paths[:9], cert['raw_target_weights'])):
         item = saved(path)
         check_raw(item, offset)
         if weight:
-            residual -= weight*item['row']
+            residual = row_difference(residual,normalize_fraction_units(weight)*normalized_row(item['row']))
             mutations += int(any(item['row']))
     if (len(cert['raw_target_weights']) != 9
             or cert['selected_source_rows'] != source['report']['selected_rows']):
@@ -167,8 +183,8 @@ def readback(started):
     for (i,j), value in source['source_rows'].dict().items():
         weight = selected.get(i, F.zero())
         if weight and value:
-            contribution[j] += weight*F(value)
-    residual -= vector(F, contribution)
+            contribution[j] = normalize_fraction_units(contribution[j]+normalize_fraction_units(weight)*normalize_fraction_units(F(value)))
+    residual = row_difference(residual,vector(F, contribution))
     if any(residual) or not mutations:
         raise ArithmeticError('original raw target/source replay fails')
     report = dict(status='independent_char0_original_target_source_replay_passed',

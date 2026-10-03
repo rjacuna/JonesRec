@@ -6039,3 +6039,21 @@ Actual born22 and concrete storedplat cup-loop umbrella integration passed
 audit uses the immutable direct-named receipt/log pair, protecting it from
 the separate controller's mutable latest checkpoint. Versions unchanged;
 final rawAhatAnn and minimality remain unproved.
+
+Root independently rehashed characteristic-zero physical offsets3/4 and
+all their input bindings. Offset4 completed in381.878s,916 nonzero entries;
+all1319 symbolic-N specialization coordinates passed. Offset5 is live
+through the shared watchdog; its loaded producer is preserved. Future
+pullbacks use immutable literal save/reload checks and normalize outgoing
+scalar units. Guarded literal publisher test passed5 mutation rejections
+and2 completed/interrupted overwrite rejections. Normalized QQ(v,N)
+source-history replay passed with one coefficient mutation rejected.
+Downstream raw-target/projection/source-closure producers now use monic
+coefficient arithmetic and literal publication; these full actual stages
+remain unrun pending physical readouts. Source elimination reached232/239.
+
+Checkpoint SourceReductionRows.redLists_eq_of_rows: Lean build8780jobs
+passed with only standard axioms; assembles individual source-row checks
+without monolithic integer reduction. Durable logs and bindings recorded
+in char0_literal_and_source_rows_checkpoint.json. Final rawAhat annihilation
+and minimality remain open. Versions remain Lean1.34.0 / solver1.33.0.

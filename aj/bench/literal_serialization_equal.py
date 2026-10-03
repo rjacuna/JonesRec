@@ -13,6 +13,19 @@ from sage.modules.free_module_element import FreeModuleElement
 from sage.rings.rational import Rational
 
 
+def atomic_literal_save(path, payload):
+    from pathlib import Path
+    from sage.all import save, load
+    path=Path(path)
+    temporary=path.with_name(path.stem+'_literal_writing.sobj')
+    if path.exists() or temporary.exists():
+        raise ValueError('preserve existing literal certificate or interrupted shard')
+    save(payload,str(temporary))
+    if not literal_equal(load(str(temporary)),payload):
+        raise ArithmeticError('literal coefficient certificate save/load differs')
+    temporary.replace(path)
+
+
 def literal_equal(a, b):
     if type(a) is not type(b):
         return False
@@ -54,7 +67,28 @@ def self_test():
     assert not literal_equal(payload, restored)
     assert not literal_equal([1], (1,))
     assert not literal_equal({1:1}, {2:1})
-    print({'literal_serialization_roundtrip': True, 'mutations_rejected': 5})
+    from tempfile import TemporaryDirectory
+    from pathlib import Path
+    from sage.all import load
+    rejections=0
+    with TemporaryDirectory() as folder:
+        destination=Path(folder)/'certificate.sobj'
+        atomic_literal_save(destination,payload)
+        assert literal_equal(load(str(destination)),payload)
+        original=destination.read_bytes()
+        try:atomic_literal_save(destination,restored)
+        except ValueError:rejections+=1
+        else:raise AssertionError('completed certificate was overwritten')
+        assert destination.read_bytes()==original
+        interrupted=Path(folder)/'interrupted.sobj'
+        shard=interrupted.with_name(interrupted.stem+'_literal_writing.sobj')
+        shard.write_bytes(b'preserved interrupted attempt')
+        try:atomic_literal_save(interrupted,payload)
+        except ValueError:rejections+=1
+        else:raise AssertionError('interrupted shard was overwritten')
+        assert shard.read_bytes()==b'preserved interrupted attempt'
+    print({'literal_serialization_roundtrip': True, 'mutations_rejected': 5,
+        'immutable_save_rejections':rejections})
 
 
 if __name__ == '__main__':

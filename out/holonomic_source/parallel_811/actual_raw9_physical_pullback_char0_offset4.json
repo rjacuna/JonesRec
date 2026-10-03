@@ -1,0 +1,35 @@
+{
+  "status": "exact_char0_physical_pullback",
+  "coefficient_field": "QQ(v,N)",
+  "physical_offset": 4,
+  "nonzero": 916,
+  "original_flux_recipes_retained": true,
+  "symbolic_N_readback_coordinates": 1319,
+  "coefficient_gcd_backend": "flat",
+  "matrix_action_backend": "flat",
+  "scalar_unit_backend": "monic_denominator",
+  "ann_all_proved": false,
+  "inputs": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_parameter_fiber_char0_v_N.sobj",
+      "sha256": "e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930",
+      "bytes": 22027927
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset3.sobj",
+      "sha256": "c25dfb3a3f21a11e24e203012839a907c1260bbef7df7dd3e1e7ca1f2b12b016",
+      "bytes": 14414461
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset4.sobj",
+      "sha256": "7797c0369ce5b5a6e4e0ef91717a4365c75995f06a36e13dafe52b96151c6260",
+      "bytes": 3638334
+    }
+  ],
+  "seconds": 381.87848900000245,
+  "artifact": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset4.sobj",
+    "sha256": "fdc9842cd960b41aecbf0d2cd98025a3bb92f7658e8da677aa897cd9470d6b4d",
+    "bytes": 37533098
+  }
+}

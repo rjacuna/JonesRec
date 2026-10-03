@@ -13,7 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT/'aj/bench')]
 from sage.all import load, matrix, vector
-from certificate_811_integrated_augmented_source_relations import origin, atomic_save
+from certificate_811_integrated_augmented_source_relations import origin
+from monic_fraction_units import normalize_fraction_units as norm
+from literal_serialization_equal import atomic_literal_save
 from certificate_811_target_source_sparse_solve import validate_origins
 
 OUT = ROOT/'out/holonomic_source/parallel_811'
@@ -45,7 +47,7 @@ def main():
         validate_origins(data['report'], origin)
         if data['report']['coefficient_field'] != 'QQ(v,N)' or data['report']['raw_content_divided']:
             raise ArithmeticError('expected unchanged characteristic-zero target')
-        rows.append(data['row'])
+        rows.append(data['row'].apply_map(norm))
         inputs.append(origin(path))
     F = rows[0].base_ring()
     if any(row.base_ring() != F for row in rows):
@@ -53,16 +55,18 @@ def main():
     scalars = [next((row[j] for j in columns if row[j]), None) for row in rows]
     if any(s is None for s in scalars):
         raise ArithmeticError('source-free target direction vanished')
-    B = matrix(F, [[row[j]/scalars[i] for j in columns] for i,row in enumerate(rows[:7])])
-    target = vector(F, [rows[-1][j]/scalars[-1] for j in columns])
+    B = matrix(F, [[norm(row[j]/scalars[i]) for j in columns] for i,row in enumerate(rows[:7])])
+    target = vector(F, [norm(rows[-1][j]/scalars[-1]) for j in columns])
     print(json.dumps(dict(stage='char0_normalized_seven_direction_solve',
         offset=args.offset, seconds=time.perf_counter()-started)), flush=True)
-    inverse = B.inverse()
+    inverse = B.inverse().apply_map(norm)
     if B*inverse != matrix.identity(F,7):
         raise ArithmeticError('exact source-free minor inverse failed')
     normalized = target*inverse
-    weights = vector(F, [scalars[-1]*normalized[i]/scalars[i] for i in range(7)])
-    residual = rows[-1]-sum((weights[i]*rows[i] for i in range(7)), vector(F,1319))
+    weights = vector(F, [norm(scalars[-1]*normalized[i]/scalars[i]) for i in range(7)])
+    residual = rows[-1]
+    for weight,row in zip(weights,rows[:7]):
+        residual=vector(F,[norm(a-weight*b) for a,b in zip(residual,row)])
     if any(residual[j] for j in free):
         raise ArithmeticError('characteristic-zero source-free projection fails')
     mutated=residual-rows[0]
@@ -74,7 +78,9 @@ def main():
         coefficient_mutations_rejected=1, nonzero=sum(bool(f) for f in residual),
         characteristic_zero=True, symbolic_target_closure_proved=False,
         ann_all_proved=False, inputs=inputs, seconds=time.perf_counter()-started)
-    atomic_save(destination, dict(row=residual, raw_base_weights=weights,
+    report['save_replay']='literal_numerators_denominators'
+    report['scalar_units']='monic_denominator'
+    atomic_literal_save(destination, dict(row=residual, raw_base_weights=weights,
         source_free_columns=free, report=report))
     report['artifact'] = origin(destination)
     destination.with_suffix('.json').write_text(json.dumps(report,indent=2)+'\n')

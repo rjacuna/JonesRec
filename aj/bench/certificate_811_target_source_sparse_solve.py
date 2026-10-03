@@ -14,23 +14,24 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'out/holonomic_source/parallel_811'
 
 
-def solve_from_history(pivots, target, zero):
+def solve_from_history(pivots, target, zero, normalize=None):
     """Return coefficients in original row order, not echelon row order."""
     work = dict(enumerate(target))
+    if normalize is None:normalize=lambda value:value
     coefficients = [zero for _ in target]
     for pivot in pivots:
-        weight = work.pop(pivot['column'], zero) / pivot['value']
+        weight = normalize(work.pop(pivot['column'], zero) / pivot['value'])
         coefficients[pivot['row']] = weight
         if weight:
             for column, value in pivot['tail'].items():
-                work[column] = work.get(column, zero) - weight * value
+                work[column] = normalize(work.get(column, zero) - weight * value)
     if any(work.values()):
         raise ArithmeticError('target has coordinates outside the pivot span')
     for pivot in reversed(pivots):
         weight = coefficients[pivot['row']]
         if weight:
             for row, factor in pivot['history']:
-                coefficients[row] -= weight * factor
+                coefficients[row] = normalize(coefficients[row] - weight * factor)
     return coefficients
 
 

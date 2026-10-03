@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'aj'), str(ROOT / 'aj/bench')]
 from sage.all import QQ, PolynomialRing, load, vector
 from certificate_811_integrated_augmented_pullback import OriginalData, ActualFiber, BornFiber
-from certificate_811_integrated_augmented_source_relations import origin, atomic_save
+from certificate_811_integrated_augmented_source_relations import origin
+from literal_serialization_equal import atomic_literal_save
+from monic_fraction_units import normalize_fraction_units
 from certificate_811_target_source_sparse_solve import validate_origins
 
 OUT = ROOT / 'out/holonomic_source/parallel_811'
@@ -50,7 +52,7 @@ def main():
         report = dict(status='exact_char0_physical_fiber', coefficient_field='QQ(v,N)',
             inputs=[origin(path) for path in data.paths], ann_all_proved=False,
             seconds=time.perf_counter()-started)
-        atomic_save(CACHE, dict(fiber_fields={k: value for k, value in fiber.__dict__.items()
+        atomic_literal_save(CACHE, dict(fiber_fields={k: value for k, value in fiber.__dict__.items()
             if k not in ['data', 'born']}, born_fields={k: value for k, value in fiber.born.__dict__.items()
             if k != 'o'}, report=report))
         report['artifact'] = origin(CACHE)
@@ -89,6 +91,7 @@ def main():
             return F(f.numerator()(v, v*N))/f.denominator()(v, v*N)
         seed = previous['row'].apply_map(shift).change_ring(F)
     row, recipe = fiber.pullback(seed)
+    row = row.apply_map(normalize_fraction_units)
     modular_path = OUT / ('actual_raw9_physical_pullback_symbolic_N_v4' +
         ('' if args.step == 1 else '_offset'+str(args.step)) + '.sobj')
     modular = load(str(modular_path))
@@ -103,12 +106,13 @@ def main():
     report = dict(status='exact_char0_physical_pullback', coefficient_field='QQ(v,N)',
         physical_offset=args.step, nonzero=sum(bool(f) for f in row),
         original_flux_recipes_retained=True, symbolic_N_readback_coordinates=1319,
+        serialization_replay='literal_numerators_denominators',
         coefficient_gcd_backend='flat' if args.flat_gcd else 'default',
         matrix_action_backend='flat' if args.flat_matrix_action else 'default',
         scalar_unit_backend='monic_denominator' if args.flat_matrix_action else 'default',
         ann_all_proved=False, inputs=inputs+[origin(modular_path)],
         seconds=time.perf_counter()-started)
-    atomic_save(destination, dict(row=row, recipe=recipe, report=report))
+    atomic_literal_save(destination, dict(row=row, recipe=recipe, report=report))
     report['artifact'] = origin(destination)
     destination.with_suffix('.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report), flush=True)

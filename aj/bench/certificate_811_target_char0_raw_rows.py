@@ -13,7 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'aj'), str(ROOT / 'aj/bench')]
 from sage.all import QQ, PolynomialRing, load, vector
-from certificate_811_integrated_augmented_source_relations import origin, atomic_save
+from certificate_811_integrated_augmented_source_relations import origin
+from monic_fraction_units import normalize_fraction_units
+from literal_serialization_equal import atomic_literal_save
 from certificate_811_target_source_sparse_solve import validate_origins
 from certificate_811_target_char0_pullback import row_path, preserve
 
@@ -37,7 +39,7 @@ def raw_weights(P, literal, offset):
         a = min((key[0] for key in terms), default=0)
         b = min((key[1] for key in terms), default=0)
         numerator = P({(i-a, j-b): c for (i, j), c in terms.items()})
-        weights.append(F(numerator)*v**a*N**b)
+        weights.append(normalize_fraction_units(F(numerator)*v**a*N**b))
     return vector(F, weights)
 
 
@@ -76,7 +78,8 @@ def main():
             raw_content_divided=False, symbolic_N_readback_weights=14,
             ann_all_proved=False, inputs=[origin(rawpath), origin(modular_path)],
             seconds=time.perf_counter()-started)
-        atomic_save(destination, dict(raw_weights14=weights, report=report))
+        report['save_replay']='literal_numerators_denominators'
+        atomic_literal_save(destination, dict(raw_weights14=weights, report=report))
         report['artifact'] = origin(destination)
         destination.with_suffix('.json').write_text(json.dumps(report, indent=2)+'\n')
         print(json.dumps(report), flush=True)
@@ -88,7 +91,7 @@ def main():
             continue
         step = i+d
         if step == 0:
-            row[0] += weight
+            row[0] = normalize_fraction_units(row[0]+weight)
         else:
             path = row_path(step)
             data = load(str(path))
@@ -96,7 +99,8 @@ def main():
             if data['report']['physical_offset'] != step:
                 raise ArithmeticError('physical readout offset mismatch')
             inputs.append(origin(path))
-            row += weight*data['row']
+            row = vector(F,[normalize_fraction_units(a+weight*normalize_fraction_units(b))
+                for a,b in zip(row,data['row'])])
         print(json.dumps(dict(stage='char0_raw_readout_added', target_offset=i,
             physical_offset=step, seconds=time.perf_counter()-started)), flush=True)
     if row.apply_map(specialize).change_ring(G) != modular['row']:
@@ -106,7 +110,9 @@ def main():
         raw_content_divided=False, symbolic_N_readback_coordinates=1319,
         ann_all_proved=False, inputs=inputs+[origin(modular_path)],
         seconds=time.perf_counter()-started)
-    atomic_save(destination, dict(row=row, raw_weights14=weights, report=report))
+    report['save_replay']='literal_numerators_denominators'
+    report['scalar_units']='monic_denominator'
+    atomic_literal_save(destination, dict(row=row, raw_weights14=weights, report=report))
     report['artifact'] = origin(destination)
     destination.with_suffix('.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report), flush=True)
