@@ -1,5 +1,27 @@
 # Notes
 
+## Actual physical coupled color decomposition (2026-10-03)
+
+PhysicalCoupledColorDecomposition811 splits the actual next-color coupled174
+physical coordinate into the old second-index box acted on by the original
+nested firstC44 row, plus the genuine new second face. It then binds that
+face to the independently proved rational coefficient and actual old terminal12
+source. All genuine first-created children are retained. Serialization uses
+an exact finite equivalence to the original44-coordinate layout. The formal
+Jones specialization proves genericity/transcendence internally; only k3<=n
+remains. Every natural color, including zero, is covered without a source law,
+source-zero, coefficient identity, or Ann premise.
+
+Seven fresh signatures/axioms are standard-only; the standalone build passes
+9227 jobs; the verified umbrella passes9907 jobs. Fixture:
+8_11_physical_color_decomposition_kernel_checkpoint.json.
+This proves the real color-box decomposition, not the remaining second-index
+telescope of its old-box sum. Original local17 coefficient classes and the
+canonical primitive top must still be kernel-bound before claiming the complete
+physical e0 pullback; final thirteen-transition closure and Ann remain open.
+No release/version increment is made.
+
+
 ## Diagonal comparison-to-source assembly (2026-10-03)
 
 BornDiagonalAssembly811 uses the independently proved actual eleven-to-eight

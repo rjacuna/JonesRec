@@ -579,3 +579,4 @@ import JonesRec.Holonomic.DominantExponentGuard
 
 import JonesRec.Holonomic.BornDiagonalCompact811
 import JonesRec.Holonomic.BornDiagonalAssembly811
+import JonesRec.Holonomic.PhysicalCoupledColorDecomposition811
