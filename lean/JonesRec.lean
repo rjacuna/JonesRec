@@ -705,3 +705,10 @@ import JonesRec.Skein.K811CapCirculation
 import JonesRec.Skein.K811RaisingReadoutAll
 import JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Actual
 import JonesRec.Ore.Check.K811.Jones113Color11Split.Actual
+import JonesRec.Holonomic.ThirdSourceTensorSparseCanonical811
+import JonesRec.Holonomic.ThirdSourceTensorStructuralOmissions811
+import JonesRec.Holonomic.ThirdSourceTensorR1C1Literal811
+import JonesRec.Holonomic.ThirdSourceTensorConstantFamily811
+import JonesRec.Holonomic.ThirdSourceTensorWeightLiteral811
+import JonesRec.Skein.K811FusionCirculation
+import JonesRec.Skein.K811PeripheralOrdering

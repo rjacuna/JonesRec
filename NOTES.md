@@ -6958,3 +6958,9 @@ numerator/denominator literals against the immutable packet and rehashed
 the new literal and fresh unchangedWeightPilot compiled outputs/audits.
 Original-weight coefficient coordinates closed:4/111 (R1C1,R5C9,R6C9,
 R20C11). This count is coefficient coordinates, not completedsourcefamilies.
+
+The new actual sparse source matrices, structural omissions, original
+coefficient literals/Fin3family, and full two-channel/ordered-meridian skein
+readouts now import together in the verified umbrella. A single guarded
+Lean process compiled the expanded umbrella successfully (exit0). Draft
+color12/residual and raw13 exterior elimination remain excluded.
