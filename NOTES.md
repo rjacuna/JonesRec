@@ -6786,3 +6786,14 @@ The parser now handles line wrapping while requiring the exact standard
 axiom set; six invalid-log mutations were rejected. Root independently
 rehashed all four sources, proposals, oleans and logs. Colors11/12 resumed
 in a new controller; the final concrete residual theorem remains pending.
+
+### Color11 kernel memory stop; unchanged obligations split (2026-10-04)
+
+Color11's monolithic gate stopped with exit86 at6484665296 family physical
+bytes, zero added swap. Its failed log/status are preserved; color12 was
+not started. Root exported a separate Data, Initial, eight Step and Actual
+module certificate and verified that all nine table definitions and eleven
+theorem bodies match the original exporter byte-for-byte. A new controller
+checks one module per guarded compiler, preserving logs and stopping on
+every failure. This changes proof packaging, not the mathematical claims,
+and no split certificate or residual result is counted before kernel gates.
