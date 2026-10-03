@@ -5685,3 +5685,17 @@ for every sequence, so the corresponding final prefix obligation can avoid
 Jones-value evaluation after literal kernel replay. Small sign/index tests
 passed for Q-q and a negative-exponent shift. The actual457100-term run is
 queued through the guard; no prefix length or Lean proof is yet asserted.
+
+Actual class/source continuation (2026-10-04): the complete order2/class7
+leaf passed, and root rehashed all eight order2 source/matrix receipts and
+checked every final class_excluded standard-only audit. This completes
+all eight class leaves of that order, bringing the overall total to8/87
+(79 remaining), but shared large-orbit irreducibility, window divisibilities,
+actual Jones sample binding and final minimality are still open. Class7
+guard peak was6,039,546,488 bytes, with no additional swap. The controller
+was stopped after this success before admitting larger unsplit leaves.
+Dense born row6 also passed its9280-job build and final actual source
+audit, raising actual born relations to15/22. Its scoped guard/strict/
+terminal/assembly closure is checkpointed below; umbrella integration is
+queued. The first modular target solve is now observed actually running,
+rather than merely queued behind a kernel leaf.
