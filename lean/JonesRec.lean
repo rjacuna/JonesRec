@@ -553,6 +553,9 @@ import JonesRec.Holonomic.TargetClosureTerminalSources811
 import JonesRec.Holonomic.TargetClosureBornPrimitive811
 import JonesRec.Holonomic.TargetClosureBornSource811
 import JonesRec.Holonomic.TargetClosureBornLinear10_811
+import JonesRec.Holonomic.TargetClosureBornDiagonalLinear811
+import JonesRec.Holonomic.TargetClosureBornZeroScalar811
+import JonesRec.Holonomic.TargetClosureBornDiagonalZero811
 import JonesRec.Holonomic.PhysicalFirstLiteral811
 import JonesRec.Holonomic.BornPhysicalLiteral811
 import JonesRec.Holonomic.PhysicalSecondCreatedRational811

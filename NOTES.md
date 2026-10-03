@@ -5374,3 +5374,14 @@ Their being source-free is exact; the target rank7 is sampled and must not
 be called a symbolic rank theorem. These coordinates may constrain the
 companion coefficients before the expensive239-row source projection,
 leaving fewer source-dependent directions to reconstruct and replay.
+
+Born-bank checkpoint advanced to12/22: the six diagonal linear channels
+[2,3,7,8,9,10] reuse the row10 scalar leaves, and the corresponding six
+zero-resonance channels have separately checked strict/contracted terminal
+identities. TargetClosureBornDiagonalLinear811 and
+TargetClosureBornDiagonalZero811 bind all twelve to actual finite sources
+at every natural color. Fresh import audit passed standard-only. The
+independent reader compares full55/11/11 vectors, exact sparse schemas,
+primitive/lower/upper expressions and rejects72 mutations. Dense rows
+[0,1,4,5,6,11,12,15,16,17] remain unbound; these source relations do not
+themselves prove the target annihilation theorem.
