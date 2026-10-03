@@ -1,0 +1,463 @@
+{
+  "schema": "JonesRec.actual.characteristic.zero.coupled.source.checkpoint.v1",
+  "raw_target": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "raw_rows": 457100,
+    "order": 13,
+    "shift_convention": "F(n)=J(n+1)"
+  },
+  "artifacts": {
+    "second_zero": {
+      "producer": "aj/bench/certificate_811_integrated_second_source_char0.py",
+      "artifact_path": "out/holonomic_source/parallel_811/actual_integrated_second_source_char0_zero.json",
+      "artifact_sha256": "56b91b31ef77c1278dde2ca028805394a6c8f0452ecade57924e4b86e3e8e2ee",
+      "summary": {
+        "status": "actual_second_source_char0_constraint_replayed",
+        "stage": "zero",
+        "source_dimension": 44,
+        "exact_original_kernel_coordinate_replays": 968,
+        "exact_constraint_rank": 22,
+        "explicit_two_sided_inverse_and_full_generator_coverage": true,
+        "characteristic_zero": true,
+        "natural_guard_proofs_complete": false,
+        "ann_all_proved": false
+      },
+      "resource": {
+        "default_memory_guard": true,
+        "status_path": "out/memory_guard.jsonl.2d2fa091-dcef-415a-99f4-efc2378f01e9.status.json",
+        "peak_family_physical_footprint_bytes": 273482856,
+        "swap_growth_bytes": 0
+      },
+      "binary_artifact_path": "out/holonomic_source/parallel_811/actual_integrated_second_source_char0_zero.sobj",
+      "binary_artifact_sha256": "04002ead12a70d806722d40257237cba9d3bf9e963bc41aabaaf12adf97dd8ef"
+    },
+    "second_self": {
+      "producer": "aj/bench/certificate_811_integrated_second_source_char0.py",
+      "artifact_path": "out/holonomic_source/parallel_811/actual_integrated_second_source_char0_self.json",
+      "artifact_sha256": "1069c30d022b15df5f0312040f11d8516084a9a3161ca170c253d824e22dd028",
+      "summary": {
+        "status": "actual_second_source_char0_constraint_replayed",
+        "stage": "self",
+        "source_dimension": 44,
+        "exact_original_kernel_coordinate_replays": 0,
+        "exact_constraint_rank": 44,
+        "explicit_two_sided_inverse_and_full_generator_coverage": true,
+        "characteristic_zero": true,
+        "natural_guard_proofs_complete": false,
+        "ann_all_proved": false
+      },
+      "resource": {
+        "default_memory_guard": true,
+        "status_path": "out/memory_guard.jsonl.4df82d26-cda9-4c74-971e-43ad42f1caef.status.json",
+        "peak_family_physical_footprint_bytes": 276153424,
+        "swap_growth_bytes": 0
+      },
+      "binary_artifact_path": "out/holonomic_source/parallel_811/actual_integrated_second_source_char0_self.sobj",
+      "binary_artifact_sha256": "2a28bcbeff4444132bb52c3566a3945e3c47dd570a3728799782e64f9756a8f5"
+    },
+    "second_linear": {
+      "producer": "aj/bench/certificate_811_integrated_second_source_char0.py",
+      "artifact_path": "out/holonomic_source/parallel_811/actual_integrated_second_source_char0_linear.json",
+      "artifact_sha256": "e1bf04e4582a84bd5e926754f19c4141da702b79e068019cc1d380f1e9b27779",
+      "summary": {
+        "status": "actual_second_source_char0_constraint_replayed",
+        "stage": "linear",
+        "source_dimension": 44,
+        "exact_original_kernel_coordinate_replays": 1056,
+        "exact_constraint_rank": 20,
+        "explicit_two_sided_inverse_and_full_generator_coverage": true,
+        "characteristic_zero": true,
+        "natural_guard_proofs_complete": false,
+        "ann_all_proved": false
+      },
+      "resource": {
+        "default_memory_guard": true,
+        "status_path": "out/memory_guard.jsonl.c6678cbc-460a-4bb7-ab44-12edfb1ef6b5.status.json",
+        "peak_family_physical_footprint_bytes": 273400936,
+        "swap_growth_bytes": 0
+      },
+      "binary_artifact_path": "out/holonomic_source/parallel_811/actual_integrated_second_source_char0_linear.sobj",
+      "binary_artifact_sha256": "71faa93a9928ba2d62c898121f6adb9b2b4c9ffcafbd889bfceec5c5f6b71882"
+    },
+    "second_chart": {
+      "producer": "aj/bench/certificate_811_integrated_second_source_char0.py",
+      "artifact_path": "out/holonomic_source/parallel_811/actual_integrated_second_source_char0_chart.json",
+      "artifact_sha256": "76274d71b96244b9492951fd11dd24018b9bc5779f7d6228125ee4cd897181fe",
+      "summary": {
+        "status": "actual_second_full_source_chart_char0_replayed",
+        "source_dimension": 44,
+        "ambient_classes": 176,
+        "exact_relation_rank": 46,
+        "quotient_dimension": 130,
+        "kernel_dimensions": {
+          "zero": 22,
+          "self": 0,
+          "linear": 24
+        },
+        "exact_original_coordinate_replays": 7744,
+        "explicit_two_sided_inverse_and_full_generator_coverage": true,
+        "unused_self_rank_witness_not_used_in_projection": true,
+        "characteristic_zero": true,
+        "natural_guard_proofs_complete": false,
+        "raw_target_reduction_complete": false,
+        "ann_all_proved": false
+      },
+      "resource": {
+        "default_memory_guard": true,
+        "status_path": "out/memory_guard.jsonl.f1b4ffef-ec25-467a-9c44-533d6927e60b.status.json",
+        "peak_family_physical_footprint_bytes": 280085584,
+        "swap_growth_bytes": 0
+      },
+      "binary_artifact_path": "out/holonomic_source/parallel_811/actual_integrated_second_source_char0_chart.sobj",
+      "binary_artifact_sha256": "cd092c82c302064df5cabadfe7fda9c90e58c4e77673105a58995ef87c1bec97"
+    },
+    "third_source174": {
+      "producer": "aj/bench/certificate_811_integrated_third_source_char0.py",
+      "artifact_path": "out/holonomic_source/parallel_811/actual_integrated_third_source_char0.json",
+      "artifact_sha256": "acc0a1760d6773e2033fde54a47ea44a811ef5ba1467e04a225400514a58dc31",
+      "summary": {
+        "status": "actual_third_coupled_source_char0_replayed",
+        "completed_rows": 130,
+        "complete": true,
+        "source_dimensions": [
+          130,
+          32,
+          12
+        ],
+        "exact_original44_rational_source_replays": 130,
+        "exact_actualn2_fiber_coefficient_comparisons": 23788,
+        "profiles": {
+          "quotient130": {
+            "nonzero_entries": 2088,
+            "numerator_max_degrees": [
+              25,
+              18,
+              5
+            ],
+            "denominator_max_degrees": [
+              32,
+              20,
+              5
+            ],
+            "max_numerator_terms": 39,
+            "max_denominator_terms": 116
+          },
+          "negative_lower32": {
+            "nonzero_entries": 420,
+            "numerator_max_degrees": [
+              31,
+              20,
+              4
+            ],
+            "denominator_max_degrees": [
+              36,
+              22,
+              5
+            ],
+            "max_numerator_terms": 48,
+            "max_denominator_terms": 116
+          },
+          "positive_terminal12": {
+            "nonzero_entries": 315,
+            "numerator_max_degrees": [
+              39,
+              28,
+              3
+            ],
+            "denominator_max_degrees": [
+              42,
+              26,
+              4
+            ],
+            "max_numerator_terms": 69,
+            "max_denominator_terms": 224
+          },
+          "lower32": {
+            "nonzero_entries": 72,
+            "numerator_max_degrees": [
+              14,
+              10,
+              3
+            ],
+            "denominator_max_degrees": [
+              20,
+              12,
+              4
+            ],
+            "max_numerator_terms": 6,
+            "max_denominator_terms": 33
+          },
+          "terminal12": {
+            "nonzero_entries": 18,
+            "numerator_max_degrees": [
+              14,
+              8,
+              3
+            ],
+            "denominator_max_degrees": [
+              14,
+              6,
+              3
+            ],
+            "max_numerator_terms": 4,
+            "max_denominator_terms": 12
+          }
+        },
+        "added_transport_denominator_factors": [
+          "-N^2 + X3",
+          "2*X3 - 1",
+          "N",
+          "v",
+          "v*N + 1",
+          "v*N - 1",
+          "v^2*N + 1",
+          "v^2*N - 1",
+          "v^2*X3 - 1",
+          "v^3*N^2 + 1",
+          "v^3*N^2 - 1",
+          "v^4*N^2 - v^2 + 1",
+          "v^4*N^2*X3 - 1",
+          "v^4*N^4 - v^2*N^2 - N^2 + 1"
+        ],
+        "source_scope": "third shift for k3<n; original source and all preproduct guards retained",
+        "canonical_terminal_product_contracted_before_evaluation": true,
+        "characteristic_zero": true,
+        "natural_guard_proofs_complete": false,
+        "kernel_source_binding_complete": false,
+        "raw_target_reduction_complete": false,
+        "ann_all_proved": false
+      },
+      "resource": {
+        "default_memory_guard": true,
+        "status_path": "out/memory_guard.jsonl.3d781a54-c0b7-4d67-a3ff-f8cc0db12bf1.status.json",
+        "peak_family_physical_footprint_bytes": 1239369648,
+        "swap_growth_bytes": 0
+      },
+      "binary_artifact_path": "out/holonomic_source/parallel_811/actual_integrated_third_source_char0.sobj",
+      "binary_artifact_sha256": "32414b8720e3063888f6ea3bb5d4d404c29f4e0d2e3efef60a7ef545e2421b91"
+    },
+    "color_source174": {
+      "producer": "aj/bench/certificate_811_integrated_third_color_char0.py",
+      "artifact_path": "out/holonomic_source/parallel_811/actual_integrated_third_color_char0.json",
+      "artifact_sha256": "dbe2b110173b809ec059edbe6f5fe8600fa0763c7b0f7b48f9a543fe10f4641b",
+      "summary": {
+        "status": "actual_coupled174_color_source_char0_replayed",
+        "completed_rows": 130,
+        "complete": true,
+        "source_dimensions": [
+          130,
+          32,
+          12
+        ],
+        "exact_original44_rational_source_replays": 130,
+        "exact_actualn2_fiber_coefficient_comparisons": 25348,
+        "profiles": {
+          "quotient130": {
+            "nonzero_entries": 3729,
+            "numerator_max_degrees": [
+              68,
+              34,
+              4
+            ],
+            "denominator_max_degrees": [
+              74,
+              38,
+              4
+            ],
+            "max_numerator_terms": 328,
+            "max_denominator_terms": 200
+          },
+          "negative_lower32": {
+            "nonzero_entries": 1080,
+            "numerator_max_degrees": [
+              71,
+              36,
+              4
+            ],
+            "denominator_max_degrees": [
+              76,
+              42,
+              4
+            ],
+            "max_numerator_terms": 365,
+            "max_denominator_terms": 254
+          },
+          "actual_upper12": {
+            "nonzero_entries": 600,
+            "numerator_max_degrees": [
+              83,
+              46,
+              3
+            ],
+            "denominator_max_degrees": [
+              81,
+              46,
+              3
+            ],
+            "max_numerator_terms": 605,
+            "max_denominator_terms": 417
+          },
+          "new_k2_terminal12": {
+            "nonzero_entries": 600,
+            "numerator_max_degrees": [
+              62,
+              32,
+              2
+            ],
+            "denominator_max_degrees": [
+              64,
+              36,
+              2
+            ],
+            "max_numerator_terms": 288,
+            "max_denominator_terms": 207
+          },
+          "lower32": {
+            "nonzero_entries": 198,
+            "numerator_max_degrees": [
+              56,
+              28,
+              2
+            ],
+            "denominator_max_degrees": [
+              57,
+              34,
+              2
+            ],
+            "max_numerator_terms": 191,
+            "max_denominator_terms": 108
+          },
+          "terminal12": {
+            "nonzero_entries": 48,
+            "numerator_max_degrees": [
+              42,
+              24,
+              1
+            ],
+            "denominator_max_degrees": [
+              49,
+              28,
+              1
+            ],
+            "max_numerator_terms": 112,
+            "max_denominator_terms": 90
+          }
+        },
+        "added_transport_denominator_factors": [
+          "-v^4*N^2 + X3",
+          "2*X3 - 1",
+          "N",
+          "X3",
+          "v",
+          "v + 1",
+          "v - 1",
+          "v*N + 1",
+          "v*N - 1",
+          "v^2*N + 1",
+          "v^2*N - 1",
+          "v^3*N + 1",
+          "v^3*N - 1",
+          "v^3*N^2 + 1",
+          "v^3*N^2 - 1",
+          "v^4*N^2 + 1",
+          "v^4*N^2 - v^2 + 1",
+          "v^4*N^2*X3 - 1",
+          "v^4*N^4 - v^2*N^2 - N^2 + 1",
+          "v^5*N^2 + 1",
+          "v^5*N^2 - 1"
+        ],
+        "source_scope": "color n to n+1 for k3<=n; every original preproduct guard retained",
+        "original_new_k1_child_in_first_color44_retained": true,
+        "actual_new_k2_term_bound_by_diagonal_terminal12": true,
+        "both_original_lower_and_canonical_upper_faces_retained": true,
+        "characteristic_zero": true,
+        "natural_guard_proofs_complete": false,
+        "kernel_source_binding_complete": false,
+        "raw_target_reduction_complete": false,
+        "ann_all_proved": false
+      },
+      "resource": {
+        "default_memory_guard": true,
+        "status_path": "out/memory_guard.jsonl.c55218ca-a2c2-4b65-9594-bec90299d655.status.json",
+        "peak_family_physical_footprint_bytes": 5271720856,
+        "swap_growth_bytes": 0
+      },
+      "binary_artifact_path": "out/holonomic_source/parallel_811/actual_integrated_third_color_char0.sobj",
+      "binary_artifact_sha256": "00f47ca5e4c487cad2f7ef4060f232ae88ada17aa870137802f17cc51b61dd8c"
+    },
+    "source_guard_cones": {
+      "producer": "aj/bench/certificate_811_integrated_third_guard_cones.py",
+      "artifact_path": "out/holonomic_source/parallel_811/actual_integrated_third_guard_cones.json",
+      "artifact_sha256": "b472a3dcf979fe7ea013d52675e5ac4effe0580e3909ddf08d2af440791ec78a",
+      "summary": {
+        "status": "actual_coupled_source_char0_guard_cone_witnesses_exported",
+        "total_factor_records": 23,
+        "all_derived_guard_cases_witnessed": true,
+        "original_preproduct_guards_remain_required": true,
+        "ann_all_proved": false
+      },
+      "resource": {
+        "default_memory_guard": true,
+        "status_path": "out/memory_guard.jsonl.2dd0373f-5c80-45ea-82a1-c84adf236156.status.json",
+        "peak_family_physical_footprint_bytes": 411862240,
+        "swap_growth_bytes": 0
+      }
+    },
+    "endpoint_provenance": {
+      "producer": "aj/bench/certificate_811_integrated_third_endpoint_provenance.py",
+      "artifact_path": "out/holonomic_source/parallel_811/actual_integrated_third_endpoint_provenance.json",
+      "artifact_sha256": "a53cee1d10bcdcafff885c76139e2ea7b1b8ffaa8c63e382ec6de6dab8a8e73c",
+      "summary": {
+        "schema": "actual.third.endpoint.original.source.recipe.v1",
+        "exact_original_integer_pair_coordinate_cross_products": 160,
+        "original_incident_selection": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11
+        ],
+        "born3_original_affine_selection": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          10,
+          11,
+          15
+        ],
+        "canonical_singular_flux_extension_not_inferred": true,
+        "kernel_source_binding_complete": false,
+        "ann_all_proved": false
+      },
+      "resource": {
+        "default_memory_guard": true,
+        "status_path": "out/memory_guard.jsonl.96b08a08-6cf1-42db-9bb9-2849339c2670.status.json",
+        "peak_family_physical_footprint_bytes": 94552568,
+        "swap_growth_bytes": 0
+      }
+    }
+  },
+  "proved_scope": "exactQQ original source coefficient identities, explicit pivot coverage, exact affine exponent guard witnesses and original endpoint fraction cross-products; actual n2 coefficient replay is a separate diagnostic",
+  "source_domains": {
+    "projection": "0<=k3<=n",
+    "third_transport": "0<=k3<n",
+    "color_transport": "n to n+1 for0<=k3<=n",
+    "third_endpoint": "source174 maps to a different true born3 k2 box; original born23 terminal and created child retained"
+  },
+  "source_independence_assumed": false,
+  "quotient_target_required_zero_independently": false,
+  "raw_target_reduction_complete": false,
+  "kernel_source_bindings_complete": false,
+  "ann_all_proved": false
+}

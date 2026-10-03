@@ -1018,3 +1018,67 @@ The seven producers and eight exact artifacts are checkpointed in
 born23-to-born3 endpoint map and created fourth source remain unchanged.
 Full characteristic-zero target reduction, all-index source/guard proofs,
 the final coupled finite-sum certificate and AnnAll remain open.
+
+### Characteristic-zero coupled source and endpoint provenance (2026-10-03)
+
+`certificate_811_integrated_second_source_char0.py` reconstructs the actual
+source-only second chart overQQ(v,N,X3), withX2 formal. The zero, self and
+linear constraint ranks are22/44/20, with kernel dimensions22/0/24.
+Every kernel coordinate and the two-sided pivot inverses and full image
+coverage replay exactly. The complete176-class chart has relation rank46,
+quotient130, and7744 literal original44 coefficient identities. The unused
+self-image rank witness addsN-1 andX3-v² denominators; it is not used in the
+actual projection or flux correction. In particular it supplies no guard at
+the legaln=0 endpoint. The final projection has only the nine factors
+2X3-1,N,v,vN±1,v²N±1,v³N²±1. Full-chart guarded runtime2.59s,
+peak280085584bytes, swap growthzero.
+
+`certificate_811_integrated_third_source_char0.py` constructs all130 rows
+of the exact third source law, retaining the negative lower32 and positive
+terminal12 faces. Every row is an original44 rational identity. All23788
+coefficients of the resulting full174 transport specialize literally to
+the retained actualn2 rational fiber. The respective maximum numerator and
+denominator degree triples in[v,N,X3] are[25,18,5]/[32,20,5] for quotient130,
+[31,20,4]/[36,22,5] for lower32 coupling and[39,28,3]/[42,26,4] for
+terminal12 coupling. Canonical upper products contract with the actual
+terminal embedding before evaluation. Guarded runtime118.84s,
+peak1239369648bytes, swap growthzero.
+
+`certificate_811_integrated_third_color_char0.py` constructs the complete
+coupled174 color law over the same field. All130 original44 rational
+identities and25348 literal actualn2 fiber coefficients replay. The original
+first color44 carries the true new-k1 child; the actual newk2=n+1 term is
+`B_new(newN²)*E_terminal(newN)*C_terminal(oldN)`. It couples to the full
+terminal12 source and retains both original finite k2 faces. The maximum
+numerator/denominator degree triples are[68,34,4]/[74,38,4] for quotient130,
+[71,36,4]/[76,42,4] for negative lower32, and[83,46,3]/[81,46,3] for actual
+upper12. The complete denominator union has21 factors, includingv⁵N²±1
+which do not occur in the four-row pilot. The731.77s guarded job finished
+without a stop, peak5271720856bytes, swap growthzero. Each completed row was
+also retained in a prefix artifact.
+
+`certificate_811_integrated_third_guard_cones.py` retains literal polynomial
+factors and exact affine-exponent witnesses for all nine projection guards
+on0<=k3<=n and all14 third-transport guards on0<=k3<n. It separates the
+frame factor2X3-1 atk3=0 fromk3>=1. Each witness has one nonzero term with
+a strict exponent gap and nonnegative gap slopes throughout its integer
+cone. These exact arithmetic witnesses preserve every original preproduct
+guard and require a separate Lean binding; they do not extend the strict
+third law to its singular endpoint.
+
+`certificate_811_integrated_third_endpoint_provenance.py` produces a compact
+portable export from the unchanged b8898f36 endpoint bridge. It retains the
+original first-basis40 integer fraction pairs, immutable full16 coordinate
+map, incident selection0/1/2/4/5/6/7/8/10/11, the four genuine child rows
+from original born3 affine coordinate15, and the literal sparse44/32/12
+endpoint embeddings and their guards. It also retains the original born3
+first basis, primitive and elimination matrices, and original source guards.
+All160 endpoint integrand fractions replay by exact integer polynomial cross
+products against the original portable source circuits. No opaque source
+binding premise or discarded coordinate is introduced. The267474-byte
+artifact hasSHA256a53cee1d10bcdcafff885c76139e2ea7b1b8ffaa8c63e382ec6de6dab8a8e73c.
+
+These are characteristic-zero source coefficient identities and arithmetic
+guard witnesses. The all-index kernel source bindings, the full coupled raw
+target reduction and AnnAll remain open. The original raw order13 operator
+and its457100 integer rows remain fixed.
