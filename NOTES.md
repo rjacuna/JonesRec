@@ -3992,3 +3992,21 @@ recipe refactor preserves the earlier checked compact module bytes, and the
 new producer reproduces its checked bridge bytes. Identifying the displayed
 uncancelled fraction with the actual field-valued matrix product is still a
 separate step. The final color assembly and all-index AhatJ=0 remain open.
+
+### Actual four-state boundary color recurrence (2026-10-03)
+
+The uncancelled transport-fraction bridge is now identified with the actual
+matrix product by quotient multiplication and polynomial normalization, without
+fragile inverse-atom rewriting. The scalar, moment and square bindings discharge
+the local row hypotheses. Born23Color811.actual_color_at proves the actual
+four-state finite-source color recurrence at every natural index, including
+the newly created boundary. Its premises are Field and QGeneric only; no
+annihilation or finite-sample hypothesis is assumed.
+
+Born23ColorTarget811 transports this actual source through arbitrary shifts
+and binds an arbitrary operator-weighted readout to its transported target
+row. This is a source identity, not a target-row-zero assertion. Twenty-seven
+fresh imported theorem audits use standard axioms only; the complete umbrella
+build passed 9254 jobs. The coupled third-source cancellation, complete stored
+raw operator kernel check and final all-index AhatJ=0 theorem remain open.
+The scoped checkpoint does not increment either release version.
