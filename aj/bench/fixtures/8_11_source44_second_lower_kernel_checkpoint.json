@@ -1,0 +1,84 @@
+{
+  "schema": "JonesRec.source44_second_lower.kernel_checkpoint.v1",
+  "dependency_checkpoint": "900c474",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/SecondSourceLower811.lean",
+      "sha256": "82c7da6315e14bd7768f64cf883e15a3d6939345674387ba414fadb6fe337caf",
+      "audited_headlines": [
+        "lower_action",
+        "actual_lower_source",
+        "actual_lower_family",
+        "mixed_incident",
+        "self_incident",
+        "actual_negative_lower",
+        "actual_incident_lower",
+        "actual_mixed_point",
+        "actual_self_point",
+        "actual_mixed_volume",
+        "actual_self_volume"
+      ]
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/SecondSourceLowerBinding811.lean",
+      "sha256": "285aab02ab0121710ddbf94cc276bd013bdb608868f90c819d61aa9f9579fe39",
+      "audited_headlines": [
+        "literal_fraction_binding",
+        "literal_denominators_ne",
+        "original_lower_binding",
+        "original_lower_guards_at",
+        "actual_original_lower"
+      ]
+    }
+  ],
+  "scoped_checks": {
+    "source": {
+      "exit_code": 0,
+      "guard_status_token": "edee6ab9-231e-4eff-9d62-966b553b60ca",
+      "peak_physical_footprint_bytes": 1252565488,
+      "swap_growth_bytes": 0
+    },
+    "binding": {
+      "exit_code": 0,
+      "guard_status_token": "227ba4ad-7ddc-4489-972f-5f70d527a897",
+      "peak_physical_footprint_bytes": 1184605088,
+      "swap_growth_bytes": 0
+    },
+    "fresh": {
+      "exit_code": 0,
+      "guard_status_token": "3e6a4df8-083b-456c-b6ce-d24b5762b6ab",
+      "peak_physical_footprint_bytes": 976001864,
+      "swap_growth_bytes": 0
+    }
+  },
+  "fresh_headline_count": 16,
+  "standard_axioms_only": true,
+  "final_signatures_inspected": true,
+  "independent_literal_readback": {
+    "schema": "JonesRec.second_source_lower.original_readback.v1",
+    "source_path": "out/holonomic_source/parallel_811/actual_integrated_third_selected_primitive_recipe_char0_rows4.json",
+    "source_sha256": "9bc9300c20193cd8c3ba1b8a6ed77e3bdc7bb74167c56d0c6bfba20a9433805e",
+    "lean_path": "lean/JonesRec/Holonomic/SecondSourceLowerBinding811.lean",
+    "lean_sha256": "285aab02ab0121710ddbf94cc276bd013bdb608868f90c819d61aa9f9579fe39",
+    "exact_literal_polynomial_count": 10,
+    "exact_original_embedding_positions": 1408,
+    "exact_original_nonzero_pointers": 56,
+    "exact_original_zero_positions": 1352,
+    "exact_retained_selectors": 32,
+    "rejected_coefficient_or_pointer_mutations": 61,
+    "all_exact": true,
+    "ann_all_proved": false
+  },
+  "domain": "Field and QGeneric v; all natural n,k3",
+  "actual_source": "source44(k2=0), all40 volumes and genuine4child",
+  "actual_retained_lower": "ThirdCoupledSource811.actualLowerFamily32, actual source44 selectors",
+  "original_embedding_shape": [
+    44,
+    32
+  ],
+  "actual_original_lower_image_complete": true,
+  "terminal12_source_image_complete": false,
+  "selected130_actual_third_transport_complete": false,
+  "no_opaque_source_image_zero_recurrence_or_ann_premise": true,
+  "ann_all_proved": false
+}

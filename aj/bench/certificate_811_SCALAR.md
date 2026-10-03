@@ -1575,3 +1575,30 @@ checked actual source44 transport; equality with the separate33 literal
 original born3 coefficients remains a sparse next binding. Fixture
 `fixtures/8_11_born3_second_actual_kernel_checkpoint.json` records this
 scope, source hash and guarded checks. All-index annihilation stays open.
+
+
+## Actual original second-lower44 to32 source image
+
+`SecondSourceLower811.actual_lower_source` proves the genuine k2=0
+source44 image from the actual negative-channel lower state. Its two
+mixed-pole identities and one self-pole identity hold pointwise in the
+first index before finite summation. All40 volume coordinates and the
+four genuine born1 children remain; the retained32 source coordinates
+are the actual original selectors.
+
+`SecondSourceLowerBinding811.actual_original_lower` uses the literal
+original44-by32 embedding. All five original fraction pairs from catalog
+381..385 are preserved. Independent source decoding matches10 literal
+polynomials, all1408 matrix positions (56 nonzero,1352 zero), and32 source
+selectors against immutable selected-primitive recipe9bc9300c...3805e,
+rejecting61 coefficient/pointer mutations. Both headline assumptions are
+only Field+QGeneric with all natural n,k3; no source-image, independently
+zero residual, recurrence or annihilation premise is used.
+
+All16 fresh imported headlines use only propext, Classical.choice and
+Quot.sound. Fixture `fixtures/8_11_source44_second_lower_kernel_checkpoint.json`
+records source/code hashes and watchdog footprints with zero added swap.
+The distinct terminal44 to12 image remains open: its pointwise44 to16
+image must additionally be constrained by the actual diagonal-color
+finite source relation. That coefficient generator is not assumed zero.
+Selected130 actual third transport and all-index annihilation remain open.
