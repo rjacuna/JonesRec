@@ -1,0 +1,241 @@
+{
+  "schema": "811.phi2.missing.six.finite.root.checkpoint.v1",
+  "pins": [
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorR11C5CommonGuard811.lean",
+      "sha256": "b0e84565ad3a2491690d9bac3c1f7d0e4cfcdf2a9e079db2b1baf68da5f14773"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorR11C5CommonGuard811.olean",
+      "sha256": "92d0dbab89604e3d5242ff5145f1ab012c4b4422100395fea25be252c4590de4"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorR11C5Arithmetic811.lean",
+      "sha256": "276a4a35d1acd6c93558dd61c1f20c63669a5759bbc677cd2043923e0262aad4"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorR11C5Arithmetic811.olean",
+      "sha256": "928dbc89c0e68131d8ebb4dd49096db4c7076989e06cf0ca1dafcc217d126fe7"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorR11C5Actual811.lean",
+      "sha256": "286dae071f67810f0caf0db2d8b1885193177ca8be5576cefafa02350a65b8ab"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorR11C5Actual811.olean",
+      "sha256": "7add9cfca26a9d53ad4817ca561b4dcbe30d4908f86335c60bb9a6a161e59381"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorTopOddSupport811.lean",
+      "sha256": "8d322cebbbe4e44b6c1b1c912b30ab3f7367423db1548d7a553b2f7a459826c8"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorTopOddSupport811.olean",
+      "sha256": "67524189b9087c814425457e48664ac27376792df017d3f0906e75b36ef98598"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorPhi2MissingFinite811.lean",
+      "sha256": "be0a0322f56a4d3cdcf86135970367834b10022ff75ee49f1b6e5d675e36fbd9"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorPhi2MissingFinite811.olean",
+      "sha256": "82151dadb07b0361fa0a7237fd0cb2130fc1951e4dda894528f11726a28d3fd7"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Numerator.lean",
+      "sha256": "5447a43984fe8f456fddf3692aa66e99432fcf2c7442d303dec8291a0e86f1fa"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Numerator.olean",
+      "sha256": "8ad161c10769fa8c7f8a1f2d1c8a61aafabfc218dc20aed2d9c78ebea91d8d99"
+    },
+    {
+      "path": "/tmp/811_R11C5_Numerator_gate.log",
+      "sha256": "c1c2494b76003cde3a7cd7473d23622a0a2e80ded0d708dabc0eec9d4384eadc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a5e2cc2f-ff34-4aac-927f-71eef826e493.status.json",
+      "sha256": "2eba47125f8bb0fbf1984e8b831bbe1279fd3b03b1ccdc758a99f86b4df983b2"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Denominator0.lean",
+      "sha256": "17b1293bbc63dccd1344451ef815b14b07b0d900f4aba6dc8ef5d618b10e9ed7"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Denominator0.olean",
+      "sha256": "ccec117e3dc3b0af127d340c1ab3400a2969512ee8196dd826feb95d1415b7d3"
+    },
+    {
+      "path": "/tmp/811_R11C5_Denominator0_gate.log",
+      "sha256": "1a82fd0f8da7b51f9fddd866e3c91c69763fb951ea15be5cb627b94e80ef332d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f3bbcbdd-1447-4564-a154-3f2496f2da88.status.json",
+      "sha256": "9f16a1b020a7a3df8604737d52317ab899aa42c4ee8b5ffc7b701f386f9775a3"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Denominator1.lean",
+      "sha256": "832a4ccf54d9771725fc959c8a465019f1a211eac5a0ee1a0f1e6e6c6e256d49"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Denominator1.olean",
+      "sha256": "34401e3dc924cb7feb62920cfe572136d261d23d065dbf4944b2826e9cab4fcc"
+    },
+    {
+      "path": "/tmp/811_R11C5_Denominator1_gate.log",
+      "sha256": "e7492bb1bd522f7ad452098f33df68f9992aae9582eaa3273da3dd0d43a4fbab"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.e111d033-8044-420b-8f3d-f6fa27aeb87b.status.json",
+      "sha256": "82ca94530bd1b11b01eefc87dc0b98e4d671e93a7c91190298ed727731d5b7d1"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Denominator2.lean",
+      "sha256": "2d10955e7a27fb578e275f73c2593c93ffb5fa7dea5d19ef9bb2ad851f17f7e8"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Denominator2.olean",
+      "sha256": "afaa3f2c2938e4b131d92e594f89c870b657cb5d88380f40b21eb1d8b72f9c90"
+    },
+    {
+      "path": "/tmp/811_R11C5_Denominator2_gate.log",
+      "sha256": "f502442d8b75afa8b1536f1d18648211638af2dc4b79e92983ab2a74254cdf87"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9b9972dc-e4cd-4176-a4fb-37733137f565.status.json",
+      "sha256": "06b0848d8c43d853bb893a20f290e21414b0ae804a9926e330b2ba5a2986f2c2"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Denominator3.lean",
+      "sha256": "e3af698a341704777a5464eeb1c6e21ad0112ca8cd55b312e0612c85fe95b0e0"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR11C5/Denominator3.olean",
+      "sha256": "12544954cdb055ded047b3eaa85c0407418b9393cc3e1d2537c5b8de3a3b6c87"
+    },
+    {
+      "path": "/tmp/811_R11C5_Denominator3_gate.log",
+      "sha256": "50e96d1450a0d6eeb1d76662d2117b0f0238ce320ec56c1f41d6e5e23d010486"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.04f75e90-038f-4177-ad35-3c2cf98f8e01.status.json",
+      "sha256": "635066681341a7f97a16053cb4d936109c9a45c15dc1fddc8fd99dba2ca762f2"
+    },
+    {
+      "path": "/tmp/811_R11C5_common_guard_gate.log",
+      "sha256": "d3cfc495e48273bc862377e92844b10f08db5bdf9ed1367a456cdce4269e52b7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.5c8285fc-d330-455f-8fe2-52290fe06bf6.status.json",
+      "sha256": "9d7fc478f79379dfa83665189f6b0c2ab1322423c0c5e82d1b10207c6f127e86"
+    },
+    {
+      "path": "/tmp/811_R11C5_arithmetic_gate1.log",
+      "sha256": "93d49a50964f6203d7149c49d8bfe41fdbbe1995357c76fd0ad1a716bb0b8dd6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.8b0fdf15-d121-404c-a3d6-2788930d5df4.status.json",
+      "sha256": "e9bca3e9341aaa6d4546a83499dd55ed860410d5db1b708bb73ed1e1beae4873"
+    },
+    {
+      "path": "/tmp/811_R11C5_actual_gate2.log",
+      "sha256": "202996bc4d3111bc09c18f5e06714add5cc47548104e7f13727b016d09a01043"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.99d61897-bb1c-4913-af3d-92e2890441b5.status.json",
+      "sha256": "c199a0075ca45030efcc72600a2830cd71e00abf9055edfcf3b1755021d91df2"
+    },
+    {
+      "path": "/tmp/811_third_top_odd_support_gate2.log",
+      "sha256": "dd06d39ce93eb6a7f594e399b5f7381e11967930cbffa48614148f865a1d9774"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.49bed41a-c09a-45fc-bd92-b2175c118828.status.json",
+      "sha256": "bcd53aab94345b0347b6fdae3d48068fbdedc22e01932ecf97a3f6a35113308c"
+    },
+    {
+      "path": "/tmp/811_phi2_missing_finite_gate3.log",
+      "sha256": "885183520a44a24b9aae3a2b504839f07bb0fbfc599d6ccd7d82b9f66685c969"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.eb7f32aa-81e8-4c87-a05d-33f65a54fc6c.status.json",
+      "sha256": "69f38808506b916e4df3e8f55ce4ab4e7c0fac5eba45b35b0a499b39a68ebc8c"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_integrated_third_core_common_denominators_R11C5.json",
+      "sha256": "7dce288eb554f870f4afc2cee25773e1664be4564f9a13dfb98ee0411b1b0f7c"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_integrated_third_core_R11C5_common_factor.json",
+      "sha256": "1426f49d10d78da949232623be96fdf41cdca3b47a3e22309a7a9a3f4e1359fd"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_integrated_third_core_R11C5_polynomial_leaves_kernel_gate.json",
+      "sha256": "ef4665f0077852b29ece01c8ffd4abb1754e6bbab08f0263b4a02831173ed0ce"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_integrated_third_R11C5_sixfold_readback.json",
+      "sha256": "723eaca856955ac52971df206738405d306d77d94a4c10fe2701adec4e538d87"
+    },
+    {
+      "path": "aj/bench/certificate_811_third_core_common_factor.py",
+      "sha256": "471d94ead0ba0446cb98f66d9fdc6a3eb647c8692199f6a26d0c290365cc1090"
+    },
+    {
+      "path": "aj/bench/certificate_811_R11C5_assembly_lean.py",
+      "sha256": "8785961c718268f5ef0afd103513559da1f302805a603024c119b6619d12b9f1"
+    },
+    {
+      "path": "aj/bench/certificate_811_R11C5_sixfold_readback.py",
+      "sha256": "d12323653d66fbe74c2ebbd2e01b0a9b5fe8ea4cfb3b08320daaf1926a3c293e"
+    }
+  ],
+  "durable_logs": [
+    {
+      "path": "out/holonomic_source/parallel_811/811_R11C5_Numerator_gate_root_checked.log",
+      "sha256": "c1c2494b76003cde3a7cd7473d23622a0a2e80ded0d708dabc0eec9d4384eadc"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_R11C5_Denominator0_gate_root_checked.log",
+      "sha256": "1a82fd0f8da7b51f9fddd866e3c91c69763fb951ea15be5cb627b94e80ef332d"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_R11C5_Denominator1_gate_root_checked.log",
+      "sha256": "e7492bb1bd522f7ad452098f33df68f9992aae9582eaa3273da3dd0d43a4fbab"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_R11C5_Denominator2_gate_root_checked.log",
+      "sha256": "f502442d8b75afa8b1536f1d18648211638af2dc4b79e92983ab2a74254cdf87"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_R11C5_Denominator3_gate_root_checked.log",
+      "sha256": "50e96d1450a0d6eeb1d76662d2117b0f0238ce320ec56c1f41d6e5e23d010486"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_R11C5_common_guard_gate_root_checked.log",
+      "sha256": "d3cfc495e48273bc862377e92844b10f08db5bdf9ed1367a456cdce4269e52b7"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_R11C5_arithmetic_gate1_root_checked.log",
+      "sha256": "93d49a50964f6203d7149c49d8bfe41fdbbe1995357c76fd0ad1a716bb0b8dd6"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_R11C5_actual_gate2_root_checked.log",
+      "sha256": "202996bc4d3111bc09c18f5e06714add5cc47548104e7f13727b016d09a01043"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_third_top_odd_support_gate2_root_checked.log",
+      "sha256": "dd06d39ce93eb6a7f594e399b5f7381e11967930cbffa48614148f865a1d9774"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_phi2_missing_finite_gate3_root_checked.log",
+      "sha256": "885183520a44a24b9aae3a2b504839f07bb0fbfc599d6ccd7d82b9f66685c969"
+    }
+  ],
+  "standard_only_axiom_reports": 13,
+  "actual_coefficient_balances": 25,
+  "all_six_actual_finite_identities": true,
+  "source_zero_or_ann_premises": false,
+  "future_phi2_transport_proved": false,
+  "ann_all_proved": false
+}

@@ -7572,3 +7572,12 @@ No face vanishing, Ann or savedM174 coefficient alias assumption is used.
 All3 endpoints standard-only; immutable successful source/olean/log/guard
 pins retained. This closes actual face-coordinate semantics for both
 phi1/phi2 source identities; saved matrix alias comparisons remain open.
+
+Six missing second-moment finite source identities now kernel-check for
+actual odd source rows, with retained actualQuotient130 third moments and
+both true primitive faces. R11C5 odd coefficient balances close six
+original coordinates11/5,12/7,13/15,14/17,15/19,16/21: original scoped
+coefficient coverage25/111. Root verified47 pins and13 standard-only
+endpoints. The five bounded arithmetic leaves, original common-factor
+guard and singleton odd-row support are included. No Ann/sourcezero law
+premise; future phi2 transport and full174 transport remain separate.

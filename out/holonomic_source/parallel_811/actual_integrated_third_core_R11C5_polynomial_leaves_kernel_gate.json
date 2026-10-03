@@ -1,0 +1,47 @@
+{
+  "leaves": [
+    {
+      "label": "Numerator",
+      "exit_code": 0,
+      "source_sha256": "5447a43984fe8f456fddf3692aa66e99432fcf2c7442d303dec8291a0e86f1fa",
+      "olean_sha256": "8ad161c10769fa8c7f8a1f2d1c8a61aafabfc218dc20aed2d9c78ebea91d8d99",
+      "log": "/tmp/811_R11C5_Numerator_gate.log",
+      "log_sha256": "c1c2494b76003cde3a7cd7473d23622a0a2e80ded0d708dabc0eec9d4384eadc"
+    },
+    {
+      "label": "Denominator0",
+      "exit_code": 0,
+      "source_sha256": "17b1293bbc63dccd1344451ef815b14b07b0d900f4aba6dc8ef5d618b10e9ed7",
+      "olean_sha256": "ccec117e3dc3b0af127d340c1ab3400a2969512ee8196dd826feb95d1415b7d3",
+      "log": "/tmp/811_R11C5_Denominator0_gate.log",
+      "log_sha256": "1a82fd0f8da7b51f9fddd866e3c91c69763fb951ea15be5cb627b94e80ef332d"
+    },
+    {
+      "label": "Denominator1",
+      "exit_code": 0,
+      "source_sha256": "832a4ccf54d9771725fc959c8a465019f1a211eac5a0ee1a0f1e6e6c6e256d49",
+      "olean_sha256": "34401e3dc924cb7feb62920cfe572136d261d23d065dbf4944b2826e9cab4fcc",
+      "log": "/tmp/811_R11C5_Denominator1_gate.log",
+      "log_sha256": "e7492bb1bd522f7ad452098f33df68f9992aae9582eaa3273da3dd0d43a4fbab"
+    },
+    {
+      "label": "Denominator2",
+      "exit_code": 0,
+      "source_sha256": "2d10955e7a27fb578e275f73c2593c93ffb5fa7dea5d19ef9bb2ad851f17f7e8",
+      "olean_sha256": "afaa3f2c2938e4b131d92e594f89c870b657cb5d88380f40b21eb1d8b72f9c90",
+      "log": "/tmp/811_R11C5_Denominator2_gate.log",
+      "log_sha256": "f502442d8b75afa8b1536f1d18648211638af2dc4b79e92983ab2a74254cdf87"
+    },
+    {
+      "label": "Denominator3",
+      "exit_code": 0,
+      "source_sha256": "e3af698a341704777a5464eeb1c6e21ad0112ca8cd55b312e0612c85fe95b0e0",
+      "olean_sha256": "12544954cdb055ded047b3eaa85c0407418b9393cc3e1d2537c5b8de3a3b6c87",
+      "log": "/tmp/811_R11C5_Denominator3_gate.log",
+      "log_sha256": "50e96d1450a0d6eeb1d76662d2117b0f0238ce320ec56c1f41d6e5e23d010486"
+    }
+  ],
+  "actual_source_binding_complete": false,
+  "common_denominator_nonzero_still_required": true,
+  "ann_all_proved": false
+}
