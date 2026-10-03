@@ -5872,3 +5872,16 @@ finite helper still requires the independently checked canonical coefficient
 and canceled upper identities; it is not a completed88-row source bank.
 These verified modules are checkpointed without the unverified child,
 diagonal, canceled or canonical modules.
+
+Root independently rehashed all20 dense born strict/terminal source files
+against their passed kernel receipts, covering all220 coefficient
+coordinates. Actual source binding remains16/22; coefficient coverage
+alone does not close the six remaining guarded assemblies.
+
+The original-row modular closure replay completed, verifying all1319
+coordinates against the10 immutable original target rows and full original
+source bank, without using elimination histories; nine target-weight
+mutations are detectable. It still explicitly reports characteristic_zero
+and lean_ann_proved false. The checkpoint refresher now validates this
+receipt and all its input hashes; its guarded refresh is queued.
+Versions remain Lean1.34.0/solver1.33.0. Both final8_11 theorems remain open.

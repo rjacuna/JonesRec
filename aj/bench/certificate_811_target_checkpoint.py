@@ -125,6 +125,28 @@ def main():
             entry['full_inverse_formed'] or entry['coefficient_mutations_rejected']<1):
             raise ArithmeticError('incomplete sparse target solve replay')
         solved.append(dict(offset=offset,artifact=item,nonzero_remainder=entry['nonzero']))
+    modular_closure = None
+    modular_readback = None
+    closure_path = OUT/'actual_raw9_source_sparse_target_closure.sobj'
+    if closure_path.with_suffix('.json').exists():
+        modular_closure,entry = checked_artifact(closure_path)
+        if (entry['coefficient_field'] != 'GF(1000003)(N)' or entry['characteristic_zero']
+                or entry['quotient_coordinates_checked'] != 1319
+                or entry['closure_coefficient_mutations_rejected'] < 2 or entry['lean_ann_proved']):
+            raise ArithmeticError('incomplete modular source-quotient closure')
+    readback_path = OUT/'actual_raw9_source_sparse_target_closure_readback.json'
+    if readback_path.exists():
+        entry = json.loads(readback_path.read_text())
+        if (modular_closure is None or entry['coefficient_field'] != 'GF(1000003)(N)'
+                or entry['characteristic_zero'] or entry['coordinates_checked'] != 1319
+                or not entry['original_raw_target_replayed'] or not entry['raw_scalar_contents_retained']
+                or entry['elimination_histories_used'] or entry['lean_ann_proved']):
+            raise ArithmeticError('incomplete independent original-row replay')
+        for saved in entry['inputs']:
+            current = artifact(Path(saved['path']))
+            if current['sha256'] != saved['sha256'] or current['bytes'] != saved['bytes']:
+                raise ArithmeticError('independent replay input changed')
+        modular_readback = artifact(readback_path)
     data.update(source_row_shards=shards,completed_third_source_rows=sum(DIMS.values()),
         complete_external_source_rows=242,physical_readouts=physical,raw_target_readouts=raw_targets,
         fresh_closure_probes=dict(artifact=probe_artifact,specializations=report['specializations'],
@@ -135,7 +157,9 @@ def main():
         symbolic_modular_sparse_elimination=sparse,characteristic_zero_sparse_elimination=rational_sparse,
         characteristic_zero_physical_fiber=char0_fiber,characteristic_zero_physical_readouts=char0_physical,
         characteristic_zero_raw_weights=char0_weights,characteristic_zero_raw_target_readouts=char0_targets,
-        symbolic_modular_sparse_target_solves=solved)
+        symbolic_modular_sparse_target_solves=solved,
+        symbolic_modular_source_quotient_closure=modular_closure,
+        symbolic_modular_original_row_readback=modular_readback)
     DEST.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps(dict(source_rows=242,physical_offsets=len(physical),raw_target_offsets=len(raw_targets),
         fresh_specializations=len(report['specializations']),ann_all_proved=False)))
