@@ -5640,3 +5640,8 @@ remaining larger66-dimensional/d220 witness leaves require bounded chunk
 or point modules or packed transitions rather than blindly scaling this
 near-cap compilation. Existing WitnessComp.toMat_mulL and packed matrix
 checks provide the bridge without changing the mathematical search.
+
+After class6 released the lane, source elimination advanced to224/239
+modular pivots and128/239 exact QQ(v,N) pivots. The hash-bound source
+checkpoint has been refreshed from these completed artifacts. Neither
+the final target solves nor characteristic-zero closure is yet claimed.

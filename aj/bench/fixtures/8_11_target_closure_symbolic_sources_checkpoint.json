@@ -1066,6 +1066,36 @@
         "bytes": 623058
       },
       "remaining_nonzero": 1052
+    },
+    {
+      "start": 176,
+      "end": 192,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step192.sobj",
+        "sha256": "8c168ce4a6616b212c42be591c502d4d1493e4b1cde6ab5d502541b154238160",
+        "bytes": 629412
+      },
+      "remaining_nonzero": 749
+    },
+    {
+      "start": 192,
+      "end": 208,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step208.sobj",
+        "sha256": "d30016aeea5bb9435be8bf9ebc10c96bb02fb6d4b50f022bc5616290d1046308",
+        "bytes": 633413
+      },
+      "remaining_nonzero": 417
+    },
+    {
+      "start": 208,
+      "end": 224,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step224.sobj",
+        "sha256": "70d089360bcd19c16966bb1e4916c6a98fb0ce97c6d88ab0b04e502d78cefdc6",
+        "bytes": 633172
+      },
+      "remaining_nonzero": 148
     }
   ],
   "characteristic_zero_sparse_elimination": [
@@ -1118,6 +1148,36 @@
         "bytes": 746822
       },
       "remaining_nonzero": 2454
+    },
+    {
+      "start": 80,
+      "end": 96,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step96.sobj",
+        "sha256": "0eddbd2e6264ceeaef92ce54959c274150d588cb4b60858afe8318aca6bbb3c7",
+        "bytes": 755897
+      },
+      "remaining_nonzero": 2290
+    },
+    {
+      "start": 96,
+      "end": 112,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step112.sobj",
+        "sha256": "4ff0c386a8c4b3510584924a9fce138f4eab189a4aad4b4d606255cb5c4cc063",
+        "bytes": 759246
+      },
+      "remaining_nonzero": 2101
+    },
+    {
+      "start": 112,
+      "end": 128,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step128.sobj",
+        "sha256": "246107b23adc7e900b7545dc87f059f87c0167dea8673f92ff235a51f0819120",
+        "bytes": 783952
+      },
+      "remaining_nonzero": 1872
     }
   ]
 }
