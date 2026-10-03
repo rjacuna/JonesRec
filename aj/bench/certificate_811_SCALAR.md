@@ -1295,3 +1295,58 @@ component, so the actual first-index endpoint defect must be discharged by
 support while preserving each original single future endpoint zero. The
 complete source44 second-index law and coupled174 third-index primitive
 assembly remain open, as do color/born source cancellation and AnnAll.
+
+### Original selected primitives and bounded color shards (2026-10-03)
+
+`certificate_811_integrated_third_selected_primitive_recipe.py` exports a
+four-row characteristic-zero pilot of the original selected130 primitive.
+All176 source44 coefficient identities and the actual negative lower32 and
+positive terminal12 contractions replay. It retains sparse B row provenance,
+original M2_44, rank4 elimination, the invariant44 mask, exact original
+fraction pairs and denominator units/multiplicities. Its 1.75MB artifact has
+SHA2569bc9300c20193cd8c3ba1b8a6ed77e3bdc7bb74167c56d0c6bfba20a9433805e.
+The identity is B_i(qX3)*M3_44=T_i*B+Fl_i(qX2)*M2_44-Fl_i.
+The terminal product is contracted before evaluating X2=N².
+
+`certificate_811_integrated_first_k2_recipe.py` isolates original scalar
+incidents0/5. All128 physical first-axis flux products replay against their
+actual outside tail. Original lifted52 rows0..3/20..23 map to actual volume44
+rows0..3/16..19. Other retained first-axis flux rows are literally zero.
+The97413-byte recipe has SHA2568e2d19463e56c84cb7a4aa00b662050a220f70dfa496216bf86107667f58f8e1.
+
+`certificate_811_integrated_first_k2_flux_factors.py` proves the three
+supported bs=D*c fraction identities, with scalar supports[0,1]/[2]. It
+retains original b/bs and all strict preproduct guards, the canceled c
+fractions and their regular values at X1=N², and numerator/denominator
+factor recipes for all nonzero coefficient13 entries. Component3 is
+literally zero before evaluating the actual top-top endpoint defect; no
+division through k1=n is used. The68038-byte artifact has
+SHA256a34a216b9449668df89ad7ed6236008cb0f983a9b76b1ead97a2231a140391b7.
+The actual source44-k2 finite kernel binding is still separate work.
+
+The seven-row finite color pilot needed two additional genuine moment
+families in the larger batch: simple-zero moments and a rank12 future-pole
+primitive space. The latter retains the double-positive derivative term;
+its next-to-old primitive product is exactly zero on the actualn2/n3
+fibers. These give a1068-row candidate. The bounded zero/future pilots
+replay every actual finite color row, including true old born3 box forcing,
+its lower face and strict diagonal born23 terminal assembly.
+
+A stopped unbounded replay logged656 passed rows, but its legacy non-atomic
+prefix writer was interrupted after truncation. That serialized prefix is
+empty and supplies zero resumable rows. Its log marker is diagnostic only;
+`actual_integrated_final_color_moment_interrupted_full_run_diagnostic.json`
+preserves the correction. The smaller completed pilot artifacts are intact.
+
+The color producer now writes immutable at-most16-row shards, reads back
+each complete literal payload, and atomically commits a SHA-anchored
+manifest. Each shared-lane guard child computes at most64 new rows and
+exits at its boundary. Two16-row children explicitly validated save/load,
+orderly release and resume; the following64-row child completed17.35s.
+The checkpoint contains96 valid rows in six nonempty verified shards.
+The fixture is `fixtures/8_11_selected_primitives_atomic_color_checkpoint.json`.
+
+This is a finite Fp diagnostic for n2→n3. The complete1068-row batch,
+born3 remaining-index forcing closure, characteristic-zero color system,
+stable submodule containing the fixed raw target, initial specialization
+kernel certificates and AnnAll remain open. All457100 raw rows are fixed.
