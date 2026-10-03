@@ -36,6 +36,7 @@ def main():
     group.add_argument('--initialize', action='store_true')
     group.add_argument('--step', type=int)
     ap.add_argument('--flat-gcd', action='store_true', help='use exact flattened coefficient gcd arithmetic')
+    ap.add_argument('--flat-matrix-action', action='store_true', help='multiply rational rows in a flat three-variable field')
     args = ap.parse_args()
     started = time.perf_counter()
     if args.initialize:
@@ -71,6 +72,10 @@ def main():
     if args.flat_gcd:
         from flat_coefficient_gcd import install_flat_gcd
         install_flat_gcd(F)
+    if args.flat_matrix_action:
+        from flat_rational_matrix_action import FlatRowAction
+        fiber.row_multipliers = {fiber.K: FlatRowAction(fiber.K, trace=True),
+            fiber.born.K: FlatRowAction(fiber.born.K, trace=True)}
     inputs = [origin(CACHE)]
     if args.step == 1:
         seed = vector(F, 1319)
@@ -99,6 +104,7 @@ def main():
         physical_offset=args.step, nonzero=sum(bool(f) for f in row),
         original_flux_recipes_retained=True, symbolic_N_readback_coordinates=1319,
         coefficient_gcd_backend='flat' if args.flat_gcd else 'default',
+        matrix_action_backend='flat' if args.flat_matrix_action else 'default',
         ann_all_proved=False, inputs=inputs+[origin(modular_path)],
         seconds=time.perf_counter()-started)
     atomic_save(destination, dict(row=row, recipe=recipe, report=report))

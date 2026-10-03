@@ -1,0 +1,106 @@
+"""Exact opt-in row/matrix arithmetic in a flat three-variable fraction field.
+
+Inputs and outputs remain in the original nested coefficient field. The flat
+field is used only for arithmetic; independent certificate replay is required.
+"""
+from sage.all import PolynomialRing, matrix, vector, QQ
+import json
+import time
+
+
+class FlatRowAction:
+    def __init__(self, nested, trace=False):
+        self.K = nested
+        self.U = nested.ring()
+        self.F = self.U.base_ring()
+        self.P = self.F.ring()
+        if self.P.ngens() != 2:
+            raise ValueError('expected QQ(v,N) as the inner coefficient field')
+        self.flat_polynomials = PolynomialRing(self.P.base_ring(),
+            list(self.P.variable_names())+[self.U.variable_name()])
+        self.G = self.flat_polynomials.fraction_field()
+        self.z = self.G(self.flat_polynomials.gen(2))
+        self.matrices = {}
+        self.trace = trace
+
+    def lift_coefficient(self, c):
+        c = self.F(c)
+        def lift(p):
+            return self.flat_polynomials({tuple(e)+(0,): a for e,a in p.dict().items()})
+        return self.G(lift(c.numerator()))/self.G(lift(c.denominator()))
+
+    def lift_polynomial(self, p):
+        return sum((self.lift_coefficient(c)*self.z**i
+            for i,c in enumerate(p.list()) if c), self.G.zero())
+
+    def to_flat(self, f):
+        f = self.K(f)
+        return self.lift_polynomial(f.numerator())/self.lift_polynomial(f.denominator())
+
+    def from_flat(self, f):
+        f = self.G(f)
+        def lower(p):
+            coefficients = {}
+            for exponent, scalar in p.dict().items():
+                exponent = tuple(exponent)
+                degree = exponent[2]
+                coefficients[degree] = coefficients.get(degree, self.P.zero()) + self.P({exponent[:2]: scalar})
+            return self.U([self.F(coefficients.get(i,0)) for i in range(max(coefficients,default=-1)+1)])
+        return self.K(lower(f.numerator()))/self.K(lower(f.denominator()))
+
+    def __call__(self, row, original):
+        started = time.perf_counter()
+        def report(stage):
+            if self.trace:
+                print(json.dumps(dict(stage=stage, variable=self.U.variable_name(),
+                    rows=original.nrows(), columns=original.ncols(),
+                    seconds=time.perf_counter()-started)), flush=True)
+        if row.base_ring() != self.K:
+            raise ValueError('row has the wrong nested fraction field')
+        key = id(original)
+        cached = self.matrices.get(key)
+        report('flat_matrix_action_begin')
+        if cached is None or cached[0] is not original:
+            transformed = matrix(self.G, original.nrows(), original.ncols(),
+                {(i,j): self.to_flat(value) for (i,j),value in original.dict().items() if value}, sparse=True)
+            cached = (original, transformed)
+            self.matrices[key] = cached
+        report('flat_matrix_bound')
+        converted = vector(self.G, [self.to_flat(f) for f in row])
+        report('flat_row_bound')
+        result = converted*cached[1]
+        report('flat_row_product')
+        answer = vector(self.K, [self.from_flat(f) for f in result])
+        report('flat_row_restored')
+        return answer
+
+
+def self_test():
+    from flat_coefficient_gcd import install_flat_gcd
+    P = PolynomialRing(QQ, ['v','N'])
+    F = P.fraction_field()
+    v,n = map(F,P.gens())
+    install_flat_gcd(F)
+    checks = 0
+    for variable in ['Z','Y']:
+        U = PolynomialRing(F,variable)
+        K = U.fraction_field()
+        z = K(U.gen())
+        action = FlatRowAction(K)
+        f = (z+(v+n)/(v*n+1))/(z*z+v)
+        g = (z-v)/(z+n)
+        row = vector(K, [f,g,0])
+        data = matrix(K, [[1,z,0,f],[g,0,z,1],[0,1,1,0]])
+        expected = row*data
+        assert action.from_flat(action.to_flat(f)) == f
+        assert action(row,data) == expected
+        assert action(row,data) == expected  # replay the cached matrix
+        assert action(vector(K,3),data) == vector(K,4)
+        bad = matrix(K, data); bad[0,0] += 1
+        assert action(row,bad) != expected
+        checks += 5
+    print({'flat_matrix_action_checks': checks})
+
+
+if __name__ == '__main__':
+    self_test()

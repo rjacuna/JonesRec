@@ -4,12 +4,12 @@
     "BoundaryChannel.lean": "Actual final-pair loop and derived 6j engine matrix written; awaiting check",
     "ColoredHopf.lean": "PASS; actual encircling diagram, all-color double-crossing fusion traces, fundamental theta normalization; standard axioms only",
     "EncirclingEvaluation.lean": "PASS; actual all-color positive encircling trace; theta guards derived from \u0394/qint coefficient guards; standard axioms only",
-    "EncirclingNaturality.lean": "Actual cup/cap slides, generated-morphism naturality, and bare-loop Vg channel eigenvalue written; awaiting check",
+    "EncirclingNaturality.lean": "PASS; actual cup/cap slides, generated-morphism naturality, and bare-loop Vg eigenvalue for all channels, standard axioms only",
     "EncirclingProjector.lean": "PASS; actual projector absorption and eigenvalue for every Nat color including zero; explicit Delta/qint guards; standard axioms only",
     "EncirclingScalar.lean": "PASS; all-color qint/Hopf scalar, neighboring-channel twists, uniform vacuum twist ratio; standard axioms only",
     "FusionVacuumSupport.lean": "PASS; actual generic sixj vacuum far-pair theorem; standard axioms only",
     "RelativeTransport.lean": "PASS; generic named-seam expression transport only; standard axioms",
-    "VacuumFraming.lean": "Previously checked curl/seam-preserving expression; extended two-smoothing decomposition repaired and awaiting check"
+    "VacuumFraming.lean": "PASS; actual neighboring-cup curl, seam-preserving event expression, and both exact smoothing decompositions, standard axioms only"
   },
   "a1_split_readback": {
     "complete_disjoint_partition": true,
@@ -285,7 +285,7 @@
   ],
   "pending": {},
   "pending_checks": [
-    "EncirclingNaturality, repaired extended VacuumFraming, BoundaryChannel; guarded session 9466"
+    "BoundaryChannel shifted-category/list-index repairs; guarded session95999"
   ],
   "peripheral_membership_proved": false,
   "peripheral_ports": {
@@ -478,6 +478,11 @@
     "individual_lean_exit": 0,
     "olean": "lean/.lake/build/lib/lean/JonesRec/Skein/EncirclingEvaluation.olean",
     "source": "lean/JonesRec/Skein/EncirclingEvaluation.lean"
+  },
+  "verified_loop_geometry": {
+    "peripheral_embedding_proved": false,
+    "receipt": "out/qholo/skein_811_loop_geometry_lean_receipt.json",
+    "scope": "Actual TL loop naturality and fusion-channel eigenvalue, with no full-block projector; actual local curl/cross smoothing retained as morphisms"
   },
   "width_probe": {
     "arc_direction_cases": 20,

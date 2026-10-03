@@ -1,0 +1,24 @@
+{
+  "status": "common88_actual_canonical_source_primitive_laws_kernel_checked",
+  "actual_source_binding": true,
+  "primitive_laws": 88,
+  "all_natural_indices": true,
+  "both_faces": true,
+  "includes_n_zero": true,
+  "source_zero_or_ann_premises": false,
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "build_log": "/tmp/811_second_two_primitive_canonical3.log",
+  "build_log_sha256": "f2beea3c17009440f895149fdba9207659556893ce0f58fa78ae1ac2f27e5dc3",
+  "sources": {
+    "SecondSourceTwoPrimitiveChild811": "71cedea6eebd7e612c1a787397534124908d93fa710f99ac157875b5aaba0e93",
+    "SecondSourceTwoPrimitiveDiagonal811": "a7f90107ea1d432a3dafab0c26b804204e59a8886f862aebd54fbef696c1c82a",
+    "SecondSourceTwoPrimitiveCanceled811": "04dda2fe3fa6d88597a50dbf51c9ae267a66fb8ed770ddceef9a277602ba7620",
+    "SecondSourceTwoPrimitiveCanonical811": "1e8aa66283fec79a6f8e4735c608fb83fe3c292a02b49dbf615a0e68f5424da5"
+  },
+  "coefficient_readback": "actual_integrated_second_two_primitive_canonical_readback.json",
+  "target215_serialized_transport_binding_complete": false
+}

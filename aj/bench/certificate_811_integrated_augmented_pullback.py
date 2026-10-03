@@ -52,7 +52,7 @@ class BornFiber:
         if not den:raise ArithmeticError('original born3 pullback coefficient guard fails')
         return self.F(f.numerator()(y))/den
     def shift(self,f):return self.K(f.numerator()(self.q*self.Y))/f.denominator()(self.q*self.Y)
-    def delta(self,b):return b.apply_map(self.shift)*self.M-b
+    def delta(self,b):return self.o.row_multiply(b.apply_map(self.shift),self.M)-b
     def infinity(self,f):
         a,b=f.numerator(),f.denominator()
         if a.degree()>b.degree():raise ArithmeticError('original born3 index has positive infinity degree')
@@ -158,7 +158,10 @@ class ActualFiber:
         if not den:raise ArithmeticError('original augmented pullback coefficient guard fails')
         return self.F(f.numerator()(z))/den
     def shift(self,f):return self.K(f.numerator()(self.q*self.Z))/f.denominator()(self.q*self.Z)
-    def delta(self,b):return b.apply_map(self.shift)*self.M-b
+    def row_multiply(self,row,M):
+        action=getattr(self,'row_multipliers',{}).get(row.base_ring())
+        return row*M if action is None else action(row,M)
+    def delta(self,b):return self.row_multiply(b.apply_map(self.shift),self.M)-b
     def pole(self,f,z):
         den=f.denominator();order=0;x=den.parent().gen()
         while not den(z):
@@ -225,10 +228,10 @@ class ActualFiber:
         return coeff,flux,lower,upper
     def pullback(self,incoming):
         F,K=self.F,self.K;b=self.born;KY=b.K;e=self.e
-        weighted=self.weighted(incoming[:1068],new=True);literal=weighted*self.C
+        weighted=self.weighted(incoming[:1068],new=True);literal=self.row_multiply(weighted,self.C)
         coeff,flux,lower,upper=self.reduce(literal);created=weighted.apply_map(lambda f:self.at(f,self.q*e)).change_ring(F)
-        created_box=created[:130].change_ring(KY)*self.Bnext*self.Enext
-        old_box=created_box*b.C+upper[:130].change_ring(KY)*self.B*self.E
+        created_box=self.row_multiply(self.row_multiply(created[:130].change_ring(KY),self.Bnext),self.Enext)
+        old_box=self.row_multiply(created_box,b.C)+self.row_multiply(self.row_multiply(upper[:130].change_ring(KY),self.B),self.E)
         old_lower=created[130:162]*self.Elnext.apply_map(lambda f:b.at(f,F(1))).change_ring(F)*b.C0
         old_lower+=upper[130:162]*self.El.apply_map(lambda f:b.at(f,F(1))).change_ring(F)
         born_top=created_box.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F)
@@ -236,7 +239,7 @@ class ActualFiber:
         old_terminal=born_top*b.D+upper[162:]*self.Eu.apply_map(lambda f:b.at(f,e)).change_ring(F)
         new_born_weight=vector(KY,11)
         for j,h in enumerate(b.next_shapes):new_born_weight+=incoming[1242+11*j:1242+11*(j+1)].change_ring(KY)*h
-        old_box+=new_born_weight*b.C
+        old_box+=self.row_multiply(new_born_weight,b.C)
         old_terminal+=new_born_weight.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F)*b.D
         birth_coeff,birth_flux,birth_lower,birth_upper=b.reduce(old_box)
         old_lower+=birth_lower+incoming[1297:1308]*b.C0

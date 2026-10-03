@@ -5905,3 +5905,26 @@ Matrix.copy API error in its mutation check; replaced it with a matrix
 constructor copy and queued a distinct guarded test. No actual offset2
 retry is admitted before that test passes. Versions remain
 Lean1.34.0/solver1.33.0; both final8_11 theorems remain open.
+
+Root independently checked successful actual born assembly source receipts
+for rows0,11,16,17 and checkpoints their transitive source dependency
+closure. Actual born bank is20/22; the final dispatcher remains open.
+Child, Diagonal, Canceled and Canonical common primitive modules passed;
+Canonical actual_finite proves all88 common finite source laws with only
+standard axioms. This does not yet bind the serialized215 flux relations
+or target coefficients. Canonical build: /tmp/811_second_two_primitive_canonical3.log.
+
+Root rehashed stable EncirclingNaturality/VacuumFraming sources and oleans
+against their successful individual receipts. These prove actual all-color
+loop sliding and genuine curl smoothings. The subsequent BoundaryChannel
+failed in that batch and was repaired separately; no boundary/peripheral
+embedding is claimed here.
+
+Flat matrix action now passes10 exact tests (Y and Z, roundtrip, native
+product agreement, cached replay, zero row, coefficient mutation). A
+distinct offset2 pilot using flat whole-matrix arithmetic is admitted via
+a coordinator bound to the observed self-test guard identity. Original
+failed/stopped arithmetic logs and writing shards remain preserved.
+Minimality remains8/87: the small order1 class0 monolithic check hit guard86;
+the agent is changing to serial split elaboration, preserving its output.
+Versions unchanged; final annihilation and minimality remain open.
