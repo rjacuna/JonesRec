@@ -7127,3 +7127,15 @@ zero witness flux is checked before endpoint evaluation because actual M
 entries can have endpoint poles. Never assert entrywise M regularity from
 regularity of its contracted contribution. Source aliases/guards and all11
 Born coordinates remain separate obligations.
+
+Verified umbrella now imports actual orbit3/Order10Window, constant-even
+source family, coordinate1 arithmetic, actual coordinate0 scalar binding,
+three Born arithmetic modules and raw13 skein rewrite. Single guarded Lean
+process compiled-o passedexit0; no broad parallel Lake rebuild.
+
+Born metadata correction: the old producer default role label says constant0
+for unregistered leaves, including an upper −1 leaf. Portable integer polynomial
+coefficients are authoritative and arithmetic checks used those coefficients,
+so they are unaffected. Preserve the immutable packet; source alias binding
+must use a corrected role overlay derived from the polynomial and reject
+metadata values that disagree. No existing Born source binding is claimed.

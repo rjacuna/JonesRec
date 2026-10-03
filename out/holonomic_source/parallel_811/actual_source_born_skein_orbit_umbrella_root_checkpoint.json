@@ -1,0 +1,18 @@
+{
+  "source_sha256": "0574170a7dd24469bf466ac3ba468c9dc442709d50cefb4c1933bf6d42945d15",
+  "olean_sha256": "08c8be34e6b4d1dbde21526d32d3dea83feeee2a03cc88148114353f3f69d108",
+  "log_sha256": "e7681cce348a7ab734dad91a409da6191781d50e580852a9a1a098fe19ce8092",
+  "guard_status": {
+    "state": "finished",
+    "pid": 5340,
+    "guardian_pid": 5341,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1178854888,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791063317.224478
+  },
+  "scope": "checked source scalar/Born arithmetic/raw13 skein rewrite/R orbit3/order10 integration; annihilation and complete minimality unfinished"
+}
