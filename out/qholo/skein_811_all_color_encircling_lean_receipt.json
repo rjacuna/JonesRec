@@ -1,0 +1,52 @@
+{
+  "checked_modules": [
+    "JonesRec.Skein.EncirclingEvaluation",
+    "JonesRec.Skein.EncirclingProjector"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_batch_exit_code": 1,
+  "guard_batch_failure": "Later extended VacuumFraming smoothing proof; no exported framing olean claimed",
+  "guard_status": "out/memory_guard.jsonl.96bef00b-fe25-4b0b-80db-626964f77b6b.status.json",
+  "guard_status_data": {
+    "guardian_pid": 22083,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 976243184,
+    "physical_footprint_bytes": 0,
+    "pid": 22081,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791045942.0050209
+  },
+  "individual_exit_codes": {
+    "EncirclingEvaluation": 0,
+    "EncirclingProjector": 0
+  },
+  "oleans": [
+    {
+      "bytes": 386888,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/EncirclingEvaluation.olean",
+      "sha256": "eeb7698a943ba752dff19de19625ae7207ff84754d18c65fc41945f4ce01e32f"
+    },
+    {
+      "bytes": 228232,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/EncirclingProjector.olean",
+      "sha256": "d3e428114cdfb5a41e699c13961b3b0b6e19e2567c1573d8b2f4e57cbd32adb2"
+    }
+  ],
+  "schema": "skein-811-all-color-encircling-receipt-v1",
+  "sources": [
+    {
+      "bytes": 4175,
+      "path": "lean/JonesRec/Skein/EncirclingEvaluation.lean",
+      "sha256": "a3274bb5319f650283a693e0a91bb201f7e8758a2a619b931be0582d0846aae9"
+    },
+    {
+      "bytes": 5436,
+      "path": "lean/JonesRec/Skein/EncirclingProjector.lean",
+      "sha256": "32da2c94433ecf8722572c2dd7a180c6e45fe20bc6a9e6d6b8dac83a3348b2f5"
+    }
+  ],
+  "standard_axioms_only": true
+}

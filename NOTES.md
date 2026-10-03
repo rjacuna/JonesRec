@@ -5885,3 +5885,23 @@ mutations are detectable. It still explicitly reports characteristic_zero
 and lean_ann_proved false. The checkpoint refresher now validates this
 receipt and all its input hashes; its guarded refresh is queued.
 Versions remain Lean1.34.0/solver1.33.0. Both final8_11 theorems remain open.
+
+Root refreshed the modular target closure checkpoint successfully after
+excluding preserved *_writing shards from completed-checkpoint discovery.
+The full original-row readback and source quotient closure are now recorded;
+characteristic-zero closure and Lean annihilation remain explicitly false.
+
+Root rehashed both sources and compiled oleans for EncirclingEvaluation and
+EncirclingProjector against the individual successful build receipt. These
+prove the actual all-color loop evaluation and projector absorption with
+standard axioms. The containing guard batch failed later in VacuumFraming;
+no framing or boundary theorem is claimed by this checkpoint. Existing
+TL tensorIso and recouple_tensor already provide the diagram/tensor/6j
+bridge, so knot-specific boundary and attaching identities should reuse it.
+
+The literal save/load source replay completed char0 pivot192 and the next
+batch is live. The flat whole-matrix arithmetic self-test exposed a Sage
+Matrix.copy API error in its mutation check; replaced it with a matrix
+constructor copy and queued a distinct guarded test. No actual offset2
+retry is admitted before that test passes. Versions remain
+Lean1.34.0/solver1.33.0; both final8_11 theorems remain open.

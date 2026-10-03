@@ -1208,6 +1208,26 @@
         "bytes": 968718
       },
       "remaining_nonzero": 1347
+    },
+    {
+      "start": 160,
+      "end": 176,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step176.sobj",
+        "sha256": "85e4cfab709003bee0001a41cbc09324764d27f6350aff50b8b67b90cb25fbee",
+        "bytes": 1223294
+      },
+      "remaining_nonzero": 1052
+    },
+    {
+      "start": 176,
+      "end": 192,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step192.sobj",
+        "sha256": "0965bb2c64e6f15e37c39513b3f5f52adc630df87bb853c12bd0de7615d0c090",
+        "bytes": 1703421
+      },
+      "remaining_nonzero": 749
     }
   ],
   "characteristic_zero_physical_fiber": {
@@ -1245,6 +1265,34 @@
         "bytes": 12115015
       },
       "nonzero_remainder": 238
+    },
+    {
+      "offset": 8,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_solved_offset8.sobj",
+        "sha256": "9258b5b4398494010e4948893269dee2ad38fc140333d5273028add150a0937d",
+        "bytes": 12287198
+      },
+      "nonzero_remainder": 238
+    },
+    {
+      "offset": 9,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_solved_offset9.sobj",
+        "sha256": "e1eba4dc3a889fc4536b5ec7c6e41f624716be4478817d3c627ef1535a427375",
+        "bytes": 12449531
+      },
+      "nonzero_remainder": 238
     }
-  ]
+  ],
+  "symbolic_modular_source_quotient_closure": {
+    "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_target_closure.sobj",
+    "sha256": "7de7ccb581ddfb0b6cb3535cd871c9605c819c83aa31538a739e00b35e66beaa",
+    "bytes": 6953862
+  },
+  "symbolic_modular_original_row_readback": {
+    "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_target_closure_readback.json",
+    "sha256": "6b8dace04aa6d3e2a873b52062462ef93f71e65302798fa86f3df2aa87a2dd7d",
+    "bytes": 3562
+  }
 }

@@ -68,6 +68,8 @@ def main():
         ('actual_raw9_source_sparse_elimination_step',sparse,'GF(1000003)(N)'),
         ('actual_raw9_source_sparse_char0_step',rational_sparse,'QQ(v,N)')]:
         for path in OUT.glob(prefix+'*.sobj'):
+            if not path.stem.removeprefix(prefix).isdigit():
+                continue  # Preserve writing shards without counting unfinished checkpoints.
             item,sparse_report=checked_artifact(path)
             if sparse_report['coefficient_field']!=field or sparse_report['full_inverse_formed']:
                 raise ArithmeticError('incorrect sparse elimination field or representation')

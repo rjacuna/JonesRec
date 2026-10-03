@@ -1,13 +1,15 @@
 {
   "Lean_skein_support": {
     "A1Projection811.lean": "PASS; actual 285-event relative expressions and difference_transport; standard axioms only; no slide-zero theorem",
+    "BoundaryChannel.lean": "Actual final-pair loop and derived 6j engine matrix written; awaiting check",
     "ColoredHopf.lean": "PASS; actual encircling diagram, all-color double-crossing fusion traces, fundamental theta normalization; standard axioms only",
-    "EncirclingEvaluation.lean": "all-color positive encircling trace assembly written; coefficient-only theta guard; awaits core oleans/check",
-    "EncirclingProjector.lean": "actual projector absorption and all-natural-color eigenvalue assembly written, including color zero; unverified",
+    "EncirclingEvaluation.lean": "PASS; actual all-color positive encircling trace; theta guards derived from \u0394/qint coefficient guards; standard axioms only",
+    "EncirclingNaturality.lean": "Actual cup/cap slides, generated-morphism naturality, and bare-loop Vg channel eigenvalue written; awaiting check",
+    "EncirclingProjector.lean": "PASS; actual projector absorption and eigenvalue for every Nat color including zero; explicit Delta/qint guards; standard axioms only",
     "EncirclingScalar.lean": "PASS; all-color qint/Hopf scalar, neighboring-channel twists, uniform vacuum twist ratio; standard axioms only",
     "FusionVacuumSupport.lean": "PASS; actual generic sixj vacuum far-pair theorem; standard axioms only",
     "RelativeTransport.lean": "PASS; generic named-seam expression transport only; standard axioms",
-    "VacuumFraming.lean": "PASS including actual neighboring-cup sandwich and full seam-preserving curledVacuumPiece event word; standard axioms only"
+    "VacuumFraming.lean": "Previously checked curl/seam-preserving expression; extended two-smoothing decomposition repaired and awaiting check"
   },
   "a1_split_readback": {
     "complete_disjoint_partition": true,
@@ -281,12 +283,9 @@
     "Bind completed exact raw-Ahat quantum-torus/color translation to the actual peripheral action.",
     "Verify target normal form and export kernel-only Lean rewrites."
   ],
-  "pending": {
-    "A1Projection811_Lean_check": "guarded session65454; RelativeTransport olean passed",
-    "PL_separation_independent_readback": "guarded session79796"
-  },
+  "pending": {},
   "pending_checks": [
-    "EncirclingEvaluation \u2192 EncirclingProjector \u2192 extended VacuumFraming check/export; session 34250"
+    "EncirclingNaturality, repaired extended VacuumFraming, BoundaryChannel; guarded session 9466"
   ],
   "peripheral_membership_proved": false,
   "peripheral_ports": {
@@ -319,7 +318,7 @@
   "projection_binding": {
     "equal_depth_crossings": 0,
     "exact_depth_crossings_checked": 223,
-    "independent_cover_and_vertex_star_readback": "queued session79796",
+    "independent_cover_and_vertex_star_readback": "PASS; replayed 17570 edge pairs, 34715 leaves and 268 vertex stars; two mutations rejected; ribbon framing not claimed",
     "layer_order_conflicts": 0,
     "nonadjacent_edge_pairs": 17570,
     "producer_failed_pairs": 0,
@@ -464,6 +463,21 @@
         "sha256": "273249432195db2e39af33d37e44600eae330edea818eb8d7980dc8d2b01087a"
       }
     ]
+  },
+  "verified_encircling_eigenvalue": {
+    "annihilation_claim": false,
+    "receipt": "out/qholo/skein_811_all_color_encircling_lean_receipt.json",
+    "scope": "Every Nat color, including color zero, in arbitrary TLCat with explicit qint/Delta guards",
+    "status": "kernel-checked",
+    "theorem": "JonesRec.Skein.encirclingDiagram_eq_all"
+  },
+  "verified_encircling_trace": {
+    "batch_exit": 1,
+    "batch_failure": "later EncirclingProjector simplification errors, now repaired",
+    "guard_status": "out/memory_guard.jsonl.c3a98b1b-bea2-4a90-ad41-a6b6ad0c6f92.status.json",
+    "individual_lean_exit": 0,
+    "olean": "lean/.lake/build/lib/lean/JonesRec/Skein/EncirclingEvaluation.olean",
+    "source": "lean/JonesRec/Skein/EncirclingEvaluation.lean"
   },
   "width_probe": {
     "arc_direction_cases": 20,
