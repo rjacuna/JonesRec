@@ -223,6 +223,8 @@ import JonesRec.Ore.Sys.WitnessPacked
 import JonesRec.Ore.Sys.SystemPacked
 import JonesRec.Ore.Sys.SystemCoverage
 import JonesRec.Ore.Sys.KernelIrreducibility
+import JonesRec.Ore.Sys.IntegralReduction
+import JonesRec.Ore.Sys.FrobeniusCheckpoints
 import JonesRec.Ore.Sys.FactorRectangleMinimality
 import JonesRec.Ore.SpecializedMinimality
 import JonesRec.Ore.StateSequence

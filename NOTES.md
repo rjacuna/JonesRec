@@ -5544,3 +5544,27 @@ this shortcut must not be used as a source relation. The annihilation
 argument requires the actual peripheral meridian and zero-framed longitude,
 their descent, and their correspondence to the raw Q/E conventions. These
 geometric bindings remain open and are not supplied by tensorIso alone.
+
+Verified arithmetic integration (2026-10-03): IntegralReduction and
+FrobeniusCheckpoints are now included in the verified JonesRec umbrella;
+the guarded umbrella build completed9980 jobs with clean exit0. Both generic
+modules use only the standard Lean axioms. IntegralReduction separates
+integer scaling/Gauss descent from independently supplied modular
+irreducibility; FrobeniusCheckpoints connects bounded p-th-power remainder
+checks to the symbolic p^j chain and explicit Bezout coprimality identities.
+No concrete large orbit or final8_11 minimality is implied by this integration.
+
+Root independently rehashed the actual class4 source and matrix receipt,
+checked the final class_excluded_4 standard-only axiom audit and absence of
+Lean errors. The corrected full leaf completed cleanly, at3.79GB peak
+physical footprint. It is the fifth distinct completed factor-class exclusion
+of87, not a completed minimality theorem. The later monolithic R full
+Frobenius job reached roughly33 arithmetic audits while approaching5GiB
+after8 minutes; R/A were deliberately stopped (exit130/143), preserving
+their complete producer residues and logs without completion receipts.
+They must not be rerun unchanged. A sparse exponent-dilation plus packed
+integer-quotient backend is now being checked instead. A candidate generic
+FrobeniusSparse helper has passed its expansion and quotient-chain theorem
+audits but initially needed one Int.castRingHom_apply rewrite in its integer
+reduction proof; it remains outside the verified umbrella pending clean build.
+No maturity/version bump is made for these partial8_11 checkpoints.
