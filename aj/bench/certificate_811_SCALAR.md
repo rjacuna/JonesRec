@@ -2541,3 +2541,27 @@ checks peaked1378838344bytes with zero swap growth. Fixture:
 fixtures/8_11_physical_second_created_kernel_checkpoint.json. Original Cu
 coefficient comparison, the canonical primitive top source identity, and
 final raw order13 all-index annihilation remain open.
+
+
+### Kernel actual regularized second-future geometry (2026-10-03)
+
+PhysicalSecondPrimitiveTop811 proves the entire regularized future source44
+at old color n and second index n+1 from the genuine finite source. Closed
+middle channels vanish by actual support. Each surviving top middle channel
+gains qn(2n+2), including the true first child; the surviving source columns
+are [10,11,14,15,30,31,34,35,38,39,42,43]. The nonzero common factor is
+-regularizedGauge(n,n+1)*qn(2n+2)/qn(n+1)^2, with rational profile
+N^2*(v^2-1)^2*(1+v^2*N^2)/(v^2*N^2-1). The source identity holds for all
+natural n,k3 under Field/QGeneric. Contracting any row through the already
+proved literal old Et gives an actual retained terminal12 readout for k3<=n,
+with Algebra Q/Transcendental only from that existing Et source binding.
+
+No source/color/zero/Ann hypothesis is supplied, and the singular old M2
+endpoint is never evaluated. This is actual regularized future geometry;
+the original F quotient and canceled canonical top12 coefficient bindings
+remain separate open obligations. The true new-color second face proved
+in de65b00 remains distinct. All16 fresh imported headlines use only
+propext, Classical.choice and Quot.sound; the verified umbrella passed9906
+jobs. Successful guarded checks peaked1388292248bytes with zero swap
+growth. Fixture: fixtures/8_11_physical_second_primitive_top_kernel_checkpoint.json.
+The unchanged raw order13 all-index annihilation remains open.
