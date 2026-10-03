@@ -7522,3 +7522,8 @@ Original coefficient-balance coverage stays19/111.
 
 Full A orbit irreducibility bank integrated and guarded umbrella compiled-o
 check passed exit0; pinned independently of still-open window divisions.
+
+Uniform all174 scalar/actual old-box assembly and twelve actual future
+first-moment source identities are integrated in the verified umbrella.
+Single guarded compiled-o Lean check passed exit0, with source/olean/log/
+finished memory status pinned. Final Ann/minimality remain open.
