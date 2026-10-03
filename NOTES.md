@@ -4546,3 +4546,54 @@ Generic source color closure, global invariant closure and unchanged raw
 AhatJ=0 remain open. This is a partial maturity checkpoint without a release
 version or tag increment. The isolated final-theorem draft retains its seven
 explicit admitted dependencies and remains outside the verified umbrella.
+
+### 2026-10-03 — original terminal volume comparisons and numerator factors
+
+The original two effective first-coordinate integrand rows are now identified
+in Lean with TerminalFirstFinite811.volumeRow2 applied to the original
+scalarConstraint2x8 row restricted to its seven volume entries. The three
+nonzero coordinates use the unchanged original fractions12,13,30 and
+constraint fractions64,66,67,69. The fourth coordinate is a literal zero.
+All retainedVolume/incidentPair positions, originalShape weights and the
+actual negative terminal embedding remain in this comparison; no source-zero
+or annihilation premise is used. The domain is arbitrary Field with the
+original Regular(v,N,X), which deliberately excludes the X−N² guard.
+
+TerminalFirstVolumeBinding811 assembles the complete row equalities from
+three bounded kernel modules. Three volume denominator bindings and the
+three reused effective denominator bindings are pure polynomial comparisons.
+An ordinary residual-inverse failure in the first R0C1 attempt was repaired
+by a second clearing pass after ring normalization, explicitly binding the
+signed self pole and the reordered mixed pole to the original atom guards.
+No extra nonzero assumption was added. All three repaired coordinate checks
+and the aggregate pass, as do seven fresh standard-only axiom audits. The
+volume checkpoint peaks at1339001304B with no added swap. Its fixture is
+8_11_terminal_first_original_volume_kernel_checkpoint.json.
+
+Separately, TerminalFirstNumeratorFactors811 proves fourteen exact original
+numerator factorizations with their original signed units/multiplicities.
+The renderer reconstructs the raw integer polynomials independently before
+emitting the18-factor representation. The arbitrary-Field comparisons need
+no nonzero assumptions. Fourteen fresh audits use only propext and Quot.sound;
+peak1442012648B/swap0. The fixture is
+8_11_terminal_first_original_numerator_factor_kernel_checkpoint.json.
+The verified umbrella imports both frozen comparison families and passes
+9606 jobs. No release/tag increment is made.
+
+The combined canceled local flux differences remain unfinished. An expanded
+R0C1 attempt exceeded the6GiB cap at6478623440B. A substantively different
+factored version also exceeded it at6516257536B. A separate R1C1 second-clear
+experiment exceeded it at6500216640B. Every stop added zero swap. These
+experiments are not imported by the verified umbrella, and none is claimed
+as a passing proof. Do not retry these representations unchanged or raise
+the cap. The next representation exports the four-coordinate difference
+first, retaining exact original-ID products and polynomial LCM comparisons,
+then applies the small embedding in a separate check. This is a proof-size
+repair, not a change to the original operator, source or certificate.
+
+The private actual finite source assembly is ready to consume the checked
+shifted factor, actual quantum scalar, lower, true-child and now volume
+comparisons. It still requires the completed local delta comparison before
+its concrete source-zero theorem can be claimed. Generic color/invariant
+closure and the unchanged raw AhatJ=0 target remain open; the final theorem
+draft stays explicitly admitted outside the verified library.

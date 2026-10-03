@@ -534,6 +534,8 @@ import JonesRec.Holonomic.TerminalFirstChildBinding811
 import JonesRec.Holonomic.TerminalFirstLowerBinding811
 import JonesRec.Holonomic.TerminalFirstShiftBinding811
 import JonesRec.Holonomic.TerminalFirstPreproduct811
+import JonesRec.Holonomic.TerminalFirstNumeratorFactors811
+import JonesRec.Holonomic.TerminalFirstVolumeBinding811
 import JonesRec.Holonomic.SelectedMomentAssembly
 import JonesRec.Holonomic.ThirdSourceTailTransport811
 import JonesRec.Holonomic.ThirdSourceIndex811
