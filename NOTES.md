@@ -1,5 +1,29 @@
 # Notes
 
+## Four new relations lifted to the original full source (2026-10-03)
+
+VerifiedSourceRelations49_811 independently binds the coupled174 lower
+block to its literal offset1068 in the actual1319 source. The four original
+rows8/9/20/21 from ffb5a4f lift through this readout, and relations49 appends
+them to the existing verified45 rows. actual_source_relations49 proves the
+whole matrix vanishes for every natural color and arbitrary frame/future
+profiles, without any assumed source transport, zero, or Ann assertion.
+The old45 API remains available; the new49 API is ready for selected
+certificate generation but does not establish invariant closure by itself.
+
+Three fresh import/signature audits use only standard axioms. The verified
+umbrella passes9895 jobs; peak1393059440B, zero added swap. The fixture is
+8_11_verified_source49_kernel_checkpoint.json. The original raw operator
+is unchanged; its final theorem still contains the same seven named
+admitted leaves outside the verified umbrella. No release increment.
+
+The next physical transition obligation is the second-index identity
+Cfirst44=Cq0*B130+F44(v^2Y)*M2_44-F44(Y), contracted with actual40 volumes
+and4 children. Interior transport alone does not settle the old-top value.
+The canonical primitive top and the genuine new k2=n+1 color term require
+separate actual-source proofs. Existing Et/recovery identities prove
+same-color terminal faces and must not be used as a new-color Cu theorem.
+
 ## Exact compact 8_11 born color coefficients (2026-10-03)
 
 BornColorCompact811 proves each of the five actual quantum outside-color

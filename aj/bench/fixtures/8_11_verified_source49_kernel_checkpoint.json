@@ -1,0 +1,76 @@
+{
+  "schema": "8_11.verified.actual.source49.kernel.checkpoint.v1",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/VerifiedSourceRelations49_811.lean",
+      "sha256": "1688396120788af98cf68e11668fecf58a5a4d710c8f111f664523abd6b8848b",
+      "bytes": 2334
+    }
+  ],
+  "headlines": [
+    "JonesRec.Holonomic.VerifiedSourceRelations49_811.lower_coupled_readout",
+    "JonesRec.Holonomic.VerifiedSourceRelations49_811.actual_symmetry_row",
+    "JonesRec.Holonomic.VerifiedSourceRelations49_811.actual_source_relations49"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "guarded_checks": {
+    "811_verified_source49_audit": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_verified_source49_audit.log",
+        "sha256": "6e8eb21c5841d5a117ea246d2a30ccdb91794d970bd765093833c646e8f2ea33",
+        "bytes": 1613
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.35961574-6b84-40fb-b0d5-406a65d1cea9.status.json",
+        "sha256": "9d1b1bc0e3b3c3a4a512e8ca5c4e672bd59733dd15319abe3248e3b15c3f5480",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 958447792,
+      "additional_swap_bytes": 0
+    },
+    "811_verified_source49_umbrella": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_verified_source49_umbrella.log",
+        "sha256": "e65c17682d703a634a4080181281120786562ee4b03d1f9fbc3e06d8bbf051d3",
+        "bytes": 4107006
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.6bba5bdd-5f77-42b3-81e2-07d2630aa0af.status.json",
+        "sha256": "21a224af2e800b8764bd15e84e3ec25b1998a1f88ffdcfa07cd436e3373fe2f5",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1393059440,
+      "additional_swap_bytes": 0
+    }
+  },
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "bytes": 14802010
+  },
+  "base_rows": 45,
+  "new_original_coupled_rows": [
+    8,
+    9,
+    20,
+    21
+  ],
+  "full_source_relation_count": 49,
+  "full_source_dimension": 1319,
+  "all_natural_colors": true,
+  "zero_color_included": true,
+  "frame_future_profiles_arbitrary": true,
+  "vanishing_hypothesis": false,
+  "source_transport_hypothesis": false,
+  "ann_hypothesis": false,
+  "generic_invariant_closure_proved": false,
+  "raw_target_inclusion_proved": false,
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}
