@@ -6574,3 +6574,23 @@ Also independently rehashed the frozen 27-core-row/54-original-row
 ThirdSourceTensorDiagonalFamily811 selector certificate and its successful
 8,921-job log. Its stronger finite transport remains a separate pending
 proof, and ann_all_proved remains false.
+
+### Actual 54-row finite transport and verified smaller matrix backend (2026-10-04)
+
+Root rehashed the five-module 8,932-job successful kernel checkpoint:
+actual moment fractions/assembly, node-affine coefficients, generic row
+action and DiagonalFinite811. This proves the actual finite transport of
+54 original source rows through k2=n. Remaining 38 core rows reduce to 22
+exact external eliminator families; their kernel bindings are pending.
+
+The separate 87-core backend gate binds the actual original174 matrix and
+checks 348 output coordinates, both boundary faces and 19 mutations. Root
+rehashed frozen backend/gate and durable logs. Producer integration is a
+separate changed-source gate; no new offset is certified by this receipt.
+
+Actual color-two table replay passed Lean (8,779 jobs), value82 atF113/A12,
+standard axioms only. Remaining data/source proposals were produced by a
+guarded batch; a serial kernel controller checks each immutable module,
+records per-color hashes/audit and stops on any failure including86. It
+is live, so uncompleted colors and the final residual theorem are not
+counted. Both controllers preserve existing evidence and prohibit replacement.
