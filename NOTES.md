@@ -3733,3 +3733,31 @@ bindings are still required in Lean. A compact first-axis primitive supplies
 a separate endpoint-safe finite-sum route: its upper zero is single and the
 actual upper face defect survives. Lower/birth cancellation remains coupled;
 no final all-index annihilation conclusion is asserted.
+
+### Direct lower-source transports and normalized gauges (2026-10-03)
+
+LowerFaceTransport811 proves the actual eight-state k2, k3 and color transport
+laws directly from the finite source definitions and the checked local channel
+laws. k2 and k3 transport require their strict interior guards; color retains
+both k2,k3<=n. No free-state independence or assumed rational intertwining is
+used. The negative source gauge is nonzero on k<=n and its index/color ratios
+are proved there. The k2 scalar cancels to -v/qn(k2+1)^2. The complete color
+scalar cancels to -v^(-6n-9)*qn(n+1)^2/qn(n+2)^2*edgeColorRatio(n,k3), with
+all nonzero q-integer guards discharged from generic v.
+
+Ten fresh imported audits use only standard axioms; the umbrella passes9215
+jobs. The primitive/source matrix comparison still needs the explicit basis
+change: solver [1,T] uses T=v^(2n^2+4n), whereas our [zeta,1] has zeta=v*T.
+Its two coordinates are therefore [our second, v^-1*our first], retaining
+the same scalar and actual tail. This relation is not yet a kernel binding.
+
+The exact solver also checks an invariant44 support of its integrated52
+module for all three rational transports. All outgoing entries into lower8
+are identically zero, so the eight zero target coordinates seen in a modular
+fiber have an exact support explanation. The source relation and literal
+transport bindings are still required before using this reduction in Lean.
+The complete retained target circuit has coarse degree[8078,1048,51,39]
+in[v,N,X2,X3] and coefficient-mass bound305bits. These finite budgets make
+symbolic interpolation/CRT applicable but its raw grid is expensive; the
+remaining target is not a pointwise zero row. The search must retain its
+actual remaining finite sums, faces and born strata. No AnnAll is asserted.

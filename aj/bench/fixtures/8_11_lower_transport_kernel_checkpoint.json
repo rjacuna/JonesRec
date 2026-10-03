@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "scope": "Direct actual reduced lower-source transports and scalar cancellations. Full Jones annihilation is not claimed.",
+  "files": [
+    {
+      "path": "lean/JonesRec/Holonomic/LowerFaceTransport811.lean",
+      "sha256": "e1a3e61ce6c081ca330509011be45c3d750927ce1474760218060762b19c1288"
+    }
+  ],
+  "independently_imported_audits": 10,
+  "headlines": [
+    "JonesRec.Holonomic.LowerFaceTransport811.colorScalar_closed",
+    "JonesRec.Holonomic.LowerFaceTransport811.index_ratio_cancel",
+    "JonesRec.Holonomic.LowerFaceTransport811.negativeClosed_ne",
+    "JonesRec.Holonomic.LowerFaceTransport811.negative_color",
+    "JonesRec.Holonomic.LowerFaceTransport811.negative_color_divided",
+    "JonesRec.Holonomic.LowerFaceTransport811.negative_index",
+    "JonesRec.Holonomic.LowerFaceTransport811.state_k2",
+    "JonesRec.Holonomic.LowerFaceTransport811.state_k3",
+    "JonesRec.Holonomic.LowerFaceTransport811.state_n",
+    "JonesRec.Holonomic.LowerFaceTransport811.zeta_color"
+  ],
+  "axioms_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "umbrella_jobs": 9215,
+  "state_k2_guard": "k2<n",
+  "state_k3_guard": "k3<n",
+  "state_color_guard": "k2<=n and k3<=n",
+  "normalized_color_scalar_guard": "k2<=n",
+  "independence_or_annihilation_premise": false,
+  "solver_positive_basis_binding_proved": false,
+  "aggregate_boundary_cancellation_proved": false,
+  "ann_all_proved": false
+}
