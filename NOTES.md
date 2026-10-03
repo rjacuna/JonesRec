@@ -7735,3 +7735,14 @@ common-denominator equations and twelve scalar numerator cancellations.
 The earlier omitted F4/F12 channels are retained. This closes all32
 lower aliases; upper12 literals, interior semantics and full color-row
 assembly remain separate. No Jones-color evaluation was performed.
+
+Concrete order1 coverage and all-nine-class assembly now audited in-tree:
+25 kernel module records include actual endpoint/edge identities, both
+degree budgets, every admissible nonnegative choice, all nine existing
+exclusion leaves and the binding to the four proved A irreducible orbits.
+The final actual_no_right_factor_order1 retains only SysFacts; the three
+small A division windows are still unfinished. Earlier audit missed
+five monolithic coverage proofs because their sources lived under /tmp;
+the proof theory was present. This checkpoint makes order1 reproducible
+and assembles its actual leaves, without claiming a new completeness
+theorem or increasing the20/87 exclusion count.

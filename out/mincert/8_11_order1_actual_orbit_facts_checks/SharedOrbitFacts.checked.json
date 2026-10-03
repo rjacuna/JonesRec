@@ -1,0 +1,27 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.CoverageOrder1.SharedOrbitFacts",
+  "source_sha256": "9fcb2c313c6bc4008bb60ce4406ff05ebb7ec965718e738b0e1c1b7f0b8ac9d5",
+  "manifest_sha256": "2cdddb3ecef9e67fa993f44219ba8c8dcf8bfe3971bfcfbbe1513de167728812",
+  "audited_theorems": [
+    "JonesRec.Ore.Sys.K811Q2Order1.actual_orbits_binding",
+    "JonesRec.Ore.Sys.K811Q2Order1.actual_irreducible_orbits"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "dd52bfe3841cd2a07aea44c37e51d28b5a61463c67632362e0d91cd260b7015e",
+  "axioms": {
+    "JonesRec.Ore.Sys.K811Q2Order1.actual_orbits_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Sys.K811Q2Order1.actual_irreducible_orbits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
