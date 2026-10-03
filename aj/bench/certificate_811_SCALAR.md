@@ -1637,3 +1637,80 @@ records exact source/code hashes and the passed checks. The extra finite
 first-index constraints needed to reduce16 to the stable12 are still
 open; this pointwise image does not assume them. Selected130 actual
 third transport and all-index annihilation remain open.
+
+
+## Genuine source relations and four transported raw targets
+
+The augmented five-block source chart remains1068+174+55+11+11=1319.
+`certificate_811_integrated_augmented_source_relations.py` now retains417
+actual finite relations at n2,v4,p1000003:215 stored third differences,
+174 zero-moment differences,22 born3 differences, and6 pointwise born3
+face relations. Every difference retains its original lower and upper
+trace; the upper174 is contracted into the real born3 box and both born3
+faces. All actual source contractions are zero. The exact relation rank
+is307, leaving1012 ambient coordinates. Projecting the joined and Horner
+raw target representatives leaves365 nonzero entries each and an8-entry
+difference; neither representative is asserted to be an independent zero
+row. The417-row projection artifact has SHA256
+a691439ba12c9b71c29dfef400bcb9b9f0aa48863fc06a3185b0dc091d9ba9fe.
+
+`certificate_811_integrated_augmented_raw_row_collection.py` computes
+U_j(n)=Phi(n)...Phi(n+j-1)R(n+j), with the unchanged457100-row raw
+operator SHA519d9657...c3b41. All16 separately guarded color children
+are nonempty, atomic, and readback verified. At fixed n2 the four rows
+R(2),Phi(2)R(3),...,Phi(2)Phi(3)Phi(4)R(5) all contract to zero on
+the actual source. Their projected prefix ranks are1,2,3,4 modulo the
+retained genuine relation space; all four projections have365 nonzero
+entries. This checked fiber has no closed collection of dimension<=3
+modulo these relations. Additional genuine relations and generic row
+stability remain separate obligations. The final SOBJ SHA256 is
+a0953651994538465efef40a8ea8b2047044b437c97e4ecc24ac72cc41c34413.
+Final JSON publication required a native-int repair after the completed
+SOBJ had already been saved; recovery read back the frozen shard and
+its exact relation projection without recomputing any color child.
+
+
+## Genuine terminal16 boundary and two exact first primitives
+
+The original row3 upper product shiftedFl*M2*Epoint44-to16 is fully
+regular at X2=N^2. All16 pole orders and all4 Hgen multiplier pole orders
+are zero. Its exact characteristic-zero decomposition is the retained12
+upper representative plus a literal multiplier of Hgen4. Export
+`actual_integrated_selected_row3_terminal16_recipe_char0.json` has
+SHA256eca1bb12171ec0067d30a0351a187c8a5c9ba4fcc2dea3519e289d706a93e7fe.
+Thus the row3 finite identity can retain the already proved actual16
+terminal source without requiring the still-open stable12 constraint.
+The singular original M2 endpoint is never evaluated separately.
+
+The initial restricted84 first-axis primitive trials found no algebraic
+solution. Broadening to all four incident components and imposing actual
+lower and child boundary equations found both scalar primitives in the
+finite field. The compact degree4 support profiles then solved exactly
+over QQ(v,N), not through numerical inference: row0 uses all4 components
+and row1 uses components2/3. Both effective first-difference identities,
+the negative4-to2 transport bridge, zero actual lower contractions, true
+child normalizations, and shifted bs=D*c identities replay exactly.
+The canceled c fractions are regular at X1=N^2. The square qn(n+1)^2
+belongs to the joint-top/true-child normalization and is absent from the
+negative terminal-channel ratio.
+
+Exact primitive SOBJ SHA256:
+8f035f0f4370e059e68047ef086a2b0b27ea4110026a7be80252a6840332b1a5.
+Portable65-fraction export SHA256:
+8abe97bb598374d932212884d4a0a73347fabbe09b93bcae34fb2043b80408a2.
+Each original numerator/denominator factor recipe retains rational units
+and multiplicities, including the raw strict-interior M/D guards and
+separate regular canceled endpoint fractions. The actual finite-source
+kernel instantiation of these two primitives, hence stable12, remains
+open. No Hgen-zero, independent residual, recurrence or Ann premise is
+introduced. The latest full color child peaked2.090GB, exact QQ primitive
+search2.576seconds; completed sampled guard runs added no swap.
+
+Fixture `fixtures/8_11_actual_source_relations_terminal_primitives_checkpoint.json`
+pins all16 durable children,417 source rows, exact QQ primitives and
+regular full16 boundary. The complete1068 atomic color rows remain
+distinct from the interrupted656 logged diagnostics, which supplied
+zero durable/resumable rows. Full characteristic-zero source/color
+assembly, invariant fixed-target rows, source-defined initial target
+zeros and singular starting indices remain required. All-index
+annihilation is unproved.
