@@ -5596,3 +5596,12 @@ This fills a producer gap: finite-field symbolic-N closure alone cannot
 prove the required identity for formal q. The source elimination has now
 completed208/239 modular pivots and112/239 exact QQ(v,N) pivots, with both
 controllers observed live. Both final8_11 theorems remain open.
+
+The companion certificate_811_target_char0_raw_rows.py now assembles each
+unchanged raw target row over QQ(v,N). It groups Laurent exponents before
+constructing rational functions, retains all457100 input terms and content,
+and separately compares the14 weights and1319 output coordinates with the
+original symbolic-N finite-field artifacts. A weights-only offset0 job is
+queued under the guard before the full physical rows exist. Syntax checks
+passed; no successful arithmetic receipt is yet asserted. These producer
+checks still require kernel replay and the actual source/Jones bindings.
