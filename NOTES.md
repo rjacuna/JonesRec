@@ -7611,3 +7611,14 @@ terminal12 faces. Root verified16 pins and9 standard-only endpoints.
 No division by b0+v²b1, desired-zero/Ann/source-law premise, or supplied
 savedM174 alias equality. Remaining bank rows and legacy coefficient
 bindings still open; scoped scalar coverage remains25/111.
+
+Raw Ahat initial-value producer check: retained genuine-cache Jones
+polynomials through color30 exist in out/ladder/8_11_cjones.json. Exact
+integer polynomial convolution verifies raw residuals at n=0..8 using
+colors1..22 (F(n)=J(n+1), stored x=q^n). Nine order-zero coefficient
+mutations change the residual by the corresponding nonzero cached J.
+Pinned raw/cache inputs, report, producer and finished guard retained.
+This proves cached Laurent identities only; actual Lean Jones-value
+bindings and kernel initial-zero certificates are still absent. Nine
+windows are not declared sufficient until the chart leading-coefficient
+singularity bound is established. No all-index annihilation inferred.

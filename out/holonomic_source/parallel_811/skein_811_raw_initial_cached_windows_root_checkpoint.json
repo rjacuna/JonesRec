@@ -1,0 +1,24 @@
+{
+  "schema": "811.raw.initial.cached.windows.root.checkpoint.v1",
+  "producer": {
+    "path": "aj/bench/skein_811_raw_initial_windows.py",
+    "sha256": "60d6d8a9cbdc856521aecbd3aa82b52f17dba0322b3ace0215daa076f6f85134"
+  },
+  "report": {
+    "path": "out/holonomic_source/parallel_811/skein_811_raw_initial_cached_windows.json",
+    "sha256": "c00163edfdb58dc422c12ac1a5c39cf31de33bb8a2be8ce4c81d57f6770d5a30"
+  },
+  "log": {
+    "path": "out/holonomic_source/parallel_811/skein_811_raw_initial_cached_windows_root_checked.log",
+    "sha256": "168131e7622ddb66d38d0ffcc7e50b6f342696ac12edaae261692cec70b05a07"
+  },
+  "guard": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1fc4fcc9-a208-4891-ba56-0fec51857e98.status.json",
+    "sha256": "b1f9c77bfaab88f2ad2cdbf7b6f4bd358291695a077c361303047f74ae42537f"
+  },
+  "exact_cached_integer_zero_windows": 9,
+  "actual_Lean_Jones_values_bound": false,
+  "Lean_initial_residual_zeros_proved": false,
+  "chart_singularity_bound_computed": false,
+  "ann_all_proved": false
+}
