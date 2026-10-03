@@ -4512,6 +4512,44 @@ or finite-field replay alone does not prove the source laws. This inventory
 corrects any interpretation of guard/table proofs as full source transport.
 No release/version increment or final Ann claim is made.
 
+Actual first-index physical color integration: PhysicalFirstColor811 proves
+the sixteen actual old vertex states read into the retained forty first-axis
+volume coordinates, with first coefficients
+[c0,c1,c0,c1,c0,c1,0,c0,c1,0]. Summing the proved local color identity over
+the true old first-index box leaves the genuine created k1=n+1 term separate.
+PhysicalFirstBorn811 then binds that actual created term to all four old
+first-born children. The exact top-edge factor is
+edgeWeight(n+1,n+1)*qfac(2*n+2)^2=bornWeight(n)/qn(2*n+3).
+Both closed next-color tail sources expand by their defining successor sums;
+none of the four child coordinates is discarded. The resulting coefficient
+is scaleRatio*edgeColorRatio(k2)*edgeColorRatio(k3)/qn(2*n+3).
+
+actual_first_source_row now expresses the complete new k1 box as a selected
+contraction of the genuine old source44 (volume40 plus child4). Its only
+conditions are Field/QGeneric and the true old k2,k3 bounds; all natural
+colors, including zero, are covered. This is actual source transport, not
+only coefficient/guard facts. Ten fresh signature/axiom headlines are
+standard-only; builds8849/8850jobs and umbrella9884jobs pass. Scoped
+peak1210672368B/swap0. See8_11_physical_first_color_kernel_checkpoint.json.
+The independent reviewer confirms the genuine created-face binding and
+correct quantum denominator. The remaining second/third created faces and
+second-index quotient reduction are substantive: originalKeep130 retains
+only ten constant-shape ambient coordinates, so dropping the other first
+volume coordinates would be invalid. Full coupledC174 and final Ann remain
+unproved; no release/version bump is made.
+
+The raw16 dimension probe has finished. Modulo the diagnostic384 relation
+space, prefix ranks are1,2,3,4,5,6,7,8,9,9,9,9,9,9,9,9 with288 surviving
+coordinates. Modulo only the kernel-proved45 rows they remain1through16,
+with822 coordinates. Thus the sampled rank9 plateau depends on additional
+unproved source relations and is not a generic/kernel closure certificate.
+The solver is stopping rank extension and independently replaying complete
+physical e0 pullbacks at colors2/3 to identify the exact local/face proof debt.
+In parallel commitd8c1d73 proves all twelve genuine regularized future
+symmetry endpoints, but their full coupled source relations still require
+the original interior/lower coefficient bindings. These boundary results
+do not yet increase the45 complete kernel-proved source relation rows.
+
 Further source progress: LowerDoubleBoxSymmetry811 proves the genuine
 k3=0 weighted-state swap and arbitrary-weight double-box symmetry from
 the defining channel sources. The two positive channels coincide on that
