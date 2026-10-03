@@ -1,0 +1,407 @@
+{
+  "schema": "8_11.original.terminal.Et.kernel.checkpoint.v1",
+  "source_pins": {
+    "actual_integrated_terminal_constraint.json": "a4f40d477c5be2f0784a8ed574e89a7f4e82ef6c2d9f89a19846357b78a13432",
+    "actual_integrated_second_face_source_recipe_selected_row3.json": "98d53c266e064b65d489c754e1d430cd38f7dab1e0b9271079a75eba2731bd93",
+    "actual_terminal_original_canonical_recovery_scalar_recipe.json": "8e1b4f72fcaa2701fc55af520bcdbac3368f24f7d970abb701354c799bcd5d0f",
+    "actual_terminal_original_canonical_recovery_readback.json": "09b42067e65a5a38a3e74fbed2f0d429fae76016e37e2cbf593c50c7f43431cc",
+    "actual_terminal_recovery_scalar_common.json": "5fc927170b7d67453062d6480478d77c67b69c1c0488557e2b9b660ce5045208",
+    "actual_integrated_terminal_two_first_cleared_recipe_char0.json": "0f86b5d1ab0195b1c60bb20293b79edd119caf2c3a31ef5dc59a37c1634c93e4"
+  },
+  "lean_files": {
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811.lean": {
+      "sha256": "dbb30e8a56a504925e8810cf0a86aaad9c4e6f02583f4b825ec28da92deb30e7",
+      "bytes": 18593
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811.lean": {
+      "sha256": "22c61c282c0f3abb89f20fb3e98438bdb7341949ae58acfad124e4d000fd9b05",
+      "bytes": 65156
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalBinding811.lean": {
+      "sha256": "22715d81c7ff16fef1ed3df23a83775fe73230fd18a0da5a5c0551caa8f08599",
+      "bytes": 1835
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/CommonData.lean": {
+      "sha256": "aa81cb59e4415ca1e7c81568b2794edcffeeb1e1c2e188f5890acbbc053da593",
+      "bytes": 35089
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/Data.lean": {
+      "sha256": "0c3e6632de3249ebef5424aa6d2d1e2473639e126557d9fa1f24cb584fd0f70a",
+      "bytes": 25248
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/Denominators.lean": {
+      "sha256": "07c66fe6aa72a86e35626147eca2a8e3312bbbcf2a3bb3d123ec682d8ac62d5f",
+      "bytes": 18619
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F0.lean": {
+      "sha256": "6366a45a3283917b9dc9e4720d94080576a1d6df437e7bf9052cb97b5519eaf0",
+      "bytes": 3785
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F1.lean": {
+      "sha256": "01ea488e6d1c79899d82a8efb8a80df67cc00f288ecb25c7d6d8676393e489ff",
+      "bytes": 4522
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F10.lean": {
+      "sha256": "efb733ba067eb2a22565f33aaae6af034464cf38b35cc50693765126aacb4ca1",
+      "bytes": 3883
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F11.lean": {
+      "sha256": "908e6b06a20c1c6fcea2e54adcce700ab3c3ad59b2f06c024d4f8dcdc7b456d0",
+      "bytes": 3733
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F12.lean": {
+      "sha256": "22fecbd8468eae0913a48e9e5061ad4f5c35d0726df9eafcba404b24cb596cad",
+      "bytes": 3890
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F13.lean": {
+      "sha256": "8241335f713e44758c2f72942ded42d0293722844b17b8453793e92392123aa4",
+      "bytes": 3745
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F14.lean": {
+      "sha256": "db1281c5811b1b727b8d7fdca2fd7367a62c8ae516668c9aaf35338ae8ced0ed",
+      "bytes": 4687
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F15.lean": {
+      "sha256": "be6a0f261511b7f9eaca7433863bee468615656a62af74b4939380ec6ee50d0e",
+      "bytes": 7011
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F16.lean": {
+      "sha256": "afd11013eab60e311f6eac8299d9726875a5763abf2c6d0bfae40ff9d5fb3791",
+      "bytes": 3747
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F17.lean": {
+      "sha256": "3b25778af9adf2e2b5e5046832e7b796543842c938b65aca550bc401f6d313bf",
+      "bytes": 5033
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F2.lean": {
+      "sha256": "532542f6ce5c3b195fc6a77712d7f3da938e151886eace659adf17fa87049ccc",
+      "bytes": 3909
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F3.lean": {
+      "sha256": "fe973f2b7ea20eb0460d1c7e3c3c1f961abf7d5dff7a4294dbe5e8a7afc47692",
+      "bytes": 3589
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F4.lean": {
+      "sha256": "6de17e6d09edc3e33ee1b7a2204fc704b845701be864e9cc6106916f76b1e883",
+      "bytes": 5906
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F5.lean": {
+      "sha256": "02a360bec8c452a352dc44c74cf8518f22fea7b47587b840942492a65c6d0b57",
+      "bytes": 4199
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F6.lean": {
+      "sha256": "b8c9a007a500b0312655b9ac6a1166384815b093253463095ddbf3d597239824",
+      "bytes": 3937
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F7.lean": {
+      "sha256": "0da21df9a5bd15237a9b00e660c48b12714b14c7883cb6cfc601c8af40ccbb6a",
+      "bytes": 4795
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F8.lean": {
+      "sha256": "00186ee9af6af112ac8b4dbe3ed6a88aaefaad3efd3c41d8c6f863725b87c38d",
+      "bytes": 4043
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/F9.lean": {
+      "sha256": "9fbf288a3c604404a277d48936cc6a7f90b7a45dab0c550d84d5735243ebb806",
+      "bytes": 4227
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalScalar811/Point.lean": {
+      "sha256": "f9440e920bfbe50b7617924ddc7059ef4ea717c5bf91a126dce58c8ca2efeb94",
+      "bytes": 6758
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/Data.lean": {
+      "sha256": "911606675ac34623a13f8d840d38c663a5a5aea0ca9e4672fafb354601748e31",
+      "bytes": 93218
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F0.lean": {
+      "sha256": "822a96a8f81f890156b9a31e9f73a7ae792fd019286a78cae476c1c9bca0d26e",
+      "bytes": 1946
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F1.lean": {
+      "sha256": "aa93a9bbba19a4df29d2f2277c3942ccebf0ae98200538ed12fb44ed6c2a94f0",
+      "bytes": 2058
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F10.lean": {
+      "sha256": "e85fae7abae2674b129d642c5f2148c347261685887f56cd282ebd88095f58a9",
+      "bytes": 1788
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F11.lean": {
+      "sha256": "2c206cd2174b35655d5a487db2668aca5af7d1b8a369b89906d3b77e7f861315",
+      "bytes": 2146
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F12.lean": {
+      "sha256": "9b06d6138fd1459e1a7de0f004fd8372fa7a9f94054c6e43c76d721fc5af20c7",
+      "bytes": 1902
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F13.lean": {
+      "sha256": "0455da22f4eef7ae7451985a070e34b5ebf47bcbd7593d4cdf4a9aad7d2eb281",
+      "bytes": 1901
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F14.lean": {
+      "sha256": "a0ce1db2d4cf3740c475c95e228587a36764317785488e5d03677a5790fd695a",
+      "bytes": 1958
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F15.lean": {
+      "sha256": "11d7b6a7fa45897b88d77a22c04a8cddd73764434d8a93cb2d2c2d9d06b3a01d",
+      "bytes": 2127
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F16.lean": {
+      "sha256": "7a1ace779dda9511ac43fb8cf12df6717ec05cbb3e159c15d0843c7684ac6939",
+      "bytes": 2068
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F17.lean": {
+      "sha256": "5f3f8a8590b4df6cf23f0547e934212431eaf45737e27474f28fc314015aad0d",
+      "bytes": 1901
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F18.lean": {
+      "sha256": "a8ac7b61fed06b475d5ee7eaf1c1e16723aabc1bd99cefd3a179175f0036470d",
+      "bytes": 1959
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F19.lean": {
+      "sha256": "9e359a39e67a54cf634d502e6652d7324b878cc524d13ca23275cf19254e12d3",
+      "bytes": 2126
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F2.lean": {
+      "sha256": "e0e4d6a187dfe2f1804ede3bf2d59384547d2ba4b269e89f1ae5ad4a091e99ed",
+      "bytes": 2056
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F20.lean": {
+      "sha256": "da1ec3cc615d21b81e503e1683ee4ddd385bbedf0386207e056e888cc9a772d0",
+      "bytes": 2203
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F21.lean": {
+      "sha256": "68f0560ab8eb482fffe87b7ee7b617c854722b991799cdd98d1a230eee2432d2",
+      "bytes": 2147
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F22.lean": {
+      "sha256": "4337c98e7a87c72e2161d9029f369c2fbace2db30699ac0c181235c25c292223",
+      "bytes": 2202
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F23.lean": {
+      "sha256": "74c62da5268656c10322d2a7d656e42c772db95dd8c5fbd54f3c86e1935cf962",
+      "bytes": 2259
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F24.lean": {
+      "sha256": "0178f4905ce4739a2a952b8ee969f1d87b54646281b98fd61724f26f42bd90c6",
+      "bytes": 2312
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F25.lean": {
+      "sha256": "5add045b2675e96970c24848f8473fbb9dbd8f1c9632e2f603956145b5c93cef",
+      "bytes": 2202
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F26.lean": {
+      "sha256": "b6b45c2e76fb26619ee25af4fe94fb651610edce6b05c1ec58db071a636e3602",
+      "bytes": 2203
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F27.lean": {
+      "sha256": "d83919fcc66abb618a6536e33d45569b84f9058d458172eb64660b6d7b5ea860",
+      "bytes": 2258
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F28.lean": {
+      "sha256": "239555ac739a82c1ca6ed029c2db1ef7a8e7feecf7442c1bab7a559a961a9119",
+      "bytes": 1902
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F29.lean": {
+      "sha256": "9854219aee6b6d10d41b761dee67f47b31054917dc09beb77f697a597d6cec80",
+      "bytes": 2017
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F3.lean": {
+      "sha256": "ba377b19e2311f5f68bf849292dcadb3fc63012f90205137c88b0631c24b6bae",
+      "bytes": 1947
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F30.lean": {
+      "sha256": "6f1a98988bd531d8ae2735d7407a4d130d9b8a39af4799cefd3a0bfd92a3e8d1",
+      "bytes": 1901
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F31.lean": {
+      "sha256": "eb30f78bc723e83e30565d5a5aa08418905af85bf49ef6a69b78f67e27fca2c1",
+      "bytes": 2203
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F32.lean": {
+      "sha256": "469ba5aa5f45170e90865bf82392c0d68de07511fe9c17cfdf1f0044859da62d",
+      "bytes": 2149
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F33.lean": {
+      "sha256": "04716cfc44b108eec8d4c6296802f821d2281a1ebe2a1df4e9b21025e2094126",
+      "bytes": 2202
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F34.lean": {
+      "sha256": "b9a6828d386bc7873e36cbef72c0024567e45d3a544ec6540f0227adbfcc7e49",
+      "bytes": 1907
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F35.lean": {
+      "sha256": "4eb2e5dd578c28ca82553dde74236d720e4227b7a9457355a30f98f8606075f6",
+      "bytes": 1963
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F36.lean": {
+      "sha256": "cd0f5ce3c1fe509555bc0bf0974a5ac2ff4a595b30bc15628f15ccc454532f4a",
+      "bytes": 1905
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F37.lean": {
+      "sha256": "b0596da0dbdcc8edd8d1d64fa5c290965da8fb5a0a5ab2f6d0fc663a6710a3b2",
+      "bytes": 2018
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F38.lean": {
+      "sha256": "56cc9a4ed1987451e6d3c31217c2355a959944db69634c1aa2288c7f0ecf4285",
+      "bytes": 1964
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F39.lean": {
+      "sha256": "7d5798fbf14ad4200d46c7e1d53883b22cc5e43612181d2f976643041351b956",
+      "bytes": 2151
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F4.lean": {
+      "sha256": "993484aa296ef12c028008084cb0f7e7d71b8c0f1b95cf9d9f56dc94266d6dae",
+      "bytes": 2057
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F40.lean": {
+      "sha256": "f02b3265780c9701b5698b067fb3c334f6c41c15a1250e80ff878211ba2ff969",
+      "bytes": 2207
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F41.lean": {
+      "sha256": "e699a61a7612913cbb6df18b8b29d26e26607651d80a9150a07caf32ab424850",
+      "bytes": 2151
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F42.lean": {
+      "sha256": "d05ef07d6473e13a91425fd568183b283cc6708559f6ede22a24efd3aea39db4",
+      "bytes": 2150
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F43.lean": {
+      "sha256": "4a33e11846637d9d5e794c3869b1df98db7f55d4e06d731caf2b98215a28aa94",
+      "bytes": 2208
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F44.lean": {
+      "sha256": "1763d2d3985de942e68ac7ae83dcf5452b551a916daadba2c0276b2d23d31789",
+      "bytes": 2191
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F45.lean": {
+      "sha256": "a19809ad1bb29b8a7356b522acd43887dd8abcfcbf3a26949c78ad34311fdac8",
+      "bytes": 1907
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F46.lean": {
+      "sha256": "8aa263fa8053f558ce1a5afa2b71b67d529c4329c9cfdce7edb5c7a833b4c1b7",
+      "bytes": 2020
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F47.lean": {
+      "sha256": "26cc03db965fa2e1d706689acfd946adac25550b9337fe3f3318672f982e19f8",
+      "bytes": 2192
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F48.lean": {
+      "sha256": "00d3bd61d4070ce928bb4c0db5913990c9a323a7e42441ee62fc6cd66992bedd",
+      "bytes": 2378
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F49.lean": {
+      "sha256": "7ac5393fa596cd1391ed7fcbc225a3a67db6a49df7914fa24cdc315c46059510",
+      "bytes": 2265
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F5.lean": {
+      "sha256": "c182367fcf471436ed7205cf63fd0eaa731a0fb9d916fecd2df0a5cc2e9ca457",
+      "bytes": 2133
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F50.lean": {
+      "sha256": "6a90fca710da0f550979bd8ed578dbf42a536f7995237730729cda20f7512589",
+      "bytes": 2264
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F51.lean": {
+      "sha256": "8628acfe06f55c0925192b8fd75d71f5dd70aa9f904f28a29da919e253012cd5",
+      "bytes": 2379
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F6.lean": {
+      "sha256": "186ca65534565d4c2e86567ac3ab61b11fe7fd5c7381a2363cf0b1c864f898c1",
+      "bytes": 2247
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F7.lean": {
+      "sha256": "29365c9ff292520960acfde64391da3b54b21aebf6dd3fafa29e7badd2b8112b",
+      "bytes": 2300
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F8.lean": {
+      "sha256": "f62ab9c1e72060f641cb4624cd67acb65a567d885aa3db15b16dacd06641d696",
+      "bytes": 2134
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/F9.lean": {
+      "sha256": "687a336f51889ab0377eef7dbde6f343a08843589d757b0f76ba3b4707ddf8f5",
+      "bytes": 2246
+    },
+    "lean/JonesRec/Holonomic/TerminalOriginalTensor811/Geometry.lean": {
+      "sha256": "4e12de71db305474f852cb980667182c423bea6e840d59b45428cb42803f97a7",
+      "bytes": 2456
+    }
+  },
+  "producers": {
+    "aj/bench/certificate_811_terminal_original_scalar_lean.py": "b21765a387924d348aae60c4694820bd0bf4f4319cd4ea1a0b9c9a968567146c",
+    "aj/bench/certificate_811_terminal_original_scalar_common_lean.py": "66129824ee17c62ff65207516403e50062bd5ec5b98c1907876a2b53c3cd0c0d",
+    "aj/bench/certificate_811_terminal_original_tensor_lean.py": "96f3c62a383ec71df68b2d2894e4193ab44c0968a3811ab4a04dcf4c8e2e84c4",
+    "aj/bench/certificate_811_terminal_original_assembly_lean.py": "72989329a7c75f130c9e039f2dc15dda92baec7c0fdbc02926e94b510efecae6",
+    "aj/bench/certificate_811_terminal_original_lean_readback.py": "2cd4b373e3a356e6994476255d469b4abe28c5e378ea9f09f518cab5200836e4"
+  },
+  "original_scalar_fractions": 18,
+  "scalar_matrix_dimensions": [
+    11,
+    6
+  ],
+  "original_point_signed_fractions": 10,
+  "original_Et_signed_fractions": 52,
+  "original_Et_dimensions": [
+    44,
+    12
+  ],
+  "original_Et_nonzero_positions": 96,
+  "original_Et_zero_positions": 432,
+  "kernel_all_original_coefficients_bound": true,
+  "coefficient_identity": "originalEt = (originalP11x8 * actualRecovery8x6) tensor actualPositiveTerminalTail4x2",
+  "actual_source_identity": "serializedSource44(v,n,n,k3) = originalEt(v,v^n,(v^n)^2,(v^k3)^2).mulVec(actualTerminalFamily12(v,n,k3))",
+  "public_coefficient_hypotheses": [
+    "Field K",
+    "Regular v N 1",
+    "v^2*N^2-Z != 0"
+  ],
+  "public_actual_source_hypotheses": [
+    "Field K",
+    "QGeneric v",
+    "Algebra Q K",
+    "Transcendental Q v",
+    "n,k3 natural",
+    "k3 <= n"
+  ],
+  "genuine_joint_top_child_retained": true,
+  "actual_first_constraints_independently_proved": true,
+  "independent_source_zero_premise": false,
+  "supplied_coefficient_identity_premise": false,
+  "original_weighted_matrix_evaluated_at_pole": false,
+  "audit": {
+    "log": "/tmp/811_terminal_original_fresh.log",
+    "headlines": 253,
+    "unique_headlines": 253,
+    "all_standard_axioms": true,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audit_names_sha256": "25ba28b36262cc4376c4dea6fb17ba7b7e1b040183a5e34db3ff71a11da864e1"
+  },
+  "independent_literal_readback": {
+    "path": "out/holonomic_source/parallel_811/actual_terminal_original_lean_readback.json",
+    "sha256": "1e3f4bf33c5f66f927cf50582e0219b3d53d7285b3bdb44105d4edc69ff2588c",
+    "components": 233,
+    "signed_denominator_products": 80,
+    "guard_atoms": 20,
+    "coefficient_pointers": 682,
+    "direct_original_table_positions": 528,
+    "coefficient_mutations_rejected": 233
+  },
+  "byte_regeneration_files": 79,
+  "guard": {
+    "default_shared_lane": true,
+    "max_bytes": 6442450944,
+    "matched_successful_runs": 76,
+    "maximum_observed_footprint_bytes": 2036711864,
+    "swap_growth_bytes": 0,
+    "memory_stops": 0
+  },
+  "final_source_build_log": "/tmp/811_terminal_original_actual_assembly.log",
+  "final_source_build_exit_code": 0,
+  "scoped_build_jobs": 9194,
+  "production_umbrella_edited": false,
+  "raw_operator_changed": false,
+  "ann_all_proved": false
+}

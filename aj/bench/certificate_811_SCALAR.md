@@ -2269,3 +2269,39 @@ fixtures/8_11_terminal_scalar_common_checkpoint.json. No Sage/Lean job
 was needed for this integer replay. Kernel reflection of the original
 Et table is helper-owned and still separate from this arithmetic result.
 No actual source or raw target was modified; all-index Ann remains open.
+
+## Original terminal Et kernel and actual finite-source binding
+
+The unchanged original terminal matrix is now bound in Lean to the actual
+finite terminal source. TerminalOriginalScalar811 retains all18 original
+scalar fractions and the10 signed point fractions, proves the11×6 product
+with the checked8×6 recovery matrix, and leaves rational cores opaque in
+the finite matrix assembly. Small integer common-denominator leaves use
+solver recipe5fc927170b7d67453062d6480478d77c67b69c1c0488557e2b9b660ce5045208.
+
+TerminalOriginalTensor811 retains all52 original four-variable fraction
+pairs and528 literal matrix pointers, including96 nonzero coordinates and
+432 zeros. Its coefficient proofs identify this unchanged44×12 table with
+the scalar recovery tensored with the actual positive terminal tail. Every
+original denominator has a checked signed factor product. The endpoint-safe
+coefficient scope is Regular(v,N,1) and v²N²-Z≠0; no weighted connection
+is evaluated at a pole.
+
+TerminalOriginalBinding811.actual_original_terminal proves actual source44
+at second endpointk2=n equals originalEt acting on the genuine retained
+terminal12 for allnatural n,k3 with k3≤n. Its only hypotheses are
+Field/QGeneric/Algebraℚ, transcendence of v, and that finite support bound.
+The guard is discharged at the actual arguments. The finite first-axis
+constraints and their true child are already independently proved; no
+source-zero, coefficient-law, recurrence or Ann premise is supplied.
+actual_original_contraction gives the same binding for an arbitrary44-row.
+
+All79 owned Lean files reproduce byte-for-byte. Independent decoding checks
+233 original polynomial components,80 signed denominator products,20 guard
+atoms,682 pointers and all528 positions against the original stored table;
+233 coefficient mutations are rejected. Fresh import audit checks253 unique
+headlines using only propext/Classical.choice/Quot.sound. All scoped jobs used
+the default shared watchdog, with no memory stop or added swap; the76 matched
+successful guard runs peaked at2036711864 bytes. Fixture:
+fixtures/8_11_terminal_original_Et_kernel_checkpoint.json. The raw order13
+target is unchanged and the final all-index annihilation proof remains open.
