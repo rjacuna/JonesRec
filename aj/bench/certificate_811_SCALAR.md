@@ -1230,3 +1230,34 @@ born23 endpoint assembly. Complete characteristic-zero finite color
 closure, an exact stable submodule containing the fixed raw target,
 kernel specialization/initial-source certificates and AnnAll remain open.
 The fixed order13 operator and all457100 original integer rows are unchanged.
+
+### Original strict third44 source transport (2026-10-03)
+
+`ThirdSourceTailTransport811` proves the actual third-index law for the ten
+finite first-index volume quadruples and the four genuine first-born child
+coordinates. It carries the literal incident shapes through the real
+`k1=0..n` sums. The child is the original weighted source, so its transport
+is derived from the actual node, leaf and edge laws.
+
+`ThirdSourceIndex811` binds that weighted tail to squared-index factors.
+`ThirdSourceOriginalConnection811` retains all nine original nonzero tail
+fraction pairs in both square and rooted variables, all 25 original
+component denominators, and the exact source44 reduced52 selectors
+`0..39,48..51`. It kernel-binds the original `I11 tensor tail4` matrix to the
+actual source and preserves arbitrary row contraction. Literal readback
+matches all 44 retained polynomials, all nine sparse positions and every
+original denominator entry against the unchanged 57ea1590 provenance.
+
+The scoped cluster build and 26 fresh imported headline audits pass with
+standard axioms only. The actual strict source identity requires only
+`Field`, `QGeneric` and `k3<n`, for every natural `k2`. All original component
+guards are discharged at those actual indices. The strict interior factor
+`N^2-X3` is retained; this proof makes no claim about the singular index
+connection at `k3=n`. It needs no opaque source identity, annihilation,
+recurrence or independent residual-zero premise. The fixture is
+`fixtures/8_11_third_original_strict_source_kernel_checkpoint.json`.
+
+The next coupled174 index binding still needs the original selected-moment
+coefficient laws and genuine finite second-index flux. Its born3 endpoint
+and true lower32/terminal12 sources are already retained separately.
+Coupled color transport, born3/born23 cancellation and AnnAll remain open.
