@@ -1,0 +1,22 @@
+{
+  "format": "split-packed-class-chunk/1",
+  "kernel_checked": true,
+  "target_order": 1,
+  "class_index": 3,
+  "module": "JonesRec.Ore.Check.K811.SplitOrder1Class3CommonCached.Prelude",
+  "source_sha256": "a1ae7eb5b4d5bf55a612765050c8eca0f573b8af3f264863600800f3aaf9bfcf",
+  "manifest_sha256": "e04be5bbad703c16311f5072669615735e1cf5cfec5e910383ff2562c85a3baa",
+  "audited_theorems": [
+    "JonesRec.Ore.Sys.K811Q2Order1Class3.row_cache_size"
+  ],
+  "olean_sha256": "527ca7bf6df94e9dd0186d50a331a9f899d15bfa23c5b2e5fd6b4dd0f6dad37a",
+  "axioms": {
+    "JonesRec.Ore.Sys.K811Q2Order1Class3.row_cache_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "actual_class_exclusion": false,
+  "minimality": "not_certified"
+}

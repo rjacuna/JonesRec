@@ -6479,3 +6479,21 @@ residual22, or final minimality claim is asserted yet. Mixed build logs
 preserve those failed pilots, while the root checkpoint names only the
 five individually successful modules and hashes their current sources and
 oleans.
+
+
+### 8_11 classes1,3,4 kernel checkpoint (2026-10-04)
+
+Root rehashed all44 frozen source/receipt/manifest/olean records and checked
+that every local import belongs to this checkpoint or already committed
+proof sources. Raw1 classes1,3,4 now have actual class-exclusion endpoints
+with only the standard axioms. Together with the eight raw2 classes and
+raw1 classes0/2, this gives13/87 actual exclusions. It is not final
+minimality:74 remaining exclusions, orbit/class coverage and the actual
+sequence residual nonzero binding still need completion. Versions stay
+Lean1.34.0 / solver1.33.0.
+
+Root drafted a tabulated ListReplay and intermediate TableCertificate
+for the actual finite-field color proof. Both use the original local
+coefficients and complete boundary factors; intermediate state equality
+checks avoid expanding the whole word repeatedly. Their kernel gates
+and concrete color0/1 pilots are queued, not yet counted as checked.
