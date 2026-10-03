@@ -6057,3 +6057,10 @@ passed with only standard axioms; assembles individual source-row checks
 without monolithic integer reduction. Durable logs and bindings recorded
 in char0_literal_and_source_rows_checkpoint.json. Final rawAhat annihilation
 and minimality remain open. Versions remain Lean1.34.0 / solver1.33.0.
+
+EvenChannelTwist checked source/olean hashes independently revalidated:
+all-color even-channel twist, nonzero and neighboring-channel identities;
+standard axioms only, no annihilation claim. Durable agent receipt retained.
+Umbrella integration of it and SourceReductionRows is queued through the
+watchdog, not yet claimed passed. Normalized source-history selftest source
+is now retained in aj/bench for reproducible guarded replay.
