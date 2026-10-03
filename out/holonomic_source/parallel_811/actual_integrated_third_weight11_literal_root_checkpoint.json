@@ -1,0 +1,41 @@
+{
+  "status": "original_R20C11_auxiliary_weights_bound_to_actual_source_balance",
+  "checks": [
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorWeightPilot811",
+      "source_sha256": "c2bcb8e6731570ba83892239fc0ed194e7023397182d04055b93173f2acc6a82",
+      "olean_sha256": "c264177f032cb276f08b294d729284cd9eb51cce6bc2b0032092401f0c7abde0",
+      "log_sha256": "2bfff4f74775e96973425e1224f085874d9a4e3e827149668daf2b41a3f6b08f",
+      "audited_endpoints": [
+        "actual_weight11",
+        "portable_b0_binding",
+        "actual_b0_binding",
+        "actual_selected36",
+        "actual_selected_other_column",
+        "actual_coefficient20_11",
+        "portable_weight11_binding",
+        "actual_portable_weight11",
+        "actual_weight11_at",
+        "actual_coefficient20_11_at"
+      ]
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorWeightLiteral811",
+      "source_sha256": "bf2c801648bcabd084a87a216ccdd731d2e3a0366f2602310977f9a2e4fc1cb7",
+      "olean_sha256": "2fe288d01ae596667d0673d79ff66815eddec5ea29def9c753d2c5134821e083",
+      "log_sha256": "52402ebd97ae9e5ec11307993214f4e53676f2ab964c4ac2164537989c478349",
+      "audited_endpoints": [
+        "literal_selected_binding",
+        "literal_zero_binding",
+        "original_coefficient20_11"
+      ]
+    }
+  ],
+  "packet_sha256": "b5bc2bee947bd0fc87916336fce5b3e5cb35d969b64b4bcf749f3e5d2ad9036a",
+  "selected_index": 36,
+  "zero_index": 11,
+  "original_weight_coordinates_closed": 4,
+  "nontrivial_coordinates_total": 111,
+  "full_family_complete": false,
+  "ann_all_proved": false
+}

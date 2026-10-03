@@ -6951,3 +6951,10 @@ Combined with the output-color-weighted whole-bundle result, this establishes
 the distinction between the concrete coupon placements. It does not yet
 identify the complete preferred torus embedding or furnish the raw13
 exterior relation/elimination certificate.
+
+R20C11 now also binds the exact original auxiliary scalar literals to the
+checked actual source/affine balance. Root independently compared all4
+numerator/denominator literals against the immutable packet and rehashed
+the new literal and fresh unchangedWeightPilot compiled outputs/audits.
+Original-weight coefficient coordinates closed:4/111 (R1C1,R5C9,R6C9,
+R20C11). This count is coefficient coordinates, not completedsourcefamilies.
