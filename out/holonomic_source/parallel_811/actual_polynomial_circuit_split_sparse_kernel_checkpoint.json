@@ -1,0 +1,13 @@
+{
+  "status": "generic_degree_pruned_coefficient_extraction_kernel_checked",
+  "source_sha256": "79ab269c371ccb648f58b60f6c1a32bb3bce9762467c14c2071764aa4e66dfa5",
+  "log_sha256": "f545a58684bb756aa3ed6ac5271e7428a17dc744398c963546a8d7aa423a7578",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "degree_pruning_proved": true,
+  "zero_node_simplification_proved": true,
+  "source_binding_assumptions": false
+}

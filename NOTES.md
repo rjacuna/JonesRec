@@ -6227,3 +6227,20 @@ successful standalone certificates remain preserved. Changed integration
 plan prebuilds the14 row modules one at a time through the shared guard,
 then checks the umbrella using those Lake traces. Do not repeat the parallel
 umbrella attempt unchanged or raise the memory cap.
+
+Root verified new actual colored crossing restriction, literal categorical
+cable reversal convention and first/last pair-loop naturality receipts.
+Independent producer audit at colors2,3,4 confirms corrected DAG generators
+equal actual forward cable conjugation; old DAG equals reversed cable and
+differs from forward cable in all three generators at every tested color.
+This finite-color audit detects the ordering bug; it is not an all-color
+DAG binding. Actual restricted algebra assembly is still being checked.
+
+Generic degree-pruned sparse coefficient extraction passed8764/std3 and
+uses proved natDegree bounds and zero simplification, with no supplied
+source-binding assumption. First M174 row0/col0 Y-split packed bound is
+22589945 bits (about2.82MB), replacing the inadmissible154MB raw bound;
+concrete coefficient-to-original links remain queued. Actual R mod-prime
+irreducibility reached a passed Rabin theorem; canonical-list binding is
+still under repair, so final R/minimality count is unchanged. One guarded
+offset6 with tested bulk lowering is queued; no automatic offset7.
