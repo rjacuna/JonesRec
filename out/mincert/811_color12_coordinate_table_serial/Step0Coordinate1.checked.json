@@ -1,0 +1,13 @@
+{
+  "status": "split_sample_chunk_kernel_checked",
+  "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate1",
+  "source_sha256": "67dd105ef7625516afc0c390bcbbc73a961e911b0daaa0e6f6fdff4bb62af4b2",
+  "manifest_sha256": "8c8e3449784bc16b4cea909702fe00450017011da71cbb725e825f86acce7437",
+  "olean_sha256": "ab70b8932617b0ad9b0f4f73457475046f8263f27d2fece9dae2874b1c9d0ad0",
+  "log_sha256": "e2c9f092604f328eee49de1e625ca19bfa51b411ee182a5732cbbc8cb7c1bcaf",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.Jones113.Color12Table.transition0_coordinate1"
+  ],
+  "standard_axioms_only": true,
+  "ann_all_proved": false
+}

@@ -6891,3 +6891,10 @@ cup/cap theorems prove transport through the actual p811 cut without a
 supplied naturality premise. The raising theorem includes the literal color0
 endpoint. Full two-channel longitude/mixed action and exact order13
 peripheral elimination remain open; these geometric results do not claim Ann.
+
+Color12 first full transition now passes: all13 original letterPlain output
+coordinates plus exact list assembly are kernel-checked with standard axioms.
+Root independently rehashed all14 source/output/log/receipt records. This
+resolves the exit86 transition by reducing proof size, retaining the same
+actual paths and exact operation. Remaining7 transitions and final closure
+are still checking serially; this is not yet a completed color12 certificate.
