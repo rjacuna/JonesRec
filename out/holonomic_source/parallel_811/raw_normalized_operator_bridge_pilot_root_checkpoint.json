@@ -1,0 +1,178 @@
+{
+  "schema": "811.raw.normalized.operator.bridge.pilot.v1",
+  "records": [
+    {
+      "module": "JonesRec.Recon.LaurentOperatorRowBridge",
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Recon/LaurentOperatorRowBridge.lean",
+        "sha256": "f0da7a0e2cfed0b7c09b9eb8b0cbc6ef10cb60a415748791a58f39f34219328f"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Recon/LaurentOperatorRowBridge.olean",
+        "sha256": "6b6aa9fc11bf6481536f4ccd8ca04d4fea8fc20db2709582b15fec0484a38c10"
+      },
+      "log": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/raw_normalized_LaurentOperatorRowBridge_root_checked.log",
+        "sha256": "1ea4aaa466c4eac962b2916561184fb5fecb4d86af03f42c5a3ac495795ddee5"
+      },
+      "guard": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.e65c46fd-8bfe-4d1f-af17-184bc5e91db1.status.json",
+        "sha256": "c7280956e25597276c6849055973532c18b24ca001511ef0360505c772c3e371"
+      },
+      "guard_events": [
+        {
+          "time": 1791070240.0522811,
+          "event": "waiting_for_single_lane",
+          "token": "e65c46fd-8bfe-4d1f-af17-184bc5e91db1"
+        },
+        {
+          "time": 1791070588.516761,
+          "event": "started",
+          "token": "e65c46fd-8bfe-4d1f-af17-184bc5e91db1",
+          "pid": 87248,
+          "guardian_pid": 87249,
+          "max_bytes": 6442450944,
+          "cwd": "/Users/drakezhard/Projects/JonesRec/lean"
+        },
+        {
+          "time": 1791070591.741378,
+          "event": "runner_finished",
+          "token": "e65c46fd-8bfe-4d1f-af17-184bc5e91db1",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "module": "JonesRec.Recon.LaurentTranscendental",
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Recon/LaurentTranscendental.lean",
+        "sha256": "329a99b519653fee0082ab3af6f2b595b68ecb24816779396689bd8d0e5300a6"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Recon/LaurentTranscendental.olean",
+        "sha256": "eb72dabd23aa3c15d96b9b61bbe99018404975f73b282b082d750e79c3bccfa3"
+      },
+      "log": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/raw_normalized_LaurentTranscendental_root_checked.log",
+        "sha256": "b54b21718e8b24891b2f2f79344f0ec3df4f69bd853c24b149ff427451953eb4"
+      },
+      "guard": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.479aff1e-ba79-4a0a-bea3-58b6d0649180.status.json",
+        "sha256": "66165eb92232e4c30b947825824537e97669f71feb40444d52c9ebf892657c99"
+      },
+      "guard_events": [
+        {
+          "time": 1791070737.504968,
+          "event": "waiting_for_single_lane",
+          "token": "479aff1e-ba79-4a0a-bea3-58b6d0649180"
+        },
+        {
+          "time": 1791070754.087439,
+          "event": "started",
+          "token": "479aff1e-ba79-4a0a-bea3-58b6d0649180",
+          "pid": 89503,
+          "guardian_pid": 89505,
+          "max_bytes": 6442450944,
+          "cwd": "/Users/drakezhard/Projects/JonesRec/lean"
+        },
+        {
+          "time": 1791070757.3174038,
+          "event": "runner_finished",
+          "token": "479aff1e-ba79-4a0a-bea3-58b6d0649180",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row00",
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row00.lean",
+        "sha256": "43594e9f753629a084ef59f6f369d65b01cfb518dd7ee91f75b6a87b521814f8"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row00.olean",
+        "sha256": "2baa0d31fa9229f7aafa658eee2e179be0e02e2d8780d95d912e143be0d1aa8f"
+      },
+      "log": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/raw_normalized_Row00_root_checked.log",
+        "sha256": "c47ef89ce97841a2dedfd1f371d3bf91a957fee4cd5eb2edb5c1ac66f6804aad"
+      },
+      "guard": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f3fb53bd-a95f-45e8-b758-cccbe03d880d.status.json",
+        "sha256": "03409196928a1e32b88346bebee76277dcd0f5f1e556518720c7ad38ffd2cb47"
+      },
+      "guard_events": [
+        {
+          "time": 1791069952.4678028,
+          "event": "waiting_for_single_lane",
+          "token": "f3fb53bd-a95f-45e8-b758-cccbe03d880d"
+        },
+        {
+          "time": 1791070033.486162,
+          "event": "started",
+          "token": "f3fb53bd-a95f-45e8-b758-cccbe03d880d",
+          "pid": 81561,
+          "guardian_pid": 81562,
+          "max_bytes": 6442450944,
+          "cwd": "/Users/drakezhard/Projects/JonesRec/lean"
+        },
+        {
+          "time": 1791070048.8509388,
+          "event": "runner_finished",
+          "token": "f3fb53bd-a95f-45e8-b758-cccbe03d880d",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row01Chunks.Part00",
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row01Chunks/Part00.lean",
+        "sha256": "610e3c5eaa70593233a3077dd2ab2d2ab7db31f10ac79c9eb7e18f1240136cd3"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row01Chunks/Part00.olean",
+        "sha256": "d48519228e59443969478610004e7ef0aa264b67326c15fb4fd1bda1e6102c19"
+      },
+      "log": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/raw_normalized_Part00_root_checked.log",
+        "sha256": "4e807eca649053ed2942f8e0c620ea2b248e47f6badd254cf43b0f88c6ea0132"
+      },
+      "guard": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.e89ccfe2-93ed-4c68-b118-c29c8c388ff5.status.json",
+        "sha256": "6d349ddcdb1108a70f4bf255a0ac2e79714501ec01640d561bba508e99bb0fb3"
+      },
+      "guard_events": [
+        {
+          "time": 1791070625.5405319,
+          "event": "waiting_for_single_lane",
+          "token": "e89ccfe2-93ed-4c68-b118-c29c8c388ff5"
+        },
+        {
+          "time": 1791070634.8957472,
+          "event": "started",
+          "token": "e89ccfe2-93ed-4c68-b118-c29c8c388ff5",
+          "pid": 88161,
+          "guardian_pid": 88162,
+          "max_bytes": 6442450944,
+          "cwd": "/Users/drakezhard/Projects/JonesRec/lean"
+        },
+        {
+          "time": 1791070638.6609988,
+          "event": "runner_finished",
+          "token": "e89ccfe2-93ed-4c68-b118-c29c8c388ff5",
+          "exit_code": 0
+        }
+      ]
+    }
+  ],
+  "complete_operator_rows": [
+    0
+  ],
+  "row1_groups_checked_in_this_receipt": [
+    0
+  ],
+  "generic_evaluation_and_injectivity_proved": true,
+  "all14_rows_proved": false,
+  "ann_all_proved": false
+}

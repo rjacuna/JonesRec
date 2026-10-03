@@ -7753,3 +7753,14 @@ independent original-DAG readbacks. Root audited remaining24/26/30/34/
 separately compiled exact proof chunks. No cap increase; full scalar
 coverage is17/17. Actual source44/interior alias assembly is a separate
 obligation and remains open, as do full terminal balances and Ann.
+
+Raw/normalized operator bridge: generic integer-term semantics and exact
+concatenation lemmas kernel-check. Entire raw row0 equals the existing
+K811 dense row after the q^140 shift, hence coefficient evaluations agree
+for every nonzero q,Q; exact list equality has no axioms. First12-group
+chunk of row1 passed at0.973GB versus4.51GB for monolithic row0. Larger
+rows use independent group checks and proved concatenation, avoiding
+another large flat comparison. Generic injective Laurent evaluation at
+any transcendental parameter also kernel-checks, preparing faithful
+q=A^-4 transport. Other13 full row identities and final Ann interface
+are not yet proved. No Jones values or sampled parameter equalities used.
