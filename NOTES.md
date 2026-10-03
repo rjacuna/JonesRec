@@ -4333,3 +4333,70 @@ Complete source color closure, the terminal twelve-coordinate constraints,
 the generic induction/direct-identity certificate, and unchanged raw AhatJ=0
 remain open. This is a partial proof checkpoint, with ann_all_proved=false
 and no release/version tag.
+
+### Original born3 strict second-index source and induction progress (2026-10-03)
+
+The original stored eleven-state born3 K2 matrix now acts on the actual
+finite source in Lean. Born3SecondBinding811 retains its twenty distinct
+nonzero raw numerator/denominator pairs, all 121 coordinate pointers,
+thirty-three nonzero positions and eighty-eight literal zeros. Its source
+recipe is pinned at 0245915ef425b6e13762a2ee9f0e4b8bc2bea3495f01d03ea052f450eb514f19.
+Born3SecondActualBinding811.original_matrix_at compares the literal matrix
+with the actual source44 endpoint selector; actual_original_born3_k2
+composes that comparison with the independently proved endpoint-injective
+source law. The theorem has only Field, QGeneric, natural indices and
+k2<n as hypotheses. The genuine affine15 child remains in coordinate10.
+No source transition, sampled zero or annihilation is supplied as a premise.
+
+The eleven-state matrix feeding the born3 55-moment ledger has thirteen
+simultaneous numerator/denominator sign changes. These raw signed pairs
+are preserved with explicit polynomial circuits and a separately checked
+signed-unit table. original_moment_matrix_binding cancels those units in
+the kernel; actual_original_moment_born3_k2 binds that precise moment
+matrix to the same actual source. Independent readback checks all 242 raw
+fraction components in each ledger, all 121 pointers, three original
+artifact pins and sixty-six numerator/denominator mutations. The source
+affine selector [0,1,2,4,5,6,7,8,10,11,15] is retained explicitly.
+
+All eleven bounded literal row proofs and their aggregate passed. The first
+combined natural-source comparison accumulated 121 cases and hit the
+watchdog's 6 GiB physical-footprint limit without additional swap; the
+completed literal rows, failed progress JSON and log were retained. The
+repair keeps the column generic and splits only eleven rows, simplifying
+the actual tail-three factor times one explicitly. This actual comparison
+passed with peak footprint 1193517696 bytes and no additional swap.
+Eighteen fresh headline audits depend only on propext, Classical.choice
+and Quot.sound. The fixture is
+aj/bench/fixtures/8_11_born3_original_second_source_kernel_checkpoint.json.
+
+The umbrella also imports the actual original terminal44-to16 point source
+checkpoint and the five selected-row3 modules from c630f77. Those modules
+retain the original source, flux, transport and boundary fractions, prove
+their denominator guards, identify the actual third-index coordinate5
+shift and actual130 row3 finite sum, and bind the actual lower32/full16
+terminal contractions. Their pure coefficient comparisons and resulting
+finite selected-row identity remain open. The integrated umbrella passed
+9580 jobs. These modules do not evaluate a singular M2 factor at k2=n or
+assume the unfinished stable16-to12 constraints.
+
+The induction search has made a separate exact-symbolic advance: both
+terminal first-axis primitives reconstruct over QQ(v,N), with independently
+checked local difference, zero lower contraction, true child coefficient
+and regular divided endpoint flux. Their actual finite-source Lean proofs
+remain in progress. In the finite-field pilot these genuine source
+relations remove the discrepancy between the unchanged raw joined and
+Horner target representatives. The resulting 419-row relation space has
+rank309, and the common projected raw target still has 360 nonzero entries.
+Thirty independently replayed born/endpoint relation pullbacks through the
+frozen color transition already lie in this space. The four transported
+target prefix ranks remain [1,2,3,4]. This limits only the checked finite
+field and generated relation collection; it is not an impossibility theorem.
+
+Ordinary simultaneous induction still needs an independently proved
+closure of target identities under the actual source transition, with
+evaluated base and any singular indices. Strong induction changes which
+earlier identities may be used but does not itself supply that closure.
+No conditional residual-recurrence framework has been restored. The
+unchanged raw Ahat all-index annihilation theorem remains open, the fixture
+has ann_all_proved=false, and neither release version/tag is incremented
+for these partial source checkpoints.
