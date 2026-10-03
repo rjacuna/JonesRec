@@ -7489,3 +7489,7 @@ The fixed frame shape is1/(Z-1/2); its guard is2Z-1, not a moving q-pole.
 Scalar circuit proofs are tied to original174 literal definitions. They
 still need uniform allNat assembly and physical C174-to-source transport;
 these results alone do not prove target closure or annihilation.
+
+All29 audited scalar arithmetic modules and the allNat literal guard/domain
+modules are integrated in JonesRec.lean. A single guarded compiled-o
+umbrella check passed exit0; its source/olean/log/status are pinned.

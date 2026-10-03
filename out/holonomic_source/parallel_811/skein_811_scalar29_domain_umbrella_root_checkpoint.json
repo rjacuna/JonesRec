@@ -1,0 +1,22 @@
+{
+  "schema": "811.scalar29.domain.umbrella.root.checkpoint.v1",
+  "source": {
+    "path": "lean/JonesRec.lean",
+    "sha256": "4d32cc3428dcf01736dc96ebf5693b21c783d7f5e2547b898bfbe41463ac3b1e"
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec.olean",
+    "sha256": "6d3be3f07661a3aaad9088607d7f0c8fcb58f36edcb6deb7ab7add29e802c977"
+  },
+  "log": {
+    "path": "out/holonomic_source/parallel_811/skein_811_scalar29_domain_umbrella_root_checked.log",
+    "sha256": "b3e3a440080bebd791a97431ba19661ab073246a1e56c514674013d1ba6f31ed"
+  },
+  "guard": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.e8516db4-9008-4616-83f6-9e318b480093.status.json",
+    "sha256": "1f8e8967fc58f59c8adc01a0d69cbac799fe8650552a55289d30e9487ed38c30"
+  },
+  "kernel_passed": true,
+  "ann_all_proved": false,
+  "minimality_proved": false
+}
