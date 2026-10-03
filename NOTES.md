@@ -6637,3 +6637,15 @@ its provenance. Sources are frozen for the live offset7 run under guard
 uses sharded pre-born/final storage; it has not completed. No automatic
 offset8. Queued Lean gates retain their existing handles while the shared
 computation lane is occupied; no duplicate unguarded computation is run.
+
+### Actual residual arithmetic independently replayed (2026-10-04)
+
+Root parsed the original Int.ofNat/negSucc coefficient recipes from frozen
+RData and evaluated them atQ=1 modulo113 independently of the exporter.
+Their dot product with all13 retained actual-source sample proposals is22.
+All13 coefficient weights are nonzero modulo113, so this witness needs
+all13 sample gates; the first seven suffice for no shortened witness.
+The saved checkpoint labels the arithmetic untrusted and the final
+kernel residual check pending. The original live offset7 and sample
+controller handles were revalidated; they are neither restarted nor
+declared complete because their logs are quiet.

@@ -1,0 +1,92 @@
+{
+  "status": "independent_integer_recipe_modular_arithmetic_replay",
+  "RData_sha256": "ff1b4e417668fab5a4733cd439582163d7ef4f33a1edf9d5140dde5fc8adfc28",
+  "coefficient_values": [
+    31,
+    71,
+    75,
+    4,
+    66,
+    105,
+    84,
+    112,
+    55,
+    93,
+    24,
+    86,
+    63
+  ],
+  "sample_proposals": [
+    1,
+    103,
+    82,
+    2,
+    95,
+    10,
+    17,
+    112,
+    63,
+    108,
+    103,
+    1,
+    106
+  ],
+  "proposal_origins": [
+    {
+      "path": "out/mincert/8_11_jones113_color0_table_proposal.json",
+      "sha256": "b0539d036ef86aa9cb1fa700847ccb48fb206ab0764ca2580d5c27cd6a11d160"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color1_table_proposal.json",
+      "sha256": "3fe981653399429c08248422dbe71d6d845d04ccec6d2f4db382d91500e095b5"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color2_table_proposal.json",
+      "sha256": "627782b809257df7fedc7061f6a7252a2d54d93b08d8166a55336bf37388010e"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color3_table_proposal.json",
+      "sha256": "a909455bd079c8fa2e46cba8aa108cd59c399561447f91b5d316d06db32c93be"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color4_table_proposal.json",
+      "sha256": "efa12ea82989b7ce23887fc392ecab3efe14f6e9aad5b761ba3e3fa4f4467024"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color5_table_proposal.json",
+      "sha256": "23561a71333fe8fe8e4496d28f8a48f011011c55a38891e7c8497a2291e026fe"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color6_table_proposal.json",
+      "sha256": "ad11ba8c7501b510bc91b56e4989c4a7d32b948e8e645f2c2c9e979ba2f1550c"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color7_table_proposal.json",
+      "sha256": "bdd688645940d49a1a182dfe3de3cbdf2284f5f6a45f95d7fe28caf4c0bd8d49"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color8_table_proposal.json",
+      "sha256": "5b4fa5ae48f1b62ff01276fa6258c37b3c9c6a0f12d467e3af83f7d867aa33b5"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color9_table_proposal.json",
+      "sha256": "e44ce407a746bbbf8d63e034d134947b3a4d3a6e03ae3f67cccd8dee1ae926f2"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color10_table_proposal.json",
+      "sha256": "7a3656ba180f02489cfda08b32cad91279d68375582729d15bf3673e84e9234a"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color11_table_proposal.json",
+      "sha256": "593bd62e3b286973d02f8c5b5ab16c97dc86a53d44fa24a4c51594033406497e"
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color12_table_proposal.json",
+      "sha256": "e34624130b90febb19d9f4b1cab960089ba10959daa50973e11dc29f01435a68"
+    }
+  ],
+  "residual": 22,
+  "all_thirteen_coefficients_nonzero": true,
+  "kernel_residual_checked": false,
+  "ann_all_proved": false
+}
