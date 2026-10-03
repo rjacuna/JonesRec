@@ -35,6 +35,7 @@ def main():
     group = ap.add_mutually_exclusive_group(required=True)
     group.add_argument('--initialize', action='store_true')
     group.add_argument('--step', type=int)
+    ap.add_argument('--flat-gcd', action='store_true', help='use exact flattened coefficient gcd arithmetic')
     args = ap.parse_args()
     started = time.perf_counter()
     if args.initialize:
@@ -67,6 +68,9 @@ def main():
     fiber.born.__dict__.update(cached['born_fields'])
     fiber.born.o = fiber
     F, v, N = fiber.F, fiber.v, fiber.N
+    if args.flat_gcd:
+        from flat_coefficient_gcd import install_flat_gcd
+        install_flat_gcd(F)
     inputs = [origin(CACHE)]
     if args.step == 1:
         seed = vector(F, 1319)
@@ -94,6 +98,7 @@ def main():
     report = dict(status='exact_char0_physical_pullback', coefficient_field='QQ(v,N)',
         physical_offset=args.step, nonzero=sum(bool(f) for f in row),
         original_flux_recipes_retained=True, symbolic_N_readback_coordinates=1319,
+        coefficient_gcd_backend='flat' if args.flat_gcd else 'default',
         ann_all_proved=False, inputs=inputs+[origin(modular_path)],
         seconds=time.perf_counter()-started)
     atomic_save(destination, dict(row=row, recipe=recipe, report=report))

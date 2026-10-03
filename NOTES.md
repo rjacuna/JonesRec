@@ -5717,3 +5717,22 @@ checks every one after projection, and rejects a coefficient mutation.
 No finite-field zero is discarded. Syntax check passed; execution awaits
 the full-parameter raw readouts, and no characteristic-zero projection or
 closure result is asserted yet.
+
+Existing skein/6j bridge and arithmetic continuation (2026-10-04):
+rechecked Faithful.tensorIso (matching/tensor TL isomorphism, closure
+preserved), SixJTensor.recouple_tensor (actual sixjDirect coefficients),
+and KLJonesP.jonesP_eq_klJonesP_of_qint (colored plat evaluation). These
+are reusable existing theorems; actual knot-complement boundary/attaching
+curves and framing remain the geometric gap, not a new categorical
+isomorphism.
+
+The nested QQ(v,N) physical offset2 pilot was still live after13 minutes
+and had produced no receipt. It was stopped by signaling its revalidated
+memory-guard supervisor, whose handler terminates the child family.
+Controller exited130; offset1 and original logs are preserved. Added an
+opt-in --flat-gcd backend using Sage's supported coefficient-field gcd
+hook to compute numerator gcds in QQ[v,N,aux] rather than a polynomial
+tower. Syntax passes; guarded twelve-case arithmetic self-test is queued,
+and no backend speed improvement or offset2 success is yet claimed.
+No unchanged retry or memory-cap increase. Versions stay
+Lean1.34.0/solver1.33.0; both final8_11 theorems remain open.
