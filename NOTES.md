@@ -6143,3 +6143,26 @@ zero-byte failed offset5 shard/log remain untouched. A changed one-step
 retry may now use normalized scalar/flat accumulation and streaming IO;
 no cap increase or unchanged retry. Durably bound test sources/logs in
 normalized_arithmetic_streaming_checkpoint.json.
+
+Checkpoint genuine all-color half-twist matrix identity and both mixed
+physical pair-loop conjugacies on Vsand, with their full checked transitive
+source prerequisites; source/olean receipts independently rehashed. Generic
+canonical transport helper passed8920/std3: sole pure matrix coefficient
+identity premise, both faces and n=0 internally assembled, serialized
+matrix gate still open. First8 guarded concrete flux identities passed;
+generic computed coefficient splitting passed8763/std3 using Mathlib
+Polynomial.ext/coeff_mul/natDegree, no supplied extraction-binding premise.
+
+Correction to root provenance audit: A811StoredBraidAction.braidSequence
+is PlatSymbolic.jones PlatSources.p811, and ladder8_11 data explicitly uses
+strands4/routeplat with the same8 letters. No separate3-braid Markov proof
+is required for this target. Remaining geometric step binds the colored
+cup/readout to this existing p811 evaluator and normalization. Root's
+earlier suggestion of a required3-braid conversion was unsupported.
+
+Six newer skein foundations integrated in umbrella10104jobs passed. Changed
+offset5 retry admitted once with monic scalar/flat accumulation and streamed
+IO, under original6GiB guard; old0-byte shard/86log preserved. It is a single
+step with no automatic6 admission. Minimality now9/87: actual order1class0
+closed; R Frobenius/Bezout endpoints checked but Rabin rewrite still under
+representation repair, so no R irreducibility/final minimality claimed.

@@ -1,0 +1,18 @@
+{
+  "status": "flux8_concrete_scalar_identities_kernel_checked",
+  "module": "JonesRec.Holonomic.ThirdSourceFluxLiterals811.CheckedPilot",
+  "start": 0,
+  "entries": 8,
+  "source_sha256": "8c5e83bbd1eb93f9b36b534c9496adc071bfefcce505d812db896c1ace7f5611",
+  "log_sha256": "6bc3e0bbfa72ee356a59454c556ee1020a22a72327c6f60761f5e600d3ef7425",
+  "bank_sha256": "c0bff02a383b8550434ea5019ce110bd73ecc20e319f970a087d5256568f20ba",
+  "exit_code": 0,
+  "concrete_flux_identity_kernel_checked": true,
+  "source_regular_guards_bound": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_M174_transport_bound": false
+}

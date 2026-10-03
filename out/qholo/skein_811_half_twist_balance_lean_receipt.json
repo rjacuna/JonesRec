@@ -1,0 +1,38 @@
+{
+  "batch_exit": 1,
+  "batch_failure": "Later HalfTwistNeighbors exponent normalization failed; scalar balance source passed and exported olean.",
+  "checked_modules": [
+    "JonesRec.Skein.HalfTwistBalance"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.2e29edd4-7715-4cfd-b998-ab6cd5fd3667.status.json",
+  "guard_status_data": {
+    "guardian_pid": 60775,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 944966728,
+    "physical_footprint_bytes": 0,
+    "pid": 60774,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791049545.1684322
+  },
+  "individual_lean_exit": 0,
+  "oleans": [
+    {
+      "bytes": 243000,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/HalfTwistBalance.olean",
+      "sha256": "c2db1873df5b3958fa4a4e7796d5ae06f2a79a96dca56647f68d67da2d6dab41"
+    }
+  ],
+  "schema": "skein-811-half_twist_balance-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 1564,
+      "path": "lean/JonesRec/Skein/HalfTwistBalance.lean",
+      "sha256": "1a895112b6534b4297e7e1f514bc76ce7554691688c5d9f4338de501de818220"
+    }
+  ],
+  "standard_axioms_only": true
+}

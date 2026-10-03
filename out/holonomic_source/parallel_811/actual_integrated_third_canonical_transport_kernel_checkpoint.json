@@ -1,0 +1,17 @@
+{
+  "status": "canonical_actual_finite_transport_assembly_kernel_checked",
+  "source_sha256": "0f47db7e596ddb822f31959d42b503e86ff9af91adb4974ab806040bdf4ee32b",
+  "log_sha256": "c57978a414bfabff22ea0f8ae9afb2102b30da81245e5e60cbe145cc5bd0d921",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "both_faces_retained": true,
+  "n_zero_included": true,
+  "assumptions": [
+    "explicit closed-box selected matrix coefficient identity"
+  ],
+  "serialized_coefficient_gate_bound": false,
+  "ann_all_proved": false
+}

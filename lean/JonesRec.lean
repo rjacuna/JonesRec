@@ -629,3 +629,9 @@ import JonesRec.Skein.EvenChannelTwist
 import JonesRec.Ore.Sys.SourceReductionRows
 import JonesRec.Holonomic.ThirdSourceCanonicalFlux811
 import JonesRec.Holonomic.ThirdSourceFluxLiteralPilot811
+import JonesRec.Skein.LoopRacah
+import JonesRec.Skein.HalfTwistGuards
+import JonesRec.Skein.PeripheralColorConvention
+import JonesRec.Skein.EvenChannelSpectrum
+import JonesRec.Skein.BraidLoopConjugacy
+import JonesRec.Skein.ColoredBraidInvariant

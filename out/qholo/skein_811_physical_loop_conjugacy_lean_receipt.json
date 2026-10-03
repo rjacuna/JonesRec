@@ -1,0 +1,60 @@
+{
+  "batch_exit": 1,
+  "batch_failure": "Later PhysicalInverseLoopConjugacy failed on simplification; these three sources passed and exported oleans.",
+  "checked_modules": [
+    "JonesRec.Skein.TLCBraidLinearEquiv",
+    "JonesRec.Skein.LoopFunctionalCalculus",
+    "JonesRec.Skein.PhysicalLoopConjugacy"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.2ef1f273-413e-41f9-9b04-fe55fead1118.status.json",
+  "guard_status_data": {
+    "guardian_pid": 63309,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 979864864,
+    "physical_footprint_bytes": 0,
+    "pid": 63308,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791049754.013772
+  },
+  "individual_lean_exit": 0,
+  "oleans": [
+    {
+      "bytes": 168616,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/TLCBraidLinearEquiv.olean",
+      "sha256": "1c00f47f4e7051858c3895ecfc50e4ff1d5dedf6d07652817f2fa083fccdd6d7"
+    },
+    {
+      "bytes": 317912,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/LoopFunctionalCalculus.olean",
+      "sha256": "51c84451e25b9a135dff8c99c7e73061a2ec11ad3ec78b01fbb98e0ee2b4f500"
+    },
+    {
+      "bytes": 159664,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/PhysicalLoopConjugacy.olean",
+      "sha256": "52e244d00ec358fa60a36cfda761e1ca9e9426e48ed1133be414ccc84343910e"
+    }
+  ],
+  "schema": "skein-811-physical_loop_conjugacy-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 3379,
+      "path": "lean/JonesRec/Skein/TLCBraidLinearEquiv.lean",
+      "sha256": "f1e0d8d674b8705e39785449870ae79bdab615b19b7946f7dd663b62011e86ee"
+    },
+    {
+      "bytes": 6152,
+      "path": "lean/JonesRec/Skein/LoopFunctionalCalculus.lean",
+      "sha256": "071a310e355946e869842c63f5c9d5fb53c729eec0e70f1692d6bf9a56211c06"
+    },
+    {
+      "bytes": 2739,
+      "path": "lean/JonesRec/Skein/PhysicalLoopConjugacy.lean",
+      "sha256": "fadd5b37cfadd109b4f633f76608ebc818a5f05484eaa075ec44f38141b0835a"
+    }
+  ],
+  "standard_axioms_only": true
+}
