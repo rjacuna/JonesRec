@@ -1,0 +1,41 @@
+{
+  "schema": "JonesRec.born23.flux.guards.kernel.checkpoint.v1",
+  "modules": {
+    "lean/JonesRec/Holonomic/Born23FluxFactors811.lean": "58d01148b6c6a50b673fa815f6f214538bcc972f389e51c4c7687f0d750900d6",
+    "lean/JonesRec/Holonomic/Born23FluxTransport811.lean": "7bed67a6939ec8b16ac36ac4eab313d12dc3e45f27b4d286c98794b2ccc849e2",
+    "lean/JonesRec/Holonomic/Born23LowerCancellation811.lean": "76980ff1e362ed727379eacc50e22f60809c6a42e2891e0194afd2d32665c4f6",
+    "lean/JonesRec/Holonomic/Born23IndexRational811.lean": "5f1b5cf41dbe3027160279232ba4f326cc68d12d468087be5f0413431a37f70b",
+    "lean/JonesRec/Holonomic/Born23ScalarGuards811.lean": "e66fc2c8f8826f435a887c79f23279b6690b34260d01e3cbba13a63f16b493bd"
+  },
+  "original_source_sha256": "3bc68c589ce36c9d1e9e26a17894436ef7a84833a0ceba903b4a82ea6a5c4d22",
+  "flux_factor_source_sha256": "95fe7bb56dd53014a953fc0e4e051262c1628e7b3f8a8a7c6fbe788468d3f97e",
+  "scalar_guard_factor_source_sha256": "8765cfeb0563231ec487526247a71f6afcb742eb1ebd19db9a05c26f7b89a6d0",
+  "kernel_check_passed": true,
+  "fresh_imported_axiom_audits": 46,
+  "all_audits_standard_only": true,
+  "original_lower_readback": {
+    "schema": "JonesRec.born23.lower.original.readback.v1",
+    "module_sha256": "76980ff1e362ed727379eacc50e22f60809c6a42e2891e0194afd2d32665c4f6",
+    "source_sha256": "95fe7bb56dd53014a953fc0e4e051262c1628e7b3f8a8a7c6fbe788468d3f97e",
+    "original_coefficient_index": 12,
+    "checked_original_circuits": [
+      "originalNumeratorCircuitZero",
+      "originalDenominatorCircuitZero",
+      "originalNumeratorCircuitOne",
+      "originalDenominatorCircuitOne",
+      "originalNumeratorCircuitTwo",
+      "originalDenominatorCircuitTwo"
+    ],
+    "all_original_polynomials_match": true,
+    "mutation_rejections": 2,
+    "kernel_binding_proved_by_readback": false,
+    "ann_all_proved": false
+  },
+  "guarded_umbrella_build_passed": true,
+  "scalar_guard_peak_physical_footprint_bytes": 1585274200,
+  "scalar_guard_added_swap_bytes": 0,
+  "all_color_coefficient_identities_bound": false,
+  "coupled_third_source_cancelled": false,
+  "raw_ahat_payload_kernel_checked": false,
+  "ann_all_proved": false
+}

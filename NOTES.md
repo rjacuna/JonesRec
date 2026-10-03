@@ -3897,3 +3897,29 @@ required before claiming the other three color rows. Eighty-two fresh imported
 headlines have only standard axioms; the guarded umbrella passes9232 jobs.
 The complete third-axis cancellation, raw operator payload and all-index
 AhatJ=0 theorem remain unfinished. No release/version tag is added.
+
+### Actual joint-born fluxes and original rational guards (2026-10-03)
+
+Born23FluxFactors now binds the original retained term-five flux fractions to
+compact factors. FluxTransport proves the displayed shifted factor on the
+actual source domain, keeps the cancelled terminal face, and proves the
+actual terminal contraction vanishes. LowerCancellation binds the original
+coefficient twelve and cancels the actual lower square contribution.
+IndexRational binds the selected rational matrix to the actual index matrix.
+
+Born23ScalarGuards kernel-checks eighty original common/denominator factor
+identities for scalar records61/63/87/99 and proves their nonvanishing from
+actual source regularity. This covers the terminal source index as well as
+the interior. It does not assert that preproduct transport guards are
+nonzero on a singular face. The producer keeps the imported original Expr4
+circuits and checks their exact substitution before using factored guards.
+The lower readback independently checks all six original coefficient-twelve
+circuits with X2 retained and rejects coefficient and premature-specialization
+mutations. A separate numerical terminal denominator profile is diagnostic.
+
+Forty-six fresh imported theorem audits use only standard Lean axioms; the
+umbrella build passes9238 jobs. The scalar guard build used1.585GB physical
+footprint with no added swap. The kernel checkpoint records source/module
+hashes and explicitly leaves the color coefficient assembly, coupled final
+source cancellation, raw Ahat payload check and all-index AhatJ=0 unfinished.
+No release/version tag is added for this partial checkpoint.
