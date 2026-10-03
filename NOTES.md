@@ -6457,3 +6457,25 @@ all1319 row coordinates,370 original recipe coordinates and exact metadata.
 A changed offset6 job was admitted with both --sharded-born-stage and
 --sharded-output, at the original6GiB cap. Its result is pending; nooffset7
 is admitted.
+
+
+### Actual residual nonzero bridge and pure plat replay (2026-10-04)
+
+Kernel-checked: integer Laurent denominator clearing proves that a
+finite-field nonzero q=2 value implies a rational nonzero value;
+Jones113Prelude.actual_eval binds the actual jonesQP p811 sequence to
+EngineP at A=12 in F113 with all quantum integers through25 guarded;
+Jones113Residual binds its integer-Laurent residual to Window.vseq and
+to the actual engine sum. KernelWindowNonzero converts a nonzero window
+to the required nonzero germ under the existing assumed PointwiseAnn.
+These are nonzero/rejection bridges, never modular-zero Ann certification.
+
+The generic Plat.KernelReplay.closureP_plain also passed. It removes
+hash-table lookups using proved list membership/lookup identities and
+preserves all path coefficients and boundary contributions. Initial direct
+color0/1 `decide +kernel` pilots failed on opaque table reduction; the
+list-only replay pilots are now queued. No concrete sample table, nonzero
+residual22, or final minimality claim is asserted yet. Mixed build logs
+preserve those failed pilots, while the root checkpoint names only the
+five individually successful modules and hashes their current sources and
+oleans.

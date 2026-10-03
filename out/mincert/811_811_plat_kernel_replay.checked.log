@@ -1,0 +1,425 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.8723573f-c597-4054-9ca1-b55ba466fe97.status.json
+ℹ [1546/1568] Replayed JonesRec.Engine.RowRecurrence
+info: JonesRec/Engine/RowRecurrence.lean:168:0: 'JonesRec.RowRecurrence.nextRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/RowRecurrence.lean:169:0: 'JonesRec.RowRecurrence.cramer_sys' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/RowRecurrence.lean:170:0: 'JonesRec.RowRecurrence.cramerCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/RowRecurrence.lean:171:0: 'JonesRec.RowRecurrence.Da_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/RowRecurrence.lean:172:0: 'JonesRec.RowRecurrence.rec_colscale' depends on axioms: [propext, Quot.sound]
+info: JonesRec/Engine/RowRecurrence.lean:173:0: 'JonesRec.RowRecurrence.rowsRec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1547/1568] Replayed JonesRec.Engine.SigmaPower
+info: JonesRec/Engine/SigmaPower.lean:51:0: 'JonesRec.SigmaPower.sigma_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SigmaPower.lean:52:0: 'JonesRec.SigmaPower.sigma_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1549/1568] Replayed JonesRec.Engine.TraceWord
+info: JonesRec/Engine/TraceWord.lean:141:0: 'JonesRec.TraceWord.Factor.toMat_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/TraceWord.lean:142:0: 'JonesRec.TraceWord.Factor.finalTrace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/TraceWord.lean:143:0: 'JonesRec.TraceWord.traceWord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/TraceWord.lean:144:0: 'JonesRec.TraceWord.traceWord_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1556/1568] Replayed JonesRec.Engine.Algorithm
+warning: JonesRec/Engine/Algorithm.lean:200:0: automatically included section variable(s) unused in theorem `JonesRec.Engine.ofTbl_toTbl`:
+  [Field K]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: JonesRec/Engine/Algorithm.lean:294:0: 'JonesRec.Engine.sixjRec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Algorithm.lean:295:0: 'JonesRec.Engine.ofTbl_toTbl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Algorithm.lean:296:0: 'JonesRec.Engine.sixjRecTbl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Algorithm.lean:297:0: 'JonesRec.Engine.ofTbl_wordTbl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Algorithm.lean:298:0: 'JonesRec.Engine.sigma2Tbl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Algorithm.lean:299:0: 'JonesRec.Engine.closureEval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Algorithm.lean:300:0: 'JonesRec.Engine.jonesEval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8659/8715] Replayed JonesRec.JonesWenzl
+info: JonesRec/JonesWenzl.lean:463:0: 'JonesRec.JW.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/JonesWenzl.lean:464:0: 'JonesRec.JW.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/JonesWenzl.lean:465:0: 'JonesRec.JW.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/JonesWenzl.lean:466:0: 'JonesRec.JW.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/JonesWenzl.lean:467:0: 'JonesRec.JW.A_mul_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/JonesWenzl.lean:468:0: 'JonesRec.JW.trace_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/JonesWenzl.lean:469:0: 'JonesRec.JW.Δ_eq_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8660/8715] Replayed JonesRec.TL.JWExt
+info: JonesRec/TL/JWExt.lean:157:0: 'JonesRec.JW.f_rel' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/JWExt.lean:158:0: 'JonesRec.JW.I_le_of_map' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/JWExt.lean:159:0: 'JonesRec.JW.f_refl_eq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8662/8715] Replayed JonesRec.TL.Planar
+info: JonesRec/TL/Planar.lean:163:0: 'JonesRec.TLC.TLCat.cap_e_far_right' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Planar.lean:164:0: 'JonesRec.TLC.TLCat.cap_eq_smul_cap_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Planar.lean:165:0: 'JonesRec.TLC.TLCat.planar_e_both' depends on axioms: [propext, Quot.sound]
+ℹ [8663/8715] Replayed JonesRec.TL.Idempotents
+info: JonesRec/TL/Idempotents.lean:230:0: 'JonesRec.TLC.TLCat.cap_f' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Idempotents.lean:231:0: 'JonesRec.TLC.TLCat.fsh_mul_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Idempotents.lean:232:0: 'JonesRec.TLC.TLCat.ff_mul_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8664/8715] Replayed JonesRec.TL.Vertex
+info: JonesRec/TL/Vertex.lean:136:0: 'JonesRec.TLC.TLCat.theta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Vertex.lean:137:0: 'JonesRec.TLC.TLCat.V_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Vertex.lean:138:0: 'JonesRec.TLC.TLCat.e_V_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8665/8715] Replayed JonesRec.TL.Closure
+info: JonesRec/TL/Closure.lean:252:0: 'JonesRec.TLC.TLCat.cap_word' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Closure.lean:253:0: 'JonesRec.TLC.TLCat.cap_A_cup_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Closure.lean:254:0: 'JonesRec.TLC.TLCat.capsN_A_cupsN_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Closure.lean:255:0: 'JonesRec.TLC.TLCat.ff_mem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8666/8715] Replayed JonesRec.TL.Kappa
+info: JonesRec/TL/Kappa.lean:207:0: 'JonesRec.TLC.kappa_succ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Kappa.lean:208:0: 'JonesRec.TLC.kappa_engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Kappa.lean:209:0: 'JonesRec.TLC.theta_engine_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8667/8715] Replayed JonesRec.TL.FirstStrand
+info: JonesRec/TL/FirstStrand.lean:90:0: 'JonesRec.TLC.TLCat.fsh_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/FirstStrand.lean:91:0: 'JonesRec.TLC.TLCat.fsh_succ_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8668/8715] Replayed JonesRec.TL.Key
+info: JonesRec/TL/Key.lean:186:0: 'JonesRec.TLC.TLCat.sand_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8669/8715] Replayed JonesRec.TL.Theta
+info: JonesRec/TL/Theta.lean:116:0: 'JonesRec.TLC.TLCat.cap_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Theta.lean:117:0: 'JonesRec.TLC.TLCat.theta_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Theta.lean:118:0: 'JonesRec.TLC.TLCat.theta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8670/8715] Replayed JonesRec.TL.Bubble
+info: JonesRec/TL/Bubble.lean:117:0: 'JonesRec.TLC.TLCat.bubble_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Bubble.lean:118:0: 'JonesRec.TLC.TLCat.bubble' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Bubble.lean:119:0: 'JonesRec.TLC.TLCat.bubble_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Bubble.lean:120:0: 'JonesRec.TLC.TLCat.bubble_comp_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Bubble.lean:121:0: 'JonesRec.TLC.TLCat.bubble_engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8671/8715] Replayed JonesRec.TL.Words
+info: JonesRec/TL/Words.lean:226:0: 'JonesRec.TLC.TLCat.gen_comp' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Words.lean:227:0: 'JonesRec.TLC.TLCat.gen_wr' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Words.lean:228:0: 'JonesRec.TLC.TLCat.slide' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Words.lean:229:0: 'JonesRec.TLC.TLCat.gen_le_NFs' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Words.lean:230:0: 'JonesRec.TLC.TLCat.A_le_gen' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Words.lean:231:0: 'JonesRec.TLC.TLCat.V_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Words.lean:232:0: 'JonesRec.TLC.TLCat.Vs_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8672/8715] Replayed JonesRec.TL.Schur
+info: JonesRec/TL/Schur.lean:109:0: 'JonesRec.TLC.TLCat.sandwich_NF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Schur.lean:110:0: 'JonesRec.TLC.TLCat.schur_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Schur.lean:111:0: 'JonesRec.TLC.TLCat.schur_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8673/8715] Replayed JonesRec.TL.OneDim
+info: JonesRec/TL/OneDim.lean:305:0: 'JonesRec.TLC.TLCat.VgM_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/OneDim.lean:306:0: 'JonesRec.TLC.TLCat.sandwich_cupW' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/OneDim.lean:307:0: 'JonesRec.TLC.TLCat.oneDim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/OneDim.lean:308:0: 'JonesRec.TLC.TLCat.oneDim_s' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/OneDim.lean:309:0: 'JonesRec.TLC.TLCat.VgM_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/OneDim.lean:310:0: 'JonesRec.TLC.TLCat.VsgM_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8674/8715] Replayed JonesRec.TL.Fusion
+info: JonesRec/TL/Fusion.lean:238:0: 'JonesRec.TLC.TLCat.fusion_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Fusion.lean:239:0: 'JonesRec.TLC.TLCat.ff_mem_chan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Fusion.lean:240:0: 'JonesRec.TLC.TLCat.bubbleM' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Fusion.lean:241:0: 'JonesRec.TLC.TLCat.Vsg_Vg_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Fusion.lean:242:0: 'JonesRec.TLC.TLCat.θg_eq_theta' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Fusion.lean:243:0: 'JonesRec.TLC.TLCat.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Fusion.lean:244:0: 'JonesRec.TLC.TLCat.Vg_eq_zero' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Fusion.lean:245:0: 'JonesRec.TLC.TLCat.θg_engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8675/8715] Replayed JonesRec.TL.ShiftL
+info: JonesRec/TL/ShiftL.lean:128:0: 'JonesRec.TLC.TLCat.tr_one' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/ShiftL.lean:129:0: 'JonesRec.TLC.TLCat.shiftL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/ShiftL.lean:130:0: 'JonesRec.TLC.TLCat.shiftL_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/ShiftL.lean:131:0: 'JonesRec.TLC.TLCat.shiftL_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/ShiftL.lean:132:0: 'JonesRec.TLC.TLCat.shiftL_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/ShiftL.lean:133:0: 'JonesRec.TLC.TLCat.shiftL_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8676/8715] Replayed JonesRec.TL.Interchange
+info: JonesRec/TL/Interchange.lean:268:0: 'JonesRec.TLC.TLCat.wrn_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Interchange.lean:269:0: 'JonesRec.TLC.TLCat.f_gen_shiftL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Interchange.lean:270:0: 'JonesRec.TLC.TLCat.gen_shiftL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Interchange.lean:271:0: 'JonesRec.TLC.TLCat.wrn_ff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Interchange.lean:272:0: 'JonesRec.TLC.TLCat.f_Vg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Interchange.lean:273:0: 'JonesRec.TLC.TLCat.fsh_Vg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Interchange.lean:274:0: 'JonesRec.TLC.TLCat.eqH_conj3' depends on axioms: [propext, Quot.sound]
+ℹ [8677/8715] Replayed JonesRec.TL.Dagger
+info: JonesRec/TL/Dagger.lean:87:0: 'JonesRec.TLC.TLCat.Dagger.dag_cap' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Dagger.lean:88:0: 'JonesRec.TLC.TLCat.Dagger.dag_mul' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Dagger.lean:89:0: 'JonesRec.TLC.TLCat.Dagger.dag_one' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Dagger.lean:90:0: 'JonesRec.TLC.TLCat.Dagger.dag_e' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Dagger.lean:91:0: 'JonesRec.TLC.TLCat.Dagger.dag_JWf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Dagger.lean:92:0: 'JonesRec.TLC.TLCat.Dagger.dag_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Dagger.lean:93:0: 'JonesRec.TLC.TLCat.Dagger.dag_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Dagger.lean:94:0: 'JonesRec.TLC.TLCat.Dagger.dag_ff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Dagger.lean:95:0: 'JonesRec.TLC.TLCat.Dagger.dag_cupsN' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/Dagger.lean:96:0: 'JonesRec.TLC.TLCat.Dagger.dag_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Dagger.lean:97:0: 'JonesRec.TLC.TLCat.Dagger.dag_Vs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8678/8715] Replayed JonesRec.TL.Trees
+info: JonesRec/TL/Trees.lean:301:0: 'JonesRec.TLC.TLCat.Dagger.dag_VgM' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Trees.lean:302:0: 'JonesRec.TLC.TLCat.Dagger.shiftL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Trees.lean:303:0: 'JonesRec.TLC.TLCat.pair_vY_vE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Trees.lean:304:0: 'JonesRec.TLC.TLCat.pair_vY_vY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Trees.lean:305:0: 'JonesRec.TLC.TLCat.pair_vE_vE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Trees.lean:306:0: 'JonesRec.TLC.TLCat.spanY_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Trees.lean:307:0: 'JonesRec.TLC.TLCat.spanE_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Trees.lean:308:0: 'JonesRec.TLC.TLCat.vY_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Trees.lean:309:0: 'JonesRec.TLC.TLCat.vE_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8679/8715] Replayed JonesRec.TL.TetNet
+info: JonesRec/TL/TetNet.lean:653:0: 'JonesRec.TLC.TLCat.V_eq_PV' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:654:0: 'JonesRec.TLC.TLCat.Vs_eq_PVs' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:655:0: 'JonesRec.TLC.TLCat.HX_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetNet.lean:656:0: 'JonesRec.TLC.TLCat.PV_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetNet.lean:657:0: 'JonesRec.TLC.TLCat.cap_PV' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetNet.lean:658:0: 'JonesRec.TLC.TLCat.PVs_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetNet.lean:659:0: 'JonesRec.TLC.TLCat.PVs_cup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetNet.lean:660:0: 'JonesRec.TLC.TLCat.PV_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetNet.lean:661:0: 'JonesRec.TLC.TLCat.PVs_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetNet.lean:662:0: 'JonesRec.TLC.TLCat.capR_cupsG' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:663:0: 'JonesRec.TLC.TLCat.cupsG_cupR' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:664:0: 'JonesRec.TLC.TLCat.cupsG_cupL' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:665:0: 'JonesRec.TLC.TLCat.capL_cupsG' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:666:0: 'JonesRec.TLC.TLCat.fsh_PV' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:667:0: 'JonesRec.TLC.TLCat.PVs_fsh' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:668:0: 'JonesRec.TLC.TLCat.cupsG_add' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:669:0: 'JonesRec.TLC.TLCat.capsG_add' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetNet.lean:670:0: 'JonesRec.TLC.TLCat.shiftL_capsG' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetNet.lean:671:0: 'JonesRec.TLC.TLCat.shiftL_PVs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetNet.lean:672:0: 'JonesRec.TLC.TLCat.wrn_PV' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8680/8715] Replayed JonesRec.TL.TetPlanar
+info: JonesRec/TL/TetPlanar.lean:235:0: 'JonesRec.TLC.TLCat.e_mirror_cupsG' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetPlanar.lean:236:0: 'JonesRec.TLC.TLCat.fsh_cupsG_slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetPlanar.lean:237:0: 'JonesRec.TLC.TLCat.PV_n0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetPlanar.lean:238:0: 'JonesRec.TLC.TLCat.capsG_cupsG' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/TetPlanar.lean:239:0: 'JonesRec.TLC.TLCat.cap_PV_cup_n0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetPlanar.lean:240:0: 'JonesRec.TLC.TLCat.fsh_succ_rho_last' depends on axioms: [propext, Quot.sound]
+ℹ [8681/8715] Replayed JonesRec.TL.TetLemma2
+info: JonesRec/TL/TetLemma2.lean:591:0: 'JonesRec.TLC.TLCat.cap_PV_bLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2.lean:592:0: 'JonesRec.TLC.TLCat.cap_PV_aLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2.lean:593:0: 'JonesRec.TLC.TLCat.PV_cup_cLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2.lean:594:0: 'JonesRec.TLC.TLCat.cap_PV_bFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2.lean:595:0: 'JonesRec.TLC.TLCat.cap_PV_bLast_m0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2.lean:596:0: 'JonesRec.TLC.TLCat.cap_PV_aLast_p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2.lean:597:0: 'JonesRec.TLC.TLCat.PV_cup_cLast_p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2.lean:598:0: 'JonesRec.TLC.TLCat.cap_PV_bFirst_n0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8682/8715] Replayed JonesRec.TL.TetLemma2s
+info: JonesRec/TL/TetLemma2s.lean:491:0: 'JonesRec.TLC.TLCat.PVs_cup_aLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2s.lean:492:0: 'JonesRec.TLC.TLCat.PVs_cup_bFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2s.lean:493:0: 'JonesRec.TLC.TLCat.PVs_cup_aLast_p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2s.lean:494:0: 'JonesRec.TLC.TLCat.PVs_cup_bFirst_n0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2s.lean:495:0: 'JonesRec.TLC.TLCat.l2s_aLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2s.lean:496:0: 'JonesRec.TLC.TLCat.l2s_bFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2s.lean:497:0: 'JonesRec.TLC.TLCat.l2s_aLast_p0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2s.lean:498:0: 'JonesRec.TLC.TLCat.l2s_bFirst_n0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetLemma2s.lean:499:0: 'JonesRec.TLC.TLCat.opCat_PV' depends on axioms: [propext, Quot.sound]
+ℹ [8683/8715] Replayed JonesRec.TL.TetAssembly
+info: JonesRec/TL/TetAssembly.lean:1099:0: 'JonesRec.TLC.TLCat.HX_eq_nf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1100:0: 'JonesRec.TLC.TLCat.HX_Rf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1101:0: 'JonesRec.TLC.TLCat.HX_Rf_X0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1102:0: 'JonesRec.TLC.TLCat.HX_Rf_R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1103:0: 'JonesRec.TLC.TLCat.HX_Rf_S0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1104:0: 'JonesRec.TLC.TLCat.HX_Rf_X0R0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1105:0: 'JonesRec.TLC.TLCat.HX_Rf_X0S0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1106:0: 'JonesRec.TLC.TLCat.HX_Ra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1107:0: 'JonesRec.TLC.TLCat.HX_Ra_pX0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1108:0: 'JonesRec.TLC.TLCat.HX_Ra_pR0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1109:0: 'JonesRec.TLC.TLCat.HX_Rd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1110:0: 'JonesRec.TLC.TLCat.HX_Rd_X0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1111:0: 'JonesRec.TLC.TLCat.HX_Rd_S0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetAssembly.lean:1112:0: 'JonesRec.TLC.TLCat.HX_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8684/8715] Replayed JonesRec.QSeries.Basic
+info: JonesRec/QSeries/Basic.lean:100:0: 'JonesRec.QSeries.rf_eq_mul_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/QSeries/Basic.lean:101:0: 'JonesRec.QSeries.rf_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8685/8715] Replayed JonesRec.QSeries.RacahCert
+info: JonesRec/QSeries/RacahCert.lean:189:0: 'JonesRec.QSeries.racah_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8686/8715] Replayed JonesRec.QSeries.Racah
+info: JonesRec/QSeries/Racah.lean:452:0: 'JonesRec.QSeries.racah_rec0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/QSeries/Racah.lean:453:0: 'JonesRec.QSeries.racah_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/QSeries/Racah.lean:454:0: 'JonesRec.QSeries.racS_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/QSeries/Racah.lean:455:0: 'JonesRec.QSeries.a0_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/QSeries/Racah.lean:456:0: 'JonesRec.QSeries.symm_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/QSeries/Racah.lean:457:0: 'JonesRec.QSeries.symm_scalar0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8687/8715] Replayed JonesRec.Engine.SixJTable
+info: JonesRec/Engine/SixJTable.lean:273:0: 'JonesRec.Engine.channels_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJTable.lean:274:0: 'JonesRec.Table.tet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJTable.lean:275:0: 'JonesRec.Table.entry_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8688/8715] Replayed JonesRec.TL.TetCert
+info: JonesRec/TL/TetCert.lean:513:0: 'JonesRec.QSeries.tet_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetCert.lean:514:0: 'JonesRec.QSeries.tet_cert_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetCert.lean:515:0: 'JonesRec.QSeries.tetZ_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetCert.lean:516:0: 'JonesRec.QSeries.tetZ_rec_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetCert.lean:517:0: 'JonesRec.QSeries.tetZ_T1_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8689/8715] Replayed JonesRec.TL.TetEngine
+info: JonesRec/TL/TetEngine.lean:303:0: 'JonesRec.TLC.tet_eq_tetZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngine.lean:304:0: 'JonesRec.TLC.tetZ_swap_a12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngine.lean:305:0: 'JonesRec.TLC.tetZ_swap_a23' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngine.lean:306:0: 'JonesRec.TLC.tetZ_swap_a34' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngine.lean:307:0: 'JonesRec.TLC.tetZ_swap_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngine.lean:308:0: 'JonesRec.TLC.tet_base_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngine.lean:309:0: 'JonesRec.TLC.engine_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngine.lean:310:0: 'JonesRec.TLC.lam2_engine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8690/8715] Replayed JonesRec.TL.TetEngineRec
+info: JonesRec/TL/TetEngineRec.lean:451:0: 'JonesRec.TLC.engine_Rf_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:452:0: 'JonesRec.TLC.engine_Ra_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:453:0: 'JonesRec.TLC.engine_Rd_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:454:0: 'JonesRec.TLC.engine_Rf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:455:0: 'JonesRec.TLC.engine_Ra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:456:0: 'JonesRec.TLC.engine_Rd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:457:0: 'JonesRec.TLC.engine_Rf_m1zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:458:0: 'JonesRec.TLC.engine_Rf_m2zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:459:0: 'JonesRec.TLC.engine_Rf_p3zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:460:0: 'JonesRec.TLC.engine_Ra_p1zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:461:0: 'JonesRec.TLC.engine_Ra_p2zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:462:0: 'JonesRec.TLC.engine_Rd_n1zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetEngineRec.lean:463:0: 'JonesRec.TLC.engine_Rd_n3zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8691/8715] Replayed JonesRec.SixJ
+info: JonesRec/SixJ.lean:90:0: 'JonesRec.sixj_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/SixJ.lean:91:0: 'JonesRec.sixj_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8692/8715] Replayed JonesRec.KauffmanLins
+info: JonesRec/KauffmanLins.lean:123:0: 'JonesRec.KL.orth_Y' depends on axioms: [propext, Quot.sound]
+info: JonesRec/KauffmanLins.lean:124:0: 'JonesRec.KL.orth_E' depends on axioms: [propext, Quot.sound]
+info: JonesRec/KauffmanLins.lean:125:0: 'JonesRec.KL.sixj_inverse_of_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/KauffmanLins.lean:126:0: 'JonesRec.KL.sixj_inverse_of_moves'' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8693/8715] Replayed JonesRec.SixJFormula
+info: JonesRec/SixJFormula.lean:289:0: 'JonesRec.KL.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/SixJFormula.lean:290:0: 'JonesRec.KL.sixj_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/SixJFormula.lean:291:0: 'JonesRec.KL.sixj_mul_sixj'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/SixJFormula.lean:292:0: 'JonesRec.KL.sixj_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/SixJFormula.lean:293:0: 'JonesRec.Table.sixjDirect_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8694/8715] Replayed JonesRec.TL.EngineFacts
+info: JonesRec/TL/EngineFacts.lean:81:0: 'JonesRec.engine_theta_swap12' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/EngineFacts.lean:82:0: 'JonesRec.engine_theta_cyc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/EngineFacts.lean:83:0: 'JonesRec.channels_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/EngineFacts.lean:84:0: 'JonesRec.mem_channels_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/EngineFacts.lean:85:0: 'JonesRec.engine_theta_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/EngineFacts.lean:86:0: 'JonesRec.Engine.tet_rot' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8695/8715] Replayed JonesRec.TL.Moves
+info: JonesRec/TL/Moves.lean:170:0: 'JonesRec.TLC.TLCat.vY_chan_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Moves.lean:171:0: 'JonesRec.TLC.TLCat.vE_chan_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Moves.lean:172:0: 'JonesRec.TLC.TLCat.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Moves.lean:173:0: 'JonesRec.TLC.TLCat.sixjDirect_of_TL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Moves.lean:174:0: 'JonesRec.TLC.TLCat.recouple_of_TL' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8696/8715] Replayed JonesRec.TL.TetMain
+info: JonesRec/TL/TetMain.lean:462:0: 'JonesRec.TLC.TLCat.tetC_eq_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetMain.lean:463:0: 'JonesRec.TLC.TLCat.tetC_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetMain.lean:464:0: 'JonesRec.TLC.TLCat.tetNet_eq_tetC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetMain.lean:465:0: 'JonesRec.TLC.TLCat.tetNet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetMain.lean:466:0: 'JonesRec.TLC.TLCat.hTet_of_tetNet_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TetMain.lean:467:0: 'JonesRec.TLC.TLCat.recouple_of_TL_tet' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8697/8715] Replayed JonesRec.TL.Crossing
+info: JonesRec/TL/Crossing.lean:156:0: 'JonesRec.TLC.TLCat.X_mul_X_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Crossing.lean:157:0: 'JonesRec.TLC.TLCat.X_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Crossing.lean:158:0: 'JonesRec.TLC.TLCat.X_X_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Crossing.lean:159:0: 'JonesRec.TLC.TLCat.X_X_e'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Crossing.lean:160:0: 'JonesRec.TLC.TLCat.fsh_mul_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Crossing.lean:161:0: 'JonesRec.TLC.TLCat.X_mul_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Crossing.lean:162:0: 'JonesRec.TLC.TLCat.X_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8698/8715] Replayed JonesRec.TL.Braid
+info: JonesRec/TL/Braid.lean:523:0: 'JonesRec.TLC.TLCat.Xab_YB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:524:0: 'JonesRec.TLC.TLCat.Xab_ff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:525:0: 'JonesRec.TLC.TLCat.Xab_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:526:0: 'JonesRec.TLC.TLCat.Xab_nat_Xab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:527:0: 'JonesRec.TLC.TLCat.Xab_mul_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:528:0: 'JonesRec.TLC.TLCat.ff_mul_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:529:0: 'JonesRec.TLC.TLCat.Xab_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:530:0: 'JonesRec.TLC.TLCat.wrn_Xab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:531:0: 'JonesRec.TLC.TLCat.shiftL_Xab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:532:0: 'JonesRec.TLC.TLCat.Xab_eqH' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:533:0: 'JonesRec.TLC.TLCat.sOver_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Braid.lean:534:0: 'JonesRec.TLC.TLCat.Xab_split_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8699/8715] Replayed JonesRec.TL.Arc
+info: JonesRec/TL/Arc.lean:192:0: 'JonesRec.TLC.TLCat.layered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/Arc.lean:193:0: 'JonesRec.TLC.TLCat.arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8700/8715] Replayed JonesRec.TL.KLArith
+info: JonesRec/TL/KLArith.lean:97:0: 'JonesRec.Engine.twist_top' depends on axioms: [propext, Quot.sound]
+info: JonesRec/TL/KLArith.lean:98:0: 'JonesRec.Engine.twist_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/KLArith.lean:99:0: 'JonesRec.Engine.twist_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/KLArith.lean:100:0: 'JonesRec.Engine.jones_normalisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/KLArith.lean:101:0: 'JonesRec.Engine.qint_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/KLArith.lean:102:0: 'JonesRec.TLC.h4_of_qint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/KLArith.lean:103:0: 'JonesRec.TLC.δ_ne_of_qint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/KLArith.lean:104:0: 'JonesRec.TLC.Δ_ne_of_qint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8701/8715] Replayed JonesRec.TL.HalfTwist
+info: JonesRec/TL/HalfTwist.lean:89:0: 'JonesRec.TLC.TLCat.comp_Xab_ff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/HalfTwist.lean:90:0: 'JonesRec.TLC.TLCat.twist_VgM' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/HalfTwist.lean:91:0: 'JonesRec.TLC.TLCat.twist_VgM'' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8702/8715] Replayed JonesRec.Engine.Tridiagonal
+info: JonesRec/Engine/Tridiagonal.lean:287:0: 'JonesRec.Tridiagonal.OrthPoly.three_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Tridiagonal.lean:288:0: 'JonesRec.Engine.tridiag_of_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Tridiagonal.lean:289:0: 'JonesRec.Engine.sixjRec_eq_of_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8703/8715] Replayed JonesRec.Engine.SixJPoly
+warning: JonesRec/Engine/SixJPoly.lean:115:22: This simp argument is unused:
+  beC
+
+Hint: Omit it from the simp argument list.
+  simp only [alC, b̵e̵C̵,̵ ̵gaC, if_neg (by omega : amin + r + 1 ≠ 0)] at h hal
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JonesRec/Engine/SixJPoly.lean:115:27: This simp argument is unused:
+  gaC
+
+Hint: Omit it from the simp argument list.
+  simp only [alC, beC, g̵a̵C̵,̵ ̵if_neg (by omega : amin + r + 1 ≠ 0)] at h hal
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: JonesRec/Engine/SixJPoly.lean:234:0: 'JonesRec.Table.Rpoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJPoly.lean:236:0: 'JonesRec.Table.racS_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJPoly.lean:237:0: 'JonesRec.Table.sixj_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8704/8715] Replayed JonesRec.Engine.SixJOrth
+warning: JonesRec/Engine/SixJOrth.lean:159:34: This simp argument is unused:
+  if_neg (Nat.lt_irrefl _)
+
+Hint: Omit it from the simp argument list.
+  simp only [alC, beC, if_true, i̵f̵_̵n̵e̵g̵ ̵(̵N̵a̵t̵.̵l̵t̵_̵i̵r̵r̵e̵f̵l̵ ̵_̵)̵,̵ ̵add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: JonesRec/Engine/SixJOrth.lean:159:60: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [alC, beC, if_true, if_neg (Nat.lt_irrefl _),̵ ̵a̵d̵d̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: JonesRec/Engine/SixJOrth.lean:237:0: 'JonesRec.Table.T_M_eq_M_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJOrth.lean:239:0: 'JonesRec.Table.racX_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJOrth.lean:240:0: 'JonesRec.Table.racS_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJOrth.lean:241:0: 'JonesRec.Table.racS_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJOrth.lean:242:0: 'JonesRec.Table.diagonal_of_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJOrth.lean:243:0: 'JonesRec.Table.scalar_of_comm_tridiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8705/8715] Replayed JonesRec.QSeries.VWP
+info: JonesRec/QSeries/VWP.lean:127:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: JonesRec/QSeries/VWP.lean:315:0: 'JonesRec.QSeries.wz_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/QSeries/VWP.lean:316:0: 'JonesRec.QSeries.vwp_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/QSeries/VWP.lean:317:0: 'JonesRec.QSeries.vwp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8706/8715] Replayed JonesRec.Engine.SixJWeights
+info: JonesRec/Engine/SixJWeights.lean:307:0: 'JonesRec.Table.Wt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJWeights.lean:308:0: 'JonesRec.Table.symW' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJWeights.lean:309:0: 'JonesRec.Table.lastrow_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJWeights.lean:310:0: 'JonesRec.Table.gB_sq_normG' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8707/8715] Replayed JonesRec.Engine.SixJFacts
+info: JonesRec/Engine/SixJFacts.lean:292:0: 'JonesRec.Table.VV_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJFacts.lean:293:0: 'JonesRec.Table.VV_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJFacts.lean:294:0: 'JonesRec.Table.sixj_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJFacts.lean:295:0: 'JonesRec.Table.sixjFacts_of_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJFacts.lean:296:0: 'JonesRec.Table.sixjRec_eq_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/SixJFacts.lean:297:0: 'JonesRec.Table.sixj_inverse_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8708/8715] Replayed JonesRec.TL.TreeChange
+info: JonesRec/TL/TreeChange.lean:89:0: 'JonesRec.TLC.TLCat.basis_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TreeChange.lean:90:0: 'JonesRec.TLC.TLCat.sigma_vY' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8709/8715] Replayed JonesRec.TL.BraidRep
+info: JonesRec/TL/BraidRep.lean:126:0: 'JonesRec.TLC.TLCat.sigma1_vY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/BraidRep.lean:127:0: 'JonesRec.TLC.TLCat.sigma2_vE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/BraidRep.lean:128:0: 'JonesRec.TLC.TLCat.cross_vY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/BraidRep.lean:129:0: 'JonesRec.TLC.TLCat.cable_vY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/BraidRep.lean:130:0: 'JonesRec.TLC.TLCat.cross_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8710/8715] Replayed JonesRec.TL.TreeClosure
+info: JonesRec/TL/TreeClosure.lean:176:0: 'JonesRec.TLC.TLCat.tr_Pout_of_matrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TreeClosure.lean:177:0: 'JonesRec.TLC.TLCat.Pout_fusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/TreeClosure.lean:178:0: 'JonesRec.TLC.TLCat.vYs_vY' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8711/8715] Replayed JonesRec.TL.KLJones
+info: JonesRec/TL/KLJones.lean:73:0: 'JonesRec.TLC.TLCat.bracket_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/KLJones.lean:74:0: 'JonesRec.TLC.TLCat.jones_eq_klJones' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/KLJones.lean:75:0: 'JonesRec.TLC.TLCat.jones_eq_klJones_of_qint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8712/8715] Replayed JonesRec.TL.KLJonesM
+info: JonesRec/TL/KLJonesM.lean:143:0: 'JonesRec.TLC.TLCat.PoutM_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/TL/KLJonesM.lean:144:0: 'JonesRec.TLC.TLCat.klJonesM_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8713/8715] Replayed JonesRec.Engine.Plat.Data
+info: JonesRec/Engine/Plat/Data.lean:608:0: 'JonesRec.Engine.Plat.planOf_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Data.lean:609:0: 'JonesRec.Engine.Plat.cupPlan_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Data.lean:610:0: 'JonesRec.Engine.Plat.planOf_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Data.lean:611:0: 'JonesRec.Engine.Plat.platWrithe_ofBraid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Data.lean:612:0: 'JonesRec.Engine.Plat.isPlatKnot_ofBraid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8714/8715] Replayed JonesRec.Engine.Plat.Algorithm
+info: JonesRec/Engine/Plat/Algorithm.lean:577:0: 'JonesRec.Engine.Plat.mem_paths' depends on axioms: [propext, Quot.sound]
+info: JonesRec/Engine/Plat/Algorithm.lean:578:0: 'JonesRec.Engine.Plat.paths_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Algorithm.lean:579:0: 'JonesRec.Engine.Plat.look_tab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Algorithm.lean:580:0: 'JonesRec.Engine.Plat.stepT_tab' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Algorithm.lean:581:0: 'JonesRec.Engine.Plat.closureP_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Algorithm.lean:582:0: 'JonesRec.Engine.Plat.EngineP.closure_ofBraid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Algorithm.lean:583:0: 'JonesRec.Engine.Plat.EngineP.jones_ofBraid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: JonesRec/Engine/Plat/Algorithm.lean:584:0: 'JonesRec.Engine.Plat.AP.lab_le_bn' depends on axioms: [propext, Quot.sound]
+ℹ [8715/8715] Built JonesRec.Engine.Plat.KernelReplay (2.6s)
+info: JonesRec/Engine/Plat/KernelReplay.lean:47:0: 'JonesRec.Engine.Plat.closureP_plain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8715 jobs).
