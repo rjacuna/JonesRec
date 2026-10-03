@@ -1853,3 +1853,72 @@ fixtures/8_11_terminal_first_finite_cleared_transport_kernel_checkpoint.json.
 The original 71 primitive coefficient comparisons and their complete
 all-natural guards remain separate obligations before the two finite
 terminal source constraints can be concluded. AnnAll remains open.
+
+
+## Eight transported raw targets and new genuine lower-face symmetry
+
+The unchanged457100-row raw operator SHA remains
+519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41.
+The bounded eight-target collection has completed20 separate color children
+from22 to2, each atomically saved and read back. Its rows are
+U_j(2)=Phi(2)...Phi(1+j)R(2+j), j=0..7, with all five true source blocks
+[1068,174,55,11,11]. The final row collection is
+actual_integrated_raw_row_collection_n2_rows8_at_2.sobj,
+SHA15a2f90ca4e07f5c948f1266a5275fa58ce8307a2de28d8c0e88f34ec5472e8d.
+All eight actual source2 contractions are zero; the base2 row exactly
+matches the earlier fixed-operator Horner row. Modulo the frozen419 genuine
+relations of rank309, the projected prefix ranks are[1,2,3,4,5,6,7,8] and
+each row has360 nonzero coordinates. Thus this checked quotient has not
+produced an invariant collection of dimension at most7.
+
+An additional16 next-color linear first-difference primitives were tested
+through the full frozen Phi2. They added no relation beyond rank309;
+the earlier32 zero-moment relay and30 born/face/terminal relay also had no
+rank gain. Those unchanged relays were not repeated.
+
+A genuinely new identity family comes from the actual third lower face.
+At k3=0, the positive middle channel equals the positive first leaf;
+the negative two-index channel and the edge-weight product are symmetric
+under k1/k2. The40 antisymmetric moments use exactly the original first
+incident selectors[0,1,2,4,5,6,7,8,10,11] and allowed mixed/self shapes.
+Their true finite double boxes vanish by swapping the two finite indices.
+The original176 ambient rows are reduced through the immutable second
+chart, preserving its actual lower32, canonical full16 terminal, reduced
+terminal12 comparison and genuine first-created child. The new source
+origin is finite reindexing, not an independently supplied zero relation.
+
+At v=4,prime1000003,n=2, all40 rows passed360 direct point swaps and exact
+original quotient/primitive/face readbacks. They add40 independent source
+relations:459 total rows,rank349. The actual n=3 family, pulled through the
+complete frozen Phi2, adds12 more,rank361, and passes640 direct point swaps.
+The n=4 family is independently constructed from the actual first volumes
+and real birth1 source, checked against all174 original lower color
+coordinates for2-to3 and3-to4, then pulled by those literal174 matrices.
+All40 rows pass1000 direct swaps and add no further rank beyond361.
+Further unchanged symmetry relays were stopped at this sampled plateau.
+
+The complete projection through symmetry colors2,3,4 has539 retained
+source rows,rank361,958 remaining augmented coordinates. The frozen four
+and eight raw collections still have prefix ranks1..4 and1..8. Each target
+now projects to316 nonzero coordinates, and joined/Horner representatives
+remain exactly equal modulo the genuine relations. A support reduction or
+sampled relation-orbit plateau does not establish generic target stability.
+
+All computations use the default shared6GiB watchdog. Each raw8 child
+completed in roughly21 seconds; symmetry source/color children took at
+most12.29 seconds. The n4 profile peak was2,165,148,120 physical-footprint
+bytes, with zero added swap. Every retained SOBJ is nonempty, atomically
+saved and literal-readback verified. The earlier interrupted656 logged
+main-color rows are still diagnostic only; they are distinct from the
+subsequently completed1068 durable main rows.
+
+Fixture: fixtures/8_11_raw8_lower_symmetry_checkpoint.json. It pins all20
+raw8 children, original source artifacts and each new symmetry shard.
+New relation ranks and target orbit checks are finite-field diagnostics.
+The exact QQ terminal primitive identities remain separate existing
+certificates; their original71 kernel source/geometry binding is now
+checkpointed40fc341, while shifted-flux/local-delta/volume coefficients,
+all-natural guards and the actual complete finite constraints remain open.
+The new generic symmetry coefficient/source bindings, full actual color
+transition, target invariant collection, initial values and singular-start
+certificates are not concluded. All-index annihilation remains unproved.

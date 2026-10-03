@@ -102,7 +102,8 @@ def main():
         if newrows[2]!=previous_raw: raise ArithmeticError('unchanged raw base2 Horner representative changed')
         U=matrix(F,[newrows[base] for base in bases]);actual=independent['actual_old1319']
         if any(U*actual): raise ArithmeticError('transported raw collection fails the actual source2 contraction')
-        rp=OUT/'actual_integrated_augmented_source_relation_projection_born_faces_n2.sobj'
+        rp=OUT/'actual_integrated_augmented_source_relation_projection_born_faces_first_terminal_n2.sobj'
+        if not rp.exists():rp=OUT/'actual_integrated_augmented_source_relation_projection_born_faces_n2.sobj'
         if not rp.exists():rp=OUT/'actual_integrated_augmented_source_relation_projection_born_n2.sobj'
         if not rp.exists():rp=OUT/'actual_integrated_augmented_source_relation_projection_n2.sobj'
         relations=load(str(rp));columns=relations['pivot_columns'];inverse=relations['pivot_inverse'];basis=relations['relation_matrix'].matrix_from_rows(relations['independent_relation_rows'])
