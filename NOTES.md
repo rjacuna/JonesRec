@@ -4079,3 +4079,23 @@ complete umbrella passed 9281 jobs; recent guarded builds and audits added
 no swap. The original coupled target transport, genuine third flux and full
 born3/born23 cancellation remain required for the all-index AhatJ=0 theorem.
 The fixture keeps ann_all_proved=false. No release/version tag is added.
+
+### Bounded original index/color denominator checks (2026-10-03)
+
+The transport denominator exporter retains the original matrix-coordinate
+references and signed units, splits checks into sixteen-denominator modules,
+and binds normalized primitive factors to the actual strict-index or closed
+color domain. Four pilot batches, including both most expensive profiled
+batches, passed: sixty-four original denominator products, fourteen index
+factor guards and twenty-one color factor guards. Independent readback keeps
+all coefficients, products and coordinate assignments and catches a sign
+mutation. The 231 fresh imported audits use standard axioms only. The largest
+pilot build used 1792089960 physical-footprint bytes with no added swap.
+
+The lightweight sweep supervisor runs every exporter, build and readback
+under the default shared watchdog, keeps unchanged completed batches, and
+stops on any failure without automatic retry. The full784-index and
+2873-color denominator sweeps are underway. Complete original denominator
+coverage, actual174 matrix-source transport and the final all-index raw
+AhatJ=0 theorem are separate obligations and are not claimed by the pilots.
+No release/version tag is added.
