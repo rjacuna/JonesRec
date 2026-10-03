@@ -712,3 +712,9 @@ import JonesRec.Holonomic.ThirdSourceTensorConstantFamily811
 import JonesRec.Holonomic.ThirdSourceTensorWeightLiteral811
 import JonesRec.Skein.K811FusionCirculation
 import JonesRec.Skein.K811PeripheralOrdering
+import JonesRec.Skein.K811PeripheralSourceReadout
+import JonesRec.Skein.PeripheralRaisingClearing
+import JonesRec.Ore.Check.K811.SplitOrder1Class7CommonCached.Actual
+import JonesRec.Ore.Check.K811.SplitOrder1Class8CommonCached.Actual
+import JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Actual
+import JonesRec.Ore.Check.K811.Jones113ResidualValue

@@ -7026,3 +7026,9 @@ divisor divides actual shifted leading coefficient and companion balances
 0/1 via exact packed integer identities. No sequence orAnn premise occurs.
 Root rehashed every source/manifest/output/log and all concrete standard-only
 endpoints. Remaining10 balances and fullPhi0coverage are not claimed.
+
+The verified umbrella now integrates all13 actual sample certificates,
+the completed actual residual nonzero witness,18 actual class exclusions,
+and concrete source readout/allNat clearing bridges. Single-process guarded
+Lean compilation passedexit0. This integration does not include unfinished
+fulltwo-step coverage, A82 finalbank, source closure or rawAhatAnn.
