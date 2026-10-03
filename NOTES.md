@@ -5385,3 +5385,11 @@ independent reader compares full55/11/11 vectors, exact sparse schemas,
 primitive/lower/upper expressions and rejects72 mutations. Dense rows
 [0,1,4,5,6,11,12,15,16,17] remain unbound; these source relations do not
 themselves prove the target annihilation theorem.
+
+The seven selected source-free target columns have a compact exact
+GF(1000003)(N) search representation: remove each recorded rational row
+content, retain the scalar, and replay all70 original coordinates. Ten
+normalization mutations were rejected. Primitive polynomial degrees are
+328..454; sampled independent target rows are0..6. This normalization alone
+is not a companion relation. It supplies a7x7 symbolic projection problem
+before any239-row source solve, with raw scalar restoration required.
