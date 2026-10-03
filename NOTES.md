@@ -6709,3 +6709,13 @@ The exporter now retains every omitted source index and coefficient as an
 unverified obligation. Root's new CanonicalSupport811 source is queued for
 its guarded kernel gate, not counted as a proved lemma. The incidence receipt
 records the immutable packet hash and labels all kernel/Ann claims false.
+
+### Offset7 pre-born checkpoint preserved (2026-10-04)
+
+The guarded offset7 computation published its complete sharded pre-born
+checkpoint and advanced to born reduction. Root independently rehashed all
+2950 parent/coordinate shards (100630191 compressed bytes), checked vector
+lengths, unique confined paths and both immutable input hashes. Manifest
+SHA256 is20245e9c8a8e997a2aefe28d2885fc3e20402af8a855f10d1274a93e6e2ab411.
+This preserves restartable exact source state without monolithic saving;
+the final offset7 output and annihilation theorem are still incomplete.
