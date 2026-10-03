@@ -7405,3 +7405,16 @@ actual saved orbit0 window[-12,-2], multiplicity5. ActualSource00 matches
 the precise quotient source hcs obligation at shift0,row0. Generic checkpoint
 assembly preserves every source reduction, every transition and finalzero
 as obligations. Whole143-source/11-transition window remains unfinished.
+
+All174 literal input/output entries now kernel-alias their32 representative
+recipes, using exact OptionNat codes (four endpoints, only standard axioms).
+Root independently checked the complete174-entry selector against the pinned
+exact class survey and verified20 members of class2. The original table stays
+immutable; aliases are in a separate extension.
+
+Three literal fraction bindings connect class2 input/output to the already
+checked coordinate2 scalar witness; actual_class2_reduction now acts on each
+of20 corresponding actualCoupled174 finite-source coordinates, retaining
+all oldbox endpoints and independently proved original guards. Four endpoints
+pass standard axioms only. Actual C174-channel transport still remains open;
+class aliases alone do not supply that source color identity.

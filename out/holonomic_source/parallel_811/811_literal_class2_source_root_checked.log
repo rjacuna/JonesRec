@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4c3b8c5b-2e26-47c6-9372-9169fa346a0b.status.json
+'JonesRec.Skein.K811PhysicalOffset1Class2Source.fraction1_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1Class2Source.fraction32_coordinate2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1Class2Source.fraction33_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1Class2Source.actual_class2_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

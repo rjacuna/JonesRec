@@ -1,0 +1,46 @@
+{
+  "schema": "811.all.classes.class2.source.root.checkpoint.v1",
+  "files": {
+    "lean/JonesRec/Skein/K811PhysicalOffset1Classes.lean": "724167fcc6f2f31e110ccc38174fadc1b2bfe9ef55d5b4eeac0e40447f868d11",
+    "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Classes.olean": "213777037f47cc3242b1d5d0990c3999eef2219598f92469694b4fcaaa32d416",
+    "out/holonomic_source/parallel_811/skein_811_offset1_all_class_aliases.log": "858433a6dfa2ad6592e60f9c70a4729b9874d8373c057183efb0c9e2e8d9cd16",
+    "lean/JonesRec/Skein/K811PhysicalOffset1Class2Source.lean": "53d3681d05c0d7dd4aac3caa2ba99c294096f6f23ce37ea75854940579174aa8",
+    "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Class2Source.olean": "bc67c69fce4b3ea05ec223e62166b168c5d2d0ab5873fbc585bdda91281cdeef",
+    "out/holonomic_source/parallel_811/811_literal_class2_source_root_checked.log": "12f2dfadc23451c5176cc213f3fdd43dc98bb2a1df633c0da1378e9c097cf884",
+    "out/holonomic_source/parallel_811/actual_physical_offset1_coordinate_classes.json": "a1943f4710e60eaa7e5a9ad692cd80be41fc1e83de246345b3747e5650f92ab8",
+    "lean/JonesRec/Skein/K811PhysicalOffset1Literals.lean": "aa4df0d49084b1d5868b4374c5faf50a62f0aa76840288d88b3e62980c8d259e"
+  },
+  "guards": [
+    {
+      "state": "finished",
+      "pid": 27895,
+      "guardian_pid": 27896,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 2543558816,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791065554.664568
+    },
+    {
+      "state": "finished",
+      "pid": 29230,
+      "guardian_pid": 29231,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1014324472,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791065664.676875
+    }
+  ],
+  "kernel_endpoints": 8,
+  "literal_classes": 32,
+  "original_slots": 174,
+  "class2_actual_source_slots": 20,
+  "actual_C174_source_bridge_proved": false,
+  "full_source_reduce_enabled": false,
+  "ann_all_proved": false
+}
