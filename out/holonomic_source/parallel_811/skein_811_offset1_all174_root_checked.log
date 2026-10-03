@@ -1,0 +1,15 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d81b870c-541d-4343-bf75-c44f8fc87830.status.json
+JonesRec/Skein/K811PhysicalOffset1All174.lean:17:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalOffset1All174.coefficient_independent`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'JonesRec.Skein.K811PhysicalOffset1All174.scalar_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1All174.output_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1All174.actual_old_contribution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1All174.actual_full_old_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

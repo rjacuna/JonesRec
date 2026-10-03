@@ -7503,3 +7503,19 @@ and265 standard-only axiom reports, with complete tracked/import inventory.
 This closes A orbit irreducibility, not all window divisibility, SysFacts,
 factor-class coverage or full minimality. Versions remain Lean1.34.0 and
 solver1.33.0.
+
+All174 literal scalar entries now admit a single kernel-checked allNat
+reduction, including zero/class0/class2 and the29 remaining representatives.
+The full finite old-box identity multiplies each coefficient by its same
+actualCoupled174 source slot and retains every k3 endpoint0..n.
+Root audited14 frozen pins and8 standard-only endpoints. Physical Crow
+identification and full source/color transport remain separate obligations.
+
+Twelve actual coupled174 future first-moment rows18/19/22/23/38/39/42/43/
+46/47/50/51 now transport through actualOriginal44 two-leaf action and
+the six checked finite residue identities. Both original primitive faces
+are retained. Root audited source/olean/log/finished-guard pins and standard
+axioms. No source-law, desired-zero, Ann or legacyM174 equality premise.
+The firstRowCertificate is factored from proved residue coefficients; its
+legacy scalar alias binding and the remaining full174 transport are open.
+Original coefficient-balance coverage stays19/111.
