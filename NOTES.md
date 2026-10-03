@@ -5629,3 +5629,14 @@ independent receipt test accepted a valid receipt and rejected three
 mutations (wrong offset, changed artifact, and an unsupported Ann claim).
 The arithmetic jobs remain queued; this coordinator result is operational
 validation, not an annihilation certificate.
+
+The full actual order2/class6 leaf completed cleanly (2026-10-03). Root
+independently verified its receipt and exact source/matrix hashes, the final
+class_excluded_6 standard-only audit, and absence of errors/sorryAx. Guard
+peak physical footprint was5,962,459,720 bytes with zero additional swap;
+the process status is terminal finished. This is the seventh completed
+class exclusion of87, leaving80; it is still not final minimality. The
+remaining larger66-dimensional/d220 witness leaves require bounded chunk
+or point modules or packed transitions rather than blindly scaling this
+near-cap compilation. Existing WitnessComp.toMat_mulL and packed matrix
+checks provide the bridge without changing the mathematical search.
