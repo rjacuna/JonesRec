@@ -1,0 +1,206 @@
+{
+  "schema": "8_11.actual.lower.first.moment.relations.kernel.checkpoint.v1",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/LowerFirstMomentRelations811.lean",
+      "sha256": "6c9bb9b1a929a0ea7bade261e6f7f0745c6fcffa9e8f3f77e57a41586f5651e6",
+      "bytes": 3473
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/LowerFirstFormalMoments811.lean",
+      "sha256": "5989dc774c3e572b112b49e44326e7c74967e73b083a2c6fc1a2ced6b2f2b0d4",
+      "bytes": 2643
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ActualMomentSource811.lean",
+      "sha256": "8c26376a5dd139fd64869e57f72e2af27fbd9dbcf94ac94fe3d9bbc46904f98a",
+      "bytes": 5873
+    }
+  ],
+  "source_blocks": [
+    1068,
+    174,
+    55,
+    11,
+    11
+  ],
+  "ordinary_weights": [
+    "1",
+    "1/(Z-p)",
+    "1/(Z-s)",
+    "1/(Z-s)^2",
+    "1/(Z-u)",
+    "1/Z"
+  ],
+  "p": "1/(v^4*N^2)",
+  "s": "1/v^2",
+  "u": "1/2",
+  "ordinary_relation_count": 24,
+  "lower_relation_count": 4,
+  "full_source_rows": 28,
+  "ordinary_self_indices": [
+    150,
+    151,
+    152,
+    153,
+    324,
+    325,
+    326,
+    327,
+    498,
+    499,
+    500,
+    501,
+    672,
+    673,
+    674,
+    675,
+    846,
+    847,
+    848,
+    849,
+    1020,
+    1021,
+    1022,
+    1023
+  ],
+  "ordinary_child_indices": [
+    158,
+    159,
+    160,
+    161,
+    332,
+    333,
+    334,
+    335,
+    506,
+    507,
+    508,
+    509,
+    680,
+    681,
+    682,
+    683,
+    854,
+    855,
+    856,
+    857,
+    1028,
+    1029,
+    1030,
+    1031
+  ],
+  "lower_self_indices": [
+    1218,
+    1219,
+    1220,
+    1221
+  ],
+  "lower_child_indices": [
+    1226,
+    1227,
+    1228,
+    1229
+  ],
+  "coefficient": "v^7*N^4*(v^2-1)/((v^4*N^2-1)*(v^6*N^4-1))",
+  "all_natural_indices": true,
+  "formal_parameter": "A811StoredBraidAction.formalV = RatFunc.X^2",
+  "profile_scope": "arbitrary retained frame/future coefficient profiles; no transport or zero hypotheses",
+  "no_ann_hypothesis": true,
+  "no_source_zero_hypothesis": true,
+  "source_derived": true,
+  "audits": {
+    "headline_names": [
+      "JonesRec.Holonomic.LowerFirstMomentRelations811.coupled_lower_readout",
+      "JonesRec.Holonomic.LowerFirstMomentRelations811.actual_coupled_self_child",
+      "JonesRec.Holonomic.LowerFirstMomentRelations811.actual_weighted_self_child",
+      "JonesRec.Holonomic.LowerFirstMomentRelations811.actual_six_bank_self_child",
+      "JonesRec.Holonomic.LowerFirstMomentRelations811.actual_lower_zero_self_child",
+      "JonesRec.Holonomic.LowerFirstFormalMoments811.physical_readout",
+      "JonesRec.Holonomic.LowerFirstFormalMoments811.actual_ordinary_self_child",
+      "JonesRec.Holonomic.LowerFirstFormalMoments811.actual_lower_self_child",
+      "JonesRec.Holonomic.ActualMomentSource811.physical_readout",
+      "JonesRec.Holonomic.ActualMomentSource811.ordinary_readout",
+      "JonesRec.Holonomic.ActualMomentSource811.lower_readout",
+      "JonesRec.Holonomic.ActualMomentSource811.ordinary_self_child",
+      "JonesRec.Holonomic.ActualMomentSource811.lower_self_child",
+      "JonesRec.Holonomic.ActualMomentSource811.relation_row_readout",
+      "JonesRec.Holonomic.ActualMomentSource811.actual_lower_relations"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "guarded_checks": {
+    "actual_moment_source_811_build": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/actual_moment_source_811_build.log",
+        "sha256": "9fe7b9b672100daff87b61e5fadbd4f4a51a35f7c80e168be054233912258a73",
+        "bytes": 666857
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.7f3eb71f-a8f7-40c5-aa2d-b150974c4c7e.status.json",
+        "sha256": "5bbae8e8a5387302743318fe0804435506ab7418c72573857f391e16a4c40d80",
+        "bytes": 266
+      },
+      "peak_physical_footprint_bytes": 1282505824,
+      "additional_swap_bytes": 0,
+      "exit_code": 0
+    },
+    "actual_moment_source_811_fresh": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/actual_moment_source_811_fresh.log",
+        "sha256": "9ed7f788cb48a5e7abe7cb7156dcaf082166f568121ef392948afd8aa23f84e5",
+        "bytes": 2995
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.9b6288ec-16f8-4785-aca3-6449aa1774f4.status.json",
+        "sha256": "d6bb4b41da24418d132293e7a9657ec8966ce77f2623554f9a3aa56423938f08",
+        "bytes": 265
+      },
+      "peak_physical_footprint_bytes": 931706824,
+      "additional_swap_bytes": 0,
+      "exit_code": 0
+    },
+    "a811_final_actual_moment_layout": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/a811_final_actual_moment_layout.log",
+        "sha256": "045179e6123b37103166db6fbd5b608073e4fe59e0aa0baafa5c7bcd6e1d9d56",
+        "bytes": 1545
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.964d81dc-02c9-4ed1-bc83-d2905078345a.status.json",
+        "sha256": "6672c15683c577b58c366f1b94a70e87f3641da1d9110909a0de66d466de3d97",
+        "bytes": 267
+      },
+      "peak_physical_footprint_bytes": 1123760960,
+      "additional_swap_bytes": 0,
+      "exit_code": 0
+    },
+    "a811_actual_moment_umbrella_build": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/a811_actual_moment_umbrella_build.log",
+        "sha256": "ebc2dccebc657c92db1cce6437af0063eb1a26e0de2ec6500a7e3c78fe4755a1",
+        "bytes": 3834078
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.c8eac815-b823-40ae-8917-4a64af306e0a.status.json",
+        "sha256": "ed159afcc93a29325c4d20656dd29695ff823368decee6363572114208eeec35",
+        "bytes": 267
+      },
+      "peak_physical_footprint_bytes": 1355160752,
+      "additional_swap_bytes": 0,
+      "exit_code": 0
+    }
+  },
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "bytes": 14802010
+  },
+  "raw_operator_unchanged": true,
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}

@@ -1,4 +1,5 @@
 import JonesRec.Ore.Check.Ann.A811StoredSourceAction
+import JonesRec.Holonomic.ActualMomentSource811
 
 /-!
 # UNVERIFIED draft: unchanged raw Ahat annihilates the actual 8_11 Jones sequence
@@ -115,6 +116,20 @@ def actualSource1319 (c : CertificateData) (n : ℕ) : SourceIndex → Scalar :=
       (Fin.append (actualBornMoments55 n)
         (Fin.append (ThirdEndpointSource811.born3Source v n 0)
           (ThirdEndpointSource811.born3Source v n n))))
+
+/-- The draft source is definitionally the independently checked actual
+moment-source layout; no certificate proof or admitted data is used here. -/
+theorem actual_source_layout (c : CertificateData) (n : ℕ) :
+    actualSource1319 c n =
+      ActualMomentSource811.source1319 c.frameRows c.futureRows n := rfl
+
+/-- Twenty-eight concrete independent source relations already discharged.
+This proves a subset of the eventual certificate's source relations; the
+complete relation matrix and its target closure still remain open. -/
+theorem actual_lower_source_relations (c : CertificateData) (n : ℕ) :
+    ActualMomentSource811.lowerRelations28 n *ᵥ actualSource1319 c n = 0 := by
+  rw [actual_source_layout]
+  exact ActualMomentSource811.actual_lower_relations c.frameRows c.futureRows n
 
 /-- The physical readout is fixed by construction, independent of any
 unfinished coefficient table, recurrence or zero assertion. -/
@@ -297,6 +312,8 @@ theorem raw_ahat_ann_all :
 /-! Audit: the conditional assembly and physical binding must use only
 standard axioms. The concrete draft must honestly report `sorryAx`. -/
 #print axioms actual_source_physical
+#print axioms actual_source_layout
+#print axioms actual_lower_source_relations
 #print axioms source_shift_product
 #print axioms finite_action_raw_row
 #print axioms invariant_zero

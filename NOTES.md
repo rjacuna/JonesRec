@@ -4403,6 +4403,29 @@ for these partial source checkpoints.
 
 ### Final raw 8_11 theorem draft with explicit holes (2026-10-03)
 
+Continuation: the actual lower-face self/child identity from1fc9268 now
+supplies twenty-four ordinary-bank rows and four lower-block rows in the
+original full1319 source layout. LowerFirstMomentRelations811 proves the
+arbitrary-weight lift; LowerFirstFormalMoments811 instantiates the actual
+formal parameter and original six moment weights; ActualMomentSource811
+defines the real five-block finite source and its sparse28-row relation
+matrix. The frame/future coefficient profiles remain parameters, with no
+transport, zero or Ann proposition attached. These relations hold for all
+natural colors, including zero, independently of those profile choices.
+
+All15 new headline/source audits use only propext, Classical.choice and
+Quot.sound. The fresh audit and verified umbrella pass (9793jobs), with
+zero additional swap. The final draft's actual_source_layout is a proved
+definitional equality with that verified source, and its
+actual_lower_source_relations consumes the independently proved28 rows.
+Rechecking the draft yields seven clean readout/assembly audits and the
+expected sorryAx only for raw_ahat_ann_all. Its seven named admitted leaves
+remain; these28 rows are a proved subset, not the complete missing source
+relation collection or a target-containing invariant closure. The original
+raw order13 operator is pinned unchanged. See
+8_11_lower_first_moment_relations_kernel_checkpoint.json and the refreshed
+8_11_final_theorem_draft_checkpoint.json. No release/version increment.
+
 At the user's request, lean/ProofDrafts/A811Final.lean now states the final
 unchanged raw Ahat all-natural-index theorem and checks the proof assembly
 assuming the remaining certificate leaves. This diagnostic file is outside

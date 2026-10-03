@@ -5,7 +5,8 @@
   "verified_umbrella_imports_draft": false,
   "source": {
     "path": "lean/ProofDrafts/A811Final.lean",
-    "sha256": "8fbc4aaa30192089db81a21482cfc3d641343f59b507eefa74c13d4549470b7e"
+    "sha256": "46c4d443c8a917af911b80dab943f77f8733831fa2c3ce3d9eeb40b7c5b989b3",
+    "bytes": 15414
   },
   "raw_operator": {
     "path": "out/qholo/8_11_ahat.json",
@@ -47,14 +48,16 @@
     "command": "python3 aj/memory_guard.py --cwd /Users/drakezhard/Projects/JonesRec/lean -- lake env lean ProofDrafts/A811Final.lean",
     "exit_code": 0,
     "log": {
-      "path": "out/holonomic_source/parallel_811/final_theorem_draft_kernel_build.log",
-      "sha256": "ebe80ccd3b6ccf5d5a1e0cab3b37211a7e39dad676d642f1c1ee133a2925ec0b"
+      "path": "out/holonomic_source/parallel_811/a811_final_actual_moment_layout.log",
+      "sha256": "045179e6123b37103166db6fbd5b608073e4fe59e0aa0baafa5c7bcd6e1d9d56",
+      "bytes": 1545
     },
     "watchdog_status": {
-      "path": "out/memory_guard.jsonl.80dca2e8-3482-41c7-808b-efb959e42796.status.json",
-      "sha256": "b4e8cf45122cdd26e817bb89be9126ff4a275c73363f5cc0e9339bc2f86607a8"
+      "path": "out/memory_guard.jsonl.964d81dc-02c9-4ed1-bc83-d2905078345a.status.json",
+      "sha256": "6672c15683c577b58c366f1b94a70e87f3641da1d9110909a0de66d466de3d97",
+      "bytes": 267
     },
-    "peak_physical_footprint_bytes": 1111842232,
+    "peak_physical_footprint_bytes": 1123760960,
     "additional_swap_bytes": 0,
     "axiom_audits": {
       "actual_source_physical": [
@@ -87,6 +90,16 @@
         "sorryAx",
         "Classical.choice",
         "Quot.sound"
+      ],
+      "actual_source_layout": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "actual_lower_source_relations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
       ]
     }
   },
@@ -96,5 +109,7 @@
   ],
   "ann_all_proved": false,
   "release_version_incremented": false,
-  "reproduction_note": "The draft intentionally has seven sorry warnings. Five conditional/readout audits must omit sorryAx, and the concrete final theorem must report it. Compilation checks only the stated assembly."
+  "reproduction_note": "Seven admitted leaves remain. Seven readout/conditional assembly audits omit sorryAx; only the concrete final theorem reports it. The28 lower-source relation rows now have independent verified proofs. No complete symbolic target closure is claimed.",
+  "actual_source_layout_independently_verified": true,
+  "independent_source_rows_already_proved": 28
 }
