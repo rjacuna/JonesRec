@@ -5366,3 +5366,11 @@ rejects22 coefficient mutations. Separate purePython row10 readback binds
 six rational expressions, exact sparse vector schemas and supports, and
 rejects six mutations. This closes one of22 serialized born rows; the
 remaining21, full215 third-source bindings and symbolic closure remain open.
+
+Closure projection diagnostic: columns absent from every literal QQ(v,N)
+source row expose seven independent target directions at the retained
+finite-field fiber. Candidate columns are4,142,200,242,624,1072,1210.
+Their being source-free is exact; the target rank7 is sampled and must not
+be called a symbolic rank theorem. These coordinates may constrain the
+companion coefficients before the expensive239-row source projection,
+leaving fewer source-dependent directions to reconstruct and replay.
