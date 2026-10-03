@@ -1,0 +1,38 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.K811CutProjectorSaturation"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.494d2bdc-0859-4ae2-a757-16c553dc0110.status.json",
+  "guard_status_data": {
+    "state": "finished",
+    "pid": 40027,
+    "guardian_pid": 40028,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 971919680,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791057073.812472
+  },
+  "individual_lean_exit": 0,
+  "log": "/tmp/skein_811_cut_projector_saturation_repair5.log",
+  "oleans": [
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811CutProjectorSaturation.olean",
+      "bytes": 338880,
+      "sha256": "a2e6cb2abfa55a44f3cffe1e541c2daf121dedd69894a173255b747c5996f5b1"
+    }
+  ],
+  "schema": "skein-811-cut_projector_saturation-lean-receipt-v1",
+  "sources": [
+    {
+      "path": "lean/JonesRec/Skein/K811CutProjectorSaturation.lean",
+      "bytes": 10011,
+      "sha256": "4edfa0f7779480a78dc906aec75a27ad3568e67d7a369251db592ff30154d6cc"
+    }
+  ],
+  "standard_axioms_only": true
+}

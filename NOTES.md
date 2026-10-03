@@ -6603,3 +6603,16 @@ Prelude/Data, four one-point transitions and Actual), their matching
 manifests, compiled oleans and standard-only checked logs; all newly
 required source imports are retained. The actual exclusion count is now
 14/87. This does not close coverage, exact division or final minimality.
+
+### Actual cut projector saturation kernel checkpoint (2026-10-04)
+
+Root rehashed the successful RibbonCupBend and K811CutProjectorSaturation
+source/olean receipts and preserved standard-only logs. Both oriented
+nested-cup bends hold for every color; the actual return projector
+saturates all three cut boxes and gives the projected raw-cut readout.
+The normalized actual Jones closure bridge remains a separate queued gate.
+The next global skein obligation is cup circulation across raw811Cut at
+colors n+2 and n. The corrected fixed-color DAG does not by itself prove
+this whole-knot color change or provide a peripheral Q/E certificate;
+the existing category isomorphism transports identities but supplies no
+unproved identity. Actual Ann and final minimality remain open.
