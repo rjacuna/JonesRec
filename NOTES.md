@@ -4502,3 +4502,47 @@ coefficient comparison remain open. They are the remaining coefficient
 leaves for the independently proved actual finite telescope. Global source
 color closure, invariant closure and unchanged raw AhatJ=0 also remain open.
 No release/version tag is incremented for this partial source checkpoint.
+
+### 2026-10-03 — original terminal first flux factors checked in the kernel
+
+The next original 8_11 terminal certificate leaf is complete. The renderer
+certificate_811_terminal_first_shift.py pins the unchanged 71-fraction source
+recipe 0f86b5d1ab0195b1c60bb20293b79edd119caf2c3a31ef5dc59a37c1634c93e4.
+Thirteen original denominator circuits are compared with their exact signed
+factor products. Six bounded component modules prove the original physical
+flux evaluated at v²X equals the literal preproductD times the divided flux;
+the other two components are literal zeros. TerminalFirstShiftBinding811
+assembles both four-coordinate rows. Its Regular hypotheses retain the
+original permitted atoms and exclude X−N², so the genuine terminal face
+X=N² is covered without cancelling a vanishing scalar numerator.
+
+The original rawD polynomial identity is also proved over every Field,
+without regularity hypotheses. TerminalFirstPreproduct811 binds it to the
+already verified RankFourPrimitive811.denominator and reuses denominator_at
+to identify it with ChannelFluxFace811.indexDenominator at every natural n,k.
+This reuse supplies the actual quantum scalar product and retains its zero
+at k=n. It assumes QGeneric, not annihilation of any sequence.
+
+All six coefficient leaves, the aggregate, and actual denominator binding
+passed guarded builds. Ten fresh imported axiom audits report only propext,
+Classical.choice and Quot.sound. The umbrella now includes these two modules
+and the independently committed original child/lower bindings (ca733d1);
+it passes 9599 jobs. Peak footprint for the scoped checks was 1919180504B,
+with zero additional swap. The fixture is
+8_11_terminal_first_shift_original_kernel_checkpoint.json.
+
+Three ordinary aggregate proof-script failures were repaired by keeping the
+numerator and denominator polynomial comparisons separate and explicitly
+binding the four denominator atoms before ring normalization. Default simp
+had rewritten equal products to cancellation disjunctions; simp-only left
+finite vector indices opaque. No formula or source recipe changed, no memory
+cap was raised, and no unchanged memory-exhausted job was repeated.
+
+Still open for these two actual finite source constraints: the canceled
+local delta comparison and its equality to the volume row. The lower and
+true-child comparisons are now proved, and the private finite assembly has
+been checked separately, but no final source-zero theorem is claimed yet.
+Generic source color closure, global invariant closure and unchanged raw
+AhatJ=0 remain open. This is a partial maturity checkpoint without a release
+version or tag increment. The isolated final-theorem draft retains its seven
+explicit admitted dependencies and remains outside the verified umbrella.
