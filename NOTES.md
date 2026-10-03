@@ -7585,3 +7585,11 @@ premise; future phi2 transport and full174 transport remain separate.
 Generic actual174 boundary adapter and six missing-second-moment finite
 identities integrated into the umbrella; guarded compiled-o check passed
 exit0, with source/olean/log/finished status pinned.
+
+First actual physical color lower coefficient is kernel-bound to the
+stored Crow literal: lowerRow32(originalPrimitiveRow(v,N,1,Z)) slot2
+equals originalInput132 for every natural n,k3. Root checked the frozen
+source/olean/log/finished guard and standard-only endpoints. This compares
+the true negative lower flux selector, not an arbitrary coefficient times
+an arbitrary source; no desired Crow equality premise. Other31 lower
+aliases, upper12 aliases and full interior scalar/source bindings remain.
