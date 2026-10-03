@@ -7581,3 +7581,7 @@ coefficient coverage25/111. Root verified47 pins and13 standard-only
 endpoints. The five bounded arithmetic leaves, original common-factor
 guard and singleton odd-row support are included. No Ann/sourcezero law
 premise; future phi2 transport and full174 transport remain separate.
+
+Generic actual174 boundary adapter and six missing-second-moment finite
+identities integrated into the umbrella; guarded compiled-o check passed
+exit0, with source/olean/log/finished status pinned.

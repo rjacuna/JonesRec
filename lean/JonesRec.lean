@@ -806,3 +806,5 @@ import JonesRec.Skein.K811PhysicalOffset1All174
 import JonesRec.Holonomic.ThirdSourceTensorPhi1Actual811
 import JonesRec.Skein.K811PhysicalOffset1SerializedReadout
 import JonesRec.Skein.K811PhysicalSecondLocal08Assembly811
+import JonesRec.Holonomic.ThirdSourceTensorBoundarySource811
+import JonesRec.Holonomic.ThirdSourceTensorPhi2MissingFinite811
