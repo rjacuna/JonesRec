@@ -1,0 +1,19 @@
+{
+  "schema": "actual.third.weight11.literal.readback.v1",
+  "source_sha256": "b5bc2bee947bd0fc87916336fce5b3e5cb35d969b64b4bcf749f3e5d2ad9036a",
+  "family": 20,
+  "column": 11,
+  "source_family": "zero",
+  "source_index": 11,
+  "exact_literal_nested_fraction_bound": true,
+  "selected_source_index": 36,
+  "exact_selected_fraction_bound": true,
+  "actual_affine_target_b0_bound": true,
+  "exact_factored_auxiliary_coefficients_replayed": true,
+  "mutations_rejected": 3,
+  "kernel_module": "JonesRec.Holonomic.ThirdSourceTensorWeightPilot811",
+  "kernel_theorem": "actual_portable_weight11",
+  "kernel_checked": false,
+  "ann_all_proved": false,
+  "actual_coefficient_theorem": "actual_coefficient20_11"
+}

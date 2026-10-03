@@ -1,0 +1,43 @@
+{
+  "schema": "811.actual.coefficient.weight11.kernel.gate.v1",
+  "lean_exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorems": [
+    "actual_b0_binding",
+    "actual_selected36",
+    "actual_selected_other_column",
+    "actual_weight11",
+    "actual_portable_weight11",
+    "actual_coefficient20_11",
+    "actual_weight11_at",
+    "actual_coefficient20_11_at"
+  ],
+  "scope": "One actual R20/C11 coefficient balance with factored auxiliary coefficient definitions",
+  "all22_family_bound": false,
+  "ann_all_proved": false,
+  "retained_guards": true,
+  "strict_k3_lt_n": true,
+  "k2_endpoints_retained": true,
+  "inputs": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorWeightPilot811.lean",
+      "sha256": "c2bcb8e6731570ba83892239fc0ed194e7023397182d04055b93173f2acc6a82"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/aj/bench/certificate_811_third_weight11_literal_readback.py",
+      "sha256": "e11af67b627b1e5ce709b40554a6d1847a0c56274e3340a684b4fed1ace9e2bc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_third_weight11_literal_readback.json",
+      "sha256": "2e4d32024ea655e663afd6c4db7f996e749fade13c34aa5bd102752fe5408174"
+    },
+    {
+      "path": "/tmp/811_actual_canonical_weight11_gate3.log",
+      "sha256": "0ce5cb94ab4ff13586a4938ec010858dd4145e374f0a266bbb721071793ed660"
+    }
+  ]
+}

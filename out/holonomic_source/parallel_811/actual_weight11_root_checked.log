@@ -1,0 +1,35 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.70194297-eecf-4f77-85f4-7055bfa2fe6d.status.json
+JonesRec/Holonomic/ThirdSourceTensorWeightPilot811.lean:76:30: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.actual_weight11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.portable_b0_binding' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.actual_b0_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.actual_selected36' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.actual_selected_other_column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorWeightPilot811.lean:154:29: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.actual_coefficient20_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.portable_weight11_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.actual_portable_weight11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.actual_weight11_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorWeightPilot811.actual_coefficient20_11_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

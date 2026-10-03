@@ -6823,3 +6823,19 @@ with formal quantum-integer guards discharged internally. The optional
 unfinished bare cup helper stays outside integration. Actual cup/cap
 circulation, preferred peripheral ordering and raw order13 elimination
 are still incomplete; no annihilation is inferred from this bridge alone.
+
+### Actual R20C11 balance and separate color action audited (2026-10-04)
+
+Root independently checked the frozen WeightPilot811 source/recipe/log
+hashes and all eight standard-only endpoint audits, watchdog exit0. Its
+actual R20C11 balance retains the true selected/core-weight entries and
+factored auxiliary coefficients; the natural-index result allows every
+k2, including the upper face, while retaining k3<n. Full22-family assembly
+is not proved by this one coordinate.
+
+The separate untrusted C174 backend passed immutable original-source
+binding (5655 nonzeros,7540 shared-leaf coordinates),348 actual output
+comparisons and19 rejected mutations, including lower/terminal faces.
+Root rehashed all original inputs and backend/gate sources plus the clean
+exit0 log. It is not yet integrated into production or a kernel Ann proof;
+timings on saved offset1 inputs do not establish later-offset speed.

@@ -1,0 +1,20 @@
+{
+  "status": "immutable_C_backend_and_exact_gate_rehashed",
+  "receipt_sha256": "f95041fdffb69742a460b6e9ef7f1c21c204f78a76d8821ab7a8e72f736b5d0c",
+  "backend_sha256": "9e550d557e0a39c4eb45efa7f7cf3267fd4b047fae586d1118a2249668be9f34",
+  "gate_sha256": "214287bc29f868be005c6e066c5f720c6a34240682b9d86d7e821203abfd0c7a",
+  "source_nonzero_coordinates_bound": 5655,
+  "shared_leaf_coordinates_checked": 7540,
+  "actual_output_coordinates": 348,
+  "mutations_rejected": 19,
+  "guard_terminal_event": {
+    "time": 1791060728.922077,
+    "event": "runner_finished",
+    "token": "1faa0e58-4708-41eb-8efa-f89a0f8c89a6",
+    "exit_code": 0
+  },
+  "log_sha256": "7ae459556fe9596422d6537d901e814bef7412285fae24187d12f393f60666a2",
+  "production_admitted": false,
+  "kernel_checked": false,
+  "ann_all_proved": false
+}
