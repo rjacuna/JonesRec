@@ -1716,6 +1716,51 @@ zeros and singular starting indices remain required. All-index
 annihilation is unproved.
 
 
+## Terminal finite primitives reconcile the raw target representatives
+
+The two exact QQ first primitives now replay on independently evaluated
+actual positive and negative channel sums at n2. Two strict first shifts,
+the full finite difference sum, its zero lower trace, and the original
+true birth1 child normalization are checked explicitly. All11 actual
+born3 terminal source coordinates equal this actual first finite source
+with its child times one nonzero common source factor. Hgen-zero is not
+an input. The two additional genuine rows raise417/rank307 to419/rank309.
+The joined and frozen Horner raw targets now have identical projections:
+360 nonzero entries each and difference0. The frozen four transported
+raw targets still have prefix ranks1,2,3,4. Projection SHA256:
+29cbb3d2296c25a4930d21cd6ce568dc47018b3ea2947f90c6d196282a1df550.
+
+The endpoint-safe export retains canceled unweightedPair4=-D*M4. All16
+canceled entries are regular at X1=N^2; both literal identities
+((-c)*unweightedPair4-b)*Eneg4x2=actualFirstConstraint2 replay there
+without evaluating the raw weighted M4 at its pole. The original Hgen4
+has no X2/X3 dependence and equals Gscalar2x8 tensor I2 in all64 positions.
+Portable71-fraction export SHA256:
+0f86b5d1ab0195b1c60bb20293b79edd119caf2c3a31ef5dc59a37c1634c93e4.
+All original numerator/denominator factors retain units/multiplicities.
+The exact coefficient/source kernel integration remains separate.
+
+Two bounded next-color relation relays test the induction route using
+actual finite source identities and the frozen complete Phi2 transition.
+The22 born3 differences,6 actual endpoint rows and2 genuine terminal
+first rows at n3 have incoming rank30 and transported rank29. Their
+pullbacks are already in the existing rank309 space. A further32 actual
+third-axis zero-moment differences, including their real174 upper and
+born3 box/face contractions, also add no independent rows. All actual
+n3 and n2 source contractions remain zero. Joined/Horner projections
+and the four-target ranks are unchanged. Relay artifact SHA256 values:
+186553cdc7f5a2ea1e187a26b4decde8f698d29436e6c0320a3a0fd30631daf5,
+6382531aaf94177f9304dc86e7da9efe5dac17a9c400c07252b289849eca9f34.
+These are finite-field calculations, not a generic invariant certificate.
+
+Fixture `fixtures/8_11_actual_terminal_relation_color_relay_checkpoint.json`
+records exact QQ cleared coefficients,419 genuine relations, bounded
+relays and zero-swap watchdog results. No independently assumed Ann or
+residual recurrence is introduced. A concrete generic source/color law,
+closed rows containing the unchanged raw action, initial target zeros
+and singular-start certificates are still required. AnnAll is open.
+
+
 ## Selected third row3 actual source and genuine faces (kernel checkpoint)
 
 The selected130 row3 is the literal source44 coordinate5. Its two original

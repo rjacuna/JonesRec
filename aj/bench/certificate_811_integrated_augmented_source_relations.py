@@ -9,7 +9,7 @@ import argparse, hashlib, json, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT/'aj'), str(ROOT/'aj/bench')]
-from sage.all import load, save, matrix, vector
+from sage.all import GF,PolynomialRing,load, save, matrix, vector
 from certificate_811_local import OUT
 from certificate_811_integrated_augmented_pullback import OriginalData, ActualFiber
 
@@ -27,11 +27,12 @@ def atomic_save(p,payload):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--family',choices=['stored','zero','born','faces','assemble'],default='stored')
+    ap.add_argument('--family',choices=['stored','zero','born','faces','first_terminal','assemble'],default='stored')
     ap.add_argument('--start',type=int,default=0);ap.add_argument('--count',type=int,default=8)
     args=ap.parse_args();started=time.perf_counter()
     if args.family=='assemble': assemble(started);return
     if not 0<=args.start or not 1<=args.count<=64: raise ValueError('bounded source-relation children contain1..64 rows')
+    if args.family=='first_terminal':first_terminal(started,args);return
     data=OriginalData();fiber=ActualFiber(data,2);F,K,Z=fiber.F,fiber.K,fiber.Z;b=fiber.born;KY=b.K
     sourcepath=OUT/'actual_integrated_augmented_color1319_n2.sobj';actual=load(str(sourcepath))['actual_old1319']
     residualpath=OUT/'actual_integrated_third_residual_extended_n2.sobj';residual=load(str(residualpath))
@@ -137,18 +138,98 @@ def main():
     print(json.dumps({k:v for k,v in report.items() if k not in ['original_source_artifacts','original_finite_source_artifacts']}),flush=True)
 
 
+def first_terminal(started,args):
+    from certificate_811_network import evaluator
+    from math import prod
+    from functools import lru_cache
+    if args.start!=0:raise ValueError('the genuine two-scalar terminal primitive is one bounded shard')
+    charpath=OUT/'actual_integrated_terminal_two_first_primitive_char0.sobj';char=load(str(charpath))
+    pointpath=OUT/'actual_integrated_second_terminal_relations.sobj';point=load(str(pointpath))
+    sourcepath=OUT/'actual_integrated_augmented_color1319_n2.sobj';actual=load(str(sourcepath))['actual_old1319']
+    F=GF(1000003);v=F(4);n=2;N=v**n;q=v**2;e=N**2
+    P=PolynomialRing(F,'X1');L=P.fraction_field();X=L(P.gen())
+    def scalar(f):
+        def poly(p):return sum((F(c)*v**i*N**j for (i,j),c in p.dict().items()),F(0))
+        return poly(f.numerator())/poly(f.denominator())
+    def original(f):
+        def poly(p):return P([scalar(c) for c in p.list()])
+        return L(poly(f.numerator()))/poly(f.denominator())
+    def at(f,x):
+        if not f.denominator()(x):raise ArithmeticError('terminal primitive actual finite-source guard fails')
+        return F(f.numerator()(x))/f.denominator()(x)
+    def mapped(f):
+        def coefficient(c):
+            def poly(p):return sum((F(a)*v**i*N**j*e**y for (i,j,y,z),a in p.dict().items()),F(0))
+            return poly(c.numerator())/poly(c.denominator())
+        def poly(p):return P([coefficient(c) for c in p.list()])
+        return L(poly(f.numerator()))/poly(f.denominator())
+    _,ch,_=evaluator(v,include_channels=True)
+    @lru_cache(None)
+    def qi(j):return (v**j-v**(-j))/(v-1/v)
+    @lru_cache(None)
+    def fac(j):return prod((qi(i) for i in range(1,j+1)),start=F(1))
+    def h(k):return F(-1)**k*fac(n-k)/(fac(k)**2*fac(n+k+1))
+    def top(a,ks):return F(-1)**(a*(n+1))*v**(a*(n+1)*(n+2))*qi(2*n+3)*prod((fac(n+1+k)/fac(n+1-k) for k in ks),start=F(1))
+    states=[h(k)*ch(-1,n,(k,n))*vector(F,[ch(2,n,(k,)),top(2,[k])]) for k in range(n+1)]
+    E=char['actual_negative_terminal_embedding4x2'].apply_map(original).change_ring(L)
+    Meff=char['effective_first_connection2x2'].apply_map(original).change_ring(L)
+    for k in range(n):
+        if Meff.apply_map(lambda f:at(f,v**(2*k))).change_ring(F)*states[k]!=states[k+1]:
+            raise ArithmeticError('literal effective first transport fails the independently defined actual channels')
+    U=F(-1)**(n+1)*fac(2*n+2)/fac(n+1)**2;child=U*top(2,[])*top(-1,[n])
+    mappedrows=point['mapped_first_integrand_rows'].apply_map(mapped).change_ring(L)
+    volume=sum((mappedrows.apply_map(lambda f:at(f,v**(2*k))).change_ring(F)*states[k] for k in range(n+1)),vector(F,10))
+    first11=vector(F,list(volume)+[child]);born_terminal=actual[1308:]
+    coordinate=next(i for i,a in enumerate(first11) if a);common=born_terminal[coordinate]/first11[coordinate]
+    if not common or common*first11!=born_terminal:raise ArithmeticError('real born3 terminal source is not the actual finite first source with its child normalization')
+    piv=list(map(int,point['pivot_indices']));records=[];relations=[]
+    for r in char['records']:
+        b=r['physical_flux4'].apply_map(original);eff=b*E;target=r['actual_terminal_constraint_first_row2'].apply_map(original)
+        child_coefficient=scalar(r['actual_child_coefficient'])
+        finite=sum((target.apply_map(lambda f:at(f,v**(2*k))).dot_product(states[k]) for k in range(n+1)),F(0))
+        lower=b.apply_map(lambda f:at(f,F(1))).dot_product(E.apply_map(lambda f:at(f,F(1))).change_ring(F)*states[0])
+        upper=r['canonical_contracted_first_upper4'].apply_map(scalar).dot_product(E.apply_map(lambda f:at(f,e)).change_ring(F)*states[n])
+        if lower or finite!=upper-lower or upper!=-child_coefficient*child:
+            raise ArithmeticError('genuine first finite telescope or actual lower/child boundary fails')
+        scalar_row=char['actual_terminal_scalar_constraints2x8'].row(r['row']).apply_map(scalar)
+        relation=vector(F,1319)
+        for j,i in enumerate(piv):relation[1308+i]=scalar_row[j]
+        relation[1318]=scalar_row[7]
+        if relation.dot_product(actual):raise ArithmeticError('derived terminal first primitive fails the actual five-block source')
+        records.append(dict(original_scalar_constraint_row=int(r['row']),literal_QQ_primitive_source=origin(charpath),
+            original_physical_flux4=b,actual_effective_first_flux2=eff,actual_first_constraint_integrand2=target,
+            independently_evaluated_first_states2=states,actual_first_integrated_volume10=volume,actual_true_child=child,
+            actual_upper=upper,actual_lower=lower,actual_finite_sum=finite,
+            exact_actual_born3_terminal_common_scalar=common,actual_constraint_scalar_row8=scalar_row,
+            pointwise_retained_volume_selectors=piv,all_original_boundary_and_true_child_terms_retained=True))
+        relations.append(relation)
+    prior=json.loads((OUT/'actual_integrated_augmented_source_relations_faces_0_6_n2.json').read_text())
+    report=dict(status='genuine_augmented_finite_source_telescope_relations_replayed',family='first_terminal',start=0,count=2,total_family_rows=2,
+        source_blocks=[1068,174,55,11,11],n=2,v=4,prime=1000003,original_source_artifacts=prior['original_source_artifacts'],
+        original_finite_source_artifacts=[origin(sourcepath),origin(charpath),origin(pointpath)],
+        exact_QQ_coefficient_primitive_previously_replayed=True,independent_actual_first_channel_shift_checks=n,
+        both_original_endpoints_and_real_born3_box_retained=True,all_actual_five_block_contractions_zero=True,
+        independently_supplied_Hgen_zero_premise=False,characteristic_zero=False,kernel_finite_source_instantiation_complete=False,
+        stable_fixed_raw_target_module_checked=False,ann_all_proved=False,seconds=time.perf_counter()-started)
+    stem='actual_integrated_augmented_source_relations_first_terminal_0_2_n2';p=OUT/(stem+'.sobj')
+    atomic_save(p,dict(relations=matrix(F,relations),records=records,report=report));report.update(artifact=origin(p),atomic_literal_readback=True)
+    (OUT/(stem+'.json')).write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({k:v for k,v in report.items() if k not in ['original_source_artifacts','original_finite_source_artifacts']}),flush=True)
+
+
 def assemble(started):
     families=['stored','zero'];born_shards=list(OUT.glob('actual_integrated_augmented_source_relations_born_*_n2.json'))
     face_shards=list(OUT.glob('actual_integrated_augmented_source_relations_faces_*_n2.json'))
     if born_shards:families.append('born')
     if face_shards:families.append('faces')
+    first_terminal_shards=list(OUT.glob('actual_integrated_augmented_source_relations_first_terminal_*_n2.json'))
+    if first_terminal_shards:families.append('first_terminal')
     shards=[];rows=[];coverage={family:set() for family in families};expected={'stored':215,'zero':174}
     for family in coverage:
         for jp in sorted(OUT.glob('actual_integrated_augmented_source_relations_'+family+'_*_n2.json')):
             report=json.loads(jp.read_text());a=report['artifact'];p=Path(a['path'])
             if origin(p)!=a: raise ArithmeticError('immutable finite source-relation artifact fingerprint changed')
             payload=load(str(p));ids=set(range(report['start'],report['start']+report['count']))
-            if family in ['born','faces']:expected[family]=report['total_family_rows']
+            if family in ['born','faces','first_terminal']:expected[family]=report['total_family_rows']
             if coverage[family]&ids: raise ValueError('source-relation assembly has overlapping literal shards')
             if payload['report']['original_source_artifacts']!=report['original_source_artifacts']: raise ArithmeticError('source-relation coefficient provenance changed')
             coverage[family]|=ids;rows+=list(payload['relations'].rows());shards.append(dict(report_path=str(jp),**a))
@@ -167,7 +248,7 @@ def assemble(started):
     if any(H*actual) or any(r['remainder'].dot_product(actual) for r in reductions.values()): raise ArithmeticError('relation projection loses the real finite-source zero contraction')
     report=dict(status='genuine_finite_source_relation_projection_complete',
         field=dict(prime=1000003,v=4,n=2),source_blocks=[1068,174,55,11,11],
-        stored_source_rows=215,zero_moment_rows=174,born3_finite_source_rows=expected.get('born',0),pointwise_born3_face_rows=expected.get('faces',0),coupled_relation_rows=H.nrows(),exact_relation_rank=basis.nrows(),
+        stored_source_rows=215,zero_moment_rows=174,born3_finite_source_rows=expected.get('born',0),pointwise_born3_face_rows=expected.get('faces',0),genuine_first_terminal_primitive_rows=expected.get('first_terminal',0),coupled_relation_rows=H.nrows(),exact_relation_rank=basis.nrows(),
         remaining_augmented_coordinate_dimension=1319-basis.nrows(),
         projected_nonzero={name:sum(bool(a) for a in r['remainder']) for name,r in reductions.items()},
         target_representatives_equal_mod_genuine_relation_rows=not any(reductions['difference']['remainder']),
@@ -176,10 +257,17 @@ def assemble(started):
         stable_fixed_raw_target_module_checked=False,ann_all_proved=False,
         input_artifacts=[origin(p) for p in [joinedpath,hornerpath,sourcepath]],shards=shards,
         seconds=time.perf_counter()-started)
-    stem='actual_integrated_augmented_source_relation_projection'+('_born' if born_shards else '')+('_faces' if face_shards else '')+'_n2'
+    collectionpath=OUT/'actual_integrated_raw_row_collection_n2_rows4_at_2.sobj';collection_projection=None
+    if collectionpath.exists():
+        collection=load(str(collectionpath));U=matrix(F,[collection['rows'][i] for i in collection['target_base_colors']]);projected=matrix(F,[reduce(r)['remainder'] for r in U.rows()])
+        if any(projected*actual):raise ArithmeticError('new genuine projection loses actual transported source zeros')
+        report['transported_raw_collection_projected_prefix_ranks']=[int(projected.matrix_from_rows(list(range(i))).rank()) for i in range(1,U.nrows()+1)]
+        report['transported_raw_collection_projected_nonzero']=[sum(bool(a) for a in r) for r in projected.rows()]
+        report['frozen_raw_collection_artifact']=origin(collectionpath);collection_projection=projected
+    stem='actual_integrated_augmented_source_relation_projection'+('_born' if born_shards else '')+('_faces' if face_shards else '')+('_first_terminal' if first_terminal_shards else '')+'_n2'
     p=OUT/(stem+'.sobj')
     atomic_save(p,dict(relation_matrix=H,independent_relation_rows=independent_rows,
-        pivot_columns=columns,pivot_inverse=inverse,reductions=reductions,report=report))
+        pivot_columns=columns,pivot_inverse=inverse,reductions=reductions,transported_raw_collection_projection=collection_projection,report=report))
     report.update(artifact=origin(p),atomic_literal_readback=True)
     (OUT/(stem+'.json')).write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k not in ['input_artifacts','shards']}),flush=True)
