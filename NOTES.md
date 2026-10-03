@@ -6205,3 +6205,10 @@ coefficient copying in restoration. Prepared an opt-in bulk regrouping
 implementation that builds each inner polynomial once, plus an independent
 saved offset1 row/recipe replay; its guarded tests are pending. Production
 offset5 used the previously checked arithmetic, not this new implementation.
+
+Actual p811 all-color normalization passed kernel checking with only
+standard axioms. Root rehashed K811PlatNormalization source and olean:
+formal_jones_eq_actual_p811 and formal_jones_actual_p811_normalized use
+the existing all-plat theorem and prove the formal q-integer guards.
+Oriented writhe is4, exact JW quantum-dimension divisor retained. This
+closes normalization, not the cut boundary readout or rawAhat Ann.

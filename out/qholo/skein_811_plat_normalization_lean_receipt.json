@@ -1,0 +1,38 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.K811PlatNormalization"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.5838e297-9044-4d4a-8021-96e959252175.status.json",
+  "guard_status_data": {
+    "guardian_pid": 78284,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 1048236568,
+    "physical_footprint_bytes": 0,
+    "pid": 78283,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791051260.185844
+  },
+  "individual_lean_exit": 0,
+  "oleans": [
+    {
+      "bytes": 41656,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PlatNormalization.olean",
+      "sha256": "febe6376918fc3998997887e89a89661f80943fa44c93cf846e1c2c79ee078c5"
+    }
+  ],
+  "schema": "skein-811-plat-normalization-lean-receipt-v1",
+  "scope": "All-color stored p811 symbolic Jones equals actual categorical four-plat, exact oriented writhe four and quantum-dimension divisor. Cut boundary readout not identified here.",
+  "sources": [
+    {
+      "bytes": 2197,
+      "path": "lean/JonesRec/Skein/K811PlatNormalization.lean",
+      "sha256": "4120c694a7bfb6f720eb0924a5fa886c8a3d6a9cd33e333b3f4561b32bcb6a9b"
+    }
+  ],
+  "standard_axioms_only": true
+}
