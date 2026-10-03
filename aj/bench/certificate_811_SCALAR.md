@@ -2113,3 +2113,50 @@ Kernel derivation requires actual normalized lower-first8 color rows0/3
 and genuine child row7, the alpha3 sum/top color law, and their outside/tail
 factorization. The source relation is not taken as a zero premise. Raw
 target closure, all actual transport/source assembly and AnnAll remain open.
+
+## Direct lower-first self-moment telescope
+
+The pinned lower-first color recipe retains only rows0/3/7, original
+physical rows0/16/40 on actual k2=0. Its12 distinct four-variable original
+fractions cover all132 row entries. Exact El/outside normalization checks
+all24 normalized coefficients and seven nonzero occurrences. The alpha3
+finite sum, true top, gauge, genuine child U/top2/top-1 product, and every
+original specialized denominator factor/unit/multiplicity are retained.
+The corrected compact A35 sign is positive. Recipe SHA:
+355be246d1f0c648da329ea06eaa4f0d5c8aa5c00f181a91f0d97ed921a6d0b9.
+The independent reader checks actual QQ(v=2) color/source laws n=0..8 and
+rejects20 coefficient/selector/guard mutations. These samples do not prove
+the all-index color source laws.
+
+A smaller route now avoids needing row3 color for the self-moment source
+identity. Put j=n+1>0 and
+`t(j,k)=(-1)^k*qfac(j+k)*rf(k)*rf(k+1)*rf(j-k)`.
+The actual primitive is
+`G(j,k)=-qn(k)*qn(k+1)*t(j,k)/(qn(j)*qn(j+1))`.
+For0<=k<j its local difference is t(j,k), using
+`qn(j+k+1)*qn(j-k)+qn(k)*qn(k+1)=qn(j)*qn(j+1)`.
+The genuine endpoints are G(j,0)=0 and G(j,j)=-t(j,j). Therefore the
+finite sum has recipe `(-1)^(j-1)*qfac(2*j)/(qfac(j)^2*qn(j+1))`.
+No singular weighted first endpoint is evaluated, and no qn(0) is divided.
+
+With J=v^j,W=v^k, the interior integer polynomial certificate is
+`(v^2*J^2*W^2-1)*(J^2-W^2)+J^2*(W^2-1)*(v^2*W^2-1)
+=W^2*(J^2-1)*(v^2*J^2-1)`; each of its three polynomials has4 monomials.
+Recipe actual_lower_first_self_qbinomial_primitive.json SHA:
+f10a0290b946cfb0af7ab7a6cf7fc9c63dad2fda743977dc43cdf62bc7369b6c.
+The existing kernel negative_weight theorem supplies the actual source
+reduction to this finite sum. Its exact normalization reproduces unchanged
+`first8[5]=v^7*N^4*(v^2-1)/((v^4*N^2-1)*(v^6*N^4-1))*first8[7]`,
+where first8[7] is the genuine lower first-created child with no extra
+qn(n+1)^2 factor. The independent reader replays the generic q-integer
+identity,78 actual QQ local differences,12 true endpoint pairs, and actual
+self/child normalization n=0..11, rejecting8 mutations.
+
+All preparation/replay is lightweight pure Python; no Sage or Lean job
+was launched. Fixture: fixtures/8_11_lower_first_self_primitive_checkpoint.json.
+The all-natural kernel telescope/source binding and lower32 tail/moment
+lifts remain explicit obligations. Prior finite-field rank52->56 and
+361->384, projection288 and target prefix ranks1..8 are unchanged diagnostics.
+This checkpoint neither assumes source zero nor closes the raw target.
+The raw457100-row Ahat SHA remains519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41;
+all-index annihilation remains unproved.

@@ -1,0 +1,126 @@
+{
+  "schema": "8_11.actual.lower.first.color.and.self.primitive.checkpoint.v1",
+  "artifacts": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_first_color_three_rows_recipe.json",
+      "sha256": "355be246d1f0c648da329ea06eaa4f0d5c8aa5c00f181a91f0d97ed921a6d0b9",
+      "bytes": 245725
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_first_color_three_rows_readback.json",
+      "sha256": "1a4860883c5c6b6badbe6d823da00740ebf652286f769d7e5ac1682d56b8a9ca",
+      "bytes": 3104
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_first_self_qbinomial_primitive.json",
+      "sha256": "f10a0290b946cfb0af7ab7a6cf7fc9c63dad2fda743977dc43cdf62bc7369b6c",
+      "bytes": 31662
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_first_self_qbinomial_readback.json",
+      "sha256": "00625a8eb6900de0b91ff324bd79036cfd9ae6795b0d7bda63e750dd4b107ab6",
+      "bytes": 3941
+    }
+  ],
+  "raw_operator": {
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "literal_rows": 457100,
+    "unchanged": true,
+    "divided_content": false
+  },
+  "source": {
+    "face": "actual k2=0 lower source; negative node closed",
+    "first8_groups": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      10
+    ],
+    "normalized_color_rows": [
+      0,
+      3,
+      7
+    ],
+    "original_physical_rows": [
+      0,
+      16,
+      40
+    ],
+    "true_child_coordinate": 7,
+    "alpha3_gauge": "(-1)^n*v^(-n^2-2*n)",
+    "actual_lower32": "outside(n,k3)*first8(n) tensor genuine tail4(n,k3)"
+  },
+  "exact_coefficient_scope": {
+    "original_positions": 132,
+    "original_unique_fractions": 12,
+    "normalized_positions": 24,
+    "normalized_nonzero_occurrences": 7,
+    "signed_fraction_pairs": 33,
+    "complete_integer_factor_multiplicities": true,
+    "natural_index_guard_atoms": 10,
+    "original_raw_denominators_retained": true,
+    "alpha3_finite_sum_and_true_top_retained": true
+  },
+  "direct_primitive": {
+    "term": "(-1)^k*qfac(j+k)*rf(k)*rf(k+1)*rf(j-k)",
+    "multiplier": "-qn(k)*qn(k+1)/(qn(j)*qn(j+1))",
+    "domain": "j=n+1>0, 0<=k<j",
+    "local_identity": "G(j,k+1)-G(j,k)=term(j,k)",
+    "quantum_identity": "qn(j+k+1)*qn(j-k)+qn(k)*qn(k+1)=qn(j)*qn(j+1)",
+    "lower_endpoint": "G(j,0)=0",
+    "upper_endpoint": "G(j,j)=-term(j,j)",
+    "closed_sum": "(-1)^(j-1)*qfac(2*j)/(qfac(j)^2*qn(j+1))",
+    "exact_source_identity": "self5=v^7*N^4*(v^2-1)/((v^4*N^2-1)*(v^6*N^4-1))*genuine_child7",
+    "generic_integer_polynomial_identity": true,
+    "cleared_monomials": [
+      4,
+      4,
+      4
+    ],
+    "no_weighted_endpoint_transport": true
+  },
+  "actual_QQ_diagnostic_scope": {
+    "parameter": "v=2",
+    "color_indices": [
+      0,
+      8
+    ],
+    "color_and_source_checks": 9,
+    "color_rejected_mutations": 20,
+    "primitive_indices": [
+      0,
+      11
+    ],
+    "primitive_source_checks": 12,
+    "primitive_strict_interior_differences": 78,
+    "primitive_true_endpoint_pairs": 12,
+    "primitive_rejected_mutations": 8,
+    "initial_n0_included": true
+  },
+  "known_kernel_seed": "LowerQBinomialSource811.negative_weight and actual_lower_transform",
+  "remaining_kernel_obligations": [
+    "reflect the elementary q-integer interior identity and actual factorial term shift",
+    "derive finite telescope with both displayed endpoints for all natural n",
+    "bind exact source reduction and genuine child normalization, no extra quantum factor",
+    "bind actual lower32 outside/tail factorization before all moment lifts"
+  ],
+  "source_relation_kernel_proved": false,
+  "raw_target_invariant_collection_proved": false,
+  "independent_source_zero_premise": false,
+  "ann_all_proved": false,
+  "computation": {
+    "runtime": "pure Python sparse Fraction/integer arithmetic",
+    "sage_job_launched": false,
+    "lean_job_launched": false
+  },
+  "producers": [
+    "aj/bench/certificate_811_lower_first_color_recipe.py",
+    "aj/bench/certificate_811_lower_first_color_readback.py",
+    "aj/bench/certificate_811_lower_first_self_primitive.py",
+    "aj/bench/certificate_811_lower_first_self_readback.py"
+  ]
+}
