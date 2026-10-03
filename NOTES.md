@@ -6336,3 +6336,22 @@ and quantum-dimension normalization already bind its Jones sequence.
 Earlier failed proof logs are retained, and no failed sorryAx artifact is
 counted. The durable four-cup receipt binds source/olean/log/guard hashes.
 Actual preferred-longitude satellite transport and raw Ann remain open.
+
+The five checked local/closure modules were integrated successfully in the
+10169-job umbrella build (guard72ca341f); source/log/guard hashes are saved.
+Corrected38-node DAG word/quote/vacuum bindings also passed separate kernel
+gates and root receipt replay. The true forward cable vacuum is used only
+as a vector relation, never as an algebra quotient. Ann remains open.
+
+The pullback was split at the actual third-source/born boundary. Saving and
+restoring this complete state reproduced all1319 immutable offset-one row
+coordinates and all370 original recipe coordinates, with no Ann premise.
+One changed offset6 attempt is now admitted with normalized born row solve,
+sparse parameter transport, stage tracing and a saved pre-born checkpoint.
+Its outcome is pending; the failed bulk attempt and6GiB limits are preserved.
+
+Actual raw1 class2 typed-cache exclusion completed in Lean, raising the
+checked exclusion count to10/87 (eight raw2 classes plus raw1 classes0,2).
+The final minimality endpoint still lacks the remaining classes and other
+assembly obligations. The full R orbit irreducibility bank is now checked;
+root inventory binding and checkpoint are being completed separately.

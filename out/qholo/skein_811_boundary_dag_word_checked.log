@@ -1,0 +1,27 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.13a0c208-6264-4789-a2e0-6d8974e78e85.status.json
+JonesRec/Skein/BoundaryDAGWord.lean:35:50: warning: This simp argument is unused:
+  ← Algebra.smul_def
+
+Hint: Omit it from the simp argument list.
+  simp [boundaryChangedExpr, BoundaryExpr.eval, ←̵ ̵A̵l̵g̵e̵b̵r̵a̵.̵s̵m̵u̵l̵_̵d̵e̵f̵,̵Algebra.algebraMap_eq_smul_one, sub_eq_add_neg]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/BoundaryDAGWord.lean:39:15: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [boundaryStoredLocalExpr, boundaryStoredCross, if_true,
+  ̲  ̲ ̲ ̲M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵ ̵Matrix.cons_val_zero', Matrix.cons_val_succ']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/BoundaryDAGWord.lean:47:6: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [boundaryStoredLocalExpr, boundaryStoredCross,
+      show (-1 : ℤ) ≠ 2 by decide, if_false, M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵ ̵Matrix.cons_val_zero', Matrix.cons_val_succ']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Skein.boundaryStoredWord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

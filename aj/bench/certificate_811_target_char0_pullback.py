@@ -45,6 +45,11 @@ def main():
         help='solve required born infinity rows with normalized exact elimination')
     ap.add_argument('--sparse-parameter-shift', action='store_true',
         help='transport N-shift exponents directly instead of polynomial substitution')
+    checkpoint_group = ap.add_mutually_exclusive_group()
+    checkpoint_group.add_argument('--save-born-stage', action='store_true',
+        help='save exact third-source state before entering born reduction')
+    checkpoint_group.add_argument('--resume-born-stage', type=Path,
+        help='resume a hash-bound saved third-source state')
     args = ap.parse_args()
     if args.bulk_lowering and not args.flat_matrix_action:
         ap.error('--bulk-lowering requires --flat-matrix-action')
@@ -116,7 +121,32 @@ def main():
                 return F(f.numerator()(v, v*N))/f.denominator()(v, v*N)
         seed = previous['row'].apply_map(shift).change_ring(F)
         del previous  # The previous source recipes are not needed by this step.
-    row, recipe = fiber.pullback(seed)
+    if args.resume_born_stage:
+        stage = load(str(args.resume_born_stage))
+        validate_origins(stage['report'], origin)
+        if stage['report']['physical_offset'] != args.step:
+            raise ValueError('saved born stage belongs to a different physical offset')
+        if stage['report']['inputs'] != inputs:
+            raise ValueError('saved born stage has different original input artifacts')
+        if stage['state']['incoming'] != seed:
+            raise ArithmeticError('saved born stage differs from the exact shifted prior row')
+        inputs.append(origin(args.resume_born_stage))
+        row, recipe = fiber.finish_pullback(**stage['state'])
+    else:
+        if args.save_born_stage:
+            stage_path = OUT / ('actual_raw9_physical_pullback_char0_offset' +
+                str(args.step) + '_born_stage.sobj')
+            preserve(stage_path)
+            def checkpoint(state):
+                trace('born_stage_save_begin')
+                stage_report = dict(physical_offset=args.step, inputs=list(inputs),
+                    ann_all_proved=False, status='exact_third_source_state_before_born')
+                atomic_literal_save(stage_path, dict(state=state, report=stage_report))
+                stage_report['artifact'] = origin(stage_path)
+                stage_path.with_suffix('.json').write_text(json.dumps(stage_report, indent=2)+'\n')
+                trace('born_stage_save_complete', path=str(stage_path))
+            fiber.pullback_checkpoint = checkpoint
+        row, recipe = fiber.pullback(seed)
     row = row.apply_map(normalize_fraction_units)
     modular_path = OUT / ('actual_raw9_physical_pullback_symbolic_N_v4' +
         ('' if args.step == 1 else '_offset'+str(args.step)) + '.sobj')

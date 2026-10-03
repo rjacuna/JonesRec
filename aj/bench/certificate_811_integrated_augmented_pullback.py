@@ -259,6 +259,14 @@ class ActualFiber:
         for j,h in enumerate(b.next_shapes):new_born_weight+=incoming[1242+11*j:1242+11*(j+1)].change_ring(KY)*h
         old_box=self.row_combine(old_box,self.row_multiply(new_born_weight,b.C))
         old_terminal=self.row_combine(old_terminal,self.row_multiply(new_born_weight.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F),b.D))
+        state=dict(incoming=incoming,coeff=coeff,lower=lower,literal=literal,
+            flux=flux,old_box=old_box,old_lower=old_lower,old_terminal=old_terminal)
+        checkpoint=getattr(self,'pullback_checkpoint',None)
+        if checkpoint is not None:checkpoint(state)
+        return self.finish_pullback(**state)
+    def finish_pullback(self,*,incoming,coeff,lower,literal,flux,old_box,old_lower,old_terminal):
+        """Finish the born reduction from an exactly saved third-source stage."""
+        F=self.F;b=self.born
         trace=getattr(self,'stage_trace',None)
         if trace is not None:trace('born_reduce_begin')
         birth_coeff,birth_flux,birth_lower,birth_upper=b.reduce(old_box)
