@@ -2017,3 +2017,47 @@ The actual first-source contractions and all-natural denominator guards
 are already checked separately. The interior shifted-flux/local-delta/
 volume coefficient comparisons and the complete two finite constraints
 remain open; this child/lower checkpoint does not establish AnnAll.
+
+## Split terminal first-axis four-state difference coefficients
+
+The immutable original71 cleared recipe
+`0f86b5d1ab0195b1c60bb20293b79edd119caf2c3a31ef5dc59a37c1634c93e4`
+is now replayed through eight separate four-state coordinates
+`d4=(-dividedFlux4)*unweightedPair4-physicalFlux4`, followed by the four
+two-state comparisons `d4*Eneg4=effectiveIntegrand2`. This is a certificate
+representation change; all original operator and source coefficients remain
+fixed. Both first scalar rows are retained, including the two literal zero
+coordinates of row1. The weighted original pair is never evaluated at the
+first endpoint.
+
+The new recipe is
+`actual_integrated_terminal_first_difference4_recipe_char0.json`, SHA
+`b87870687210acb31b3e343a854c19f6b0a8e6e9964c2a0f5bc3ca507a95f124`.
+Its31 reduced fractions preserve exact signed numerator/denominator factors,
+rational units and multiplicities. Independent original-pair polynomial
+cross multiplication and the nested QQ(v,N)(X1) source calculation agree
+in all8+4 coordinates. The largest four-state clearing has690 monomials;
+the largest separate two-state embedding clearing has336.
+
+The immutable integer sidecar
+`actual_integrated_terminal_first_difference4_common_char0.json`, SHA
+`91d67434c797044b14bd9fd8a472af25ebf0b905a607acc943bc4775582a90e1`,
+retains71 sparse integer polynomials. It supplies explicit common-denominator
+quotients for all signed reduced products and final fractions:38 exact
+denominator-times-quotient bindings,26 signed numerator product bindings,
+and12 cleared sum identities. Every quotient is integral. Reduced product
+numerators already contain the original signs and are summed with plus.
+The original71 and new31 fraction catalogs are unchanged by this sidecar.
+
+The separate Python Fraction/dictionary readback reproduced all coefficient
+identities and signed factor recipes. It rejected8 difference-coefficient
+and12 quotient-coefficient mutations even when their replacement factor
+recipes were deliberately kept valid. Both Sage exports ran under the
+default shared6GiB watchdog, peaked at202,572,856 and149,668,872 physical
+footprint bytes, and added no swap. Fixture:
+`fixtures/8_11_terminal_first_difference4_checkpoint.json`.
+
+These exact QQ coefficient certificates still require kernel reflection of
+the smaller leaves and actual finite-source telescope assembly. They do not
+assume Hgen source zero, close stable terminal12, or prove all-index
+annihilation. The raw457100-row operator remains unchanged.
