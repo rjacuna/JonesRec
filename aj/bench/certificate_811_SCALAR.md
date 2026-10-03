@@ -2422,3 +2422,35 @@ with no added swap; raw child27 retained a legitimate−25MiB swap decrease.
 Fixture: fixtures/8_11_raw16_physical_e0_selected_checkpoint.json.
 The fixed457100-row raw operator SHA519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41
 is unchanged and the all-index annihilation theorem remains unproved.
+
+
+### Four actual lower symmetry primitive relations
+
+The original rows8,9,20,21 now vanish on actualCoupled174 at its third lower
+face k3=0, for every natural n and any Field with QGeneric v. The final
+LowerSymmetryFourSource811.actual_coupled_relations has no coefficient-law,
+source-zero, transcendence, recurrence or annihilation premise. It uses the
+unchanged original quotient130/lower32 fractions and has a literal zero
+terminal12 block. These are four new coupled174 relations; the already
+assembled full1319 relation library stays45 until their lifted extension is
+formally assembled.
+
+The proof first shifts the genuine edge-free channel source, then restores
+the regularized weight with qfac(n+1−k2). Its denominator is regular throughout
+k2≤n, so the old top is included without evaluating the singular weighted
+M2 there. The two active actual source coordinates satisfy the small original
+primitive difference. The future endpoint vanishes from actual finite channel
+support, with its nonzero edge/gauge retained. Independent double-box symmetry
+then swaps both finite indices, and the genuine original lower44×32 embedding
+gives the negative lower contraction. The original strict M2 coefficient
+comparison is bypassed by this direct actual-source proof.
+
+All seven modules passed bounded guarded checks, and51 fresh imported
+headlines use only propext/Classical.choice/Quot.sound. Independent integer
+decoding matches12 original signed numerator/denominator polynomials,24
+coupled pointers,8 primitive pointers and four source geometries against the
+pinned original9ce001...c06e85 ledger;12 coefficient mutations are rejected.
+The eight final successful runs peak at1270931904 bytes, with no added swap.
+The authorized Source umbrella import passes9893 jobs. Fixture:
+fixtures/8_11_lower_symmetry_four_kernel_checkpoint.json. The raw order13
+operator is unchanged and its final all-index annihilation theorem remains open.
