@@ -2239,3 +2239,33 @@ pointwise lower32 source relation; all1068-bank finite moment lifts and
 raw target invariant closure remain separate. No source-zero, Ann,
 recurrence or window premise is supplied. Raw Ahat and AnnAll status
 remain unchanged.
+
+## Original terminal scalar integer common sums
+
+The original Et scalar11x6 coefficient comparison now has a small exact
+integer common-denominator recipe. It preserves all original signed P/G
+numerator-denominator pairs rather than clearing repeated inverse products
+in one large expression. Its24 nonzero scalar positions use26 signed
+products and50 integral denominator quotients. The original recovery is
+minus original71 fractions66..70 at literal X1=1, with unit64 for identity
+entries. Every common denominator, product denominator and quotient keeps
+its exact signed factor unit and factor multiplicities. The73 integer
+polynomials have at most30 monomials.
+
+Recipe: actual_terminal_recovery_scalar_common.json SHA
+5fc927170b7d67453062d6480478d77c67b69c1c0488557e2b9b660ce5045208.
+The separate reader has its own integer parser and polynomial arithmetic.
+It checks all26 signed original products,50 denominator-times-quotient
+identities,26 cleared product numerators and24 cleared sums against the
+pinned18 original target fractions. All42 omitted scalar positions have
+empty original product support. Fifty quotient-coefficient mutations and
+26 recovery-sign mutations are rejected. Independent readback SHA:
+6f98f8e258b3b0d28580ca309b75748f42680f226b86b7aa176f9ef8bddaaf09.
+
+The full original point table's20 raw fraction IDs map to the helper's10
+scalar P IDs by[0,2,3,4,8,9,10,14,15,16] in that order; signed-equivalent
+original pairs remain separate. Fixture:
+fixtures/8_11_terminal_scalar_common_checkpoint.json. No Sage/Lean job
+was needed for this integer replay. Kernel reflection of the original
+Et table is helper-owned and still separate from this arithmetic result.
+No actual source or raw target was modified; all-index Ann remains open.

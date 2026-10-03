@@ -1,0 +1,109 @@
+{
+  "schema": "8_11.actual.terminal.scalar.integer.common.checkpoint.v1",
+  "artifacts": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_terminal_recovery_scalar_common.json",
+      "sha256": "5fc927170b7d67453062d6480478d77c67b69c1c0488557e2b9b660ce5045208",
+      "bytes": 181008
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_terminal_recovery_scalar_common_readback.json",
+      "sha256": "6f98f8e258b3b0d28580ca309b75748f42680f226b86b7aa176f9ef8bddaaf09",
+      "bytes": 2035
+    }
+  ],
+  "immutable_sources": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_terminal_original_canonical_recovery_scalar_recipe.json",
+      "sha256": "8e1b4f72fcaa2701fc55af520bcdbac3368f24f7d970abb701354c799bcd5d0f",
+      "bytes": 58422
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_second_face_source_recipe_selected_row3.json",
+      "sha256": "98d53c266e064b65d489c754e1d430cd38f7dab1e0b9271079a75eba2731bd93",
+      "bytes": 612346
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_terminal_two_first_cleared_recipe_char0.json",
+      "sha256": "0f86b5d1ab0195b1c60bb20293b79edd119caf2c3a31ef5dc59a37c1634c93e4",
+      "bytes": 147918
+    }
+  ],
+  "variables": [
+    "v",
+    "N"
+  ],
+  "original_coefficient_identity": "scalar11x6=terminalIncidentMatrix11x8*recoveryMatrix8x6",
+  "original_recovery": "negative original71 G fractions66..70 at X1=1; identity uses original unit64",
+  "full20_to_scalar10_original_P_ID_map": [
+    [
+      0,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      9,
+      5
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      14,
+      7
+    ],
+    [
+      15,
+      8
+    ],
+    [
+      16,
+      9
+    ]
+  ],
+  "exact_integer_replay": {
+    "scalar_identities": 24,
+    "signed_original_products": 26,
+    "integer_denominator_quotients": 50,
+    "cleared_product_numerators": 26,
+    "original_zero_positions_with_empty_support": 42,
+    "integer_polynomials": 73,
+    "maximum_polynomial_monomials": 30,
+    "rejected_signed_product_or_quotient_mutations": 76
+  },
+  "original_signed_raw_P_G_pairs_retained": true,
+  "original_denominator_units_and_multiplicities_retained": true,
+  "known_kernel_actual_canonical_source_recovery_commit": "cc3e85e",
+  "pure_coefficient_readback_complete": true,
+  "kernel_original_Et_comparison_complete": false,
+  "source_zero_premise": false,
+  "raw_operator": {
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "literal_rows": 457100,
+    "unchanged": true,
+    "divided_content": false
+  },
+  "raw_target_invariant_collection_proved": false,
+  "ann_all_proved": false,
+  "producers": [
+    "aj/bench/certificate_811_terminal_recovery_common.py",
+    "aj/bench/certificate_811_terminal_recovery_common_readback.py"
+  ],
+  "computation": "lightweight pure Python integer polynomial arithmetic; no Sage/Lean job"
+}
