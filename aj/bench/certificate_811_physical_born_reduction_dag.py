@@ -72,7 +72,7 @@ def main():
    for c in list(np.dict().values())+list(dp.dict().values()):unit=math.lcm(unit,int(c.denominator()))
    def pol(p):return [[list(e),int(c*unit)] for e,c in p.dict().items() if c]
    def prof(p):return [max((e[k] for e,c in p),default=0) for k in range(3)],sum(abs(c) for e,c in p).bit_length()
-   num,den=pol(np),pol(dp);nd,nm=prof(num);dd,dm=prof(den);portable.append(dict(op='rational_leaf',numerator=num,denominator=den,roles=roles.get(i,[dict(kind='constant',value=0)])));bounds.append((nd,nm,dd,dm))
+   num,den=pol(np),pol(dp);nd,nm=prof(num);dd,dm=prof(den);portable.append(dict(op='rational_leaf',numerator=num,denominator=den,roles=roles.get(i,[dict(kind='circuit_constant',numerator=num,denominator=den)])));bounds.append((nd,nm,dd,dm))
   else:
    x,y=bounds[n[1]],bounds[n[2]];dd=addd(x[2],y[2]);dm=x[3]+y[3]
    if n[0]=='mul':nd=addd(x[0],y[0]);nm=x[1]+y[1]

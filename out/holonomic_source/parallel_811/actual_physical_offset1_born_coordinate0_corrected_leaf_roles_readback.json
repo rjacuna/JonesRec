@@ -1,0 +1,27 @@
+{
+  "packets": [
+    {
+      "packet_sha256": "b394255411acc1100850a5b5b55e196688606b9cf2e3ea57753401bdc3bd752e",
+      "leaf_count": 12,
+      "corrected_constant_nodes": [
+        14
+      ]
+    },
+    {
+      "packet_sha256": "f1d6d53394097aaf30506b60fb2ef41c916786d97212c4c9e1183d54edc248d1",
+      "leaf_count": 1,
+      "corrected_constant_nodes": []
+    },
+    {
+      "packet_sha256": "c5ed703b5886ee55c03c9ad9c201352ba643f8f9b7d0222fe512bb87efa55d14",
+      "leaf_count": 6,
+      "corrected_constant_nodes": [
+        6
+      ]
+    }
+  ],
+  "metadata_consistent": true,
+  "source_roles_kernel_bound": false,
+  "ann_all_proved": false,
+  "overlay_sha256": "79a1a953b85cc1f5cdcebb1ab2dc21e7e34e8dae2d068ebf481f1279ad99004c"
+}

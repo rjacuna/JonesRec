@@ -1,0 +1,52 @@
+{
+  "records": [
+    {
+      "module": "JonesRec.Holonomic.PhysicalReductionOffset1Coordinate1Witness811",
+      "source_sha256": "08092f9826bd8ca71df38c8bda6690de2a7f05b0b9c56756746eb8be061c3800",
+      "olean_sha256": "c875f2331cb6cb0c65c044661ef00f0571250b960c8df252d5d99b431f153f96",
+      "log_sha256": "ad3ad5c8dd84b57cc9f7495ee428f8e95dd11eba7121f422d082f084bc7f9873",
+      "guard_status": {
+        "state": "finished",
+        "pid": 6793,
+        "guardian_pid": 6794,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 1011719080,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063442.7440782
+      },
+      "audited_theorems": [
+        "original_input_binding",
+        "original_expression_regular",
+        "moment1_binding",
+        "literal_reduction",
+        "actual_original_coefficient_reduction",
+        "actual_original_coefficient_reduction_at"
+      ]
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorTopDiagonalReuse811",
+      "source_sha256": "07781b0c6fd67e6570ea96b6aaa90be12cc763b07d00f42d926f38e24e49eeda",
+      "olean_sha256": "54f1a4191abc67978a3bf24e3ae57caa2da2428ccbd1f7132e7a9b89e95b3df6",
+      "log_sha256": "94554e296ad99d72fa2d2771f744290282e6f12f8afd078d4ff43771b4a42068",
+      "guard_status": {
+        "state": "finished",
+        "pid": 5081,
+        "guardian_pid": 5082,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 975101296,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063293.300214
+      },
+      "audited_theorems": [
+        "actual_diagonal_weight"
+      ]
+    }
+  ],
+  "scope": "coordinate1 exact original scalar binding/allNat guards and sixfold definitionally equal source diagonals; full transport/Ann remain open"
+}
