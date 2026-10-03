@@ -28,6 +28,10 @@ def row_path(step):
     return OUT / ('actual_raw9_physical_pullback_char0_offset' + str(step) + '.sobj')
 
 
+def sharded_row_path(step):
+    return OUT / ('actual_raw9_physical_pullback_char0_offset' + str(step) + '_sharded')
+
+
 def preserve(path):
     if path.exists() or path.with_suffix('.json').exists():
         raise ValueError('preserve completed or orphan artifact: ' + str(path))
@@ -52,6 +56,8 @@ def main():
         help='resume a hash-bound saved third-source state')
     ap.add_argument('--sharded-born-stage', action='store_true',
         help='save and verify checkpoint coordinates with separate bounded pickle memos')
+    ap.add_argument('--sharded-output', action='store_true',
+        help='save outgoing row and all original vector recipes in separate checked shards')
     args = ap.parse_args()
     if args.bulk_lowering and not args.flat_matrix_action:
         ap.error('--bulk-lowering requires --flat-matrix-action')
@@ -78,7 +84,7 @@ def main():
         return
     if not 1 <= args.step <= 22:
         raise ValueError('physical offset must be 1..22')
-    destination = row_path(args.step)
+    destination = sharded_row_path(args.step) if args.sharded_output else row_path(args.step)
     preserve(destination)
     cached = load(str(CACHE))
     validate_origins(cached['report'], origin)
@@ -114,9 +120,16 @@ def main():
         seed[0] = 1
     else:
         previous_path = row_path(args.step-1)
-        previous = load(str(previous_path))
+        if not previous_path.exists() and sharded_row_path(args.step-1).is_dir():
+            previous_path = sharded_row_path(args.step-1)
+            from sharded_born_checkpoint import load_output
+            previous = load_output(previous_path)
+            previous_origin = origin(previous_path / 'manifest.json')
+        else:
+            previous = load(str(previous_path))
+            previous_origin = origin(previous_path)
         validate_origins(previous['report'], origin)
-        inputs.append(origin(previous_path))
+        inputs.append(previous_origin)
         if args.sparse_parameter_shift:
             from monomial_parameter_shift import ParameterShift
             shift = ParameterShift(F)
@@ -187,8 +200,13 @@ def main():
         scalar_unit_backend='monic_denominator' if args.flat_matrix_action else 'default',
         ann_all_proved=False, inputs=inputs+[origin(modular_path)],
         seconds=time.perf_counter()-started)
-    atomic_literal_save(destination, dict(row=row, recipe=recipe, report=report))
-    report['artifact'] = origin(destination)
+    if args.sharded_output:
+        from sharded_born_checkpoint import save_output
+        save_output(destination, dict(row=row, recipe=recipe, report=report))
+        report['artifact'] = origin(destination / 'manifest.json')
+    else:
+        atomic_literal_save(destination, dict(row=row, recipe=recipe, report=report))
+        report['artifact'] = origin(destination)
     destination.with_suffix('.json').write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report), flush=True)
 

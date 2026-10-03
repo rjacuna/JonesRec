@@ -1,0 +1,34 @@
+{
+  "ann_all_proved": false,
+  "status": "exact_offset1_storage_replay_passed",
+  "guard": {
+    "state": "finished",
+    "pid": 18897,
+    "guardian_pid": 18898,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 193446920,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791055076.7205398
+  },
+  "artifacts": [
+    {
+      "path": "aj/bench/sharded_born_checkpoint.py",
+      "sha256": "9df7f5ceb7d3eb9d28973c9ca6eee83654ef72325b6c470611736942b36a74e5"
+    },
+    {
+      "path": "aj/bench/certificate_811_sharded_output_replay.py",
+      "sha256": "1ed1b775ffe63dc9d0d428c7f1bc6c6a1037a7d3114ea011deec99dd6e2fac2b"
+    },
+    {
+      "path": "aj/bench/certificate_811_target_char0_pullback.py",
+      "sha256": "26ec6fc1df342719faabc88c09974b34aab4101c1c1a2ed9549d53c810684ca9"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/sharded_output_offset1_replay.checked.log",
+      "sha256": "9437189a9956e5834ec01c17b5385ffd05a4c8c444f02f0342b1b325b08bd5da"
+    }
+  ]
+}

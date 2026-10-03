@@ -6438,3 +6438,22 @@ checking every shard's hash before reconstructing the exact state. This is
 storage/readback evidence, not a source relation or Ann proof. No fresh
 offset6 job has been launched yet; its final monolithic output save also
 needs a memory-safe destination strategy before the complete step is retried.
+
+
+### 8_11 actual tensor source bindings (2026-10-04)
+
+The combined structural kernel gate passed8,926 jobs, with standard axioms
+only. Root rehashed the five frozen files: selected B130 Kronecker selector,
+both canonical canceled44 matrices, actual original M3 node/leaf connection
+and its strict diagonal guard, lower-node diagonal family, and transport
+assembly. The assembly still requires its explicit pure65x22 coefficient
+certificate hc; these structural bindings do not close dense coefficients,
+all boundary balances, symbolic target closure or Ann. The coupled174,
+lower32 and terminal12 tensor splits also passed exact characteristic-zero
+producer replay, but their full kernel bindings are not asserted here.
+
+Final output sharding additionally passed an immutable offset1 replay of
+all1319 row coordinates,370 original recipe coordinates and exact metadata.
+A changed offset6 job was admitted with both --sharded-born-stage and
+--sharded-output, at the original6GiB cap. Its result is pending; nooffset7
+is admitted.

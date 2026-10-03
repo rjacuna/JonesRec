@@ -72,6 +72,13 @@ def main():
             raise ArithmeticError('original source recipe changed: '+key)
         if key.startswith('original_'):
             coordinates += len(value)
+    if args.sharded:
+        from sharded_born_checkpoint import save_output, load_output
+        output_path = OUT/'actual_offset1_sharded_output_replay'
+        save_output(output_path, dict(row=row, recipe=recipe, report=expected['report']))
+        restored_output = load_output(output_path)
+        if restored_output != expected:
+            raise ArithmeticError('sharded output differs from immutable original artifact')
     print(json.dumps({'scope': 'producer checkpoint/refactor replay; no Ann claim',
         'physical_row_coordinates': len(row), 'original_recipe_coordinates': coordinates,
         'uninterrupted_and_restored_equal': True}), flush=True)

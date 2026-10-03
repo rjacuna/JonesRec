@@ -70,6 +70,30 @@ def load_state(path):
     return dict(state=state, report=manifest['report'])
 
 
+def save_output(path, payload):
+    """Store a physical row and every original vector recipe exactly."""
+    state = {'row': payload['row']}
+    metadata = {}
+    for name, value in payload['recipe'].items():
+        if name.startswith('original_'):
+            state[name] = value
+        else:
+            metadata[name] = value
+    # Check metadata is JSON data before writing any shards.
+    json.dumps(metadata)
+    return save_state(path, state, dict(output_report=payload['report'],
+                                       recipe_metadata=metadata))
+
+
+def load_output(path):
+    payload = load_state(path)
+    state = payload['state']
+    row = state.pop('row')
+    recipe = dict(payload['report']['recipe_metadata'])
+    recipe.update(state)
+    return dict(row=row, recipe=recipe, report=payload['report']['output_report'])
+
+
 def self_test():
     from tempfile import TemporaryDirectory
     from sage.all import QQ, PolynomialRing

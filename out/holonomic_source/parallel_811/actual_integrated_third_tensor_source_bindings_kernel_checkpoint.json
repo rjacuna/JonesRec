@@ -1,0 +1,43 @@
+{
+  "schema": "actual.third.tensor.source.bindings.kernel.checkpoint.v1",
+  "build_passed": true,
+  "build_jobs": 8926,
+  "log": "out/holonomic_source/parallel_811/actual_integrated_third_tensor_source_bindings_kernel_build.log",
+  "log_sha256": "af509ff21bc2a486349a3f497f373d20d64dd5aa2f0aaa10661ecf30a8b277e1",
+  "files": [
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorSelectedBinding811.lean",
+      "sha256": "1a0850bb63c43df10ee1534f94b8d928f0d427e728aeb406fb3034a31e1a8adc"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorCanonicalBinding811.lean",
+      "sha256": "3011dda4001111be77a828ceac956bf25f30e383f75aa008b52cb4f74a4116b1"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorOriginalBinding811.lean",
+      "sha256": "4933f597d16285be06248f9c1aa10723a33ffd63013674ef0835ee9efe0c9d2b"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorDiagonalRows811.lean",
+      "sha256": "86227aec952cf3f092aa229bf72e4f9950fd076a0470ce8c30fb0fee08e7654a"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorTransport811.lean",
+      "sha256": "b540cfe9aacca447a07c3f249d0b76cb1513856e953b9fda42bfaf864aecdc88"
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_bound": [
+    "selected B130 tensor selector",
+    "both canceled canonical44 matrices",
+    "original third44 node/leaf connection",
+    "strict actual leaf diagonal nonzero",
+    "arbitrary lower-node selected diagonal row"
+  ],
+  "assembly_coefficient_obligation": "explicit pure65x22 coefficient certificate hc, not yet closed by actual full data",
+  "ann_all_proved": false
+}
