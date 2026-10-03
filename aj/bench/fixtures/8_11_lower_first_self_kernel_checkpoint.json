@@ -1,0 +1,210 @@
+{
+  "schema": "8_11.actual.lower.first.self.kernel.checkpoint.v1",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/LowerFirstState811.lean",
+      "sha256": "26e4c750171034e0c870380979054f306ae10e7fe7fb0c25aa24992856988624",
+      "bytes": 5048
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/LowerFirstAlpha811.lean",
+      "sha256": "1126da9d3248c96588eeb1a0166e8db20b7ce551e77a9b6f6e75da7279404a44",
+      "bytes": 3901
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/LowerFirstEndpoint811.lean",
+      "sha256": "5ca4e102eaee2d9fe7ee8a1026de255854efd8722c8c87800a23c2cacffc4ddf",
+      "bytes": 6887
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/LowerFirstQBinomial811.lean",
+      "sha256": "2ffc7d5d927aa7ba2c8bcee76390bebb99ae7b8b2545f574bf414aa1a8745a25",
+      "bytes": 4939
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/LowerFirstSource811.lean",
+      "sha256": "fbac8d1e6f141c30e0e5268b5c67e83c0b73191c2014ace8575e1c9ab81b08c0",
+      "bytes": 7780
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_lower_qbinomial_color_first8_char0.json",
+      "sha256": "bb4fef8133689d87150f683ee7188c5d78a55700b9bddf0f4a755ddfc2c9856f",
+      "bytes": 128670
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_lower_first_self_qbinomial_primitive.json",
+      "sha256": "f10a0290b946cfb0af7ab7a6cf7fc9c63dad2fda743977dc43cdf62bc7369b6c",
+      "bytes": 31662
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_lower_first_self_qbinomial_readback.json",
+      "sha256": "00625a8eb6900de0b91ff324bd79036cfd9ae6795b0d7bda63e750dd4b107ab6",
+      "bytes": 3941
+    }
+  ],
+  "source_scope": {
+    "second_index": 0,
+    "retained_original_groups": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      10
+    ],
+    "volume_groups": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "true_first_child_group": 10,
+    "source_relation": "firstSource8[5] = childCoefficient(v,v^n)*firstSource8[7]",
+    "child_coefficient": "v^7*N^4*(v^2-1)/((v^4*N^2-1)*(v^6*N^4-1))",
+    "domain": "every natural n and k3; Field + QGeneric v",
+    "transcendence_assumption": false,
+    "bound_on_third_index": false,
+    "terminal_k2_equals_n_source_used": false
+  },
+  "primitive_scope": {
+    "term": "(-1)^k*qfac(j+k)*rf(k)*rf(k+1)*rf(j-k)",
+    "flux": "-(-1)^k*qfac(j+k)*rf(k-1)*rf(k)*rf(j-k)/(qn(j)*qn(j+1))",
+    "local_difference": "flux(j,k+1)-flux(j,k)=term(j,k)",
+    "local_domain": "j>0, all natural k",
+    "actual_j": "n+1",
+    "zero_endpoint": true,
+    "upper_endpoint": "flux(j,j)=-term(j,j)",
+    "finite_sum_range": "0 <= k < j",
+    "weighted_first_endpoint_evaluated": false
+  },
+  "actual_bindings": {
+    "normalized_qbinomial_readout": true,
+    "auxiliary_alpha3_defining_sum_and_actual_top_color": true,
+    "genuine_child_color": true,
+    "actual_created_first_point": true,
+    "actual_self_moment_to_finite_sum": true,
+    "actual_self_moment_to_true_child": true,
+    "all_four_lower32_tail_coordinates": true,
+    "serialized_actualLowerFamily32_coordinates": {
+      "self": [
+        20,
+        21,
+        22,
+        23
+      ],
+      "child": [
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    "arbitrary_four_tail_coefficient_contraction": true
+  },
+  "audits": {
+    "fresh_import_headlines": 37,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "headline_names": [
+      "JonesRec.Holonomic.LowerFirstState811.actual_qbinomial_seed",
+      "JonesRec.Holonomic.LowerFirstState811.actual_lower_summand",
+      "JonesRec.Holonomic.LowerFirstState811.actual_lower_volume",
+      "JonesRec.Holonomic.LowerFirstState811.actual_lower_child",
+      "JonesRec.Holonomic.LowerFirstState811.actual_lower_source32",
+      "JonesRec.Holonomic.LowerFirstState811.actual_serialized_lower_source32",
+      "JonesRec.Holonomic.LowerFirstState811.actual_lower_row",
+      "JonesRec.Holonomic.LowerFirstAlpha811.prefactor_color",
+      "JonesRec.Holonomic.LowerFirstAlpha811.alpha3_source_color",
+      "JonesRec.Holonomic.LowerFirstAlpha811.vertex_weight_three_color",
+      "JonesRec.Holonomic.LowerFirstAlpha811.label_zero",
+      "JonesRec.Holonomic.LowerFirstAlpha811.alpha3_top_color",
+      "JonesRec.Holonomic.LowerFirstAlpha811.actual_alpha3_color",
+      "JonesRec.Holonomic.LowerFirstEndpoint811.positive_zero",
+      "JonesRec.Holonomic.LowerFirstEndpoint811.negative_zero",
+      "JonesRec.Holonomic.LowerFirstEndpoint811.positive_diagonal",
+      "JonesRec.Holonomic.LowerFirstEndpoint811.source_created",
+      "JonesRec.Holonomic.LowerFirstEndpoint811.child_closed",
+      "JonesRec.Holonomic.LowerFirstEndpoint811.weighted_diagonal",
+      "JonesRec.Holonomic.LowerFirstEndpoint811.actual_creation0",
+      "JonesRec.Holonomic.LowerFirstEndpoint811.actual_child_color",
+      "JonesRec.Holonomic.LowerFirstQBinomial811.quantum_balance",
+      "JonesRec.Holonomic.LowerFirstQBinomial811.primitive_difference",
+      "JonesRec.Holonomic.LowerFirstQBinomial811.flux_zero",
+      "JonesRec.Holonomic.LowerFirstQBinomial811.flux_upper",
+      "JonesRec.Holonomic.LowerFirstQBinomial811.finite_sum",
+      "JonesRec.Holonomic.LowerFirstQBinomial811.closed_sum",
+      "JonesRec.Holonomic.LowerFirstSource811.actual_self_volume",
+      "JonesRec.Holonomic.LowerFirstSource811.self_rf_weight",
+      "JonesRec.Holonomic.LowerFirstSource811.self_term_binding",
+      "JonesRec.Holonomic.LowerFirstSource811.actual_self_transform",
+      "JonesRec.Holonomic.LowerFirstSource811.actual_self_child_quantum",
+      "JonesRec.Holonomic.LowerFirstSource811.coefficient_at",
+      "JonesRec.Holonomic.LowerFirstSource811.actual_self_child",
+      "JonesRec.Holonomic.LowerFirstSource811.actual_lower32_self_child",
+      "JonesRec.Holonomic.LowerFirstSource811.actual_lower_family_self_child",
+      "JonesRec.Holonomic.LowerFirstSource811.actual_lower32_contraction"
+    ],
+    "log": {
+      "path": "/tmp/lower_first_source_fresh.log",
+      "sha256": "e606c4853f970b2351c9c59f15713917bbe487c5e1513bbed2f3c842bad45e47",
+      "bytes": 6133
+    },
+    "signature_checks": [
+      "actual_self_child",
+      "actual_lower32_self_child",
+      "actual_lower_family_self_child",
+      "actual_lower32_contraction"
+    ]
+  },
+  "guarded_successes": [
+    {
+      "session": 19759,
+      "target": "LowerFirstSource811",
+      "lake_jobs": 8904,
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1162437008,
+      "swap_growth_bytes": 0,
+      "log": {
+        "path": "/tmp/lower_first_source_final_build.log",
+        "sha256": "040d4859ea02d9fe8f98c60812499cf80c3ab5a7ea4366a7e648096036763b04",
+        "bytes": 445270
+      }
+    },
+    {
+      "session": 98276,
+      "target": "fresh37 imported audit",
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 937302976,
+      "swap_growth_bytes": 0,
+      "log": {
+        "path": "/tmp/lower_first_source_fresh.log",
+        "sha256": "e606c4853f970b2351c9c59f15713917bbe487c5e1513bbed2f3c842bad45e47",
+        "bytes": 6133
+      }
+    }
+  ],
+  "no_source_zero_hypothesis": true,
+  "no_ann_hypothesis": true,
+  "no_recurrence_or_window_hypothesis": true,
+  "original_normalized_color_row3_kernel_binding_claimed": false,
+  "all_ordinary1068_moment_lifts_proved_here": false,
+  "raw_target_invariant_collection_proved": false,
+  "ann_all_proved": false,
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "rows": 457100,
+    "unchanged": true,
+    "divided_content": false
+  }
+}

@@ -2160,3 +2160,40 @@ lifts remain explicit obligations. Prior finite-field rank52->56 and
 This checkpoint neither assumes source zero nor closes the raw target.
 The raw457100-row Ahat SHA remains519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41;
 all-index annihilation remains unproved.
+
+## Kernel actual lower-first self-moment source
+
+Five scoped Lean modules now prove the direct finite route:
+LowerFirstState811, LowerFirstAlpha811, LowerFirstEndpoint811,
+LowerFirstQBinomial811 and LowerFirstSource811. This is the actual k2=0
+lower source, distinct from the terminal k2=n first source. Its seven
+volume sums keep the original shapes and its last coordinate is the
+genuine bornWeight times positive/negative incident tops.
+
+The reciprocal-factorial primitive proves its local difference for every
+natural k when j>0, retains the zero and true upper flux, and sums exactly
+over k<j. The actual source uses j=n+1, including n=0 without a qn(0)
+denominator. Existing negative_weight binds the actual incident product
+to the primitive; the checked self-pole factor converts rf(k)^2 into
+rf(k)*rf(k+1). Both sign squares and the literal child normalization are
+proved in the kernel. The result is
+`firstSource8[5]=v^7*N^4*(v^2-1)/((v^4*N^2-1)*(v^6*N^4-1))*firstSource8[7]`.
+
+LowerFirstSource811.actual_lower32_self_child and
+actual_lower_family_self_child prove this identity on all four genuine
+tail coordinates, including serialized actualLowerFamily32 coordinates
+20..23 versus28..31. Their only hypotheses are Field and QGeneric v,
+for arbitrary natural n and k3; no third-index bound or transcendence is
+needed. An arbitrary four-tail contraction is checked too. The alpha3
+auxiliary state has its separate defining finite sum/top color law; no
+unproved original color row3 law is used in the self-moment proof.
+
+The final scoped source build passed8904 jobs; all37 fresh imported
+headline audits are standard-only. Maximum final build footprint was
+1,162,437,008 bytes and fresh audit footprint937,302,976 bytes, with zero
+swap growth under the unchanged default watchdog. Fixture:
+fixtures/8_11_lower_first_self_kernel_checkpoint.json. This closes the
+pointwise lower32 source relation; all1068-bank finite moment lifts and
+raw target invariant closure remain separate. No source-zero, Ann,
+recurrence or window premise is supplied. Raw Ahat and AnnAll status
+remain unchanged.
