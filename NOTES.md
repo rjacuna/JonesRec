@@ -6559,3 +6559,18 @@ preserved durable logs. Left cup-stack transport holds at arbitrary cable
 widths; the actual 8_11 cable routes JW inputs 1,2,3 to outputs 3,1,2 for
 every color. The normalized cut closure and global color-changing skein
 relation remain unfinished. These local results do not assert Ann.
+
+### Actual 8_11 color-one table kernel replay (2026-10-04)
+
+The first producer/exporter pilot passed the guarded 8,779-job build:
+EngineP.jones (12 : ZMod 113) p811 1 = 103. Initial cups, all eight
+proposed state transitions and full cap/metric/framing normalization are
+checked using decide +kernel; standard axioms only. The untrusted data and
+exporter do not enter the trusted base. Other required colors remain
+unproved, so the actual residual nonzero witness is not complete. A
+separate color-two producer is admitted to profile the next size.
+
+Also independently rehashed the frozen 27-core-row/54-original-row
+ThirdSourceTensorDiagonalFamily811 selector certificate and its successful
+8,921-job log. Its stronger finite transport remains a separate pending
+proof, and ann_all_proved remains false.

@@ -1,0 +1,38 @@
+{
+  "status": "actual_color1_kernel_checked",
+  "prime": 113,
+  "A": 12,
+  "color": 1,
+  "normalized": 103,
+  "sources_and_proposals": [
+    {
+      "path": "aj/bench/plat_table_certificate_data.py",
+      "sha256": "229ec5ecb3a1523ea2f8604d7f9c42be1e4e98e2b5beb6199cfb56fe43df0604",
+      "bytes": 4907
+    },
+    {
+      "path": "aj/bench/plat_table_certificate_export.py",
+      "sha256": "befe6d99eebc0d43a0987b659da71a4517e8db2ab1ab53d15ff875762f35cdf5",
+      "bytes": 4152
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/K811/Jones113Color1Table.lean",
+      "sha256": "a66bc70d46c22f593ff61660918852f28328bb4760f25b94db647a7e7f393cc5",
+      "bytes": 3394
+    },
+    {
+      "path": "out/mincert/8_11_jones113_color1_table_proposal.json",
+      "sha256": "3fe981653399429c08248422dbe71d6d845d04ccec6d2f4db382d91500e095b5",
+      "bytes": 902
+    },
+    {
+      "path": "out/mincert/8_11_plat_table_review_checkpoint.json",
+      "sha256": "cbb40c3d61940c8d2035440e7e1c4cb76c9efc6eb6a5be6438fbd43b3f1bd95b",
+      "bytes": 2402
+    }
+  ],
+  "olean_sha256": "1c0e532ee573e60d716a7211fab04c4213618235d32b22d8bcf5694a742e6da6",
+  "build_jobs": 8779,
+  "standard_axioms_only": true,
+  "ann_all_proved": false
+}

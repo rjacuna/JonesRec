@@ -1,0 +1,93 @@
+{
+  "presentation": {
+    "strands": 4,
+    "word": [
+      2,
+      2,
+      -1,
+      2,
+      2,
+      -1,
+      -1,
+      2
+    ],
+    "bottom_plan": [
+      0,
+      0
+    ],
+    "top_plan": [
+      0,
+      0
+    ],
+    "writhe": 4
+  },
+  "prime": 113,
+  "A": 12,
+  "color": 1,
+  "paths": [
+    [
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      1,
+      0
+    ]
+  ],
+  "states": [
+    [
+      1,
+      0
+    ],
+    [
+      4,
+      66
+    ],
+    [
+      14,
+      112
+    ],
+    [
+      103,
+      47
+    ],
+    [
+      75,
+      57
+    ],
+    [
+      62,
+      83
+    ],
+    [
+      101,
+      54
+    ],
+    [
+      57,
+      61
+    ],
+    [
+      7,
+      74
+    ]
+  ],
+  "cap_values": [
+    1,
+    0
+  ],
+  "metric_values": [
+    61,
+    60
+  ],
+  "closure": 88,
+  "normalized": 103,
+  "kernel_transitions_checked": false,
+  "ann_all_proved": false
+}

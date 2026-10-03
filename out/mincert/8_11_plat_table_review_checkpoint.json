@@ -1,0 +1,42 @@
+{
+  "format": "plat-table-source-review/1",
+  "scope": "Static independent soundness/binding review, not a kernel build receipt or Ann theorem.",
+  "sources": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Engine/Plat/ListReplay.lean",
+      "sha256": "7688550c0820a3c0ed95cfa0091c3cf9d293636ccd23ba7176ea6d76c3dce10b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Engine/Plat/TableCertificate.lean",
+      "sha256": "5af09d79dc8fcb3f330a4b9a739ec86dd4957d0de591c59089c55d8847bd5df2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/aj/bench/plat_table_certificate_data.py",
+      "sha256": "229ec5ecb3a1523ea2f8604d7f9c42be1e4e98e2b5beb6199cfb56fe43df0604"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/aj/bench/plat_table_certificate_export.py",
+      "sha256": "befe6d99eebc0d43a0987b659da71a4517e8db2ab1ab53d15ff875762f35cdf5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Engine/Plat/Algorithm.lean",
+      "sha256": "f66a86ea54450b45c9e1dc0e0cec3f09605272dba486d7f24d6ee7fe83d0ad02"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Engine/Plat/KernelReplay.lean",
+      "sha256": "7f894712f3cf7af9a12143dcaaac5d468339fb60416e424ddc629bedebe9a8de"
+    }
+  ],
+  "findings": [
+    "No circular recurrence premise: producer computes initial cups and braid states directly.",
+    "Initial exact list equality binds actual paths, order, cups and complete path support.",
+    "Every transition binds exact actual local block and prior checked table.",
+    "TableReplay.fold composes transitions without trusting JSON claims.",
+    "Final closure retains cap/cup, metric and actual p811 framing/sign/dimension factors.",
+    "EngineP identity alone is totalized field evaluation; actual Jones identification still needs existing EngineGenericP guard.",
+    "Python unpruned continuation branches outside remaining*n cannot finish at0; this does not change resulting path order/support.",
+    "Python min(x,z)+n channel bound is equivalent after both admissibility filters."
+  ],
+  "efficiency": "Profile high colors before changing representation; repeated local blk/cup/theta evaluation may benefit from checked local coefficient tables.",
+  "compiler_status": "Root gates pending at review time; no kernel success inferred from static inspection."
+}
