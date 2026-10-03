@@ -5489,8 +5489,11 @@ now distinguishes modular and rational-function elimination progress.
 
 Minimality agent's class4 replacement has now kernel-checked all44 witness
 loop transitions/accumulations and witness_rows with the standard three
-axioms, peak2.178GiB physical footprint. This closes the source-bound matrix
-construction that previously hit guard86 at6.66GB; packed nonsingularity and
+axioms, peak approximately2.2GB physical footprint. However, terminal audit
+found exit1 from a missing noncomputable annotation on rv/sourceRows, so the
+module build is NOT yet complete. The agent is correcting the annotation
+and will require a clean exit0. The source-bound matrix proof representation
+fits the lane that previously stopped at6.66GB; packed nonsingularity and
 the full class exclusion remain separate pending leaves. The skein bridge
 must respect a cyclic module action: a compressing loop's scalar vacuum
 action must NOT be substituted into every boundary-algebra word. Deriving
