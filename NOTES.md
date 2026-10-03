@@ -7223,3 +7223,8 @@ blocks of the same respective coupled coordinate, not independent source slots.
 Root audited both standard-only endpoints, source/olean/log hashes and finished
 guards. This closes two real local source contributions, not the full1319-row
 physical color transport, target closure or rawAhat annihilation.
+
+Actual finite-source reducers0/1, actual next-color created endpoint and
+A orbit first two divisions compile in the verified umbrella. One guarded
+compiled-o Lean process passedexit0. Full1319 physical map and final8_11
+annihilation/minimality are still not certified.
