@@ -5393,3 +5393,14 @@ normalization mutations were rejected. Primitive polynomial degrees are
 328..454; sampled independent target rows are0..6. This normalization alone
 is not a companion relation. It supplies a7x7 symbolic projection problem
 before any239-row source solve, with raw scalar restoration required.
+
+The symbolic modular source-free projection now passed: a7x7 inverse over
+GF(1000003)(N) gives exact raw coefficients eliminating rows7,8,9 against
+rows0..6 on all423 source-free coordinates (44active coordinates per row;
+the other379 are identically zero in allten inputs). All132 nontrivial
+rational identities replayed after restoring raw scalar contents. Runtime
+10.13s, artifact SHA256
+023ce1ef2162d86182c2928b2306dd0e293e981f3953a140a90cf512bed4060c.
+This reduces the target-side source projection to three residual rows.
+It does not yet prove those rows close modulo the source bank, and does
+not lift v=4/one-prime identities to QQ(v,N) or Lean.
