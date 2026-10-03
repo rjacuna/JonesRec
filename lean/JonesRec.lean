@@ -48,6 +48,9 @@ import JonesRec.TL.TetEngineRec
 import JonesRec.TL.TetAssembly
 import JonesRec.TL.TetMain
 import JonesRec.TL.SixJTensor
+import JonesRec.Skein.EncirclingScalar
+import JonesRec.Skein.ColoredHopf
+import JonesRec.Skein.FusionVacuumSupport
 import JonesRec.TL.KLArith
 import JonesRec.TL.Crossing
 import JonesRec.TL.Braid
@@ -601,6 +604,7 @@ import JonesRec.Holonomic.ChannelHalfPole811
 import JonesRec.Holonomic.TwoIndexChannelTail
 import JonesRec.Holonomic.ChannelPoleRegularity
 import JonesRec.Holonomic.DominantExponentGuard
+import JonesRec.Holonomic.DominantExponentTailGuard
 
 import JonesRec.Holonomic.BornDiagonalCompact811
 import JonesRec.Holonomic.BornDiagonalAssembly811

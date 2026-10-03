@@ -4,6 +4,7 @@ Equality of numerator and denominator separately is sufficient for equality
 of fractions. This deliberately checks the literal representation preserved
 by a save/load round trip; it does not certify any source identity.
 """
+from sage.all import QQ, PolynomialRing, matrix, vector, dumps, loads
 from sage.rings.fraction_field_element import FractionFieldElement
 from sage.rings.polynomial.polynomial_element import Polynomial
 from sage.rings.polynomial.multi_polynomial import MPolynomial
@@ -32,7 +33,6 @@ def literal_equal(a, b):
 
 
 def self_test():
-    from sage.all import QQ, PolynomialRing, matrix, vector, dumps, loads
     P = PolynomialRing(QQ, ['v','N'])
     F = P.fraction_field()
     v, n = map(F, P.gens())

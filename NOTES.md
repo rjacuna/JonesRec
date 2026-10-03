@@ -5844,3 +5844,16 @@ chain also removes859,360 redundant trailing-zero constructors. Final
 large-orbit irreducibility is still open. The stable split producer/checker
 scripts are checkpointed; leaf splitting has syntax/structure validation
 only, with its kernel pilot pending. Class exclusions remain8/87.
+
+Verified skein core plus DominantExponentTailGuard umbrella integration
+passed10018 jobs, exit0, log /tmp/811_verified_skein_core_umbrella.log.
+FrobeniusNatStep was added after that build's graph was loaded and was
+therefore removed from this umbrella checkpoint pending its prime-free
+refinement check; no unchecked integration is inferred from the job count.
+
+Literal round-trip self-test initially failed before execution because
+standalone low-level Sage imports preceded sage.all initialization. The
+coordinator refused source continuation. Initialized sage.all first and
+queued a distinct bootstrap-repaired test/coordinator. The full offset2
+flat-gcd pilot is now observed actually running under its guard; small
+backend tests passed, but its physical row is not yet completed.
