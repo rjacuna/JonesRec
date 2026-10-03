@@ -7519,3 +7519,6 @@ axioms. No source-law, desired-zero, Ann or legacyM174 equality premise.
 The firstRowCertificate is factored from proved residue coefficients; its
 legacy scalar alias binding and the remaining full174 transport are open.
 Original coefficient-balance coverage stays19/111.
+
+Full A orbit irreducibility bank integrated and guarded umbrella compiled-o
+check passed exit0; pinned independently of still-open window divisions.
