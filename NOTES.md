@@ -5770,3 +5770,15 @@ coordinator is bound to the observed live self-test guard PID/start/command:
 it admits a single distinct offset2 flat-gcd pilot only after the twelve
 arithmetic tests pass, and stops on any failure. This is a changed
 representation experiment; remaining offsets have not been launched.
+
+Prepared the full-parameter source finish stages in
+certificate_811_target_char0_source_finish.py: one bounded original-row
+source solve per offset7/8/9, a2x2 quotient closure checked on all1319
+coordinates, and an independent replay against the10 original raw target
+rows and original242-source bank. It reuses the existing pure sparse
+history solver, but source subtraction is independently recomputed and
+raw identity provenance is pinned to the unchanged457100-term operator.
+The closure sample selects columns only; no sampled zero is discarded.
+All outputs keep lean_ann_proved/source_relations_kernel_bound false.
+Syntax check passed; no execution or characteristic-zero closure is
+claimed because the full-parameter target readouts are not yet present.
