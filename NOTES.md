@@ -4642,3 +4642,24 @@ for X−N² is introduced, and no source-zero or Ann premise is used. Common
 sum assemblies are tracked separately and are not asserted complete here.
 No umbrella import, release increment or final annihilation claim is made
 at this partial coefficient milestone.
+
+
+Frozen common-denominator checkpoint: all twelve canceled first-difference
+and negative-embedding sums now pass Lean. The71 integer polynomial circuits,
+38 denominator×quotient comparisons, signed numerator comparisons and final
+addition identities are checked in bounded modules. The fourth and later
+assemblies use72 individually compiled polynomial leaves followed by tiny
+rational assemblies; the first three retained passing modules are unchanged.
+Fourteen fresh audits (two generic fraction/sum lemmas and twelve assembled
+sums) use only standard axioms. The recorded check peak is5263895352B, swap0.
+The fixture is8_11_terminal_first_common_kernel_checkpoint.json.
+
+Independent Python Fraction-dictionary readback reconfirms26 original product
+comparisons, eight difference coordinates, four embedding coordinates,
+31 signed fraction factor pairs,71 integer factor bindings,38 quotient
+products,26 signed cleared products and twelve sums. All20 deliberately
+corrupted coefficients are rejected. No target/source vanishing premise,
+extra endpoint guard, content division or operator replacement is introduced.
+The full local_delta assembly and actual terminal-source theorem are now
+checking separately; neither is claimed here. Generic color closure and
+unchanged raw Ahat annihilation remain open, with no release/version bump.

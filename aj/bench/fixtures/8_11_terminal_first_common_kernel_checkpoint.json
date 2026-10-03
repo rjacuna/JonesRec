@@ -1,0 +1,1062 @@
+{
+  "schema": "8_11_terminal_first_common_kernel_checkpoint_v1",
+  "original71_sha256": "0f86b5d1ab0195b1c60bb20293b79edd119caf2c3a31ef5dc59a37c1634c93e4",
+  "split31_sha256": "b87870687210acb31b3e343a854c19f6b0a8e6e9964c2a0f5bc3ca507a95f124",
+  "integer71_sha256": "91d67434c797044b14bd9fd8a472af25ebf0b905a607acc943bc4775582a90e1",
+  "files": [
+    {
+      "path": "aj/bench/certificate_811_terminal_first_common.py",
+      "sha256": "af053b0742807d3237b7816cca42a72899d84da035d93334d8f2dd0779357359"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/FirstFluxCommonDenominator.lean",
+      "sha256": "1c12103cd58287e7f771e818259d7b8c6032338b860c0237117eaa5cabd2dd54"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/Data.lean",
+      "sha256": "9f125ed0cd6a2e7c3cda4a6ab867c204e66c3156c1cbe60720b1606b9f255235"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E0.lean",
+      "sha256": "8f1de21c26a7b25272fc3a0556165e5c1deee9cab2e64ecb598bcc82b1baf321"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E1.lean",
+      "sha256": "9190c05d283f8e1115758ca79ab10165af53ccd90f82d85ca84f6bcedd5eaf90"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E10.lean",
+      "sha256": "f7b2c71b67e44080b5d1299602934b7aaa4256491c5a8caf0abd78806221cb8c"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E10Leaf0.lean",
+      "sha256": "59e743eab3f27c35ba42c07071968c0b9f60e75686399866786e4c7bb5e9549d"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E10Leaf1.lean",
+      "sha256": "340903c80ee251ea13f3672a4f6d137860f05494e01b61a659c767316a77140d"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E10Leaf2.lean",
+      "sha256": "14b2394935dd1124ed6ea40f2617b329fde5c265d1b2dc05f4e9641ddcd8b6e6"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E10Leaf3.lean",
+      "sha256": "87176dc6167bfbe027b584f43673e50eaca3b445da5e3d8d8ef6a8be331b903a"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E10Leaf4.lean",
+      "sha256": "2b16e49df82aec4761107ad22d2a10a60c55be1f9b1868667c3365bc70864034"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E10Leaf5.lean",
+      "sha256": "21f94d9db9ae7f54c565dfdb32ee3a954c284c599627bf90ff76a63e25c7da98"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E10Leaf6.lean",
+      "sha256": "0a8c8c34552845f3fb433a37467c08c967944edb9f55b3dc7200026a5a37aa83"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E10Leaf7.lean",
+      "sha256": "80fc75fc74c072415b95e87a30c23fca462800845c0959d3c9ec7650b99b8bdb"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E11.lean",
+      "sha256": "ab8c950eca950faf3de65b3ec1a7708054f0b0eb741bb52e4b240a3826d40536"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E11Leaf0.lean",
+      "sha256": "bd1f30ce06aff725ab845dfcf44fe2c08895e5f93fa03668e119bbfa14e6e061"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E11Leaf1.lean",
+      "sha256": "65211fb45c7b5340ab391a8e23b49f68e228957294a5dcffa361a65bb17df5fc"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E11Leaf2.lean",
+      "sha256": "9d63a7d6c58c62b3f9d7d5c59821702ff00f2ce2fbd952582c5d80131be9f7c1"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E11Leaf3.lean",
+      "sha256": "19c2e679e2a02fc619e7195e802567ec7443adbed68760e6842e981f2968718b"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E11Leaf4.lean",
+      "sha256": "c6e000a2bf9ea9d8db1ad87e8b4d049675b5ecb08acc4b2f08a44a550738257e"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E11Leaf5.lean",
+      "sha256": "0db914ffcc5a7943a719c9ff22d8ad580188aeef15aefae04d48830cf8db61e2"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E11Leaf6.lean",
+      "sha256": "1161662ff5bbc9d35f5569768badbad1702e7b599ee56b34c4e05668918ab7c1"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E11Leaf7.lean",
+      "sha256": "0a2466db6a45fa13e235281a090b75cabd644e40de13e497d66875bb486b0fd6"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E2.lean",
+      "sha256": "586744d3b4ab48e38ce935229895ed52e693127ff31edfb4a26723a1e6f9b5ed"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3.lean",
+      "sha256": "c346079a9f32a287a76fe06a67974e9a512c589b1997a494b6fa6bb691df2c15"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf0.lean",
+      "sha256": "d5db00f65e7a241a27395ef40bfadd406550bfd4e75caaafc784b3acdd2a1d93"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf1.lean",
+      "sha256": "bc254e31c14f90a632b473e15e9024e5f6b83b14a1a5e71f4de06430ed40a968"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf10.lean",
+      "sha256": "f33fe0f69117257ebd25010628f9f93bd11766c8588625b9f06c20480a5cb380"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf11.lean",
+      "sha256": "5e0f7f11f12be0dab5836e9c5cc1a72e97f98d88bcee4ffd854766db04cf80ba"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf12.lean",
+      "sha256": "285cf81429a085b46fb91be5b4d57fb34d25f9c367dc8f29ac3ee97b1baf7146"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf13.lean",
+      "sha256": "9685e7d298a3e6558274e427a273166b173e6a85da55800b93522aca378167f8"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf2.lean",
+      "sha256": "6fd59dc521f0c46ce6261e5cbdec4cbf14f36104568f7686f92b8e7b19a6b1cb"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf3.lean",
+      "sha256": "5820bc6fdd9ec9f8a75cd96c0a40cdfa1d1ef93e1468d22933ebdd70133f069b"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf4.lean",
+      "sha256": "713e04e9e895c3e76b42a1e44805bf1423abe8daa30d382542dc8956a36c38c2"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf5.lean",
+      "sha256": "169a19b89c16ffaadb31702cf658fb2c596a999f699b9a8f6567f2e79329ea3c"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf6.lean",
+      "sha256": "73ca52fadd7b4ab91b36877a05663f881e9ead6ea128087b0145d13efaad865c"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf7.lean",
+      "sha256": "8b290dc774c20dc8e2be5d37bcd65072491ffae47d631f268c4b188be3041111"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf8.lean",
+      "sha256": "8ab60eaec9b1a6d755d0b91e8c0cace4b6793c821d2643dd889cd5103497e4ac"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E3Leaf9.lean",
+      "sha256": "88ff78ba84af839af5605e8150286160ff070e88d5ffc9c428d5a7c37eb5a185"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E4.lean",
+      "sha256": "c3a141f83be489975d80f1af652ba5b1b6bd2b72b55da617007d7fa002d1f38f"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E4Leaf0.lean",
+      "sha256": "816263befa15183a2b73b08a50d9b0a7a53e372b7db150159279222c29765e11"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E4Leaf1.lean",
+      "sha256": "a0ed5a05e3d19f8b91053015d508c06080693fd1715430487bdf8f83d5d1160a"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E4Leaf2.lean",
+      "sha256": "20ac8f4d07abad5169484a62ff2363329f77231e1688c520f6b53d3b962ea8ef"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E4Leaf3.lean",
+      "sha256": "a9c695dcbf29a44df2b48e22cd280bd76359b063c16cbb22b5bccc983f29e590"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E4Leaf4.lean",
+      "sha256": "238ed0780169723ad8fd3f7d25ad8309806ecdd49a611b48713062e0e4c65d4b"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E4Leaf5.lean",
+      "sha256": "7cfef566a90db3a52751f80dcbd42e1a96e29837d8f91bf7a9b0bc8f2c8fec6d"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E4Leaf6.lean",
+      "sha256": "ac75b87941e7da8f04351f5d36781d8ee98d8a5a43ad02591304f5f3a744d63e"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E4Leaf7.lean",
+      "sha256": "95b3a7574d1db0045e154f6587b3e875a5cefe7b339da22aafce9c5c8c62cb1f"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E5.lean",
+      "sha256": "f7a7f577d9061f6da697adb8c7a804e22b039191db7a89d557df2d452de4a1fd"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E5Leaf0.lean",
+      "sha256": "299ad0ba253915c14c3d5498dc838aa314d317960904795efb84933065be10db"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E5Leaf1.lean",
+      "sha256": "9ac8253bc16837e7a6fc2f10af621989a3e8537811e3aeb49a7a559236c0aef2"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E5Leaf2.lean",
+      "sha256": "9da41b8d5dc9ac09a09129ce710eb62ccbdb6d49e1ffbe93996d6fc8372350d6"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E5Leaf3.lean",
+      "sha256": "ec6ecce74dbe2d64a9f2e3f8b9ea5d1abfb750208ee20bc98066b25b8b6266ce"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E5Leaf4.lean",
+      "sha256": "47937bb701c440ecbe007a612d0e6f08da657aaf32ba5b8f18366be63629e5f0"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E5Leaf5.lean",
+      "sha256": "8beb73f5f79114518efec56497be658a4a019c0812414937fb03d936aaf800e4"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E5Leaf6.lean",
+      "sha256": "5a8a9f4c69107f9945d784cb1e36af08a9acd0d85b207284f18b53606ab95917"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E5Leaf7.lean",
+      "sha256": "80e506710e703c4581c7abf09f793f486744d250962491234a7000fe78fdfde6"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E6.lean",
+      "sha256": "eb1773341924b0b33b67b67466446e0d1209b25de68899c504449cf3c4aa9bd1"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E6Leaf0.lean",
+      "sha256": "5f9438c8d4b9d91f2872a41d703942cf59d56017eb758dc2eeff3d4518463965"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E6Leaf1.lean",
+      "sha256": "5d252ef61d5e604f1bb17df484df2c80b11bf25f0e7afe483eb1cb115535dd2f"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E6Leaf2.lean",
+      "sha256": "19973c4ed66e4387c4f50a2e2c56bb1b8a0a89564ad727d63acfd65bac1582fc"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E6Leaf3.lean",
+      "sha256": "85725ba141be5719faf02299c492c32955a484d2ae5e9145452f6ad6db2c1425"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E7.lean",
+      "sha256": "c48df9f366e3e0f0416494f90d708f1b81cc2403303d063f3d0cdf3c4ff92e73"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E7Leaf0.lean",
+      "sha256": "694ab8e8b25fd1db52f0dbf692b12414d856061ab18b9a3e331c8c42a2de62b3"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E7Leaf1.lean",
+      "sha256": "b89a876b7eff9d42aa2a55b1fb2ec1c639d2721f187b9e2b90201e0195ee412a"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E7Leaf2.lean",
+      "sha256": "45cda47a1eab9f6020fd71e9d44d6666f5fc5c4c31915862be53d2821378bf22"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E7Leaf3.lean",
+      "sha256": "797969a31107a45897f2059bb1d8f5df98474d1c61dc6170a1f21446fcff4091"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E8.lean",
+      "sha256": "80fbb98c622e7772e22257173464f1ea15fce573a4bba3311121b3ef84dbbfa2"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E8Leaf0.lean",
+      "sha256": "ad05608da33bf4be37d2b38648d6074458d2e192a2a0f9ec721cb56e505801ab"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E8Leaf1.lean",
+      "sha256": "ab908079f919f1796168c2f6f37ea5424a85fdd2c877e4e430197936cdeca4b2"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E8Leaf2.lean",
+      "sha256": "f2bf124f81197f2a44b765fbbcabb7770dce028109f387f7f31aa8a3f2429e86"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E8Leaf3.lean",
+      "sha256": "48e1f8753dacf3acc407d8e57df7cc17e7ad5ed7eb3b9fecf2786d176511b257"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E8Leaf4.lean",
+      "sha256": "a1a28a29182aeb75173201dc5738d4af1f3076fcf9fcbc58053c14b41a93eb35"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E8Leaf5.lean",
+      "sha256": "623a2d5b3ea977711b1a860bdd88f30b9b1867c796fee5171e482e48a7bd2eb0"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E8Leaf6.lean",
+      "sha256": "7bcc71be089338815e1f95e72d4fc9eb55aafb664a379a80c69cbe8727cbf7ba"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E8Leaf7.lean",
+      "sha256": "643a736407116fd694baececac1989aa1c946b243a3cece7e99a0af03884d34a"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9.lean",
+      "sha256": "5de834076d92d7efc9d246b71f3308f6d743d9de40edcee4542fd824df96944a"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf0.lean",
+      "sha256": "1e3aa99f9c5e14816774fe91174ca134498c7812fd0a3a02aa5e52d07d884cf8"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf1.lean",
+      "sha256": "a24f39ef7e24d158301bf87f7b40bf52a8db265cbfbfe9d9da9c55fe76ddcbf4"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf2.lean",
+      "sha256": "6adf175c0a2fe6df52894736bbc0e47987fb33dd94df9d1aaba6caea8d0b41b7"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf3.lean",
+      "sha256": "9058ddfc00e7cc75d673b77c15bbf8e583ecf474f1106d4253c93827fb644808"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf4.lean",
+      "sha256": "39b1571e8b2f8d4a5ac71247714f69d8a8f7ca4526f4c8a836a4ffd076d1b3bb"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf5.lean",
+      "sha256": "f9f33f567dabc24005fae110a8a89af9a84e0d6c2e489b19c93a2c121bd42447"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf6.lean",
+      "sha256": "eb8172bfac45c4bb0d034ba32e08a409c7e7a07a7a741c1eb74d912c35d364af"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf7.lean",
+      "sha256": "dd29d53a508b0e2c169ab01e67be6c2fe21fcb4424cb225f478e1215008cbf8a"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf8.lean",
+      "sha256": "3bfa6813eae1ac9f662cdcc77c38a569ba8c63719558eab1b4ae4e9e5ebe72ca"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDifferenceCommon811/E9Leaf9.lean",
+      "sha256": "a008a6ac9eb84bb13a9c42353e0b97212210ff9d4e9fffbd020a0891d8ff5a32"
+    }
+  ],
+  "checks": [
+    {
+      "name": "E0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E0_kernel.log",
+      "sha256": "b9698f428fd653e6b1b80da2c4ac67b81eb039da186fc8daf8eede7d0df02c82",
+      "guard_status": "out/memory_guard.jsonl.1fe43394-1fcb-4772-9475-e97dc3c89cce.status.json",
+      "peak_footprint_bytes": 2814272464,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E1_kernel.log",
+      "sha256": "9bff8edfada45c5f9b66493b0c309e74b391075c8008e63f7d30e2267efdf382",
+      "guard_status": "out/memory_guard.jsonl.c47be5d8-2411-4f5a-9d49-86ac9a9ecbe7.status.json",
+      "peak_footprint_bytes": 3548816840,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E2_kernel.log",
+      "sha256": "4a702db3d7202a9ac27455162715bc1d60ab022fba8d1ae16f6a6422af395dc7",
+      "guard_status": "out/memory_guard.jsonl.53ca3bfc-5a13-4db9-8313-0eb60228beda.status.json",
+      "peak_footprint_bytes": 5263895352,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3_kernel.log",
+      "sha256": "3c17a8b8c4d4bd319e3d477fdfb0d4fc03d58c9c7e12cfaa1b05a9079671679b",
+      "guard_status": "out/memory_guard.jsonl.49115191-8c8b-4004-b4eb-e6e8ee23214f.status.json",
+      "peak_footprint_bytes": 1157145312,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E4",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E4_kernel.log",
+      "sha256": "d65f09b0c871dc333d21241e7beaf573ffb6244000b327316f98b76596136b47",
+      "guard_status": "out/memory_guard.jsonl.ae43c4a0-620a-41c5-a084-c4ab8dba0f2d.status.json",
+      "peak_footprint_bytes": 1164615912,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E5",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E5_kernel.log",
+      "sha256": "8c5ee6670163cef129fe1c1aa87d527f15ceb643e758844353028dae17428d28",
+      "guard_status": "out/memory_guard.jsonl.ff0adf39-2e0b-4947-a2af-ea52a9fcb009.status.json",
+      "peak_footprint_bytes": 1159766320,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E6",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E6_kernel.log",
+      "sha256": "6e2fd41517f1a651f66e5e0927b753664a0b7de28193f0d51f373df5e4b4d785",
+      "guard_status": "out/memory_guard.jsonl.9caafe0d-6acd-4251-8aa9-9b6c5ee38dea.status.json",
+      "peak_footprint_bytes": 1147363056,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E7",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E7_kernel.log",
+      "sha256": "41b63b816abca0d5b452d559f3689ba8ad4b7856b0c85f689426922722d56c98",
+      "guard_status": "out/memory_guard.jsonl.be3b89ae-2434-4562-9031-5049834aa63c.status.json",
+      "peak_footprint_bytes": 1151131304,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E8",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E8_kernel.log",
+      "sha256": "8ecc16d33810001c805ec214ccab461e7b28aeb925b4e558f3b5f5e117a4b00a",
+      "guard_status": "out/memory_guard.jsonl.5ab9ee98-e8cc-4bd1-8c15-57bb5609f368.status.json",
+      "peak_footprint_bytes": 1160863952,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9_kernel.log",
+      "sha256": "8d8cc8c3b32e9709ef62522aa0cf0ccd479b4052d12d3995fbd5720c87a3386e",
+      "guard_status": "out/memory_guard.jsonl.4d654bce-588c-412a-b915-e817c6fd416e.status.json",
+      "peak_footprint_bytes": 1165615528,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E10",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E10_kernel.log",
+      "sha256": "20c01a079fa0e32d3b730f1d12c6402132121991b393af4434966aa1fc4203c0",
+      "guard_status": "out/memory_guard.jsonl.e219bef9-92c0-49a5-93b6-645db3e997a4.status.json",
+      "peak_footprint_bytes": 1161568344,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E11",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E11_kernel.log",
+      "sha256": "5cfd949d6ed99eae9f3927bd19d345c670ce214c9d95eb77945e86cb5e485e9b",
+      "guard_status": "out/memory_guard.jsonl.89968fbe-1ccb-4b7c-8d72-cf5aa59edc34.status.json",
+      "peak_footprint_bytes": 1158865272,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E10Leaf0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E10Leaf0_kernel.log",
+      "sha256": "9723eba7e56e9defaf07a4055d8d71436ca6e6d6e6c4235827a92968ac42f5e0",
+      "guard_status": "out/memory_guard.jsonl.40505812-f3ec-4b26-a9f8-8f0578cde266.status.json",
+      "peak_footprint_bytes": 973003496,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E10Leaf1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E10Leaf1_kernel.log",
+      "sha256": "832d448913e92982087c5956bf0bf5e840909a426ae0f78712212a5a9740553d",
+      "guard_status": "out/memory_guard.jsonl.478e317c-9266-40a5-9598-b3c7decd202b.status.json",
+      "peak_footprint_bytes": 973691720,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E10Leaf2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E10Leaf2_kernel.log",
+      "sha256": "514c1461814f241081e9cdf52954b3636680dd907b263fd6ec0c1f4ec93d9700",
+      "guard_status": "out/memory_guard.jsonl.28480845-a547-4bdd-b3a9-efbcc1927f9f.status.json",
+      "peak_footprint_bytes": 1156717864,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E10Leaf3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E10Leaf3_kernel.log",
+      "sha256": "536cf31c89f562c0afb52b97bf63b23ff1a6f66393ffa898e58841cbffd4895a",
+      "guard_status": "out/memory_guard.jsonl.06f462d0-275a-4339-bd56-dae0be4f340f.status.json",
+      "peak_footprint_bytes": 1153883504,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E10Leaf4",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E10Leaf4_kernel.log",
+      "sha256": "1d66e571141a93d62725a6a7b630319aa0887ac1d44ceec4e482ae6309445079",
+      "guard_status": "out/memory_guard.jsonl.a7a425c1-f5e2-4201-9353-608f8a0b89e5.status.json",
+      "peak_footprint_bytes": 1152245128,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E10Leaf5",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E10Leaf5_kernel.log",
+      "sha256": "b5980f7c3480a127411ea09c7533380ddfaf498f34f22cddb22dc7d98130d785",
+      "guard_status": "out/memory_guard.jsonl.78588418-03c0-4af3-9371-a6266c80ef03.status.json",
+      "peak_footprint_bytes": 1160617232,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E10Leaf6",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E10Leaf6_kernel.log",
+      "sha256": "92782504724d8ae03d8f1cc0c64b1f5c5a592be39becd3208dff53fedd62bcb6",
+      "guard_status": "out/memory_guard.jsonl.51de2041-ad93-43e1-9b06-63ce70ec3966.status.json",
+      "peak_footprint_bytes": 968547072,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E10Leaf7",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E10Leaf7_kernel.log",
+      "sha256": "a183fe1fa804e5cfe40fb2338eef38bf8ce40250925b78f399fa35b0ee5b5443",
+      "guard_status": "out/memory_guard.jsonl.d84e4bfd-bd19-444e-badb-23d8e3d2c8df.status.json",
+      "peak_footprint_bytes": 1150950936,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E11Leaf0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E11Leaf0_kernel.log",
+      "sha256": "02f15fb1d6f57a18a7ae3172faa27f93492e35f11d253577d2b76fa449bfb751",
+      "guard_status": "out/memory_guard.jsonl.fbb16d78-2ded-490a-93d6-1095bd57b4d4.status.json",
+      "peak_footprint_bytes": 1299128000,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E11Leaf1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E11Leaf1_kernel.log",
+      "sha256": "61f2532567ddc29e2ead38d11d3d4a25f6bae2398407235c1ca8f09e2243cfa0",
+      "guard_status": "out/memory_guard.jsonl.aa807c07-7b38-46b3-a66a-9b235ed9b542.status.json",
+      "peak_footprint_bytes": 1552654040,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E11Leaf2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E11Leaf2_kernel.log",
+      "sha256": "9534d0d1f3e12a30d98defb59ab535142c7c1b5535a762ae23b9b103b3757bc2",
+      "guard_status": "out/memory_guard.jsonl.0dced057-b3dc-443d-a997-0dcc45d7986b.status.json",
+      "peak_footprint_bytes": 1393270344,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E11Leaf3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E11Leaf3_kernel.log",
+      "sha256": "c2104e49d967362163dc17ed6c9466672effba5cc0df77e7d7d417dfb55550a1",
+      "guard_status": "out/memory_guard.jsonl.e4a66115-26d3-4148-9fdc-ed05f7da91b8.status.json",
+      "peak_footprint_bytes": 1604427432,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E11Leaf4",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E11Leaf4_kernel.log",
+      "sha256": "8ca9f732e4e0240fc5e88f4dbb45376baa9fe1cbf22aa33c7399f91980043223",
+      "guard_status": "out/memory_guard.jsonl.c09c381b-5ec4-4631-a3f3-43b338303488.status.json",
+      "peak_footprint_bytes": 1352490664,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E11Leaf5",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E11Leaf5_kernel.log",
+      "sha256": "7948706c82542c58a14208e2403c77ed56bec13572749893cce36fb8722170b2",
+      "guard_status": "out/memory_guard.jsonl.235a2891-540e-40ae-a125-ce2728ccb03a.status.json",
+      "peak_footprint_bytes": 1285971504,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E11Leaf6",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E11Leaf6_kernel.log",
+      "sha256": "e2c16c15fedc5abe0f837a5162b8b0fc602f1639fc36e4e5d68cdcd2c8d61def",
+      "guard_status": "out/memory_guard.jsonl.09576a6f-5700-4f9c-81b2-4328d808195e.status.json",
+      "peak_footprint_bytes": 1520770728,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E11Leaf7",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E11Leaf7_kernel.log",
+      "sha256": "d5c38b7c01ce3c40a83f5415919ecbb3641cc6bb6b57c0de4e8f3871295d536d",
+      "guard_status": "out/memory_guard.jsonl.9182c152-3cf9-4930-8fbc-17553a0a7f40.status.json",
+      "peak_footprint_bytes": 1353014904,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf0_kernel.log",
+      "sha256": "e975d086691faf87dba8155abbc9017e4ec10e3ce966c199ad2930ce97f5427f",
+      "guard_status": "out/memory_guard.jsonl.cce5b986-bdaa-490f-9905-fd1f0c9120ed.status.json",
+      "peak_footprint_bytes": 1710169984,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf10",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf10_kernel.log",
+      "sha256": "1c3b02847bc39f3f1605550b4c06e7e221046e400b92686190a97ef723f5e315",
+      "guard_status": "out/memory_guard.jsonl.5268fc3d-5928-460e-912f-d468837acb92.status.json",
+      "peak_footprint_bytes": 1614781976,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf11",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf11_kernel.log",
+      "sha256": "aea9ae9203dd9bfd1cfefa372ee925e437a9172376c8e486edc8ddc03d0a4b3b",
+      "guard_status": "out/memory_guard.jsonl.c55cc11b-c4f3-4e90-8cfa-ebc0103ca0c8.status.json",
+      "peak_footprint_bytes": 1827397552,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf12",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf12_kernel.log",
+      "sha256": "1587e320c38c85de75875b2cf9a639e2d83696c0c2e476b5c0b7c20f45fcf5ec",
+      "guard_status": "out/memory_guard.jsonl.b792feab-797f-4484-83e1-b58037f24923.status.json",
+      "peak_footprint_bytes": 2034982832,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf13",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf13_kernel.log",
+      "sha256": "ea6a9d5ff197f65b007c6c288df753d0ac1eaaf58297b0622b2a84e4395729b0",
+      "guard_status": "out/memory_guard.jsonl.618e6d5b-5e56-404c-a076-f0a7966a7309.status.json",
+      "peak_footprint_bytes": 1883578360,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf1_kernel.log",
+      "sha256": "760bf9eb060ed1b4e52f1b55d29984752ec05918058cc8d9444deb397e57a701",
+      "guard_status": "out/memory_guard.jsonl.01a401af-5a55-4b54-901a-9d1aeb6730e8.status.json",
+      "peak_footprint_bytes": 1797037928,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf2_kernel.log",
+      "sha256": "3da6881c8fe6ec71159ea9f229d53a427cef81355c9b832c6f19eb7bdf52eae6",
+      "guard_status": "out/memory_guard.jsonl.c2b83892-a05d-46aa-b66d-cb8a4e3f4b2b.status.json",
+      "peak_footprint_bytes": 1868242792,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf3_kernel.log",
+      "sha256": "8bae68300ca783b1139be23af4e9b12a41bbca0071cf4cadd6108c9eba6cca4a",
+      "guard_status": "out/memory_guard.jsonl.e3930cd3-bfaf-42d7-99cb-02b42a5f5ad1.status.json",
+      "peak_footprint_bytes": 1386077816,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf4",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf4_kernel.log",
+      "sha256": "d393f9677b280e59da4e0c7bee46dfd3f02ed026628116f90261c3b8b8c5bd80",
+      "guard_status": "out/memory_guard.jsonl.c5ef4ee2-5677-4d95-9e3d-6d90bd38ea1f.status.json",
+      "peak_footprint_bytes": 1697079096,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf5",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf5_kernel.log",
+      "sha256": "0cfe59507f34e28075cefc4ff04f413e121e274d0bd28df13d5e13ab57e28949",
+      "guard_status": "out/memory_guard.jsonl.9ee389e5-5492-4749-b63f-8dad16ee0f7c.status.json",
+      "peak_footprint_bytes": 1669717888,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf6",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf6_kernel.log",
+      "sha256": "8e5cf93a3740a208aef7d7e040f146eef8319a906f68543a95c55b9615f2cba9",
+      "guard_status": "out/memory_guard.jsonl.e1922a5c-4bd5-452b-8e7e-032114222861.status.json",
+      "peak_footprint_bytes": 1733926736,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf7",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf7_kernel.log",
+      "sha256": "2cd6d0a38b1d76b37e3755e1656af6b866fe5f80fa5405d2c4510c482b470eaf",
+      "guard_status": "out/memory_guard.jsonl.6ec2a7db-82c3-4ff3-816f-657352caf296.status.json",
+      "peak_footprint_bytes": 1313054256,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf8",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf8_kernel.log",
+      "sha256": "7d3646a3320c4f9eb81b0594328cf6db68458dd9e0602d66f387e65310510ec6",
+      "guard_status": "out/memory_guard.jsonl.cee13655-bcf6-4a5a-a554-6679fd979f39.status.json",
+      "peak_footprint_bytes": 1865932648,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E3Leaf9",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E3Leaf9_kernel.log",
+      "sha256": "b9ee0bf9516d6e6fa2da93cc24cbfbb86d605bea4718e8f106e3fdc0019e3972",
+      "guard_status": "out/memory_guard.jsonl.0527a74b-8d43-4588-966c-723e87c37416.status.json",
+      "peak_footprint_bytes": 1395891784,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E4Leaf0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E4Leaf0_kernel.log",
+      "sha256": "5d93f47745da9482b96e4eb07556377d467bdab7769e1b9c20840a5131053814",
+      "guard_status": "out/memory_guard.jsonl.58eb2e50-a16e-4dc1-a658-5aad580b70bd.status.json",
+      "peak_footprint_bytes": 1322589864,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E4Leaf1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E4Leaf1_kernel.log",
+      "sha256": "feae26feb3865fec1b7d232ed593d7ecb2be609ae762413899fa2df96cea8971",
+      "guard_status": "out/memory_guard.jsonl.bc79f6ad-8c36-4b11-a99c-4ac8b082ebf5.status.json",
+      "peak_footprint_bytes": 1567710768,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E4Leaf2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E4Leaf2_kernel.log",
+      "sha256": "4fa61fb2286e3d0ed6ad191bdf8aaa8f84b969a131d8a2fd29a96a7c27bc4491",
+      "guard_status": "out/memory_guard.jsonl.70c7f564-e136-4606-bb8d-702d9af16189.status.json",
+      "peak_footprint_bytes": 1311104536,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E4Leaf3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E4Leaf3_kernel.log",
+      "sha256": "ee0e07c3e822cfc3a95c05b6a7968712775250ad6cc1167823f82937cc8a6bd0",
+      "guard_status": "out/memory_guard.jsonl.6758e19c-77f2-4c95-88a6-ac47a61236b7.status.json",
+      "peak_footprint_bytes": 1572740704,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E4Leaf4",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E4Leaf4_kernel.log",
+      "sha256": "17f238415e1d25a06a76a365cfa12d17af0b8ba48d691bdaa49721a79c43f028",
+      "guard_status": "out/memory_guard.jsonl.a021d84f-5f9c-4e97-9db4-35762d73e59e.status.json",
+      "peak_footprint_bytes": 1287118336,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E4Leaf5",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E4Leaf5_kernel.log",
+      "sha256": "3382ce18a8e1ff1e37f28df9eea675dabbc9d65d5a111401e532398252167004",
+      "guard_status": "out/memory_guard.jsonl.6333abee-269e-44d7-afea-2aa732845dce.status.json",
+      "peak_footprint_bytes": 1306844600,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E4Leaf6",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E4Leaf6_kernel.log",
+      "sha256": "ee4e53fbd2dc7948329a2d950d8621118cac72f9d7c5f8c4dea5d7a31ca3a762",
+      "guard_status": "out/memory_guard.jsonl.f09b1a54-3037-4914-8169-5ddde4568acd.status.json",
+      "peak_footprint_bytes": 1521802872,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E4Leaf7",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E4Leaf7_kernel.log",
+      "sha256": "fb7dbc6933c14571e2bfb27f037fc0b7aaa9d1d12f4d729f987854d7465e776c",
+      "guard_status": "out/memory_guard.jsonl.2c884662-378c-45b6-a2b6-7bd20cd9c54b.status.json",
+      "peak_footprint_bytes": 1364303672,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E5Leaf0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E5Leaf0_kernel.log",
+      "sha256": "0ae1ce6fedae34c5c6d07e94fc4099edee88a25d383d0578d0efe4aff196fcaf",
+      "guard_status": "out/memory_guard.jsonl.0e4dda50-af0b-4900-ab4e-4bd553b9b5a1.status.json",
+      "peak_footprint_bytes": 1596841592,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E5Leaf1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E5Leaf1_kernel.log",
+      "sha256": "64b2bc26a074346731c8e91b38383148f7a7bd83eabc1e259a510cf1a9897078",
+      "guard_status": "out/memory_guard.jsonl.62044e0c-3490-470c-9284-0c03e4d72e7c.status.json",
+      "peak_footprint_bytes": 1847156680,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E5Leaf2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E5Leaf2_kernel.log",
+      "sha256": "51fd8d1bc369d4a9f652e7e455e163ded8c7592d6672be509018c45247e2f345",
+      "guard_status": "out/memory_guard.jsonl.fbc9079d-b59c-414d-816b-8a51b3c2188f.status.json",
+      "peak_footprint_bytes": 1608441536,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E5Leaf3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E5Leaf3_kernel.log",
+      "sha256": "ac2eaeced1e0546a97c22df87f263f5e936e519ab334f904ed58deebb1728882",
+      "guard_status": "out/memory_guard.jsonl.a5b4250f-9267-4dd7-9e6b-cb432863a64a.status.json",
+      "peak_footprint_bytes": 1906499528,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E5Leaf4",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E5Leaf4_kernel.log",
+      "sha256": "1d480887e4c0133ea39cce1858cebb08b26f2893629e9cfffcac746c81bda8e2",
+      "guard_status": "out/memory_guard.jsonl.0b677024-55c6-4f48-9630-5164f18e0c57.status.json",
+      "peak_footprint_bytes": 1677303488,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E5Leaf5",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E5Leaf5_kernel.log",
+      "sha256": "e337333a6c2dddca727bd6d9ffc388293500498f705a05dab3fb80fac498d56e",
+      "guard_status": "out/memory_guard.jsonl.e1878acd-27ab-4186-a12f-693527e2d890.status.json",
+      "peak_footprint_bytes": 1455857440,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E5Leaf6",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E5Leaf6_kernel.log",
+      "sha256": "6f896ba986cc959de8a3f515b2093c84deca4e40c031ed5f6754bdd3c6e72111",
+      "guard_status": "out/memory_guard.jsonl.52885a57-2ead-493f-bafb-a9204e4b9e6e.status.json",
+      "peak_footprint_bytes": 1706516208,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E5Leaf7",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E5Leaf7_kernel.log",
+      "sha256": "7ef979c77db85a57150ac24f20436e8ed8d04bf44d1aa847754292dfeb3cfbce",
+      "guard_status": "out/memory_guard.jsonl.c244153a-1022-45a8-bab5-646bc80f6eef.status.json",
+      "peak_footprint_bytes": 1668571056,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E6Leaf0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E6Leaf0_kernel.log",
+      "sha256": "f7b1b8f9b041aa98350e3966c9beb96f4d27339d48c8b343e631f2e6fd6a8edc",
+      "guard_status": "out/memory_guard.jsonl.82dd0d52-40df-455d-a44f-4c3ddc600803.status.json",
+      "peak_footprint_bytes": 975756008,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E6Leaf1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E6Leaf1_kernel.log",
+      "sha256": "3d08fd506c29da305bfd2e010d7b110cbe334e016cd883b0df376e5647a5a888",
+      "guard_status": "out/memory_guard.jsonl.ff3c6075-84d4-428d-be75-54382528e863.status.json",
+      "peak_footprint_bytes": 971807488,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E6Leaf2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E6Leaf2_kernel.log",
+      "sha256": "323a8dacf95efc4f77d7a329571192276a2c8dc9b3eb361d623443e7911042a7",
+      "guard_status": "out/memory_guard.jsonl.08e2de25-3614-4915-af36-947e06e69428.status.json",
+      "peak_footprint_bytes": 988519168,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E6Leaf3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E6Leaf3_kernel.log",
+      "sha256": "2fb77510052e507b5e736f9fe7728f13f14265b76ccb4622dc94ca4304423fd7",
+      "guard_status": "out/memory_guard.jsonl.3a55683d-83d9-42d2-b279-99e28181bb31.status.json",
+      "peak_footprint_bytes": 976968544,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E7Leaf0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E7Leaf0_kernel.log",
+      "sha256": "0863182c227efc1e2d19933cc6d9bd1430f8c72a2e140ed40cf8659def0f925e",
+      "guard_status": "out/memory_guard.jsonl.d7641888-6105-4647-bc82-ca5cce7a29e9.status.json",
+      "peak_footprint_bytes": 977967968,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E7Leaf1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E7Leaf1_kernel.log",
+      "sha256": "335986b89885034bb1be1ddcef2bed6db41126cf2cf4c0b6e74715dc70f91d27",
+      "guard_status": "out/memory_guard.jsonl.d9552a76-5fac-47ef-9275-1f176ed84e7c.status.json",
+      "peak_footprint_bytes": 969923328,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E7Leaf2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E7Leaf2_kernel.log",
+      "sha256": "149b6dc5eb147332c7e619571d9c0cc90640d9e5466e89db9f31d68704863f41",
+      "guard_status": "out/memory_guard.jsonl.58e58a20-48cd-46a1-8db5-790ef13ec972.status.json",
+      "peak_footprint_bytes": 974428952,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E7Leaf3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E7Leaf3_kernel.log",
+      "sha256": "283882066580f755cf1d164cd25b5429db0a56ee99f18153a9423212f8fa1af0",
+      "guard_status": "out/memory_guard.jsonl.077517e1-b806-4b1a-b87d-51482168ea36.status.json",
+      "peak_footprint_bytes": 971135792,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E8Leaf0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E8Leaf0_kernel.log",
+      "sha256": "ece9fe7d23ef5510dbed72d838907decab10d349c9f2b3001c3e10b540a9c15d",
+      "guard_status": "out/memory_guard.jsonl.b99776fc-d4a0-4ed3-8d16-f8eb25ce3275.status.json",
+      "peak_footprint_bytes": 1317314000,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E8Leaf1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E8Leaf1_kernel.log",
+      "sha256": "b017a8ce379a5e4fdb976cbdd6c86ea143cc08af05e182c684d41a89ef974f83",
+      "guard_status": "out/memory_guard.jsonl.045f477d-6738-4c8f-96e8-3583c0390068.status.json",
+      "peak_footprint_bytes": 1507548816,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E8Leaf2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E8Leaf2_kernel.log",
+      "sha256": "1f7f33c4f6cbf55085f19d7a52134aee1ef6ceb8757449bf9742a88cb71a1917",
+      "guard_status": "out/memory_guard.jsonl.1097e747-d656-478d-8f7e-e06b6fd9732e.status.json",
+      "peak_footprint_bytes": 1320132000,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E8Leaf3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E8Leaf3_kernel.log",
+      "sha256": "d6b28d37533dbe224b6388c1fc0b91afe2e1dc432afc99ab893dc16c33fc585f",
+      "guard_status": "out/memory_guard.jsonl.1a9c9730-df82-4dc7-9148-7ad749cdcbe6.status.json",
+      "peak_footprint_bytes": 1385160480,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E8Leaf4",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E8Leaf4_kernel.log",
+      "sha256": "712ff81a298ca5b27ea350c629806aa7bc0ee7c15283e46cba8396d340ef056e",
+      "guard_status": "out/memory_guard.jsonl.14d57ee6-c5ea-41d5-a63d-3402fa7ecf70.status.json",
+      "peak_footprint_bytes": 1285971432,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E8Leaf5",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E8Leaf5_kernel.log",
+      "sha256": "545dd24c96ea592c08b9e6590b803241cfffd3b3cac5af52101ae39b3efbf74e",
+      "guard_status": "out/memory_guard.jsonl.a73183e3-43fe-44b8-8434-8ab8dac6e984.status.json",
+      "peak_footprint_bytes": 1509481936,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E8Leaf6",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E8Leaf6_kernel.log",
+      "sha256": "b5d76dbaa1c00bce15679c525092cf70936dbd0381662b2944afdac7f2aa3ba8",
+      "guard_status": "out/memory_guard.jsonl.db5166fd-76dc-45be-b0f0-71fd65b623f5.status.json",
+      "peak_footprint_bytes": 1598824056,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E8Leaf7",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E8Leaf7_kernel.log",
+      "sha256": "1c0a2562b88df771f453dce3fd2764df2d39df53d93e365a2480bd6cc52e1a25",
+      "guard_status": "out/memory_guard.jsonl.88e05cf8-f25e-4de7-baa0-58c9dd26703a.status.json",
+      "peak_footprint_bytes": 1362533816,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf0",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf0_kernel.log",
+      "sha256": "a0e8a229485dd351649c20e7552b2e6e7c751d41b68b32eb3a18073091afda3e",
+      "guard_status": "out/memory_guard.jsonl.2fad17d4-2129-404d-bce5-f799f586da3b.status.json",
+      "peak_footprint_bytes": 1424105008,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf1",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf1_kernel.log",
+      "sha256": "4a7c0fdf600ffe604e6b36ed47d8ad1fe8fef5b06ec32b2a34c34b6a7cc508c1",
+      "guard_status": "out/memory_guard.jsonl.8bd13e83-8823-4baf-8947-86def0d398f4.status.json",
+      "peak_footprint_bytes": 1570627168,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf2",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf2_kernel.log",
+      "sha256": "332359edccf43b768cad0fad269ffe734bc5a17796d4fbada85afd5e5224ffe4",
+      "guard_status": "out/memory_guard.jsonl.81a62efa-d3d5-4710-a7cf-1e86367b16b3.status.json",
+      "peak_footprint_bytes": 1408196120,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf3_kernel.log",
+      "sha256": "3e8943fbb3ad50abec321fcc90d2af2aa40e312ef56aada04f28adf39d932cb7",
+      "guard_status": "out/memory_guard.jsonl.7395edbb-3356-4856-9c90-f9dbf7b682d2.status.json",
+      "peak_footprint_bytes": 1262263736,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf4",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf4_kernel.log",
+      "sha256": "f373fdf8c162b576397bfc1c1974eba2c06be7a1fc0b92d26503dcec0974a43b",
+      "guard_status": "out/memory_guard.jsonl.b57d72c6-f428-4467-86a0-9efcda18a3e7.status.json",
+      "peak_footprint_bytes": 1440128632,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf5",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf5_kernel.log",
+      "sha256": "d7e1fe98c14d65d5b4d08870bbb669bf520ca370a365da3b9ce685b231737a11",
+      "guard_status": "out/memory_guard.jsonl.fbda881a-deb0-4dc9-9546-998bf7eafc93.status.json",
+      "peak_footprint_bytes": 1340366240,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf6",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf6_kernel.log",
+      "sha256": "5ebfd08fa05afd43796f123c897b3bc6efea6a1fd14bfc77afe928b2454f1bea",
+      "guard_status": "out/memory_guard.jsonl.660db09e-afaa-4fce-bc37-73d3466b177b.status.json",
+      "peak_footprint_bytes": 1386307216,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf7",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf7_kernel.log",
+      "sha256": "7cb8a145647e11b2359a7f8f533e2126574277c89e8f97a2149e8c5344686e4e",
+      "guard_status": "out/memory_guard.jsonl.094cacbe-daaf-484c-8de0-36545fcf8e3f.status.json",
+      "peak_footprint_bytes": 1599872704,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf8",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf8_kernel.log",
+      "sha256": "d7644a58b6b700619997268a3ec308dd8a5b04262bd0f8a8242bc3ba462704d3",
+      "guard_status": "out/memory_guard.jsonl.c72db530-5af6-43db-b239-5c56a3d6d86f.status.json",
+      "peak_footprint_bytes": 1679433456,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "E9Leaf9",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_E9Leaf9_kernel.log",
+      "sha256": "afaee1e4fb790d201542c408738379bf6548ba80b9031d1c5f031d8982c88cd2",
+      "guard_status": "out/memory_guard.jsonl.2c50f361-d295-4924-977e-c0ecade27ba3.status.json",
+      "peak_footprint_bytes": 1526603264,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "fresh14",
+      "log": "out/holonomic_source/parallel_811/terminal_first_common_fresh14_kernel.log",
+      "sha256": "a23d87db0dcfce12500623b4362314c83dd6dbfc6b1d3e0cc5e048e4f34145c3",
+      "guard_status": "out/memory_guard.jsonl.2b0be8d7-986f-4994-acfd-4ebe6fd817f8.status.json",
+      "peak_footprint_bytes": 896689224,
+      "swap_growth_bytes": 0
+    }
+  ],
+  "integer_polynomials": 71,
+  "cleared_sums": 12,
+  "generic_common_fraction_lemmas": 2,
+  "fresh14_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "independent_readback": {
+    "original_products": 26,
+    "difference_coordinates": 8,
+    "embedding_coordinates": 4,
+    "signed_fraction_factor_pairs": 31,
+    "integer_factor_bindings": 71,
+    "denominator_quotient_products": 38,
+    "signed_cleared_product_multiplications": 26,
+    "cleared_sums": 12,
+    "coefficient_mutations_rejected": 20
+  },
+  "domain": "arbitrary Field plus original Regular for rational assembly; factor14 X-N\u00b2 excluded",
+  "full_local_delta_assembly_still_under_check": true,
+  "actual_terminal_source_vanishing_still_under_check": true,
+  "ann_all_proved": false,
+  "release_bump": false
+}
