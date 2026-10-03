@@ -7299,3 +7299,21 @@ Born created-box guarded source binding is integrated into the umbrella.
 One serialized compiled-o Lean check passed exit0; root retained source/olean
 hashes and terminal physical-memory guard status. Both final theorems remain
 open; the chart is still a frozen-fiber replay, not char0 closure.
+
+Born created-box coefficient-zero source binding now holds for every n,k
+with k<=n at transcendental v. The moving pole is excluded by the genuine
+transport endpoint at n+2; next-color/positive-color factors are independently
+guarded. Root audited compiled output, standard-only endpoint and terminal
+physical-memory status.
+
+Actual full11 Born oldbox finite-sum assembly now kernel proves
+nextColorReadout = oldBoxContribution + createdEndpoint. oldBoxRow is the
+next-color endpoint tailFraction times the original full11 Born color row;
+its dotProduct equals the actual next-color born3Source coordinate0 for all
+k<=n by existing actual_source_row. This includes every oldbox endpoint and
+retains the genuine created k=n+1 term. Saved input13 is bound to row slot0
+at all oldbox indices. A separate pinned external audit matches all11 saved
+Born C entries and oldbox coefficients to these definitions; Lean proof uses
+the original actual-source identity, not that external audit as a premise.
+BornD transport of the created endpoint and full physical color transport
+remain open. No annihilation/source-zero hypothesis is used here.

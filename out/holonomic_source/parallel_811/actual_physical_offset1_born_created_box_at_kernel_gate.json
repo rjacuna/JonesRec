@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "theorem": "actual_created_box_product_at",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "domain": "all n,k in Nat with k<=n; transcendental q parameter",
+  "actual_created_box_coefficient_binding": true,
+  "full_source_reduction_complete": false,
+  "files": {
+    "lean/JonesRec/Holonomic/PhysicalReductionOffset1BornCreatedBoxAt811.lean": "726f5f1cb4c6eb168c8470352adf4b4954d21096d80015ec452ac6b339cadd76",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/PhysicalReductionOffset1BornCreatedBoxAt811.olean": "200a1d7d4bd8c43742eaeec5fc977c0f4e3f9bea9e2fb90bb92e09fef4f061e4",
+    "/tmp/811_born_created_box_at_gate.log": "ea03c43ce7d63436fa26f4decf13635694d31e250fe5057a444299431ccaacc0"
+  }
+}
