@@ -7343,3 +7343,8 @@ root kernel proves node5 equals the actual originalDiagonalRow slot0 at all
 natural indices. This is an actual upper coefficient binding, not full11
 upper/source closure. Five endpoints across three modules pass standard
 axioms only, with finished guarded compiled outputs and root hash audit.
+
+Actual Born endpoint, saved upper coefficient0, original D00 binding and
+A balance divisions0..9 are integrated in the verified umbrella. One guarded
+compiled-o process passed exit0; durable log/source/olean/status hashes retained.
+Both final annihilation and complete minimality remain open.

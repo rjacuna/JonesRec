@@ -1,0 +1,23 @@
+{
+  "schema": "811.born.endpoint.A10.umbrella.root.checkpoint.v1",
+  "exit_code": 0,
+  "guard": {
+    "state": "finished",
+    "pid": 24564,
+    "guardian_pid": 24565,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1087499312,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791065268.97327
+  },
+  "files": {
+    "lean/JonesRec.lean": "cddd44428ad68913b83c90872fd87059111216c402f9bddd5c28a58ff65b6581",
+    "lean/.lake/build/lib/lean/JonesRec.olean": "315ee795e617dd594d0422d3fb59e6fb9b1c656d3c1eda914ff616795e67cf2e",
+    "out/holonomic_source/parallel_811/skein_811_born_endpoint_A10_umbrella_root_checked.log": "2bbe17f7c29bb149952df2d8589c6617e51fcfbde5d681fa51bc2b8b1cec4c6f"
+  },
+  "ann_all_proved": false,
+  "minimality_complete": false
+}
