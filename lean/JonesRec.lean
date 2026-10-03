@@ -225,6 +225,8 @@ import JonesRec.Ore.Sys.SystemCoverage
 import JonesRec.Ore.Sys.KernelIrreducibility
 import JonesRec.Ore.Sys.IntegralReduction
 import JonesRec.Ore.Sys.FrobeniusCheckpoints
+import JonesRec.Ore.Sys.FrobeniusSparse
+import JonesRec.Ore.Sys.FrobeniusPacked
 import JonesRec.Ore.Sys.FactorRectangleMinimality
 import JonesRec.Ore.SpecializedMinimality
 import JonesRec.Ore.StateSequence
@@ -563,6 +565,9 @@ import JonesRec.Holonomic.TargetClosureBornLinear10_811
 import JonesRec.Holonomic.TargetClosureBornDiagonalLinear811
 import JonesRec.Holonomic.TargetClosureBornZeroScalar811
 import JonesRec.Holonomic.TargetClosureBornDiagonalZero811
+import JonesRec.Holonomic.TargetClosureBornDense811.R1Assembly
+import JonesRec.Holonomic.TargetClosureBornDense811.R5Assembly
+import JonesRec.Holonomic.ThirdSourceFiniteTransport811
 import JonesRec.Holonomic.PhysicalFirstLiteral811
 import JonesRec.Holonomic.BornPhysicalLiteral811
 import JonesRec.Holonomic.PhysicalSecondCreatedRational811

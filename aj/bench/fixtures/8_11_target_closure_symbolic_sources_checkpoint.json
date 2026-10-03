@@ -1096,6 +1096,16 @@
         "bytes": 633172
       },
       "remaining_nonzero": 148
+    },
+    {
+      "start": 224,
+      "end": 239,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step239.sobj",
+        "sha256": "f49899ca397f8cc66890b758d9e05ea4fcfd2fd238993a6f1a5ee6cc133c92f3",
+        "bytes": 638835
+      },
+      "remaining_nonzero": 0
     }
   ],
   "characteristic_zero_sparse_elimination": [
@@ -1178,6 +1188,42 @@
         "bytes": 783952
       },
       "remaining_nonzero": 1872
+    },
+    {
+      "start": 128,
+      "end": 144,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step144.sobj",
+        "sha256": "335fa5f92d4920f8ac2aa3a1aad9bf9d9119f573bb9cc909ce22607fbc3a6333",
+        "bytes": 805931
+      },
+      "remaining_nonzero": 1619
     }
-  ]
+  ],
+  "characteristic_zero_physical_fiber": {
+    "path": "out/holonomic_source/parallel_811/actual_raw9_parameter_fiber_char0_v_N.sobj",
+    "sha256": "e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930",
+    "bytes": 22027927
+  },
+  "characteristic_zero_physical_readouts": [
+    {
+      "offset": 1,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset1.sobj",
+        "sha256": "f6d33c930374edc3c02e45a78c8b12c03221aa7b5d99c2b0dff289cc08430165",
+        "bytes": 125991
+      }
+    }
+  ],
+  "characteristic_zero_raw_weights": [
+    {
+      "offset": 0,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_raw_weights_char0_offset0.sobj",
+        "sha256": "48fb0e0d25a34841cd82d7feae1b15c82d06eb4ffc46b78afdc718a1b9cd32f5",
+        "bytes": 13084993
+      }
+    }
+  ],
+  "characteristic_zero_raw_target_readouts": []
 }

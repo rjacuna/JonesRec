@@ -80,6 +80,40 @@ def main():
         for entry in destination:
             if entry['start']!=previous:raise ArithmeticError('sparse elimination checkpoint gap or overlap')
             previous=entry['end']
+    char0_fiber=None
+    fiber_path=OUT/'actual_raw9_parameter_fiber_char0_v_N.sobj'
+    if fiber_path.with_suffix('.json').exists():
+        char0_fiber,fiber_report=checked_artifact(fiber_path)
+        if fiber_report['coefficient_field']!='QQ(v,N)' or fiber_report['ann_all_proved']:
+            raise ArithmeticError('incorrect full-parameter fiber receipt')
+    char0_physical=[]
+    for offset in range(1,23):
+        path=OUT/('actual_raw9_physical_pullback_char0_offset'+str(offset)+'.sobj')
+        if not path.with_suffix('.json').exists():continue
+        item,entry=checked_artifact(path)
+        if (entry['coefficient_field']!='QQ(v,N)' or entry['physical_offset']!=offset or
+            entry['symbolic_N_readback_coordinates']!=1319 or not entry['original_flux_recipes_retained'] or
+            entry['ann_all_proved']):
+            raise ArithmeticError('incomplete full-parameter physical readout')
+        char0_physical.append(dict(offset=offset,artifact=item))
+    if [e['offset'] for e in char0_physical]!=list(range(1,len(char0_physical)+1)):
+        raise ArithmeticError('full-parameter physical readout gap')
+    char0_weights=[]
+    char0_targets=[]
+    for prefix,destination,is_weights in [
+        ('actual_raw9_raw_weights_char0_offset',char0_weights,True),
+        ('actual_raw9_raw_target_char0_offset',char0_targets,False)]:
+        for offset in range(10):
+            path=OUT/(prefix+str(offset)+'.sobj')
+            if not path.with_suffix('.json').exists():continue
+            item,entry=checked_artifact(path)
+            if (entry['coefficient_field']!='QQ(v,N)' or entry['offset']!=offset or
+                entry['raw_operator_sha256']!=data['raw_operator_sha256'] or
+                entry['literal_raw_rows']!=457100 or entry['raw_content_divided'] or entry['ann_all_proved']):
+                raise ArithmeticError('incorrect full-parameter raw provenance')
+            if entry['symbolic_N_readback_weights' if is_weights else 'symbolic_N_readback_coordinates']!=(14 if is_weights else 1319):
+                raise ArithmeticError('incomplete raw target readback')
+            destination.append(dict(offset=offset,artifact=item))
     data.update(source_row_shards=shards,completed_third_source_rows=sum(DIMS.values()),
         complete_external_source_rows=242,physical_readouts=physical,raw_target_readouts=raw_targets,
         fresh_closure_probes=dict(artifact=probe_artifact,specializations=report['specializations'],
@@ -87,7 +121,9 @@ def main():
         denominator_inventory=artifact(OUT/'actual_raw9_complete_source_denominator_inventory.json'),
         source_projection_minor=artifact(OUT/'actual_raw9_symbolic_source_projection_minor_char0.sobj'),
         symbolic_modular_free_projection=projection,full_raw_residuals=residuals,
-        symbolic_modular_sparse_elimination=sparse,characteristic_zero_sparse_elimination=rational_sparse)
+        symbolic_modular_sparse_elimination=sparse,characteristic_zero_sparse_elimination=rational_sparse,
+        characteristic_zero_physical_fiber=char0_fiber,characteristic_zero_physical_readouts=char0_physical,
+        characteristic_zero_raw_weights=char0_weights,characteristic_zero_raw_target_readouts=char0_targets)
     DEST.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps(dict(source_rows=242,physical_offsets=len(physical),raw_target_offsets=len(raw_targets),
         fresh_specializations=len(report['specializations']),ann_all_proved=False)))

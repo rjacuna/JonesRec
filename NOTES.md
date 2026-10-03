@@ -5645,3 +5645,18 @@ After class6 released the lane, source elimination advanced to224/239
 modular pivots and128/239 exact QQ(v,N) pivots. The hash-bound source
 checkpoint has been refreshed from these completed artifacts. Neither
 the final target solves nor characteristic-zero closure is yet claimed.
+
+Verified umbrella/full-parameter progress (2026-10-03): the expanded
+JonesRec umbrella completed10005 jobs with clean exit0, integrating dense
+born rows1/5, ThirdSourceFiniteTransport811, FrobeniusSparse and
+FrobeniusPacked. The guarded QQ(v,N) physical fiber initialization completed
+in89.62s (artifact e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930).
+Its first actual physical pullback completed with301 nonzero coordinates
+and all1319 symbolic-N comparisons. The unchanged raw457100-term operator's
+14 full-parameter weights passed in3.95s without content division
+(artifact48fb0e0d25a34841cd82d7feae1b15c82d06eb4ffc46b78afdc718a1b9cd32f5).
+All239 modular source pivots are now complete; exact QQ(v,N) elimination
+has reached144/239. Target solves are queued on the completed modular
+echelon. The checkpoint now explicitly records completed full-parameter
+fiber/readout/weight artifacts. These are exact producer components, not
+the final symbolic closure or kernel Ann theorem. No maturity bump.
