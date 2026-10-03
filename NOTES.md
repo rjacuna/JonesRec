@@ -7372,3 +7372,16 @@ original poles. Target is the actual b1/Y and selected/core weights are concrete
 source entries. Original-weight coordinate count19/111; paired even/odd
 checks cover all nonempty scalar recipes for six source families, whose
 actual finite-source relation assembly is now the next obligation.
+
+Full174 literal input and1044 six-moment output addresses now have explicit
+Lean definitions with absent entries decoded as literal zero (catalog0 is
+nonzero). Root independently compared all1218 sparse packet/address entries
+and audited seven standard-only literal alias/evaluation endpoints.
+
+The checked class0 and54zero literal aliases now act on actualCoupled174
+finite-source sums in Lean. Class0 slots0/1/4/5 reuse the original guarded
+scalar reducer and retain every oldbox endpoint; all54zero weighted source
+contributions vanish by their literal zero coefficients, without hypotheses
+on source values. Two new endpoints pass standard axioms only under guard.
+This closes these literal source contributions, not the original C174-to-
+channel color transport, which remains an explicit separate obligation.

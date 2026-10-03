@@ -1,0 +1,69 @@
+{
+  "schema": "811.offset1.literal.alias.kernel.receipt.v1",
+  "source": {
+    "path": "lean/JonesRec/Skein/K811PhysicalOffset1Literals.lean",
+    "sha256": "aa4df0d49084b1d5868b4374c5faf50a62f0aa76840288d88b3e62980c8d259e",
+    "bytes": 148004
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Literals.olean",
+    "sha256": "c60a34b48d77632433342f8de78641cfd8e2a591ce9f9b51bfbe6d150a704375",
+    "bytes": 9065496
+  },
+  "exporter": {
+    "path": "aj/bench/skein_811_offset1_literal_lean_export.py",
+    "sha256": "25f92899ee4ed80a7d825064c06d0e2223d3fe078707d0431923fe5d02ce210b",
+    "bytes": 7468
+  },
+  "inputs": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_physical_e0_pullback_char0_recipe.json",
+      "sha256": "2a4a41326cd5c818d0a5349861be2ad3ca4d738de9db27e07d4fdca7de4dd6ff",
+      "bytes": 229753
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_offset1_original174_literal_addresses.json",
+      "sha256": "3541ee6c3e5b4dbb9ec54b23582b610d17e03afe5a9c185c8994b48fcee44b18",
+      "bytes": 253763
+    }
+  ],
+  "log": {
+    "path": "/tmp/skein_811_offset1_literal_aliases_repair1.log",
+    "sha256": "5be1899d835dcd73258f28738f0ac91a71fb18c7b268b5271c59dfe1c15b12d9",
+    "bytes": 1011
+  },
+  "kernel_passed": true,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "original_input_slots": 174,
+  "output_moment_addresses": 1044,
+  "unique_fraction_literals": 100,
+  "class0_slots": [
+    0,
+    1,
+    4,
+    5
+  ],
+  "zero_class_slots": 54,
+  "class0_literal_input_output_aliases_proved": true,
+  "zero_class_input_output_aliases_proved": true,
+  "class0_literal_evaluation_bindings_proved": true,
+  "actual_C174_source_bridge_proved": false,
+  "full_source_reduce_enabled": false,
+  "ann_all_proved": false,
+  "guard": {
+    "state": "finished",
+    "pid": 23049,
+    "guardian_pid": 23050,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1803492912,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791065162.639634
+  }
+}
