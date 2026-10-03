@@ -7088,3 +7088,16 @@ without the old rational sample table. Root audited four kernel endpoints.
 The actual-sequence minimality assembly explicitly assumes PointwiseAnn and
 the five unfinished factor orders1,2,3,11,12. Those premises are not discharged
 by this checkpoint and no sample-to-annihilation inference is introduced.
+
+Exact stored raw13 peripheral rewrite now passes six Lean modules. The genuine
+Laurent Ore algebra uses Mathlib SkewMonoidAlgebra on integer shifts and the
+existing QRat shift automorphism. Ordered lambda*mu+b*lambda equals H=t*Z0*E;
+its powers and left-cleared rows are proved generically. The actual unchanged
+457100-term A811StoredOperator coefficients instantiate the rewrite at
+q=v^-2,Q=v^2*M^-2 and formal v=X^2. All formal Z_j and clearing guards are
+discharged. Root audited source/olean hashes, the completed memory-guard log
+and eighteen standard-axiom endpoints. This proves the operator translation,
+not its action vanishing in the knot module. Even algebraic zero equivalence
+is not a claim that either operator is zero; the knot relation remains open.
+Reuse existing TL/Faithful.tensorIso and SixJTensor recoupling instead of
+rebuilding a skein-to-6j equivalence.
