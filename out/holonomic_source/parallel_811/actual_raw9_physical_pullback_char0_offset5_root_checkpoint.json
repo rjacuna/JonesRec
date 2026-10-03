@@ -1,0 +1,42 @@
+{
+  "report": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset5.json",
+  "report_sha256": "cb19818489745d235f65b24fb5db2f251479553ac8868a9de9376de1f0dc9a20",
+  "inputs_and_artifact_rehashed": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_parameter_fiber_char0_v_N.sobj",
+      "sha256": "e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930",
+      "bytes": 22027927
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset4.sobj",
+      "sha256": "fdc9842cd960b41aecbf0d2cd98025a3bb92f7658e8da677aa897cd9470d6b4d",
+      "bytes": 37533098
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_symbolic_N_v4_offset5.sobj",
+      "sha256": "609cb5285f3171b172889f06d5953f702cdb1bcf74e4709a61d32333dceff8b7",
+      "bytes": 4496962
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset5.sobj",
+      "sha256": "63a63b47d93f49bacb5e67cd6bb7093a01fae66d66a4b09db421376ed6d1e84b",
+      "bytes": 25357157
+    }
+  ],
+  "guard_status": "out/memory_guard.jsonl.ecf07de6-5e6c-4abc-93ac-30e03e50d9c6.status.json",
+  "guard_status_data": {
+    "state": "finished",
+    "pid": 70915,
+    "guardian_pid": 70916,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 4567306608,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791051248.403251
+  },
+  "producer_exit": 0,
+  "serialization": "streamed Sage protocol4 zlib with literal reload replay",
+  "ann_all_proved": false
+}

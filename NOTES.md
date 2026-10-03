@@ -6191,3 +6191,17 @@ does not prove a forward stored-word binding. Preserve existing DAG data;
 derive the two-letter convention (including possible contravariant action)
 and independently check small-color physical readouts before publishing a
 corrected binding. Do not alter the raw Ahat or target Jones sequence.
+
+Changed physical offset5 completed exit0 in915.50s, with all1319 symbolic-N
+readback coordinates and original recipes retained. Root independently
+rehashed its cache, offset4, v=4 readback and artifact: offset5 SHA
+63a63b47d93f49bacb5e67cd6bb7093a01fae66d66a4b09db421376ed6d1e84b,
+25357157 bytes. Literal streaming save/reload succeeded; watchdog peak
+4567306608 physical bytes, zero additional swap, unchanged6GiB cap. The
+old failed zero-byte shard remains preserved. No automatic offset6.
+
+A one-second CPU sample of the changed run showed polynomial addition and
+coefficient copying in restoration. Prepared an opt-in bulk regrouping
+implementation that builds each inner polynomial once, plus an independent
+saved offset1 row/recipe replay; its guarded tests are pending. Production
+offset5 used the previously checked arithmetic, not this new implementation.
