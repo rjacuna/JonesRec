@@ -1827,3 +1827,29 @@ The original two scalar primitive coefficient comparisons, their complete
 guards and their finite telescopes remain separate kernel obligations.
 This checkpoint does not assert either terminal finite constraint or
 stable16-to12 reduction, a source color closure, or all-index annihilation.
+
+
+## Actual terminal first finite contractions and cleared transport
+
+An arbitrary row on the actual first source8 now contracts to its seven
+real finite volume integrands plus the genuine child. The volume row keeps
+the literal original shapes and incident mask. On every k1<=n the actual
+negative terminal embedding identifies that row with the two-state first
+integrand. Arbitrary tensor rows on the original terminal16 consequently
+factor through this same true finite source, including the child.
+
+The actual unweighted four-state transport is bound to the expanded
+positive-leaf/negative-node matrix for every natural first index. The
+cleared scalar defect D*w(k1+1)+w(k1) is zero for k1<n and equals w(n) at
+k1=n. For any coefficient row sequence, its actual finite contraction is
+exactly −c(n)[3]*qn(n+1)^2*qn(2n+2) times the genuine child. The endpoint
+weighted matrix is never evaluated. No independently zero source or
+coefficient identity is assumed in these geometry theorems.
+
+Both modules passed scoped default-watchdog builds. The fresh import
+audit checked 12 headlines with standard axioms only; all runs had zero
+swap growth. Fixture:
+fixtures/8_11_terminal_first_finite_cleared_transport_kernel_checkpoint.json.
+The original 71 primitive coefficient comparisons and their complete
+all-natural guards remain separate obligations before the two finite
+terminal source constraints can be concluded. AnnAll remains open.
