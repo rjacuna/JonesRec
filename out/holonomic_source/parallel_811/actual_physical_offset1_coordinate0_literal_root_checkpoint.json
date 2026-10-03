@@ -1,0 +1,19 @@
+{
+  "receipt_sha256": "f5e8611118916e6a0ede6ee4bc4dc92999ff186140c0f9cbb705b60f9bdc0b95",
+  "source_sha256": "7ee4cb0d75572ce37a1f6152ea74640ea7ede8d741b6516dae3c541cba29e6ea",
+  "olean_sha256": "201518c93dc1f5d274b48129b1caf3a5f0f1fdf8e4e7c312ca0bde3c43364d6d",
+  "log_sha256": "ed496edff09889f587327ddc27e777c14fcbd4972e194100db9e6797474c9cbe",
+  "guard_status": {
+    "state": "finished",
+    "pid": 3990,
+    "guardian_pid": 3991,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1018076120,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791063193.390697
+  },
+  "scope": "actual original first-color scalar decomposition, literal witnesses and allNat guards; not full174-source transport or Ann"
+}

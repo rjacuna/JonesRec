@@ -1,0 +1,19 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.62b7ca2a-12fd-485c-bde5-3f8fa4f7365a.status.json
+'JonesRec.Holonomic.PhysicalReductionOffset1BornInteriorCoordinate0.cleared_numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalReductionOffset1BornInteriorCoordinate0.rational_output_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalReductionOffset1BornLowerCoordinate0.cleared_numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalReductionOffset1BornLowerCoordinate0.rational_output_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalReductionOffset1BornUpperCoordinate0.cleared_numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalReductionOffset1BornUpperCoordinate0.rational_output_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

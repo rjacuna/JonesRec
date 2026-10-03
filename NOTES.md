@@ -7110,3 +7110,20 @@ and the completed guarded build. Exporter now admits saved offset1 coords
 0..173; every individual identity still requires its own check. This checkpoint
 is arithmetic only: actual source aliases/guards and all174-row coverage
 remain separate, and no target-closure or all-index Ann claim follows yet.
+
+Coordinate0 portable reduction is now bound to the original first-color
+scalar numerator0_1/denominator0_1. Literal supplied output coefficients0/174
+are kernel-proved to decompose it using actual moment1, with reachable
+original denominator guards. The formal transcendental specialization holds
+for all natural n,k for this scalar; other coordinates retain their own guards.
+Root audited all6 standard-only endpoints, source/compiled-output/log hashes
+and completed watchdog. This is no longer only anonymous arithmetic, but
+does not certify full174-coordinate transport or a source sum vanishing.
+
+Born coordinate0 interior/lower/upper exact numerator identities also now
+pass independent integer replay and kernel checks. Lower is identicallyzero;
+upper retains the nonzero created-box times BornD contribution. Contracted
+zero witness flux is checked before endpoint evaluation because actual M
+entries can have endpoint poles. Never assert entrywise M regularity from
+regularity of its contracted contribution. Source aliases/guards and all11
+Born coordinates remain separate obligations.

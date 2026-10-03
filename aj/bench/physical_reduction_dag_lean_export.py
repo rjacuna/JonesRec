@@ -32,16 +32,27 @@ def main():
         raise FileExistsError('preserve existing source')
     blob = args.artifact.read_bytes()
     data = json.loads(blob)
-    coordinate = data['report']['coordinate']
-    if (data['report']['physical_offset'] != 1 or type(coordinate) is not int or
+    report = data['report']
+    coordinate = report['coordinate']
+    if (report['physical_offset'] != 1 or type(coordinate) is not int or
             not 0 <= coordinate < 174):
         raise ValueError('this exporter handles saved offset1 coordinates0..173')
+    schema = report['schema']
+    if schema == '811.actual.physical.step.reduction.dag.v1':
+        component = ''
+    elif schema == '811.actual.physical.born.reduction.dag.v1':
+        kind = report['kind']
+        if kind not in {'interior', 'lower', 'upper'}:
+            raise ValueError('unknown born component')
+        component = 'Born' + kind.capitalize()
+    else:
+        raise ValueError('unknown physical reduction schema')
     checked = replay(data)
     # Uniform separating degree and carry-free base, independently checked by
     # PolynomialCircuit.check. A singleton modulus needs no primality premise.
     length = max(checked['structural_numerator_degree_bound']) + 1
     base = 2 ** checked['structural_numerator_mass_bits']
-    namespace = f'JonesRec.Holonomic.PhysicalReductionOffset1Coordinate{coordinate}'
+    namespace = f'JonesRec.Holonomic.PhysicalReductionOffset1{component}Coordinate{coordinate}'
     lines = ['import JonesRec.Recon.RationalCircuit',
              f'-- Portable proposal SHA256 {hashlib.sha256(blob).hexdigest()}',
              f'namespace {namespace}', 'set_option maxHeartbeats 0',

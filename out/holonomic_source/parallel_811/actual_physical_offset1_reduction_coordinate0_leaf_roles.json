@@ -1,0 +1,2735 @@
+{
+  "proposal_sha256": "6b2bb84819a9c8d85215ba0f0f996a1ee8407372f835417f52b056a14797bb01",
+  "original_input_pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_parameter_fiber_char0_v_N.sobj",
+      "sha256": "e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset1.sobj",
+      "sha256": "f6d33c930374edc3c02e45a78c8b12c03221aa7b5d99c2b0dff289cc08430165"
+    }
+  ],
+  "leaf_roles": [
+    {
+      "node": 0,
+      "roles": [
+        {
+          "kind": "constant",
+          "value": 0
+        },
+        {
+          "kind": "literal_flux",
+          "index": 0
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 0
+        },
+        {
+          "kind": "literal_flux",
+          "index": 1
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 1
+        },
+        {
+          "kind": "literal_flux",
+          "index": 2
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 2
+        },
+        {
+          "kind": "literal_flux",
+          "index": 3
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 3
+        },
+        {
+          "kind": "literal_flux",
+          "index": 4
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 4
+        },
+        {
+          "kind": "literal_flux",
+          "index": 5
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 5
+        },
+        {
+          "kind": "literal_flux",
+          "index": 6
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 6
+        },
+        {
+          "kind": "literal_flux",
+          "index": 7
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 7
+        },
+        {
+          "kind": "literal_flux",
+          "index": 8
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 8
+        },
+        {
+          "kind": "literal_flux",
+          "index": 9
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 9
+        },
+        {
+          "kind": "literal_flux",
+          "index": 10
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 10
+        },
+        {
+          "kind": "literal_flux",
+          "index": 11
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 11
+        },
+        {
+          "kind": "literal_flux",
+          "index": 12
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 12
+        },
+        {
+          "kind": "literal_flux",
+          "index": 13
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 13
+        },
+        {
+          "kind": "literal_flux",
+          "index": 14
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 14
+        },
+        {
+          "kind": "literal_flux",
+          "index": 15
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 15
+        },
+        {
+          "kind": "literal_flux",
+          "index": 16
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 16
+        },
+        {
+          "kind": "literal_flux",
+          "index": 17
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 17
+        },
+        {
+          "kind": "literal_flux",
+          "index": 18
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 18
+        },
+        {
+          "kind": "literal_flux",
+          "index": 19
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 19
+        },
+        {
+          "kind": "literal_flux",
+          "index": 20
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 20
+        },
+        {
+          "kind": "literal_flux",
+          "index": 21
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 21
+        },
+        {
+          "kind": "literal_flux",
+          "index": 22
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 22
+        },
+        {
+          "kind": "literal_flux",
+          "index": 23
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 23
+        },
+        {
+          "kind": "literal_flux",
+          "index": 24
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 24
+        },
+        {
+          "kind": "literal_flux",
+          "index": 25
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 25
+        },
+        {
+          "kind": "literal_flux",
+          "index": 26
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 26
+        },
+        {
+          "kind": "literal_flux",
+          "index": 27
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 27
+        },
+        {
+          "kind": "literal_flux",
+          "index": 28
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 28
+        },
+        {
+          "kind": "literal_flux",
+          "index": 29
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 29
+        },
+        {
+          "kind": "literal_flux",
+          "index": 30
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 30
+        },
+        {
+          "kind": "literal_flux",
+          "index": 31
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 31
+        },
+        {
+          "kind": "literal_flux",
+          "index": 32
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 32
+        },
+        {
+          "kind": "literal_flux",
+          "index": 33
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 33
+        },
+        {
+          "kind": "literal_flux",
+          "index": 34
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 34
+        },
+        {
+          "kind": "literal_flux",
+          "index": 35
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 35
+        },
+        {
+          "kind": "literal_flux",
+          "index": 36
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 36
+        },
+        {
+          "kind": "literal_flux",
+          "index": 37
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 37
+        },
+        {
+          "kind": "literal_flux",
+          "index": 38
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 38
+        },
+        {
+          "kind": "literal_flux",
+          "index": 39
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 39
+        },
+        {
+          "kind": "literal_flux",
+          "index": 40
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 40
+        },
+        {
+          "kind": "literal_flux",
+          "index": 41
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 41
+        },
+        {
+          "kind": "literal_flux",
+          "index": 42
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 42
+        },
+        {
+          "kind": "literal_flux",
+          "index": 43
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 43
+        },
+        {
+          "kind": "literal_flux",
+          "index": 44
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 44
+        },
+        {
+          "kind": "literal_flux",
+          "index": 45
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 45
+        },
+        {
+          "kind": "literal_flux",
+          "index": 46
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 46
+        },
+        {
+          "kind": "literal_flux",
+          "index": 47
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 47
+        },
+        {
+          "kind": "literal_flux",
+          "index": 48
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 48
+        },
+        {
+          "kind": "literal_flux",
+          "index": 49
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 49
+        },
+        {
+          "kind": "literal_flux",
+          "index": 50
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 50
+        },
+        {
+          "kind": "literal_flux",
+          "index": 51
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 51
+        },
+        {
+          "kind": "literal_flux",
+          "index": 52
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 52
+        },
+        {
+          "kind": "literal_flux",
+          "index": 53
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 53
+        },
+        {
+          "kind": "literal_flux",
+          "index": 54
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 54
+        },
+        {
+          "kind": "literal_flux",
+          "index": 55
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 55
+        },
+        {
+          "kind": "literal_flux",
+          "index": 56
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 56
+        },
+        {
+          "kind": "literal_flux",
+          "index": 57
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 57
+        },
+        {
+          "kind": "literal_flux",
+          "index": 58
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 58
+        },
+        {
+          "kind": "literal_flux",
+          "index": 59
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 59
+        },
+        {
+          "kind": "literal_flux",
+          "index": 60
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 60
+        },
+        {
+          "kind": "literal_flux",
+          "index": 61
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 61
+        },
+        {
+          "kind": "literal_flux",
+          "index": 62
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 62
+        },
+        {
+          "kind": "literal_flux",
+          "index": 63
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 63
+        },
+        {
+          "kind": "literal_flux",
+          "index": 64
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 64
+        },
+        {
+          "kind": "literal_flux",
+          "index": 65
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 65
+        },
+        {
+          "kind": "literal_flux",
+          "index": 66
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 66
+        },
+        {
+          "kind": "literal_flux",
+          "index": 67
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 67
+        },
+        {
+          "kind": "literal_flux",
+          "index": 68
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 68
+        },
+        {
+          "kind": "literal_flux",
+          "index": 69
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 69
+        },
+        {
+          "kind": "literal_flux",
+          "index": 70
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 70
+        },
+        {
+          "kind": "literal_flux",
+          "index": 71
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 71
+        },
+        {
+          "kind": "literal_flux",
+          "index": 72
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 72
+        },
+        {
+          "kind": "literal_flux",
+          "index": 73
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 73
+        },
+        {
+          "kind": "literal_flux",
+          "index": 74
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 74
+        },
+        {
+          "kind": "literal_flux",
+          "index": 75
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 75
+        },
+        {
+          "kind": "literal_flux",
+          "index": 76
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 76
+        },
+        {
+          "kind": "literal_flux",
+          "index": 77
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 77
+        },
+        {
+          "kind": "literal_flux",
+          "index": 78
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 78
+        },
+        {
+          "kind": "literal_flux",
+          "index": 79
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 79
+        },
+        {
+          "kind": "literal_flux",
+          "index": 80
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 80
+        },
+        {
+          "kind": "literal_flux",
+          "index": 81
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 81
+        },
+        {
+          "kind": "literal_flux",
+          "index": 82
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 82
+        },
+        {
+          "kind": "literal_flux",
+          "index": 83
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 83
+        },
+        {
+          "kind": "literal_flux",
+          "index": 84
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 84
+        },
+        {
+          "kind": "literal_flux",
+          "index": 85
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 85
+        },
+        {
+          "kind": "literal_flux",
+          "index": 86
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 86
+        },
+        {
+          "kind": "literal_flux",
+          "index": 87
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 87
+        },
+        {
+          "kind": "literal_flux",
+          "index": 88
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 88
+        },
+        {
+          "kind": "literal_flux",
+          "index": 89
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 89
+        },
+        {
+          "kind": "literal_flux",
+          "index": 90
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 90
+        },
+        {
+          "kind": "literal_flux",
+          "index": 91
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 91
+        },
+        {
+          "kind": "literal_flux",
+          "index": 92
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 92
+        },
+        {
+          "kind": "literal_flux",
+          "index": 93
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 93
+        },
+        {
+          "kind": "literal_flux",
+          "index": 94
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 94
+        },
+        {
+          "kind": "literal_flux",
+          "index": 95
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 95
+        },
+        {
+          "kind": "literal_flux",
+          "index": 96
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 96
+        },
+        {
+          "kind": "literal_flux",
+          "index": 97
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 97
+        },
+        {
+          "kind": "literal_flux",
+          "index": 98
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 98
+        },
+        {
+          "kind": "literal_flux",
+          "index": 99
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 99
+        },
+        {
+          "kind": "literal_flux",
+          "index": 100
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 100
+        },
+        {
+          "kind": "literal_flux",
+          "index": 101
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 101
+        },
+        {
+          "kind": "literal_flux",
+          "index": 102
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 102
+        },
+        {
+          "kind": "literal_flux",
+          "index": 103
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 103
+        },
+        {
+          "kind": "literal_flux",
+          "index": 104
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 104
+        },
+        {
+          "kind": "literal_flux",
+          "index": 105
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 105
+        },
+        {
+          "kind": "literal_flux",
+          "index": 106
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 106
+        },
+        {
+          "kind": "literal_flux",
+          "index": 107
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 107
+        },
+        {
+          "kind": "literal_flux",
+          "index": 108
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 108
+        },
+        {
+          "kind": "literal_flux",
+          "index": 109
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 109
+        },
+        {
+          "kind": "literal_flux",
+          "index": 110
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 110
+        },
+        {
+          "kind": "literal_flux",
+          "index": 111
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 111
+        },
+        {
+          "kind": "literal_flux",
+          "index": 112
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 112
+        },
+        {
+          "kind": "literal_flux",
+          "index": 113
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 113
+        },
+        {
+          "kind": "literal_flux",
+          "index": 114
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 114
+        },
+        {
+          "kind": "literal_flux",
+          "index": 115
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 115
+        },
+        {
+          "kind": "literal_flux",
+          "index": 116
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 116
+        },
+        {
+          "kind": "literal_flux",
+          "index": 117
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 117
+        },
+        {
+          "kind": "literal_flux",
+          "index": 118
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 118
+        },
+        {
+          "kind": "literal_flux",
+          "index": 119
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 119
+        },
+        {
+          "kind": "literal_flux",
+          "index": 120
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 120
+        },
+        {
+          "kind": "literal_flux",
+          "index": 121
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 121
+        },
+        {
+          "kind": "literal_flux",
+          "index": 122
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 122
+        },
+        {
+          "kind": "literal_flux",
+          "index": 123
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 123
+        },
+        {
+          "kind": "literal_flux",
+          "index": 124
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 124
+        },
+        {
+          "kind": "literal_flux",
+          "index": 125
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 125
+        },
+        {
+          "kind": "literal_flux",
+          "index": 126
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 126
+        },
+        {
+          "kind": "literal_flux",
+          "index": 127
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 127
+        },
+        {
+          "kind": "literal_flux",
+          "index": 128
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 128
+        },
+        {
+          "kind": "literal_flux",
+          "index": 129
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 129
+        },
+        {
+          "kind": "literal_flux",
+          "index": 130
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 130
+        },
+        {
+          "kind": "literal_flux",
+          "index": 131
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 131
+        },
+        {
+          "kind": "literal_flux",
+          "index": 132
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 132
+        },
+        {
+          "kind": "literal_flux",
+          "index": 133
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 133
+        },
+        {
+          "kind": "literal_flux",
+          "index": 134
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 134
+        },
+        {
+          "kind": "literal_flux",
+          "index": 135
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 135
+        },
+        {
+          "kind": "literal_flux",
+          "index": 136
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 136
+        },
+        {
+          "kind": "literal_flux",
+          "index": 137
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 137
+        },
+        {
+          "kind": "literal_flux",
+          "index": 138
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 138
+        },
+        {
+          "kind": "literal_flux",
+          "index": 139
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 139
+        },
+        {
+          "kind": "literal_flux",
+          "index": 140
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 140
+        },
+        {
+          "kind": "literal_flux",
+          "index": 141
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 141
+        },
+        {
+          "kind": "literal_flux",
+          "index": 142
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 142
+        },
+        {
+          "kind": "literal_flux",
+          "index": 143
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 143
+        },
+        {
+          "kind": "literal_flux",
+          "index": 144
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 144
+        },
+        {
+          "kind": "literal_flux",
+          "index": 145
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 145
+        },
+        {
+          "kind": "literal_flux",
+          "index": 146
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 146
+        },
+        {
+          "kind": "literal_flux",
+          "index": 147
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 147
+        },
+        {
+          "kind": "literal_flux",
+          "index": 148
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 148
+        },
+        {
+          "kind": "literal_flux",
+          "index": 149
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 149
+        },
+        {
+          "kind": "literal_flux",
+          "index": 150
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 150
+        },
+        {
+          "kind": "literal_flux",
+          "index": 151
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 151
+        },
+        {
+          "kind": "literal_flux",
+          "index": 152
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 152
+        },
+        {
+          "kind": "literal_flux",
+          "index": 153
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 153
+        },
+        {
+          "kind": "literal_flux",
+          "index": 154
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 154
+        },
+        {
+          "kind": "literal_flux",
+          "index": 155
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 155
+        },
+        {
+          "kind": "literal_flux",
+          "index": 156
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 156
+        },
+        {
+          "kind": "literal_flux",
+          "index": 157
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 157
+        },
+        {
+          "kind": "literal_flux",
+          "index": 158
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 158
+        },
+        {
+          "kind": "literal_flux",
+          "index": 159
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 159
+        },
+        {
+          "kind": "literal_flux",
+          "index": 160
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 160
+        },
+        {
+          "kind": "literal_flux",
+          "index": 161
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 161
+        },
+        {
+          "kind": "literal_flux",
+          "index": 162
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 162
+        },
+        {
+          "kind": "literal_flux",
+          "index": 163
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 163
+        },
+        {
+          "kind": "literal_flux",
+          "index": 164
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 164
+        },
+        {
+          "kind": "literal_flux",
+          "index": 165
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 165
+        },
+        {
+          "kind": "literal_flux",
+          "index": 166
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 166
+        },
+        {
+          "kind": "literal_flux",
+          "index": 167
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 167
+        },
+        {
+          "kind": "literal_flux",
+          "index": 168
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 168
+        },
+        {
+          "kind": "literal_flux",
+          "index": 169
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 169
+        },
+        {
+          "kind": "literal_flux",
+          "index": 170
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 170
+        },
+        {
+          "kind": "literal_flux",
+          "index": 171
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 171
+        },
+        {
+          "kind": "literal_flux",
+          "index": 172
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 172
+        },
+        {
+          "kind": "literal_flux",
+          "index": 173
+        },
+        {
+          "kind": "shifted_literal_flux",
+          "index": 173
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 348
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 522
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 696
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 870
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1044
+        },
+        {
+          "kind": "frame_old",
+          "row": 0,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1045
+        },
+        {
+          "kind": "frame_old",
+          "row": 1,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1046
+        },
+        {
+          "kind": "frame_old",
+          "row": 2,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1047
+        },
+        {
+          "kind": "frame_old",
+          "row": 3,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1048
+        },
+        {
+          "kind": "frame_old",
+          "row": 4,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1049
+        },
+        {
+          "kind": "frame_old",
+          "row": 5,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1050
+        },
+        {
+          "kind": "frame_old",
+          "row": 6,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1051
+        },
+        {
+          "kind": "frame_old",
+          "row": 7,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1052
+        },
+        {
+          "kind": "frame_old",
+          "row": 8,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1053
+        },
+        {
+          "kind": "frame_old",
+          "row": 9,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1054
+        },
+        {
+          "kind": "frame_old",
+          "row": 10,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1055
+        },
+        {
+          "kind": "frame_old",
+          "row": 11,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1056
+        },
+        {
+          "kind": "future_old",
+          "row": 0,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1057
+        },
+        {
+          "kind": "future_old",
+          "row": 1,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1058
+        },
+        {
+          "kind": "future_old",
+          "row": 2,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1059
+        },
+        {
+          "kind": "future_old",
+          "row": 3,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1060
+        },
+        {
+          "kind": "future_old",
+          "row": 4,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1061
+        },
+        {
+          "kind": "future_old",
+          "row": 5,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1062
+        },
+        {
+          "kind": "future_old",
+          "row": 6,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1063
+        },
+        {
+          "kind": "future_old",
+          "row": 7,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1064
+        },
+        {
+          "kind": "future_old",
+          "row": 8,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1065
+        },
+        {
+          "kind": "future_old",
+          "row": 9,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1066
+        },
+        {
+          "kind": "future_old",
+          "row": 10,
+          "column": 0
+        },
+        {
+          "kind": "literal_output_coefficient",
+          "index": 1067
+        },
+        {
+          "kind": "future_old",
+          "row": 11,
+          "column": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 1,
+      "roles": [
+        {
+          "kind": "actual_core_matrix",
+          "row": 0,
+          "column": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            10,
+            6,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            10,
+            4,
+            3
+          ],
+          -1
+        ],
+        [
+          [
+            8,
+            6,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            8,
+            4,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            6,
+            6,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            6,
+            4,
+            1
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 2,
+      "roles": [
+        {
+          "kind": "actual_core_matrix",
+          "row": 1,
+          "column": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            6,
+            4,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            6,
+            2,
+            3
+          ],
+          -1
+        ],
+        [
+          [
+            4,
+            4,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            4,
+            2,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            2,
+            4,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            2,
+            1
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 3,
+      "roles": [
+        {
+          "kind": "actual_core_matrix",
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            6,
+            4,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            6,
+            2,
+            3
+          ],
+          -1
+        ],
+        [
+          [
+            4,
+            4,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            4,
+            2,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            2,
+            4,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            2,
+            1
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 4,
+      "roles": [
+        {
+          "kind": "actual_core_matrix",
+          "row": 7,
+          "column": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            4,
+            2,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            0,
+            3
+          ],
+          -1
+        ],
+        [
+          [
+            2,
+            2,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            2,
+            0,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            0,
+            2,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 5,
+      "roles": [
+        {
+          "kind": "actual_core_matrix",
+          "row": 27,
+          "column": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            8,
+            6,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            8,
+            4,
+            3
+          ],
+          -1
+        ],
+        [
+          [
+            6,
+            6,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            6,
+            4,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            4,
+            6,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            4,
+            1
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 6,
+      "roles": [
+        {
+          "kind": "actual_core_matrix",
+          "row": 29,
+          "column": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            4,
+            4,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            2,
+            3
+          ],
+          -1
+        ],
+        [
+          [
+            2,
+            4,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            2,
+            2,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            0,
+            4,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            2,
+            1
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 7,
+      "roles": [
+        {
+          "kind": "actual_core_matrix",
+          "row": 43,
+          "column": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            6,
+            6,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            6,
+            4,
+            3
+          ],
+          -1
+        ],
+        [
+          [
+            4,
+            6,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            4,
+            4,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            2,
+            6,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            4,
+            1
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 8,
+      "roles": [
+        {
+          "kind": "actual_core_matrix",
+          "row": 45,
+          "column": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            4,
+            4,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            2,
+            3
+          ],
+          -1
+        ],
+        [
+          [
+            2,
+            4,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            2,
+            2,
+            2
+          ],
+          2
+        ],
+        [
+          [
+            0,
+            4,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            2,
+            1
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 9,
+      "roles": [
+        {
+          "kind": "actual_normalized_leaf_R"
+        }
+      ],
+      "denominator": [
+        [
+          [
+            6,
+            4,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            4,
+            2,
+            2
+          ],
+          -1
+        ],
+        [
+          [
+            2,
+            2,
+            0
+          ],
+          -1
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 10,
+      "roles": [
+        {
+          "kind": "literal_output_coefficient",
+          "index": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            18,
+            12,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            14,
+            10,
+            0
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 11,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 13,
+      "roles": [
+        {
+          "kind": "literal_output_coefficient",
+          "index": 174
+        }
+      ],
+      "denominator": [
+        [
+          [
+            22,
+            14,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            18,
+            12,
+            0
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 14,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 1
+        }
+      ],
+      "denominator": [
+        [
+          [
+            4,
+            2,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 16,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 2
+        }
+      ],
+      "denominator": [
+        [
+          [
+            2,
+            0,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 17,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 3
+        }
+      ],
+      "denominator": [
+        [
+          [
+            4,
+            0,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            0,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 18,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 4
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 19,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 6
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 20,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 5
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            2
+          ],
+          4
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          -4
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 21,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 7
+        }
+      ],
+      "denominator": [
+        [
+          [
+            2,
+            2,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 22,
+      "roles": [
+        {
+          "kind": "literal_input_row",
+          "index": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            18,
+            12,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            14,
+            10,
+            1
+          ],
+          -1
+        ],
+        [
+          [
+            14,
+            10,
+            0
+          ],
+          -1
+        ],
+        [
+          [
+            10,
+            8,
+            0
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 23,
+      "roles": [
+        {
+          "kind": "constant",
+          "value": -1
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    }
+  ],
+  "all_leaf_roles_bound": true,
+  "actual_shape_roles": [
+    {
+      "node": 11,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 0
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 14,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 1
+        }
+      ],
+      "denominator": [
+        [
+          [
+            4,
+            2,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 16,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 2
+        }
+      ],
+      "denominator": [
+        [
+          [
+            2,
+            0,
+            1
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 17,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 3
+        }
+      ],
+      "denominator": [
+        [
+          [
+            4,
+            0,
+            2
+          ],
+          1
+        ],
+        [
+          [
+            2,
+            0,
+            1
+          ],
+          -2
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 18,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 4
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          -1
+        ]
+      ]
+    },
+    {
+      "node": 19,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 6
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 20,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 5
+        }
+      ],
+      "denominator": [
+        [
+          [
+            0,
+            0,
+            2
+          ],
+          4
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          -4
+        ],
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          1
+        ]
+      ]
+    },
+    {
+      "node": 21,
+      "roles": [
+        {
+          "kind": "actual_shape",
+          "index": 7
+        }
+      ],
+      "denominator": [
+        [
+          [
+            2,
+            2,
+            0
+          ],
+          1
+        ],
+        [
+          [
+            0,
+            0,
+            1
+          ],
+          -1
+        ]
+      ]
+    }
+  ],
+  "literal_witnesses_untrusted": true,
+  "requires_each_original_denominator_nonzero": true,
+  "kernel_bound": false,
+  "ann_all_proved": false
+}

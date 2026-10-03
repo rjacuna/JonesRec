@@ -1,0 +1,24 @@
+{
+  "status": "portable_exact_integer_reduction_identity_replayed",
+  "nodes": 9,
+  "output": 8,
+  "structural_numerator_degree_bound": [
+    78,
+    40,
+    0
+  ],
+  "structural_numerator_mass_bits": 13,
+  "structural_denominator_degree_bound": [
+    89,
+    48,
+    0
+  ],
+  "structural_denominator_mass_bits": 12,
+  "exact_denominator_terms": 86,
+  "cleared_numerator_zero": true,
+  "original_denominator_guards_required": true,
+  "source_leaves_kernel_bound": false,
+  "source_relation_kernel_proved": false,
+  "ann_all_proved": false,
+  "artifact_sha256": "c5ed703b5886ee55c03c9ad9c201352ba643f8f9b7d0222fe512bb87efa55d14"
+}
