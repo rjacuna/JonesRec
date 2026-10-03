@@ -1,0 +1,26 @@
+{
+  "schema": "JonesRec.born23.coefficient.moments.kernel.checkpoint.v1",
+  "module_sha256": {
+    "lean/JonesRec/Holonomic/Born23CoefficientRecipes811.lean": "527028f207d4dbf9ef02cbdafc91b061901085a261c8783297a47ffff170431c",
+    "lean/JonesRec/Holonomic/Born23CoefficientMoments811.lean": "328df31502f73a72963681518f00bdb2f26e782c347a40a0e11aaa3679de3779",
+    "lean/JonesRec/Holonomic/Born23CoefficientSquare811.lean": "185a7d7d0b5be566fa32ea19b9c7dc54f4315f5295bbb8631077b0ce20e0fef2"
+  },
+  "scalar_source_sha256": "59d1ecf52e520f34e33d73800b889a8883b713992ba0be85a31372e158a03cf8",
+  "lower_source_sha256": "95fe7bb56dd53014a953fc0e4e051262c1628e7b3f8a8a7c6fbe788468d3f97e",
+  "kernel_checked_original_cross_identities": 10,
+  "fresh_imported_theorem_audits": 22,
+  "all_audits_standard_only": true,
+  "guarded_umbrella_build_passed": true,
+  "moment_peak_physical_footprint_bytes": 1345149984,
+  "square_peak_physical_footprint_bytes": 1221860696,
+  "added_swap_bytes": 0,
+  "original_term8_nonzero_component_index_independent": true,
+  "original_term14_nonzero_components_index_independent": true,
+  "original_term17_simple_pole_binding": true,
+  "original_term18_lower_square_binding": true,
+  "original_term2_and_term4_flux_matrix_binding": false,
+  "complete_color_row_assembly": false,
+  "coupled_third_source_cancelled": false,
+  "raw_ahat_payload_kernel_checked": false,
+  "ann_all_proved": false
+}

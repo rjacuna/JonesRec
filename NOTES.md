@@ -3923,3 +3923,28 @@ footprint with no added swap. The kernel checkpoint records source/module
 hashes and explicitly leaves the color coefficient assembly, coupled final
 source cancellation, raw Ahat payload check and all-index AhatJ=0 unfinished.
 No release/version tag is added for this partial checkpoint.
+
+### Original incident coefficient moments (2026-10-03)
+
+Born23CoefficientRecipes selects the original nineteen-term scalar fractions,
+proving the source term and flux term bindings directly. CoefficientMoments
+checks seven original-circuit cross products: the sole nonzero term-eight
+component and three term-fourteen components are independent of X1; each
+term-seventeen component times(v²X1−1) equals its value at X1=1 times(v²−1).
+Rational comparisons discharge original denominator hypotheses using the
+proved source regularity at X1 and at1. These are characteristic-zero symbolic
+identities; no sequence values or periodic modular-index samples are used.
+
+CoefficientSquare checks three further original-circuit cross products against
+the retained original lower coefficient-twelve circuits. It proves each
+term-eighteen component times(v²X1−1)² equals−squareCoefficient*v⁴, where
+squareCoefficient is already bound to the actual finite-source lower moment.
+The original lower fractions retain their cancelling factors and are bound by
+the earlier independent readback audit.
+
+Both generators reproduce the checked module bytes. Twenty-two fresh imported
+theorem audits use only standard axioms; the guarded umbrella passes9243jobs.
+The moment/square checks peak at1.345/1.222GB with no added swap. The checkpoint
+leaves term-two/term-four flux-matrix comparisons and complete color assembly
+open, as well as the coupled third-source cancellation, raw Ahat payload check
+and all-index AhatJ=0 theorem. No release/version tag is added.

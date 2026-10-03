@@ -464,6 +464,9 @@ import JonesRec.Holonomic.Born23FluxTransport811
 import JonesRec.Holonomic.Born23LowerCancellation811
 import JonesRec.Holonomic.Born23IndexRational811
 import JonesRec.Holonomic.Born23ScalarGuards811
+import JonesRec.Holonomic.Born23CoefficientRecipes811
+import JonesRec.Holonomic.Born23CoefficientMoments811
+import JonesRec.Holonomic.Born23CoefficientSquare811
 import JonesRec.Holonomic.SourceCurvature
 import JonesRec.Recon.LaurentOperatorPayload
 import JonesRec.Holonomic.OrderedColorSource811
