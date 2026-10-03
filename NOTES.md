@@ -7557,3 +7557,7 @@ equals the full174 oldContribution finite sum for every natural n and
 every frame/future profile. All three endpoints use standard axioms only;
 source/olean/successful log/finished guard pinned. No desired-zero or Ann
 premise; physical color Crow identity still remains to bind separately.
+
+Checked source1319 scalar readout and local08 cancelled-DAG assembly
+are integrated; single guarded compiled-o umbrella check passed exit0.
+Successful source/olean/log/finished status preserved.
