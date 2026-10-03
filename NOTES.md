@@ -7009,3 +7009,12 @@ germ. No table/zero-recurrence/desiredAnn assumption supplies the window.
 Root rehashed source/output and all3 clean standard-only audit endpoints.
 This closes the actual residual rejection witness, not Ahat Ann, coverage
 or fullminimality. Lean1.34.0 / solver1.33.0 remain unchanged.
+
+The actual raising, fullparallel and mixedcoupon readouts are now bound
+unconditionally to the literal complete actualCoupled174 coordinate0 sums.
+Root rehashed source/output and all3 standard-only endpoints. Generic
+peripheral clearing factors are also kernel proved nonzero at everyNat,
+including the bottomcolor; raw13 denominator clearing loses no values.
+These are scalar readout/guard proofs, not source matrix conjugacy or
+source-zero identities. The mixed-color embedding gap remains until the
+actual coefficient/source relations and symbolic target closure areproved.

@@ -1,0 +1,25 @@
+{
+  "schema": "skein-811-peripheral-source-readout-lean-receipt-v1",
+  "checked_modules": [
+    "JonesRec.Skein.K811PeripheralSourceReadout"
+  ],
+  "batch_exit": 0,
+  "individual_lean_exit": 0,
+  "standard_axioms_only": true,
+  "log": "/tmp/skein_811_peripheral_source_gate1.log",
+  "sources": [
+    {
+      "path": "lean/JonesRec/Skein/K811PeripheralSourceReadout.lean",
+      "bytes": 3287,
+      "sha256": "0562f2a59fc4d9772e37ea4502df81660a4895f5d1fdea6f6fe3fb5a6d3f9761"
+    }
+  ],
+  "oleans": [
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PeripheralSourceReadout.olean",
+      "bytes": 38568,
+      "sha256": "ab5963316ff56b562db9d4558c6f1eb899bff1b2b9e45db793a07b57066753b0"
+    }
+  ],
+  "explicit_annihilation_claim": false
+}
