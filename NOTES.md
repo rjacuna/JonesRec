@@ -5619,3 +5619,13 @@ passed8794 jobs and standard-only audits. The expanded umbrella integration
 is still queued behind the live guarded class6 check. No large-orbit
 irreducibility, full target closure, Ann theorem, or final minimality is
 claimed by this checkpoint, and versions remain Lean1.34.0/solver1.33.0.
+
+The bounded char0 continuation coordinator is now waiting on the observed
+initializer PID82928, bound to its process start time and exact command.
+After a successful hash-checked fiber receipt it will run only the first
+two physical readouts, each as a separate guarded job. It rejects orphan
+artifacts and any previous failed-step log rather than retrying. A small
+independent receipt test accepted a valid receipt and rejected three
+mutations (wrong offset, changed artifact, and an unsupported Ann claim).
+The arithmetic jobs remain queued; this coordinator result is operational
+validation, not an annihilation certificate.
