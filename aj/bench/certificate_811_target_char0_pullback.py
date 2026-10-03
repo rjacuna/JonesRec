@@ -46,7 +46,7 @@ def main():
         print(json.dumps(dict(stage='original_inputs_loaded', seconds=time.perf_counter()-started)), flush=True)
         fiber = ActualFiber(data, 2, coefficient_field=F, parameter_v=v, parameter_N=N)
         report = dict(status='exact_char0_physical_fiber', coefficient_field='QQ(v,N)',
-            inputs=data.fingerprints, ann_all_proved=False,
+            inputs=[origin(path) for path in data.paths], ann_all_proved=False,
             seconds=time.perf_counter()-started)
         atomic_save(CACHE, dict(fiber_fields={k: value for k, value in fiber.__dict__.items()
             if k not in ['data', 'born']}, born_fields={k: value for k, value in fiber.born.__dict__.items()
