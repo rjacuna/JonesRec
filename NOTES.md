@@ -7548,3 +7548,12 @@ is5/17 local classes; actual44/source and literal Crow alias binding remain
 open. Exporter supports rational units without discarded guard factors.
 Inactive compressed moment banks2/3/5 are also kernel-proved literal zero
 for all174 slots, without a field assumption.
+
+Literal all174 scalar old-box reduction is now kernel-bound to the actual
+certificate source layout: ordinaryRow uses the original six×174 moment
+order, serializedRow pads the remaining24+251 coordinates by zero.
+actual_serialized_readout proves its dot product with actual source1319
+equals the full174 oldContribution finite sum for every natural n and
+every frame/future profile. All three endpoints use standard axioms only;
+source/olean/successful log/finished guard pinned. No desired-zero or Ann
+premise; physical color Crow identity still remains to bind separately.
