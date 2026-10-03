@@ -7418,3 +7418,9 @@ of20 corresponding actualCoupled174 finite-source coordinates, retaining
 all oldbox endpoints and independently proved original guards. Four endpoints
 pass standard axioms only. Actual C174-channel transport still remains open;
 class aliases alone do not supply that source color identity.
+
+Actual core22 finite laws/support, small R quotient-source pilot, all32
+literal class aliases and20 actual class2 source reducers are integrated
+in the verified umbrella. One serialized compiled-o Lean process passed
+exit0; durable log/source/olean/terminal guard retained. Final annihilation
+and complete minimality remain open.

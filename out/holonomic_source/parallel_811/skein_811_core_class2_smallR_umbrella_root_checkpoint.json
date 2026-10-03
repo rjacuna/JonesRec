@@ -1,0 +1,25 @@
+{
+  "schema": "811.core.class2.smallR.umbrella.root.checkpoint.v1",
+  "exit_code": 0,
+  "guard": {
+    "state": "finished",
+    "pid": 30248,
+    "guardian_pid": 30249,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1241544008,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791065750.945379
+  },
+  "files": {
+    "lean/JonesRec.lean": "98b7c25a23d5f827f74588839a5f9e998113c41b963996416b7fa82aa4e904e1",
+    "lean/.lake/build/lib/lean/JonesRec.olean": "f862855b5c45309e3a0d7c233d840af273aaf2166628f7546094d257379336fb",
+    "out/holonomic_source/parallel_811/skein_811_core_class2_smallR_umbrella_root_checked.log": "4aea6cba244101aebe6cd30d8a2de373899b2366a23522481d5b047a6e9131fc"
+  },
+  "actual_C174_source_bridge_proved": false,
+  "full_source_reduce_enabled": false,
+  "ann_all_proved": false,
+  "minimality_complete": false
+}
