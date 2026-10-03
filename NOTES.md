@@ -7179,3 +7179,14 @@ mutations reject (unit,power,coefficient,missing leaf,changed denominator).
 Unused Y−N² pole remains in the preserved original inventory but is not an
 obligation for these reduced expressions. Nonvanishing/allNat guards remain
 separate Lean proofs; factorization replay alone never supplies them.
+
+Born coordinate0 original reachable denominator guards and circuit regularity
+now pass Lean. Eleven literal denominator aliases retain original factors;
+transcendence proves nonvanishing for all natural n,k. The interior/lower/upper
+RationalCircuit.Regular facts use exactly their reachable leaves, excluding
+unreachable matrix poles. Root added allNat output_zero_at for each of the
+three previously checked circuits; seventeen printed endpoints have only
+standard axioms. Root rehashed sources/oleans/logs and completed watchdogs.
+These exact original-domain arithmetic identities still require concrete
+created-box/Born transport source aliases before asserting source recurrence
+or all-index Jones annihilation. No desired source-zero premise is assumed.

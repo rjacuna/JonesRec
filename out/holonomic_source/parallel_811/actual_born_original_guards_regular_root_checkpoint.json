@@ -1,0 +1,63 @@
+{
+  "records": [
+    {
+      "module": "PhysicalReductionOffset1BornOriginalGuards811",
+      "source_sha256": "832543b85f0d5a6f3c8d325bfc3f5c96e4bec9cf10e3c79086ee32ebfe9ba743",
+      "olean_sha256": "167d39d9b5e4610aefa4705cd203edbe9a607b50b8a5ef445dd2a459e8351809",
+      "log_sha256": "5a1a7399943645b9777049f1d61886be7dbd8a1a66ce6c2b0ea99f34171fc9b0",
+      "guard_status": {
+        "state": "finished",
+        "pid": 9406,
+        "guardian_pid": 9408,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 1026201216,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063631.90448
+      },
+      "audited_theorems": [
+        "interiorDenominator3_ne_at",
+        "interiorDenominator4_ne_at",
+        "interiorDenominator7_ne_at",
+        "interiorDenominator8_ne_at",
+        "interiorDenominator13_ne_at",
+        "interiorDenominator14_ne_at",
+        "lowerDenominator0_ne_at",
+        "upperDenominator1_ne_at",
+        "upperDenominator2_ne_at",
+        "upperDenominator5_ne_at",
+        "upperDenominator6_ne_at"
+      ]
+    },
+    {
+      "module": "PhysicalReductionOffset1BornRegular811",
+      "source_sha256": "925cf0092e78ac61340e95037cc0b2d190140e5a9eff7627532ed36b0715e5cc",
+      "olean_sha256": "c58aa60cf8cbee5ff74fdc62116efa44c53f97aef56c2584904026bac2fa368d",
+      "log_sha256": "1e065989caa6e2bfc900b3c4f45af0a839a76327159715e394e5791b9db7fdcb",
+      "guard_status": {
+        "state": "finished",
+        "pid": 10330,
+        "guardian_pid": 10331,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 989370560,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063715.090919
+      },
+      "audited_theorems": [
+        "interior_regular_at",
+        "lower_regular_at",
+        "upper_regular_at",
+        "interior_output_zero_at",
+        "lower_output_zero_at",
+        "upper_output_zero_at"
+      ]
+    }
+  ],
+  "receipt_sha256": "63ea3a6e446a73fa95940936b8fb2bf5a9b6ae30f2560b0eefdf992b0bc12351",
+  "scope": "allNat original reachable denominator guards and exact three circuit zeros; source created-box/transport aliases and full closure remain open"
+}
