@@ -1350,3 +1350,31 @@ This is a finite Fp diagnostic for n2→n3. The complete1068-row batch,
 born3 remaining-index forcing closure, characteristic-zero color system,
 stable submodule containing the fixed raw target, initial specialization
 kernel certificates and AnnAll remain open. All457100 raw rows are fixed.
+
+### Original first-K2 flux through the true first endpoint
+
+`FirstK2Flux811` and `FirstK2FluxBinding811` bind the two retained
+nonzero first-axis primitive rows (original incident0/5) to their actual
+finite weighted channel flux. The literal b/bs/c numerator/denominator
+pairs are retained from export
+`actual_integrated_first_k2_two_incident_flux_factors.json`, SHA256
+`a34a216b9449668df89ad7ed6236008cb0f983a9b76b1ead97a2231a140391b7`.
+An independent decoder matches all twelve original polynomials, plus the
+six raw b term5 polynomials from the immutable scalar snapshot.
+
+The divided flux is regular at k1=n. Its incident support is [0,1] for
+row0 and [2] for row5, so the actual top-top endpoint defect is zero by
+support before any endpoint division. The concrete finite canonical flux
+sum equals minus its true lower value; the future flux is literally zero.
+No first-interior nonzero premise, source independence, or annihilation
+premise enters that actual all-natural finite law. Original raw preproduct
+guards remain strict-only; canceled fraction guard proofs do not claim
+those raw guards are nonzero at k1=n.
+
+The scoped guarded build and fresh import audit pass all 33 headlines with
+only propext, Classical.choice and Quot.sound. Peak guarded build
+footprint was 1,729,502,672 bytes with no additional swap. The remaining
+eight original volume rows still need coefficient, lower-cancellation and
+rank-four actual-source assembly before full source44 k2 transport closes.
+The checkpoint fixture is
+`fixtures/8_11_first_k2_flux_kernel_checkpoint.json`; AnnAll remains open.
