@@ -7101,3 +7101,12 @@ not its action vanishing in the knot module. Even algebraic zero equivalence
 is not a claim that either operator is zero; the knot relation remains open.
 Reuse existing TL/Faithful.tensorIso and SixJTensor recoupling instead of
 rebuilding a skein-to-6j equivalence.
+
+Saved offset1 coordinate1 now passes independent portable integer replay and
+compiled-o kernel arithmetic checking. Its27-node graph differs from coord0,
+with the same degree49/base128 carry-free proof bounds. Original cache and
+saved-row hashes are unchanged. Root checked both standard-only endpoints
+and the completed guarded build. Exporter now admits saved offset1 coords
+0..173; every individual identity still requires its own check. This checkpoint
+is arithmetic only: actual source aliases/guards and all174-row coverage
+remain separate, and no target-closure or all-index Ann claim follows yet.

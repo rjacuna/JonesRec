@@ -32,14 +32,16 @@ def main():
         raise FileExistsError('preserve existing source')
     blob = args.artifact.read_bytes()
     data = json.loads(blob)
-    if data['report']['physical_offset'] != 1 or data['report']['coordinate'] != 0:
-        raise ValueError('this pilot namespace is restricted to offset1 coordinate0')
+    coordinate = data['report']['coordinate']
+    if (data['report']['physical_offset'] != 1 or type(coordinate) is not int or
+            not 0 <= coordinate < 174):
+        raise ValueError('this exporter handles saved offset1 coordinates0..173')
     checked = replay(data)
     # Uniform separating degree and carry-free base, independently checked by
     # PolynomialCircuit.check. A singleton modulus needs no primality premise.
     length = max(checked['structural_numerator_degree_bound']) + 1
     base = 2 ** checked['structural_numerator_mass_bits']
-    namespace = 'JonesRec.Holonomic.PhysicalReductionOffset1Coordinate0'
+    namespace = f'JonesRec.Holonomic.PhysicalReductionOffset1Coordinate{coordinate}'
     lines = ['import JonesRec.Recon.RationalCircuit',
              f'-- Portable proposal SHA256 {hashlib.sha256(blob).hexdigest()}',
              f'namespace {namespace}', 'set_option maxHeartbeats 0',

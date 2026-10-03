@@ -1,0 +1,39 @@
+{
+  "status": "coordinate1_symbolic_arithmetic_kernel_checked",
+  "artifact_sha256": "bc5cefb92e2a7249a995ad412427ffe000fb080c3363263d39a69c312ce6f414",
+  "replay_sha256": "69c3850192c6a4d0b55643b6caec89202c4be6c3a3e2b287a77d26a2473c9fb9",
+  "source_sha256": "58b1fdb469d334d2c46488446faeb8349bdbaf29ff198882b54bccd5c909b6b1",
+  "olean_sha256": "cddb8c3ed564cdbfa7bad3a009ca52ebe83071dd086a8f679c3924cec21a252f",
+  "log_sha256": "aeabc8eb8267a8755ec434bffaa3079bbc5455fad9754536ebb1df914a4b97ad",
+  "original_inputs": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_raw9_parameter_fiber_char0_v_N.sobj",
+      "sha256": "e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset1.sobj",
+      "sha256": "f6d33c930374edc3c02e45a78c8b12c03221aa7b5d99c2b0dff289cc08430165"
+    }
+  ],
+  "guard_status": {
+    "state": "finished",
+    "pid": 2309,
+    "guardian_pid": 2310,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 970362384,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791063084.927789
+  },
+  "separating_degree": 49,
+  "carry_free_base": 128,
+  "moduli": [
+    128
+  ],
+  "actual_source_leaves_bound": false,
+  "actual_domain_guards_bound": false,
+  "source_relation_kernel_proved": false,
+  "ann_all_proved": false
+}
