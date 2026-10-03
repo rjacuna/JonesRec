@@ -2161,6 +2161,48 @@ This checkpoint neither assumes source zero nor closes the raw target.
 The raw457100-row Ahat SHA remains519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41;
 all-index annihilation remains unproved.
 
+## Original terminal12 recovery coefficient readback
+
+The actual all-natural lower self/child source theorem is now kernel-proved
+by the helper's1fc9268 checkpoint, bypassing the unfinished original row3
+color law. Its finite-weight/moment lifts and raw target closure remain
+separate from that genuine source identity.
+
+An independent lightweight Python Fraction replay now compares the stored
+original terminal44x12 image with the kernel-proved canonical recovery.
+Original actual_integrated_terminal_constraint.json SHA:
+a4f40d477c5be2f0784a8ed574e89a7f4e82ef6c2d9f89a19846357b78a13432.
+Its variables remain[v,N,X2,X3]; every X2 exponent in the physical image
+is zero, while X3 remains the actual third square. Retained source44
+selectors are[4,5,8,9,20,21,24,25,28,29,40,41].
+
+All528 original Et44x12 entries equal the pinned original point44x16
+matrix times canonical recovery16x12. All192 canonical recovery entries
+also equal the stored elimination matrix. Recovery uses original71
+coefficients66..70 at literal X1=1 and unit64=1; the retained first8
+coordinates are[1,2,4,5,6,7]. Original Et has96 nonzero entries and432
+zeros, point44x16 has68 nonzero entries, and recovery has24. Every original
+stored denominator unit/factor multiplicity is retained and multiplied
+back independently. Nineteen coefficient/selector mutations are rejected.
+
+The smallest coefficient reflection is scalar11x6 followed by the already
+proved positive terminal tail4x2: scalar=terminalIncidentMatrix11x8*
+recoveryMatrix8x6. This table has24 nonzero positions and18 distinct
+nonzero original fractions; maximum numerator/denominator sizes are11/22
+monomials, with at most7 denominator factors. The sparse scalar recipe is
+actual_terminal_original_canonical_recovery_scalar_recipe.json SHA
+8e1b4f72fcaa2701fc55af520bcdbac3368f24f7d970abb701354c799bcd5d0f.
+The complete generic readback is09b42067e65a5a38a3e74fbed2f0d429fae76016e37e2cbf593c50c7f43431cc;
+an independent subset reader checks all18 exact pairs and24 scalar positions.
+Fixture: fixtures/8_11_terminal_original_canonical_recovery_checkpoint.json.
+
+Root'scc3e85e already proves canonical actual source recovery; these new
+exact QQ coefficient comparisons still need original Et kernel reflection
+and denominator binding. No Sage/Lean job was launched by this readback,
+no source zero premise was assumed, and no raw target coefficient changed.
+The fixed457100-row Ahat and all-index annihilation goal remain unchanged;
+AnnAll remains open.
+
 ## Kernel actual lower-first self-moment source
 
 Five scoped Lean modules now prove the direct finite route:
