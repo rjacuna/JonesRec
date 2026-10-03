@@ -6091,3 +6091,18 @@ non-FIFO shared lock. Its offset5 child/guard remain live and unchanged.
 Resume this exact controller with SIGCONT once queued proof/test endpoints
 advance; do not recreate/retry the live readout. This is scheduler control,
 not a goal pause. Umbrella and normalized arithmetic tests remain queued.
+
+Root profile of live offset5 located additional native scalar-field sparse
+matrix products beyond the traced flat Z/Y products. Prepared optional
+NormalizedRowAction for QQ(v,N), routed through existing dispatch for source
+image replay, zero-pole inverse products and frame/future coverage products.
+Default producer/modular behavior remains unchanged; char0 flat flag enables
+the scalar action. Right-solve selftest now includes sparse scalar products,
+zero rows, combinations and mutation discrimination; still queued. Changes
+are syntax checked, not yet arithmetic-test or actual-row verified.
+
+Root reviewed written PhysicalLoopConjugacy: interpolation polynomial is
+derived from actual loop/crossing spectra, conjugated inputs are separately
+proved to remain in Vsand, then actual polynomial Yang-Baxter conjugacy is
+applied. No candidate loop relation or Ann premise found. Source remains
+unverified pending agent's prerequisite/build gates; do not count as theorem.
