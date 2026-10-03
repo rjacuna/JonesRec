@@ -552,6 +552,7 @@ import JonesRec.Holonomic.PhysicalFirstLiteral811
 import JonesRec.Holonomic.BornPhysicalLiteral811
 import JonesRec.Holonomic.PhysicalSecondCreatedRational811
 import JonesRec.Holonomic.PhysicalSecondPrimitiveTopRational811
+import JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811
 import JonesRec.Holonomic.LowerSymmetryFuturePrimitive811
 import JonesRec.Holonomic.LowerSymmetryFourSource811
 import JonesRec.Holonomic.SelectedMomentAssembly

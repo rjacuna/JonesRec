@@ -1,0 +1,467 @@
+{
+  "schema": "811_physical_second_primitive_canonical_top_kernel_checkpoint_v1",
+  "status": "passed",
+  "lean_files_sha256": {
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopQuotients811.lean": "cf6131514c9faf6456d856ccfbe50100ab61bcdb97cc875f6bb9db15394397d6",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopQuotients811/Data.lean": "491c59d35457cfa1d699f4c53fe9a3c1d766c56f27d9cb107285508c64262878",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopQuotients811/F10.lean": "93a3d6017a7a59916df8b2f9024580b9a3a18323bbe51cad372c42d8d42fe4d4",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopQuotients811/F11.lean": "987748f54462f6953af4a9782cff89710500cc2c51333400171c26da089ff2b9",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopQuotients811/F13.lean": "794800076d00b829bee26c32341885f0fa0da68584bc90cf488dccd28f5fc504",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopQuotients811/F3.lean": "32d8db777720e6a6a88a317404ced5462f5dc2f64ea0967222a41cf8e215df53",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopQuotients811/F5.lean": "8df0a618e0e083a876207b6eb11f13258f47df9addbf153089b81393b7056d63",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopQuotients811/F9.lean": "0629db74efd7077bc562dbc9d198c8c369b2c68e1039edfd90515062fac409cf",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopQuotients811/Guards.lean": "be29a88cecdebf3419b110613a52b0a795e0966e3d80b66f06ef19ded277c266",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811.lean": "d450054eaa958b587abd13a5d4ba105a452d750c49d80db1973cb7e7c13a371e",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C0.lean": "67561ada4cff9723a2707af68eddec68939a669264696d5654af7ffbd4bedcf8",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C1.lean": "e672c4b04cf33ca34c184ca1fa071f8afdfcfbfe46bf2c38c28eb5ef4a94a043",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C10.lean": "e14a8824559c126f25f877be9473a6353ad626d0a5a1ad5d124b5528eb0cff8c",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C11.lean": "2cd59a8e5d3af8e909178016123e891366b2ad0d6280a0f4ea0b94571d14a3ae",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C2.lean": "c8edb25f18c17df4269c7b3acf55774f0cfd0587268be694c77ee6d78e3cb281",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C3.lean": "bef388c6c51a9d0f4bb85f2de1704d02615cf45a8615fbd377e22cab06d759d3",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C4.lean": "dd602fd709cf3e69866c722d339081412779040fe31776728d8f7524df306950",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C5.lean": "1ac1b6834658743748dc5f8a083f3d694c423051104be4ee8a752464d15775af",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C6.lean": "d8bd2f9c99634b2d634635f31765252c2b1cd0e63a71841c578c6b6b8fd52af3",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C7.lean": "2ddde14c5bff5afcc88a0d42dd43c8e12fb6ed3b07a14f85149d8cc11d301c36",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C8.lean": "e8b105aff5922895b7969e57c9c0af7775e06107ef173be413a77aea6749804b",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/C9.lean": "9d96bb057ca284022a2b2eb1cecdb27e18accc603f55f5a8cf402a42eb3d460e",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/Data.lean": "2a229c7b0dc6cd270751856f3ca6a1ad78f4bd23e72ec51d703d609c5998d004",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/Guards.lean": "b2c5ba4a8bd49aa154fb37a70b6e022ae319ac4c4e8bf11b806313018c06a0dc",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P0.lean": "c06c97b494cbc2ef23bfe20efc01a7bc427d6842e5275c0d5d4042e18f3bfe97",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P1.lean": "3ecd132204c61d05f67d864b982e3a146fc4af74179a35db976af8d10dfcb68d",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P10.lean": "1d194efd59762d3aae60c3463305a9d35f95cd9ec9b30e8c1aa0a95400d32367",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P11.lean": "b1ef8e4da40ffbf3b4d22ab1bc5205faa82cda055a9ebba8270a0c4a2933163f",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P12.lean": "a03b0b530acb5ba88a43205a08eb80b0f97b8f665ca67e51bfbf1ca3c58b3e22",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P13.lean": "2778a2a41ee74f0c08e81841228167bd9c5c66b1d4630983314658979f6c7f58",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P14.lean": "a5a1d2eb45069d6c1faa09fea6a3be0f016452947e2c307da0b18a6c050b59ea",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P15.lean": "1ae11a4f5ac11aa528004dd3ed19ff0be2d00cfca4051005c97ab3fa40eb0aec",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P2.lean": "d310997cf638342c2c0518bf0f99cf28bcb5bcaf3d725cc1c7e71959809e88d0",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P3.lean": "d10cfd4370d4478754fed6cdd7c855177b84832f7d2a1926ce3fdb5c92ac134d",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P4.lean": "80378e6bd2026bef494b898f9cc49e8c82d3b03a73c7e08a500ebe756818e884",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P5.lean": "5e3f16d970b26625cde3523bcc3e26f2c34020c764d6f34ab7a784fc5320fc4b",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P6.lean": "470d14cad202c613e26648449f8202506b50b04d91b353299402a4ff2377ed79",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P7.lean": "756e1ee7a299444950ec9c601b97893211d3003292b1ae9a01d7c5a2778805cd",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P8.lean": "59d3cd65aaa7b60144b328f81a3f56c8ff1fa107d37aae5cecc948b7a562bfed",
+    "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/P9.lean": "92b56922dc6a4d0930a79dea75517960f1b4a993607daa0dd8d0d87a07486db4"
+  },
+  "producer_files_sha256": {
+    "aj/bench/certificate_811_physical_second_primitive_top_lean.py": "92e07b584616b906dace2b05c91fd5b1c47ff3fb8219fd8ca327e40d666f9378",
+    "aj/bench/certificate_811_physical_second_primitive_top_coefficients_lean.py": "d4930d86f6a01c141883600903f7707e750dfb5d4a7d24fe1550965c5f3189f1",
+    "aj/bench/certificate_811_physical_second_primitive_top_lean_readback.py": "b76ca1fe2e0a61b208d183b50c0a40b9dd8c693df5944e09bece9e38a0b66e77"
+  },
+  "inputs_sha256": {
+    "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_canonical_top.json": "37de560bdd7454113bf78e965d0109abc3706dbe7bd8d82c5cf5f9a0a4e9d5df",
+    "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_original_raw_guards.json": "066f84d824650908f67d30689cc26a866b2bd7f987658085fdb93a00270ccc83",
+    "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_canonical_top_common_v2.json": "e4fbb42e3d852811b0d7ac3f5bd579df2fb8aa852906dfb343648f0c1384fe02",
+    "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_future_raw_products.json": "34af388ac26e1818efda07a21f298d574ceeae082a5496a68604a794f88ba225",
+    "out/holonomic_source/parallel_811/actual_terminal_original_canonical_recovery_readback.json": "09b42067e65a5a38a3e74fbed2f0d429fae76016e37e2cbf593c50c7f43431cc",
+    "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_source_schema.json": "92d62eaed88dd0d307fea5c397931b74bd70c3f6bfd5b8e44762c9ba4a3d7d8d"
+  },
+  "original_F_data_sha256": "bcdb50ccf33528d1b7850fd0d6a5bca8147ec4157f8f1fe9193facfeafac1686",
+  "original_nested_F_ids": [
+    3,
+    5,
+    9,
+    10,
+    11,
+    13
+  ],
+  "original_factor_sign": "Y - v^2*N^2",
+  "surviving_source44_columns": [
+    10,
+    11,
+    14,
+    15,
+    30,
+    31,
+    34,
+    35,
+    38,
+    39,
+    42,
+    43
+  ],
+  "true_child_columns_retained": [
+    42,
+    43
+  ],
+  "future_F11_literal_zero": true,
+  "structurally_distinct_eta_future_Et_products": 16,
+  "nonzero_product_occurrences": 24,
+  "canonical_top12_nonzero_columns": [
+    0,
+    1,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11
+  ],
+  "quotient_headline": "PhysicalSecondPrimitiveTopQuotients811.original_masked_quotient",
+  "coefficient_headline": "PhysicalSecondPrimitiveTopCoefficients811.coefficient_binding",
+  "actual_source_headline": "PhysicalSecondPrimitiveTopCoefficients811.actual_canonical_top",
+  "actual_source_signature": "{K : Type*} [Field K] (v : K) [Ore.QGeneric v] [Algebra Q K] (hv : Transcendental Q v) (n k3 : Nat) (hk : k3 <= n)",
+  "actual_source_identity": "dot(topQuotientRow v (v^n) (v^2*(v^n)^2) ((v^k3)^2), regularizedSource44 v n (n+1) k3) = dot(canonicalTop12 v (v^n) ((v^k3)^2), actualTerminalFamily12 v n k3)",
+  "rational_top_factor": "N^2*(v^2-1)^2*(1+v^2*N^2)/(v^2*N^2-1)",
+  "source_geometry_origin": "Independently proved actual regularized future source, true child channels and original Et terminal recovery",
+  "original_primitive_coefficient_binding_complete": true,
+  "canonical_top_source_binding_complete": true,
+  "source_law_premise": false,
+  "coefficient_law_premise": false,
+  "source_zero_premise": false,
+  "annihilation_premise": false,
+  "singular_old_M2_endpoint_evaluated": false,
+  "canonical_top_identified_with_true_new_color_face": false,
+  "literal_readback": "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_top_lean_independent_readback.json",
+  "literal_readback_sha256": "5ed3ecb700ce341566ee7565cb9dbf6d97786d2e9bcc853810506242b8d02746",
+  "literal_component_and_raw_product_checks": 112,
+  "mutations_rejected": 59,
+  "fresh_import_audit_count": 52,
+  "fresh_import_audits": [
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F3.quotient_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F3.future_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F5.quotient_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F5.future_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F9.quotient_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F9.future_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F10.quotient_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F10.future_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F11.quotient_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F11.future_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F13.quotient_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.F13.future_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.Guards.actual_regular",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.original_masked_quotient",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.future_row_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.mask_future_row",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.actual_future_regular",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.actual_future_readout",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopQuotients811.actual_terminal_readout",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.Guards.eta_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.Guards.eta_denominator_ne",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P0.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P1.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P2.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P3.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P4.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P5.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P6.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P7.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P8.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P9.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P10.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P11.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P12.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P13.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P14.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.P15.product_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C0.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C1.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C2.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C3.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C4.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C5.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C6.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C7.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C8.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C9.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C10.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.C11.reduced_sum",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.coefficient_binding",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.actual_guard",
+    "JonesRec.Holonomic.PhysicalSecondPrimitiveTopCoefficients811.actual_canonical_top"
+  ],
+  "axioms_allowed": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "fresh_audit_source_sha256": "1681c3737dc8937bc43b4ec7f690ce1bc48af01fff24e44f81b9639685bfc7d5",
+  "fresh_audit_log_sha256": "890ba8b60d2e9a6dd42e5e80203c4e8b55127bb7e564adff7bea026406d8b657",
+  "guarded_successful_runs": [
+    {
+      "log": "/tmp/811_physical_second_primitive_top_F3.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.68665fb2-f971-43e8-8582-e51bf0156092.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1411243640,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_F5.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.ce0cc41c-d1d6-4b79-811f-247ebf7a30bd.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1373461848,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_F9.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.bf01b386-baf4-4224-82db-c10eee81c84f.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1615322888,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_F10.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.361ed78a-8717-4ce1-a6bf-8aa79e4c4183.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1376296424,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_F11_repair.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.db3fae6f-21c9-4cef-bcb5-63c3317be3b2.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1201184280,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_F13.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.dcdeb34d-bc35-45c1-9fb1-368408f0a856.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1577197104,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_quotients_aggregate_repair.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.762de9f7-e759-4c12-ba2e-389cbe521c43.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1352728800,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P0_repair.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a6d9916b-5598-4fd7-a037-19ed3fb9f567.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1288257952,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P1.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.65c61b58-ec67-42eb-b592-373e49b1436d.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1189216552,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P2.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.15498b6d-a1e7-4102-8655-282a6e25ba17.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1191182752,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P3.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.70b5484b-ecb3-48c1-a7a3-cd7ce32968df.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1207435680,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P4.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.7b1a82fa-c4ce-4fc2-8a79-7e379fd2a6fd.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1187414384,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P5.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d2122131-a9c8-46a6-9141-bbaea99780b0.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1181270024,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P6.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1aa9fc0e-58d1-4d2a-b7ac-9402becbf163.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1182203936,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P7.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.337459b4-ca7f-4c0e-a12a-f40566db7e9d.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1369112944,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P8.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.90c7234c-4266-494a-aaca-4d46f2720794.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1178714432,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P9.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1daaae51-e4fc-4733-abd7-fc713b5f9936.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1350091168,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P10.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.992e59b4-68e6-43f4-a049-0c1bf9367707.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1334198760,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P11.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f7c56a96-eef9-4c48-88da-0c60584582c7.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1184874888,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P12.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.5ff3ddac-4193-45c9-b9be-e5d2b3cd2a1d.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1180663672,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P13.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.260c2d45-47b3-4b34-9690-383caa2dab67.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1186480400,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P14.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.964e97e7-2e03-427b-b0a0-7eb96499fa0c.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1185776080,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_P15.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.b8e54fb4-b834-4f00-822f-87420aaa4d72.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1199128920,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C0_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a8fc15f0-06c3-46cf-9e4b-9cd0446d4950.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1226719888,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C1_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.80a6c268-21f6-4fcf-80a3-e1bc2b4f4c71.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1215496824,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C2_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.3fcdf89d-e936-4fed-add6-ac6207b4aafb.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1193296600,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C3_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.5d79c337-cd2b-4bb0-b969-6711ebb6152d.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1211237248,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C4_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.eee16da0-0ca1-44df-9ae2-bd32f0cef340.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1310508048,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C5_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.45658c64-841c-4ab3-a332-e0f2a0de6058.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1323959096,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C6_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.751f3940-e8b2-40dc-8bea-e93d98af881c.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1310212896,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C7_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.3575f287-3f87-4490-9b93-c8ece4965672.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1297449640,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C8_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a44e1723-b9d9-4620-b0ab-f15e5ced024a.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1190527680,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C9_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.00597c17-2cb9-4376-bab8-3135eeca95d1.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1195098912,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C10_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a0529c24-6810-4738-935d-8fbe00ae08a1.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1323123632,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_C11_pass.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.7b4fd898-6c54-4725-99b1-a6c2659f5e28.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1321796456,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_coefficients_aggregate.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.ae61ce9f-aad8-4aa5-8bc9-11fad9adec5f.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1314817280,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_readback.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4ba87516-d020-40e5-b0d7-7057a5551f3b.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 16843208,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_canonical_fresh.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.6360bb06-3b4e-470c-851e-74d3033f78a5.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 826653984,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_physical_second_primitive_top_canonical_umbrella.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.17cffd60-bcfc-4faa-80a1-2031c4461626.status.json",
+      "exit_code": 0,
+      "peak_footprint_bytes": 1281682688,
+      "swap_growth_bytes": 0
+    }
+  ],
+  "successful_runs_peak_footprint_bytes": 1615322888,
+  "successful_runs_swap_growth_bytes": 0,
+  "guard_stop": false,
+  "umbrella_build_jobs": 9962,
+  "raw_order13_operator_changed": false,
+  "ann_all_proved": false,
+  "not_claimed": [
+    "full terminal12 coefficient balance",
+    "complete physical e0 coupled color pullback",
+    "final raw order13 all-index annihilation"
+  ]
+}

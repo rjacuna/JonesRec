@@ -2634,3 +2634,31 @@ coefficient and provenance artifacts, not a kernel TerminalCoefficient12
 or complete e0 color proof. No rank expansion or divided raw target was
 used; final unchanged Ahat annihilation remains open. Fixture:
 fixtures/8_11_physical_second_terminal_selected_M_checkpoint.json.
+
+### Kernel canonical second-primitive top on the actual terminal12 (2026-10-03)
+
+The original signed F future quotients now bind to the independently proved
+regularized future source. Six original nested F IDs [3,5,9,10,11,13] retain
+their raw coefficient denominators and the exact factor Y−v²N². Their actual
+top mask preserves columns [10,11,14,15,30,31,34,35,38,39,42,43], including
+the genuine child channels42/43; the F11 future value is literally zero.
+Sixteen distinct signed eta/Qfuture/original-Et products and twelve common
+sums give the unchanged canonicalTop12, supported at [0,1,4,5,6,7,10,11].
+
+PhysicalSecondPrimitiveTopCoefficients811.actual_canonical_top proves
+dot(topQuotientRow at the true future,regularizedSource44(n,n+1,k3)) =
+dot(canonicalTop12,actualTerminalFamily12(n,k3)). Its only assumptions are
+Field, QGeneric, Algebra Q, Transcendental Q v and k3≤n, including n=0.
+All original denominator guards are independently discharged. No source,
+coefficient, zero or annihilation premise is supplied; the old singular M2(n)
+is never evaluated. The genuine new-color second face remains a separate
+source theorem.
+
+Independent literal readback checks112 signed components/products and
+rejects59 mutations. Forty new Lean modules retain small opaque polynomial
+factors and exact cancellation witnesses; all52 fresh imported headline
+audits use only propext, Classical.choice and Quot.sound. The39 successful
+guarded checks peak1615322888bytes, with zero added swap. The verified
+umbrella passes9962jobs. Full terminal12 coefficient balance, complete e0
+color pullback and unchanged raw order13 annihilation remain open. Fixture:
+fixtures/8_11_physical_second_primitive_canonical_top_kernel_checkpoint.json.
