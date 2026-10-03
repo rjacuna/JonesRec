@@ -7593,3 +7593,12 @@ source/olean/log/finished guard and standard-only endpoints. This compares
 the true negative lower flux selector, not an arbitrary coefficient times
 an arbitrary source; no desired Crow equality premise. Other31 lower
 aliases, upper12 aliases and full interior scalar/source bindings remain.
+
+First actual smallR orbit0 matrix checkpoint is kernel-connected end to
+end: all13 original shifted coefficient sources at shift0, all12 numeric
+row transitions, identity state, actual companion matrix, actual Phi0 at
+m=1 and actual cache row1. Root verified74 immutable kernel records and
+standard-only logs, preserving source/manifest/olean hashes. This is
+actual R coefficient semantics, not a supplied cache-correctness premise.
+The remaining source shifts1..10, transitions1..10, zero remainder and
+whole-window division assembly remain open.

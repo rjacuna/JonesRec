@@ -1,0 +1,16 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "scope": "actual source bindings plus complete matrix transitions required",
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RemainderR0/ActualSources00.lean",
+      "module": "JonesRec.Ore.Check.K811.RemainderR0.ActualSources00",
+      "source_sha256": "56d575eb005fe2e091464a2d2d7d6ad1907678d560830ea249524d4d747750e7",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RemainderR0.ActualSources00.all_sources"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

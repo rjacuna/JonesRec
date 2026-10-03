@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.RemainderR0.Matrix.Step00Row04",
+  "source_sha256": "99eb6de8ce3cb76ff9c6ec033daab1992786c0ad3af9856d593d1823893af726",
+  "manifest_sha256": "e5c3395c539d0dc34c3b8bfaec6f417e14f1ed5ddd3cb871bf3565e1b43d1a85",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.RemainderR0.Matrix.Step00Row04.row_step"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "ff8e97d9ca3614ec66e09973e9ccc9aeb0eefa38b81f7c8411a1d8d3b4cd45ee",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.RemainderR0.Matrix.Step00Row04.row_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

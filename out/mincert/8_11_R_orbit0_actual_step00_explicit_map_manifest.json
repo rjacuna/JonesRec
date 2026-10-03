@@ -1,0 +1,18 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RemainderR0/ActualStep00.lean",
+      "module": "JonesRec.Ore.Check.K811.RemainderR0.ActualStep00",
+      "source_sha256": "4144b456093f41a26640810edc7a14c824ad8c60b53863c25b1092740b1b19f4",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RemainderR0.ActualStep00.initial_state",
+        "JonesRec.Ore.Check.K811.RemainderR0.ActualStep00.actual_companion",
+        "JonesRec.Ore.Check.K811.RemainderR0.ActualStep00.actual_phi0_one",
+        "JonesRec.Ore.Check.K811.RemainderR0.ActualStep00.actual_row_one"
+      ],
+      "semantic_division": false
+    }
+  ]
+}
