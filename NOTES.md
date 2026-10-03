@@ -6877,3 +6877,9 @@ failed parallel umbrella build removed compiled outputs. Root independently
 verified unchanged source hashes, fresh output hashes, clean logs, and all
 concrete standard-only axiom reports. These are output restorations, not new
 class exclusions. Versions remain Lean1.34.0 / solver1.33.0.
+
+Root independently audited the complete actual raw-order1 class6 exclusion,
+including all17 source/manifest/output/log records and the concrete standard-only
+class_excluded_6 theorem. This brings completed actual exclusions to16/87;
+coverage, the remaining71 classes, exact division and the final minimality
+theorem remain open. Failed monolithic Data is excluded from this checkpoint.

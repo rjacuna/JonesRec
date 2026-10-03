@@ -1,0 +1,111 @@
+{
+  "status": "independent_sources_manifests_oleans_and_logs_rehashed",
+  "records": [
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonBase/System.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonBase.System",
+      "actual_class_exclusion": false,
+      "log_sha256": "0e1c999ea88c5e65926cd23e9d44217ca73b55d4d173a57140df7ef31dc95a35"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonBase/Inverse.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonBase.Inverse",
+      "actual_class_exclusion": false,
+      "log_sha256": "79b7f4c3cdf63ff4a05fe110250fbdd1c771af3e6ed59bd9dd294ae0c9b56d9d"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Prelude.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Prelude",
+      "actual_class_exclusion": false,
+      "log_sha256": "33f7d4c80ef59730fd590222b6654881ef97db1f6bbf0df07a948154028894d7"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Data.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Data",
+      "actual_class_exclusion": false,
+      "log_sha256": "e39827d0c9eb82ca06cc758c7a257920289ca40e7731391c9bf9dbb031c31ef4"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points000_003.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points000_003",
+      "actual_class_exclusion": false,
+      "log_sha256": "a63088adf93b06122b502e9801ecc153be4f383ff41e5f5021bd15f71eb75822"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points004_007.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points004_007",
+      "actual_class_exclusion": false,
+      "log_sha256": "0539c81265e10865d76ad5b503d3e18b6e8c6c3186bcd20fd9be12a7fa647168"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points008_011.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points008_011",
+      "actual_class_exclusion": false,
+      "log_sha256": "4e67a8e5c1f104ac2913320ee2e58c6cfbf4b7c4e41f10e5d8d5b4f92f37b1d1"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points012_015.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points012_015",
+      "actual_class_exclusion": false,
+      "log_sha256": "9c9c5fb5f007951d3b455f588abbca72bc5b45b0e71f10e17ea5a2b72cfa1970"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points016_019.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points016_019",
+      "actual_class_exclusion": false,
+      "log_sha256": "5669df5ff17f7682339f6e5ffe1dfc9b6c0a6e6971d1eb74f8ccfcc51db424b3"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points020_023.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points020_023",
+      "actual_class_exclusion": false,
+      "log_sha256": "ef2b41779607f0df13764e6549e1e3f79f63f306f01539de13bdd322951c764e"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points024_027.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points024_027",
+      "actual_class_exclusion": false,
+      "log_sha256": "8db44cd8b08492a0087713d39ad218b0b77e1920deda7aa714b947169c215f1a"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points028_031.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points028_031",
+      "actual_class_exclusion": false,
+      "log_sha256": "62cc1e5df8eabd4b68c3c9ff252adaffb4180a77fabe188c69cb09370eb350a3"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points032_035.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points032_035",
+      "actual_class_exclusion": false,
+      "log_sha256": "83aab08d3003db3dc653cf422e6fd63e839707e9e05df4fd24ec6f0c329cd6a0"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points036_039.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points036_039",
+      "actual_class_exclusion": false,
+      "log_sha256": "7ba0f1dd57af78c3fa79e867f5d9e83905b6de4f75dd3469d87065614eb7853a"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points040_043.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points040_043",
+      "actual_class_exclusion": false,
+      "log_sha256": "de8266889bb9fbdd5c028c97e66adb556bbaaeeb5ac0f9fbbce269becff4ce23"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Points044_046.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Points044_046",
+      "actual_class_exclusion": false,
+      "log_sha256": "601a04c5354e3f225d2af38d8d797e2d466408ec53c7022bad5449d9ddea6d2e"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Check/K811/SplitOrder1Class6CommonCached/Actual.lean",
+      "module": "JonesRec.Ore.Check.K811.SplitOrder1Class6CommonCached.Actual",
+      "actual_class_exclusion": true,
+      "log_sha256": "2d2ddec215218903634d8cbe60a5ede5f09c24886029fed8c0bb61aaec673fea"
+    }
+  ],
+  "record_count": 17,
+  "completed_actual_classes": 16,
+  "total_actual_classes": 87,
+  "minimality_certified": false
+}
