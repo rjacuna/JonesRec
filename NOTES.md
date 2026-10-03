@@ -5532,3 +5532,15 @@ consumes this compression; a degree profile is not itself a source theorem.
 The skein graph checker also found three extra degenerate projected crossing
 events per closure under perturbation, leaving framed isotopy explicitly
 unproved. Existing TL/6j transport does not discharge that geometric debt.
+
+Skein action-descent lesson (2026-10-03): a scalar vacuum action or a
+candidate degree27 attaching-loop relation is not enough to impose the
+entire four-punctured-sphere algebra on the attached exterior. Curves
+crossing the attaching annulus require an action-descent proof. The skein
+agent's modular diagnostic atA=2,m=3,p=1000003 found gcd1 for R27, X*R27
+and Z*R27, with both action remainders of degree26. Thus unrestricted
+sphere-action closure collapses this candidate at that specialization;
+this shortcut must not be used as a source relation. The annihilation
+argument requires the actual peripheral meridian and zero-framed longitude,
+their descent, and their correspondence to the raw Q/E conventions. These
+geometric bindings remain open and are not supplied by tensorIso alone.
