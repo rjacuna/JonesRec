@@ -1,0 +1,48 @@
+{
+  "Le_attaching_curve_identification_proved": false,
+  "checked_modules": [
+    "JonesRec.Skein.K811BoundaryWord",
+    "JonesRec.Skein.K811AttachingVacuum"
+  ],
+  "exit_code": 0,
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.00283057-bd80-4b25-a0c2-6ae507ca6a37.status.json",
+  "guard_status_data": {
+    "guardian_pid": 36482,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 977325248,
+    "physical_footprint_bytes": 0,
+    "pid": 36481,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791047153.820999
+  },
+  "oleans": [
+    {
+      "bytes": 215104,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811BoundaryWord.olean",
+      "sha256": "2078d4a2c400b67410432540d320fc274cde3fb2e88ca539a162a62eb63b59c0"
+    },
+    {
+      "bytes": 167160,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811AttachingVacuum.olean",
+      "sha256": "d925c0c1efb52e32b70227bc8815f89cc6578f3947b2a4ff95fe137bd5d1fdc0"
+    }
+  ],
+  "schema": "skein-811-actual-plat-cup-loop-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 3311,
+      "path": "lean/JonesRec/Skein/K811BoundaryWord.lean",
+      "sha256": "38be7118a547cecc471436aeded10e256f8ad1ad7fa4bbaebd5481454d3c2bf1"
+    },
+    {
+      "bytes": 2937,
+      "path": "lean/JonesRec/Skein/K811AttachingVacuum.lean",
+      "sha256": "8d073e0da0df6c644edcb9f94e15c7436f45ee0c1e2b960d8c28928ef8504869"
+    }
+  ],
+  "standard_axioms_only": true
+}

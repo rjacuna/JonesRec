@@ -5989,3 +5989,32 @@ and queued a distinct gate. The combined dispatcher is deliberately not
 checkpointed with the individually successful rows. Source elimination216
 is now saved via reduced4 controller; full239 and char0 target closure
 remain unproved.
+
+Combined actual born22 bank passed9356 jobs and standard-axiom audit.
+Root rehashed dispatcher source and durable successful build log against
+actual_raw9_born22_actual_kernel_checkpoint.json. This closes all22 born
+source relations, bothfaces and n=0, without source-zero/Ann premises;
+the remaining third215 coefficient transport/physical target binding is open.
+
+Root rehashed actual firstPairLoop and stored8_11 plat cup-loop sources and
+oleans against successful guarded receipts. The concrete eight-letter
+inverse cancels in TL; its transported cup-loop acts on transported vacuum
+by delta at every color. Le's named attaching-curve identification, quantum
+half-twist DAG binding, peripheral/framing conversion, and rawAhat Ann are
+still explicitly unproved.
+
+The four-pivot source216→220 checkpoint also hit guard86 during save/replay;
+its shard/log are preserved. Investigation of installed Sage fraction code
+revealed a numeric scalar-unit growth mechanism: multivariate polynomial
+gcd cancels nonunit factors but leaves rational units in both numerator and
+denominator. Normalize denominators to monic after exact coefficient
+operations. Shared monic_fraction_units helper passed10 checks (including
+32 repeated additions and huge common scalar factor); full flat-row backend
+passed20 checks. Changed source producer/controller opt-in --monic-units
+normalizes retained rows, pivots and history factors as well as updates;
+separate *_monic_writing shard preserves the old failed attempt.
+A new bounded6-batch monic controller and distinct monic offset2 pilot are
+queued. Earlier flat-row pilot safely stopped130 with logs preserved.
+No final coefficient artifact from the new representation yet claimed.
+Umbrella imports of actual born22 and actual plat cup-loop are queued for
+verification (/tmp/811_born22_actual_plat_umbrella.log). Versions unchanged.

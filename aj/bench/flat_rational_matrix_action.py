@@ -4,6 +4,7 @@ Inputs and outputs remain in the original nested coefficient field. The flat
 field is used only for arithmetic; independent certificate replay is required.
 """
 from sage.all import PolynomialRing, matrix, vector, QQ
+from monic_fraction_units import normalize_fraction_units
 import json
 import time
 
@@ -23,11 +24,16 @@ class FlatRowAction:
         self.matrices = {}
         self.trace = trace
 
+    def normalize_flat(self, f):
+        # Generic multivariate fractions cancel polynomial gcds, but retain
+        # scalar units. Monic denominators prevent their amplification in sums.
+        return normalize_fraction_units(self.G(f))
+
     def lift_coefficient(self, c):
         c = self.F(c)
         def lift(p):
             return self.flat_polynomials({tuple(e)+(0,): a for e,a in p.dict().items()})
-        return self.G(lift(c.numerator()))/self.G(lift(c.denominator()))
+        return self.normalize_flat(self.G(lift(c.numerator()))/self.G(lift(c.denominator())))
 
     def lift_polynomial(self, p):
         return sum((self.lift_coefficient(c)*self.z**i
@@ -35,10 +41,10 @@ class FlatRowAction:
 
     def to_flat(self, f):
         f = self.K(f)
-        return self.lift_polynomial(f.numerator())/self.lift_polynomial(f.denominator())
+        return self.normalize_flat(self.lift_polynomial(f.numerator())/self.lift_polynomial(f.denominator()))
 
     def from_flat(self, f):
-        f = self.G(f)
+        f = self.normalize_flat(f)
         def lower(p):
             coefficients = {}
             for exponent, scalar in p.dict().items():
@@ -115,7 +121,13 @@ def self_test():
         assert action.combine(row,row) == 2*row
         assert action.combine(row,row,subtract=True) == vector(K,3)
         assert action.equal(row, row) and not action.equal(row, vector(K,3))
-        checks += 8
+        huge = QQ(10)**200
+        numerator,denominator = action.to_flat(f).numerator(),action.to_flat(f).denominator()
+        scaled = action.G(huge*numerator)/action.G(huge*denominator)
+        normalized = action.normalize_flat(scaled)
+        assert normalized == scaled and normalized.denominator().leading_coefficient() == 1
+        assert action.from_flat(normalized) == f
+        checks += 10
     print({'flat_matrix_action_checks': checks})
 
 

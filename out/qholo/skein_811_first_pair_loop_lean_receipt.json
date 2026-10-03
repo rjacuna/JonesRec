@@ -1,0 +1,36 @@
+{
+  "checked_modules": [
+    "JonesRec.Skein.BoundaryGenerators"
+  ],
+  "exit_code": 0,
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.cc4cf9ec-5bdb-42cd-8adb-8ed45d594a72.status.json",
+  "guard_status_data": {
+    "guardian_pid": 33605,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 967166760,
+    "physical_footprint_bytes": 0,
+    "pid": 33604,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791046834.4181619
+  },
+  "oleans": [
+    {
+      "bytes": 50864,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/BoundaryGenerators.olean",
+      "sha256": "00a12d705897ccd4ac9dc47cc380811257756fd7103c88406fab8e7e3513142e"
+    }
+  ],
+  "schema": "skein-811-first-pair-loop-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 1617,
+      "path": "lean/JonesRec/Skein/BoundaryGenerators.lean",
+      "sha256": "60e81808fa1b3018f53a1532b4a2624904600da8e561bb45f362a13770c45a33"
+    }
+  ],
+  "standard_axioms_only": true
+}

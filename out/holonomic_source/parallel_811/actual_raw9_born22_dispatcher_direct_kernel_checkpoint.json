@@ -1,0 +1,18 @@
+{
+  "status": "born22_actual_bank_kernel_checked",
+  "module": "JonesRec.Holonomic.TargetClosureBornAllSources811",
+  "source_sha256": "e17c88f7da3ca47d147898155f6847ccb2da0778fdc2ce82c0e2ba1284c56261",
+  "build_log": "out/holonomic_source/parallel_811/actual_raw9_born22_dispatcher_direct_kernel_build.log",
+  "build_log_sha256": "88745def9858b8628284d2badcd66133bbd5f874a779f4a72553c8a2c57aa770",
+  "exit_code": 0,
+  "actual_source_rows": 22,
+  "all_natural_indices": true,
+  "both_faces_retained": true,
+  "supplied_source_zero_or_Ann_assumptions": false,
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dispatcher_readback": "actual_raw9_born22_dispatcher_readback.json"
+}

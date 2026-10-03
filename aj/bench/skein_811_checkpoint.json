@@ -2,12 +2,15 @@
   "Lean_skein_support": {
     "A1Projection811.lean": "PASS; actual 285-event relative expressions and difference_transport; standard axioms only; no slide-zero theorem",
     "BoundaryChannel.lean": "PASS; actual final-pair loop on vE and derived 6j engine matrix on vY, all colors with explicit guards; standard axioms only",
+    "BoundaryGenerators.lean": "PASS; actual first-pair loop eigenvalue on every y-tree; explicit guards, standard axioms only. Named braidedPairLoop retains inverse-left conjugation, not asserted to be boundary Z.",
     "ColoredHopf.lean": "PASS; actual encircling diagram, all-color double-crossing fusion traces, fundamental theta normalization; standard axioms only",
     "EncirclingEvaluation.lean": "PASS; actual all-color positive encircling trace; theta guards derived from \u0394/qint coefficient guards; standard axioms only",
     "EncirclingNaturality.lean": "PASS; actual cup/cap slides, generated-morphism naturality, and bare-loop Vg eigenvalue for all channels, standard axioms only",
     "EncirclingProjector.lean": "PASS; actual projector absorption and eigenvalue for every Nat color including zero; explicit Delta/qint guards; standard axioms only",
     "EncirclingScalar.lean": "PASS; all-color qint/Hopf scalar, neighboring-channel twists, uniform vacuum twist ratio; standard axioms only",
     "FusionVacuumSupport.lean": "PASS; actual generic sixj vacuum far-pair theorem; standard axioms only",
+    "K811AttachingVacuum.lean": "PASS; exact actual eight-letter inverse cancellation, transported lower-cup vacuum loop relation for all colors; standard axioms only. Le named attaching curve not identified.",
+    "K811BoundaryWord.lean": "PASS; actual eight-letter braided-loop port, explicit inverse word, all-color engine matrix readout; standard axioms only",
     "RelativeTransport.lean": "PASS; generic named-seam expression transport only; standard axioms",
     "VacuumFraming.lean": "PASS; actual neighboring-cup curl, seam-preserving event expression, and both exact smoothing decompositions, standard axioms only"
   },
@@ -284,9 +287,7 @@
     "Verify target normal form and export kernel-only Lean rewrites."
   ],
   "pending": {},
-  "pending_checks": [
-    "K811BoundaryWord concrete eight-letter braided-loop readout; guarded gate queued"
-  ],
+  "pending_checks": [],
   "peripheral_membership_proved": false,
   "peripheral_ports": {
     "TL_images_proved": false,
@@ -442,6 +443,23 @@
     ],
     "oriented_writhe": 4
   },
+  "verified_actual_plat_cup_loop": {
+    "Le_attaching_curve_identified": false,
+    "raw_Ahat_membership_proved": false,
+    "receipt": "out/qholo/skein_811_actual_plat_cup_loop_lean_receipt.json",
+    "scope": "Actual cabled TL braid and transported vacuum, every color",
+    "stored_word": [
+      2,
+      2,
+      -1,
+      2,
+      2,
+      -1,
+      -1,
+      2
+    ],
+    "theorem": "JonesRec.Skein.K811AttachingVacuum.lowerCupLoop_vacuum"
+  },
   "verified_boundary_channel": {
     "peripheral_embedding_proved": false,
     "receipt": "out/qholo/skein_811_boundary_channel_lean_receipt.json"
@@ -482,6 +500,10 @@
     "individual_lean_exit": 0,
     "olean": "lean/.lake/build/lib/lean/JonesRec/Skein/EncirclingEvaluation.olean",
     "source": "lean/JonesRec/Skein/EncirclingEvaluation.lean"
+  },
+  "verified_first_pair_loop": {
+    "peripheral_embedding_proved": false,
+    "receipt": "out/qholo/skein_811_first_pair_loop_lean_receipt.json"
   },
   "verified_loop_geometry": {
     "peripheral_embedding_proved": false,

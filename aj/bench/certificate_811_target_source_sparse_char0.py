@@ -23,6 +23,8 @@ def main():
     ap.add_argument('--count', type=int, default=16)
     ap.add_argument('--literal-save-replay', action='store_true',
         help='compare saved numerator/denominator representations without cross multiplication')
+    ap.add_argument('--monic-units', action='store_true',
+        help='normalize denominator scalar units after each coefficient operation')
     args = ap.parse_args()
     if args.start < 0 or not 1 <= args.count <= 16 or args.start + args.count > 239:
         raise ValueError('invalid bounded exact elimination range')
@@ -53,6 +55,21 @@ def main():
         inputs = [origin(source_path), origin(plan_path)]
     fp = GF(1000003)
     rows, pivots, histories = state['rows'], state['pivots'], state['histories']
+    if args.monic_units:
+        from monic_fraction_units import normalize_fraction_units
+        normalize = normalize_fraction_units
+        for row in rows.values():
+            for j,value in row.items():row[j]=normalize(value)
+        for pivot in pivots:
+            pivot['value']=normalize(pivot['value'])
+            for j,value in pivot['tail'].items():pivot['tail'][j]=normalize(value)
+        seen_histories=set()
+        for history in list(histories.values())+[pivot['history'] for pivot in pivots]:
+            if id(history) in seen_histories:continue
+            seen_histories.add(id(history))
+            for i,(source,factor) in enumerate(history):history[i]=(source,normalize(factor))
+    else:
+        normalize = lambda value:value
     updates = 0
     for index in range(args.start, end):
         step = plan['pivots'][index]
@@ -69,10 +86,10 @@ def main():
             coefficient = other.pop(j, 0)
             if not coefficient:
                 continue
-            factor = coefficient / value
+            factor = normalize(coefficient / value)
             histories[k].append((i, factor))
             for column, entry in row.items():
-                result = other.get(column, 0) - factor * entry
+                result = normalize(other.get(column, 0) - factor * entry)
                 updates += 1
                 if result:
                     other[column] = result
@@ -86,13 +103,14 @@ def main():
         sampled_zeros_discarded=False, full_inverse_formed=False,
         source_relations_kernel_bound=False, symbolic_target_closure_proved=False,
         save_replay='literal_numerators_denominators' if args.literal_save_replay else 'sage_equality',
+        scalar_units='monic_denominator' if args.monic_units else 'sage_default',
         inputs=inputs, seconds=time.perf_counter() - started)
     state['report'] = report
     if args.literal_save_replay:
         from sage.all import save
         from literal_serialization_equal import literal_equal
         temporary = destination.with_name(destination.stem+
-            '_literal_from'+str(args.start)+'_writing.sobj')
+            '_literal_from'+str(args.start)+('_monic' if args.monic_units else '')+'_writing.sobj')
         if temporary.exists():
             raise ValueError('preserve previous literal source checkpoint attempt')
         print(json.dumps(dict(stage='literal_checkpoint_save_begin', end=end,

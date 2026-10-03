@@ -9,6 +9,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--max-batches',type=int,default=1)
     ap.add_argument('--field',choices=['modular','rational'],default='modular')
     ap.add_argument('--literal-save-replay', action='store_true')
+    ap.add_argument('--monic-units', action='store_true')
     ap.add_argument('--batch-size', type=int, default=16,
         help='maximum pivots per new checkpoint; completed smaller checkpoints are retained')
     args=ap.parse_args()
@@ -16,11 +17,13 @@ def main():
     if not 1<=args.batch_size<=16:raise ValueError('batch size must be1..16')
     if args.literal_save_replay and args.field != 'rational':
         raise ValueError('literal representation replay applies only to the rational source producer')
+    if args.monic_units and args.field != 'rational':
+        raise ValueError('monic scalar normalization applies only to the rational source producer')
     script=SCRIPT if args.field=='modular' else ROOT/'aj/bench/certificate_811_target_source_sparse_char0.py'
     prefix='actual_raw9_source_sparse_elimination_step' if args.field=='modular' else 'actual_raw9_source_sparse_char0_step'
     expected_field='GF(1000003)(N)' if args.field=='modular' else 'QQ(v,N)'
     fingerprint=hashlib.sha256(script.read_bytes()+
-        repr((args.batch_size,args.literal_save_replay)).encode()).hexdigest()[:16]
+        repr((args.batch_size,args.literal_save_replay,args.monic_units)).encode()).hexdigest()[:16]
     checkpoints={}
     for metadata in OUT.glob(prefix+'*.json'):
         suffix=metadata.stem.removeprefix(prefix)
@@ -52,7 +55,8 @@ def main():
         with log.open('w') as stream:
             code=subprocess.call([sys.executable,str(ROOT/'aj/memory_guard.py'),'--cwd',str(ROOT),'--',
                 '/usr/local/bin/sage','-python',str(script),'--start',str(start),'--count',str(end-start)] +
-                (['--literal-save-replay'] if args.literal_save_replay else []),
+                (['--literal-save-replay'] if args.literal_save_replay else [])+
+                (['--monic-units'] if args.monic_units else []),
                 stdout=stream,stderr=subprocess.STDOUT)
         print(json.dumps(dict(start=start,end=end,field=args.field,exit_code=code,log=str(log))),flush=True)
         if code:raise SystemExit(code)
