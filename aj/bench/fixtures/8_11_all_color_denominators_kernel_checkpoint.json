@@ -1,0 +1,3648 @@
+{
+  "schema": "JonesRec.transport.color.denominators.kernel.checkpoint.v1",
+  "source_sha256": "06369159567084fe53947536bd8e95fa206c4c0eb08dd9482de775f49c8989ce",
+  "aggregate_module": "lean/JonesRec/Holonomic/ThirdColorDenominators811.lean",
+  "aggregate_module_sha256": "0b134dff0e565327444201f95ec172207baa5d90843acea851b2bcb563f9261c",
+  "factor_module": "lean/JonesRec/Holonomic/ThirdColorDenominatorFactors811.lean",
+  "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+  "original_color_denominators_kernel_checked": 2873,
+  "original_coordinate_references_independently_checked": 5655,
+  "primitive_color_factors": 21,
+  "color_domain": "k3<=n",
+  "parameter_hypothesis": "Transcendental Q v",
+  "signed_units_and_original_coordinate_references_retained": true,
+  "batches": [
+    {
+      "batch": 0,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B0",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B0.lean",
+      "module_sha256": "11c9f79926301a1bbaf50bfbba062783cb8a5fe42369d26053c4515b3bce2d7b",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        0,
+        16
+      ],
+      "coordinate_references": 90,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1264377512,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b0_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 1,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B1",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B1.lean",
+      "module_sha256": "c8e6614c970353d9813dc049c61653040b375cdd3a5537a6270f7926b75493e5",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        16,
+        32
+      ],
+      "coordinate_references": 45,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1289641544,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b1_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 2,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B2",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B2.lean",
+      "module_sha256": "bc37e098f67876bc3428b626571d66fe45823ab787230f5a58bbfabbbc659330",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        32,
+        48
+      ],
+      "coordinate_references": 33,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1264574240,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b2_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 3,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B3",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B3.lean",
+      "module_sha256": "e19c72b07bfa3d961da91be91ad4bcef87701a4fe0776bd94f96cd518e1a484c",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        48,
+        64
+      ],
+      "coordinate_references": 27,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1313775680,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b3_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 4,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B4",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B4.lean",
+      "module_sha256": "bec771c02bc5210a2a893ff03a8ccec6d0077c96b68f3be2982c9a2cb2d5f4bc",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        64,
+        80
+      ],
+      "coordinate_references": 54,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1320410864,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b4_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 5,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B5",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B5.lean",
+      "module_sha256": "ba9945dccb39942d6697bebd065cd1152c964484174ef59e5d5373da34ed4f62",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        80,
+        96
+      ],
+      "coordinate_references": 31,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1362517696,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b5_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 6,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B6",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B6.lean",
+      "module_sha256": "863b377f9ef8c324623319af710a936989131bdc3fcc3c4a5abcde2320a8f010",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        96,
+        112
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1289527168,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b6_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 7,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B7",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B7.lean",
+      "module_sha256": "e0d8f3a2d9f29b69d226fa454c1cf11080f620a46446fe9fa77f6ef4ba179ee3",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        112,
+        128
+      ],
+      "coordinate_references": 35,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1328422544,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b7_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 8,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B8",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B8.lean",
+      "module_sha256": "c3b31f20698f43ef5eb0ed0fc1e6eb6a5717ddfe37602ea2e9016cbd6a22604d",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        128,
+        144
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1415913056,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b8_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 9,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B9",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B9.lean",
+      "module_sha256": "1ab91e9293d406bf834069641039b212be6b4447fa6eb6218220bd4736b66765",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        144,
+        160
+      ],
+      "coordinate_references": 23,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1361092120,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b9_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 10,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B10",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B10.lean",
+      "module_sha256": "2b5acaa3a46c5e5c25c12b1d6d94b8c1df4b7ada4ad695b654926a63f03ddd66",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        160,
+        176
+      ],
+      "coordinate_references": 16,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1406803528,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b10_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 11,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B11",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B11.lean",
+      "module_sha256": "94d13728450d94e2bf06ef51b189e135233d0b899ccf0f4eefbee9e4b00a778a",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        176,
+        192
+      ],
+      "coordinate_references": 16,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1352621688,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b11_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 12,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B12",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B12.lean",
+      "module_sha256": "428d02225d0283c2b7c79f050da67b32b901745dbd2d09b95d90c13dc5676a09",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        192,
+        208
+      ],
+      "coordinate_references": 31,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1527488336,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b12_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 13,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B13",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B13.lean",
+      "module_sha256": "2cd3408105befa10e53532c5fb42cd12b0f9e5c96b883811470de321b5f0f853",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        208,
+        224
+      ],
+      "coordinate_references": 34,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1320115880,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b13_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 14,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B14",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B14.lean",
+      "module_sha256": "ecceed904584fc5426f8a4c37ad906f9d6b75afa29c73dc7abdb9dbba06f351f",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        224,
+        240
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1406312104,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b14_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 15,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B15",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B15.lean",
+      "module_sha256": "43c9e5256d550458c7756c129572131a6b42e936ae08b3e58eb396bf71ccf665",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        240,
+        256
+      ],
+      "coordinate_references": 21,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1379311296,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b15_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 16,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B16",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B16.lean",
+      "module_sha256": "5a6067c26cf64e571ab3e18df32a039498cda18f139cd49f7dd71c588375085e",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        256,
+        272
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1401626232,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b16_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 17,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B17",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B17.lean",
+      "module_sha256": "b11f8a3ce173d1163bc73ec55e1dba214afd6c2214926483bb5798b24c883266",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        272,
+        288
+      ],
+      "coordinate_references": 36,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1405738856,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b17_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 18,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B18",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B18.lean",
+      "module_sha256": "9e3cee0a373ef5f4c7cd5f797bbb0e4000ee3bca355ed363870ed058648f328d",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        288,
+        304
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1336057584,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b18_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 19,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B19",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B19.lean",
+      "module_sha256": "1b9dd8c702e8f8116d6e18becdce9f9d1c6745ac83fa569137178a8fd94164b7",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        304,
+        320
+      ],
+      "coordinate_references": 27,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1421450872,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b19_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 20,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B20",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B20.lean",
+      "module_sha256": "216f2a250244563d42add17e11b691f1f115f9b4dfc743902bc7e6e7bc1002e1",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        320,
+        336
+      ],
+      "coordinate_references": 17,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1389354328,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b20_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 21,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B21",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B21.lean",
+      "module_sha256": "3a2413488b33fafa6540b8301f270cd33fd7048df403cab4bbb59a5f7506f0b6",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        336,
+        352
+      ],
+      "coordinate_references": 18,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1469636288,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b21_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 22,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B22",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B22.lean",
+      "module_sha256": "10674004c09dbcbe88968f38c9630c0e27155405df90a82b4864ddc6a6dfea8a",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        352,
+        368
+      ],
+      "coordinate_references": 43,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1451712168,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b22_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 23,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B23",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B23.lean",
+      "module_sha256": "8c6dbb9acadb1cbd3a59c4f846e04a1ed0654311ad6bc75aee8f76db4a439056",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        368,
+        384
+      ],
+      "coordinate_references": 32,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1447812752,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b23_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 24,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B24",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B24.lean",
+      "module_sha256": "41def5a0164433d297e2bb8bc80a878d35b748abc77fb5e9c50ddb163e3e8f54",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        384,
+        400
+      ],
+      "coordinate_references": 24,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1534140024,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b24_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 25,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B25",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B25.lean",
+      "module_sha256": "c7f4157777acddf54ecfad5298c4400661ae4c63a1f6ebde8214c748c34bdb56",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        400,
+        416
+      ],
+      "coordinate_references": 16,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1494507008,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b25_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 26,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B26",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B26.lean",
+      "module_sha256": "6d4311bb95f5ea8d7593ff170cdc2a04b96f0325dea5b555aeb5443331b057bd",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        416,
+        432
+      ],
+      "coordinate_references": 44,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1298112144,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b26_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 27,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B27",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B27.lean",
+      "module_sha256": "87b5bc1e93574e954ea48dd4335fbe9b6c14e5e427b6ac8b36d5639ba75ae485",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        432,
+        448
+      ],
+      "coordinate_references": 32,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1317150160,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b27_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 28,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B28",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B28.lean",
+      "module_sha256": "b38772b10ff5b16f5324d39ac92d7a43a283e7f39a5ae80160642f1f3eb94bbb",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        448,
+        464
+      ],
+      "coordinate_references": 34,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1326260048,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b28_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 29,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B29",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B29.lean",
+      "module_sha256": "392a75ac389874165d45372d8bccd2d4ec73a6a737af383ff3e49b1fcd3f9244",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        464,
+        480
+      ],
+      "coordinate_references": 26,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1336991448,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b29_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 30,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B30",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B30.lean",
+      "module_sha256": "25deba1a305e207fc586d5576f6a08f761a4160e65bcf3418bdbf36a1fdd517c",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        480,
+        496
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1528766360,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b30_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 31,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B31",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B31.lean",
+      "module_sha256": "5cf0f0df0ce2231b20bdf0e514e5cd247785e55ff07fa04289ba6ad195467f7d",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        496,
+        512
+      ],
+      "coordinate_references": 22,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1359896328,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b31_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 32,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B32",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B32.lean",
+      "module_sha256": "19cd76d8f1270ed895d7b03ee00b53975b9e1005f0e0a1e2adfa18952be9c494",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        512,
+        528
+      ],
+      "coordinate_references": 18,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1331977776,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b32_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 33,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B33",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B33.lean",
+      "module_sha256": "248d4e83c9ebfcb7d2b5e0c98ea097900e0f050596b7d05d68ef593c0c59701a",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        528,
+        544
+      ],
+      "coordinate_references": 18,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1328684712,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b33_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 34,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B34",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B34.lean",
+      "module_sha256": "82f4919e2e5ac65b9e11ef56fd2a59e4e8d404866201bf1be3324d844742a42f",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        544,
+        560
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1482972960,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b34_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 35,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B35",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B35.lean",
+      "module_sha256": "eb6c4baf8f521559c99c20ac2d83e6e06bc509a626a66c5b5628f8f9b36706af",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        560,
+        576
+      ],
+      "coordinate_references": 57,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1268850392,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b35_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 36,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B36",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B36.lean",
+      "module_sha256": "8411a5686ecb10ab9dba49b24609b73267a87884eeae4713c6f6bc0bf32709fb",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        576,
+        592
+      ],
+      "coordinate_references": 32,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1403903824,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b36_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 37,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B37",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B37.lean",
+      "module_sha256": "4b33f5bb5afabe9e881bf7718c06bcc081e392ccdad58377a3ff4f427748e17e",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        592,
+        608
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1314299536,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b37_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 38,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B38",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B38.lean",
+      "module_sha256": "c0f092cbe1d9a70f50c213d5cfb063fd38096e7f81e5a8eb65b880ca435d293a",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        608,
+        624
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1469832992,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b38_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 39,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B39",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B39.lean",
+      "module_sha256": "42c366bef9ccdaeeb179adb09842968274a16546e9b7456b431409ac14df6281",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        624,
+        640
+      ],
+      "coordinate_references": 45,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1497145000,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b39_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 40,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B40",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B40.lean",
+      "module_sha256": "1af69c345a3dbadec5306bfcbe4a5ff3a4a4935afffaf8255c6dfc6c33722cd3",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        640,
+        656
+      ],
+      "coordinate_references": 33,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1516494456,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b40_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 41,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B41",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B41.lean",
+      "module_sha256": "12deeea6d98e5d288fbd8a25078f4f92d785e94cbdf218bda685fab0a75bef59",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        656,
+        672
+      ],
+      "coordinate_references": 36,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1465966056,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b41_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 42,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B42",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B42.lean",
+      "module_sha256": "80c52a9f93a2691274ef1a12d2e29420a5810c69d86a27feec13398a571db92b",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        672,
+        688
+      ],
+      "coordinate_references": 32,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1597169344,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b42_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 43,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B43",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B43.lean",
+      "module_sha256": "6f927a3179b1ff12cd2231ed73c234d8934a21760219f9678b6b989ed9726958",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        688,
+        704
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1792089960,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b43_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 44,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B44",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B44.lean",
+      "module_sha256": "a316babcccf3d54c19d0cab97d5db4fba3a57d2f17617c63d5126f83ecaeb76e",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        704,
+        720
+      ],
+      "coordinate_references": 26,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1488182832,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b44_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 45,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B45",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B45.lean",
+      "module_sha256": "aff8e3a25c494287e1b95a7afebe2df357844e153a09272233256c41707588bd",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        720,
+        736
+      ],
+      "coordinate_references": 17,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1450712480,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b45_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 46,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B46",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B46.lean",
+      "module_sha256": "a4f5d00dca9c35fbbd788d0ac329071a6397e20fff5bc69724f1abece92bf4b7",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        736,
+        752
+      ],
+      "coordinate_references": 18,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1420025392,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b46_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 47,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B47",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B47.lean",
+      "module_sha256": "c137616b358cf0db5afaf28795308bd48007fb7ae31d9f1be55f9f28d30a2a7b",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        752,
+        768
+      ],
+      "coordinate_references": 16,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1544035864,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b47_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 48,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B48",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B48.lean",
+      "module_sha256": "29b44e76ea32492913a9708f1befd0ecaefaca93b4888de5dd836e9a22d206eb",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        768,
+        784
+      ],
+      "coordinate_references": 79,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1593990800,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b48_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 49,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B49",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B49.lean",
+      "module_sha256": "20707caa4d70dda889c2149b68f5c1229f489ccb81565cbdb26ab0c764ed94e4",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        784,
+        800
+      ],
+      "coordinate_references": 77,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1507499712,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b49_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 50,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B50",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B50.lean",
+      "module_sha256": "398cbbb8ca22f0dfe05db8d45356a342a433d010ad7eb13dfce335dead417083",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        800,
+        816
+      ],
+      "coordinate_references": 26,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1342791240,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b50_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 51,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B51",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B51.lean",
+      "module_sha256": "d9bf10989e8cdf254e26ad0703ab1c16f10607fc27d2d45764b87062f0731a2b",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        816,
+        832
+      ],
+      "coordinate_references": 23,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1574330168,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b51_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 52,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B52",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B52.lean",
+      "module_sha256": "274cf83727ad2e89f5306eb78b1bf41078b9b6b6c4bad06e667ea38b3322a8c2",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        832,
+        848
+      ],
+      "coordinate_references": 61,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1363435320,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b52_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 53,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B53",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B53.lean",
+      "module_sha256": "89b02d277eded69d2038f162f4eb8fd686935b1d4b042aa3300fc6612a646bfd",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        848,
+        864
+      ],
+      "coordinate_references": 46,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1482006064,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b53_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 54,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B54",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B54.lean",
+      "module_sha256": "0ae4e6f2fb0cf3c72b6ad68061b69ce355f312d3bab311fcd2155a5a9c0f5860",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        864,
+        880
+      ],
+      "coordinate_references": 31,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1418403688,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b54_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 55,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B55",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B55.lean",
+      "module_sha256": "9741cedcbe35b440498905f0796dce66a154e7a4fb8fa22f2b3874ac60f8f252",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        880,
+        896
+      ],
+      "coordinate_references": 36,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1519558216,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b55_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 56,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B56",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B56.lean",
+      "module_sha256": "5ae4a4355830976bf71d6f5467cf3e5cefaa3605ed63153c68259d87f7e7cafd",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        896,
+        912
+      ],
+      "coordinate_references": 34,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1367694968,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b56_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 57,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B57",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B57.lean",
+      "module_sha256": "45490fe52d33db220fe56cc9dc9df2fb085dbad5b875ec9dd756c07712a254a5",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        912,
+        928
+      ],
+      "coordinate_references": 27,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1466097224,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b57_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 58,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B58",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B58.lean",
+      "module_sha256": "37ed6f0a4af694dc8402598ec7ce492a89e368c424112c1bbd3de9f632c65bc3",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        928,
+        944
+      ],
+      "coordinate_references": 44,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1510317640,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b58_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 59,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B59",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B59.lean",
+      "module_sha256": "d5ffd1ffc328ca0689f95a666bad9e83343b49c71fa318053dfb9347c45bfb1b",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        944,
+        960
+      ],
+      "coordinate_references": 48,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1632198312,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b59_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 60,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B60",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B60.lean",
+      "module_sha256": "9414d64dbb6092e279afce8c65a42aff9a88f502fee6e5ebc18cd57df6f14684",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        960,
+        976
+      ],
+      "coordinate_references": 23,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1630428936,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b60_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 61,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B61",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B61.lean",
+      "module_sha256": "c5f7cce856a353a0d57ad3983dbe144885c42a15044f3f90ece667cbfe64540b",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        976,
+        992
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1481744208,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b61_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 62,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B62",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B62.lean",
+      "module_sha256": "365c39fde81625b64f31bc80ab0e107a6ad165303cb98372e17c7c52a2679882",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        992,
+        1008
+      ],
+      "coordinate_references": 18,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1658232536,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b62_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 63,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B63",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B63.lean",
+      "module_sha256": "fd8fad5a2d100420c12710a20b2c9dfd2dec5b0ef50b7be3a38576ec24c3a2e2",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1008,
+        1024
+      ],
+      "coordinate_references": 34,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1548426896,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b63_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 64,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B64",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B64.lean",
+      "module_sha256": "e3a99032c40f7b3b2b24d226ff928cc4364013a2d0b0c386d749bb38acaf6aad",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1024,
+        1040
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1596333568,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b64_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 65,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B65",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B65.lean",
+      "module_sha256": "48be59ff6f61d329ace57771527d3492d2792d774ccd694efe25a922c2748616",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1040,
+        1056
+      ],
+      "coordinate_references": 36,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1348492800,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b65_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 66,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B66",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B66.lean",
+      "module_sha256": "707668326c8f0eead12347f4c8f6140443889b8b7a52c57c64bd1bd1db7b63b8",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1056,
+        1072
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1397972672,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b66_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 67,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B67",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B67.lean",
+      "module_sha256": "2e1d832a58627464ef9cd06b20f669bec3275cd11edf86e0e3bf0818f5b22010",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1072,
+        1088
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1408130656,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b67_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 68,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B68",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B68.lean",
+      "module_sha256": "94650b7d01de8cc831eb56631b821fecb8b352bf05483e296397c2da2413a682",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1088,
+        1104
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1451433520,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b68_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 69,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B69",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B69.lean",
+      "module_sha256": "b5507e0270f095b6da54402f397801262779ede69b69796a31fc6e910a0bf860",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1104,
+        1120
+      ],
+      "coordinate_references": 33,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1454120544,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b69_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 70,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B70",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B70.lean",
+      "module_sha256": "38fbcde1dcd728d910ca384ac4c4b22bbc7e040eb49696c4cf26d0ae57c02b1d",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1120,
+        1136
+      ],
+      "coordinate_references": 24,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1569431232,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b70_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 71,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B71",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B71.lean",
+      "module_sha256": "ae37027a2103d7a9727250c0f81ce988c1a9a304cb028349d7db63a103ac00b2",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1136,
+        1152
+      ],
+      "coordinate_references": 36,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1680711456,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b71_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 72,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B72",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B72.lean",
+      "module_sha256": "587ff8d2e3d6fa9dc2f0aee9d90e2d2331fbf744e789fb34e4255c0f79cee3a7",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1152,
+        1168
+      ],
+      "coordinate_references": 22,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1633345144,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b72_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 73,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B73",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B73.lean",
+      "module_sha256": "54ad3459dacccdb175bbb1f3461825ebe17b88ca50a95841cf661b2e549425a4",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1168,
+        1184
+      ],
+      "coordinate_references": 16,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1525358464,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b73_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 74,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B74",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B74.lean",
+      "module_sha256": "3f32add39b46937176f7885f2dc54c11de47a4826806d2d41d6a60dc13d8d3b3",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1184,
+        1200
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1644404416,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b74_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 75,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B75",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B75.lean",
+      "module_sha256": "eb7c6f4e724252a6c00aea2bec096d5d95562127a41cfafa59b1c5124d77febe",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1200,
+        1216
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1499323928,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b75_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 76,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B76",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B76.lean",
+      "module_sha256": "3b2e6e8f3e1820bb806cbe9b5eb4882ff01ba57d006c8f26aabb13ba4194ad15",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1216,
+        1232
+      ],
+      "coordinate_references": 36,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1563270800,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b76_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 77,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B77",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B77.lean",
+      "module_sha256": "ecc53913fc700d285fdf49559055e09a26c0c3975d395310bb71fdbae342e82d",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1232,
+        1248
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1582603872,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b77_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 78,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B78",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B78.lean",
+      "module_sha256": "87e849301c3f1351be71a260d02ad2215241309d0a41ac61aa22ade7c2042c64",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1248,
+        1264
+      ],
+      "coordinate_references": 24,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1647517328,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b78_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 79,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B79",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B79.lean",
+      "module_sha256": "9877344d40c6b4942b35e02ea2ab4a603a967181c30d5ada8652b17007d0fe1b",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1264,
+        1280
+      ],
+      "coordinate_references": 18,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1607950064,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b79_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 80,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B80",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B80.lean",
+      "module_sha256": "dc51667543c055cbe1f7a447b0336d084f2c8a873c6c317106fa93d3c34089ed",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1280,
+        1296
+      ],
+      "coordinate_references": 60,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1737613040,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b80_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 81,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B81",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B81.lean",
+      "module_sha256": "8f68080beb3d62be46d0ea4c69c884f5174a62cba061fc219ab9967334a395e8",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1296,
+        1312
+      ],
+      "coordinate_references": 83,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1490886264,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b81_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 82,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B82",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B82.lean",
+      "module_sha256": "2e03ca2f1775bfa42ca5bd6bd2dfe293abc510fcbf5fb18f2858db0f8f1356ef",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1312,
+        1328
+      ],
+      "coordinate_references": 25,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1637588696,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b82_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 83,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B83",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B83.lean",
+      "module_sha256": "01a90add542602b160e6775933c6e36eac402a61891875b4aed1284baf916657",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1328,
+        1344
+      ],
+      "coordinate_references": 28,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1555242688,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b83_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 84,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B84",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B84.lean",
+      "module_sha256": "16afdb973a59c821c4c97d51a5edba251054ce982bb4772a4388fbdee69a1935",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1344,
+        1360
+      ],
+      "coordinate_references": 31,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1576934960,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b84_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 85,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B85",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B85.lean",
+      "module_sha256": "b090f3be7c2c9ffc6f9861a386b7d9763982f77287964f6366b7ca8fad1a0aa4",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1360,
+        1376
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1585602216,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b85_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 86,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B86",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B86.lean",
+      "module_sha256": "3284d0dde24e0a6ee83b049dc83089e01debe618e6af2b8a22b4e22710316266",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1376,
+        1392
+      ],
+      "coordinate_references": 23,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1625562840,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b86_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 87,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B87",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B87.lean",
+      "module_sha256": "eca84f646f9e5fadf961f28c9b2f60292416525078bd9b0a4b348a4360afc405",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1392,
+        1408
+      ],
+      "coordinate_references": 23,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1520705048,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b87_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 88,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B88",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B88.lean",
+      "module_sha256": "6d617a634edbe8cf41e0c0b3a912a5e8726b5ceb000d8ed4e8304379d9c48875",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1408,
+        1424
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1707646776,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b88_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 89,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B89",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B89.lean",
+      "module_sha256": "7da4a2eb5d336d4fcf6e88349b1885351cca66795ef989c1b0c9d7763a73b755",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1424,
+        1440
+      ],
+      "coordinate_references": 18,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1739579216,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b89_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 90,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B90",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B90.lean",
+      "module_sha256": "658ea30fdf9d99a2491f86eb4e0a71351c108e9274eb43ae2db44030d614226a",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1440,
+        1456
+      ],
+      "coordinate_references": 23,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1774854016,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b90_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 91,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B91",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B91.lean",
+      "module_sha256": "891a356fb9a50a45428c0c12ee072049a4d76e8c2ed0fcf204307fcd91f6dc81",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1456,
+        1472
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1636146880,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b91_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 92,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B92",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B92.lean",
+      "module_sha256": "81942520699316252138c447ddb01b6d101b9ce75a086156565ce1219b399837",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1472,
+        1488
+      ],
+      "coordinate_references": 107,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1334648320,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b92_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 93,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B93",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B93.lean",
+      "module_sha256": "f3decf17d37089c0361a93394cc2a53552da5ebc9ba2e3c1f842b8e2a301e2e7",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1488,
+        1504
+      ],
+      "coordinate_references": 63,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1280286496,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b93_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 94,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B94",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B94.lean",
+      "module_sha256": "3dc13afc728b461df1c6fd29be967d84ee3684aa050eebc9bcaa0adfa77b2c2e",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1504,
+        1520
+      ],
+      "coordinate_references": 37,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1324965544,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b94_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 95,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B95",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B95.lean",
+      "module_sha256": "b8d4c8627472bf085038d6e28d68c9731b2d939266390a64a05ec2d002ee01cf",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1520,
+        1536
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1391697600,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b95_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 96,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B96",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B96.lean",
+      "module_sha256": "aaaf6964e19c27100a268ba3bc327164386ad5b1b6bffdca11d4282d0d0eeefa",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1536,
+        1552
+      ],
+      "coordinate_references": 36,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1447943752,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b96_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 97,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B97",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B97.lean",
+      "module_sha256": "9203ac1189207925408dd4f8ba78390562b41645f3565b0b8e806094a9fa3882",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1552,
+        1568
+      ],
+      "coordinate_references": 54,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1377705616,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b97_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 98,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B98",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B98.lean",
+      "module_sha256": "ba3ea61fe44765d75a01eb5d75b259f6c1c32fc4fc10f2297d1e074d248cb493",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1568,
+        1584
+      ],
+      "coordinate_references": 35,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1413750392,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b98_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 99,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B99",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B99.lean",
+      "module_sha256": "c50e68d2ce1d9887e8ed7e81322081b4501d1abb8fbc36f441b03c918a369648",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1584,
+        1600
+      ],
+      "coordinate_references": 42,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1406066368,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b99_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 100,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B100",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B100.lean",
+      "module_sha256": "77bf1c3ffcc5fd4cdf53acd3579f612a0b872a42e2f0de26e460cbe34375d2a5",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1600,
+        1616
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1494310544,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b100_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 101,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B101",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B101.lean",
+      "module_sha256": "0c22294b1a709d42bbe525278b15c1e5b117abd174c458beef3023f616b14e54",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1616,
+        1632
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1474059896,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b101_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 102,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B102",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B102.lean",
+      "module_sha256": "af822c0507811a646f64c3ab2cec0801572bfdcd11c32769ed40f5554c69bdc8",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1632,
+        1648
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1438064104,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b102_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 103,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B103",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B103.lean",
+      "module_sha256": "3c772d6f1f60d591b6c2144f723c7025236f003f85040d9187e3152ac01f51e0",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1648,
+        1664
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1407966912,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b103_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 104,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B104",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B104.lean",
+      "module_sha256": "eac50a0c3ba9d4f35cd855da162bfa4415348172eb77c32faa6f4cf488e2ec84",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1664,
+        1680
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1468849736,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b104_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 105,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B105",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B105.lean",
+      "module_sha256": "c69978aea89520714f58fd0befac445c85b378646590d19fa6bc2da9bc586a5e",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1680,
+        1696
+      ],
+      "coordinate_references": 42,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1539923672,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b105_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 106,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B106",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B106.lean",
+      "module_sha256": "bd51d6dd1f2746eebf41c836769cbe0eb5eff1df56b785c72035cdc252b54cbd",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1696,
+        1712
+      ],
+      "coordinate_references": 21,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1451417184,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b106_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 107,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B107",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B107.lean",
+      "module_sha256": "3de1e61634c7ae1313c0ed762b285901e69243bd36b2e20767c4df9e43694142",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1712,
+        1728
+      ],
+      "coordinate_references": 32,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1512136408,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b107_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 108,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B108",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B108.lean",
+      "module_sha256": "a4e171b16a2035c31de5c7768cf10d9040531f9c0079b79d07a6a7a7585cab3f",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1728,
+        1744
+      ],
+      "coordinate_references": 43,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1515708024,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b108_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 109,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B109",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B109.lean",
+      "module_sha256": "3776185f20f0f1b81660abbaf659b3b7ec6f74fe5b9628ee3a445e7f8031fe37",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1744,
+        1760
+      ],
+      "coordinate_references": 27,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1529224848,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b109_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 110,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B110",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B110.lean",
+      "module_sha256": "1e7f202cb273c5dc53a199e6f94460d5b0d59b1fb07b27be55915e8174ec6f26",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1760,
+        1776
+      ],
+      "coordinate_references": 36,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1491525360,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b110_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 111,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B111",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B111.lean",
+      "module_sha256": "3aff368d4711cf56684b7249bd9986b1de3c38d59efb5a09fd1dc2ee6153b36d",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1776,
+        1792
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1548803776,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b111_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 112,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B112",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B112.lean",
+      "module_sha256": "5cdd5824226e96f64d60bd6b77e5510630086016dd9fe06dae636742c3ad1eb5",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1792,
+        1808
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1586896456,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b112_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 113,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B113",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B113.lean",
+      "module_sha256": "1849dd6f965c06b39a55877f83b7538ceb006c001b1fda1292baaf9d711174eb",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1808,
+        1824
+      ],
+      "coordinate_references": 47,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1442455208,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b113_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 114,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B114",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B114.lean",
+      "module_sha256": "af371b1bc113a852c49b1dd25bf219b57eeaf82815a4b464d2f5e813213460f4",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1824,
+        1840
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1301913208,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b114_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 115,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B115",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B115.lean",
+      "module_sha256": "ed0b3be2b43e18a2206443a5ba22cbd959c83c67e5796b06a8a612d3530062e2",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1840,
+        1856
+      ],
+      "coordinate_references": 26,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1296309952,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b115_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 116,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B116",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B116.lean",
+      "module_sha256": "e3398f50474053b29cf43c42dbe729cbbd8dc522d97cfbcfa64b301f55c84989",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1856,
+        1872
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1450352248,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b116_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 117,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B117",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B117.lean",
+      "module_sha256": "a177531dd6b7538e4aba968628cb66deb02159aeaa69ecae02f7b2412fe6c5ca",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1872,
+        1888
+      ],
+      "coordinate_references": 45,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1469177464,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b117_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 118,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B118",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B118.lean",
+      "module_sha256": "dcc3afb2c586019438dfbeb97b1b444d4c15c6ff0e0ca00ca7550321d55495de",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1888,
+        1904
+      ],
+      "coordinate_references": 24,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1472454096,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b118_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 119,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B119",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B119.lean",
+      "module_sha256": "321e841eaf1e1676ee11c04fc4412432ccfbc72940ee200db517685fe366633a",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1904,
+        1920
+      ],
+      "coordinate_references": 26,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1468849856,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b119_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 120,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B120",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B120.lean",
+      "module_sha256": "f02958324184722ede9f39549431d93c1832d67181c2a408b45fce49d1b599da",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1920,
+        1936
+      ],
+      "coordinate_references": 17,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1460149832,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b120_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 121,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B121",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B121.lean",
+      "module_sha256": "9b4b2d436f8917ff5e223adfb961c5225fa97b63fab33e6b1c44dc0a027f9c50",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1936,
+        1952
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1620434672,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b121_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 122,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B122",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B122.lean",
+      "module_sha256": "09aa37ceb2db3fe0c78dd84a4b8f273fa7ffda24cc682c0c8c413601e15a9424",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1952,
+        1968
+      ],
+      "coordinate_references": 37,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1465917120,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b122_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 123,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B123",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B123.lean",
+      "module_sha256": "48c4100c432c029399c7f358cefbc5f08b3e401cbb30b2fc9209f0a660ba9bef",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1968,
+        1984
+      ],
+      "coordinate_references": 39,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1352670816,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b123_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 124,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B124",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B124.lean",
+      "module_sha256": "ee58c6835c9ff3828aee62fe012e4b09997131c814893d96e8de37d632e41508",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        1984,
+        2000
+      ],
+      "coordinate_references": 30,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1346559728,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b124_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 125,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B125",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B125.lean",
+      "module_sha256": "102507351782bbb22204c99156edd63f83b9b25c3f173219fa8d966ff44fe467",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2000,
+        2016
+      ],
+      "coordinate_references": 18,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1504632632,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b125_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 126,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B126",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B126.lean",
+      "module_sha256": "9ba96ba9832dd12577b20b502e0e03425df646efbd3c4bff7e825dd6667d8e63",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2016,
+        2032
+      ],
+      "coordinate_references": 28,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1584308072,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b126_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 127,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B127",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B127.lean",
+      "module_sha256": "f260befdbe545f8bedeb7c1f1469cd65996ebd20b7b5dab3962bdbc3710f175f",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2032,
+        2048
+      ],
+      "coordinate_references": 27,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1571806840,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b127_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 128,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B128",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B128.lean",
+      "module_sha256": "a9f44520a6208fa0ce2d38c40cf4cf1d2a0e80028bbc0fe7e80ac78b236f0b58",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2048,
+        2064
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1578802856,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b128_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 129,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B129",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B129.lean",
+      "module_sha256": "874467e284ad70424a30b703208a556bec063c351ed55a4f0932bf8741f6cbe2",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2064,
+        2080
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1639390936,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b129_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 130,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B130",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B130.lean",
+      "module_sha256": "1327569019f99a4d09a01bc097320b42078acbba99be4d7c7d913b4201289dae",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2080,
+        2096
+      ],
+      "coordinate_references": 44,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1704222400,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b130_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 131,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B131",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B131.lean",
+      "module_sha256": "64872e5b6b8613a3ff411b1d5be213eabb864c0d4f143426e99f01be9ed62399",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2096,
+        2112
+      ],
+      "coordinate_references": 94,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1640374000,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b131_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 132,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B132",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B132.lean",
+      "module_sha256": "0787bd730b13272d63744bfae1460efbd39955ba0524750aec72847b9c7c58cb",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2112,
+        2128
+      ],
+      "coordinate_references": 51,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1321705152,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b132_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 133,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B133",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B133.lean",
+      "module_sha256": "b75ae9fd9ce5a8eb37e73abf765dd8276dec2c7df404a22163256cfb5636a56b",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2128,
+        2144
+      ],
+      "coordinate_references": 33,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1452924416,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b133_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 134,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B134",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B134.lean",
+      "module_sha256": "af3c1c55b9341826019df6801e322f5da46850cd69f0b27b0a33b343fb2b5074",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2144,
+        2160
+      ],
+      "coordinate_references": 34,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1539481304,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b134_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 135,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B135",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B135.lean",
+      "module_sha256": "180fd6d38f7c1f8e3269770e6b8844890f9118300c205747952297d469ed960f",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2160,
+        2176
+      ],
+      "coordinate_references": 52,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1396072080,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b135_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 136,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B136",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B136.lean",
+      "module_sha256": "0e48d1b83d3d6f1fb35e935d9d94f0d4589acf21e1af1e3f691248166892d582",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2176,
+        2192
+      ],
+      "coordinate_references": 40,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1547656872,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b136_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 137,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B137",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B137.lean",
+      "module_sha256": "ed2385bd0e7ff692e24d8a9b9cf77fc1163bd3eab32b872f170a850e7eb80412",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2192,
+        2208
+      ],
+      "coordinate_references": 41,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1439260304,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b137_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 138,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B138",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B138.lean",
+      "module_sha256": "2b89333a0bc550a92e9ba97d1fb1752dc496038e675326a7a8b887ded619c31d",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2208,
+        2224
+      ],
+      "coordinate_references": 32,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1595940448,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b138_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 139,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B139",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B139.lean",
+      "module_sha256": "a53cab0ad1467f18d84569176fb09cfb1b683f137672796c263943d983aeedef",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2224,
+        2240
+      ],
+      "coordinate_references": 28,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1582849896,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b139_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 140,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B140",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B140.lean",
+      "module_sha256": "e603ef46c7a8d770742683558f4ae2762757121fa64ae65beec4b71dfedfb6ad",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2240,
+        2256
+      ],
+      "coordinate_references": 17,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1513889424,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b140_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 141,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B141",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B141.lean",
+      "module_sha256": "1e117aa34b9ae6a8e418270d87d0327db9ee8518c416028b2a5576630bf7ede3",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2256,
+        2272
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1533615760,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b141_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 142,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B142",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B142.lean",
+      "module_sha256": "6295080bed6429018801371c99e596bedf09fdcf455ddc8c8231e22f3f308ebc",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2272,
+        2288
+      ],
+      "coordinate_references": 18,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1580621288,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b142_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 143,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B143",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B143.lean",
+      "module_sha256": "17e03502c61dcf1a87c947fca8a1af3c1acf095b78637b93a91674c8af01c91a",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2288,
+        2304
+      ],
+      "coordinate_references": 43,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1683971848,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b143_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 144,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B144",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B144.lean",
+      "module_sha256": "c10d8ce9c4e213ccc1b51aa19643efdbc4e9d610ac364944834d3e0348f66544",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2304,
+        2320
+      ],
+      "coordinate_references": 25,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1609490160,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b144_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 145,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B145",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B145.lean",
+      "module_sha256": "1888cb2e8df4aee1f22be5c67f6274f8d63e26f64ad99d4d26ca3187cb0d80a6",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2320,
+        2336
+      ],
+      "coordinate_references": 24,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1732484632,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b145_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 146,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B146",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B146.lean",
+      "module_sha256": "16c2968875a740e4f0c5e704f816cc21cdd4a284d9cbb8179f9e98f0f607ad66",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2336,
+        2352
+      ],
+      "coordinate_references": 36,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1535155880,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b146_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 147,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B147",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B147.lean",
+      "module_sha256": "e5b06b20f0d39b54348db77f6fe06ec33f25437a7ca89189bf4adadd6b70fea4",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2352,
+        2368
+      ],
+      "coordinate_references": 24,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1615159120,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b147_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 148,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B148",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B148.lean",
+      "module_sha256": "870e0e83ec7211b98cb9a207c028c92ce82590da3a1e687bf14d286fe4e94db0",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2368,
+        2384
+      ],
+      "coordinate_references": 54,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1529191984,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b148_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 149,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B149",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B149.lean",
+      "module_sha256": "9cf1e783fe24b132822ca0b300d79ea4c2bd6a314fef3a4ee3b0c840ee374f8c",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2384,
+        2400
+      ],
+      "coordinate_references": 28,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1659494320,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b149_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 150,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B150",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B150.lean",
+      "module_sha256": "4ec3a84996a3b7094419a741c014b8639f0bfab4dbe5429bcc33007242bad4c2",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2400,
+        2416
+      ],
+      "coordinate_references": 34,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1602035272,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b150_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 151,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B151",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B151.lean",
+      "module_sha256": "ef0382169ddee6897c5868c0c0d67db5934bae26418d4189cc2c72d44f3a7020",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2416,
+        2432
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1623694896,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b151_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 152,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B152",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B152.lean",
+      "module_sha256": "a460152dfffd9db2cbd46f9cac0f32720333895794968ce622752ab845163e7e",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2432,
+        2448
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1625054816,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b152_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 153,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B153",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B153.lean",
+      "module_sha256": "76c883c16f7db54b487ecea1ed08d4b140fb81171b60084d2bddf32194470445",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2448,
+        2464
+      ],
+      "coordinate_references": 20,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1626365752,
+      "swap_growth_bytes": -8388608,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b153_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 154,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B154",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B154.lean",
+      "module_sha256": "dac5d24a61899eeccda72fe01e02f7dbe899b127b2ae2208a42d587cd7453c90",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2464,
+        2480
+      ],
+      "coordinate_references": 39,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1712250488,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b154_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 155,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B155",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B155.lean",
+      "module_sha256": "9cacdb27be93178f5f6b41eaad90878587c7a8d6bc8454e3235f071a14340cad",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2480,
+        2496
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1310514952,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b155_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 156,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B156",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B156.lean",
+      "module_sha256": "9c4f2ce3d7db6a5c3a68e39ddd07903f5b28f2ab3731ed190d1dd93aaf262e76",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2496,
+        2512
+      ],
+      "coordinate_references": 22,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1421434536,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b156_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 157,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B157",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B157.lean",
+      "module_sha256": "ccccc9dc4e973bd55086db88936d9a0586145f5222e9e34849705ac2c55aaf08",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2512,
+        2528
+      ],
+      "coordinate_references": 41,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1540218368,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b157_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 158,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B158",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B158.lean",
+      "module_sha256": "ebe5fd5d501239b0bbade61e8083d36d3b5bd4521e318555947099e7cb81c844",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2528,
+        2544
+      ],
+      "coordinate_references": 34,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1491164768,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b158_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 159,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B159",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B159.lean",
+      "module_sha256": "446b92a587241b0bf62e0e7e4560804b3eeef7b33833dc4c38ed67e77669ce46",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2544,
+        2560
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1561386640,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b159_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 160,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B160",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B160.lean",
+      "module_sha256": "a1d2945e0dbae18a7dfdcbf8674ec8b9e61055c7136b7cfec066ba6985fc5a92",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2560,
+        2576
+      ],
+      "coordinate_references": 17,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1615470152,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b160_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 161,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B161",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B161.lean",
+      "module_sha256": "f7eeb0a1ecb3e8004d8c7706de11364b0400fe1c9b523f2c4aedc899f3d44ec7",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2576,
+        2592
+      ],
+      "coordinate_references": 21,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1684381160,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b161_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 162,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B162",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B162.lean",
+      "module_sha256": "d40f269d82c794ccdc6c1fc5d8d2b09d8bf8dc27b09f732ce3fa899797f1e87d",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2592,
+        2608
+      ],
+      "coordinate_references": 32,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1588797000,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b162_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 163,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B163",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B163.lean",
+      "module_sha256": "1f42a2aa671e8fbd5d9e8d915b6fc747fc7a08c6284665f59cb985e0640389c1",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2608,
+        2624
+      ],
+      "coordinate_references": 41,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1389518504,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b163_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 164,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B164",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B164.lean",
+      "module_sha256": "e43057255c3a5983b0775503733d6deffb8f7fc0436a15190a7faa90e0d615b6",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2624,
+        2640
+      ],
+      "coordinate_references": 22,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1389518528,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b164_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 165,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B165",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B165.lean",
+      "module_sha256": "6fd27fa2bdc9897d94db2a0b093539fb00cbd3b94867db9efcef7145c2fc9149",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2640,
+        2656
+      ],
+      "coordinate_references": 19,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1701518968,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b165_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 166,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B166",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B166.lean",
+      "module_sha256": "b03633ab59021fca192f7974f2911617e5d1ad83d096bd4e7d7a339b24fb04cf",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2656,
+        2672
+      ],
+      "coordinate_references": 26,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1694752496,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b166_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 167,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B167",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B167.lean",
+      "module_sha256": "4d6fbadd00418e3ec7ead1d781aacb170b1c022bfd5669e19dd2f07e77e9ba26",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2672,
+        2688
+      ],
+      "coordinate_references": 27,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1758387952,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b167_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 168,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B168",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B168.lean",
+      "module_sha256": "632a3e25e02bd288e1a51b69056090ea51df3a1d919d71e422c224d7a6aa2a85",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2688,
+        2704
+      ],
+      "coordinate_references": 17,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1764991016,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b168_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 169,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B169",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B169.lean",
+      "module_sha256": "4be053db7834fcd52feb164b6bd5eeb2776e068ad2cc2d41ba30dfb4b7dda703",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2704,
+        2720
+      ],
+      "coordinate_references": 21,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1750392608,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b169_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 170,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B170",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B170.lean",
+      "module_sha256": "c1b56c18586029be33f2deab0c1ef99f562e20e662308ba785a8aa1aa36ec671",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2720,
+        2736
+      ],
+      "coordinate_references": 24,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1700568576,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b170_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 171,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B171",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B171.lean",
+      "module_sha256": "914032b7b47f173c18dbbd223e3b7d8661e02dd8377a624c41ec745a95222886",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2736,
+        2752
+      ],
+      "coordinate_references": 17,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1826693040,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b171_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 172,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B172",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B172.lean",
+      "module_sha256": "dab258401adf38a2c10e5a8b96a4eec83a38dae4740887ffacec631065ea7ad8",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2752,
+        2768
+      ],
+      "coordinate_references": 22,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1676058328,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b172_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 173,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B173",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B173.lean",
+      "module_sha256": "565e1eb96fa1dc18ff4cd1dcb82f805076f5e308010bd8b02fc3be5f41fb7cb4",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2768,
+        2784
+      ],
+      "coordinate_references": 44,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1631641352,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b173_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 174,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B174",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B174.lean",
+      "module_sha256": "f2ada1fc6bda7d8e07abc261397d71f46eb1e29c221ae8afefb3f6b0a2a0b3d5",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2784,
+        2800
+      ],
+      "coordinate_references": 40,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1343823264,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b174_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 175,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B175",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B175.lean",
+      "module_sha256": "18b20416df30fdc99e21053596cadac61f91432176b1280fa2146c8cae2c63b7",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2800,
+        2816
+      ],
+      "coordinate_references": 28,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1338023664,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b175_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 176,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B176",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B176.lean",
+      "module_sha256": "24fad47bb75998cc7e2c641fae7dad2ebe907f0b2a341615c94f55755c8c8b38",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2816,
+        2832
+      ],
+      "coordinate_references": 27,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1416814272,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b176_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 177,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B177",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B177.lean",
+      "module_sha256": "93dce43bc977c9f08d7dcba5a61661fce633eb14299e8895d0a4cc87857006fc",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2832,
+        2848
+      ],
+      "coordinate_references": 29,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1396072032,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b177_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 178,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B178",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B178.lean",
+      "module_sha256": "13d5ad5b3dafaf90323184cfa48128b8f6599c3c0562b86166f519042aff4dd6",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2848,
+        2864
+      ],
+      "coordinate_references": 25,
+      "scoped_printed_audits": 49,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1359191480,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b178_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    },
+    {
+      "batch": 179,
+      "module": "JonesRec.Holonomic.ThirdColorDenominators811.B179",
+      "module_path": "lean/JonesRec/Holonomic/ThirdColorDenominators811/B179.lean",
+      "module_sha256": "2954f02b957fed74e77c7c7fa1679cbd5b9dc3a998187149a22642c612e182e5",
+      "factor_module_sha256": "5e424b50b0138f931de4d5e7d95c258c6146570f95169b69b9d834b5b51e780b",
+      "original_denominator_indices": [
+        2864,
+        2873
+      ],
+      "coordinate_references": 16,
+      "scoped_printed_audits": 28,
+      "all_scoped_audits_standard_only": true,
+      "peak_footprint_bytes": 1309990544,
+      "swap_growth_bytes": 0,
+      "additional_swap_bytes": 0,
+      "build_log": "/tmp/third_color_denominator_b179_build.log",
+      "kernel_build_passed": true,
+      "independent_readback_passed": true
+    }
+  ],
+  "fresh_import_audit": {
+    "log": "/tmp/811_all_color_denominators_fresh_audit.log",
+    "guard_status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.fc980a32-0625-4112-81db-c553973dc00e.status.json",
+    "guard_status_sha256": "8c254dd10ca4c268ba383cc5bd977b539acf32c1fb827c0f702d9b1f70423a6a",
+    "headline_count": 8820,
+    "standard_axioms_only": true,
+    "peak_footprint_bytes": 1518056264,
+    "swap_growth_bytes": 0
+  },
+  "umbrella_build": {
+    "log": "/tmp/811_terms_selected_color_umbrella_build.log",
+    "guard_status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.6dab27c3-9c48-4480-9d21-7b79a9eaee6b.status.json",
+    "guard_status_sha256": "47e7e233aa351324edd973c7a315b903890490a64ec22a122255099bb5ea87f5",
+    "peak_footprint_bytes": 1206333056,
+    "swap_growth_bytes": 0,
+    "additional_swap_bytes": 0,
+    "finished": true,
+    "jobs": 9538
+  },
+  "completed_evidence_resume": {
+    "failure_snapshot": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/color_denominator_kernel_sweep_failed_e1b7cf1c7e621cfd.json",
+    "failure_snapshot_sha256": "e1b7cf1c7e621cfde0eb86235ca5209eb0bae40825a0a80cadf57d75d08bdfef",
+    "previous_error": "Completed guarded jobs lack valid proof/readback evidence: batch153",
+    "validated_failed_batch": 153,
+    "completed_failed_batch_reused_without_retry": true
+  },
+  "maximum_batch_peak_footprint_bytes": 1826693040,
+  "total_additional_swap_bytes": 0,
+  "actual_matrix_transport_kernel_bound": false,
+  "complete_augmented_color_closure_kernel_bound": false,
+  "ann_all_proved": false,
+  "version_tag_added": false
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "JonesRec.selected_moment_finite_assembly.kernel_checkpoint.v1",
+  "module": "lean/JonesRec/Holonomic/SelectedMomentAssembly.lean",
+  "module_sha256": "5432466324a84091dd70bee54b257816880da96503e81eac1d19234dfcac98c4",
+  "scoped_kernel_build": {
+    "log": "/tmp/811_selected_moment_assembly_build.log",
+    "guard_status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.440fdba3-0b9b-4e49-bf54-5869833de67e.status.json",
+    "guard_status_sha256": "f60232265211a30b3a4a7395e08e5296b3593ba63c0eeea4a0ebad1c3ad41792",
+    "peak_footprint_bytes": 369400192,
+    "swap_growth_bytes": 0,
+    "additional_swap_bytes": 0,
+    "finished": true
+  },
+  "fresh_import_audit": {
+    "log": "/tmp/811_selected_moment_assembly_fresh_audit.log",
+    "guard_status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.120904f7-336e-4240-b5e5-2d2d472398f6.status.json",
+    "guard_status_sha256": "39d38ae94a4374a4ec1e778b600630dc085aa7ace4fd363c279f2295b5080ad6",
+    "peak_footprint_bytes": 229756824,
+    "swap_growth_bytes": 0,
+    "additional_swap_bytes": 0,
+    "finished": true,
+    "headline_count": 2,
+    "standard_axioms_only": true
+  },
+  "headlines": [
+    "local_source",
+    "contracted_terminal"
+  ],
+  "reuses_existing_finite_sum_algebra": "JonesRec.Holonomic.QuotientRangeAssembly.fixed_range",
+  "retained_terminal_contributions": [
+    "upper",
+    "-flux 0"
+  ],
+  "empty_interior_n0_included": true,
+  "individual_pole_specialization_required": false,
+  "assumptions_to_discharge_for_knot_application": [
+    "literal coefficient matrix identity",
+    "both actual source shift laws",
+    "strict finite interior",
+    "separately proved contracted terminal"
+  ],
+  "umbrella_build": {
+    "log": "/tmp/811_terms_selected_color_umbrella_build.log",
+    "guard_status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.6dab27c3-9c48-4480-9d21-7b79a9eaee6b.status.json",
+    "guard_status_sha256": "47e7e233aa351324edd973c7a315b903890490a64ec22a122255099bb5ea87f5",
+    "peak_footprint_bytes": 1206333056,
+    "swap_growth_bytes": 0,
+    "additional_swap_bytes": 0,
+    "finished": true,
+    "jobs": 9538
+  },
+  "actual_811_selected_moment_instantiation_complete": false,
+  "ann_all_proved": false,
+  "version_tag_added": false
+}

@@ -4210,3 +4210,40 @@ after its current module hashes, original readback and standard-only kernel
 audits all validate. It preserves the failed sweep JSON and its hash. This
 does not retry a memory-exhausted or otherwise invalid job, change the shared
 watchdog limit, or replace failed evidence with a success claim.
+
+### Original coefficient bindings and complete color guards (2026-10-03)
+
+FirstK2TermComparisons811 now binds all thirty nonzero original nineteen-term
+products to their literal source, first-flux, retained basis and original
+coefficient13 recipes. Original unspecialized fractions remain in the module.
+Independent readback decodes sixty-four fraction components from four pinned
+source ledgers, checks every product and selector, and rejects thirty
+numerator coefficient mutations. Ninety-nine fresh imported kernel audits
+use standard axioms only. The denominator proofs are explicit finite product
+trees with typed alias subproofs; they require neither an interior first-index
+guard nor a proof-search loop. Actual second-source assembly is separate.
+
+SelectedMomentAssembly adds two generic finite algebra lemmas by reusing the
+existing QuotientRangeAssembly summation theorem. A literal matrix identity
+and independently proved source shifts give the local selected moment law.
+A strict interior plus a separately proved contracted terminal gives the
+finite sum with both upper and lower contributions, including n=0. No
+individual singular endpoint factor is evaluated, and no annihilation follows
+from this lemma without the actual presentation and coefficient bindings.
+Both fresh imported audits use standard axioms only.
+
+The complete color denominator inventory now imports all 180 bounded proof
+batches: 2873 original products and their signed units, with 5655 original
+matrix-coordinate references independently read back. All 8820 fresh
+factor/product/reference audits use standard axioms only. The domain is
+k3<=n with a transcendental parameter. No batch adds swap; the largest peaks
+at 1826693040 physical-footprint bytes. The failed batch-153 validation record
+is retained and its already completed proof reused without a heavy retry.
+
+The combined umbrella passes 9538 jobs and imports these modules and the
+committed first-k2 coefficient, tensor, lower and rank-four proofs. These are
+partial kernel checkpoints, not a theorem that raw Ahat annihilates the Jones
+sequence. Actual source44 second transport, complete augmented color/source
+closure and characteristic-zero cancellation of the unchanged raw target
+remain unfinished. All three new proof fixtures retain ann_all_proved=false;
+there is no release/version tag.
