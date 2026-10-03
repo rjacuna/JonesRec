@@ -7043,3 +7043,12 @@ while x/x−1 retains its original nonzero-denominator requirement. A kernel
 arithmetic exporter now checks the same cleared numerator with existing
 PackedModularCircuit; that gate isqueued. No actualsourceleaf/domain binding
 or sequence-zero/Ann claim is made by this arithmetic-only pilot.
+
+The saved coordinate0 DAG arithmetic now passes compiled-o kernel checking
+with standard-only axioms. PackedModularCircuit proves its full symbolic
+cleared numerator zero (variablesv,N,Z; degree49/base128/modulus128);
+RationalCircuit gives rational_output_zero on the original Regulardomain.
+This is a deterministic polynomial identity, not finite sequence sampling.
+Root rehashed source/output/log and both endpoints. Actual source leaf aliases
+and original domain guards remain to be bound before claiming the physical
+per-step reduction identity; this arithmetic checkpoint alone proves noAnn.
