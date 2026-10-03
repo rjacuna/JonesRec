@@ -7385,3 +7385,9 @@ contributions vanish by their literal zero coefficients, without hypotheses
 on source values. Two new endpoints pass standard axioms only under guard.
 This closes these literal source contributions, not the original C174-to-
 channel color transport, which remains an explicit separate obligation.
+
+Full A orbit3 window, actual raw12 class0 exclusion, odd sixfold source
+balances,174 literal definitions and actual class0/54zero finite-source
+reducers are integrated in the verified umbrella. One serialized compiled-o
+Lean check passed exit0; durable log/source/olean/terminal guard retained.
+Both final8_11 annihilation and full minimality remain unfinished.

@@ -1,0 +1,26 @@
+{
+  "schema": "811.Awindow.class0.literals.umbrella.root.checkpoint.v1",
+  "exit_code": 0,
+  "guard": {
+    "state": "finished",
+    "pid": 27431,
+    "guardian_pid": 27432,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1246966872,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791065508.0744379
+  },
+  "files": {
+    "lean/JonesRec.lean": "c8a11ba427826ad4c186583061bdb419373af8fa796c78a531bffe23d582e512",
+    "lean/.lake/build/lib/lean/JonesRec.olean": "5565c63451f569c30e5a3165d251942a8a18de49c8f27e41a667107772951010",
+    "out/holonomic_source/parallel_811/skein_811_Awindow_class0_literals_umbrella_root_checked.log": "61dc5231e7c31fdde044fc6045ae4842981f3e7a9179f8db05701836cb62f68c"
+  },
+  "actual_excluded_classes": 19,
+  "actual_original_weight_coordinates": 19,
+  "actual_A_orbit3_window_complete": true,
+  "ann_all_proved": false,
+  "minimality_complete": false
+}
