@@ -6288,7 +6288,8 @@ parallel with four negative FULL BUNDLE twists for p811 writhe four.
 Multiplying separate component framing scalars does not remove mutual
 linking. The proposed fusion-channel scalar identity is
 mu_a*mu_b*twist(a,b,c)^2=mu_c. The transport itself remains unproved.
-The preferred longitude acts as -(E+E^-1) on the signed unreduced sequence;
+The preferred longitude acts as -(E+E^-1) on the quantum-dimension sequence
+S_c=[c+1]_v*F_c (without an additional (-1)^c factor);
 after quantum-dimension conjugation its reduced lower endpoint omits the
 backward term explicitly because [0]=0. No reduced negative index may be
 silently evaluated. These conventions do not establish raw-Ahat membership.
@@ -6797,3 +6798,14 @@ theorem bodies match the original exporter byte-for-byte. A new controller
 checks one module per guarded compiler, preserving logs and stopping on
 every failure. This changes proof packaging, not the mathematical claims,
 and no split certificate or residual result is counted before kernel gates.
+
+### Peripheral readout sign clarified (2026-10-04)
+
+The unchanged Ore conjugation uses S_c=[c+1]_v*F_c. The zero-framed TL
+readout is Delta_c*F_c=(-1)^c*S_c. Multiplying a relative satellite readout
+by the central-color sign gives the longitude action -(E+E^-1) on S.
+The whole-bundle encircling coupon gives the ordered mixed action lambda*mu,
+whereas multiplying by the core meridian gives mu*lambda. The proposed
+upper filter uses lambda*mu+b*lambda; its preferred-torus identification
+and order13 elimination remain unproved. This corrects the earlier ambiguous
+phrase "signed unreduced sequence" without changing the raw conjugation.
