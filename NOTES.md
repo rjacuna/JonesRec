@@ -3974,3 +3974,21 @@ from individual-PID signaling are still reported rather than silently hidden.
 Five regression checks cover denied/vanished groups, vanished/reused PIDs and
 an actual individual permission failure. No memory, pressure, swap or lane
 limit is changed.
+
+### Packed bridge to uncancelled transport fractions (2026-10-03)
+
+The compact-to-matrix algebra exposed a Lean tactic trap: field_simp's optional
+nonzero goals and independently normalized inverse atoms made large expanded
+inverse proofs fragile. Further inverse-normalization retries were stopped.
+Born23FluxCross instead reflects the uncancelled flux-numerator times matrix-
+numerator and corresponding denominator products. Five packed cross checks
+bind the compact fractions to these exact products; originalTerm is then
+bound by the earlier original-fraction theorem. Denominator nonvanishing uses
+source Regular and the explicit lower-pole guard. No numerator-nonzero
+hypothesis is introduced, and no singular shifted pole is divided.
+
+Fifteen fresh imported theorem audits have only standard axioms. The shared
+recipe refactor preserves the earlier checked compact module bytes, and the
+new producer reproduces its checked bridge bytes. Identifying the displayed
+uncancelled fraction with the actual field-valued matrix product is still a
+separate step. The final color assembly and all-index AhatJ=0 remain open.
