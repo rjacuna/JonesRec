@@ -1,0 +1,18 @@
+{
+  "source_sha256": "edeb4a8611fa3b18da81050274d639b6cf2041a44b439d9222ccf93639a6d418",
+  "olean_sha256": "404f4b1a7533a5a8e4321ad2ba305e11b3d2eca9eb6b6fff0016cb274084a283",
+  "log_sha256": "33d0ced1d7cb4e50f85b0d28f0cdc98cd0d20767a2893f964dcdac50a39b0d51",
+  "guard_status": {
+    "state": "finished",
+    "pid": 16396,
+    "guardian_pid": 16397,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1215670552,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791064581.1285272
+  },
+  "scope": "13/111 actual source balances and actual finite coordinate2/zero8 representative arithmetic integrated; fullsource closure and final Ann/minimality unfinished"
+}

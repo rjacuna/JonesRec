@@ -7269,3 +7269,7 @@ Guard leaf. Root audited ten transitive modules including generic common
 denominator algebra, all sources/oleans/completedlogs and standard axioms.
 Actual original-weight coordinate count13/111; full22family/source closure
 remains open. This count is separate from offset1 finite-source reductions.
+
+Sixfold actual source balances and offset1 representatives2/8 compile in
+the verified umbrella through one guarded compiled-o Lean process, exit0.
+Both final8_11 annihilation and complete minimality remain unfinished.
