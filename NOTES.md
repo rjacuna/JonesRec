@@ -6839,3 +6839,14 @@ comparisons and19 rejected mutations, including lower/terminal faces.
 Root rehashed all original inputs and backend/gate sources plus the clean
 exit0 log. It is not yet integrated into production or a kernel Ann proof;
 timings on saved offset1 inputs do not establish later-offset speed.
+
+### Split color11 sample completed (2026-10-04)
+
+All eleven split color11 modules passed their serial guarded kernel gates,
+including the eight exact transitions and final actual-source value1.
+Root independently rehashed every source, manifest, compiled output and
+clean audit log; all printed proof dependencies are standard axioms only.
+The completed split certificate resolves the earlier monolithic memory
+stop without changing a proof obligation or raising the memory cap.
+Color12 now uses the same split packaging in a separate serial controller;
+the concrete thirteen-value residual theorem is still pending.

@@ -1,0 +1,5 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.90be3562-6d29-4c06-b7cd-cbf83bebbdbf.status.json
+'JonesRec.Ore.Check.K811.Jones113.Color11Table.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.Check.K811.Jones113.Color11Table.engine_color11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

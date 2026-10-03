@@ -1,0 +1,13 @@
+{
+  "status": "split_sample_chunk_kernel_checked",
+  "module": "JonesRec.Ore.Check.K811.Jones113Color11Split.Step4",
+  "source_sha256": "dc5e1ffb3e9be1ba880d561d08ae9ed189bba569f005775e06e09d56a3eb26ad",
+  "manifest_sha256": "d781eb86568e6d60c93b1dd6572584f83d8426710685e31924dbb3ed77b6dbc0",
+  "olean_sha256": "963f3540008fe3b440302a316871d05779702b32fa615c0b7c7b18897e8682c7",
+  "log_sha256": "f5ceb27a344db37c3c864f2c20da0ecfaa2d606064be6ac54dea3ae281bc7a17",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.Jones113.Color11Table.transition4"
+  ],
+  "standard_axioms_only": true,
+  "ann_all_proved": false
+}
