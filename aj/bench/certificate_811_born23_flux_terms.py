@@ -24,9 +24,7 @@ def integer(n):return atom(f'(.int ({n}))',abs(n),(0,0,0))
 def minus(a,b):return plus(a,times(integer(-1),b))
 
 
-def main():
-    source=json.loads(SOURCE.read_text())
-    if source['variables'] != ['v','N','X1','X2','X3']:raise ValueError('Wrong source variables')
+def make_specs():
     v=atom('(.var 0)',1,(1,0,0));N=atom('(.var 1)',1,(0,1,0));X=atom('(.var 2)',1,(0,0,1))
     definitions={};aliases={}
     def define(name,e):
@@ -52,6 +50,28 @@ def main():
            (63,0,1,4,times(integer(-1),Z,A,Y,H),times(power(N,6),power(v,8),power(R,2),C,S)),
            (87,1,1,4,times(integer(-1),Z,power(A,2),Ps,H),times(power(N,4),power(v,4),power(R,2),power(C,2),power(S,2))),
            (99,2,1,4,times(integer(-1),Z,power(A,2),Qs,H),times(power(N,4),power(v,2),power(R,2),power(J,2),power(C,2),power(S,2)))]
+    mnum=times(integer(-1),Y,H)
+    mden=times(power(N,2),X,v,power(S,2))
+    c0num=times(integer(-1),power(X,2),power(S,4),A)
+    c0den=times(power(v,6),R,T,Y,C,H)
+    cnums=[times(integer(-1),power(X,2),power(S,3),Z,A),
+           times(integer(-1),power(X,2),power(S,2),Z,power(A,2),Ps),
+           times(integer(-1),power(X,2),power(S,2),Z,power(A,2),Qs)]
+    cdens=[times(power(N,2),power(v,6),power(R,2),Y,C,H),
+           times(power(v,2),power(R,2),power(Y,2),power(C,2),H),
+           times(power(R,2),power(Y,2),power(J,2),power(C,2),H)]
+    mn=[times(mnum,integer(-1),v,R),times(mnum,integer(-1),Y,V),power(mnum,2)]
+    md=[times(mden,power(S,2)),times(mden,v,power(N,2),X,C,power(S,2)),power(mden,2)]
+    raw=[(times(c0num,mn[0]),times(c0den,md[0])),
+         (times(c0num,mn[1]),times(c0den,md[1]))]
+    raw += [(times(cnums[r],mn[2]),times(cdens[r],md[2])) for r in range(3)]
+    return definitions,cases,raw
+
+
+def main():
+    source=json.loads(SOURCE.read_text())
+    if source['variables'] != ['v','N','X1','X2','X3']:raise ValueError('Wrong source variables')
+    definitions,cases,_=make_specs()
     lines=['import JonesRec.Holonomic.Born23CoefficientMoments811',
            'namespace JonesRec.Holonomic.Born23FluxTerms811',
            'open Recon.PolynomialCircuit Born23CoefficientRecipes811 Born23FluxFactors811',
