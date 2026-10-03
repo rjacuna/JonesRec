@@ -6660,3 +6660,15 @@ fallback. This is correct behavior, not a failed source binding, but it
 explains why the M optimization does not accelerate this initial stage.
 The source agent is inspecting C for a separately auditable block
 representation; live producer/helper sources are frozen and unchanged.
+
+### Generic minimality certificate helpers frozen (2026-10-04)
+
+Root independently rehashed frozen FrobeniusFinalTwo, TwoStepColumnBalances
+and PackedListTransitions sources, clean standard-only logs and watchdog
+exit0 events. The first two have matching freshly compiled oleans. The
+current PackedListTransitions source was checked without -o after removing
+an unused DecidableEq premise; its older olean is explicitly not counted
+as current, and a new compilation is queued. Failed namespace/column
+rewrite drafts remain excluded from the receipt. These generic helpers
+serve the A82 bank and exact two-step division; neither final bank nor
+actual division nor minimality is completed by this checkpoint.
