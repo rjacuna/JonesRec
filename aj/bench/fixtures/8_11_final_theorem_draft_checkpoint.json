@@ -5,8 +5,8 @@
   "verified_umbrella_imports_draft": false,
   "source": {
     "path": "lean/ProofDrafts/A811Final.lean",
-    "sha256": "56ce2b8fa89d6e641fea1eea63552b55ac957d63b1194f6f6719e9b13023820a",
-    "bytes": 15986
+    "sha256": "4c1745039924798f1a954c0b664a44a95b323935a55eefa361137836670039d8",
+    "bytes": 16501
   },
   "raw_operator": {
     "path": "out/qholo/8_11_ahat.json",
@@ -48,16 +48,16 @@
     "command": "python3 aj/memory_guard.py --cwd /Users/drakezhard/Projects/JonesRec/lean -- lake env lean ProofDrafts/A811Final.lean",
     "exit_code": 0,
     "log": {
-      "path": "out/holonomic_source/parallel_811/a811_final_lower_symmetry.log",
-      "sha256": "ac4a47161153812c1529599aa1bb51c8713612a82f4ecdfa19f1218dbea978c3",
-      "bytes": 1671
+      "path": "out/holonomic_source/parallel_811/a811_final_verified45.log",
+      "sha256": "97d661829288e0d38e3e086e7b6fc1ae7ef0a91b2673112d9eb2d08a9291f2a2",
+      "bytes": 1798
     },
     "watchdog_status": {
-      "path": "out/memory_guard.jsonl.4a13de22-60b4-4d71-903e-6a02135dcf58.status.json",
-      "sha256": "e0cf2fc214f438d8d62e329aa593710359150a1af4756895c7634df6dd068341",
-      "bytes": 265
+      "path": "out/memory_guard.jsonl.994e0231-e5f5-47b6-ac1c-6573756f8fa7.status.json",
+      "sha256": "59f4cb1788c25bce073eb61c5ef772425ec7245bf07b11120a64c77596a186ea",
+      "bytes": 269
     },
-    "peak_physical_footprint_bytes": 969750568,
+    "peak_physical_footprint_bytes": 1102018744,
     "additional_swap_bytes": 0,
     "axiom_audits": {
       "actual_source_physical": [
@@ -105,6 +105,11 @@
         "propext",
         "Classical.choice",
         "Quot.sound"
+      ],
+      "actual_verified_source_relations": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
       ]
     }
   },
@@ -114,7 +119,7 @@
   ],
   "ann_all_proved": false,
   "release_version_incremented": false,
-  "reproduction_note": "Seven admitted leaves remain. Eight readout/source/conditional assembly audits omit sorryAx; only the concrete final theorem reports it. Independent28 lower-self and14 lower-symmetry source rows have verified proofs. No complete source color or target closure is claimed.",
+  "reproduction_note": "Seven admitted leaves remain. Nine source/readout/conditional assembly audits omit sorryAx; only the concrete final theorem reports it. Independent45 source rows have verified proofs including both genuine born endpoints. No complete source color or target closure is claimed.",
   "actual_source_layout_independently_verified": true,
-  "independent_source_rows_already_proved": 42
+  "independent_source_rows_already_proved": 45
 }

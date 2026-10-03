@@ -4403,6 +4403,44 @@ for these partial source checkpoints.
 
 ### Final raw 8_11 theorem draft with explicit holes (2026-10-03)
 
+Continuation: both actual born endpoints now inherit checked source rows.
+BornLowerSelf811 specializes the real lower self/child relation at k3=n,
+uses the existing actual third endpoint identity, and cancels tail3 after
+proving its numerator and denominator nonzero, including n=0. This yields
+born3Source(n,0)[6]=lambda*born3Source(n,0)[10], preserving the original
+affine15 child10 and full-source columns1303/1307. BornUpperConstraints811
+transfers both original G scalar rows to born3Source(n,n) on retained
+groups[0,1,2,4,5,6,7,10]. Its coordinate comparison is between two actual
+source definitions, and tail1 is proved nonzero before cancellation.
+
+VerifiedSourceRelations811 joins28 ordinary/lower self rows,14 double-box
+symmetry rows,1 born-lower row and2 born-upper rows in a literal45x1319
+matrix. Its all-natural-index source theorem has no color/source-zero/Ann
+premise and holds for arbitrary retained frame/future profiles. All12 new
+headline audits are standard-only; the verified umbrella passes9799jobs
+with zero added swap and a peak of1303969968B across the checkpoint runs.
+The draft consumes this45-row matrix directly. Nine source/readout/assembly
+audits are standard-only and its final raw theorem still reports sorryAx
+through the same seven open leaves. See8_11_verified_source45_kernel_checkpoint.json.
+The solver's bounded30-row current/next-color test found no additional
+sampled rank beyond384. This checkpoint supplies proof provenance; it does
+not assert a rank gain or target-containing invariant closure.
+
+Independent review requested by the user: the read-only reviewer found no
+circularity in the proved assembly or the new born-face proofs. Its main
+recommendation is to retain the full1319 transport interface as a sound
+reference but reduce final certificate debt to independently proved
+projected invariant pullbacks and an independently assembled raw-action
+readout. This avoids proving/exporting unused source-color rows. Exact
+coefficient closure, genuine finite faces and evaluated initial zeros remain
+necessary; an assumed residual recurrence is not an alternative. The
+interior second-index law applies only to k2<n. Evaluating a canceled
+symbolic product at the old top still requires a separate actual boundary
+proof. The raw orbit16-row probe is a dimension experiment, not evidence of
+small generic closure; sampled SCC/support bounds must be checked generically
+before omitting coordinates. Ordinary simultaneous induction is already
+adequate. No release/version increment or final Ann claim is made.
+
 Further source progress: LowerDoubleBoxSymmetry811 proves the genuine
 k3=0 weighted-state swap and arbitrary-weight double-box symmetry from
 the defining channel sources. The two positive channels coincide on that

@@ -1,0 +1,155 @@
+{
+  "schema": "8_11.actual.verified.source45.kernel.checkpoint.v1",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/BornLowerSelf811.lean",
+      "sha256": "e6cdbed473f191972a5c729378c727ef1ddea3fbbfca85d75f9e6b675f34647a",
+      "bytes": 2139
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/BornUpperConstraints811.lean",
+      "sha256": "3eb16b20d2e826270affcbcef89f85ebf508b387e787843f29313f39798834ab",
+      "bytes": 2820
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/VerifiedSourceRelations811.lean",
+      "sha256": "a99c6d369180eb49a6f321e856950108f83f14ae12a392162eb8683fc301147b",
+      "bytes": 4604
+    }
+  ],
+  "source_blocks": [
+    1068,
+    174,
+    55,
+    11,
+    11
+  ],
+  "original_lower_endpoint_recipe": {
+    "path": "out/holonomic_source/parallel_811/actual_lower_first_born3_lower_source_recipe.json",
+    "sha256": "2de4c54b330d5e8b5bf24204be598ee210b8161b73ab6fc512bbe2de800be1fe",
+    "bytes": 12798
+  },
+  "row_counts": {
+    "ordinary_lower_self": 24,
+    "lower_face_self": 4,
+    "lower_double_box_symmetry": 14,
+    "born_lower_self": 1,
+    "born_upper_constraints": 2,
+    "total": 45
+  },
+  "born_lower_source_columns": [
+    6,
+    10
+  ],
+  "full_born_lower_columns": [
+    1303,
+    1307
+  ],
+  "born_upper_scalar_rows": "original TerminalFirstRecipes811.scalarConstraint2x8 on groups[0,1,2,4,5,6,7,10]",
+  "tail_cancellations": {
+    "lower": "tail3 = -v*(v\u00b2*N\u00b2-1)/((v\u00b2-1)*(v\u00b2*N\u00b2+1))",
+    "upper": "tail1 numerator=-(v\u00b2*N\u00b2-1)*N\u00b2*(v\u00b2-1)"
+  },
+  "tail_nonzero_kernel_proved": true,
+  "all_natural_indices": true,
+  "zero_index_included": true,
+  "formal_parameter": "A811StoredBraidAction.formalV = RatFunc.X\u00b2",
+  "no_source_zero_hypothesis": true,
+  "no_ann_hypothesis": true,
+  "no_color_hypothesis": true,
+  "actual_source_relations45_proved": true,
+  "profile_scope": "arbitrary frame/future coefficient profiles",
+  "audits": {
+    "headline_names": [
+      "JonesRec.Holonomic.BornLowerSelf811.actual_endpoint_self_child",
+      "JonesRec.Holonomic.BornLowerSelf811.endpoint_tail_ne",
+      "JonesRec.Holonomic.BornLowerSelf811.actual_born_lower_self_child",
+      "JonesRec.Holonomic.BornUpperConstraints811.actual_upper_coordinate",
+      "JonesRec.Holonomic.BornUpperConstraints811.endpoint_tail_ne",
+      "JonesRec.Holonomic.BornUpperConstraints811.actual_upper_constraints",
+      "JonesRec.Holonomic.VerifiedSourceRelations811.born_lower_readout",
+      "JonesRec.Holonomic.VerifiedSourceRelations811.actual_born_lower_row",
+      "JonesRec.Holonomic.VerifiedSourceRelations811.actual_source_relations",
+      "JonesRec.Holonomic.VerifiedSourceRelations811.born_upper_readout",
+      "JonesRec.Holonomic.VerifiedSourceRelations811.actual_born_upper_row",
+      "JonesRec.Holonomic.VerifiedSourceRelations811.actual_source_relations45"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "guarded_checks": {
+    "verified_source_relations_811_build": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/verified_source_relations_811_build.log",
+        "sha256": "46b7e7b4603a0ef636876a490ba92907af31e8493654edbc02ebabf2b626270e",
+        "bytes": 674062
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.749325ea-2486-4312-99bb-2a57fd3ea6ba.status.json",
+        "sha256": "95cc132e2f55ecdd57e4902c1ef9a7271f4fb22c50282c239a28b0443a7a7e16",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1303969968,
+      "additional_swap_bytes": 0
+    },
+    "verified_source_relations45_811_fresh": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/verified_source_relations45_811_fresh.log",
+        "sha256": "6e48b331e7399e7f226b382afedaedeeba5f2595db7316040bd81776b9dfd9e6",
+        "bytes": 2710
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.845186f0-fbc4-4ac6-8987-17a521be3331.status.json",
+        "sha256": "ab51074fc1183483f257d1416271377aeaf986934bd1a96ccf2a5c9980c332f6",
+        "bytes": 267
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1108868192,
+      "additional_swap_bytes": 0
+    },
+    "a811_final_verified45": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/a811_final_verified45.log",
+        "sha256": "97d661829288e0d38e3e086e7b6fc1ae7ef0a91b2673112d9eb2d08a9291f2a2",
+        "bytes": 1798
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.994e0231-e5f5-47b6-ac1c-6573756f8fa7.status.json",
+        "sha256": "59f4cb1788c25bce073eb61c5ef772425ec7245bf07b11120a64c77596a186ea",
+        "bytes": 269
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1102018744,
+      "additional_swap_bytes": 0
+    },
+    "a811_verified45_umbrella_build": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/a811_verified45_umbrella_build.log",
+        "sha256": "4db331939e97ffcc1fdf78bb62a70ab4131be5df9e0c0edf35741e4a6a838287",
+        "bytes": 3841283
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.b69b1119-a5df-46b4-92eb-9946133da85a.status.json",
+        "sha256": "8f2adcff55dbaa1742655177adaa2d33be3abf909a47fceb4f489cdcf2255c20",
+        "bytes": 269
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1175559368,
+      "additional_swap_bytes": 0
+    }
+  },
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "bytes": 14802010
+  },
+  "raw_operator_unchanged": true,
+  "full_source_color_law_proved": false,
+  "raw_target_invariant_collection_proved": false,
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}

@@ -1,6 +1,7 @@
 import JonesRec.Ore.Check.Ann.A811StoredSourceAction
 import JonesRec.Holonomic.ActualMomentSource811
 import JonesRec.Holonomic.LowerSelectedFormalRelations811
+import JonesRec.Holonomic.VerifiedSourceRelations811
 
 /-!
 # UNVERIFIED draft: unchanged raw Ahat annihilates the actual 8_11 Jones sequence
@@ -139,6 +140,13 @@ theorem actual_lower_symmetry_relations (c : CertificateData) (n : ℕ) :
       *ᵥ actualSource1319 c n=0 := by
   rw [actual_source_layout]
   exact LowerSelectedFormalRelations811.actual_symmetry_relations c.frameRows c.futureRows n
+
+/-- The current independently proved45-row source matrix, retaining both
+genuine born endpoints, is available without admitted dependencies. -/
+theorem actual_verified_source_relations (c : CertificateData) (n : ℕ) :
+    VerifiedSourceRelations811.relations45 n *ᵥ actualSource1319 c n=0 := by
+  rw [actual_source_layout]
+  exact VerifiedSourceRelations811.actual_source_relations45 c.frameRows c.futureRows n
 
 /-- The physical readout is fixed by construction, independent of any
 unfinished coefficient table, recurrence or zero assertion. -/
@@ -324,6 +332,7 @@ standard axioms. The concrete draft must honestly report `sorryAx`. -/
 #print axioms actual_source_layout
 #print axioms actual_lower_source_relations
 #print axioms actual_lower_symmetry_relations
+#print axioms actual_verified_source_relations
 #print axioms source_shift_product
 #print axioms finite_action_raw_row
 #print axioms invariant_zero
