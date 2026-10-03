@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.TwoStepPackedA.LeadingDivision",
+  "source_sha256": "6bdf0fdc3674bd08a78d830965289c35816963fc520afd3aef5454ff12ab587a",
+  "manifest_sha256": "76e5e0a818ac8365f8486a541872cd1c5da95c30aa2d97cb6fedb9b7403d7311",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.LeadingDivision.actual_leading_division"
+  ],
+  "semantic_division": true,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "d723c9ae377529e7e69b9231d970383deb375470b149a25348906c9d5ce40264",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.LeadingDivision.actual_leading_division": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

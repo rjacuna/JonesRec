@@ -7194,3 +7194,23 @@ or all-index Jones annihilation. No desired source-zero premise is assumed.
 AllNat Born original-domain regularity and A source/shift pilot bindings
 are integrated in the checked umbrella. One guarded compiled-o Lean process
 passedexit0; both final8_11 annihilation/minimality remain open.
+
+Actual A orbit3 binding, leading division and balances0/1 now pass kernel
+checking against Factor.A2. Root audited the13-record transitive inventory
+(source/receipt/manifest/olean/log hashes, standard axioms). The remaining
+A balances and full orbit-window assembly stillopen; no SysFacts/minimality
+claim is made from these partial actual divisions.
+
+Born upper node1 is now exactly bound to the actual next-color serialized
+endpoint at(n+1,n+1), using its original tailFraction. Root audited allthree
+standard-only endpoints and compiledoutput/log/guard. Actual BornD terminal
+contraction binding remains necessary; this one leaf is not fullboundary closure.
+
+Offset1 all174-coordinate recipe survey passed5.98s under memory guard,
+checking every zero witness flux, all174 exact rational reduction identities
+and174 coefficient mutations. The recipes have32 exact classes; the zero
+class at representative8 has54 members; no frame/future coefficient isactive.
+Root independently checked complete disjoint174 partition and immutable input
+pins. This is untrusted producer classification, not a Lean proof that all
+source entries match; it offers32 representative arithmetic families plus
+alias incidence instead of174 duplicate scalar certificates.

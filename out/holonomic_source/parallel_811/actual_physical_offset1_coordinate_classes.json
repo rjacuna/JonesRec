@@ -1,0 +1,742 @@
+{
+  "schema": "811.offset1.coordinate.classes.v1",
+  "inputs": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_parameter_fiber_char0_v_N.sobj",
+      "sha256": "e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset1.sobj",
+      "sha256": "f6d33c930374edc3c02e45a78c8b12c03221aa7b5d99c2b0dff289cc08430165"
+    }
+  ],
+  "coordinates": 174,
+  "zero_flux_entries_checked": 174,
+  "active_frame_terms": [],
+  "classes": [
+    {
+      "representative": 0,
+      "coordinates": [
+        0,
+        1,
+        4,
+        5
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^4*N^4 - v^2*N^2*Z - v^2*N^2 + Z)/(v^18*N^12*Z - v^14*N^10*Z - v^14*N^10 + v^10*N^8)",
+      "coefficient_literals": [
+        "(-v^2*N^2 + 1)/(v^18*N^12 - v^14*N^10)",
+        "(v^8*N^6 - v^6*N^4 - v^2*N^2 + 1)/(v^22*N^14 - v^18*N^12)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 2,
+      "coordinates": [
+        2,
+        3,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        18,
+        19,
+        20,
+        21,
+        26,
+        27,
+        28,
+        29,
+        38,
+        39,
+        40,
+        41
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^10*N^8 + v^8*N^6*Z + v^8*N^6 - v^6*N^4*Z + v^4*N^4 - v^2*N^2*Z - v^2*N^2 + Z)/(v^22*N^14*Z - v^18*N^12*Z - v^18*N^12 + v^14*N^10)",
+      "coefficient_literals": [
+        "(v^8*N^6 - v^6*N^4 - v^2*N^2 + 1)/(v^22*N^14 - v^18*N^12)",
+        "(-v^14*N^10 + v^12*N^8 + 2*v^8*N^6 - 2*v^6*N^4 - v^2*N^2 + 1)/(v^26*N^16 - v^22*N^14)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 8,
+      "coordinates": [
+        8,
+        9,
+        34,
+        35,
+        36,
+        37,
+        46,
+        47,
+        48,
+        49,
+        54,
+        55,
+        58,
+        59,
+        66,
+        67,
+        70,
+        71,
+        74,
+        75,
+        82,
+        83,
+        86,
+        87,
+        90,
+        91,
+        102,
+        103,
+        106,
+        107,
+        110,
+        111,
+        122,
+        123,
+        124,
+        125,
+        130,
+        131,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        150,
+        151,
+        154,
+        155,
+        156,
+        157,
+        164,
+        165,
+        170,
+        171
+      ],
+      "input_zero": true,
+      "weighted_coefficients_all_zero": true,
+      "input_literal": "0",
+      "coefficient_literals": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 14,
+      "coordinates": [
+        14,
+        15,
+        16,
+        17,
+        22,
+        23,
+        24,
+        25,
+        30,
+        31,
+        32,
+        33,
+        42,
+        43,
+        44,
+        45
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^16*N^12 - v^14*N^10*Z - v^14*N^10 + v^12*N^8*Z - 2*v^10*N^8 + 2*v^8*N^6*Z + 2*v^8*N^6 - 2*v^6*N^4*Z + v^4*N^4 - v^2*N^2*Z - v^2*N^2 + Z)/(v^26*N^16*Z - v^22*N^14*Z - v^22*N^14 + v^18*N^12)",
+      "coefficient_literals": [
+        "(-v^14*N^10 + v^12*N^8 + 2*v^8*N^6 - 2*v^6*N^4 - v^2*N^2 + 1)/(v^26*N^16 - v^22*N^14)",
+        "(v^20*N^14 - v^18*N^12 - 3*v^14*N^10 + 3*v^12*N^8 + 3*v^8*N^6 - 3*v^6*N^4 - v^2*N^2 + 1)/(v^30*N^18 - v^26*N^16)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 50,
+      "coordinates": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^6*N^4 - v^4*N^4 - v^4*N^2*Z - v^4*N^2 + v^2*N^2*Z + v^2*N^2 + v^2*Z - Z)/(v^17*N^10*Z - v^13*N^8*Z - v^13*N^8 + v^9*N^6)",
+      "coefficient_literals": [
+        "(-v^4*N^2 + v^2*N^2 + v^2 - 1)/(v^17*N^10 - v^13*N^8)",
+        "(v^10*N^6 - v^8*N^6 - v^8*N^4 + v^6*N^4 - v^4*N^2 + v^2*N^2 + v^2 - 1)/(v^21*N^12 - v^17*N^10)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 56,
+      "coordinates": [
+        56,
+        57
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^12*N^10 + v^12*N^8 - v^10*N^8*Z - 3*v^10*N^8 - v^10*N^6*Z - v^10*N^6 + 3*v^8*N^6*Z + 2*v^8*N^6 + v^8*N^4*Z + v^6*N^6 - 2*v^6*N^4*Z - v^4*N^4*Z - 2*v^4*N^4 + 2*v^2*N^2*Z + v^2*N^2 - Z)/(v^24*N^14*Z - v^20*N^12*Z - v^20*N^12 + v^16*N^10)",
+      "coefficient_literals": [
+        "(-v^10*N^8 - v^10*N^6 + 3*v^8*N^6 + v^8*N^4 - 2*v^6*N^4 - v^4*N^4 + 2*v^2*N^2 - 1)/(v^24*N^14 - v^20*N^12)",
+        "(v^16*N^12 + v^16*N^10 - 3*v^14*N^10 - v^14*N^8 + 2*v^12*N^8 - v^10*N^6 + v^8*N^6 + v^8*N^4 - v^6*N^4 - v^4*N^4 + 2*v^2*N^2 - 1)/(v^28*N^16 - v^24*N^14)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 60,
+      "coordinates": [
+        60,
+        61,
+        72,
+        73
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^14*N^10 + v^12*N^8*Z + v^12*N^8 - v^10*N^6*Z + v^8*N^6 - v^6*N^6 - v^6*N^4*Z - v^6*N^4 + v^4*N^4*Z + 2*v^4*N^4 + v^4*N^2*Z - 2*v^2*N^2*Z - v^2*N^2 + Z)/(v^24*N^14*Z - v^20*N^12)",
+      "coefficient_literals": [
+        "(v^12*N^8 - v^10*N^6 - v^6*N^4 + v^4*N^4 + v^4*N^2 - 2*v^2*N^2 + 1)/(v^24*N^14)",
+        "(-v^18*N^12 + v^16*N^10 + 2*v^12*N^8 - v^10*N^8 - 2*v^10*N^6 + 2*v^8*N^6 - 2*v^6*N^4 + v^4*N^4 + v^4*N^2 - 2*v^2*N^2 + 1)/(v^28*N^16)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 62,
+      "coordinates": [
+        62,
+        63,
+        78,
+        79
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^8*N^6*Z - 1/2*v^8*N^6 - v^6*N^4*Z^2 - 1/2*v^6*N^4*Z + 1/2*v^6*N^4 - 3/2*v^4*N^4*Z + v^4*N^4 + v^4*N^2*Z^2 - 1/2*v^4*N^2*Z + 3/2*v^2*N^2*Z^2 + 1/2*v^2*N^2*Z - v^2*N^2 - 3/2*Z^2 + Z)/(v^20*N^12*Z^2 - 1/2*v^20*N^12*Z - v^16*N^10*Z^2 - 1/2*v^16*N^10*Z + 1/2*v^16*N^10 + v^12*N^8*Z - 1/2*v^12*N^8)",
+      "coefficient_literals": [
+        "(-v^6*N^4 + v^4*N^2 + 3/2*v^2*N^2 - 3/2)/(v^20*N^12 - v^16*N^10)",
+        "(v^12*N^8 - v^10*N^6 - 3*v^8*N^6 + 2*v^6*N^4 + v^4*N^2 + 3*v^2*N^2 - 3)/(v^24*N^14 - 2*v^20*N^12)",
+        "0",
+        "0",
+        "(1/2*v^4*N^4 - 3/4*v^2*N^2 + 1/4)/(v^20*N^12 - 3*v^16*N^10 + 2*v^12*N^8)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 64,
+      "coordinates": [
+        64,
+        65,
+        80,
+        81
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^14*N^10*Z + 1/2*v^14*N^10 + v^12*N^8*Z^2 + 1/2*v^12*N^8*Z - 1/2*v^12*N^8 + 3/2*v^10*N^8*Z - v^10*N^8 - v^10*N^6*Z^2 + 1/2*v^10*N^6*Z - 3/2*v^8*N^6*Z^2 + 1/2*v^8*N^6*Z + 1/2*v^8*N^6 + 1/2*v^6*N^4*Z^2 - 3/2*v^6*N^4*Z + 1/2*v^6*N^4 - 3/2*v^4*N^4*Z + v^4*N^4 + v^4*N^2*Z^2 - 1/2*v^4*N^2*Z + 3/2*v^2*N^2*Z^2 + 1/2*v^2*N^2*Z - v^2*N^2 - 3/2*Z^2 + Z)/(v^24*N^14*Z^2 - 1/2*v^24*N^14*Z - v^20*N^12*Z^2 - 1/2*v^20*N^12*Z + 1/2*v^20*N^12 + v^16*N^10*Z - 1/2*v^16*N^10)",
+      "coefficient_literals": [
+        "(v^12*N^8 - v^10*N^6 - 3/2*v^8*N^6 + 1/2*v^6*N^4 + v^4*N^2 + 3/2*v^2*N^2 - 3/2)/(v^24*N^14 - v^20*N^12)",
+        "(-v^18*N^12 + v^16*N^10 + 3*v^14*N^10 - v^12*N^8 - 2*v^10*N^6 - 6*v^8*N^6 + 5*v^6*N^4 + v^4*N^2 + 3*v^2*N^2 - 3)/(v^28*N^16 - 2*v^24*N^14)",
+        "0",
+        "0",
+        "(-1/2*v^10*N^8 + 3/4*v^8*N^6 - 1/4*v^6*N^4 + 1/2*v^4*N^4 - 3/4*v^2*N^2 + 1/4)/(v^24*N^14 - 3*v^20*N^12 + 2*v^16*N^10)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 68,
+      "coordinates": [
+        68,
+        69
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^18*N^12 - v^16*N^10*Z - v^16*N^10 + v^14*N^8*Z - 2*v^12*N^10 - v^12*N^8 + v^10*N^10 + 2*v^10*N^8*Z + 3*v^10*N^8 + v^10*N^6*Z - v^8*N^8*Z + v^10*N^6 - v^8*N^8 - 3*v^8*N^6*Z - v^8*N^6 - v^8*N^4*Z + v^6*N^6*Z - v^6*N^6 + v^6*N^4*Z + v^4*N^4*Z + 2*v^4*N^4 - 2*v^2*N^2*Z - v^2*N^2 + Z)/(v^30*N^18*Z - v^26*N^16*Z - v^26*N^16 - v^24*N^14*Z + v^22*N^14 + v^20*N^12*Z + v^20*N^12 - v^16*N^10)",
+      "coefficient_literals": [
+        "(-v^16*N^10 + v^14*N^8 + 2*v^10*N^8 + v^10*N^6 - v^8*N^8 - 3*v^8*N^6 - v^8*N^4 + v^6*N^6 + v^6*N^4 + v^4*N^4 - 2*v^2*N^2 + 1)/(v^30*N^18 - v^26*N^16 - v^24*N^14 + v^20*N^12)",
+        "(v^16*N^10 - v^14*N^8 - 2*v^10*N^8 - v^10*N^6 + v^8*N^8 + 3*v^8*N^6 + v^8*N^4 - v^6*N^6 - v^6*N^4 - v^4*N^4 + 2*v^2*N^2 - 1)/(v^28*N^16 - v^24*N^14)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 76,
+      "coordinates": [
+        76,
+        77
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^8*N^4 + 2*v^6*N^4 + v^6*N^2*Z + v^6*N^2 - v^4*N^4 - 2*v^4*N^2*Z - 2*v^4*N^2 - v^4*Z + v^2*N^2*Z + v^2*N^2 + 2*v^2*Z - Z)/(v^22*N^10*Z - v^18*N^8 - v^16*N^6*Z + v^12*N^4)",
+      "coefficient_literals": [
+        "(v^6*N^2 - 2*v^4*N^2 - v^4 + v^2*N^2 + 2*v^2 - 1)/(v^22*N^10 - v^16*N^6)",
+        "(-v^6*N^2 + 2*v^4*N^2 + v^4 - v^2*N^2 - 2*v^2 + 1)/(v^20*N^8)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 84,
+      "coordinates": [
+        84,
+        85
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^10*N^6*Z + 1/2*v^10*N^6 + v^8*N^6*Z - 1/2*v^8*N^6 + v^8*N^4*Z^2 + 1/2*v^8*N^4*Z - 1/2*v^8*N^4 - v^6*N^4*Z^2 + v^6*N^4*Z - 1/2*v^6*N^4 - v^6*N^2*Z^2 + 1/2*v^6*N^2*Z - 3/2*v^4*N^4*Z + v^4*N^4 - 1/2*v^4*N^2*Z^2 - v^4*N^2*Z + v^4*N^2 + 3/2*v^2*N^2*Z^2 + 1/2*v^2*N^2*Z - v^2*N^2 + 3/2*v^2*Z^2 - v^2*Z - 3/2*Z^2 + Z)/(v^21*N^12*Z^2 - 1/2*v^21*N^12*Z - v^17*N^10*Z^2 - 1/2*v^17*N^10*Z + 1/2*v^17*N^10 - v^15*N^8*Z^2 + 1/2*v^15*N^8*Z + v^13*N^8*Z - 1/2*v^13*N^8 + v^11*N^6*Z^2 + 1/2*v^11*N^6*Z - 1/2*v^11*N^6 - v^7*N^4*Z + 1/2*v^7*N^4)",
+      "coefficient_literals": [
+        "(v^8*N^4 - v^6*N^4 - v^6*N^2 - 1/2*v^4*N^2 + 3/2*v^2*N^2 + 3/2*v^2 - 3/2)/(v^21*N^12 - v^17*N^10 - v^15*N^8 + v^11*N^6)",
+        "(-v^8*N^4 + v^6*N^4 + v^6*N^2 + 2*v^4*N^2 - 3*v^2*N^2 - 3*v^2 + 3)/(v^19*N^10 - 2*v^15*N^8)",
+        "0",
+        "0",
+        "(-1/2*v^6*N^4 + 1/2*v^4*N^4 + 3/4*v^4*N^2 - 3/4*v^2*N^2 - 1/4*v^2 + 1/4)/(v^21*N^12 - 3*v^17*N^10 - v^15*N^8 + 2*v^13*N^8 + 3*v^11*N^6 - 2*v^7*N^4)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 88,
+      "coordinates": [
+        88,
+        89
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^12*N^10 + v^10*N^8*Z + 3*v^10*N^8 - 3*v^8*N^6*Z - 3*v^8*N^6 - v^6*N^6 + 3*v^6*N^4*Z + v^6*N^4 + v^4*N^4*Z + 2*v^4*N^4 - v^4*N^2*Z - 2*v^2*N^2*Z - v^2*N^2 + Z)/(v^22*N^12*Z - v^18*N^10)",
+      "coefficient_literals": [
+        "(v^10*N^8 - 3*v^8*N^6 + 3*v^6*N^4 + v^4*N^4 - v^4*N^2 - 2*v^2*N^2 + 1)/(v^22*N^12)",
+        "(-v^16*N^12 + 3*v^14*N^10 - 3*v^12*N^8 + v^10*N^6 - v^8*N^6 + 2*v^6*N^4 + v^4*N^4 - v^4*N^2 - 2*v^2*N^2 + 1)/(v^26*N^14)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 92,
+      "coordinates": [
+        92,
+        93,
+        108,
+        109
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^10*N^8 - v^8*N^6*Z - 2*v^8*N^6 - v^6*N^6 + 2*v^6*N^4*Z + v^6*N^4 + v^4*N^4*Z + 2*v^4*N^4 - v^4*N^2*Z - 2*v^2*N^2*Z - v^2*N^2 + Z)/(v^26*N^14*Z - v^22*N^12)",
+      "coefficient_literals": [
+        "(-v^8*N^6 + 2*v^6*N^4 + v^4*N^4 - v^4*N^2 - 2*v^2*N^2 + 1)/(v^26*N^14)",
+        "(v^14*N^10 - 2*v^12*N^8 - v^10*N^8 + v^10*N^6 + v^8*N^6 + v^6*N^4 + v^4*N^4 - v^4*N^2 - 2*v^2*N^2 + 1)/(v^30*N^16)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 94,
+      "coordinates": [
+        94,
+        95,
+        114,
+        115
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(1/2*v^4*N^4*Z - 1/2*v^4*N^4 - 1/2*v^2*N^2*Z^2 + 1/2*v^2*N^2 + 1/2*Z^2 - 1/2*Z)/(v^18*N^10*Z^2 - 1/2*v^18*N^10*Z - v^14*N^8*Z + 1/2*v^14*N^8)",
+      "coefficient_literals": [
+        "(-1/2*v^2*N^2 + 1/2)/(v^18*N^10)",
+        "(v^12*N^8 - v^10*N^6 - v^8*N^6 + v^4*N^2 + v^2*N^2 - 1)/(v^26*N^14 - 2*v^22*N^12)",
+        "0",
+        "0",
+        "(-1/2*v^4*N^4 + 3/4*v^2*N^2 - 1/4)/(v^18*N^10 - 2*v^14*N^8)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 96,
+      "coordinates": [
+        96,
+        97,
+        116,
+        117
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^8*N^6 - v^6*N^4*Z - v^6*N^4 - v^4*N^4 + v^4*N^2*Z + v^2*N^2*Z + v^2*N^2 - Z)/(v^18*N^10*Z - v^14*N^8)",
+      "coefficient_literals": [
+        "(-v^6*N^4 + v^4*N^2 + v^2*N^2 - 1)/(v^18*N^10)",
+        "(v^12*N^8 - v^10*N^6 - v^8*N^6 + v^4*N^2 + v^2*N^2 - 1)/(v^22*N^12)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 98,
+      "coordinates": [
+        98,
+        99,
+        118,
+        119
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-1/2*v^10*N^8*Z + 1/2*v^10*N^8 + 1/2*v^8*N^6*Z^2 - 1/2*v^8*N^6 - 1/2*v^6*N^4*Z^2 + 1/2*v^6*N^4*Z + 1/2*v^4*N^4*Z - 1/2*v^4*N^4 - 1/2*v^2*N^2*Z^2 + 1/2*v^2*N^2 + 1/2*Z^2 - 1/2*Z)/(v^22*N^12*Z^2 - 1/2*v^22*N^12*Z - v^18*N^10*Z + 1/2*v^18*N^10)",
+      "coefficient_literals": [
+        "(1/2*v^8*N^6 - 1/2*v^6*N^4 - 1/2*v^2*N^2 + 1/2)/(v^22*N^12)",
+        "(-v^18*N^12 + v^16*N^10 + v^14*N^10 + v^12*N^8 - 2*v^10*N^6 - 2*v^8*N^6 + v^6*N^4 + v^4*N^2 + v^2*N^2 - 1)/(v^30*N^16 - 2*v^26*N^14)",
+        "0",
+        "0",
+        "(1/2*v^10*N^8 - 3/4*v^8*N^6 + 1/4*v^6*N^4 - 1/2*v^4*N^4 + 3/4*v^2*N^2 - 1/4)/(v^22*N^12 - 2*v^18*N^10)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 100,
+      "coordinates": [
+        100,
+        101,
+        120,
+        121
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^14*N^10 + v^12*N^8*Z + v^12*N^8 + v^10*N^8 - v^10*N^6*Z - v^8*N^6*Z - v^6*N^4 - v^4*N^4 + v^4*N^2*Z + v^2*N^2*Z + v^2*N^2 - Z)/(v^22*N^12*Z - v^18*N^10)",
+      "coefficient_literals": [
+        "(v^12*N^8 - v^10*N^6 - v^8*N^6 + v^4*N^2 + v^2*N^2 - 1)/(v^22*N^12)",
+        "(-v^18*N^12 + v^16*N^10 + v^14*N^10 + v^12*N^8 - 2*v^10*N^6 - 2*v^8*N^6 + v^6*N^4 + v^4*N^2 + v^2*N^2 - 1)/(v^26*N^14)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 104,
+      "coordinates": [
+        104,
+        105
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^14*N^10 + 2*v^12*N^10 + v^12*N^8*Z + v^12*N^8 - v^10*N^10 - 2*v^10*N^8*Z - 3*v^10*N^8 - v^10*N^6*Z + v^8*N^8*Z + v^8*N^8 + 3*v^8*N^6*Z + 2*v^8*N^6 - v^6*N^6*Z + v^6*N^6 - 2*v^6*N^4*Z - v^6*N^4 - v^4*N^4*Z - 2*v^4*N^4 + v^4*N^2*Z + 2*v^2*N^2*Z + v^2*N^2 - Z)/(v^28*N^16*Z - v^24*N^14 - v^22*N^12*Z + v^18*N^10)",
+      "coefficient_literals": [
+        "(v^12*N^8 - 2*v^10*N^8 - v^10*N^6 + v^8*N^8 + 3*v^8*N^6 - v^6*N^6 - 2*v^6*N^4 - v^4*N^4 + v^4*N^2 + 2*v^2*N^2 - 1)/(v^28*N^16 - v^22*N^12)",
+        "(-v^12*N^8 + 2*v^10*N^8 + v^10*N^6 - v^8*N^8 - 3*v^8*N^6 + v^6*N^6 + 2*v^6*N^4 + v^4*N^4 - v^4*N^2 - 2*v^2*N^2 + 1)/(v^26*N^14)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 112,
+      "coordinates": [
+        112,
+        113
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^12*N^6 - 2*v^10*N^6 - v^10*N^4*Z - v^10*N^4 + v^8*N^6 + 2*v^8*N^4*Z + v^8*N^4 + v^8*N^2*Z - v^6*N^4*Z + v^6*N^4 - v^6*N^2*Z + v^6*N^2 - v^4*N^4 - v^4*N^2*Z - 2*v^4*N^2 - v^4*Z + v^2*N^2*Z + v^2*N^2 + 2*v^2*Z - Z)/(v^24*N^10*Z - v^20*N^8 - v^18*N^6*Z + v^14*N^4)",
+      "coefficient_literals": [
+        "(-v^10*N^4 + 2*v^8*N^4 + v^8*N^2 - v^6*N^4 - v^6*N^2 - v^4*N^2 - v^4 + v^2*N^2 + 2*v^2 - 1)/(v^24*N^10 - v^18*N^6)",
+        "(v^10*N^4 - 2*v^8*N^4 - v^8*N^2 + v^6*N^4 + v^6*N^2 + v^4*N^2 + v^4 - v^2*N^2 - 2*v^2 + 1)/(v^22*N^8)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 126,
+      "coordinates": [
+        126,
+        127
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-1/2*v^6*N^4*Z + 1/2*v^6*N^4 + 1/2*v^4*N^4*Z - 1/2*v^4*N^4 + 1/2*v^4*N^2*Z^2 - 1/2*v^4*N^2 - 1/2*v^2*N^2*Z^2 + 1/2*v^2*N^2 - 1/2*v^2*Z^2 + 1/2*v^2*Z + 1/2*Z^2 - 1/2*Z)/(v^19*N^10*Z^2 - 1/2*v^19*N^10*Z - v^15*N^8*Z + 1/2*v^15*N^8 - v^13*N^6*Z^2 + 1/2*v^13*N^6*Z + v^9*N^4*Z - 1/2*v^9*N^4)",
+      "coefficient_literals": [
+        "(1/2*v^4*N^2 - 1/2*v^2*N^2 - 1/2*v^2 + 1/2)/(v^19*N^10 - v^13*N^6)",
+        "(-v^8*N^4 + v^6*N^4 + v^6*N^2 - v^2*N^2 - v^2 + 1)/(v^21*N^10 - 2*v^17*N^8)",
+        "0",
+        "0",
+        "(1/2*v^6*N^4 - 1/2*v^4*N^4 - 3/4*v^4*N^2 + 3/4*v^2*N^2 + 1/4*v^2 - 1/4)/(v^19*N^10 - 2*v^15*N^8 - v^13*N^6 + 2*v^9*N^4)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 128,
+      "coordinates": [
+        128,
+        129
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^10*N^6 + v^8*N^6 + v^8*N^4*Z + v^8*N^4 - v^6*N^4*Z - v^6*N^2*Z - v^4*N^4 - v^4*N^2 + v^2*N^2*Z + v^2*N^2 + v^2*Z - Z)/(v^19*N^10*Z - v^15*N^8 - v^13*N^6*Z + v^9*N^4)",
+      "coefficient_literals": [
+        "(v^8*N^4 - v^6*N^4 - v^6*N^2 + v^2*N^2 + v^2 - 1)/(v^19*N^10 - v^13*N^6)",
+        "(-v^8*N^4 + v^6*N^4 + v^6*N^2 - v^2*N^2 - v^2 + 1)/(v^17*N^8)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 132,
+      "coordinates": [
+        132,
+        133
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^8*N^8 - v^6*N^6*Z - 3*v^6*N^6 + 3*v^4*N^4*Z + 3*v^4*N^4 - 3*v^2*N^2*Z - v^2*N^2 + Z)/(v^18*N^12*Z - v^14*N^10*Z - v^14*N^10 + v^10*N^8)",
+      "coefficient_literals": [
+        "(-v^6*N^6 + 3*v^4*N^4 - 3*v^2*N^2 + 1)/(v^18*N^12 - v^14*N^10)",
+        "(v^12*N^10 - 3*v^10*N^8 + 3*v^8*N^6 - v^6*N^6 - v^6*N^4 + 3*v^4*N^4 - 3*v^2*N^2 + 1)/(v^22*N^14 - v^18*N^12)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 134,
+      "coordinates": [
+        134,
+        135,
+        146,
+        147
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(1/2*v^12*N^10*Z - 1/2*v^10*N^8*Z^2 - v^10*N^8*Z + v^8*N^6*Z^2 + 1/2*v^8*N^6*Z - 1/2*v^6*N^6*Z - 1/2*v^6*N^4*Z^2 + 1/2*v^4*N^4*Z^2 + v^4*N^4*Z - v^2*N^2*Z^2 - 1/2*v^2*N^2*Z + 1/2*Z^2)/(v^20*N^14*Z^2 - 1/2*v^20*N^14*Z - v^16*N^12*Z^2 - 1/2*v^16*N^12*Z + 1/2*v^16*N^12 + v^12*N^10*Z - 1/2*v^12*N^10)",
+      "coefficient_literals": [
+        "(-1/2*v^10*N^8 + v^8*N^6 - 1/2*v^6*N^4 + 1/2*v^4*N^4 - v^2*N^2 + 1/2)/(v^20*N^14 - v^16*N^12)",
+        "(-v^16*N^12 + 2*v^14*N^10 - v^12*N^8 + 2*v^10*N^8 - 4*v^8*N^6 + 2*v^6*N^4 - v^4*N^4 + 2*v^2*N^2 - 1)/(v^28*N^18 - 3*v^24*N^16 + 2*v^20*N^14)",
+        "0",
+        "0",
+        "(1/2*v^12*N^10 - 5/4*v^10*N^8 + v^8*N^6 - 1/2*v^6*N^6 - 1/4*v^6*N^4 + 5/4*v^4*N^4 - v^2*N^2 + 1/4)/(v^20*N^14 - 3*v^16*N^12 + 2*v^12*N^10)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 136,
+      "coordinates": [
+        136,
+        137,
+        148,
+        149
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^14*N^10*Z + 1/2*v^14*N^10 + v^12*N^8*Z^2 + 1/2*v^12*N^8*Z - 1/2*v^12*N^8 - v^10*N^6*Z^2 + 1/2*v^10*N^6*Z + v^8*N^6*Z - v^8*N^6 - v^6*N^6*Z + 1/2*v^6*N^6 - v^6*N^4*Z^2 + 1/2*v^6*N^4*Z + v^6*N^4 + v^4*N^4*Z^2 + 3/2*v^4*N^4*Z - v^4*N^4 + 1/2*v^4*N^2*Z^2 - 3/2*v^4*N^2*Z - 2*v^2*N^2*Z^2 + 1/2*v^2*N^2 + 1/2*v^2*Z^2 + Z^2 - 1/2*Z)/(v^22*N^14*Z^2 - 1/2*v^22*N^14*Z - v^18*N^12*Z^2 - 1/2*v^18*N^12*Z + 1/2*v^18*N^12 + v^14*N^10*Z - 1/2*v^14*N^10)",
+      "coefficient_literals": [
+        "(v^12*N^8 - v^10*N^6 - v^6*N^4 + v^4*N^4 + 1/2*v^4*N^2 - 2*v^2*N^2 + 1/2*v^2 + 1)/(v^22*N^14 - v^18*N^12)",
+        "(-v^22*N^14 + v^20*N^12 + 2*v^18*N^12 + v^16*N^10 - v^14*N^10 - 3*v^14*N^8 - 2*v^12*N^8 + 2*v^10*N^8 - 3*v^8*N^6 + 3*v^8*N^4 + 2*v^6*N^4 - 2*v^4*N^4 + 4*v^2*N^2 - v^2 - 2)/(v^30*N^18 - 3*v^26*N^16 + 2*v^22*N^14)",
+        "0",
+        "0",
+        "(-v^6*N^6 + 2*v^4*N^4 - 5/4*v^2*N^2 + 1/4)/(v^20*N^14 - 3*v^16*N^12 + 2*v^12*N^10)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 144,
+      "coordinates": [
+        144,
+        145
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^12*N^10 + v^10*N^10 + v^10*N^8*Z + 2*v^10*N^8 - v^8*N^8*Z - 3*v^8*N^8 - 2*v^8*N^6*Z - v^8*N^6 + 3*v^6*N^6*Z + 4*v^6*N^6 + v^6*N^4*Z - 4*v^4*N^4*Z - 3*v^4*N^4 + 3*v^2*N^2*Z + v^2*N^2 - Z)/(v^24*N^16*Z - v^20*N^14*Z - v^20*N^14 - v^18*N^12*Z + v^16*N^12 + v^14*N^10*Z + v^14*N^10 - v^10*N^8)",
+      "coefficient_literals": [
+        "(v^10*N^8 - v^8*N^8 - 2*v^8*N^6 + 3*v^6*N^6 + v^6*N^4 - 4*v^4*N^4 + 3*v^2*N^2 - 1)/(v^24*N^16 - v^20*N^14 - v^18*N^12 + v^14*N^10)",
+        "(-v^10*N^8 + v^8*N^8 + 2*v^8*N^6 - 3*v^6*N^6 - v^6*N^4 + 4*v^4*N^4 - 3*v^2*N^2 + 1)/(v^22*N^14 - v^18*N^12)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 152,
+      "coordinates": [
+        152,
+        153
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^6*N^4 + v^4*N^4 + v^4*N^2*Z + v^4*N^2 - v^2*N^2*Z - v^2*N^2 - v^2*Z + Z)/(v^18*N^10*Z - v^14*N^8 - v^12*N^6*Z + v^8*N^4)",
+      "coefficient_literals": [
+        "(v^4*N^2 - v^2*N^2 - v^2 + 1)/(v^18*N^10 - v^12*N^6)",
+        "(-v^4*N^2 + v^2*N^2 + v^2 - 1)/(v^16*N^8)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 158,
+      "coordinates": [
+        158,
+        159
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-1/2*v^8*N^6*Z + 1/2*v^6*N^6*Z + 1/2*v^6*N^4*Z^2 + v^6*N^4*Z - 1/2*v^4*N^4*Z^2 - v^4*N^4*Z - v^4*N^2*Z^2 - 1/2*v^4*N^2*Z + v^2*N^2*Z^2 + 1/2*v^2*N^2*Z + 1/2*v^2*Z^2 - 1/2*Z^2)/(v^17*N^12*Z^2 - 1/2*v^17*N^12*Z - v^13*N^10*Z^2 - 1/2*v^13*N^10*Z + 1/2*v^13*N^10 - v^11*N^8*Z^2 + 1/2*v^11*N^8*Z + v^9*N^8*Z - 1/2*v^9*N^8 + v^7*N^6*Z^2 + 1/2*v^7*N^6*Z - 1/2*v^7*N^6 - v^3*N^4*Z + 1/2*v^3*N^4)",
+      "coefficient_literals": [
+        "(1/2*v^6*N^4 - 1/2*v^4*N^4 - v^4*N^2 + v^2*N^2 + 1/2*v^2 - 1/2)/(v^17*N^12 - v^13*N^10 - v^11*N^8 + v^7*N^6)",
+        "(v^6*N^4 - v^4*N^4 - 2*v^4*N^2 + 2*v^2*N^2 + v^2 - 1)/(v^19*N^12 - 3*v^15*N^10 + 2*v^11*N^8)",
+        "0",
+        "0",
+        "(-1/2*v^8*N^6 + 1/2*v^6*N^6 + 5/4*v^6*N^4 - 5/4*v^4*N^4 - v^4*N^2 + v^2*N^2 + 1/4*v^2 - 1/4)/(v^17*N^12 - 3*v^13*N^10 - v^11*N^8 + 2*v^9*N^8 + 3*v^7*N^6 - 2*v^3*N^4)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 160,
+      "coordinates": [
+        160,
+        161
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^14*N^10*Z - 1/2*v^14*N^10 - v^12*N^8*Z^2 - 1/2*v^12*N^8*Z - 2*v^10*N^10*Z + 1/2*v^12*N^8 + v^10*N^10 + v^8*N^10*Z - 1/2*v^8*N^10 + v^10*N^6*Z^2 + 2*v^8*N^8*Z^2 - 1/2*v^10*N^6*Z + 2*v^8*N^8*Z - 3/2*v^8*N^8 - v^6*N^8*Z^2 - v^8*N^6*Z - 3/2*v^6*N^8*Z + v^8*N^6 + v^6*N^8 - 3*v^6*N^6*Z^2 + 1/2*v^6*N^6*Z + v^6*N^4*Z^2 + 2*v^4*N^6*Z^2 - 1/2*v^6*N^4*Z + v^4*N^6*Z - v^6*N^4 - v^4*N^6 + v^4*N^4*Z^2 + 1/2*v^4*N^4*Z + 1/2*v^4*N^4 - 1/2*v^4*N^2*Z^2 - 2*v^2*N^4*Z^2 + 3/2*v^4*N^2*Z + 1/2*v^2*N^4 - 1/2*v^2*N^2*Z^2 - v^2*N^2*Z - 1/2*v^2*Z^2 + N^2*Z^2 - 1/2*N^2*Z + 1/2*Z^2)/(v^23*N^16*Z^2 - 1/2*v^23*N^16*Z - v^19*N^14*Z^2 - 1/2*v^19*N^14*Z + 1/2*v^19*N^14 - 2*v^17*N^12*Z^2 + v^17*N^12*Z + v^15*N^12*Z - 1/2*v^15*N^12 + 2*v^13*N^10*Z^2 + v^13*N^10*Z - v^13*N^10 + v^11*N^8*Z^2 - 1/2*v^11*N^8*Z - 2*v^9*N^8*Z + v^9*N^8 - v^7*N^6*Z^2 - 1/2*v^7*N^6*Z + 1/2*v^7*N^6 + v^3*N^4*Z - 1/2*v^3*N^4)",
+      "coefficient_literals": [
+        "(-v^12*N^8 + v^10*N^6 + 2*v^8*N^8 - v^6*N^8 - 3*v^6*N^6 + v^6*N^4 + 2*v^4*N^6 + v^4*N^4 - 1/2*v^4*N^2 - 2*v^2*N^4 - 1/2*v^2*N^2 - 1/2*v^2 + N^2 + 1/2)/(v^23*N^16 - v^19*N^14 - 2*v^17*N^12 + 2*v^13*N^10 + v^11*N^8 - v^7*N^6)",
+        "(v^16*N^10 - v^14*N^8 - 2*v^12*N^10 - 2*v^12*N^8 + v^10*N^10 + 3*v^10*N^8 + 2*v^8*N^8 - 2*v^6*N^8 + 2*v^8*N^4 - 4*v^6*N^6 + v^6*N^4 + 4*v^4*N^6 + v^4*N^4 - v^4*N^2 - 4*v^2*N^4 - v^2*N^2 - v^2 + 2*N^2 + 1)/(v^25*N^16 - 3*v^21*N^14 - v^19*N^12 + 2*v^17*N^12 + 3*v^15*N^10 - 2*v^11*N^8)",
+        "0",
+        "0",
+        "(v^8*N^6 - v^6*N^6 - 2*v^6*N^4 + 2*v^4*N^4 + 5/4*v^4*N^2 - 5/4*v^2*N^2 - 1/4*v^2 + 1/4)/(v^23*N^16 - 3*v^19*N^14 - 2*v^17*N^12 + 2*v^15*N^12 + 6*v^13*N^10 + v^11*N^8 - 4*v^9*N^8 - 3*v^7*N^6 + 2*v^3*N^4)",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 162,
+      "coordinates": [
+        162,
+        163,
+        166,
+        167
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^20*N^14*Z - v^18*N^14*Z - v^18*N^12 + v^16*N^12*Z + v^16*N^12 - v^16*N^10*Z - v^14*N^12*Z - 2*v^14*N^10*Z - v^14*N^10 + 3*v^12*N^10*Z + v^14*N^8 + v^12*N^10 - v^12*N^8*Z + 2*v^12*N^8 - 3*v^10*N^8 + 3*v^10*N^6*Z + v^8*N^8*Z + v^10*N^6 - v^8*N^6*Z - 2*v^6*N^6*Z - 3*v^8*N^4 - v^6*N^6 + v^6*N^4*Z + v^6*N^4 - v^4*N^4*Z + 2*v^4*N^4 - 2*v^4*N^2*Z - v^4*N^2 + 2*v^2*N^2*Z + v^2*N^2 + 2*v^2 - 2)/(v^26*N^16*Z - v^24*N^14*Z - v^22*N^14*Z - v^22*N^14 + 2*v^20*N^12*Z + v^20*N^12 - v^18*N^12*Z + v^18*N^12 - v^16*N^10*Z - 2*v^16*N^10 + v^14*N^10*Z + v^14*N^10 + v^12*N^8 - v^10*N^8)",
+      "coefficient_literals": [
+        "(v^18*N^12 - v^16*N^12 + v^14*N^10 - v^14*N^8 - v^12*N^10 - 2*v^12*N^8 + 3*v^10*N^8 - v^10*N^6 + 3*v^8*N^4 + v^6*N^6 - v^6*N^4 - 2*v^4*N^4 + v^4*N^2 - v^2*N^2 - 2*v^2 + 2)/(v^24*N^14 - v^22*N^12 - v^20*N^12 + 2*v^18*N^10 - v^16*N^10 - v^14*N^8 + v^12*N^8)",
+        "(-v^20*N^12 + 2*v^18*N^12 - v^16*N^12 - v^16*N^10 + v^16*N^8 + 2*v^14*N^10 + v^14*N^8 - v^12*N^10 - 5*v^12*N^8 + v^12*N^6 + 3*v^10*N^8 - v^10*N^6 - 3*v^10*N^4 - v^8*N^6 + 4*v^8*N^4 + v^6*N^6 + v^6*N^4 - v^6*N^2 - 2*v^4*N^4 + 2*v^4*N^2 + 2*v^4 - v^2*N^2 - 4*v^2 + 2)/(v^28*N^16 - v^26*N^14 - v^24*N^14 + 2*v^22*N^12 - v^20*N^12 - v^18*N^10 + v^16*N^10)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 168,
+      "coordinates": [
+        168,
+        169
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(v^12*N^12*Z - v^12*N^10*Z - v^10*N^10 + v^8*N^10*Z + v^10*N^8 - 2*v^8*N^8*Z + v^8*N^6*Z - 2*v^6*N^8*Z - v^6*N^8 + 2*v^6*N^6*Z + 2*v^6*N^6 - v^4*N^6*Z - v^6*N^4 + 2*v^4*N^6 + v^4*N^4*Z - 2*v^4*N^4 + 2*v^2*N^4*Z + v^2*N^4 - 2*v^2*N^2*Z - v^2*N^2 - 2*N^2 + 2)/(v^18*N^12*Z - 2*v^16*N^10*Z - v^14*N^10*Z - v^14*N^10 + 2*v^14*N^8*Z + 2*v^12*N^8*Z + 2*v^12*N^8 - v^12*N^6*Z - v^10*N^8*Z + v^10*N^8 - v^10*N^6*Z - 2*v^10*N^6 - 2*v^8*N^6 + v^8*N^4*Z + v^6*N^6*Z + v^8*N^4 + v^6*N^6 - v^6*N^4*Z + v^6*N^4 - v^4*N^2 - v^2*N^4 + v^2*N^2)",
+      "coefficient_literals": [
+        "(v^10*N^10 - v^10*N^8 + v^6*N^8 - 2*v^6*N^6 + v^6*N^4 - 2*v^4*N^6 + 2*v^4*N^4 - v^2*N^4 + v^2*N^2 + 2*N^2 - 2)/(v^16*N^10 - 2*v^14*N^8 - v^12*N^8 + 2*v^12*N^6 + 2*v^10*N^6 - v^10*N^4 - v^8*N^6 - v^8*N^4 + v^6*N^2 + v^4*N^4 - v^4*N^2)",
+        "(-v^12*N^10 + v^12*N^8 + v^10*N^10 - v^10*N^8 - v^8*N^8 + 2*v^8*N^6 + v^6*N^8 - v^8*N^4 - v^6*N^4 - 2*v^4*N^6 + 3*v^4*N^4 - v^4*N^2 - v^2*N^4 - v^2*N^2 + 2*v^2 + 2*N^2 - 2)/(v^20*N^12 - 2*v^18*N^10 - v^16*N^10 + 2*v^16*N^8 + 2*v^14*N^8 - v^14*N^6 - v^12*N^8 - v^12*N^6 + v^10*N^4 + v^8*N^6 - v^8*N^4)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    },
+    {
+      "representative": 172,
+      "coordinates": [
+        172,
+        173
+      ],
+      "input_zero": false,
+      "weighted_coefficients_all_zero": false,
+      "input_literal": "(-v^18*N^12*Z + 2*v^16*N^12*Z + v^16*N^10*Z - v^14*N^12*Z + v^16*N^10 + v^16*N^8*Z - 3*v^14*N^10*Z - 2*v^14*N^10 - 2*v^14*N^8*Z + 3*v^12*N^10*Z - v^14*N^8 + v^12*N^10 - v^14*N^6*Z + 3*v^12*N^8*Z - v^10*N^10*Z - v^14*N^6 + 3*v^12*N^8 + 4*v^12*N^6*Z - 4*v^10*N^8*Z + 2*v^12*N^6 - 3*v^10*N^8 - 7*v^10*N^6*Z + 2*v^8*N^8*Z + v^12*N^4 - 3*v^10*N^6 + v^8*N^8 - 3*v^10*N^4*Z + 5*v^8*N^6*Z - 4*v^10*N^4 + 4*v^8*N^6 + 7*v^8*N^4*Z + 7*v^8*N^4 - 2*v^6*N^6 + 2*v^8*N^2*Z - 3*v^6*N^4*Z - v^4*N^6*Z + 3*v^8*N^2 - 5*v^6*N^4 - 6*v^6*N^2*Z - 3*v^4*N^4*Z - 7*v^6*N^2 + 6*v^4*N^2*Z + 2*v^2*N^4*Z - 2*v^6 + 3*v^4*N^2 + v^2*N^4 - 2*v^2*N^2*Z + 6*v^4 + 3*v^2*N^2 - 6*v^2 - 2*N^2 + 2)/(v^27*N^16*Z - 2*v^25*N^14*Z - 2*v^23*N^14*Z - v^23*N^14 + 2*v^23*N^12*Z + 3*v^21*N^12*Z + 2*v^21*N^12 - v^21*N^10*Z + 2*v^19*N^12 - v^19*N^10*Z - 2*v^19*N^10 - 3*v^17*N^10 + 2*v^15*N^10*Z + v^17*N^8 - 4*v^15*N^8*Z + v^15*N^8 + v^15*N^6*Z + 2*v^13*N^6*Z - v^11*N^8*Z - 2*v^11*N^8 + 3*v^11*N^6*Z + 4*v^11*N^6 - 2*v^11*N^4*Z - 2*v^9*N^6*Z - v^11*N^4 - 2*v^9*N^4 + v^7*N^6 - 3*v^7*N^4 + v^7*N^2*Z + v^5*N^4*Z + 2*v^7*N^2 + 2*v^5*N^4 - v^5*N^2*Z - v^3 - v*N^2 + v)",
+      "coefficient_literals": [
+        "(-v^16*N^10 + 2*v^14*N^10 + v^14*N^8 - v^12*N^10 + v^14*N^6 - 3*v^12*N^8 - 2*v^12*N^6 + 3*v^10*N^8 - v^12*N^4 + 3*v^10*N^6 - v^8*N^8 + 4*v^10*N^4 - 4*v^8*N^6 - 7*v^8*N^4 + 2*v^6*N^6 - 3*v^8*N^2 + 5*v^6*N^4 + 7*v^6*N^2 + 2*v^6 - 3*v^4*N^2 - v^2*N^4 - 6*v^4 - 3*v^2*N^2 + 6*v^2 + 2*N^2 - 2)/(v^25*N^14 - 2*v^23*N^12 - 2*v^21*N^12 + 2*v^21*N^10 + 3*v^19*N^10 - v^19*N^8 - v^17*N^8 + 2*v^13*N^8 - 4*v^13*N^6 + v^13*N^4 + 2*v^11*N^4 - v^9*N^6 + 3*v^9*N^4 - 2*v^9*N^2 - 2*v^7*N^4 + v^5 + v^3*N^2 - v^3)",
+        "(v^18*N^10 - 3*v^16*N^10 - v^16*N^8 + 3*v^14*N^10 - v^16*N^6 + 4*v^14*N^8 - v^12*N^10 + 3*v^14*N^6 - 6*v^12*N^8 + v^14*N^4 - 5*v^12*N^6 + 4*v^10*N^8 - 5*v^12*N^4 + 7*v^10*N^6 - v^8*N^8 + 11*v^10*N^4 - 6*v^8*N^6 + 3*v^10*N^2 - 12*v^8*N^4 + 2*v^6*N^6 - 10*v^8*N^2 + 5*v^6*N^4 - 2*v^8 + 10*v^6*N^2 + v^4*N^4 + 8*v^6 - v^2*N^4 - 12*v^4 - 5*v^2*N^2 + 8*v^2 + 2*N^2 - 2)/(v^29*N^16 - 2*v^27*N^14 - 2*v^25*N^14 + 2*v^25*N^12 + 3*v^23*N^12 - v^23*N^10 - v^21*N^10 + 2*v^17*N^10 - 4*v^17*N^8 + v^17*N^6 + 2*v^15*N^6 - v^13*N^8 + 3*v^13*N^6 - 2*v^13*N^4 - 2*v^11*N^6 + v^9*N^2 + v^7*N^4 - v^7*N^2)",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "frame_entry_literals": []
+    }
+  ],
+  "exact_coordinate_replays": 174,
+  "coefficient_mutations_rejected": 174,
+  "kernel_bindings_checked": false,
+  "full_source_transport_proved": false,
+  "ann_all_proved": false,
+  "seconds": 5.982048958001542
+}

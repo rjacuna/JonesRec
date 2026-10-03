@@ -1,0 +1,39 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.TwoStepPackedA.OrbitBinding",
+  "source_sha256": "2fbb4d539481df14965f5c623da5c7e76140cebf180a63e5be9c8a4ac1e629a1",
+  "manifest_sha256": "76e5e0a818ac8365f8486a541872cd1c5da95c30aa2d97cb6fedb9b7403d7311",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.OrbitBinding.primitive_binding",
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.OrbitBinding.point_list_binding",
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.OrbitBinding.point_binding",
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.OrbitBinding.scale_ne_zero"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "2960bddd28a95809b6d4bbac9157d113d62aeda8e35f4c4e2a39a7a28a73bbfd",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.OrbitBinding.primitive_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.OrbitBinding.point_list_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.OrbitBinding.point_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.OrbitBinding.scale_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

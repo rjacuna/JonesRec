@@ -1,0 +1,4 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.47a6f615-34fc-4f6a-9f9a-925f9cbb65ce.status.json
+'JonesRec.Ore.Check.K811.TwoStepPackedA.LeadingDivision.actual_leading_division' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

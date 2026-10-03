@@ -1,0 +1,21 @@
+{
+  "artifact_sha256": "a1943f4710e60eaa7e5a9ad692cd80be41fc1e83de246345b3747e5650f92ab8",
+  "generator_sha256": "0cc693f87d8b8403dc1043a4a6aee5daf7de4dd09be84f09cdaa9ea09462fdde",
+  "log_sha256": "950229ea95ac9ad47ad15c0c1183a5c9a5f5062641a2b50581b1313e00aaa522",
+  "guard_status": {
+    "state": "finished",
+    "pid": 11338,
+    "guardian_pid": 11339,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1052903080,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791063915.1864588
+  },
+  "partition_covers174": true,
+  "classes": 32,
+  "zero_class_members": 54,
+  "scope": "untrusted exact rational recipe class survey; actual aliases and kernel class identities still required"
+}
