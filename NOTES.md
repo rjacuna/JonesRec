@@ -5736,3 +5736,17 @@ tower. Syntax passes; guarded twelve-case arithmetic self-test is queued,
 and no backend speed improvement or offset2 success is yet claimed.
 No unchanged retry or memory-cap increase. Versions stay
 Lean1.34.0/solver1.33.0; both final8_11 theorems remain open.
+
+The common second-source and actual born-row6 umbrella integration passed
+the guarded lake build JonesRec:10014 jobs, exit0, log
+/tmp/811_common_two_primitive_umbrella_checkpoint.log. This integrates
+SecondSourceTwoPrimitive811, SecondSourceOriginalConnection811,
+SecondSourceTwoPrimitiveBindings811 and TargetClosureBornDense811.R6Assembly.
+The common transport is actual but concrete coefficient-bank equalities
+and canceled terminal bindings remain separate requirements.
+
+The full sparse R degree66 pilot terminated with runner exit134 after all
+66 integer identities audited standard-only; its final irreducibility
+audit did not occur. Guard peak5,754,724,200 bytes, no additional swap.
+This is not a successful irreducibility proof or guard86 result. Agent
+will split the remaining assembly instead of rerunning unchanged.

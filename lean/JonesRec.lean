@@ -567,7 +567,11 @@ import JonesRec.Holonomic.TargetClosureBornZeroScalar811
 import JonesRec.Holonomic.TargetClosureBornDiagonalZero811
 import JonesRec.Holonomic.TargetClosureBornDense811.R1Assembly
 import JonesRec.Holonomic.TargetClosureBornDense811.R5Assembly
+import JonesRec.Holonomic.TargetClosureBornDense811.R6Assembly
 import JonesRec.Holonomic.ThirdSourceFiniteTransport811
+import JonesRec.Holonomic.SecondSourceTwoPrimitive811
+import JonesRec.Holonomic.SecondSourceOriginalConnection811
+import JonesRec.Holonomic.SecondSourceTwoPrimitiveBindings811
 import JonesRec.Holonomic.PhysicalFirstLiteral811
 import JonesRec.Holonomic.BornPhysicalLiteral811
 import JonesRec.Holonomic.PhysicalSecondCreatedRational811
