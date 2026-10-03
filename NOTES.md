@@ -6181,3 +6181,13 @@ all26 split modules and checked System/Inverse prerequisites, with only
 standard axioms. Actual exclusions remain9/87, not final minimality.
 Changed offset5 remains live under the original watchdog; no offset6
 admitted. Lean1.34.0 / solver1.33.0 unchanged; rawAhat Ann still open.
+
+Word-order audit found an unclosed geometric seam in the compact quantum
+DAG: TLCat.cable [a,b] = cross(b)*cross(a), while Builder.twist(letter,
+accumulated_images) substitutes the new local formula into the old images.
+For positive conjugation this composes old action after new action, the
+opposite order from forward cable conjugation. The abstract local replay
+does not prove a forward stored-word binding. Preserve existing DAG data;
+derive the two-letter convention (including possible contravariant action)
+and independently check small-color physical readouts before publishing a
+corrected binding. Do not alter the raw Ahat or target Jones sequence.
