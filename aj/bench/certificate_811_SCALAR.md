@@ -1923,6 +1923,74 @@ The new generic symmetry coefficient/source bindings, full actual color
 transition, target invariant collection, initial values and singular-start
 certificates are not concluded. All-index annihilation remains unproved.
 
+
+## Exact lower symmetry coefficients and closed52 source-relation span
+
+The complete40 lower-face antisymmetric rows now replay overQQ(v,N),
+with formal second indexY and original X3=1. Their1760 original44
+coefficient identities use the immutable actual176 projection and its
+actual second primitive, preserving the first-created child. The lower
+contracts through the actual32 embedding. The transported upper is
+contracted with the true44→16 matrix before Y=N² is substituted; every
+result is regular there. Its difference from the original12 readout is
+exactly an explicit multiplier of the originalHgen4. No Hgen-zero premise
+was used. The compact original source recipe has138 fractions and91
+denominator recipes with exact rational units and multiplicities:
+actual_integrated_lower_symmetry_char0_recipe.json,
+SHA9ce001413134a3c449707c60e224cbb96cb4f877edce026bdc484f65f8c06e85.
+The actual40×174 coefficient matrix has exactQQ rank40 and specializes
+entry-for-entry to the previously retained n2 finite-source rows.
+
+Fourteen rows have literally zero second primitive and zero faces. They
+give direct equalities between selected130 finite moments at k3=0:
+2=10,3=11,6=12,7=13,8=56,9=57,16=30,17=31,24=42,25=43,34=60,35=61,
+36=72,37=73. Their source origin is the actual k1/k2 double-box swap,
+including the swap of the two positive channel bits and rational shapes.
+These direct source identities need no second-index primitive or terminal
+constraint. They are rows[2,3,12,13,16,17,28,29,30,31,32,33,34,35]
+of the original40-pair catalog. Kernel finite reindexing proofs remain open.
+
+Write H0 for these40 full coupled174 rows, H1=H0(v,v*N)*C174(v,N,1),
+and H2=H1(v,v*N)*C174(v,N,1). All80 first/second color row products are
+now exactQQ computations using the unchanged original color coefficients.
+Their n2 specializations exactly match the independently constructed true
+n3/n4 finite sources and previous full color relays. Both[H0;H1] and
+[H0;H1;H2] have exactQQ rank52, independently of the old309 relation space.
+Thus their standalone rational row span is closed under the original
+lower174 color transport; this is a source-relation span, not the raw
+target invariant collection.
+
+An explicit52×174 basis B consists of H0 rows0..39 and H1 rows
+[0,1,2,3,4,5,6,7,8,9,12,13]. Its52-column pivot has a retained exact
+two-sided inverse. The resulting T52 satisfies
+B(v,v*N)*C174(v,N,1)=T52(v,N)*B(v,N) in9048 exactQQ coordinates;
+the explicit120×52 coverage matrix reconstructs every H0/H1/H2 row in
+20880 exactQQ coordinates. The checked witness is
+actual_integrated_lower_symmetry_closure52_checked_char0.sobj,
+SHAb732f589847281136bf44408901eea14922af0903a5fe95bf764d1feaff95af0.
+All source row/column selectors, original transport fingerprints,
+inverse, coverage coefficients, and1825 unique denominator factorizations
+with units/multiplicities are retained. Their31 distinct factors include
+N−1. Consequently this particular rational chart is singular at n=0;
+separate original-source/initial handling is required before any all-index
+specialization. The finite-source kernel proof, coefficient reflection,
+and complete natural guard certificates remain open.
+
+The full witness check took58.03 seconds under the shared default6GiB
+guard, peak2,020,592,016 physical-footprint bytes and zero swap growth.
+Pivot and inverse stages were independently saved/read back before the
+transport/coverage check. All later jobs yielded the lane to the queued
+Lean repairs; no memory cap was raised and no heavy job bypassed the guard.
+Fixture: fixtures/8_11_exact_lower_symmetry_source_color_checkpoint.json.
+
+The unchanged raw8 target collection remains independent in the checked
+quotient after these genuine source relations; its ranks are1..8 and its
+projected rows have316 nonzero coordinates. This closed52 source family
+does not supply the missing target invariant collection or an Ann premise.
+Generic raw target closure, actual complete source transport and all
+initial/singular-index obligations still require concrete kernel proofs.
+All-index annihilation remains unproved.
+
 ## Original terminal first-axis child and lower coefficients
 
 `TerminalFirstChildBinding811.child_binding` identifies both original
