@@ -4056,3 +4056,26 @@ The complete umbrella build including these proofs passed. Original index
 and color denominator products, full actual174 transport coefficient bindings,
 the genuine coupled third flux and final all-index AhatJ=0 remain open.
 This checkpoint adds no release/version tag.
+
+### Fixed raw Ahat kernel payload and braid action (2026-10-03)
+
+A811StoredOperator now retains the unchanged order-thirteen reconstructed
+operator as 457100 literal integer coefficients in fourteen compiled row
+modules. Independent literal readback reproduces every original exponent and
+coefficient from the fixed 519d9657 source, with no content division. All row
+modules and the top module passed through the shared memory guard.
+
+A811StoredBraidAction binds that exact operator action to PlatSymbolic.jones
+on the 8_11 braid and then to the actual channel source. The source index n
+has color dimension n+1, and Q acts by q^n. The parameter is v=RatFunc.X^2,
+q=v^-2. The monomial clearing v^-1914*(v^n)^-288 is proved nonzero, so the raw
+braid action is zero exactly when its cleared channel-source action is zero.
+This is an unconditional equivalence of the two actual actions, not a proof
+that either action vanishes. No recurrence, annihilation or window premise
+is used to obtain it.
+
+Eight fresh imported payload/action audits use standard axioms only. The
+complete umbrella passed 9281 jobs; recent guarded builds and audits added
+no swap. The original coupled target transport, genuine third flux and full
+born3/born23 cancellation remain required for the all-index AhatJ=0 theorem.
+The fixture keeps ann_all_proved=false. No release/version tag is added.

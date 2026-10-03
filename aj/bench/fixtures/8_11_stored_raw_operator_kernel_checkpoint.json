@@ -1,0 +1,217 @@
+{
+  "schema": "JonesRec.stored.raw.operator.braid.action.kernel.checkpoint.v1",
+  "source_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "term_count": 457100,
+  "order": 13,
+  "maxE": 957,
+  "maxJ": 144,
+  "decoded_rows_equal_original": true,
+  "emitted_lean_rows_equal_original": true,
+  "modules": [
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R0.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R0",
+      "terms": 20853,
+      "module_sha256": "9eee0007a9d75fbaa1688ec9f3270f18b44daf35163ec15d9dfccbe0028bb337"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R1.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R1",
+      "terms": 26575,
+      "module_sha256": "543c68db02770e8a96d1ee8fa1bcfe3c8f5681d4277ccd5b3d59c9801e7b3240"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R2.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R2",
+      "terms": 31486,
+      "module_sha256": "c2ea2bf462c7556c489b9b4eb8f620074414073ad9cc4241bc1bfb9d5de91a73"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R3.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R3",
+      "terms": 35512,
+      "module_sha256": "30c2b631837787cd24201aff9e4c676eb348d90385114619622be19cbb3299e1"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R4.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R4",
+      "terms": 36897,
+      "module_sha256": "d91308b9b11a2040997cd3f415c3ca25ca6c29be0651aad3853c6a09fa3753e0"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R5.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R5",
+      "terms": 38085,
+      "module_sha256": "372c5ee378ac60b1700474abcf392272c53e121be660dd9685ed1c7b80e9a642"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R6.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R6",
+      "terms": 39142,
+      "module_sha256": "b6b2ef1144a41d5ffaa9da6b86380dbad24c80c7852c9100ba1671fc0e6597a0"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R7.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R7",
+      "terms": 39142,
+      "module_sha256": "13b889ed2e859f8421cfe9b59e3ed55c0d27b37f65de1693ba86f8fb25f04b74"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R8.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R8",
+      "terms": 38085,
+      "module_sha256": "628eddc7bc2937f2cdc4651bbe2de0d98c30c6e9ec06e3bcafe39e8378e7b592"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R9.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R9",
+      "terms": 36897,
+      "module_sha256": "5478d75648321ccf99f6b73060e813ceadea20e2e9fb76fe4f8f8941183663dd"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R10.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R10",
+      "terms": 35512,
+      "module_sha256": "6b0f439862fb731dd2c545483c1786bd389b2209f49795222ffe86583f42250e"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R11.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R11",
+      "terms": 31486,
+      "module_sha256": "c1168825974b6ba48f1e4f894656a8f000bbf9603177b8407fd8127695a89f0a"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R12.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R12",
+      "terms": 26575,
+      "module_sha256": "059179619664de2afbf08753a1f1d71349f4c918cfd95323593209dfaa436b94"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperatorRows/R13.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperatorRows.R13",
+      "terms": 20853,
+      "module_sha256": "3cfdddb98d3b09ef045b560c46382ad1387199288eca516f9eb83ba781939ad6"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredOperator.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredOperator",
+      "module_sha256": "e92297f873429f45cd77fae5362dac3df8449733b233aa1609eadf1bea8ec6ee"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredBraidAction.lean",
+      "module": "JonesRec.Ore.Check.Ann.A811StoredBraidAction",
+      "module_sha256": "b9feeaa60e5456517b4fc9ea61d4664ed887b859d335f633ab9e5a574393f78e"
+    }
+  ],
+  "raw_operator_payload_kernel_checked": true,
+  "all14_coefficient_rows_and_top_module_compiled": true,
+  "literal_coefficients_independently_read_back": true,
+  "monomial_clearing_reversible": true,
+  "actual_braid_source_action_bound": true,
+  "index_convention": "F(n)=J(n+1), QF(n)=q^n F(n); PlatSymbolic.jones p811 n",
+  "source_braid_word": [
+    2,
+    2,
+    -1,
+    2,
+    2,
+    -1,
+    -1,
+    2
+  ],
+  "content_divided": false,
+  "fresh_imported_theorem_audits": 8,
+  "all_audits_standard_only": true,
+  "umbrella_build_jobs": 9281,
+  "umbrella_build_passed": true,
+  "memory_guard": {
+    "family_cap_bytes": 6442450944,
+    "top_build": {
+      "peak_footprint_bytes": 1144245248,
+      "swap_growth_bytes": 0
+    },
+    "braid_action_build": {
+      "peak_footprint_bytes": 1284677648,
+      "swap_growth_bytes": 0
+    },
+    "fresh_import": {
+      "peak_footprint_bytes": 983505112,
+      "swap_growth_bytes": 0
+    },
+    "coefficient_row_builds": [
+      {
+        "E_order": 0,
+        "peak_footprint_bytes": 2655276464,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 1,
+        "peak_footprint_bytes": 3132296696,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 2,
+        "peak_footprint_bytes": 3567947496,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 3,
+        "peak_footprint_bytes": 3891253208,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 4,
+        "peak_footprint_bytes": 4022079568,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 5,
+        "peak_footprint_bytes": 4099543144,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 6,
+        "peak_footprint_bytes": 4250013992,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 7,
+        "peak_footprint_bytes": 4267414184,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 8,
+        "peak_footprint_bytes": 4123103792,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 9,
+        "peak_footprint_bytes": 4018557464,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 10,
+        "peak_footprint_bytes": 3904950736,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 11,
+        "peak_footprint_bytes": 3656978656,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 12,
+        "peak_footprint_bytes": 3141160416,
+        "swap_growth_bytes": 0
+      },
+      {
+        "E_order": 13,
+        "peak_footprint_bytes": 2635025336,
+        "swap_growth_bytes": 0
+      }
+    ]
+  },
+  "actual_coupled_third_target_kernel_bound": false,
+  "coupled_third_flux_and_boundaries_cancelled": false,
+  "ann_all_proved": false
+}
