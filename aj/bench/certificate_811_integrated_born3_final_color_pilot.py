@@ -19,9 +19,11 @@ def main():
     ap.add_argument('--forcing-start',type=int,default=0)
     ap.add_argument('--forcing-count',type=int,default=4)
     ap.add_argument('--char0',action='store_true',help='original QQ(v,N)(Y) coefficient identities, no finite-field source substitution')
+    ap.add_argument('--joined-raw-target',action='store_true',help='couple retained actual raw third residual with the real born3 and born23 target')
     args=ap.parse_args();start=time.perf_counter()
     if not 0<=args.count<=64 or not 0<=args.forcing_count<=64:raise ValueError('bounded children retain at most64 color or forcing rows')
     if args.char0 and args.forcing_count:raise ValueError('characteristic-zero coefficient pilot retains the original third forcing separately')
+    if args.joined_raw_target and args.char0:raise ValueError('joined raw target currently uses its exact retained n2 coefficients')
     path=OUT/'actual_integrated_birth_strata.sobj';births=load(str(path))
     born=next(s for s in births['strata'] if set(s['born_axes'])=={2})
     if args.char0:
@@ -99,16 +101,17 @@ def main():
         return vector(F,list(ordinary)+list(weights)),vector(F,[cs[j] for j in range(6) for cs in coefficients])
     def reduce(row):
         remaining=vector(K,row);flux=vector(K,dim)
-        negative=p/q
-        while any(not f.denominator()(negative) for f in remaining):
-            parts=[pole(f,negative) for f in remaining];order=max(a for a,b in parts)
-            if order>2:raise ArithmeticError('born3 negative-pole order exceeds2')
-            lead=vector(F,[b if a==order else 0 for a,b in parts]);A=M.apply_map(lambda f:at(f,negative)).change_ring(F)
-            weights=solve_image(A,q**order*lead)
-            piece=weights.change_ring(K)*(K(1)/(Y-p)**order-1/(x0-p)**order)
-            flux+=piece;remaining-=delta(piece)
-            if max(a for a,b in map(lambda f:pole(f,negative),remaining))>=order:raise ArithmeticError('born3 negative pole did not decrease')
-        for positive in [q*p,q*x0]:
+        for negative in [p/q**i for i in range(13 if args.joined_raw_target else 1,0,-1)]:
+            while any(not f.denominator()(negative) for f in remaining):
+                parts=[pole(f,negative) for f in remaining];order=max(a for a,b in parts)
+                if order>2:raise ArithmeticError('born3 negative-pole order exceeds2')
+                lead=vector(F,[b if a==order else 0 for a,b in parts]);A=M.apply_map(lambda f:at(f,negative)).change_ring(F)
+                weights=solve_image(A,q**order*lead);positive=q*negative
+                piece=weights.change_ring(K)*(K(1)/(Y-positive)**order-1/(x0-positive)**order)
+                flux+=piece;remaining-=delta(piece)
+                if max(a for a,b in map(lambda f:pole(f,negative),remaining))>=order:raise ArithmeticError('born3 negative pole did not decrease')
+        positives=[q**i*e for i in range(14,1,-1)]+[q*p] if args.joined_raw_target else [q*p,q*x0]
+        for positive in positives:
             while any(not f.denominator()(positive) for f in remaining):
                 parts=[pole(f,positive) for f in remaining];order=max(a for a,b in parts)
                 if order>3:raise ArithmeticError('born3 positive-pole order exceeds3')
@@ -190,6 +193,34 @@ def main():
             forcing_records.append(dict(third_color_row=index,original_box11_row=row,coefficients=coeff,flux11=flux,
                 lower11_row=lower,terminal11_row=upper,actual_value=int(predicted)))
         del payload
+    joined_target=None
+    if args.joined_raw_target:
+        target_paths=[OUT/'actual_integrated_third_residual_extended_n2.sobj',OUT/'actual_integrated_born3_symbolic_target_n2.sobj',
+            OUT/'actual_integrated_third_target_ledger_n2.sobj',OUT/'actual_integrated_third_color_n2.sobj',
+            OUT/'actual_integrated_third_endpoint_bridge.sobj',OUT/'actual_integrated_augmented_color1319_n2.sobj']
+        residual,rawborn,ledger,thirdcolor,endpoint,augmented=[load(str(p)) for p in target_paths]
+        def endpoint_fraction(f):
+            def poly(a):
+                if any(any(e[3:]) for e in a.dict()):raise ArithmeticError('actual endpoint raw coefficient retains a born third index')
+                return sum((K(F(c)*v**a*N**b)*Y**y for (a,b,y,*tail),c in a.dict().items()),K(0))
+            return poly(f.numerator())/poly(f.denominator())
+        E=endpoint['endpoint44_to_born3_source11'].apply_map(endpoint_fraction).change_ring(K)
+        El=endpoint['endpoint_lower32_to_born3_lower11'].apply_map(endpoint_fraction).change_ring(K)
+        Eu=endpoint['endpoint_terminal12_to_born3_terminal11'].apply_map(endpoint_fraction).change_ring(K)
+        B=thirdcolor['old_source_basis'].apply_map(forcing).change_ring(K)
+        upper=vector(F,residual['actual_canonical_upper174_row']);lower174=vector(F,residual['actual_lower174_row'])
+        rawrow=vector(K,rawborn['born3_target11'])+upper[:130].change_ring(K)*B*E
+        coeff,flux,lower,terminal=reduce(rawrow)
+        lower+=upper[130:162]*El.apply_map(lambda f:at(f,F(1))).change_ring(F)
+        terminal+=upper[162:]*Eu.apply_map(lambda f:at(f,e)).change_ring(F)+vector(F,ledger['born23_terminal11_row'])
+        target=vector(F,1319);target[:870]=residual['residual_target_coefficients']
+        target[1068:1242]=-lower174;target[1242:1297]=coeff;target[1297:1308]=lower;target[1308:]=terminal
+        if target.dot_product(augmented['actual_old1319']):raise ArithmeticError('coupled fixed raw target does not vanish on actual augmented n2 source')
+        joined_target=dict(fixed_raw_target_row1319=target,original_joined_born3_box11=rawrow,
+            born3_primitive11=flux,born3_moment_coefficients55=coeff,actual_born3_lower11_row=lower,actual_born3_terminal11_row=terminal,
+            original_lower174_row=-lower174,original_residual_third_coefficients870=residual['residual_target_coefficients'],
+            input_artifacts=[dict(path=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in target_paths],
+            actual_augmented_target_contraction=0,independently_zero_boxes_required=False,stable_raw_target_submodule_checked=False,ann_all_proved=False)
     report=dict(status='genuine_born3_finite_moment_color_and_forcing_pilot',n=None if args.char0 else 2,next_n=None if args.char0 else 3,
         v='formal v' if args.char0 else 4,N='formal N' if args.char0 else 16,prime=0 if args.char0 else 1000003,
         source_dimension=11,ordinary_moment_shapes=5,future_source_image_dimension=len(future_rows),moment_dimension=55+len(future_rows),
@@ -198,10 +229,17 @@ def main():
         checked_forcing_start=args.forcing_start,checked_forcing_rows=len(forcing_records),durable_third_color_rows=manifest['completed_rows'],
         actual_lower_and_diagonal_terminal_retained=True,characteristic_zero=args.char0,actual_n2_lattice_replayed=states is not None,
         complete_augmented_color_system=False,stable_raw_target_submodule_checked=False,ann_all_proved=False,
+        joined_fixed_raw_target_reduced=joined_target is not None,
         source_artifact=dict(path=str(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest()),seconds=time.perf_counter()-start)
-    stem='actual_integrated_born3_final_color_pilot_'+str(args.start)+'_'+str(args.count)+'_forcing_'+str(args.forcing_start)+'_'+str(args.forcing_count)+('_char0' if args.char0 else '_n2')
+    if joined_target is not None:
+        ts=joined_target['fixed_raw_target_row1319'];ss=augmented['actual_old1319']
+        bounds=[(0,1068),(1068,1242),(1242,1297),(1297,1308),(1308,1319)]
+        report['joined_raw_target_block_nonzero']=[sum(bool(a) for a in ts[i:j]) for i,j in bounds]
+        report['joined_raw_target_block_actual_values']=[int(ts[i:j].dot_product(ss[i:j])) for i,j in bounds]
+        report['joined_raw_target_total_nonzero']=sum(bool(a) for a in ts)
+    stem='actual_integrated_joined_raw_target1319_n2' if args.joined_raw_target else 'actual_integrated_born3_final_color_pilot_'+str(args.start)+'_'+str(args.count)+'_forcing_'+str(args.forcing_start)+'_'+str(args.forcing_count)+('_char0' if args.char0 else '_n2')
     payload=dict(report=report,M=M,C=C,D=D,shapes=shapes,next_shapes=next_shapes,future_old=future_old,future_new=future_new,
-        old_moments=old_moments,new_moments=new_moments,color_records=color_records,forcing_records=forcing_records)
+        old_moments=old_moments,new_moments=new_moments,color_records=color_records,forcing_records=forcing_records,joined_raw_target=joined_target)
     savedpath=OUT/(stem+'.sobj');temporary=OUT/(stem+'_writing.sobj')
     save(payload,str(temporary))
     if load(str(temporary))!=payload:raise ArithmeticError('atomic born3 color/forcing literal save/load readback fails')

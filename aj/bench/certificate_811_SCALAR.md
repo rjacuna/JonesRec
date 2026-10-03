@@ -1516,3 +1516,43 @@ six source hashes and immutable first-K2/flux/lower provenance. The actual
 source44 law is now closed; the remaining original M2 coefficient comparison
 and selected130 third-index primitive assembly are separate next bindings.
 All-index annihilation remains open.
+
+
+## Actual augmented raw-target Horner pullback
+
+`certificate_811_integrated_born3_final_color_pilot.py --joined-raw-target`
+couples the retained original third residual with the genuine born3 box
+and born23 terminal row. Its355 nonzero coefficients occupy all five
+actual source blocks; their n2 contractions are64767,353426,321377,994840
+and265596, summing to zero inFp1000003 atv4. The unchanged raw457100-row
+operator has SHA256519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41.
+The joined artifact has SHA256
+33361b83bd7a944eeadac489795c62b757e79454870816c1658e037c00008791.
+
+`certificate_811_integrated_augmented_pullback.py` reduces a single
+functional through the genuine1319 source chart, using the immutable
+original source/color coefficients and literal third/born3 primitives.
+It retains1068 third moments,174 actual k3=0 source coordinates,55 born3
+moments,11 born3 lower and11 true diagonal terminal coordinates. A dense
+1319-coordinate input independently matches the complete actual n2→n3
+matrix and its actual finite-source contraction. This check's artifact
+has SHA256cdc44c3c64282a0093bd01dee5c7fa7e11c90953a22cded8deb4c82bca954a15.
+
+Thirteen separate bounded watchdog children now evaluate the fixed raw
+14-offset source action by Horner pullback from color15 to2. Every
+nonempty color shard is atomically saved and literal save/load verified,
+and the shared lane is released between children. The final row has861
+nonzero coefficients and contracts to zero on the independently defined
+actual n2 source. Its SHA256 is
+a1dd97d0b5314ee2c15037b2bea92a7d191978a549190018a1f87e2b4c376a77.
+The two nonzero target representatives can differ by genuine finite-sum
+relations; neither is asserted to vanish as an independent row.
+
+These are exact finite-field computations. The original full atomic1068
+color rows remain durable; the earlier interrupted656-row log still
+supplied zero resumable rows. The full characteristic-zero augmented
+system, literal kernel source/moment instantiation, stable rows containing
+the fixed raw target and regular starting-specialization certificates
+remain required. No source equation, residual recurrence, independence
+or annihilation premise is introduced. All-index annihilation remains
+open. Fixture: `fixtures/8_11_actual_augmented_raw_horner_checkpoint.json`.
