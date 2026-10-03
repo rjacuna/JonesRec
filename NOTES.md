@@ -1,5 +1,38 @@
 # Notes
 
+## Actual 8_11 born physical color and compact first row (2026-10-03)
+
+BornPhysicalColor811.actual_color_row derives the new-color physical
+born3 source coordinate zero from its defining finite first-index sum.
+The old ten-coordinate volume and the genuine created child are retained.
+The outside weight is proved nonzero before cancellation, rather than
+assumed. The theorem holds for every natural color, including zero, with
+k2<=n; it has no source-color, source-zero or Ann hypothesis.
+
+PhysicalFirstBorn811.actual_created_prefix now isolates the actual
+unscaled created first prefix. The existing created-face proof reuses it,
+avoiding a duplicate support/top-factor derivation. PhysicalColorCompact811
+proves the exact rational common-child coefficient and binds the entire
+actual first44 source contraction to compact coefficients. Both remaining
+second/third new faces still need their own proofs. The separate producer
+comparison matches the original36 nonzero firstC44 fractions to these
+three compact coefficients, but its literal Lean fraction binding is still
+open; compact source equality alone does not discharge it.
+
+Seventeen fresh signature/axiom audits use only propext, Classical.choice,
+and Quot.sound. The verified umbrella passes9886 jobs. Guarded umbrella
+peak1318446512B and fresh audit peak970692152B, both with zero added swap.
+The new fixture is8_11_born_physical_color_kernel_checkpoint.json; the older
+first-color fixture explicitly pins its cf8efbc historical source revision.
+
+Independent review confirms no circularity in these actual-source proofs.
+The exact generic first physical e0 recipe has empty third and born flux;
+prioritize its second-index finite reduction, true lower/top/new face, and
+literal firstC44/bornC11 bindings. This observation is specific to that
+row and does not establish zero flux for later Horner transitions. The
+original order13 raw operator remains unchanged and its final all-index
+Ann theorem remains unproved. No release/version increment is made.
+
 ## Fully normalized actual 5_2 recoupling source (2026-10-02)
 
 Holonomic/StandardCupSource.lean evaluates the zero-outer-color tetrahedron

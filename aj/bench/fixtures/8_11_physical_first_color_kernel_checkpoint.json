@@ -112,5 +112,7 @@
     "bytes": 14802010
   },
   "ann_all_proved": false,
-  "release_version_incremented": false
+  "release_version_incremented": false,
+  "source_revision": "cf8efbc",
+  "superseded_for_current_source_hashes_by": "aj/bench/fixtures/8_11_born_physical_color_kernel_checkpoint.json"
 }

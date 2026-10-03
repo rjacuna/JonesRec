@@ -544,6 +544,8 @@ import JonesRec.Holonomic.ProjectedCertificate811
 import JonesRec.Holonomic.ProjectedHorner811
 import JonesRec.Holonomic.PhysicalFirstColor811
 import JonesRec.Holonomic.PhysicalFirstBorn811
+import JonesRec.Holonomic.BornPhysicalColor811
+import JonesRec.Holonomic.PhysicalColorCompact811
 import JonesRec.Holonomic.LowerSymmetryFuturePrimitive811
 import JonesRec.Holonomic.SelectedMomentAssembly
 import JonesRec.Holonomic.ThirdSourceTailTransport811

@@ -1,0 +1,114 @@
+{
+  "schema": "8_11.actual.born.physical.color.kernel.checkpoint.v1",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/BornPhysicalColor811.lean",
+      "sha256": "83ef0b0a7385505bbcf13c2ac4290bbc4380d3b31e99ab1c1df3f9519a5ca4b7",
+      "bytes": 11059
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/PhysicalColorCompact811.lean",
+      "sha256": "7ce1dd8509986a422a7da8110e7afd879e3d30a44bdf417f39f0f2cbbe5688d2",
+      "bytes": 3117
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/PhysicalFirstBorn811.lean",
+      "sha256": "7682db43cb87514471fcdd7f2bd809cfd6ecb921a7dabffb118e522506dff1f8",
+      "bytes": 7651
+    }
+  ],
+  "headlines": [
+    "JonesRec.Holonomic.BornPhysicalColor811.edge_color_profile",
+    "JonesRec.Holonomic.BornPhysicalColor811.actual_old_prefix",
+    "JonesRec.Holonomic.BornPhysicalColor811.actual_complete_prefix",
+    "JonesRec.Holonomic.BornPhysicalColor811.volume_readout",
+    "JonesRec.Holonomic.BornPhysicalColor811.child_readout",
+    "JonesRec.Holonomic.BornPhysicalColor811.physical_readout",
+    "JonesRec.Holonomic.BornPhysicalColor811.actual_born_color_cleared",
+    "JonesRec.Holonomic.BornPhysicalColor811.outside_ne",
+    "JonesRec.Holonomic.BornPhysicalColor811.born_weight_color",
+    "JonesRec.Holonomic.BornPhysicalColor811.actual_outside_color",
+    "JonesRec.Holonomic.BornPhysicalColor811.actual_born_color",
+    "JonesRec.Holonomic.BornPhysicalColor811.color_row_readout",
+    "JonesRec.Holonomic.BornPhysicalColor811.actual_color_row",
+    "JonesRec.Holonomic.PhysicalColorCompact811.actual_face_coefficient",
+    "JonesRec.Holonomic.PhysicalColorCompact811.actual_first_row_coefficients",
+    "JonesRec.Holonomic.PhysicalColorCompact811.actual_first_source_row",
+    "JonesRec.Holonomic.PhysicalFirstBorn811.actual_created_prefix"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "guarded_checks": {
+    "811_born_physical_color_umbrella": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_born_physical_color_umbrella.log",
+        "sha256": "0a6e64ea6d9cf118ca494ceb85c5bea767ee6f3aac7b21229917c8a73bca2e83",
+        "bytes": 4085840
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.e3eb4015-1f73-4b2c-a678-30ab00225618.status.json",
+        "sha256": "7611292bcae781efa545a661e27f88176765c121a38c3db7331a9e4d5366f50d",
+        "bytes": 268
+      },
+      "status": {
+        "state": "finished",
+        "pid": 35364,
+        "guardian_pid": 35365,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 1318446512,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791025369.149757
+      }
+    },
+    "811_born_physical_color_audit": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_born_physical_color_audit.log",
+        "sha256": "d6dd156c444974ca5024c7b8de800e3965ff961df01a7e23b07556e70766058a",
+        "bytes": 9991
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.16e2242d-83d5-432f-841a-fe0e6c7a9dcb.status.json",
+        "sha256": "4c9bd90a3837c61a0738bf8e9e9239c8df1eb1e027a019453023507103c224d7",
+        "bytes": 267
+      },
+      "status": {
+        "state": "finished",
+        "pid": 35478,
+        "guardian_pid": 35479,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 970692152,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791025384.792938
+      }
+    }
+  },
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "bytes": 14802010
+  },
+  "all_natural_colors": true,
+  "zero_color_included": true,
+  "actual_born_color_row0_proved": true,
+  "born_color_scope": "Field/QGeneric v; k2<=n",
+  "actual_created_prefix_scope": "Field/QGeneric v; arbitrary natural n,k2",
+  "outside_weight_nonzero_independently_proved": true,
+  "true_created_child_retained": true,
+  "ann_hypothesis": false,
+  "source_color_hypothesis": false,
+  "compact_first44_source_binding_proved": true,
+  "original_literal_first44_fraction_binding_proved": false,
+  "original_literal_born11_fraction_binding_proved": false,
+  "complete_coupled_C174_color_row_proved": false,
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}

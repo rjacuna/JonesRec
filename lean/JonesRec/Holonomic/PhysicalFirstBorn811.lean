@@ -46,6 +46,21 @@ theorem tail_closed_next (v : K) (n k2 k3 : ℕ) :
     TwoIndexChannel.state,TwistedChannel.state,Fin.sum_univ_succ]
   ring
 
+/-- Unscaled two-channel created prefix, reusable by the born color source. -/
+theorem actual_created_prefix (v : K) [Ore.QGeneric v] (n k2 : ℕ) :
+    NewtonSource811.edgeWeight v (n+1) (n+1) *
+      TwistedChannel.source true v (n+1) (n+1) *
+      TwoIndexChannel.source false v (n+1) (n+1) k2 =
+      (bornWeight v n / qn v (2*(n : ℤ)+3))*
+        TwistedChannel.term true v 0 (n+1)*NegativeFace811.leafTerm v k2 (n+1) := by
+  rw [TwistedChannel.source_n_succ,TwoIndexChannel.source_n_succ,
+    TwistedChannel.source_support true v n (n+1) (by omega),
+    TwoIndexChannel.source_support false v n (n+1) k2 (by omega)]
+  simp only [zero_add]
+  rw [leaf_at_top,node_at_top,show 2*(n+1)=2*n+2 by omega]
+  linear_combination
+    (TwistedChannel.term true v 0 (n+1)*NegativeFace811.leafTerm v k2 (n+1))*created_edge v n
+
 theorem actual_created_face (v : K) [Ore.QGeneric v] (n k2 k3 : ℕ) :
     TwistedSource811.scale v (n+1)*ChannelNetwork811.term v (n+1) (n+1) k2 k3 =
       TwistedSource811.scale v (n+1)*(bornWeight v n / qn v (2*(n : ℤ)+3))*
@@ -53,16 +68,11 @@ theorem actual_created_face (v : K) [Ore.QGeneric v] (n k2 k3 : ℕ) :
         TwistedChannel.term true v 0 (n+1)*NegativeFace811.leafTerm v k2 (n+1)*
         (TwoIndexChannel.source true v (n+1) k2 k3*TwistedChannel.source false v (n+1) k3) := by
   unfold ChannelNetwork811.term
-  rw [TwistedChannel.source_n_succ,TwoIndexChannel.source_n_succ,
-    TwistedChannel.source_support true v n (n+1) (by omega),
-    TwoIndexChannel.source_support false v n (n+1) k2 (by omega)]
-  simp only [zero_add]
-  rw [leaf_at_top,node_at_top,show 2*(n+1)=2*n+2 by omega]
   linear_combination
     (TwistedSource811.scale v (n+1)*NewtonSource811.edgeWeight v (n+1) k2*
-      NewtonSource811.edgeWeight v (n+1) k3*TwistedChannel.term true v 0 (n+1)*
-      NegativeFace811.leafTerm v k2 (n+1)*TwoIndexChannel.source true v (n+1) k2 k3*
-      TwistedChannel.source false v (n+1) k3) * created_edge v n
+      NewtonSource811.edgeWeight v (n+1) k3*
+      TwoIndexChannel.source true v (n+1) k2 k3*TwistedChannel.source false v (n+1) k3) *
+      actual_created_prefix v n k2
 
 def faceCoefficient (v : K) (n k2 k3 : ℕ) : K :=
   (v^(-((4 : ℤ)*n+6))*qn v ((n : ℤ)+1)/qn v ((n : ℤ)+2))*
@@ -128,6 +138,7 @@ theorem actual_first_source_row (v : K) [Ore.QGeneric v] (n k2 k3 : ℕ)
 
 #print axioms created_edge
 #print axioms tail_closed_next
+#print axioms actual_created_prefix
 #print axioms actual_created_face
 #print axioms actual_created_children
 #print axioms actual_first_box
