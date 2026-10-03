@@ -1,0 +1,38 @@
+{
+  "schema": "JonesRec.third.projection.denominators.kernel.checkpoint.v1",
+  "source_sha256": "06369159567084fe53947536bd8e95fa206c4c0eb08dd9482de775f49c8989ce",
+  "module_sha256": "001d08447d662c3e4df669449ab841f8fc8f4249df64606cd56491990d029d34",
+  "primitive_factors_checked": 9,
+  "literal_original_denominators_checked": 29,
+  "factor_product_equalities_checked": 29,
+  "original_coordinate_references_checked": 244,
+  "mutations_rejected": [
+    "primitive_coefficient",
+    "original_denominator",
+    "factor_unit_sign",
+    "coordinate_denominator_index"
+  ],
+  "source_transport_identity_kernel_bound": false,
+  "ann_all_proved": false,
+  "fresh_imported_theorem_audits": 98,
+  "all_audits_standard_only": true,
+  "factor_products_kernel_checked": true,
+  "original_projection_denominators_nonzero_all_natural": true,
+  "transcendence_premise": "Algebra Q K and Transcendental Q v; discharged for RatFunc.X^2 in ThirdSourceGuard811",
+  "scoped_build_jobs": 8860,
+  "umbrella_build_jobs": 9281,
+  "umbrella_build_passed": true,
+  "memory_guard": {
+    "family_cap_bytes": 6442450944,
+    "build": {
+      "peak_footprint_bytes": 1277026056,
+      "swap_growth_bytes": 0
+    },
+    "fresh_import": {
+      "peak_footprint_bytes": 973887344,
+      "swap_growth_bytes": 0
+    }
+  },
+  "full_index_and_color_original_denominator_products_kernel_checked": false,
+  "actual_full_source_transport_kernel_bound": false
+}

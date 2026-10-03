@@ -4033,3 +4033,26 @@ and endpoint-zero helpers. Full original denominator product factorizations
 and original preproduct guards are still separate kernel obligations. The raw
 operator payload and final all-index AhatJ=0 theorem remain incomplete. No
 release/version tag is added at this partial proof checkpoint.
+
+### Original projection denominator products and actual174 source (2026-10-03)
+
+ThirdProjectionDenominators811 retains all twenty-nine original projection
+denominators and proves their equality to products of the nine primitive
+factors by kernel-only packed circuit checks. Signed units are retained;
+nonvanishing follows compositionally from the factor guards. Every original
+denominator is nonzero at all natural n,k3 for a transcendental parameter.
+The literal 244 matrix-coordinate denominator references have checked bounds.
+Independent readback compares all original polynomials, factor products and
+coordinate references, and rejects coefficient, unit-sign and reference
+mutations. Ninety-eight fresh imported audits use standard axioms only.
+
+The committed endpoint and moment modules are now imported by the umbrella.
+ThirdCoupledSource811 defines the actual quotient130/lower32/terminal12 source
+from genuine finite sums. Its moving endpoint is the separate born3 k2 box,
+with the sparse product B130*E44x11 and both true faces retained. Its source
+equality requires Field and QGeneric only, not an annihilation premise.
+
+The complete umbrella build including these proofs passed. Original index
+and color denominator products, full actual174 transport coefficient bindings,
+the genuine coupled third flux and final all-index AhatJ=0 remain open.
+This checkpoint adds no release/version tag.

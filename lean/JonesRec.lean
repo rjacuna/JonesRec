@@ -482,6 +482,13 @@ import JonesRec.Holonomic.DominantExponentCone
 import JonesRec.Holonomic.ThirdSourceGuard811
 import JonesRec.Holonomic.ThirdSourceGuardFactors811
 import JonesRec.Holonomic.ThirdColorGuard811
+import JonesRec.Holonomic.ThirdEndpointTail811
+import JonesRec.Holonomic.ThirdEndpointSource811
+import JonesRec.Holonomic.ThirdEndpointRational811
+import JonesRec.Holonomic.ThirdEndpointBinding811
+import JonesRec.Holonomic.ThirdSourceMoments811
+import JonesRec.Holonomic.ThirdCoupledSource811
+import JonesRec.Holonomic.ThirdProjectionDenominators811
 import JonesRec.Holonomic.SourceCurvature
 import JonesRec.Recon.LaurentOperatorPayload
 import JonesRec.Holonomic.OrderedColorSource811
