@@ -32,8 +32,8 @@ open JonesRec.Ore JonesRec.Ore.ListPoly
 /-- The fourteen rows of `Â(8_11)`: row `b` is the coefficient of `E^b`. -/
 noncomputable def rows : List (ℕ × List (ℕ × List ℤ)) := [row00, row01, row02, row03, row04, row05, row06, row07, row08, row09, row10, row11, row12, row13]
 
-/-- **`Â(8_11)`**, the certified q-holonomic operator of the coloured Jones polynomials of `8_11`, with integral
-coefficients. -/
+/-- **`Â(8_11)`**, the reconstructed candidate operator with integral coefficients.
+Its all-index annihilation of the colored Jones sequence is a separate obligation. -/
 noncomputable def Ahat : {A : Dq // IntCoeffs A} := ⟨opQ rows 0, intCoeffs_opQ rows⟩
 
 lemma rows_length : rows.length = 14 := rfl

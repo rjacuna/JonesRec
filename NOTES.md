@@ -7688,3 +7688,23 @@ Combined umbrella for lower32 model, integer normalization transport
 and generic certified-value adapter passed the guarded compiled-o check
 with source/olean/log/status and runner exit0 pinned. This compiled
 generic theorems only; no concrete Jones-color verification was run.
+
+Proof-risk audit: kernel-checked local identities do not yet prove the
+stored target certificate. Fresh actual174 transport covectors must be
+compared to savedM174 or consumed consistently by a rebuilt closure.
+The finite-field nine-row closure need not lift to characteristic zero;
+global exact closure and its pivot/leading-coefficient specialization
+guards remain unproved. Raw q=v^-2 is already bound to the actual braid
+action, but this does not discharge every saved chart/pullback alias.
+The normalized K811.Ahat rows and raw stored payload need their explicit
+interface when the annihilation and minimality results are joined.
+Full terminal balances and all actual color-row literal aliases remain
+obligations, despite valid scalar-only and boundary-selector theorems.
+An early attempt wrongly dropped nonzero F4/F12 lower channels; the
+current actual lower model retains them. A0's failed list identity was
+diagnosed as one trailing zero (139 vs138), with polynomial coefficients
+agreeing; no failed binding was admitted. Final minimality assembly is
+currently an eventual-germ ideal theorem conditional on PointwiseAnn
+and Hrest; do not describe this as finished pointwise certification.
+Corrected Ahat's docstring, which called the candidate certified before
+the all-index annihilation obligation was proved. No color jobs added.
