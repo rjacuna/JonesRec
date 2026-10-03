@@ -7724,3 +7724,14 @@ actual-source/final assembly. Root verified49 immutable source/manifest/
 olean receipts and standard-only theorem audits. Actual excluded classes
 increase from19 to20 of87. This is one further class, not whole order3
 or full minimality; shared small-orbit division windows remain open.
+
+The complete actual lower32 literal bridge now kernel-checks: every true
+lowerRow32(originalPrimitiveRow(v,N,1,Z)) coordinate equals original
+C174[130+j], including mixed/self terms and the negative lower sign.
+AllNat specialization discharges original signed denominators plus the
+extra v*N±1 guards from transcendence. Root checked the four final
+modules and three foundation receipts recursively, including packed
+common-denominator equations and twelve scalar numerator cancellations.
+The earlier omitted F4/F12 channels are retained. This closes all32
+lower aliases; upper12 literals, interior semantics and full color-row
+assembly remain separate. No Jones-color evaluation was performed.

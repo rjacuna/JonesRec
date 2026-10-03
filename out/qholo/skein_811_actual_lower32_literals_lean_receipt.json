@@ -1,0 +1,113 @@
+{
+  "schema": "811.actual.lower32.literal.bridge.kernel.receipt.v1",
+  "modules": [
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalColorLowerDomain.lean",
+        "sha256": "ba75e865ffc74163d323d3a73a4bec0e22c31a1fd67b6d617e36984c0433627d",
+        "bytes": 981
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalColorLowerDomain.olean",
+        "sha256": "a9632da3553d4bb4233e1c41e395c2fb03b55895506276c10f08912331c01c05",
+        "bytes": 38568
+      },
+      "seconds": 3.642,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalColorLowerSharedFractions.lean",
+        "sha256": "8ab59de5399c447a793da96806532914b1bcabe8c4d7f9c5c414895114746e33",
+        "bytes": 121698
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalColorLowerSharedFractions.olean",
+        "sha256": "0b19988bb4835cafcd7c8103f209620be303f87e533dffc3cce8bff303ffecf2",
+        "bytes": 11568304
+      },
+      "seconds": 27.676,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalColorLowerActualLiterals.lean",
+        "sha256": "18a40a5754712fb2af38652f17bfdfe87cbbe2e8bee4b4f2222e24ff73be2653",
+        "bytes": 71216
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalColorLowerActualLiterals.olean",
+        "sha256": "d919ceb7d921276f5c7401eff120f69a41659cb567a05556301626454b1763aa",
+        "bytes": 14208520
+      },
+      "seconds": 15.795,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalColorLowerAll32.lean",
+        "sha256": "e39600bc6746ca471a0aaf17b06a935a5af9dfa2a0741092cdfd85170496343c",
+        "bytes": 3012
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalColorLowerAll32.olean",
+        "sha256": "7ccb65208f63c0b5dbc56ee18ea21a3c65f47697fd9387bb43abc31cb0944baa",
+        "bytes": 666072
+      },
+      "seconds": 3.952,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    }
+  ],
+  "actual_lower32_literals_proved": true,
+  "original_allNat_denominator_domains_retained": true,
+  "actual_color_row_proved": false,
+  "ann_all_proved": false,
+  "log": {
+    "path": "/tmp/skein_811_actual_lower32_final_kernel.log",
+    "sha256": "66c058ce77798cca8c22e0ab3c5ae049a010b8f04b0d0c2e49e204497a8843e2",
+    "bytes": 1035052
+  },
+  "guard_status": {
+    "path": "out/memory_guard.jsonl.171a3879-e06a-45a3-ade6-e833e7189f8d.status.json",
+    "sha256": "e973f28777a28abdc1dd70928ff0e2ee423b1fd3b2ad3156f02fcbd70849374a",
+    "bytes": 268
+  },
+  "producers": [
+    {
+      "path": "aj/bench/skein_811_lower_endpoint_gate.py",
+      "sha256": "24837e6b26948da6575992cda8c154b74764cf263ae224fe2a1265bfc607daed",
+      "bytes": 1491
+    },
+    {
+      "path": "aj/bench/skein_811_lower_shared_fractions_lean.py",
+      "sha256": "9eeba68a0ff5f09ddde9091f097831c9a39c753194e143c46cdf557c502cf3c2",
+      "bytes": 4822
+    },
+    {
+      "path": "aj/bench/skein_811_lower_actual_literals_lean.py",
+      "sha256": "2c85b3f440a467840c0532c5e57549b37a982693197662540fbff68f8dd8e055",
+      "bytes": 5909
+    }
+  ],
+  "foundation_receipts": [
+    {
+      "path": "out/qholo/skein_811_actual_lower_matrix_lean_receipt.json",
+      "sha256": "986d00ce317dd678b8bf961e96d28789837647054a0e9a8e9999fc2412282151",
+      "bytes": 1039
+    },
+    {
+      "path": "out/qholo/skein_811_actual_lower_coefficients_lean_receipt.json",
+      "sha256": "4568e3465bb2f8d56ac784355577315bc8d3fa306f377937926ed737b29b5498",
+      "bytes": 1033
+    },
+    {
+      "path": "out/qholo/skein_811_lower_shared_polynomial_lean_receipt.json",
+      "sha256": "4e2ba220171495ebbdaf727ae915d035b3c03e79f29b473c7009ed133c614a70",
+      "bytes": 1029
+    }
+  ]
+}

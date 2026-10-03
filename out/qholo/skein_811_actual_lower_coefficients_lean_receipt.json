@@ -1,0 +1,28 @@
+{
+  "schema": "811.actual.lower.shared.kernel.receipt.v1",
+  "source": {
+    "path": "lean/JonesRec/Skein/K811PhysicalColorLowerCoefficients.lean",
+    "sha256": "a9ba20d5dc141c83212b9fc6148c783b49d8783738fd643c67282f6251cf745b",
+    "bytes": 158053
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalColorLowerCoefficients.olean",
+    "sha256": "0af06b7fdf3ecb7ddc9052e27ccd1316def6039dc8c167a4f8a3cf774bf1cfae",
+    "bytes": 15372656
+  },
+  "log": {
+    "path": "/tmp/skein_811_actual_lower_coefficients_repair1.log",
+    "sha256": "c06a079d02d98de94d0b550a00f8022fc5bda7b27546da73a170303a45f3b7fa",
+    "bytes": 35582
+  },
+  "guard": {
+    "path": "out/memory_guard.jsonl.14144a9c-5096-4b2e-9f58-f32fa5eb3b43.status.json",
+    "sha256": "a3ae0467d08b87555be9799d93fa889710d654f3701bc48615435da8e9ce2af9",
+    "bytes": 268
+  },
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "actual_lower32_literal_bridge_proved": false,
+  "actual_color_row_proved": false,
+  "ann_all_proved": false
+}
