@@ -1,0 +1,21 @@
+{
+  "status": "actual_structural_zero_lemmas_kernel_checked",
+  "source": "lean/JonesRec/Holonomic/ThirdSourceTensorCanonicalSupport811.lean",
+  "source_sha256": "3063d8d3b8df8fbef3ac27330fb7e86d4dfce72ca34c4ee8aed2430a969c2b3e",
+  "log": "out/holonomic_source/parallel_811/actual_canonical_support_source.checked.log",
+  "log_sha256": "45bc66433788240777c0c65c5427bc291bf43cca81bb66baf10e125133ee5070",
+  "theorems": [
+    "coreWeight_lower_leaf_zero",
+    "directScalar_last_zero",
+    "childScalar_off_last_zero"
+  ],
+  "standard_axioms_only": true,
+  "guard_terminal_event": {
+    "time": 1791060031.972049,
+    "event": "runner_finished",
+    "token": "d542654c-cb46-43ef-a168-0f8a9a653fb9",
+    "exit_code": 0
+  },
+  "compiled_olean_current": false,
+  "ann_all_proved": false
+}

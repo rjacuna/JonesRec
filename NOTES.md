@@ -6730,3 +6730,18 @@ a434098bab1858965b03bded0d65d250808bd60a10e1072dc674e7f1078ed6ee.
 Peak physical footprint was4022915128 bytes with zero added swap. This is
 an exact external source checkpoint, not a kernel annihilation proof.
 No automatic offset8 is admitted; already queued short proof gates may run.
+
+### Structural zeros checked; umbrella parallel-build lesson (2026-10-04)
+
+CanonicalSupport811's lower-leaf, direct-last-column and child-off-column
+zero lemmas passed kernel elaboration with standard axioms only, exit0,
+peak883891640 bytes. The no-output gate is recorded separately from the
+queued compiled-output gate. ScalarSupport811's first gate hit the default
+heartbeat limit; its bounded121-case proof is being rechecked with a larger
+local elaboration budget, not a larger watchdog memory cap.
+
+The umbrella Lake build stopped with exit86 at6680790152 physical bytes:
+twelve concurrent Lean children each used about0.5GB. Its failed log/status
+are preserved. The replacement is one guarded `lake env lean JonesRec.lean`
+process; missing dependency outputs must be repaired through scoped gates,
+not another automatic broad rebuild. No failed umbrella result is counted.
