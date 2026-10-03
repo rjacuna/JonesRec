@@ -6935,3 +6935,11 @@ and literal scalar coefficients agree exactly, with selected indices
 [6,28]/[14,34]/[14,34] and canonical zero indices2/10/12. Both actual
 and original-literal family balances are kernel checked with standard
 axioms. This is three coefficient coordinates, not three completed families.
+
+The actual fusion circulation proof now identifies the full fundamental
+parallel with Delta_n J_n + Delta_(n+2) J_(n+2), and the whole-bundle
+meridian readout with the same two terms weighted by their output-color
+casimirs. Lower-vertex transport is derived from the proved actual cup/cap
+tours. Root rehashed source/output and independently checked all4 concrete
+standard-only endpoints in a successful full guarded batch. Core-only versus
+whole-bundle meridian ordering and exact rawAhat elimination remain open.

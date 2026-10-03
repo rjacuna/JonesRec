@@ -1,0 +1,25 @@
+{
+  "schema": "skein-811-fusion-circulation-lean-receipt-v1",
+  "checked_modules": [
+    "JonesRec.Skein.K811FusionCirculation"
+  ],
+  "batch_exit": 0,
+  "individual_lean_exit": 0,
+  "standard_axioms_only": true,
+  "log": "/tmp/skein_811_fusion_circulation_repair2.log",
+  "sources": [
+    {
+      "path": "lean/JonesRec/Skein/K811FusionCirculation.lean",
+      "bytes": 10775,
+      "sha256": "c39b973bb9683082fb04655b16c93b750111e81aaa0b9584a9ce22d8b608b5dd"
+    }
+  ],
+  "oleans": [
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811FusionCirculation.olean",
+      "bytes": 719376,
+      "sha256": "b4924ae538fcd6a8a2093d37d86d8ff468e422e8c2cb4268f26f0da842c61b56"
+    }
+  ],
+  "explicit_annihilation_claim": false
+}
