@@ -6971,3 +6971,9 @@ proves full polynomial equality; integer shift substitution commutes with
 rational lifting. Both unchanged source/output/log and completed guard
 receipts match, with standard-only axioms. These generic bridges do not
 themselves establish the actual R quotient or any new class exclusion.
+
+Root independently checked both actual raw-order1 classes7 and8, including
+all26 successful source/manifest/output/log records perclass and both concrete
+standard-only class_excluded endpoints. All9 raw-order1 classes now have
+actual exclusions. Overall18/87 are complete;69 remaining plus finite
+coverage, exactdivision, actual residual and the final theorem stayopen.
