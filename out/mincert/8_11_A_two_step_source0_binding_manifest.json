@@ -1,0 +1,15 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedA/SourceBindings/Source00.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedA.SourceBindings.Source00",
+      "source_sha256": "163c0e286c0a8db0c77a63f9b0fef454e0bedefb50740a79191ced6f0129be3e",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedA.SourceBindings.Source00.source_binding"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

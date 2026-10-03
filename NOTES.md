@@ -7163,3 +7163,19 @@ still needs Lean bindings; this readback proves only metadata consistency.
 Coordinate1 actual scalar and sixfold diagonal structural reuse are integrated
 into the verified umbrella; one guarded compiled-o Lean process passedexit0.
 Both final8_11 annihilation and complete minimality remain unfinished.
+
+Nine A two-step pilot components now pass independent root receipt auditing:
+packed shiftedleading/balances0,1; actual Factor.A2 source coefficients0,1,13;
+actual shifted coefficients0,12,13 and rational-shift bindings. All source,
+receipt,manifest,olean/log hashes and standard-only axioms match. This binds
+integer producer data to actual A2, not a saved scalar-normalized surrogate.
+Actual A orbit division/window assembly is still pending; complete SysFacts
+and minimality are not certified by this component checkpoint.
+
+Independent Fraction-polynomial replay verifies all19 original Born pilot
+denominator factor products against immutable packets, including signs and
+powers. Reachable interior leaves3,4,7,8,13,14; lower0; upper1,2,5,6. Five
+mutations reject (unit,power,coefficient,missing leaf,changed denominator).
+Unused Y−N² pole remains in the preserved original inventory but is not an
+obligation for these reduced expressions. Nonvanishing/allNat guards remain
+separate Lean proofs; factorization replay alone never supplies them.
