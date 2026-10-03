@@ -98,8 +98,9 @@ class BornFiber:
 
 
 class ActualFiber:
-    def __init__(self,data,n):
-        self.data=data;self.n=n;self.F=F=GF(1000003);self.v=v=F(4);self.N=N=v**n;self.q=q=v**2
+    def __init__(self,data,n,*,coefficient_field=None,parameter_v=4,parameter_N=None):
+        self.data=data;self.n=n;self.F=F=GF(1000003) if coefficient_field is None else coefficient_field
+        self.v=v=F(parameter_v);self.N=N=v**n if parameter_N is None else F(parameter_N);self.q=q=v**2
         self.e=e=N**2;self.x0=q*e;self.p=p=1/(v**4*e);self.s=s=1/q;self.u=u=F(1)/2
         self.P=PolynomialRing(F,'Z');self.K=K=self.P.fraction_field();self.Z=Z=K(self.P.gen());self.zero_inverse={}
         def original(f,NN):
@@ -244,7 +245,7 @@ class ActualFiber:
         outgoing=vector(F,list(coeff)+list(lower)+list(birth_coeff)+list(old_lower)+list(old_terminal))
         return outgoing,dict(original_new_third_row174=literal,original_third_flux174=flux,
             original_combined_old_born3_box11=old_box,original_born3_flux11=birth_flux,
-            source_blocks=[1068,174,55,11,11],characteristic_zero=False,ann_all_proved=False)
+            source_blocks=[1068,174,55,11,11],characteristic_zero=(F.characteristic()==0),ann_all_proved=False)
 
 
 def main():

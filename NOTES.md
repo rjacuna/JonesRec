@@ -5247,3 +5247,36 @@ companion is saved as a candidate only. No QQ(v,N) target-closure identity,
 Lean closure theorem, source-defined initial zero proof or Ann theorem is
 claimed. Fixture:8_11_target_closure_investigation_checkpoint.json.
 No release/version bump. This work concerns invariant closure only.
+
+
+Target closure symbolic-source checkpoint (2026-10-03): literal third-axis
+primitive differences are now being converted to QQ(v,N) rows in the actual
+1319 layout, retaining canonical upper contraction, real born box and both
+born faces. Every completed row replays its exact coefficient identity and
+its linear combination of the original frozen source rows. The born-axis
+bank has22 exact rows; the three terminal pointwise rows and two actual
+first-axis constraints are also retained exactly and recover the frozen
+source spaces. Completed shard counts and hashes are recorded in
+8_11_target_closure_symbolic_sources_checkpoint.json. Production remains
+bounded and guarded; a reusable chart cache checks all original input hashes
+and recomputes every relation identity.
+
+TargetClosureKernelGuards811 proves natural-index nonvanishing for all
+four kernel-family denominator atoms and the additional factors seen in
+the pilot endpoint/born contractions. The full215-row denominator inventory
+still needs to be matched to that envelope and reflected.
+TargetClosureTerminalSources811 derives all eleven upper-geometry rows
+and the two first-axis rows from actual finite sources, at every natural
+color. The three redundant incident coordinates supply the terminal face
+space. The module build and fresh six-theorem import audit passed with only
+propext,Classical.choice,Quot.sound. Serialized terminal coefficients still
+need literal bindings to these proved rows. No source-zero premise or Ann
+hypothesis was introduced.
+
+Selected physical pullbacks now have symbolic N over GF(1000003),v=4;
+completed offsets and hashes are in the checkpoint. Each keeps its original
+flux recipes and checks all1319 coordinates after specialization against the
+frozen original transition. These are diagnostics for symbolic closure,
+not characteristic-zero certificates. The nine-row companion identity
+remains unproved, as do actual source bindings for the215+22 primitive
+rows. No Ann theorem or release/version bump is claimed.

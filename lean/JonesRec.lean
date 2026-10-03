@@ -548,6 +548,8 @@ import JonesRec.Holonomic.BornPhysicalColor811
 import JonesRec.Holonomic.PhysicalColorCompact811
 import JonesRec.Holonomic.BornColorCompact811
 import JonesRec.Holonomic.VerifiedSourceRelations49_811
+import JonesRec.Holonomic.TargetClosureKernelGuards811
+import JonesRec.Holonomic.TargetClosureTerminalSources811
 import JonesRec.Holonomic.PhysicalFirstLiteral811
 import JonesRec.Holonomic.BornPhysicalLiteral811
 import JonesRec.Holonomic.PhysicalSecondCreatedRational811
