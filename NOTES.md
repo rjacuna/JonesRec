@@ -3835,3 +3835,26 @@ supervisor-death cleanup, and serial execution. Actual guarded8_11 terminal
 elimination used419382496bytes; the new lower-source Lean build used
 1194515296bytes; both finished without swap growth. Full Ahat annihilation
 remains unfinished. This is a tooling checkpoint, not a release or Ann claim.
+
+### Actual lower transform and fourth joint-born source row (2026-10-03)
+
+LowerQBinomial811 proves the local reciprocal-factorial primitive for all
+natural j,k, with both moving endpoints zero and explicit zero-extension
+support. Its finite sum is(-1)^j*v^(j*(j+1)). LowerQBinomialSource811 uses
+finite triangle interchange and the proved negative-face formula to establish
+the actual first-axis lower contraction=(-1)^n*v^(-n²-2n)*vertexOne(v,3,n,0),
+and binds the full ChannelNetwork lower readout for every n,k3. No Ann or
+opaque residual recurrence is assumed.
+
+Born23State811 explicitly defines the retained four actual joint-born sources.
+Its fourth source is scale*U³*qn(2n+3)^4. The original36/10-term color ratio
+is independently decoded against the source export and proved to govern this
+actual source for every n; its original expanded denominator is nonzero on
+that domain. The other three color rows remain open. The extra v in the
+solver outsideColorFactor belongs to the incident edge-weight gauge, not to
+the literal born23Outside ratio, and must be bound separately.
+
+Eleven fresh imported headlines use only standard Lean axioms. The guarded
+umbrella build passes9221 jobs; the checkpoint retains source/code digests.
+The complete coupled quotient/boundary/birth cancellation and AhatJ=0 theorem
+remain unfinished. No version tag is added for this partial source checkpoint.
