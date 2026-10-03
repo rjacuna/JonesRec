@@ -924,5 +924,36 @@
     "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_projection_minor_char0.sobj",
     "sha256": "df832ab9fdd8125cb71207d754326781ad4e85435d938d4d2195b9eddb064de8",
     "bytes": 5535016
-  }
+  },
+  "symbolic_modular_free_projection": {
+    "path": "out/holonomic_source/parallel_811/actual_raw9_source_free_target_projection.sobj",
+    "sha256": "023ce1ef2162d86182c2928b2306dd0e293e981f3953a140a90cf512bed4060c",
+    "bytes": 535767
+  },
+  "full_raw_residuals": [
+    {
+      "offset": 7,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_projected_target_residual_offset7.sobj",
+        "sha256": "6ed9af4d57eb2a00828ffc95eb482b92c753755ce7144f070710ce9fa329da92",
+        "bytes": 22455694
+      }
+    },
+    {
+      "offset": 8,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_projected_target_residual_offset8.sobj",
+        "sha256": "38819013418b5274857c3d0aea5689791831a688003fefc65525431ce24f0985",
+        "bytes": 22799895
+      }
+    },
+    {
+      "offset": 9,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_projected_target_residual_offset9.sobj",
+        "sha256": "253f1d9314071819cc9ed618557877efc37ece9f6e03d242d732711512e63289",
+        "bytes": 23119508
+      }
+    }
+  ]
 }

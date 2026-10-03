@@ -53,12 +53,22 @@ def main():
     probe_artifact,report=checked_artifact(probe)
     if any(e['first_nine_rank']!=9 or e['first_ten_rank']!=9 or e['raw_identity_coordinate_checks']!=1319 for e in report['specializations']):
         raise ArithmeticError('fresh closure probe failed')
+    projection,project_report=checked_artifact(OUT/'actual_raw9_source_free_target_projection.sobj')
+    if project_report['source_free_coordinates']!=423 or not project_report['raw_scalar_contents_restored']:
+        raise ArithmeticError('symbolic modular projection is incomplete')
+    residuals=[]
+    for offset in [7,8,9]:
+        item,residual_report=checked_artifact(OUT/('actual_raw9_source_projected_target_residual_offset'+str(offset)+'.sobj'))
+        if residual_report['coordinate_count']!=1319 or residual_report['source_free_coordinates_checked']!=423:
+            raise ArithmeticError('full raw residual replay missing')
+        residuals.append(dict(offset=offset,artifact=item))
     data.update(source_row_shards=shards,completed_third_source_rows=sum(DIMS.values()),
         complete_external_source_rows=242,physical_readouts=physical,raw_target_readouts=raw_targets,
         fresh_closure_probes=dict(artifact=probe_artifact,specializations=report['specializations'],
             symbolic_N_closure_proved=False,characteristic_zero=False),
         denominator_inventory=artifact(OUT/'actual_raw9_complete_source_denominator_inventory.json'),
-        source_projection_minor=artifact(OUT/'actual_raw9_symbolic_source_projection_minor_char0.sobj'))
+        source_projection_minor=artifact(OUT/'actual_raw9_symbolic_source_projection_minor_char0.sobj'),
+        symbolic_modular_free_projection=projection,full_raw_residuals=residuals)
     DEST.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps(dict(source_rows=242,physical_offsets=len(physical),raw_target_offsets=len(raw_targets),
         fresh_specializations=len(report['specializations']),ann_all_proved=False)))

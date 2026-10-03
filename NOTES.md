@@ -5404,3 +5404,11 @@ rational identities replayed after restoring raw scalar contents. Runtime
 This reduces the target-side source projection to three residual rows.
 It does not yet prove those rows close modulo the source bank, and does
 not lift v=4/one-prime identities to QQ(v,N) or Lean.
+
+Full modular residuals7,8,9 are now retained, each with all1319 coordinates
+computed from the unchanged raw target rows and restored seven-row weights.
+Each has817 nonzero coordinates and exactly vanishes on all423 source-free
+coordinates. Guarded runs took12.36/12.42/12.55s. Completed artifacts are
+hashed in the checkpoint. Next is actual source-space projection and an
+exact dependence of these three rows modulo the source bank; none is
+assumed zero and no characteristic-zero or kernel closure is claimed.
