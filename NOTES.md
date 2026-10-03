@@ -7074,3 +7074,17 @@ clean completed guarded logs/compiledoutputs/concrete standard-onlyendpoints.
 Selected indices[0,5,27]/[2,13,33]/[2,13,33] and canonicalzero2/10/12
 are retained. Original-weight coefficient coordinates complete:7/111;
 full22family finite-sum/source closure stillopen.
+
+Actual R orbit3 companion-window coverage is now complete in the kernel.
+All twelve balances and the shifted leading relation bind to the original R
+coefficients, actual saved canonical orbit3, window2 and multiplicity1. Root
+audited all54 transitive source/receipt/manifest/olean/log records and standard
+axioms. LargeOrbitDivision.actual_orbit_window_division matches the actual
+SysFacts.divs obligation for this orbit. Remaining three R orbits, A orbit
+coverage and69 local classes remain open; this does not certify full minimality.
+
+Order10Window now uses the independently checked actual residual22 mod113,
+without the old rational sample table. Root audited four kernel endpoints.
+The actual-sequence minimality assembly explicitly assumes PointwiseAnn and
+the five unfinished factor orders1,2,3,11,12. Those premises are not discharged
+by this checkpoint and no sample-to-annihilation inference is introduced.

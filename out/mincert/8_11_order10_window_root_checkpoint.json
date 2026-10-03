@@ -1,0 +1,20 @@
+{
+  "record": {
+    "source": "lean/JonesRec/Ore/Check/K811/Order10Window.lean",
+    "source_sha256": "5e070c63ec51ec1a59b4b8d2d833b04df26d9031ff86edab3c458d30943b88d0",
+    "receipt": "out/mincert/8_11_order10_window_checks/Order10Window.checked.json",
+    "receipt_sha256": "7b710da9e5196946fc0e3cc9414fd25e863ddbd443b4213a000522f816e4c4a8",
+    "manifest": "out/mincert/8_11_order10_window_manifest.json",
+    "manifest_sha256": "fe29f3caa325fdfa665ed7dae4c104a5d1a22e55f9e47ddfca8088c9aba677a5",
+    "olean_sha256": "d3cb87ae67a2696b6b3d01b721c8d581ea9177224149a8552a6ece7708b2b143",
+    "log": "out/mincert/8_11_order10_window_checks/Order10Window.lean.log",
+    "log_sha256": "780d782998698a8f9c23a4fe4389292ec5595e18fa112916aa2211e03451c658",
+    "audited_theorems": [
+      "JonesRec.Ore.Check.K811.Hs10_of_Rop_nonzero",
+      "JonesRec.Ore.Check.K811.frequently_ne_zero_of_Rop_nonzero",
+      "JonesRec.Ore.Check.K811.ann_eq_span_of_remaining_window",
+      "JonesRec.Ore.Check.K811.conditional_actual_ann_eq_span_of_remaining"
+    ]
+  },
+  "scope": "actual residual conditional assembly, explicit PointwiseAnn and five remaining exclusion orders; no full minimality"
+}

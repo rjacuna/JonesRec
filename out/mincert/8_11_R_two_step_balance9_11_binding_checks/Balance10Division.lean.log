@@ -1,0 +1,4 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.aff54ba3-ffed-41ad-afbf-4b49293ba45e.status.json
+'JonesRec.Ore.Check.K811.TwoStepPackedR.Balance10Division.actual_balance10_division' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

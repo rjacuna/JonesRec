@@ -1,0 +1,17 @@
+{
+  "format": "two-step-integer-relation/1",
+  "kernel_checked": true,
+  "identity": "balance_10",
+  "source_sha256": "5ade26df3888c9e180e8846c72071bb4c2fd6ffd5c132b0440c4a0be6ba746b8",
+  "manifest_sha256": "c8d681af5a05031e4ad950dba678dc01e2c1f94e673f9fa60bfc743b4bdfca3d",
+  "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_10.relation",
+  "source_binding": "not_proved",
+  "divisibility": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "d6b6b285e978c60c4b291f1892c029d0e8fdbef552600e06b748598a6823e6bf",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

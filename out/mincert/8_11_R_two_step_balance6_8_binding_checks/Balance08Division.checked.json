@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance08Division",
+  "source_sha256": "9304a1bd861db33f169206a33bfdc9e668cf97d6d380b2a6f81183afaf510b59",
+  "manifest_sha256": "08bf9192cc312e89650622ae035313c49e9bd4058d24e4dd55fdafbcfc7b3d93",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance08Division.actual_balance8_division"
+  ],
+  "semantic_division": true,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "ae1cb35383e4fb7f82e2373bd394daef7d79f20fc725f3ddc326d366bf43381a",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance08Division.actual_balance8_division": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
