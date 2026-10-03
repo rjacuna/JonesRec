@@ -3761,3 +3761,36 @@ in[v,N,X2,X3] and coefficient-mass bound305bits. These finite budgets make
 symbolic interpolation/CRT applicable but its raw grid is expensive; the
 remaining target is not a pointwise zero row. The search must retain its
 actual remaining finite sums, faces and born strata. No AnnAll is asserted.
+
+### All-index source relation with its literal boundary coefficients (2026-10-03)
+
+RankFourPrimitive811 proves the actual first-axis relation for all four tail
+coordinates, directly from the top-summand shifts and the finite source sum.
+The compact flux is C*(X1-v^2*N^2), where
+C=v^8*N^2/((v^2*N^2-1)*(v^4*N^2-1)^2). Its shifted factor is cleared by the
+full ChannelFluxFace indexDenominator. The cleared scalar law covers the
+singular point X1=N^2 without dividing by its vanishing factor. The actual
+weight defect vanishes strictly below k1=n, and at k1=n produces the retained
+faceCorrection. The finite sum retains lower flux and faceCorrection and
+requires no k2 bound. Its shifted upper flux is zero, but its face defect is
+not discarded: a single upper zero is insufficient for that conclusion.
+
+The lower flux binds to the actual eight-state source on k2<=n. The upper
+correction binds to the actual birth{1} baseline, including bornWeight,
+both forced top summands and the actual remaining tail. RankFourPrimitiveBinding
+matches these source-derived coefficients to every monomial of the original
+expanded lower/birth fractions and proves their denominator guards. It also
+proves zeta=v*T and the [1,T] to [zeta,1] basis change [[0,v],[1,0]].
+
+literal_source_constraint is an all-natural source theorem with k2<=n and
+arbitrary k3, including all four tail coordinates. It requires neither
+physical-state independence nor guessed-operator annihilation. Twenty-five
+fresh imported audits use only standard axioms; the umbrella passes9217 jobs.
+The tracked checkpoint records the modules and source artifact hashes.
+
+This closes the endpoint-safe source-relation step of the integrated56 to52
+elimination. The complete literal incident/matrix bindings, later finite-sum
+assembly and fixed raw Ahat target cancellation remain open. The solver's
+next first-integrated k2-born, k3-born and both-born strata have exact readout
+supports of8,11,4, smaller than the predicted dimensions; those source and
+transport bindings are still producer diagnostics pending Lean proofs.
