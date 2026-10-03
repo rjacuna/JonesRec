@@ -1156,3 +1156,30 @@ Those rows are selected from four sparse source44 moment families, so their
 born3 endpoint can retain the unexpanded product `B130*E44x11`. The coupled
 third flux, born3/born23 cancellation and AnnAll remain open; neither the
 old-box target nor the new born3 box is required to vanish independently.
+
+### Actual coupled174 endpoint source (2026-10-03)
+
+`ThirdSourceMoments811` retains the exact keep130 ambient selectors and all
+four original moment numerator/denominator pairs. The nested coefficient
+fractions bind to their literal flat fractions, including the original
+quadratic fourth denominator. Their guards hold for every natural `n,k2`
+under `QGeneric`; this moment binding needs no transcendence hypothesis.
+All eight literal polynomials, all 130 sparse original B rows and all
+lower32/terminal12 selectors read back against the exact 929803f3 recipe.
+
+`ThirdCoupledSource811` defines the actual source174 as the real finite
+selected130 moments followed by its true lower32 and terminal12 source
+values. The lower minus sign remains in the transport coefficient. The
+endpoint theorem binds that entire source to the separate born3 `k2=0..n`
+box and its two actual faces, retaining the sparse product `B130*E44x11`.
+The genuine affine15 child is included. Arbitrary row and matrix contractions
+preserve the complete endpoint equality.
+
+The two-module scoped build and 19 fresh imported headline audits pass
+with standard axioms only. The final actual174 endpoint theorem requires
+only `Field`, `QGeneric` and natural `n`; it introduces no opaque source,
+recurrence, annihilation or independent residual-zero premise. The fixture
+is `fixtures/8_11_third_coupled_source_kernel_checkpoint.json`.
+The original strict third-index and coupled color coefficient laws still
+need their kernel binding to this actual174 source. The genuine coupled
+flux and born3/born23 cancellation remain open, as does AnnAll.
