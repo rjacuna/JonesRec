@@ -51,7 +51,17 @@ def degree(encoded, r):
     return [max([0] + [int(e[i]) for e, a, _ in encoded if int(a)]) for i in range(r)]
 
 
-def rational_polynomial(encoded, order):
+def balanced_infix(operation, pieces, empty):
+    """Preserve literal factors while avoiding a deep Lean expression spine."""
+    if not pieces:
+        return empty
+    if len(pieces) == 1:
+        return pieces[0]
+    middle = len(pieces) // 2
+    return f"({balanced_infix(operation, pieces[:middle], empty)} {operation} {balanced_infix(operation, pieces[middle:], empty)})"
+
+
+def rational_polynomial(encoded, order, balanced_expression=False):
     """Retain the original rational coefficients as literal field expressions."""
     terms = []
     for exponents, numerator, denominator in encoded:
@@ -60,18 +70,23 @@ def rational_polynomial(encoded, order):
             raise ValueError("Original rational coefficient denominator must be positive")
         if not numerator:
             continue
-        factors = [f"(({numerator} : K) / ({denominator} : K))"]
+        factors = [f"({numerator} : K)" if balanced_expression and denominator == 1
+                   else f"(({numerator} : K) / ({denominator} : K))"]
         for i, j in enumerate(order):
             exponent = int(exponents[j])
             if exponent < 0:
                 raise ValueError("Original Laurent shifts must be cleared before export")
             if exponent:
-                factors.append(f"(xs {i})" if exponent == 1 else f"(xs {i})^{exponent}")
-        terms.append("(" + " * ".join(factors) + ")")
+                power = f"(xs {i})^({exponent} : ℕ)" if balanced_expression else f"(xs {i})^{exponent}"
+                factors.append(f"(xs {i})" if exponent == 1 else power)
+        terms.append(balanced_infix("*", factors, "(1 : K)") if balanced_expression
+                     else "(" + " * ".join(factors) + ")")
+    if balanced_expression:
+        return balanced_infix("+", terms, "(0 : K)")
     return " + ".join(terms) or "(0 : K)"
 
 
-def original_rational_binding(identity, order, names, size):
+def original_rational_binding(identity, order, names, size, balanced_originals=False):
     """Kernel-check joint integer scaling, including every original coefficient.
 
     These equations bind normalized algebra to the retained original rational
@@ -85,8 +100,8 @@ def original_rational_binding(identity, order, names, size):
     m = len(identity["terms"])
     if len(original) != m or len(scales) != m or any(s <= 0 for s in scales):
         raise ValueError("Original rational terms require one positive joint scale per term")
-    nums = [rational_polynomial(t["numerator"], order) for t in original]
-    dens = [rational_polynomial(t["denominator"], order) for t in original]
+    nums = [rational_polynomial(t["numerator"], order, balanced_originals) for t in original]
+    dens = [rational_polynomial(t["denominator"], order, balanced_originals) for t in original]
     unfolded = ", ".join(["originalNumerators", "originalDenominators", "termScales",
                             "numerators", "denominators", *names, "eval"])
     return f"""
@@ -134,7 +149,8 @@ theorem original_rational_algebra {{K : Type*}} [Field K] [CharZero K] (xs : Fin
 
 
 def export(identity, variables, source_sha, output, backend,
-           namespace="JonesRec.Ore.Check.A811Quotient", indexed_components=False):
+           namespace="JonesRec.Ore.Check.A811Quotient", indexed_components=False,
+           balanced_originals=False):
     separator = "_C" if indexed_components else ""
     label = f"{identity['direction'].upper()}{separator}{identity['component']}"
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", label):
@@ -238,7 +254,7 @@ theorem algebra {{K : Type*}} [Field K] (xs : Fin {size} → K)
 #print axioms algebra
 end {namespace}.{label}
 """
-    binding = original_rational_binding(identity, order, names, size)
+    binding = original_rational_binding(identity, order, names, size, balanced_originals)
     if binding:
         text = text.replace("\n#print axioms algebra\n", binding + "\n#print axioms algebra\n")
     output.mkdir(parents=True, exist_ok=True)
@@ -260,6 +276,8 @@ def main():
                         help="Namespace for the generated algebra theorems")
     parser.add_argument("--indexed-components", action="store_true",
                         help="Separate numeric row and component indices with _C")
+    parser.add_argument("--balanced-originals", action="store_true",
+                        help="Balance retained rational expressions and type their exponents as Nat")
     parser.add_argument("--batch-size", type=int,
                         help="Retain several independent namespaces per B<number> module")
     args = parser.parse_args()
@@ -284,13 +302,13 @@ def main():
     source_sha = hashlib.sha256(raw).hexdigest()
     if args.batch_size is None:
         report = [export(i, artifact["variables"], source_sha, args.output, args.backend,
-                         args.namespace, args.indexed_components) for i in selected]
+                         args.namespace, args.indexed_components, args.balanced_originals) for i in selected]
     else:
         report = []
         with tempfile.TemporaryDirectory(prefix="jonesrec-quotient-") as folder:
             temporary = Path(folder)
             generated = [export(i, artifact["variables"], source_sha, temporary, args.backend,
-                                args.namespace, args.indexed_components) for i in selected]
+                                args.namespace, args.indexed_components, args.balanced_originals) for i in selected]
             pending = []
             for begin in range(0, len(selected), args.batch_size):
                 group = generated[begin:begin+args.batch_size]

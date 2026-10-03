@@ -29,14 +29,26 @@ def fixture():
             dict(numerator=polynomial(1,1,2),denominator=polynomial(1,0,2)),
             dict(numerator=polynomial(-1,1,8),denominator=polynomial(1,0,8))])
 
-def compile_case(identity,output,namespace):
-    generated=EXPORTER.export(identity,["Q"],"synthetic-source",output,"packed",namespace,True)
+def compile_case(identity,output,namespace,balanced_originals=False):
+    generated=EXPORTER.export(identity,["Q"],"synthetic-source",output,"packed",namespace,True,
+                              balanced_originals)
     path=Path(generated["path"]).resolve()
     run=subprocess.run(["lake","env","lean",str(path)],cwd=ROOT/"lean",capture_output=True,text=True)
     return run,path.read_text()
 
 def main():
     identity=fixture()
+    balanced_identity=json.loads(json.dumps(fixture()))
+    for key in ["cleared_integer_polynomials"]:
+        for i,p in enumerate(balanced_identity[key]):
+            p[0][0]=[11]
+            p.extend(polynomial(1 if i==0 else -1))
+    for i,term in enumerate(balanced_identity["terms"]):
+        term["numerator"][0][0]=[11]
+        term["numerator"].extend(polynomial(1 if i==0 else -1))
+    for i,term in enumerate(balanced_identity["original_rational_terms"]):
+        term["numerator"][0][0]=[11]
+        term["numerator"].extend(polynomial(1 if i==0 else -1,0,2 if i==0 else 8))
     with tempfile.TemporaryDirectory(prefix="jonesrec-rational-source-") as temporary:
         temporary=Path(temporary)
         ok,text=compile_case(identity,temporary/"valid","JonesRec.Recon.SourceScalingRegression.Valid")
@@ -56,6 +68,25 @@ def main():
         after=bad_text.split(marker)[0].replace(".Corrupt.",".Case.")
         if before!=after:
             raise RuntimeError("Negative regression accidentally changed normalized algebra")
+        balanced_ok,balanced_text=compile_case(balanced_identity,temporary/"balanced-valid",
+            "JonesRec.Recon.SourceScalingRegression.BalancedValid",True)
+        if balanced_ok.returncode:
+            raise RuntimeError(balanced_ok.stdout+balanced_ok.stderr)
+        balanced_audits=re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]",balanced_ok.stdout)
+        if len(balanced_audits)!=4 or any(set(re.findall(r"[A-Za-z_][A-Za-z_0-9.]*",axioms))-
+            {"propext","Classical.choice","Quot.sound"} for name,axioms in balanced_audits):
+            raise RuntimeError("Unexpected or missing balanced-case axiom audit")
+        if "^(11 : ℕ)" not in balanced_text:
+            raise RuntimeError("Balanced rendering lost explicit Nat exponent")
+        balanced_bad=copy.deepcopy(balanced_identity)
+        balanced_bad["original_rational_terms"][0]["numerator"][1][1]="2"
+        balanced_rejected,balanced_bad_text=compile_case(balanced_bad,temporary/"balanced-corrupt",
+            "JonesRec.Recon.SourceScalingRegression.BalancedCorrupt",True)
+        if balanced_rejected.returncode==0 or "numerator_scaling" not in balanced_rejected.stdout:
+            raise RuntimeError("Corrupted balanced source encoding was not rejected")
+        if balanced_text.split(marker)[0].replace(".BalancedValid.",".Case.")!=\
+           balanced_bad_text.split(marker)[0].replace(".BalancedCorrupt.",".Case."):
+            raise RuntimeError("Balanced negative regression changed normalized algebra")
         invalid=copy.deepcopy(identity);invalid["term_integer_scales"][0]="0"
         try:EXPORTER.export(invalid,["Q"],"synthetic-source",temporary/"invalid","packed")
         except ValueError:pass
@@ -66,6 +97,7 @@ def main():
         else:raise RuntimeError("Incomplete retained source encoding accepted")
     print(json.dumps(dict(valid_scaling_kernel_checked=True,original_only_corruption_rejected=True,
         normalized_algebra_unchanged=True,zero_scale_rejected=True,incomplete_source_rejected=True,
-        valid_imported_axiom_audits=4,source_ann_all_proved=False)))
+        balanced_scaling_kernel_checked=True,balanced_original_only_corruption_rejected=True,
+        valid_imported_axiom_audits=8,source_ann_all_proved=False)))
 
 if __name__=="__main__":main()

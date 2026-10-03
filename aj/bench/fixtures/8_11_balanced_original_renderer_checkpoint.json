@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "scope": "Source-preserving balanced renderer and independent readback; all104 kernel laws remain queued.",
+  "renderer": "aj/bench/certificate_811_lean_quotient.py",
+  "flag": "--balanced-originals",
+  "regression": "aj/bench/certificate_811_lean_quotient_regression.py",
+  "valid_kernel_axiom_audits": 8,
+  "axioms_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "original_only_corruption_rejected_both_renderers": true,
+  "legacy_modules_byte_identical": 6,
+  "immutable_source_sha256": "3bc68c589ce36c9d1e9e26a17894436ef7a84833a0ceba903b4a82ea6a5c4d22",
+  "identities": 104,
+  "original_rational_polynomials_independently_decoded": 3952,
+  "normalized_certificate_sections_byte_identical": true,
+  "every_original_coefficient_exponent_and_fraction_matches": true,
+  "frontend_profile": "Lean.Elab.abstractNestedProofs -> Lean.Meta.AbstractNestedProofs.visit/isNonTrivialProof;2s sampling of running B0,1526 active samples",
+  "full104_kernel_complete": false,
+  "ann_all_proved": false
+}

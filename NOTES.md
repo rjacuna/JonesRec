@@ -3634,3 +3634,40 @@ jobs. The tracked tensor checkpoint records the literal module hashes. The
 104 local algebra laws still need their complete original-source bindings;
 the final target flux and aggregate faces/birth shells remain open. No
 all-index annihilation conclusion is asserted by this checkpoint.
+
+### Balanced original fractions and the relative boundary target (2026-10-03)
+
+The two-second profile of the live closed-source B0 build put all1526 active
+samples in Lean's nested-proof abstraction, principally reference deletion;
+it did not show a bigint arithmetic bottleneck. The original rational-field
+renderer used long expression spines and inferred power types. An opt-in
+--balanced-originals now balances sums/products, gives every power its Nat
+type, and emits integral coefficients without division by one. The default
+renderer still reproduces all six legacy modules byte-for-byte.
+
+Both rendering modes kernel-check the rational scaling fixture and reject
+an alteration confined to the original source encoding, while preserving the
+normalized algebra. Eight valid-case audits use only standard axioms. An
+independent parser of every regenerated field expression recovers all3952
+original rational polynomials of the104 laws exactly; their normalized
+certificate sections are byte-identical. The immutable source hash is
+unchanged. The two measured stalled workers were deliberately cancelled,
+their modules/manifests archived, and the two-worker build restarted with the
+new rendering. This producer checkpoint does not claim all104 laws have passed.
+
+The solver's complete first-axis ledger also changes the remaining search.
+At guarded fibers v=4, prime1000003, n=2 and3, every one of the fourteen
+color shifts satisfies oldbox=quotient-lower_flux, and the actual source is
+oldbox plus three disjoint first-exceeding birth strips. The raw fixed target
+has nonzero quotient values841237 and107149; lower fluxes427917 and278026
+and the retained birth sums cancel them exactly. Thus quotient-target zero
+alone is too strong for the intended actual Jones identity. These are actual
+source diagnostics, not a characteristic-zero or all-index proof.
+
+The next symbolic module carries the lower source atoms and the seven born-
+axis strata together with the quotient. Their source transports must be
+derived before applying the finite-sum assembly; no endpoint zero or Ann
+premise is supplied. Separate parent-pole and mixed-curvature audits did not
+repair the free-state target, so another arbitrary pole-radius increase is
+not the next step. Full physical source bindings and aggregate cancellation
+remain required.
