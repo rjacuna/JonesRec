@@ -2603,3 +2603,34 @@ matrix binding, and TerminalCoefficient12 remain separate obligations.
 These exact coefficient checks do not establish an actual coupled color
 law or the final unchanged raw order13 annihilation. Fixture:
 fixtures/8_11_physical_second_local_00_02_kernel_checkpoint.json.
+
+
+### Exact terminal12 comparison and selected M86 actual-matrix recipe (2026-10-03)
+
+The12 original terminal coefficient identities now pass exact QQ(v,N,Y,Z):
+Cfirst44(N²)*Et=Cq0*B130(N²)*Et+u12−F44(N²)*Et. Independent integer
+replay verifies356 original sparse products,36 generic shared-denominator
+role sums and12 final signed comparisons, rejecting sign/quotient mutations.
+The canonical u12 was contracted and canceled before specialization; raw
+M2(n) is never evaluated. The true new-color second face stays separate.
+The tiny original eta/Qfuture/Et sidecar retains24 nonzero products with
+paired odd columns, exact original Et52 IDs, signed raw denominators and
+integer cancellation quotients; independent readback rejects two mutations.
+
+A separate pure-Python literal readback checks all32 F-supported M rows
+against the existing actual-source matrix APIs:86 nonzero positions in21
+original fraction classes and1322 literal zeros. The original direct7
+polynomials and incident table are decoded from Lean; original remaining40
+polynomials/selectors and named node/child expressions are checked against
+their retained source definitions. Three child/direct aliases and one
+remaining pair alias give25 named expressions. Their exact signed polynomial
+cross products match the original M86 catalog. The actual source laws are
+already proved, but the new selected literal kernel wrapper remains open.
+Natural scope is Field/QGeneric with k2<n and any natural k3.
+
+The terminal exporter/common sums/readback peak208618552/202130464/
+93471200bytes under the shared guard, with zero added swap. These are exact
+coefficient and provenance artifacts, not a kernel TerminalCoefficient12
+or complete e0 color proof. No rank expansion or divided raw target was
+used; final unchanged Ahat annihilation remains open. Fixture:
+fixtures/8_11_physical_second_terminal_selected_M_checkpoint.json.
