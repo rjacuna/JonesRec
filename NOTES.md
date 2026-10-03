@@ -5676,3 +5676,12 @@ These external terminal checks are not Lean proofs: canonical coefficient
 equality, guards, zero-support completeness and canceled upper binding
 remain open. The expanded umbrella is queued; no completed215-row source
 bank is claimed by these semantic modules.
+
+Prefix-content analysis (2026-10-03): added a bounded exact-integer checker
+for unchanged raw coefficients at indices0..12. It collects q^e Q^j as
+q^(e+n*j), independently of any sequence samples or Ann assumption. If all
+14 coefficients vanish at an index, that prefix action is identically zero
+for every sequence, so the corresponding final prefix obligation can avoid
+Jones-value evaluation after literal kernel replay. Small sign/index tests
+passed for Q-q and a negative-exponent shift. The actual457100-term run is
+queued through the guard; no prefix length or Lean proof is yet asserted.
