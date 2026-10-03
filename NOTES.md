@@ -7708,3 +7708,13 @@ currently an eventual-germ ideal theorem conditional on PointwiseAnn
 and Hrest; do not describe this as finished pointwise certification.
 Corrected Ahat's docstring, which called the candidate certified before
 the all-index annihilation obligation was proved. No color jobs added.
+
+Source transport checkpoint:90/130 selected quotient future rows now
+kernel-check (36 even moment rows and54 odd rows). For the54 odd rows,
+the actual future action is additionally proved against the ORIGINAL
+saved M174 literals, using three shared rational fractions; exact export
+compared all9396 coordinates and rejected54 mutations. Root verified44
+source/olean/log/producer pins across phi3, odd54 and saved54 receipts.
+The saved-row mismatch risk is closed for these54 rows; no matrix
+regeneration is needed there. Remaining40 even semantic rows,36 even
+saved aliases, lower/terminal shifts and full target closure stay open.

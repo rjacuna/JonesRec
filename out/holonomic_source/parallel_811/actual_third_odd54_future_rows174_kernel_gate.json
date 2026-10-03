@@ -1,0 +1,59 @@
+{
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "selected_odd_rows": [
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    34,
+    36,
+    38,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64
+  ],
+  "actual174_future_rows_checked": 54,
+  "total_selected_quotient_future_rows_now": 90,
+  "natural_domain": "all n,k3 with k3<n, both original tensor leaves",
+  "field_assumptions": "Field K; QGeneric v only",
+  "source_law_or_ann_premises": false,
+  "legacy_saved_M174_alias_equality_proved": false,
+  "full174_transport_or_ann_proved": false,
+  "theorems": [
+    "ThirdSourceTensorOddTransport811.core_odd_contraction",
+    "ThirdSourceTensorOddTransport811.actual_future_odd",
+    "ThirdSourceTensorOddTransport811.actual_future_odd_row",
+    "ThirdSourceTensorOddRowBank811.selected_odd_binding",
+    "ThirdSourceTensorOddRowBank811.actual_future_bank"
+  ],
+  "files": {
+    "lean/JonesRec/Holonomic/ThirdSourceTensorOddTransport811.lean": "19a4cd42adc6e8226e8a1c465e37149a241f4ee9453171f016c1d1349fc53ffb",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorOddTransport811.olean": "8733104cd5207a283bb75d64645f3b83031ec807834c178d3fc1d5db89be5c11",
+    "lean/JonesRec/Holonomic/ThirdSourceTensorOddRowBank811.lean": "03fb5de637945346705be5ad73b305c6540a7cbb4ee3c25fdf014ca9bcfbb8d7",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorOddRowBank811.olean": "ab6e244c91a56b194970db774a9f8614dd0c228dae14d214496fdb094538105e",
+    "/tmp/811_odd_selected_transport_gate2.log": "d160b9232083bcd318eeaa84397958738988d6e9a5c943492dc63400b3d11726",
+    "/tmp/811_odd_selected_row_bank_gate1.log": "66c89ac9bebbb1989f303a0393595db00ff4cfe683da3f5d6bbadb739c893bc1"
+  }
+}
