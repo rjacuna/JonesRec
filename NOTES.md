@@ -6913,3 +6913,10 @@ guarded logs. Configured original-cache readback checks3884 M and7540 C
 block entries while retaining BornBulk/scalarNormalized fallbacks. The
 read-only gate exits before seed/row/output creation. This admits the backend
 configuration, not physical offset8 or an annihilation proof.
+
+Root verified actual sparse canonical/selected matrices equal their original
+definitions, and kernel proofs of all385 canonical /1365 selected omitted
+entry pairs. Independent immutable-packet incidence replay covers2881/4326
+omitted occurrences and493 retained coefficient orderings. This closes
+structural zero omissions; it does not bind the493 retained fractions or
+complete the22 source families. Empty exported recipes alone remain no proof.

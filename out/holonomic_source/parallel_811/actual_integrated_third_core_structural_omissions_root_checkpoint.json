@@ -1,0 +1,33 @@
+{
+  "status": "actual_sparse_matrices_and_original_omitted_incidence_verified",
+  "checks": [
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorSparseCanonical811",
+      "source_sha256": "f4f1bc49b644699fca021bf1360d68a5698a85a856bc0b726e04dfc68e2c1e31",
+      "olean_sha256": "ae33f40b9d418ced9b2a262ba10f41d8814b15bcc5df6c5bbc59636704331454",
+      "log_sha256": "92ca8f655e3925ffa06b44bae99d3b127b1014c0b95c7c6d1c7b56ead908a828",
+      "audited_endpoints": [
+        "coreWeight_zero_of_coreSupport",
+        "sparseCoreWeight_eq_actual",
+        "sparseCoreSelected_eq_actual"
+      ]
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorStructuralOmissions811",
+      "source_sha256": "7c3eb11d050ee96f9907a72b18a0851af92dac2ca45babae69e9647fb6e9c60d",
+      "olean_sha256": "80821cfaa27e07b477e7b736e02edf2267af291276c10310658df967e4324310",
+      "log_sha256": "180580d8184dce0064dc2a3ca424dd9039c5900963357bea3ac1009d6d08b068",
+      "audited_endpoints": [
+        "canonical_mask_false",
+        "selected_mask_false",
+        "canonical_omitted_zero",
+        "selected_omitted_zero"
+      ]
+    }
+  ],
+  "canonical_omitted_occurrences": 2881,
+  "selected_omitted_occurrences": 4326,
+  "retained_coefficient_orderings_replayed": 493,
+  "retained_fraction_bindings_complete": false,
+  "ann_all_proved": false
+}

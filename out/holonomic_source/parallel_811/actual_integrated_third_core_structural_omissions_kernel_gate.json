@@ -1,0 +1,31 @@
+{
+  "schema": "811.actual.structural.omissions.kernel.gate.v1",
+  "checks": [
+    {
+      "module": "ThirdSourceTensorSparseCanonical811",
+      "source_sha256": "f4f1bc49b644699fca021bf1360d68a5698a85a856bc0b726e04dfc68e2c1e31",
+      "log_path": "/tmp/811_actual_sparse_canonical_compiled_gate.log",
+      "log_sha256": "92ca8f655e3925ffa06b44bae99d3b127b1014c0b95c7c6d1c7b56ead908a828",
+      "olean_sha256": "ae33f40b9d418ced9b2a262ba10f41d8814b15bcc5df6c5bbc59636704331454",
+      "exit_code": 0
+    },
+    {
+      "module": "ThirdSourceTensorStructuralOmissions811",
+      "source_sha256": "7c3eb11d050ee96f9907a72b18a0851af92dac2ca45babae69e9647fb6e9c60d",
+      "log_path": "/tmp/811_actual_structural_omissions_compiled_gate.log",
+      "log_sha256": "180580d8184dce0064dc2a3ca424dd9039c5900963357bea3ac1009d6d08b068",
+      "olean_sha256": "80821cfaa27e07b477e7b736e02edf2267af291276c10310658df967e4324310",
+      "exit_code": 0
+    }
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "canonical_omitted_occurrences": 2881,
+  "selected_omitted_occurrences": 4326,
+  "all_actual_omitted_entries_zero_kernel_checked": true,
+  "retained_fraction_bindings_complete": false,
+  "ann_all_proved": false
+}

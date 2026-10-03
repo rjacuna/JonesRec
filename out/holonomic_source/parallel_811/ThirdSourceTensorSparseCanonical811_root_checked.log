@@ -1,0 +1,10 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.6c6d68ec-3193-42b6-b77b-48af8f6101e8.status.json
+'JonesRec.Holonomic.ThirdSourceTensorCanonicalBinding811.coreWeight_zero_of_coreSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorCanonicalBinding811.sparseCoreWeight_eq_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorSelectedBinding811.sparseCoreSelected_eq_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

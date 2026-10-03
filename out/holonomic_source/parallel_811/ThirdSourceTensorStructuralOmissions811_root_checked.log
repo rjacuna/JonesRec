@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1369d627-d2f9-4469-93f0-fbc6cfe388b2.status.json
+'JonesRec.Holonomic.ThirdSourceTensorStructuralOmissions811.canonical_mask_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorStructuralOmissions811.selected_mask_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorStructuralOmissions811.canonical_omitted_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorStructuralOmissions811.selected_omitted_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
