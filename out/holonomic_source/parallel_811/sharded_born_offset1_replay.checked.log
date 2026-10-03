@@ -1,0 +1,3 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.cc080514-4175-43bb-8b03-b34744f41248.status.json
+{"uninterrupted_row_coordinates": 1319}
+{"scope": "producer checkpoint/refactor replay; no Ann claim", "physical_row_coordinates": 1319, "original_recipe_coordinates": 370, "uninterrupted_and_restored_equal": true}

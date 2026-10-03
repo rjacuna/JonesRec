@@ -50,9 +50,13 @@ def main():
         help='save exact third-source state before entering born reduction')
     checkpoint_group.add_argument('--resume-born-stage', type=Path,
         help='resume a hash-bound saved third-source state')
+    ap.add_argument('--sharded-born-stage', action='store_true',
+        help='save and verify checkpoint coordinates with separate bounded pickle memos')
     args = ap.parse_args()
     if args.bulk_lowering and not args.flat_matrix_action:
         ap.error('--bulk-lowering requires --flat-matrix-action')
+    if args.sharded_born_stage and not args.save_born_stage:
+        ap.error('--sharded-born-stage requires --save-born-stage')
     started = time.perf_counter()
     if args.initialize:
         preserve(CACHE)
@@ -122,7 +126,13 @@ def main():
         seed = previous['row'].apply_map(shift).change_ring(F)
         del previous  # The previous source recipes are not needed by this step.
     if args.resume_born_stage:
-        stage = load(str(args.resume_born_stage))
+        if args.resume_born_stage.is_dir():
+            from sharded_born_checkpoint import load_state
+            stage = load_state(args.resume_born_stage)
+            stage_origin = origin(args.resume_born_stage / 'manifest.json')
+        else:
+            stage = load(str(args.resume_born_stage))
+            stage_origin = origin(args.resume_born_stage)
         validate_origins(stage['report'], origin)
         if stage['report']['physical_offset'] != args.step:
             raise ValueError('saved born stage belongs to a different physical offset')
@@ -130,19 +140,25 @@ def main():
             raise ValueError('saved born stage has different original input artifacts')
         if stage['state']['incoming'] != seed:
             raise ArithmeticError('saved born stage differs from the exact shifted prior row')
-        inputs.append(origin(args.resume_born_stage))
+        inputs.append(stage_origin)
         row, recipe = fiber.finish_pullback(**stage['state'])
     else:
         if args.save_born_stage:
             stage_path = OUT / ('actual_raw9_physical_pullback_char0_offset' +
-                str(args.step) + '_born_stage.sobj')
+                str(args.step) + ('_born_stage_sharded' if args.sharded_born_stage
+                                 else '_born_stage.sobj'))
             preserve(stage_path)
             def checkpoint(state):
                 trace('born_stage_save_begin')
                 stage_report = dict(physical_offset=args.step, inputs=list(inputs),
                     ann_all_proved=False, status='exact_third_source_state_before_born')
-                atomic_literal_save(stage_path, dict(state=state, report=stage_report))
-                stage_report['artifact'] = origin(stage_path)
+                if args.sharded_born_stage:
+                    from sharded_born_checkpoint import save_state
+                    save_state(stage_path, state, stage_report)
+                    stage_report['artifact'] = origin(stage_path / 'manifest.json')
+                else:
+                    atomic_literal_save(stage_path, dict(state=state, report=stage_report))
+                    stage_report['artifact'] = origin(stage_path)
                 stage_path.with_suffix('.json').write_text(json.dumps(stage_report, indent=2)+'\n')
                 trace('born_stage_save_complete', path=str(stage_path))
             fiber.pullback_checkpoint = checkpoint

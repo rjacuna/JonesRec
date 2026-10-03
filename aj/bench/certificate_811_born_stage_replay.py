@@ -4,6 +4,7 @@ Both uninterrupted and restored-stage results must match all immutable
 physical-row and original-recipe coordinates. No Ann claim is made.
 """
 import hashlib
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -27,6 +28,9 @@ def verified_load(path, expected):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--sharded', action='store_true')
+    args = parser.parse_args()
     cached = verified_load(OUT/'actual_raw9_parameter_fiber_char0_v_N.sobj',
         'e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930')
     expected = verified_load(OUT/'actual_raw9_physical_pullback_char0_offset1.sobj',
@@ -40,17 +44,23 @@ def main():
     fiber.row_multipliers = {fiber.K: BulkFlatRowAction(fiber.K),
         fiber.born.K: BulkFlatRowAction(fiber.born.K), F: NormalizedRowAction(F)}
     fiber.born_infinity_solver = right_solve
-    stage_path = OUT/'actual_born_stage_offset1_replay.sobj'
+    stage_path = OUT/('actual_born_stage_offset1_sharded_replay' if args.sharded
+                     else 'actual_born_stage_offset1_replay.sobj')
     if stage_path.exists():
         raise ValueError('preserve existing replay stage')
-    fiber.pullback_checkpoint = lambda state: atomic_literal_save(stage_path, state)
+    if args.sharded:
+        from sharded_born_checkpoint import save_state, load_state
+        fiber.pullback_checkpoint = lambda state: save_state(stage_path, state,
+            dict(ann_all_proved=False, physical_offset=1))
+    else:
+        fiber.pullback_checkpoint = lambda state: atomic_literal_save(stage_path, state)
     incoming = vector(F, 1319)
     incoming[0] = 1
     row, recipe = fiber.pullback(incoming)
     if row != expected['row']:
         raise ArithmeticError('uninterrupted physical row differs from saved offset one')
     print(json.dumps({'uninterrupted_row_coordinates': len(row)}), flush=True)
-    restored = load(str(stage_path))
+    restored = load_state(stage_path)['state'] if args.sharded else load(str(stage_path))
     if restored['incoming'] != incoming:
         raise ArithmeticError('checkpoint changed the incoming row')
     resumed_row, resumed_recipe = fiber.finish_pullback(**restored)

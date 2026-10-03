@@ -1,0 +1,48 @@
+{
+  "status": "guard_terminated86",
+  "ann_all_proved": false,
+  "last_logged_stage": "born_stage_save_begin",
+  "born_infinity_solve_reached": false,
+  "guard": {
+    "state": "terminated",
+    "pid": 3566,
+    "guardian_pid": 3567,
+    "physical_footprint_bytes": 6581294864,
+    "peak_footprint_bytes": 6581294864,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [
+      {
+        "pid": 3572,
+        "start": 1393009182216,
+        "bytes": 6579901912
+      },
+      {
+        "pid": 3566,
+        "start": 1393008030342,
+        "bytes": 1392952
+      }
+    ],
+    "updated_at": 1791054579.6298308,
+    "reason": "family_memory_limit"
+  },
+  "artifacts": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset6_normalized_born_checkpoint_build.log",
+      "sha256": "507822411a8079ed5b217b389b0223df404bb32fa1660127d6d9153c88654055",
+      "bytes": 6187
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/offset6_born_stage_save_failure_guard.status.json",
+      "sha256": "e8a9e9cfef2a09c8af170c656ac37f00b25ca72a36b62ef4fd975c92d56e8010",
+      "bytes": 488
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset6_born_stage_literal_writing.sobj",
+      "sha256": "8994f8233e156dac646ecd8200eed38f8de786a96b8b3f0f188e55b28a42d7cb",
+      "bytes": 39367147
+    }
+  ],
+  "next_action": "test coordinate-sharded storage before another physical step; do not repeat unchanged job"
+}

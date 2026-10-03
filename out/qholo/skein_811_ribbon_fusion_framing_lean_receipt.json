@@ -1,0 +1,38 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.RibbonFusionFraming"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.9e468dd9-1de8-4032-bb5e-605ba4711eec.status.json",
+  "guard_status_data": {
+    "guardian_pid": 292,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 1009813952,
+    "physical_footprint_bytes": 0,
+    "pid": 291,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791053342.7062001
+  },
+  "individual_lean_exit": 0,
+  "log": "/tmp/skein_811_full_bundle_framing_repaired.log",
+  "oleans": [
+    {
+      "bytes": 438608,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/RibbonFusionFraming.olean",
+      "sha256": "06995b4e568f45d8ef6831fffee49c3b3a14a67dc3e262fe2c083ed0b9a0fc75"
+    }
+  ],
+  "schema": "skein-811-ribbon_fusion_framing-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 3123,
+      "path": "lean/JonesRec/Skein/RibbonFusionFraming.lean",
+      "sha256": "dde7ee9472d4bf62dab1816cf298f430a40cb076f525d14feee0a34a2532fe89"
+    }
+  ],
+  "standard_axioms_only": true
+}

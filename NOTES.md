@@ -6377,3 +6377,64 @@ are bound in actual_third_constant_and_core_lift_root_checkpoint.json.
 Only the first constant coefficient is a concrete full-source entry here;
 the generic lift needs its actual source/core bindings, and the remaining
 coefficients, source relations and Ann are not supplied by these helpers.
+
+Root is replacing the final minimality window's exact13 rational sample
+binding with a smaller nonzero modular witness (original interface retained).
+The proof only needs R(q2)F at index0 nonzero. For an integer Laurent
+polynomial, rational evaluation at2 equal zero forces evaluation at2 equal
+zero in any field where2 is invertible: clear Laurent powers using Mathlib
+exists_T_pow, then cast the resulting integer polynomial value. The
+contrapositive therefore certifies nonzero without a height bound.
+LaurentFiniteWitness is a draft queued for kernel checking, not a passed
+claim; this never proves an annihilation identity from modular zeros.
+
+The first usable point found for the actual13-color readout is p113,A12:
+A^-4=2, all required quantum integers through25 nonzero; expected R-window
+residue22. p73 was discarded (insufficient genericity and zero residue).
+Jones113Prelude and Color0 are queued drafts using the existing proved
+Recon.jonesP_zmod_eval_q bridge and actual p811 presentation. Sample residues
+come from frozen RData only until the actual EngineP computation is checked.
+This route supplies a rejection/nonzero witness under the separate Ann
+assumption in minimality; it does not establish raw Ahat annihilation.
+
+
+### 8_11 offset6 pre-born storage failure (2026-10-04)
+
+The changed normalized-born/checkpoint job terminated with guard86 at
+`born_stage_save_begin`, before entering the born infinity solve. Guard
+`c61c0b89-4449-4e24-a644-0118802c06bd` measured 6,581,294,864 bytes
+physical footprint and zero additional swap. Preserve the 38MB interrupted
+`offset6_born_stage_literal_writing.sobj` and failure checkpoint. This log
+locates the failing stage; it does not establish which serialization
+allocation dominates. No offset6 certificate or completed born stage exists.
+A coordinate-sharded storage draft bounds each pickle memo and reads back
+each coordinate separately. It must pass its nested-vector tests and an
+immutable offset1 physical-row/source-recipe replay before production use.
+The failed job is not being repeated unchanged or with a higher cap.
+
+
+### 8_11 actual satellite cut and coupon local moves (2026-10-04)
+
+Root rehashed the sources, oleans, logs and standard-axiom receipts for
+RibbonFusionFraming, SatelliteBundleFraming, K811ParallelCut and
+FusionCouponSlide. These prove full-bundle framing on actual fusion
+coupons, actual two-channel closure expressions including color0, and
+variable-width local coupon slides. They do not assume a peripheral or
+annihilation identity. Global circulation around the stored knot and
+identification with its lower-color Jones evaluation remain open.
+The existing closure-preserving TL tensorIso and proved 6j recoupling
+bridge are reused, rather than rebuilt.
+Minimality's raw1 class3 actual exclusion now passes (11/87 classes total);
+root has not yet frozen that new endpoint. The window-only nonzero API
+passed kernel checking; the actual modular sample proof is still pending.
+
+
+The changed coordinate-sharded checkpoint now passed nested-field storage
+roundtrip, overwrite rejection and shard-mutation rejection. Its actual
+offset1 replay matched all1319 outgoing coordinates and all370 original
+recipe coordinates for uninterrupted and restored-stage execution. The
+producer exposes opt-in --sharded-born-stage and can resume such a directory,
+checking every shard's hash before reconstructing the exact state. This is
+storage/readback evidence, not a source relation or Ann proof. No fresh
+offset6 job has been launched yet; its final monolithic output save also
+needs a memory-safe destination strategy before the complete step is retried.
