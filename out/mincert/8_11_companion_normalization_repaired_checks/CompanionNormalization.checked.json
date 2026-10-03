@@ -1,0 +1,33 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Sys.CompanionNormalization",
+  "source_sha256": "63ffcf895f05a36c14bc6b5f819873877db8fdb9b77c9e5a66c7e8d6a8849a80",
+  "manifest_sha256": "da03df25c2bbb7c31d94d15a079ec2d6eee89e618cbcdb9cfd7735716c3bb9f5",
+  "audited_theorems": [
+    "JonesRec.Ore.DCurv.C0poly_scaled_substitute",
+    "JonesRec.Ore.DCurv.shiftPoly_commute",
+    "JonesRec.Ore.DCurv.Phi0_scaled_substitute"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "da4e01c153a00fe20e69e6380f4caa1aa7b228404f40da38c44ff0c8d98099ec",
+  "axioms": {
+    "JonesRec.Ore.DCurv.C0poly_scaled_substitute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.DCurv.shiftPoly_commute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.DCurv.Phi0_scaled_substitute": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

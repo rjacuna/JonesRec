@@ -7655,3 +7655,13 @@ first true color lower slot and local classes10/12/14/18/22 passed the
 guarded compiled-o check. Root pinned successful source/olean/log/
 finished status and runner exit0. Neither final Ann nor minimality is
 claimed by this integration checkpoint.
+
+Integer companion normalization and inverse divisibility transport now
+kernel-check: two generic modules/eight standard-only endpoints, ten
+root-verified source/olean/manifest/receipt/log pins. Scaling commutes
+with shifts and companion products; nonzero source scale permits
+cancelling its unit factor after inverse substitution. Finite source
+congruence and exact integral forward binding are included. This avoids
+rational normalization in arithmetic certificates without supplying Ann,
+cache correctness or a sampled-zero premise. Concrete A0 normalized
+terminal division remains separate and unproved.

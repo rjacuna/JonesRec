@@ -1,0 +1,19 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/CompanionNormalizationDivision.lean",
+      "module": "JonesRec.Ore.Sys.CompanionNormalizationDivision",
+      "source_sha256": "0a1901e3733f8ec219ba3e75523c2a39ff93cadf9b8f4adf34d2390e2c87d50b",
+      "audited_theorems": [
+        "JonesRec.Ore.DCurv.shiftPoly_inverse",
+        "JonesRec.Ore.DCurv.Phi0_dvd_of_scaled_substitute",
+        "JonesRec.Ore.DCurv.C0poly_congr_source",
+        "JonesRec.Ore.DCurv.Phi0_congr_source",
+        "JonesRec.Ore.DCurv.source_of_scaled_forward_identity"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "811.companion.normalization.root.checkpoint.v1",
+  "records": [
+    {
+      "module": "JonesRec.Ore.Sys.CompanionNormalization",
+      "pins": [
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/CompanionNormalization.lean",
+          "sha256": "63ffcf895f05a36c14bc6b5f819873877db8fdb9b77c9e5a66c7e8d6a8849a80"
+        },
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/CompanionNormalization.olean",
+          "sha256": "da4e01c153a00fe20e69e6380f4caa1aa7b228404f40da38c44ff0c8d98099ec"
+        },
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_companion_normalization_repaired_checks/CompanionNormalization.checked.json",
+          "sha256": "285c2c4716fc0a7c813eedd193bd853d82d29a42a61c98638e37f2a7913a86ea"
+        },
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_companion_normalization_repaired_manifest.json",
+          "sha256": "da03df25c2bbb7c31d94d15a079ec2d6eee89e618cbcdb9cfd7735716c3bb9f5"
+        },
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_companion_normalization_repaired_checks/CompanionNormalization.lean.log",
+          "sha256": "e042961c1801d27acb3dc729ccd4dab65cb2ac4f059e4215d82949dd5aa08dbf"
+        }
+      ],
+      "audited_theorems": [
+        "JonesRec.Ore.DCurv.C0poly_scaled_substitute",
+        "JonesRec.Ore.DCurv.shiftPoly_commute",
+        "JonesRec.Ore.DCurv.Phi0_scaled_substitute"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Sys.CompanionNormalizationDivision",
+      "pins": [
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/CompanionNormalizationDivision.lean",
+          "sha256": "0a1901e3733f8ec219ba3e75523c2a39ff93cadf9b8f4adf34d2390e2c87d50b"
+        },
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/CompanionNormalizationDivision.olean",
+          "sha256": "27202ccb8271bb0f8dc41f854443d0b0fe039229c09e2c2b1e4ae5ff835ec140"
+        },
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_companion_normalization_division_checks/CompanionNormalizationDivision.checked.json",
+          "sha256": "81d0def760f9dd4b4ced9262bffd2bf7fe842d3884002209662546b9ce187f03"
+        },
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_companion_normalization_division_manifest.json",
+          "sha256": "bf8deb5cc3876cccf049196dadcc24440408ef6d8e87ac4dc7d2ebc6f8a646f3"
+        },
+        {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_companion_normalization_division_checks/CompanionNormalizationDivision.lean.log",
+          "sha256": "bf3cb8e104797968cbfafd702019b20a1e6a1ebc435b3a512f39ba5af07aa0b2"
+        }
+      ],
+      "audited_theorems": [
+        "JonesRec.Ore.DCurv.shiftPoly_inverse",
+        "JonesRec.Ore.DCurv.Phi0_dvd_of_scaled_substitute",
+        "JonesRec.Ore.DCurv.C0poly_congr_source",
+        "JonesRec.Ore.DCurv.Phi0_congr_source",
+        "JonesRec.Ore.DCurv.source_of_scaled_forward_identity"
+      ]
+    }
+  ],
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "concrete_A_window_division_proved": false,
+  "minimality_proved": false
+}
