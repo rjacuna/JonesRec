@@ -2565,3 +2565,41 @@ propext, Classical.choice and Quot.sound; the verified umbrella passed9906
 jobs. Successful guarded checks peaked1388292248bytes with zero swap
 growth. Fixture: fixtures/8_11_physical_second_primitive_top_kernel_checkpoint.json.
 The unchanged raw order13 all-index annihilation remains open.
+
+
+### Exact selected second-axis local44 coefficients and kernel pilots00/02 (2026-10-03)
+
+All44 original source-coordinate identities Cfirst44=Cq0*B130+F(v²Y)*M2−F
+now have exact QQ(v,N,Y,Z) circuits in17 original fingerprint classes,
+with a pinned complete alias manifest and independent sparse arithmetic
+readbacks. Original nested F14, Cq94/B selectors and M86 entries remain
+unchanged. The manifest records209880120bytes maximum measured solver
+footprint, zero measured added swap, and six small unmeasured readers.
+
+New kernel coefficient pilots00 and02 prove their exact original signed
+DAG identities by per-node polynomial cancellation and a shared integer
+denominator. They discharge every retained original leaf denominator and
+nested divide numerator before reduction. Coordinate00 is all-natural;
+coordinate02 requires k2<n. Both use Field/QGeneric alone. Literal sums
+are elaborated in small exact integer chunks. Independent readback matches
+135 rendered polynomials and rejects four coefficient/exponent mutations;
+nine generated modules reproduce byte-for-byte. All175 fresh imported
+theorem audits use only propext, Classical.choice and Quot.sound. Guarded
+kernel checks peak1178028888bytes, fresh audits969196600bytes, swap0.
+
+The separate canonical-top recipe regularizes F by Y−v²N² and contracts
+F(v²Y)*M2*Et before specializing Y=N². All12 comparisons and222 signed
+shared-denominator products pass independent integer readback; raw M2(n)
+is never evaluated. Every original raw coefficient denominator is retained
+in the34-coefficient guard sidecar. The failed common-v1 metadata artifact
+37dda2b is preserved as diagnostic only: equal rational values had been
+deduplicated despite different retained literal denominator pairs. Repaired
+v2 e4fbb42 deduplicates exact pairs and passes independent replay. The
+canonical primitive top remains distinct from the genuine new-color face.
+
+Only kernel coordinates00/02 are claimed here. The remaining15 classes,
+whole44 kernel alias binding, selected original M86→actual serialized source
+matrix binding, and TerminalCoefficient12 remain separate obligations.
+These exact coefficient checks do not establish an actual coupled color
+law or the final unchanged raw order13 annihilation. Fixture:
+fixtures/8_11_physical_second_local_00_02_kernel_checkpoint.json.

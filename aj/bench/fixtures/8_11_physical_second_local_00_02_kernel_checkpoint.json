@@ -1,0 +1,116 @@
+{
+  "schema": "8_11.physical.second.local.coefficient.kernel.pilot.checkpoint.v1",
+  "raw_operator_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "raw_operator_integer_rows": 457100,
+  "raw_target_divided": false,
+  "artifacts": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_classes_manifest.json",
+      "sha256": "8493370960e44b23da499b3f566365f68c1e9eac1ece26c4281387ddd7dd717b",
+      "bytes": 38792
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_lean00_02_literal_readback.json",
+      "sha256": "88c0cf14edcb8c9981af6325b5991742c727ff10679cbf924385e55ba461dce4",
+      "bytes": 1235
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_00_02_fresh_names.json",
+      "sha256": "953eca72f47c04aa463c1c5d5ee537f7d0777a2d7fdd1f06d91fdb23097d624a",
+      "bytes": 12288
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_00_02_fresh_audit.log",
+      "sha256": "aac2dcecb2348cfc68fc6b29fe31e5f04dc8c8342d67b70c5bf52a65492de0d0",
+      "bytes": 21755
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_canonical_top.json",
+      "sha256": "37de560bdd7454113bf78e965d0109abc3706dbe7bd8d82c5cf5f9a0a4e9d5df",
+      "bytes": 410403
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_canonical_top_common_v2.json",
+      "sha256": "e4fbb42e3d852811b0d7ac3f5bd579df2fb8aa852906dfb343648f0c1384fe02",
+      "bytes": 1054049
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_original_raw_guards.json",
+      "sha256": "066f84d824650908f67d30689cc26a866b2bd7f987658085fdb93a00270ccc83",
+      "bytes": 205923
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_canonical_top_independent_readback.json",
+      "sha256": "9d3353b2512ef018550c663f33920e5c55064aa2c801480663bc9566ef2a9421",
+      "bytes": 1516
+    }
+  ],
+  "scope": {
+    "all44_generic_QQ_coefficient_identities": true,
+    "original_source_fingerprint_classes": 17,
+    "kernel_literal_coordinates": [
+      0,
+      2
+    ],
+    "fresh_standard_only_audits": 175,
+    "independent_Lean_integer_polynomials": 135,
+    "rejected_literal_mutations": 4,
+    "original_M_to_actual_serialized_matrix_binding_complete": false,
+    "whole44_kernel_alias_binding_complete": false,
+    "all44_actual_finite_source_color_law_proved": false,
+    "ann_all_proved": false
+  },
+  "original_regular_domain": {
+    "coordinate00": "Field/QGeneric,all natural n,k2,k3",
+    "coordinate02": "Field/QGeneric,all natural n,k3,strict k2<n",
+    "remaining_classes": "exact QQ circuits only;frame 2*Z-1 adds an explicit Transcendental guard"
+  },
+  "canonical_top_recipe": {
+    "comparisons12": true,
+    "independent_signed_products": 222,
+    "original_F14_and_raw_coefficient_guards34_replayed": true,
+    "raw_M2_endpoint_evaluated": false,
+    "true_new_color_second_face_separate": true,
+    "source_kernel_binding_complete": false
+  },
+  "failed_diagnostic_preserved": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_canonical_top_common.json",
+    "sha256": "37dda2b27053d9a06d22c90601f8d6d0483af18d1e4cfd0aac70bee9d7c976e1",
+    "failure": "semantic fraction deduplication retained the wrong literal denominator pair for a common quotient;not a certificate",
+    "replacement": "common_v2 deduplicates exact numerator/denominator pairs and passes independent readback"
+  },
+  "resources": [
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a31193f9-492e-4e34-9d5e-3cd92b374066.status.json",
+      "state": "finished",
+      "peak_footprint_bytes": 1152354584,
+      "swap_growth_bytes": 0
+    },
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4b53c1cd-55f2-4e70-940c-062a4d6fead4.status.json",
+      "state": "finished",
+      "peak_footprint_bytes": 1178028888,
+      "swap_growth_bytes": 0
+    },
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.b81f28f4-8423-4872-ad2b-d97ed2083a29.status.json",
+      "state": "finished",
+      "peak_footprint_bytes": 969196600,
+      "swap_growth_bytes": 0
+    },
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.69d6f66f-b943-484a-b768-9e0fe8ff8fb3.status.json",
+      "state": "finished",
+      "peak_footprint_bytes": 200229920,
+      "swap_growth_bytes": 0
+    },
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.5d4d604f-d8ee-47ad-8e14-61e118da9582.status.json",
+      "state": "finished",
+      "peak_footprint_bytes": 89276896,
+      "swap_growth_bytes": 0
+    }
+  ],
+  "byte_regenerated_modules": 9,
+  "parent_umbrella_not_modified": true
+}
