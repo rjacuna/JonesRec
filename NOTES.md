@@ -6943,3 +6943,11 @@ casimirs. Lower-vertex transport is derived from the proved actual cup/cap
 tours. Root rehashed source/output and independently checked all4 concrete
 standard-only endpoints in a successful full guarded batch. Core-only versus
 whole-bundle meridian ordering and exact rawAhat elimination remain open.
+
+Actual padded core-only meridian placement is now kernel proved for allNat
+c including0; its readout is weighted by the input-color casimir. Root
+independently rehashed source/output and all3 standard-only endpoints.
+Combined with the output-color-weighted whole-bundle result, this establishes
+the distinction between the concrete coupon placements. It does not yet
+identify the complete preferred torus embedding or furnish the raw13
+exterior relation/elimination certificate.

@@ -1,0 +1,25 @@
+{
+  "schema": "skein-811-peripheral-ordering-lean-receipt-v1",
+  "checked_modules": [
+    "JonesRec.Skein.K811PeripheralOrdering"
+  ],
+  "batch_exit": 0,
+  "individual_lean_exit": 0,
+  "standard_axioms_only": true,
+  "log": "/tmp/skein_811_peripheral_ordering_gate1.log",
+  "sources": [
+    {
+      "path": "lean/JonesRec/Skein/K811PeripheralOrdering.lean",
+      "bytes": 3710,
+      "sha256": "967f978d7e62b43615a8863967fdeae6a25b63bf3ce9d0152be7b25d46295235"
+    }
+  ],
+  "oleans": [
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PeripheralOrdering.olean",
+      "bytes": 111080,
+      "sha256": "9797687aac753dbff926d2bb887a28db02ef9f7cc2311fac27a53ce3c46cae04"
+    }
+  ],
+  "explicit_annihilation_claim": false
+}

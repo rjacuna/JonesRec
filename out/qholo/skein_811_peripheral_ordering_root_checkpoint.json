@@ -1,0 +1,14 @@
+{
+  "status": "actual_core_only_meridian_and_input_color_readout_kernel_checked",
+  "source_sha256": "967f978d7e62b43615a8863967fdeae6a25b63bf3ce9d0152be7b25d46295235",
+  "olean_sha256": "9797687aac753dbff926d2bb887a28db02ef9f7cc2311fac27a53ce3c46cae04",
+  "receipt_sha256": "4e8d100d6d31ca9e9f6559d3bec51f95c9f9830480c83292832c7450acff8bdd",
+  "log_sha256": "7eb0c3de2508d359b0220547854897a9326f015df963c92704b0b05174f78587",
+  "audited_endpoints": [
+    "actual811_padded_core_meridian",
+    "actual811_core_meridian_readout",
+    "formal_actual811_core_meridian_jones"
+  ],
+  "ann_all_proved": false,
+  "preferred_torus_embedding_proved": false
+}
