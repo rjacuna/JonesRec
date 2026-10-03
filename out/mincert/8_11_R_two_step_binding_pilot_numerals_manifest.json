@@ -1,0 +1,78 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/ShiftBindings/Shift00.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift00",
+      "source_sha256": "ce837b208bcd0ee8b149ea167fac9e7da30737986b2337703e7a4f355d498259",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift00.source_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift00.mapped_binding"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/ShiftBindings/Shift11.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift11",
+      "source_sha256": "a13cc53032ca9f108e56297690456458a6d2709a6e4bb40906be86bc0387c3d3",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift11.source_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift11.mapped_binding"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/ShiftBindings/Shift12.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift12",
+      "source_sha256": "a13460112f8e9ff8efbbf35f61613e912650c3fa9bcd94fea022d7d6c052eac4",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift12.source_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift12.mapped_binding"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/OrbitBinding.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding",
+      "source_sha256": "4b70985ea7c56f15bb3ad80421fc65dd531494cd8f40ec90d1c247621b2cbb8e",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.primitive_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.point_list_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.point_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.scale_ne_zero"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/LeadingDivision.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.LeadingDivision",
+      "source_sha256": "fa52c49645f68829be8a65267f11d92d10ced1c3a41ac59ebd398be98d3402e2",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.LeadingDivision.actual_leading_division"
+      ],
+      "semantic_division": true
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/Balance00Division.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance00Division",
+      "source_sha256": "a031f501f13cf8e0c592ce7089eeef154a8fabbc2a449c2792767b642adfbdf9",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance00Division.actual_balance0_division"
+      ],
+      "semantic_division": true
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/Balance01Division.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance01Division",
+      "source_sha256": "1e2516a8dc8d1846ce3dda5646610857972c7ffb1a7be7ab0f4eab4ce933ef44",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance01Division.actual_balance1_division"
+      ],
+      "semantic_division": true
+    }
+  ],
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "repair_reason": "Normalize explicit Int2\u2192QQ2 cast in actual mapped shifts; preserve original failed Shift00 source/log and all3 successful source-row receipts."
+}

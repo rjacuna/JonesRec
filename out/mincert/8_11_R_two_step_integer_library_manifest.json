@@ -1,0 +1,102 @@
+{
+  "format": "actual-two-step-packed-integer/1",
+  "bank": "R",
+  "source_order": 12,
+  "hints_sha256": "09c727872cf24a13cd032e43b039ede85b68dd1918b3d1b583fcf38da2fdebc7",
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/shifted_leading.lean",
+      "sha256": "5d22312630fd5449ebb69d356215c2b2bfca78a71e4039f1b97e30562219adb8",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.shifted_leading.relation",
+      "identity": "shifted_leading",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_0.lean",
+      "sha256": "a0c7f74c4b95de682873c962390a6b51a079ed2e94c919d7d23087566f400e43",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_0.relation",
+      "identity": "balance_0",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_1.lean",
+      "sha256": "77f0abfc50cc86130d76aaecaea371ed0954eb7c0214f43f6197431139235178",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_1.relation",
+      "identity": "balance_1",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_2.lean",
+      "sha256": "b114efaed95c9bbcfd15886b1327c406728f1809b587442720aebf53e9aa370a",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_2.relation",
+      "identity": "balance_2",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_3.lean",
+      "sha256": "b7baab9bd901432a4d7e0c8c9d31e63c64e2527462dfc3db1b6554d458fd172f",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_3.relation",
+      "identity": "balance_3",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_4.lean",
+      "sha256": "ab0ca24cd8a5f94a86564727b7fdb1a28d07962483dae36b2b54786a37a40cd7",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_4.relation",
+      "identity": "balance_4",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_5.lean",
+      "sha256": "fb6c745dabbece53c651928a7f5367ecf9c8a98a83b6bb3c456c4953d6c7a616",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_5.relation",
+      "identity": "balance_5",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_6.lean",
+      "sha256": "df2106f0266955c71ac79f4b938e255637bf1e10bb08711d183503caa834636a",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_6.relation",
+      "identity": "balance_6",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_7.lean",
+      "sha256": "2aa1773e01906efff02b48dbe2d13f2be35e9aca2732d1938840dce768668eee",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_7.relation",
+      "identity": "balance_7",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_8.lean",
+      "sha256": "778cc77d702efc281dde7e5c6666e9254675ca1682681732aa609bd7c37017e4",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_8.relation",
+      "identity": "balance_8",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_9.lean",
+      "sha256": "a5a0a77961d5aca763d7c15e8299027516a0bf4055a9a9efcd632a1897cc0f1c",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_9.relation",
+      "identity": "balance_9",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_10.lean",
+      "sha256": "5ade26df3888c9e180e8846c72071bb4c2fd6ffd5c132b0440c4a0be6ba746b8",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_10.relation",
+      "identity": "balance_10",
+      "source_binding": "not_proved"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_11.lean",
+      "sha256": "873d08bebb202a97e358c039f952a71680da68dfae2f6cc699be261cc33921c5",
+      "audited_theorem": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_11.relation",
+      "identity": "balance_11",
+      "source_binding": "not_proved"
+    }
+  ],
+  "kernel_checked": false,
+  "divisibility": "not_certified",
+  "minimality": "not_certified"
+}

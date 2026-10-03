@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.923bba8c-83da-40e3-985e-7af737c08423.status.json
+'JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.primitive_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.point_list_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.point_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.scale_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

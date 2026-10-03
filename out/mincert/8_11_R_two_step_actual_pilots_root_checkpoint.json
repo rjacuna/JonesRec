@@ -1,0 +1,144 @@
+{
+  "status": "actual_canonical_orbit_leading_and_first_two_balance_divisions_kernel_checked",
+  "records": [
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.shifted_leading",
+      "source_sha256": "5d22312630fd5449ebb69d356215c2b2bfca78a71e4039f1b97e30562219adb8",
+      "olean_sha256": "9cfaf1ee6bb0f7c7a88bf06c4d5460177ef777e8245e9ae8cb68a60c3dcdf092",
+      "log_sha256": "6fed20b533c814a9fa076abce992521c230fabd170ff65fcc6ef191e9bfafbd5",
+      "receipt_sha256": "733060403d3238bf077ea655324eff5a98e8016e07b4ada80a71c18f24cbca94",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.shifted_leading.relation"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_0",
+      "source_sha256": "a0c7f74c4b95de682873c962390a6b51a079ed2e94c919d7d23087566f400e43",
+      "olean_sha256": "fcbb7bd16bb5fb2db229f50b30cae52de535705e9d9340d788738b5db8d8d437",
+      "log_sha256": "c393d50ada035f53a52a57c60da08e9aa16bcadd2b61fdfdf5d17a1ba345300a",
+      "receipt_sha256": "7243ef266644847e8a324af241f197ff6d53b8148d4bd6079da9bf3a5378bbc0",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_0.relation"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_1",
+      "source_sha256": "77f0abfc50cc86130d76aaecaea371ed0954eb7c0214f43f6197431139235178",
+      "olean_sha256": "c8200d7dc27388a7b2215651377720cc04fbd5e46ae07d8e2e17ab6e5491265e",
+      "log_sha256": "1d2e967e5037df51e0eab32e47ae36b669886a4098825643f2e8db0923072a8c",
+      "receipt_sha256": "324ff3cddb24f90cb33262caf6787daf6aacb778868ad9e70415bee5c3234ac4",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.balance_1.relation"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.SourceBindings.Source00",
+      "source_sha256": "883a09a1362b85956d269180e52358fd306091a89c620257fd214ef1f51b9401",
+      "olean_sha256": "6513e811a76ef56a1661518caaa180b98464d1a015d24e7ab427adbe8f5e46e3",
+      "log_sha256": "f9d2594e3a089f85e1538baad5e2ffcd2d0b142f631486459e76cfc3dc068a80",
+      "receipt_sha256": "0f21735cd03825f44d6b8b6a81559b43704a4431fd8daf342085dca6ce90e54c",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.SourceBindings.Source00.source_binding"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.SourceBindings.Source01",
+      "source_sha256": "169f3d133dd49e21e800aeeea8ad571e1bb48103a2411455acab463aa74ccf3a",
+      "olean_sha256": "df98c19c531d87e582b1610b909f1272ea448c1f141bdb0039f971a24bb2aeb6",
+      "log_sha256": "1e94f4d9b8d5f540386a8e3550a63bd67f7f525b1e15e210d980034fc1188bc7",
+      "receipt_sha256": "08c938add1c7996200bce52ca7042f84ccd56bce575f577087408a8ed82946d0",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.SourceBindings.Source01.source_binding"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.SourceBindings.Source12",
+      "source_sha256": "de7f6eaad67ab6e021d30586bdc6922e535a4a7001f2a0ee8a6893351e5b3603",
+      "olean_sha256": "a42bc01e37e8658bf776010eba412f18d24696b0ccb3e5d79e0b54a4ff51ded8",
+      "log_sha256": "7cef3a23520b17ea92ba18da77e0108c2aa2e3ddb81b5fcbc9e17221be4921ad",
+      "receipt_sha256": "3180e7df89c41b4943fe7c7d46558fdad6c34a10cea072333d5352f7a424bbbd",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.SourceBindings.Source12.source_binding"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift00",
+      "source_sha256": "ce837b208bcd0ee8b149ea167fac9e7da30737986b2337703e7a4f355d498259",
+      "olean_sha256": "522af598a6a8dd93c032eca97dea20d9cf3e44ef90e3ed85b9027b5966f58365",
+      "log_sha256": "f2d20729a3c6d89c381ac398baceaf287eec27790233a3f9c30fc9dded0f5f11",
+      "receipt_sha256": "a95a9aee495006a2b06b9768f917d28e829b55c60f25f4bc313ee4c5d167b242",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift00.source_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift00.mapped_binding"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift11",
+      "source_sha256": "a13cc53032ca9f108e56297690456458a6d2709a6e4bb40906be86bc0387c3d3",
+      "olean_sha256": "fc8e2f1ae5a7d3a3a13da9dc5796a7a7fb10fde66c2cb7f9e933ecd2a0fe4761",
+      "log_sha256": "9c3f655bc6b78fbc8d6cca4e6f3135218cdcff0f05657bda942546a15d63b74f",
+      "receipt_sha256": "443e1cb28220000c2ab159c807ba614a660a0cfcea96ed24e1dd3071978ec419",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift11.source_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift11.mapped_binding"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift12",
+      "source_sha256": "a13460112f8e9ff8efbbf35f61613e912650c3fa9bcd94fea022d7d6c052eac4",
+      "olean_sha256": "0751f604cc2305f14915e6eb60d53fc01c9ed74f5ad2e6c4764573756c6c399d",
+      "log_sha256": "e03907f6eb7ca9c1a8317d5bdfbb73a5fc05571fdfb79f05bbc8c49603c3aa23",
+      "receipt_sha256": "5a0fb5e2addb720293410d36f779edc9a595710b2b9f1591d80a3e1875e00f30",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift12.source_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.ShiftBindings.Shift12.mapped_binding"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding",
+      "source_sha256": "34c7babf8a914605c408b74c7cf5bb3a70745f42827dd31535a8a3e32127dc3f",
+      "olean_sha256": "d1e119544c856de13473772b98011faa03ea11f55b7ca0a19728eb8018a331b4",
+      "log_sha256": "b374198d1ae72d2c5d324c1dac381e598e508b5a94971a9d47ec7dd443209873",
+      "receipt_sha256": "c8fa6d4feecb9d56c9e41eece4e4c9f0c46b5614b80cd656f7d6a8ec304a4f19",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.primitive_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.point_list_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.point_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.scale_ne_zero"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.LeadingDivision",
+      "source_sha256": "f5d400535117473694389d2b3f31541bb77a8bac8498feef92932e9a2ad87596",
+      "olean_sha256": "50ec0dd50ca12e0a569a16b0845762039f78583fb07ef26c6927eff024b9253d",
+      "log_sha256": "bf60ce67134a8a15640a4c644b67418291cd70b87de79979a973d97a2f2918ae",
+      "receipt_sha256": "ae6ad884efc627590e0355e1ca016bfa598d7db10ce7f0f1ca7432b073930b26",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.LeadingDivision.actual_leading_division"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance00Division",
+      "source_sha256": "a031f501f13cf8e0c592ce7089eeef154a8fabbc2a449c2792767b642adfbdf9",
+      "olean_sha256": "0d28b50f49fd7c816ba355642f50e7085fad756aedc18951c55a73f0dc04a1d7",
+      "log_sha256": "7404a5afb26c29d05b8f27c8095f73860131a9518f8df28585675666e562654b",
+      "receipt_sha256": "f6262352310af4915570c1c48571483dd606d0d595e030aa684e1caf3dfb0f40",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance00Division.actual_balance0_division"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance01Division",
+      "source_sha256": "1e2516a8dc8d1846ce3dda5646610857972c7ffb1a7be7ab0f4eab4ce933ef44",
+      "olean_sha256": "babd70be1a77649baf0d0d0e9af97cae91afed92b92f1fae670b315c9eb3cf21",
+      "log_sha256": "65b03d875c48995c44f90b244018009124e3c8a19bbbb04001697d97da49a1ff",
+      "receipt_sha256": "9defeb22fb6bb757ff8288868dbf0c62a44229a355ddd4f26bf71b2b1bd39ff7",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance01Division.actual_balance1_division"
+      ]
+    }
+  ],
+  "record_count": 13,
+  "full_two_step_coverage_proved": false,
+  "minimality_certified": false
+}

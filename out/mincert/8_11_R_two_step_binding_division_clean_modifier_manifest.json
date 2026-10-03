@@ -1,0 +1,48 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/OrbitBinding.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding",
+      "source_sha256": "34c7babf8a914605c408b74c7cf5bb3a70745f42827dd31535a8a3e32127dc3f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.primitive_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.point_list_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.point_binding",
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.OrbitBinding.scale_ne_zero"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/LeadingDivision.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.LeadingDivision",
+      "source_sha256": "fa52c49645f68829be8a65267f11d92d10ced1c3a41ac59ebd398be98d3402e2",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.LeadingDivision.actual_leading_division"
+      ],
+      "semantic_division": true
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/Balance00Division.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance00Division",
+      "source_sha256": "a031f501f13cf8e0c592ce7089eeef154a8fabbc2a449c2792767b642adfbdf9",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance00Division.actual_balance0_division"
+      ],
+      "semantic_division": true
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/Balance01Division.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance01Division",
+      "source_sha256": "1e2516a8dc8d1846ce3dda5646610857972c7ffb1a7be7ab0f4eab4ce933ef44",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedR.Balance01Division.actual_balance1_division"
+      ],
+      "semantic_division": true
+    }
+  ],
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "repair_reason": "Normalize explicit Int2\u2192QQ2 cast in actual mapped shifts; preserve original failed Shift00 source/log and all3 successful source-row receipts."
+}

@@ -1,0 +1,112 @@
+{
+  "format": "actual-two-step-pilots-checkpoint-inventory/1",
+  "records": [
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/shifted_leading.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_integer_checks_library/shifted_leading.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_integer_library_manifest.json",
+      "source_sha256": "5d22312630fd5449ebb69d356215c2b2bfca78a71e4039f1b97e30562219adb8",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/shifted_leading.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_integer_checks_library/shifted_leading.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_0.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_integer_checks_library/balance_0.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_integer_library_manifest.json",
+      "source_sha256": "a0c7f74c4b95de682873c962390a6b51a079ed2e94c919d7d23087566f400e43",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_0.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_integer_checks_library/balance_0.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_1.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_integer_checks_library/balance_1.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_integer_library_manifest.json",
+      "source_sha256": "77f0abfc50cc86130d76aaecaea371ed0954eb7c0214f43f6197431139235178",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/balance_1.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_integer_checks_library/balance_1.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/SourceBindings/Source00.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_checks/Source00.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_manifest.json",
+      "source_sha256": "883a09a1362b85956d269180e52358fd306091a89c620257fd214ef1f51b9401",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/SourceBindings/Source00.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_checks/Source00.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/SourceBindings/Source01.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_checks/Source01.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_manifest.json",
+      "source_sha256": "169f3d133dd49e21e800aeeea8ad571e1bb48103a2411455acab463aa74ccf3a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/SourceBindings/Source01.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_checks/Source01.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/SourceBindings/Source12.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_checks/Source12.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_manifest.json",
+      "source_sha256": "de7f6eaad67ab6e021d30586bdc6922e535a4a7001f2a0ee8a6893351e5b3603",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/SourceBindings/Source12.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_checks/Source12.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/ShiftBindings/Shift00.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_numerals_checks/Shift00.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_numerals_manifest.json",
+      "source_sha256": "ce837b208bcd0ee8b149ea167fac9e7da30737986b2337703e7a4f355d498259",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/ShiftBindings/Shift00.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_numerals_checks/Shift00.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/ShiftBindings/Shift11.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_numerals_checks/Shift11.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_numerals_manifest.json",
+      "source_sha256": "a13cc53032ca9f108e56297690456458a6d2709a6e4bb40906be86bc0387c3d3",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/ShiftBindings/Shift11.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_numerals_checks/Shift11.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/ShiftBindings/Shift12.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_numerals_checks/Shift12.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_numerals_manifest.json",
+      "source_sha256": "a13460112f8e9ff8efbbf35f61613e912650c3fa9bcd94fea022d7d6c052eac4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/ShiftBindings/Shift12.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_pilot_numerals_checks/Shift12.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/OrbitBinding.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_clean_modifier_checks/OrbitBinding.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_clean_modifier_manifest.json",
+      "source_sha256": "34c7babf8a914605c408b74c7cf5bb3a70745f42827dd31535a8a3e32127dc3f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/OrbitBinding.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_clean_modifier_checks/OrbitBinding.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/LeadingDivision.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_namespace_checks/LeadingDivision.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_namespace_manifest.json",
+      "source_sha256": "f5d400535117473694389d2b3f31541bb77a8bac8498feef92932e9a2ad87596",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/LeadingDivision.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_namespace_checks/LeadingDivision.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/Balance00Division.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_namespace_checks/Balance00Division.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_namespace_manifest.json",
+      "source_sha256": "a031f501f13cf8e0c592ce7089eeef154a8fabbc2a449c2792767b642adfbdf9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/Balance00Division.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_namespace_checks/Balance00Division.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/Balance01Division.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_namespace_checks/Balance01Division.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_namespace_manifest.json",
+      "source_sha256": "1e2516a8dc8d1846ce3dda5646610857972c7ffb1a7be7ab0f4eab4ce933ef44",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/TwoStepPackedR/Balance01Division.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_R_two_step_binding_division_namespace_checks/Balance01Division.lean.log"
+    }
+  ],
+  "generic_helpers": "out/mincert/8_11_signed_shift_source_helpers_checkpoint.json",
+  "scope": "actual canonical orbit binding, actual shifted leading plus actual balances0,1 only; full SysFacts/minimality remain unfinished",
+  "overall_actual_class_count": 18
+}
