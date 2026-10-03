@@ -1183,3 +1183,50 @@ is `fixtures/8_11_third_coupled_source_kernel_checkpoint.json`.
 The original strict third-index and coupled color coefficient laws still
 need their kernel binding to this actual174 source. The genuine coupled
 flux and born3/born23 cancellation remain open, as does AnnAll.
+
+### Sparse endpoint provenance and actual finite color pilot (2026-10-03)
+
+`certificate_811_integrated_third_endpoint_selected_recipe.py` preserves
+the immutable130 selected ambient rows, their original single physical
+source44 columns, and the four literal shape fractions. All130 sparse
+B rows, four shape products,484 lower/terminal matrix entries and1430
+stored actualn2 endpoint product entries replay. The96974-byte portable
+recipe has SHA256929803f36cc39ab1e859bb5d35ad228a959a5f0bd307007b0f4303f5365d2e77.
+It supplies the exact unexpanded finite endpoint products used by the
+actual coupled174 kernel source checkpoint.
+
+`certificate_811_integrated_third_endpoint_orbit.py` retains the exact
+simple endpoint-pole indicial equations on the actualn2/n3 rational fibers.
+Both strict preimage matrices have full rank174; both joint kernels are
+zero. Explicit minor inverses and complete image coverage replay. No
+singular endpoint flux is admitted. This excludes only that omitted class
+on those two fibers, not all generic fluxes or actual finite-sum relations.
+
+`certificate_811_integrated_third_tail_provenance.py` checks the literal
+source44 strict third matrix against eleven identical weighted tails.
+All1936 repeated entries,16 original node/leaf product entries and1936
+retained characteristic-zero source entries replay. The nine canceled
+fraction pairs retain exact factor units/multiplicities, original component
+guards and all volume40/born1child4 source selectors. The228064-byte export
+has SHA25657ea1590de5ae9cb20db39c9bb96ff3b5db729f4ce438787219921229b10f1aa.
+It does not extend the singular strict index law to k3=n.
+
+`certificate_811_integrated_final_color_pilot.py` derives seven actual
+finite third-moment color transitions atn2→n3, preserving the original
+third flux, negative lower174, canonical upper174 and the true new born3
+k2 box with both of its remaining faces. All1218 original rational
+coefficients and seven finite sums replay. The original five moment shapes
+need a double frame pole under color. The old and next color residues both
+have exact rank12 and full image coverage; the entire2088-entry product
+of the next residue basis with the old residue is zero. Two tested new
+double-frame rows stay in the same12-dimensional residue space, so these
+seven rows use870+12=882 old moments. The full882-row closure is not yet
+checked. Single-pass specialization reduces guarded runtime from86.36s
+to11.33s, with swap growthzero and the original guards retained.
+
+The pilot does not supply a residual recurrence or an annihilation premise.
+New born3 forcing still needs its actual old-color source and genuine
+born23 endpoint assembly. Complete characteristic-zero finite color
+closure, an exact stable submodule containing the fixed raw target,
+kernel specialization/initial-source certificates and AnnAll remain open.
+The fixed order13 operator and all457100 original integer rows are unchanged.
