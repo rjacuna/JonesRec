@@ -3704,3 +3704,32 @@ The solver's direct-source replay uses lower8 and seven birth modules with
 dimensions4,4,4,2,1,2,1. Their full raw target assembly passes guarded finite
 fibers, retaining nonzero individual strata. Kernel bindings for these
 baseline modules and their coupled symbolic cancellation remain open.
+
+### Guarded lower-source embedding and source relations (2026-10-03)
+
+LowerFaceState811 proves the actual weighted sixteen-state first-index lower
+face is an eight-state source on k2<=n, using the independently proved exact
+negative finite sum and positive quadratic-exponential primitive. It retains
+the four actual tail states. The positive basis is [zeta,1], with
+zeta=v^(2(n+1)^2-1); the solver's [1,T] basis has a different order and scale
+and must be explicitly bound before comparing matrices. negativeRatio_at
+binds the top/source ratio to the q-integer expression on its guarded domain.
+
+The all-index creation_face regression proves the negative source at k=n+1
+is zero while its actual top summand is nonzero. Thus the ratio embedding
+cannot be extended there by total field division; new cells remain explicit.
+Eight fresh imported lower-source audits use only standard axioms.
+
+SourceCurvature derives a source relation from four independently verified
+commuting source shifts. It does not assume the coordinates are independent,
+that a guessed operator annihilates, or that the matrix transports commute as
+free-state matrices. Checked row combinations inherit the relation. The three
+fresh imported audits use only standard axioms; the umbrella passes9214 jobs.
+
+The solver's actual integrated56 source has an exact characteristic-zero
+rank-four curvature relation and a stable52-state elimination, independently
+of its modular rank diagnostic. Its interior-domain and literal-source
+bindings are still required in Lean. A compact first-axis primitive supplies
+a separate endpoint-safe finite-sum route: its upper zero is single and the
+actual upper face defect survives. Lower/birth cancellation remains coupled;
+no final all-index annihilation conclusion is asserted.

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "scope": "Actual guarded lower-face state embedding and relations from independently proved source transports. Full Jones annihilation is not claimed.",
+  "files": [
+    {
+      "path": "lean/JonesRec/Holonomic/LowerFaceState811.lean",
+      "sha256": "f726c30351d63513f60ead79c1fac5144cdc4f723326298092b420a8e953f496"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/SourceCurvature.lean",
+      "sha256": "3b8e10756755fef93f72fffb82537e2f4523023d8aa471c16416e6d0d19c72fe"
+    }
+  ],
+  "independently_imported_audits": 11,
+  "headlines": [
+    "JonesRec.Holonomic.LowerFaceState811.actual_embedding",
+    "JonesRec.Holonomic.LowerFaceState811.creation_face",
+    "JonesRec.Holonomic.LowerFaceState811.embedding_action",
+    "JonesRec.Holonomic.LowerFaceState811.negativeRatio_at",
+    "JonesRec.Holonomic.LowerFaceState811.negative_state",
+    "JonesRec.Holonomic.LowerFaceState811.negative_top_ratio_qn",
+    "JonesRec.Holonomic.LowerFaceState811.positive_state",
+    "JonesRec.Holonomic.LowerFaceState811.positive_top",
+    "JonesRec.Holonomic.SourceCurvature.constraints_of_binding",
+    "JonesRec.Holonomic.SourceCurvature.row_constraints",
+    "JonesRec.Holonomic.SourceCurvature.square_zero"
+  ],
+  "axioms_only": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "umbrella_jobs": 9214,
+  "full_physical_lower8_embedding_proved": true,
+  "lower_face_embedding_guard": "k2 <= n",
+  "creation_cell_nonzero_top_regression_proved": true,
+  "source_constraints_from_actual_transport_square_proved": true,
+  "actual_integrated_curvature_binding_proved": false,
+  "aggregate_boundary_cancellation_proved": false,
+  "ann_all_proved": false
+}
