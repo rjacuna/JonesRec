@@ -6672,3 +6672,14 @@ as current, and a new compilation is queued. Failed namespace/column
 rewrite drafts remain excluded from the receipt. These generic helpers
 serve the A82 bank and exact two-step division; neither final bank nor
 actual division nor minimality is completed by this checkpoint.
+
+### Short live color-action stack profile (2026-10-04)
+
+A lightweight readonly one-second native stack sample of the live Sage
+worker40985 recorded84 main-thread samples;79 were in Singular polynomial
+addition via rational-field addition, and one in FLINT gcd. This snapshot
+does not establish whole-stage percentages, but suggests shared-denominator
+or batched numerator accumulation alongside C block reuse. It is not a
+new Sage/Lean worker, and sample memory statistics are not used instead of
+the watchdog's physical footprint. The producer and live sources remain
+unchanged. The full trace/hash receipt is preserved for the source agent.
