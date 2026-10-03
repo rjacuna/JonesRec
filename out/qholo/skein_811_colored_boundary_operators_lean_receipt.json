@@ -1,0 +1,38 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.ColoredBoundaryOperators"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.e6191f6a-7cab-4eeb-9ece-0d9916b2ceea.status.json",
+  "guard_status_data": {
+    "guardian_pid": 82382,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 1005112896,
+    "physical_footprint_bytes": 0,
+    "pid": 82381,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791051547.637436
+  },
+  "individual_lean_exit": 0,
+  "log": "/tmp/skein_811_colored_boundary_operators_repaired.log",
+  "oleans": [
+    {
+      "bytes": 373792,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/ColoredBoundaryOperators.olean",
+      "sha256": "7b06759c34ba008e02d82a15849958df0a0b201200aa796e8e458979a4335ccb"
+    }
+  ],
+  "schema": "skein-811-colored_boundary_operators-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 9665,
+      "path": "lean/JonesRec/Skein/ColoredBoundaryOperators.lean",
+      "sha256": "7373d0ede037e32ec25b8d076960966d7496b3b7ee722479e0583ed5c2a7da96"
+    }
+  ],
+  "standard_axioms_only": true
+}

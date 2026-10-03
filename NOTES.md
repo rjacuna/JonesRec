@@ -6244,3 +6244,21 @@ concrete coefficient-to-original links remain queued. Actual R mod-prime
 irreducibility reached a passed Rabin theorem; canonical-list binding is
 still under repair, so final R/minimality count is unchanged. One guarded
 offset6 with tested bulk lowering is queued; no automatic offset7.
+
+Verified actual restricted pair-loop operator assembly and four local
+noncommutative algebra rules (BoundaryDAGLocalRules/ColoredBoundaryOperators),
+source/olean receipt hashes independently rechecked. The actual stored-word
+transport and corrected DAG quote remain separate queued gates; no annular
+longitude identification or rawAnn claim is supplied by fixed-color rules.
+
+The reversed-word lesson also applies to earlier expanded PBW degree27
+images: they may not be reused as the forward lowerVacuum relation without
+independent regeneration/transport. The literal geometric lowerCupLoop
+vacuum theorem remains correct; it does not automatically bind the old
+list-order polynomial. Original finite-sum source data is a separate route.
+
+Root owns K811FourCupCut draft: actual standard cup plan[0,0], two projected
+insertions, zero-cup vertex, projector absorption, dagger caps and exact
+closed-p811 projected-state pairing. Its first kernel gate is queued behind
+the live offset6 job. Bent vY0 identification and subsequent color-changing
+peripheral transport remain unfinished; these drafts are not passed proofs.
