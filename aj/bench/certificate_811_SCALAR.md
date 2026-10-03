@@ -2486,3 +2486,28 @@ bindings, the second-index e0 finite primitive with all contracted faces and
 true new term, and the raw target invariant-family certificate remain open.
 Fixture: fixtures/8_11_physical_first_born_original_coefficient_checkpoint.json.
 The fixed457100-row raw Ahat hash is unchanged; all-index annihilation is unproved.
+
+### Selected physical e0 second-axis obligation schema
+
+The pinned unexpanded schema records the single local44 coefficient identity
+Cfirst44=Cq0*B130+F44(v^2*Y)*M2_44-F44(Y). It keeps94 original quotient
+coefficients and their one-coordinate B130 selectors,32 original primitive
+entries with14 unique nested signed pairs, and86 selected original M2
+pointers using21 fractions. The source rows are all40 actual first volumes
+plus the genuine child4. The original signed lower32 row has18 entries;
+the original upper12 row has eight entries and combines two distinct faces.
+
+The canonical primitive top must contract F(v^2*Y)*M2*Et before evaluating
+Y=N^2 and then bind the actual regularized flux endpoint. The genuine new
+second face is serializedSource44(v,n+1,n+1,k3)[0], including the true new
+first child. The already proved Et source image is at one fixed color; it
+does not prove that top identity or the new-color diagonal law. These two
+source obligations remain separate in the schema and no Cu source law is
+assumed. Existing strict actual k2 transport, true lower source, terminal
+image and generic contracted telescope APIs are listed for reuse.
+
+This48074-byte manifest has SHA92d62eaed88dd0d307fea5c397931b74bd70c3f6bfd5b8e44762c9ba4a3d7d8d.
+It performs only pinned sparse preparation, no new expanded coefficient
+check or heavy computation. The actual selected finite source identity,
+raw target closure and all-index annihilation remain open. Fixture:
+fixtures/8_11_physical_e0_second_primitive_source_schema_checkpoint.json.

@@ -1,0 +1,93 @@
+{
+  "schema": "8_11.physical.e0.second.primitive.source.schema.checkpoint.v1",
+  "producer": {
+    "path": "aj/bench/certificate_811_physical_second_primitive_schema.py",
+    "sha256": "839b9d90eeeb04aa9d18ebb06e8bd3cc0d23b0ada116362831f54507f6849a50",
+    "bytes": 9931
+  },
+  "artifact": {
+    "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_source_schema.json",
+    "sha256": "92d62eaed88dd0d307fea5c397931b74bd70c3f6bfd5b8e44762c9ba4a3d7d8d",
+    "bytes": 48074
+  },
+  "original_sources": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_pullback_char0_recipe.json",
+      "sha256": "2a4a41326cd5c818d0a5349861be2ad3ca4d738de9db27e07d4fdca7de4dd6ff",
+      "bytes": 229753
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_first_C44_original_compact_comparison.json",
+      "sha256": "d17e774d81c46551ef348cd25410d6bc05e1d0cc70d32533d0cae4b0746f90a5",
+      "bytes": 68136
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_third_endpoint_selected_recipe_char0.json",
+      "sha256": "929803f36cc39ab1e859bb5d35ad228a959a5f0bd307007b0f4303f5365d2e77",
+      "bytes": 96974
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_third_selected_primitive_recipe_char0_rows4.json",
+      "sha256": "9bc9300c20193cd8c3ba1b8a6ed77e3bdc7bb74167c56d0c6bfba20a9433805e",
+      "bytes": 1751212
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_terminal_constraint.json",
+      "sha256": "a4f40d477c5be2f0784a8ed574e89a7f4e82ef6c2d9f89a19846357b78a13432",
+      "bytes": 788177
+    }
+  ],
+  "selected_support": {
+    "source44": 44,
+    "F_sparse": 32,
+    "F_unique_nested_pairs": 14,
+    "Cq130_sparse": 94,
+    "B_selected_sparse_rows": 94,
+    "M2_selected_nonzero": 86,
+    "M2_unique_fraction_pointers": 21,
+    "negative_lower32_sparse": 18,
+    "COMBINED_upper12_sparse": 8
+  },
+  "local_coefficient_identity": "Cfirst44(Y,Z)=Cq0(Z)*B130(Y)+F44(v^2*Y,Z)*M2_44(Y,Z)-F44(Y,Z)",
+  "canonical_primitive_top": {
+    "coefficient": "((F44(v^2*Y,Z)*M2_44(Y,Z))*Et44x12(N,Y,Z)) evaluated at Y=N^2 after contraction/cancellation",
+    "source": "actual old terminal12(v,n,k3)",
+    "same_color_source_image_api": "TerminalOriginalBinding811.actual_original_contraction",
+    "top_source_identity_proved": false,
+    "raw_M2_at_Y_N2_used": false,
+    "actual_regularized_flux_endpoint_required": true,
+    "warning": "Et proves the actual same-color source image; it does not by itself identify the canceled future primitive value."
+  },
+  "true_new_second_face": {
+    "source": "serializedSource44(v,n+1,n+1,k3)[0]",
+    "equivalent_definition": "genuine new-color physical first box at k2=n+1, including the true new first-index child",
+    "coefficient_recipe": "row0(Et at N->v*N, X2=v^2*N^2) acting on actual new terminal12; original producer then used Cu to express it on old terminal12",
+    "actual_new_face_source_identity_proved": false,
+    "actual_Cu_terminal_diagonal_source_law_assumed": false,
+    "helper_current_module": "PhysicalSecondCreated811"
+  },
+  "known_kernel_sources": [
+    "PhysicalFirstBorn811.actual_first_source_row",
+    "SecondSourceAssembly811.actual_serialized_k2",
+    "SecondSourceLower811.actual_lower_family",
+    "TerminalOriginalBinding811.actual_original_contraction"
+  ],
+  "missing_selected_obligations": [
+    "literal local44 coefficient binding with all original guards",
+    "actual regularized/canonical primitive top value without singular M2 evaluation",
+    "genuine new k2=n+1 source face coefficient binding"
+  ],
+  "source44_includes_actual_volume40_and_genuine_child4": true,
+  "canonical_top_and_true_new_face_separately_required": true,
+  "original_upper8_combines_both_faces": true,
+  "new_expanded_coefficient_replay_performed": false,
+  "heavy_computation_launched": false,
+  "raw_M2_at_terminal_evaluated": false,
+  "actual_Cu_diagonal_source_law_assumed": false,
+  "source_zero_or_Ann_assumption_used": false,
+  "raw_operator_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "raw_target_divided": false,
+  "all_index_selected_actual_source_binding_complete": false,
+  "target_invariant_family_proved": false,
+  "ann_all_proved": false
+}
