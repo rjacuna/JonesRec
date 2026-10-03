@@ -5660,3 +5660,19 @@ has reached144/239. Target solves are queued on the completed modular
 echelon. The checkpoint now explicitly records completed full-parameter
 fiber/readout/weight artifacts. These are exact producer components, not
 the final symbolic closure or kernel Ann theorem. No maturity bump.
+
+Common second-axis semantic checkpoint (2026-10-03):
+SecondSourceOriginalConnection811 binds the full symbolic44 matrix to the
+actual serialized matrix at every strict index k2<n, and proves the actual
+source shift internally. SecondSourceTwoPrimitive811 proves both common
+primitive laws and their strict finite sums with retained faces; its build
+completed8898 jobs. SecondSourceTwoPrimitiveBindings811 binds the literal
+symbolic weights to those actual laws; build8911 jobs completed. The
+original-matrix bridge independently passed8907 jobs. All printed audits
+use only standard axioms; none assumes source vanishing or Ann.
+Independent coefficient readback checked396 nonzero strict leaves and396
+separately contracted terminal leaves, rejecting792 mutations in0.36s.
+These external terminal checks are not Lean proofs: canonical coefficient
+equality, guards, zero-support completeness and canceled upper binding
+remain open. The expanded umbrella is queued; no completed215-row source
+bank is claimed by these semantic modules.
