@@ -740,3 +740,82 @@ second-integrated states are retained. Nonzero quotient/face/creation
 contributions must be assembled, not independently set to zero. This is
 an exact specialized diagnostic and source-structure checkpoint, not a
 characteristic-zero or Lean all-index certificate. AnnAll remains false.
+
+### Actual terminal-source color constraint (2026-10-03)
+
+The actual `k2=n` face has an exact pointwise44-to16 rational embedding.
+Its diagonal color defect has characteristic-zero rank4, with an explicit
+two-sided pivot inverse and full defect-generator reconstruction. The four
+relations follow from the actual old and new pointwise source embeddings
+and the guarded diagonal color law; only color defects are used, so their
+scope includes every `k3<=n`. No third-index relation is extrapolated from
+`k3<n` to its endpoint.
+
+`certificate_811_integrated_terminal_constraint.py` reduces this source16
+to12. Both original diagonal color and third-index matrices preserve the
+new embedding exactly over QQ(v,N,X2,X3). The physical readout reaches only
+8 of those12 states, with outgoing zero support checked literally. Ten
+saved actual-source reconstructions and12 guarded shifts pass at the
+independent n0..3,v4 finite-source specialization. All21 factors introduced
+by the original embedding, pivot, inverse, generator and new embedding have
+an exact unique-dominant-exponent witness on the cone `n=k3+t`, with k3,t
+natural. These are producer algebra/guard witnesses; their kernel binding
+and the coupled130 quotient/lower/terminal/creation target remain open.
+
+Artifacts are `actual_integrated_terminal_constraint.sobj/json`. The small
+elimination runs only through `aj/memory_guard.py`, using its default shared
+single-job lock,6GiB full-family footprint cap, pressure/swap stops and
+logged final status. The replay completed in1.82s without a resource stop;
+peak family physical footprint was419382496bytes and swap growth waszero.
+No all-index annihilation or target-zero claim is made.
+
+The born23 local color multiplier also retains an explicit unitv:
+`H(n+1,k1)/H(n,k1)=v*(v²N²-X1)/(v⁴N²X1-1)`. The immutable104-law incident
+matrix contains the fraction withoutv, so its outside multiplier isv times
+the physical `born23Outside(n+1)/born23Outside(n)` ratio. The pure-Python
+`certificate_811_born23_color_factor.py` independently cross-multiplies the
+original Laurent qinteger ratio and literal JSON factor recipe exactly.
+`actual_integrated_born23_color_factor_provenance.json` names both factors
+and keeps the original qinteger guards; no immutable104 input is modified.
+
+### Actual third-source and bounded-shell assembly (2026-10-03)
+
+All130 retained finite-k2 source rows now have an exact GF1000003(X3)(X2)
+third-index replay in original integrated44, at the actual n2,v4,N16 fiber.
+Each row retains its k2 correction flux and canonical terminal contraction.
+Summing the real source couples `+terminal12` and `-lower32`, giving an
+actual174-state old-k3-box system. All260 actual finite-source coordinate
+checks and3 fixed raw target row comparisons pass in10.93s. The terminal
+target row is supported on invariant8, although the source transport keeps
+the full12. `actual_integrated_third_coupled_n2.sobj/json` records it.
+The guarded computation peaked at346588336bytes with no positive swap growth.
+
+Actual bounded born targets require more than the baseline color readout:
+born{k2} reaches12 coordinates (4 outside its old invariant8), born{k3}
+uses invariant11, and born{k2,k3} reaches6 (2 outside invariant4). The
+`certificate_811_integrated_birth_target_lattice.py` producer retains the
+old k1-box rational forcing, negative lower flux, canonical terminal value,
+first-axis primitive correction and every disjoint new-k1 child shell.
+All seven actual n2 rows replay; their stratum totals remain938473,146603,
+477545. All actual first-terminal coefficients arezero. No extra source
+coordinate is discarded merely because the baseline readout cannot reach it.
+
+These extra coordinates have genuine cross-face source bindings. Born{k2}
+target12 maps pointwise into actual terminal12 on the same k3 box. Born{k2,k3}
+target6 maps pointwise into the k2=n endpoint of born{k3} source11. The
+base-pole factor cancels against `(v²N²X1-1)/(v²N²-X1)`. Exact QQ rational
+first-integrand reconstruction has rank7;10 actual born2/terminal checks
+and4 born23/born3-terminal checks pass at n0..3. The four outside/child
+ratios and original guards are explicit in
+`actual_integrated_birth_terminal_bridge.sobj/json`. Their all-index
+single-term qfactorial/source binding remains a kernel obligation.
+
+The resulting actual n2 target has two real finite boxes: augmented source174
+on0<=k3<=n gives375855, and born{k3} source11 on0<=k2<=n with its born23
+endpoint gives624148. Their sum is0 overGF1000003. All457100 raw operator
+rows, both signs, every first-born child and distinct domains remain.
+`actual_integrated_third_target_ledger_n2.sobj/json` records this assembly.
+This is a source-bound lattice diagnostic, not interpolation or a
+characteristic-zero/all-index annihilation certificate. Symbolic bounded
+target rows, final third flux/faces, original denominator kernel guards
+and full AnnAll assembly remain open.

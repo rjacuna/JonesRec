@@ -1,0 +1,612 @@
+{
+  "schema": "JonesRec.actual.third.source.checkpoint.v1",
+  "target": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "raw_rows": 457100,
+    "order": 13
+  },
+  "artifacts": [
+    {
+      "artifact": "out/holonomic_source/parallel_811/actual_integrated_terminal_constraint.json",
+      "sha256": "a4f40d477c5be2f0784a8ed574e89a7f4e82ef6c2d9f89a19846357b78a13432",
+      "report": {
+        "status": "actual_terminal_source_color_defect_constraints_replayed",
+        "original_pointwise_states": 16,
+        "stable_terminal_states": 12,
+        "readout_invariant_terminal_states": 8,
+        "readout_invariant_indices": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11
+        ],
+        "exact_char0_source_constraint_stages": [
+          {
+            "stage": 0,
+            "original_states": 16,
+            "exact_constraint_rank": 4,
+            "reduced_states": 12,
+            "pivot_rows": [
+              0,
+              1,
+              4,
+              5
+            ],
+            "pivot_columns": [
+              0,
+              1,
+              6,
+              7
+            ],
+            "relation_source": "diagonal_color_defect",
+            "source_scope": "all natural n and k3<=n with original guards",
+            "exact_inverse_and_full_generator_coverage": true
+          }
+        ],
+        "diagonal_color_transport_stability": true,
+        "original_terminal_transport_stability": true,
+        "third_index_endpoint_extension_not_inferred": true,
+        "actual_source_reconstruction_checks": 10,
+        "actual_guarded_source_shift_checks": 12,
+        "all_added_guard_factors": [
+          "-v^2*N^2 + X3",
+          "-v^4*N^2 + X3",
+          "N",
+          "v",
+          "v + 1",
+          "v - 1",
+          "v*N + 1",
+          "v*N - 1",
+          "v^10*N^6 - v^8*N^4 + 1",
+          "v^14*N^8 - 2*v^6*N^4 + 2*v^4*N^2 - 1",
+          "v^2*N + 1",
+          "v^2*N - 1",
+          "v^2*N^2 + 1",
+          "v^2*N^2*X3 - 1",
+          "v^3*N^2 + 1",
+          "v^3*N^2 - 1",
+          "v^4*N^2 - v^2 + 1",
+          "v^4*N^2*X3 - 1",
+          "v^4*N^4 - v^2*N^2 - N^2 + 1",
+          "v^5*N^2 + 1",
+          "v^5*N^2 - 1"
+        ],
+        "added_guard_witnesses": [
+          {
+            "factor": "-v^2*N^2 + X3",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "dominant_coefficient": "-1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "-v^4*N^2 + X3",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                4,
+                2,
+                0,
+                0
+              ],
+              "dominant_coefficient": "-1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "N",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v + 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v - 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v*N + 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v*N - 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^10*N^6 - v^8*N^4 + 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                10,
+                6,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^14*N^8 - 2*v^6*N^4 + 2*v^4*N^2 - 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                14,
+                8,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^2*N + 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                2,
+                1,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^2*N - 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                2,
+                1,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^2*N^2 + 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                2,
+                2,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^2*N^2*X3 - 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                2,
+                2,
+                0,
+                1
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^3*N^2 + 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                3,
+                2,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^3*N^2 - 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                3,
+                2,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^4*N^2 - v^2 + 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                4,
+                2,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^4*N^2*X3 - 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                4,
+                2,
+                0,
+                1
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^4*N^4 - v^2*N^2 - N^2 + 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                4,
+                4,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^5*N^2 + 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                5,
+                2,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          },
+          {
+            "factor": "v^5*N^2 - 1",
+            "witness": {
+              "proved_by_unique_dominant_exponent": true,
+              "dominant_exponent": [
+                5,
+                2,
+                0,
+                0
+              ],
+              "dominant_coefficient": "1",
+              "index_cone": "n=k3+t; k3,t natural"
+            }
+          }
+        ],
+        "all_added_guards_have_Nat_cone_witness": true,
+        "source_constraint_scope": "k3<=n for diagonal color; k3<n for third-index shift; original source embedding at both colors",
+        "diagonal_color_order": "color n to n+1 at old k2=n, then strict k2 shift to n+1",
+        "singular_endpoint_index_matrix_not_evaluated": true,
+        "coefficient_algebra_characteristic_zero": true,
+        "source_checks_specialized_only": true,
+        "kernel_source_and_all_index_guard_binding_complete": false,
+        "target_zero_not_claimed": true,
+        "ann_all_proved": false,
+        "seconds": 1.8169002089998685
+      }
+    },
+    {
+      "artifact": "out/holonomic_source/parallel_811/actual_integrated_third_coupled_n2.json",
+      "sha256": "ee87a64a3052f5910e87d5bed924e1494a6c25afd9b8ecf9dfd170d9a70cb91e",
+      "report": {
+        "status": "actual_third130_source_with_lower32_terminal12_replayed",
+        "prime": 1000003,
+        "v": 4,
+        "N": 16,
+        "n": 2,
+        "source_dimensions": [
+          130,
+          32,
+          12
+        ],
+        "completed_third_source_rows": 130,
+        "complete": true,
+        "exact_original44_rational_source_replays": 130,
+        "actual_finite_k2_source_coordinate_checks": 260,
+        "actual_raw_target_row_checks": 3,
+        "target_by_k3": [
+          {
+            "k3": 0,
+            "coupled_old_box_target": 737232
+          },
+          {
+            "k3": 1,
+            "coupled_old_box_target": 546437
+          },
+          {
+            "k3": 2,
+            "coupled_old_box_target": 153719
+          }
+        ],
+        "terminal_target_support": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          10,
+          11
+        ],
+        "terminal_target_uses_only_readout8": true,
+        "target_signs": "quotient130 - lower32 + terminal12",
+        "actual_creation_strata_still_required": [
+          {
+            "born_axes": [
+              1
+            ],
+            "unborn_axes": [
+              2
+            ],
+            "raw_target": 938473,
+            "actual_complete_k1_point_count": 273
+          },
+          {
+            "born_axes": [
+              2
+            ],
+            "unborn_axes": [
+              1
+            ],
+            "raw_target": 146603,
+            "actual_complete_k1_point_count": 273
+          },
+          {
+            "born_axes": [
+              1,
+              2
+            ],
+            "unborn_axes": [],
+            "raw_target": 477545,
+            "actual_complete_k1_point_count": 819
+          }
+        ],
+        "different_birth_domains_not_padded": true,
+        "characteristic_zero": false,
+        "kernel_source_binding_complete": false,
+        "ann_all_proved": false,
+        "seconds": 10.929763625000305
+      }
+    },
+    {
+      "artifact": "out/holonomic_source/parallel_811/actual_integrated_birth_target_lattice_n2_2.json",
+      "sha256": "b5c25d84b8cb0af5fd7b4c72047cad9064367c2c7f72a92197a289ae2ddfba9d",
+      "report": {
+        "status": "actual_bounded_birth_targets_in_integrated_source_modules_replayed",
+        "n": 2,
+        "prime": 1000003,
+        "v": 4,
+        "strata": [
+          {
+            "born_axes": [
+              1
+            ],
+            "readout_module_dimension": 8,
+            "actual_lattice_points": 3,
+            "raw_target": 938473,
+            "all_actual_target_rows_use_readout_module": false
+          }
+        ],
+        "source_independence_not_assumed": true,
+        "old_first_box_negative_lower_and_terminal_flux_retained": true,
+        "actual_new_first_child_shell_retained": true,
+        "different_birth_domains_not_padded": true,
+        "characteristic_zero": false,
+        "kernel_source_binding_complete": false,
+        "ann_all_proved": false,
+        "seconds": 6.747133957999722
+      }
+    },
+    {
+      "artifact": "out/holonomic_source/parallel_811/actual_integrated_birth_target_lattice_n2_3.json",
+      "sha256": "dd6a9b37246807e651801c73350a66642211f6a04f49e6b1fa42dec262e0be7f",
+      "report": {
+        "status": "actual_bounded_birth_targets_in_integrated_source_modules_replayed",
+        "n": 2,
+        "prime": 1000003,
+        "v": 4,
+        "strata": [
+          {
+            "born_axes": [
+              2
+            ],
+            "readout_module_dimension": 11,
+            "actual_lattice_points": 3,
+            "raw_target": 146603,
+            "all_actual_target_rows_use_readout_module": true
+          }
+        ],
+        "source_independence_not_assumed": true,
+        "old_first_box_negative_lower_and_terminal_flux_retained": true,
+        "actual_new_first_child_shell_retained": true,
+        "different_birth_domains_not_padded": true,
+        "characteristic_zero": false,
+        "kernel_source_binding_complete": false,
+        "ann_all_proved": false,
+        "seconds": 7.6255412909999905
+      }
+    },
+    {
+      "artifact": "out/holonomic_source/parallel_811/actual_integrated_birth_target_lattice_n2_23.json",
+      "sha256": "a7302de66cde8d7fc00f6618783786d05c2af2f32abd81a9c49599ef94c5a2d8",
+      "report": {
+        "status": "actual_bounded_birth_targets_in_integrated_source_modules_replayed",
+        "n": 2,
+        "prime": 1000003,
+        "v": 4,
+        "strata": [
+          {
+            "born_axes": [
+              1,
+              2
+            ],
+            "readout_module_dimension": 4,
+            "actual_lattice_points": 1,
+            "raw_target": 477545,
+            "all_actual_target_rows_use_readout_module": false
+          }
+        ],
+        "source_independence_not_assumed": true,
+        "old_first_box_negative_lower_and_terminal_flux_retained": true,
+        "actual_new_first_child_shell_retained": true,
+        "different_birth_domains_not_padded": true,
+        "characteristic_zero": false,
+        "kernel_source_binding_complete": false,
+        "ann_all_proved": false,
+        "seconds": 6.963116957999773
+      }
+    },
+    {
+      "artifact": "out/holonomic_source/parallel_811/actual_integrated_birth_terminal_bridge.json",
+      "sha256": "ae843236c1aadfb2140fac13a992434642e3c9f22e447aa7959bef1d2b3e417f",
+      "report": {
+        "status": "actual_born_target_cross_face_source_bridges_replayed",
+        "exact_pointwise_first_integrand_reconstruction": true,
+        "pointwise_basis_rank": 7,
+        "born2_target_dimension": 12,
+        "terminal_source_dimension": 12,
+        "born23_target_dimension": 6,
+        "born3_terminal_source_dimension": 11,
+        "actual_born2_terminal12_checks": 10,
+        "actual_born23_born3_terminal_checks": 4,
+        "source_domains": "born2 and terminal12 share0<=k3<=n; born23 equals an actual endpoint row of born3 on k2=n",
+        "factorial_ratio_source_binding_kernel_complete": false,
+        "pointwise_coefficient_algebra_characteristic_zero": true,
+        "source_checks_specialized_only": true,
+        "ann_all_proved": false,
+        "seconds": 2.7200510829998166
+      }
+    },
+    {
+      "artifact": "out/holonomic_source/parallel_811/actual_integrated_third_target_ledger_n2.json",
+      "sha256": "0ffff3e92db404db0a2063012dc81b6785343f31734df0c04f3477b1f4fabdb7",
+      "report": {
+        "status": "actual_full_third_target_two_boxes_and_endpoint_replayed",
+        "n": 2,
+        "v": 4,
+        "N": 16,
+        "prime": 1000003,
+        "old_k3_box_source_dimension": 174,
+        "born3_k2_box_source_dimension": 11,
+        "raw_old_box_target": 437385,
+        "actual_born2_target": 938473,
+        "augmented_k3_box_target": 375855,
+        "actual_born3_target": 146603,
+        "actual_born23_endpoint_target": 477545,
+        "augmented_born3_k2_box_target": 624148,
+        "assembled_raw_target": 0,
+        "raw_operator_rows": 457100,
+        "signs_and_disjoint_shells_retained": true,
+        "domains": "source174:0<=k3<=n; source11 born{k3}:0<=k2<=n; born23 is its actual k2=n endpoint row",
+        "no_free_volume_padding_or_source_independence": true,
+        "characteristic_zero_certificate": false,
+        "kernel_source_binding_complete": false,
+        "final_third_flux_and_faces_open": true,
+        "ann_all_proved": false,
+        "seconds": 0.5169054170000891
+      }
+    }
+  ],
+  "scope": "Exact producer coefficient identities plus actual source lattice diagnostics; no interpolation, Ann or state-independence premise",
+  "kernel_source_binding_complete": false,
+  "ann_all_proved": false
+}
