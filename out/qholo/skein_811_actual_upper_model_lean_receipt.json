@@ -1,0 +1,31 @@
+{
+  "schema": "811.actual.upper.model.kernel.receipt.v1",
+  "source": {
+    "path": "lean/JonesRec/Skein/K811PhysicalColorUpperModel.lean",
+    "sha256": "876498f2f0e62b980565f44776e091750fbf8e6409d62803e6a452f5d0503309",
+    "bytes": 2695
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalColorUpperModel.olean",
+    "sha256": "07783546a5ef0668b6dae2947660aa93c465fc0e48f408c32022f5874efda426",
+    "bytes": 3222272
+  },
+  "log": {
+    "path": "/tmp/skein_811_actual_upper_model_repair2.log",
+    "sha256": "01582b8b176561dadc5d44c4481e8b13dd3a11bad1aa0907bf9b1117d2b04030",
+    "bytes": 527
+  },
+  "guard_status": {
+    "path": "out/memory_guard.jsonl.f8b3b188-2f9b-4f0c-91ea-4f45a93be38c.status.json",
+    "sha256": "84f9030d810d5cb899daeedcb4547c66d74b3e997c005e11088ba1502181b35c",
+    "bytes": 267
+  },
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "actual_recovered12_proved": true,
+  "actual_upper_model_proved": true,
+  "upper12_literals_proved": false,
+  "terminal12_proved": false,
+  "actual_color_row_proved": false,
+  "ann_all_proved": false
+}
