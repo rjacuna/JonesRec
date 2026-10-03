@@ -6905,3 +6905,11 @@ actual skein transport/raising, color0..11 certificates and all16 checked
 actual factor exclusions. Unverified color12/residual and source/peripheral
 drafts remain excluded. This resolves integration without repeating the
 parallel Lake build that previously exceeded the shared physical-memory cap.
+
+The combined source/color174 opt-in dispatcher passed exact identity-only
+dispatch, zero/cached actions, mutated-matrix fallbacks and inherited
+conversion checks. Root rehashed all3 changed sources and two completed
+guarded logs. Configured original-cache readback checks3884 M and7540 C
+block entries while retaining BornBulk/scalarNormalized fallbacks. The
+read-only gate exits before seed/row/output creation. This admits the backend
+configuration, not physical offset8 or an annihilation proof.

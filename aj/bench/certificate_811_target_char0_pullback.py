@@ -47,6 +47,10 @@ def main():
     ap.add_argument('--bulk-lowering', action='store_true', help='construct flat-to-nested coefficients in bulk')
     ap.add_argument('--tensor174-action', action='store_true',
         help='use the audited87-core action for the exact source174 matrix; keep full action fallback')
+    ap.add_argument('--color174-action', action='store_true',
+        help='dispatch exact original color174 through the separately audited87-core color action')
+    ap.add_argument('--check-color174-binding', action='store_true',
+        help='check configured source and color bindings and exit without producing a physical row')
     ap.add_argument('--check-tensor174-binding', action='store_true',
         help='check the configured source tensor binding and exit before producing a physical row')
     ap.add_argument('--normalized-born-solve', action='store_true',
@@ -67,6 +71,12 @@ def main():
         ap.error('--bulk-lowering requires --flat-matrix-action')
     if args.tensor174_action and not (args.flat_matrix_action and args.bulk_lowering):
         ap.error('--tensor174-action requires --flat-matrix-action and --bulk-lowering')
+    if args.color174_action and not args.tensor174_action:
+        ap.error('--color174-action requires --tensor174-action, --flat-matrix-action and --bulk-lowering')
+    if args.initialize and (args.check_tensor174_binding or args.check_color174_binding):
+        ap.error('readonly binding checks require --step, not --initialize')
+    if args.check_color174_binding and not args.color174_action:
+        ap.error('--check-color174-binding requires --color174-action')
     if args.check_tensor174_binding and not args.tensor174_action:
         ap.error('--check-tensor174-binding requires --tensor174-action')
     if args.sharded_born_stage and not args.save_born_stage:
@@ -93,7 +103,8 @@ def main():
     if not 1 <= args.step <= 22:
         raise ValueError('physical offset must be 1..22')
     destination = sharded_row_path(args.step) if args.sharded_output else row_path(args.step)
-    preserve(destination)
+    if not (args.check_tensor174_binding or args.check_color174_binding):
+        preserve(destination)
     cached = load(str(CACHE))
     validate_origins(cached['report'], origin)
     fiber = ActualFiber.__new__(ActualFiber)
@@ -124,13 +135,21 @@ def main():
             F: NormalizedRowAction(F)}
         if args.tensor174_action:
             from tensor174_rational_matrix_action import Tensor174RowAction
-            tensor_action = Tensor174RowAction(fiber.K, fiber.M, trace=True)
+            if args.color174_action:
+                from source_color174_rational_matrix_action import SourceColor174RowAction
+                tensor_action = SourceColor174RowAction(fiber.K, fiber.M, fiber.C, trace=True)
+                tensor_action.bind_color()
+                trace('color174_source_binding_complete', **tensor_action.color_action.binding)
+            else:
+                tensor_action = Tensor174RowAction(fiber.K, fiber.M, trace=True)
             tensor_action.bind_source()
             fiber.row_multipliers[fiber.K] = tensor_action
             trace('tensor174_source_binding_complete', **tensor_action.binding)
-            if args.check_tensor174_binding:
-                print(json.dumps(dict(status='configured_actual_tensor174_source_binding_checked',
+            if args.check_tensor174_binding or args.check_color174_binding:
+                print(json.dumps(dict(status=('configured_actual_source_color174_binding_checked' if args.color174_action
+                    else 'configured_actual_tensor174_source_binding_checked'),
                     cache_input=origin(CACHE), binding=tensor_action.binding,
+                    color_binding=(tensor_action.color_action.binding if args.color174_action else None),
                     born_backend=type(fiber.row_multipliers[fiber.born.K]).__name__,
                     scalar_backend=type(fiber.row_multipliers[F]).__name__,
                     production_row_created=False, ann_all_proved=False)), flush=True)
@@ -214,9 +233,11 @@ def main():
         original_flux_recipes_retained=True, symbolic_N_readback_coordinates=1319,
         serialization_replay='literal_numerators_denominators',
         coefficient_gcd_backend='flat' if args.flat_gcd else 'default',
-        matrix_action_backend=('tensor174_source_with_bulk_fallback' if args.tensor174_action
+        matrix_action_backend=('tensor174_source_color_with_bulk_fallback' if args.color174_action else
+            'tensor174_source_with_bulk_fallback' if args.tensor174_action
             else 'flat' if args.flat_matrix_action else 'default'),
         tensor174_source_binding=(tensor_action.binding if args.tensor174_action else None),
+        color174_source_binding=(tensor_action.color_action.binding if args.color174_action else None),
         bulk_coefficient_lowering=args.bulk_lowering,
         born_infinity_solver='normalized_required_row' if args.normalized_born_solve else 'full_inverse',
         parameter_shift_backend='sparse_monomial' if args.sparse_parameter_shift else 'polynomial_substitution',
