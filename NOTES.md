@@ -1,5 +1,29 @@
 # Notes
 
+## Physical second assembly now needs scalar checks only (2026-10-03)
+
+PhysicalSecondScalarAssembly811 assembles the actual physical coupled color
+law from two explicit scalar coefficient obligations. The strict-interior44
+identity uses the independently proved actual index shift. The terminal12
+identity contracts with the original Et matrix and its actual source recovery,
+never specializing the singular old index matrix at its endpoint. Existing
+contracted_terminal sums the old box while preserving both flux faces, and
+the independently derived true new second face is then added. Every natural
+color, including zero, is covered. The formal Jones specialization proves its
+parameter assumptions internally. No supplied source law, source-zero, target
+recurrence or Ann premise is used.
+
+Six fresh signatures/axioms are standard-only; umbrella9908 passes. Fixture:
+8_11_physical_second_scalar_assembly_kernel_checkpoint.json. This is checked
+assembly, not the concrete original coefficient certificate. Besides all17
+local classes, the complete terminal12 balance still needs a separate check:
+firstC44*Et = Cq0*B130*Et +canonicalTop12 -F44*Et. Matching canonicalTop12
+alone does not establish that balance. Original M86 leaf expressions also
+must bind to the independently proved actual serialized index matrix. Both
+remaining bindings are explicit tasks, not hidden assumptions. No raw Ahat
+Ann theorem or release/version increment is claimed.
+
+
 ## Actual physical coupled color decomposition (2026-10-03)
 
 PhysicalCoupledColorDecomposition811 splits the actual next-color coupled174

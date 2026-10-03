@@ -1,0 +1,80 @@
+{
+  "schema": "8_11.actual.second.scalar.certificate.assembly.kernel.v1",
+  "module": {
+    "path": "lean/JonesRec/Holonomic/PhysicalSecondScalarAssembly811.lean",
+    "sha256": "26be44198941a5b01af63564a395a32cbc839c57b3380b9da82be68ce22f131d",
+    "bytes": 7151
+  },
+  "headlines": [
+    "JonesRec.Holonomic.PhysicalSecondScalarAssembly811.actual_formal_color",
+    "JonesRec.Holonomic.PhysicalSecondScalarAssembly811.actual_local",
+    "JonesRec.Holonomic.PhysicalSecondScalarAssembly811.actual_terminal",
+    "JonesRec.Holonomic.PhysicalSecondScalarAssembly811.actual_moment_sum",
+    "JonesRec.Holonomic.PhysicalSecondScalarAssembly811.actual_old_box",
+    "JonesRec.Holonomic.PhysicalSecondScalarAssembly811.actual_color"
+  ],
+  "checks": [
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_physical_second_scalar_assembly_build.log",
+        "sha256": "09428ebef71ce50d7f151487e4b790fe22cdbb73fe03faf379be833c6944caae",
+        "bytes": 913092
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.5c02c0ef-1f61-433e-a0a6-9617a7d24081.status.json",
+        "sha256": "b7646361afdfd5fd732977653a0b543e52470c626715b26aab75590af43604fd",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_footprint_bytes": 1301218488,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_physical_second_scalar_assembly_fresh.log",
+        "sha256": "f497ef1971330da95a5c2e78f57475d0aaaab847087ba03f906b1ce37e016ca2",
+        "bytes": 7355
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.39477cc2-54f5-44ed-8885-580c61c88916.status.json",
+        "sha256": "ab4f8b5232d7661a697fe0109238fd8145b3361d018220a83d5904b9dc4da56c",
+        "bytes": 269
+      },
+      "exit_code": 0,
+      "peak_footprint_bytes": 1104675064,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_physical_second_scalar_assembly_umbrella.log",
+        "sha256": "45cbabd3878a44a165a7079f006ce5d269eb07b3d80833a1fdd98be60b0fd81c",
+        "bytes": 4145890
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.4dd7d9f2-ef54-4880-a3dc-e5134d2f1f4f.status.json",
+        "sha256": "8cc4f2254899e47924684b1363f743f2d2016b02e7f61d7567049fbc32d677b9",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_footprint_bytes": 1392322592,
+      "swap_growth_bytes": 0
+    }
+  ],
+  "verified_umbrella_jobs": 9908,
+  "proof_inputs": [
+    "InteriorCoefficient: original firstC44 = projected selectedB130 + forward primitive times proved strict index matrix - primitive",
+    "TerminalCoefficient: original firstC44 times original Et = projected selectedB130 times Et + upper12 - primitive times Et"
+  ],
+  "proof_inputs_are_pure_scalar_identities": true,
+  "actual_source_shift_proved_independently": true,
+  "actual_terminal_recovery_proved_independently": true,
+  "genuine_new_second_color_face_proved_independently": true,
+  "both_flux_faces_retained": true,
+  "n_zero_covered": true,
+  "formal_parameter_genericity_transcendence_internal": true,
+  "singular_M2_at_n_evaluated": false,
+  "source_or_ann_premise": false,
+  "concrete_original_e0_coefficient_certificate_complete": false,
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}
