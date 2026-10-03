@@ -4663,3 +4663,40 @@ extra endpoint guard, content division or operator replacement is introduced.
 The full local_delta assembly and actual terminal-source theorem are now
 checking separately; neither is claimed here. Generic color closure and
 unchanged raw Ahat annihilation remain open, with no release/version bump.
+
+
+Actual terminal first-source kernel milestone: the full canceled local_delta
+now assembles from all29 frozen product links and all12 frozen sums. Two
+finite-layout failures were repaired by typed scalar identities, finite-vector
+lookup reduction and addition-order normalization; no rational core was
+expanded and no failed audit was counted. The thin original interface now
+imports this checked assembly, avoiding the failed large comparison leaves.
+
+TerminalFirstPrimitive811 proves both original Gscalar rows annihilate the
+actual eight-coordinate first finite source for every natural n. Its finite
+flux argument retains the real lower face, old endpoint, and genuine joint-top
+child. Tensoring derives the four original Hgen rows on the actual serialized
+terminal16 for every natural n,k3, plus arbitrary left-row contractions.
+These source relations assume only Field/QGeneric/Algebraℚ/transcendence;
+no coefficient obligation, source-zero or Ann premise remains in the public
+signatures. The original71 fraction source and raw order13 Ahat are unchanged.
+
+TerminalFirstFormalSource811 instantiates these identities at the actual
+Jones parameter RatFunc.X² with no hypothesis. Genericity follows from the
+existing generic_power lemma, and transcendence from Mathlib's RatFunc
+transcendental_X and Transcendental.pow. The canonical rational-algebra
+instance mismatch was resolved using Mathlib's algebra_rat_subsingleton;
+no new algebraic assumption or axiom was introduced. Twenty-four fresh
+headlines use only standard axioms. The new verified umbrella import passes
+9784 jobs; the scoped check peak is1317510128B with zero added swap.
+The fixture is8_11_terminal_first_actual_source_kernel_checkpoint.json.
+
+This closes the terminal-source relation step, not the final raw AhatJ=0
+proof. Full source color transport, a closed invariant family containing the
+unchanged raw target, and corresponding finite initial/prefix checks remain
+open. The final draft still contains seven named admitted leaves outside the
+verified library. No release/tag or Lean/solver version increment is made.
+Separately solver commit a4ba653 supplies a new exact lower-first8 k2=0
+q-binomial relation; its all-index source derivation is not this terminal
+k2=n theorem and remains kernel debt. Its checked fiber reduces raw-target
+support but does not close that target.

@@ -1,0 +1,231 @@
+{
+  "schema": "8_11_terminal_first_actual_source_kernel_checkpoint_v1",
+  "raw_ahat_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "original71_sha256": "0f86b5d1ab0195b1c60bb20293b79edd119caf2c3a31ef5dc59a37c1634c93e4",
+  "files": [
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDeltaAssembly811.lean",
+      "sha256": "939e8f0908615b8e6378e0ce377cace1a33ff5e7f8510404be2b26f5ca918fb9"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstDeltaBinding811.lean",
+      "sha256": "1dd23fbbf45d518a15b8dbf0a41752ca8688712417dc4e5310e16f8ac0687ebc"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstPrimitive811.lean",
+      "sha256": "1382a5123a161681f090e79c9dfe22a1d19d1148bd55890e5891ad3ba0983c03"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstFormalSource811.lean",
+      "sha256": "4e13593b2a221ddebae664c7af73a2cecfcd4a81fd88fd50f0e7987a3fbe2860"
+    },
+    {
+      "path": "lean/JonesRec.lean",
+      "sha256": "cac365ec652f8690c2128cfcea90a0216bcd19c36ae2812ec6f845c791eee2e9"
+    }
+  ],
+  "checks": [
+    {
+      "name": "assembly",
+      "log": "out/holonomic_source/parallel_811/terminal_first_actual_source_assembly_kernel.log",
+      "sha256": "c5d0fb60c79e65e123e1ad672ab7fae05644d3efbdd22543e5983a2e635a1252",
+      "guard_status": "out/memory_guard.jsonl.e26a2ca4-80f5-437c-a5d2-5f00869a606b.status.json",
+      "peak_footprint_bytes": 1184183880,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "assembly_fresh3",
+      "log": "out/holonomic_source/parallel_811/terminal_first_actual_source_assembly_fresh3_kernel.log",
+      "sha256": "4f030ab8b8eee4cdbb8cbf2de9cb116fda84cf05ff89539ac2d57df2c45b3c19",
+      "guard_status": "out/memory_guard.jsonl.dcb6d38e-07db-43f1-9e77-dcf25d778cfe.status.json",
+      "peak_footprint_bytes": 890810224,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "shim",
+      "log": "out/holonomic_source/parallel_811/terminal_first_actual_source_shim_kernel.log",
+      "sha256": "e4b9bc1f11290d6a8083de5475b4c08fb6319d480a5ce19aaf5f42efd4d75c56",
+      "guard_status": "out/memory_guard.jsonl.c84b1580-c80a-4d07-a9ea-d70be7a957ef.status.json",
+      "peak_footprint_bytes": 992064472,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "primitive",
+      "log": "out/holonomic_source/parallel_811/terminal_first_actual_source_primitive_kernel.log",
+      "sha256": "a2f63c23826ad90bd2d23b1c0f65acdefe81f5055fc439787a32201e4c8a5002",
+      "guard_status": "out/memory_guard.jsonl.c6922b79-a928-4b59-ade3-edcf5ee5d90d.status.json",
+      "peak_footprint_bytes": 1183840200,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "source_fresh17",
+      "log": "out/holonomic_source/parallel_811/terminal_first_actual_source_source_fresh17_kernel.log",
+      "sha256": "75aa6b56009a44ff27764798b6c2ec49e90e388fae0f9d36f669ca2b2516d771",
+      "guard_status": "out/memory_guard.jsonl.f4f8faef-b531-4784-9684-965a122986e0.status.json",
+      "peak_footprint_bytes": 979808616,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "formal",
+      "log": "out/holonomic_source/parallel_811/terminal_first_actual_source_formal_kernel.log",
+      "sha256": "e671e1edbc6c757ebcbf5382ac290c3a10da3e8fe17459dce4ef8353c6690a19",
+      "guard_status": "out/memory_guard.jsonl.ba5f0a3b-a803-4b30-a3fb-cd19a3fc76f2.status.json",
+      "peak_footprint_bytes": 1287568168,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "formal_fresh4",
+      "log": "out/holonomic_source/parallel_811/terminal_first_actual_source_formal_fresh4_kernel.log",
+      "sha256": "daa1de04987de5ef9620081019bc69360ab3b4a29d8245b0d33f287736bf36fc",
+      "guard_status": "out/memory_guard.jsonl.e3b1c2ac-a0e2-4cdf-a4fe-46042abd152b.status.json",
+      "peak_footprint_bytes": 933967528,
+      "swap_growth_bytes": 0
+    },
+    {
+      "name": "umbrella",
+      "log": "out/holonomic_source/parallel_811/terminal_first_actual_source_umbrella_kernel.log",
+      "sha256": "cc9efe1f0959997396fb19361cbf4dbd42374041af0dbf263ac4b91939357327",
+      "guard_status": "out/memory_guard.jsonl.6b5278c6-1e3d-48ba-bc4b-11766d747b27.status.json",
+      "peak_footprint_bytes": 1317510128,
+      "swap_growth_bytes": 0
+    }
+  ],
+  "fresh_standard_only_headlines": {
+    "JonesRec.Holonomic.TerminalFirstDeltaAssembly811.difference_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstDeltaAssembly811.embedding_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstDeltaAssembly811.local_delta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstDeltaBinding811.local_delta": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_difference_embedded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_expanded_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_original_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_lower_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_divided_finite_correction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_quantum_child_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_child_coefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_lower_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_shift_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_upper_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_finite_flux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_volume_difference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_first_source_constraint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_terminal_constraint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_terminal_constraints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstPrimitive811.actual_terminal_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstFormalSource811.parameter_generic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstFormalSource811.parameter_transcendental": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstFormalSource811.actual_first_source_constraint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Holonomic.TerminalFirstFormalSource811.actual_terminal_constraints": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "generic_domain": "Field, QGeneric v, Algebra \u211a K, Transcendental \u211a v; all natural n and k3",
+  "formal_parameter": "A811StoredBraidAction.formalV = RatFunc.X^2",
+  "formal_parameter_premises": [],
+  "two_scalar_constraints_vanish_on_actual_firstSource8": true,
+  "four_original_hgen_rows_vanish_on_actual_terminal16": true,
+  "arbitrary_left_row_contraction_zero": true,
+  "genuine_child_retained": true,
+  "no_source_zero_or_ann_premise": true,
+  "true_old_endpoint_X_equals_N_squared_retained": true,
+  "raw_weighted_endpoint_evaluated": false,
+  "kernel_only": true,
+  "umbrella_jobs": 9784,
+  "source_color_closure_still_open": true,
+  "raw_target_invariant_closure_still_open": true,
+  "ann_all_proved": false,
+  "release_bump": false
+}
