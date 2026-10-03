@@ -6,6 +6,7 @@ the concrete color theorem, never an annihilation or minimality claim.
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -14,6 +15,19 @@ import sys
 def digest(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def audit_kernel_log(text, color):
+    """Accept Lean's line wrapping while rejecting nonstandard axioms."""
+    name = f'JonesRec.Ore.Check.K811.Jones113.Color{color}Table.engine_color{color}'
+    matches = re.findall(r"'" + re.escape(name) +
+                         r"' depends on axioms: \[([^]]*)\]", text, re.S)
+    allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+    if (not matches or 'sorryAx' in text or 'error:' in text or
+            'Build completed successfully' not in text or
+            any({a.strip() for a in match.split(',') if a.strip()} != allowed
+                for match in matches)):
+        raise ValueError('missing concrete standard-only kernel audit')
 
 
 def main():
@@ -45,9 +59,7 @@ def main():
         text = log.read_text()
         if before != dict(source_sha256=digest(source), proposal_sha256=digest(data)):
             raise ValueError('source or proposal changed during gate')
-        audit = f"'JonesRec.Ore.Check.K811.Jones113.Color{n}Table.engine_color{n}' depends on axioms: [propext, Classical.choice, Quot.sound]"
-        if audit not in text or 'sorryAx' in text or 'Build completed successfully' not in text:
-            raise ValueError('missing concrete standard-only kernel audit')
+        audit_kernel_log(text, n)
         proposal = json.loads(data.read_text())
         record = dict(status='actual_color_kernel_checked', color=n, prime=113, A=12,
                       normalized=proposal['normalized'], module=module, **before,

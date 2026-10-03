@@ -1,0 +1,43 @@
+{
+  "status": "actual_source_samples_independently_rehashed",
+  "records": [
+    {
+      "color": 7,
+      "normalized": 112,
+      "source_sha256": "3e35fe72dd4b13472743b81cda1a1e85996a54067d83c1dbae9d6e11be463fc4",
+      "proposal_sha256": "bdd688645940d49a1a182dfe3de3cbdf2284f5f6a45f95d7fe28caf4c0bd8d49",
+      "olean_sha256": "1d866b63e45745efea00ead2a7848d6f36bb9cf26d89405cf25de8a0d280ca5b",
+      "log_sha256": "ab6a9cd5f4e3dab1e631881c842f2404ad33e75f1e396cbfda21d3f984bcc97f",
+      "standard_axioms_only": true
+    },
+    {
+      "color": 8,
+      "normalized": 63,
+      "source_sha256": "c14e05b7032e75345f1a230f353dfceaddcc6ae2935809fc6f14afddc824e666",
+      "proposal_sha256": "5b4fa5ae48f1b62ff01276fa6258c37b3c9c6a0f12d467e3af83f7d867aa33b5",
+      "olean_sha256": "449667267fc024d1167c2d8576d127dfa25c45076ff1b3fd54bac8bba414321e",
+      "log_sha256": "4eafd7394ff6c5c1fdfc91f98a1fe8c75c76caf16de3d3f6f26828b30a5250e9",
+      "standard_axioms_only": true
+    },
+    {
+      "color": 9,
+      "normalized": 108,
+      "source_sha256": "0dda506aff4fff5ad97657d99454bc2664b8fc210785b6b028434317250fb43c",
+      "proposal_sha256": "e44ce407a746bbbf8d63e034d134947b3a4d3a6e03ae3f67cccd8dee1ae926f2",
+      "olean_sha256": "ce7844befa0213cc2ad72875c2378a62a688cafe8561c48cb257fb250e06525e",
+      "log_sha256": "c5bdc19cd7b162854a49452ff3ed250f174ddb3781e85822b682df8eb1f60e59",
+      "standard_axioms_only": true
+    },
+    {
+      "color": 10,
+      "normalized": 103,
+      "source_sha256": "a7b7a067a0125c5c2869858a3ee4c38e496856b16ffdcf47811404347b90c188",
+      "proposal_sha256": "7a3656ba180f02489cfda08b32cad91279d68375582729d15bf3673e84e9234a",
+      "olean_sha256": "d28cdec0f55cdeee06a91f2de36726ed8925578c03222660afa8582a4b45c9b9",
+      "log_sha256": "90e671c21292f37cb62e8352d15aa73dc40ed145361c497a5938e53eae48690f",
+      "standard_axioms_only": true
+    }
+  ],
+  "ann_all_proved": false,
+  "residual_kernel_checked": false
+}

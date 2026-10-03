@@ -1,0 +1,14 @@
+{
+  "status": "actual_color_kernel_checked",
+  "color": 9,
+  "prime": 113,
+  "A": 12,
+  "normalized": 108,
+  "module": "JonesRec.Ore.Check.K811.Jones113Color9Table",
+  "source_sha256": "0dda506aff4fff5ad97657d99454bc2664b8fc210785b6b028434317250fb43c",
+  "proposal_sha256": "e44ce407a746bbbf8d63e034d134947b3a4d3a6e03ae3f67cccd8dee1ae926f2",
+  "olean_sha256": "ce7844befa0213cc2ad72875c2378a62a688cafe8561c48cb257fb250e06525e",
+  "log_sha256": "c5bdc19cd7b162854a49452ff3ed250f174ddb3781e85822b682df8eb1f60e59",
+  "standard_axioms_only": true,
+  "ann_all_proved": false
+}

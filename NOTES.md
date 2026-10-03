@@ -6774,3 +6774,15 @@ current oleans and clean logs. They are ready for actual coordinate assembly.
 The single-process umbrella check correctly reports a missing previously
 checked BoundaryDAGWord output; its dependency is being restored through
 a scoped gate rather than parallel rebuilding all new imports.
+
+### Actual samples7 through10 checked; audit formatting repaired (2026-10-04)
+
+The serial controller completed actual source colors7,8,9,10 with values
+112,63,108,103. Color10's successful67-second build wrapped its printed
+axiom list across lines; the old exact-string receipt parser rejected it
+after its before/after source/proposal hash check had already passed. Root
+validated the completed concrete audit and exit0 without repeating the job.
+The parser now handles line wrapping while requiring the exact standard
+axiom set; six invalid-log mutations were rejected. Root independently
+rehashed all four sources, proposals, oleans and logs. Colors11/12 resumed
+in a new controller; the final concrete residual theorem remains pending.
