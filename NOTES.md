@@ -5707,3 +5707,13 @@ Its residual has238 nonzero coordinates; no target zero or closure is
 asserted. Artifact1e04b31fccc1dffa21e428e63cf9969bcdd30b3d0bc3ef461944232cfea0ead4
 is now in the checkpoint. Offsets8/9 and full original-row closure replay
 remain queued; characteristic-zero closure remains separate.
+
+Prepared the full-parameter source-free projection stage in
+certificate_811_target_char0_projection.py. It solves only a7x7 minor,
+scales rows internally to reduce symbolic growth, then restores original
+raw scalars in the saved weights and1319-coordinate residual. It recomputes
+all exact source-free coordinates from the original242-row source bank,
+checks every one after projection, and rejects a coefficient mutation.
+No finite-field zero is discarded. Syntax check passed; execution awaits
+the full-parameter raw readouts, and no characteristic-zero projection or
+closure result is asserted yet.
