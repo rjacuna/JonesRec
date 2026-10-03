@@ -34,6 +34,8 @@ def main():
     ap.add_argument('--wait-for-pid', type=int)
     ap.add_argument('--max-steps', type=int, default=2)
     ap.add_argument('--flat-gcd', action='store_true', help='use the opt-in flattened coefficient gcd backend')
+    ap.add_argument('--flat-matrix-action', action='store_true',
+        help='use flattened row arithmetic with monic scalar-unit normalization')
     args = ap.parse_args()
     if not 1 <= args.max_steps <= 22:
         raise ValueError('bounded step count must be 1..22')
@@ -69,7 +71,8 @@ def main():
         with log.open('x') as stream:
             code = subprocess.call([sys.executable, str(ROOT/'aj/memory_guard.py'),
                 '--cwd', str(ROOT), '--', '/usr/local/bin/sage', '-python',
-                str(script), '--step', str(step)] + (['--flat-gcd'] if args.flat_gcd else []),
+                str(script), '--step', str(step)] + (['--flat-gcd'] if args.flat_gcd else [])+
+                (['--flat-matrix-action'] if args.flat_matrix_action else []),
                 stdout=stream, stderr=subprocess.STDOUT)
         print(json.dumps(dict(step=step, exit_code=code, log=str(log))), flush=True)
         if code:

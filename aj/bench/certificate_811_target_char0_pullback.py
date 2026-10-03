@@ -105,6 +105,7 @@ def main():
         original_flux_recipes_retained=True, symbolic_N_readback_coordinates=1319,
         coefficient_gcd_backend='flat' if args.flat_gcd else 'default',
         matrix_action_backend='flat' if args.flat_matrix_action else 'default',
+        scalar_unit_backend='monic_denominator' if args.flat_matrix_action else 'default',
         ann_all_proved=False, inputs=inputs+[origin(modular_path)],
         seconds=time.perf_counter()-started)
     atomic_save(destination, dict(row=row, recipe=recipe, report=report))

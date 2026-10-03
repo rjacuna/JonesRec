@@ -55,6 +55,7 @@ import JonesRec.Skein.EncirclingEvaluation
 import JonesRec.Skein.EncirclingProjector
 import JonesRec.Skein.EncirclingNaturality
 import JonesRec.Skein.VacuumFraming
+import JonesRec.Skein.K811AttachingVacuum
 import JonesRec.TL.KLArith
 import JonesRec.TL.Crossing
 import JonesRec.TL.Braid
@@ -582,6 +583,7 @@ import JonesRec.Holonomic.TargetClosureBornDense811.R11Assembly
 import JonesRec.Holonomic.TargetClosureBornDense811.R12Assembly
 import JonesRec.Holonomic.TargetClosureBornDense811.R16Assembly
 import JonesRec.Holonomic.TargetClosureBornDense811.R17Assembly
+import JonesRec.Holonomic.TargetClosureBornAllSources811
 import JonesRec.Holonomic.ThirdSourceFiniteTransport811
 import JonesRec.Holonomic.SecondSourceTwoPrimitive811
 import JonesRec.Holonomic.SecondSourceOriginalConnection811

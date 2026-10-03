@@ -6018,3 +6018,24 @@ queued. Earlier flat-row pilot safely stopped130 with logs preserved.
 No final coefficient artifact from the new representation yet claimed.
 Umbrella imports of actual born22 and actual plat cup-loop are queued for
 verification (/tmp/811_born22_actual_plat_umbrella.log). Versions unchanged.
+
+Verified monic-unit backend completed characteristic-zero physicaloffset2
+in57.372s with916 nonzero coordinates; all1319 symbolic-N readback
+coordinates passed and originalfluxrecipes retained. Root rehashed artifact
+c798e4894a20bc08e8d5a237720133a27f28ac1dfc2e1ca0f6d526f613717b4a
+and allthree input bindings. Peak footprint1,413,056,504 bytes, zero swap.
+Full backend selftest20checks and unit-helper10checks passed beforehand.
+This closes the computational offset2 bottleneck; it is not an Ann proof.
+Bounded controller now exposes --flat-matrix-action; next offsets3/4 queued,
+with scalar_unit_backend metadata explicitly recorded for future rows.
+
+Source216→220 now passed exact elimination and literal replay in5.116s
+with monicunits; checkpoint shrank from previous2.1MiB to871KiB, SHA
+0e218bb577302d5bd835b8fc8de88ac2f7f6dac4c4bc76fee22f6bcb37b5e3bf.
+Saved frontier220/239. All earlier stopped/failed shards remain preserved.
+
+Actual born22 and concrete storedplat cup-loop umbrella integration passed
+10093jobs (/tmp/811_born22_actual_plat_umbrella.log). The durable born22
+audit uses the immutable direct-named receipt/log pair, protecting it from
+the separate controller's mutable latest checkpoint. Versions unchanged;
+final rawAhatAnn and minimality remain unproved.
