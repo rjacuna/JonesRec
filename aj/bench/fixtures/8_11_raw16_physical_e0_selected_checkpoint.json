@@ -1,0 +1,200 @@
+{
+  "schema": "actual.raw16.and.physical.e0.selected.checkpoint.v1",
+  "raw_operator_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "raw_integer_rows": 457100,
+  "raw_order": 13,
+  "raw_target_divided": false,
+  "source_blocks": [
+    1068,
+    174,
+    55,
+    11,
+    11
+  ],
+  "durable_extra8_guarded_color_children": 28,
+  "all28_SOBJ_byte_readbacks": true,
+  "previous_completed_raw8_reused_unchanged": true,
+  "completed_raw_target_rows": 16,
+  "finite_field": {
+    "prime": 1000003,
+    "v": 4,
+    "n": 2
+  },
+  "raw16_prefix_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "modulo_kernel_proved45_prefix_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "modulo_diagnostic384_prefix_ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9
+  ],
+  "diagnostic384_is_not_kernel_source_provenance": true,
+  "rank9_plateau_is_not_generic_invariant_certificate": true,
+  "actual_e0_finite_source_replays": [
+    {
+      "n": 2,
+      "next_n": 3,
+      "value": 414887
+    },
+    {
+      "n": 3,
+      "next_n": 4,
+      "value": 658721
+    }
+  ],
+  "independent_python_actual_source_coordinates": 5276,
+  "exact_generic_e0_original_C174_row_coordinates": 174,
+  "exact_generic_combined_created_born_row_coordinates": 11,
+  "generic_third_flux174_empty": true,
+  "generic_combined_born_flux11_empty": true,
+  "created_endpoint_gauge_nonconstant_and_retained": true,
+  "generic_main_moment_support": 272,
+  "generic_born_moment_support": 18,
+  "genuine_diagonal_endpoint_support": 11,
+  "original_first_C44_support": 36,
+  "original_second_flux44_support": 32,
+  "original_bare_born_C11_support": 9,
+  "original_bare_born_D11_support": 11,
+  "exact_generic_fractions": 129,
+  "exact_signed_denominator_products": 119,
+  "guards": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4217b9f8-e258-445d-9929-9c45454361ab.status.json",
+      "state": "finished",
+      "peak_footprint_bytes": 388220104,
+      "raw_swap_growth_bytes": 0,
+      "added_swap_bytes": 0
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.e4603610-0541-40e7-9a38-ba18b76877c4.status.json",
+      "state": "finished",
+      "peak_footprint_bytes": 2092206504,
+      "raw_swap_growth_bytes": 0,
+      "added_swap_bytes": 0
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.c4fb97d2-d936-4c63-aa44-c640d751c544.status.json",
+      "state": "finished",
+      "peak_footprint_bytes": 2117061032,
+      "raw_swap_growth_bytes": 0,
+      "added_swap_bytes": 0
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.3665ce67-aeb4-4eba-b40b-080724a8dbfe.status.json",
+      "state": "finished",
+      "peak_footprint_bytes": 2065795448,
+      "raw_swap_growth_bytes": 0,
+      "added_swap_bytes": 0
+    }
+  ],
+  "raw16_child_peak_footprint_bytes_max": 2104986000,
+  "raw16_child_max_added_swap_bytes": 0,
+  "raw16_negative_raw_swap_growth_example": {
+    "color": 27,
+    "bytes": -25165824,
+    "added_bytes": 0
+  },
+  "artifacts": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_raw_target_extra8_n2_at_2.sobj",
+      "sha256": "1ccf0f51345b854adeac20c81d33e8b6fc2220fa3f3ec95e2aae7d0d1bb3b03c",
+      "bytes": 1242385
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw16_kernel45_vs_pilot384_n2.sobj",
+      "sha256": "f7751c6aa755030c59e00e28511807a21a1b0344d3fb9ec4bd818257e5d945d5",
+      "bytes": 851310
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_verified_source45_literal_recipe.json",
+      "sha256": "05a04120ebcb78c633c46d2b97505586e7141f0471e5e6a0789979d0f91d1227",
+      "bytes": 20860
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_symmetry_primitive_regularized_future_readout.json",
+      "sha256": "a45dc9ea650b1a9c778dd256804f786d8b350b164c317533cb7ea18fb1c299df",
+      "bytes": 146377
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_pullback_n2.json",
+      "sha256": "ed23479506a061c4bcde0d014ada36f4a50d0bf20ab4183ee6d3609150ebf816",
+      "bytes": 106318
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_pullback_n2_independent_readback.json",
+      "sha256": "721f70c19db9f476a82a495aa9c64e521e85d055c9c0ef1db8f8cafdd845d926",
+      "bytes": 779
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_pullback_n3.json",
+      "sha256": "8973de6e4f91ee90398b56260882c5381118f8d345f1ae52ed3ed70a6744b798",
+      "bytes": 109160
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_pullback_n3_independent_readback.json",
+      "sha256": "2fa141b7756046770cacc06df9efc741b0826b8fc488bc625a4ea0c4b08d82f1",
+      "bytes": 779
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_pullback_char0_recipe.json",
+      "sha256": "2a4a41326cd5c818d0a5349861be2ad3ca4d738de9db27e07d4fdca7de4dd6ff",
+      "bytes": 229753
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_pullback_char0_recipe_independent_readback.json",
+      "sha256": "5a595dc79cb93221c0b74ff5d644ff9e009d2fb6b3e371a6dc5df7f44a153187",
+      "bytes": 898
+    }
+  ],
+  "all_index_actual_C174_source_color_kernel_complete": false,
+  "all_index_actual_born_C11_and_D11_source_color_kernel_complete": false,
+  "generic_raw_target_invariant_family_complete": false,
+  "source_initial_and_singular_obligations_complete": false,
+  "ann_all_proved": false
+}

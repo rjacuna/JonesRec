@@ -2381,3 +2381,44 @@ zero added swap. Fixture: fixtures/8_11_lower_symmetry_future_kernel_checkpoint.
 The original interior coefficient identities and lower32 contraction still
 need kernel bindings before these boundaries yield new coupled symmetry rows.
 The unchanged raw order13 all-index annihilation theorem remains open.
+
+### Completed raw16 diagnostic and the first physical Horner transition
+
+The extra eight unchanged raw targets now have28 durable guarded color shards
+from30 down to2; every saved SOBJ is byte-readback verified. The old completed
+base2..9 collection is reused unchanged. At GF(1000003),v=4,n=2, the original
+sixteen rows have rank16. Modulo the literal kernel-proved45 source rows their
+prefix ranks are still1..16, with822 nonzeros in each projection. Modulo the
+larger diagnostic384 source space the ranks are1..9 followed by9 throughrow16,
+with288 nonzeros each. This rank9 plateau is a sampled candidate, not a generic
+invariant-family certificate; it depends on source relations beyond kernel45.
+The frozen final extra8 artifact has SHA1ccf0f51345b854adeac20c81d33e8b6fc2220fa3f3ec95e2aae7d0d1bb3b03c.
+
+The next selected recipe is physical e0, the first raw-Horner seed by linearity
+in the original highest-offset coefficient. Independent direct channel sums,
+real first-created children and all five actual source blocks replay both
+adjacent transitions2→3 and3→4. The values414887 and658721 are nonzero; no source
+vanishing is assumed. A separate pure-Python reader rederives5276 source
+coordinates and both185-coordinate rational identities with its own arithmetic.
+All genuine faces, born boxes and true diagonal top terms remain explicit.
+
+Exact QQ(v,N) reconstruction then proves that both the third primitive and the
+combined created-born primitive are empty generically. It retains272 main
+moments with weights1,1/(Z-p),1/(Z-1/2),18 born moments with weights1,1/(Y-p),
+and11 true diagonal terms, p=1/(v⁴N²). The created endpoint gauge is nonconstant
+and is shifted N→vN before evaluation. Bare original bornC11 row0 (nine entries)
+and D11 row0 (eleven entries) remain separate. The generic recipe retains129
+fractions,119 exact signed denominator products, original firstC44 row0 with
+36 entries, and its genuine second-axis primitive with32 entries. Independent
+sparse polynomial replay verifies174+11 coordinate identities and the signed
+products against pinned originals. Its SHA is2a4a41326cd5c818d0a5349861be2ad3ca4d738de9db27e07d4fdca7de4dd6ff.
+
+This first e0 transition does not need an M174 source premise. Its remaining
+actual all-index proof obligations are the original firstC44 comparison,
+finite second-index primitive with contracted faces and true new term, and
+the actual selected born color/diagonal laws. Final target closure, initial
+and singular-index obligations remain open. Guarded jobs peak below2.12GB
+with no added swap; raw child27 retained a legitimate−25MiB swap decrease.
+Fixture: fixtures/8_11_raw16_physical_e0_selected_checkpoint.json.
+The fixed457100-row raw operator SHA519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41
+is unchanged and the all-index annihilation theorem remains unproved.
