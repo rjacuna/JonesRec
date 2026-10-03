@@ -1,5 +1,32 @@
 # Notes
 
+## Original firstC44 physical row is kernel-bound (2026-10-03)
+
+PhysicalFirstLiteral811 retains and evaluates the three distinct original
+nested rational fractions of firstC44 row0. Six denominator factorizations
+and guarded rational identities are proved by the kernel. The36 nonzero
+coordinates and8 zeros bind to the full actual first44 source row; the
+complete new first-index sum includes all4 genuine first-created children.
+The source theorem applies at every natural color with k2,k3<=n, and has
+no source transport, zero or Ann premise.
+
+The generator reads the pinned original nested artifact and verifies it
+against the independently pinned full physical e0 recipe. It explicitly
+checks the outer denominator Y-1/(v^4*N^2), variable order[v,N,Z], two
+numerator powers0/1, and all36 original coordinate expressions. --check
+byte-regenerates the8532B Lean module. The independent reviewer confirmed
+this genuinely closes literal original firstC44 source binding, rather
+than checking only flattened producer claims. The review's requested
+explicit outer-denominator/full-recipe assertions are now implemented.
+
+Eleven fresh import/signature audits use standard axioms only; the verified
+umbrella passes9896 jobs, no added swap. The fixture is
+8_11_physical_first_literal_kernel_checkpoint.json. Actual second-axis
+primitive binding, canonical top, genuine new second color face and
+retained130 projection remain open, so no coupled174 color or final raw
+Ahat annihilation claim follows yet. The original operator is unchanged.
+No release/version increment is made.
+
 ## Four new relations lifted to the original full source (2026-10-03)
 
 VerifiedSourceRelations49_811 independently binds the coupled174 lower

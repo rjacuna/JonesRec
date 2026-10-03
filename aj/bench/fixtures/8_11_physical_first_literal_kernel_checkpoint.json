@@ -1,0 +1,104 @@
+{
+  "schema": "8_11.actual.physical.first.literal.kernel.checkpoint.v1",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/PhysicalFirstLiteral811.lean",
+      "sha256": "3a00d30b3f202579a64c9aa8612ef923a6cfa66f93eeb406c50e55ea51af38dd",
+      "bytes": 8655
+    }
+  ],
+  "generator": {
+    "path": "aj/bench/certificate_811_physical_first_literal_lean.py",
+    "sha256": "12a28bfb9ebf68fe1fe9a648518159c3a6f48ae8066002370db72e7e3e9b94a9",
+    "bytes": 6752
+  },
+  "original_nested_comparison": {
+    "path": "out/holonomic_source/parallel_811/actual_physical_first_C44_original_compact_comparison.json",
+    "sha256": "d17e774d81c46551ef348cd25410d6bc05e1d0cc70d32533d0cae4b0746f90a5",
+    "bytes": 68136
+  },
+  "full_original_recipe": {
+    "path": "out/holonomic_source/parallel_811/actual_physical_e0_pullback_char0_recipe.json",
+    "sha256": "2a4a41326cd5c818d0a5349861be2ad3ca4d738de9db27e07d4fdca7de4dd6ff",
+    "bytes": 229753
+  },
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "bytes": 14802010
+  },
+  "headlines": [
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.denominator0_0_factor",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.denominator0_1_factor",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.original0_eq",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.denominator1_0_factor",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.denominator1_1_factor",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.original1_eq",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.denominator2_0_factor",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.denominator2_1_factor",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.original2_eq",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.actual_row_coefficients",
+    "JonesRec.Holonomic.PhysicalFirstLiteral811.actual_source_row"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "guarded_checks": {
+    "811_physical_first_literal_audit": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_physical_first_literal_audit.log",
+        "sha256": "0e7493d907c08ad1027d6a40e5eea51ba8b7ead012788a16cc821cc6fbf340be",
+        "bytes": 5086
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.c2d73172-2ec7-4beb-9b4a-9341390e09f9.status.json",
+        "sha256": "3255b840dfd1002aca55a7d512c6a07b1cb96e35c81fcef06383504b77d297aa",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 972658424,
+      "additional_swap_bytes": 0
+    },
+    "811_physical_first_literal_umbrella": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_physical_first_literal_umbrella.log",
+        "sha256": "6533e11ad150716995de830e2aa8d6f7b9b95ab6bc5b2243c82df40f6d9d4c02",
+        "bytes": 4110776
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.1ad08666-7d1d-487c-8c24-51d4b04f6b99.status.json",
+        "sha256": "cdac971f9abb0bffafaf5ddb77b650d2f631835fd70f1e5283398653ed413487",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1380656896,
+      "additional_swap_bytes": 0
+    }
+  },
+  "original_literal_nested_fraction_count": 3,
+  "original_nonzero_coordinate_count": 36,
+  "original_zero_coordinate_count": 8,
+  "original_nested_coefficient_variable_order": [
+    "v",
+    "N",
+    "Z"
+  ],
+  "integrated_variable": "Y",
+  "original_outer_denominator": "Y-1/(v^4*N^2)",
+  "six_kernel_denominator_factorizations": true,
+  "original_literal_firstC44_physical_source_binding_proved": true,
+  "source_scope": "Field/QGeneric v; all natural n; k2<=n,k3<=n",
+  "genuine_first_created_children_retained": 4,
+  "generator_byte_regeneration_passed": true,
+  "independent_literal_and_source_review_passed": true,
+  "vanishing_hypothesis": false,
+  "source_transport_hypothesis": false,
+  "ann_hypothesis": false,
+  "second_primitive_source_binding_proved": false,
+  "new_second_face_proved": false,
+  "complete_coupled_C174_color_row_proved": false,
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}
