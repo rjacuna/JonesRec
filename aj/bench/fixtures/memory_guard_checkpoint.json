@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "scope": "macOS process-family memory watchdog for Lean/Sage/Python computations; no mathematical certificate completion claim",
+  "files": [
+    {
+      "path": "aj/memory_guard.py",
+      "sha256": "680818cbb81c90ca610eef509a016ca92da53281f08e99773dc84701b36a1602"
+    },
+    {
+      "path": "aj/bench/memory_guard_regression.py",
+      "sha256": "5534ee4e0b25962fa41e428b364d23fe0d1ef1c6211fa2cd891313714ec4a54e"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "2ec68aaffde455c3e2e8d3ecd1513c9f0813053359798ce7e0c59f3c6171d40a"
+    }
+  ],
+  "regressions": {
+    "normal_exit_preserved": true,
+    "physical_footprint_sampled": true,
+    "descendant_allocation_terminated": true,
+    "unrelated_processes_not_signalled": true,
+    "supervisor_death_cleans_computation": true,
+    "shared_lane_serializes_commands": true
+  },
+  "default_family_cap_bytes": 6442450944,
+  "sampling_seconds": 0.5,
+  "default_additional_swap_cap_bytes": 268435456,
+  "accounting": "proc_pid_rusage RUSAGE_INFO_V0 ri_phys_footprint; includes compressed memory",
+  "host_shared_lane": "~/Library/Caches/JonesRec/memory_guard.lock",
+  "guardian_holds_lane_after_supervisor_death": true,
+  "budget_stop_exit_code": 86,
+  "observed_guarded_solver_peak_bytes": 419382496,
+  "observed_guarded_lean_build_peak_bytes": 1194515296,
+  "unsafe_certificate_pilot_terminated": true,
+  "ann_all_proved": false
+}

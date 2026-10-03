@@ -3810,3 +3810,28 @@ Six fresh imported headlines have only propext, Classical.choice and Quot.sound;
 the umbrella build passes 9218 jobs. The checkpoint binds the source artifact
 and file digest. Transport matrices, dimensions8/11/4 and final aggregate
 annihilation remain separate obligations; none is assumed here.
+
+### Memory watchdog after the certificate-build OOM (2026-10-03)
+
+Large literal Lean certificates reached physical footprints19–20GB even while
+ps showed only a fewGB resident. Two such jobs could exhaust this24GiB host;
+the previous pipeline-only out/watchdog.sh did not cover Lean. The live large
+pilot was terminated. Completed kernel batches and certificate inputs remain
+preserved; the interrupted batches are not treated as proved.
+
+aj/memory_guard.py is now required for Lean/Sage and other potentially large
+computations, documented in AGENTS.md. Its host-wide shared lane serializes
+jobs across checkouts. Default limits:6GiB aggregate physical footprint for
+the launched process family,0.5second sampling, critical-system-pressure stop,
+and256MiB extra swap. Accounting uses macOS proc_pid_rusage rather than RSS.
+An independent guardian also kills descendants on supervisor death and retains
+the lane lock until cleanup. The guard signals only the launched family, using
+process start identities to avoid reused PIDs. Limit stops return86; do not
+repeat an unchanged memory-exhausting job or bypass the limits.
+
+Process-level tests pass for normal exit codes, real footprint samples, a
+256MiB descendant allocation under a64MiB test cap, unrelated-process survival,
+supervisor-death cleanup, and serial execution. Actual guarded8_11 terminal
+elimination used419382496bytes; the new lower-source Lean build used
+1194515296bytes; both finished without swap growth. Full Ahat annihilation
+remains unfinished. This is a tooling checkpoint, not a release or Ann claim.
