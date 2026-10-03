@@ -7243,3 +7243,18 @@ coordinates. Coordinate1 is in class0, despite different unused DAG structure.
 The authoritative survey JSON was always correct. Do not infer class membership
 from the portable graph shape; normalized original rational recipe tuples
 and subsequent actual kernel aliases determine reusable classes.
+
+Shared22 target-closure expression and partial offset1 backend are now
+checkpointed with independent root readback. The401-node expression shares
+23 readouts/22 reductions and groups140 raw coefficient shifts plus239
+source terms, avoiding1540 independently repeated pullbacks. Root rehashed
+actual raw payload/source/frozen-fiber inputs;25 sign/bank/link mutations and
+8 malformed typed inputs reject. Five scalar DAGs replay and the pinned
+compiled actual finite-source reducers0/1 are available; full source_reduce
+correctly refuses to run while other source/Born/face semantics are missing.
+
+This is verified expression grouping and partial primitives, NOT a symbolic
+closure certificate: physical_source_reduce nodes are still formal readouts
+where the backend is missing, and9 target/239 source chart coefficients remain
+unresolved. The9233-coordinate frozen-fiber replay does not lift those holes
+to char0. Raw support widths4674/282 are not a chart singularity bound.

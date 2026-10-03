@@ -1,0 +1,94 @@
+{
+  "schema": "811.shared22.closure.producer.receipt.v1",
+  "artifacts": [
+    {
+      "path": "aj/bench/skein_811_shared_closure_circuit.py",
+      "sha256": "bc3c0af42bf8b893cb90ded38e46cf64f273dd640ac7525a04aaca195c11fdab",
+      "bytes": 10301
+    },
+    {
+      "path": "aj/bench/skein_811_shared_closure_readback.py",
+      "sha256": "ff62fd05f427d1a2c4aa4eb4ff1b53980d200608ac515db37069dd96b00f6037",
+      "bytes": 8918
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_shared22_closure_circuit_mutation_checked.json",
+      "sha256": "27b2f72b32b71bb48d5dda974e3f0bf1d6ed5d3d5a04a73a61e967131a874724",
+      "bytes": 77013
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_shared22_closure_strict_readback.json",
+      "sha256": "fec036167a6bd30866b470e4d6c56e0883c4c7480be28a8408f20443ee5604ab",
+      "bytes": 580
+    }
+  ],
+  "producer_log": "/tmp/skein_811_shared22_closure_circuit_mutation_checked.log",
+  "readback_log": "/tmp/skein_811_shared22_closure_strict_readback.log",
+  "producer_guard": {
+    "state": "finished",
+    "pid": 10109,
+    "guardian_pid": 10110,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 159892008,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791063680.8377101
+  },
+  "readback_guard": {
+    "state": "finished",
+    "pid": 10597,
+    "guardian_pid": 10598,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 0,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791063801.132803
+  },
+  "exact_syntactic_grouping": true,
+  "frozen_fiber_coordinate_checks": 9233,
+  "source_binding_complete": false,
+  "generic_chart_supplied": false,
+  "ann_all_proved": false,
+  "strict_readback": [
+    {
+      "path": "aj/bench/skein_811_shared_closure_readback.py",
+      "sha256": "ff62fd05f427d1a2c4aa4eb4ff1b53980d200608ac515db37069dd96b00f6037",
+      "bytes": 8918
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_shared22_closure_strict_readback.json",
+      "sha256": "fec036167a6bd30866b470e4d6c56e0883c4c7480be28a8408f20443ee5604ab",
+      "bytes": 580
+    }
+  ],
+  "strict_readback_log": "/tmp/skein_811_shared22_closure_strict_readback.log",
+  "malformed_inputs_rejected": 8,
+  "actual_coordinate0_source_transport_receipt": "out/qholo/skein_811_physical_offset1_coordinate0_lean_receipt.json",
+  "offset1_backend": [
+    {
+      "path": "aj/bench/skein_811_offset1_backend.py",
+      "sha256": "1358734f25c98909b7c73c1de63d86e9de961cd00c179248184d66784b5b966b",
+      "bytes": 7176
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_offset1_backend_coordinates01_final.json",
+      "sha256": "a5b7114b3209cceec4fc4c78156a903478c18764702efdbae76f49b982bdfc04",
+      "bytes": 10879
+    },
+    {
+      "path": "out/qholo/skein_811_physical_offset1_coordinates01_root_checkpoint.json",
+      "sha256": "ae583f771d37243096b6b99360bda2d8abc88d251101973ce0fd9410698e9abd",
+      "bytes": 1797
+    }
+  ],
+  "offset1_backend_log": "/tmp/skein_811_offset1_backend_coordinates01_final.log",
+  "readback_peak_zero_means_process_ended_between_guard_samples": true,
+  "actual_source_transport_coordinates": [
+    0,
+    1
+  ]
+}
