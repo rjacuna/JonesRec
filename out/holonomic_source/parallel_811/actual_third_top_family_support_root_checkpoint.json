@@ -1,0 +1,22 @@
+{
+  "schema": "811.actual.top.family.support.root.checkpoint.v1",
+  "files": {
+    "lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilySupport811.lean": "62136d67b4dde9096418c73e0dc8ed5bcbf3a6215c4f2382a11c42f9b0884f12",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilySupport811.olean": "89768e4499e4950142111cf22de5346798a7e69d338f1259d6513cd4ea308c69",
+    "out/holonomic_source/parallel_811/811_third_top_family_support_gate.log": "80b7aa5804be20a99baf04d8f3e6f0f183aa664c517f08b6a865450ebd009672"
+  },
+  "guard": {
+    "state": "finished",
+    "pid": 26602,
+    "guardian_pid": 26603,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1050943888,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791065436.624706
+  },
+  "actual_six_family_scalar_support_bound": true,
+  "ann_all_proved": false
+}

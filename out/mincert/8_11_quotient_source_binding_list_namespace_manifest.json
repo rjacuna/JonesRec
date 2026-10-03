@@ -1,0 +1,15 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/QuotientSourceBinding.lean",
+      "module": "JonesRec.Ore.Sys.QuotientSourceBinding",
+      "source_sha256": "611ded571cac1175b4ff36fad2a1307bf62010a7914a31681515619962f63364",
+      "audited_theorems": [
+        "JonesRec.Ore.Native.phiM_of_integer_quotient"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "811.actual.core22.finite.root.checkpoint.v1",
+  "files": {
+    "lean/JonesRec/Holonomic/ThirdSourceTensorCoreFinite811.lean": "b8bf3c410b4de9f0f42f5db0186d6182c752f009ad97aa4ffbc0bcc604ba5d8b",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorCoreFinite811.olean": "083150d352cba05c6da92ed9a602a6776d508ca99fb2bd4ae4b7a59e2754f8fc",
+    "out/holonomic_source/parallel_811/811_third_core_actual_finite_gate2.log": "508f1f214cd8aa985d2bf5d962759e3381f76fd3d237e03cc13aefcac98d0a02"
+  },
+  "guard": {
+    "state": "finished",
+    "pid": 26302,
+    "guardian_pid": 26303,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 957488520,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791065411.122627
+  },
+  "actual_source44_bound": true,
+  "upper_and_lower_contracted_faces_retained": true,
+  "source_law_hypothesis": false,
+  "ann_all_proved": false
+}

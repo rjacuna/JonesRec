@@ -1,0 +1,18 @@
+{
+  "exit_code": 0,
+  "theorems": [
+    "actual_scalar_family",
+    "actual_core_family_off"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_six_family_scalar_support_bound": true,
+  "files": {
+    "lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilySupport811.lean": "62136d67b4dde9096418c73e0dc8ed5bcbf3a6215c4f2382a11c42f9b0884f12",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilySupport811.olean": "89768e4499e4950142111cf22de5346798a7e69d338f1259d6513cd4ea308c69",
+    "/tmp/811_third_top_family_support_gate.log": "80b7aa5804be20a99baf04d8f3e6f0f183aa664c517f08b6a865450ebd009672"
+  }
+}

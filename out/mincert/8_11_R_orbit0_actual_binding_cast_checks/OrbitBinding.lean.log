@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4f08a2bc-89a6-484d-a985-14d6362c934b.status.json
+'JonesRec.Ore.Check.K811.RemainderR0.OrbitBinding.cache_divisor_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.RemainderR0.OrbitBinding.cache_monic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

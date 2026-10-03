@@ -7391,3 +7391,17 @@ balances,174 literal definitions and actual class0/54zero finite-source
 reducers are integrated in the verified umbrella. One serialized compiled-o
 Lean check passed exit0; durable log/source/olean/terminal guard retained.
 Both final8_11 annihilation and full minimality remain unfinished.
+
+Actual core22 primitive finite laws are now root-audited: the original44
+canonical weights/products contract to serializedSource44 slices with both
+real contracted upper and lower flux faces retained. No source-law premise
+is supplied. The six-family scalar-support proof is also root-audited; whole
+finite-family relation assembly remains pending.
+
+Small R orbit0 actual quotient-source pilot is root-audited:seven immutable
+records and16 standard-only endpoints. Packed integer source00 reduces the
+actual Rl coefficient0 modulo the degree5 monic cache, which is bound to
+actual saved orbit0 window[-12,-2], multiplicity5. ActualSource00 matches
+the precise quotient source hcs obligation at shift0,row0. Generic checkpoint
+assembly preserves every source reduction, every transition and finalzero
+as obligations. Whole143-source/11-transition window remains unfinished.

@@ -1,0 +1,32 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Sys.Phi0Checkpoints",
+  "source_sha256": "9a99aeb4b6e90da55277c674cc4cc22308a6e5309f85a893af1be4d37d8b0c8e",
+  "manifest_sha256": "cfebf2452784c19b51b3230efa07ec1544d9c2fc5ca4348ff393e1357dd72b82",
+  "audited_theorems": [
+    "JonesRec.Ore.Native.phi0L_eq_checkpoints",
+    "JonesRec.Ore.Native.c0Step_eq_of_rows",
+    "JonesRec.Ore.Native.dvd_Phi0_of_checkpoint_zero"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "27538e1fec4512ad36f54bb54aca2bcd2c0a123aaf28909e0cc1dc1b9e1188a2",
+  "axioms": {
+    "JonesRec.Ore.Native.phi0L_eq_checkpoints": [
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Native.c0Step_eq_of_rows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Native.dvd_Phi0_of_checkpoint_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
