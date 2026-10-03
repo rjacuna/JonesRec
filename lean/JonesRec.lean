@@ -816,3 +816,6 @@ import JonesRec.Skein.K811PhysicalSecondLocal12Assembly811
 import JonesRec.Skein.K811PhysicalSecondLocal14Assembly811
 import JonesRec.Skein.K811PhysicalSecondLocal18Assembly811
 import JonesRec.Skein.K811PhysicalSecondLocal22Assembly811
+import JonesRec.Skein.K811PhysicalColorLowerMatrix
+import JonesRec.Ore.Sys.CompanionNormalizationDivision
+import JonesRec.Holonomic.PlatCertifiedValues

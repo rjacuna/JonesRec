@@ -7674,3 +7674,17 @@ No Jones algorithm or color-specific correctness proof is duplicated.
 Concrete legacy cache/run bindings and kernel residual identities remain
 to be connected; this adapter assumes certified polynomial equality,
 not annihilation or residual zero. Failed notation draft is not admitted.
+
+User instruction: defer kernel verification of concrete Jones colors
+until the final verification pass. Use explicit equality hypotheses for
+the required cached values in provisional theorem assembly. No new
+color-evaluation or CRT run verification jobs should be launched now.
+Prior generic correctness theorems and the checked symbolic evaluation
+adapter remain available; focus computation on target closure, actual
+source bindings and factor/minimality certificates. Final unconditional
+claims still require discharging the deferred value hypotheses.
+
+Combined umbrella for lower32 model, integer normalization transport
+and generic certified-value adapter passed the guarded compiled-o check
+with source/olean/log/status and runner exit0 pinned. This compiled
+generic theorems only; no concrete Jones-color verification was run.
