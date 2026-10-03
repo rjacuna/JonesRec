@@ -4142,3 +4142,55 @@ This is the source44 transport needed before selected-moment finite-sum
 assembly. The actual selected130/coupled174 transport, complete color-moment
 closure, genuine boundary cancellation and final raw AhatJ=0 theorem remain
 unfinished. No release/version tag is added at this partial checkpoint.
+
+### Actual source initial values and full strict-index guards (2026-10-03)
+
+ThirdSourceInitial811 derives the actual initial forty-four-coordinate source,
+selected130/coupled174 state and genuine eleven-coordinate born3 source from
+their original definitions at color zero. The leaf/node pairs, creation
+weights, original moment shapes and sparse row selectors are explicit. The
+theorems use Field and QGeneric only; they neither assume an initial zero nor
+an annihilation or finite-window identity. Twenty-one fresh imported audits
+use standard axioms only. Rational moment/frame initial specialization remains
+a separate obligation.
+
+The strict third-index denominator sweep has finished all forty-nine bounded
+batches: 784 original denominators, their signed units and 2913 original
+matrix-coordinate references. Independent readback checks every product and
+reference against the immutable original source. The aggregate imports all
+batches; 2415 fresh imported factor/product/reference audits use standard
+axioms only. The domain is k3<n with a transcendental parameter. This does
+not by itself prove the original matrix acts on the actual coupled source.
+The full color-denominator sweep remains in progress.
+
+These modules, the committed thirty-six direct second-source rows and the
+committed first-sum endpoint/flux bindings are imported by the umbrella.
+The combined umbrella passed 9350 jobs under the shared watchdog. All scoped
+initial/index runs finished without added swap. Complete augmented color
+closure, actual coupled transport, boundary cancellation and raw AhatJ=0 at
+every index remain unfinished. No release/version tag is added.
+
+### Original first-k2 scalar laws without endpoint division (2026-10-03)
+
+Six bounded scalar modules retain the original unspecialized nineteen-term
+fractions for FULLINCIDENT_K2_0 components zero through three and
+FULLINCIDENT_K2_5 components two and three. All six original common
+denominators, cleared numerators and seventeen preproduct guards per identity
+are retained. Independent literal readback checks 450 original polynomials.
+No X2=1 specialization or integer normalization is used.
+
+FirstK2ScalarGuards811 binds all 120 common/term denominator references to
+thirty-four original signed products and proves them nonzero at the actual
+sequence arguments. Independent readback decodes all products and rejects
+thirty-four signed-unit mutations. The scalar identities apply for every
+natural first index, including the first endpoint k1=n, provided k2<n. There
+is no N^2-X1 nonzero premise. Raw preproduct guards are retained as source
+data rather than incorrectly asserted nonzero at that endpoint.
+
+The six scalar leaves and their guard module passed kernel builds; fifty-four
+fresh imported audits use standard axioms only. The combined umbrella passed
+9350 jobs. The largest scalar leaf build used 2216516184 physical-footprint
+bytes; no scoped run added swap (one measured an eight-MiB decrease). These
+laws are inputs to the remaining actual second-source finite-sum assembly,
+which is still open. The fixtures keep ann_all_proved=false, and no release
+version tag is added at this partial checkpoint.
