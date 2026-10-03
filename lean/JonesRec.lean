@@ -447,6 +447,7 @@ import JonesRec.Holonomic.LowerFaceState811
 import JonesRec.Holonomic.LowerFaceTransport811
 import JonesRec.Holonomic.RankFourPrimitive811
 import JonesRec.Holonomic.RankFourPrimitiveBinding811
+import JonesRec.Holonomic.BirthStratumPrimitive811
 import JonesRec.Holonomic.SourceCurvature
 import JonesRec.Recon.LaurentOperatorPayload
 import JonesRec.Holonomic.OrderedColorSource811

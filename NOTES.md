@@ -3794,3 +3794,19 @@ assembly and fixed raw Ahat target cancellation remain open. The solver's
 next first-integrated k2-born, k3-born and both-born strata have exact readout
 supports of8,11,4, smaller than the predicted dimensions; those source and
 transport bindings are still producer diagnostics pending Lean proofs.
+
+### Actual creation-stratum first-axis source proof (2026-10-03)
+
+Holonomic.BirthStratumPrimitive811 proves the first-axis primitive for an
+arbitrary outside scalar, any remaining negative channel label, and every
+natural color. Its finite sum retains both the lower current and the singular
+upper defect. The latter is proved equal to the original literal birth
+coefficient times the actual child source. Forced labels use the negative top
+with its label removed, rather than an old-box top/source ratio outside its
+domain. The born{k2} and joint-born specializations require no spectator bound;
+the literal lower binding for born{k3} requires k2<=n.
+
+Six fresh imported headlines have only propext, Classical.choice and Quot.sound;
+the umbrella build passes 9218 jobs. The checkpoint binds the source artifact
+and file digest. Transport matrices, dimensions8/11/4 and final aggregate
+annihilation remain separate obligations; none is assumed here.
