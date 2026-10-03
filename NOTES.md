@@ -4400,3 +4400,50 @@ No conditional residual-recurrence framework has been restored. The
 unchanged raw Ahat all-index annihilation theorem remains open, the fixture
 has ann_all_proved=false, and neither release version/tag is incremented
 for these partial source checkpoints.
+
+### Final raw 8_11 theorem draft with explicit holes (2026-10-03)
+
+At the user's request, lean/ProofDrafts/A811Final.lean now states the final
+unchanged raw Ahat all-natural-index theorem and checks the proof assembly
+assuming the remaining certificate leaves. This diagnostic file is outside
+the JonesRec library and is not imported by its verified umbrella. Its final
+theorem is deliberately unverified; no release/version tag is incremented.
+
+The planned actual source definition keeps the original five blocks
+[1068,174,55,11,11], real finite ranges, lower and terminal values, and the
+genuine born3 affine15 child. The six scalar main-moment weights and five
+born3 weights are explicit. The twelve frame and twelve future profiles
+remain coefficient parameters awaiting their retained literal exports.
+The source's physical coordinate is proved to be the existing actual174
+finite-sum readout, independently of those unfinished profiles. Both the
+solver and Lean workers reviewed the source ordering and transport orientation.
+
+The raw target row is computed directly from the original fourteen stored
+coefficients and ordered source color products. Lean proves its finite-action
+binding, the ordinary simultaneous induction of the invariant vector, and
+the conditional final Ann assembly. Those five audited assembly/binding
+theorems depend only on propext, Classical.choice and Quot.sound, with no
+sorryAx, native_decide or ofReduceBool. The concrete final theorem honestly
+reports sorryAx through seven separately named holes:
+
+1. Characteristic-zero certificate data, including retained source profiles,
+   the actual color matrix and a finite closed invariant family. This data
+   has not been found in full; the invariant rank and safe starting index
+   are not being guessed from the finite-field pilot.
+2. The independently source-derived actual color transport, retaining all
+   real faces, births and denominator guards.
+3. Actual finite source relations proved from independent local primitive,
+   pointwise and boundary identities.
+4. Exact invariant-row closure modulo those source relations.
+5. Inclusion of precisely the unchanged raw target row in that family.
+6. Evaluated initial invariants at the selected starting color.
+7. Direct checks of the complete earlier natural-index prefix.
+
+There is no all-index annihilation premise or separately guessed recurrence
+for Ahat J. The arbitrary matrix type alone cannot enforce provenance of
+source relation rows: when filling hole3, each row must be tied to its
+independent local primitive/face proof. Taking the desired raw target as a
+source relation would be circular and is explicitly forbidden in the draft.
+Compiling the draft validates the logical assembly, not the existence or
+completion of the missing symbolic certificate. The tracked diagnostic
+fixture is 8_11_final_theorem_draft_checkpoint.json; ann_all_proved stays false.

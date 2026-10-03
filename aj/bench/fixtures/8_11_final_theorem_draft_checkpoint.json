@@ -1,0 +1,100 @@
+{
+  "schema": "8_11_final_theorem_draft_checkpoint_v1",
+  "draft": true,
+  "user_requested_sorry_leaves": true,
+  "verified_umbrella_imports_draft": false,
+  "source": {
+    "path": "lean/ProofDrafts/A811Final.lean",
+    "sha256": "8fbc4aaa30192089db81a21482cfc3d641343f59b507eefa74c13d4549470b7e"
+  },
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "order": 13,
+    "original_literal_rows": 457100,
+    "content_divided": false
+  },
+  "actual_source_blocks": [
+    1068,
+    174,
+    55,
+    11,
+    11
+  ],
+  "physical_coordinate": 0,
+  "unfinished_literal_source_profiles": [
+    "frameRows12x174",
+    "futureRows12x174"
+  ],
+  "conditional_assembly_proved": true,
+  "induction": "ordinary simultaneous induction of the finite invariant vector",
+  "annihilation_assumed": false,
+  "target_residual_recurrence_assumed": false,
+  "source_relations_require_independent_local_provenance": true,
+  "seven_named_sorry_leaves": [
+    "draftCertificate",
+    "missing_source_transport",
+    "missing_source_relations",
+    "missing_row_closure",
+    "missing_target_inclusion",
+    "missing_initial_invariants",
+    "missing_prefix_checks"
+  ],
+  "symbolic_closure_certificate_found": false,
+  "invariant_rank_fixed": false,
+  "safe_starting_index_fixed": false,
+  "kernel_check": {
+    "command": "python3 aj/memory_guard.py --cwd /Users/drakezhard/Projects/JonesRec/lean -- lake env lean ProofDrafts/A811Final.lean",
+    "exit_code": 0,
+    "log": {
+      "path": "out/holonomic_source/parallel_811/final_theorem_draft_kernel_build.log",
+      "sha256": "ebe80ccd3b6ccf5d5a1e0cab3b37211a7e39dad676d642f1c1ee133a2925ec0b"
+    },
+    "watchdog_status": {
+      "path": "out/memory_guard.jsonl.80dca2e8-3482-41c7-808b-efb959e42796.status.json",
+      "sha256": "b4e8cf45122cdd26e817bb89be9126ff4a275c73363f5cc0e9339bc2f86607a8"
+    },
+    "peak_physical_footprint_bytes": 1111842232,
+    "additional_swap_bytes": 0,
+    "axiom_audits": {
+      "actual_source_physical": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "source_shift_product": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "finite_action_raw_row": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "invariant_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "assemble_ann_all": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "raw_ahat_ann_all": [
+        "propext",
+        "sorryAx",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "reviewed_against_solver_by": [
+    "certificate_811_resume",
+    "lean_resume"
+  ],
+  "ann_all_proved": false,
+  "release_version_incremented": false,
+  "reproduction_note": "The draft intentionally has seven sorry warnings. Five conditional/readout audits must omit sorryAx, and the concrete final theorem must report it. Compilation checks only the stated assembly."
+}
