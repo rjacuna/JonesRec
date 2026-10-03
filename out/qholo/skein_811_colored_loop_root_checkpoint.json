@@ -1,0 +1,20 @@
+{
+  "source_and_olean_rehashed": true,
+  "receipts": [
+    {
+      "receipt": "out/qholo/skein_811_loop_matrix_action_lean_receipt.json",
+      "sha256": "2680a2c8ccdaa760bf069a73ff24f9380c724f74b3c98ca6dbb98ab7aad5ad2a",
+      "scope": [
+        "JonesRec.Skein.LoopMatrixAction"
+      ]
+    },
+    {
+      "receipt": "out/qholo/skein_811_colored_loop_half_twist_lean_receipt.json",
+      "sha256": "bbeccf5b80e191df5e292d5164cd277dd5257fde690df6fa5d5c6b9943acc96f",
+      "scope": [
+        "JonesRec.Skein.ColoredLoopHalfTwist"
+      ]
+    }
+  ],
+  "annihilation_proved": false
+}

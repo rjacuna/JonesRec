@@ -1,0 +1,38 @@
+{
+  "batch_exit": 1,
+  "batch_failure": "Later ColoredLoopHalfTwist initially failed on a missing finite-channel bound; row action source passed and exported olean.",
+  "checked_modules": [
+    "JonesRec.Skein.LoopMatrixAction"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.e916d6d8-f629-4c58-9884-cf2a64c274d4.status.json",
+  "guard_status_data": {
+    "guardian_pid": 67018,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 991137488,
+    "physical_footprint_bytes": 0,
+    "pid": 67016,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791050040.9346619
+  },
+  "individual_lean_exit": 0,
+  "oleans": [
+    {
+      "bytes": 193640,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/LoopMatrixAction.olean",
+      "sha256": "08e5333210308717c4d2204cd178d118fa6b72260e7355d8eed4c048547b8f7e"
+    }
+  ],
+  "schema": "skein-811-loop_matrix_action-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 3662,
+      "path": "lean/JonesRec/Skein/LoopMatrixAction.lean",
+      "sha256": "85e5a39954d8f9991dcdada17a2b9030991b781702bc9312a9ee7103f8ddeadf"
+    }
+  ],
+  "standard_axioms_only": true
+}

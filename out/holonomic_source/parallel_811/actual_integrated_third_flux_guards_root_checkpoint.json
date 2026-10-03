@@ -1,0 +1,67 @@
+{
+  "receipt_sha256": "7625f366ca355ab9999f5fa40b161092b0c7e575b580a4f06f4616d485d5b8e6",
+  "denominators": 231,
+  "modules": [
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch0.lean",
+      "source_sha256": "0dc133269708582e03420f1640ff085a87233ff1d40f2312a86b485bc0e40ead",
+      "olean_sha256": "96e15e930143f6762fbc4177cfe5e5f92a06468ff739fc96a8c87c03bad4fe36",
+      "log_sha256": "67b42af04d590bd26b7de35ccbff3654c23d0f2acbae93ea3e61544f47a71b2a"
+    },
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch1.lean",
+      "source_sha256": "17cf89076b4eee4cdbbf0eadd775cb7898c5e84f4d31d9bf917bb412114c631c",
+      "olean_sha256": "82e060c09874c9edfe89f7c5d4756d2a7a349aeb062d98e61dafb8b4dba6bc3a",
+      "log_sha256": "efc22bbf07c00145c7f72ad9f106f4b6e3e5dcb04b3cf80f52eb7d093a3a1987"
+    },
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch2.lean",
+      "source_sha256": "bddeac6061b95fe3c60327e3aa598fcac20cd71e10cdd0d948c46d2722299143",
+      "olean_sha256": "b4db820e15c87df976fd8e6493769d80b73f337eef09e278503994daa7147775",
+      "log_sha256": "52710a5880bc230a443358ba375ee353ffa6da8affed16a687d9120d8a13ee94"
+    },
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch3.lean",
+      "source_sha256": "52f94da688f7f3d6f3ee5891a02378c5dfffcaeb909a23852ee611d367eb5d0c",
+      "olean_sha256": "981a31ec237021f1ca351c652544cde6605ab6ac2889b4eb63a4534696cdc41f",
+      "log_sha256": "db69938a4a604419155c4b5e4cfc563afe20516b5a8db9f8c1afdac8676e6d92"
+    },
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch4.lean",
+      "source_sha256": "b4ac13151b5bacf51d2f2e6c31f8483e6941c73d46f28d327354c26d5222454e",
+      "olean_sha256": "5cee2a828f79bc5f1ae0648f6fae8b44d5a44e512bbecc3e336f928b60d4976a",
+      "log_sha256": "641e7e07e9dd3f17886be0266b561c6f8ced7c129bc5163d70bc5a0994b05557"
+    },
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch5.lean",
+      "source_sha256": "d2b4af34da1c9c3bc45ed647cc925b9507a92c33300cddf13c57b24d31998efe",
+      "olean_sha256": "8ebf8b6132796a0401e5fb9f54eef3eabc0fbe73c368e7170d6e32a5e2e14169",
+      "log_sha256": "b9caf3aa0630901cc3acb359f9391ef1df452d09be4628973d81da5656968414"
+    },
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch6.lean",
+      "source_sha256": "5cf098190fc57effcf0dc31760ac1f983a80c53edd76d2ec4805ad236b5d1210",
+      "olean_sha256": "e517af291ef44884f9ba9b6b15cb7d92282fadad07f87c48abaa1f4566b7be37",
+      "log_sha256": "32ca232b46a621f3ad60bee518426f1ea647d24a224e3a686d25e391cc9ced16"
+    },
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch7.lean",
+      "source_sha256": "6687968005ac3c301f41719b2c3e80106715d8234b36a0757816922bcaa4b5cb",
+      "olean_sha256": "84ea0a87bb362f0661d2f47bbd635615f2f4411c6822e87fc49ced8bdc25f727",
+      "log_sha256": "7c25cfe25d09d0158fe8e62f898ca66d4b273bea6c48112948964c8762dac3bb"
+    },
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch8.lean",
+      "source_sha256": "f99790ae3e01f34975324630fdbc205371ce976400f9109b6c2cd7fe6f2f830d",
+      "olean_sha256": "8028ccb63dd73a91ee8ac2b05b0fe810260d220898c2c393a921ae3eaa753c32",
+      "log_sha256": "ea24249ba50650828e116ab63be6e8a7ba1d6e997859b43424f56d3d8657ee19"
+    },
+    {
+      "source": "lean/JonesRec/Holonomic/ThirdSourceFluxCoefficientGuards811/Batch9.lean",
+      "source_sha256": "e2f4b7bf339bf72831ddeb19aaba8b45d0522c5293a29b1bf981b8a37c9df005",
+      "olean_sha256": "b0c94d213afde3a6ee406e361047c2dee48c4f6936d59661558c7585b4a8254e",
+      "log_sha256": "f0544b2e42656d491171ccce519f7b79c140ba6d22b2eca5af3b7e44b32580fc"
+    }
+  ],
+  "actual_source_semantics_bound": false
+}

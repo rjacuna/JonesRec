@@ -6166,3 +6166,18 @@ IO, under original6GiB guard; old0-byte shard/86log preserved. It is a single
 step with no automatic6 admission. Minimality now9/87: actual order1class0
 closed; R Frobenius/Bezout endpoints checked but Rabin rewrite still under
 representation repair, so no R irreducibility/final minimality claimed.
+
+Root rehashed the new LoopMatrixAction and ColoredLoopHalfTwist sources,
+oleans and receipts: actual_pairLoop_halfTwist_Vsand proves the genuine
+colored local polynomial on the entire projected boundary space, using
+actual crossing and loop readouts. Reuse the existing TL tensorIso and
+closure preservation plus SixJTensor recoupling; no replacement category
+equivalence is needed. Concrete stored-word binding remains in progress.
+
+All231 flux denominator guards independently rebound to their ten passed
+module logs and compiled artifacts; these guards alone do not prove the
+source transport identity. Actual order1class0 independently rebound to
+all26 split modules and checked System/Inverse prerequisites, with only
+standard axioms. Actual exclusions remain9/87, not final minimality.
+Changed offset5 remains live under the original watchdog; no offset6
+admitted. Lean1.34.0 / solver1.33.0 unchanged; rawAhat Ann still open.
