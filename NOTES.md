@@ -5568,3 +5568,18 @@ FrobeniusSparse helper has passed its expansion and quotient-chain theorem
 audits but initially needed one Int.castRingHom_apply rewrite in its integer
 reduction proof; it remains outside the verified umbrella pending clean build.
 No maturity/version bump is made for these partial8_11 checkpoints.
+
+Sparse continuation after lane release (2026-10-03): modular source
+elimination completed160/239 pivots; exactQQ(v,N) elimination completed64/239.
+Both retain original-row histories and all exact nonzero entries. The
+checkpoint manifest has been refreshed from those hash-bound artifacts.
+The target solves/readback remain pending their complete modular echelon.
+The source agent has reconstructed all579 flux entries from the two common
+primitives and rejected1158 coefficient mutations; source-law binding is
+still a distinct kernel obligation. A second review caught longitude word
+ordering: SkeinA's w*a=b*w convention requires reverse(w)*w*a^-4, not
+w*reverse(w)*a^-4. Sixteen nonabelian finite-field representations distinguish
+the two orders; these checks diagnose the convention and do not prove a
+quantum peripheral identity. The oriented plat writhe4 is also distinct
+from the signed braid sum2. Explicit embedding/framing conversion remains
+necessary even when a correction exponent happens to agree numerically.

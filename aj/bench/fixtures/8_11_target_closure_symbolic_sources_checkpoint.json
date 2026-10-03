@@ -1026,6 +1026,46 @@
         "bytes": 600904
       },
       "remaining_nonzero": 2101
+    },
+    {
+      "start": 112,
+      "end": 128,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step128.sobj",
+        "sha256": "a8771d5e0cf8a6f63114997be9006755aafe328664615a03f2464da2fe8522f9",
+        "bytes": 606455
+      },
+      "remaining_nonzero": 1872
+    },
+    {
+      "start": 128,
+      "end": 144,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step144.sobj",
+        "sha256": "b073e0ea59645746e146d08b2f2570e3c9bd3f81b6ce46306fd9ced593eeea38",
+        "bytes": 610410
+      },
+      "remaining_nonzero": 1619
+    },
+    {
+      "start": 144,
+      "end": 160,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step160.sobj",
+        "sha256": "eb9f5b89f9e54cd7897db91ecb45fb0cf26688a263da9308155125e97fde1cee",
+        "bytes": 619320
+      },
+      "remaining_nonzero": 1347
+    },
+    {
+      "start": 160,
+      "end": 176,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_elimination_step176.sobj",
+        "sha256": "31bf878afd583aba8955fd1fd68257acd8a99ef4c33eb88a9d6014750ae05147",
+        "bytes": 623058
+      },
+      "remaining_nonzero": 1052
     }
   ],
   "characteristic_zero_sparse_elimination": [
@@ -1038,6 +1078,46 @@
         "bytes": 741271
       },
       "remaining_nonzero": 2893
+    },
+    {
+      "start": 16,
+      "end": 32,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step32.sobj",
+        "sha256": "cd384c107727431fd7ecb2c0811b443fc33e3afca6c242ffd1ac3c2fc7da84c5",
+        "bytes": 741672
+      },
+      "remaining_nonzero": 2833
+    },
+    {
+      "start": 32,
+      "end": 48,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step48.sobj",
+        "sha256": "bab7fa62c506208712e6410ab753fd206e6022618f2ca700544048cf80551017",
+        "bytes": 742037
+      },
+      "remaining_nonzero": 2665
+    },
+    {
+      "start": 48,
+      "end": 64,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step64.sobj",
+        "sha256": "c9cfe02eeb41e038f4448252b004346a9156478de368b11b16a2a6623e5fb442",
+        "bytes": 745814
+      },
+      "remaining_nonzero": 2562
+    },
+    {
+      "start": 64,
+      "end": 80,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step80.sobj",
+        "sha256": "8ac199eb7f0b823670706e418edc8ee66b899e9b1e1303ea555c2f088bc8908d",
+        "bytes": 746822
+      },
+      "remaining_nonzero": 2454
     }
   ]
 }
