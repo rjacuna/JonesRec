@@ -1,0 +1,701 @@
+{
+  "status": "actual_color12_all113_coordinate_and_assembly_modules_kernel_checked",
+  "records": [
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate0",
+      "receipt_sha256": "284a1419d4db337ce92f24ccc405ead6b53944e6bf4c174094addbab3b2bc9ac",
+      "source_sha256": "9a02769297948a43bda14b3b2a45d83ed706c46cc34cbeb1511a54ff1c21b0e7",
+      "olean_sha256": "bb058e752d3ef7daf53065314d8f22377e3c66e391b7bacfa2cb69c97063ddf8"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate1",
+      "receipt_sha256": "73b89d2bf522314b1d8397303ace8aa3b20d5edb73daae6b90265b00261a5975",
+      "source_sha256": "67dd105ef7625516afc0c390bcbbc73a961e911b0daaa0e6f6fdff4bb62af4b2",
+      "olean_sha256": "ab70b8932617b0ad9b0f4f73457475046f8263f27d2fece9dae2874b1c9d0ad0"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate2",
+      "receipt_sha256": "9dfd7e35bc142d23bef44b03daf62dc0be69a3a7b2f0d2611266de3c5998d31e",
+      "source_sha256": "5efe4626911807aae6179982396031ecf4645a9c1b9ce1ecf25b86a149a50c87",
+      "olean_sha256": "564eda945e2d2c75d8c1e96b7f18b4730e96b3a158ea31d890b252f578543318"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate3",
+      "receipt_sha256": "ae89b1b96d5bcb235e70c8b9e73a13c6a703928d6acde9b13b3f854e904dd624",
+      "source_sha256": "567e3168da025a3e2ee342c42d178cfe607085e427cea7d489f5895364457a33",
+      "olean_sha256": "4b9cf2263701e8ed969f9f3305b16f60b59759bab9d0ae0208efb2fdaf67e04c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate4",
+      "receipt_sha256": "a3eb2ed06fd68248b6418aa1c997b883e053334acbd57d432b761d5d3d265d11",
+      "source_sha256": "d099b7a5f35a6dada3bb53db3f5fec160fceda93cdce659c8dbe2c9053a5dc2f",
+      "olean_sha256": "dada7fcf48ae96167e63655c2d25ebca604da618f31b24f78a563e26f44dcd5f"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate5",
+      "receipt_sha256": "9830d6c4ee7aaed023bf859a718b76d3672dcf59d216d06e623f7439e9dea3b0",
+      "source_sha256": "84de83e7a304ed4a659705c5e115688a58cdc9097c820ba3285407e6b49b21be",
+      "olean_sha256": "ca5b5e742b961b1b13786c4d9dff091f07de542d1798b06c5697257ca2517bf4"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate6",
+      "receipt_sha256": "55a08511bf184e9e39d4b2d57f66c42fcb667ec7d3730e4aa9641b736e8325f2",
+      "source_sha256": "c042b381a16fc9295038522e0089779e22650711297f6fb0aaa4ee47de4fd6c0",
+      "olean_sha256": "f6e6ac840a59784a2867d5916f32a5e49d440f967a5cbef42f403ae6ce5fb0be"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate7",
+      "receipt_sha256": "7af26a1dd60f6e7cffa886cb0c1b139e25ccbb4e5de7516cc1e96554a739ce7b",
+      "source_sha256": "b17de6d5cae33184ede640116c4fed2df8af0e23005d0370e89af99cde976bcd",
+      "olean_sha256": "00ac57c3f890a7e517cc98febe07929e5f7418fccac118d1541e6126e095db01"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate8",
+      "receipt_sha256": "3700de5c7cc2f36ad193efc79c4306d692f9ceb05014c94df2013f870aab7ea6",
+      "source_sha256": "c560d63243d69eb9bfbfff33fa6c066b3da9536f714f8380a0aeb9c61def3917",
+      "olean_sha256": "1c3b65f863a9a20da965d59d4276e98f0220b6c487463cda00f0b8eabd44e92f"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate9",
+      "receipt_sha256": "6264afd1a3586bb8adb93a8b918de888f28a4298b354f06c78116d58dc284f0d",
+      "source_sha256": "02508a480de70d3fd604a7619e62311dfe4ec22009eda1ec02695687cd9c464f",
+      "olean_sha256": "b8e953dc3933a86f74b888bc38a2be713e3ac923db4846b618deb60cc0c6c2b6"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate10",
+      "receipt_sha256": "608743a993743ff89fc803db33d0ed8d55cd51609c3959f11fbf935e14a3e067",
+      "source_sha256": "1ab042024fff86d5dde1a03cd48e5096547d504dc0d2fab544c4bc2e44414ac3",
+      "olean_sha256": "2e10d31cb0ac7e086c47edd8e8fc62429e9710d0153c5eee7398db09d6b09ef1"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate11",
+      "receipt_sha256": "c2a3a451f62072d5368bec145be0c1129fbca9579417ddb3fdeca8395403455a",
+      "source_sha256": "3b9fae81e619f931913056e0d16eca4174449ff711cdb9656a26f34eb7d18e8d",
+      "olean_sha256": "c2c92677dd5bfd8a88bad99f68c023af69c39718ef05f4cee19faefe66387cfe"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0Coordinate12",
+      "receipt_sha256": "ec085708234dde4c7145d4ba8ac990eb5f734abada13a347bb8264cb6b59bbda",
+      "source_sha256": "ceb1957c82d292da1b30f1e06494bbcdebb117f288eba5c52a7e8dc5cf6097d9",
+      "olean_sha256": "758d280d6f470a2a3874d5e5f1c77ee2c6ba581d7503bb9e8e6fec015869a17a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step0",
+      "receipt_sha256": "a3e5fbbc37c46566295c39034b788804711f6065a434bfdc6740096780c3e340",
+      "source_sha256": "05d77080fa91ed824a51a95a654324e05559efcacbf8bea160f31051db8bfe44",
+      "olean_sha256": "0ab295520a2bd44524c653f397e9970daa5e6a98dd45cc9100893c2fb551823d"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate0",
+      "receipt_sha256": "ddd65146fd75ac5d8a031696867995111c2b910141817a0a04d17c04a42a0b69",
+      "source_sha256": "f7e9649347ef179e5ec622c9f7dd8067cf537f76a88adcf1a884c0e45f057fdf",
+      "olean_sha256": "480615be591d9a4a43b6d8663595f262fe5907c72bfaf6efdc6dec5390205502"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate1",
+      "receipt_sha256": "79aff93d271ad53f4a2ca1e4208ec48c765e5da35ca07d84917dcfc970292147",
+      "source_sha256": "e7e4f99a3c7575d4d4f6bdd7a08765b4c04639330ca6e9b909df44f54e7eaf2b",
+      "olean_sha256": "80e0c8b47ff1b6c470f077563405da17740db2f1e123a648d100f3f06763ed7b"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate2",
+      "receipt_sha256": "96b267b05cddd19df3ff169d1b20ee224e4be195b4b1867d3d4191d0b797eec0",
+      "source_sha256": "082f8c61187487f26244c60fee25c420aea723db9d6ff8f4536b9a68018c2d11",
+      "olean_sha256": "6f43d3093e18d3299a8afbc45cffa6dc022be251d67f1dd6459d7bb1713b5076"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate3",
+      "receipt_sha256": "0a2434a8deeacf6b5814456a54e1e5319b8eabb818fb135e11acfb3106e6a591",
+      "source_sha256": "9c3988671f4988dca0abd1dbc5042c804cf2835e2fee3d0f90440bac632c2fe2",
+      "olean_sha256": "21117eb4c9bf7cc3c41b2823fdb9fe8e0ff9b9e12beaf8b3d7d8af39385da910"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate4",
+      "receipt_sha256": "2a887dc4d333803c3dbc0f10ea3ff26cb9afffe59130b4b246b77322c60e4919",
+      "source_sha256": "94184315d0f3d81a68a3c739abcdc90d60bcde0950edd4bec586eeb67aee0896",
+      "olean_sha256": "63c2e3967435f6517827d35d4740d03ad874f9df61ab1f4c102a47a2f79e16d2"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate5",
+      "receipt_sha256": "5788a070ea5fb7af910d1d51714ae752594eb46e1d788dd4da523f3645030c24",
+      "source_sha256": "ea1010c32a17f57e2e256a4747105d3fc48be387a22339431e9458fdbd9a8542",
+      "olean_sha256": "c0211e68460d74bd6f44a11010a1558c40534ea58f263f9532c4cf435d9208c7"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate6",
+      "receipt_sha256": "ee913bc7a4195e1262fc5dbc34a96eabc59f2af59495e7abcc96ae96ecc3d5a2",
+      "source_sha256": "b3655048ff8b6c84045b14332e25fa8c4ca36223da9476438e0b2e59c3687fd1",
+      "olean_sha256": "83c64fdb20010ef2429a464e8b9d39ceae2a984281aa40624f4768b9f3834b76"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate7",
+      "receipt_sha256": "794e03c43fb7970c475828b99cb43817be4ffa6f12b9a0cbcfb8e10507e8dcf5",
+      "source_sha256": "b57fa460d813b63685da11b33749d19842730b692ac2475137bb0700dcf172c1",
+      "olean_sha256": "c4f64c5a89913bfa8bf6eb203659b6881c64b887bb8adf0529998172d6b76495"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate8",
+      "receipt_sha256": "5d8a9a75492f71eb170ddc71f53344cbde10f529763c37c36cc69d06c7c53fbd",
+      "source_sha256": "6f697ac906c5bb6269647b95a354a99b4f9c38a31ce6b202fbaf29339c4a7271",
+      "olean_sha256": "f883fe98ab81038a86ae9dcfa374dabc3e0ce1d9dde9d013781863a87dbdc678"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate9",
+      "receipt_sha256": "e790933bc9584d2ab79ef08487bd578b2e2713152cfd0038bdf33db6671eacc7",
+      "source_sha256": "cd4190cfc6d4d82fda83fc8e83f2563f88fce8e9b0f87f8b1ca98d779a418663",
+      "olean_sha256": "a166718eadd1cbdd3dc2cf35e4a32768102764acd8367ff2083118e76db1f86f"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate10",
+      "receipt_sha256": "4745979af2aa5acb9e3f23511dbf4bb84392ce3c69236fc679c7f65037cf0af6",
+      "source_sha256": "53458b6de5b64b47a7ce4ae711552f3f6dd2f08371a47c1708a6adcea1f8eaea",
+      "olean_sha256": "5d9941c26cdae5a698440cf031dacc8b20313fe3f0ec3ffb6d3caaba167c31b9"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate11",
+      "receipt_sha256": "07619ebd48f56d73a53772cdd49b5d6562ff4588d94554d66a06d88f580f6703",
+      "source_sha256": "2d042f0c661ee0c4831e7476724af4574393edfc6b22b99c7341c0a8aad97ea4",
+      "olean_sha256": "13e6c0f7662cf14485010fde0a523c0985d9fc7c96f151fca7cc3537b3149749"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1Coordinate12",
+      "receipt_sha256": "1bc099051de0b528182c513c4f9f25b829c8f5fdb705e420d3c7de9f9f845ee4",
+      "source_sha256": "a0a1f7d525f2c47dd323fd0f76c7e9a2e6a08942a11debc19c3ffc74c52c43bf",
+      "olean_sha256": "16bb16bd8ecac6f07a7f4295f399c379fd87c1299635dc841b0eda88d46c89b3"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step1",
+      "receipt_sha256": "1f12a3556af43219e0e98a69f978b7072bd2c0f2d7563cf34ae11745524faeb1",
+      "source_sha256": "51066dac043886f55fe59221f5f9b2852b5949310ec0a64ce0ab815e555a09d1",
+      "olean_sha256": "34c097397e1861339f5ce152e6f536342edc6bb2b199fb638a4d1c90fd5da502"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate0",
+      "receipt_sha256": "ef0baafebe4da2a2084f67606cdf00a817a7a016c2abf3ed5d07e2c925f4cf2e",
+      "source_sha256": "eb283477c49b250af8806cd91adee68ae2889e97ef1c09fdb38e930cbb6eb71c",
+      "olean_sha256": "7ed8a0992e622c5f7f72c11cafa3b7fc5668891fd67e3e8d932e1a27ce17ee9c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate1",
+      "receipt_sha256": "7cc11ec146d25473c2409da167183b2c9f99b969b2412d44d39029c92932a9f9",
+      "source_sha256": "1a6923b979bfbd30fad36911cc462c0dedd7852d8a54425202adfbcff5e8aa1f",
+      "olean_sha256": "56d6124c4d473464a3de2ced510bb3498583200601b2bc19b2736b23f2069a23"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate2",
+      "receipt_sha256": "ecc3151f86d7fba519a5a514989904a6bfd760f9625e981ac0b243f2b352e000",
+      "source_sha256": "e446ba145bb16a8d0e8d302efa8f3e1873a441b6f8cb2a210adb2dd6a8a0b85c",
+      "olean_sha256": "37d896c840f395990cffb0899b8a774bff2443d59db3caff927bd0b582e382fa"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate3",
+      "receipt_sha256": "aeccfe23feaa2fa9849ddb20114c0deaebd92cfbf5ca39317e4426577ff0163a",
+      "source_sha256": "94639a238896f2175b081a8ee4c9e183c76b5273dfd55c4d05f9faa8b4b4b615",
+      "olean_sha256": "11a7053f90724cfb479e59ca17c9fdf99462d39c38546c8215660bdd09ba1f03"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate4",
+      "receipt_sha256": "8df12cd5be40fcd2b439cca06f1b072036720c1dbb907daeaf98e33b61fcfa10",
+      "source_sha256": "da70cc61552b91e48047431e6fff0db7e566eed87462af018b2465cc40d051a3",
+      "olean_sha256": "caabbfb516c805af71cf2103c162732919cd0308e05c3981809c7a1d1ec9da11"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate5",
+      "receipt_sha256": "005d2c312b86829530c479c65a4a02deda67d5ef340938719549f300740b2727",
+      "source_sha256": "f55a12f68f5d53c5a5879767361101fc29095d2a3e8babd317feaf83ec083f82",
+      "olean_sha256": "8b50ceb7a36dd240005a6443670d6dfdc70f7735f42066be536bb85376767862"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate6",
+      "receipt_sha256": "05023c38cf48c326ef15b504a2dc3ba9c20fbe1bf6ced84f4a64849d4345e893",
+      "source_sha256": "c7869a6a68432071ab90a1c3b412f01432875923736fb6d031e38563f77e5a2e",
+      "olean_sha256": "dcb940598af6844c85e712a8870834fad460dc7cfd4f2b010bac36e24448ab90"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate7",
+      "receipt_sha256": "24837a23f1b9fe0fe1d078e82f767c82c4b33d6f88927e14bd3d291e5875c203",
+      "source_sha256": "a93c3fb72345d45a9fad2ad105996c81e7c930258ffa016d8f8fe003e55f0cd4",
+      "olean_sha256": "617031f8311e08f37127ef1ebaffe3c3230aebfb34f14d7d5e29fe6254f322f3"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate8",
+      "receipt_sha256": "fdfcc13e50483cedac602f3f4c068bc257397f3d46be48bee057fd49b5e7aeba",
+      "source_sha256": "56eec7b26f63c404dcfabc6e26cc20338b9c90348205f0193339dd2ed34e3ca5",
+      "olean_sha256": "c4bfb947d79a1a0b806b0ac3ce6e0dbb75d86c86a9d64e798952c786dd49d8fc"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate9",
+      "receipt_sha256": "241d2244779b235b37785372b2c9e4fd7de3ef43db65be5b82fe75a3eb895703",
+      "source_sha256": "2cca5d2fc981297c711b6efdf7b0279b25d7f9718af7250454ccc9903d756979",
+      "olean_sha256": "34120a094285386ff8953be06447cc6c4efef30c065fe6e8705df43b4be51666"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate10",
+      "receipt_sha256": "eb74d6af11d1d0004195e81b2a1a6c907b5e6a514a88477f1bb5dac582341e0a",
+      "source_sha256": "ff21d53243de04eb25f3bae3140bb1c74bc8010ca314c452da356e7b4214a521",
+      "olean_sha256": "a0a4288810405a0287bc803594ec2546a467047ffc7a0a33033d89b0ee2729f3"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate11",
+      "receipt_sha256": "31b74e8fd6edd085593e0b14bcc314ebb53d28a52d5b0ed77cfd16dcca235968",
+      "source_sha256": "5a9149e89001c1c7e2cc6cef8c3e668d89585533b74e0a602999476f5836ea14",
+      "olean_sha256": "6bf217139c8e2aeb84839a8deda09f9cc012ed763e07142c185a3dd92012da83"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2Coordinate12",
+      "receipt_sha256": "a25aa5b7bba8bfb87c28ce6bda8791c1c331ebff98fb94b9bc36a886f448831b",
+      "source_sha256": "334714a9c2b15451cf7aade7b73579104efc76213f0bab15783b8c6e43e6e6ea",
+      "olean_sha256": "abb000900165e8b521d5e61431715bee62a5d6b1a8b11d51038d1865118ba556"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step2",
+      "receipt_sha256": "d459bbbb44ad9bf352e097f25c9373def10ed65d5e7fafd1a07769e744c9288c",
+      "source_sha256": "26b9aac11d0c2296eae0f6f1de2671701b5dc36190f7ef758bc31a1afe6a5422",
+      "olean_sha256": "a8e3085fa86d99d2d69928cd3b52a1d3e6811005bdc339fda68047ccaa77aae8"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate0",
+      "receipt_sha256": "ec140fdc8ed240dc5e6019f5594696c114f9bb6e41fd958cadc19da6d3476b30",
+      "source_sha256": "d93dfd16f1c5d9bb8f99020d584f2e1270026c7af6da05d726a87b9afd560d7e",
+      "olean_sha256": "cd142d8e9fa21d75d9e06d77e79c94f8a1622efb545720e7e9ba4b052270ac81"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate1",
+      "receipt_sha256": "e85a3ca2245e60ad8ceb27d94d90540ed1c7d3ed7e68a558c05ea8ee231272f8",
+      "source_sha256": "6095a747039c508f16a8f1ce7f5da50594fc95f81969795321f8f15608389876",
+      "olean_sha256": "a2eaf8a9ef4caf11503e8e061aad0b7709283841bcc2ab07caeba0fe17e500af"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate2",
+      "receipt_sha256": "643320f670793f3901393d88592339850c8e3062e9360af983f5eff0bdf0615c",
+      "source_sha256": "a3c13eee7d2644703b54f27ef2cd13684327478487c9c92761df8f76f28cb2ed",
+      "olean_sha256": "16b04bc350041dd37a375b9526d37c1c3e80477bd7f5cacdab95ef297fd603df"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate3",
+      "receipt_sha256": "fd4332264ca67b76a383d5864f07a3fe315be73288c5d575e93d9e12e7aa5848",
+      "source_sha256": "26ab60cf7f232a7f68c0cf645d371f6ba193142bd12cc9b955f6d551929bb3ce",
+      "olean_sha256": "dc24f10ca057a2f5e2b7eebdd439088ec49a57f78bb8c7ce10367c7b079768df"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate4",
+      "receipt_sha256": "faa0cb8aa3d320e52984d3039002c64e701a6bb436d974449d014f33adb8a9e4",
+      "source_sha256": "88125ee57b77a0d1c1fce6d043449ed0b3e9f14f46a3da649f782bad1aa945ed",
+      "olean_sha256": "20bc1151811fb1ed7c2cd7fbdd99a782ed92850af355333fcddcf5706051fde7"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate5",
+      "receipt_sha256": "5440f1e85210207a62feb643230b3483a2efdcbd382f995d35c68a662c1b14ae",
+      "source_sha256": "771abd51c383ef7f757d2448f42e0ef626b032fc5373436555b5e658fcbc1e21",
+      "olean_sha256": "2e0ed8733edf8cdcfbd484623cea5be7bf775d7b8613f1f33e8f7c693e5db095"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate6",
+      "receipt_sha256": "0b0fd0adc43afd10651a758c3c24d5c56e4f59d6dbd1305e356eb2353d3e9bcd",
+      "source_sha256": "04e5a858b19212ae9413ac558a809241525fd34f8778a56dd12e2f5f69c4f514",
+      "olean_sha256": "3e80099bb17eb3ecf480b1355c7ac4b7a0885bbb749764e1a548d654adb52a2a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate7",
+      "receipt_sha256": "6d61e6329afa5279361286e5c5d259dc70015b86d1f62361c8f89168ba9e89f8",
+      "source_sha256": "0359f31f087d21f1f81ce7149fe19e8fe4d90f7481c02ca0faaf657aa691225f",
+      "olean_sha256": "e0950056a5d4fb64ee572a7a77b79eabc330886f605e64fc4250b63a8c318783"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate8",
+      "receipt_sha256": "78cb1b6fa1948cb400f59683b2709fb611aeddc9b03f67ca752d780dbfaa088c",
+      "source_sha256": "dc4b85f78b9e8442501cb4d602bc6e47acbbfe9b1dd5e832cb1b4a31cfca29bf",
+      "olean_sha256": "50d16a2654e697db20853cca10bfc736950bf148fc6b2259c27b1099d369c8cd"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate9",
+      "receipt_sha256": "e98a9d826e17da58e6475c0610411d6f734f8deb5e612fc5ffaf7f7f47a0c3cd",
+      "source_sha256": "001ec0881938c205bfc8ab4420dc16cb5ceaa99b3fd539f60f702243f3ec91af",
+      "olean_sha256": "d0bc232ca2a6e339603ca0fe557bc829abaa1fbfde99a02f8bcf249003d7e22f"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate10",
+      "receipt_sha256": "5bd9b167bd039552c540abb62306d18ff184f8b2f9c352168e63ee39677d3c06",
+      "source_sha256": "1757b354651b3a6a8adb05dda8ae2a0579bb45a1eb0cf197465951e9801af44b",
+      "olean_sha256": "f278eb37f26a8b8152d6451449f691965ab7f0796d7d38ab5ae2cf87b6c3bcbf"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate11",
+      "receipt_sha256": "90687d3fb9c06b858648a760125685bb48305a3df22efe74b7d5a2e603e733e0",
+      "source_sha256": "d8a68714f4c648d1b94b1bb50af30482919c1b1bdf0db3b692e1ee5586a594b8",
+      "olean_sha256": "2789302c5de000f01558e29475c175cfbbf83b9327ff319ed62ef9c83c3d3da3"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3Coordinate12",
+      "receipt_sha256": "cdf35c21510fa8ae6b84b1b5dde53d3a8336918106051bdb4ac433b46f0833a6",
+      "source_sha256": "833b21cceaf011090ef28db61fe1ff1ceefeafd80a780501c4082686a5c01fd1",
+      "olean_sha256": "8cfa275faf7bb5e58674255218ec0ec97a0516f95c518652085301039de6077d"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step3",
+      "receipt_sha256": "5dd4e1b3cc11aedd510028e5a8ff3766769d4b2c8921baab8e57171ecc81f21c",
+      "source_sha256": "c38193e3af731e24ca575a1b6d649d416ce576635b6e1341fd272934dd061e4c",
+      "olean_sha256": "b2dc0d93a00da6046fd2318f8281e83d201190ebac701a7cdc59d8b30bf08e48"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate0",
+      "receipt_sha256": "f1e44aa2f304b9e9fe41b1b3d46e8c329544b6fbf63785008fcee05bdec858c6",
+      "source_sha256": "4e6503dec1c11463e571fc0e7a4418c83b347580e19e0caf5b63688688bcf583",
+      "olean_sha256": "f6db186701d97cb1bab280916cadd38a3ff9f76f487a6b94108e3f1800bee2c6"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate1",
+      "receipt_sha256": "3d55f73c1284fde84303699ff4698c83e3767e1a56068ce334115243cdf7cd85",
+      "source_sha256": "c4d4009e44ec23434ca0685c485d12ca5506c0b31534f956067b90f4b9c052de",
+      "olean_sha256": "987690ff51ec157bec2905fbbd35d29fc2476f9a590a0f906b5764a629664a95"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate2",
+      "receipt_sha256": "c2ce26a4c4e11a25a35fcb01dce8b453a0d90a2ae71b4ce80a7988eab7c4d070",
+      "source_sha256": "cd1c61f1caf975365d5f57c65a20177a9edcc5598c282a95b1f079d8ff72b60a",
+      "olean_sha256": "1eadaebfd8d776cf1fc828d71a3bb4c1d0325d1966ad4e6314d65b45a6961889"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate3",
+      "receipt_sha256": "c63daa2d216882453c4f64a4f7314d3d3f4554c08caf1bf5f34952dffeec8f66",
+      "source_sha256": "010a84116f8d79836e83d27353393546186e46a3c126d72c59e578c067908e37",
+      "olean_sha256": "52b4a4d5750afec5f5ed5e03f8e6939f37e14ac2b3d4d240a20c8a5861cd8001"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate4",
+      "receipt_sha256": "edb32ddcc9f52a61974ee955223e0d101a30fa8a4c7f9b6fd6c9bd6be5c91729",
+      "source_sha256": "65ee9089da5b41ac24f5cb1942fe2ba9a05a8f2ac74e041bfcc3e15d5741eb95",
+      "olean_sha256": "4a2381908dfa8fe9153e8f7b0b8982ed273078c07b3ec65b88fae4feba9a8a7c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate5",
+      "receipt_sha256": "43f04f8066610047592dcde5fa269df88980f1fe27c7f9d9d98e522b67e60fb7",
+      "source_sha256": "9775f537f479262c34990a68a8d2de8505668eeb2b8edb5d9b1913e8ca37312e",
+      "olean_sha256": "79c725674546c26f56c03cf463c057d66de2e562e3034d247e3a2bbbdee49bfb"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate6",
+      "receipt_sha256": "b15c4e94b14de2ba0dbaebf1ae43fdc6e798029a60c08317409b49dfbf9c1786",
+      "source_sha256": "cc520d1deda304ff24689d5feede6b268b9f46be02aebcde9891fa1ae393f56d",
+      "olean_sha256": "9e4d3c32243cd42e3112b1b38f9164568c2dc9a368db522def942e61adfcb50c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate7",
+      "receipt_sha256": "6654ff5d410a630acce9e3e19f7ed9f78586a2eab3769756dfc649d50de06baa",
+      "source_sha256": "566271d48973e89bc5beaa2efa13775efa326b50498a9307b74005b01383abe1",
+      "olean_sha256": "862a1277577c292b6a5620fc6dc60bc37daa35f4348f624733836f7a7c4d069a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate8",
+      "receipt_sha256": "147b439bc67eeb63ad05597fd336a66b8a4714d0f82c990e8419b54d8a00382c",
+      "source_sha256": "c00d77d6dcc73d1b636930a1ddb8b62c9456cfb014af9cb772c6bb36f305eb5c",
+      "olean_sha256": "522dfc7adcea782a4e316e073cdfdf7ffc20d78191becf7def252ed068390d7d"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate9",
+      "receipt_sha256": "84e6270686f6d9ffad0983cd39bf7dff05f7da915b7d700eb695a34387f2619a",
+      "source_sha256": "2d8322e9f67601b28a8e4250d4864d617f88323896b7dcb82210f3e0482aabf4",
+      "olean_sha256": "57e94d954316a8811743f95f74d0fac8f19fd3f019e3046861f01f84bdf6f3b1"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate10",
+      "receipt_sha256": "d6df5b68575e93beb81c3bad6e0b73c4286ce2aec6deb9aa79e8a50341d507d6",
+      "source_sha256": "5f0bbfa80b9e9501a335e14c06004b8e1029b9ca506e2c40be7eeb1fbdfa8d66",
+      "olean_sha256": "29bfa4d2cc42be30d42b3eab47edd594d16d5480fc244b9ae1613f60929f17dd"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate11",
+      "receipt_sha256": "dc34332cba904da0582cc8fd241cf9516862a7edd11ae2b09c6a15051563a632",
+      "source_sha256": "0eab5e943e16f3f0d380fb787718846f2f0334217ea493ade5b73d7b9dd812df",
+      "olean_sha256": "1f622c9831ba63bed503c3016f632b1ab5047546900711b0156c45b7207a5f88"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4Coordinate12",
+      "receipt_sha256": "c0c7174f8f455b440c1b0b89b890ae4479666dc5d5eca9f61ed49d0506409758",
+      "source_sha256": "7e4fb94da566f9df267134e416b146a6acd99451df58129d8370b75f798229a0",
+      "olean_sha256": "134cac49a67abf88ced52fd4daef96c808a44e05afc6b03fca20a7b0d51dbad5"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step4",
+      "receipt_sha256": "36ff959c5acf6bb9e645b1878480af521a384340d19db46d85c7f23f3b757674",
+      "source_sha256": "1f1e45c406e502faf293975bab98a61d5087d23058e0d8d2aafacf59b1eb53d7",
+      "olean_sha256": "154cc72d824322dbdae2730ab9e2f2dc35a74affcf0ca2e04ea95072651e2d3a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate0",
+      "receipt_sha256": "68bc8f82c6460680db4f8e7ed9585f72c792f16510d4a5554d200d3f0de90b76",
+      "source_sha256": "eeceb6de8e272e24aa03de2b50320f928f21a2b9e8fc96669c02c525fd64ac5c",
+      "olean_sha256": "52c12ef87cbb6ddb9f940f285d2e0ae555c97b66dce001e03423b9306dfac86c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate1",
+      "receipt_sha256": "fa86b452e20fbc0635b80d63efb58a6e7bbb5db1b1b5ecc93a45f12bf7f63b42",
+      "source_sha256": "ca426fba1f177389264083dae8abdca46724b9a45eff3f4526ec583f8b850841",
+      "olean_sha256": "6c03050770b2508cc175cf7682f8603e30b15190d98c5c96ad3f6b963e562450"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate2",
+      "receipt_sha256": "1872b0e21dbf0670d29236bcf04e99610d158e3a1995cc641a14f6af3e453a4c",
+      "source_sha256": "278be07fa6d104cc9922953fd8705ef29c8b116df2130aeb1f7623e6180eb0c7",
+      "olean_sha256": "017bf02be293702860936606742f5d41fb59e2c48f87ceddd36eff22dfd756a8"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate3",
+      "receipt_sha256": "d9718deb32f1de4821bc5023487131208a9a533bac2491e27f60fae707a331cf",
+      "source_sha256": "8909f5e3a94960137c8221760f0189d148d8db9d05c8a169ae02ad82f49edbf9",
+      "olean_sha256": "74d037b87b5bcb3f9632a52953ed4f65d9f7d2db3eda8c0ac10a46d0b48d0a7f"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate4",
+      "receipt_sha256": "9c77b74f86a2ea1cb01e09bab0d7eb67eb84514c577444c27a52debe4ca577e4",
+      "source_sha256": "da3c198f0b13c6164b9a64cf8a4285c6e2c209802dab20af239631c81f9f8115",
+      "olean_sha256": "3b59221abbd2bb52991144e3ac30d57b768776be7f8fcfc872089ed80ae11c9d"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate5",
+      "receipt_sha256": "3183e17f4f470fd48e18a814b1b8c6531419e58f7ff0dd25ffa196ff29c3e7a2",
+      "source_sha256": "78c46273da49ed168514639e7b70b15b93c1ede633ff15a484344445b8fc1dfc",
+      "olean_sha256": "6f8cfecf907deec4db5a6cfd3a685b89a37a2abe337927aede4b977a5e4c5b8c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate6",
+      "receipt_sha256": "529feb753cc601060c42402f0e1655e63c91833e62fd3b77b1a3daef317131b4",
+      "source_sha256": "59d0a84a381fbbbcce9ceb1f28433bb299e1c286db55363332041adffcefb608",
+      "olean_sha256": "ddf562ff4e3aaf2219d6a767aa1744ea494ba5ebd723c78dcc1c7c1de44bd8a7"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate7",
+      "receipt_sha256": "2771435720e86c0b70808c46d8345f6b7d61b545b7522cd7485ebcfb63cec6a6",
+      "source_sha256": "aad583681da8fa4970ab90d30ad8e917a216652bc0453238d5717866b80ff9e9",
+      "olean_sha256": "c851fd33898d16f9d376c251015a3add5886ceb1f136c7f5dac7b09cd38bcf0f"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate8",
+      "receipt_sha256": "e3c9424e27d84c1222b4dcd4e12d086fee6b72ed3abcad451fbf3348632bcf89",
+      "source_sha256": "c3df5febd982748f645366e9202a91d5d5194a2eb91f71ec3a1985a594043cb7",
+      "olean_sha256": "e920927a83bfe464aec24ba2075583e993bfe17be4ed62da66c95fcfaaef3e1d"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate9",
+      "receipt_sha256": "867aa8af2ed4bd9c8205932f2ca485a0c9add94736f9694fbad06aa712524188",
+      "source_sha256": "04ffe3b5e2c0975fb58ed04511b0cd893e4391a68998548e2b8839ad90069a06",
+      "olean_sha256": "58666968eb7dffff684aac81375d182be35bf8bd3502b059f1297b98e5a3bae6"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate10",
+      "receipt_sha256": "ce4d203f7f8deb96c6c84dff46d0e283b6bcf6d5ded2d9cfd438a5ac0d74b667",
+      "source_sha256": "a1a905c5c45e36ee13b70e48025ff0468cc3958e670ee7ee103ebf72a82e9ecc",
+      "olean_sha256": "06dbd00a9bbe52afde227c69c437e0ad5b09de17708e8f590b3288ec9675347c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate11",
+      "receipt_sha256": "34f9734d5bf3133c3891f3bf85cd35badd271357a73383cfbedade2c7b1b9364",
+      "source_sha256": "820e572e03f7dca6eabe35e5ba1fa9004be02360c9e37d01bf5985481f063186",
+      "olean_sha256": "00d49b908906196dc3001f9e72496cb38fddb99242e5dcae7a8024e70e640ccf"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5Coordinate12",
+      "receipt_sha256": "72ac17ec7523b8f4c62b88063df45b87d3b8aa17f42ee8e2880419048377bc27",
+      "source_sha256": "326f4bad7323c78570bdeb5bfa731dae59baa58daf089f4605206a1fe99c5a7e",
+      "olean_sha256": "a5e9d8aa57e9edde08bc2541432dc3790613db17acd397cb8bfb9307ddcbd145"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step5",
+      "receipt_sha256": "45643d1f8e400003fc543efbe246873700ead0af6369cff57ebdf1da88f5908a",
+      "source_sha256": "ecb6245f0ca3f395abe0600c2e526557a97c7b983131932d4ba2d5b1a7e6f798",
+      "olean_sha256": "d53bcb53274156fcc0ecccdf20cc802c81197fba28cae146ed4ebf6764fc0356"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate0",
+      "receipt_sha256": "701400458b3485bd6f21afae933aa47b2f6e53be2a2448875863267fc0f1b203",
+      "source_sha256": "f5c1edf478b3c29c9d11991a519014e683fcbb93e78d82ed49ac82eb9c663741",
+      "olean_sha256": "5fb7d327aad7b224deb1bd2224619e3ec49ccddf97971a5a23c72812115e5981"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate1",
+      "receipt_sha256": "0744ddedfac3c1491e1bf30bd5528f1f8eeaf2877a9c5e31a372d02838475d8c",
+      "source_sha256": "0135af97443222e81edeee0c3af4bf13913ecfa3c3808be4f3531b0eab7d5d80",
+      "olean_sha256": "2b209ff08a9e8db0cb878490d3a5298006c0744732ea0aa2bb95130a917921be"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate2",
+      "receipt_sha256": "6d042b4cad77322db3b41911a4bcb0ce555926a3abd0890b8d2c7a52070db0ae",
+      "source_sha256": "e47e5aa3f259b3a0a5be6cae6d7dd60c15f6845981252716e1ac335edab7bd3a",
+      "olean_sha256": "639503c6d357979bbc9432c19f56406c58f0a0d63740fa7c08a4eac267303396"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate3",
+      "receipt_sha256": "ffa9d376595394ca573ec9eb31e4b347a1f862d9ba01a0e8a9d6c25faa51157a",
+      "source_sha256": "bdb29791726d27c789c9dd6f387c3d4e4e142b9d57b522995b3406254488bc78",
+      "olean_sha256": "9bdde84441ccb8dfb43c87a87c69f469d561bf6ea2c0aca3133cc75f053c826a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate4",
+      "receipt_sha256": "bb812234c7184f782814f4e73125a336e0a38746511b2dd3bb816321f6abc20e",
+      "source_sha256": "008d2a0d1e9546c7f6ecbac6218b5801bd02b84bc1b75f30c8afda4b2f479a03",
+      "olean_sha256": "0db83298695e9530de2862f3aa21a6097dbe41d3062f8130f303157fc99ad337"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate5",
+      "receipt_sha256": "985bfae790d44505df322527d61eb535684a5b3e75dbd146b10f75337334590a",
+      "source_sha256": "d2d6592a6e9f789848cd81987651e62050349e4aeb27e22ea827e4444d40cc9d",
+      "olean_sha256": "3f84d374fffa8fb08599322f4e4114ddf232006207a8b61c591762ea944fdfbb"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate6",
+      "receipt_sha256": "2b99fabdfa499bc755de738c610edee3e78d6899c53c1d9ec6c7706b6c51773b",
+      "source_sha256": "d314668ca0932417ea44c0be2587d16fa5f7f672c2a0f27df410d113bbe30868",
+      "olean_sha256": "0d1a7b2f85ca2c058344d412caa0049d1fe2eaaab6a12a0c344a113a9dc3ece7"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate7",
+      "receipt_sha256": "9f10c5a1725454bf24cbd03e80e59a4f00dfa71c6a3f7aeab9f0d344facbdbd7",
+      "source_sha256": "c8d9a43f2d6ff74acea8b065305f4f7a4ff01f3e66b253130b47d4c359f5335a",
+      "olean_sha256": "7349372aa8b2e65db4480beb79303c82514a291004a06c23ce9c7d85580aaeeb"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate8",
+      "receipt_sha256": "2f054d83c8414c816c56c4ba9686ccab315248b7c9897f1fe2d2865af2d01bb0",
+      "source_sha256": "4eeffaf1c4248e8496c2cfd35334681c7ad930e77bfb18c7046d4d6fd9e53a53",
+      "olean_sha256": "893eba47417315abeac3eecf8c313d091355a7316c5c4b451614f38f5507f6a8"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate9",
+      "receipt_sha256": "0b21c69dac5993cbb12b754d0ecf3f83b6df034be4b6926ceabdcce8761f9dca",
+      "source_sha256": "774921cf010dcecae3ead625a292b80d98730a4600b65dc1805cd3f3998b960e",
+      "olean_sha256": "1da8054128b472991bc42c45a2d496bc068ad91589bdb98861e23507a3ce182a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate10",
+      "receipt_sha256": "7bd109279b9495f1e37652e9a2cb3e4aaa91a189d2cf84280fb441d7f77e582a",
+      "source_sha256": "15928c24bc5ae322476ec1f0a189c2cc9108a277df50fb0bd910525da47fa190",
+      "olean_sha256": "b883217bf6edb1363ccb6fbcdcfcfa79d242bdc91e56b1187e27c67a5b6b1d66"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate11",
+      "receipt_sha256": "29109d4db04e47b28e7a681ccc01b6bf51f6bdff108eb0b625c8240520a7a809",
+      "source_sha256": "84fda6c3fe974adfcfc2acfdf70b6200a795b52c24c24338082ab860686f8ded",
+      "olean_sha256": "1305ca1e701be25fd26e4ea20c425072dcbe2cefd777928ca22ebc5c2565d895"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6Coordinate12",
+      "receipt_sha256": "448767f563790e28dcc7b410c585a52e27c47ed1ae81832c9843fbb682f3c38f",
+      "source_sha256": "b4a7c496cae930552340a35a04527f9bf2f0175cbef9ed1eaa4435acb8179e6b",
+      "olean_sha256": "bd2fd7bccc63cd00967c03c8c159072b4c8a2561875ef480d4452eb97c2805e2"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step6",
+      "receipt_sha256": "b49c297b79e5f97712d22a1598a811413e1bc29ab85bea6cbf1d8923a17959d9",
+      "source_sha256": "b9d74062dfa6cc64cd50b295056b3533d1afac7b4bb5d0b28136e5ba0a67826c",
+      "olean_sha256": "f325425f4e3962bc3eb9b4e3cdf501d4d1a8886dc14e8f93dff6b695ed23b844"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate0",
+      "receipt_sha256": "53a7897d57e7f87c6a7de6eb21cc0a8a5cd7bcb14ae730128afbab8c945ed3bf",
+      "source_sha256": "42ea9a878bb95b08594b352804f972f24668f9a473a40acd7d85437c0bde1ad6",
+      "olean_sha256": "d6222da4de8c44a200f2b3463eef7e3c75a9090090e4a80e650e788b13673984"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate1",
+      "receipt_sha256": "7ad9e4dfd6417392190d1fdeadb0a2ddfde7c5d798abe393c8410b57284721c1",
+      "source_sha256": "9b7bcf84d6bdb68d0d38f40b86ca9979f59d9f298f010c0eab0a8d61e0fb4e03",
+      "olean_sha256": "8cd6234e4470be86511bbe6193aae9e40cf92dfb30eb4d5fc651354117a3fadd"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate2",
+      "receipt_sha256": "20c58ef3226da38fb2594577ad4260474ffe4173e87d725d7b2589f28a544a75",
+      "source_sha256": "f1d1588d407db60129ad61fffaa8ee1fae70ef7d71a27a07a40dc8fd03bfb48f",
+      "olean_sha256": "a586a5751677feeb792c35f8750c5e7621b63989c11cb74b6c7fd5bcff1d10a5"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate3",
+      "receipt_sha256": "7b45d24562f9007906b78a062c290ba37459c00b28c5277d00d74d6d26ad9c58",
+      "source_sha256": "d943f94a368cfbaf4fda555e398536fd2116a33ccd953f436a692374b572723a",
+      "olean_sha256": "bc12be752c981da5600f34c86d7a903211c1e71b1d894dd6551f9e154be5f8dd"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate4",
+      "receipt_sha256": "90816a0085b3f6e75cde870dd0f0713e139ea4d7711d936d59295eada0718d2c",
+      "source_sha256": "c1a840c95698388a529e63fd8f5909bd752b09d913b004f8e2d1a9e49fa26df8",
+      "olean_sha256": "c6207b59139543798730c786f220990c08c3d9078cecb55c8ded29998fe82794"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate5",
+      "receipt_sha256": "4d6257de6e5209018cdac11f40ec9d6d65232b961f9f72d5be9ca080d128569b",
+      "source_sha256": "74c74ca68881c2f053d62bb0af1b501595019517f51755647681862f13a5c0ce",
+      "olean_sha256": "899fe97140b729c1581c2828e0254a09d3768776247f16b3b116c05cbe40261b"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate6",
+      "receipt_sha256": "85b37934de4448c4a9ddcea57890615bed5db1232cfeacb3582f7720f25751eb",
+      "source_sha256": "228d41ad09b8ae3430f82b630d5889e97ae52bf53d0a1edc0aa6ee9b813a663a",
+      "olean_sha256": "9408798e6291300f9d4cbcd5f9e14f9d51fd3288c2e9148846c2b067a0c08eab"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate7",
+      "receipt_sha256": "ddc5ec1746fd6127d4782d68b6be9aad39e6a2fc08646c8b88fda242aee6720c",
+      "source_sha256": "47dc97b595888bd1bccd743f6ddc50d339ed19cac00071ebd8a5c6b01cc9ac3f",
+      "olean_sha256": "e339494680c14c070f8e32178061ee467b27d3ec4a94981fd1329b8638d02b82"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate8",
+      "receipt_sha256": "1ef575729f0a2272e5dabded6756b3349ed266b75caae336aee952b5abcb1326",
+      "source_sha256": "8f7df2508be3352bfd8c152f1f1a10e94f239152caed91155ef98f31b17b3430",
+      "olean_sha256": "a01c7d2a0102c72bf6cd7ac9650228b2dd06ab5d9553a196ddfeb5665d28443a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate9",
+      "receipt_sha256": "98fd4f2f95263d79ccf7b2f2bc3492d1d47cf1663038e6c4aad8f755b90f4c41",
+      "source_sha256": "856b7522e698b52c18922a6a23184c879f52dd67b79000633c7aa9c0b9c1be32",
+      "olean_sha256": "4e47454ed68686d6cfe7ac8090037ca79c035b37beb433335c06a6f8ef3cac7c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate10",
+      "receipt_sha256": "667baa7416ed6e3fb595a3e863eb45b6bed03835d1eea909da7669ed74df9213",
+      "source_sha256": "646c84afcf399cdf46e85500c873fdeeecddb3b4bac1b9e618b40cbe5e04f247",
+      "olean_sha256": "672e06ee521a3ca14e8d81a2d6cc327ed8bc60dccbc308a679a0defa04764d28"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate11",
+      "receipt_sha256": "47deb48f1abdaec6959f9eb3da0ab61eb2f9b262bdfc3f0244cbd4d20ac30067",
+      "source_sha256": "b2a100a2e3cba4758bdbf8208bbc9a41b1902be1a34fa7af8e27b9a4eeec57ec",
+      "olean_sha256": "5e50b0c8874a81d5e75ed4ad0bf652d7acbd71c5cb60b37f447016d4dcf3010b"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7Coordinate12",
+      "receipt_sha256": "eec96aba3f4942dc852ae54a758e676983973f7411e9f6bd6fb12db855d16fb0",
+      "source_sha256": "32eb5c074f3437d55f1f1adbd2d3c1cd2e2b6aa7780aac9828494714d26d60f3",
+      "olean_sha256": "5ffb90dcdb8f75907b21dfb5f90d56f60f79aebef50a0f503a4c039056524bc3"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Step7",
+      "receipt_sha256": "8fc8542ffa615958d1d02a9b4f888862bbb4a5159ed89edef7c2ab5461fbc4bf",
+      "source_sha256": "e8964e23840896601567927f488c26cd5c9acd773c822a54506320152e13c731",
+      "olean_sha256": "17e716c1fd356c0caadbc94bb83b39dc79bab5df7c956d9beb77730610122c68"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.Jones113Color12Coordinates.Actual",
+      "receipt_sha256": "ae714f6301d869582f4d467f99512b45876bb375eb87a17376d040d1754281c4",
+      "source_sha256": "576b0f438ab38b840c09dcb197e33067ada32caf6c48b4dd47d72af3a00e7739",
+      "olean_sha256": "65500995c5d662e1e393cd7bc06a0af6b4eb8077f483963c64e6f8bb94995efd"
+    }
+  ],
+  "actual_engine_value": 106,
+  "maximum_physical_footprint_bytes": 1526911512,
+  "sample_colors_completed": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "ann_all_proved": false
+}

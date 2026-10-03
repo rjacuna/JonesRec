@@ -6990,3 +6990,11 @@ rewrite, not a Lean or exterior zero certificate; generators are stillabsent.
 The fixed-color38-node vacuum relation has no proved mixed-color seam image.
 Source/skein agents are coordinating on the existing physical raising
 representation instead of assuming that missing embedding.
+
+Color12 is fully checked: all113 coordinate/assembly modules passed the
+serial guarded kernel controller, including actual final engine value106.
+Root rehashed every source/manifest/output/log/receipt and standard-only
+concrete audit. Colors0..12 are now all actual-source kernel certificates.
+The coordinate split resolves the failed whole transition without changing
+operations or raising the cap. The concrete residual22 theorem is nowqueued;
+no all-index annihilation follows from these finite values.
