@@ -6977,3 +6977,16 @@ all26 successful source/manifest/output/log records perclass and both concrete
 standard-only class_excluded endpoints. All9 raw-order1 classes now have
 actual exclusions. Overall18/87 are complete;69 remaining plus finite
 coverage, exactdivision, actual residual and the final theorem stayopen.
+
+Exact factored raw13 peripheral target now exists (23,346compressedbytes):
+C*P_S=sum_d a_d H^d, H=lambda*mu+b*lambda, with14 checked clearing/power
+identities in a separate Laurent Ore replay and a hash-bound convention map
+for all457100 rawterms. Root rehashed the unchanged raw input, artifact and
+both completed guarded logs. The replay rejected14 prefactor mutations and
+reversed meridian/longitude order. It also caught the initial checker placing
+the clearing factor to the right ofH^d, which incorrectly shifts it: the
+correct identity uses left multiplication. This is an untrusted exact target
+rewrite, not a Lean or exterior zero certificate; generators are stillabsent.
+The fixed-color38-node vacuum relation has no proved mixed-color seam image.
+Source/skein agents are coordinating on the existing physical raising
+representation instead of assuming that missing embedding.

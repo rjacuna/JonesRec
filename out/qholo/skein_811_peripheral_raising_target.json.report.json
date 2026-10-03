@@ -1,0 +1,10 @@
+{
+  "Ann_proved": false,
+  "artifact": "out/qholo/skein_811_peripheral_raising_target.json.gz",
+  "bytes": 23346,
+  "clearing_terms": 658,
+  "exact_order_checks": 14,
+  "raw_rows_replayed": 457100,
+  "scope": "Exact ordered peripheral target rewrite only; no exterior zero certificate",
+  "sha256": "96134a060934faae0a2fe6b2d91ad9fc00d2a3ff492b4a193d42d25e77e2b599"
+}
