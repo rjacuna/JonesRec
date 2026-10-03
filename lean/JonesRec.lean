@@ -441,6 +441,8 @@ import JonesRec.Holonomic.Boundary13Face811
 import JonesRec.Holonomic.Boundary13LedgerPilot811
 import JonesRec.Holonomic.TensorQuotientLift
 import JonesRec.Holonomic.Boundary13Tensor811
+import JonesRec.Holonomic.QuotientRangeAssembly
+import JonesRec.Holonomic.NegativeFace811
 import JonesRec.Recon.LaurentOperatorPayload
 import JonesRec.Holonomic.OrderedColorSource811
 import JonesRec.Holonomic.ChannelTensorProduct

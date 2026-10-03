@@ -3671,3 +3671,36 @@ premise is supplied. Separate parent-pole and mixed-curvature audits did not
 repair the free-state target, so another arbitrary pole-radius increase is
 not the next step. Full physical source bindings and aggregate cancellation
 remain required.
+
+### Exact lower-face source and growing-range assembly (2026-10-03)
+
+NegativeFace811 now proves directly from the defining finite sum that
+TwoIndexChannel.source(false,v,n,0,k) equals
+(-1)^n v^(k+1-(n+1)^2) qfac(v,n+k+1) rf(v,n-k), for every n,k and generic v.
+Its primitive is -(-1)^j v^(k+1-j^2) qfac(v,j+k) rf(v,j-k-1).
+The q-integer balance identity, factorial recurrence and global reciprocal-
+factorial recurrence prove the difference identity even on the support edges;
+Mathlib's finite telescoping sum proves the formula. Symmetry binds it to the
+actual first-index lower face. No guessed output recurrence is involved.
+
+The zero extension outside k<=n is retained, and state_lower_face keeps both
+the closed source value and the actual top summand at n+1. In particular,
+zero of the source beyond its support does not justify erasing its top state
+or extending a top/source ratio across k=n+1. The guarded sixteen-to-eight
+lower-source embedding is a separate next step. Positive first-index zero
+also has a quadratic-exponential primitive rather than the constant state
+[1,0]; its two components remain in the lower source.
+
+QuotientRangeAssembly proves exact summation of a local source quotient law
+over a fixed or growing interval, preserving both flux endpoints, every point
+defect, and all new cells. Later color transports act on earlier corrections,
+with their original order. Three regressions detect a discarded endpoint, a
+discarded newborn cell, and an untransported earlier correction. These generic
+lemmas use additive homomorphisms and no sequence-annihilation premise.
+
+Fifteen fresh imported audits use only standard axioms; the umbrella passes
+9212 jobs. The tracked checkpoint binds both modules to their literal hashes.
+The solver's direct-source replay uses lower8 and seven birth modules with
+dimensions4,4,4,2,1,2,1. Their full raw target assembly passes guarded finite
+fibers, retaining nonzero individual strata. Kernel bindings for these
+baseline modules and their coupled symbolic cancellation remain open.
