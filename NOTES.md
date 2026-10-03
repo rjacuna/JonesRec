@@ -6529,3 +6529,17 @@ in offset6_completed_born_stage_shards_root_checkpoint.json. The current
 job is still live under the unchanged watchdog. This saves recoverable
 producer state; born reduction, final1319coordinate symbolic-N readback,
 full output, and any Ann theorem remain unfinished.
+
+### 8_11 offset6 final sharded pullback completed (2026-10-04)
+
+The changed normalized-born/sparse-shift/sharded-output producer completed
+under guard 2e551639-4e03-4eff-a767-8129f54834ec with exit 0. Its exact
+QQ(v,N) readback covers all 1,319 coordinates, retains the original flux
+recipes, and reports 916 nonzero coordinates. Root independently rehashed
+all 1,694 output shards (51,158,699 compressed bytes), the output manifest
+(f324046a1db4c54262306cd2219cd0f39e55bf7575e47628815abb0fa06aab60),
+and all three original inputs. The separate final-output checkpoint and
+finished guard status preserve this evidence. This is an untrusted exact
+producer result; ann_all_proved remains false. No automatic offset7 is
+authorized by this checkpoint: first test the changed 87-core action
+backend independently to avoid repeating the 174-dimensional work.
