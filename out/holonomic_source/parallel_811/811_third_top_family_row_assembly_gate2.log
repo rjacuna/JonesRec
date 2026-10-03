@@ -1,0 +1,22 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.5c1e4958-a3ee-4842-9f18-c253dd8c700d.status.json
+JonesRec/Holonomic/ThirdSourceTensorTopFamilyAssembly811.lean:15:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorTopFamilyAssembly811.linear_even_binding`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/ThirdSourceTensorTopFamilyAssembly811.lean:17:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorTopFamilyAssembly811.zero_even_binding`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'JonesRec.Holonomic.ThirdSourceTensorTopFamilyAssembly811.linear_even_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorTopFamilyAssembly811.zero_even_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorTopFamilyAssembly811.actual_coefficient_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

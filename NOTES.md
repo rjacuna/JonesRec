@@ -7424,3 +7424,15 @@ literal class aliases and20 actual class2 source reducers are integrated
 in the verified umbrella. One serialized compiled-o Lean process passed
 exit0; durable log/source/olean/terminal guard retained. Final annihilation
 and complete minimality remain open.
+
+All six inverse-inner-index residue families2/3/7/8/9/10 now have full
+actual finite-source identities. Root audited13 standard-only endpoints
+and20 source/compiled/log/receipt pins over representative and generic
+assemblies. Whole22-coordinate rows include20 structural zero columns;
+selected moments are explicit sums over actual serializedSource44 slices.
+Both true contracted upper and actual lower flux faces are retained in
+primitiveBoundary. Domain remains k3<n, both two-state leaves, all n.
+Final finite modules disable autoImplicit; the initial unparenthesized sum
+notation bug was corrected before checkpoint. No source-law or Ann premise.
+This closes six finite primitive families, not full174 color transport,
+source-bank closure or final annihilation.

@@ -1,0 +1,37 @@
+{
+  "exit_code": 0,
+  "actual_residue_family": 2,
+  "full22_coefficient_row_checked": true,
+  "allNat_source_identity": "all n,k3 with k3<n; all two-state leaves e",
+  "theorems": [
+    "ThirdSourceTensorCoreFinite811.actual_finite",
+    "ThirdSourceTensorTopFamilySupport811.actual_scalar_family",
+    "ThirdSourceTensorTopFamilyAssembly811.actual_coefficient_row",
+    "ThirdSourceTensorTopFamilyFinite811.actual_finite_residue"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_source": "ThirdEndpointSource811.serializedSource44 via sourceSlice",
+  "original_faces_retained": "primitiveBoundary is contracted actual upper minus actual lower flux",
+  "autoImplicit_disabled_in_final_finite_source": true,
+  "source_law_or_ann_premises": false,
+  "all_six_families_complete": false,
+  "ann_all_proved": false,
+  "files": {
+    "/tmp/811_third_core_actual_finite_gate2.log": "508f1f214cd8aa985d2bf5d962759e3381f76fd3d237e03cc13aefcac98d0a02",
+    "/tmp/811_third_top_family_support_gate.log": "80b7aa5804be20a99baf04d8f3e6f0f183aa664c517f08b6a865450ebd009672",
+    "/tmp/811_third_top_family_row_assembly_gate2.log": "6226cb61a4b67772a9e77bc3f7d8b6222acf81f376861d146faf19eb43d2ecd0",
+    "/tmp/811_third_top_family_finite_gate3.log": "9a46629937413feb165f97ab15965614d2c693baf3e1cac521027f59b96242f4",
+    "lean/JonesRec/Holonomic/ThirdSourceTensorCoreFinite811.lean": "b8bf3c410b4de9f0f42f5db0186d6182c752f009ad97aa4ffbc0bcc604ba5d8b",
+    "lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilySupport811.lean": "62136d67b4dde9096418c73e0dc8ed5bcbf3a6215c4f2382a11c42f9b0884f12",
+    "lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilyAssembly811.lean": "c7498179b636dec5623a2a7afca507ce1e754bd61d3b3c5b06e88bd95179c2b8",
+    "lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilyFinite811.lean": "a63e9422a47221c70635366f6dbd54a95622f405721b52a742c129ea7d136a66",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorCoreFinite811.olean": "083150d352cba05c6da92ed9a602a6776d508ca99fb2bd4ae4b7a59e2754f8fc",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilySupport811.olean": "89768e4499e4950142111cf22de5346798a7e69d338f1259d6513cd4ea308c69",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilyAssembly811.olean": "d4e558e6e860bc7b247337527bf1258d5299e478169aa120ce5a5ff831a331e7",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorTopFamilyFinite811.olean": "e522b62f60f165adc5506d2cb8123e77ac548255c67561894bfea234d86a8ae6"
+  }
+}
