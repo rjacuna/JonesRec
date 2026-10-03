@@ -5500,3 +5500,13 @@ action must NOT be substituted into every boundary-algebra word. Deriving
 vacuum actions geometrically and extending by commutators is the current
 compressed route; algebra compatibility alone does not identify the actual
 boundary curve or its framing. Both final8_11 theorems remain open.
+
+All-five shared minimality coverage checkpoint (2026-10-03): actual orders
+1,2,3,11,12 now have completed kernel coverage receipts under
+out/mincert/8_11_kernel_coverage. Root independently rehashed each saved
+Lean source and log and checked exactly one source_coverage axiom audit
+using only propext, Classical.choice and Quot.sound. These establish the
+shared class/edge/degree/dual coverage, not orbit irreducibility/window facts
+or any of the remaining87 per-class arithmetic exclusions. Modular sparse
+source elimination also completed64 of239 pivots, with24 exact rational
+scalar updates in the latest checkpoint. This is still not target closure.
