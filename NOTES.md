@@ -6649,3 +6649,14 @@ The saved checkpoint labels the arithmetic untrusted and the final
 kernel residual check pending. The original live offset7 and sample
 controller handles were revalidated; they are neither restarted nor
 declared complete because their logs are quiet.
+
+### Offset7 first long stage is the color action (2026-10-04)
+
+Source inspection identifies the current first long flat174 product as
+ActualFiber.step's weighted*self.C color action (line249), preceding the
+source-M actions. Tensor174RowAction deliberately identity-matches only
+the independently bound immutable self.M, so C uses the verified full
+fallback. This is correct behavior, not a failed source binding, but it
+explains why the M optimization does not accelerate this initial stage.
+The source agent is inspecting C for a separately auditable block
+representation; live producer/helper sources are frozen and unchanged.
