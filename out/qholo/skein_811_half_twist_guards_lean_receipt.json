@@ -1,0 +1,37 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.HalfTwistGuards"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.a65edad3-3bea-46d5-bff9-2cf8846dd5a3.status.json",
+  "guard_status_data": {
+    "guardian_pid": 57279,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 967509000,
+    "physical_footprint_bytes": 0,
+    "pid": 57278,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791049351.602474
+  },
+  "individual_lean_exit": 0,
+  "oleans": [
+    {
+      "bytes": 151864,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/HalfTwistGuards.olean",
+      "sha256": "a8f0eb71eec8e3d994316fc7e0ec7b6f0b1e5a6e825679161b20c2ca5d18b698"
+    }
+  ],
+  "schema": "skein-811-half_twist_guards-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 1302,
+      "path": "lean/JonesRec/Skein/HalfTwistGuards.lean",
+      "sha256": "9716ecd222fa93061ed492b67f228b37ada4f4123dc8fe80fd76a60eb3fda0da"
+    }
+  ],
+  "standard_axioms_only": true
+}

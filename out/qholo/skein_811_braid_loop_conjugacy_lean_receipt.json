@@ -1,0 +1,37 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.BraidLoopConjugacy"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.72bca454-b4a9-472f-a55e-49b52e6e80ff.status.json",
+  "guard_status_data": {
+    "guardian_pid": 59589,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 393490760,
+    "physical_footprint_bytes": 0,
+    "pid": 59588,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791049471.921773
+  },
+  "individual_lean_exit": 0,
+  "oleans": [
+    {
+      "bytes": 85664,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/BraidLoopConjugacy.olean",
+      "sha256": "12d8c9d077acf1f2ea4742728aa1f1254a01b602475f8193cfd5665f99c984fe"
+    }
+  ],
+  "schema": "skein-811-braid_loop_conjugacy-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 2450,
+      "path": "lean/JonesRec/Skein/BraidLoopConjugacy.lean",
+      "sha256": "4539daa10cd49207143b18b0dc178bb9ee13cfa1dd8b67214e78ad62a9436840"
+    }
+  ],
+  "standard_axioms_only": true
+}

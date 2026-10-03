@@ -625,3 +625,7 @@ import JonesRec.Holonomic.BornDiagonalAssembly811
 import JonesRec.Holonomic.PhysicalCoupledColorDecomposition811
 import JonesRec.Holonomic.PhysicalSecondScalarAssembly811
 import JonesRec.Holonomic.PhysicalJonesColorAssembly811
+import JonesRec.Skein.EvenChannelTwist
+import JonesRec.Ore.Sys.SourceReductionRows
+import JonesRec.Holonomic.ThirdSourceCanonicalFlux811
+import JonesRec.Holonomic.ThirdSourceFluxLiteralPilot811

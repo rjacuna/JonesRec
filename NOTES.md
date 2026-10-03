@@ -6106,3 +6106,29 @@ derived from actual loop/crossing spectra, conjugated inputs are separately
 proved to remain in Vsand, then actual polynomial Yang-Baxter conjugacy is
 applied. No candidate loop relation or Ann premise found. Source remains
 unverified pending agent's prerequisite/build gates; do not count as theorem.
+
+Symbolic source elimination COMPLETED239/239 with zero remaining nonzero
+entries; root rehashed all input/artifact chains for236/239. This completes
+the exact elimination producer, not symbolic target closure or Lean Ann.
+Normalized right solve passed QQ(v,N), singular and mutation tests; flat
+normalized accumulation passed20 checks. Actual saved offset1 replay passed
+all1319 row and370 original recipe coordinates, with a mutation rejected.
+Umbrella including the earlier flux/twist/source-row modules passed10098jobs.
+
+Offset5 old representation guard stopped86 at6,577,857,656-byte physical
+footprint during Sage.save; its _writing.sobj is0 bytes, not recoverable.
+All logs/shard preserved. Admission coordinator resumed solely to collect86
+and stopped at its existing exit-code gate. No unchanged retry. Sage local
+persist code confirms full pickle buffer plus compressed buffer construction.
+Prepared streaming Sage-compatible zlib writer and disk-spooled unpickler;
+initial roundtrip/mutation/immutable-save tests passed; larger-frame and
+legacy-format compatibility test is queued before the changed retry.
+
+Root independently verified source/olean bindings for LoopRacah,
+HalfTwistGuards, PeripheralColorConvention, EvenChannelSpectrum,
+BraidLoopConjugacy and ColoredBraidInvariant; all standard-only, individual
+modules passed (LoopRacah batch later failed at a different module). Actual
+all-color meridian convention Q=A^4 M^-2 accounts for J(n+1); geometric
+longitude remains symmetrized color-shift action, not assumed equal to E.
+Physical half-twist/DAG binding and preferred-longitude framing still open.
+Versions unchanged; rawAhat Ann and minimality still unproved.

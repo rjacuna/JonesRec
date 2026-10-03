@@ -1,0 +1,37 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.EvenChannelSpectrum"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.e9b27a88-9c49-443f-bd91-0e9331b4c424.status.json",
+  "guard_status_data": {
+    "guardian_pid": 57985,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 990053648,
+    "physical_footprint_bytes": 0,
+    "pid": 57984,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791049373.881591
+  },
+  "individual_lean_exit": 0,
+  "oleans": [
+    {
+      "bytes": 279448,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/EvenChannelSpectrum.olean",
+      "sha256": "8c79d3154718872140da80edb06bfe3fa52ee4b623b1235cde5b3cd68c4bd4f1"
+    }
+  ],
+  "schema": "skein-811-even_channel_spectrum-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 1777,
+      "path": "lean/JonesRec/Skein/EvenChannelSpectrum.lean",
+      "sha256": "17ae166e9208fb6f5672735a9908dd051e808efce1b6fd662e95e07d42c79f18"
+    }
+  ],
+  "standard_axioms_only": true
+}
