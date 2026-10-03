@@ -1,0 +1,14 @@
+{
+  "status": "source_incidence_audit_against_kernel_checked_masks",
+  "packet_sha256": "b5bc2bee947bd0fc87916336fce5b3e5cb35d969b64b4bcf749f3e5d2ad9036a",
+  "scalar_support_source_sha256": "60a24554361926285c9da813dbf59d2a368f12cfad54bab4e9b2e37cc8f5abbd",
+  "lower_support_source_sha256": "3063d8d3b8df8fbef3ac27330fb7e86d4dfce72ca34c4ee8aed2430a969c2b3e",
+  "omitted_canonical_summands": 2881,
+  "scalar_mask_summands": 2700,
+  "lower_leaf_summands": 1243,
+  "union_summands": 2881,
+  "remaining_canonical_summands": 0,
+  "mask_lemmas_kernel_checked": true,
+  "concrete_finite_index_assembly_kernel_checked": false,
+  "ann_all_proved": false
+}

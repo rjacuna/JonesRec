@@ -6745,3 +6745,14 @@ twelve concurrent Lean children each used about0.5GB. Its failed log/status
 are preserved. The replacement is one guarded `lake env lean JonesRec.lean`
 process; missing dependency outputs must be repaired through scoped gates,
 not another automatic broad rebuild. No failed umbrella result is counted.
+
+### Scalar support mask checked (2026-10-04)
+
+The repaired ScalarSupport811 gate passed with standard axioms only and
+watchdog exit0. Root parsed the actual checked11-by11 Boolean source mask
+and independently compared each coordinate's omitted summand count with
+the union of scalar-off-support and lower-leaf zeros: all2881 canonical
+omissions are covered (2700 scalar,1243 lower-leaf, with overlap). Both
+structural lemma sources are kernel-checked; compiled outputs and their
+concrete finite-index assembly remain separate pending gates. This does
+not yet prove the full22-family source identity or annihilation.
