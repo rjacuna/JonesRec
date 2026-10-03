@@ -1714,3 +1714,41 @@ zero durable/resumable rows. Full characteristic-zero source/color
 assembly, invariant fixed-target rows, source-defined initial target
 zeros and singular starting indices remain required. All-index
 annihilation is unproved.
+
+
+## Selected third row3 actual source and genuine faces (kernel checkpoint)
+
+The selected130 row3 is the literal source44 coordinate5. Its two original
+third44 fractions bind to actual strict third-index transport for every
+natural second index, including its terminal. The original transport row
+is independent of X2. All48 original coefficient fractions, catalog IDs
+[126,127,128,279..323], raw integer numerator/denominator circuits, sparse
+source/flux/transport/lower32/upper12 pointers, shifted X2/X3 circuits, and
+exact signed denominator products are retained. Kernel factor proofs
+discharge all48 denominators and their X2 shift at arbitrary natural k2
+and strict k3<n; the frame/chart factors use proved transcendence, with no
+N^2−X2 guard.
+
+The actual lower flux contracts through the proved original44→32 image.
+The actual terminal defect contracts through the proved original44→16
+image before any singular second-index transport is evaluated. Its six
+regular upper16 fractions and the six original contracted-before-evaluation
+fraction pairs are retained separately. These source identities use only
+Field/QGeneric/strict k3, preserve the true child, and assume no opaque
+source shift or independently-zero finite constraint.
+
+Five modules passed scoped default-watchdog builds. A fresh-import audit
+checked21 headlines with only propext/Classical.choice/Quot.sound and read
+back the actual source/terminal signatures. An independent circuit decoder
+matched120 literal polynomials,60 exact denominator products,48 catalog
+IDs and262 sparse row positions, rejecting120 coefficient mutations.
+The source manifests remain98d53c266e064b65d489c754e1d430cd38f7dab1e0b9271079a75eba2731bd93
+and eca1bb12171ec0067d30a0351a187c8a5c9ba4fcc2dea3519e289d706a93e7fe.
+Fixture: fixtures/8_11_selected_third_row3_actual_sources_kernel_checkpoint.json.
+
+The pure selected row3 interior44 coefficient identity and the lower32/
+canonical16 coefficient comparisons remain a separate kernel obligation.
+The actual finite selected-row transport and stable16→12 finite constraints
+are not claimed by this checkpoint. The two exact terminal first-axis
+primitives will next be instantiated on actual finite sources, including
+both real faces and the genuine child. All-index annihilation is unproved.
