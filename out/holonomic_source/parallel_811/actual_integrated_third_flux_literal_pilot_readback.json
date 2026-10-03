@@ -1,0 +1,9 @@
+{
+  "status": "concrete_flux00_literal_readback",
+  "coefficients": 3,
+  "denominator_terms": 11,
+  "mutations_rejected": 11,
+  "artifact_sha256": "c0bff02a383b8550434ea5019ce110bd73ecc20e319f970a087d5256568f20ba",
+  "lean_source_sha256": "ab94d13e153070d93cd445de93ce1645f84f8bee66e6c73bbd05b43904982b74",
+  "kernel_checked": false
+}

@@ -6075,3 +6075,19 @@ Future 7x7 and2x2 quotient solves use direct normalized elimination with
 independent exact substitution rather than forming inverses; guarded
 singular/mutation/QQ(v,N) test queued. Neither change is claimed verified
 yet. Existing live offset5 retains its loaded producer and is not restarted.
+
+Checked third-source actual finite-flux theorem for arbitrary44-entry
+coefficient rows in both primitive spans (bothfaces+n0), using actual
+serializedSource44 transport. Its module passed and standard-only audit
+in a multi-target build whose separate literal pilot failed; the repaired
+literal_flux0 pilot subsequently passed a clean8916-job build/std3.
+Durable exact logs/source bindings recorded in
+third_canonical_and_literal_flux_kernel_checkpoint.json. Neither closes
+the full579 literal bindings or third local/terminal matrix obligations.
+
+Readout admission controller PID46113 intentionally SIGSTOPped after exact
+command validation to prevent starvation of older Lean waiters at the
+non-FIFO shared lock. Its offset5 child/guard remain live and unchanged.
+Resume this exact controller with SIGCONT once queued proof/test endpoints
+advance; do not recreate/retry the live readout. This is scheduler control,
+not a goal pause. Umbrella and normalized arithmetic tests remain queued.
