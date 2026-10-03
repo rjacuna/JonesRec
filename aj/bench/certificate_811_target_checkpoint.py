@@ -114,6 +114,17 @@ def main():
             if entry['symbolic_N_readback_weights' if is_weights else 'symbolic_N_readback_coordinates']!=(14 if is_weights else 1319):
                 raise ArithmeticError('incomplete raw target readback')
             destination.append(dict(offset=offset,artifact=item))
+    solved=[]
+    for offset in [7,8,9]:
+        path=OUT/('actual_raw9_source_sparse_solved_offset'+str(offset)+'.sobj')
+        if not path.with_suffix('.json').exists():continue
+        item,entry=checked_artifact(path)
+        if (entry['offset']!=offset or entry['coefficient_field']!='GF(1000003)(N)' or
+            entry['characteristic_zero'] or entry['original_minor_coordinates_checked']!=239 or
+            entry['full_coordinates_retained']!=1319 or entry['source_free_coordinates_checked']!=423 or
+            entry['full_inverse_formed'] or entry['coefficient_mutations_rejected']<1):
+            raise ArithmeticError('incomplete sparse target solve replay')
+        solved.append(dict(offset=offset,artifact=item,nonzero_remainder=entry['nonzero']))
     data.update(source_row_shards=shards,completed_third_source_rows=sum(DIMS.values()),
         complete_external_source_rows=242,physical_readouts=physical,raw_target_readouts=raw_targets,
         fresh_closure_probes=dict(artifact=probe_artifact,specializations=report['specializations'],
@@ -123,7 +134,8 @@ def main():
         symbolic_modular_free_projection=projection,full_raw_residuals=residuals,
         symbolic_modular_sparse_elimination=sparse,characteristic_zero_sparse_elimination=rational_sparse,
         characteristic_zero_physical_fiber=char0_fiber,characteristic_zero_physical_readouts=char0_physical,
-        characteristic_zero_raw_weights=char0_weights,characteristic_zero_raw_target_readouts=char0_targets)
+        characteristic_zero_raw_weights=char0_weights,characteristic_zero_raw_target_readouts=char0_targets,
+        symbolic_modular_sparse_target_solves=solved)
     DEST.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps(dict(source_rows=242,physical_offsets=len(physical),raw_target_offsets=len(raw_targets),
         fresh_specializations=len(report['specializations']),ann_all_proved=False)))

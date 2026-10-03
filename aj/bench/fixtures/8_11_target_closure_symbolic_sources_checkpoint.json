@@ -1198,6 +1198,16 @@
         "bytes": 805931
       },
       "remaining_nonzero": 1619
+    },
+    {
+      "start": 144,
+      "end": 160,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_char0_step160.sobj",
+        "sha256": "a999dbc68666e94b9674f890f3cef221271ce188c5f4966e187e0f50a612daed",
+        "bytes": 968718
+      },
+      "remaining_nonzero": 1347
     }
   ],
   "characteristic_zero_physical_fiber": {
@@ -1225,5 +1235,16 @@
       }
     }
   ],
-  "characteristic_zero_raw_target_readouts": []
+  "characteristic_zero_raw_target_readouts": [],
+  "symbolic_modular_sparse_target_solves": [
+    {
+      "offset": 7,
+      "artifact": {
+        "path": "out/holonomic_source/parallel_811/actual_raw9_source_sparse_solved_offset7.sobj",
+        "sha256": "1e04b31fccc1dffa21e428e63cf9969bcdd30b3d0bc3ef461944232cfea0ead4",
+        "bytes": 12115015
+      },
+      "nonzero_remainder": 238
+    }
+  ]
 }

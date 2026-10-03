@@ -5699,3 +5699,11 @@ audit, raising actual born relations to15/22. Its scoped guard/strict/
 terminal/assembly closure is checkpointed below; umbrella integration is
 queued. The first modular target solve is now observed actually running,
 rather than merely queued behind a kernel leaf.
+
+The first modular target solve (offset7) completed in30.31s, checking the
+original239-coordinate minor and all423 source-free coordinates, retaining
+all1319 coordinates, and rejecting a deliberate coefficient mutation.
+Its residual has238 nonzero coordinates; no target zero or closure is
+asserted. Artifact1e04b31fccc1dffa21e428e63cf9969bcdd30b3d0bc3ef461944232cfea0ead4
+is now in the checkpoint. Offsets8/9 and full original-row closure replay
+remain queued; characteristic-zero closure remains separate.
