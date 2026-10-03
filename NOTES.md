@@ -5763,3 +5763,10 @@ original minor,423 source-free and full1319-coordinate checks, with a
 coefficient mutation rejected. Root rehashed the saved artifact.
 Solve9 and original-row closure replay remain separate pending stages;
 these modular results do not establish characteristic-zero closure.
+
+The bounded char0 controller now forwards opt-in --flat-gcd without
+relaxing orphan/failed-log preservation or receipt checks. A lightweight
+coordinator is bound to the observed live self-test guard PID/start/command:
+it admits a single distinct offset2 flat-gcd pilot only after the twelve
+arithmetic tests pass, and stops on any failure. This is a changed
+representation experiment; remaining offsets have not been launched.

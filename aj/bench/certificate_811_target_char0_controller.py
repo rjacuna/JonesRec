@@ -33,6 +33,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--wait-for-pid', type=int)
     ap.add_argument('--max-steps', type=int, default=2)
+    ap.add_argument('--flat-gcd', action='store_true', help='use the opt-in flattened coefficient gcd backend')
     args = ap.parse_args()
     if not 1 <= args.max_steps <= 22:
         raise ValueError('bounded step count must be 1..22')
@@ -68,7 +69,8 @@ def main():
         with log.open('x') as stream:
             code = subprocess.call([sys.executable, str(ROOT/'aj/memory_guard.py'),
                 '--cwd', str(ROOT), '--', '/usr/local/bin/sage', '-python',
-                str(script), '--step', str(step)], stdout=stream, stderr=subprocess.STDOUT)
+                str(script), '--step', str(step)] + (['--flat-gcd'] if args.flat_gcd else []),
+                stdout=stream, stderr=subprocess.STDOUT)
         print(json.dumps(dict(step=step, exit_code=code, log=str(log))), flush=True)
         if code:
             raise SystemExit(code)
