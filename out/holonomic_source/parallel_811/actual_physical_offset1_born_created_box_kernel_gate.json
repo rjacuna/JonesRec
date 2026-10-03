@@ -1,0 +1,23 @@
+{
+  "status": "kernel_checked_actual_created_box_product",
+  "files": {
+    "lean/JonesRec/Holonomic/PhysicalReductionOffset1BornCreatedBox811.lean": "cf3e1d7a13f19a589cc15b3cd9a7a3924ded7bb49b8d674e4c5cc8e2abdb07ae",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/PhysicalReductionOffset1BornCreatedBox811.olean": "df1ff74b31468c64d8b36a3334db5cc5be531c714d5177e2f1e1ae5589724401",
+    "aj/bench/certificate_811_born_created_box_alias.py": "07e1883ca642fd037f6cd3bc3e20f2adbeb4cd6c60a8890187bf5c996537fe7b",
+    "out/holonomic_source/parallel_811/actual_physical_offset1_born_created_box_alias_audit.json": "8dfe02f1e22354e0e42c9fc8829cff1b47d73751f393119202ecb07b8242d66b",
+    "/tmp/811_born_created_box_actual_gate3.log": "5943c6dd08e0a3cbe04d78e68d92b98c14fe9c28ff8f8528e2fbcfa5b63d7801"
+  },
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorems": [
+    "literal_old_box_binding",
+    "actual_created_box_product"
+  ],
+  "original_moving_pole_retained": true,
+  "allNat_specialization_pending": true,
+  "full_source_reduction_complete": false
+}

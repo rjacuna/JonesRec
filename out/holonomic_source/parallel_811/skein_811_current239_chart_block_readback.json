@@ -1,0 +1,19 @@
+{
+  "schema": "811.current239.chart.block.independent.replay.v1",
+  "input_sha256": "d7fb50b74da3661eefffdb66649122202b3653f1fee0b0ffecf71c013e7df088",
+  "sample_prime": 1000003,
+  "sample_v": 4,
+  "sample_N": 16,
+  "source_bank_rows": 239,
+  "source_solve_coordinates": 2390,
+  "target_solve_coordinates": 9,
+  "full_closure_coordinates": 1319,
+  "mutations_rejected": 4,
+  "malformed_inputs_rejected": 6,
+  "normalized_pivot_algorithm_independent": true,
+  "characteristic_zero": false,
+  "kernel_checked": false,
+  "generic_pivot_guards_proved": false,
+  "ann_all_proved": false,
+  "seconds": 3.6850856670062058
+}

@@ -7273,3 +7273,24 @@ remains open. This count is separate from offset1 finite-source reductions.
 Sixfold actual source balances and offset1 representatives2/8 compile in
 the verified umbrella through one guarded compiled-o Lean process, exit0.
 Both final8_11 annihilation and complete minimality remain unfinished.
+
+Current239 target chart now has explicit typed row-operation coefficient
+addresses:239 source rows plus9 target rows,22 block nodes and248 shear
+stages. Scalar Gaussian expansion stopped at its300k-node representation
+budget (not memory pressure); the preserved prefix is diagnostic only.
+Root independently replayed2399 solve coordinates and all1319 closure
+coordinates at the retained finite-field specialization. Ten arithmetic/
+semantics mutations and six malformed inputs reject. The reader now checks
+fixed shear/backsolve descriptions and original-pivot/zero-elimination flags;
+its prior frozen receipt hash is retained as superseded in the root checkpoint.
+This supplies concrete chart coefficient programs instead of unresolved
+coefficient leaves, but characteristic-zero closure, complete physical W
+backend and all248 pivot guards remain open. No sampled-to-Ann inference.
+
+Born created-box input13 now kernel-equals next-color endpoint tailFraction
+times the original BornPhysicalLiteral.original0 on its original regular
+domain. Root rehashed both immutable producer inputs, source/compiled output,
+log and standard-only endpoints and checked terminal watchdog status. The
+moving v^4*N^2-Y pole and next-color factors are explicit hypotheses; no
+endpoint cancellation is inferred. AllNat specialization and actual BornD
+terminal contraction remain separate obligations.

@@ -1,0 +1,115 @@
+{
+  "schema": "811.current239.chart.circuit.receipt.v1",
+  "artifacts": [
+    {
+      "path": "aj/bench/skein_811_closure_chart_circuit.py",
+      "sha256": "f25eee230f719f9335aebf50112a1e80bedefb9c907acae7c73280c4b408aa85",
+      "bytes": 12445
+    },
+    {
+      "path": "aj/bench/skein_811_closure_chart_block_circuit.py",
+      "sha256": "051ccf6454333e399cb12e0fd324a30c57aafc0c86a62d2ff599a1c103efc6a6",
+      "bytes": 9485
+    },
+    {
+      "path": "aj/bench/skein_811_closure_chart_block_readback.py",
+      "sha256": "8bdbefcf72b8d30b3e12cb5d6175e17d84b4e284334287251d048a42c2cbc68e",
+      "bytes": 8322
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_current239_chart_fiber.json",
+      "sha256": "50146d27688fee5c4cce3a4808cad902a08096ee0649d8ce6ebe22f18742d95b",
+      "bytes": 213851
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_current239_chart_circuit.json.gz",
+      "sha256": "50c80c49744c6b66eece9936944196175645ccb5fffba0bd3505bd21eea4522e",
+      "bytes": 1125684
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_current239_chart_block_circuit.json",
+      "sha256": "d7fb50b74da3661eefffdb66649122202b3653f1fee0b0ffecf71c013e7df088",
+      "bytes": 178769
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_current239_chart_block_readback.json",
+      "sha256": "5a37711435a1a09338b5ba130cfebf25f9f09119e4ecf754644264f0662ece7a",
+      "bytes": 617
+    }
+  ],
+  "source_chart_rows": 239,
+  "target_chart_rows": 9,
+  "quotient_pivot_columns": [
+    4,
+    66,
+    102,
+    178,
+    200,
+    252,
+    352,
+    374,
+    375
+  ],
+  "scalar_expansion_budget_stop": {
+    "limit": 300000,
+    "physical_memory_stop": false,
+    "log": "/tmp/skein_811_current239_chart.log"
+  },
+  "typed_program": {
+    "nodes": 22,
+    "shear_stages": 248,
+    "compiled_seconds": 0.4897550829919055,
+    "log": "/tmp/skein_811_current239_chart_block.log"
+  },
+  "independent_readback": {
+    "log": "/tmp/skein_811_current239_chart_block_readback.log",
+    "solve_coordinates": 2399,
+    "full_closure_coordinates": 1319,
+    "mutations": 4,
+    "malformed_inputs": 6
+  },
+  "guard_statuses": [
+    {
+      "state": "finished",
+      "pid": 14577,
+      "guardian_pid": 14578,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1261012672,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064388.7283149
+    },
+    {
+      "state": "finished",
+      "pid": 16004,
+      "guardian_pid": 16005,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 27328968,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064542.3035939
+    },
+    {
+      "state": "finished",
+      "pid": 17331,
+      "guardian_pid": 17332,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 28819912,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064640.526922
+    }
+  ],
+  "characteristic_zero_closure_checked": false,
+  "source_reduce_backend_complete": false,
+  "all248_pivot_guards_proved": false,
+  "generic_support_width_bound": null,
+  "kernel_checked": false,
+  "ann_all_proved": false
+}
