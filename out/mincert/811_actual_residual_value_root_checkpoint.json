@@ -1,0 +1,24 @@
+{
+  "status": "actual_residual22_and_nonzero_window_kernel_checked",
+  "source_sha256": "1e65709ef7adbb8be8f64423bf9215bb1e608757051459c71c915f11ba2fe4a6",
+  "olean_sha256": "dfa4b27151d9adc80bd1886e4b91ad1a078bab281e1b2ce5de5fb6fa8d512eff",
+  "log_sha256": "7615bbfaaf0bd9ac29762c8286e151928b425df343fbafe00c1358168c2aaa04",
+  "guard_status": {
+    "state": "finished",
+    "pid": 90533,
+    "guardian_pid": 90535,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1045209824,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791062227.4965608
+  },
+  "actual_modular_residual": 22,
+  "prime": 113,
+  "actual_window_nonzero": true,
+  "germ_nonzero_assumption": "PointwiseAnn actualSequence",
+  "ann_all_proved": false,
+  "minimality_certified": false
+}

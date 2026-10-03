@@ -6998,3 +6998,14 @@ concrete audit. Colors0..12 are now all actual-source kernel certificates.
 The coordinate split resolves the failed whole transition without changing
 operations or raising the cap. The concrete residual22 theorem is nowqueued;
 no all-index annihilation follows from these finite values.
+
+Actual residual witness is now complete in Lean: the original Roperator
+window on actualSequence(p811) evaluates to22 modulo113 using all13
+kernel-checked actual Jones values. Integral Laurent reduction proves its
+rational q=2 window is nonzero. Under the explicit permitted assumption
+PointwiseAnn actualSequence, the checked first-order residual identity and
+allNat nonzero trailing coefficient imply actual_Rop_smul_ne_zero as a
+germ. No table/zero-recurrence/desiredAnn assumption supplies the window.
+Root rehashed source/output and all3 clean standard-only audit endpoints.
+This closes the actual residual rejection witness, not Ahat Ann, coverage
+or fullminimality. Lean1.34.0 / solver1.33.0 remain unchanged.
