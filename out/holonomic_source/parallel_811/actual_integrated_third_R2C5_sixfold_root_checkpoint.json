@@ -1,0 +1,197 @@
+{
+  "schema": "811.R2C5.sixfold.root.checkpoint.v1",
+  "files": {
+    "lean/JonesRec/Holonomic/ThirdSourceTensorR2C5CommonGuard811.lean": "bf15f976f582e76d9b6859a9a6876b82c13647ec5e9cdd0712c1172f61ce944b",
+    "lean/JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean": "24746a1db7bfa0a2c9b0b5e51b03df26cd2a5d1d1d40544169d5742cd04406d1",
+    "lean/JonesRec/Holonomic/ThirdSourceTensorR2C5Actual811.lean": "c683ba07eb0d9bef0c2825d9e3339e651c174223d8d3058a270081cabc767acb",
+    "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Numerator.lean": "f3dc44420f64a7538c6798781020a426e4974b37333193717a45a9f568389466",
+    "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator0.lean": "a4777accacb1d28b3562c5a2ff6131d82505a9371cccadb9212734bc0c462b0a",
+    "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator1.lean": "7c8a0d545acd41c5eefbb3187be3dd032bf67b61c4f0e4be607555a6d63713ab",
+    "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator2.lean": "1573e97e47dfd9f52327d9377b2d7d95682e0e2ebcd09aaf4f8562b51d5315f7",
+    "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator3.lean": "ea94736e7136ffd60b073ef49f17e49d69748e95e8b98984097340e6f9947c44",
+    "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator4.lean": "24c5c5d2f2791df470a95cce5f8685a124b65bb8b65ddf150d0837ee04f9ccbf",
+    "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator5.lean": "d3b007054ef71b21325e681519606504b3e8787fa27fa184999211be352c084a",
+    "aj/bench/certificate_811_R2C5_common_factor.py": "b501737f060cf43aa014cab642150b089b1bbe4e429c07f02a1297537c54fc0b",
+    "aj/bench/certificate_811_R2C5_assembly_lean.py": "7a128c7d0756f7026f5ff21561c588c120235d7655214aeb60cc42c8b58febe6",
+    "aj/bench/certificate_811_R2C5_sixfold_readback.py": "31ef378f7a0f92cd5c01ddc5305157410ea51e2e43576c5254a57acd22700f5d",
+    "aj/bench/certificate_811_third_core_common_denominator_lean.py": "7ca1571c9e8bf5c6cb1e2cf7e076ec5748f1b6bc33616a0b7c4700ebb84e8274",
+    "out/holonomic_source/parallel_811/actual_integrated_third_core_common_denominators_R2C5.json": "425e5a617a705899febc24eaac2cd340cb5fad7400d7193df5f2a4f189452d71",
+    "out/holonomic_source/parallel_811/actual_integrated_third_core_common_denominator_R2C5_kernel_export.json": "b7a31e685ef0e363cb133f77dab5887c538168981cba5b85cd48c69c55c3c239",
+    "out/holonomic_source/parallel_811/actual_integrated_third_core_R2C5_common_factor.json": "b5800f91bfabeeca48fd50c668a5103330d88e6a0fce1ee4fecf09169eb8c4a9",
+    "out/holonomic_source/parallel_811/actual_integrated_third_R2C5_sixfold_readback.json": "a4425cf3f5418c55d5b3b397c7d6b5307b44c3a70d28e4eeb0e17f9700fde2b4",
+    "out/holonomic_source/parallel_811/811_R2C5_common_guard_gate.log": "79d6cdbf3fcb32a222091838290d30561e769d6420aa339cce1364398a489183",
+    "out/holonomic_source/parallel_811/811_R2C5_assembly_gate2.log": "c38b52b35b33df94747b75feb55dcc012c8b48febe28d6c17cb81ed70e51c330",
+    "out/holonomic_source/parallel_811/811_R2C5_actual_sixfold_gate.log": "10c450467b7cda044d592a443b26aa34581cda18fb68161879bd0d152af6cfcf",
+    "out/holonomic_source/parallel_811/811_R2C5_Numerator_gate2.log": "4f2207553d9eedd5435356c1321d88acd4b2d492e139a9bca1d8438fe13dcbee",
+    "out/holonomic_source/parallel_811/811_R2C5_Denominator0_gate2.log": "dcb205dea6948fa98fe9e1248c71b7123a19ebe5d087f5c618758c74f621b2cf",
+    "out/holonomic_source/parallel_811/811_R2C5_Denominator1_gate2.log": "c66b5d808d65c7c728882000dade113c6bb98f529b8a0ad207382f0cb77a8533",
+    "out/holonomic_source/parallel_811/811_R2C5_Denominator2_gate2.log": "cc4878e200ae38d71fcf9df24960c023dcfdca4371e8dd1779738f7cf94ff804",
+    "out/holonomic_source/parallel_811/811_R2C5_Denominator3_gate2.log": "b2fc67a35c3d7f39374d89eb585d2a89eaaa90d3fba18e6766a894f1b437add3",
+    "out/holonomic_source/parallel_811/811_R2C5_Denominator4_gate2.log": "b90352495b358217300f47e68fc019a6f754c9d5955f3ad2164afe2a43d42870",
+    "out/holonomic_source/parallel_811/811_R2C5_Denominator5_gate2.log": "a4d1b3e147208c3fa1c44f15c01a7df5763fbdf55ef788326708a735e24c60a6",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorR2C5CommonGuard811.olean": "85e74a9ec51967715b5b530d9617ad0776d8da5eb44e6b96f929fb5f864a9c36",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.olean": "ff149c86e703b229be997360e2db046a931627c28f5a7a364f89a04f2d2ef7f5",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorR2C5Actual811.olean": "ad8259464f1dbad884233304164d786fded7b87303c0c64146f985f5cf2e5d01",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Numerator.olean": "b06527507bb9d4be46a8208f6093db55225e566982448e9d3949d61d4715badd",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator0.olean": "191f7efa01b08a55603bcd7f3660dae92f64efcf4921ca29264d2a09a8ee285f",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator1.olean": "6af25ddfcfa71cb608828ce8e115c042548cad029f52b5e29ad9f1b517ac627a",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator2.olean": "0c8c53eb9310df00b76e60697e17a0dae9046701f4ae11c35bea6b5ef639e191",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator3.olean": "87c021899910d50f1c9c8735899187a33176b83d3a847ab131a7d75b80fb7bdf",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator4.olean": "216ebbca69e7809f1bfe4507409f184631ce767133dd95b0c59fdb21499d4248",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5/Denominator5.olean": "cb5b3d116712fe05174e39b598de5439c480f724a7b924245cca9120426d4897"
+  },
+  "guards": [
+    {
+      "state": "finished",
+      "pid": 20778,
+      "guardian_pid": 20780,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1276207024,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064935.955209
+    },
+    {
+      "state": "finished",
+      "pid": 22168,
+      "guardian_pid": 22169,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1401905960,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791065042.777465
+    },
+    {
+      "state": "finished",
+      "pid": 23276,
+      "guardian_pid": 23277,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1958864112,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791065191.849233
+    },
+    {
+      "state": "finished",
+      "pid": 20421,
+      "guardian_pid": 20422,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1065750512,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064908.2277591
+    },
+    {
+      "state": "finished",
+      "pid": 20709,
+      "guardian_pid": 20710,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1149882208,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064928.494071
+    },
+    {
+      "state": "finished",
+      "pid": 20926,
+      "guardian_pid": 20927,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1062637720,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064942.949279
+    },
+    {
+      "state": "finished",
+      "pid": 20994,
+      "guardian_pid": 20995,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1075335032,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064946.730674
+    },
+    {
+      "state": "finished",
+      "pid": 21119,
+      "guardian_pid": 21120,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1079775168,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064954.27449
+    },
+    {
+      "state": "finished",
+      "pid": 21177,
+      "guardian_pid": 21178,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1117507472,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064958.64343
+    },
+    {
+      "state": "finished",
+      "pid": 21245,
+      "guardian_pid": 21246,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1061982072,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064962.480125
+    }
+  ],
+  "standard_axiom_audits": 19,
+  "actual_coordinates": [
+    [
+      2,
+      5
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      7,
+      15
+    ],
+    [
+      8,
+      17
+    ],
+    [
+      9,
+      19
+    ],
+    [
+      10,
+      21
+    ]
+  ],
+  "actual_original_weight_coordinates_total": 19,
+  "original_guard_domain": "ThirdSourceIndex.Regular, ThirdSourceMoments.Regular, Y nonzero, ThirdSourceGuard.ProjectionRegular",
+  "unused_product_guard_admitted": false,
+  "finite_source_relation_assembly_pending": true,
+  "ann_all_proved": false
+}

@@ -1,0 +1,64 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.75187143-ba1d-445a-9113-4ee7f7649e42.status.json
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:45:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorR2C5Arithmetic811.D_binding`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:46:101: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:46:101: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:47:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorR2C5Arithmetic811.denominator0_binding`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:53:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorR2C5Arithmetic811.denominator1_binding`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:59:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorR2C5Arithmetic811.denominator2_binding`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:65:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorR2C5Arithmetic811.denominator3_binding`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:71:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorR2C5Arithmetic811.denominator4_binding`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:77:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorR2C5Arithmetic811.denominator5_binding`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:88:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorR2C5Arithmetic811.cleared_numerator`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:91:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorR2C5Arithmetic811.lean:91:488: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceTensorR2C5Arithmetic811.original_fraction_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -7363,3 +7363,12 @@ manifest to inherited Base/System, Base/Inverse and Cached/Prelude records;
 root rejected the mismatch. Inventory corrected to each original immutable
 checked manifest, preserving all receipts. Do not treat a newly aggregated
 manifest as the manifest that produced an inherited kernel receipt.
+
+Odd sixfold original source balancesR2C5/R3C7/R7C15/R8C17/R9C19/R10C21
+now root-audited:19 standard-only audits,38 pinned files,ten finished guards.
+Six common-denominator multiplier leaves and numerator check replace a large
+product guard; original regularity plus exact small-factor proof excludes all
+original poles. Target is the actual b1/Y and selected/core weights are concrete
+source entries. Original-weight coordinate count19/111; paired even/odd
+checks cover all nonempty scalar recipes for six source families, whose
+actual finite-source relation assembly is now the next obligation.

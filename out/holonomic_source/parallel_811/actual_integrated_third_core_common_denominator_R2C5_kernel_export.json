@@ -1,0 +1,99 @@
+{
+  "source_sha256": "425e5a617a705899febc24eaac2cd340cb5fad7400d7193df5f2a4f189452d71",
+  "row": 2,
+  "column": 5,
+  "original_recipes_retained": true,
+  "leaves": [
+    {
+      "label": "Denominator0",
+      "degrees": [
+        28,
+        16,
+        5,
+        3
+      ],
+      "degree_guard": 29,
+      "base_bits": 12,
+      "packed_bits_bound": 1032108
+    },
+    {
+      "label": "Denominator1",
+      "degrees": [
+        28,
+        16,
+        5,
+        3
+      ],
+      "degree_guard": 29,
+      "base_bits": 12,
+      "packed_bits_bound": 1032108
+    },
+    {
+      "label": "Denominator2",
+      "degrees": [
+        28,
+        16,
+        5,
+        3
+      ],
+      "degree_guard": 29,
+      "base_bits": 11,
+      "packed_bits_bound": 946099
+    },
+    {
+      "label": "Denominator3",
+      "degrees": [
+        28,
+        16,
+        5,
+        3
+      ],
+      "degree_guard": 29,
+      "base_bits": 12,
+      "packed_bits_bound": 1032108
+    },
+    {
+      "label": "Denominator4",
+      "degrees": [
+        28,
+        16,
+        5,
+        3
+      ],
+      "degree_guard": 29,
+      "base_bits": 11,
+      "packed_bits_bound": 946099
+    },
+    {
+      "label": "Denominator5",
+      "degrees": [
+        28,
+        16,
+        5,
+        3
+      ],
+      "degree_guard": 29,
+      "base_bits": 12,
+      "packed_bits_bound": 1032108
+    },
+    {
+      "label": "Numerator",
+      "degrees": [
+        24,
+        16,
+        4,
+        3
+      ],
+      "degree_guard": 25,
+      "base_bits": 12,
+      "packed_bits_bound": 670476
+    }
+  ],
+  "kernel_checked": false,
+  "actual_source_binding_complete": false,
+  "product_guard_omitted": true,
+  "common_denominator_nonzero_still_required": true,
+  "status": "bounded_polynomial_leaves_exported",
+  "namespace": "JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR2C5",
+  "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR2C5"
+}
