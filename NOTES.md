@@ -7602,3 +7602,12 @@ standard-only logs, preserving source/manifest/olean hashes. This is
 actual R coefficient semantics, not a supplied cache-correctness premise.
 The remaining source shifts1..10, transitions1..10, zero remainder and
 whole-window division assembly remain open.
+
+Actual174 moment-row assembly now kernel-checks24 future row actions:
+twelve phi1 rows plus twelve phi2 rows62/63/64/65/78/79/80/81/82/83/84/85.
+Factored selectedBasis/residueRow/firstRow/missingRow/secondRow coefficients
+use actual selected coordinates and the checked boundaryRow lower32/
+terminal12 faces. Root verified16 pins and9 standard-only endpoints.
+No division by b0+v²b1, desired-zero/Ann/source-law premise, or supplied
+savedM174 alias equality. Remaining bank rows and legacy coefficient
+bindings still open; scoped scalar coverage remains25/111.

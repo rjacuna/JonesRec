@@ -1,0 +1,84 @@
+{
+  "schema": "811.actual.moment.rows174.root.checkpoint.v1",
+  "pins": [
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorPhi2Transport811.lean",
+      "sha256": "cab06a43e1b30e86fa1ee0730c93cfae64c16bca12a8d6c558e8b26ba03a9a5c"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorPhi2Transport811.olean",
+      "sha256": "c6e8f39f5040a82a1b4621ac4381264260f68acb96be6916d96fae95ce9a3b3d"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorMomentRows174811.lean",
+      "sha256": "c4ed89c8cdc78a2cb58e9baad0a5115682d023df2c388e16787cc33bc937087f"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorMomentRows174811.olean",
+      "sha256": "1fb87125ca680ebf3ffb65ded09ee0bf59eee845761bfb8cdad1be96bcfc90a9"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorBoundarySource811.lean",
+      "sha256": "de78c8cbea709cd3de00f96e9059f99e867d485772b18e7bcd7bc1722f5eee36"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorBoundarySource811.olean",
+      "sha256": "541fd05032a07ddcc9619cdb7cc46efa7583374fe9c3e19afbfe2bc292819b4b"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorPhi1Actual811.lean",
+      "sha256": "90c32803b79f3c658ad6d56e9ccff00704613594c965eb009604e060a799b09e"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorPhi1Actual811.olean",
+      "sha256": "b4cc38dcf68607cb8e05e9869a46ab43fd47dc6b8a4273c6fec6a2977ac2d3b7"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorPhi2MissingFinite811.lean",
+      "sha256": "be0a0322f56a4d3cdcf86135970367834b10022ff75ee49f1b6e5d675e36fbd9"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorPhi2MissingFinite811.olean",
+      "sha256": "82151dadb07b0361fa0a7237fd0cb2130fc1951e4dda894528f11726a28d3fd7"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorR11C5Actual811.lean",
+      "sha256": "286dae071f67810f0caf0db2d8b1885193177ca8be5576cefafa02350a65b8ab"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorR11C5Actual811.olean",
+      "sha256": "7add9cfca26a9d53ad4817ca561b4dcbe30d4908f86335c60bb9a6a161e59381"
+    },
+    {
+      "path": "/tmp/811_phi2_future_transport_gate2.log",
+      "sha256": "2c26fbebd0442d76002156243d8775693ddc443c453d93e2122c0627d1a07fcd"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.c4c9215e-23d3-4e0c-841d-0146a47b7b89.status.json",
+      "sha256": "c1982a0c2e9f6f607836bce8e2293d35f7ea4a82c5f1e08c065ce4af653a403a"
+    },
+    {
+      "path": "/tmp/811_third_moment_rows174_gate1.log",
+      "sha256": "566f6e670bef87aa72baf4d23389bd29886c28df81118816840d397339a93e67"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d8793b77-93bb-4046-a87c-9dcbbdbcaf46.status.json",
+      "sha256": "8c071b440ade73d184ec02b9691867ba12fffcee6b9eecb0b283b476d2a962db"
+    }
+  ],
+  "durable_logs": [
+    {
+      "path": "out/holonomic_source/parallel_811/811_phi2_future_transport_gate2_root_checked.log",
+      "sha256": "2c26fbebd0442d76002156243d8775693ddc443c453d93e2122c0627d1a07fcd"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_third_moment_rows174_gate1_root_checked.log",
+      "sha256": "566f6e670bef87aa72baf4d23389bd29886c28df81118816840d397339a93e67"
+    }
+  ],
+  "standard_only_axiom_reports": 9,
+  "actual_future_source_rows": 24,
+  "all_faces_in_actual_coupled_coordinates": true,
+  "saved_M174_alias_bound": false,
+  "ann_all_proved": false
+}
