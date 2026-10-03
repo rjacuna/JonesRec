@@ -103,9 +103,15 @@ def replay(data):
         raise ArithmeticError('cleared denominator is identically zero')
     nd, nm, dd, dm = bounds[output]
     report = data['report']
-    if any(a > b for a, b in zip(nd, report['naive_tree_clear_numerator_degree_bound'])):
+    declared_degree = report['naive_tree_clear_numerator_degree_bound']
+    declared_mass = report['naive_tree_clear_numerator_mass_bits_bound']
+    if (not isinstance(declared_degree, list) or len(declared_degree) != 3 or
+            any(type(i) is not int or i < 0 for i in declared_degree) or
+            type(declared_mass) is not int or declared_mass < 0):
+        raise ValueError('invalid declared symbolic bounds')
+    if any(a > b for a, b in zip(nd, declared_degree)):
         raise ArithmeticError('producer degree bound too small')
-    if nm.bit_length() > report['naive_tree_clear_numerator_mass_bits_bound']:
+    if nm.bit_length() > declared_mass:
         raise ArithmeticError('producer mass bound too small')
     return dict(status='portable_exact_integer_reduction_identity_replayed',
         nodes=len(values), output=output, structural_numerator_degree_bound=nd,

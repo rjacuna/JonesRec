@@ -1,0 +1,21 @@
+{
+  "status": "symbolic_dag_arithmetic_and_actual_division_pilots_integrated",
+  "exit_code": 0,
+  "source_sha256": "91cac4076ba39d89e767e9cf119947fc8d80435f8d7c4dd13dc4a8b3ea1f7df5",
+  "olean_sha256": "fa83983079573e897599c1120e9d67b34c49a5e584ae34ecf1152184bc49db2e",
+  "log_sha256": "8d9ef87cbcbc38690df04f5eec40fbbb3406b1a3d478cfe93e7321bd342201e0",
+  "guard_status": {
+    "state": "finished",
+    "pid": 96607,
+    "guardian_pid": 96609,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1150984240,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791062722.7489018
+  },
+  "ann_all_proved": false,
+  "minimality_certified": false
+}

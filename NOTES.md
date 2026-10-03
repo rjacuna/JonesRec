@@ -7052,3 +7052,17 @@ This is a deterministic polynomial identity, not finite sequence sampling.
 Root rehashed source/output/log and both endpoints. Actual source leaf aliases
 and original domain guards remain to be bound before claiming the physical
 per-step reduction identity; this arithmetic checkpoint alone proves noAnn.
+
+Symbolic DAG arithmetic and initial actual companion division endpoints
+now compile in the verified umbrella through one guarded Lean process.
+The independent portable replay additionally rejects truncated/extra/bool/
+negative degree boxes and bool mass bounds (5 small invalid cases): all3
+symbolic variables must have valid explicit bounds.
+
+Certificate interface lesson: saved flux/output-row coefficients are freely
+supplied witness data. Export literal Lean vectors/aliases from the immutable
+recipes; do not require Lean to verify how Sage discovered them. The required
+proofs are exact reduction identities against the actual source matrices and
+shapes, with every original denominator guard. A literal witness definition
+is not an assumed source-zero relation; its identity still must bechecked.
+Strict k3<n interior and bothface/Born11 identities remain separate.
