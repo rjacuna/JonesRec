@@ -1,0 +1,133 @@
+{
+  "schema": "JonesRec.first_k2_lower_rank4.kernel_checkpoint.v1",
+  "literal_coefficient_source_path": "out/holonomic_source/parallel_811/actual_integrated_first_k2_two_incident_recipe.json",
+  "literal_coefficient_source_sha256": "8e2d19463e56c84cb7a4aa00b662050a220f70dfa496216bf86107667f58f8e1",
+  "literal_lower_source_path": "out/holonomic_source/parallel_811/actual_integrated_first_k2_lower_rank4_child_recipe.json",
+  "literal_lower_source_sha256": "171a3f059a7f9171aea8e3654fcec69477f858adcd9b0578a478f6ae91170339",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/FirstK2CoefficientRecipes811.lean",
+      "sha256": "defd18f5fceffd06e95e02dad2f5fa51d65dbfc8c2761aba12fc8bd256237e64",
+      "audited_headlines": [
+        "shape13_at",
+        "denominator_binding0",
+        "denominator_ne0",
+        "denominator_binding1",
+        "denominator_ne1",
+        "denominator_binding2",
+        "denominator_ne2",
+        "denominator_binding3",
+        "denominator_ne3",
+        "denominator_binding4",
+        "denominator_ne4",
+        "denominator_binding5",
+        "denominator_ne5",
+        "denominator_binding6",
+        "denominator_ne6",
+        "denominator_binding7",
+        "denominator_ne7",
+        "denominator_binding8",
+        "denominator_ne8",
+        "denominator_binding9",
+        "denominator_ne9",
+        "denominator_binding10",
+        "denominator_ne10",
+        "denominator_binding11",
+        "denominator_ne11",
+        "denominator_binding12",
+        "denominator_ne12",
+        "denominator_binding13",
+        "denominator_ne13",
+        "denominator_binding14",
+        "denominator_ne14"
+      ],
+      "scoped_build": {
+        "exit_code": 0,
+        "guard_status_token": "1b8c023b-b382-49c8-b14a-a32681e200ca",
+        "peak_physical_footprint_bytes": 1351408720,
+        "swap_growth_bytes": 0
+      }
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/FirstK2TensorFlux811.lean",
+      "sha256": "260654d829746def1539aa50ac15766974a0749a92567c349e1c094e031e0bea",
+      "audited_headlines": [
+        "paired_tensor",
+        "paired_dot_factor",
+        "flux_paired",
+        "divided_paired",
+        "actual_flux_factor"
+      ],
+      "scoped_build": {
+        "exit_code": 0,
+        "guard_status_token": "348198c1-40a3-47ec-9645-4e09b3f81351",
+        "peak_physical_footprint_bytes": 1204084008,
+        "swap_growth_bytes": 0
+      }
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/FirstK2Lower811.lean",
+      "sha256": "3e1a31da432a721165c60ad1b6ad93ab94664ab9e846f80350dee786c1862ab3",
+      "audited_headlines": [
+        "negative_ratio_binding",
+        "positive_top_binding",
+        "lower_zero_scalar",
+        "lower_square_scalar",
+        "lower_tail_action",
+        "actual_lower_zero",
+        "actual_lower_square"
+      ],
+      "scoped_build": {
+        "exit_code": 0,
+        "guard_status_token": "341fc2af-e6c9-4b9e-8aea-78960fc99c11",
+        "peak_physical_footprint_bytes": 1183079648,
+        "swap_growth_bytes": 0
+      }
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/FirstK2RankFour811.lean",
+      "sha256": "9c328e73676e17e08ba8c058d4e8bb667ea8730c8c7146753ffc2ee255730f3e",
+      "audited_headlines": [
+        "retained_volume",
+        "rank_integrand",
+        "actual_source_constraint",
+        "actual_rank4_elimination",
+        "actual_lower",
+        "actual_contracted_elimination"
+      ],
+      "scoped_build": {
+        "exit_code": 0,
+        "guard_status_token": "0e62e708-c8a3-4521-b403-66c1350545ac",
+        "peak_physical_footprint_bytes": 1194450360,
+        "swap_growth_bytes": 0
+      }
+    }
+  ],
+  "fresh_import_audit": {
+    "exit_code": 0,
+    "guard_status_token": "c064238b-d372-4098-8713-435b727617fc",
+    "peak_physical_footprint_bytes": 906221376,
+    "swap_growth_bytes": 0,
+    "headline_count": 49,
+    "standard_axioms_only": true,
+    "final_signatures_inspected": true
+  },
+  "independent_literal_readback": {
+    "schema": "first_k2_coefficient_independent_readback_v1",
+    "source_sha256": "8e2d19463e56c84cb7a4aa00b662050a220f70dfa496216bf86107667f58f8e1",
+    "lean_sha256": "defd18f5fceffd06e95e02dad2f5fa51d65dbfc8c2761aba12fc8bd256237e64",
+    "literal_polynomial_count": 30,
+    "all_exact": true,
+    "ann_all_proved": false
+  },
+  "actual_constraint_domain": "Field and QGeneric v; all natural n,k3 and k2<=n",
+  "actual_contracted_elimination_domain": "Field and QGeneric v; all natural n,k3 and k2<n; both selected original incident rows0/5",
+  "retained_original_volume_columns": [
+    8,
+    11
+  ],
+  "genuine_child": "actual RankFourPrimitive811.birth1 in source44 coordinate10",
+  "no_first_interior_or_source_independence_premise": true,
+  "actual_source44_second_transport_complete": false,
+  "ann_all_proved": false
+}

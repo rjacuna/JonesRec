@@ -1456,3 +1456,33 @@ specialization certificates and all-index annihilation remain open.
 No box is asserted to vanish independently and all457100 raw rows stay
 fixed. Small fixture:
 `fixtures/8_11_complete_actual_augmented_color_checkpoint.json`.
+
+
+## Actual first-K2 lower cancellation and rank-four source reduction
+
+Four Lean modules now bind the original coefficient13 rows0/5 to actual
+finite sources and actual first-lower flux. The independent decoder matches
+all30 coefficient numerator/denominator polynomials against immutable
+first-K2 recipe `8e2d19463e56c84cb7a4aa00b662050a220f70dfa496216bf86107667f58f8e1`.
+`FirstK2TensorFlux811.actual_flux_factor` contracts the literal physical flux
+against the actual four-vertex tensor state. `FirstK2Lower811.actual_lower_zero`
+proves row0 lower flux zero for k2<=n. Its `actual_lower_square` proves row5
+negative lower flux equals original a12 times literalLower and the genuine
+solverReduced-T tail contraction for k2<n. The scalar lower recipe is
+`171a3f059a7f9171aea8e3654fcec69477f858adcd9b0578a478f6ae91170339`.
+
+`FirstK2RankFour811.actual_source_constraint` derives the complete actual
+rank-four relation, retaining original volume8 and11, squared-pole volume12,
+true lowerT and genuine born1 child. `actual_contracted_elimination` combines
+that finite relation with the actual lower flux: the reduced row contains
+`a8-a12*gConst`, `a11-a12*gSelf`, and genuine child `-a12*literalBirth`.
+No source independence, first-endpoint division, residual-zero, recurrence
+or annihilation premise is used. The headline domains are Field+QGeneric;
+only the actual second index is strict for the contracted law.
+
+All49 fresh imported headlines use only propext, Classical.choice and
+Quot.sound. Fixture `8_11_first_k2_lower_rank4_kernel_checkpoint.json` records
+source/code hashes, separate guarded build footprints and the literal
+readback. The actual full source44 second transport remains open until the
+six original scalar laws are interpreted in the actual incident matrix and
+summed through the committed endpoint-safe first flux.
