@@ -26,6 +26,7 @@ def install_flat_gcd(field):
         result = flatten(f.numerator()).gcd(flatten(g.numerator()))
         coefficients = {}
         for exponent, scalar in result.dict().items():
+            exponent = tuple(exponent)
             degree = exponent[-1]
             coefficients[degree] = coefficients.get(degree, base.zero()) + base({tuple(exponent[:-1]): scalar})
         answer = f.parent()([field(coefficients.get(i, 0)) for i in range(max(coefficients)+1)]).monic()

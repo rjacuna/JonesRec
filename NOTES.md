@@ -5782,3 +5782,24 @@ The closure sample selects columns only; no sampled zero is discarded.
 All outputs keep lean_ann_proved/source_relations_kernel_bound false.
 Syntax check passed; no execution or characteristic-zero closure is
 claimed because the full-parameter target readouts are not yet present.
+
+All-color skein core checkpoint (2026-10-04): EncirclingScalar,
+ColoredHopf and FusionVacuumSupport passed the guarded sequential check
+and olean export with standard axioms only, peak989,236,032 bytes, no
+additional swap. Root independently rehashed all three source and olean
+records in out/qholo/skein_811_all_color_core_lean_receipt.json. These prove
+the arbitrary-color Hopf arithmetic/fusion traces and actual-table vacuum
+support. Actual encircling endomorphism assembly, loop sliding through
+fusion vertices, boundary meridian identification, framing and raw operator
+annihilation remain separate unverified obligations. No Ann claim.
+
+All three modular target solves7/8/9 are now complete; root rehashed solve9
+artifact e1eba4dc3a889fc4536b5ec7c6e41f624716be4478817d3c627ef1535a427375.
+Each residual retains238 nonzero coordinates. The remaining2-direction
+closure and original full-row readback have not yet completed.
+
+The flattened-gcd self-test exposed Sage ETuple rejecting negative indices;
+the pilot coordinator correctly refused to admit offset2. Converted each
+ETuple to a Python tuple before reading its last exponent. A distinct
+guarded repaired self-test is queued, with a new observed-process-bound
+coordinator; no arithmetic success or speedup is asserted yet.
