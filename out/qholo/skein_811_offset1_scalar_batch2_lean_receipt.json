@@ -1,0 +1,103 @@
+{
+  "schema": "811.offset1.scalar.literal.kernel.batch.v1",
+  "modules": [
+    {
+      "representative": 76,
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalOffset1Representative76.lean",
+        "sha256": "a8711c008f5ffa4b502fa8aadb67da21983a16ab33ead187c3ed9ca398381e5b",
+        "bytes": 1841
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Representative76.olean",
+        "sha256": "0c3c359d8ef08b6457e7d7a393ea16d49f6bdee06af83cad29008efc01b8f279",
+        "bytes": 105824
+      },
+      "elapsed_seconds": 3.308,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "representative": 84,
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalOffset1Representative84.lean",
+        "sha256": "be96f09ec286ebe9ce010e5e06e35a2ff55bcf1026c0dfd8fff2735953dffabf",
+        "bytes": 1851
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Representative84.olean",
+        "sha256": "df54e4048d3a112fe7a1d0e2dbc62cf7f3e42a70002bb2353ca934895c1f76de",
+        "bytes": 105824
+      },
+      "elapsed_seconds": 3.331,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "representative": 88,
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalOffset1Representative88.lean",
+        "sha256": "873eccc4ba6811b006e8d8dee17ac9eeb966c9a86a0a186a35beb5aed5fd086a",
+        "bytes": 1839
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Representative88.olean",
+        "sha256": "15378befecee8e8c350105ae0efbeee3e60637f6581747ce330b5ca34bc2d7ad",
+        "bytes": 105824
+      },
+      "elapsed_seconds": 3.294,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "representative": 92,
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalOffset1Representative92.lean",
+        "sha256": "ed4a2bb4aaae3ec84b01ef407fdc42f3bdb526d20215fa81d4f9c6635b5df577",
+        "bytes": 1839
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Representative92.olean",
+        "sha256": "aa0d535db8c6fb5a548fed6ec5883467d1ec31c4001902905b68bbd82c20875e",
+        "bytes": 105824
+      },
+      "elapsed_seconds": 3.355,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "representative": 94,
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalOffset1Representative94.lean",
+        "sha256": "3e0d405147a311abd0226799b22842d7eadd8a380f32f24ee528b9a4014f973e",
+        "bytes": 1847
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Representative94.olean",
+        "sha256": "7aa4d38e8ef3beff24f2dc9d5a7b5c7cd56df69b98b8568278a6fdf9dac8158b",
+        "bytes": 105824
+      },
+      "elapsed_seconds": 3.244,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "representative": 96,
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalOffset1Representative96.lean",
+        "sha256": "0d95c150c84fc1bf5264976d91c76f0307dd815f75d85e00274f39b5f0c871e3",
+        "bytes": 1839
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOffset1Representative96.olean",
+        "sha256": "dc528192b3ab2bde4f79e7c4127b46651123a6d2eb4f4a4f3a8ec5c197fc7b34",
+        "bytes": 105824
+      },
+      "elapsed_seconds": 3.259,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    }
+  ],
+  "actual_source_transport_proved": false,
+  "ann_all_proved": false
+}

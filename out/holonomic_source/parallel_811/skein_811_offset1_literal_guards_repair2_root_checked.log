@@ -1,0 +1,1975 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.241bf3ff-47ce-42da-a860-ea504e35476f.status.json
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:42:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:42:70: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:45:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:45:70: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:52:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:58:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:64:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:70:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:76:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:82:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:88:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:94:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:100:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:106:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:112:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:118:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:124:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:130:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:136:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:142:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:148:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:154:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:160:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:166:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:172:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:178:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:184:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:190:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:196:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:202:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:208:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:214:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:220:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:226:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:232:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:237:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator31, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:237:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator31, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:237:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵1̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲1̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:238:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:243:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator32, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:243:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator32, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:243:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵2̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲2̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:244:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:249:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator33, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:249:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator33, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:249:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵3̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲3̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:250:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:255:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator34, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:255:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator34, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:255:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵4̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲4̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:256:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:261:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator35, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:261:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator35, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:261:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵5̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲5̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:262:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:267:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator36, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:267:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator36, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:267:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵6̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲6̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:268:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:273:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator37, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:273:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator37, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:273:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵7̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲7̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:274:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:279:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator38, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:279:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator38, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:279:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵8̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲8̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:280:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:285:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator39, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:285:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator39, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:285:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵9̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲9̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:286:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:291:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator40, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:291:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator40, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:291:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵0̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲0̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:292:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:297:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator41, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:297:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator41, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:297:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵1̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲1̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:298:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:303:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator42, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:303:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator42, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:303:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵2̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲2̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:304:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:309:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator43, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:309:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator43, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:309:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵3̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲3̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:310:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:315:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator44, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:315:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator44, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:315:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵4̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲4̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:316:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:321:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator45, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:321:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator45, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:321:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵5̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲5̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:322:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:327:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator46, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:327:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator46, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:327:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵6̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲6̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:328:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:333:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator47, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:333:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator47, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:333:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵7̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲7̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:334:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:339:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator48, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:339:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator48, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:339:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵8̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲8̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:340:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:345:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator49, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:345:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator49, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:345:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵9̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲9̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:346:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:351:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator50, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:351:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator50, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:351:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵0̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲0̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:352:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:357:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator51, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:357:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator51, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:357:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵1̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲1̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:358:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:363:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator52, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:363:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator52, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:363:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵2̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲2̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:364:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:369:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator53, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:369:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator53, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:369:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵3̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲3̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:370:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:375:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator54, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:375:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator54, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:375:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵4̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲4̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:376:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:381:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator55, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:381:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator55, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:381:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵5̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲5̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:382:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:387:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator56, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:387:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator56, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:387:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵6̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲6̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:388:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:393:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator57, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:393:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator57, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:393:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵7̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲7̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:394:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:399:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator58, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:399:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator58, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:399:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵8̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲8̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:400:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:405:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator59, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:405:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator59, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:405:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵9̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲9̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:406:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:411:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator60, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:411:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator60, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:411:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵0̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲0̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:412:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:417:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator61, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:417:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator61, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:417:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵1̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲1̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:418:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:423:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator62, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:423:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator62, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:423:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵2̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲2̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:424:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:429:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator63, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:429:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator63, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:429:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵3̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲3̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:430:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:435:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator64, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:435:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator64, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:435:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵4̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲4̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:436:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:441:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator65, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:441:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator65, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:441:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵5̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲5̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:442:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:447:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator66, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:447:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator66, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:447:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵6̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲6̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:448:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:453:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator67, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:453:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator67, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:453:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵7̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲7̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:454:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:459:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator68, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:459:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator68, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:459:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵8̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲8̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:460:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:465:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator69, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:465:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator69, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:465:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵9̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲9̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:466:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:471:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator70, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:471:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator70, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:471:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵0̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲0̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:472:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:477:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator71, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:477:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator71, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:477:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵1̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲1̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:478:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:483:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator72, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:483:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator72, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:483:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵2̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲2̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:484:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:489:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator73, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:489:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator73, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:489:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵3̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲3̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:490:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:495:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator74, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:495:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator74, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:495:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵4̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲4̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:496:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:501:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator75, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:501:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator75, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:501:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵5̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲5̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:502:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:507:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator76, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:507:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator76, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:507:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵6̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲6̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:508:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:513:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator77, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:513:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator77, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:513:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵7̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲7̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:514:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:519:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator78, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:519:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator78, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:519:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵8̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲8̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:520:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:525:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator79, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:525:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator79, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:525:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵9̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲9̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:526:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:531:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator80, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:531:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator80, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:531:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵0̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲0̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:532:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:537:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator81, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:537:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator81, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:537:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵1̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲1̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:538:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:543:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator82, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:543:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator82, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:543:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵2̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲2̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:544:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:549:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator83, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:549:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator83, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:549:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵3̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲3̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:550:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:555:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator84, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:555:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator84, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:555:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵4̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲4̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:556:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:561:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator85, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:561:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator85, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:561:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵5̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲5̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:562:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:567:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator86, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:567:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator86, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:567:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵6̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲6̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:568:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:573:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator87, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:573:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator87, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:573:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵7̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲7̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:574:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:579:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator88, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:579:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator88, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:579:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵8̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲8̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:580:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:585:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator89, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:585:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator89, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:585:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵9̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲9̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:586:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:591:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator90, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:591:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator90, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:591:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵0̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲0̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:592:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:597:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator91, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:597:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator91, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:597:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵1̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲1̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:598:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:603:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator92, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:603:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator92, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:603:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵2̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲2̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:604:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:609:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator93, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:609:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator93, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:609:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵3̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲3̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:610:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:615:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator94, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:615:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator94, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:615:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵4̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲4̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:616:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:621:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator95, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:621:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator95, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:621:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵5̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲5̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:622:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:627:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator96, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:627:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator96, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:627:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵6̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲6̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:628:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:633:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator97, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:633:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator97, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:633:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵7̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲7̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:634:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:639:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator98, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:639:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator98, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:639:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵8̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲8̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:640:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:645:54: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator99, ̲Recon.RationalCircuit.eval, ̲Matrix.h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵tr̵i̵x̵.̵t̵ail_cons, ̲Matrix.cons_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:645:71: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [denominator99, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.t̵a̵i̵l̵_̵cons,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_val_zero,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_one, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:645:129: warning: This simp argument is unused:
+  Matrix.cons_val_two
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵9̵,̵R̵e̵c̵o̵n̵.̵R̵a̵t̵i̵o̵n̵a̵l̵C̵i̵r̵c̵u̵i̵t̵.̵e̵v̵a̵l̵,̵M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵t̵a̵i̵l̵_̵c̵o̵n̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵o̵n̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵w̵o̵]̵[̲d̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲9̲,̲ ̲R̲e̲c̲o̲n̲.̲R̲a̲t̲i̲o̲n̲a̲l̲C̲i̲r̲c̲u̲i̲t̲.̲e̲v̲a̲l̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲h̲e̲a̲d̲_̲c̲o̲n̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲t̲a̲i̲l̲_̲c̲o̲n̲s̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲o̲n̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralGuards.lean:646:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811PhysicalOffset1LiteralGuards.original_regular_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1LiteralGuards.fraction_regular_99' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

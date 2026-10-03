@@ -1,0 +1,37 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.75a7df0e-6e34-4a1c-a5e6-e00cf4ae98ce.status.json
+BEGIN 160
+'JonesRec.Skein.K811PhysicalOffset1Representative160.cleared_numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1Representative160.rational_output_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ 
+END 160 3.453
+BEGIN 162
+'JonesRec.Skein.K811PhysicalOffset1Representative162.cleared_numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1Representative162.rational_output_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ 
+END 162 3.262
+BEGIN 168
+'JonesRec.Skein.K811PhysicalOffset1Representative168.cleared_numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1Representative168.rational_output_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ 
+END 168 3.27
+BEGIN 172
+'JonesRec.Skein.K811PhysicalOffset1Representative172.cleared_numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1Representative172.rational_output_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ 
+END 172 3.37

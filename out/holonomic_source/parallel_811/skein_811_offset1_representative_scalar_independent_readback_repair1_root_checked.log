@@ -1,0 +1,2 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9d883496-1a65-4dcf-939f-d636850aecbd.status.json
+{"schema": "811.offset1.scalar.literal.independent.readback.v1", "artifact_sha256": "b79483e5e466f8ff67940f8e28a7b4cb45c2808d15c8962ac0d815b0776de986", "representatives_checked": 29, "pinned_input_output_shape_trees_checked": true, "coefficient_mutations_rejected": 29, "seconds": 0.038, "original_denominator_guards_required": true, "actual_source_transport_proved": false, "ann_all_proved": false}

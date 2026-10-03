@@ -7479,3 +7479,13 @@ sixjDirect_tensor already justify the engine's 6j change of channel basis
 under nonvanishing guards. Reuse this bridge for skein simplification and
 channel selection; no new categorical equivalence is required for8_11.
 Performance still depends on decomposition and intermediate state sizes.
+
+Remaining29 scalar representative arithmetic and all original literal
+denominator guards now passed the Lean kernel. Root verified95 immutable
+pins across31 sources and64 standard-only axiom reports; nine successful
+logs copied durably. OriginalRegular is proved for every n,k over a
+transcendental parameter, covering all174 input and1044 output addresses.
+The fixed frame shape is1/(Z-1/2); its guard is2Z-1, not a moving q-pole.
+Scalar circuit proofs are tied to original174 literal definitions. They
+still need uniform allNat assembly and physical C174-to-source transport;
+these results alone do not prove target closure or annihilation.

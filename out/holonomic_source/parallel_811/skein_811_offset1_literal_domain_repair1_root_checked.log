@@ -1,0 +1,63 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a55425ba-b41e-4aad-9003-e28aa8d67580.status.json
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:129:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalOffset1LiteralDomain.shape1_regular`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:138:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:140:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:144:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalOffset1LiteralDomain.shape0_eval`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:147:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalOffset1LiteralDomain.shape1_eval`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:150:71: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:150:71: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:160:4: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [shape4, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.tail_cons,
+      Matrix.cons_val_z̵e̵r̵o,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵ns̵_̵v̵a̵l̵_̵o̵n̵e, ̲Matrix.cons_val_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:160:25: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  simp only [shape4, ̲Recon.RationalCircuit.eval, ̲Matrix.head_cons, ̲Matrix.tail_cons,
+      Matrix.cons_val_zero, ̲Matrix.cons_val_o̵n̵e̵,̵M̵a̵tr̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵t̵wo]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:161:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811PhysicalOffset1LiteralDomain.lean:161:2: warning: 'congr 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Skein.K811PhysicalOffset1LiteralDomain.input_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1LiteralDomain.output_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1LiteralDomain.shape4_regular' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOffset1LiteralDomain.shape1_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
