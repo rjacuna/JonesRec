@@ -1486,3 +1486,33 @@ source/code hashes, separate guarded build footprints and the literal
 readback. The actual full source44 second transport remains open until the
 six original scalar laws are interpreted in the actual incident matrix and
 summed through the committed endpoint-safe first flux.
+
+
+## Actual full source44 strict second transport
+
+The six-module first-K2 interpretation and source assembly now closes
+the actual44 second-index source law. `FirstK2IncidentModel811.original_local_row`
+interprets all six original scalar laws and their30 literal product terms as
+the real incident source, first-index connection, divided flux and coefficient13
+row. `FirstK2IncidentActual811.actual_prefix_point` contracts that checked law
+with the actual channel states at every natural first index, including k1=n.
+
+`FirstK2RemainingSource811.actual_remaining_k2` sums the actual first-axis
+primitive, uses its literal zero top-top defect mask at the upper endpoint,
+and applies the committed true lower/rank-four cancellation. It closes
+the eight remaining volume rows0..3/16..19, retaining volume8/11 and the
+genuine born1 child. `SecondSourceAssembly811.actual_source_k2` then assembles
+those8 rows with the32 original direct volume rows and4 actual child rows.
+`actual_serialized_k2` carries the same genuine source in its original44
+coordinate order. The headline assumptions are Field+QGeneric and k2<n,
+with all natural n,k3; no first-index interior, source equation, residual-zero,
+recurrence or annihilation premise is added.
+
+All33 fresh imported headlines use only propext, Classical.choice and
+Quot.sound. The full source scoped build peaked1160684016 bytes and the
+fresh audit978180864 bytes, with zero added swap. Fixture
+`fixtures/8_11_source44_second_actual_kernel_checkpoint.json` records all
+six source hashes and immutable first-K2/flux/lower provenance. The actual
+source44 law is now closed; the remaining original M2 coefficient comparison
+and selected130 third-index primitive assembly are separate next bindings.
+All-index annihilation remains open.
