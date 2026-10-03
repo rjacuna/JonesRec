@@ -1,0 +1,27 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision",
+  "source_sha256": "75c34e18378a90aa77034d66653a4599bed20ecf10dcc301c3b883d3a22d5f1c",
+  "manifest_sha256": "ecb4b2cd35cc3376bf28ded36c00615b039473e6640bd61a0ad0f47d3b138776",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision.actual_two_step_division",
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision.actual_orbit_window_division"
+  ],
+  "semantic_division": true,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "e1c7415fc8cd3e9d7d7fe0c73cc3eaea8ef1212b29a7b6c23b4cb821ea30574d",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision.actual_two_step_division": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision.actual_orbit_window_division": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

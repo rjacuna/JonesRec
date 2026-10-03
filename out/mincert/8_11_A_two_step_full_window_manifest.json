@@ -1,0 +1,16 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/TwoStepPackedA/LargeOrbitDivision.lean",
+      "module": "JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision",
+      "source_sha256": "75c34e18378a90aa77034d66653a4599bed20ecf10dcc301c3b883d3a22d5f1c",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision.actual_two_step_division",
+        "JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision.actual_orbit_window_division"
+      ],
+      "semantic_division": true
+    }
+  ]
+}

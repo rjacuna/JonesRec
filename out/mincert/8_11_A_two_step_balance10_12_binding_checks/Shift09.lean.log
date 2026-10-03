@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.59a6f45d-5eab-4e65-b12f-a4466a1f9c7f.status.json
+'JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift09.source_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift09.mapped_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -7348,3 +7348,18 @@ Actual Born endpoint, saved upper coefficient0, original D00 binding and
 A balance divisions0..9 are integrated in the verified umbrella. One guarded
 compiled-o process passed exit0; durable log/source/olean/status hashes retained.
 Both final annihilation and complete minimality remain open.
+
+Actual A orbit3 full window[-8,-7] division is now root-audited and complete:
+58 transitive records,76 standard-only endpoints,240 pinned files. All14
+packed integer witnesses bind to actual A2 sources/shifted rows;13 balances
+and shifted-leading division assemble Phi0 divisibility for the actual
+degree82 saved canonical orbit (multiplicity1). This closes one actual
+SysFacts.divs orbit, not the entire orbit bank or final minimality.
+
+Raw12 class0 exclusion now root-audited:53 records,101 standard-only
+endpoints,216 pins,190 checked witness points and actual Rop class endpoint.
+Actual factor-class exclusions total19/87. Initial inventory attached wrong
+manifest to inherited Base/System, Base/Inverse and Cached/Prelude records;
+root rejected the mismatch. Inventory corrected to each original immutable
+checked manifest, preserving all receipts. Do not treat a newly aggregated
+manifest as the manifest that produced an inherited kernel receipt.
