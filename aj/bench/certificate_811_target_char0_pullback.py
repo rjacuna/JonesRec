@@ -40,7 +40,10 @@ def main():
     group.add_argument('--step', type=int)
     ap.add_argument('--flat-gcd', action='store_true', help='use exact flattened coefficient gcd arithmetic')
     ap.add_argument('--flat-matrix-action', action='store_true', help='multiply rational rows in a flat three-variable field')
+    ap.add_argument('--bulk-lowering', action='store_true', help='construct flat-to-nested coefficients in bulk')
     args = ap.parse_args()
+    if args.bulk_lowering and not args.flat_matrix_action:
+        ap.error('--bulk-lowering requires --flat-matrix-action')
     started = time.perf_counter()
     if args.initialize:
         preserve(CACHE)
@@ -78,8 +81,12 @@ def main():
     if args.flat_matrix_action:
         from flat_rational_matrix_action import FlatRowAction
         from normalized_rational_solve import NormalizedRowAction
-        fiber.row_multipliers = {fiber.K: FlatRowAction(fiber.K, trace=True),
-            fiber.born.K: FlatRowAction(fiber.born.K, trace=True),
+        action = FlatRowAction
+        if args.bulk_lowering:
+            from bulk_flat_rational_matrix_action import BulkFlatRowAction
+            action = BulkFlatRowAction
+        fiber.row_multipliers = {fiber.K: action(fiber.K, trace=True),
+            fiber.born.K: action(fiber.born.K, trace=True),
             F: NormalizedRowAction(F)}
     inputs = [origin(CACHE)]
     if args.step == 1:
@@ -93,6 +100,7 @@ def main():
         def shift(f):
             return F(f.numerator()(v, v*N))/f.denominator()(v, v*N)
         seed = previous['row'].apply_map(shift).change_ring(F)
+        del previous  # The previous source recipes are not needed by this step.
     row, recipe = fiber.pullback(seed)
     row = row.apply_map(normalize_fraction_units)
     modular_path = OUT / ('actual_raw9_physical_pullback_symbolic_N_v4' +
@@ -112,6 +120,7 @@ def main():
         serialization_replay='literal_numerators_denominators',
         coefficient_gcd_backend='flat' if args.flat_gcd else 'default',
         matrix_action_backend='flat' if args.flat_matrix_action else 'default',
+        bulk_coefficient_lowering=args.bulk_lowering,
         scalar_unit_backend='monic_denominator' if args.flat_matrix_action else 'default',
         ann_all_proved=False, inputs=inputs+[origin(modular_path)],
         seconds=time.perf_counter()-started)

@@ -6212,3 +6212,18 @@ formal_jones_eq_actual_p811 and formal_jones_actual_p811_normalized use
 the existing all-plat theorem and prove the formal q-integer guards.
 Oriented writhe is4, exact JW quantum-dimension divisor retained. This
 closes normalization, not the cut boundary readout or rawAhat Ann.
+
+Bulk flat-to-nested coefficient lowering passed10 exact regrouping checks;
+1600-term benchmark0.0523s old versus0.00153s bulk (conversion only).
+Independent saved offset1 replay passed1319 row+370 original recipe
+coordinates and rejected one mutation under guard, peak1270302496 bytes,
+zero swap. Added opt-in --bulk-lowering and release of the prior payload
+after constructing its shifted row; original coefficient parents unchanged.
+No whole-job speedup or annihilation claim follows from this benchmark.
+
+Umbrella integration stopped86: Lake launched all14 independent source-row
+modules concurrently, family footprint6733241664 bytes, zero swap. Original
+successful standalone certificates remain preserved. Changed integration
+plan prebuilds the14 row modules one at a time through the shared guard,
+then checks the umbrella using those Lake traces. Do not repeat the parallel
+umbrella attempt unchanged or raise the memory cap.
