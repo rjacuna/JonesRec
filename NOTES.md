@@ -5750,3 +5750,16 @@ The full sparse R degree66 pilot terminated with runner exit134 after all
 audit did not occur. Guard peak5,754,724,200 bytes, no additional swap.
 This is not a successful irreducibility proof or guard86 result. Agent
 will split the remaining assembly instead of rerunning unchanged.
+
+The guarded exact integer prefix-content scan through index12 finished:
+consecutive sequence-independent zero prefix length is0; all13 indices
+have some nonzero raw coefficient. This excludes the proposed shortcut
+of proving the early prefix by vanishing content alone. It does not
+assert that AhatJ is nonzero: cancellation against actual Jones values
+remains possible and those prefix identities still require proof.
+
+Modular sparse target solve8 also completed with its239-coordinate
+original minor,423 source-free and full1319-coordinate checks, with a
+coefficient mutation rejected. Root rehashed the saved artifact.
+Solve9 and original-row closure replay remain separate pending stages;
+these modular results do not establish characteristic-zero closure.
