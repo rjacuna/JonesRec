@@ -7294,3 +7294,8 @@ log and standard-only endpoints and checked terminal watchdog status. The
 moving v^4*N^2-Y pole and next-color factors are explicit hypotheses; no
 endpoint cancellation is inferred. AllNat specialization and actual BornD
 terminal contraction remain separate obligations.
+
+Born created-box guarded source binding is integrated into the umbrella.
+One serialized compiled-o Lean check passed exit0; root retained source/olean
+hashes and terminal physical-memory guard status. Both final theorems remain
+open; the chart is still a frozen-fiber replay, not char0 closure.
