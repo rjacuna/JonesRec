@@ -1,0 +1,80 @@
+{
+  "schema": "8_11.projected.raw.horner.readout.kernel.checkpoint.v1",
+  "module": {
+    "path": "lean/JonesRec/Holonomic/ProjectedHorner811.lean",
+    "sha256": "8330ad05ad19e20cc64c3b890af037ec0666239afedce80fa9c5cff30ed1d36f",
+    "bytes": 2450
+  },
+  "theorem": "JonesRec.Holonomic.ProjectedHorner811.raw_readout_from_horner",
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "bytes": 14802010
+  },
+  "actual_source": "ProjectedCertificate811.source = ActualMomentSource811.source1319",
+  "hypotheses": [
+    "explicit equality of all fourteen coefficients to the original raw clearedCoefficient",
+    "thirteen independently derived actual finite-source functional identities",
+    "terminal functional equals coefficient13 times actual physical source"
+  ],
+  "vanishing_hypothesis": false,
+  "ann_hypothesis": false,
+  "full_source_transport_matrix_required": false,
+  "fourteen_expanded_shift_rows_required": false,
+  "local_functionals_proved": false,
+  "literal_generic_certificate_found": false,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "guarded_checks": {
+    "811_projected_horner_build": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_projected_horner_build.log",
+        "sha256": "0ff54afea27d13b22cd9cbef6a2ca8ffd561d91b899b8310fd307519c8d2b5cf",
+        "bytes": 903108
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.50354c28-10ea-420c-b65f-586ec2924554.status.json",
+        "sha256": "a560281d2241c5bae378eb337533531f6cbd40d48a48797055294613001cfbf4",
+        "bytes": 269
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1303971072,
+      "additional_swap_bytes": 0
+    },
+    "811_projected_horner_audit": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_projected_horner_audit.log",
+        "sha256": "82a148ee6d5d02a5b284bb4824ddddb5b69359b547d805907131fe1a322d5ebc",
+        "bytes": 17995
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.157019c3-4786-417b-b2b8-091e6b70677e.status.json",
+        "sha256": "b06c00bbd9263685aadaee3468bc07a8c0e3857090be07cc41f8146637885085",
+        "bytes": 267
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 934805560,
+      "additional_swap_bytes": 0
+    },
+    "811_projected_horner_umbrella": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_projected_horner_umbrella.log",
+        "sha256": "728a3fb85c2cd7233ec9db994000d55d89b3ca486542252ac2e35985da858466",
+        "bytes": 4067275
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.8faa221d-aeb1-4195-9927-d25b5db152c0.status.json",
+        "sha256": "aa20f2871745900f7eedd0addae21cf7b94b0c5e11a072d3a0d0e82cdc8f9c84",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_physical_footprint_bytes": 1250682072,
+      "additional_swap_bytes": 0
+    }
+  },
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}

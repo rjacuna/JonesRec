@@ -4487,6 +4487,31 @@ the next endpoint requires actual channel support/finite-source identities.
 The boundary worker is proving those identities while the solver pins the
 nonzero future gauge and remaining quotient coefficients explicitly.
 
+Combined raw readout: ProjectedHorner811 proves the actual backward Horner
+assembly used by the producer. Thirteen independent actual finite-source
+functional transitions plus the terminal physical readout telescope to the
+original raw Ahat action. All fourteen coefficient equalities are explicit;
+intermediate functionals may be nonzero. It needs neither fourteen expanded
+shift rows nor a full source transport matrix. The theorem and fresh signature
+audit use standard axioms; module9233jobs/umbrella9880jobs pass, scoped
+peak1303971072B/swap0. The original operator hash is unchanged. The fixture
+8_11_projected_horner_kernel_checkpoint.json explicitly records the local
+functional identities and generic literal certificate as unfinished.
+
+Independent source inventory for the physical e0 first Horner transition:
+no genuine full coupledC174 color law is presently proved; color modules
+contain guards and coefficient facts. The genuine M44 third-index law holds
+for k3<n, and selected quotientrow3 is proved, not allM174. The original
+born11 index law is proved, but born11 colorC and diagonalD source laws still
+need their selected contractions. Endpoint44/lower32/terminal12 bridges are
+genuinely proved and reusable. Export the smallest physical e0 recipe at
+colors2/3 with both flux supports, created born-box color contraction and
+true top contractions. Derive only those actual local/source identities
+before expanding the invariant family. The original coefficient identity
+or finite-field replay alone does not prove the source laws. This inventory
+corrects any interpretation of guard/table proofs as full source transport.
+No release/version increment or final Ann claim is made.
+
 Further source progress: LowerDoubleBoxSymmetry811 proves the genuine
 k3=0 weighted-state swap and arbitrary-weight double-box symmetry from
 the defining channel sources. The two positive channels coincide on that
