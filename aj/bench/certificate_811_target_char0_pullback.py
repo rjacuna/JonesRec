@@ -1,0 +1,106 @@
+"""Bounded physical readouts over QQ(v,N), retaining all source recipes.
+
+Run --initialize once through memory_guard; then one --step per guarded job.
+Every row is compared with the independently saved v=4 symbolic-N row.
+This produces coefficient identities, not an all-index annihilation proof.
+"""
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / 'aj'), str(ROOT / 'aj/bench')]
+from sage.all import QQ, PolynomialRing, load, vector
+from certificate_811_integrated_augmented_pullback import OriginalData, ActualFiber, BornFiber
+from certificate_811_integrated_augmented_source_relations import origin, atomic_save
+from certificate_811_target_source_sparse_solve import validate_origins
+
+OUT = ROOT / 'out/holonomic_source/parallel_811'
+CACHE = OUT / 'actual_raw9_parameter_fiber_char0_v_N.sobj'
+
+
+def row_path(step):
+    return OUT / ('actual_raw9_physical_pullback_char0_offset' + str(step) + '.sobj')
+
+
+def preserve(path):
+    if path.exists() or path.with_suffix('.json').exists():
+        raise ValueError('preserve completed or orphan artifact: ' + str(path))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    group = ap.add_mutually_exclusive_group(required=True)
+    group.add_argument('--initialize', action='store_true')
+    group.add_argument('--step', type=int)
+    args = ap.parse_args()
+    started = time.perf_counter()
+    if args.initialize:
+        preserve(CACHE)
+        data = OriginalData()
+        P = PolynomialRing(QQ, ['v', 'N'])
+        F = P.fraction_field()
+        v, N = map(F, P.gens())
+        print(json.dumps(dict(stage='original_inputs_loaded', seconds=time.perf_counter()-started)), flush=True)
+        fiber = ActualFiber(data, 2, coefficient_field=F, parameter_v=v, parameter_N=N)
+        report = dict(status='exact_char0_physical_fiber', coefficient_field='QQ(v,N)',
+            inputs=data.fingerprints, ann_all_proved=False,
+            seconds=time.perf_counter()-started)
+        atomic_save(CACHE, dict(fiber_fields={k: value for k, value in fiber.__dict__.items()
+            if k not in ['data', 'born']}, born_fields={k: value for k, value in fiber.born.__dict__.items()
+            if k != 'o'}, report=report))
+        report['artifact'] = origin(CACHE)
+        CACHE.with_suffix('.json').write_text(json.dumps(report, indent=2)+'\n')
+        print(json.dumps(report), flush=True)
+        return
+    if not 1 <= args.step <= 22:
+        raise ValueError('physical offset must be 1..22')
+    destination = row_path(args.step)
+    preserve(destination)
+    cached = load(str(CACHE))
+    validate_origins(cached['report'], origin)
+    fiber = ActualFiber.__new__(ActualFiber)
+    fiber.__dict__.update(cached['fiber_fields'])
+    fiber.born = BornFiber.__new__(BornFiber)
+    fiber.born.__dict__.update(cached['born_fields'])
+    fiber.born.o = fiber
+    F, v, N = fiber.F, fiber.v, fiber.N
+    inputs = [origin(CACHE)]
+    if args.step == 1:
+        seed = vector(F, 1319)
+        seed[0] = 1
+    else:
+        previous_path = row_path(args.step-1)
+        previous = load(str(previous_path))
+        validate_origins(previous['report'], origin)
+        inputs.append(origin(previous_path))
+        def shift(f):
+            return F(f.numerator()(v, v*N))/f.denominator()(v, v*N)
+        seed = previous['row'].apply_map(shift).change_ring(F)
+    row, recipe = fiber.pullback(seed)
+    modular_path = OUT / ('actual_raw9_physical_pullback_symbolic_N_v4' +
+        ('' if args.step == 1 else '_offset'+str(args.step)) + '.sobj')
+    modular = load(str(modular_path))
+    G = modular['row'].base_ring()
+    def specialize(f):
+        den = f.denominator().change_ring(G)(G(4), G.gen())
+        if not den:
+            raise ArithmeticError('v=4 specialization has an identically zero denominator')
+        return G(f.numerator().change_ring(G)(G(4), G.gen()))/den
+    if row.apply_map(specialize).change_ring(G) != modular['row']:
+        raise ArithmeticError('char0 physical row fails symbolic-N readback')
+    report = dict(status='exact_char0_physical_pullback', coefficient_field='QQ(v,N)',
+        physical_offset=args.step, nonzero=sum(bool(f) for f in row),
+        original_flux_recipes_retained=True, symbolic_N_readback_coordinates=1319,
+        ann_all_proved=False, inputs=inputs+[origin(modular_path)],
+        seconds=time.perf_counter()-started)
+    atomic_save(destination, dict(row=row, recipe=recipe, report=report))
+    report['artifact'] = origin(destination)
+    destination.with_suffix('.json').write_text(json.dumps(report, indent=2)+'\n')
+    print(json.dumps(report), flush=True)
+
+
+if __name__ == '__main__':
+    main()

@@ -5583,3 +5583,16 @@ the two orders; these checks diagnose the convention and do not prove a
 quantum peripheral identity. The oriented plat writhe4 is also distinct
 from the signed braid sum2. Explicit embedding/framing conversion remains
 necessary even when a correction exponent happens to agree numerically.
+
+Full-parameter target continuation (2026-10-03): added
+certificate_811_target_char0_pullback.py, separating exact QQ(v,N) fiber
+initialization from each of the22 individual physical pullbacks. Each step
+retains its original flux/face recipe, hash-validates predecessor inputs,
+and compares all1319 coordinates with the completed v=4 symbolic-N row.
+Immutable/orphan outputs are not overwritten. Python syntax check passed;
+the initial exact fiber job is queued through the unchanged shared guard.
+No completed fiber or target readout is claimed before its actual receipt.
+This fills a producer gap: finite-field symbolic-N closure alone cannot
+prove the required identity for formal q. The source elimination has now
+completed208/239 modular pivots and112/239 exact QQ(v,N) pivots, with both
+controllers observed live. Both final8_11 theorems remain open.
