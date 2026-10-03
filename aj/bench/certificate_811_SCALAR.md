@@ -1082,3 +1082,44 @@ These are characteristic-zero source coefficient identities and arithmetic
 guard witnesses. The all-index kernel source bindings, the full coupled raw
 target reduction and AnnAll remain open. The original raw order13 operator
 and its457100 integer rows remain fixed.
+
+### Exact factored raw target on the actual old third box (2026-10-03)
+
+`certificate_811_integrated_third_target_circuits.py` retains the fixed raw
+order13 operator as457100 integer monomials and reverse ordered products of
+the exact coupled174 color matrix. The actual physical readout is exactly
+one retained quotient coordinate with denominator1; its original44 source
+identity replays. Each color step updates the real k2 box and carries both
+finite faces and the genuine new-k1/new-k2 terms. No raw content is divided.
+
+Every original fraction is retained together with its signed integer-pair
+scale, positive-unit integer denominator factorization, and the original
+signed rational denominator unit. Exact primitive factor multiplicities are
+retained per unique denominator and in each common denominator envelope.
+The projection has9 factors and29 unique denominators, the third index174
+has14/784, and color174 has21/2873. Their exact common integer denominator
+degree bounds in[v,N,X3] are[28,14,1], [76,46,5], and[156,80,5]. The common
+integer units are1. Primitive factors use positive leading coefficients;
+oppositely oriented original factors are retained through their signed unit.
+
+The full old-k3-box target is an exact unexpanded integer circuit after the
+common Laurent clearingv^1914N^288. Its factored common denominator has
+degree bound[8268,1040,65]; every target numerator has degree bounded by
+[10989,1408,65] and L1 mass at most the retained720-bit coordinate bounds.
+The large common denominators and all cleared matrix/target numerators are
+kept as products and sums, without expansion or a single packed scalar.
+
+All522 original rational circuit coefficients at the three actualn2 lattice
+points match the previously retained augmented174 target literally. Their
+actual contractions394176/311779/669903 sum to375855 modulo1000003. The
+separate true born3 k2 box plus its born23 endpoint still contributes624148;
+neither part is required to vanish independently. This is an exact finite
+readback diagnostic, not a characteristic-zero annihilation lift.
+
+The changed sign-normalized factor envelope and full target replay pass in
+70.20s under the default guard, peak2215021280bytes, swap growthzero. Exact
+factor-product inventories also retain every original literal denominator
+and matrix coordinate assignment for subsequent kernel bindings. The next
+missing work is a genuine coupled third flux and born3/born23 cancellation,
+with the original endpoint guards and creation sources retained. AnnAll
+remains open.

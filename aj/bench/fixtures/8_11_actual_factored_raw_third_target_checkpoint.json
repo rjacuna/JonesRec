@@ -1,0 +1,181 @@
+{
+  "schema": "JonesRec.actual.factored.raw.third.target.checkpoint.v1",
+  "producer": "aj/bench/certificate_811_integrated_third_target_circuits.py",
+  "raw_target": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "raw_rows": 457100,
+    "order": 13,
+    "shift_convention": "F(n)=J(n+1)"
+  },
+  "artifacts": {
+    "actual_integrated_third_raw_target_circuits_char0": {
+      "path": "out/holonomic_source/parallel_811/actual_integrated_third_raw_target_circuits_char0.json",
+      "sha256": "01a56bb8dd2420351911375467a827338560927088911fe022d800346e54d1cd",
+      "bytes": 83717,
+      "summary": {
+        "status": "actual174_raw_target_char0_factored_circuits_retained",
+        "raw_operator_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+        "raw_integer_rows": 457100,
+        "raw_order": 13,
+        "source_dimension": 174,
+        "source_blocks": [
+          130,
+          32,
+          12
+        ],
+        "literal_readout_original44_rational_replays": 1,
+        "color_original_fraction_count": 5655,
+        "readout_original_fraction_count": 1,
+        "color_primitive_integer_denominator_factor_count": 21,
+        "readout_primitive_integer_denominator_factor_count": 0,
+        "third_index_primitive_integer_denominator_factor_count": 14,
+        "second_projection_primitive_integer_denominator_factor_count": 9,
+        "color_integer_common_unit": "1",
+        "readout_integer_common_unit": "1",
+        "third_index_integer_common_unit": "1",
+        "color_common_denominator_bound": {
+          "degree": [
+            156,
+            80,
+            5
+          ],
+          "L1_mass_bound": "79164837199872",
+          "L1_mass_bits": 47
+        },
+        "readout_common_denominator_bound": {
+          "degree": [
+            0,
+            0,
+            0
+          ],
+          "L1_mass_bound": "1",
+          "L1_mass_bits": 1
+        },
+        "third_index_common_denominator_bound": {
+          "degree": [
+            76,
+            46,
+            5
+          ],
+          "L1_mass_bound": "603979776",
+          "L1_mass_bits": 30
+        },
+        "second_projection_common_denominator_bound": {
+          "degree": [
+            28,
+            14,
+            1
+          ],
+          "L1_mass_bound": "192",
+          "L1_mass_bits": 8
+        },
+        "common_target_denominator_bound": {
+          "degree": [
+            8268,
+            1040,
+            65
+          ],
+          "L1_mass_bound": "4796453062525764299659002947949205309921161051128136467902084611904215968848268126017084503971486871420851884977265080736870119541206189472969663305249120991992275696431916019351552",
+          "L1_mass_bits": 601
+        },
+        "raw_common_laurent_clear_exponents": [
+          1914,
+          288
+        ],
+        "target_numerator_degree_max": [
+          10989,
+          1408,
+          65
+        ],
+        "target_numerator_L1_mass_bits_max": 720,
+        "actual_n2_lattice_coefficient_diagnostics": 522,
+        "literal_existing_chart_equal_coordinates": 522,
+        "actual_n2_old_k3_box_total": 375855,
+        "both_k2_faces_and_true_color_creation_retained": true,
+        "common_denominator_factor_products_not_expanded": true,
+        "target_polynomial_not_expanded": true,
+        "characteristic_zero_exact_circuit_budgets": true,
+        "different_born3_k2_box_and_born23_endpoint_still_required": true,
+        "full_coupled_target_flux_found": false,
+        "kernel_circuit_binding_complete": false,
+        "ann_all_proved": false
+      },
+      "binary_path": "out/holonomic_source/parallel_811/actual_integrated_third_raw_target_circuits_char0.sobj",
+      "binary_sha256": "f0ba3c3ab9adef341a6c0d076a3be21901250c8ea80fa1b774456683b7640080"
+    },
+    "actual_integrated_third_denominator_products_char0": {
+      "path": "out/holonomic_source/parallel_811/actual_integrated_third_denominator_products_char0.json",
+      "sha256": "06369159567084fe53947536bd8e95fa206c4c0eb08dd9482de775f49c8989ce",
+      "bytes": 29932786,
+      "summary": {
+        "status": "actual174_literal_denominator_products_char0_exported",
+        "groups": {
+          "second_projection": {
+            "scope": "0<=k3<=n",
+            "primitive_factor_count": 9,
+            "unique_original_denominator_count": 29,
+            "nonzero_coordinate_assignments": 244,
+            "integer_common_unit": "1",
+            "factor_multiplicities_and_signed_units_retained": true
+          },
+          "third_index174": {
+            "scope": "0<=k3<n",
+            "primitive_factor_count": 14,
+            "unique_original_denominator_count": 784,
+            "nonzero_coordinate_assignments": 2913,
+            "integer_common_unit": "1",
+            "factor_multiplicities_and_signed_units_retained": true
+          },
+          "color174": {
+            "scope": "0<=k3<=n",
+            "primitive_factor_count": 21,
+            "unique_original_denominator_count": 2873,
+            "nonzero_coordinate_assignments": 5655,
+            "integer_common_unit": "1",
+            "factor_multiplicities_and_signed_units_retained": true
+          },
+          "readout174": {
+            "scope": "0<=k3<=n",
+            "primitive_factor_count": 0,
+            "unique_original_denominator_count": 1,
+            "nonzero_coordinate_assignments": 1,
+            "integer_common_unit": "1",
+            "factor_multiplicities_and_signed_units_retained": true
+          }
+        },
+        "kernel_denominator_binding_complete": false,
+        "ann_all_proved": false
+      }
+    },
+    "actual_integrated_third_color_readout_guard_cones": {
+      "path": "out/holonomic_source/parallel_811/actual_integrated_third_color_readout_guard_cones.json",
+      "sha256": "54a24dd744f889176d44dc24388157f360e3ed9b881609b4c78e2e4e2155f9c2",
+      "bytes": 20124,
+      "summary": {
+        "status": "actual174_color_and_readout_char0_guard_witnesses_exported",
+        "total_factor_records": 21,
+        "all_derived_guard_cases_witnessed": true,
+        "original_preproduct_guards_remain_required": true,
+        "kernel_guard_binding_complete": false,
+        "ann_all_proved": false
+      }
+    }
+  },
+  "resource": {
+    "default_memory_guard": true,
+    "status_path": "out/memory_guard.jsonl.1ccffaf6-66fe-4f0a-8c24-71451748b3b0.status.json",
+    "peak_family_physical_footprint_bytes": 2215021280,
+    "swap_growth_bytes": 0
+  },
+  "proved_scope": "exact unexpanded integer circuits and coordinate degree/L1 bounds; all522 actual n2 augmented174 target coefficients literally match the earlier finite ledger",
+  "raw_content_division_used": false,
+  "source_independence_assumed": false,
+  "quotient_target_required_zero_independently": false,
+  "old_k3_box_target": 375855,
+  "separate_born3_k2_box_plus_born23_endpoint": 624148,
+  "prime": 1000003,
+  "coupled_flux_found": false,
+  "kernel_circuit_binding_complete": false,
+  "ann_all_proved": false
+}
