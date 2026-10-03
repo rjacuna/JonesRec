@@ -7066,3 +7066,11 @@ proofs are exact reduction identities against the actual source matrices and
 shapes, with every original denominator guard. A literal witness definition
 is not an assumed source-zero relation; its identity still must bechecked.
 Strict k3<n interior and bothface/Born11 identities remain separate.
+
+Original constant-even coordinatesR1C0/R5C8/R6C8 now pass actual+literal
+Fin3 kernel checks. Root independently replayed identical immutable recipes
+and all4 original scalar numerator/denominator literals, and checked both
+clean completed guarded logs/compiledoutputs/concrete standard-onlyendpoints.
+Selected indices[0,5,27]/[2,13,33]/[2,13,33] and canonicalzero2/10/12
+are retained. Original-weight coefficient coordinates complete:7/111;
+full22family finite-sum/source closure stillopen.
