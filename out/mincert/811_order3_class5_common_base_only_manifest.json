@@ -1,0 +1,29 @@
+{
+  "format": "split-packed-class/1",
+  "target_order": 3,
+  "class_index": 5,
+  "source_sha256": "20c3c6d58a6cac3e711309f42d5c3a482a2c4f7895c48d3009bd713934c66956",
+  "chunk_size": 1,
+  "point_count": 44,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class5CommonBase.System",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class5CommonBase/System.lean",
+      "sha256": "ea43ca3d1b50eb90e3ec7dabb91bce6d2b31a5f77027222bd3cacc552ac7bedc",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class5.side_check_5"
+      ]
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SplitOrder3Class5CommonBase.Inverse",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SplitOrder3Class5CommonBase/Inverse.lean",
+      "sha256": "c6193a97a7d89508d4ba9181feed977f6630a6b5678d884f29806baa858ba2d9",
+      "audited_theorems": [
+        "Packed811Order3Class5.nonsingular"
+      ]
+    }
+  ],
+  "final_module": "JonesRec.Ore.Check.K811.SplitOrder3Class5CommonBase.Actual",
+  "kernel_checked": false,
+  "actual_theorem": "JonesRec.Ore.Sys.K811Q2Order3Class5.class_excluded_5"
+}

@@ -7718,3 +7718,9 @@ source/olean/log/producer pins across phi3, odd54 and saved54 receipts.
 The saved-row mismatch risk is closed for these54 rows; no matrix
 regeneration is needed there. Remaining40 even semantic rows,36 even
 saved aliases, lower/terminal shifts and full target closure stay open.
+
+Raw order3 class5 actual exclusion now passes all44 point checks and its
+actual-source/final assembly. Root verified49 immutable source/manifest/
+olean receipts and standard-only theorem audits. Actual excluded classes
+increase from19 to20 of87. This is one further class, not whole order3
+or full minimality; shared small-orbit division windows remain open.
