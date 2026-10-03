@@ -5605,3 +5605,17 @@ original symbolic-N finite-field artifacts. A weights-only offset0 job is
 queued under the guard before the full physical rows exist. Syntax checks
 passed; no successful arithmetic receipt is yet asserted. These producer
 checks still require kernel replay and the actual source/Jones bindings.
+
+Actual source/arithmetic checkpoint (2026-10-03): dense born rows1 and5
+and their complete guard/data dependency closure are now checkpointed.
+Each proves actual serialized-source relations with both finite faces,
+including n=0; they do not assume target annihilation or source vanishing.
+This raises the bound born bank to14/22 rows. R1 passed the10000-job
+umbrella; R5 independently passed9281 jobs with standard-only final audits.
+ThirdSourceFiniteTransport811 passed8900 jobs; its remaining hypotheses are
+literal coefficient identities, while both actual source shifts are proved
+from the presentation inside the theorem. FrobeniusSparse and FrobeniusPacked
+passed8794 jobs and standard-only audits. The expanded umbrella integration
+is still queued behind the live guarded class6 check. No large-orbit
+irreducibility, full target closure, Ann theorem, or final minimality is
+claimed by this checkpoint, and versions remain Lean1.34.0/solver1.33.0.
