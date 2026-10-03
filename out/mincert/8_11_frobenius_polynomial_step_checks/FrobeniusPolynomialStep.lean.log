@@ -1,0 +1,3 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.33f4a468-e0af-4bd2-82d7-dab0d12b979e.status.json
+'JonesRec.Ore.Native.sparse_mod_poly_of_nat_integer_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.Native.phiM_sparse_polynomial_frobenius_step' depends on axioms: [propext, Classical.choice, Quot.sound]

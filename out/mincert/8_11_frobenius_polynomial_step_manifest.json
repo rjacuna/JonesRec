@@ -1,0 +1,16 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/FrobeniusPolynomialStep.lean",
+      "module": "JonesRec.Ore.Sys.FrobeniusPolynomialStep",
+      "source_sha256": "8a6e45106ffccb609d86406d91d9580adf9ac5c7f897c448ac4cda82c84ab07f",
+      "audited_theorems": [
+        "JonesRec.Ore.Native.sparse_mod_poly_of_nat_integer_identity",
+        "JonesRec.Ore.Native.phiM_sparse_polynomial_frobenius_step"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

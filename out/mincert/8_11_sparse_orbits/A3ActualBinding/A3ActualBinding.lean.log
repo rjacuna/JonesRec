@@ -1,0 +1,11 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.380790cc-47ad-494d-baed-f42687a98011.status.json
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3ActualBinding.lean:196:35: warning: This simp argument is unused:
+  Rat.num_intCast
+
+Hint: Omit it from the simp argument list.
+  simp only [lifted, List.map_map,̵ ̵R̵a̵t̵.̵n̵u̵m̵_̵i̵n̵t̵C̵a̵s̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Ore.Check.K811.KernelOrbitSparseA.irreducible_actualcan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

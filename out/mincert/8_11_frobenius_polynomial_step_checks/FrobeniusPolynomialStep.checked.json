@@ -1,0 +1,27 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Sys.FrobeniusPolynomialStep",
+  "source_sha256": "8a6e45106ffccb609d86406d91d9580adf9ac5c7f897c448ac4cda82c84ab07f",
+  "manifest_sha256": "060ae9153f7a36cbef0f89c57017b3d660a7c44879cca81de441edce6b5c7a9f",
+  "audited_theorems": [
+    "JonesRec.Ore.Native.sparse_mod_poly_of_nat_integer_identity",
+    "JonesRec.Ore.Native.phiM_sparse_polynomial_frobenius_step"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "d8d48c3118fbe42d844593aaea3705d2ff3e9a429d65689705ce215316d722f7",
+  "axioms": {
+    "JonesRec.Ore.Native.sparse_mod_poly_of_nat_integer_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Native.phiM_sparse_polynomial_frobenius_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

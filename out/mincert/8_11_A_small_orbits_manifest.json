@@ -1,0 +1,33 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A0.lean",
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A0",
+      "source_sha256": "9b8a06dee989136c5689bbfe82e2d714396a3e68982bfa9154010e686fed931e",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.KernelOrbits.A0.irreducible"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A1.lean",
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A1",
+      "source_sha256": "04bac0f5a9b810a3e69b7b3e3690811a1f2ca8da130fb81bd2e374255be27a19",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.KernelOrbits.A1.irreducible"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A2.lean",
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A2",
+      "source_sha256": "174cbaf8bb913c9cf0951e11dbde1b0a8974bddcfc51917816a882a06b90f6ed",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.KernelOrbits.A2.irreducible"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

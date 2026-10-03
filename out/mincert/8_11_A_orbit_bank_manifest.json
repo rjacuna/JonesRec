@@ -1,0 +1,16 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/ABankChecked.lean",
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.ABankChecked",
+      "source_sha256": "edde8e532ac90fe0f65e6360d708f8a307fd66a41c237f51ac30ee33cdd608c3",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.KernelOrbits.ABankChecked.irreducible_at",
+        "JonesRec.Ore.Check.K811.KernelOrbits.ABankChecked.irreducible_orbits"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": "sparse-frobenius-chunk/1",
+  "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3ActualBinding",
+  "kernel_checked": true,
+  "source_sha256": "d888179748f51cc25a080c3922d262283c635b9bb42bfedfce4ca3e5447b921d",
+  "olean_sha256": "13ac5dc8b8d31acad707cd8fde5eba4ff5b4aeb81665c10c1bfaf453dde09e62",
+  "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.irreducible_actualcan",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "manifest_sha256": "917d4e8ea5f2de04165f24b106a18adc07fdc1736e6bb0df57b960a871d5999e",
+  "actual_irreducibility": true
+}

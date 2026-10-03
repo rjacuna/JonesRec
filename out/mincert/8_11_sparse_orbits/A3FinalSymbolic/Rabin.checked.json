@@ -1,0 +1,15 @@
+{
+  "format": "sparse-frobenius-chunk/1",
+  "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3FinalSymbolic.Rabin",
+  "kernel_checked": true,
+  "source_sha256": "a8c1012d419ba33007dec703f4983fd201139c26f18cc342b2e0e80bb78229bd",
+  "olean_sha256": "0d0ec026e87e7aa15baf2f7b09f97b8f136bfa322bec8ac12f5eb41494c1228b",
+  "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.irreducible_mod",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "manifest_sha256": "cd010a8698e2d9c1c140a98a34c6f3892e3691a01748011f46b2d8cf40406314",
+  "actual_irreducibility": false
+}

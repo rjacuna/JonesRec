@@ -1,0 +1,15 @@
+{
+  "format": "sparse-frobenius-chunk/1",
+  "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3PolynomialMarked.Steps072_072",
+  "kernel_checked": true,
+  "source_sha256": "9b299dea18333949aa853b1dd0e460116839e071e1d7f8612e52cbfb80737f5a",
+  "olean_sha256": "04cc7557406df7057f8549b12a6ca8e3dd494a2b969fe7420dc1433f5158fbcd",
+  "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.power72",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "manifest_sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91",
+  "actual_irreducibility": false
+}

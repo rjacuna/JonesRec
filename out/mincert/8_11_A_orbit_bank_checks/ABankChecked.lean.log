@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d6bee5fc-4c4c-4da4-8a13-b2f7f0db0c09.status.json
+'JonesRec.Ore.Check.K811.KernelOrbits.ABankChecked.irreducible_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.KernelOrbits.ABankChecked.irreducible_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,1892 @@
+{
+  "schema": "811.A.irreducibility.core.root.checkpoint.v1",
+  "records_checked": 94,
+  "standard_only_axiom_reports": 263,
+  "inventory_sha256": "bf67559ba1a53bfe9dc19759252628f5b88b1e04d24c6dce34630b2bb6475e5d",
+  "pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialSingle/Data.lean",
+      "sha256": "7875ccdca1add8ed9b7bd8709b2dd4952844ff726fca8e81bfbbd4ab3a7bdc4c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialSingle/Data.checked.json",
+      "sha256": "52e14d3831209c7ba81545bbeee6d2be4b7f8d36c5bd2faa2e5980fb958e28db"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_single_repaired_manifest.json",
+      "sha256": "cb0523b2aa4ec0057737cf6759927d2e914726cb034a016f76afabdb7a46034e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialSingle/Data.olean",
+      "sha256": "3066caccd269f1cb64ab139294fb8e9810e76c3d1f2029319cc335c1ae2c2714"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialSingle/Data.lean.log",
+      "sha256": "cf384bd08a7cca30a6465240f5c4b5b207ee1fdcf897a77eb0fc9310e7908675"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps001_001.lean",
+      "sha256": "523d2f567bda1001683167287bbb5a23ddb2c0e7f2fce501694ae7e62d19ebd1"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps001_001.checked.json",
+      "sha256": "66845f608296d3a22b3482504fa7980abb4cf9a4a51aa81104f5fde710df416a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps001_001.olean",
+      "sha256": "ccd4a06293910ffa50b238da5b90617d38b8ba725c7cb688df32a04c3378847e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps001_001.lean.log",
+      "sha256": "02c25cef38fddd348c18a768af44c8db3696435d29761cc8e40f1858f45a4c3b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps002_002.lean",
+      "sha256": "3874852132dfd28d82fa39997197d4b1b95a3c04c95e48cc3149d24bc36846a7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps002_002.checked.json",
+      "sha256": "1778ef027670eda7d4487e4a78b5ddc2c5649b7dd3b56689e7227b3496822349"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps002_002.olean",
+      "sha256": "792524d84be8cba2c60c7b46a6f1d5580ce380aa06f2bad7cb445dd3d53b5f34"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps002_002.lean.log",
+      "sha256": "09e8bcec26f2b0cfd14089c2b07c3d5657e756476941fbf311567e60f483b4cc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps003_003.lean",
+      "sha256": "b20806573d9564652a4b9d5ffc17cd26f0854823fd81f6a2069deddc4d045e3d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps003_003.checked.json",
+      "sha256": "6876b683caa209a7e54026638b33190ef05142a3f782d298af67141b70f3c8b6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps003_003.olean",
+      "sha256": "59cdd244d9c92c4ba6ade5567fcd247a3b7ed23b117d2ff6ab860b49c98b08b8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps003_003.lean.log",
+      "sha256": "3ff13717e7071068439312b5dce1e69ba57519ad16a40415373549d53160f125"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps004_004.lean",
+      "sha256": "0faf673337d4e15199bcc9e0d0adb646a61890f4760d41a7fb7e69d67b3a98c7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps004_004.checked.json",
+      "sha256": "9cc390f60b5a133b9f78814e3bc98b061e0345b977d02a63b56497f9c1fb66c0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps004_004.olean",
+      "sha256": "6c2b9efab589f28d2dbf2732b5019792569e7cd951a5b1d9cb7b8ebbf4e46442"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps004_004.lean.log",
+      "sha256": "482de9a3ba0b21021646200a1214e7d9f97c12ab3df5c7d4228200f66c948d39"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps005_005.lean",
+      "sha256": "9a8f9af0913e31b393d3c98791fe9e2fb32fe0b2edbcbc2ba148e9df5348dd9d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps005_005.checked.json",
+      "sha256": "c08a9d84e4af05b708c11cdc1bea7a7189a4ccb5b84070f50abdfdbf365a672f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps005_005.olean",
+      "sha256": "419a9ae48f83a10aaa84529e52062a8816beece4587a0a98c7da00094099a9ae"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps005_005.lean.log",
+      "sha256": "6d9ee7ad29066bd5ab3cc3e85ba5dc083bc9e6612e84726791d7c9de0923e78f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps006_006.lean",
+      "sha256": "f72404670bf61bce702e91909592e925dc3fdba953321af330ce635e73318d63"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps006_006.checked.json",
+      "sha256": "df10c910754d7be0d91695ae819c674f7e2f7e9d87f63de7ca46e5b9dd8bf900"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps006_006.olean",
+      "sha256": "040575b5f063ce487340dbabd25f670bd0092fe46b5301cca37c9ee67189befc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps006_006.lean.log",
+      "sha256": "358c739292da923bb898bd3e477e92c161d465b5bc23254938eabaccbb141dac"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps007_007.lean",
+      "sha256": "e41a4349f76d09809c96e5dc0186d2c15b83e9b2dab1ede5b0b2eeb8fe7ee4fc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps007_007.checked.json",
+      "sha256": "ff399bf45b90fc65844345fe1438bcad7d9dfcf1bcc5ddb6446545222974c284"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps007_007.olean",
+      "sha256": "0244e197255738b135c7d90e3e6b4f8ae9ac1f5e6719a5c75e986572805207ef"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps007_007.lean.log",
+      "sha256": "b7787b5f4c655dc93b0b669b470c791c38a6a2f5144eb5e49491de6f394841cb"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps008_008.lean",
+      "sha256": "3261284f2b25fe8c55fd4239e66a998e66129dd663aed53d2811ee5dea2fb32f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps008_008.checked.json",
+      "sha256": "ada42ef6463c9ec2976cb477132ffbe0793b18301b793bc21a29263e3cc8399d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps008_008.olean",
+      "sha256": "9e48bfa380d6edbb5808ae3e645450f4f2a065cd3dbe1f54d38bbd3b472da22d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps008_008.lean.log",
+      "sha256": "f2453b27d941e62c3da6421a7a3683a8e493acfe16a079181a4cc39dfad33884"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps009_009.lean",
+      "sha256": "db03d75b9eeb75b897fa0692ba4e9f501f051dde8e4c60b883d9928c41f39418"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps009_009.checked.json",
+      "sha256": "4950589b7d94254d27ba14fbf16c2b359e94b0e03bf903d4b88b221d4fca9c02"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps009_009.olean",
+      "sha256": "aaea4974339d749392bb0a750dd63c475a030ba7a099e6ceced6fead93bf13b5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps009_009.lean.log",
+      "sha256": "d69753956f24f2d684a90b0b072f71be36339ab79d60222661c7c8d6a5802e76"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps010_010.lean",
+      "sha256": "23a9def5f43256e75ee9498f10ea45d88eba0c32de25e3554ec94a5ad3bd806e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps010_010.checked.json",
+      "sha256": "b5f301350cfdf936d3f44b30764863fb709187e6678064c9c711936891aa1109"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps010_010.olean",
+      "sha256": "b471eeccb6e613d7f54c5dbc27bbe3dbe4ec4c53a890a05608012035ec81e87d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps010_010.lean.log",
+      "sha256": "da429a7a67c94f8ae5463810df547bbbfe2116dcb316fae8c16903279f4c1db3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps011_011.lean",
+      "sha256": "d82b486073fce2e6a241b791b4b62617f84479f9a3f505413e613b9a94c8ad3f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps011_011.checked.json",
+      "sha256": "b8828805a95c1cc265e32365ffeab7df237705aaa3f76a1d1ce0b40718fa5432"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps011_011.olean",
+      "sha256": "60fef40f8ff21e63fa1ea8128ff5bf9e41d1862751ad9b6a3656c6669b590124"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps011_011.lean.log",
+      "sha256": "ab23f873057ad6585172fa0afc943af0695ddeac693484e27afcf0f9497a7dd3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps012_012.lean",
+      "sha256": "638c8182fb33167538b16eede22f8c0b3642acdf4da73242677530a907856feb"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps012_012.checked.json",
+      "sha256": "007736a2ff4405b67ae214ffd7124292b41bd4e16e5a9af3d697ee5df43714fc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps012_012.olean",
+      "sha256": "1f1b056eb571f89baf82f05365aa42703b1aa89cd91ae8b638168875af6da8bd"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps012_012.lean.log",
+      "sha256": "ccc8638d389676746cc535460903f824a03789584f54a60b7a20017700f8cdc0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps013_013.lean",
+      "sha256": "7f9fced885c649565397a1a2e35c3f6c8f111b14ee4515c2bc7b4258f3367b14"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps013_013.checked.json",
+      "sha256": "14ed594f9ee7bf6b7a6858faab1764a5e9c3c069c3b6f2a122c1f0e4cde34dfa"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps013_013.olean",
+      "sha256": "74fc50653629890f724fd20f60540e9d2cd8f91c6087f9e986ee01d6a18cfd54"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps013_013.lean.log",
+      "sha256": "344f850865be55950693ff9addee9ed126531b4878ea329afd02dc83bfdac559"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps014_014.lean",
+      "sha256": "e7c86e9a1d8a40eccd1f9c6ee8399ec03566a50e83cc8bcaa6dce09384c5053d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps014_014.checked.json",
+      "sha256": "9c32fc9ab78d9b296a14aa4d05aca97fff669aaeeb78de12d5b2019e95f98b79"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps014_014.olean",
+      "sha256": "84a06f2f3ac991e551612c06d2f18069725896467e8cab6a6b3258490f2d543a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps014_014.lean.log",
+      "sha256": "2f66a70fde5fad082594929ff5331775157bd8312a382fec385aaabf3da55f4e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps015_015.lean",
+      "sha256": "8c33ff036d06b138ac893e44ec2ae22f948b2e07728bdf4271f8666b4ea7019d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps015_015.checked.json",
+      "sha256": "43a2a6fe68544969a6875b6bb62be9eade991286548b5848ef3b47769b1cc214"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps015_015.olean",
+      "sha256": "729e2562307aad0a99283d939590338e16f698eb690fb17dcea28a1dd1317ad5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps015_015.lean.log",
+      "sha256": "c2f74e992fc6ef6910c4698b9abf6ecc38bf397e4f9bcb28004dd0e28de4f554"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps016_016.lean",
+      "sha256": "bc1016450f35309dcfe891fb97460d06a2ec5d2257ece1b9302c3d960d7e1892"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps016_016.checked.json",
+      "sha256": "591a5843861bd0bf1753062930bec538ce4fad220d6f3b6a8da634d3e60aea91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps016_016.olean",
+      "sha256": "f4edca1875a83cb53804eec063fcba17ec07bcbfc73224ff83accc56bedb931b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps016_016.lean.log",
+      "sha256": "b858b6f184c49d3a720d580b5e6debf97ddeb9582085af3a533f3c449eb90984"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps017_017.lean",
+      "sha256": "75ec41c3025caae8404618dcf924687baa046f655f0c627b8b7c1c8710e19cc4"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps017_017.checked.json",
+      "sha256": "33ae08da87d782fe9a951f865bd924af50e6cf08f71ec787d52c841f4925be83"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps017_017.olean",
+      "sha256": "88ed2f9ef5d46390fa1fc9e8cbb8165052e032ba7263d049b0591cf7fce6fb46"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps017_017.lean.log",
+      "sha256": "22b4a7abc2db9fcd5cd821e5062f36e0eab2b0a71c829888ecb8a162b2fa397a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps018_018.lean",
+      "sha256": "37987768e9b9d02c4d144ca5501c13a5dda4213bba11529e34338937a1a22471"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps018_018.checked.json",
+      "sha256": "98a3ea5ecc0a19cd73f8bb0c4b127d810e34944fd9c20df714b25c28ac0f4bf0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps018_018.olean",
+      "sha256": "3c4f1b317e82c6ff2ca70acc59fde518d23c8d5dcee16704b15ed5e779b6a136"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps018_018.lean.log",
+      "sha256": "2f2b33365fcceb79da415c904998aa8d8f66dee14c0794a98ac46c4c04529b21"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps019_019.lean",
+      "sha256": "acd1697da296f3971cee8241aad59a39982d4d1dddb242610ba13d04cdaad842"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps019_019.checked.json",
+      "sha256": "5d21079354487aa4a85ea9a87cebb442c1b375b598c6fa3c189a52f903babd6d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps019_019.olean",
+      "sha256": "deed9fa8e61160ac956fb14544101f5a51e3b8e957343f6bef5d2c3f2c7ce366"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps019_019.lean.log",
+      "sha256": "8ac47a57cb048f3529d265c84f75442802940df446452a457fd945e68eef4d69"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps020_020.lean",
+      "sha256": "78dd43539567838fb40927059a2e59ce69d7b9d1ece20625e43fb4e616c6620a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps020_020.checked.json",
+      "sha256": "cc82313c0d90e30fdf91acbebf39b5f5e6859606ed016c75eb60c88d01208ac8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps020_020.olean",
+      "sha256": "40158bad6d612e0a9721db1add73145b3b2f468e5f2bd0b62a6a3491a0cba739"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps020_020.lean.log",
+      "sha256": "f5469c664b9a63d5fd8c612e3511e42e51c21d10dfbb9622cb5309814fb3825e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps021_021.lean",
+      "sha256": "1197775ce3ca9d09061fb898210cb642bc8fb3c7d84c146a72b9c47733d20eb7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps021_021.checked.json",
+      "sha256": "12e29027904364a4eadd57c230e8360dde58a5904bcd7f5a3112a101655ffa26"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps021_021.olean",
+      "sha256": "1ac3a8a50dbea8e7254e17ea6a0daba6eb64b5483216595809c51dff71ab623a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps021_021.lean.log",
+      "sha256": "2e9e83f5ed95fe6cbbd6d10871b175cc5afc6485f94f6210e3e245ab0d13d9c8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps022_022.lean",
+      "sha256": "6c6c2447d6561f87ba2eb91bff9740a5973d076d1f7530ff2034394c7fc8ddee"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps022_022.checked.json",
+      "sha256": "edb1fcc4247167e77a676318e3105abb6dab67f549aff5fb9a2118940979e633"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps022_022.olean",
+      "sha256": "899ebacf8869195119683316edad66ab76b94d1a3031fd92dffb2f4c4003e7f1"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps022_022.lean.log",
+      "sha256": "f1bcd0fe54af23fc810377132aaefe60e6693031ea9d6ba872730c7f3b780b2c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps023_023.lean",
+      "sha256": "b4e63807132e5ee36bcb38c9a8a829859e3a42eeb770877afb67160e0125d46f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps023_023.checked.json",
+      "sha256": "79ba5954845e35696fe723c1b5dfe1119503c2a4de6b379ff9c2081185b94c72"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps023_023.olean",
+      "sha256": "d9055bb3d2347a30493dde2d78db9c4bce1989e505057c35ace77b7afc4baa79"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps023_023.lean.log",
+      "sha256": "d0c4ec52d31ec707198a6bfd708cb052b827cd145bfb058627a149dea02c13d5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps024_024.lean",
+      "sha256": "db167af0c0f2451a1dc1a8ae119a078a39a935549cc43365c3b1bfd016f4a7dc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps024_024.checked.json",
+      "sha256": "dafc6b2420ae61e495ba30ceacd7b134846e4f8957cd76fd28889ea9bb5af28f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps024_024.olean",
+      "sha256": "04ea369d426faa57186b2d4a6c202ed01ea972360048a9e974c10195cbd51598"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps024_024.lean.log",
+      "sha256": "4d27d3311d1bf0b77418a904fc0657f99a3a04d72fb0c53c1e414a4dc05151bf"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps025_025.lean",
+      "sha256": "c7b4757a982389ed88d05bcc0183a6134f89bbe3e2d9bc6065e0e7d4a99639b6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps025_025.checked.json",
+      "sha256": "42ca4e642169c6f63e44cc6d9190a03956b54e46f9b492d4691a23245b83932d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps025_025.olean",
+      "sha256": "cf0bba850ce51ff78c87ab97c39fb320bf940de2823a33f4a91bd8bb6552c8ad"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps025_025.lean.log",
+      "sha256": "7959c84427f3c6aa8fd23a965ba10ffe7d0ce4dd8865eff5bd515a949c58d498"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps026_026.lean",
+      "sha256": "920da09dc7322f9a5b498833dac148e3e0609b4884f4e75202323a088a02dc67"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps026_026.checked.json",
+      "sha256": "cee3e86f7578d188dce170c8e23f86da82fdedad490e7608d44e8454b65be2a9"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps026_026.olean",
+      "sha256": "a8d5c5c84e42f0a2f367f870f7e51e7f0cb50f057df5d2904c9dc47d9e88addb"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps026_026.lean.log",
+      "sha256": "0672c7cc9988dd682149ab0285a6c8c78497b5c39d63565d9fe94d13848ea925"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps027_027.lean",
+      "sha256": "4935f2937fe4f6239dd1a910f508c6346b4f26be898343a4fa056e0fa851fccd"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps027_027.checked.json",
+      "sha256": "d2dad941f77299aa77cbc046c5f350307e7aaff900b44ab8b24a915d924c7e9c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps027_027.olean",
+      "sha256": "fd3d3fab58609a734bfe62eea53bf3d34edee45abccb2088f47825afb5de1341"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps027_027.lean.log",
+      "sha256": "b3b323524470bdab084f9b3ceccce4ce1a10ae4ed5786939e702d8a3cfb7133b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps028_028.lean",
+      "sha256": "7181c184c4bc396a7023ed98e703eb886a01ae138c34deb77d3b120965a4347a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps028_028.checked.json",
+      "sha256": "41a45e1f0cc9d5823577890b2b8afbebd9c51cf9a3df4797d5a84767e383e6fc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps028_028.olean",
+      "sha256": "e2fe95522496ae12d366b65a5a12fd6e38dc3f16f5fe7460513fd3ac592e1f5a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps028_028.lean.log",
+      "sha256": "2d838766fccd1b6b84f30d146a7bd71db589e71f3d616b59a8b8bebf527ea8d0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps029_029.lean",
+      "sha256": "fc3940260d1d3d3c8cc528fa1a4db339c04f85170395330fec29f4e0b7f3a892"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps029_029.checked.json",
+      "sha256": "6ce4a4d7e79c7192314b352a4c0c60b6e1e36a39e2d73127cbe680c7a777815b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps029_029.olean",
+      "sha256": "b94f642845187c075fbdd9a0e5bce62a8dffa4e8bbc0abcb4086dafc46ef9315"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps029_029.lean.log",
+      "sha256": "a89ab57780ce888eb26e68b6873b99a0ef27bf2fa3f2bcd31dc83feb40860cad"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps030_030.lean",
+      "sha256": "c0876af51047d696965a1e7e8f130d9ce7da3fedd78742c44fb60863864f66cf"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps030_030.checked.json",
+      "sha256": "8995a78cdf36362544dc67925f69b881dde057b593038a52f81a6c662a2b00f3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps030_030.olean",
+      "sha256": "9c07d5610296a8c9bd9f787755c4eaa64da23df3ab11c25b91d5332ceac5eaca"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps030_030.lean.log",
+      "sha256": "1825cce7ebd1b1952b14a617f5daafac3a073209291caf7bd99361d2bf64f70c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps031_031.lean",
+      "sha256": "9ed138ca82fa01daafddc6f8dc7b7471ad6d077750cb4981a0a3430424a3d16b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps031_031.checked.json",
+      "sha256": "69d75eb3ecb12ab3b5ac2baa57523ab91cc46384d3373f44df5d18c83638e83f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps031_031.olean",
+      "sha256": "f35eaadbd4b36c5cd99bd52250266963b588b7826d4dda9497ca74c28ce3614d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps031_031.lean.log",
+      "sha256": "113cf16c5bf4b7921c210ff6491178c4738fc4e9b3fe61ec17b8a619623453c6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps032_032.lean",
+      "sha256": "2f3dad312acfccfab6cd5da2f6c6682b37fff808a27970faf3ff23062e8536f6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps032_032.checked.json",
+      "sha256": "38237cd8d4e4c4d1228f881270bad1fa91469b546396d076024c534ebfe10ec5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps032_032.olean",
+      "sha256": "e458a68fff18d667fc11fba73c8c66c4a2da61ab1a0fd250311bb1044db80f94"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps032_032.lean.log",
+      "sha256": "d365d7d45f7b147b2f2753832c9e9b9ec7885663c32b247eb083783ca6cb7ff3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps033_033.lean",
+      "sha256": "7a1d3e411df969b2db211d96e5b826a6351d4327c0018a263975905aaeec416d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps033_033.checked.json",
+      "sha256": "17209a57f70755d52b416ff064648d4c2e0707adf40944d162679f825a58f94a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps033_033.olean",
+      "sha256": "73193cb54d2a722c1e65d6a9a53a4e0eb3c3823f930d07941febafa130dd9233"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps033_033.lean.log",
+      "sha256": "0e258638ad91a081feac1e247e7bef5988f1ebc612919e30bd7c67cec6014086"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps034_034.lean",
+      "sha256": "2761f08dff55e45ad9a73e881ff442d8928356a253c7e4b79d903a13c25f81cc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps034_034.checked.json",
+      "sha256": "2c9b5a9d058ee46afbc615aa085e55c4e47bc011cfdf43b10ff82a977e4b5eb6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps034_034.olean",
+      "sha256": "9cc3cd3de82401d0a040c5bb59a2dd90523b95bee44914df54d2bc81c2df3c6b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps034_034.lean.log",
+      "sha256": "d14a8b2ab6978691405c8692f0abfaf150e085e8448dbb38e159e5ab66f85c25"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps035_035.lean",
+      "sha256": "6f11521720ca5bffd71f5eef79978bb9e15042503b3506168f8c5e2f63fe5d3f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps035_035.checked.json",
+      "sha256": "bd6d43ec2f7e81f6fafabf438e8293ec50d97dc3c6402884e9cb9fc750b491a2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps035_035.olean",
+      "sha256": "4fae953cd17678a3d527968317516db7414c6614d25509b42616d26b88f6c65f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps035_035.lean.log",
+      "sha256": "ba6776f9c6dd6971fcd18a9f3598e0409fc48c0d1ac5abfe8675a962763f9d7b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps036_036.lean",
+      "sha256": "f3c01fd0811492f4295f413b2e6ce0cf4664ab54915a79fe8350e4541dd0a5dd"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps036_036.checked.json",
+      "sha256": "e37823dcd369408a9868012222244fbf2539cf92326e5928e7f69cdbb7588895"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps036_036.olean",
+      "sha256": "6450537718ce26e35aee9f13ea7f1a49f7b38feabb202a05c4197a7b6e8042f6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps036_036.lean.log",
+      "sha256": "7b547991136ec64679a536b40bb5d8c9a96518c9104b1bcdb882420ed231f02b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps037_037.lean",
+      "sha256": "2d691db614b3cd1e795602ce4ff3a500bbe9833b02a0bce4760b4f56ea6eb882"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps037_037.checked.json",
+      "sha256": "dc1bbee92d1eff94d11694d8ffba68767f29f2cf37b6f3f56836206158cd0c95"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps037_037.olean",
+      "sha256": "8aedbf5afba8fc95d304623a6d35f327a455764be9ff66205e7b11c934c26a7a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps037_037.lean.log",
+      "sha256": "72270958ed5cd03891e5534bfbdd1a353581d04c5de80ffd88efb710c8072a86"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps038_038.lean",
+      "sha256": "76f8930f006c1a081b14347a641f940c3780ed6958777c39559d435d2c3d8189"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps038_038.checked.json",
+      "sha256": "ae41652e09b636f67a775ba17375154f3fc5e929b9b11b32dec66ed15c2fbf9f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps038_038.olean",
+      "sha256": "907ec0afc0484f297a54c3238ec7b7305dbd64ef5d8999557ab1affc51253824"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps038_038.lean.log",
+      "sha256": "e54f6a46a868159608620ea0164bd25df0dcb4301a1952c7ff63c42f4b355598"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps039_039.lean",
+      "sha256": "4a16023caeedc9f7850dbecbbcafab5759333f3a3b36afcb4b546bbd36724841"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps039_039.checked.json",
+      "sha256": "2d07a615b9153978e1640dea292236900d6cb67d82524d2242a2229e5ceb807b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps039_039.olean",
+      "sha256": "ab5ccd8a79a01643b0ac8316d3de230834e4d93abbc685578cdc6ed0b0d1fc80"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps039_039.lean.log",
+      "sha256": "23d52bb8dadbb1ca6b830402a57864e2f6506ffe4c84088c68d760236b118522"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps040_040.lean",
+      "sha256": "5a3618077a4816a9cf72fa8780bdc4b89ae7c22354149bf997a375c91ed16ece"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps040_040.checked.json",
+      "sha256": "ddf97d48cdd2b9a2064ed60badc60dd29f41e42c584baa4e1453d33182adda91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps040_040.olean",
+      "sha256": "96fbc56977d7117bbe21eaae2f951842762164c2ca0dd3dd60c51b8fff671cb3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps040_040.lean.log",
+      "sha256": "9aa1170883f45abac1953aedba8b4783f3be3ec5467c50dec9938c60d672f764"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps041_041.lean",
+      "sha256": "a7645bf5d0311abb124cfd74d0f5bf3cd8e7b5fa1b1dbb56ede58f7033d8bd9f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps041_041.checked.json",
+      "sha256": "68aa7e507c9ab49f6f2028ffffa463b24ba531ef09023f6798adb156b68dbe51"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps041_041.olean",
+      "sha256": "36b6a2582f9de64f566c793696ca2d0ffaffd15534d0b34139561e6c087994c5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps041_041.lean.log",
+      "sha256": "f89cb5a9ccd379923c112f1486d53a32f32dc82b77d0f9fe0058c7a32b88e4d3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps042_042.lean",
+      "sha256": "009e34079ab319e39613c89c9b8d455cfdfe98a790fc2ef7c0f7f75b94cac203"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps042_042.checked.json",
+      "sha256": "4b7170cd35e07211c87dbfb04c2ed7b1d28fc56683907e56372dda858057ccd4"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps042_042.olean",
+      "sha256": "40ecf0567380d2111af28ed9434f0c12230cec728732386b1a1fc5d00f85fd1f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps042_042.lean.log",
+      "sha256": "a65da0b0b47721042894ab1844ecf93a0280feb1b3139d5677f09ddc344007da"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps043_043.lean",
+      "sha256": "9f9a1676fd35398e08a058da547b14f74a299b5f76ff6b1c5ba6b4cd7d069bb7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps043_043.checked.json",
+      "sha256": "293693b5ebd40485b8a59817f15d4f309408d913839c36d0b3b7a2721ba80ccb"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps043_043.olean",
+      "sha256": "df07c7691fb4c25d9cb227d1c0fbcec21263f4063912d4c864bba05ae77535b5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps043_043.lean.log",
+      "sha256": "0fb6941fc4c077c23f682f1c085eec66a3a6dd1950200a6ba56e231593701b7b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps044_044.lean",
+      "sha256": "c8a3898e4cb1c5ef7685cdee3e203ea4f2bcb515a5c0ab3f2a2974a13b3318be"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps044_044.checked.json",
+      "sha256": "3750c5c35886348dd9fb069a8fa51716b0909c48670de18052ff8a6904d92ee2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps044_044.olean",
+      "sha256": "b34122c4271edbbd0cf640c8afb94d0d5998ef81f961de799a80c68974addccf"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps044_044.lean.log",
+      "sha256": "7af7f52d2ef87fc5d44df29af13633d943e1f2e0489fb06f366ae92397138b9c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps045_045.lean",
+      "sha256": "331c771a999e9fca815f749779e437368434805c28db69e9c6c01b33ad8399fa"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps045_045.checked.json",
+      "sha256": "f5cb6a4ba2e2fa91094a282a14a1c66f5e5406a105d13f6e3e1c208a18cccf7a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps045_045.olean",
+      "sha256": "10e68de0eb7395f1ff17e94ab85d9271eafc744fa14aa4420320445c4ca2eb47"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps045_045.lean.log",
+      "sha256": "7bb9481368bc48d4b52b29dd78be6829142a9db3569d496b5be2c55474fc3de4"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps046_046.lean",
+      "sha256": "7b44b244a5cc51c1ad601b85131f4a16bf25b8f0f08b68c49cd58bc2d299e0e8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps046_046.checked.json",
+      "sha256": "aedb0e05a5053c9ea416a94ca9e14d35eaeb5db68069e984705aa3e82ee76ad4"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps046_046.olean",
+      "sha256": "8894186c032a60e96192f1d7671d8cf1200f737226c2a76a7bca2fe4fbb90240"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps046_046.lean.log",
+      "sha256": "3e2e153cba4f7de736f4694fdfd6afbe559a0f9d68810d510df376bf0a651d9a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps047_047.lean",
+      "sha256": "b4623388ca7eb83c22a7e2b947ad859def3e39c5d0153670f4f9d74523aac00b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps047_047.checked.json",
+      "sha256": "81888a38d1126b43cd9911f7db980adcd99dbf6845efa88ef9bb5035452b5194"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps047_047.olean",
+      "sha256": "6455fe3cde06cfb8df69b1ce19fe694a9f5e3a772442861c6a37fdd53cbd9c32"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps047_047.lean.log",
+      "sha256": "b28d94488c3da0c3479f6dacbed2be9799e8771185b6620a0224e40e16f75435"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps048_048.lean",
+      "sha256": "74cf338e59a1df8cb53cc94202b34ef5a0187cbe674dbc93013fcaee3efcd6c4"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps048_048.checked.json",
+      "sha256": "820168224b0b2ec523dab6b4fc25a2b09a96eeb750e88295f678a79b74c6edbf"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps048_048.olean",
+      "sha256": "42dd727c1ce78a58064c80cf2358b96e98af6e73db941219db1334ac9844c69b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps048_048.lean.log",
+      "sha256": "5a8a55e9f347e1045df396fe94b13ff35751f76566c68958b971c9ba4e0ef22f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps049_049.lean",
+      "sha256": "c33c3819b3ea959ba15e792197284a09b76b1aa679dc485fe2adb1b6cdfd7cd2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps049_049.checked.json",
+      "sha256": "631931f94ea9bcdc2b9300b384064ee9c2d08fe58a57af0feab224973d114147"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps049_049.olean",
+      "sha256": "3b2dbea50736368757f8823e3cc0a55610bfb6856ee14501bea9361b48dd3cca"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps049_049.lean.log",
+      "sha256": "68585983034a972cad7f7a1ebab475637361f965e054b8284cfa8e184b6a93d4"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps050_050.lean",
+      "sha256": "fd804094c922c42e5bec17ff888f105584e3316d438290b4a3468fe451a6f050"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps050_050.checked.json",
+      "sha256": "0930ec664037b809798d3c5cba85a4c0aeb82f56e9b022ab7d26b2e816d075f3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps050_050.olean",
+      "sha256": "69444f5617574030d06f0d9cb42ba6c8bfb5f9422c64dc640986c00349216ebe"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps050_050.lean.log",
+      "sha256": "734c8ef37f99fd04712bccaa64761ceb6a58f6275f7cdbe2a068f8e6477253ac"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps051_051.lean",
+      "sha256": "daaf2bf24df7f62f917b363429102f6cf8f82fe025701dec1f5c0d71ba43fb27"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps051_051.checked.json",
+      "sha256": "74a82956238c5306c387d9f323849529703c9e1d184422ffa808fa2b2236ffa7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps051_051.olean",
+      "sha256": "a4be2c68c82d8192653ec88db564d25417d813ee6fd89ce7b698d143630ba696"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps051_051.lean.log",
+      "sha256": "cbdb13a736184b7b4dd80357450a3b6d779bca88ec3375adffff33eefa551387"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps052_052.lean",
+      "sha256": "a5133a014a63a6bd370fd735ecc9a4b030e92cef9d800c18d1533d1f1a44ea40"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps052_052.checked.json",
+      "sha256": "60e7c5e77e0c59ecb8ede11e307462cf1fec9e8534eb9d2a14fa7e697437374b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps052_052.olean",
+      "sha256": "e3baeb40731e449d4a93b45b65a213dd2af82e99c8daf6d8d88a3e511b3b3fcb"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps052_052.lean.log",
+      "sha256": "de5f5078accc4a548421dd1357c45419da23036f6288dcd683b15fedf8adba7a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps053_053.lean",
+      "sha256": "c846558a3e53a6433b3aa49dc05fa4a8fd6f40afa4c590730e50a819080bdf0b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps053_053.checked.json",
+      "sha256": "75645fb317803e6bdac1be4edb084e88998b10b948fa6682bfa890f71bb3460e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps053_053.olean",
+      "sha256": "8f3c0b914d76c61043d466733c33365c539dfcd8c612bb8062519514d7d08b38"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps053_053.lean.log",
+      "sha256": "23679c445de638cc0b8506bb267475e4a60424f1db52b4f4d769a9808c46acf4"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps054_054.lean",
+      "sha256": "f4ea101a5308e8b86ac361e1c60157b62e0bfb986f2a06dee26f753dd4c635e7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps054_054.checked.json",
+      "sha256": "29502e85f4a65dba16f477e0ae9297ce51182580993bf427cc38d9b168d2133a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps054_054.olean",
+      "sha256": "47279a0901e79e875404bddd3ab1112af867c965746fe4dcbb0768f8aebb6509"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps054_054.lean.log",
+      "sha256": "4c24682b4516e2feedfeb8e23c5af8a87f678810168249f30b75f6dd6dbaf94b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps055_055.lean",
+      "sha256": "09e0f42161d0dd39924507d741c055e3e74ac31e01f0f7e4d552e6237c0399e2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps055_055.checked.json",
+      "sha256": "4681abadd6890579d1469cf9f2742487f0913dec6b948b9fa929ed21f2cace7f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps055_055.olean",
+      "sha256": "fb73a8d37cfb347d6879b15e36ecd0f10b8dd30ee1e899ef1debe8f29e8a9689"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps055_055.lean.log",
+      "sha256": "7a28c58088874921ee7017c1ca81417ff3f84a88615db3aff5bb0d415e97b377"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps056_056.lean",
+      "sha256": "fa1302ac9a7c6836e064b6e3bed9563c8177725edf9268e84d7e45cd8f092a93"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps056_056.checked.json",
+      "sha256": "2a37558d0bd836cc1dd0b1da91dd65ecd60bffda8c7d7c24490ff18a96ca141f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps056_056.olean",
+      "sha256": "d6838c5271c05a56af64b65e1abd55d670f99636d7c07e8376f96b9ab22cf952"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps056_056.lean.log",
+      "sha256": "c2b345e70a0dd67ad74dfac5dc200c1b5bc09975e0d07f213e6e6e141bd17a90"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps057_057.lean",
+      "sha256": "80416c5444b6f367231df6a006399f8c1e6d0c397203a465a7a9b66880be621e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps057_057.checked.json",
+      "sha256": "46cacf27df5dde4d54badebbb2408b3b4b874bb94e1dc3cafed489f2300733fb"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps057_057.olean",
+      "sha256": "d90d860069a2e2199d805bb36da8db7e91e186361bf4d13c9ad3e5f4fd50bd02"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps057_057.lean.log",
+      "sha256": "738250e974629721f52b57f92613c6926c98206cde780904e8035c7f9b769dc3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps058_058.lean",
+      "sha256": "9b56f254c8c45004cc516f309f5234126cabc2cdd1c43ed56a9b2582e661acc8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps058_058.checked.json",
+      "sha256": "cb952e9d86036e310f80b8d41cc62f1a4f0064dd50247e4bec43747c3be2ac5e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps058_058.olean",
+      "sha256": "7ba4d6ba4ab3c565c3e1913e50f99942f91513f81967a0e1c2057d257213912b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps058_058.lean.log",
+      "sha256": "1eabecf48e1ce007e45ba54818e7523b58a803b58b769c5427d175b6548de9ff"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps059_059.lean",
+      "sha256": "f54721928a6fab81e9c21380a8fe1c6833b757acb3531f1a6d62a6c8b4c6f7ca"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps059_059.checked.json",
+      "sha256": "3241c4eda10bb5def9567256d91e019c9ff81a4120ae829129cbb03bad01af56"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps059_059.olean",
+      "sha256": "f5a049d7d53a3091dbd0ea55b8c8b677c8d427227466636c83bdb361eb7a2810"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps059_059.lean.log",
+      "sha256": "87786b4a73a6e54325fdb3b68daf3c17907a03b0ffa551869c8b2e013e1ec3b6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps060_060.lean",
+      "sha256": "f92735e2cb7a0d335d5ce514aa7ce0b9c9bf9ecf7702dfd143baf6dee7cd334c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps060_060.checked.json",
+      "sha256": "da185083d663cf178c7ed72d18529c0477011299c380a378b04b3f037d39291f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps060_060.olean",
+      "sha256": "4821c211b616dda87b3df041d0828a0a1cfb2764fdef53ff4c9fc528225de568"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps060_060.lean.log",
+      "sha256": "825966aeec4dd17082a9d7041cdd20d69f9349093afb5ba5e0d4205ba1321da2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps061_061.lean",
+      "sha256": "e33de5c7766d8862103079e9b31d382ca21632613d83bf505735c3ecde4c91e7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps061_061.checked.json",
+      "sha256": "dc4095b8b784389def3e11859c794a9d6ef9e5753322a0807eeb3fbdbfb6e2a7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps061_061.olean",
+      "sha256": "db8a6363e3e6a769707d8655bf532b00fb3d7bdd47cd32313306282dd3becb6c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps061_061.lean.log",
+      "sha256": "2d30b90ea1bdaf66492efd51ee6d3d3d7d0e0e093d9607d93215ab300124a095"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps062_062.lean",
+      "sha256": "70f6329211b0b1918345b8aee451e1c898429fbb947f73366c885a15df411526"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps062_062.checked.json",
+      "sha256": "aa6c4b7095ba8b98a1683801aee0264e4832edbdf6d6af71fd205e51789fde3d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps062_062.olean",
+      "sha256": "fe9c8c7416deff34e7aedaeedec4bde245b2287394dd5c1fe8002520b2b64a3d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps062_062.lean.log",
+      "sha256": "6f785aea006c17ffcfef5e5910641d65c24885b3eaccabf5f3aa3cee115e9c6f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps063_063.lean",
+      "sha256": "8cbd9d773fb99d2f97f1245475b6196cdc44159eb95a90e8e9eb09f4285b42c1"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps063_063.checked.json",
+      "sha256": "8beb32268c26c3cca69241db5c9a4d48b8758916d491caed4701541504254451"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps063_063.olean",
+      "sha256": "e898697fa0380fbaf85ff3495021bb90fa4feda4e74dd23a284719dd7406a541"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps063_063.lean.log",
+      "sha256": "ba7f90a9e40fae239f856454f056043e427ada0238ea214e54c11e357d142107"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps064_064.lean",
+      "sha256": "f02e5636bdf848228d3c30f95e63a382fd381f65981f3cfaee0f3b1ef63ab2b3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps064_064.checked.json",
+      "sha256": "2532ce6f4bb0c2c7121f70b47a6a6b97a9c3a0a2a93c9ed45ce0d4da97fbe43b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps064_064.olean",
+      "sha256": "4494d1b4e05616b42beb7ed47a4b6539853a722eb40d847843356a4f8a517356"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps064_064.lean.log",
+      "sha256": "4b4d693c9b762016e04a63e5ddcd9aaf106f391b563081d2abaad8738ef77bd6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps065_065.lean",
+      "sha256": "3492811041585b5091da0465f775f33b82d128b23ec0fd107e08e709a05a9621"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps065_065.checked.json",
+      "sha256": "6cd6dee10576c86152f31eb7dcb759453b4019ccabfdd1d8cb469a483e9c46ba"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps065_065.olean",
+      "sha256": "d1af13f68f46b1cf4273f8891c0b4ec5fddda2f703b673a6b25fc15a3d094246"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps065_065.lean.log",
+      "sha256": "9d6d85f95a06f0b242514f3e3b23d5044c37c13ae0a8487ba25372d8f2be6f0a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps066_066.lean",
+      "sha256": "9a2b488e2a52c6cf2d2e26ec0a65605fcea1773c6208ecd37be91647ecff0ee5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps066_066.checked.json",
+      "sha256": "6ced2d5c4d434f77efa7561664563bf0cf23cf64f2dcf18c3b05d8f2a1ea29de"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps066_066.olean",
+      "sha256": "3dddd95d840d9e357bea5ebdec5c2fd03bea5c6e102efdef603301769702af9a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps066_066.lean.log",
+      "sha256": "a2aa6c0190bb1a252493bdea2041b67e937aecee17891d538a5a9e41c7eaa366"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps067_067.lean",
+      "sha256": "b9bafc6a1e713bb7268aae722eb4d048bc91fc7712f723eb4fee609aa1fc8a14"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps067_067.checked.json",
+      "sha256": "0ee2587a981f00765e5c16efea580ce123f15f22c97c6d19cc822e5e59050bb7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps067_067.olean",
+      "sha256": "e050b2e14023f40d66363c0425dfbe17e4e568cc997b39b0254416044d8568f8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps067_067.lean.log",
+      "sha256": "9f7fff784d50df185aece3a7ace70c8c0dff17b05abbb21e27ebbacb9e1faf72"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps068_068.lean",
+      "sha256": "54487fdbbe100ff398c6420fc4f95b1a6c59e554a44c0ac2fbb54241582408d1"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps068_068.checked.json",
+      "sha256": "7da64514bedf16a79993a5e7708524f736111bf6317ab9fd8dd79b66d82415e0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps068_068.olean",
+      "sha256": "a2688cfca0987fde837129b4317c275b245837ea9e14a2a40c0f739d550dc15b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps068_068.lean.log",
+      "sha256": "7b38d34bbaf1c554b5bd31596a753e356e5d32c886db5538a2e13e84bf22d0e6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps069_069.lean",
+      "sha256": "c8649989516c3f6d7a9c5df1bb118e9e60d4ad21a2578b1a6315f77d5a210ed7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps069_069.checked.json",
+      "sha256": "b1e9bccfd09dd9a4110080f24383d01d1790adfa4607c256bb04cf16c97daa17"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps069_069.olean",
+      "sha256": "dddd44795e931c575454b264b81001f35e4d3c2d51b331d3954c4cc53a36dc32"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps069_069.lean.log",
+      "sha256": "7ba181c423e58a6669f7035bfd1cabf8e4c8bf2c0e876ec60de71987a83559b6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps070_070.lean",
+      "sha256": "4bef4d73e573fe3c2c99303e5e7d6ceeff0a963f7297c4d6e2636428955898d1"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps070_070.checked.json",
+      "sha256": "66bbb69ba4f50a279a591aa857eb1837cfda6edef9ba856700460830fe600d34"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps070_070.olean",
+      "sha256": "85e4ec232fc073fc946d4e682e5e554351f4138ffb79d2336ba7f72c73680afc"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps070_070.lean.log",
+      "sha256": "70f89ca90e586a4a54ca619619be335caf21d2b525ac395bf8a3a3edaf2be1e0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps071_071.lean",
+      "sha256": "2a5760c126a93790574b6460e136ba7ef34c3c190e298a17c8af5f007ca27d7a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps071_071.checked.json",
+      "sha256": "1b65919adaaec624f96c0b73b19c3d519ccb7a2b092954a7e7bb1a405a4925d9"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps071_071.olean",
+      "sha256": "a644722a71cbeebd5015b229f96bacb9ad86b4fe71364888d9df2c62513b7a79"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps071_071.lean.log",
+      "sha256": "5de98c8b6ab0ea843c57cdac7d431b1f442ae57765eefea96d110cf1792c5806"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps072_072.lean",
+      "sha256": "9b299dea18333949aa853b1dd0e460116839e071e1d7f8612e52cbfb80737f5a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps072_072.checked.json",
+      "sha256": "e96e59172fd6e211767e3c1b6e9e9722e606ed5791d2da1f2e88b592106f4c15"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps072_072.olean",
+      "sha256": "04cc7557406df7057f8549b12a6ca8e3dd494a2b969fe7420dc1433f5158fbcd"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps072_072.lean.log",
+      "sha256": "506a28656407973cfcfbf4a0d36ab90777efde26139e0e5ed559c89f890925a2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps073_073.lean",
+      "sha256": "4f8fe5264bf1fefc0afb05ad68a62dfd57c2fc01da8e7453af2ca1a320a219c4"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps073_073.checked.json",
+      "sha256": "6ba34636d9c5d190e98924e34e88101de23896383a23ce3c0527f6ecc81cd9c8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps073_073.olean",
+      "sha256": "ed3cb103a791bc1ca58f2a0c4329bdd4de0d924555e8045afd836888193330f2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps073_073.lean.log",
+      "sha256": "5648f7ad84d9710b81861dcb95af62ed18f9eb558bc3c901b8124f59bbc01abd"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps074_074.lean",
+      "sha256": "dc55a366f0da1a6eeb486cb16c3645b396e89205ef22647190c2443cfb6f4123"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps074_074.checked.json",
+      "sha256": "4fdb3f4289d5cf2f9d65ac3a9727848e4cb03fe578e9eb0b09b45f3635edb769"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps074_074.olean",
+      "sha256": "ec5628289eb0829dedad8882d9e444882ad5de93fb0d655442755fbd094d4211"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps074_074.lean.log",
+      "sha256": "74749eb708f43c77b4d02172bd879e0f9760a849ad77018a9df2ecbeef40dd64"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps075_075.lean",
+      "sha256": "a712b906a0feac882dc54946a8e335c6585a3f4c6d9416a484da573f01db33e2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps075_075.checked.json",
+      "sha256": "97f8477be3d6d08aa44cc2abbc1cb3921e6a95658ba5b9f87cfc96c99fff39c6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps075_075.olean",
+      "sha256": "e99631d93eea13ee2fedb23719536c4605edbd46b05eb41f413997bcb9c1c0f1"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps075_075.lean.log",
+      "sha256": "3acd02df43f2fd89d85c37c7ee9247c502e40cb01d8650be47e20e1cc6bf0475"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps076_076.lean",
+      "sha256": "f98d2570abc29fb64ca1cc555b498fdf3d251e9886bed8f4d296e6f96bf35582"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps076_076.checked.json",
+      "sha256": "558375d42441183e4105f08d92a6a3dc8a215ca2fa420bb88f8b5d4e26426333"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps076_076.olean",
+      "sha256": "6fd50600af8f811d96cb637e21686b4b5680bdf2a1ff3aa39d99f75cfce47a4c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps076_076.lean.log",
+      "sha256": "b4dbea27feee0b7a96980091c169aba8d5b9a569daf8cffddb63c70e49bed91d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps077_077.lean",
+      "sha256": "65a848f12a32daacf2f04de6f11b2f4aee18bf801f7575c5630388c8ef72e2ee"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps077_077.checked.json",
+      "sha256": "092f1e2bd165a333e530587a2d7ba567f0f328f0f54ea423f4983e8e515f9126"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps077_077.olean",
+      "sha256": "ede4c96b7a41ff813ae1e95b9615339aa9ab7d841f94cdf9ff263505f36434e5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps077_077.lean.log",
+      "sha256": "1a2cc8bbddc3b877d5b60e65023b1d1b9c04d9ca82c1d820bb81455b6aa18c37"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps078_078.lean",
+      "sha256": "64b6a91eab044669243181072e30839ff3ac61328032b1b322f81c9ab428da8d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps078_078.checked.json",
+      "sha256": "014d110b0831c58f11e6b6659cd49658b0ca3ed6a1f280702c253230372be363"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps078_078.olean",
+      "sha256": "e411c1f683a1a1943865fac517dbeedc8b6d11e38f9e6411e7558ba949955d9e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps078_078.lean.log",
+      "sha256": "3afbc08d7a65c95a8a435a651f245df30e186f51920b0b51d46afa85490465bb"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps079_079.lean",
+      "sha256": "c87b8f6d0935399f134f1fecdac492e33735452e17899a6eb908daa7eb772a1c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps079_079.checked.json",
+      "sha256": "081b60c91d48bb371d610b6df64385b9180b36823fe793e17794b1ffc0ff7eb9"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps079_079.olean",
+      "sha256": "79c22a628ae9787ee3447e0b3f478b811fba7626da9e199d544cb3ebe1e7c016"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps079_079.lean.log",
+      "sha256": "ae6fd0d9b7c5adfcf24819d06e10a69ec33dddd8d3ed1df68b6d4f80a2843104"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps080_080.lean",
+      "sha256": "6d79f7f504767bb5111c0dfdd1ba0dbe35473160b0eb708fcfaab3719b4c22d9"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps080_080.checked.json",
+      "sha256": "5afd15eb44a7bfb6ba6faa8301a0d3aad56dbf50a7c76e009726dedd4538a75f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps080_080.olean",
+      "sha256": "4efadb13866c83a1513fa9740164abc0e831c4a17ae93ab8ce40fa6bbefe54eb"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps080_080.lean.log",
+      "sha256": "15922eaed34f40b664b7dc29dcec3cb95995d7a135f607f0ff2082326ff4daf7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps081_081.lean",
+      "sha256": "105ea75566c7071e63918aa391dd0aaa1fddcffdd97c79a5df6cff48fcb0ead0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps081_081.checked.json",
+      "sha256": "54f91ef38447671b43d268b586b4cc186a4df79ca9ce92a2b8c210da63ee7554"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_polynomial_marked_manifest.json",
+      "sha256": "8b26e2e087c5350d471e98bc6f6279912f13e6dd11e19dab1130a712e3e9dd91"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps081_081.olean",
+      "sha256": "e8f3386c48ce80acbf8ecfb749b2f385ba7c8d039879a9ef7019e812e45538b9"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps081_081.lean.log",
+      "sha256": "2818edbb707d449735728c95bde893538cc9d8868bec1c919e0c7d46b2378bff"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Step082.lean",
+      "sha256": "27aa4f49864773c2730bd5f96792b8cb4809605b5f5b2fd4aee238a7a4cb0509"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Step082.checked.json",
+      "sha256": "8e28a7f4e5f0f7ce9a15c2c56a7b6bcbe0fea41f9c5e6f668c3260c599b8afab"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_symbolic_final81_manifest.json",
+      "sha256": "cd010a8698e2d9c1c140a98a34c6f3892e3691a01748011f46b2d8cf40406314"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Step082.olean",
+      "sha256": "5e0825d561884641972d4f3c5b6e9dd8d1075e55e550aa60763317569889a97b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Step082.lean.log",
+      "sha256": "a1f7287f1d21ff2b76d1bbee9acc4d973f3f98806b2502a0f89c5cc1ef3b005d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Frobenius.lean",
+      "sha256": "4e3486f1e04a248eb9a3c72f38906e19021aa819fb75ecdd18257ccef0f4338b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Frobenius.checked.json",
+      "sha256": "93dd5710ec16eaa84ea922ec22df6e9c574eff45c0f8e1e13fe63b598b6843c8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_symbolic_final81_manifest.json",
+      "sha256": "cd010a8698e2d9c1c140a98a34c6f3892e3691a01748011f46b2d8cf40406314"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Frobenius.olean",
+      "sha256": "88de23f3e8a6faa04639ffceff2599e0e8f624fcb7aaa3df2fde9d9f1068159c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Frobenius.lean.log",
+      "sha256": "2c239999cb5ec67115034f4086988b63fb131afc84cc10c0c496cb67da804163"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Bezout2.lean",
+      "sha256": "86527d330628919fbae166d93af2901ed5fe7d5476138f2d190345b36d5a8dc6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Bezout2.checked.json",
+      "sha256": "a4fb11b9ee2fbf4781029950d0c4431d67062ceb644e9ffcfd8c8dba8d4db12c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_symbolic_final81_manifest.json",
+      "sha256": "cd010a8698e2d9c1c140a98a34c6f3892e3691a01748011f46b2d8cf40406314"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Bezout2.olean",
+      "sha256": "7785727cf37a55e7ac7b35b49e21bf81eb6d68d84c384cd25a8a7892297931b0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Bezout2.lean.log",
+      "sha256": "70f45165b4794dd008eb4b30a9859ad77360247d63e0fac26ed029cda562fe21"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Bezout41.lean",
+      "sha256": "a0958e52939003306cd928102f667bbf31f2785a49f18854eb3776eac333d11b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Bezout41.checked.json",
+      "sha256": "851b6527e9564a4bf4355a513697aed8ccbf866a2af4d9699bedd3c0bf2a89e1"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_symbolic_final81_manifest.json",
+      "sha256": "cd010a8698e2d9c1c140a98a34c6f3892e3691a01748011f46b2d8cf40406314"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Bezout41.olean",
+      "sha256": "4de0a3b364fb0fc10d695c613bbc10d5354242a816502819ae31e6524212d5e6"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Bezout41.lean.log",
+      "sha256": "ffc219c3650affc7a6e916def03692ed500bd09a32c36d2e734cc2d0f62bf210"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Monicity.lean",
+      "sha256": "5ce3d0be5683bfe0060bfec457ccacf6d5a6295dc302bd90e6d6188af9e8e0df"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Monicity.checked.json",
+      "sha256": "41ac94fb40664ca0c84551c194095baabb0833fa9e0ba31f97e27b8ba7f98d00"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_symbolic_final81_manifest.json",
+      "sha256": "cd010a8698e2d9c1c140a98a34c6f3892e3691a01748011f46b2d8cf40406314"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Monicity.olean",
+      "sha256": "60885b5a8bf085371d35741b6ceb9f0520766aae7691a23033c8ac187ff4bc1e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Monicity.lean.log",
+      "sha256": "0697bcc9f65a37356584f7c6d0375592d5340da966bf24a76b6e54d45a6c1ead"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/PrimeCases.lean",
+      "sha256": "e1efb670f778da6acb9a84b73d413ae791bb48d68eb7496bc37d3d458e4aa065"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/PrimeCases.checked.json",
+      "sha256": "a232c041150a1c6b838c6161415ac345fb6e3f465c555272e14cd4b8b1186953"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_symbolic_final81_manifest.json",
+      "sha256": "cd010a8698e2d9c1c140a98a34c6f3892e3691a01748011f46b2d8cf40406314"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/PrimeCases.olean",
+      "sha256": "090030caa0d5d60716aaf53a5b12978c0db7c194ec7c1f572d69d58a9765df3c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/PrimeCases.lean.log",
+      "sha256": "018a2a4c883b0e61c828142e2bce18aac12887f0fdd18dfd832f31b4bcaa2a45"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Rabin.lean",
+      "sha256": "a8c1012d419ba33007dec703f4983fd201139c26f18cc342b2e0e80bb78229bd"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Rabin.checked.json",
+      "sha256": "79e2b997691e6a2fa05d3391173f89576b65b487d1ddf64c62cd38bc0c93dfb1"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_sparse_symbolic_final81_manifest.json",
+      "sha256": "cd010a8698e2d9c1c140a98a34c6f3892e3691a01748011f46b2d8cf40406314"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Rabin.olean",
+      "sha256": "0d0ec026e87e7aa15baf2f7b09f97b8f136bfa322bec8ac12f5eb41494c1228b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3FinalSymbolic/Rabin.lean.log",
+      "sha256": "31311d5755ec93d2f282c6f00abc77a6bf0a030e6e5e8024773bb7fc7ce5e507"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3ActualBinding.lean",
+      "sha256": "d888179748f51cc25a080c3922d262283c635b9bb42bfedfce4ca3e5447b921d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3ActualBinding/A3ActualBinding.checked.json",
+      "sha256": "8c7ee5d8389a5ee559a41300bc00efa469c1d3d4403e2746e144b08450950a2e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_actual_binding_rabin_manifest.json",
+      "sha256": "917d4e8ea5f2de04165f24b106a18adc07fdc1736e6bb0df57b960a871d5999e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3ActualBinding.olean",
+      "sha256": "13ac5dc8b8d31acad707cd8fde5eba4ff5b4aeb81665c10c1bfaf453dde09e62"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3ActualBinding/A3ActualBinding.lean.log",
+      "sha256": "7f8dc35e56119cdcd2a0dd259f32dda8ce328db1df7935091af7a8aa0467b978"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A0.lean",
+      "sha256": "9b8a06dee989136c5689bbfe82e2d714396a3e68982bfa9154010e686fed931e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_small_orbits_checks/A0.checked.json",
+      "sha256": "ecee1809b17b1ac37b8b861cf16f7c0147494953837725526162cc47bab9d281"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_small_orbits_manifest.json",
+      "sha256": "26ac40edde9a03ee0e35a3a5eceb65e30e19e5af441791b849bd00078e81847c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A0.olean",
+      "sha256": "4d645b864909a9279aa86d93d76b91d84d49c709c79b767723c4909932a044aa"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_small_orbits_checks/A0.lean.log",
+      "sha256": "7937a44e103658cfbeed2047181c645cbc11688a8617d8f0487327de0005ee64"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A1.lean",
+      "sha256": "04bac0f5a9b810a3e69b7b3e3690811a1f2ca8da130fb81bd2e374255be27a19"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_small_orbits_checks/A1.checked.json",
+      "sha256": "ba5736d519f311285e2e4b602e8ce668e3a191bb17064d5761b8f8663abdf714"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_small_orbits_manifest.json",
+      "sha256": "26ac40edde9a03ee0e35a3a5eceb65e30e19e5af441791b849bd00078e81847c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A1.olean",
+      "sha256": "c30b4a5c6828b7cc5019d4fdd40721048c1fec82afc4493c33e0cd1cb3d27b3f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_small_orbits_checks/A1.lean.log",
+      "sha256": "f3082c49d7b1eaaafba560e949840f1d3f90823d274e4bd6dd4d5fcdf22ad745"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A2.lean",
+      "sha256": "174cbaf8bb913c9cf0951e11dbde1b0a8974bddcfc51917816a882a06b90f6ed"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_small_orbits_checks/A2.checked.json",
+      "sha256": "d94a41384a91d027762375364e833313f126932252cfaa6dcc0138a6f08f4355"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_small_orbits_manifest.json",
+      "sha256": "26ac40edde9a03ee0e35a3a5eceb65e30e19e5af441791b849bd00078e81847c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/KernelOrbits/A2.olean",
+      "sha256": "4e1237fd78d553211205e8cd2504a6c9fa0081f00ef74247a71ea49b097649e8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_small_orbits_checks/A2.lean.log",
+      "sha256": "43c7ac3bdbadcf76fd8b7fc370eab325ce2c2ea778b215594652c1a9e897b8e5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/FrobeniusPolynomialStep.lean",
+      "sha256": "8a6e45106ffccb609d86406d91d9580adf9ac5c7f897c448ac4cda82c84ab07f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_frobenius_polynomial_step_checks/FrobeniusPolynomialStep.checked.json",
+      "sha256": "01dd2f4ce3b472b306a509e31bdeeba9a129261f5cb4fea2c2b2f83849151f45"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_frobenius_polynomial_step_manifest.json",
+      "sha256": "060ae9153f7a36cbef0f89c57017b3d660a7c44879cca81de441edce6b5c7a9f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/FrobeniusPolynomialStep.olean",
+      "sha256": "d8d48c3118fbe42d844593aaea3705d2ff3e9a429d65689705ce215316d722f7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_frobenius_polynomial_step_checks/FrobeniusPolynomialStep.lean.log",
+      "sha256": "02c93af4bcf4b02f9e0ca9dab1c94b06dc3decf34634c24df95e514b08b8269a"
+    }
+  ],
+  "actual_degree82_irreducibility": true,
+  "whole_A_bank_assembly_checked": false,
+  "sysfacts_proved": false,
+  "minimality_proved": false
+}

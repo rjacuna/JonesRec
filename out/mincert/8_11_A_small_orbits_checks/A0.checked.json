@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.KernelOrbits.A0",
+  "source_sha256": "9b8a06dee989136c5689bbfe82e2d714396a3e68982bfa9154010e686fed931e",
+  "manifest_sha256": "26ac40edde9a03ee0e35a3a5eceb65e30e19e5af441791b849bd00078e81847c",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.KernelOrbits.A0.irreducible"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "4d645b864909a9279aa86d93d76b91d84d49c709c79b767723c4909932a044aa",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.KernelOrbits.A0.irreducible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

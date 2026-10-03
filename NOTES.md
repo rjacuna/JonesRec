@@ -7493,3 +7493,13 @@ these results alone do not prove target closure or annihilation.
 All29 audited scalar arithmetic modules and the allNat literal guard/domain
 modules are integrated in JonesRec.lean. A single guarded compiled-o
 umbrella check passed exit0; its source/olean/log/status are pinned.
+
+All four actual A canonical orbit polynomials are now proved irreducible
+in Lean, including the degree82 orbit. The split Frobenius/Rabin chain
+binds through integral reduction to the actual stored canonical polynomial;
+ABankChecked assembles the full bank without an irreducibility premise.
+Root independently verified95 source/receipt/manifest/olean/log records
+and265 standard-only axiom reports, with complete tracked/import inventory.
+This closes A orbit irreducibility, not all window divisibility, SysFacts,
+factor-class coverage or full minimality. Versions remain Lean1.34.0 and
+solver1.33.0.

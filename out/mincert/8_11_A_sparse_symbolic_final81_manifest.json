@@ -1,0 +1,76 @@
+{
+  "format": "split-sparse-frobenius/1",
+  "bank": "A",
+  "degree": 82,
+  "chunk_size": 1,
+  "kernel_checked": false,
+  "actual_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.irreducible_actualcan",
+  "source_sha256": "e6436a11331ee7cebdedd07915615a35e76f97fdbb69d28126815d1d83aa11dc",
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3FinalSymbolic.Step082",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Step082.lean",
+      "sha256": "27aa4f49864773c2730bd5f96792b8cb4809605b5f5b2fd4aee238a7a4cb0509",
+      "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.power82"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3FinalSymbolic.Frobenius",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Frobenius.lean",
+      "sha256": "4e3486f1e04a248eb9a3c72f38906e19021aa819fb75ecdd18257ccef0f4338b",
+      "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.full_frobenius"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3FinalSymbolic.Bezout2",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Bezout2.lean",
+      "sha256": "86527d330628919fbae166d93af2901ed5fe7d5476138f2d190345b36d5a8dc6",
+      "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.coprime2"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3FinalSymbolic.Bezout41",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Bezout41.lean",
+      "sha256": "a0958e52939003306cd928102f667bbf31f2785a49f18854eb3776eac333d11b",
+      "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.coprime41"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3FinalSymbolic.Monicity",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Monicity.lean",
+      "sha256": "5ce3d0be5683bfe0060bfec457ccacf6d5a6295dc302bd90e6d6188af9e8e0df",
+      "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.actual_degree"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3FinalSymbolic.PrimeCases",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/PrimeCases.lean",
+      "sha256": "e1efb670f778da6acb9a84b73d413ae791bb48d68eb7496bc37d3d458e4aa065",
+      "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.prime_cases"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3FinalSymbolic.Rabin",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3FinalSymbolic/Rabin.lean",
+      "sha256": "a8c1012d419ba33007dec703f4983fd201139c26f18cc342b2e0e80bb78229bd",
+      "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.irreducible_mod"
+    }
+  ],
+  "final_module": "JonesRec.Ore.Check.K811.KernelOrbits.A3FinalSymbolic.Rabin",
+  "representation": "polynomial-quotient-symbolic-final",
+  "checked_dependencies": [
+    {
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3PolynomialSingle.Data",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialSingle/Data.lean",
+      "sha256": "7875ccdca1add8ed9b7bd8709b2dd4952844ff726fca8e81bfbbd4ab3a7bdc4c",
+      "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.power0",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialSingle/Data.checked.json",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialSingle/Data.lean.log",
+      "manifest": "/private/tmp/811_A_sparse_polynomial_single_repaired_manifest.json"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.KernelOrbits.A3PolynomialMarked.Steps081_081",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/KernelOrbits/A3PolynomialMarked/Steps081_081.lean",
+      "sha256": "105ea75566c7071e63918aa391dd0aaa1fddcffdd97c79a5df6cff48fcb0ead0",
+      "audited_theorem": "JonesRec.Ore.Check.K811.KernelOrbitSparseA.power81",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps081_081.checked.json",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_sparse_orbits/A3PolynomialMarked/Steps081_081.lean.log",
+      "manifest": "/tmp/811_A_sparse_polynomial_marked_manifest.json"
+    }
+  ],
+  "actual_irreducibility": false
+}
