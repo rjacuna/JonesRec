@@ -7665,3 +7665,12 @@ congruence and exact integral forward binding are included. This avoids
 rational normalization in arithmetic certificates without supplying Ann,
 cache correctness or a sampled-zero premise. Concrete A0 normalized
 terminal division remains separate and unproved.
+
+Generic PlatCertifiedValues.eval_certified_candidate passed a guarded
+kernel check with standard axioms only. It evaluates the equality
+returned by the existing reconstruction theorem at symbolic A^-4 and
+identifies it with PlatSymbolic.jones, uniformly in plat and color.
+No Jones algorithm or color-specific correctness proof is duplicated.
+Concrete legacy cache/run bindings and kernel residual identities remain
+to be connected; this adapter assumes certified polynomial equality,
+not annihilation or residual zero. Failed notation draft is not admitted.
