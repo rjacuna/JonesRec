@@ -522,6 +522,14 @@ import JonesRec.Holonomic.SelectedThirdRow3Guards811
 import JonesRec.Holonomic.SelectedThirdRow3Source811
 import JonesRec.Holonomic.SelectedThirdRow3TerminalRecipes811
 import JonesRec.Holonomic.SelectedThirdRow3Faces811
+import JonesRec.Holonomic.TerminalFirstState811
+import JonesRec.Holonomic.TerminalFirstEndpoint811
+import JonesRec.Holonomic.TerminalFirstFinite811
+import JonesRec.Holonomic.TerminalFirstTransport811
+import JonesRec.Holonomic.TerminalFirstRecipes811
+import JonesRec.Holonomic.TerminalFirstGuards811
+import JonesRec.Holonomic.TerminalFirstBindings811
+import JonesRec.Holonomic.TerminalFirstActualBinding811
 import JonesRec.Holonomic.SelectedMomentAssembly
 import JonesRec.Holonomic.ThirdSourceTailTransport811
 import JonesRec.Holonomic.ThirdSourceIndex811

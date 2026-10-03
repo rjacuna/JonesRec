@@ -4447,3 +4447,58 @@ source relation would be circular and is explicitly forbidden in the draft.
 Compiling the draft validates the logical assembly, not the existence or
 completion of the missing symbolic certificate. The tracked diagnostic
 fixture is 8_11_final_theorem_draft_checkpoint.json; ann_all_proved stays false.
+
+### Original terminal-first coefficients bound to actual sources (2026-10-03)
+
+TerminalFirstRecipes811 retains all seventy-one original endpoint-safe
+terminal-first fraction pairs from the immutable canceled-pair recipe
+0f86b5d1ab0195b1c60bb20293b79edd119caf2c3a31ef5dc59a37c1634c93e4.
+The original signed expanded numerator/denominator circuits, twenty factor
+atoms and every sparse matrix/flux pointer remain visible. The raw weighted
+matrix is retained only as strict-interior provenance. Its atom14, X-N^2,
+is excluded from the endpoint-safe guard and is proved zero at the old
+endpoint; no individual raw weighted entry is evaluated there.
+
+Independent readback checks all 142 raw polynomial components, twenty atoms,
+seventy-one signed denominator products, 148 coordinate pointers, eighty-one
+literal zero coordinates and two original source artifacts. It rejects 142
+polynomial component mutations. This export audit is separate from the
+kernel proofs and does not assert source vanishing.
+
+TerminalFirstBindings811 proves the literal canceled pair equals the actual
+expanded unweighted channel pair, the retained negative embedding equals
+the genuine two-state first embedding, and original Hgen4x16 equals the
+original scalarConstraint2x8 tensor I2 in precisely the retained row order.
+Ten original denominator products are proved directly in the kernel.
+TerminalFirstGuards811 proves the exact endpoint-safe guard over every real
+first-index box, including n=0 and k=n. It honestly requires transcendence
+over Q for 1-v^2+v^4*N^2 and 1-N^2-v^2*N^2+v^4*N^4, in addition to QGeneric.
+The future atom X-v^2*N^2 is proved nonzero for k<=n.
+
+TerminalFirstActualBinding811 composes those literal comparisons with the
+independently proved actual source laws. The actual original pair shift and
+negative embedding require only Field, QGeneric, Algebra Q, transcendence
+and natural indices k<=n; there is no supplied shift or zero assertion.
+The actual original Hgen contraction requires Field alone and all natural
+n,k3. It equals the corresponding genuine firstSource8 scalar contraction
+times its actual last-channel outside coordinate. This identifies the four
+terminal constraints with the two real finite first-source constraints;
+proving those scalar contractions zero is still separate work.
+
+Two ordinary elaboration repairs were needed: use the full finite-vector
+simplifier for literal factor indices, and explicitly instantiate the
+tensor contraction before simplifying its one-coordinate readout. Neither
+repair alters a literal fraction or guard. There was no memory-exhausted
+retry. Twenty-two fresh imported audits are standard-only. The umbrella
+passes 9588 jobs and imports the frozen actual first-source, endpoint,
+finite-contraction and scalar endpoint-correction checkpoints as well as
+these original coefficient bindings. The scoped builds add no swap under
+the shared six-GiB watchdog. The fixture is
+8_11_terminal_original71_actual_source_kernel_checkpoint.json.
+
+The original shifted-flux factor, canceled local primitive difference,
+actual volume-row comparison, zero lower contraction and exact true-child
+coefficient comparison remain open. They are the remaining coefficient
+leaves for the independently proved actual finite telescope. Global source
+color closure, invariant closure and unchanged raw AhatJ=0 also remain open.
+No release/version tag is incremented for this partial source checkpoint.
