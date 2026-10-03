@@ -6765,3 +6765,12 @@ endpoint. All audited theorems use standard axioms only. This increases
 the actual exclusion count to15/87; the unexecuted monolithic base Data
 proposal is excluded from the inventory. Final coverage, division and
 minimality remain incomplete.
+
+### Structural support compiled outputs ready (2026-10-04)
+
+Both CanonicalSupport811 and ScalarSupport811 compiled-output gates passed
+with standard axioms only and exit0; root rehashed their frozen sources,
+current oleans and clean logs. They are ready for actual coordinate assembly.
+The single-process umbrella check correctly reports a missing previously
+checked BoundaryDAGWord output; its dependency is being restored through
+a scoped gate rather than parallel rebuilding all new imports.

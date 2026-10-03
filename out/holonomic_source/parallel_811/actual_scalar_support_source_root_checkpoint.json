@@ -15,6 +15,15 @@
     "token": "04e46636-2821-40a0-beac-d01d11511e2c",
     "exit_code": 0
   },
-  "compiled_olean_current": false,
-  "ann_all_proved": false
+  "compiled_olean_current": true,
+  "ann_all_proved": false,
+  "olean_sha256": "48de561003de081d212048430f78322fccae7aecbabbfd4074d28ed651503068",
+  "compiled_log": "out/holonomic_source/parallel_811/actual_scalar_support_olean.checked.log",
+  "compiled_log_sha256": "73d668ade4d04a296539616edd0433c61391b8acfa981b0e0a76964c0572e16c",
+  "compiled_guard_terminal_event": {
+    "time": 1791060230.656765,
+    "event": "runner_finished",
+    "token": "eb7d4ca2-ddde-4110-b2e3-cc0ebe2c6f9c",
+    "exit_code": 0
+  }
 }
