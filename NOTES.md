@@ -7214,3 +7214,12 @@ Root independently checked complete disjoint174 partition and immutable input
 pins. This is untrusted producer classification, not a Lean proof that all
 source entries match; it offers32 representative arithmetic families plus
 alias incidence instead of174 duplicate scalar certificates.
+
+Offset1 coordinates0/1 now act on actualCoupled174 finite-source sums in
+Lean, retaining the complete old box0..n. The checked literal source fractions
+and independently proved original denominator guards imply oldInputContribution
+=a_i*sourceMoment0+b_i*sourceMoment1. Output offsets0/174 and1/175 are moment
+blocks of the same respective coupled coordinate, not independent source slots.
+Root audited both standard-only endpoints, source/olean/log hashes and finished
+guards. This closes two real local source contributions, not the full1319-row
+physical color transport, target closure or rawAhat annihilation.

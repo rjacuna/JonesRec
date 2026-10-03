@@ -1,0 +1,51 @@
+{
+  "records": [
+    {
+      "module": "JonesRec.Skein.K811PhysicalOffset1Coordinate0",
+      "source_sha256": "0fb39de7edc78a447ea214685406ee3c5fb4816d526ba249a14edb80386b6bb7",
+      "olean_sha256": "ffa0460208526dd8c5580e31db1a0d715000269834957585d7a43f93d86e4a00",
+      "log_sha256": "10abdcbf80245566df3f90b1f5371af720a21f92fd8f1aa7befd2767e963978f",
+      "guard_status": {
+        "state": "finished",
+        "pid": 12833,
+        "guardian_pid": 12834,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 973789664,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791064028.0003672
+      },
+      "actual_source_coordinate": 0,
+      "output_moment_offsets": [
+        0,
+        174
+      ]
+    },
+    {
+      "module": "JonesRec.Skein.K811PhysicalOffset1Coordinate1",
+      "source_sha256": "045fb3824cfbd1cde2f40fbc3a64358b5f2e7d5a310770219cbdd3f8bebc4022",
+      "olean_sha256": "6c6067ebc44dc73c538a78a84e30789c10fbfc47f2568018970d19d1955add24",
+      "log_sha256": "f10114d226aafa1be9063fcb38a07be11ebcf674aee7279049ba4fcc95d0823c",
+      "guard_status": {
+        "state": "finished",
+        "pid": 12952,
+        "guardian_pid": 12953,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 973593032,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791064099.134916
+      },
+      "actual_source_coordinate": 1,
+      "output_moment_offsets": [
+        1,
+        175
+      ]
+    }
+  ],
+  "scope": "two actual coupled-source finite old-box scalar contributions with all endpoints; full1319 color step, other source/face identities and Ann remain open"
+}
