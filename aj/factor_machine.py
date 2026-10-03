@@ -243,8 +243,6 @@ end {namespace}
 def main(argv=None):
     import argparse
     import json
-    import subprocess
-    import tempfile
     from pathlib import Path
     from reduce_search import discover_monomial_factors, right_divide_monic
     ap = argparse.ArgumentParser(description=__doc__)
@@ -308,18 +306,8 @@ def main(argv=None):
         parts += [lean_rejection(a, args.namespace + 'Reject' + str(i)) for i,a in enumerate(rejections)]
         imports = sorted({line for part in parts for line in part.splitlines() if line.startswith('import ')})
         source = '\n'.join(imports + ['\n'.join(line for line in part.splitlines() if not line.startswith('import ')) for part in parts])
-        root = Path(__file__).resolve().parents[1]
-        # Check a temporary artifact first; publish only accepted source.
-        with tempfile.TemporaryDirectory(prefix='jr-pointwise-') as tmp:
-            path = Path(tmp) / 'Certificate.lean'
-            path.write_text(source)
-            proc = subprocess.run(['lake','env','lean',str(path)], cwd=root/'lean',
-                                  capture_output=True, text=True)
-            log = proc.stdout + proc.stderr
-            if proc.returncode or 'sorryAx' in log:
-                raise RuntimeError('Lean rejected pointwise chain:\n' + log)
-        args.lean.parent.mkdir(parents=True, exist_ok=True)
-        args.lean.write_text(source)
+        from factor_certificate import check_and_publish
+        check_and_publish(source,args.lean)
         checked = True
     def rows(op): return [[*k,c] for k,c in sorted(op.items())]
     summary = dict(status=result['status'], initial_order=order(P), final_order=order(result['result']),

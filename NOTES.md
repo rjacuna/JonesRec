@@ -5280,3 +5280,38 @@ frozen original transition. These are diagnostics for symbolic closure,
 not characteristic-zero certificates. The nine-row companion identity
 remains unproved, as do actual source bindings for the215+22 primitive
 rows. No Ann theorem or release/version bump is claimed.
+
+
+Conditional fast minimality survey (2026-10-03): user priority also includes
+closing reduction/minimality under the explicit initial all-index P F=0
+assumption. This is separate from establishing that assumption for8_11.
+The retained supplied-factor chain exporter uses PolyAction/SingularWindow
+and still kernel-checks. FactorReduction,FactorRectangleWitness and
+RectangleMinimality were deleted in280b2c7; historical claims that those
+modules are currently available are superseded. Do not restore a supplied
+residual interface as an unconditional source Ann certifier. In the explicit
+conditional reduction task, P=T B gives T(B F)=0 without assuming B F=0.
+
+Present components: lazy exact right-division and pointwise rejection;
+finite-prefix scalar repair by products Q-q^i; whole supplied coefficient
+space discovery; modular scouts; kernel-only packed residual-family
+exclusion; abstract Theorem7, factor rectangles and pointwise localization.
+Open critical work: actual complete endpoint/orbit provenance and degree
+coverage for the input operator; adaptive symbolic/CRT factor lifting;
+whole-family resolution and packed certificate integration; final concrete
+pointwise minimality assembly. Supplied search exhaustion is still explicitly
+not_certified. Hhat8_9 has a modular order9 candidate from input order11,
+but its symbolic lift and global factor cover remain unproved.
+
+Parallel work can separate (1) reconstruction/search, (2) complete source
+class/degree cover, (3) kernel certificate export and final conditional
+assembly, alongside the independent8_11 Ann source work. Lean/Sage heavy
+children must still serialize through the shared watchdog lane.
+
+The two production reduction checking entry points now use one guarded
+check-and-publish helper. It detects a live enclosing watchdog via process
+ancestry and reuses that monitored family to avoid nested-lock deadlock.
+Six existing factor-machine unit tests passed; fresh planted reduction CLI
+runs both standalone and inside an enclosing guard accepted an order drop
+with kernel_checked=true and minimality=not_certified. No release/version
+bump; this fixes execution safety, not completeness.
