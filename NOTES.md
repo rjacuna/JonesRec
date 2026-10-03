@@ -5449,3 +5449,28 @@ handles monic linear orbits directly and restricts the existing Rabin branch
 to degree>=2. This repairs coverage completeness of the arithmetic interface;
 the old predicate's soundness theorem was not false. No native_decide or
 nonstandard axiom was added, and no release/version bump is claimed.
+
+Sparse target closure continuation (2026-10-03): the existing guarded
+source elimination has completed48 of239 symbolic GF(1000003)(N) pivots.
+New target_source_sparse_solve, sparse_closure and sparse_readback producers
+will solve only the three retained target residuals, recover coefficients
+in original source-row order by reversing elimination histories, assemble
+the two-dimensional quotient closure, and independently replay all1319
+original raw target/source coordinates. The solve refuses incomplete
+elimination and checks the original selected minor, not just its history.
+A lightweight exact Fraction regression checks permuted pivots and two
+levels of row dependencies, including a deliberately corrupted history.
+That regression and Python syntax checks passed; the actual three-vector
+solve, closure assembly and independent readback have NOT yet run because
+step239 is still pending. No characteristic-zero certificate, source
+semantics, Ann theorem or release/version bump is claimed.
+
+The user's TL/6j observation is already supported by tensorIso in
+TL/Faithful, recouple_tensor in TL/SixJTensor, and
+jonesP_eq_klJonesP_of_qint in TL/KLJonesP. Reuse these proofs instead of
+rebuilding model equivalence. The outstanding skein obligation is the
+specific punctured-surface seam/boundary action and attaching/framing
+identification; transport with arbitrary seam morphisms does not establish
+that geometric identification or a slide-zero identity. The skein producer
+now retains an eight-letter composition DAG and a completed finite-field
+boundary-word expansion, which remain representation checks only.
