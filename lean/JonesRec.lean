@@ -488,6 +488,9 @@ import JonesRec.Holonomic.ThirdEndpointRational811
 import JonesRec.Holonomic.ThirdEndpointBinding811
 import JonesRec.Holonomic.ThirdSourceMoments811
 import JonesRec.Holonomic.ThirdCoupledSource811
+import JonesRec.Holonomic.ThirdSourceTailTransport811
+import JonesRec.Holonomic.ThirdSourceIndex811
+import JonesRec.Holonomic.ThirdSourceOriginalConnection811
 import JonesRec.Holonomic.ThirdProjectionDenominators811
 import JonesRec.Holonomic.SourceCurvature
 import JonesRec.Recon.LaurentOperatorPayload

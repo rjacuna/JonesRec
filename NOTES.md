@@ -4099,3 +4099,21 @@ stops on any failure without automatic retry. The full784-index and
 coverage, actual174 matrix-source transport and the final all-index raw
 AhatJ=0 theorem are separate obligations and are not claimed by the pilots.
 No release/version tag is added.
+
+### Actual original strict third-source connection (2026-10-03)
+
+ThirdSourceTailTransport811, ThirdSourceIndex811 and
+ThirdSourceOriginalConnection811 are now imported by the project umbrella.
+The actual original forty-four-coordinate source, including its four created
+children, has the literal original third-index matrix transport for k3<n.
+The theorem uses Field and QGeneric only, with no restriction on natural k2
+and no annihilation or window premise. It retains all nine original fraction
+pairs, twenty-five original component guards and the original sparse rows.
+Independent literal readback checks those bindings against the source recipe.
+Twenty-six fresh imported audits use standard axioms only; the complete
+umbrella passed 9284 jobs under the shared watchdog without added swap.
+
+This is the source44 transport needed before selected-moment finite-sum
+assembly. The actual selected130/coupled174 transport, complete color-moment
+closure, genuine boundary cancellation and final raw AhatJ=0 theorem remain
+unfinished. No release/version tag is added at this partial checkpoint.
