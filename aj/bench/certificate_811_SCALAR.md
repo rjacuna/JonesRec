@@ -1261,3 +1261,37 @@ The next coupled174 index binding still needs the original selected-moment
 coefficient laws and genuine finite second-index flux. Its born3 endpoint
 and true lower32/terminal12 sources are already retained separately.
 Coupled color transport, born3/born23 cancellation and AnnAll remain open.
+
+### Actual second-index direct source rows (2026-10-03)
+
+`SecondSourceChild811` proves the genuine born1 child4 second-index law
+from its actual negative top summand, positive node and incident edge. The
+negative top shift is valid for every natural index, including its true
+zero extension. Only the edge ratio uses `k2<n`; its factored scalar keeps
+the interior denominator `N^2-X2`.
+
+`SecondSourceDirectVolume811` proves the other 32 direct rows of the actual
+finite first-index source. These are the eight original incidents
+`[1,2,4,6,7,8,10,11]`, whose first-axis flux is literally zero. The direct
+local node/shape identities are carried through the real `k1=0..n` sum.
+`SecondSourceDirectBinding811` retains all 14 original numerator/denominator
+polynomials for their seven distinct coefficient fractions and binds them
+to those actual laws. No source or coefficient identity is an input premise
+to the final actual theorem.
+
+All 22 fresh imported headlines pass with standard axioms only. The actual
+source laws require only `Field`, `QGeneric` and `k2<n`, for arbitrary natural
+`k3`. The final binding build peaks at 1581915528 physical bytes and the
+fresh audit at 899274368 bytes; swap growth is zero. Independent literal
+readback and exact QQ cross products match all 1584 entries of the original
+second44 matrix in these 36 rows, including 108 nonzero entries, against
+the unchanged 9bc9300c selected primitive export. The fixture is
+`fixtures/8_11_second_source_direct_kernel_checkpoint.json`.
+
+The remaining eight volume rows, original incidents 0 and 5, still require
+the genuine finite first-index primitive and rank-four source elimination.
+Their literal first-incident flux masks `[0,1]` and `[2]` omit the top-top
+component, so the actual first-index endpoint defect must be discharged by
+support while preserving each original single future endpoint zero. The
+complete source44 second-index law and coupled174 third-index primitive
+assembly remain open, as do color/born source cancellation and AnnAll.
