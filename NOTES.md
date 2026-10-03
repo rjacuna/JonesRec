@@ -5940,3 +5940,20 @@ zero swap growth. Preserved step224_literal_writing.sobj (2.8MB) and guard
 status d93bd1a0-53dc-4cd6-b97d-bcabb45801e4. Saved frontier remains208.
 Queued smaller208→212 batch (count4, distinct log and destination) through
 the same guard; no cap increase and no unchanged batch retry.
+
+Root prepares umbrella integration of the checked Canonical88 finite laws,
+actual born0/11/12/16/17 assemblies, loop naturality/framing, and generic
+FrobeniusNatStep/TwoStepDivisibility. The latter two-step theorem reduces
+all matrix columns to leading divisibility plus one balance per row; its
+8663-job build and standard-axiom audit passed. Actual R polynomial quotient
+hints are not yet kernel Divs certificates. Integration build remains queued
+in /tmp/811_common_primitives_geometry_umbrella.log.
+
+The reduced source-elimination controller can now resume a chain with
+smaller checkpoints using --batch-size (default16 retained); completed
+artifact hashes and range bindings are checked. Temporary literal shards
+include their start index to preserve a failed larger batch at the same
+endpoint. Added save/reload/compare stage logs for the next guarded attempt.
+A coordinator bound to live guard28982 will admit a maximum7 further
+four-pivot batches only if208→212 publishes a valid hash-bound receipt.
+No reduced-batch result is yet claimed.

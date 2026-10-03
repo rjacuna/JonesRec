@@ -91,12 +91,22 @@ def main():
     if args.literal_save_replay:
         from sage.all import save
         from literal_serialization_equal import literal_equal
-        temporary = destination.with_name(destination.stem+'_literal_writing.sobj')
+        temporary = destination.with_name(destination.stem+
+            '_literal_from'+str(args.start)+'_writing.sobj')
         if temporary.exists():
             raise ValueError('preserve previous literal source checkpoint attempt')
+        print(json.dumps(dict(stage='literal_checkpoint_save_begin', end=end,
+            seconds=time.perf_counter()-started)), flush=True)
         save(state, str(temporary))
-        if not literal_equal(load(str(temporary)), state):
+        print(json.dumps(dict(stage='literal_checkpoint_reload_begin', end=end,
+            seconds=time.perf_counter()-started)), flush=True)
+        restored = load(str(temporary))
+        print(json.dumps(dict(stage='literal_checkpoint_compare_begin', end=end,
+            seconds=time.perf_counter()-started)), flush=True)
+        if not literal_equal(restored, state):
             raise ArithmeticError('literal source checkpoint save/load differs')
+        print(json.dumps(dict(stage='literal_checkpoint_compare_passed', end=end,
+            seconds=time.perf_counter()-started)), flush=True)
         temporary.replace(destination)
     else:
         atomic_save(destination, state)
