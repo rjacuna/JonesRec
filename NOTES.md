@@ -7317,3 +7317,7 @@ Born C entries and oldbox coefficients to these definitions; Lean proof uses
 the original actual-source identity, not that external audit as a premise.
 BornD transport of the created endpoint and full physical color transport
 remain open. No annihilation/source-zero hypothesis is used here.
+
+AllNat Born coefficient binding and full actual oldbox/created-endpoint
+split are integrated into the verified umbrella. One serialized compiled-o
+Lean process passed exit0; logs/source/olean/guard hashes retained.

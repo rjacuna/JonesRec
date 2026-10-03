@@ -1,0 +1,24 @@
+{
+  "schema": "811.born.oldbox.umbrella.root.checkpoint.v1",
+  "command": "lake env lean -o .lake/build/lib/lean/JonesRec.olean JonesRec.lean",
+  "exit_code": 0,
+  "guard": {
+    "state": "finished",
+    "pid": 22105,
+    "guardian_pid": 22106,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1138026752,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791065026.141
+  },
+  "files": {
+    "lean/JonesRec.lean": "b74e0f4b50d67aac7b6e95f2714e6308ecfb5082df4f6385639620ec1a6e9906",
+    "lean/.lake/build/lib/lean/JonesRec.olean": "c60b7b11902dd0e77c5cd6d15778bafd0fa1d149e8b2e5b22e95337deac382ca",
+    "out/holonomic_source/parallel_811/skein_811_born_oldbox_umbrella_root_checked.log": "3083c8e798da5f90861033f794a8fd17ff5ea89e5ebace95e48bb6ec76e0f4a1"
+  },
+  "ann_all_proved": false,
+  "minimality_complete": false
+}
