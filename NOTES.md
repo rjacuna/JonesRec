@@ -6064,3 +6064,14 @@ standard axioms only, no annihilation claim. Durable agent receipt retained.
 Umbrella integration of it and SourceReductionRows is queued through the
 watchdog, not yet claimed passed. Normalized source-history selftest source
 is now retained in aj/bench for reproducible guarded replay.
+
+Root rehashed complete input/artifact chains for monic characteristic-zero
+source checkpoints224,228,232. Frontier232/239,44 remaining nonzero entries
+in the unfinished elimination state. Physicaloffset5 sampled live at100%CPU;
+watchdog peak2,084,375,000 bytes with no swap growth. Sample identified native
+sparse flat-matrix accumulation as active arithmetic. Future products now
+normalize each accumulated coefficient; guarded regression test queued.
+Future 7x7 and2x2 quotient solves use direct normalized elimination with
+independent exact substitution rather than forming inverses; guarded
+singular/mutation/QQ(v,N) test queued. Neither change is claimed verified
+yet. Existing live offset5 retains its loaded producer and is not restarted.
