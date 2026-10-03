@@ -7258,3 +7258,14 @@ closure certificate: physical_source_reduce nodes are still formal readouts
 where the backend is missing, and9 target/239 source chart coefficients remain
 unresolved. The9233-coordinate frozen-fiber replay does not lift those holes
 to char0. Raw support widths4674/282 are not a chart singularity bound.
+
+Sixfold original source diagonal balancesR2C4/R3C6/R7C14/R8C16/R9C18/R10C20
+now pass actual kernel bindings. Both source primitive entries, selected
+coefficients and target a1/Y are concrete definitions; coefficients independent
+ofY are proved. Five153kbit denominator multiplier identities and107kbit
+numerator replace cross-multiplied fractions; commonD nonzero is proved by
+its small exact factorization and original guards, excluding the41Mbit unused
+Guard leaf. Root audited ten transitive modules including generic common
+denominator algebra, all sources/oleans/completedlogs and standard axioms.
+Actual original-weight coordinate count13/111; full22family/source closure
+remains open. This count is separate from offset1 finite-source reductions.

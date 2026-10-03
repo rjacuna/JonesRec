@@ -1,0 +1,10 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.2d9b8389-a3e7-47c8-948f-7ac9e367debb.status.json
+JonesRec/Holonomic/ThirdSourceTensorR2C4Arithmetic811.lean:80:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorR2C4Arithmetic811.lean:80:443: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceTensorR2C4Arithmetic811.original_fraction_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,249 @@
+{
+  "receipt_sha256": "cbde6917bee93ee36b936229be147685a7b554b3a83520f4796487cd7686833f",
+  "records": [
+    {
+      "module": "JonesRec.Recon.CommonDenominatorCertificate",
+      "source_sha256": "85bb32caafcbba96644e2aa29b98e0e8d8a5e939ea90a1800c738bd112e2b12a",
+      "olean_sha256": "9c3aed14ec7114a2fae30a6a4e5eb489c98c3936af2aa3625da4ecf6fb14c4c1",
+      "log_sha256": "c9dc6660020dcc0370575627f5fc244ede31f03c9689a896534e8c1d03692a9b",
+      "audited_theorems": [
+        "fraction_eq",
+        "denominator_ne_zero",
+        "sum_eq_zero",
+        "products_eq_zero"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 10542,
+        "guardian_pid": 10543,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 231365048,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063784.8396611
+      }
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorR2C4Arithmetic811",
+      "source_sha256": "d5317b4357e4152502fde125079619045ffa76f40bd026d6eeb81d974bdf6bf9",
+      "olean_sha256": "06f79fec78e51a6e0f4d7af2a7285ce99aee62774446371b03c05f895f70c3f1",
+      "log_sha256": "979b7d315fb056d367c46b75ae8c406408f6efe15f30bc86b8f16559135e7fa4",
+      "audited_theorems": [
+        "original_fraction_balance"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 12770,
+        "guardian_pid": 12771,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 1098358944,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791064024.723268
+      }
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorR2C4Actual811",
+      "source_sha256": "f7f200bc4b18014002c4483622e7d2a6496c2292e1aad1cde2f36e4087ae6e0a",
+      "olean_sha256": "292922491e7c02fe9715eb4ebb2f4c8084eadcc8ee9f893d7f91fd546ce23eec",
+      "log_sha256": "98f7b74513c780ec142990f9f664f351925532b6068e54cd029c3f8605f88cb7",
+      "audited_theorems": [
+        "actual_sixfold_balance",
+        "coefficient_independent",
+        "actual_balance"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 14487,
+        "guardian_pid": 14488,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 1489281688,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791064366.668171
+      }
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorR2C4CommonGuard811",
+      "source_sha256": "f553dc872b48d3924073cb3abf4bfa3abe512abd9041cc6934d2cd3c95557645",
+      "olean_sha256": "e634e78e0107c7d74c71fd58053a25f04dc9a13e3a3684d10763bcd171a3e900",
+      "log_sha256": "239456bffd21d6dfa2c95e30dfc042d60a408e0a40ed239c54200a484e7b47f8",
+      "audited_theorems": [
+        "common_factor",
+        "common_ne"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 9797,
+        "guardian_pid": 9799,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 1042013816,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063661.452161
+      }
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR2C4.Numerator",
+      "source_sha256": "85b0adc9d98bae67d5003729815990cef37f87251c2eedb7b63a51944a6e6358",
+      "olean_sha256": "735ca50c76b1f260cee9ee07c493176b777c1d551849ed983b2d6877870ab9f9",
+      "log_sha256": "42b3396f2bd53ba6fd413c58f8e8a998fa516a54f4f2c70a5bc0e18300fe5317",
+      "audited_theorems": [
+        "checked"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 6615,
+        "guardian_pid": 6616,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 969068048,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063427.3067122
+      }
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR2C4.Denominator0",
+      "source_sha256": "1aec760482a812c462dab77887679a1b4f07ed75a719b0cc0f7d749d838c1e5d",
+      "olean_sha256": "21ec31a2f2e5dd2fe088a24c5290e4323b03c09728a285c18d96fec9cc703220",
+      "log_sha256": "b367e2c6c23fe1fba6996b9f1843302f92ef32c82dddb3ab69fb13cbed87b2b1",
+      "audited_theorems": [
+        "checked"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 8741,
+        "guardian_pid": 8742,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 970853952,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063574.295278
+      }
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR2C4.Denominator1",
+      "source_sha256": "a1f360f1139ce5bdad7bd4c0a90c97153b4afe0d2cbcf25b03df94380dbe2182",
+      "olean_sha256": "a934f41ef3b16c16857c5542c29f6ef960d34279e5355685c6290c4eb4f05519",
+      "log_sha256": "fdc2ede2de880e66f6fbd363f361322d6476f1bfcf295cd4a1b15578fb5a90fe",
+      "audited_theorems": [
+        "checked"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 9182,
+        "guardian_pid": 9183,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 969969168,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063611.176786
+      }
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR2C4.Denominator2",
+      "source_sha256": "c3191cda2d2148edd9aa54a817dd7ce28653f4e0562332d32cb114df1bd020dd",
+      "olean_sha256": "a9c7dd075e325a8d350add32ff246916970c873d5d168761090e0be27c42b6ea",
+      "log_sha256": "0bd7324b653d911afc733a1d116d4589f0b533a763b3ffc1a7e345f6b38baceb",
+      "audited_theorems": [
+        "checked"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 9485,
+        "guardian_pid": 9486,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 970935872,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063635.715682
+      }
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR2C4.Denominator3",
+      "source_sha256": "0ace1873de1ab1ecb8dbbd03aff1b8566d24d4ed562b1ae8cef403269d78e546",
+      "olean_sha256": "5ff7f41ee2d2020117a36c67ee244d7a40064dce1a15da1d6141f7f0f0452911",
+      "log_sha256": "c7d66d315a65f220ebc906d0b5df7e63db61ad5e459999a5e26014ab646fa6c2",
+      "audited_theorems": [
+        "checked"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 9741,
+        "guardian_pid": 9743,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 973491680,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063654.54054
+      }
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR2C4.Denominator4",
+      "source_sha256": "0da7fd33d3e19ab7bcc23a74cf5a9419debdcc4d29fd996871f6d11dda9e7430",
+      "olean_sha256": "a21f6f97b8f7e803ccb0ed52698c8c790a009fdba20a8ab36e17b2d097b8b210",
+      "log_sha256": "7ef03b622aa807008880226c41696740d52642bf0296129015b5fccf1be3123b",
+      "audited_theorems": [
+        "checked"
+      ],
+      "guard_status": {
+        "state": "finished",
+        "pid": 10054,
+        "guardian_pid": 10055,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 958418472,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791063679.665369
+      }
+    }
+  ],
+  "concrete_coordinates": [
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      7,
+      14
+    ],
+    [
+      8,
+      16
+    ],
+    [
+      9,
+      18
+    ],
+    [
+      10,
+      20
+    ]
+  ],
+  "completed_actual_weight_coordinates": 13,
+  "scope": "six original source balances; original guards retained, unused large Guard module excluded; full22family law/Ann remain open"
+}

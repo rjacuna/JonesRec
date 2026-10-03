@@ -1,0 +1,8 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.0e51909b-49d6-4af0-af04-091426a4b5d6.status.json
+JonesRec/Holonomic/ThirdSourceTensorR2C4CommonGuard811.lean:15:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceTensorR2C4CommonGuard811.common_factor' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorR2C4CommonGuard811.common_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

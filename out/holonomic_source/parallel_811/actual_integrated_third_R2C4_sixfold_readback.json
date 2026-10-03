@@ -1,0 +1,68 @@
+{
+  "source_sha256": "b5bc2bee947bd0fc87916336fce5b3e5cb35d969b64b4bcf749f3e5d2ad9036a",
+  "families": [
+    {
+      "row": 2,
+      "column": 4,
+      "selected_rows": [
+        31,
+        47
+      ],
+      "linear_row": 4,
+      "zero_row": 4
+    },
+    {
+      "row": 3,
+      "column": 6,
+      "selected_rows": [
+        32,
+        49
+      ],
+      "linear_row": 6,
+      "zero_row": 6
+    },
+    {
+      "row": 7,
+      "column": 14,
+      "selected_rows": [
+        39,
+        57
+      ],
+      "linear_row": 14,
+      "zero_row": 14
+    },
+    {
+      "row": 8,
+      "column": 16,
+      "selected_rows": [
+        40,
+        59
+      ],
+      "linear_row": 16,
+      "zero_row": 16
+    },
+    {
+      "row": 9,
+      "column": 18,
+      "selected_rows": [
+        41,
+        61
+      ],
+      "linear_row": 18,
+      "zero_row": 18
+    },
+    {
+      "row": 10,
+      "column": 20,
+      "selected_rows": [
+        42,
+        63
+      ],
+      "linear_row": 20,
+      "zero_row": 20
+    }
+  ],
+  "recipes_identical": true,
+  "kernel_checked": false,
+  "ann_all_proved": false
+}
