@@ -1,0 +1,13 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.RemainderR0.Matrix.State02Row01",
+  "source_sha256": "65f566b37b83048a892f81eb72e7f7a987819b509a6b1c1fa04bd94329c0d28f",
+  "manifest_sha256": "e5c3395c539d0dc34c3b8bfaec6f417e14f1ed5ddd3cb871bf3565e1b43d1a85",
+  "audited_theorems": [],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "3fcd7b422b3ffb1a98299d6b36c8d7031eb36617274b6f1120ddf52589039d90",
+  "axioms": {}
+}

@@ -7764,3 +7764,9 @@ another large flat comparison. Generic injective Laurent evaluation at
 any transcendental parameter also kernel-checks, preparing faithful
 q=A^-4 transport. Other13 full row identities and final Ann interface
 are not yet proved. No Jones values or sampled parameter equalities used.
+
+SmallR orbit0 actual companion prefix2 now independently checkpointed:
+127 transitive records checked against exact source/manifest/olean hashes
+and standard axiom audits. Both shifted coefficient banks and matrix
+steps are bound to actual Phi0; no supplied cache-correctness premise.
+The remaining prefix steps and terminal-zero division assembly remain.

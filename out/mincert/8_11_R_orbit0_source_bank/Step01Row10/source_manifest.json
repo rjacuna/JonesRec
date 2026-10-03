@@ -1,0 +1,20 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RemainderR0/SourceStep01Row10.lean",
+      "module": "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row10",
+      "source_sha256": "c4809fa0bb033a69c292f91d30a040b6935346119839d3ab880f24230dfb1b11",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row10.source_binding",
+        "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row10.mapped_source_binding",
+        "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row10.divisor_binding",
+        "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row10.remainder_binding",
+        "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row10.quotient_relation",
+        "JonesRec.Ore.Check.K811.RemainderR0.SourceStep01Row10.actual_source_quotient_binding"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

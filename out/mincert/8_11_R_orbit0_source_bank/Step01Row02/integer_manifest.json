@@ -1,0 +1,17 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "hints_sha256": "9421bd64f37182f54af48ab4b22ff7f871a755c95168d16d0e4bfcb266d010ff",
+  "scope": "integer source quotient only; actual source/divisor/cache bindings pending",
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RemainderR0/Integer/Step01Row02.lean",
+      "module": "JonesRec.Ore.Check.K811.RemainderR0.Integer.Step01Row02",
+      "source_sha256": "9fd9a31e87d7a0050d8ef69242d72cf78d9aca08278ab029b7b124299318193b",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RemainderR0.Integer.Step01Row02.relation"
+      ],
+      "semantic_division": false
+    }
+  ]
+}
