@@ -5980,3 +5980,12 @@ exportedolean against its guard-backed receipt. Concrete knot attaching
 curve embedding remains unproved. All22 born rows are individually checked;
 combined-bank dispatcher gate remains pending at this checkpoint.
 Versions remain Lean1.34.0/solver1.33.0; finalAnn/minimality are open.
+
+Root rehashed successful actual born4 and15 receipts and checkpoints their
+transitive source closure. All22 individual born source relations are now
+kernel checked. The combined bank dispatcher failed its first gate solely
+in vector-index simplification; the source agent repaired that bookkeeping
+and queued a distinct gate. The combined dispatcher is deliberately not
+checkpointed with the individually successful rows. Source elimination216
+is now saved via reduced4 controller; full239 and char0 target closure
+remain unproved.
