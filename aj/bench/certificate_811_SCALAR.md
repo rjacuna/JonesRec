@@ -706,3 +706,37 @@ target/flux replay passes in2.976s. Lower flux values, upper derivatives
 and new k2 strata remain explicit. The130 remainder is not itself
 an Ann certificate and must be assembled with actual second faces and
 creation strata. No larger isolated-tail ansatz or AnnAll is claimed.
+
+## Actual second faces and first-integrated creation strata (2026-10-03)
+
+`certificate_811_integrated_birth_strata.py` constructs the genuine finite
+k1 sums for born subsets {k2}, {k3}, {k2,k3}, including their actual lower
+traces and k1-created children. Their affine dimensions22,16,11 reduce by
+exact primitive/source relations to20,15,10, then readout-invariant8,11,4.
+Exact QQ rational primitive elimination and every remaining transport
+intertwining identity pass. Independently evaluated actual finite sources
+pass36 affine shifts and24 primitive checks, including endpoints. Runtime
+6.09s. These are source modules on different remaining-index boxes; no
+fictitious volume coordinates or state-independence premise is introduced.
+Their source/kernel bindings remain open.
+
+Target/moving/quotient producers now accept an isolated specialization
+suffix, preserving the older v2,N3 artifacts. Actual n2,v4,N16 has the same
+14-color target profile39x39,70400 terms (35.05s); moving-pole replay18.28s
+and176-to130 residual chart3.20s pass with both X2,X3 still formal.
+
+`certificate_811_integrated_second_ledger.py` independently binds that
+fiber to the actual channel finite sums. At n2 overGF1000003 it obtains:
+old k2/k3 target437385 = quotient200605 + terminal774903 - lower538123.
+The three disjoint creation strata, with complete k1 summation, are938473
+(k2 born),146603(k3 born),477545(both born); the assembled raw457100-term
+operator action is0. Nine actual complete-k1 pullback comparisons and all
+three per-k3 finite-range identities pass in3.85s.
+
+The terminal is the canonical rational row b(v^2X2)*M2(X2) evaluated at
+X2=N^2. The singular matrix and a fictitious flux at k2=n+1 are never
+separately evaluated. All original lower/upper source rows and130 genuine
+second-integrated states are retained. Nonzero quotient/face/creation
+contributions must be assembled, not independently set to zero. This is
+an exact specialized diagnostic and source-structure checkpoint, not a
+characteristic-zero or Lean all-index certificate. AnnAll remains false.
