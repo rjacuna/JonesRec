@@ -2351,3 +2351,33 @@ the default shared watchdog, with no memory stop or added swap; the76 matched
 successful guard runs peaked at2036711864 bytes. Fixture:
 fixtures/8_11_terminal_original_Et_kernel_checkpoint.json. The raw order13
 target is unchanged and the final all-index annihilation proof remains open.
+
+
+### Actual regularized future boundary for twelve lower symmetry primitives
+
+LowerSymmetryFutureSource811 factors the actual second edge from all forty
+finite first-volume coordinates and the genuine four first-created children,
+without dividing their source values. The natural subtraction in edgeWeight
+makes its literal value at k2=n+1 nonzero. Cancellation is proved only in the
+actual box k2≤n; the regularized edge uses qfac(n+1−k2) and has a nonzero
+future value. Its future gauge is exactly (1−v²)*v*(v^n)² and is also nonzero
+under QGeneric. No singular second-index matrix is evaluated at k2=n.
+
+LowerSymmetryFuturePrimitive811 retains the34 original signed fraction pairs
+and76 original sparse pointers for rows[0,1,4,5,8,9,14,15,18,19,20,21]. Kernel
+polynomial proofs bind each original numerator to (Y−v²N²) times its quotient.
+Nineteen quotient numerators still vanish at the future; every surviving
+coordinate is independently zero by the finite negative or middle closed
+channel support. actual_regularized_future_zero therefore proves all twelve
+actual future primitive boundaries zero for any Field and natural n,k3,
+without a coefficient-law, source-zero or annihilation premise.
+
+Both modules passed their guarded builds and25 fresh imported headline audits
+with only propext/Classical.choice/Quot.sound. Independent Lean literal decoding
+matches102 polynomials and both76-pointer tables against the three pinned
+original artifacts and rejects102 coefficient mutations. Byte regeneration
+passes. The three final successful guard runs peak at2029226384 bytes, with
+zero added swap. Fixture: fixtures/8_11_lower_symmetry_future_kernel_checkpoint.json.
+The original interior coefficient identities and lower32 contraction still
+need kernel bindings before these boundaries yield new coupled symmetry rows.
+The unchanged raw order13 all-index annihilation theorem remains open.
