@@ -1,0 +1,38 @@
+{
+  "schema": "skein-811-cup_circulation-lean-receipt-v1",
+  "checked_modules": [
+    "JonesRec.Skein.K811CupCirculation"
+  ],
+  "batch_exit": 0,
+  "individual_lean_exit": 0,
+  "standard_axioms_only": true,
+  "log": "/tmp/skein_811_actual_tours_raising_repair12.log",
+  "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f8fecd69-8da4-4c36-8285-19d83385ee43.status.json",
+  "guard_status_data": {
+    "state": "finished",
+    "pid": 80299,
+    "guardian_pid": 80300,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 2934477664,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791061520.395863
+  },
+  "sources": [
+    {
+      "path": "lean/JonesRec/Skein/K811CupCirculation.lean",
+      "bytes": 2770,
+      "sha256": "fefec250b53c5457e7d5661e4de4ec9aa4f5ed6f06748863828059c1086c9e27"
+    }
+  ],
+  "oleans": [
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811CupCirculation.olean",
+      "bytes": 198744,
+      "sha256": "79ff737dc33fb370829d0d0d08c3415120a12ad43f34b88e0421f08b5bf544fa"
+    }
+  ],
+  "explicit_annihilation_claim": false
+}

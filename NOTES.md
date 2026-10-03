@@ -6883,3 +6883,11 @@ including all17 source/manifest/output/log records and the concrete standard-onl
 class_excluded_6 theorem. This brings completed actual exclusions to16/87;
 coverage, the remaining71 classes, exact division and the final minimality
 theorem remain open. Failed monolithic Data is excluded from this checkpoint.
+
+Actual cup/cap circulation and the all-Nat forward raising readout have now
+passed one complete guarded batch (exit0). Root rehashed all3 sources and
+compiled outputs and checked every printed endpoint is standard-only. The
+cup/cap theorems prove transport through the actual p811 cut without a
+supplied naturality premise. The raising theorem includes the literal color0
+endpoint. Full two-channel longitude/mixed action and exact order13
+peripheral elimination remain open; these geometric results do not claim Ann.
