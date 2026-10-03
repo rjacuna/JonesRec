@@ -6616,3 +6616,13 @@ colors n+2 and n. The corrected fixed-color DAG does not by itself prove
 this whole-knot color change or provide a peripheral Q/E certificate;
 the existing category isomorphism transports identities but supplies no
 unproved identity. Actual Ann and final minimality remain open.
+
+### Actual modular Jones colors zero through six checkpoint (2026-10-04)
+
+Root independently rehashed the serial kernel receipts, exact exported
+sources/proposals, compiled oleans and standard-only logs for colors0,3,4,
+5,6. Together with the previously frozen colors1,2, this closes actual
+colors0..6 atF113/A12. Remaining colors7..12 are still running under the
+same live serial controller; no unfinished color or residual-value proof
+is counted. The written residual-value draft uses actual source samples
+and keeps PointwiseAnn only on the conditional nonzero-germ conclusion.
