@@ -1,4 +1,4 @@
-import JonesRec.Holonomic.TerminalFirstPrimitive811
+import JonesRec.Holonomic.TerminalFirstRecovery811
 import JonesRec.Ore.Check.Ann.A811StoredBraidAction
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
@@ -35,9 +35,28 @@ theorem actual_terminal_constraints (n k3 : ℕ) :
   exact TerminalFirstPrimitive811.actual_terminal_constraints v
     parameter_transcendental n k3
 
+theorem actual_terminal_matrix_recovery (n k3 : ℕ) :
+    SecondSourceTerminalSource811.serializedTerminalSource16 v n k3=
+      (TerminalFirstRecovery811.recoveryMatrix16x12 v (v^n)).mulVec
+        (ThirdCoupledSource811.actualTerminalFamily12 v n k3) := by
+  letI := parameter_generic
+  exact TerminalFirstRecovery811.actual_terminal_matrix_recovery v
+    parameter_transcendental n k3
+
+theorem actual_full_terminal_recovery (n k3 : ℕ) (hk : k3≤n) :
+    ThirdEndpointSource811.serializedSource44 v n n k3=
+      (SecondSourceTerminalSource811.serializedTerminalMatrix v (v^n) ((v^k3)^2)*
+        TerminalFirstRecovery811.recoveryMatrix16x12 v (v^n)).mulVec
+          (ThirdCoupledSource811.actualTerminalFamily12 v n k3) := by
+  letI := parameter_generic
+  exact TerminalFirstRecovery811.actual_full_terminal_recovery v
+    parameter_transcendental n k3 hk
+
 #print axioms parameter_generic
 #print axioms parameter_transcendental
 #print axioms actual_first_source_constraint
 #print axioms actual_terminal_constraints
+#print axioms actual_terminal_matrix_recovery
+#print axioms actual_full_terminal_recovery
 end
 end JonesRec.Holonomic.TerminalFirstFormalSource811

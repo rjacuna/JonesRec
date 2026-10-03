@@ -4700,3 +4700,28 @@ Separately solver commit a4ba653 supplies a new exact lower-first8 k2=0
 q-binomial relation; its all-index source derivation is not this terminal
 k2=n theorem and remains kernel debt. Its checked fiber reduces raw-target
 support but does not close that target.
+
+
+Canonical actual terminal recovery milestone: original scalar constraint
+fraction64 is exactly1. Its unit pivots at first8 indices0 and3 determine
+those coordinates from retained indices[1,2,4,5,6,7], with exactly original
+fractions66–70. TerminalFirstRecovery811 first proves the generic conditional
+linear elimination, then instantiates it with the independently proved actual
+finite-source constraints. No new zero/Ann premise enters the actual recovery.
+The literal retained terminal12 source is bound to those six indices paired
+with closed tail0/1 for every natural n,k3. The resulting canonical16×12
+matrix recovers every actual terminal16 coordinate at all natural indices.
+Composing the existing terminal geometry matrix recovers the entire44-coordinate
+terminal face throughout k3≤n. Both recoveries specialize at the actual formal
+Jones parameter with no added algebraic hypothesis; only the real finite-box
+bound appears for the complete face. Sixteen fresh audits use standard axioms,
+umbrella passes9785 jobs, scoped peak1223915776B/swap0. The fixture is
+8_11_terminal_first_recovery_kernel_checkpoint.json.
+
+This proves canonical source quotient recovery, not identification of every
+entry of the externally stored quotient transport matrix. That comparison,
+full source color closure and a raw-target-containing invariant closure remain
+open. The original raw order13 operator stays unchanged and its final Ann
+theorem is not proved. No release or version bump is made. In parallel the
+lower k2=0 worker found a tiny direct finite-sum self-moment primitive, so its
+source relation can be proved without assuming the unproved color row3.
