@@ -5208,3 +5208,42 @@ SkeinA's present classical character relations cannot simply be quantized.
 This feasibility experiment and its Lean diagram foundations remain
 unimplemented. Reference: Le, Theorem2, section5.7, Proposition6.1 and
 section4.4, https://arxiv.org/pdf/math/0407521 .
+
+
+Target-containing invariant closure investigation (2026-10-03): the frozen
+unchanged raw16 rows at GF(1000003),v=4,n=2 now have explicit witnesses
+U[9:16]=A7x9*U[0:9]+L7x384*B384. All9233 coefficient coordinates pass;
+a separate pure-Python integer replay rejects14 coefficient mutations.
+The first-nine pivot columns are[178,200,240,352,374,414,416,426,516].
+These witnesses use222 selected source rows:203stored,14born,3terminal
+pointwise-face and2first-terminal rows. None of the additional zero-moment,
+lower-symmetry or q-binomial rows is used. Separate family-ablation tests at
+this fiber confirm representability survives removal of any one of those
+three families. This is a reduction of the candidate dependencies, not a
+proof those families are unnecessary for generic closure or a minimal basis.
+The stored zero-pole primitives remain needed and are distinct from the
+unused additional zero-moment family. Stored203 comprise98zero-pole,
+85linear,8regular-constant and12frame primitives.
+
+All four original source-constraint matrices have now been lifted exactly
+to QQ(v,N). Their full kernel dimensions are104zero,87linear,12regular
+constant and12frame, recovering all215 original stored primitive spaces at
+the retained fiber. The two nontrivial zero components are46x87,rank35;
+the rest are literal zero rows. Linear87 and constant12 kernels are unit
+rows. The full frame174x174 matrix hasrank162,nullity12. Exact inverse,
+coordinate nullspace identities and specialization-space equality passed.
+The frame job took911.47s, peak2762329880B, no added swap; assembling all
+four families then took4.64s. The final215x174 family data occupy30515bytes,
+with only381 nonzero kernel coefficients. Denominator factors remain explicit;
+frame factors are v and2v^2N^2-1. Natural guards and actual finite-source
+bindings of these candidate primitive families have not been discharged.
+
+The candidate invariant rows are the first nine transported unchanged raw
+residual readouts. Its companion closure would shift the first eight rows
+and use the first dependency for the ninth. The symbolic counterpart
+U9(v,N)=sum_i c_i(v,N)Ui(v,N)+sum_j l_j(v,N)Hj(v,N), including every
+actual face and born contribution, remains unconstructed. The finite-field
+companion is saved as a candidate only. No QQ(v,N) target-closure identity,
+Lean closure theorem, source-defined initial zero proof or Ann theorem is
+claimed. Fixture:8_11_target_closure_investigation_checkpoint.json.
+No release/version bump. This work concerns invariant closure only.

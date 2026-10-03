@@ -1,0 +1,169 @@
+{
+  "schema": "8_11.target.closure.investigation.v1",
+  "reports": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_raw9_closure_witness_n2.json",
+      "sha256": "1c70ce2471f5a462999b736978be2d4c3c01ff9d0ec4c602cc9ce43171237beb",
+      "bytes": 7705
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_raw9_closure_witness_n2_independent_readback.json",
+      "sha256": "011677ee29e36253126fda5854b02eff4d1e60c1846f9d98e504c90c0513b9a9",
+      "bytes": 638
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_raw9_source_kernel_families_char0.json",
+      "sha256": "4fe1da33d1a172f14187b622d7b0a37ebe7f43e8387800fd7dc274e07ff9a0a4",
+      "bytes": 3432
+    }
+  ],
+  "checks": [
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_target_closure_witness.log",
+        "sha256": "62a4374d7f2c4b654e80d41c802f81753818ad060c1245c7cfaadd7231d05ca3",
+        "bytes": 2407
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.fc7afcbe-5274-4af3-a462-86fc68e60618.status.json",
+        "sha256": "292a2a4bc203af22a661eb2dad5021d32497002482f7c36d50d2eb38c45db9a0",
+        "bytes": 267
+      },
+      "peak_footprint_bytes": 356713648,
+      "swap_growth_bytes": 0,
+      "exit_code": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_raw9_chart_zero.log",
+        "sha256": "6fc99a9f2e7cb58b36f0bf66b45de691d19524e07a0ae8bdb2daef77fbb0dd70",
+        "bytes": 1781
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.902e175f-5fbd-4640-966d-6f613d7ea238.status.json",
+        "sha256": "62c36a580ed74939739aab4167c9315136c7a0f2b212e05a2a1d0630987467b7",
+        "bytes": 267
+      },
+      "peak_footprint_bytes": 410666208,
+      "swap_growth_bytes": 0,
+      "exit_code": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_raw9_chart_linear.log",
+        "sha256": "2bcbbc66832e0ed574d790d1b1ca8c5d3733cd45b6233124e6906b3dfebb6730",
+        "bytes": 2497
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.32c4246b-a4f7-4e97-888d-b2ac81bda38c.status.json",
+        "sha256": "ed2b92cf863def2490b8e8d9875c7499c4a1914697d90e30420b72248caca3da",
+        "bytes": 266
+      },
+      "peak_footprint_bytes": 411190496,
+      "swap_growth_bytes": 0,
+      "exit_code": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_raw9_chart_constant_regular_terminal.log",
+        "sha256": "d3486b0b935187dce925270cf7acd98a7d0d8803b3684b7fc7ea28d04f16ef99",
+        "bytes": 1255
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.c8e59f25-5b5b-47cc-b0d9-18fde7236820.status.json",
+        "sha256": "0593e36be7c96ec19c1cf365556dbf5d459153ee69af1a338c7b59b8eb65ce80",
+        "bytes": 268
+      },
+      "peak_footprint_bytes": 429065440,
+      "swap_growth_bytes": 0,
+      "exit_code": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_raw9_chart_frame.log",
+        "sha256": "3a1dc1223f4a1df370fffdd9d40601bbf015383d9b869a72b4c88d38016c51db",
+        "bytes": 1116
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.957dc4d8-ce9b-41ba-9c58-a5b9102a23b1.status.json",
+        "sha256": "7afc139c40c85522bf15dacbdeab7d3729d04113f9dc63528c9ddc7b3122be6c",
+        "bytes": 267
+      },
+      "peak_footprint_bytes": 446022904,
+      "swap_growth_bytes": 0,
+      "exit_code": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_raw9_kernel_zero_0.log",
+        "sha256": "0a4a7eb60104a86898b5669ae4584a09e5c87998421988a9d387a5f8746ca4d2",
+        "bytes": 1860
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.d8a8a750-f071-4866-9f81-9c5eb0fba625.status.json",
+        "sha256": "8361ae5b6047945dfcb5eddc0c96e50af512eee028cd78e4cf70c71fb519a8b3",
+        "bytes": 268
+      },
+      "peak_footprint_bytes": 200279096,
+      "swap_growth_bytes": 0,
+      "exit_code": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_raw9_kernel_zero_1.log",
+        "sha256": "6112784f68da376ad69972570af773a8e91357e4a6d70a69f7c3c07a9425daec",
+        "bytes": 1859
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.2b83eb6a-8a25-4597-b856-88b30ee95665.status.json",
+        "sha256": "6026b868602de2c9e4c70245b5e73b37a3e7d406288f9ceb852bfd07f668ea25",
+        "bytes": 267
+      },
+      "peak_footprint_bytes": 200410144,
+      "swap_growth_bytes": 0,
+      "exit_code": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_raw9_kernel_frame_0.log",
+        "sha256": "a467ef74a2abe5ddb39f4b44b94d2db8a76767351df7a8d98ff66443b2ca500a",
+        "bytes": 2815
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.1165f892-842b-4da4-b780-a876aba3afcb.status.json",
+        "sha256": "6001746ad0c99709e113f603b1c98a477f1c61aad02044e34c38d9bf9dd02618",
+        "bytes": 276
+      },
+      "peak_footprint_bytes": 2762329880,
+      "swap_growth_bytes": -58720256,
+      "exit_code": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_raw9_relation_basis.log",
+        "sha256": "8acc9c18661e8ae1eb52b9969e25265371bc74f2ad54aa5207e655406bc81b0e",
+        "bytes": 3064
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.e8821d4c-7b14-4d7a-bd63-b89f434e214a.status.json",
+        "sha256": "a7da9f08a8f81ac17dd09f5e597175d2d8b0752f6a0a5d4ae12b812518824c4a",
+        "bytes": 269
+      },
+      "peak_footprint_bytes": 2336475776,
+      "swap_growth_bytes": 0,
+      "exit_code": 0
+    }
+  ],
+  "source_kernel_dimensions": {
+    "zero": 104,
+    "linear": 87,
+    "constant_regular_terminal": 12,
+    "frame": 12
+  },
+  "source_kernels_characteristic_zero_checked": true,
+  "source_finite_sum_relations_and_guards_kernel_checked": false,
+  "target_dependency_identity_finite_field_only": true,
+  "generic_target_closure_proved": false,
+  "ann_all_proved": false,
+  "release_version_incremented": false
+}
