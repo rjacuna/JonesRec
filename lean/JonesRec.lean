@@ -768,3 +768,5 @@ import JonesRec.Holonomic.ThirdSourceTensorR2C4Actual811
 import JonesRec.Holonomic.ThirdSourceTensorR2C5Actual811
 import JonesRec.Holonomic.ThirdSourceTensorCoreFinite811
 import JonesRec.Holonomic.ThirdSourceTensorTopFamilySupport811
+import JonesRec.Holonomic.ThirdSourceTensorTopFamilyFiniteAll811
+import JonesRec.Holonomic.ThirdSourceTensorSelectedMomentSource811

@@ -1,0 +1,26 @@
+{
+  "schema": "811.six.finite.moments.umbrella.root.checkpoint.v1",
+  "exit_code": 0,
+  "guard": {
+    "state": "finished",
+    "pid": 35190,
+    "guardian_pid": 35191,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1241855520,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791066088.010272
+  },
+  "files": {
+    "lean/JonesRec.lean": "5c488fdfcd9f11de7c1c3623c780c9ae8d83889ff69dfa34836fe3ded037beda",
+    "lean/.lake/build/lib/lean/JonesRec.olean": "05db976096e3fbd3ea00d4c4c35d8075a0ec814b8a7e7b1f9c9f752d9e599687",
+    "out/holonomic_source/parallel_811/skein_811_six_finite_moments_umbrella_root_checked.log": "c29f479976b4f30051a46c7b7a3eb7ff50aa5a545905dc5c038edac163c20991"
+  },
+  "six_finite_residue_families_complete": true,
+  "actual_selected_moment_coordinates_bound": true,
+  "full174_transport_complete": false,
+  "ann_all_proved": false,
+  "minimality_complete": false
+}

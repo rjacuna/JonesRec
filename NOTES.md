@@ -7449,3 +7449,16 @@ and11..16 are transport families, not the same numbered global target-bank
 rows. They justify coupled_third_transport174 used by SourceFiber.source_row
 for the215 third primitives. Retained239 source labels identify their actual
 kind/index; do not infer bank membership from a local family number.
+
+Six actual finite residue identities and their selectedMoment-to-actual
+130/174-coordinate bindings are integrated into the verified umbrella.
+One guarded compiled-o Lean process passed exit0, with durable log/source/
+olean/terminal status retained.
+
+Next transport reassembly must retain inverseY as an inverse-inner-index
+residual, not identify it with a selected phi2 moment. The exact phi1 identity
+is phi1(Y)*(a0+a1/Y)=(a0+h*a1)*phi1(Y)-h*a1/Y, h=v^4*N^2.
+The six checked residue laws feed future phi1 coupled rows18/19/22/23/
+38/39/42/43/46/47/50/51 through original44 transport and true faces. These
+physical transport rows remain to assemble; no bank/source-zero conclusion
+is inferred solely from finite residue identities.
