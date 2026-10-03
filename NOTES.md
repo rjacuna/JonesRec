@@ -1,5 +1,32 @@
 # Notes
 
+## Exact compact 8_11 born color coefficients (2026-10-03)
+
+BornColorCompact811 proves each of the five actual quantum outside-color
+factors in rational form, then proves their combined factored outside
+coefficient. It also proves the reciprocal top quantum factor and binds
+the actual eleven-coordinate born physical row to its compact rational
+representation. All statements use the genuine first-created child. No
+source transport, zero, or Ann assertion is assumed. The actual source
+headline holds for all natural n,k with k<=n, including color zero.
+
+Ten fresh import/signature audits use standard axioms only. The verified
+umbrella passes9894 jobs, guarded peak1380787896B with no added swap.
+The fixture is8_11_born_color_compact_kernel_checkpoint.json. The solver's
+independent compact comparison (a23c587) matches all nine nonzero original
+bornC11 row0 fractions to this representation. Kernel verification of those
+literal raw fractions remains separate and open.
+
+Parallel Lean checkpoint ffb5a4f independently proves original symmetry
+rows8/9/20/21 vanish on actualCoupled174 for every natural color, using
+regularized source transport, true lower faces and double-box symmetry.
+Its51 fresh audits are standard-only. These are four new coupled174
+relations, not yet a lifted extension of the full1319 relation45 library.
+The unchanged raw Ahat's final draft still has seven admitted leaves.
+Next decisive obligation: selected physical second-index finite reduction
+and its genuine boundary faces, followed by literal coefficient binding.
+No release/version increment or final annihilation claim is justified.
+
 ## Actual 8_11 born physical color and compact first row (2026-10-03)
 
 BornPhysicalColor811.actual_color_row derives the new-color physical

@@ -1,0 +1,82 @@
+{
+  "schema": "8_11.actual.born.color.compact.kernel.checkpoint.v1",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/BornColorCompact811.lean",
+      "sha256": "129ab29819f9ba3236e7d7a1a64bcb03c59ec4ab990844b2d4d0dd1341ebdf70",
+      "bytes": 7602
+    }
+  ],
+  "headlines": [
+    "JonesRec.Holonomic.BornColorCompact811.qn_affine",
+    "JonesRec.Holonomic.BornColorCompact811.reciprocal_top",
+    "JonesRec.Holonomic.BornColorCompact811.scale_ratio",
+    "JonesRec.Holonomic.BornColorCompact811.born_weight_ratio",
+    "JonesRec.Holonomic.BornColorCompact811.upper_profile",
+    "JonesRec.Holonomic.BornColorCompact811.positive_upper",
+    "JonesRec.Holonomic.BornColorCompact811.negative_upper",
+    "JonesRec.Holonomic.BornColorCompact811.actual_outside_ratio",
+    "JonesRec.Holonomic.BornColorCompact811.actual_row_coefficients",
+    "JonesRec.Holonomic.BornColorCompact811.actual_source_row"
+  ],
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "guarded_checks": {
+    "811_born_color_compact_audit": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_born_color_compact_audit.log",
+        "sha256": "1c3c64d8d5db3671863a8956b99b0ba4b37a8717b9934520cb3abdd13aa66aa2",
+        "bytes": 4476
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.50b95ce5-201e-43b1-aa1b-c624195001de.status.json",
+        "sha256": "9695a02129426ee6f58d4d9708b6817791091f038889c7539b2370eebaee4378",
+        "bytes": 266
+      },
+      "peak_physical_footprint_bytes": 973248224,
+      "additional_swap_bytes": 0,
+      "exit_code": 0
+    },
+    "811_born_color_compact_umbrella": {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_born_color_compact_umbrella.log",
+        "sha256": "ab5294376b8f41e9d92f60ab9ba4a56680be4814e1dcded3e90382c7a330b17a",
+        "bytes": 4106330
+      },
+      "watchdog_status": {
+        "path": "out/memory_guard.jsonl.54610527-238a-4f92-9781-29c15805386c.status.json",
+        "sha256": "baa96bd072a7231146780a57c0b8eb45d7334b43d175a1e194cf1f266f4dc528",
+        "bytes": 268
+      },
+      "peak_physical_footprint_bytes": 1380787896,
+      "additional_swap_bytes": 0,
+      "exit_code": 0
+    }
+  },
+  "raw_operator": {
+    "path": "out/qholo/8_11_ahat.json",
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "bytes": 14802010
+  },
+  "actual_outside_color_ratio_rational_binding_proved": true,
+  "all_five_quantum_factors_rational_binding_proved": true,
+  "top_quantum_reciprocal_rational_binding_proved": true,
+  "actual_born_physical_compact_row_proved": true,
+  "source_scope": "Field/QGeneric v, arbitrary natural n,k with k<=n",
+  "genuine_first_child_retained": true,
+  "source_color_hypothesis": false,
+  "vanishing_hypothesis": false,
+  "ann_hypothesis": false,
+  "original_literal_born11_fraction_binding_proved": false,
+  "complete_coupled_C174_color_row_proved": false,
+  "ann_all_proved": false,
+  "release_version_incremented": false,
+  "compatible_literal_producer_comparison": {
+    "path": "out/holonomic_source/parallel_811/actual_born_physical_C11_original_compact_comparison.json",
+    "sha256": "ef24d5bc0f8824546ae450196a42afc72210377162a433728c473d13f379f677",
+    "bytes": 48262
+  }
+}
