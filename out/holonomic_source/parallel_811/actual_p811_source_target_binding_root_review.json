@@ -1,0 +1,28 @@
+{
+  "status": "existing_all_color_source_target_review",
+  "target": "PlatSymbolic.jones PlatSources.p811 n",
+  "source_bridge": "ChannelNetwork811.jones_channel_source",
+  "operator_sequence_definition": "A811StoredBraidAction.braidSequence",
+  "action_bridge": "A811StoredSourceAction.braid_action_actual_source",
+  "new_original_braid_equality_assumption_needed": false,
+  "files": [
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredBraidAction.lean",
+      "sha256": "b9feeaa60e5456517b4fc9ea61d4664ed887b859d335f633ab9e5a574393f78e"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ChannelNetwork811.lean",
+      "sha256": "c1c8c05a2f3efc4cfa4ea99ca0f9e5e6d97cf984ba23418635375e945e2797ca"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TwistedSource811.lean",
+      "sha256": "7a2b10613884df6d72510cb6905dba2d2e6f0783ed97d5f66639b71058e1c91e"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredSourceAction.lean",
+      "sha256": "cf755e901fca52cc572be342a3dec5c8caa537868d6f414914e0d1b417f6e8bd"
+    }
+  ],
+  "review_scope": "source inspection of existing checked theorems; no new kernel gate",
+  "ann_all_proved": false
+}
