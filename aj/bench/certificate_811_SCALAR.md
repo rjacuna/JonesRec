@@ -650,3 +650,59 @@ all seven nonzero strata gives0 at n2,n3 in3.387s. Portable source
 module/stratum recipes retain exact definitions and source provenance.
 These are finite-field source diagnostics; a characteristic-zero full
 flux, coupled endpoint/birth cancellation and AnnAll remain unfinished.
+
+### Genuine first-integrated affine source (2026-10-03)
+
+The immutable boundary13 source bindings export separates26 local source
+records (104 component laws): coefficient13, flux4, source4, shiftedbasis4,
+original M1 and original incident k2/color matrices. Exact char0 source
+assembly and fraction readback pass in3.157s; guards remain pre-product.
+Snapshot schema JonesRec.firstincident.source.bindings.v1, SHA
+d4cb0df9683e3408480be5ce255ac262ae81341eaa83d87d7b04e6890001c80d.
+No104 original identity bytes are changed.
+
+A genuine56-state source uses z44=sum_k1=0..n firstbasis44*weighted16,
+lower8, and born{1}4, all on the same real k2/k3 box. Its source laws
+retain negative lower flux and positive k1-created source in color.
+70 actual affine state and30 physical bornface checks pass (14.645s).
+This is not padding lower-dimensional strata with free volume coordinates.
+The six other born subsets retain their own domains.
+
+Unlike the old free16 system, this integrated56 has nonzero k2/color
+curvature. Exact char0 rank4 follows from a two-sided pivot inverse and
+full generator reconstruction; pivot columns40..43 eliminate the joint
+self-squared four states. The52-state embedding is exactly stable under
+all3 transports. Normalized generators pass30 actual endpoint checks.
+The curvature argument itself requires k2<n; endpoint extension is not
+inferred from those checks. A direct small primitive supplies its proof
+route: b(X1)=C*(X1-v²N²), delta b=gConst+gSelf/(X1-v^-2)+1/(X1-v^-2)^2.
+Exact lower and canceled upper/birth coefficient identities pass in2.426s.
+Its single upperzero leaves the true ChannelFluxFace defect; original rho
+is never evaluated at its pole. Kernel endpoint/source binding is open.
+
+All3 reduced52 transports preserve exactly44 readout-reachable states,
+volume40 plus born{1}4. All1056 outgoing coefficients to lower8 are
+literally zero in QQ(v,N,X2,X3). Thus sampled zero8 target coordinates
+are explained by structural support, not interpolation. Lower8 remains
+in the source relation proof but can be removed from the ensuing module
+once its literal/source/endpoint bindings are kernel-checked.
+
+The fixed raw target52 pullback retains formal X2/X3 overGF1000003,
+v2,N3. Its14 reverse color products and per-step polynomial commonD
+replay in37.306s;3 independent ordered matrix comparisons pass.
+Denominator/numerator degree39,39 and70400 numerator monomials.
+Source-bound integer circuit budgets retain all457100 raw coefficients,
+common Laurent clearing v1914N288, and the complete matrix circuit.
+CommonD has degree102,56,3,3 and1212 terms; the44-only matrixB has
+872525 terms and522 original guards. Exact B=D*C replay passes.
+Whole target bounds8078,1048,51,39 and L1 mass305bits are structural
+upper bounds, not proof of zero; a full Cartesian v,N grid is costly.
+
+Actual integrated44 fixed-target second moving reduction removes24
+poles with SCC size<=2 and exact rational replay in16.634s. It retains
+the genuine born{1}4 coordinates. A176-class residual chart has46
+exact relations (zero22,self0,linear24), leaving130 classes; its fixed
+target/flux replay passes in2.976s. Lower flux values, upper derivatives
+and new k2 strata remain explicit. The130 remainder is not itself
+an Ann certificate and must be assembled with actual second faces and
+creation strata. No larger isolated-tail ansatz or AnnAll is claimed.
