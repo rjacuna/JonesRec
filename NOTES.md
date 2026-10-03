@@ -6696,3 +6696,16 @@ other braid presentation is provenance, not a missing equality premise
 for this current direct Ann proof. Do not add an assumed original-braid
 equality or use finite samples as that bridge. This source review adds
 no new theorem and does not close annihilation.
+
+### Actual canonical sparse support obligations (2026-10-04)
+
+An independent incidence audit of the 22-family,484-coordinate packet finds
+373 empty recipes and2881 omitted canonical summands across the two primitive
+banks. Of those,1243 have lower-leaf source/column indices and are candidates
+for a structural zero proof from the actual upper-triangular node matrix;
+1638 require further support proofs or explicit retained terms. An empty
+portable recipe is not a proof that the actual canonical coordinate vanishes.
+The exporter now retains every omitted source index and coefficient as an
+unverified obligation. Root's new CanonicalSupport811 source is queued for
+its guarded kernel gate, not counted as a proved lemma. The incidence receipt
+records the immutable packet hash and labels all kernel/Ann claims false.
