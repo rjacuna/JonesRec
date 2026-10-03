@@ -4100,6 +4100,31 @@ coverage, actual174 matrix-source transport and the final all-index raw
 AhatJ=0 theorem are separate obligations and are not claimed by the pilots.
 No release/version tag is added.
 
+### Actual physical source readout and unchanged raw target (2026-10-03)
+
+ThirdSourceReadout811 proves that summing coordinate zero of the actual
+coupled174 source over its true third-index color box gives channelSource.
+The sparse selected row, original volume coordinate and weighted vertex
+readout are all explicit. This works for every Field parameter without even
+a QGeneric premise. The existing braid-source theorem then binds the same
+finite sum to the actual 8_11 Jones sequence at every color.
+
+A811StoredSourceAction identifies the action of the unchanged raw 457100-row
+operator with the fourteen shifted finite source boxes, up to the already
+proved nonzero clearing monomial. Neither action is asserted to vanish.
+Twelve fresh imported audits use standard axioms only; the complete umbrella
+passed 9286 jobs. All four scoped guarded builds/audits added no swap and
+their largest measured physical footprint was 1291281024 bytes.
+
+The finite-color search logged 656 passing row diagnostics, but an interrupted
+non-atomic prefix save left its serialized checkpoint empty. Those rows are
+historical diagnostic evidence, not a reusable certificate. Earlier frozen
+pilots remain intact. The producer is changing to atomic bounded shards and
+must replay and independently read back missing rows before claiming saved
+coverage. Source initial values, full coupled transport, complete augmented
+color closure and all-index raw AhatJ=0 remain open. No release/version tag
+is added at this partial proof checkpoint.
+
 ### Actual original strict third-source connection (2026-10-03)
 
 ThirdSourceTailTransport811, ThirdSourceIndex811 and

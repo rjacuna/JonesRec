@@ -1,0 +1,54 @@
+{
+  "schema": "JonesRec.actual.source.readout.raw.action.kernel.checkpoint.v1",
+  "operator_source_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "operator_term_count": 457100,
+  "operator_order": 13,
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceReadout811.lean",
+      "sha256": "1a72f790615476d39d574b33f9e2fceb2f1642857d291fa5aea53f8ea744801b"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/Ann/A811StoredSourceAction.lean",
+      "sha256": "cf755e901fca52cc572be342a3dec5c8caa537868d6f414914e0d1b417f6e8bd"
+    }
+  ],
+  "actual_selected_physical_coordinate": 0,
+  "actual_source_readout_kernel_bound": true,
+  "actual_braid_readout_kernel_bound": true,
+  "exact_raw_operator_finite_sum_action_kernel_bound": true,
+  "source_genericity_hypothesis_required": false,
+  "fresh_imported_axiom_audits": 12,
+  "all_audits_standard_only": true,
+  "umbrella_jobs": 9286,
+  "guarded_runs": [
+    {
+      "log": "/tmp/811_actual_source_readout_build.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.2f672a76-2fc7-4c85-a654-aebd8968b3c8.status.json",
+      "peak_footprint_bytes": 1165646976,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_stored_actual_source_action_build.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.21ea4a50-f2a6-46e1-907a-84a22af6dab4.status.json",
+      "peak_footprint_bytes": 1291281024,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_actual_source_readout_fresh_audit.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.0d7eaab8-48e9-4079-9e9b-ee12063563e9.status.json",
+      "peak_footprint_bytes": 1086282640,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": "/tmp/811_actual_source_readout_umbrella_build.log",
+      "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.94ca853b-d94f-4f30-b63d-b23d4b9f7c76.status.json",
+      "peak_footprint_bytes": 1137469200,
+      "swap_growth_bytes": 0
+    }
+  ],
+  "actual_coupled_transport_kernel_bound": false,
+  "complete_color_moment_closure_kernel_bound": false,
+  "full_flux_and_boundary_cancellation_kernel_bound": false,
+  "ann_all_proved": false
+}
