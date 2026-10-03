@@ -7190,3 +7190,7 @@ standard axioms. Root rehashed sources/oleans/logs and completed watchdogs.
 These exact original-domain arithmetic identities still require concrete
 created-box/Born transport source aliases before asserting source recurrence
 or all-index Jones annihilation. No desired source-zero premise is assumed.
+
+AllNat Born original-domain regularity and A source/shift pilot bindings
+are integrated in the checked umbrella. One guarded compiled-o Lean process
+passedexit0; both final8_11 annihilation/minimality remain open.

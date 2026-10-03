@@ -732,3 +732,10 @@ import JonesRec.Holonomic.PhysicalReductionOffset1BornLowerCoordinate0
 import JonesRec.Holonomic.PhysicalReductionOffset1BornUpperCoordinate0
 import JonesRec.Holonomic.PhysicalReductionOffset1Coordinate1Witness811
 import JonesRec.Holonomic.ThirdSourceTensorTopDiagonalReuse811
+import JonesRec.Holonomic.PhysicalReductionOffset1BornRegular811
+import JonesRec.Ore.Check.K811.TwoStepPackedA.SourceBindings.Source00
+import JonesRec.Ore.Check.K811.TwoStepPackedA.SourceBindings.Source01
+import JonesRec.Ore.Check.K811.TwoStepPackedA.SourceBindings.Source13
+import JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift00
+import JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift12
+import JonesRec.Ore.Check.K811.TwoStepPackedA.ShiftBindings.Shift13

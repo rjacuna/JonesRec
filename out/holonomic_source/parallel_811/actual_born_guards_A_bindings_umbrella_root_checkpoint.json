@@ -1,0 +1,18 @@
+{
+  "source_sha256": "2917325ab1e2db6743db44185ebd10c206f247185f85e1ccfde1d6ccf69e80b9",
+  "olean_sha256": "1649872dd4883fa6e7c171161a0a0bc1bd1a195f0a0e0cd9ee6f428a17a261e6",
+  "log_sha256": "8947305e3ec58bb2077094ba56f2c8dc41bdac57fc3f92aba396b90b098d73ac",
+  "guard_status": {
+    "state": "finished",
+    "pid": 10437,
+    "guardian_pid": 10438,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 1176512216,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791063767.93714
+  },
+  "scope": "original allNat Born guards and A source/shift pilots integrated; source closure and fullminimality remain unfinished"
+}
