@@ -1,0 +1,96 @@
+{
+  "records": [
+    {
+      "module": "JonesRec.Holonomic.PhysicalReductionOffset1Coordinate2",
+      "source_sha256": "52feef76311ab14eb0fffd2e9b7dad6d9966d64acd9f5ad99c5bb3a22f7e3ffd",
+      "olean_sha256": "bc9b04f833fd0d11cb1f80d06878bbc7dc8811e08d6cfa1fa17ed6126532b393",
+      "audited_theorems": [
+        "cleared_numerator_zero",
+        "rational_output_zero"
+      ]
+    },
+    {
+      "module": "JonesRec.Holonomic.PhysicalReductionOffset1Coordinate8",
+      "source_sha256": "01727f98c63466d6e95884cd53f5b610023685007442a5577dc1e336e7ec32fd",
+      "olean_sha256": "67ce17fb84e7096054d10a77733d68d64c5aa480f561bea52b4a64f7db64c6a3",
+      "audited_theorems": [
+        "cleared_numerator_zero",
+        "rational_output_zero"
+      ]
+    },
+    {
+      "module": "JonesRec.Holonomic.PhysicalReductionOffset1Coordinate2Witness811",
+      "source_sha256": "69088dd3880e215457e9bd3ae2667796cf40641b1cea35f4e1259d79472b5811",
+      "olean_sha256": "ec0a8d71abe32f3ed15887216bfe9b07e4ac2f88399c787350599e1e041c47b9",
+      "audited_theorems": [
+        "actual_original_coefficient_reduction",
+        "actual_original_coefficient_reduction_at",
+        "original_input_binding",
+        "original_expression_regular",
+        "moment1_binding",
+        "literal_reduction"
+      ]
+    },
+    {
+      "module": "JonesRec.Skein.K811PhysicalOffset1Coordinate2",
+      "source_sha256": "fd5485d28517ba375d3e6d86d56a4b9699f39c547d3df5c7e71cdb20654796b2",
+      "olean_sha256": "98dd532ed4b2818deaa7a67e7b4dea6ce051dd55c84391528f8198d86979eb91",
+      "audited_theorems": [
+        "actual_old_box_reduction"
+      ]
+    }
+  ],
+  "logs": {
+    "arithmetic": {
+      "path": "out/holonomic_source/parallel_811/actual_offset1_representatives2_8_arithmetic_root_checked.log",
+      "sha256": "c6b0994ac3878532379b843966ec170f779c2ab0038e3f6120412651078cd76b"
+    },
+    "source": {
+      "path": "out/holonomic_source/parallel_811/actual_offset1_representatives2_8_source_root_checked.log",
+      "sha256": "1fa57f5cdd43d2bab7f9cb39f5e6ba9f626ed6d524b5caaf433da5c03fb89533"
+    },
+    "producer": {
+      "path": "out/holonomic_source/parallel_811/actual_offset1_representatives2_8_producer_root_checked.log",
+      "sha256": "d9f8ef8c3b6be6eb49178bae2f7c9f34201931d79c8300e443b17f00ddfee19d"
+    }
+  },
+  "guard_status": {
+    "arithmetic": {
+      "state": "finished",
+      "pid": 14187,
+      "guardian_pid": 14188,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 978440176,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064321.380728
+    },
+    "source": {
+      "state": "finished",
+      "pid": 14384,
+      "guardian_pid": 14385,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1031134648,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064352.3136141
+    },
+    "producer": {
+      "state": "finished",
+      "pid": 13536,
+      "guardian_pid": 13537,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1061587032,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791064291.0466712
+    }
+  },
+  "scope": "representatives2/8 arithmetic; representative2 original fraction/guards and actual finite source slot2; complete class incidence and full source map/Ann remain open"
+}

@@ -7228,3 +7228,18 @@ Actual finite-source reducers0/1, actual next-color created endpoint and
 A orbit first two divisions compile in the verified umbrella. One guarded
 compiled-o Lean process passedexit0. Full1319 physical map and final8_11
 annihilation/minimality are still not certified.
+
+Offset1 recipe representatives2 and8 now pass independent integer replay
+and compiled-o kernel arithmetic. Representative2 matches original
+PhysicalFirstLiteral811.numerator1_1/denominator1_1; its actual finite-source
+slot2 reduction with moment offsets2/176 now passes all six scalar/guard
+endpoints plus actual_old_box_reduction, retaining all oldbox endpoints.
+Representative8 has a single reachable zero leaf; its arithmetic does not
+yet prove the actual alias identities for the entire54-coordinate zero class.
+Root audited both guarded batches, original input pins and standard axioms.
+
+Class-survey clarification: class0 has coordinates0,1,4,5; class2 has20
+coordinates. Coordinate1 is in class0, despite different unused DAG structure.
+The authoritative survey JSON was always correct. Do not infer class membership
+from the portable graph shape; normalized original rational recipe tuples
+and subsequent actual kernel aliases determine reusable classes.
