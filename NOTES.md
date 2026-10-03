@@ -4629,3 +4629,16 @@ common sums and the final coefficient assembly. The original raw target,
 source color closure, target-containing invariant closure, initial and prefix
 obligations remain open. Source-only rank52 closure does not contain the raw
 target; it must not be advertised as the final annihilation certificate.
+
+
+Frozen split first-flux fraction checkpoint: the31 raw reduced fractions,
+26 original numerator factor bindings,31 new numerator bindings,31 new
+signed denominator bindings/nonzero proofs, and29 original-to-reduced links
+now pass with148 fresh standard-only axiom audits. The corrected generator
+and every product module were checked; no admitted or compiler-trusted axiom
+appears. The fixture is8_11_terminal_first_difference_products_kernel_checkpoint.json.
+The original71 recipe and unchanged raw Ahat hashes remain pinned. No guard
+for X−N² is introduced, and no source-zero or Ann premise is used. Common
+sum assemblies are tracked separately and are not asserted complete here.
+No umbrella import, release increment or final annihilation claim is made
+at this partial coefficient milestone.
