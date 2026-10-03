@@ -21,6 +21,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--start', type=int, default=0)
     ap.add_argument('--count', type=int, default=16)
+    ap.add_argument('--literal-save-replay', action='store_true',
+        help='compare saved numerator/denominator representations without cross multiplication')
     args = ap.parse_args()
     if args.start < 0 or not 1 <= args.count <= 16 or args.start + args.count > 239:
         raise ValueError('invalid bounded exact elimination range')
@@ -83,9 +85,21 @@ def main():
         remaining_nonzero=sum(map(len, rows.values())), symbolic_scalar_updates=updates,
         sampled_zeros_discarded=False, full_inverse_formed=False,
         source_relations_kernel_bound=False, symbolic_target_closure_proved=False,
+        save_replay='literal_numerators_denominators' if args.literal_save_replay else 'sage_equality',
         inputs=inputs, seconds=time.perf_counter() - started)
     state['report'] = report
-    atomic_save(destination, state)
+    if args.literal_save_replay:
+        from sage.all import save
+        from literal_serialization_equal import literal_equal
+        temporary = destination.with_name(destination.stem+'_literal_writing.sobj')
+        if temporary.exists():
+            raise ValueError('preserve previous literal source checkpoint attempt')
+        save(state, str(temporary))
+        if not literal_equal(load(str(temporary)), state):
+            raise ArithmeticError('literal source checkpoint save/load differs')
+        temporary.replace(destination)
+    else:
+        atomic_save(destination, state)
     report['artifact'] = origin(destination)
     destination.with_suffix('.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({k: v for k, v in report.items() if k != 'inputs'}), flush=True)

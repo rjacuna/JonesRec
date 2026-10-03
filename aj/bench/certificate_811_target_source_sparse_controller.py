@@ -8,8 +8,11 @@ SCRIPT=ROOT/'aj/bench/certificate_811_target_source_sparse_eliminate.py'
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--max-batches',type=int,default=1)
     ap.add_argument('--field',choices=['modular','rational'],default='modular')
+    ap.add_argument('--literal-save-replay', action='store_true')
     args=ap.parse_args()
     if not 1<=args.max_batches<=15:raise ValueError('bounded1..15 batches required')
+    if args.literal_save_replay and args.field != 'rational':
+        raise ValueError('literal representation replay applies only to the rational source producer')
     script=SCRIPT if args.field=='modular' else ROOT/'aj/bench/certificate_811_target_source_sparse_char0.py'
     prefix='actual_raw9_source_sparse_elimination_step' if args.field=='modular' else 'actual_raw9_source_sparse_char0_step'
     expected_field='GF(1000003)(N)' if args.field=='modular' else 'QQ(v,N)'
@@ -29,7 +32,8 @@ def main():
             raise ValueError('preserve interrupted/failed sparse checkpoint: '+str(log))
         with log.open('w') as stream:
             code=subprocess.call([sys.executable,str(ROOT/'aj/memory_guard.py'),'--cwd',str(ROOT),'--',
-                '/usr/local/bin/sage','-python',str(script),'--start',str(start),'--count',str(end-start)],
+                '/usr/local/bin/sage','-python',str(script),'--start',str(start),'--count',str(end-start)] +
+                (['--literal-save-replay'] if args.literal_save_replay else []),
                 stdout=stream,stderr=subprocess.STDOUT)
         print(json.dumps(dict(start=start,end=end,field=args.field,exit_code=code,log=str(log))),flush=True)
         if code:raise SystemExit(code)

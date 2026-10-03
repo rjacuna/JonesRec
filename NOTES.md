@@ -5803,3 +5803,29 @@ the pilot coordinator correctly refused to admit offset2. Converted each
 ETuple to a Python tuple before reading its last exponent. A distinct
 guarded repaired self-test is queued, with a new observed-process-bound
 coordinator; no arithmetic success or speedup is asserted yet.
+
+DominantExponentTailGuard passed its guarded Lean check, exit0 and only
+standard axioms. Its checkFrom verifies strict exponent dominance at a
+first index and weak slope dominance; the proof extends that separation
+to every later index and uses transcendence of formal RatFunc.X. This is
+a denominator guard only, with no recurrence or annihilation premise.
+The v^n-v² example is proved regular for n≥3 and the collision at2 is
+rejected. Verified source is committed; umbrella integration is queued
+together with the three verified skein core modules.
+
+The modular nine-row target closure now passed all1319 quotient coordinates
+and rejected two weight mutations. Root rehashed artifact
+7de7ccb581ddfb0b6cb3535cd871c9605c819c83aa31538a739e00b35e66beaa.
+This is GF(1000003)(N),v=4 only; original raw/source replay is still queued,
+and neither characteristic-zero closure nor Lean Ann is claimed.
+
+Native sample of the char0192 round-trip shows nested rich comparisons
+entering FractionFieldElement multiplication and GMP FFT products; Sage's
+_richcmp_ explicitly cross-multiplies denominators. The16 pivots themselves
+took10.2s, but the save/load equality ran for several minutes. Root stopped
+its revalidated guard supervisor, preserving the original writing shard
+and log. Prepared an opt-in literal numerator/denominator structural replay
+with separate temporary filenames; guarded save/load plus five mutation
+tests must pass before the observed-process-bound coordinator admits the
+changed source continuation. No unchanged retry, cap increase or discarded
+coefficient identity is involved.
