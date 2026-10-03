@@ -2454,3 +2454,35 @@ The eight final successful runs peak at1270931904 bytes, with no added swap.
 The authorized Source umbrella import passes9893 jobs. Fixture:
 fixtures/8_11_lower_symmetry_four_kernel_checkpoint.json. The raw order13
 operator is unchanged and its final all-index annihilation theorem remains open.
+
+### Compact original physical first and born color coefficients
+
+Pure-Python integer arithmetic binds all44 original firstC44 row0 coordinates
+to the independently kernel-proved actual first source row:32 volume entries,
+four genuine child entries and eight literal zeros. The36 signed original
+fractions use only three compact coefficients. Each uncanceled original flat
+pair equals its compact pair times an exact polynomial quotient, for both
+numerator and denominator. The quotients are v^12*N^8*T*MZ,
+v^16*N^10*T*MZ and v^7*N^4*T*C*MZ, where T=v^4*N^2-1,
+C=v^6*N^4-1 and MZ=v^4*N^2*Z-1. This preserves canceled denominator guards
+and supplies six small integer product identities without rational clearing.
+The cancellation sidecar SHA is0642c42d18c8a5a67e1941397ac6c8c7833eea7e4468a2c1a3b33e93970be7df.
+
+The original bornC11 physical row has nine nonzero coordinates and two zeros.
+Its three unique fractions match outside*v*c0, outside*v*c1 and
+outside/qn(2n+3), with the actual first-created child retained. The compact
+outside gauge is A*Tplus*J^2*L/(v^15*N^8*T^2*C*P), where A=v^2*N^2-1,
+Tplus=v^4*N^2+1,J=v^10*N^4-1,L=v^2*N^2-Y,P=v^4*N^2-Y.
+All six original numerator/denominator signed factor products replay exactly.
+The five rational factor images of the actual outsideColorRatio replay their
+product, including the extra v in the edge color factor. The born recipe SHA
+isef24d5bc0f8824546ae450196a42afc72210377162a433728c473d13f379f677.
+
+Separate readers import neither Sage nor their producer and reject ten
+intentional coefficient/sign/multiplicity/gauge corruptions across the three
+recipes. No heavy computation was launched. Actual finite source color laws
+are kernel-proved separately in cf8efbc/d7f14cf; the original literal fraction
+bindings, the second-index e0 finite primitive with all contracted faces and
+true new term, and the raw target invariant-family certificate remain open.
+Fixture: fixtures/8_11_physical_first_born_original_coefficient_checkpoint.json.
+The fixed457100-row raw Ahat hash is unchanged; all-index annihilation is unproved.
