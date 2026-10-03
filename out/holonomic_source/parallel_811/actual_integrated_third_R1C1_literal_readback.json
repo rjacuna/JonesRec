@@ -1,0 +1,13 @@
+{
+  "schema": "811.actual.R1C1.factored.literal.readback.v1",
+  "source_sha256": "b5bc2bee947bd0fc87916336fce5b3e5cb35d969b64b4bcf749f3e5d2ad9036a",
+  "actual_source_indices": [
+    6,
+    28,
+    2
+  ],
+  "factored_coefficient_integer_replays": 3,
+  "original_source_order_retained": true,
+  "kernel_checked": false,
+  "ann_all_proved": false
+}

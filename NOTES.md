@@ -6920,3 +6920,11 @@ entry pairs. Independent immutable-packet incidence replay covers2881/4326
 omitted occurrences and493 retained coefficient orderings. This closes
 structural zero omissions; it does not bind the493 retained fractions or
 complete the22 source families. Empty exported recipes alone remain no proof.
+
+ActualR1C1 now has the complete three-term coefficient balance in Lean,
+with explicit original serialized scalar coefficients bound by ring proofs
+to their factored definitions. Root independently compared all3 numerator/
+denominator literals against the immutable original packet and rehashed
+actual/literal source, output and standard-only audit logs. Indices6,28,2
+are retained; k2=n remains allowed and k3<n is the actual outer guard.
+This proves one original coefficient coordinate, not all22 source families.

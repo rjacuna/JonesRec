@@ -1,0 +1,41 @@
+{
+  "status": "actual_three_term_source_balance_and_original_scalar_bindings_kernel_checked",
+  "checks": [
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorR1C1Actual811",
+      "source_sha256": "3cc1784b178d158bdcf391daf6276c3f1c626db47cdfaf25d5484afe188e59b0",
+      "olean_sha256": "7a4fb048a495216bc35f8e6167faf406502b543ffa4448fa2e026c906022e988",
+      "log_sha256": "79e0e20cfacbd622cb46374790ec93d918263adc50e220b8157a17a93d854bb2",
+      "audited_endpoints": [
+        "actual_weight21_at",
+        "actual_coefficient1_1_at",
+        "actual_weight21",
+        "actual_selected6",
+        "actual_selected28",
+        "actual_coefficient1_1"
+      ]
+    },
+    {
+      "module": "JonesRec.Holonomic.ThirdSourceTensorR1C1Literal811",
+      "source_sha256": "8debdf5592b4f5dc976f4092154b90ab40c01ce8db7b8d361c773bc2d3f6dfe0",
+      "olean_sha256": "fcc2ef5e170b9fa192c71f251414345ef6061beb88ffa4f0b90a5c8200ab7ea0",
+      "log_sha256": "9a9e297e030d963c727848ce26b66810b2636c59c8b06a24327b3395fd00510b",
+      "audited_endpoints": [
+        "literal_selectedCoefficient6_binding",
+        "literal_selectedCoefficient28_binding",
+        "literal_zeroCoefficient2_binding",
+        "original_coefficient1_1"
+      ]
+    }
+  ],
+  "original_packet_sha256": "b5bc2bee947bd0fc87916336fce5b3e5cb35d969b64b4bcf749f3e5d2ad9036a",
+  "original_indices": [
+    6,
+    28,
+    2
+  ],
+  "k2_upper_face_retained": true,
+  "strict_k3_lt_n_for_balance": true,
+  "ann_all_proved": false,
+  "full_family_complete": false
+}

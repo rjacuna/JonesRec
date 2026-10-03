@@ -1,0 +1,32 @@
+{
+  "schema": "811.actual.R1C1.coefficient.kernel.gate.v1",
+  "checks": [
+    {
+      "module": "ThirdSourceTensorR1C1Actual811",
+      "source_sha256": "3cc1784b178d158bdcf391daf6276c3f1c626db47cdfaf25d5484afe188e59b0",
+      "log_path": "/tmp/811_ThirdSourceTensorR1C1Actual811_compiled_gate.log",
+      "log_sha256": "79e0e20cfacbd622cb46374790ec93d918263adc50e220b8157a17a93d854bb2",
+      "olean_sha256": "7a4fb048a495216bc35f8e6167faf406502b543ffa4448fa2e026c906022e988",
+      "exit_code": 0
+    },
+    {
+      "module": "ThirdSourceTensorR1C1Literal811",
+      "source_sha256": "8debdf5592b4f5dc976f4092154b90ab40c01ce8db7b8d361c773bc2d3f6dfe0",
+      "log_path": "/tmp/811_ThirdSourceTensorR1C1Literal811_compiled_gate.log",
+      "log_sha256": "9a9e297e030d963c727848ce26b66810b2636c59c8b06a24327b3395fd00510b",
+      "olean_sha256": "fcc2ef5e170b9fa192c71f251414345ef6061beb88ffa4f0b90a5c8200ab7ea0",
+      "exit_code": 0
+    }
+  ],
+  "source_weights_original_literal_kernel_bound": true,
+  "actual_source_entries_kernel_bound": true,
+  "retained_original_indices": [
+    6,
+    28,
+    2
+  ],
+  "k2_upper_face_retained": true,
+  "strict_k3_lt_n_for_balance": true,
+  "ann_all_proved": false,
+  "full_family_complete": false
+}
