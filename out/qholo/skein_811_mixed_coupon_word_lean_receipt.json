@@ -1,0 +1,39 @@
+{
+  "schema": "skein-811-mixed_coupon_word-lean-receipt-v1",
+  "checked_modules": [
+    "JonesRec.Skein.K811MixedCouponWord"
+  ],
+  "batch_exit": 1,
+  "individual_lean_exit": 0,
+  "batch_failure_scope": "K811CutClosure unused bare-cup helper only; this selected module built successfully",
+  "standard_axioms_only": true,
+  "log": "/tmp/skein_811_relative_prereqs_repair3.log",
+  "guard_status": "out/memory_guard.jsonl.98a0cc25-cb83-4ed8-b71c-9ee203aad22f.status.json",
+  "guard_status_data": {
+    "state": "finished",
+    "pid": 67181,
+    "guardian_pid": 67183,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 2913829336,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791060353.5114
+  },
+  "sources": [
+    {
+      "path": "lean/JonesRec/Skein/K811MixedCouponWord.lean",
+      "bytes": 27210,
+      "sha256": "1aab5f7c3f559e94a75aa2457010c275ea392b8e306f506b08f556a44ca581e4"
+    }
+  ],
+  "oleans": [
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811MixedCouponWord.olean",
+      "bytes": 744776,
+      "sha256": "21afe01b58ac4294b83a74b85057b2bd2ece403e5d411729b1a382fcb044b18d"
+    }
+  ],
+  "explicit_annihilation_claim": false
+}

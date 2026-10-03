@@ -6809,3 +6809,17 @@ whereas multiplying by the core meridian gives mu*lambda. The proposed
 upper filter uses lambda*mu+b*lambda; its preferred-torus identification
 and order13 elimination remain unproved. This corrects the earlier ambiguous
 phrase "signed unreduced sequence" without changing the raw conjugation.
+
+### Actual all-color cut closure checked (2026-10-04)
+
+Root independently rehashed three frozen skein modules and their current
+compiled outputs: RibbonCupRightBend, K811MixedCouponWord and K811CutClosure.
+Their two right-bend, six cup/cap word-transport and ten actual cut endpoints
+all print only standard axioms. Each selected module built successfully;
+failures elsewhere in the original batches are explicitly outside these
+receipts. The cut closure identifies the normalized projected actual raw
+cut trace with PlatSymbolic.jones p811 n for every natural n, including0,
+with formal quantum-integer guards discharged internally. The optional
+unfinished bare cup helper stays outside integration. Actual cup/cap
+circulation, preferred peripheral ordering and raw order13 elimination
+are still incomplete; no annihilation is inferred from this bridge alone.

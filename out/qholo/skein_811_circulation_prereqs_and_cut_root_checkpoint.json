@@ -1,0 +1,86 @@
+{
+  "status": "individual_compiled_modules_independently_rehashed_and_audited",
+  "records": [
+    {
+      "module": "JonesRec.Skein.RibbonCupRightBend",
+      "source": {
+        "path": "lean/JonesRec/Skein/RibbonCupRightBend.lean",
+        "bytes": 2695,
+        "sha256": "df6efe77531055059742a90a2c0d7c62302a76e8428f4fd718fbf0454295e85e"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/RibbonCupRightBend.olean",
+        "bytes": 235920,
+        "sha256": "e7ac02ea74569704b42198dd554a9683c3ae41d5e465e817fdc0859d1e976e1b"
+      },
+      "audited_theorems": [
+        "JonesRec.Skein.actual_right_cap_bend_cup_stack",
+        "JonesRec.Skein.actual_right_cup_bend_cap_stack"
+      ],
+      "log": "out/qholo/skein_811_ribbon_cup_right_bend_root_checked.log",
+      "log_sha256": "faac68e535315a37e685dcd9ce54b13dcf2d642e6e6963181ccd2caa733e8270",
+      "individual_module_compiled": true,
+      "batch_exit": 1,
+      "explicit_annihilation_claim": false
+    },
+    {
+      "module": "JonesRec.Skein.K811MixedCouponWord",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811MixedCouponWord.lean",
+        "bytes": 27210,
+        "sha256": "1aab5f7c3f559e94a75aa2457010c275ea392b8e306f506b08f556a44ca581e4"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811MixedCouponWord.olean",
+        "bytes": 744776,
+        "sha256": "21afe01b58ac4294b83a74b85057b2bd2ece403e5d411729b1a382fcb044b18d"
+      },
+      "audited_theorems": [
+        "JonesRec.Skein.mixed811_cup_cable1",
+        "JonesRec.Skein.mixed811_cup_cable2",
+        "JonesRec.Skein.mixed811_cup_cable3",
+        "JonesRec.Skein.mixed811_cap_cable1",
+        "JonesRec.Skein.mixed811_cap_cable2",
+        "JonesRec.Skein.mixed811_cap_cable3"
+      ],
+      "log": "out/qholo/skein_811_mixed_coupon_word_root_checked.log",
+      "log_sha256": "faac68e535315a37e685dcd9ce54b13dcf2d642e6e6963181ccd2caa733e8270",
+      "individual_module_compiled": true,
+      "batch_exit": 1,
+      "explicit_annihilation_claim": false
+    },
+    {
+      "module": "JonesRec.Skein.K811CutClosure",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811CutClosure.lean",
+        "bytes": 11165,
+        "sha256": "29fddadf9023c8ca93d3040909d0581689831b0fd79fe4423a9ee9582a954d05"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811CutClosure.olean",
+        "bytes": 477184,
+        "sha256": "a55e3f37dd81de876f788ae7c89eeeddf1b4d05f09d5681c437d352d01527cd0"
+      },
+      "audited_theorems": [
+        "JonesRec.Skein.actual_projected_trace_as_zero_vertex",
+        "JonesRec.Skein.actual811_raw_cut_jones_bracket",
+        "JonesRec.Skein.formal_jones_actual_raw_cut",
+        "JonesRec.Skein.formal_jones_actual_projected_cut",
+        "JonesRec.Skein.actual811_plat_as_projected_cut_trace",
+        "JonesRec.Skein.actual811_plat_as_cut_tree_trace",
+        "JonesRec.Skein.actual_zero_vertex_one_projector",
+        "JonesRec.Skein.actual811_four_projected_cups_as_cut",
+        "JonesRec.Skein.actual811_cut_nested_closure",
+        "JonesRec.Skein.actual811_return_word"
+      ],
+      "log": "out/qholo/skein_811_cut_closure_root_checked.log",
+      "log_sha256": "ce718a3493986c205e0276cf3d6abcf9ca49375a442019e0418088fd3ab2d227",
+      "individual_module_compiled": true,
+      "batch_exit": 1,
+      "explicit_annihilation_claim": false
+    }
+  ],
+  "ann_all_proved": false,
+  "cup_cap_circulation_kernel_checked": false,
+  "peripheral_elimination_kernel_checked": false
+}
