@@ -5510,3 +5510,25 @@ shared class/edge/degree/dual coverage, not orbit irreducibility/window facts
 or any of the remaining87 per-class arithmetic exclusions. Modular sparse
 source elimination also completed64 of239 pivots, with24 exact rational
 scalar updates in the latest checkpoint. This is still not target closure.
+
+Exact sparse rational pilot (2026-10-03): the first16 pivots completed with
+clean exit0 overQQ(v,N), artifact SHA256
+0d5b4ed63e628f92bfe2177c32c4803e5edd0f1c24ac78338b5b8e72a15c75dc.
+The initial sparse matrix had2893 remaining entries after16 pivots and no
+scalar row updates in this structural prefix. This does not test the later
+coefficient-growth part. The existing controller now accepts --field rational
+and continues16-pivot checkpoints through the shared memory guard, preserving
+the original modular log names and no-automatic-retry rule. Modular source
+elimination has independently completed112 of239 pivots. No full inverse,
+characteristic-zero target closure, all-index source semantics or Ann proof
+has been completed.
+
+The source agent profiled579 nonzero entries of the retained130-by44 second
+flux matrix: each divided by phi0=1/Y-1/(v^2*N^2) is a polynomial of degree
+at most1 inY with coefficients inQQ(v,N,Z),111 constant and468 linear.
+Thus the exact fluxes lie in the span of Y-v^2*N^2 and phi0. A retained
+coefficient decomposition and original-row replay are required before Lean
+consumes this compression; a degree profile is not itself a source theorem.
+The skein graph checker also found three extra degenerate projected crossing
+events per closure under perturbation, leaving framed isotopy explicitly
+unproved. Existing TL/6j transport does not discharge that geometric debt.
