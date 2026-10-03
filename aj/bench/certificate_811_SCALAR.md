@@ -1602,3 +1602,38 @@ The distinct terminal44 to12 image remains open: its pointwise44 to16
 image must additionally be constrained by the actual diagonal-color
 finite source relation. That coefficient generator is not assumed zero.
 Selected130 actual third transport and all-index annihilation remain open.
+
+
+## Actual original second-terminal44 to16 pointwise source image
+
+`SecondSourceTerminalPoint811` proves the negative and positive middle
+terminal-channel ratios from their actual forced summands. The negative
+ratio is exactly -v^(-2n-2)*qn(2n+3)*qn(n+k1+1)/qn(n+1-k1);
+there is no extra qn(n+1)^2 factor. All natural first indices within the
+finite source support, including k1=n, are retained.
+
+`SecondSourceTerminalSource811.actual_terminal_source` proves the actual
+k2=n source44 pointwise16 image. Two mixed-pole identities and one
+self-pole identity apply to every genuine first-index summand before
+finite summation; the positive-middle forced-source relation reduces
+all four tail coordinates to two. All40 volume coordinates and the four
+actual birth1 children remain. The domain is Field+QGeneric and k3<=n,
+including n=0 and the third endpoint k3=n.
+
+`SecondSourceTerminalBinding811.actual_original_terminal_point` binds
+that source identity to the literal original44-by16 embedding. All20
+original fraction pairs and their denominator factor recipes are kept;
+independent readback matches40 original polynomials, all704 matrix
+positions (68 nonzero,636 zero), and16 actual retained selectors,
+rejecting108 coefficient/pointer mutations. The arbitrary-matrix
+contraction headline follows from this actual source equality without
+an added source or residual-zero premise.
+
+All34 fresh imported headlines use only propext, Classical.choice and
+Quot.sound. The final guarded cluster build peaked2.576GB, the fresh
+import909MB, with zero added swap. Fixture
+`fixtures/8_11_source44_second_terminal_point_kernel_checkpoint.json`
+records exact source/code hashes and the passed checks. The extra finite
+first-index constraints needed to reduce16 to the stable12 are still
+open; this pointwise image does not assume them. Selected130 actual
+third transport and all-index annihilation remain open.
