@@ -1,0 +1,47 @@
+{
+  "schema": "8_11.actual.born.diagonal.scalar.assembly.kernel.v1",
+  "module": {
+    "path": "lean/JonesRec/Holonomic/BornDiagonalAssembly811.lean",
+    "sha256": "6849f8b343a4270f6412ae8bf4b057c4754aa546736cdd37464274828f415089",
+    "bytes": 2782
+  },
+  "checks": [
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_born_diagonal_assembly_fresh.log",
+        "sha256": "3b6e4eea9d9984bcff560aad071a1cbf70a47e628ac5fcf56dcaa5074a8c9568",
+        "bytes": 1393
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.6a328edf-79d6-45fa-9309-0109a6f894da.status.json",
+        "sha256": "06e07a0c41a832a6f3531a224108a52eb2902f7f0799f944b9d1e0580747436e",
+        "bytes": 267
+      },
+      "exit_code": 0,
+      "peak_footprint_bytes": 934363096,
+      "swap_growth_bytes": 0
+    },
+    {
+      "log": {
+        "path": "out/holonomic_source/parallel_811/811_born_diagonal_assembly_umbrella.log",
+        "sha256": "062289caf6862f2a93d5450c88bc53e65fcc459bbd7c6b651d5109a85d64d658",
+        "bytes": 4138322
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.26eb0002-2b6b-4b0b-b3a6-4b7801b90605.status.json",
+        "sha256": "f3e0ab27e6cac164a6409abc08f2c23e184a06d4764e8f178baac15f1e309c46",
+        "bytes": 268
+      },
+      "exit_code": 0,
+      "peak_footprint_bytes": 1370728288,
+      "swap_growth_bytes": 0
+    }
+  ],
+  "actual_source_geometry_and_constraints_proved": true,
+  "only_remaining_input": "CoefficientIdentity: eight pure scalar identities for the supplied row and explicit multipliers",
+  "formal_parameter_genericity_transcendence_proved_internally": true,
+  "source_zero_or_ann_premise": false,
+  "concrete_original_D11_coefficient_check_proved": false,
+  "ann_all_proved": false,
+  "version_incremented": false
+}

@@ -1,5 +1,24 @@
 # Notes
 
+## Diagonal comparison-to-source assembly (2026-10-03)
+
+BornDiagonalAssembly811 uses the independently proved actual eleven-to-eight
+source contraction and the two actual upper constraints to turn eight pure
+scalar coefficient comparisons into the genuine diagonal source row. It also
+specializes to the formal Jones parameter, proving genericity/transcendence
+internally. The supplied CoefficientIdentity is explicitly a scalar equality,
+not an assumed source law, source zero, or Ann assertion. Two fresh audits
+are standard-only; umbrella9904 passes. Fixture:
+8_11_born_diagonal_assembly_kernel_checkpoint.json.
+
+The independent reviewer has now checked the exact original stored D11 row
+modulo those constraints in QQ(v,N), and an independent sparse Fraction reader
+replays all11 signed pairs,88 geometry slots,16 constraint slots and8 identities.
+This computation supplies the concrete coefficient candidate; its separate
+Lean literal proof remains in progress and is not yet claimed by this assembly.
+The raw all-index annihilation theorem is still unfinished. No release bump.
+
+
 ## Genuine diagonal source and projected proof interface (2026-10-03)
 
 BornDiagonalPhysical811 derives the actual new diagonal born source from

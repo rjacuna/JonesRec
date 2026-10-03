@@ -577,3 +577,4 @@ import JonesRec.Holonomic.ChannelPoleRegularity
 import JonesRec.Holonomic.DominantExponentGuard
 
 import JonesRec.Holonomic.BornDiagonalCompact811
+import JonesRec.Holonomic.BornDiagonalAssembly811
