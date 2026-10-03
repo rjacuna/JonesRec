@@ -6369,3 +6369,11 @@ preserved alongside the explicit successful R3ActualEndpoint receipt.
 The generic Rabin adapter covers polynomial degrees, not a claim that every
 rational irreducible polynomial has an irreducible reduction at some prime.
 Final minimality and raw Ann remain open.
+
+Root receipt replay also passed the three source kernel checkpoints:
+degree-free actual R0C0 coefficient0, fast higher coefficient extraction,
+and Mathlib Kronecker two-primitive lift. Their complete source/log digests
+are bound in actual_third_constant_and_core_lift_root_checkpoint.json.
+Only the first constant coefficient is a concrete full-source entry here;
+the generic lift needs its actual source/core bindings, and the remaining
+coefficients, source relations and Ann are not supplied by these helpers.

@@ -1,0 +1,55 @@
+{
+  "scope": "actual first constant coefficient and generic core lift/extraction; full source relation and Ann unfinished",
+  "checked": [
+    {
+      "checkpoint": "out/holonomic_source/parallel_811/actual_integrated_third_canonical_direct_constant_kernel_checkpoint.json",
+      "checkpoint_sha256": "70eddcaaacc02ca04a037576e99bdf0928989418f606689dd49f13d7a7ff2749",
+      "files": [
+        {
+          "path": "lean/JonesRec/Recon/PolynomialCircuitConstant.lean",
+          "sha256": "1be720322f3cfcfa45f3ec54837adc1fe19f688f28fb5391c4e3fdfb2b2c19d8"
+        },
+        {
+          "path": "lean/JonesRec/Recon/RationalCircuitConstant.lean",
+          "sha256": "66a4265258f2d665a7fa674ebe69cda9befba2c5d68a0f742e344c017776b01f"
+        },
+        {
+          "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/R0C0/Data.lean",
+          "sha256": "d5c753f0e56733e14c66a3dc95325e472d0ae6e68577974fc2d0fb87cd7ac6d0"
+        },
+        {
+          "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/R0C0/Coeff0.lean",
+          "sha256": "519ea69b5be3418cfad57b4c7034f908c18795304100112faa19f2e03d575db1"
+        },
+        {
+          "path": "aj/bench/certificate_811_third_canonical_constant_lean.py",
+          "sha256": "e42b275e62839dfadca0e79afa10c71e8f8239932b6e8c252235ed6ddc5ad54d"
+        },
+        {
+          "path": "aj/bench/certificate_811_third_paired_flux.py",
+          "sha256": "c97a7bf39e2c71963f3036ce1dc0ecfea34499e30810ec8ad4a97dfbdd12c6a5"
+        }
+      ]
+    },
+    {
+      "checkpoint": "out/holonomic_source/parallel_811/actual_polynomial_circuit_split_fast_kernel_checkpoint.json",
+      "checkpoint_sha256": "a19b0045a87e7b81646304043902b8bac8831ba078457630e3ce40be857882eb",
+      "files": [
+        {
+          "path": "lean/JonesRec/Recon/PolynomialCircuitSplitFast.lean",
+          "sha256": "34147944930136af11f9fba9d5509edd763e06cac5ebdc38f91edb3368d91559"
+        }
+      ]
+    },
+    {
+      "checkpoint": "out/holonomic_source/parallel_811/actual_third_tensor_coefficient_assembly_kernel_checkpoint.json",
+      "checkpoint_sha256": "4e285e3a8a40582a902250ea310f7a331fa24e6b3a634073364893381968d12c",
+      "files": [
+        {
+          "path": "lean/JonesRec/Holonomic/ThirdSourceTensorCoefficientAssembly.lean",
+          "sha256": "f26e13cf023c111dfc4a1c5982885a7b8435dc18896162e1691ce213e52489ed"
+        }
+      ]
+    }
+  ]
+}

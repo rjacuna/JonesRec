@@ -1,0 +1,6 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.34f5efc5-5ee5-4c3a-860a-9900190e0aab.status.json
+ℹ [1455/1455] Built JonesRec.Holonomic.ThirdSourceTensorCoefficientAssembly (874ms)
+info: JonesRec/Holonomic/ThirdSourceTensorCoefficientAssembly.lean:22:0: 'JonesRec.Holonomic.ThirdSourceTensorCoefficientAssembly.two_primitive_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1455 jobs).

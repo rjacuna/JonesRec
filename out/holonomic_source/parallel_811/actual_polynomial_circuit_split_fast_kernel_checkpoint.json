@@ -1,0 +1,14 @@
+{
+  "kernel_checked": true,
+  "theorem": "fastCoefficient_sound",
+  "build_jobs": 8766,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source": "lean/JonesRec/Recon/PolynomialCircuitSplitFast.lean",
+  "source_sha256": "34147944930136af11f9fba9d5509edd763e06cac5ebdc38f91edb3368d91559",
+  "build_log_sha256": "4c8eb0fa39967529ba172741223ef77bea12012987b20fdb4271c197989f6ebb",
+  "actual_matrix_bindings_complete": false
+}
