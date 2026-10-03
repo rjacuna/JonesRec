@@ -86,7 +86,8 @@ def rational_polynomial(encoded, order, balanced_expression=False):
     return " + ".join(terms) or "(0 : K)"
 
 
-def original_rational_binding(identity, order, names, size, balanced_originals=False):
+def original_rational_binding(identity, order, names, size, balanced_originals=False,
+                              original_circuits=False):
     """Kernel-check joint integer scaling, including every original coefficient.
 
     These equations bind normalized algebra to the retained original rational
@@ -100,28 +101,78 @@ def original_rational_binding(identity, order, names, size, balanced_originals=F
     m = len(identity["terms"])
     if len(original) != m or len(scales) != m or any(s <= 0 for s in scales):
         raise ValueError("Original rational terms require one positive joint scale per term")
-    nums = [rational_polynomial(t["numerator"], order, balanced_originals) for t in original]
-    dens = [rational_polynomial(t["denominator"], order, balanced_originals) for t in original]
+    circuit_declarations = ""
+    scaling_proof = None
+    circuit_binding = ""
+    if original_circuits:
+        if any(s != 1 for s in scales) or any(int(d) != 1
+            for t in original for key in ("numerator", "denominator") for _, _, d in t[key]):
+            raise ValueError("Original circuit rendering requires integral coefficients and unit joint scales")
+        num_names = [f"originalNumeratorCircuit{i}" for i in range(m)]
+        den_names = [f"originalDenominatorCircuit{i}" for i in range(m)]
+        circuit_declarations = "\n".join(
+            f"def {name} : Expr {size} := {polynomial(t[key], order)}"
+            for key, group in (("numerator", num_names), ("denominator", den_names))
+            for name, t in zip(group, original)) + "\n"
+        circuit_declarations += f"def originalNumeratorCircuits : Fin {m} → Expr {size} := ![{', '.join(num_names)}]\n"
+        circuit_declarations += f"def originalDenominatorCircuits : Fin {m} → Expr {size} := ![{', '.join(den_names)}]\n"
+        numerator_definition = "fun i => eval xs (originalNumeratorCircuits i)"
+        denominator_definition = "fun i => eval xs (originalDenominatorCircuits i)"
+        circuit_binding = f"""
+theorem original_numerator_circuits_eq : numerators = originalNumeratorCircuits := by rfl
+theorem original_denominator_circuits_eq : denominators = originalDenominatorCircuits := by rfl
+theorem original_scales_one (i : Fin {m}) : termScales i = 1 := by
+  fin_cases i <;> rfl
+"""
+        numerator_proof = """  intro i
+  rw [original_scales_one i, Nat.cast_one, one_mul]
+  exact congrArg (eval xs) (congrFun original_numerator_circuits_eq i)"""
+        denominator_proof = """  intro i
+  rw [original_scales_one i, Nat.cast_one, one_mul]
+  exact congrArg (eval xs) (congrFun original_denominator_circuits_eq i)"""
+    else:
+        nums = [rational_polynomial(t["numerator"], order, balanced_originals) for t in original]
+        dens = [rational_polynomial(t["denominator"], order, balanced_originals) for t in original]
+        numerator_definition = f"![{', '.join(nums)}]"
+        denominator_definition = f"![{', '.join(dens)}]"
     unfolded = ", ".join(["originalNumerators", "originalDenominators", "termScales",
                             "numerators", "denominators", *names, "eval"])
+    if not original_circuits:
+        scaling_proof = f"  intro i\n  fin_cases i <;> norm_num [{unfolded}] <;> ring"
+        numerator_proof = denominator_proof = scaling_proof
+    if original_circuits:
+        rational_algebra_proof = """  have hd : ∀ i, eval xs (denominators i) ≠ 0 := by
+    simpa only [originalDenominators, ← original_denominator_circuits_eq] using hden
+  simpa only [originalNumerators, originalDenominators,
+    ← original_numerator_circuits_eq, ← original_denominator_circuits_eq] using
+      (algebra xs hd hcommon)"""
+    else:
+        rational_algebra_proof = """  have hn := numerator_scaling xs
+  have hd := denominator_scaling xs
+  have hnorm (i : Fin {m}) : eval xs (denominators i) ≠ 0 := by
+    rw [hd i]
+    exact mul_ne_zero (scales_ne_zero i) (hden i)
+  have h := algebra xs hnorm hcommon
+  convert h using 1
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [hn i,hd i,mul_div_mul_left _ _ (scales_ne_zero i)]""".format(m=m)
     return f"""
 /-! The normalized integer fractions are bound to the retained original
 rational fractions here. Source-factor regularity remains a separate obligation. -/
-def termScales : Fin {m} → ℕ := ![{', '.join(map(str, scales))}]
+{circuit_declarations}def termScales : Fin {m} → ℕ := ![{', '.join(map(str, scales))}]
 def originalNumerators {{K : Type*}} [Field K] (xs : Fin {size} → K) : Fin {m} → K :=
-  ![{', '.join(nums)}]
+  {numerator_definition}
 def originalDenominators {{K : Type*}} [Field K] (xs : Fin {size} → K) : Fin {m} → K :=
-  ![{', '.join(dens)}]
-
+  {denominator_definition}
+{circuit_binding}
 theorem numerator_scaling {{K : Type*}} [Field K] [CharZero K] (xs : Fin {size} → K) :
     ∀ i, eval xs (numerators i) = (termScales i : K)*originalNumerators xs i := by
-  intro i
-  fin_cases i <;> norm_num [{unfolded}] <;> ring
+{numerator_proof}
 
 theorem denominator_scaling {{K : Type*}} [Field K] [CharZero K] (xs : Fin {size} → K) :
     ∀ i, eval xs (denominators i) = (termScales i : K)*originalDenominators xs i := by
-  intro i
-  fin_cases i <;> norm_num [{unfolded}] <;> ring
+{denominator_proof}
 
 theorem scales_ne_zero {{K : Type*}} [Field K] [CharZero K] (i : Fin {m}) :
     (termScales i : K) ≠ 0 := by
@@ -131,16 +182,7 @@ theorem original_rational_algebra {{K : Type*}} [Field K] [CharZero K] (xs : Fin
     (hden : ∀ i, originalDenominators xs i ≠ 0)
     (hcommon : eval xs common ≠ 0) :
     ∑ i, originalNumerators xs i / originalDenominators xs i = 0 := by
-  have hn := numerator_scaling xs
-  have hd := denominator_scaling xs
-  have hnorm (i : Fin {m}) : eval xs (denominators i) ≠ 0 := by
-    rw [hd i]
-    exact mul_ne_zero (scales_ne_zero i) (hden i)
-  have h := algebra xs hnorm hcommon
-  convert h using 1
-  apply Finset.sum_congr rfl
-  intro i _
-  rw [hn i,hd i,mul_div_mul_left _ _ (scales_ne_zero i)]
+{rational_algebra_proof}
 
 #print axioms numerator_scaling
 #print axioms denominator_scaling
@@ -148,9 +190,79 @@ theorem original_rational_algebra {{K : Type*}} [Field K] [CharZero K] (xs : Fin
 """
 
 
+def chunk_circuit_declarations(text, max_nodes):
+    """Name subcircuits without changing any constructor or literal.
+
+    Small typed declarations prevent the elaborator's delayed-metavariable
+    cache from spanning an entire large literal. Ring-based proofs must unfold
+    these names explicitly; packed checks unfold them through kernel reduction.
+    """
+    if max_nodes == 0:
+        return text
+    if max_nodes < 1:
+        raise ValueError("Circuit chunk size must be nonnegative")
+    all_names = []
+
+    def replace(match):
+        name, dimension, expression = match.groups()
+        tokens = re.findall(r"\(|\)|\.\w+|-?\d+", expression)
+        if "".join(tokens) != re.sub(r"\s+", "", expression):
+            raise ValueError("Unsupported circuit literal")
+        position, pieces = 0, []
+
+        def token(expected=None):
+            nonlocal position
+            value = tokens[position]
+            position += 1
+            if expected is not None and value != expected:
+                raise ValueError("Malformed circuit literal")
+            return value
+
+        def number():
+            value = token()
+            if value == "(":
+                value = "(" + token() + ")"
+                token(")")
+            return value
+
+        def parse():
+            token("(")
+            operator = token()
+            if operator in (".int", ".var"):
+                body, size = "(" + operator + " " + number() + ")", 1
+            elif operator in (".add", ".mul"):
+                left, left_size = parse()
+                right, right_size = parse()
+                body, size = "(" + operator + " " + left + " " + right + ")", 1 + left_size + right_size
+            elif operator == ".pow":
+                base, base_size = parse()
+                body, size = "(" + operator + " " + base + " " + number() + ")", 1 + base_size
+            else:
+                raise ValueError("Unsupported circuit operator")
+            token(")")
+            if size > max_nodes:
+                piece = name + "_chunk" + str(len(pieces))
+                pieces.append(f"def {piece} : Expr {dimension} := {body}\n")
+                all_names.append(piece)
+                return piece, 1
+            return body, size
+
+        body, _ = parse()
+        if position != len(tokens):
+            raise ValueError("Trailing circuit tokens")
+        return "".join(pieces) + f"def {name} : Expr {dimension} := {body}"
+
+    text = re.sub(r"(?m)^def (p\d+|originalNumeratorCircuit\d+|originalDenominatorCircuit\d+)"
+                  r" : Expr (\d+) := (.*)$", replace, text)
+    if all_names:
+        text = re.sub(r"(dsimp|norm_num) \[([^\]]*)\]",
+                      lambda m: m[1] + " [" + m[2] + ", " + ", ".join(all_names) + "]", text)
+    return text
+
+
 def export(identity, variables, source_sha, output, backend,
            namespace="JonesRec.Ore.Check.A811Quotient", indexed_components=False,
-           balanced_originals=False):
+           balanced_originals=False, original_circuits=False, circuit_chunk_nodes=0):
     separator = "_C" if indexed_components else ""
     label = f"{identity['direction'].upper()}{separator}{identity['component']}"
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", label):
@@ -158,6 +270,11 @@ def export(identity, variables, source_sha, output, backend,
     m, r = len(identity["terms"]), len(variables)
     polys = [identity["denominator"], *identity["cleared_integer_polynomials"]]
     for term in identity["terms"]:
+        polys.extend([term["numerator"], term["denominator"]])
+    # Retained source variables must not disappear just because the normalized
+    # producer data omit them. A corruption in an originally absent variable
+    # still needs to reach the kernel comparison.
+    for term in identity.get("original_rational_terms", []):
         polys.extend([term["numerator"], term["denominator"]])
     degrees = [max(degree(p, r)[i] for p in polys) for i in range(r)]
     # Remove absent variables; give high-degree variables the small weights.
@@ -254,9 +371,10 @@ theorem algebra {{K : Type*}} [Field K] (xs : Fin {size} → K)
 #print axioms algebra
 end {namespace}.{label}
 """
-    binding = original_rational_binding(identity, order, names, size, balanced_originals)
+    binding = original_rational_binding(identity, order, names, size, balanced_originals, original_circuits)
     if binding:
         text = text.replace("\n#print axioms algebra\n", binding + "\n#print axioms algebra\n")
+    text = chunk_circuit_declarations(text, circuit_chunk_nodes)
     output.mkdir(parents=True, exist_ok=True)
     target = output / f"{label}.lean"
     target.write_text(text)
@@ -278,6 +396,10 @@ def main():
                         help="Separate numeric row and component indices with _C")
     parser.add_argument("--balanced-originals", action="store_true",
                         help="Balance retained rational expressions and type their exponents as Nat")
+    parser.add_argument("--original-circuits", action="store_true",
+                        help="Retain integral unit-scale original fractions as literal circuits")
+    parser.add_argument("--circuit-chunk-nodes", type=int, default=0,
+                        help="Name literal subcircuits above this node count; 0 preserves legacy output")
     parser.add_argument("--batch-size", type=int,
                         help="Retain several independent namespaces per B<number> module")
     args = parser.parse_args()
@@ -291,6 +413,8 @@ def main():
         raise ValueError("Requested identity is absent")
     if args.batch_size is not None and args.batch_size < 1:
         parser.error("--batch-size must be positive")
+    if args.circuit_chunk_nodes < 0:
+        parser.error("--circuit-chunk-nodes must be nonnegative")
     if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*", args.namespace):
         raise ValueError("Namespace must consist of Lean identifiers")
     separator = "_C" if args.indexed_components else ""
@@ -302,13 +426,15 @@ def main():
     source_sha = hashlib.sha256(raw).hexdigest()
     if args.batch_size is None:
         report = [export(i, artifact["variables"], source_sha, args.output, args.backend,
-                         args.namespace, args.indexed_components, args.balanced_originals) for i in selected]
+                         args.namespace, args.indexed_components, args.balanced_originals,
+                         args.original_circuits, args.circuit_chunk_nodes) for i in selected]
     else:
         report = []
         with tempfile.TemporaryDirectory(prefix="jonesrec-quotient-") as folder:
             temporary = Path(folder)
             generated = [export(i, artifact["variables"], source_sha, temporary, args.backend,
-                                args.namespace, args.indexed_components, args.balanced_originals) for i in selected]
+                                args.namespace, args.indexed_components, args.balanced_originals,
+                                args.original_circuits, args.circuit_chunk_nodes) for i in selected]
             pending = []
             for begin in range(0, len(selected), args.batch_size):
                 group = generated[begin:begin+args.batch_size]

@@ -29,9 +29,10 @@ def fixture():
             dict(numerator=polynomial(1,1,2),denominator=polynomial(1,0,2)),
             dict(numerator=polynomial(-1,1,8),denominator=polynomial(1,0,8))])
 
-def compile_case(identity,output,namespace,balanced_originals=False):
-    generated=EXPORTER.export(identity,["Q"],"synthetic-source",output,"packed",namespace,True,
-                              balanced_originals)
+def compile_case(identity,output,namespace,balanced_originals=False,
+                 original_circuits=False,variables=None,circuit_chunk_nodes=0):
+    generated=EXPORTER.export(identity,variables or ["Q"],"synthetic-source",output,"packed",namespace,True,
+                              balanced_originals,original_circuits,circuit_chunk_nodes)
     path=Path(generated["path"]).resolve()
     run=subprocess.run(["lake","env","lean",str(path)],cwd=ROOT/"lean",capture_output=True,text=True)
     return run,path.read_text()
@@ -87,6 +88,66 @@ def main():
         if balanced_text.split(marker)[0].replace(".BalancedValid.",".Case.")!=\
            balanced_bad_text.split(marker)[0].replace(".BalancedCorrupt.",".Case."):
             raise RuntimeError("Balanced negative regression changed normalized algebra")
+        integral=json.loads(json.dumps(identity))
+        integral["term_integer_scales"]=["1","1"]
+        integral["original_rational_terms"]=copy.deepcopy(integral["terms"])
+        circuit_ok,circuit_text=compile_case(integral,temporary/"circuit-valid",
+            "JonesRec.Recon.SourceScalingRegression.CircuitValid",original_circuits=True)
+        if circuit_ok.returncode:
+            raise RuntimeError(circuit_ok.stdout+circuit_ok.stderr)
+        circuit_audits=re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]",circuit_ok.stdout)
+        if len(circuit_audits)!=4 or any(set(re.findall(r"[A-Za-z_][A-Za-z_0-9.]*",axioms))-
+            {"propext","Classical.choice","Quot.sound"} for name,axioms in circuit_audits):
+            raise RuntimeError("Unexpected or missing original-circuit axiom audit")
+        circuit_bad=copy.deepcopy(integral)
+        circuit_bad["original_rational_terms"][0]["numerator"][0][1]="2"
+        circuit_rejected,circuit_bad_text=compile_case(circuit_bad,temporary/"circuit-corrupt",
+            "JonesRec.Recon.SourceScalingRegression.CircuitCorrupt",original_circuits=True)
+        if circuit_rejected.returncode==0 or "numerator_scaling" not in circuit_rejected.stdout:
+            raise RuntimeError("Original-only circuit corruption was not rejected")
+        if circuit_text.split(marker)[0].replace(".CircuitValid.",".Case.")!=\
+           circuit_bad_text.split(marker)[0].replace(".CircuitCorrupt.",".Case."):
+            raise RuntimeError("Original-circuit negative regression changed normalized algebra")
+        chunked_ok,chunked_text=compile_case(integral,temporary/"chunked-valid",
+            "JonesRec.Recon.SourceScalingRegression.ChunkedValid",original_circuits=True,
+            circuit_chunk_nodes=2)
+        if chunked_ok.returncode:
+            raise RuntimeError(chunked_ok.stdout+chunked_ok.stderr)
+        chunked_audits=re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]",chunked_ok.stdout)
+        if len(chunked_audits)!=4 or any(set(re.findall(r"[A-Za-z_][A-Za-z_0-9.]*",axioms))-
+            {"propext","Classical.choice","Quot.sound"} for name,axioms in chunked_audits):
+            raise RuntimeError("Unexpected or missing chunked-circuit axiom audit")
+        if "_chunk" not in chunked_text:
+            raise RuntimeError("Chunked regression did not exercise named subcircuits")
+        chunked_rejected,_=compile_case(circuit_bad,temporary/"chunked-corrupt",
+            "JonesRec.Recon.SourceScalingRegression.ChunkedCorrupt",original_circuits=True,
+            circuit_chunk_nodes=2)
+        if chunked_rejected.returncode==0 or "numerator_scaling" not in chunked_rejected.stdout:
+            raise RuntimeError("Chunked original-only corruption was not rejected")
+        try:
+            EXPORTER.export(identity,["Q"],"synthetic-source",temporary/"nonintegral-circuit",
+                            "packed",original_circuits=True)
+        except ValueError:
+            pass
+        else:
+            raise RuntimeError("Unsupported nonintegral original-circuit rendering accepted")
+        absent=json.loads(json.dumps(integral))
+        for key in ["denominator","cleared_integer_polynomials"]:
+            polys=[absent[key]] if key=="denominator" else absent[key]
+            for poly in polys:
+                for e,n,d in poly:e.append(0)
+        for terms in [absent["terms"],absent["original_rational_terms"]]:
+            for term in terms:
+                for key in ["numerator","denominator"]:
+                    for e,n,d in term[key]:e.append(0)
+        absent["original_rational_terms"][0]["numerator"][0][0][1]=1
+        absent_rejected,absent_text=compile_case(absent,temporary/"absent-variable-corrupt",
+            "JonesRec.Recon.SourceScalingRegression.AbsentVariableCorrupt",original_circuits=True,
+            variables=["Q","N"])
+        if absent_rejected.returncode==0 or "numerator_scaling" not in absent_rejected.stdout:
+            raise RuntimeError("Original-only absent variable corruption was not rejected")
+        if "Formal variable order: Q, N." not in absent_text:
+            raise RuntimeError("Retained original-only variable was silently dropped")
         invalid=copy.deepcopy(identity);invalid["term_integer_scales"][0]="0"
         try:EXPORTER.export(invalid,["Q"],"synthetic-source",temporary/"invalid","packed")
         except ValueError:pass
@@ -98,6 +159,9 @@ def main():
     print(json.dumps(dict(valid_scaling_kernel_checked=True,original_only_corruption_rejected=True,
         normalized_algebra_unchanged=True,zero_scale_rejected=True,incomplete_source_rejected=True,
         balanced_scaling_kernel_checked=True,balanced_original_only_corruption_rejected=True,
-        valid_imported_axiom_audits=8,source_ann_all_proved=False)))
+        original_circuits_kernel_checked=True,original_circuit_corruption_rejected=True,
+        original_only_absent_variable_corruption_rejected=True,nonintegral_original_circuits_rejected=True,
+        chunked_circuits_kernel_checked=True,chunked_original_only_corruption_rejected=True,
+        valid_imported_axiom_audits=16,source_ann_all_proved=False)))
 
 if __name__=="__main__":main()

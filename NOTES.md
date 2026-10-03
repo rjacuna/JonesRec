@@ -3858,3 +3858,21 @@ Eleven fresh imported headlines use only standard Lean axioms. The guarded
 umbrella build passes9221 jobs; the checkpoint retains source/code digests.
 The complete coupled quotient/boundary/birth cancellation and AhatJ=0 theorem
 remain unfinished. No version tag is added for this partial source checkpoint.
+
+### Literal scalar checks with bounded elaboration (2026-10-03)
+
+The scalar exporter now optionally retains original integral unit-scale
+fractions as literal circuits and splits large literals into typed subcircuits.
+Its variable inventory includes original-only variables. Kernel regressions
+reject changed original coefficients, an added original-only variable, and
+changed chunked source data while the normalized certificate stays fixed.
+Sixteen valid-case axiom audits use only standard Lean axioms.
+
+The joint-born source selects original records61/63/85/87/97/99 with X2=1.
+This is a source-required substitution, with v,N,X1 still symbolic. The small
+immutable source subset retains every original fraction, clearing polynomial,
+common denominator and preproduct guard. An independent parser checks all424
+original polynomials, including named subcircuits; it rejects coefficient,
+substitution and reference mutations even with updated manifest hashes. The
+subset is compared exactly with the immutable full source digest3bc68c58….
+These checks do not establish regularity at the singular index face or AnnAll.
