@@ -1,0 +1,72 @@
+{
+  "scope": "producer parameter-shift arithmetic; no Ann claim",
+  "input": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset1.sobj",
+  "sha256": "f6d33c930374edc3c02e45a78c8b12c03221aa7b5d99c2b0dff289cc08430165",
+  "dimension": 1319,
+  "nonzero": 301,
+  "exact_forward_checks": 12,
+  "exact_inverse_checks": 12,
+  "mutation_rejections": 12,
+  "checks": [
+    {
+      "index": 0,
+      "reference_seconds": 0.00034754100488498807,
+      "sparse_seconds": 2.8333000955171883e-05
+    },
+    {
+      "index": 29,
+      "reference_seconds": 9.508299990557134e-05,
+      "sparse_seconds": 2.5332999939564615e-05
+    },
+    {
+      "index": 72,
+      "reference_seconds": 0.00012029199569951743,
+      "sparse_seconds": 2.5791996449697763e-05
+    },
+    {
+      "index": 113,
+      "reference_seconds": 0.0001564999984111637,
+      "sparse_seconds": 3.0459006666205823e-05
+    },
+    {
+      "index": 159,
+      "reference_seconds": 0.00013870799739379436,
+      "sparse_seconds": 2.9666996852029115e-05
+    },
+    {
+      "index": 192,
+      "reference_seconds": 0.0006565420044353232,
+      "sparse_seconds": 6.583299546036869e-05
+    },
+    {
+      "index": 227,
+      "reference_seconds": 0.00036262500361772254,
+      "sparse_seconds": 5.966699973214418e-05
+    },
+    {
+      "index": 270,
+      "reference_seconds": 0.0001494999960414134,
+      "sparse_seconds": 3.191699943272397e-05
+    },
+    {
+      "index": 310,
+      "reference_seconds": 0.00034908299858216196,
+      "sparse_seconds": 5.179100116947666e-05
+    },
+    {
+      "index": 775,
+      "reference_seconds": 0.0001283329984289594,
+      "sparse_seconds": 3.6666999221779406e-05
+    },
+    {
+      "index": 1242,
+      "reference_seconds": 0.00015941700257826596,
+      "sparse_seconds": 3.441699664108455e-05
+    },
+    {
+      "index": 1318,
+      "reference_seconds": 0.0003392079961486161,
+      "sparse_seconds": 6.683300307486206e-05
+    }
+  ]
+}

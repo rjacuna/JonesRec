@@ -6262,3 +6262,77 @@ insertions, zero-cup vertex, projector absorption, dagger caps and exact
 closed-p811 projected-state pairing. Its first kernel gate is queued behind
 the live offset6 job. Bent vY0 identification and subsequent color-changing
 peripheral transport remain unfinished; these drafts are not passed proofs.
+
+Parameter-shift optimization is being gated separately from pullback arithmetic:
+`monomial_parameter_shift.py` transports exponent pairs for N -> v^s N,
+including negative s by extracting Laurent monomial units. Its self-test and
+`monomial_parameter_shift_replay.py` are queued through the shared watchdog.
+The latter binds the immutable offset-one SHA and checks twelve distributed
+nonzero coordinates against the original substitution, inverse transport and
+coefficient mutations. Neither gate is yet counted as passed; production
+offset6 continues using the original substitution and has not been modified.
+
+The source agent found a compression candidate: paired diagonal A/B entries
+share v^2*N^2/((Z-v^2*N^2)*(v^4*N^2*Z-1)) at two prime points.
+Exact characteristic-zero verification is pending. Sample agreement is not
+a source relation proof or permission to replace the serialized transport.
+
+The root cut draft now includes the explicit inverse zero-cup cast,
+`projected_four_cups_bent_tree` and `actual_p811_bent_pairing`. These connect
+the standard projected cups to wrn(vY n n n 0) composed with Vg n n 0,
+then to the literal cabled p811 closure. The first kernel gate is still
+queued: these are proof drafts, not verified theorems.
+
+The next annular transport must use an actual zero-framed fundamental
+parallel with four negative FULL BUNDLE twists for p811 writhe four.
+Multiplying separate component framing scalars does not remove mutual
+linking. The proposed fusion-channel scalar identity is
+mu_a*mu_b*twist(a,b,c)^2=mu_c. The transport itself remains unproved.
+The preferred longitude acts as -(E+E^-1) on the signed unreduced sequence;
+after quantum-dimension conjugation its reduced lower endpoint omits the
+backward term explicitly because [0]=0. No reduced negative index may be
+silently evaluated. These conventions do not establish raw-Ahat membership.
+
+Offset6 bulk attempt stopped with guard86 after its Y-row stages: family
+physical peak6,581,426,056 bytes, zero swap. Guard a36592f8 and the original
+log are preserved; no offset6 certificate was completed. No unchanged retry
+or cap increase was made. The native born-infinity rank/full-inverse branch
+is a suspected spike, not yet a measured stage attribution. An opt-in
+normalized required-row solve now avoids that inverse and traces its stages.
+Actual cached Mi systems at orders2 and3 passed exact recovery/substitution
+and mutation gates at1,041,401,464-byte peak. Sparse parameter transport
+passed61 generic checks and12 checkpoint-bound forward/inverse/mutation
+checks. Their durable root checkpoint records all log/source hashes; neither
+arithmetic gate is an annihilation proof. A changed production retry remains
+unlaunched pending the small proof gates.
+
+All14 class0 source-row imports were rebuilt one at a time under the guard
+after the parallel umbrella's historical86. The changed umbrella integration
+is queued with those completed imports; its outcome is not yet recorded.
+R3ActualBinding.irreducible_actualcan passed with std3 and root-verified
+source/olean hashes. The historical receipt's actual_irreducibility:false
+flag is stale controller metadata; the explicit theorem proves canonical
+orbit polynomial irreducibility, not the final minimality endpoint.
+
+Root independently bound four new skein receipts: BoundaryDAGActual,
+BoundaryExpression, ColoredBoundaryWord and FusedParallelTrace. All passed
+kernel gates with only standard axioms. These cover local algebra transport,
+actual restricted cable composition and arbitrary-tangle fusion trace; the
+preferred longitude satellite and raw Ahat annihilation remain open.
+
+The source producer verified the complete actual tensor factorization:
+B130/M2 are core tensor I2; M3/T130/A/B are core tensor the same normalized
+existing leaf. The original serialized supports and ordering were checked
+exactly. The agent is reducing the kernel transport gate to the65×22 core
+and Kronecker lift. The revised degree-free R0C0 constant coefficient gate
+also passed in Lean; remaining coefficients and source relations are open.
+
+Root K811FourCupCut now PASSED its repaired kernel gate, guard91a77200,
+with only standard axioms. `projected_four_cups_bent_tree` identifies the
+actual standard [0,0] projected cup state with eqH composed with
+wrn(vY n n n 0) composed with Vg n n 0. `actual_p811_bent_pairing` closes
+that precise state using the literal p811 cable word; the proved framing
+and quantum-dimension normalization already bind its Jones sequence.
+Earlier failed proof logs are retained, and no failed sorryAx artifact is
+counted. The durable four-cup receipt binds source/olean/log/guard hashes.
+Actual preferred-longitude satellite transport and raw Ann remain open.

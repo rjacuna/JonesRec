@@ -41,6 +41,10 @@ def main():
     ap.add_argument('--flat-gcd', action='store_true', help='use exact flattened coefficient gcd arithmetic')
     ap.add_argument('--flat-matrix-action', action='store_true', help='multiply rational rows in a flat three-variable field')
     ap.add_argument('--bulk-lowering', action='store_true', help='construct flat-to-nested coefficients in bulk')
+    ap.add_argument('--normalized-born-solve', action='store_true',
+        help='solve required born infinity rows with normalized exact elimination')
+    ap.add_argument('--sparse-parameter-shift', action='store_true',
+        help='transport N-shift exponents directly instead of polynomial substitution')
     args = ap.parse_args()
     if args.bulk_lowering and not args.flat_matrix_action:
         ap.error('--bulk-lowering requires --flat-matrix-action')
@@ -74,6 +78,13 @@ def main():
     fiber.born = BornFiber.__new__(BornFiber)
     fiber.born.__dict__.update(cached['born_fields'])
     fiber.born.o = fiber
+    def trace(stage, **fields):
+        print(json.dumps(dict(stage=stage, seconds=time.perf_counter()-started,
+            **fields)), flush=True)
+    fiber.stage_trace = trace
+    if args.normalized_born_solve:
+        from normalized_rational_solve import right_solve
+        fiber.born_infinity_solver = right_solve
     F, v, N = fiber.F, fiber.v, fiber.N
     if args.flat_gcd:
         from flat_coefficient_gcd import install_flat_gcd
@@ -97,8 +108,12 @@ def main():
         previous = load(str(previous_path))
         validate_origins(previous['report'], origin)
         inputs.append(origin(previous_path))
-        def shift(f):
-            return F(f.numerator()(v, v*N))/f.denominator()(v, v*N)
+        if args.sparse_parameter_shift:
+            from monomial_parameter_shift import ParameterShift
+            shift = ParameterShift(F)
+        else:
+            def shift(f):
+                return F(f.numerator()(v, v*N))/f.denominator()(v, v*N)
         seed = previous['row'].apply_map(shift).change_ring(F)
         del previous  # The previous source recipes are not needed by this step.
     row, recipe = fiber.pullback(seed)
@@ -121,6 +136,8 @@ def main():
         coefficient_gcd_backend='flat' if args.flat_gcd else 'default',
         matrix_action_backend='flat' if args.flat_matrix_action else 'default',
         bulk_coefficient_lowering=args.bulk_lowering,
+        born_infinity_solver='normalized_required_row' if args.normalized_born_solve else 'full_inverse',
+        parameter_shift_backend='sparse_monomial' if args.sparse_parameter_shift else 'polynomial_substitution',
         scalar_unit_backend='monic_denominator' if args.flat_matrix_action else 'default',
         ann_all_proved=False, inputs=inputs+[origin(modular_path)],
         seconds=time.perf_counter()-started)

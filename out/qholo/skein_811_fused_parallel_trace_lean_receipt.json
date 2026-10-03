@@ -1,0 +1,38 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.FusedParallelTrace"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.44f64d57-a284-41ea-803f-aff235f5b040.status.json",
+  "guard_status_data": {
+    "guardian_pid": 93339,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 969885784,
+    "physical_footprint_bytes": 0,
+    "pid": 93338,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791052952.022048
+  },
+  "individual_lean_exit": 0,
+  "log": "/tmp/skein_811_fused_parallel_trace.log",
+  "oleans": [
+    {
+      "bytes": 178240,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/FusedParallelTrace.olean",
+      "sha256": "60424baf667097d9db6df331bd04e94e0078d0871bdaf4b6f6234a377679d09e"
+    }
+  ],
+  "schema": "skein-811-fused_parallel_trace-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 3165,
+      "path": "lean/JonesRec/Skein/FusedParallelTrace.lean",
+      "sha256": "6775189081125d1e7ffecfb06029d35a420340665528503d820966470ef05408"
+    }
+  ],
+  "standard_axioms_only": true
+}

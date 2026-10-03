@@ -1,0 +1,38 @@
+{
+  "batch_exit": 0,
+  "checked_modules": [
+    "JonesRec.Skein.ColoredBoundaryWord"
+  ],
+  "explicit_annihilation_claim": false,
+  "guard_status": "out/memory_guard.jsonl.bcf82d12-64db-45d0-84be-96367459a5c2.status.json",
+  "guard_status_data": {
+    "guardian_pid": 96125,
+    "max_bytes": 6442450944,
+    "peak_footprint_bytes": 971033912,
+    "physical_footprint_bytes": 0,
+    "pid": 96124,
+    "pressure_level": 1,
+    "processes": [],
+    "state": "finished",
+    "swap_growth_bytes": 0,
+    "updated_at": 1791053085.99691
+  },
+  "individual_lean_exit": 0,
+  "log": "/tmp/skein_811_colored_boundary_word_repaired.log",
+  "oleans": [
+    {
+      "bytes": 277416,
+      "path": "lean/.lake/build/lib/lean/JonesRec/Skein/ColoredBoundaryWord.olean",
+      "sha256": "472cdbe98fab621658bd04dfd1e2cdeae63e6b57aff093d7a46b81d6550c00b1"
+    }
+  ],
+  "schema": "skein-811-colored_boundary_word-lean-receipt-v1",
+  "sources": [
+    {
+      "bytes": 5317,
+      "path": "lean/JonesRec/Skein/ColoredBoundaryWord.lean",
+      "sha256": "fa2c3a3576a48aafa82315e54a040e8ecf2c57c858ec549594facf8df3c40cfe"
+    }
+  ],
+  "standard_axioms_only": true
+}

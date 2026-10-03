@@ -76,11 +76,22 @@ class BornFiber:
             polys=[f.numerator().quo_rem(f.denominator())[0] for f in remaining];order=max(a.degree() for a in polys)
             if order<=1:break
             if order>3:raise ArithmeticError('born3 pullback polynomial order exceeds3')
-            if order not in self.infinity_inverse:
+            target=vector(F,[a[order] for a in polys])
+            solver=getattr(self.o,'born_infinity_solver',None)
+            trace=getattr(self.o,'stage_trace',None)
+            if trace is not None:trace('born_infinity_solve_begin',order=order)
+            if solver is not None:
+                # Solve only the required row, with an independent exact
+                # substitution. Do not materialize an unused full inverse.
                 A=q**order*self.Mi-matrix.identity(F,11)
-                if A.rank()!=11:raise ArithmeticError('born3 pullback infinity resonance needs a genuine additional moment')
-                self.infinity_inverse[order]=A.inverse()
-            weights=self.o.row_multiply(vector(F,[a[order] for a in polys]),self.infinity_inverse[order])
+                weights=solver(target,A)
+            else:
+                if order not in self.infinity_inverse:
+                    A=q**order*self.Mi-matrix.identity(F,11)
+                    if A.rank()!=11:raise ArithmeticError('born3 pullback infinity resonance needs a genuine additional moment')
+                    self.infinity_inverse[order]=A.inverse()
+                weights=self.o.row_multiply(target,self.infinity_inverse[order])
+            if trace is not None:trace('born_infinity_solve_complete',order=order)
             piece=weights.change_ring(K)*(Y**order-self.x0**order);flux=self.o.row_combine(flux,piece);remaining=self.o.row_combine(remaining,self.delta(piece),subtract=True)
         grouped=[]
         for f in remaining:
@@ -248,7 +259,10 @@ class ActualFiber:
         for j,h in enumerate(b.next_shapes):new_born_weight+=incoming[1242+11*j:1242+11*(j+1)].change_ring(KY)*h
         old_box=self.row_combine(old_box,self.row_multiply(new_born_weight,b.C))
         old_terminal=self.row_combine(old_terminal,self.row_multiply(new_born_weight.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F),b.D))
+        trace=getattr(self,'stage_trace',None)
+        if trace is not None:trace('born_reduce_begin')
         birth_coeff,birth_flux,birth_lower,birth_upper=b.reduce(old_box)
+        if trace is not None:trace('born_reduce_complete')
         old_lower=self.row_combine(self.row_combine(old_lower,birth_lower),self.row_multiply(incoming[1297:1308],b.C0))
         old_terminal=self.row_combine(self.row_combine(old_terminal,birth_upper),self.row_multiply(incoming[1308:],b.D))
         lower=self.row_combine(lower,self.row_multiply(incoming[1068:1242],self.C0))
