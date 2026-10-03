@@ -5928,3 +5928,15 @@ failed/stopped arithmetic logs and writing shards remain preserved.
 Minimality remains8/87: the small order1 class0 monolithic check hit guard86;
 the agent is changing to serial split elaboration, preserving its output.
 Versions unchanged; final annihilation and minimality remain open.
+
+Verified umbrella integration of EncirclingEvaluation/Projector completed
+10020 jobs (/tmp/811_encircling_umbrella_integration.log); standard-axiom
+audits included. Root rehashed all four canonical primitive source hashes
+and the successful canonical build log against its durable receipt.
+
+Char0 source208→224 completed16 pivot computations in31.6s but guard86
+terminated checkpoint save/replay at6,456,564,384 physical footprint bytes,
+zero swap growth. Preserved step224_literal_writing.sobj (2.8MB) and guard
+status d93bd1a0-53dc-4cd6-b97d-bcabb45801e4. Saved frontier remains208.
+Queued smaller208→212 batch (count4, distinct log and destination) through
+the same guard; no cap increase and no unchanged batch retry.

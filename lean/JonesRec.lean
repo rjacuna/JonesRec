@@ -51,6 +51,8 @@ import JonesRec.TL.SixJTensor
 import JonesRec.Skein.EncirclingScalar
 import JonesRec.Skein.ColoredHopf
 import JonesRec.Skein.FusionVacuumSupport
+import JonesRec.Skein.EncirclingEvaluation
+import JonesRec.Skein.EncirclingProjector
 import JonesRec.TL.KLArith
 import JonesRec.TL.Crossing
 import JonesRec.TL.Braid
