@@ -15,7 +15,7 @@ from sage.rings.rational import Rational
 
 def atomic_literal_save(path, payload):
     from pathlib import Path
-    from sage.all import save, load
+    from streaming_sage_pickle import save, load
     path=Path(path)
     temporary=path.with_name(path.stem+'_literal_writing.sobj')
     if path.exists() or temporary.exists():
@@ -55,6 +55,8 @@ def self_test():
     payload = dict(rows={0:{1:f}}, history=[(0, f)], polynomial=(y-f)**3,
         nested=Y.fraction_field()(y-f)/(y+f),
         matrix=matrix(F, [[f,0],[0,1/f]]), vector=vector(F, [f,0,1/f]))
+    from random import Random
+    payload['binary_frames']=Random(17).randbytes(150000)
     restored = loads(dumps(payload))
     assert literal_equal(payload, restored)
     restored['rows'][0][1] += 1
@@ -72,6 +74,10 @@ def self_test():
     from sage.all import load
     rejections=0
     with TemporaryDirectory() as folder:
+        legacy=Path(folder)/'legacy.sobj'
+        legacy.write_bytes(dumps(payload))
+        from streaming_sage_pickle import load as streaming_load
+        assert literal_equal(streaming_load(legacy),payload)
         destination=Path(folder)/'certificate.sobj'
         atomic_literal_save(destination,payload)
         assert literal_equal(load(str(destination)),payload)

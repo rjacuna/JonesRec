@@ -16,6 +16,7 @@ from sage.all import QQ, PolynomialRing, load, vector
 from certificate_811_integrated_augmented_pullback import OriginalData, ActualFiber, BornFiber
 from certificate_811_integrated_augmented_source_relations import origin
 from literal_serialization_equal import atomic_literal_save
+from streaming_sage_pickle import load
 from monic_fraction_units import normalize_fraction_units
 from certificate_811_target_source_sparse_solve import validate_origins
 
@@ -76,8 +77,10 @@ def main():
         install_flat_gcd(F)
     if args.flat_matrix_action:
         from flat_rational_matrix_action import FlatRowAction
+        from normalized_rational_solve import NormalizedRowAction
         fiber.row_multipliers = {fiber.K: FlatRowAction(fiber.K, trace=True),
-            fiber.born.K: FlatRowAction(fiber.born.K, trace=True)}
+            fiber.born.K: FlatRowAction(fiber.born.K, trace=True),
+            F: NormalizedRowAction(F)}
     inputs = [origin(CACHE)]
     if args.step == 1:
         seed = vector(F, 1319)

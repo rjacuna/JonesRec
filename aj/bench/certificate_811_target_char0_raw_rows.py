@@ -16,6 +16,7 @@ from sage.all import QQ, PolynomialRing, load, vector
 from certificate_811_integrated_augmented_source_relations import origin
 from monic_fraction_units import normalize_fraction_units
 from literal_serialization_equal import atomic_literal_save
+from streaming_sage_pickle import load
 from certificate_811_target_source_sparse_solve import validate_origins
 from certificate_811_target_char0_pullback import row_path, preserve
 

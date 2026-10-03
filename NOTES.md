@@ -6132,3 +6132,14 @@ all-color meridian convention Q=A^4 M^-2 accounts for J(n+1); geometric
 longitude remains symmetrized color-shift action, not assumed equal to E.
 Physical half-twist/DAG binding and preferred-longitude framing still open.
 Versions unchanged; rawAhat Ann and minimality still unproved.
+
+Changed save representation verified: SagePickler protocol4 streams zlib
+chunks directly to file; reload spools expanded pickle to temporary disk
+and feeds SageUnpickler, avoiding simultaneous full expanded byte buffers.
+Guarded roundtrip/mutation/immutable-save tests passed, including150KB
+incompressible multiple frames and legacy Sage protocol2 compatibility.
+Saved offset1 exact arithmetic replay covered1319+370 coordinates. Existing
+zero-byte failed offset5 shard/log remain untouched. A changed one-step
+retry may now use normalized scalar/flat accumulation and streaming IO;
+no cap increase or unchanged retry. Durably bound test sources/logs in
+normalized_arithmetic_streaming_checkpoint.json.

@@ -88,7 +88,12 @@ class FlatRowAction:
         report('flat_matrix_bound')
         converted = vector(self.G, [self.to_flat(f) for f in row])
         report('flat_row_bound')
-        result = converted*cached[1]
+        # Sage's sparse matrix product adds fractions without removing scalar
+        # units between summands. Normalize every accumulated coefficient.
+        result = [self.G.zero() for _ in range(original.ncols())]
+        for (i,j), coefficient in cached[1].dict().items():
+            if converted[i]:
+                result[j] = self.normalize_flat(result[j]+converted[i]*coefficient)
         report('flat_row_product')
         answer = vector(self.K, [self.from_flat(f) for f in result])
         report('flat_row_restored')

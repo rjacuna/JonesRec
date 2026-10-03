@@ -80,7 +80,7 @@ class BornFiber:
                 A=q**order*self.Mi-matrix.identity(F,11)
                 if A.rank()!=11:raise ArithmeticError('born3 pullback infinity resonance needs a genuine additional moment')
                 self.infinity_inverse[order]=A.inverse()
-            weights=vector(F,[a[order] for a in polys])*self.infinity_inverse[order]
+            weights=self.o.row_multiply(vector(F,[a[order] for a in polys]),self.infinity_inverse[order])
             piece=weights.change_ring(K)*(Y**order-self.x0**order);flux=self.o.row_combine(flux,piece);remaining=self.o.row_combine(remaining,self.delta(piece),subtract=True)
         grouped=[]
         for f in remaining:
@@ -178,9 +178,9 @@ class ActualFiber:
         return order,self.F(f.numerator()(z))/den(z) if order else self.F(0)
     def image(self,A,lead):
         rows=list(A.transpose().pivots());cols=list(A.pivots());out=vector(self.F,A.nrows())
-        weights=vector(self.F,[lead[j] for j in cols])*A.matrix_from_rows_and_columns(rows,cols).inverse()
+        weights=self.row_multiply(vector(self.F,[lead[j] for j in cols]),A.matrix_from_rows_and_columns(rows,cols).inverse())
         for i,w in zip(rows,weights):out[i]=w
-        if out*A!=lead:raise ArithmeticError('augmented source residue is outside the original source image')
+        if not self.row_equal(self.row_multiply(out,A),lead):raise ArithmeticError('augmented source residue is outside the original source image')
         return out
     def weighted(self,coeff,new=False):
         K=self.K;shapes=self.next_shapes if new else self.shapes
@@ -213,7 +213,7 @@ class ActualFiber:
                 A=self.M.apply_map(lambda f:self.at(f,F(0))).change_ring(F)/q**order-matrix.identity(F,174)
                 if A.rank()!=174:raise ArithmeticError('higher zero pullback has an unretained resonance')
                 self.zero_inverse[order]=A.inverse()
-            weights=vector(F,[b if a==order else 0 for a,b in parts])*self.zero_inverse[order]
+            weights=self.row_multiply(vector(F,[b if a==order else 0 for a,b in parts]),self.zero_inverse[order])
             piece=weights.change_ring(K)*(K(1)/Z**order-1/self.x0**order);flux=self.row_combine(flux,piece);remaining=self.row_combine(remaining,self.delta(piece),subtract=True)
         grouped=[]
         for f in remaining:
@@ -224,9 +224,9 @@ class ActualFiber:
                 self.at((f-K(frame2)/(Z-self.u)**2)*(Z-self.u),self.u),frame2,self.at(f*Z,F(0)),self.at(f*(Z-self.x0),self.x0)]
             if f!=sum((K(c)*h for c,h in zip(cs,self.shapes)),K(0)):raise ArithmeticError('augmented pullback outside the original eight-shape chart')
             grouped.append(cs)
-        raw=vector(F,[cs[j] for j in range(8) for cs in grouped]);fw=vector(F,[raw[5*174+i] for i in self.frame_cols])*self.frame_inverse
-        tw=vector(F,[raw[7*174+i] for i in self.future_cols])*self.future_inverse
-        if fw*self.frame_old!=raw[5*174:6*174] or tw*self.future_old!=raw[7*174:8*174]:raise ArithmeticError('augmented pullback outside the retained frame/future source images')
+        raw=vector(F,[cs[j] for j in range(8) for cs in grouped]);fw=self.row_multiply(vector(F,[raw[5*174+i] for i in self.frame_cols]),self.frame_inverse)
+        tw=self.row_multiply(vector(F,[raw[7*174+i] for i in self.future_cols]),self.future_inverse)
+        if not self.row_equal(self.row_multiply(fw,self.frame_old),raw[5*174:6*174]) or not self.row_equal(self.row_multiply(tw,self.future_old),raw[7*174:8*174]):raise ArithmeticError('augmented pullback outside the retained frame/future source images')
         coeff=vector(F,list(raw[:870])+list(raw[6*174:7*174])+list(fw)+list(tw))
         if not self.row_equal(row,self.row_combine(self.delta(flux),self.weighted(coeff))):raise ArithmeticError('original augmented pullback row coefficient identity fails')
         if any(self.at(f,self.x0) for f in flux):raise ArithmeticError('augmented pullback loses original future normalization')
@@ -239,19 +239,19 @@ class ActualFiber:
         coeff,flux,lower,upper=self.reduce(literal);created=weighted.apply_map(lambda f:self.at(f,self.q*e)).change_ring(F)
         created_box=self.row_multiply(self.row_multiply(created[:130].change_ring(KY),self.Bnext),self.Enext)
         old_box=self.row_combine(self.row_multiply(created_box,b.C),self.row_multiply(self.row_multiply(upper[:130].change_ring(KY),self.B),self.E))
-        old_lower=created[130:162]*self.Elnext.apply_map(lambda f:b.at(f,F(1))).change_ring(F)*b.C0
-        old_lower+=upper[130:162]*self.El.apply_map(lambda f:b.at(f,F(1))).change_ring(F)
+        old_lower=self.row_multiply(self.row_multiply(created[130:162],self.Elnext.apply_map(lambda f:b.at(f,F(1))).change_ring(F)),b.C0)
+        old_lower=self.row_combine(old_lower,self.row_multiply(upper[130:162],self.El.apply_map(lambda f:b.at(f,F(1))).change_ring(F)))
         born_top=created_box.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F)
-        born_top+=created[162:]*self.Eunext.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F)
-        old_terminal=born_top*b.D+upper[162:]*self.Eu.apply_map(lambda f:b.at(f,e)).change_ring(F)
+        born_top=self.row_combine(born_top,self.row_multiply(created[162:],self.Eunext.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F)))
+        old_terminal=self.row_combine(self.row_multiply(born_top,b.D),self.row_multiply(upper[162:],self.Eu.apply_map(lambda f:b.at(f,e)).change_ring(F)))
         new_born_weight=vector(KY,11)
         for j,h in enumerate(b.next_shapes):new_born_weight+=incoming[1242+11*j:1242+11*(j+1)].change_ring(KY)*h
         old_box=self.row_combine(old_box,self.row_multiply(new_born_weight,b.C))
-        old_terminal+=new_born_weight.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F)*b.D
+        old_terminal=self.row_combine(old_terminal,self.row_multiply(new_born_weight.apply_map(lambda f:b.at(f,self.q*e)).change_ring(F),b.D))
         birth_coeff,birth_flux,birth_lower,birth_upper=b.reduce(old_box)
-        old_lower+=birth_lower+incoming[1297:1308]*b.C0
-        old_terminal+=birth_upper+incoming[1308:]*b.D
-        lower+=incoming[1068:1242]*self.C0
+        old_lower=self.row_combine(self.row_combine(old_lower,birth_lower),self.row_multiply(incoming[1297:1308],b.C0))
+        old_terminal=self.row_combine(self.row_combine(old_terminal,birth_upper),self.row_multiply(incoming[1308:],b.D))
+        lower=self.row_combine(lower,self.row_multiply(incoming[1068:1242],self.C0))
         outgoing=vector(F,list(coeff)+list(lower)+list(birth_coeff)+list(old_lower)+list(old_terminal))
         return outgoing,dict(original_new_third_row174=literal,original_third_flux174=flux,
             original_combined_old_born3_box11=old_box,original_born3_flux11=birth_flux,

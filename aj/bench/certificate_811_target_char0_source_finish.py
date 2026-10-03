@@ -16,6 +16,8 @@ from certificate_811_integrated_augmented_source_relations import origin
 from certificate_811_target_source_sparse_solve import solve_from_history, validate_origins
 from monic_fraction_units import normalize_fraction_units
 from literal_serialization_equal import atomic_literal_save
+from streaming_sage_pickle import load
+from normalized_rational_solve import right_solve
 
 OUT = ROOT / 'out/holonomic_source/parallel_811'
 SOURCE = OUT / 'actual_raw9_symbolic_source_projection_minor_char0.sobj'
@@ -134,7 +136,7 @@ def close(started):
     if len(columns) != 2:
         raise ArithmeticError('expected two independent residual directions')
     minor = matrix(F, [[row[j] for j in columns] for row in rows[:2]])
-    a, b = vector(F, [rows[2][j] for j in columns])*minor.inverse()
+    a, b = right_solve(vector(F, [rows[2][j] for j in columns]),minor)
     a,b=map(normalize_fraction_units,[a,b])
     remainder = row_difference(row_difference(rows[2],a*rows[0]),b*rows[1])
     if any(remainder):

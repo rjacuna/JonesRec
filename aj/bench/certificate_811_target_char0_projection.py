@@ -16,6 +16,8 @@ from sage.all import load, matrix, vector
 from certificate_811_integrated_augmented_source_relations import origin
 from monic_fraction_units import normalize_fraction_units as norm
 from literal_serialization_equal import atomic_literal_save
+from streaming_sage_pickle import load
+from normalized_rational_solve import right_solve
 from certificate_811_target_source_sparse_solve import validate_origins
 
 OUT = ROOT/'out/holonomic_source/parallel_811'
@@ -59,10 +61,7 @@ def main():
     target = vector(F, [norm(rows[-1][j]/scalars[-1]) for j in columns])
     print(json.dumps(dict(stage='char0_normalized_seven_direction_solve',
         offset=args.offset, seconds=time.perf_counter()-started)), flush=True)
-    inverse = B.inverse().apply_map(norm)
-    if B*inverse != matrix.identity(F,7):
-        raise ArithmeticError('exact source-free minor inverse failed')
-    normalized = target*inverse
+    normalized = right_solve(target,B)
     weights = vector(F, [norm(scalars[-1]*normalized[i]/scalars[i]) for i in range(7)])
     residual = rows[-1]
     for weight,row in zip(weights,rows[:7]):
