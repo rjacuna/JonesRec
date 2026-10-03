@@ -2,6 +2,7 @@ import JonesRec.Ore.Check.Ann.A811StoredSourceAction
 import JonesRec.Holonomic.ActualMomentSource811
 import JonesRec.Holonomic.LowerSelectedFormalRelations811
 import JonesRec.Holonomic.VerifiedSourceRelations811
+import JonesRec.Holonomic.ProjectedCertificate811
 
 /-!
 # UNVERIFIED draft: unchanged raw Ahat annihilates the actual 8_11 Jones sequence
@@ -275,6 +276,44 @@ theorem assemble_ann_all (c : CertificateData)
     exact congrFun (invariant_zero c hstep hrelations hclosure hinitial n hn) c.targetInvariant
   · exact hprefix n (by omega)
 
+/-- The full reference certificate embeds in the smaller projected interface.
+Future certificates can instead supply selected pullbacks directly, without
+constructing `sourceStep`. This definition contains coefficient data only. -/
+def projectedData (c : CertificateData) : ProjectedCertificate811.Data where
+  frameRows := c.frameRows
+  futureRows := c.futureRows
+  firstIndex := c.firstIndex
+  invariantCount := c.invariantCount
+  relationCount := c.relationCount
+  targetInvariant := c.targetInvariant
+  invariantRows := c.invariantRows
+  pullbackRows := fun n => c.invariantRows (n+1) * c.sourceStep n
+  relations := c.relations
+  invariantStep := c.invariantStep
+  relationCombination := c.relationCombination
+  targetRow := rawTargetRow c
+
+/-- Compatibility check: the projected assembly proves exactly the same raw
+all-index conclusion from the reference certificate's independent obligations.
+No extra assumption or admitted leaf is introduced. -/
+theorem projected_assemble_ann_all (c : CertificateData)
+    (hstep : SourceTransport c) (hrelations : SourceRelations c)
+    (hclosure : RowClosure c) (htarget : TargetInclusion c)
+    (hinitial : InitialInvariants c) (hprefix : PrefixChecks c) :
+    ∀ n : ℕ, A811StoredOperator.action A811StoredBraidAction.formalQ
+      A811StoredBraidAction.braidSequence n = 0 := by
+  apply ProjectedCertificate811.assemble_ann_all (projectedData c)
+  · intro n hn
+    change c.invariantRows (n+1) *ᵥ actualSource1319 c (n+1) =
+      (c.invariantRows (n+1) * c.sourceStep n) *ᵥ actualSource1319 c n
+    rw [hstep n hn, Matrix.mulVec_mulVec]
+  · exact hclosure
+  · exact hrelations
+  · exact finite_action_raw_row c hstep
+  · exact htarget
+  · exact hinitial
+  · exact hprefix
+
 /-! Unfinished concrete certificate leaves. Replace these seven holes with
 literal data and source-derived proofs; do not hide them in an Ann assumption.
 Each hole has a separate declaration for dependency and signature review. -/
@@ -337,6 +376,7 @@ standard axioms. The concrete draft must honestly report `sorryAx`. -/
 #print axioms finite_action_raw_row
 #print axioms invariant_zero
 #print axioms assemble_ann_all
+#print axioms projected_assemble_ann_all
 #print axioms raw_ahat_ann_all
 
 end

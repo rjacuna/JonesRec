@@ -4454,6 +4454,39 @@ checkpoint, audit and watchdog evidence. This closes identification of the
 stored Et table with the actual terminal face, not the color boundary or final
 Ann theorem. No release/version increment is made.
 
+Projected assembly checkpoint: ProjectedCertificate811 contains pure literal
+row data, selected pullbacks and an independently checked raw readout, with
+no full1319x1319 source transport table. Its simultaneous induction and final
+assembly have standard-only dependencies and preserve the exact unchanged
+stored order13 operator on the actual braid sequence at every natural index.
+raw_readout_from_shifted_sources assembles the original14 coefficients from
+independently proved shifted physical finite sums. The already proved45source
+relations are directly available. The reference draft embeds into this
+interface with a proved compatibility theorem; it still has its same seven
+admitted leaves. The projected interface is not a found literal certificate.
+Its source/face identities, row closure, raw readout, initial and prefix
+checks still require independent proofs. No residual recurrence is assumed.
+Build9232jobs, fresh4signature/axiom audits, draft10clean conditional audits,
+and umbrella9879jobs pass; scoped peak1328170768B/swap0. See
+8_11_projected_certificate_kernel_checkpoint.json.
+
+The independent reviewer confirms soundness and unchanged target. Actual
+computational savings require producing selected pullbacks directly, rather
+than instantiating the reference embedding through its full sourceStep.
+ActualFiber.pullback already retains the174integrand, third-index flux,
+old born3box and its flux, plus the1319readout. Next discriminating experiment
+after the raw16probe: export one complete raw-target pullback recipe with
+all genuine faces at two adjacent valid colors, independently replay it and
+identify its exact required Lean source lemmas before generic reconstruction.
+
+Boundary lesson: edgeWeight uses qfac(n-k) with natural subtraction, so
+its value at k=n+1 does not vanish. The primitive numerator factor
+Y-v^2*N^2 does not imply zero of the actual regularized telescoping endpoint.
+The interior identity with futureEdgeWeight is valid only for k<=n, and
+the next endpoint requires actual channel support/finite-source identities.
+The boundary worker is proving those identities while the solver pins the
+nonzero future gauge and remaining quotient coefficients explicitly.
+
 Further source progress: LowerDoubleBoxSymmetry811 proves the genuine
 k3=0 weighted-state swap and arbitrary-weight double-box symmetry from
 the defining channel sources. The two positive channels coincide on that
