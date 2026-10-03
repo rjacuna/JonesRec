@@ -1,0 +1,99 @@
+{
+  "schema": "JonesRec.terminal_first_child_lower_original_kernel_checkpoint.v1",
+  "modules": [
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstChildBinding811.lean",
+      "sha256": "95818cae110f629c24b561c7417bf9647bbf5dac9403f2ed9c65c07ee7bd5a17"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/TerminalFirstLowerBinding811.lean",
+      "sha256": "03289a89938861825288f4224463d8541db12c23ef0c7f3e783b94e28d77d2aa"
+    }
+  ],
+  "literal_source": {
+    "path": "out/holonomic_source/parallel_811/actual_integrated_terminal_two_first_cleared_recipe_char0.json",
+    "sha256": "0f86b5d1ab0195b1c60bb20293b79edd119caf2c3a31ef5dc59a37c1634c93e4",
+    "recipe_checkpoint": "40fc341"
+  },
+  "fresh_import_headlines": [
+    "JonesRec.Holonomic.TerminalFirstChildBinding811.child_binding",
+    "JonesRec.Holonomic.TerminalFirstLowerBinding811.lower_binding"
+  ],
+  "fresh_standard_axiom_count": 2,
+  "guarded_checks": [
+    {
+      "state": "finished",
+      "pid": 65992,
+      "guardian_pid": 65993,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1843109904,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791016376.0183418,
+      "log_path": "/tmp/terminal_first_child_no_goals_build.log",
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.b2cf0625-1c07-4a23-ab99-aef349a9452b.status.json",
+      "exit_code": 0
+    },
+    {
+      "state": "finished",
+      "pid": 66153,
+      "guardian_pid": 66154,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1533322696,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791016465.20404,
+      "log_path": "/tmp/terminal_first_lower_build.log",
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d142aee6-0dbe-4920-99a4-985e13277061.status.json",
+      "exit_code": 0
+    },
+    {
+      "state": "finished",
+      "pid": 67028,
+      "guardian_pid": 67029,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 972348832,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791016626.8669,
+      "log_path": "/tmp/terminal_first_child_lower_fresh.log",
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.ee5725d4-c37d-425d-8d0e-e3e74a24cb2f.status.json",
+      "exit_code": 0
+    }
+  ],
+  "child_hypotheses": [
+    "Field",
+    "TerminalFirstRecipes811.Regular v N (N^2)"
+  ],
+  "lower_hypotheses": [
+    "Field",
+    "TerminalFirstRecipes811.Regular v N 1"
+  ],
+  "child_comparison": "G[r,7] = -c[r,3](N^2)*Q(v,v*N)^2*Q(v,v^2*N^2)",
+  "lower_comparison": "b[r](1) vecMul actualLowerMatrix4 = 0",
+  "imported_original_fraction_ids": [
+    0,
+    1,
+    2,
+    3,
+    11,
+    24,
+    25,
+    29,
+    68,
+    70
+  ],
+  "new_original_polynomial_literals": false,
+  "independent_original_recipe_readback": "142 components,20 atoms,71 signed denominator products,148 pointers checked in40fc341",
+  "raw_weighted_endpoint_evaluated": false,
+  "source_zero_assumption": false,
+  "two_complete_finite_constraints_proved": false,
+  "ann_all_proved": false,
+  "peak_scoped_footprint_bytes": 1843109904
+}

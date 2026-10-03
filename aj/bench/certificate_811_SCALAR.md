@@ -1922,3 +1922,30 @@ all-natural guards and the actual complete finite constraints remain open.
 The new generic symmetry coefficient/source bindings, full actual color
 transition, target invariant collection, initial values and singular-start
 certificates are not concluded. All-index annihilation remains unproved.
+
+## Original terminal first-axis child and lower coefficients
+
+`TerminalFirstChildBinding811.child_binding` identifies both original
+scalar child coefficients with the canceled divided flux at the first
+endpoint times the actual joint-top quantum normalization. The proof uses
+the imported original fraction IDs11/29/68/70 and exact numerator cross
+products. Its hypotheses are Field and the original Regular record at
+X=N^2; no raw weighted first matrix is evaluated there.
+
+`TerminalFirstLowerBinding811.lower_binding` proves that both original
+physical flux rows at X=1 contract to zero against the actual lower4x2
+source matrix. Three exact original fraction-pair identities bind the
+negative channel ratio before contraction. The hypotheses are Field and
+the original Regular record at X=1, with no source-zero premise.
+
+Both new modules reuse the immutable71 imported original circuits; they
+introduce no copied polynomial literals. Separate fresh imports verified
+both public signatures and printed only propext, Classical.choice and
+Quot.sound. All scoped checks used the default shared watchdog, peaked
+at1,843,109,904 physical-footprint bytes and added no swap. The checkpoint
+fixture is fixtures/8_11_terminal_first_child_lower_original_kernel_checkpoint.json.
+
+The actual first-source contractions and all-natural denominator guards
+are already checked separately. The interior shifted-flux/local-delta/
+volume coefficient comparisons and the complete two finite constraints
+remain open; this child/lower checkpoint does not establish AnnAll.
