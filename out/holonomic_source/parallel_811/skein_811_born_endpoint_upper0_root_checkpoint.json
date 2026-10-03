@@ -1,0 +1,58 @@
+{
+  "schema": "811.actual.born.endpoint.upper0.root.checkpoint.v1",
+  "files": {
+    "lean/JonesRec/Skein/K811PhysicalBornEndpoint.lean": "58ab0089c7ff3eb23b7d404c0a9028ec017c5e0164fc12590daf2a63c516364b",
+    "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalBornEndpoint.olean": "e92c75a2c030ba8e4b6e7f746d5c60d2a27afc5ae4e97b5ab636c73efbee389a",
+    "out/holonomic_source/parallel_811/811_born_endpoint_root_checked.log": "1f2d8639acba88895b82e96e85c3a78edcc026ff65f60560897c3267e5b5872c",
+    "lean/JonesRec/Skein/K811PhysicalBornUpperCoefficient0.lean": "8bff9d36cb5cfcc0d1d9a69bbb1e3e2846f7866d84e17ac5da0b3b8c36a17b5d",
+    "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalBornUpperCoefficient0.olean": "acc6d6d2594165eae33ec9800726847023ee7660484198b961cc309ab035333b",
+    "out/holonomic_source/parallel_811/811_born_upper_coefficient0_root_checked2.log": "3d86d4bb7eab9066d088f01faf29504a8e3879b19670391ab81dc77cf6d2b145",
+    "lean/JonesRec/Holonomic/PhysicalReductionOffset1BornDiagonalEntry811.lean": "8a61f299566eca99e2bd202adc9305c452d9b8785bd585e459630868f957d655",
+    "lean/.lake/build/lib/lean/JonesRec/Holonomic/PhysicalReductionOffset1BornDiagonalEntry811.olean": "05e7648b8110a8ba0f8e930db3b642e94419a08fb0ceeb6d452512d4d9e743a8",
+    "out/holonomic_source/parallel_811/811_born_original_D00_binding_gate.log": "54cbad427ebdc95629c5813bf3f1fddcfb371cf2196b7119d7c3bd3c50663044"
+  },
+  "guards": [
+    {
+      "state": "finished",
+      "pid": 22836,
+      "guardian_pid": 22837,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 935854448,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791065143.39044
+    },
+    {
+      "state": "finished",
+      "pid": 24175,
+      "guardian_pid": 24177,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1115522064,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791065234.838921
+    },
+    {
+      "state": "finished",
+      "pid": 22694,
+      "guardian_pid": 22695,
+      "physical_footprint_bytes": 0,
+      "peak_footprint_bytes": 1110540992,
+      "max_bytes": 6442450944,
+      "pressure_level": 1,
+      "swap_growth_bytes": 0,
+      "processes": [],
+      "updated_at": 1791065133.252523
+    }
+  ],
+  "actual_source_endpoints": 4,
+  "unconditional_literal_D00": true,
+  "standard_axioms_only": true,
+  "full11_upper_coefficient_binding_complete": false,
+  "source_reduce_complete": false,
+  "ann_all_proved": false
+}

@@ -7328,3 +7328,18 @@ receipt/compiled-output/log files. Each balance uses literal actual Factor.A2
 coefficients and saved shifted rows plus actual divisor-bank binding. Last
 three balances and full A orbit window remain pending; this checkpoint does
 not certify full SysFacts or minimality.
+
+Endpoint audit correction: the physical signed D11 diagonal readout was
+already proved by BornDiagonalLiteral811.actual_source_row and used in
+PhysicalBornColorDecomposition811. Root now connects the new oldbox readout
+to actualCoupled174 at next color and the created endpoint to that original
+signed diagonal row acting on the actual old terminal born3Source. Thus
+geometric diagonal source transport is not missing; saved reduction
+coefficient aliases to that readout remain the specific obligation.
+
+Saved upper DAG node2 unconditionally equals original D00. Combined with
+the original-guarded upper circuit zero identity and created-tail alias,
+root kernel proves node5 equals the actual originalDiagonalRow slot0 at all
+natural indices. This is an actual upper coefficient binding, not full11
+upper/source closure. Five endpoints across three modules pass standard
+axioms only, with finished guarded compiled outputs and root hash audit.
