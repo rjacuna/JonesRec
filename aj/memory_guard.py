@@ -91,7 +91,8 @@ def terminate_family(meter, group, known):
     if owned_group:
         try:
             os.killpg(group, signal.SIGTERM)
-        except ProcessLookupError:
+        except (ProcessLookupError, PermissionError):
+            # A denied group signal must not skip the birth-checked PID fallback.
             pass
     for identity in known.values():
         if same_process(meter, identity):
@@ -103,7 +104,8 @@ def terminate_family(meter, group, known):
     if owned_group and any(same_process(meter, item) for item in known.values()):
         try:
             os.killpg(group, signal.SIGKILL)
-        except ProcessLookupError:
+        except (ProcessLookupError, PermissionError):
+            # A denied group signal must not skip the birth-checked PID fallback.
             pass
     for identity in known.values():
         if same_process(meter, identity):

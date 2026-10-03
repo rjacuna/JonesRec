@@ -3963,3 +3963,14 @@ reproduces the checked module bytes. This checkpoint does not yet identify the
 compact fractions with dividedFlux times the selected actual matrix: that
 separate algebraic bridge still requires the explicit lower-pole condition.
 No complete color row or all-index AhatJ=0 is asserted here.
+
+### Watchdog group-signal fallback (2026-10-03)
+
+An interrupted Lean proof exposed macOS PermissionError from killpg during
+cleanup. terminate_family previously propagated that group exception before
+its existing birth-checked individual-PID fallback could run. Both group-signal
+phases now tolerate group PermissionError and continue that fallback. Errors
+from individual-PID signaling are still reported rather than silently hidden.
+Five regression checks cover denied/vanished groups, vanished/reused PIDs and
+an actual individual permission failure. No memory, pressure, swap or lane
+limit is changed.
