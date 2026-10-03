@@ -7462,3 +7462,20 @@ The six checked residue laws feed future phi1 coupled rows18/19/22/23/
 38/39/42/43/46/47/50/51 through original44 transport and true faces. These
 physical transport rows remain to assemble; no bank/source-zero conclusion
 is inferred solely from finite residue identities.
+
+Compact current239 source interface root audit: independently replayed all
+7078 literal addresses and3651 primitive fractions at the retained finite
+fiber; ten arithmetic/type/content/proof-scope mutations rejected. Original
+char0 source and frozen producer receipts retain their hashes. The stronger
+reader has a new pin; the original receipt/reader pin is preserved as
+superseded in the root checkpoint. Common integer content removal brings
+this portable artifact to236595bytes, max scaled polynomial mass10bits.
+This is source-data compression and sampled readback, not a characteristic
+zero closure certificate or a Lean source-relation proof. Original scalar
+unit kernel bindings and final Ann remain explicitly false.
+
+The existing tensorIso preserves TL closure traces; recouple_tensor and
+sixjDirect_tensor already justify the engine's 6j change of channel basis
+under nonvanishing guards. Reuse this bridge for skein simplification and
+channel selection; no new categorical equivalence is required for8_11.
+Performance still depends on decomposition and intermediate state sizes.

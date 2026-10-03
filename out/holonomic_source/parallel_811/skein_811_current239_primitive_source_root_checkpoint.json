@@ -1,0 +1,46 @@
+{
+  "schema": "811.current239.primitive.source.root.checkpoint.v1",
+  "superseded_reader": {
+    "path": "aj/bench/skein_811_chart_primitive_source_readback.py",
+    "sha256": "1d2449e661c74d6e6a7eae1b78dfe83f77ca4eef6f0b80e89df2da688755cb02",
+    "bytes": 5827
+  },
+  "reader": {
+    "path": "aj/bench/skein_811_chart_primitive_source_readback.py",
+    "sha256": "78197e996cb1a533c43a5b1e3c24eaef6c7c59fe13d49da349faa026dce3762c",
+    "bytes": 6841
+  },
+  "producer_receipt": {
+    "path": "out/holonomic_source/parallel_811/skein_811_current239_primitive_source_receipt.json",
+    "sha256": "1c62218be3d6770d61c531c8d3dc41fe2f1fb588c4ef6ba87e34a43cf5537836",
+    "bytes": 2240
+  },
+  "original_source": {
+    "path": "out/holonomic_source/parallel_811/actual_raw9_symbolic_source_projection_minor_char0.sobj",
+    "sha256": "df832ab9fdd8125cb71207d754326781ad4e85435d938d4d2195b9eddb064de8",
+    "bytes": 5535016
+  },
+  "fiber": {
+    "path": "out/holonomic_source/parallel_811/skein_811_current239_chart_fiber.json",
+    "sha256": "50146d27688fee5c4cce3a4808cad902a08096ee0649d8ce6ebe22f18742d95b",
+    "bytes": 213851
+  },
+  "report": {
+    "path": "out/holonomic_source/parallel_811/skein_811_current239_primitive_source_root_readback.json",
+    "sha256": "f5b121141a0abc76c9d32adbeb15b7d2a95a749acfad83a96a59e59d1c407522",
+    "bytes": 579
+  },
+  "log": {
+    "path": "out/holonomic_source/parallel_811/skein_811_current239_primitive_source_root_checked.log",
+    "sha256": "08bc8fd67c13422ef226f811aa1ecfca8c49e42bd0af333ec29acfc2d8b2d624",
+    "bytes": 709
+  },
+  "guard": {
+    "path": "out/memory_guard.jsonl.cf7c6d9f-a14d-491b-8656-606e4141e17a.status.json",
+    "sha256": "22ce904128b6bf2edfc4d4bc31d912c86e7c2d020a7e8fc0f92d540b30fa153e",
+    "bytes": 268
+  },
+  "kernel_entry_binding_proved": false,
+  "char0_closure_proved": false,
+  "ann_all_proved": false
+}
