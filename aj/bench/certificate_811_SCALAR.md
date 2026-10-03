@@ -1797,3 +1797,33 @@ The actual finite selected-row transport and stable16→12 finite constraints
 are not claimed by this checkpoint. The two exact terminal first-axis
 primitives will next be instantiated on actual finite sources, including
 both real faces and the genuine child. All-index annihilation is unproved.
+
+
+## Actual terminal first source and genuine endpoints (kernel checkpoint)
+
+The retained terminal16 is now the actual seven finite first-axis volume
+sums, in original incident order [0,1,2,4,5,6,7], plus the genuine born1
+child, tensored with both actual last-channel states. The pointwise and
+serialized source factorizations hold over any field, for every natural
+color and third index. The positive-leaf/negative-node unweighted pair
+transport holds at every natural first index under QGeneric, including
+the old endpoint. The negative terminal embedding is proved on k1<=n.
+No weighted first connection is evaluated at its pole.
+
+The real first-lower pair contracts through its actual two-state lower
+source. Above the finite first range only the joint-top component remains.
+Its actual edge-weighted value is proved to be
+−qn(n+1)^2*qn(2n+2) times the genuine first child. An arbitrary coefficient
+row therefore contracts to that exact child normalization; neither the
+joint-top nor the child is discarded. These endpoint identities use only
+Field/QGeneric and cover every natural color, including zero.
+
+Both source modules passed scoped default-watchdog builds; the fresh import
+audit checked 11 headlines with only propext/Classical.choice/Quot.sound.
+Peak scoped physical footprint was 1,207,182,000 bytes and swap growth 0.
+Fixture: fixtures/8_11_terminal_first_actual_source_endpoint_kernel_checkpoint.json.
+
+The original two scalar primitive coefficient comparisons, their complete
+guards and their finite telescopes remain separate kernel obligations.
+This checkpoint does not assert either terminal finite constraint or
+stable16-to12 reduction, a source color closure, or all-index annihilation.
