@@ -7630,3 +7630,22 @@ pins and standard-only endpoints. Kernel local coverage10/17; source44
 and full color-row alias assembly remain separate. Local10 reached
 2.57GB physical footprint with zero additional swap; no monolithic
 expanded numerator or unguarded worker introduced.
+
+Correction on initial values: do not re-prove thirty Jones colors or the
+Jones algorithm. Reuse the existing plat reconstruction soundness
+(`Recon/Plat/QSound`, and sharp `Recon/SharpSoundP`) and the existing
+evaluation identity into `PlatSymbolic.jones`. The nine raw initial
+residuals use only colors1..22. Their concrete run/output certificates
+must be connected to those theorems; the legacy cache has no certified
+or lean_checked fields, so its metadata alone is not that connection.
+The generic adapter is being checked separately. This changes no
+all-index annihilation claim or initial-zero proof status.
+
+Actual full lower32 model independently audited: the true serialized
+lower matrix acting on originalPrimitiveRow(v,N,1,Z) is kernel-equal
+to an explicit32-coordinate expression retaining all mixed/self source
+channels. Root verified source/olean/log/status hashes and guard exit0;
+standard axioms only, peak3.95GB and no additional swap. This proves
+the matrix action, not the remaining literal C-row aliases. In the
+specialized packet the nonzero lower addresses are2,3,4,5,6,7,14,15,
+16,17,18,19,22,23,28,29,30,31; F4(1) and F12(1) must not be dropped.
