@@ -4403,6 +4403,33 @@ for these partial source checkpoints.
 
 ### Final raw 8_11 theorem draft with explicit holes (2026-10-03)
 
+Further source progress: LowerDoubleBoxSymmetry811 proves the genuine
+k3=0 weighted-state swap and arbitrary-weight double-box symmetry from
+the defining channel sources. The two positive channels coincide on that
+face, the negative channel is symmetric, and finite-sum commutation retains
+all endpoints. LowerSelectedSymmetry811 binds fourteen original symmetry
+rows [2,3,12,13,16,17,28,29,30,31,32,33,34,35] directly to retained
+actualQuotient130 pairs. Their original second-axis primitives and both
+endpoint lists are empty; every quotient row consists exactly of1 and-1.
+The literal original selector equations are proved by kernel reduction,
+not accepted from the producer. No color, terminal-source-zero or Ann
+premise enters this proof.
+
+LowerSelectedFormalRelations811 lifts these14 rows to the original full1319
+source for every natural color and arbitrary retained frame/future profiles.
+The final draft now consumes these proofs through
+actual_lower_symmetry_relations in addition to the28 self/child rows.
+All25 new source headline audits are standard-only, and the verified
+umbrella passes9796jobs with zero added swap. The final draft still has
+seven named admitted leaves: eight source/readout/assembly audits are
+standard-only and raw_ahat_ann_all honestly retains sorryAx. These42 valid
+source rows are not a claim of independence, full source-color transport,
+or raw-target invariant closure. The remaining26 original symmetry rows
+have nonzero second-axis primitives and need their actual finite faces.
+See8_11_lower_selected_symmetry_kernel_checkpoint.json. The raw operator
+remains unchanged; final annihilation and release/version increments
+remain unclaimed.
+
 Continuation: the actual lower-face self/child identity from1fc9268 now
 supplies twenty-four ordinary-bank rows and four lower-block rows in the
 original full1319 source layout. LowerFirstMomentRelations811 proves the
