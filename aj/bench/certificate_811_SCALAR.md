@@ -876,3 +876,70 @@ coefficients arezero. Artifacts are
 job completes in5.27s, peak full-family footprint653641096bytes, swap growth
 zero. These are exact rational fiber budgets, not characteristic-zero bounds;
 the coupled final third-axis flux/faces and all-index AnnAll remain open.
+
+### Original born23 scalar guards and actual third residual fiber (2026-10-03)
+
+`certificate_811_born23_scalar_guard_factors.py` factors the literal original
+19 denominator circuits and common polynomials for scalar records61/63/87/99
+afterX2=1. It preserves each original integer numerator/denominator pair and
+the separate raw preproduct guard groups. None of these specialized circuit
+denominators or common polynomials has the factorN²-X1; all their terminal
+factors are regular. The original scalar terms2/4 equal+c_j*Mhat_jc overQQ,
+whereas the canonical transported row is-c*Mhat. This sign is checked against
+the retained original fractions. The stable export is
+`actual_integrated_born23_scalar_guard_factors.json`, SHA256
+8765cfeb0563231ec487526247a71f6afcb742eb1ebd19db9a05c26f7b89a6d0.
+The guarded job takes0.10s, peak137036808bytes, swap growthzero. Kernel factor
+and endpoint bindings are separate Lean checks; this producer is exact CAS
+provenance, not an all-index annihilation theorem.
+
+The actual third target now includes the born2 target inside terminal12,
+combined with quotient130 and negative lower32 on the samek3 box.
+`certificate_811_integrated_third_target_chart.py` replays all522 independent
+actualn2 lattice coefficients of this augmented174 row overGF1000003(X3).
+The initial target uses162 coordinates, but closure under the literal transport
+reaches all174; the full terminal12 cannot be dropped to its readout8. The
+transport graph has maximum strongly connected component dimension8. Target
+degrees are at most26 and transport degrees at most5. The fiber has a frame
+pole at1/2 in addition to base/self/terminal/moving poles; generic pole orbits
+are not inferred from this specialization. Guarded runtime0.44s,
+peak259736656bytes, swap growthzero.
+
+`certificate_811_integrated_third_moving.py` exactly removes12 negative and12
+positive moving poles, with all174 original rational coordinate identities
+and two actual interior flux identities replayed. Each flux is upper-normalized
+atv²N² and retains both its lower row and the regular canonical upper product;
+no singular endpoint transport is evaluated in isolation. At the actualn2
+lattice, residual310389+upper38550-lower973087=375855 modulo1000003.
+The residual has the five shapes constant, base simple, self simple/double,
+and frame1/2 simple. Guarded runtime1.97s, peak216106040bytes, swap growthzero.
+
+`certificate_811_integrated_third_residual.py` forms870 residual classes and
+203 independent exact difference generators. Kernel dimensions are104 atzero,
+0 atself,87 atlinear infinity, and12 for constant flux regular at the terminal.
+All35322 generator-coordinate identities and174 target identities replay.
+The remaining667 residual classes retain nonzero actual target coordinates:
+they are not required to vanish independently. All original lower and regular
+upper traces remain. The actual ledger is now
+residual90246+upper995198-lower709589=375855 modulo1000003. The separate born3
+box with its genuine born23 endpoint contributes624148, completing the same
+finite sumzero. Guarded runtime3.66s, peak280937600bytes, swap growthzero.
+
+`certificate_811_integrated_born3_symbolic_target.py` constructs all13 raw
+bounded born3 shells overGF1000003(X2)(X1), retaining the positive prefix,
+unforced negative middle prefix, forced middle/leaf tails, every new-k1
+child and both first-axis faces. The correct negative canonical first-terminal
+ratio is-v²N²*(v²N²-X2)/(qi(2n+3)*(v²N²X2-1)); its contracted coefficient iszero.
+Four original first rational identities and all45 independent lattice
+coefficients replay. Every coordinate of actual invariant11 is required, with
+numerator/denominator degrees25. The real domain remains0<=k2<=n, and born23
+appears only at the true endpointk2=n. Guarded runtime4.35s,
+peak676021664bytes, swap growthzero.
+
+The five producers and artifact hashes are checkpointed in
+`fixtures/8_11_actual_third_residual_checkpoint.json`. These finite exact
+rational fiber reductions do not establish characteristic-zero budgets or
+AnnAll. The next source simplification must derive genuine relations of the
+actual coupled source, retaining its color-created terminal term and both
+finite faces; source independence and independent quotient-zero premises
+remain excluded.
