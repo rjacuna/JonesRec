@@ -6964,3 +6964,10 @@ coefficient literals/Fin3family, and full two-channel/ordered-meridian skein
 readouts now import together in the verified umbrella. A single guarded
 Lean process compiled the expanded umbrella successfully (exit0). Draft
 color12/residual and raw13 exterior elimination remain excluded.
+
+Root independently audited the generic signed integer coefficient and shifted
+source bindings used by exact division: bounded coefficient comparison
+proves full polynomial equality; integer shift substitution commutes with
+rational lifting. Both unchanged source/output/log and completed guard
+receipts match, with standard-only axioms. These generic bridges do not
+themselves establish the actual R quotient or any new class exclusion.
