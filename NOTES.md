@@ -7770,3 +7770,17 @@ SmallR orbit0 actual companion prefix2 now independently checkpointed:
 and standard axiom audits. Both shifted coefficient banks and matrix
 steps are bound to actual Phi0; no supplied cache-correctness premise.
 The remaining prefix steps and terminal-zero division assembly remain.
+
+Raw/normalized row1 is now complete: all ten bounded chunks and their
+concatenation assemble in Lean; row0/row1 are2/14 full identities. Remaining
+rows2–13 have bounded manifests and a serial guarded checker, not completed
+claims. Faithfulness of the actual source parameter q=A^-4 is now proved:
+formalQ is transcendental and integral Laurent evaluation there is injective.
+The failed first rewrite gate was repaired and rechecked without sorryAx.
+The umbrella including90 actual source rows,54 saved aliases, lower32,
+all17 local classes and actual order1 coverage/exclusions also passes.
+Pinned sources, oleans and successful guard exits are in
+raw_normalized_row01_parameter_umbrella_root_checkpoint.json.
+None of these bridges supplies the still-missing symbolic target closure;
+no nine-dimensional invariant quotient bound has been proved. No concrete
+Jones color kernel checks have been run in this checkpoint.
