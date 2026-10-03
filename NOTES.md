@@ -7032,3 +7032,14 @@ the completed actual residual nonzero witness,18 actual class exclusions,
 and concrete source readout/allNat clearing bridges. Single-process guarded
 Lean compilation passedexit0. This integration does not include unfinished
 fulltwo-step coverage, A82 finalbank, source closure or rawAhatAnn.
+
+Root added an independent portable integer-polynomial DAG replay for the
+immutable saved offset1 coordinate0 reduction. All27 original rational nodes
+clear structurally without Sage/cancellation; the exact numerator iszero,
+with bounds[48,32,2] and syntacticmass7bits (producer13bit boundconservative).
+Root rehashed the original cache/savedrow inputs and artifact; guarded replay
+passedexit0. Six small malformed/nonzero/undersized-bound mutations reject,
+while x/x−1 retains its original nonzero-denominator requirement. A kernel
+arithmetic exporter now checks the same cleared numerator with existing
+PackedModularCircuit; that gate isqueued. No actualsourceleaf/domain binding
+or sequence-zero/Ann claim is made by this arithmetic-only pilot.

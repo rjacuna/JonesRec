@@ -1,0 +1,32 @@
+{
+  "status": "independent_structural_integer_replay_passed",
+  "artifact_sha256": "6b2bb84819a9c8d85215ba0f0f996a1ee8407372f835417f52b056a14797bb01",
+  "replay_sha256": "9f39f92c635d150df92969ce3429c1bc3f538997c8949bfde78f313cce05e41d",
+  "inputs": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_raw9_parameter_fiber_char0_v_N.sobj",
+      "sha256": "e6388f57bb039611deee4ca910b02c173cc7c11f5bca3ad00da5ce51dc5d2930"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset1.sobj",
+      "sha256": "f6d33c930374edc3c02e45a78c8b12c03221aa7b5d99c2b0dff289cc08430165"
+    }
+  ],
+  "log_sha256": "941ef4f03aabdedf64a58e58aaec44ebe3d3eeba4955a6fe2921883385c6c2f8",
+  "guard_status": {
+    "state": "finished",
+    "pid": 94301,
+    "guardian_pid": 94302,
+    "physical_footprint_bytes": 0,
+    "peak_footprint_bytes": 0,
+    "max_bytes": 6442450944,
+    "pressure_level": 1,
+    "swap_growth_bytes": 0,
+    "processes": [],
+    "updated_at": 1791062523.47031
+  },
+  "small_invalid_mutations_rejected": 6,
+  "regular_domain_required": true,
+  "source_bindings_kernel_checked": false,
+  "ann_all_proved": false
+}
