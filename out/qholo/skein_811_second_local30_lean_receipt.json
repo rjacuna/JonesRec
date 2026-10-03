@@ -1,0 +1,553 @@
+{
+  "schema": "811.second.local.split.cancelled.dag.kernel.receipt.v1",
+  "modules": [
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30Data811.lean",
+        "sha256": "5dac644a3da0685fc39a3e378311bcf80c8cb8e5c6eb02f17b7839a4f3d602dd",
+        "bytes": 2473707
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30Data811.olean",
+        "sha256": "9e60ff0328d6f9cd96118166a8968093424b937090d2fa048511b2f730d2aeec",
+        "bytes": 46741560
+      },
+      "elapsed_seconds": 47.094,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart00811.lean",
+        "sha256": "068884cf3227ccba4055330177fb5df7b8856107099d1085191321a4daaba486",
+        "bytes": 1539
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart00811.olean",
+        "sha256": "9c2064b24dae42eb0a1f2460c3556667423ce76c26774bf27042a10e08b5021d",
+        "bytes": 249136
+      },
+      "elapsed_seconds": 1.501,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart01811.lean",
+        "sha256": "13bc1cebc4d7c9043651b089d1179fc990ff30f491660de877ccebe148582c16",
+        "bytes": 1569
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart01811.olean",
+        "sha256": "c11577e3c0ca896fc15917a96505d89b36910b4b4fa584af9502fd87bf16ea09",
+        "bytes": 232928
+      },
+      "elapsed_seconds": 1.365,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart02811.lean",
+        "sha256": "00fd164e40cc0a638732fadcdd318367894b5e2fb22076d1c86e3ad6077486a6",
+        "bytes": 1685
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart02811.olean",
+        "sha256": "62623eac04cd2261f2fceeb4104aa6b2f7712f9bc2726f7ab82ac47873627823",
+        "bytes": 242952
+      },
+      "elapsed_seconds": 1.423,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart03811.lean",
+        "sha256": "40a21566cdd3cffdbfaf57a0e71cf08a53f937f96051206b54284ea59f1ec451",
+        "bytes": 1682
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart03811.olean",
+        "sha256": "063a9c0215b054ac36e56d7ff5c85012b28cd75816fa03bb10418be744a8c01f",
+        "bytes": 393848
+      },
+      "elapsed_seconds": 1.373,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart04811.lean",
+        "sha256": "bc48063d21db00a0f35123913160dc468e8931055a5e769ebb5c766103c809b4",
+        "bytes": 1659
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart04811.olean",
+        "sha256": "1ec77b5882439aa250cfd0053c07d7a35c054f789966232867419bb4901a20da",
+        "bytes": 1223120
+      },
+      "elapsed_seconds": 1.807,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart05811.lean",
+        "sha256": "30b704e8237ca2d843df2039ec630518fe9f48408eaef1fae105a880927507cb",
+        "bytes": 1685
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart05811.olean",
+        "sha256": "27559ddd03296f002c401da91bf3ae687f0fd6682474ba4c10489a5ee2139215",
+        "bytes": 366648
+      },
+      "elapsed_seconds": 1.521,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart06811.lean",
+        "sha256": "672ed239199b8093b0af70973a8c4d4360997c76a63637b8625b3c1374e2ceb9",
+        "bytes": 1682
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart06811.olean",
+        "sha256": "60f2aec84e034f8d7dd384e877b7674324f7ef6dc5612c1212428a564ea7a68f",
+        "bytes": 1071536
+      },
+      "elapsed_seconds": 1.556,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart07811.lean",
+        "sha256": "0b874ed8a94c6785d4f6f136fd113ee4699dd5b4b0fe855fecc2f4873dc571ef",
+        "bytes": 1659
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart07811.olean",
+        "sha256": "4828521bd5155c089ed9dc6c913f8a512f373a432507ed57416696bfab71cf24",
+        "bytes": 1790552
+      },
+      "elapsed_seconds": 1.922,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart08811.lean",
+        "sha256": "6c09866bea922a02b62113ba83dbd03cb5c80c3adc1be9528e7a37fa77d2ad78",
+        "bytes": 1685
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart08811.olean",
+        "sha256": "bc908393c2090f1dbec1fbc6e39805f217748df4ed46873e9dc210560583fafc",
+        "bytes": 307112
+      },
+      "elapsed_seconds": 1.473,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart09811.lean",
+        "sha256": "f8d734429b2aafca46e81bab03153ac3e77f4013cc33bb9ccebd48ea01caaf52",
+        "bytes": 1694
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart09811.olean",
+        "sha256": "008ee9eb2075964f63f2f37d9cbe039ad20dd96f775eebb1069c7cb0c97c780f",
+        "bytes": 646472
+      },
+      "elapsed_seconds": 1.382,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart10811.lean",
+        "sha256": "fc56de7af07bcab46fac0681a8b9e5ef0a504be781819d159f741680b0f022dc",
+        "bytes": 1665
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart10811.olean",
+        "sha256": "9acb363be9827e8e21e225f14308a88374b813111d7bb2c37f0138aed3bb199e",
+        "bytes": 1420816
+      },
+      "elapsed_seconds": 1.783,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart11811.lean",
+        "sha256": "c056aa39aebfddf90f4c7164d0f3e2af6d3936a4b8fbe500c13aa7e81e8c2f3b",
+        "bytes": 1713
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart11811.olean",
+        "sha256": "81ff776e0dbf040c9c1237b0b9bbfed3554065e4add3e818717330bbb57d0cba",
+        "bytes": 200048
+      },
+      "elapsed_seconds": 1.381,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart12811.lean",
+        "sha256": "bdd30a7aeb37d9f184ab28835ef6669e8fe18c088be32e5b3c9f756ed4966f06",
+        "bytes": 1714
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart12811.olean",
+        "sha256": "00a0245991899ca026cb204ddab4e6ddf9ac988ec5e58e696f95227c14b9dddb",
+        "bytes": 362272
+      },
+      "elapsed_seconds": 1.329,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart13811.lean",
+        "sha256": "d96a807d40da517b665bb11e5d8e3dde985f04c9ed4b497480ccac7a642c67cf",
+        "bytes": 1689
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart13811.olean",
+        "sha256": "2e053418895bf7d0e283fb7697fdeac95988a0a94370ead65fce3cf255b569e1",
+        "bytes": 765336
+      },
+      "elapsed_seconds": 1.562,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart14811.lean",
+        "sha256": "79d5c103e64a5ca33f6db394f2b43c7e2392d62b9ade577bd1ff8703dd05acd0",
+        "bytes": 1770
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart14811.olean",
+        "sha256": "9856cde021c11547371cde23187217fb96ca25cfbd82556ce6776dc7f7333eeb",
+        "bytes": 609160
+      },
+      "elapsed_seconds": 1.553,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart15811.lean",
+        "sha256": "df4980ed16fd72559d6f3431abde1e8fe6b7bfd21edad79992082308ba01aec2",
+        "bytes": 1630
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart15811.olean",
+        "sha256": "dfc727b60a1749c8e15b3bb5bce5f8dbdffeba4515834fcddf869dea20fcddbc",
+        "bytes": 170360
+      },
+      "elapsed_seconds": 1.351,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart16811.lean",
+        "sha256": "f92609ca143227dee509cc0238f013970baddf0c21f6ff18f24586cb7efefba2",
+        "bytes": 1827
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart16811.olean",
+        "sha256": "0cef2d44de85b1a3cb971026b6630053ebcffecbc20aee319bf39a652c69786e",
+        "bytes": 1478344
+      },
+      "elapsed_seconds": 2.383,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart17811.lean",
+        "sha256": "dc8f39853c12105f570d86d8766fa98e6583ea2ba4b90278cd0442b01ef18c87",
+        "bytes": 2455
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart17811.olean",
+        "sha256": "6b4219a6d9b339062e429d6ddaa480310e9c293e87bb14d241c93db269dca6fa",
+        "bytes": 40937400
+      },
+      "elapsed_seconds": 29.547,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart18811.lean",
+        "sha256": "68686899438665386002dfed461ed20d7a130478bef036f7f23fa848432bb876",
+        "bytes": 2239
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart18811.olean",
+        "sha256": "622853f590e9c9e3dded9069c7ed259662adc4515eed8bbc8e15697e95dd418d",
+        "bytes": 36384912
+      },
+      "elapsed_seconds": 36.477,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart19811.lean",
+        "sha256": "4bb8576c92036f1506eed00202c304211f3f15193776683acfb7cc1e906c62cb",
+        "bytes": 1841
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart19811.olean",
+        "sha256": "6c0cbebd6f38596bed0f3a5abf50620d35f18148a8814ae7949629770c7e0d1e",
+        "bytes": 1557136
+      },
+      "elapsed_seconds": 2.47,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart20811.lean",
+        "sha256": "978ed7dd33b0042d9ae6f458c352224757db8192b4b8e4e1688fcbfa4c4111cf",
+        "bytes": 2531
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart20811.olean",
+        "sha256": "e93f1d45fabfeca33498e7af944763d09e9a82deca6ad0c142898609a4035a46",
+        "bytes": 22019416
+      },
+      "elapsed_seconds": 27.835,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart21811.lean",
+        "sha256": "1af153e54011727d219cbd13e1b79762b5918c0d0fcf30862a1adbec4bb9e9b4",
+        "bytes": 2628
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart21811.olean",
+        "sha256": "2e67a173986a907f2142dc2ed3e536b608a1a363afb09ece44f5d77f304ff06c",
+        "bytes": 73324720
+      },
+      "elapsed_seconds": 61.077,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart22811.lean",
+        "sha256": "5d6453a8a2c3d6025be080cbf3ef3bb4d58f078a85d1f1093f22130c0de99003",
+        "bytes": 1963
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart22811.olean",
+        "sha256": "d048956e9eba8bace2184a6a291e0a7274d5708fdb68c9f3b6c2297257af6646",
+        "bytes": 1578912
+      },
+      "elapsed_seconds": 2.747,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart23811.lean",
+        "sha256": "12a3cdf80e19bf889aedd277eeb1ab82e34a3505250359a4e3d2b67ef609c591",
+        "bytes": 1920
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart23811.olean",
+        "sha256": "523b8950b535eba85f0af86e711bf5acfe349c525d33324d520690159ebac8e6",
+        "bytes": 510480
+      },
+      "elapsed_seconds": 1.444,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart24811.lean",
+        "sha256": "88d0acaf720908f300f8b3c4457dfce483890efaa866f19bfa425aa1e8176171",
+        "bytes": 2268
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart24811.olean",
+        "sha256": "7b874e4a37de51e6b8687deb1407cdbaeb38e585447d00e27082ee1ebb324bb9",
+        "bytes": 533456
+      },
+      "elapsed_seconds": 1.497,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart25811.lean",
+        "sha256": "7c5cb6f0ca0ca52742c64627aa22d3dee71578e8026baa8d636ab6033f9d61c0",
+        "bytes": 2948
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart25811.olean",
+        "sha256": "993911d27381258d8fed722018faddb68b66517bf1d85cda3e9598d05a92ca4d",
+        "bytes": 5673416
+      },
+      "elapsed_seconds": 4.558,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart26811.lean",
+        "sha256": "04ad128206163b1bf90fc231c252652dfab9a65855d500f3dd83a75cb4cdede4",
+        "bytes": 2850
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart26811.olean",
+        "sha256": "ef542c46391db536f9cec1654765c94f3ab9dcad7eff9cf72168213c1cf7e2bc",
+        "bytes": 9446856
+      },
+      "elapsed_seconds": 9.411,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart27811.lean",
+        "sha256": "63167f886d53e2de7f7d8ccdddf035b453c6b4c82e01f9bcb19d3c0db1e75ae0",
+        "bytes": 1538
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30PolynomialPart27811.olean",
+        "sha256": "266edd0aec1a42668d8550f2f9e62400b665d0ab2c9e9a712bb5d65d8e6d782c",
+        "bytes": 21939624
+      },
+      "elapsed_seconds": 15.082,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30Polynomial811.lean",
+        "sha256": "51950e2df6cd82a6287f9a58aa5c87c51659da5b84d9967cca93b7efd55f8997",
+        "bytes": 1876
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30Polynomial811.olean",
+        "sha256": "5636d59363c97dce965a637acc79ddd42d686a690e433739ba03ac0b71bab5f5",
+        "bytes": 5472
+      },
+      "elapsed_seconds": 1.189,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30Guards811.lean",
+        "sha256": "4841ee770be7efe8f3fa6a5b56e3dabd1f2069e643b8644400d992738cc5ac07",
+        "bytes": 8414
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30Guards811.olean",
+        "sha256": "7e88380af21646af7562b6791f0db2e7562a8fcb49624b85786fe1523e828392",
+        "bytes": 226112
+      },
+      "elapsed_seconds": 19.613,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal30Assembly811.lean",
+        "sha256": "8a6da56ccffaa3144ab403585e691c29495b47dc1eff46d993da7b47146627b4",
+        "bytes": 39458
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal30Assembly811.olean",
+        "sha256": "02b42b5a519a5459322d189da4b26764251ab99b98bdb71f1d752f0d423f53bf",
+        "bytes": 1260072
+      },
+      "elapsed_seconds": 3.82,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    }
+  ],
+  "actual_local_source_binding_proved": false,
+  "original_guard_domain_retained": true,
+  "ann_all_proved": false,
+  "exporter": {
+    "path": "aj/bench/skein_811_second_local_lean.py",
+    "sha256": "dcab196135c9cb6ffd2b0ee075babd1fc2220576928b6f855e7a81dcc26a2463",
+    "bytes": 14424
+  },
+  "gate_runner": {
+    "path": "aj/bench/skein_811_second_local_split_gate.py",
+    "sha256": "48cca3c1fb2e6b5ba8b9a101749384820ff65e3b7e3f94100206e21859d000b0",
+    "bytes": 1954
+  },
+  "batch_controller": {
+    "path": "aj/bench/skein_811_remaining_local_batch.py",
+    "sha256": "272aaf7dcf625fd57efb3dc0d3af0cbccbb0ab01c55326991dac39879153f37c",
+    "bytes": 1020
+  },
+  "original_dag": {
+    "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate30.json",
+    "sha256": "5984e392684dd09b6b02e1aa59836831d23d43bcec156e56f850844e11c94ebe",
+    "bytes": 811316
+  },
+  "kernel_log": {
+    "path": "/tmp/skein_811_second_local30_split_kernel.log",
+    "sha256": "fba0a996636a24f70e667be7a3de82f698a66279a7cd98b447bf9c7d92c61820",
+    "bytes": 142188
+  },
+  "batch_guard": {
+    "path": "out/memory_guard.jsonl.21a137fc-ec9f-4a9c-8bc7-7ff522a9367f.status.json",
+    "sha256": "f11bea7d7398292068aadbd12340ae379ca7214f03bcfc1a0635dae709065bad",
+    "bytes": 268
+  },
+  "batch_log": {
+    "path": "/tmp/skein_811_remaining_local_batch.log",
+    "sha256": "bf6016035728e889ad867e04e16722b0c86750f4ea82fefcf59ccf0fc7225197",
+    "bytes": 188
+  },
+  "independent_reader": {
+    "path": "aj/bench/skein_811_second_local_readback.py",
+    "sha256": "63e27fd87ab32ec232e22cf78d134ab4f3bbdbf9f03a265c57d31468412078ac",
+    "bytes": 3832
+  },
+  "independent_readback": {
+    "path": "out/holonomic_source/parallel_811/skein_811_second_local30_independent_readback.json",
+    "sha256": "029beaa5a218db2d780836a183443e4c1eba698c61915fc463a79bb795e0e25d",
+    "bytes": 500
+  },
+  "readback_log": {
+    "path": "/tmp/skein_811_second_local30_independent_readback.log",
+    "sha256": "7b32fcbdd8797f647601325b1db8402132096f4239e88700f426f06761796d5c",
+    "bytes": 478
+  },
+  "split_export": {
+    "path": "out/qholo/skein_811_second_local30_split_export.json",
+    "sha256": "831ef54b225b02a992da98bcc20c340c3257f61530154f1008de1b787c6e80ad",
+    "bytes": 209
+  },
+  "split_producer": {
+    "path": "aj/bench/skein_811_second_local_split.py",
+    "sha256": "ac3d547b55c187d9ec22ad3d4b2f45caac7101be76f155ed16c1ce182fcbbb4f",
+    "bytes": 1318
+  },
+  "interrupted_original_log": {
+    "path": "/tmp/skein_811_second_local30_kernel.log",
+    "sha256": "743f12cde324ac16a46059f124b7d5084242bd2a1b73b876b010761e78c15ba1",
+    "bytes": 115473
+  }
+}

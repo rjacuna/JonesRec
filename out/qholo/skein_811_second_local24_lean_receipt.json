@@ -1,0 +1,113 @@
+{
+  "schema": "811.second.local.cancelled.dag.kernel.receipt.v1",
+  "modules": [
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal24Data811.lean",
+        "sha256": "89f346f82d6ca996a0cc26eb284e3b4f717cb12760b2b4649a39daefa95f5f36",
+        "bytes": 1040
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal24Data811.olean",
+        "sha256": "52e466e7be5c17de4e05902a7e2fa09041e8cd3ec2ef10eb068421b6aabd38a3",
+        "bytes": 73680
+      },
+      "elapsed_seconds": 1.209,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal24Polynomial811.lean",
+        "sha256": "bd3998cdbd7bbbe89e85c0f38c543cef23e73b2decd55ad151c76eafcba0f8d9",
+        "bytes": 835
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal24Polynomial811.olean",
+        "sha256": "2b9bdfe3620eca072034aeb7ead49ec8d00ebc0a5c2ec51cc92fb79e9a186dce",
+        "bytes": 33400
+      },
+      "elapsed_seconds": 1.18,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal24Guards811.lean",
+        "sha256": "4757a592a0e5562cbaf56bf8e09de1b74d4886f8fee129f386b3093892a5b07f",
+        "bytes": 882
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal24Guards811.olean",
+        "sha256": "d0c343d0169ba0be8dc404cfc050b4782b7f11200d342ddb5a89871177852333",
+        "bytes": 20592
+      },
+      "elapsed_seconds": 3.031,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalSecondLocal24Assembly811.lean",
+        "sha256": "72c90188fec0d35cf5498291553ba4ea614646924531dccd769302de4603c8ea",
+        "bytes": 2449
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalSecondLocal24Assembly811.olean",
+        "sha256": "39541ada6de51f90c3cc1695775284e34efcd88c0b6784fe59d70bf099d56d79",
+        "bytes": 149248
+      },
+      "elapsed_seconds": 3.132,
+      "kernel_passed": true,
+      "standard_axioms_only": true
+    }
+  ],
+  "actual_local_source_binding_proved": false,
+  "original_guard_domain_retained": true,
+  "ann_all_proved": false,
+  "exporter": {
+    "path": "aj/bench/skein_811_second_local_lean.py",
+    "sha256": "dcab196135c9cb6ffd2b0ee075babd1fc2220576928b6f855e7a81dcc26a2463",
+    "bytes": 14424
+  },
+  "gate_runner": {
+    "path": "aj/bench/skein_811_second_local_kernel_gate.py",
+    "sha256": "906fa247e4a384c57a4bf28d0f9069921a459c3e8b369d7b447c482bec89860d",
+    "bytes": 1670
+  },
+  "original_dag": {
+    "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate24.json",
+    "sha256": "246ef08bdb3c47385e83b660e8f665d1fd19f9a56b7e4e2d212b3d299b199b99",
+    "bytes": 2969
+  },
+  "kernel_log": {
+    "path": "/tmp/skein_811_second_local24_kernel.log",
+    "sha256": "315607f8405ac257ffad32a78710cf1cc39db47491f7954eb20f8c7ca7869d33",
+    "bytes": 4440
+  },
+  "independent_reader": {
+    "path": "aj/bench/skein_811_second_local_readback.py",
+    "sha256": "63e27fd87ab32ec232e22cf78d134ab4f3bbdbf9f03a265c57d31468412078ac",
+    "bytes": 3832
+  },
+  "independent_readback": {
+    "path": "out/holonomic_source/parallel_811/skein_811_second_local24_independent_readback.json",
+    "sha256": "874ed2c04d0d1d7ae84e012af674d1763537e2631a0e4f507e9f777a9db211bb",
+    "bytes": 496
+  },
+  "readback_log": {
+    "path": "/tmp/skein_811_second_local24_independent_readback.log",
+    "sha256": "679eaa81065ecf9f44962b53adb9638079f9138f096022483c341095006035c7",
+    "bytes": 630
+  },
+  "kernel_guard": {
+    "path": "out/memory_guard.jsonl.79fb43aa-7fa8-4651-9d0e-1560bc44a295.status.json",
+    "sha256": "d7ec8c6676a232a21e2e49a7d1e0edb71e6b0f86185ad7091b643aa3b1ba3389",
+    "bytes": 266
+  },
+  "readback_guard": {
+    "path": "out/memory_guard.jsonl.d634055a-e345-44e9-9e31-4fd284b8f9e2.status.json",
+    "sha256": "a4d6493b5bf1664e664b2e98c1838587c0d4c3b45c538b4abf59c7c7ce7ff51e",
+    "bytes": 259
+  }
+}

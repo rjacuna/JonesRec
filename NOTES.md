@@ -7746,3 +7746,10 @@ five monolithic coverage proofs because their sources lived under /tmp;
 the proof theory was present. This checkpoint makes order1 reproducible
 and assembles its actual leaves, without claiming a new completeness
 theorem or increasing the20/87 exclusion count.
+
+All17 physical second local scalar classes now kernel-check and pass
+independent original-DAG readbacks. Root audited remaining24/26/30/34/
+38/40/42 receipts, retaining stopped monolithic30 evidence and its28
+separately compiled exact proof chunks. No cap increase; full scalar
+coverage is17/17. Actual source44/interior alias assembly is a separate
+obligation and remains open, as do full terminal balances and Ann.

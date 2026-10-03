@@ -1,0 +1,12 @@
+{
+  "schema": "811.second.local.rational.scalar.independent.readback.v1",
+  "coordinate": 38,
+  "polynomials_and_factors_checked": 146,
+  "original_dag_nodes_checked": 68,
+  "signed_terms_checked": 6,
+  "mutation_rejections": 2,
+  "pinned_original_artifact_sha256": "6687a616e768f979e7ed9fb4d47eea64e8ac740e30835a2758a74cb01b3f603d",
+  "lean_data_sha256": "c2db4168aa87bde5aab751507573f46ba0f144d9af7dd26e05fed7cc181629b6",
+  "actual_local_source_binding_proved": false,
+  "ann_all_proved": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "811.second.local.remaining4.aggregate.kernel.receipt.v1",
+  "classes": [
+    {
+      "representative": 38,
+      "receipt": {
+        "path": "out/qholo/skein_811_second_local38_lean_receipt.json",
+        "sha256": "c8bddb928ad3e577729d61984ce91867b919fd364c6e35e9ad80737a17b0f702",
+        "bytes": 4419
+      }
+    },
+    {
+      "representative": 40,
+      "receipt": {
+        "path": "out/qholo/skein_811_second_local40_lean_receipt.json",
+        "sha256": "335a1df0dc7003da83a0c6218a310a839a6dd9198ee50917be425ccd13f95d1c",
+        "bytes": 4414
+      }
+    },
+    {
+      "representative": 42,
+      "receipt": {
+        "path": "out/qholo/skein_811_second_local42_lean_receipt.json",
+        "sha256": "7030aec3fcb5d3936a8b5fc5b4272db9cf56917d88fd367afba160282f131728",
+        "bytes": 4424
+      }
+    },
+    {
+      "representative": 30,
+      "receipt": {
+        "path": "out/qholo/skein_811_second_local30_lean_receipt.json",
+        "sha256": "267b2e26a10aca5c44eb5898acd937c5127314ba14aa6f8a19800c27a1e386a1",
+        "bytes": 21261
+      }
+    }
+  ],
+  "all_kernel_and_exact_readbacks_passed": true,
+  "all17_local_classes_kernel_passed": true,
+  "actual_source44_alias_integration_proved": false,
+  "ann_all_proved": false
+}
