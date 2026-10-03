@@ -3876,3 +3876,24 @@ original polynomials, including named subcircuits; it rejects coefficient,
 substitution and reference mutations even with updated manifest hashes. The
 subset is compared exactly with the immutable full source digest3bc68c58….
 These checks do not establish regularity at the singular index face or AnnAll.
+
+### Actual joint-born finite sources and selected scalar proofs (2026-10-03)
+
+The selected six original scalar laws are now checked by the kernel after
+literal four-to-three-variable substitution. Their original fractions and
+domain guards remain explicit. The largest selected build used2.67GB physical
+footprint, with no swap growth; the large symbolic ring expansion is avoided.
+
+Born23Incident/Rational/SourceFactors bind the actual selected source, outside
+gauge and finite color sums, including the created k=n+1 child. Index/Telescope
+prove strict interior transport and the actual singular terminal child defect;
+the finite flux theorem keeps its displayed cancelled terminal factor premise.
+SourceSnapshot binds the literal original source fractions to these finite
+identities. SquareSource reduces the actual finite square moment using the
+proved source constraint, retaining the lower coefficient explicitly.
+
+The original flux-factor binding and lower coefficient cancellation are still
+required before claiming the other three color rows. Eighty-two fresh imported
+headlines have only standard axioms; the guarded umbrella passes9232 jobs.
+The complete third-axis cancellation, raw operator payload and all-index
+AhatJ=0 theorem remain unfinished. No release/version tag is added.

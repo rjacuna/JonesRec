@@ -65,6 +65,7 @@ import JonesRec.Recon.Wang
 import JonesRec.Recon.ModularIdentity
 import JonesRec.Recon.PolynomialCircuit
 import JonesRec.Recon.PackedModularCircuit
+import JonesRec.Recon.PolynomialCircuitSubstitution
 import JonesRec.Recon.ModularCircuitSpecialization
 import JonesRec.Recon.ModularIndexOrbit
 import JonesRec.Recon.ModularVariableSpecialization
@@ -451,6 +452,13 @@ import JonesRec.Holonomic.BirthStratumPrimitive811
 import JonesRec.Holonomic.LowerQBinomial811
 import JonesRec.Holonomic.LowerQBinomialSource811
 import JonesRec.Holonomic.Born23State811
+import JonesRec.Holonomic.Born23Incident811
+import JonesRec.Holonomic.Born23IncidentRational811
+import JonesRec.Holonomic.Born23SourceFactors811
+import JonesRec.Holonomic.Born23IncidentIndex811
+import JonesRec.Holonomic.Born23SourceSnapshot811
+import JonesRec.Holonomic.Born23IncidentTelescope811
+import JonesRec.Holonomic.Born23SquareSource811
 import JonesRec.Holonomic.SourceCurvature
 import JonesRec.Recon.LaurentOperatorPayload
 import JonesRec.Holonomic.OrderedColorSource811
