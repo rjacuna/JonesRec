@@ -6928,3 +6928,10 @@ denominator literals against the immutable original packet and rehashed
 actual/literal source, output and standard-only audit logs. Indices6,28,2
 are retained; k2=n remains allowed and k3<n is the actual outer guard.
 This proves one original coefficient coordinate, not all22 source families.
+
+The R1C1 balance now covers actualR5C9 andR6C9 too, via a checkedFin3
+index map. Root independently replayed the original packets: all3 recipes
+and literal scalar coefficients agree exactly, with selected indices
+[6,28]/[14,34]/[14,34] and canonical zero indices2/10/12. Both actual
+and original-literal family balances are kernel checked with standard
+axioms. This is three coefficient coordinates, not three completed families.

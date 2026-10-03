@@ -1,0 +1,22 @@
+{
+  "status": "three_original_coordinates_bound_to_one_actual_kernel_balance",
+  "source_sha256": "050bd6254d2a3d6656e474905f685341f3bc60d3de1c35f6070ffdab54b80719",
+  "olean_sha256": "c363d9f27932a50b77303f3c1ee7966b52efb11467fa92b8b411abda1941633a",
+  "log_sha256": "516ede2631c83725c901faf98bdf1cf56d81034d08c510e0d5f23238c3c2b85e",
+  "coordinates": [
+    [
+      1,
+      1
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      9
+    ]
+  ],
+  "original_packet_sha256": "b5bc2bee947bd0fc87916336fce5b3e5cb35d969b64b4bcf749f3e5d2ad9036a",
+  "ann_all_proved": false
+}

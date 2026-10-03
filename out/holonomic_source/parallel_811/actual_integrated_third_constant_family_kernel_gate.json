@@ -1,0 +1,24 @@
+{
+  "schema": "811.actual.constant.family.kernel.gate.v1",
+  "exit_code": 0,
+  "source_sha256": "050bd6254d2a3d6656e474905f685341f3bc60d3de1c35f6070ffdab54b80719",
+  "log_path": "/tmp/811_actual_constant_family_gate.log",
+  "log_sha256": "516ede2631c83725c901faf98bdf1cf56d81034d08c510e0d5f23238c3c2b85e",
+  "olean_sha256": "c363d9f27932a50b77303f3c1ee7966b52efb11467fa92b8b411abda1941633a",
+  "actual_coordinates": [
+    [
+      1,
+      1
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      6,
+      9
+    ]
+  ],
+  "original_weights_kernel_bound": true,
+  "ann_all_proved": false
+}
