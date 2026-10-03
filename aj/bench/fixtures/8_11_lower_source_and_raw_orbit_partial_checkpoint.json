@@ -1,0 +1,233 @@
+{
+  "schema": "8_11.actual.lower.source.followup_and_raw_orbit_partial.checkpoint.v1",
+  "artifacts": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_first_born3_lower_source_recipe.json",
+      "sha256": "2de4c54b330d5e8b5bf24204be598ee210b8161b73ab6fc512bbe2de800be1fe",
+      "bytes": 12798
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_first_relation_color_pilot_n2.json",
+      "sha256": "a1898a9f7ff2f59d2d27a84e4a7297fa3b63b40fe61f9ef9fa4a7c051808605d",
+      "bytes": 3356
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_first_relation_color_pilot_n2.sobj",
+      "sha256": "df1e24e01a586c3212d95aa4281abbbe8ed135e7b460863b7fc2ceb97a6f83e2",
+      "bytes": 859634
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw8_source_dependency_profile_n2.json",
+      "sha256": "d165d67b59954951da583af79c485a8870862eb8e6cea244f9aec87ac9fa76ee",
+      "bytes": 53327
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_lower_symmetry_primitive_future_factor_recipe.json",
+      "sha256": "4cdc0ce4f5a9f350f65a5e8ab71d3369c6447266eda7c2ca3ba6b029e551b421",
+      "bytes": 176230
+    }
+  ],
+  "source_blocks": [
+    1068,
+    174,
+    55,
+    11,
+    11
+  ],
+  "exact_born3_lower_endpoint_mapping": {
+    "original_lower32_rows_self": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "original_lower32_rows_true_child": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "original_born3_lower11_columns": [
+      6,
+      10
+    ],
+    "full1319_columns": [
+      1303,
+      1307
+    ],
+    "raw_tail_pairs_equal": 4,
+    "all_natural_tail3_guard_atoms_retained": true
+  },
+  "finite_field_new_source_relay": {
+    "prime": 1000003,
+    "v": 4,
+    "n": 2,
+    "next_n": 3,
+    "new_rows": 30,
+    "old_rank": 384,
+    "new_rank": 384,
+    "new_independent_rows": 0,
+    "unchanged_raw8_prefix_ranks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "unchanged_raw8_projected_nonzero": [
+      288,
+      288,
+      288,
+      288,
+      288,
+      288,
+      288,
+      288
+    ],
+    "next28_moment_and_one_born_lower_source_contractions_pass": true
+  },
+  "sampled_support_profile": {
+    "projected_raw8_union_by_blocks": [
+      245,
+      26,
+      12,
+      2,
+      3
+    ],
+    "sampled_dependency_closure_by_blocks": [
+      634,
+      110,
+      34,
+      10,
+      11
+    ],
+    "maximum_sampled_color_component": 78,
+    "generic_invariance_not_inferred": true
+  },
+  "exact_future_primitive_factor": {
+    "nonzero_original_symmetry_rows": 26,
+    "unique_fractions": 38,
+    "unique_denominator_recipes": 27,
+    "integer_factor": "Y-v^2*N^2",
+    "original_denominator_Y_poles": "Y only, multiplicity1",
+    "nonzero_original_upper12_rows": [
+      6,
+      7,
+      10,
+      11,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      36,
+      37,
+      38,
+      39
+    ],
+    "out_of_box_source_never_evaluated": true,
+    "regularized_actual_boundary_kernel_proof_missing": true
+  },
+  "rolling_extra8_partial": {
+    "original_completed_base_colors": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "new_base_colors": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "durable_current_color": 25,
+    "durable_verified_color_shards": [
+      {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_raw_target_extra8_n2_at_29.sobj",
+        "sha256": "6133527881711977db7f1cf411f76aabae205cb1acf944566d0c41c8e3b78bd8",
+        "bytes": 41188
+      },
+      {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_raw_target_extra8_n2_at_28.sobj",
+        "sha256": "d80d26ac89b2f5f9342af7c7d585f298310f8c7b1e150320e63477abca97d597",
+        "bytes": 100277
+      },
+      {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_raw_target_extra8_n2_at_27.sobj",
+        "sha256": "a858b4c74e75152d6e9c0d624a22409316f538e1f346d6e124951dd0b931bcfe",
+        "bytes": 168550
+      },
+      {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_raw_target_extra8_n2_at_26.sobj",
+        "sha256": "752053ca9620cc39284b96adbb6f6c38851d5e80ae5398539c1159866e046fb3",
+        "bytes": 236890
+      },
+      {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_raw_target_extra8_n2_at_25.sobj",
+        "sha256": "f5a2ea78b8958dee5cfb4db8cc01264ffd6c15697b6a2fa2b757f0362fe13b8e",
+        "bytes": 305137
+      }
+    ],
+    "active_partial_streams": 6,
+    "new_completed_raw_target_functionals": 0,
+    "remaining_color_steps": 23,
+    "one_guarded_color_child_at_most8_rows": true,
+    "controller_orderly_stop_at_atomic_boundary": true,
+    "completed_old8_not_recomputed": true,
+    "new16_rank_or_stability_not_yet_computed": true
+  },
+  "guarded_resources": [
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.bf11d36f-e76e-4678-a42d-df715487e96b.status.json",
+      "peak_footprint_bytes": 2055309688,
+      "raw_swap_growth_bytes": 0,
+      "added_swap_bytes": 0
+    },
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.3c2d6c2a-152f-4a21-b750-9109f8df45ff.status.json",
+      "peak_footprint_bytes": 2042792288,
+      "raw_swap_growth_bytes": 0,
+      "added_swap_bytes": 0
+    },
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.e52a61a0-857b-4212-9aaa-b852571418f0.status.json",
+      "peak_footprint_bytes": 2036631904,
+      "raw_swap_growth_bytes": -25165824,
+      "added_swap_bytes": 0
+    },
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d295af3e-2690-42c1-9c09-e3dd08437757.status.json",
+      "peak_footprint_bytes": 2104986000,
+      "raw_swap_growth_bytes": 0,
+      "added_swap_bytes": 0
+    },
+    {
+      "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.086de1e5-87e7-455a-ae90-ee69b25db5dc.status.json",
+      "peak_footprint_bytes": 2020182368,
+      "raw_swap_growth_bytes": 0,
+      "added_swap_bytes": 0
+    }
+  ],
+  "raw_operator": {
+    "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+    "integer_rows": 457100,
+    "unchanged": true,
+    "divided_content": false
+  },
+  "generic_complete_color_certificate_proved": false,
+  "generic_target_invariant_collection_proved": false,
+  "ann_all_proved": false
+}

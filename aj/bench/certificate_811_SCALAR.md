@@ -2270,6 +2270,52 @@ was needed for this integer replay. Kernel reflection of the original
 Et table is helper-owned and still separate from this arithmetic result.
 No actual source or raw target was modified; all-index Ann remains open.
 
+## Lower-source pullback and bounded larger raw orbit
+
+A pinned original endpoint comparison sends actual lower32 rows20..23
+only to born3 lower11 coordinate6 and rows28..31 only to the true affine15
+child coordinate10. Each tail uses an identical original fraction pair.
+The existing self/child source relation therefore pulls back through the
+actual third endpoint. Tail3 is exactly
+`-v*(v^2*N^2-1)/((v^2-1)*(v^2*N^2+1))`, with its all-natural guard atoms
+retained, including n=0. Recipe2de4c54b330d5e8b5bf24204be598ee210b8161b73ab6fc512bbe2de800be1fe
+pins the original bridge and the unchanged self/child coefficient; the
+root owns its new kernel source theorem.
+
+The bounded next-color pilot transports the28 actual moment relations
+and this born-lower row through the frozen complete Phi2, checking their
+actual n2/n3 sources. Adding all30 current/pulled rows leaves rank384
+unchanged. The unchanged raw8 target projections still have prefix ranks
+1..8 and288 nonzero coordinates each. Atomic pilot SOBJ SHA
+df1e24e01a586c3212d95aa4281abbbe8ed135e7b460863b7fc2ceb97a6f83e2;
+watchdog peak411239696 bytes, zero swap. These completed no-gain rows are
+not being repeated. The finite-field support union is[245,26,12,2,3]
+across[1068,174,55,11,11]. Its sampled dependency graph reaches
+[634,110,34,10,11] coordinates, with maximum color component78. This
+sampled graph is not a generic invariant-submodule certificate.
+
+For the26 nonzero symmetry primitives, all38 unique numerator polynomials
+have an exact integral factor(Y-v^2*N^2). Their27 denominator recipes keep
+every signed unit and multiplicity; the only Y-dependent denominator atom
+is Y to power1. All denominators are regular at that future coefficient
+point. Fourteen stored upper12 rows remain nonzero. Sidecar
+4cdc0ce4f5a9f350f65a5e8ab71d3369c6447266eda7c2ca3ba6b029e551b421
+retains the full16/Hgen/Et provenance. No out-of-box source is evaluated:
+the actual weighted primitive still requires regularization and true
+top/born matching. A coefficient zero alone does not close that endpoint.
+
+A new rolling producer reuses the completed raw base2..9 rows and adds
+only base10..17. Each default-guard child handles one color and at most8
+functionals, saves a nonempty shard and immediately reloads its literal
+source/flux recipe. The first validated bounded batch stopped orderly at
+color25: five durable shards29..25, six active partial streams,23 color
+steps remaining and zero completed new raw functionals. The initial
+color30-to29 profile took19.8 seconds, peak2055309688 bytes and zero swap.
+The16-row rank/stability test is not yet complete at this checkpoint.
+Fixture: fixtures/8_11_lower_source_and_raw_orbit_partial_checkpoint.json.
+All five actual source blocks, original boundaries and the fixed457100
+raw operator remain. Generic target closure and AnnAll remain open.
+
 ## Original terminal Et kernel and actual finite-source binding
 
 The unchanged original terminal matrix is now bound in Lean to the actual
