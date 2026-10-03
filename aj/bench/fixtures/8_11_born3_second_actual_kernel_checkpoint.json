@@ -1,0 +1,37 @@
+{
+  "schema": "JonesRec.born3_second_actual.kernel_checkpoint.v1",
+  "dependency_checkpoint": "900c474",
+  "module": {
+    "path": "lean/JonesRec/Holonomic/Born3SecondSource811.lean",
+    "sha256": "af7a194ce3f10d9f5120a4d83189c5a9d2e36ac59aa7ddb252737314f1c0a457",
+    "audited_headlines": [
+      "tail_three_support",
+      "actual_endpoint_tail_three",
+      "outside_ne_zero",
+      "actual_born3_k2"
+    ]
+  },
+  "scoped_build": {
+    "exit_code": 0,
+    "guard_status_token": "6a656462-81c9-4cef-b412-97f5138106a6",
+    "peak_physical_footprint_bytes": 1305879240,
+    "swap_growth_bytes": 0
+  },
+  "fresh_import_audit": {
+    "exit_code": 0,
+    "guard_status_token": "6483c86b-e51b-43e0-a8fc-992630add568",
+    "peak_physical_footprint_bytes": 973019832,
+    "swap_growth_bytes": 0,
+    "headline_count": 4,
+    "standard_axioms_only": true,
+    "final_signature_inspected": true
+  },
+  "actual_source": "ThirdEndpointSource811.born3Source11, including actual affine15 child",
+  "domain": "Field and QGeneric v; natural n and k2<n",
+  "coefficient_matrix": "sourceMatrix11 is the checked actual source44 transport tail3 slice",
+  "endpoint_factor": "ThirdEndpointTail811.outsideRatio, nonzero under QGeneric",
+  "actual_born3_second_transport_complete": true,
+  "literal_original_33_coefficient_binding_complete": false,
+  "no_source_equation_or_annihilation_premise": true,
+  "ann_all_proved": false
+}

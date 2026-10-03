@@ -1556,3 +1556,22 @@ the fixed raw target and regular starting-specialization certificates
 remain required. No source equation, residual recurrence, independence
 or annihilation premise is introduced. All-index annihilation remains
 open. Fixture: `fixtures/8_11_actual_augmented_raw_horner_checkpoint.json`.
+
+
+## Actual born3 strict second source from endpoint injectivity
+
+`Born3SecondSource811.actual_born3_k2` extracts the actual11 born3 source
+transport from the checked true44 second-index law at k3=n. The tail3
+rows3,7,...,43 are the nonzero original endpoint scalar c3 times I11.
+Upper-triangular positive-tail transport makes these rows depend only
+on input tail3, so the finite source identity cancels c3 directly. All
+ten born3 volume coordinates and the genuine affine15 child remain.
+The headline needs only Field+QGeneric and k2<n, with no source, endpoint
+regularity, residual-zero, recurrence or annihilation premise.
+
+Four fresh imported headlines use only propext, Classical.choice and
+Quot.sound. The coefficient matrix is explicitly the tail3 slice of the
+checked actual source44 transport; equality with the separate33 literal
+original born3 coefficients remains a sparse next binding. Fixture
+`fixtures/8_11_born3_second_actual_kernel_checkpoint.json` records this
+scope, source hash and guarded checks. All-index annihilation stays open.
