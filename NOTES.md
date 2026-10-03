@@ -7649,3 +7649,9 @@ standard axioms only, peak3.95GB and no additional swap. This proves
 the matrix action, not the remaining literal C-row aliases. In the
 specialized packet the nonzero lower addresses are2,3,4,5,6,7,14,15,
 16,17,18,19,22,23,28,29,30,31; F4(1) and F12(1) must not be dropped.
+
+Umbrella integration of actual R0 first step,24 future moment rows,
+first true color lower slot and local classes10/12/14/18/22 passed the
+guarded compiled-o check. Root pinned successful source/olean/log/
+finished status and runner exit0. Neither final Ann nor minimality is
+claimed by this integration checkpoint.
