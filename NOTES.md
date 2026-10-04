@@ -7877,3 +7877,12 @@ source/olean pairs, retaining the successful actual endpoint log. These
 rows are18/19/22/23/38/39/42/43/46/47/50/51. Saved-row bindings are now66/130
 including54 odd rows. The remaining24 saved-even rows and40 other even
 future rows are not claimed by this checkpoint.
+
+ClearedClosureGuard811 now kernel-checks the final leading guard without
+an additional regularity assumption: for a nonzero cleared polynomial p,
+its specialization N=v^n at actual formalV is nonzero whenever n exceeds
+its outer v-degree. This reuses specializeQ_ne_zero and the already-proved
+transcendence of the source parameter, not HasRecurrenceBounds or an
+assumed residual recurrence. Assembly requires the independently checked
+cleared source identity plus initial/prefix values. No numerical cutoff
+exists yet because the actual cleared leading polynomial is still absent.

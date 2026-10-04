@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.90427b69-07b4-4507-bfc4-4ad9e1b28ba3.status.json
+'JonesRec.Holonomic.ProjectedCertificate811.clearedLeading_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ProjectedCertificate811.assemble_polynomial_cleared_ann_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

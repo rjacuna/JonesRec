@@ -1,0 +1,20 @@
+{
+  "kernel_checked": true,
+  "guard_token": "90427b69-07b4-4507-bfc4-4ad9e1b28ba3",
+  "concrete_closure": false,
+  "numerical_cutoff_available": false,
+  "pins": [
+    {
+      "path": "lean/JonesRec/Holonomic/ClearedClosureGuard811.lean",
+      "sha256": "a4a5b18f7c93c351c472e56cf43015b0a99fce9fee00d1be4ca705fb2258de7c"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ClearedClosureGuard811.olean",
+      "sha256": "1d546d88e9533a4dccc179da033f142ba64977dc87a4330bc2265dfa90f89ecd"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/cleared_leading_guard_root_checked.log",
+      "sha256": "48f27306cecfc02b084519567d879910f323887673bcac142a5377cd7abfa594"
+    }
+  ]
+}
