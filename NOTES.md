@@ -7946,3 +7946,13 @@ and actual sequence identification are discharged. No cached-color equality
 or sample-to-annihilation inference is used. Root verified every row2–13
 receipt plus final source/olean/guard, and current raw artifact SHA519d9657.
 The source closure/annihilation proof remains a separate open obligation.
+
+The combined umbrella also passes with AllRows and UnitGuard imported
+(/tmp/811_allrows_unit_umbrella.log). Unit17 column1 retains five actual
+fraction terms in an exact packet. Its packed product guard would require
+204978956 bits, so the exporter now supports a ring-normalized guard
+without deleting the obligation or raising the memory cap. The six
+smaller polynomial leaves are under kernel check. In this particular
+packet multiplier1=1: after guarding that original denominator pair,
+Denominator1 alone can establish common-denominator nonvanishing. Actual
+fraction bindings and omitted structural zeros are still separate duties.
