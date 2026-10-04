@@ -9125,3 +9125,43 @@ route has yet been demonstrated. Continue the independent A0 terminal chain;
 hold W10+/closure and unchanged W9 retries. Stop equivalent assemblers, unused
 alias/source cohorts and repeated unchanged rank/import checks. No Ann or full
 minimality milestone is claimed; versions remain Lean1.34.0/solver1.33.0.
+
+### Kernel-bind genuine moving-pole boundaries (2026-10-04)
+
+Following the independent review's concrete boundary priority, five new modules
+are kernel accepted and integrated via MovingPoleFiniteSource811. Lower811
+contracts the unchanged original flux with the proved lower embedding and
+solver gauge; both positive basis entries and both negative incident entries
+remain. Its actual_original_lower_state is consumed by the strict incoming
+finite readout. It assumes no lower zero, Ann, or supplied source recurrence.
+
+NormalizedEndpoint811 reuses the existing three packed nineteen-term identities
+with their normalized denominator factorizations. None of those denominators
+or common denominators uses factor3=X-N². The strengthened nine-factor guards
+therefore prove the original normalized balances at any first index, including
+old n; this is coefficient algebra, not a claim that singular weighted
+transport works there. The first gate failed on one definitional instance
+target and three unqualified names; its failed source/log are preserved. Gate2
+corrects those explicit targets/names and passes with standard axioms.
+
+Regularized811 factors each original shifted numerator by X-N². The joint-top
+entry retains a SECOND such factor. Dividing by the actual scalar denominator
+uses a regular weight with only the already proved self/base lattice guards;
+no division by X-N² is performed. Face811 combines that factorization with
+actual unweighted channel transport and the support at n+1. The surviving
+joint-top coefficient is zero, so the genuine face correction is independently
+proved zero. Only after that proof is the n+1 zero used to bind old n flux to
+the actual cleared row. This does not simply substitute n+1 for n. Small failed
+normal-form/symmetry proofs are preserved; their changed gates passed.
+
+FiniteSource811 proves actual_cleared_flux_point for every k1≤n, the complete
+old-box actual_cleared_flux_finite with its original lower eight-state source,
+and actual_strict_readout_with_bound_sources. All printed endpoints use only
+propext/Classical.choice/Quot.sound; default guarded checks and umbrella exit0.
+Receipt: out/qholo/811_color2_moving_pole_consumer_root/boundary_root_acceptance.json.
+The next obligation is binding the endpoint-safe cleared product meanings to
+the normalized incoming coefficient balances, followed by retained moment and
+remaining-face assembly. Whole W2, all eight concrete final certificate leaves,
+Ann and full minimality remain unfinished; W10+/closure hold stays in force.
+A0 controller73124 is observed live in prefix12 source-family checks; prefix12
+terminal division is not yet claimed. Colors remain deferred, versions unchanged.

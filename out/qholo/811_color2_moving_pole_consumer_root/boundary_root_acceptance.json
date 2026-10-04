@@ -1,0 +1,298 @@
+{
+  "schema": "811.actual.moving.pole.boundaries.root.acceptance.v1",
+  "kernel_checked": true,
+  "standard_axioms_only": true,
+  "modules": [
+    {
+      "module": "JonesRec.Skein.K811Color2FirstAxisMovingPoleLower811",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleLower811.lean",
+        "bytes": 3418,
+        "sha256": "95e497cefb6a31c2aa06fa2f178c5037ef1c6e4dde9d62431d16cebf2d938ef0"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleLower811.olean",
+        "bytes": 280000,
+        "sha256": "417e5135922977782405db593fa22eba6228eb1825889c16309b6b276b4274c6"
+      },
+      "log": {
+        "path": "out/qholo/811_color2_moving_pole_consumer_root/lower_gate1.log",
+        "bytes": 456,
+        "sha256": "6206894ab768462d34ca6dc45d9250b3ce7eb4a4627ff981f0aedf62ce6934f9"
+      },
+      "resource": {
+        "status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.103507a6-0d3a-4303-b3e0-44e81f9aeb25.status.json",
+        "token": "103507a6-0d3a-4303-b3e0-44e81f9aeb25",
+        "exit_code": 0
+      },
+      "endpoints": [
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleLower811.actual_original_lower_state",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleLower811.actual_strict_readout_with_lower_source",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "JonesRec.Skein.K811Color2FirstAxisNormalizedEndpoint811",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811Color2FirstAxisNormalizedEndpoint811.lean",
+        "bytes": 18302,
+        "sha256": "6f405822b7a4fc6cf3849ff8a59c0e46c759e10b1cda9c81752654ab8cbd9d6d"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisNormalizedEndpoint811.olean",
+        "bytes": 932040,
+        "sha256": "1b02bd844df2819a139bad0cd83e12568af49b1b5b7cb71d35514f33bdd0fff2"
+      },
+      "log": {
+        "path": "out/qholo/811_color2_moving_pole_consumer_root/normalized_endpoint_gate2.log",
+        "bytes": 736,
+        "sha256": "812e958ed54d16319e2ae1a64dd8453133f55d3ddb603703126cd9a3ac1c1ef1"
+      },
+      "resource": {
+        "status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.42e06933-32e9-4278-9f7a-9f3799b4e2e5.status.json",
+        "token": "42e06933-32e9-4278-9f7a-9f3799b4e2e5",
+        "exit_code": 0
+      },
+      "endpoints": [
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisNormalizedEndpoint811.actual_regular_factors",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisNormalizedEndpoint811.actual_normalized_balance1",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisNormalizedEndpoint811.actual_normalized_balance2",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisNormalizedEndpoint811.actual_normalized_balance3",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "JonesRec.Skein.K811Color2FirstAxisMovingPoleRegularized811",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleRegularized811.lean",
+        "bytes": 4607,
+        "sha256": "b0274842b7124f945b319bb86a18ce6efbedee5a8751a858564a9361fdf204bd"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleRegularized811.olean",
+        "bytes": 1166728,
+        "sha256": "e7b1db3c9e63c36a00678cd9313f2fb05098494b850cc62d9aa3f6dc7f7d5a77"
+      },
+      "log": {
+        "path": "out/qholo/811_color2_moving_pole_consumer_root/regularized_gate2.log",
+        "bytes": 2059,
+        "sha256": "a24554495174d4cde4f84b5555b379172f636967257d0d896cd407e5b538d7b0"
+      },
+      "resource": {
+        "status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.31bd3777-3ed2-4e85-8ca1-1bb52ab06341.status.json",
+        "token": "31bd3777-3ed2-4e85-8ca1-1bb52ab06341",
+        "exit_code": 0
+      },
+      "endpoints": [
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleRegularized811.shifted_flux_factor",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleRegularized811.regularized_joint_top_zero",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleRegularized811.shifted_flux_divided",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleRegularized811.divided_joint_top_zero",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "JonesRec.Skein.K811Color2FirstAxisMovingPoleFace811",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleFace811.lean",
+        "bytes": 5168,
+        "sha256": "9cb72bdffa09d7ee2445faf54c5f8dc95f6a4922c411fb40e23021fe583ea192"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleFace811.olean",
+        "bytes": 313504,
+        "sha256": "277fb3be0955b6447220ffead0dfdd5fd7be08fe70ddaf7fc4efb82785a8e9c4"
+      },
+      "log": {
+        "path": "out/qholo/811_color2_moving_pole_consumer_root/face_gate2.log",
+        "bytes": 925,
+        "sha256": "74a32c25dd76b1fdb84cde86e0fcf01666e84657c0af46c587534af369ae999d"
+      },
+      "resource": {
+        "status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d985e534-2a02-4327-8a13-d832bc9c7d92.status.json",
+        "token": "d985e534-2a02-4327-8a13-d832bc9c7d92",
+        "exit_code": 0
+      },
+      "endpoints": [
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleFace811.actual_shifted_factor",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleFace811.actual_correction_zero",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleFace811.actual_endpoint_balance",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleFace811.actual_old_upper_readout",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "JonesRec.Skein.K811Color2FirstAxisMovingPoleFiniteSource811",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleFiniteSource811.lean",
+        "bytes": 5604,
+        "sha256": "fe56186f211de0f4ec04b2ec875e46a9b376b4143f585496b95a0e49bed97fee"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleFiniteSource811.olean",
+        "bytes": 251704,
+        "sha256": "68c5149cf24b4bd3b286e9f16f0ee9242416d7005308ac221d3dd73c410c2f1e"
+      },
+      "log": {
+        "path": "out/qholo/811_color2_moving_pole_consumer_root/finite_source_gate1.log",
+        "bytes": 619,
+        "sha256": "ece294dde77b70296cdb935b70ae66917ffb4cc2ca5441cf810ec8fa6c086c64"
+      },
+      "resource": {
+        "status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a2a92fa1-5c97-4ed6-a549-c904a4f847d9.status.json",
+        "token": "a2a92fa1-5c97-4ed6-a549-c904a4f847d9",
+        "exit_code": 0
+      },
+      "endpoints": [
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleFiniteSource811.actual_cleared_flux_point",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleFiniteSource811.actual_cleared_flux_finite",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleFiniteSource811.actual_strict_readout_with_bound_sources",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    }
+  ],
+  "prerequisite_receipt": {
+    "path": "out/qholo/811_color2_moving_pole_consumer_root/root_acceptance.json",
+    "bytes": 2395,
+    "sha256": "f45552391db33eb23e5d301726edf831053c7bbc2a32707581c80a43363445fc"
+  },
+  "umbrella_source": {
+    "path": "lean/JonesRec.lean",
+    "bytes": 48929,
+    "sha256": "b9da2cd05a12d353d43c36c4fd424055ccbf3a5550fb26e0e5da18c6b0f4ec52"
+  },
+  "umbrella_log": {
+    "path": "out/qholo/811_color2_moving_pole_consumer_root/boundary_umbrella_gate1.log",
+    "bytes": 156,
+    "sha256": "402d2d405d15022ad212c525bf28c8f027a19736860bb84fe23e57b938572c93"
+  },
+  "umbrella_resource": {
+    "status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.0518965a-01dc-4906-ac1a-16d6cf5bad19.status.json",
+    "token": "0518965a-01dc-4906-ac1a-16d6cf5bad19",
+    "exit_code": 0
+  },
+  "actual_lower_flux_bound_to_original_solver_eight_state": true,
+  "normalized_original_balances_valid_at_old_endpoint": true,
+  "shifted_flux_regularized_without_interior_division": true,
+  "actual_joint_top_correction_proved_zero": true,
+  "actual_old_upper_flux_bound_to_cleared_source_row": true,
+  "complete_old_box_original_flux_telescope_proved": true,
+  "strict_incoming_readout_uses_proved_boundary_sources": true,
+  "complete_endpoint_incoming_coefficient_binding_proved": false,
+  "whole_W2_readout_proved": false,
+  "ann_all_proved": false,
+  "full_minimality_proved": false,
+  "actual_color_kernel_checks_deferred": true
+}

@@ -1,0 +1,6 @@
+{
+  "accepted": false,
+  "exit_code": 1,
+  "errors": "one definitional target in genericity inference; three unqualified common factorization names",
+  "replacement": "explicit target and fully qualified factorization; no algebra change"
+}

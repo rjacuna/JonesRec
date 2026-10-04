@@ -1,0 +1,63 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a9555c65-c5d1-48ef-8d48-b4838848f516.status.json
+JonesRec/Skein/K811Color2FirstAxisNormalizedEndpoint811.lean:41:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Ore.QGeneric (factorValue v (v ^ n) ((v ^ k1) ^ 2) ((v ^ k2) ^ 2) ((fun i => i) ⟨9, ⋯⟩))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+JonesRec/Skein/K811Color2FirstAxisNormalizedEndpoint811.lean:90:6: error: Function expected at
+  (factorization v) N
+but this term has type
+  ℕ
+
+Note: Expected a function because this term is being applied to the argument
+  X
+JonesRec/Skein/K811Color2FirstAxisNormalizedEndpoint811.lean:89:86: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+hF : ∀ (i : Fin 10), i ≠ 3 → factorValue v N X Y i ≠ 0
+r : Fin 1
+⊢ eval ![v, N, X, Y] K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.originalCommon ≠ 0
+JonesRec/Skein/K811Color2FirstAxisNormalizedEndpoint811.lean:151:6: error: Function expected at
+  (factorization v) N
+but this term has type
+  ℕ
+
+Note: Expected a function because this term is being applied to the argument
+  X
+JonesRec/Skein/K811Color2FirstAxisNormalizedEndpoint811.lean:150:86: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+hF : ∀ (i : Fin 10), i ≠ 3 → factorValue v N X Y i ≠ 0
+r : Fin 1
+⊢ eval ![v, N, X, Y] K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C2.originalCommon ≠ 0
+JonesRec/Skein/K811Color2FirstAxisNormalizedEndpoint811.lean:212:6: error: Function expected at
+  (factorization v) N
+but this term has type
+  ℕ
+
+Note: Expected a function because this term is being applied to the argument
+  X
+JonesRec/Skein/K811Color2FirstAxisNormalizedEndpoint811.lean:211:91: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+hF : ∀ (i : Fin 10), i ≠ 3 → factorValue v N X Y i ≠ 0
+r : Fin 1
+⊢ eval ![v, N, X, Y] K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.originalCommon ≠ 0
+'JonesRec.Skein.K811Color2FirstAxisNormalizedEndpoint811.actual_regular_factors' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisNormalizedEndpoint811.actual_normalized_balance1' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisNormalizedEndpoint811.actual_normalized_balance2' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisNormalizedEndpoint811.actual_normalized_balance3' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
