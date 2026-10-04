@@ -10078,3 +10078,13 @@ shifted primitives0/7/4/10 and old primitive10. Guarded primitive_gate1 exits0;
 standard axioms only, no Ann or added nonzero premise. Matrix bindings and
 full balance remain; standalone checked, not integrated. Coverage36/44;
 W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
+
+
+### Full class34 actual balances completed
+
+Class34MatrixBinding811 binds original matrix leaves to rows02/22/32/34.
+Class34Binding811 proves complete actual balances at34/35. Guarded matrix_gate1,
+complete_gate1 and umbrella_gate1 exit0; standard axioms only, no Ann premise.
+All dependencies integrated. Coverage38/44 across fourteen classes; remaining
+38/40/42 and twelve terminal balances. W2/closure/Ann/minimality remain open.
+Colors deferred, versions unchanged.
