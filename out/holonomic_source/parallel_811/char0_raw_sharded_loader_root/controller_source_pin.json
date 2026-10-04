@@ -1,0 +1,25 @@
+{
+  "path": "aj/bench/certificate_811_target_char0_controller.py",
+  "sha256": "b72a2a10b1fcbce4aaba7dd49c7a23038432f59e0fcd99c84302663ae155cf9e",
+  "live_session": 66789,
+  "observed_readout_pid": 71584,
+  "observed_readout_offset": 8,
+  "bounded_remaining_offsets": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+  ],
+  "each_child_default_memory_guard": true,
+  "failed_or_orphan_artifact_retry": false
+}
