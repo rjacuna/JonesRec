@@ -1,0 +1,12 @@
+{
+  "modules": 296,
+  "literal_bindings": 131,
+  "recipe_aliases": 81,
+  "verified_pins": 1189,
+  "errors": [],
+  "untracked_import_gaps": [],
+  "actual_transport_semantics": false,
+  "denominator_guards_discharged": true,
+  "actual_domain_wrappers": 28,
+  "ann_all": false
+}

@@ -1,0 +1,20 @@
+{
+  "module": "JonesRec.Holonomic.SavedUnitPhi0Actual811.C1Zero07",
+  "kernel_checked": true,
+  "standard_axioms_only": true,
+  "pins": [
+    {
+      "path": "lean/JonesRec/Holonomic/SavedUnitPhi0Actual811/C1Zero07.lean",
+      "sha256": "226c48bb6366a0309ae3f18a08127d92ca445ff97399fbed4600b8924650e878"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/SavedUnitPhi0Actual811/C1Zero07.olean",
+      "sha256": "01dc8e59d443a837c1be85a3e4879586184a22b95c11c6c1a8c241b91023f944"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/saved_unit_phi0_domain_checks/027.log",
+      "sha256": "f9ec5ce3ab85bd04299aa6069d8cc3ee617975aac2e75e34d29be916c60a5f00"
+    }
+  ],
+  "actual_source_semantics": false
+}

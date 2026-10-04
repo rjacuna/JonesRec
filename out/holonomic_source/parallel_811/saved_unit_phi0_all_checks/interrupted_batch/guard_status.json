@@ -1,0 +1,19 @@
+{
+  "state": "terminated",
+  "pid": 12675,
+  "guardian_pid": 12676,
+  "physical_footprint_bytes": 861895128,
+  "peak_footprint_bytes": 1100255744,
+  "max_bytes": 6442450944,
+  "pressure_level": 1,
+  "swap_growth_bytes": 0,
+  "processes": [
+    {
+      "pid": 18167,
+      "start": 2313715807365,
+      "bytes": 861895128
+    }
+  ],
+  "updated_at": 1791091831.399136,
+  "reason": "root_command_exited_with_children"
+}

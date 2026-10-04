@@ -1,0 +1,11 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.79014f55-9c74-4eb3-a6e1-0896f574b21e.status.json
+JonesRec/Holonomic/SavedUnitPhi0Basis811.lean:19:73: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.SavedUnitPhi0Basis811.coefficient_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.SavedUnitPhi0Basis811.second_basis_binding' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.SavedUnitPhi0Basis811.actual_basis_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

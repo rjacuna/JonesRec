@@ -8615,3 +8615,12 @@ ThirdSourceGuard.TransportRegular. Transcendental ℚ v is retained: the
 factor2Z−1 cannot be justified by QGeneric alone. This does not yet prove
 all48 denominator factorizations (84 occurrences), which are separate
 packed obligations. Versions unchanged; AnnAll/minimality remain open.
+
+
+### 8_11 saved phi0 coefficient checkpoint (2026-10-04)
+
+All 131 nontrivial coefficient identities for original even-core rows 0/1 are kernel checked: 103 unconditional single-fraction identities and 28 sum identities. All 28 actual-domain wrappers discharge denominator hypotheses under transcendence, N=v^n, Z=(v^k)^2, k<n. The 48 denominator polynomials and 81 recipe aliases are checked, alongside two basis bindings. This is coefficient arithmetic, not full source transport or AnnAll. Residue source semantics, vector assembly, physical readouts, and symbolic target closure remain open. Concrete Jones-color checks remain deferred as requested.
+
+The aggregate and JonesRec umbrella passed. Independent receipt audit verified 1,189 pins across 296 modules without import gaps; producer replay reproduced all 294 generated modules byte-for-byte. Evidence is in out/holonomic_source/parallel_811/saved_unit_phi0_all_root. Versions remain Lean 1.34.0 / solver 1.33.0.
+
+Scheduling lesson: interrupted the overlong original controller after 127 completed receipts to release the shared lane. Guard exit 86 was root_command_exited_with_children, peak 1,100,255,744 bytes, not memory exhaustion. Preserved completed receipts and interruption evidence; controllers now use bounded 12-module guarded batches. All 215 arithmetic modules subsequently completed. A relative-path receipt-writing failure after a successful denominator kernel check was also preserved and corrected before accepting a fresh receipt.
