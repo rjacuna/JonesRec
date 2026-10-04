@@ -9905,3 +9905,13 @@ axioms only. All dependencies integrated; no Ann premise. Coverage28/44
 across nine classes00/02/04/06/08/10/12/14/24. Eight classes and twelve
 terminal balances remain; W2/closure/Ann/minimality open. Colors deferred,
 versions unchanged.
+
+
+### Class18 full quotient contraction bound
+
+PhysicalSecondClass18QuotientBinding811 binds the original three quotient
+leaves to values1/8/17 and their moment shapes, proving their sum is the
+complete saved130 contraction at column18. Guarded quotient_gate1 exits0;
+standard axioms only, no Ann or regularity premise. Primitive/matrix and full
+balance remain; standalone checked, not integrated. Coverage28/44;
+W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
