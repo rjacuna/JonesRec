@@ -1,0 +1,4 @@
+{
+  "reason": "row_dot simp already closed the goal; final contraction needs reducible finite-index normalization (Fin.succ 0 versus 1)",
+  "memory_stop": false
+}

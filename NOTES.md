@@ -9220,3 +9220,47 @@ repeated reviews until a certificate premise, mathematical route, trust boundary
 or exact failure changes. At milestones, audit only changed statements, actual
 consumers, assumptions/axioms and new pins. W10+/closure hold and deferred color
 checks remain in force. Versions remain Lean1.34.0/solver1.33.0.
+
+### Close both moving-pole endpoint consumers and the full first-axis sum (2026-10-04)
+
+Following the fresh review, the two specifically missing consumers are now
+kernel accepted. K811Color2MovingPoleIncomingEndpoint811 proves literal0's
+physical alias using only its retained/moving denominators, without the
+unneeded X-N² guard. actual_first_color_moving_pole_le covers k1≤n, including
+n=0, and actual_old_box_incoming sums the actual physical terms over range(n+1).
+
+K811Color2MovingPoleEndpointCoefficients811/C0..C3 prove the four endpoint
+coefficient identities directly at X=N² against the regularized dividedFlux
+and the actual unweighted first-pair matrix. The proofs keep the unchanged
+literal coefficients, originalFlux and all thirteen saved basis rows; sparse
+cross-multiplied polynomial identities avoid a duplicate interior term cohort.
+Their nonzero hypotheses follow from actual_regular_factors and QGeneric.
+The shared Core exposes the precise denominator factorizations consumed here.
+
+K811Color2MovingPoleEndpointState811 binds that pair matrix to the actual
+tensor matrix and contracts all sixteen coordinates. actual_state_balance_le
+combines the accepted interior balance with the new endpoint balance.
+actual_finite_balance consumes the previously accepted
+MovingPoleFiniteSource811.actual_cleared_flux_finite, retaining both lower
+positive basis entries and the genuine eight-state lower source. Thus the
+earlier boundary result now has a downstream consumer.
+
+K811Color2MovingPoleFullReadout811.actual_full_moving_pole_readout joins the
+actual physical incoming sum to those thirteen full old-box moments and the
+lower source. There is no supplied transition, source-zero, recurrence or Ann
+premise. All printed new endpoints use only propext/Classical.choice/Quot.sound;
+all eight new modules and the umbrella pass the default shared memory guard.
+Receipt: out/qholo/811_color2_moving_pole_consumer_root/full_first_axis_root_acceptance.json.
+
+Failed gates are retained: Core's first run could not write the initially
+missing build directory; the coefficient repairs supplied nonzero proofs for
+normalized inverse denominators; C3 required the existing cohort recursion
+setting; state assembly removed a redundant tactic and used reducible-index
+normalization. None exhausted memory or required a raised cap. No unchanged
+accepted cohort or actual Jones colors was rechecked.
+
+This completes the physical moving-pole contribution's first-axis reduction,
+not the whole W2 readout. Other contributions, remaining-axis reductions,
+created-color faces and placement into the retained source still need assembly.
+The W10+/closure hold remains. All eight concrete final certificate leaves,
+AnnAll and full minimality remain unfinished; versions stay unchanged.

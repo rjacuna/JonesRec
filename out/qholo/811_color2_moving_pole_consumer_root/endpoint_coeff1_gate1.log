@@ -1,0 +1,208 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.0b87e36c-9076-4b6b-bbcd-1121fd22b9fc.status.json
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C1.lean:20:85: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+v N W : K
+hF : ∀ (r : Fin 10), r ≠ 3 → factorValue v N (N ^ 2) (W ^ 2) r ≠ 0
+hq : v ^ 2 - 1 ≠ 0
+h0 : v ^ 4 * N ^ 2 * N ^ 2 - 1 ≠ 0
+h1 : v ^ 6 * N ^ 2 * N ^ 2 - 1 ≠ 0
+h2 : W ^ 2 - v ^ 4 * N ^ 2 ≠ 0
+h4 : v ^ 2 * N ^ 2 - 1 ≠ 0
+h5 : v ^ 3 * N ^ 2 - 1 ≠ 0
+h6 : v ^ 3 * N ^ 2 + 1 ≠ 0
+h7 : v ^ 4 * N ^ 2 + 1 ≠ 0
+h8 : N ≠ 0
+h9 : v ≠ 0
+hOrig :
+  originalFlux v N (N ^ 2) (W ^ 2) (tailBits 1).1 (tailBits 1).2 =
+    Recon.PolynomialCircuit.eval ![v, N, N ^ 2, W ^ 2] K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5 /
+      K811Color2FirstAxisC1DenominatorGuards811.guardProduct v N (N ^ 2) (W ^ 2) 5
+hd :
+  K811Color2FirstAxisLiteral811.denominator0 v N (N ^ 2) (W ^ 2) =
+    (v ^ 4 * N ^ 2 * N ^ 2 - 1) * (v ^ 6 * N ^ 2 * N ^ 2 - 1)
+hd0 : -1 + v ^ 4 * N ^ 4 ≠ 0
+hd0' : 1 - v ^ 4 * N ^ 4 ≠ 0
+hd01 : 1 - v ^ 4 * N ^ 4 - v ^ 6 * N ^ 4 + v ^ 10 * N ^ 8 ≠ 0
+⊢ v ^ 4 * N ^ 4 * W ^ 2 - v ^ 6 * N ^ 4 * W ^ 2 - v ^ 6 * N ^ 6 * W ^ 2 - v ^ 8 * N ^ 6 + v ^ 8 * N ^ 6 * W ^ 2 -
+                                          v ^ 8 * N ^ 8 * W ^ 2 +
+                                        v ^ 10 * N ^ 6 +
+                                      v ^ 10 * N ^ 8 +
+                                    v ^ 10 * N ^ 10 * W ^ 2 -
+                                  v ^ 12 * N ^ 8 +
+                                v ^ 12 * N ^ 8 * W ^ 2 +
+                              v ^ 12 * N ^ 10 -
+                            v ^ 14 * N ^ 10 * W ^ 2 -
+                          v ^ 14 * N ^ 12 +
+                        v ^ 14 * N ^ 12 * W ^ 2 -
+                      v ^ 16 * N ^ 10 -
+                    v ^ 16 * N ^ 12 * W ^ 2 -
+                  v ^ 16 * N ^ 14 * W ^ 2 +
+                v ^ 18 * N ^ 12 -
+              v ^ 18 * N ^ 14 +
+            v ^ 18 * N ^ 14 * W ^ 2 +
+          v ^ 20 * N ^ 14 +
+        v ^ 20 * N ^ 16 -
+      v ^ 22 * N ^ 16 =
+    ⋯ + ⋯ + v ^ 22 * N ^ 18 - ⋯ * ⋯ * 2 - v ^ 22 * N ^ 18 * ⋯⁻¹ * 3 - v ^ 24 * N ^ 16 - v ^ 24 * N ^ 16 * W ^ 2 +
+                                                                                            v ^ 24 * N ^ 16 *
+                                                                                                (1 - ⋯ * 2 +
+                                                                                                    v ^ 12 * N ^ 8)⁻¹ *
+                                                                                              3 -
+                                                                                          v ^ 24 * N ^ 18 * W ^ 2 +
+                                                                                        v ^ 24 * N ^ 18 * W ^ 2 *
+                                                                                            (1 - v ^ 6 * N ^ 4 * 2 +
+                                                                                                v ^ 12 * N ^ 8)⁻¹ *
+                                                                                          2 -
+                                                                                      v ^ 24 * N ^ 18 *
+                                                                                          (1 - v ^ 6 * N ^ 4 * 2 +
+                                                                                              v ^ 12 * N ^ 8)⁻¹ *
+                                                                                        3 -
+                                                                                    v ^ 24 * N ^ 20 +
+                                                                                  v ^ 24 * N ^ 20 *
+                                                                                      (1 - v ^ 6 * N ^ 4 * 2 +
+                                                                                          v ^ 12 * N ^ 8)⁻¹ *
+                                                                                    3 -
+                                                                                v ^ 26 * N ^ 18 +
+                                                                              v ^ 26 * N ^ 18 * W ^ 2 +
+                                                                            v ^ 26 * N ^ 18 *
+                                                                                (1 - v ^ 6 * N ^ 4 * 2 +
+                                                                                    v ^ 12 * N ^ 8)⁻¹ *
+                                                                              3 -
+                                                                          v ^ 26 * N ^ 20 * W ^ 2 +
+                                                                        v ^ 26 * N ^ 20 *
+                                                                            (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ *
+                                                                          3 +
+                                                                      v ^ 28 * N ^ 18 *
+                                                                          (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ *
+                                                                        3 +
+                                                                    v ^ 28 * N ^ 20 +
+                                                                  v ^ 28 * N ^ 20 * W ^ 2 +
+                                                                v ^ 28 * N ^ 20 * W ^ 2 *
+                                                                    (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ *
+                                                                  2 -
+                                                              v ^ 28 * N ^ 20 *
+                                                                  (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ *
+                                                                3 +
+                                                            v ^ 28 * N ^ 22 * W ^ 2 +
+                                                          v ^ 28 * N ^ 22 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ *
+                                                            3 -
+                                                        v ^ 30 * N ^ 20 * W ^ 2 *
+                                                            (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ *
+                                                          2 -
+                                                      v ^ 30 * N ^ 20 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ * 3 -
+                                                    v ^ 30 * N ^ 22 * W ^ 2 -
+                                                  v ^ 30 * N ^ 22 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ *
+                                                    2 +
+                                                v ^ 30 * N ^ 22 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ -
+                                              v ^ 30 * N ^ 24 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ * 3 +
+                                            v ^ 32 * N ^ 22 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ * 2 -
+                                          v ^ 32 * N ^ 22 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ * 3 -
+                                        v ^ 32 * N ^ 24 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ * 2 -
+                                      v ^ 32 * N ^ 24 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ -
+                                    v ^ 34 * N ^ 22 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ +
+                                  v ^ 34 * N ^ 24 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ +
+                                v ^ 34 * N ^ 24 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ * 3 +
+                              v ^ 34 * N ^ 26 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ * 2 -
+                            v ^ 34 * N ^ 26 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ +
+                          v ^ 36 * N ^ 24 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ +
+                        v ^ 36 * N ^ 24 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ -
+                      v ^ 36 * N ^ 26 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ +
+                    v ^ 36 * N ^ 28 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ -
+                  v ^ 38 * N ^ 26 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ +
+                v ^ 38 * N ^ 26 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ +
+              v ^ 38 * N ^ 28 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ -
+            v ^ 40 * N ^ 28 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ -
+          v ^ 40 * N ^ 28 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ -
+        v ^ 40 * N ^ 30 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹ +
+      v ^ 42 * N ^ 30 * W ^ 2 * (1 - v ^ 6 * N ^ 4 * 2 + v ^ 12 * N ^ 8)⁻¹
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C1.lean:30:46: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [̵f̵a̵c̵t̵o̵r̵V̵a̵l̵u̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵]̵[̲f̲a̲c̲t̲o̲r̲V̲a̲l̲u̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲]̲ at h0 h1 h2 h4 h5 h6 h7 h8 h9
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C1.lean:39:31: warning: This simp argument is unused:
+  divided_joint_top_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.sum_univ_succ,̵d̵i̵v̵i̵d̵e̵d̵_̵j̵o̵i̵n̵t̵_̵t̵o̵p̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C1.lean:66:13: warning: This simp argument is unused:
+  literal4
+
+Hint: Omit it from the simp argument list.
+  simp only [K811Color2FirstAxisLiteral811.literal0, ̲hd,
+  ̵  ̵ ̵ ̵K811Color2FirstAxisLiteral811.numerator0,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5_chunk0,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5_chunk1,
+      K811Color2FirstAxisC1DenominatorGuards811.guardProduct,
+  ̵  ̵ ̵ ̵Recon.PolynomialCircuit.eval,
+      coefficientNumerator2,
+  ̵  ̵ ̵ ̵coefficientNumerator4,
+  ̵  ̵ ̵ ̵coefficientNumerator3,
+  ̵  ̵ ̵ ̵coefficientDenominator3,
+      quotientNumerator0,
+  ̵  ̵ ̵ ̵quotientNumerator1,
+  ̵  ̵ ̵ ̵divisionWeight,
+  ̵  ̵ ̵ ̵literal2, ̲literal4̵,̵l̵i̵t̵e̵r̵a̵l̵5, ̲factorValue,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_zero, ̲Matrix.cons_val_succ, ̲Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C1.lean:66:22: warning: This simp argument is unused:
+  literal5
+
+Hint: Omit it from the simp argument list.
+  simp only [K811Color2FirstAxisLiteral811.literal0, ̲hd,
+  ̵  ̵ ̵ ̵K811Color2FirstAxisLiteral811.numerator0,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5_chunk0,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5_chunk1,
+      K811Color2FirstAxisC1DenominatorGuards811.guardProduct,
+  ̵  ̵ ̵ ̵Recon.PolynomialCircuit.eval,
+      coefficientNumerator2,
+  ̵  ̵ ̵ ̵coefficientNumerator4,
+  ̵  ̵ ̵ ̵coefficientNumerator3,
+  ̵  ̵ ̵ ̵coefficientDenominator3,
+      quotientNumerator0,
+  ̵  ̵ ̵ ̵quotientNumerator1,
+  ̵  ̵ ̵ ̵divisionWeight,
+  ̵  ̵ ̵ ̵literal2, ̲literal4,l̵i̵t̵e̵r̵a̵l̵5̵,̵ ̲factorValue,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_zero, ̲Matrix.cons_val_succ, ̲Matrix.cons_val]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C1.lean:66:64: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [K811Color2FirstAxisLiteral811.literal0, ̲hd,
+  ̵  ̵ ̵ ̵K811Color2FirstAxisLiteral811.numerator0,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5_chunk0,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5_chunk1,
+      K811Color2FirstAxisC1DenominatorGuards811.guardProduct,
+  ̵  ̵ ̵ ̵Recon.PolynomialCircuit.eval,
+      coefficientNumerator2,
+  ̵  ̵ ̵ ̵coefficientNumerator4,
+  ̵  ̵ ̵ ̵coefficientNumerator3,
+  ̵  ̵ ̵ ̵coefficientDenominator3,
+      quotientNumerator0,
+  ̵  ̵ ̵ ̵quotientNumerator1,
+  ̵  ̵ ̵ ̵divisionWeight,
+  ̵  ̵ ̵ ̵literal2, ̲literal4, ̲literal5,
+  ̲ ̲ ̲ ̲ ̲factorValue, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Skein.K811Color2MovingPoleEndpointCoefficients811.coefficient1' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

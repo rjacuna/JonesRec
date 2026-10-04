@@ -1,0 +1,77 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.64f7386b-b8dd-45a0-a5f7-bdceb060a9a6.status.json
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:17:5: warning: Variable name `hq` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:31:46: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [̵f̵a̵c̵t̵o̵r̵V̵a̵l̵u̵e̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵]̵[̲f̲a̲c̲t̲o̲r̲V̲a̲l̲u̲e̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲]̲ at h0 h1 h2 h4 h5 h6 h7 h8 h9
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:44:31: warning: This simp argument is unused:
+  divided_joint_top_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.sum_univ_succ,̵d̵i̵v̵i̵d̵e̵d̵_̵j̵o̵i̵n̵t̵_̵t̵o̵p̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:85:64: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [K811Color2FirstAxisLiteral811.literal0, ̲hd,
+  ̵  ̵ ̵ ̵K811Color2FirstAxisLiteral811.numerator0,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+      K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8,
+      K811Color2FirstAxisC3DenominatorGuards811.guardProduct,
+  ̵  ̵ ̵ ̵Recon.PolynomialCircuit.eval,
+      coefficientNumerator8,
+  ̵  ̵ ̵ ̵coefficientNumerator9,
+  ̵  ̵ ̵ ̵coefficientNumerator10,
+  ̵  ̵ ̵ ̵coefficientNumerator11,
+      coefficientNumerator12,
+  ̵  ̵ ̵ ̵coefficientDenominator9,
+  ̵  ̵ ̵ ̵quotientNumerator0,
+  ̵  ̵ ̵ ̵quotientNumerator1,
+      quotientNumerator2,
+  ̵  ̵ ̵ ̵quotientNumerator3,
+  ̵  ̵ ̵ ̵divisionWeight,
+  ̵  ̵ ̵ ̵literal2, ̲literal4, ̲literal5,
+  ̲ ̲ ̲ ̲ ̲factorValue, ̲Matrix.cons_val_zero, ̲Matrix.cons_val_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:33:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:35:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:88:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:90:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:92:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:93:53: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleEndpointCoefficients811/C3.lean:95:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleEndpointCoefficients811.coefficient3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

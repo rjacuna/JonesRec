@@ -1,0 +1,33 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.ecebdb5c-acf7-401e-ad95-ba6da671472f.status.json
+JonesRec/Skein/K811Color2MovingPoleEndpointState811.lean:54:46: warning: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [̵t̵e̵n̵s̵o̵r̵_̵a̵c̵t̵i̵o̵n̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵t̵a̵i̵l̵B̵i̵t̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵]̵[̲t̲e̲n̲s̲o̲r̲_̲a̲c̲t̲i̲o̲n̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲t̲a̲i̲l̲B̲i̲t̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleEndpointState811.lean:72:73: warning: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [̵e̵n̵d̵p̵o̵i̵n̵t̵I̵n̵c̵i̵d̵e̵n̵t̵,̵f̵i̵r̵s̵t̵S̵t̵a̵t̵e̵,̵o̵r̵i̵g̵i̵n̵a̵l̵F̵l̵u̵x̵S̵t̵a̵t̵e̵,̵f̵l̵u̵x̵S̵t̵a̵t̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵t̵a̵i̵l̵B̵i̵t̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵]̵[̲e̲n̲d̲p̲o̲i̲n̲t̲I̲n̲c̲i̲d̲e̲n̲t̲,̲ ̲f̲i̲r̲s̲t̲S̲t̲a̲t̲e̲,̲ ̲o̲r̲i̲g̲i̲n̲a̲l̲F̲l̲u̲x̲S̲t̲a̲t̲e̲,̲ ̲f̲l̲u̲x̲S̲t̲a̲t̲e̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲
+  ̲ ̲ ̲ ̲ ̲t̲a̲i̲l̲B̲i̲t̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Skein.K811Color2MovingPoleEndpointState811.actual_endpoint_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleEndpointState811.actual_endpoint_flux_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleEndpointState811.actual_endpoint_state_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleEndpointState811.actual_state_balance_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleEndpointState811.actual_finite_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
