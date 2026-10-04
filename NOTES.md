@@ -10319,3 +10319,28 @@ explicit edgeColorRatio unfolding and normalization of the constant shape
 1/1; no failed proof was accepted. autoImplicit false enabled in the new
 module. Fixed-moment compression and saved W2, closure, Ann/minimality
 remain open. Versions unchanged; color checks deferred; no experiments.
+
+
+### Weighted born first-index sum compressed by the existing telescope
+
+K811Color2MovingPoleBornCompression811 specializes the checked first-axis
+finite balance and retained13-to11 reduction at k3=n, tail3. The endpoint
+state is outsideRatio times the old born first-pair state; outsideRatio is
+independently proved nonzero by Born3SecondSource811.outside_ne_zero.
+old_summand_binding connects the explicit oldSummand from the previous
+color proof to the original literal0 telescope input, including k1=n.
+actual_compression eliminates its entire first-index sum, leaving the
+existing retained born11 and genuine old solverReduced lower source.
+
+actual_born_readout substitutes this into the born face.
+actual_coupled_readout consumes that substitution in actual next-color
+coupled174 coordinate2. No temporary moment family, source-zero or Ann
+assumption was added. Remaining tasks include second-index integration of
+these rational rows/lower terms, terminal weightedPrefix compression,
+whole saved W2 binding, symbolic closure and Ann/minimality. This is not yet
+a complete born55 or source1319 coefficient row.
+
+Guarded weighted_born_compression_gate3 and umbrella_gate1 passed, standard
+axioms only. Gate1 required simp rather than sequential simp_rw for nested
+finite-sum distribution; repaired. Module umbrella-integrated. Versions
+unchanged, colors deferred, no experiments, original memory cap retained.
