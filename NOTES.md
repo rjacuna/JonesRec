@@ -9735,3 +9735,15 @@ complete_umbrella_gate1 exit0. Full coverage is14/44 columns across four
 classes00/02/04/24; thirteen classes and all twelve full terminal balances
 remain. Whole W2, symbolic closure, Ann and minimality remain open.
 Colors deferred; versions unchanged.
+
+
+### Class06 original primitive and matrix bindings
+
+PhysicalSecondClass06PrimitiveBinding811 proves the five coefficient aliases,
+shifted primitive0/1, and old primitive1 from the original nested expressions.
+PhysicalSecondClass06MatrixBinding811 binds both matrix leaves to selected
+rows02/06 column6. Guarded primitive_gate1 and matrix_gate1 exit0; printed
+endpoints use standard axioms only. No Ann or extra regularity premise.
+Quotient contraction and full class06 balance remain; standalone checked,
+not umbrella integrated yet. Full completed coverage remains14/44. Whole
+W2, closure, Ann and minimality remain open; colors deferred, versions unchanged.
