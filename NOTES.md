@@ -7861,3 +7861,11 @@ The genuine second-matrix model and its serialized counterpart are bound
 on the strict interior k2<n. Root checked the frozen receipt's transitive
 pins. These are source identities, not assumed coefficient equalities.
 Interior/terminal contraction assembly and final color law remain open.
+
+WitnessWeightedSum kernel-checks that the actual witness loop is the sum
+of scalar-weighted checked frames, with explicit point/scalar/frame
+transitions and shape obligations. Root audited the source/manifest/olean
+and axiom receipt. This permits sharing a frame bank without storing every
+intermediate accumulator matrix. Concrete frame/scalar bindings, final
+packed sum and inverse remain required; no additional excluded class is
+counted at this checkpoint.
