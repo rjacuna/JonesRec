@@ -9873,3 +9873,13 @@ literals and alias names from the template; these were corrected. All
 dependencies integrated. Coverage26/44 across eight classes00/02/04/06/08/10/12/24.
 Nine classes, twelve terminal balances, whole W2 and symbolic closure remain.
 Ann/minimality open; colors deferred, versions unchanged.
+
+
+### Class14 full quotient contraction bound
+
+PhysicalSecondClass14QuotientBinding811 identifies original quotient leaves
+with values2/16 and their two moment shapes, and proves the complete130
+contraction at column14. Guarded quotient_gate1 exits0, standard axioms only,
+no Ann or regularity hypothesis. Primitive/matrix bindings and full balance
+remain; standalone checked, not umbrella integrated. Coverage26/44; whole
+W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
