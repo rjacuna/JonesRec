@@ -8131,3 +8131,10 @@ actual source fractions reuse audited unit18 C11 bindings. Six odd columns
 remain:9,13,15,17,19,21. Column9 has six terms (including zero rows11/13);
 its first four-term support draft was rejected and corrected, without
 changing any earlier checked column. No whole source relation or AnnAll.
+
+Unit17 column9 now has checked six-term structural assembly, the exact
+guard D9=(v^6*N^4−1)*D1, six packed denominator identities and packed
+numerator/fraction identity. Actual source fraction bindings remain open,
+so column9 is not counted as a completed shared-recipe zero equation. The
+initial omitted row11/13 support claim was rejected by Lean; its failed
+source/log are preserved. The corrected support retains every contribution.

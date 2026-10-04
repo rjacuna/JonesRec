@@ -1,0 +1,28 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4f3d1a7d-2ff2-4b78-b21d-e0526d6aa76c.status.json
+JonesRec/Holonomic/ThirdSourceTensorUnit17Column9Support811.lean:25:93: error: 'change' tactic failed, pattern
+  ?m.1335 * 0 * ?m.1339 - 0 = 0
+is not definitionally equal to target
+  coreWeight 1 v N Y Z (zeroRows ((fun i => i) ⟨5, ⋯⟩)) 9 = 0
+JonesRec/Holonomic/ThirdSourceTensorUnit17Column9Support811.lean:25:93: error: 'change' tactic failed, pattern
+  ?m.1335 * 0 * ?m.1339 - 0 = 0
+is not definitionally equal to target
+  coreWeight 1 v N Y Z (zeroRows ((fun i => i) ⟨6, ⋯⟩)) 9 = 0
+JonesRec/Holonomic/ThirdSourceTensorUnit17Column9Support811.lean:22:47: error: unsolved goals
+case «10»
+K : Type u_1
+inst✝ : Field K
+v N Y Z : K
+h0 : (fun i => i) ⟨10, ⋯⟩ ≠ 0
+h4 : (fun i => i) ⟨10, ⋯⟩ ≠ 4
+⊢ 0 * ThirdSourceIndex811.nodeFlat v N Z Y (coreBits (zeroRows ((fun i => i) ⟨10, ⋯⟩))).2 (coreBits 9).2 - 0 = 0
+JonesRec/Holonomic/ThirdSourceTensorUnit17Column9Support811.lean:21:8: error: (kernel) declaration has metavariables 'JonesRec.Holonomic.ThirdSourceTensorUnit17Column9Support811.zero_tail'
+'JonesRec.Holonomic.ThirdSourceTensorUnit17Column9Support811.selected_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit17Column9Support811.linear_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit17Column9Support811.zero_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ zero_tail]

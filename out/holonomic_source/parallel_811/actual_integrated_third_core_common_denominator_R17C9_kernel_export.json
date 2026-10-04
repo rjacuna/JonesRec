@@ -1,0 +1,100 @@
+{
+  "source_sha256": "63c651760f33f30ede0dab0c58eff22833c58edd0c39f1b9740763acafea1b81",
+  "row": 17,
+  "column": 9,
+  "original_recipes_retained": true,
+  "leaves": [
+    {
+      "label": "Denominator0",
+      "degrees": [
+        34,
+        16,
+        3,
+        2
+      ],
+      "degree_guard": 35,
+      "base_bits": 9,
+      "packed_bits_bound": 880299
+    },
+    {
+      "label": "Denominator1",
+      "degrees": [
+        34,
+        16,
+        3,
+        2
+      ],
+      "degree_guard": 35,
+      "base_bits": 9,
+      "packed_bits_bound": 880299
+    },
+    {
+      "label": "Denominator2",
+      "degrees": [
+        34,
+        16,
+        3,
+        2
+      ],
+      "degree_guard": 35,
+      "base_bits": 9,
+      "packed_bits_bound": 880299
+    },
+    {
+      "label": "Denominator3",
+      "degrees": [
+        34,
+        16,
+        3,
+        2
+      ],
+      "degree_guard": 35,
+      "base_bits": 9,
+      "packed_bits_bound": 880299
+    },
+    {
+      "label": "Denominator4",
+      "degrees": [
+        34,
+        16,
+        3,
+        2
+      ],
+      "degree_guard": 35,
+      "base_bits": 9,
+      "packed_bits_bound": 880299
+    },
+    {
+      "label": "Denominator5",
+      "degrees": [
+        34,
+        16,
+        3,
+        2
+      ],
+      "degree_guard": 35,
+      "base_bits": 9,
+      "packed_bits_bound": 880299
+    },
+    {
+      "label": "Numerator",
+      "degrees": [
+        22,
+        12,
+        2,
+        2
+      ],
+      "degree_guard": 23,
+      "base_bits": 9,
+      "packed_bits_bound": 261999
+    }
+  ],
+  "kernel_checked": false,
+  "actual_source_binding_complete": false,
+  "product_guard_omitted": true,
+  "product_guard_backend": "packed",
+  "common_denominator_nonzero_still_required": true,
+  "status": "bounded_polynomial_leaves_exported",
+  "namespace": "JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C9",
+  "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C9"
+}
