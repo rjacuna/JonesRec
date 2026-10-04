@@ -7913,3 +7913,12 @@ cancellations are included. C20 expanded arithmetic hit watchdog86 at
 6.496GB; changed shared-denominator cancellation passed at1.356GB with
 zero swap. The failed source/readback is preserved; no cap increase or
 unchanged retry was used. Concrete cleared target closure is still open.
+
+Integration audit caught duplicate global names when the historical class5
+leaf and SplitLeafPilot5.System were imported together. The split data is
+already reused by checked raw3/raw12 classes, so it must not be dropped.
+The historical leaf is being rechecked in an isolated namespace and the
+coverage assembly reference updated. The original standalone33-record
+checkpoint remains historical evidence; two records are stale for the
+current edited files until the replacement check completes. The failed
+umbrella log is preserved; no green combined-build claim is made.

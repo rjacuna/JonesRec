@@ -1,0 +1,2 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1b62f400-9c44-427c-aec8-79ace0db3152.status.json
+JonesRec.lean:1:0: error: import JonesRec.Ore.Check.K811.HistoricalOrder2Class5 failed, environment already contains 'JonesRec.Ore.Sys.K811Q2Order2Class5.w6' from JonesRec.Ore.Check.K811.SplitLeafPilot5.System
