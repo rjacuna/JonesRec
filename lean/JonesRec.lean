@@ -954,3 +954,4 @@ import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column10
 import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column11
 import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column12
 import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column13
+import JonesRec.Holonomic.ThirdSourceTensorResidue1Column2Assembly811

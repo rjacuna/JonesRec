@@ -1,0 +1,57 @@
+import JonesRec.Holonomic.ThirdSourceTensorResidue1Recipe811
+namespace JonesRec.Holonomic.ThirdSourceTensorResidue1Column2Assembly811
+open ThirdSourceTensorResidue1Recipe811 ThirdSourceTensorCanonicalBinding811 ThirdSourceTensorSelectedBinding811
+open scoped BigOperators
+noncomputable section
+variable {K : Type*} [Field K]
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 100000
+
+theorem linear_zero (v N Y Z : K) (i : Fin 4) : coreWeight 0 v N Y Z (linearRows i) 2=0 := by
+  fin_cases i
+  all_goals first | change (0:K)*_ - 0=0 | change (_*(0:K))*_ - 0=0
+  all_goals simp
+
+theorem zero_tail (v N Y Z : K) (i : Fin 3) (hi : i≠0) : coreWeight 1 v N Y Z (zeroRows i) 2=0 := by
+  fin_cases i
+  · exact False.elim (hi rfl)
+  all_goals change (_*(0:K))*_ - 0=0
+  all_goals simp
+
+theorem combined_aux (v N Y Z : K) (a : Fin 20→K) (c : Fin 3→K) :
+    (∑ i, a i * coreSelected v N Y (selectedRows i) 2) +
+    (∑ i, c i * coreWeight 1 v N Y Z (zeroRows i) 2) =
+    a 1*coreSelected v N Y 1 2 + a 4*coreSelected v N Y 7 2 +
+    a 12*coreSelected v N Y 29 2 + c 0*coreWeight 1 v N Y Z 2 2 := by
+  have hs (i : Fin 20) : coreSelected v N Y (selectedRows i) 2=
+    if i=1 then coreSelected v N Y 1 2 else if i=4 then coreSelected v N Y 7 2 else
+    if i=12 then coreSelected v N Y 29 2 else 0 := by
+    fin_cases i <;> rfl
+  have hz (i : Fin 3) : coreWeight 1 v N Y Z (zeroRows i) 2=
+    if i=0 then coreWeight 1 v N Y Z 2 2 else 0 := by
+    by_cases hi : i=0
+    · subst i; rfl
+    rw [if_neg hi]
+    exact zero_tail v N Y Z i hi
+  simp_rw [hs,hz,mul_ite,mul_zero]
+  simp only [Fin.sum_univ_succ,Fin.sum_univ_zero]
+  norm_num [Fin.succ,Fin.ext_iff,add_assoc]
+  ring_nf
+  change a 4*coreSelected v N Y 7 2 + a 12*coreSelected v N Y 29 2 + c 0*coreWeight 1 v N Y Z 2 2 =
+    coreSelected v N Y 7 2*a 4 + coreSelected v N Y 29 2*a 12 + c 0*coreWeight 1 v N Y Z 2 2
+  ring
+
+theorem actual_combined (v : K) [Ore.QGeneric v] (n k2 k3 : ℕ) (hk : k3<n) :
+    combined v (v^n) ((v^k2)^2) ((v^k3)^2) 2=
+      ThirdSourceTensorNodeAffine811.a1 v (v^n) ((v^k3)^2) / ((v^k2)^2) := by
+  unfold combined
+  simp_rw [linear_zero,mul_zero,Finset.sum_const_zero,add_zero]
+  rw [combined_aux,column2_selected1,column2_selected7,column2_selected29,column2_zero2]
+  exact ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C2.ActualCoefficient.actual_coefficient v n k2 k3 hk
+#print axioms actual_combined
+#print axioms combined_aux
+#print axioms linear_zero
+#print axioms zero_tail
+end
+end JonesRec.Holonomic.ThirdSourceTensorResidue1Column2Assembly811

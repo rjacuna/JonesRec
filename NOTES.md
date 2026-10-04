@@ -8547,3 +8547,12 @@ Actual source coverage is38/546. This does not establish the complete
 prefix2 matrix or full12-step window divisibility, much less minimality.
 The remaining matrix stages and class exclusions are still required.
 Versions unchanged; Jones colors remain deferred.
+
+Residue1 coordinate2 now closes the actual four-term source coefficient
+identity: selected sources1/7/29 and original zero primitive row2 give
+a1/Y under the original strict k3<n domain. Six packed leaves, actual
+source bindings, guards and shared recipe assembly pass kernel checks.
+Root audited37 pins/two receipts, no untracked import gaps, and passed
+umbrella integration under the memory guard. This is one coordinate of
+the required residue vector, not the whole vector or saved M174 equality.
+No AnnAll or whole minimality conclusion; versions unchanged.
