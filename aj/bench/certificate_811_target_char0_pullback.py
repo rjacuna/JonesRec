@@ -46,7 +46,9 @@ def main():
     ap.add_argument('--flat-matrix-action', action='store_true', help='multiply rational rows in a flat three-variable field')
     ap.add_argument('--bulk-lowering', action='store_true', help='construct flat-to-nested coefficients in bulk')
     ap.add_argument('--tensor174-action', action='store_true',
-        help='use the audited87-core action for the exact source174 matrix; keep full action fallback')
+        help='use audited87-core source and color actions; keep full action fallback')
+    ap.add_argument('--source-only-tensor', action='store_true',
+        help='retain the previous source-only tensor dispatch for explicit comparison')
     ap.add_argument('--color174-action', action='store_true',
         help='dispatch exact original color174 through the separately audited87-core color action')
     ap.add_argument('--check-color174-binding', action='store_true',
@@ -67,6 +69,17 @@ def main():
     ap.add_argument('--sharded-output', action='store_true',
         help='save outgoing row and all original vector recipes in separate checked shards')
     args = ap.parse_args()
+    # The original color matrix has the separately checked shared leaf
+    # [[R,R],[0,1]]. Factoring it after the two87-core products avoids doing
+    # identical leaf arithmetic in every174-matrix entry. Binding still
+    # checks every original block before this exact action is used.
+    if (args.tensor174_action and args.step is not None
+            and not args.source_only_tensor and not args.check_tensor174_binding):
+        args.color174_action = True
+    if args.source_only_tensor and not args.tensor174_action:
+        ap.error('--source-only-tensor requires --tensor174-action')
+    if args.source_only_tensor and args.color174_action:
+        ap.error('--source-only-tensor conflicts with --color174-action')
     if args.bulk_lowering and not args.flat_matrix_action:
         ap.error('--bulk-lowering requires --flat-matrix-action')
     if args.tensor174_action and not (args.flat_matrix_action and args.bulk_lowering):
