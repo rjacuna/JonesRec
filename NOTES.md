@@ -7956,3 +7956,10 @@ smaller polynomial leaves are under kernel check. In this particular
 packet multiplier1=1: after guarding that original denominator pair,
 Denominator1 alone can establish common-denominator nonvanishing. Actual
 fraction bindings and omitted structural zeros are still separate duties.
+
+Original flux contraction now has a checked exact44-to32 support theorem
+and transport through the existing actual selected source matrix on k2<n.
+Root verified all seven receipt pins, standard endpoint axioms and the
+1.20GB/zero-swap successful guard. Arbitrary coefficients are retained;
+no numerical zeros are dropped. This closes the flux transport interface,
+not the remaining quotient aliases or full44 interior assembly.

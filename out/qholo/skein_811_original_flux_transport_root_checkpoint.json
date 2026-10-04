@@ -1,0 +1,12 @@
+{
+  "receipt_sha256": "5895aad9868e230cd8d183d7ec00c477524bc4a38684463322fa2aac60f88992",
+  "all_seven_pins_verified": true,
+  "endpoint_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "durable_log": "out/qholo/skein_811_original_flux_transport_root_checked.log",
+  "full_interior44_proved": false,
+  "ann_all_proved": false
+}
