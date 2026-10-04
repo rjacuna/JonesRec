@@ -8048,3 +8048,9 @@ unpinned local04/06/Atoms dependencies; unchanged scoped checks are underway
 before checkpointing the complete source closure. Terminal contractions
 are checked, but reduced-role fraction aliases/guards remain. Neither
 AnnAll nor whole minimality is established; concrete colors stay deferred.
+
+The full shared unit17 recipe now kernel-checks at columns1 and3, not
+merely the retained-term equations. All omitted linear/selected/zero
+rows are eliminated structurally. Abstract finite-support reduction avoids
+large literal rewrites; final proofs use only standard axioms. Nine odd
+columns remain before full source assembly.
