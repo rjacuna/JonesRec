@@ -10367,3 +10367,29 @@ Terminal weightedPrefix, whole W2 binding, closure, Ann/minimality remain.
 Guarded weighted_born_rows_gate2 and umbrella_gate1 pass with standard
 axioms only. Module umbrella-integrated. Versions unchanged; colors
 remain deferred; no certificate search or memory-limit change.
+
+
+### Born common factor: future-pole cancellation and actual born55 slots
+
+K811Color2MovingPoleBornCommon811.shifted_tail and common_eq cancel the
+apparent future-index factor v^4*N^2-V^2 between the next tail and old color
+ratio. actual_common proves every required cancellation guard for k<=n.
+The remaining expression is
+ (v^2-1)*(v^2*N^2-1)*(v^2*N^2-V^2) /
+ (v^2*N^2*(v^4*N^2-1)*(v^6*N^4-1)*(v^4*N^2*V^2-1)).
+compact_shape/actual_common_shape decompose this into a constant plus the
+original retained mixed-pole shape. actual_common_moment binds the complete
+finite sum for each born coordinate j to actual bornMoments55 slots(0,j)
+and(2,j). These are concrete fixed-source slots, not added moment families.
+
+This handles the common factor only. Products with retainedCoefficient,
+the child coefficient and lowerRow still need full second-index reduction;
+terminal weightedPrefix, whole W2, closure and Ann/minimality remain open.
+Saved fixed program inspected: 243 nodes, with born negative-pole solves,
+positive/self-pole reductions, infinity reductions and final canonical shape
+extraction. No replay or new certificate producer was launched.
+
+Guarded weighted_born_common_gate5 and umbrella_gate1 passed with standard
+axioms only. Repairs corrected power_difference_ne namespace and explicit
+Fin5/vector evaluation in the born55 consumer. Module umbrella-integrated;
+versions unchanged, colors deferred, original memory limits retained.
