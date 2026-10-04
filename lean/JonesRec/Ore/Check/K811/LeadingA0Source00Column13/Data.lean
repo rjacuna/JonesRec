@@ -1,0 +1,42 @@
+import JonesRec.Ore.Check.K811.LeadingA0Source00Column13.Quotient
+import JonesRec.Ore.Check.K811.LeadingA0Source00Column13.Residue
+import JonesRec.Ore.Check.K811.Factor
+import JonesRec.Ore.Check.K811.RData
+import JonesRec.Ore.Check.K811N.Orbits
+import JonesRec.Ore.Native.PolyMod
+import JonesRec.Ore.Sys.SignedSourceBinding
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option Elab.async false
+set_option autoImplicit false
+namespace JonesRec.Ore.Check.K811.LeadingA0Source00Column13.Data
+open Polynomial JonesRec.Ore.Native JonesRec.Ore.DCurv JonesRec.Ore.Sys
+def piInteger : List ℤ := [1, 8192]
+def powerInteger : List ℤ := [1]
+def pp : List ℕ := [1, 8192]
+def pm : List ℕ := [0, 0]
+def lp : List ℕ := [955713850055259143339480970939344695926517601222690917903086394174520632209357781315449528716928607942393796179837961102204062366008042348382434381533172517602135620590789402257043475106591136328435461136164989375]
+def lm : List ℕ := [0]
+def sourceScale : ℤ := 1
+def residueAScale : ℤ := 29013080489599298590727934770544518501322924329992290485341942792736855857101504666636604538783909863992220746688494875566811953625016416028775290169146922168663223924142060490178354438794695091567794169559123571857668115240704025205943801792764206117535239103167797750856175443660301795201781798331941394121672762548045651388438864949668127360031935545546186154201558504743316380556319250900946803240446021558322088853767192576
+def residueLScale : ℤ := 5386379163185534471414773640069251753523547958090930032126239644742381726000210761844394533148250574056430560108726494938131898624188215155842882325147525990354149039235527268548263688073546462485804289777440129024
+def residuePScale : ℤ := 5386379163185534471414773640069251753523547958090930032126239644742381726000210761844394533148250574056430560108726494938131898624188215155842882325147525990354149039235527268548263688073546462485804289777440129024
+def dp : ℚ := 8192
+def da : ℚ := 1
+def dl : ℚ := 5386379163185534471414773640069251753523547958090930032126239644742381726000210761844394533148250574056430560108726494938131898624188215155842882325147525990354149039235527268548263688073546462485804289777440129024
+def dr : ℚ := 657516987693546688405123735360016083193792475352896732437285112883591519287135102764208317034698556403372871107022277214127429031272975482890976846331485106244402958891055574773957969735540339658911656466972672
+abbrev orbitIndex : Fin JonesRec.Ore.Check.K811N.orbsA.length := ⟨0, by decide +kernel⟩
+noncomputable def P : ℚ[X] := (polyOfList piInteger).map (Int.castRingHom ℚ)
+noncomputable def A : ℚ[X] := (signedNatPoly Quotient.fp Quotient.fm).map (Int.castRingHom ℚ)
+noncomputable def L : ℚ[X] := (signedNatPoly lp lm).map (Int.castRingHom ℚ)
+noncomputable def R : ℚ[X] := (signedNatPoly Residue.fp Residue.fm).map (Int.castRingHom ℚ)
+noncomputable def F : ℚ[X] := ((polyOfList (JonesRec.Ore.Check.K811.A2 13)).comp (C (2 ^ 0 : ℤ) * X)).map (Int.castRingHom ℚ)
+noncomputable def divisor : ℚ[X] := ptPoly (2 : ℚ) (canOf JonesRec.Ore.Check.K811N.orbsA orbitIndex) (aOf JonesRec.Ore.Check.K811N.orbsA orbitIndex)
+noncomputable def smallResidue : ℚ[X] := C (dl⁻¹) * L
+theorem point_numerator : signedNatPoly pp pm = polyOfList piInteger := by
+  have h : ∀ i : Fin 2, (pp.getD i.val 0 : ℤ) - (pm.getD i.val 0 : ℤ) = piInteger.getD i.val 0 := by decide +kernel
+  apply signedNatPoly_eq_source
+  intro i hi
+  exact h ⟨i, by change i < 2 at hi; exact hi⟩
+end JonesRec.Ore.Check.K811.LeadingA0Source00Column13.Data
+#print axioms JonesRec.Ore.Check.K811.LeadingA0Source00Column13.Data.point_numerator

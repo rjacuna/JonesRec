@@ -1,0 +1,24 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "input_pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_valuation_leading_probe.json",
+      "sha256": "821647f83e61be0bfe592f421bc8ad62ac35d2a407c0291a358e9eacf70543d2"
+    }
+  ],
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Rows/Matrix01.lean",
+      "source_sha256": "783077d53c8e972deabd1dde3e60248fd8e34d2d7e3953b99bc34bdcca8f84a4",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01.actual_matrix"
+      ],
+      "semantic_division": false
+    }
+  ],
+  "previous_failed_manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_matrix01_manifest.json"
+}

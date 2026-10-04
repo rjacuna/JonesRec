@@ -1,0 +1,23 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "input_pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_integer_certificate_slice.json",
+      "sha256": "d92365913b6d41f0018dd7a02d96fb56a9db53539d2c5ea014c29136edb3b6f6"
+    }
+  ],
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step00Column00",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step00Column00.lean",
+      "source_sha256": "f3933bbe36943045afa517c377473dc1179c7b2b974911cbc4ca4a743250f924",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step00Column00.actual_residue"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

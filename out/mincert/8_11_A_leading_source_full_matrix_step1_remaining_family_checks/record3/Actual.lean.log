@@ -1,0 +1,9 @@
+'JonesRec.Ore.Check.K811.LeadingA0Source00Column03.Actual.cleared_quotient_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.LeadingA0Source00Column03.Actual.cleared_residue_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.LeadingA0Source00Column03.Actual.actual_source_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

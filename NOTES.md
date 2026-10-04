@@ -8493,3 +8493,18 @@ savedM174 rows. Corresponding residue families0/2 and exact saved-row
 aliases remain to be proved before they discharge future-source/closure
 obligations. No full transport, AnnAll, minimality or color-check claim.
 Versions unchanged.
+
+First full actual A0 matrix stage is kernel-checked: Matrix01.actual_matrix
+covers all169 entries, using all14 actual step0 source certificates and
+checked finite valuation inequalities. The14 source residues also have
+proved canonical constant aliases. Root read the generic/concrete proof,
+audited499 pins/120 modules with no missing untracked imports, and
+replayed both stable exporters into a private temporary output: all15
+matrix/constant-alias modules reproduced byte-for-byte. Combined umbrella
+passes under the watchdog.
+
+Actual source coverage27/546;25/87 class exclusions unchanged. This is
+prefix1 of the12-step A0 window, not a terminal Divs theorem. Remaining
+stages, exact compressed-residue balance checks/final cancellation, other
+small orbits and SysFacts/minimality assembly remain open. No AnnAll or
+Jones-color checks inferred; versions unchanged.

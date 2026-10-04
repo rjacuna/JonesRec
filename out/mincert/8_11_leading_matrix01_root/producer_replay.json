@@ -1,0 +1,14 @@
+{
+  "compared_modules": 15,
+  "differences": [],
+  "producer_pins": [
+    {
+      "path": "aj/factor_811_leading_matrix_export.py",
+      "sha256": "d3b7a0b1f00f4d69ebe0cbbb2f3a4a0212b32dfc05f939fbb70cb8e662534050"
+    },
+    {
+      "path": "aj/factor_811_leading_constant_alias_export.py",
+      "sha256": "c0bde585cf6c965f45289760cfc282413bbc3cbfa20f0c409bd2bd727417a46c"
+    }
+  ]
+}
