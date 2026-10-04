@@ -9340,3 +9340,20 @@ is not whole W2 or AnnAll. No color checks or producer experiments were run.
 
 The expanded PhysicalThirdCreated811 module is now umbrella-imported; the
 default guarded umbrella exits zero (physical_third_created_umbrella_gate1.log).
+
+
+### Complete physical created-third face transported to old color
+
+PhysicalThirdCreated811.actual_corner_readout consumes the existing
+BornDiagonalPhysical811.actual_diagonal_row, retaining the original endpoint
+fraction at the new corner. actual_created_face_reduced now expresses the
+ENTIRE physical k3=n+1 face through old-color born3 sources: the complete old
+k2 box plus an explicit old-color diagonal row. Both k1 and k2 include their
+new indices on the physical side. No recurrence or Ann premise is used.
+Six printed endpoints pass physical_third_created_corner_gate1.log with only
+propext/Classical.choice/Quot.sound. The saved serialized row/circuit bindings
+remain; neither this face nor the moving-pole component is whole W2. Ann and
+minimality remain open, versions unchanged, colors deferred.
+
+Integrated umbrella passes; physical_third_created_root_acceptance.json records
+the checked source and guarded runs for this completed face transport.

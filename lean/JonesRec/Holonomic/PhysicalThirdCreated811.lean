@@ -1,6 +1,7 @@
 import JonesRec.Holonomic.PhysicalSecondCreated811
 import JonesRec.Holonomic.BornPhysicalLiteral811
 import JonesRec.Holonomic.ThirdEndpointRational811
+import JonesRec.Holonomic.BornDiagonalPhysical811
 
 /-! The actual newly created third face, with both other index boxes complete.
 This uses the next-color source, not an old-color endpoint substitution. -/
@@ -57,6 +58,29 @@ theorem actual_created_face_old_color (v : K) [Ore.QGeneric v] (n : ℕ) :
   intro k hk
   exact actual_old_color_readout v n k (by have h := Finset.mem_range.mp hk; omega)
 
+/-- Actual old-color diagonal row, retaining the next-color endpoint weight. -/
+def cornerRow (v : K) (n : ℕ) (i : Fin 11) : K :=
+  ThirdEndpointRational811.tailFraction v (v^(n+1)) ((v^(n+1))^2) 0 *
+    BornDiagonalPhysical811.diagonalRow v n i
+
+theorem actual_corner_readout (v : K) [Ore.QGeneric v] (n : ℕ) :
+    weightedTail v (n+1) (n+1) 0 * born3Source v (n+1) (n+1) 0 =
+      dotProduct (cornerRow v n) (born3Source v n n) := by
+  rw [BornDiagonalPhysical811.actual_diagonal_row,
+    ThirdEndpointRational811.original_tail_at]
+  simp only [dotProduct, cornerRow, Finset.mul_sum, mul_assoc]
+
+/-- Complete physical created-third face in old-color sources, including
+its genuine new second-index corner. No source transition is assumed. -/
+theorem actual_created_face_reduced (v : K) [Ore.QGeneric v] (n : ℕ) :
+    (∑ k2 ∈ Finset.range (n+2), ∑ k1 ∈ Finset.range (n+2),
+      TwistedSource811.scale v (n+1)*ChannelNetwork811.term v (n+1) k1 k2 (n+1)) =
+    (∑ k ∈ Finset.range (n+1), dotProduct (oldColorRow v n k) (born3Source v n k)) +
+      dotProduct (cornerRow v n) (born3Source v n n) := by
+  rw [actual_created_face_old_color, actual_corner_readout]
+
+#print axioms actual_corner_readout
+#print axioms actual_created_face_reduced
 #print axioms actual_old_color_readout
 #print axioms actual_created_face_old_color
 #print axioms actual_created_first_box

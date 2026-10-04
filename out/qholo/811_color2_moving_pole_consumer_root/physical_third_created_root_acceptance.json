@@ -1,0 +1,46 @@
+{
+  "source": "lean/JonesRec/Holonomic/PhysicalThirdCreated811.lean",
+  "sha256": "d6b802993f2a8c5e053564096d1837d32de0006c9bd2b70c76ec358fa410eb61",
+  "checks": [
+    {
+      "log": "out/qholo/811_color2_moving_pole_consumer_root/physical_third_created_corner_gate1.log",
+      "sha256": "f8e69ef6a8052fc116cef98dab8ffa24caaadeeb19b7a77af97ca93237bd8640",
+      "token": "9c0aebb3-a7ac-4684-9d5a-205376d275bb",
+      "resources": {
+        "state": "finished",
+        "pid": 26067,
+        "guardian_pid": 26068,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 1120568120,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791127351.2082748
+      }
+    },
+    {
+      "log": "out/qholo/811_color2_moving_pole_consumer_root/physical_third_created_corner_umbrella_gate1.log",
+      "sha256": "1452d045741e9f3945f153ed709c9bd77ca51d087d4d3e101c26aa45e4e4bc2c",
+      "token": "70aac8e5-a329-4a83-9d08-d6243d048459",
+      "resources": {
+        "state": "finished",
+        "pid": 26330,
+        "guardian_pid": 26331,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 1606497000,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791127419.30195
+      }
+    }
+  ],
+  "complete_physical_created_third_face_in_old_color": true,
+  "serialized_certificate_binding": false,
+  "whole_W2": false,
+  "ann_all": false,
+  "minimality": false,
+  "colors_deferred": true
+}

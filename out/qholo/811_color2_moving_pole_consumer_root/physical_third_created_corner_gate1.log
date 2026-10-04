@@ -1,0 +1,19 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9c0aebb3-a7ac-4684-9d5a-205376d275bb.status.json
+'JonesRec.Holonomic.PhysicalThirdCreated811.actual_corner_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreated811.actual_created_face_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreated811.actual_old_color_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreated811.actual_created_face_old_color' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreated811.actual_created_first_box' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreated811.actual_created_face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
