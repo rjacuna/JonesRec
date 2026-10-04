@@ -1,0 +1,43 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f14dcb9f-9f38-4c83-80a7-0eca7f19e75b.status.json
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:10:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:10:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass30MatrixBinding811.matrix21_alias' depends on axioms: [propext, Quot.sound]
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:16:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:16:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass30MatrixBinding811.matrix33_alias' depends on axioms: [propext, Quot.sound]
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:22:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:22:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass30MatrixBinding811.matrix45_alias' depends on axioms: [propext, Quot.sound]
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:28:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:28:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass30MatrixBinding811.matrix45_row26_alias' depends on axioms: [propext, Quot.sound]
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:34:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:34:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass30MatrixBinding811.matrix68_alias' depends on axioms: [propext, Quot.sound]
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:40:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass30MatrixBinding811.lean:40:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass30MatrixBinding811.matrix84_alias' depends on axioms: [propext, Quot.sound]

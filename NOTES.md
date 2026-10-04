@@ -10037,3 +10037,15 @@ Guarded primitive_gate1 exits0, standard axioms only, no Ann or added nonzero
 premise. Matrix bindings and full balance remain; standalone checked, not
 integrated. Coverage34/44; W2/closure/Ann/minimality open. Colors deferred,
 versions unchanged.
+
+
+### Class30 original matrix entries bound
+
+PhysicalSecondClass30MatrixBinding811 binds original matrix leaves to rows
+02/18/22/26/28/30 at column30, including the shared node45. Guarded matrix_gate2
+exits0; six endpoints use only propext and Quot.sound. Gate1 caught row08
+instead of row28: the repeated primitive2 occurs in a different serialized
+source row, so primitive equality alone does not identify matrix rows.
+Corrected against rowIds28. Full contraction/balance remains, standalone
+not integrated. Coverage34/44; W2/closure/Ann/minimality open. Colors deferred,
+versions unchanged.
