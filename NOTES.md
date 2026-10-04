@@ -9006,3 +9006,14 @@ All product/state/readout consumers remain outside the umbrella pending kernel
 checks. The accepted basis and A0 prefix6 are being integrated, using the frozen
 226-source inventory; prefix6 is capped residues only, not terminal pi^6 division.
 Versions remain Lean1.34.0/solver1.33.0; no maturity milestone is claimed.
+
+### Integrate accepted saved basis and actual A0 prefix6 (2026-10-04)
+
+Integrated the accepted saved-basis aliases/state contraction and the one
+Stage06.Actual umbrella import. Used the frozen 226-source dependency inventory
+and the independently audited receipt cohort; no unchanged cohort rebuild or
+Jones evaluation. The guarded umbrella integration session17201 exits0,
+tokenb96469bb-e824-4fa2-a20b-7147776027e1. Root receipt is in
+out/mincert/8_11_A_prefix6_root_integration/integration.json. The theorem covers
+all169 capped Phi0 entries at cap6. Terminal Stage12 actual_orbit_window_division,
+full SysFacts, remaining orders and Ann are still open. Versions unchanged.
