@@ -8850,3 +8850,32 @@ receipt. Full W9 output, its final specialization readback, third/born
 reductions, actual source semantics, exact closure and AnnAll remain
 unfinished. The W1/E0 binding and saved-incident kernel gate remain queued
 under the shared guard. No Jones colors were checked; versions unchanged.
+
+### Fresh independent expert review of proof advancement (2026-10-04)
+
+At the user's explicit request, a fresh independent mathematics/computer-science
+reviewer inspected current sources and history against the previous audit,
+without running computations or disturbing jobs. Report:
+out/holonomic_source/parallel_811/proof_progress_fresh_expert/REVIEW.md.
+Verdict: the claim that every attempted step advances the proof is false.
+Genuine partial proofs coexist with exploration and repeated verification;
+all eight concrete final-draft leaves remain open. The pending saved bindings
+and completed W9 color checkpoint are necessary inputs/recovery work, not
+completed final premises. No new decisive sign/coordinate/domain error was
+found in the inspected aliases; this is not kernel acceptance.
+
+The next semantic consumer remains the full actual moving-pole contraction,
+its strict finite reduction retaining genuine boundaries, true new faces,
+and the complete literal W2 readout. Stop additional alias cohorts after
+the required product bindings, and do not admit W10+ before complete W2.
+The reviewer identified that this scheduling gate is recorded in notes but
+not enforced by the char0 controller or coefficient-only closure coordinator.
+No later controller was observed running: this is a latent admission gap,
+not a present breach or proof invalidity. Before restarting a later controller,
+admission must be bound to accepted evidence of the concrete W2 theorem.
+
+Preserve the live changed W9 attempt and completed color checkpoint; finish
+the bounded actual A0 prefix12 chain whose terminal divisibility supplies a
+named SysFacts orbit. Neither remains complete. No implementations, loaded
+job inputs, imports, or versions changed for this review; actual Jones-color
+kernel checks remain deferred to the final pass.
