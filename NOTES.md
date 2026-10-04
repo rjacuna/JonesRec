@@ -9288,3 +9288,17 @@ Versions stay Lean 1.34.0 / solver 1.33.0.
 
 Both new modules and the integrated umbrella pass the default memory guard.
 Receipt: out/qholo/811_color2_moving_pole_consumer_root/retained_source_root_acceptance.json.
+
+
+### Moving-pole third endpoint consumer
+
+K811Color2MovingPoleThirdEndpoint811 contracts the actual sourceRow44 onto
+ThirdEndpointSource811.born3Source at k3=n. actual_physical_endpoint consumes
+the complete first-index theorem, so the physical sum now has an eleven-entry
+born3 readout with its lower8 term explicitly preserved. This is the old-box
+third endpoint, not the newly created k3=n+1 face or the full remaining-index
+sum. Both endpoints pass guarded Lean with only standard axioms
+(third_endpoint_gate2.log). Gate1 failed because weightedTail needed its
+ThirdEndpointTail811 namespace; the repaired gate has no sorryAx. The module
+is checked standalone; umbrella integration is pending. Whole W2, AnnAll and
+minimality remain open; versions unchanged and color checks deferred.

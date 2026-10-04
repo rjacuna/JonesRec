@@ -1,0 +1,30 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.97ce689c-e780-4ab8-b43e-a9bd02b493a8.status.json
+JonesRec/Skein/K811Color2MovingPoleThirdEndpoint811.lean:11:42: error(lean.unknownIdentifier): Unknown identifier `weightedTail`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+JonesRec/Skein/K811Color2MovingPoleThirdEndpoint811.lean:16:64: error: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+v : K
+inst✝ : Ore.QGeneric v
+n k2 : ℕ
+h2 : k2 ≤ n
+j : Fin 11
+a✝¹ : j ∈ Finset.univ
+t : Fin 4
+a✝ : t ∈ Finset.univ
+⊢ sourceRow44 v n k2 n (j, t) * ThirdEndpointTail811.weightedTail v n k2 t * born3Source v n k2 j =
+    sourceRow44 v n k2 n (j, t) * born3Source v n k2 j * sorry
+JonesRec/Skein/K811Color2MovingPoleThirdEndpoint811.lean:17:48: warning: declaration uses `sorry`
+'JonesRec.Skein.K811Color2MovingPoleThirdEndpoint811.actual_endpoint_contraction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleThirdEndpoint811.actual_physical_endpoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
