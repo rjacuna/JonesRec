@@ -9103,3 +9103,25 @@ transition; guarded umbrella session50202 exits0. No final A811 draft leaf,
 AnnAll or complete minimality is claimed; actual color checks stay deferred.
 A0 prefix6 is integrated, terminal Stage12/SysFacts and remaining orders stay
 open. Versions remain Lean1.34.0/solver1.33.0.
+
+### Independent current proof-value review (2026-10-04)
+
+At the user's request a fresh independent mathematics/computer-science reviewer
+audited HEAD1942a24f, current proof statements, history, logs and receipts without
+running computations or disturbing A0. Report:
+out/holonomic_source/parallel_811/proof_value_current_review/REVIEW.md.
+All five current moving-pole source/olean pins and all59 product pairs matched.
+The verdict rejects "every attempted step advances the proof": historical
+residual/descent detours and repeated limited diagnostics did not discharge the
+decisive obligations. The newly accepted actual moving-pole consumer is genuine
+progress, while all eight final concrete leaves remain admitted.
+
+The next justified semantic task is the actual retained upper-minus-lower
+boundary contraction: the n+1 zero theorem cannot remove the old n endpoint.
+Prove only required contracted source bindings, then the complete retained W2
+identity. Whole W2 gates the chosen saved-row pipeline, not every possible
+projected proof; a selected combined functional could reduce work, but no cheaper
+route has yet been demonstrated. Continue the independent A0 terminal chain;
+hold W10+/closure and unchanged W9 retries. Stop equivalent assemblers, unused
+alias/source cohorts and repeated unchanged rank/import checks. No Ann or full
+minimality milestone is claimed; versions remain Lean1.34.0/solver1.33.0.
