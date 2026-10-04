@@ -10107,3 +10107,12 @@ and shifted primitives0/6/8/11 plus old primitive11. Guarded primitive_gate1
 exits0; standard axioms only, no Ann or added nonzero premise. Matrix bindings
 and full balances remain; standalone checked, not integrated. Coverage38/44;
 W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
+
+
+### Class38 original matrix entries bound
+
+PhysicalSecondClass38MatrixBinding811 proves nodes14/26/38/54 equal selected
+rows02/18/26/38 at column38. Guarded matrix_gate1 exits0; all endpoints use
+only propext and Quot.sound. Full contraction and balance assembly remain;
+standalone checked, not integrated. Coverage38/44; W2/closure/Ann/minimality
+open. Colors deferred, versions unchanged.
