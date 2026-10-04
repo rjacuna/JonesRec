@@ -8071,3 +8071,13 @@ Root audited the eight unit18 C5 arithmetic/source modules now reused by
 unit17 C5. All four actual source fraction pairs match literally. The
 shared domain guard applies with strict k3<n; no recurrence or source-zero
 assumption enters these identities. Root receipts preserve durable logs.
+
+Unit17 column5 is complete against the shared recipe, with standard axioms
+and strict k3<n/QGeneric (AlgebraQQ only where inherited by original source
+bindings). Its four source fractions reuse checked unit18 C5 bindings
+verbatim. D17=v^4*N²*D18 discharges the actual denominator guard; four
+clearing leaves and one numerator leaf pass packed kernel checks. Structural
+support proves every omitted selected/linear/zero contribution vanishes.
+Unused AlgebraQQ premises were removed from the coefficient coherence
+lemmas and the final source rechecked. Eight odd columns remain:7,9,11,13,
+15,17,19,21. No whole source relation or AnnAll claim.

@@ -1,0 +1,76 @@
+{
+  "source_sha256": "9c3c7d17e90f7f9001bd6481fc3848b6521c0930905bbd63d70616cf0f9dcd32",
+  "row": 17,
+  "column": 5,
+  "original_recipes_retained": true,
+  "leaves": [
+    {
+      "label": "Denominator0",
+      "degrees": [
+        32,
+        20,
+        3,
+        2
+      ],
+      "degree_guard": 33,
+      "base_bits": 10,
+      "packed_bits_bound": 827890
+    },
+    {
+      "label": "Denominator1",
+      "degrees": [
+        32,
+        20,
+        3,
+        2
+      ],
+      "degree_guard": 33,
+      "base_bits": 10,
+      "packed_bits_bound": 827890
+    },
+    {
+      "label": "Denominator2",
+      "degrees": [
+        32,
+        20,
+        3,
+        2
+      ],
+      "degree_guard": 33,
+      "base_bits": 10,
+      "packed_bits_bound": 827890
+    },
+    {
+      "label": "Denominator3",
+      "degrees": [
+        32,
+        20,
+        3,
+        2
+      ],
+      "degree_guard": 33,
+      "base_bits": 10,
+      "packed_bits_bound": 827890
+    },
+    {
+      "label": "Numerator",
+      "degrees": [
+        18,
+        14,
+        2,
+        2
+      ],
+      "degree_guard": 19,
+      "base_bits": 9,
+      "packed_bits_bound": 153891
+    }
+  ],
+  "kernel_checked": false,
+  "actual_source_binding_complete": false,
+  "product_guard_omitted": true,
+  "product_guard_backend": "packed",
+  "common_denominator_nonzero_still_required": true,
+  "status": "bounded_polynomial_leaves_exported",
+  "namespace": "JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C5",
+  "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C5"
+}
