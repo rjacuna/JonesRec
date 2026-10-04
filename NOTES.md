@@ -8879,3 +8879,35 @@ the bounded actual A0 prefix12 chain whose terminal divisibility supplies a
 named SysFacts orbit. Neither remains complete. No implementations, loaded
 job inputs, imports, or versions changed for this review; actual Jones-color
 kernel checks remain deferred to the final pass.
+
+### Prepare the actual moving-pole balance consumer (2026-10-04)
+
+Prepared K811Color2FirstAxisMovingPoleProducts811 and
+K811Color2FirstAxisMovingPoleStateBalance811. The exporter binds only the
+missing products of the immutable packet to the existing checked nineteen-term
+laws: negative shifted-flux/M1 terms and negative coefficient13/basis terms.
+It reuses the source and positive original-flux definitions. The proposed
+actual_state_balance contracts all four first coordinates with every tail t,
+using actual index transport. actual_strict_finite_balance pulls the literal
+coefficients (definitionally independent of k1) outside the first-index sum
+and retains the genuine old n and zero flux states. No supplied transition,
+balance, source-zero, recurrence or Ann premise replaces an actual identity.
+
+The independent expert reviewed only this new consumer and found its signs,
+indices, matrix orientation, complete coordinates and finite endpoints correct
+on source inspection. He identified five constant-denominator branches whose
+irrelevant `unfold factorValue` would fail elaboration; these were corrected
+before product admission. The pre-correction draft is retained under
+out/qholo/811_color2_moving_pole_consumer_root/pre_admission_review.
+Current source/input pins and explicit false proof flags are in
+out/qholo/811_color2_moving_pole_consumer_root/pending_review_corrected.json.
+
+All new product and consumer statements remain UNVERIFIED and outside the
+umbrella. The saved-basis check is queued under the default guard,
+session9701/supervisor17274, log /tmp/811_saved_basis_gate1.log; its frozen
+source remains unchanged. The earlier W1/E0 comparison and saved-incident
+gate62147 also remain queued behind W9. Product/state gates are not admitted
+until their prerequisite checks have actual outcomes. Complete old/new faces,
+remaining-color contraction, moment placement and the whole literal W2
+readout still remain after this consumer. No final draft leaf, AnnAll or
+full minimality was discharged here; versions remain Lean1.34.0/solver1.33.0.

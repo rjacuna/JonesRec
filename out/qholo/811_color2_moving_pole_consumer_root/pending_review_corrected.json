@@ -1,0 +1,77 @@
+{
+  "schema": "811.actual.moving.pole.consumer.pending.v1",
+  "inputs": [
+    {
+      "path": "aj/bench/skein_811_color2_moving_pole_products_export.py",
+      "bytes": 14777,
+      "sha256": "2870c33e1870e8af97c3944e157082aa257f9592b70b70fc600869e84f541c15"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean",
+      "bytes": 76710,
+      "sha256": "62aed8946677c421211720e240c50c37b2739941eaad20d65ce6969e6ec0f074"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleStateBalance811.lean",
+      "bytes": 8833,
+      "sha256": "e53f9c0ce7fe2eb88d7622eed4ae600243cd76074ec1aa2a2a53040b4afbcf70"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean",
+      "bytes": 4170,
+      "sha256": "b9fcf46258e73c1d7c42144b3e8395a644be0b9f4620d651b62bd3fe66db856f"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisSavedIncident811.lean",
+      "bytes": 21411,
+      "sha256": "44b714838770028d7e7d666f6143d8bcbb31a6c3d8effdcdfaae7816c7b652b7"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_color2_first_axis_moving_pole_bundle.json",
+      "bytes": 302178,
+      "sha256": "90f758921a08bd2895ad7765eaab4dcd63d9f759f05f9482563bbc867523a5b4"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_color2_first_axis_all_guard_factors.json",
+      "bytes": 211120,
+      "sha256": "8be5f424b369e12b3af67717967f9403a48f7d3bbcfde69db35b0785691d40ba"
+    },
+    {
+      "path": "out/qholo/811_color2_saved_source_bindings_root/pending.json",
+      "bytes": 2160,
+      "sha256": "74717b9c54028252db2adc6f36a59363e367bd9ba3177290b88d94d754e1061b"
+    }
+  ],
+  "basis_gate": {
+    "session_id": 9701,
+    "supervisor_pid": 17274,
+    "observed_identity": "Sun Oct  4 19:41:08 2026     /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/drakezhard/Projects/JonesRec/aj/memory_guard.py --cwd /Users/drakezhard/Projects/JonesRec/lean -- lake env lean -o .lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisSavedBasis811.olean JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean",
+    "log": "/tmp/811_saved_basis_gate1.log",
+    "kernel_checked": false
+  },
+  "products_gate_admitted": false,
+  "state_balance_gate_admitted": false,
+  "kernel_product_bindings_proved": false,
+  "actual_state_balance_proved": false,
+  "strict_finite_reduction_proved": false,
+  "whole_W2_readout_proved": false,
+  "ann_all_proved": false,
+  "umbrella_integrated": false,
+  "required_consumer": "actual_state_balance and actual_strict_finite_balance",
+  "remaining_after_consumer": [
+    "genuine old/new faces",
+    "complete literal W2 readout"
+  ],
+  "later_readout_admission": "controller explicitly held until accepted complete W2",
+  "versions": {
+    "lean": "1.34.0",
+    "solver": "1.33.0"
+  },
+  "source_review": {
+    "reviewer": "/root/proof_progress_fresh_expert",
+    "mathematical_composition_correct_on_inspection": true,
+    "constant_denominator_unfolding_corrected_before_products_admission": true,
+    "kernel_checked": false,
+    "pre_correction_manifest": "out/qholo/811_color2_moving_pole_consumer_root/pre_admission_review/pending.json"
+  }
+}
