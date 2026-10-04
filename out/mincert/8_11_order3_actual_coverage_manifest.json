@@ -1,0 +1,220 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "order": 3,
+  "class_count": 31,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.Data",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/Data.lean",
+      "source_sha256": "fcca33137273d9765365b039b4813f56fc8a8071c27b6b51fac809bb76b770c9",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.edge_ok",
+        "JonesRec.Ore.Sys.K811Q2Order3.canonical_ok"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverCan",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCan.lean",
+      "source_sha256": "1f667afbced5c426accec5844315d977000649ad9cb27881efc75fa4e1b70fa6",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_can"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverEdge",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverEdge.lean",
+      "source_sha256": "d389822e5d43c099a783d8069aa8fca08b94b0f3f6f97eb6e6be91ad04b3e792",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_edge"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverLin",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverLin.lean",
+      "source_sha256": "b767e47e8470e7a818fb37a90ee2028545dd3b8ce3049b3f2b6ac38b916dbba5",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_lin"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverDeg",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverDeg.lean",
+      "source_sha256": "b402e9d693e309a8df96fb2caadf59d0ab17ed3e0b3cd10873ed57ca2c1c8a21",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_deg"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverUnimod",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverUnimod.lean",
+      "source_sha256": "65cfcf3269d7dd7b5c6ff48cff16e33131b7fc41fd7f3e120cea40356dca633d",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_unimod"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverN0",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverN0.lean",
+      "source_sha256": "b06cc0431e91a6cfa7720134cd608af173a7e2f39572cf95abd04ebf30ac5837",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_n0"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverNi",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverNi.lean",
+      "source_sha256": "cb23dd006c0555eaf9b613ad7f3165afc10b357e44f05b5b64f708fec478009f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_nI"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverHedge0",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverHedge0.lean",
+      "source_sha256": "78730f4d4022865bf6196fef49151e7a4123e76908186905a543e56b10387ece",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_hedge0"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverCov0",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCov0.lean",
+      "source_sha256": "9d4fb49a435636979f852f5a02ec0daae9509ecf402983743388255e0d995511",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_cov0"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverHedgei",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverHedgei.lean",
+      "source_sha256": "cfb0009be91c8c441689a94fa25866e9e61483d0fef4052225342c10c8e15a1d",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_hedgeI"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverCovi",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCovi.lean",
+      "source_sha256": "59de0bf2e9f127a8d621aaad5e881e62019459202c716acc1be5d471140986f8",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_covI"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverDual0",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverDual0.lean",
+      "source_sha256": "db88cec45ee78eb6a1a2e25c80bbca72f54d9644ba3c0c1443581f625d7af439",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_dual0"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverDuali",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverDuali.lean",
+      "source_sha256": "69bcc6f62b1a7bc4df426ae0fa4a57aaa2d32b77b0b3a6c2b38c93b977b9907a",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_dualI"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverNorm",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverNorm.lean",
+      "source_sha256": "923f3059870119b7a362c68f220055f1cae4d76440febe9580d20bdd1c6df4e3",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_norm"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverNodup",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverNodup.lean",
+      "source_sha256": "589d00f51a48c0f697792aaffa9c6188ee740a6411cbae3f867253a762b0459f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_nodup"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverOsum",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverOsum.lean",
+      "source_sha256": "3f475ae7d687f35fe49feb997aeb318534f3a475888611ed08db4fe2586dcda8",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_osum"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverC0",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverC0.lean",
+      "source_sha256": "5d00bb04a33a518fa73163d4c6f06918222159e632b22168c3433abe5398a78c",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_c0"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverFac0",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverFac0.lean",
+      "source_sha256": "e0c7b0c72b8f6cc61471be583dec6adbffe5421df84f71aa784a33cd4660868f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_fac0"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverCn",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCn.lean",
+      "source_sha256": "76c25b90b39df5b040e03e34f683522af8df074f3c30723b29b99a2739bcbf5e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_cn"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.CoverFacn",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverFacn.lean",
+      "source_sha256": "20758496b3a451e96357cede68e1dc25b8aeb6e2be8516a5727b57e1887e2151",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.cover_facn"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.Actual",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/Actual.lean",
+      "source_sha256": "8c769e8e4f2ca5d6e59d3c50d66560eb654f390d9e4f712dfe1900448195be20",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.source_coverage"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder3.Choices",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/Choices.lean",
+      "source_sha256": "2169bd059d7ab241ca88d12c64e611600f18d6d997bec52690d9cdef810ffa55",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3.nonnegative_choices_covered",
+        "JonesRec.Ore.Sys.K811Q2Order3.all_classes_excluded"
+      ],
+      "semantic_division": false
+    }
+  ],
+  "sysfacts": "still_required",
+  "individual_exclusions": "still_required",
+  "minimality": "not_certified"
+}

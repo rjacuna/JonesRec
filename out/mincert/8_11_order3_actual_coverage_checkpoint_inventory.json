@@ -1,0 +1,195 @@
+{
+  "format": "actual-coverage-checkpoint/1",
+  "order": 3,
+  "class_count": 31,
+  "whole_class_exclusion": false,
+  "whole_minimality": false,
+  "sysfacts": "still_required",
+  "individual_exclusions": "still_required",
+  "records": [
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/Data.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/Data.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "fcca33137273d9765365b039b4813f56fc8a8071c27b6b51fac809bb76b770c9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/Data.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/Data.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCan.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverCan.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "1f667afbced5c426accec5844315d977000649ad9cb27881efc75fa4e1b70fa6",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCan.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverCan.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverEdge.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverEdge.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "d389822e5d43c099a783d8069aa8fca08b94b0f3f6f97eb6e6be91ad04b3e792",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverEdge.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverEdge.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverLin.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverLin.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "b767e47e8470e7a818fb37a90ee2028545dd3b8ce3049b3f2b6ac38b916dbba5",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverLin.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverLin.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverDeg.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverDeg.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "b402e9d693e309a8df96fb2caadf59d0ab17ed3e0b3cd10873ed57ca2c1c8a21",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverDeg.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverDeg.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverUnimod.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverUnimod.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "65cfcf3269d7dd7b5c6ff48cff16e33131b7fc41fd7f3e120cea40356dca633d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverUnimod.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverUnimod.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverN0.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverN0.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "b06cc0431e91a6cfa7720134cd608af173a7e2f39572cf95abd04ebf30ac5837",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverN0.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverN0.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverNi.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverNi.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "cb23dd006c0555eaf9b613ad7f3165afc10b357e44f05b5b64f708fec478009f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverNi.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverNi.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverHedge0.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverHedge0.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "78730f4d4022865bf6196fef49151e7a4123e76908186905a543e56b10387ece",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverHedge0.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverHedge0.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCov0.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverCov0.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "9d4fb49a435636979f852f5a02ec0daae9509ecf402983743388255e0d995511",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCov0.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverCov0.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverHedgei.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverHedgei.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "cfb0009be91c8c441689a94fa25866e9e61483d0fef4052225342c10c8e15a1d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverHedgei.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverHedgei.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCovi.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverCovi.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "59de0bf2e9f127a8d621aaad5e881e62019459202c716acc1be5d471140986f8",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCovi.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverCovi.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverDual0.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverDual0.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "db88cec45ee78eb6a1a2e25c80bbca72f54d9644ba3c0c1443581f625d7af439",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverDual0.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverDual0.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverDuali.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverDuali.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "69bcc6f62b1a7bc4df426ae0fa4a57aaa2d32b77b0b3a6c2b38c93b977b9907a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverDuali.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverDuali.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverNorm.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverNorm.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "923f3059870119b7a362c68f220055f1cae4d76440febe9580d20bdd1c6df4e3",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverNorm.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverNorm.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverNodup.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverNodup.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "589d00f51a48c0f697792aaffa9c6188ee740a6411cbae3f867253a762b0459f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverNodup.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverNodup.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverOsum.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverOsum.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "3f475ae7d687f35fe49feb997aeb318534f3a475888611ed08db4fe2586dcda8",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverOsum.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverOsum.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverC0.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverC0.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "5d00bb04a33a518fa73163d4c6f06918222159e632b22168c3433abe5398a78c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverC0.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverC0.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverFac0.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverFac0.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "e0c7b0c72b8f6cc61471be583dec6adbffe5421df84f71aa784a33cd4660868f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverFac0.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverFac0.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCn.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverCn.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "76c25b90b39df5b040e03e34f683522af8df074f3c30723b29b99a2739bcbf5e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverCn.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverCn.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverFacn.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverFacn.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "20758496b3a451e96357cede68e1dc25b8aeb6e2be8516a5727b57e1887e2151",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/CoverFacn.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/CoverFacn.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/Actual.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/Actual.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "8c769e8e4f2ca5d6e59d3c50d66560eb654f390d9e4f712dfe1900448195be20",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/Actual.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/Actual.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder3/Choices.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/Choices.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_manifest.json",
+      "source_sha256": "2169bd059d7ab241ca88d12c64e611600f18d6d997bec52690d9cdef810ffa55",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/CoverageOrder3/Choices.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order3_actual_coverage_checks/Choices.lean.log"
+    }
+  ]
+}

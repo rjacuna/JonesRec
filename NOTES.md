@@ -1,5 +1,16 @@
 # Notes
 
+## Actual order-three candidate coverage checked (2026-10-04)
+
+All23 CoverageOrder3 modules passed guarded Lean checks; root independently
+matched source, manifest and olean hashes and standard-only axiom receipts.
+`source_coverage` supplies the concrete SysCoverageChecks data, and
+`nonnegative_choices_covered` enumerates the31 viable choices. The theorem
+`all_classes_excluded` still explicitly requires those31 exclusions. This is
+coverage progress, not an additional excluded class, SysFacts, or minimality.
+Root audit: `out/mincert/8_11_order3_actual_coverage_root_checkpoint.json`.
+
+
 ## Leading-residue divisibility and C13 source reductions (2026-10-04)
 
 `Ore/Sys/LeadingResidueDivision.lean` now kernel-checks exact leading-residue
