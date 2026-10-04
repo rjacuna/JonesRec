@@ -26,7 +26,9 @@ What is re-derived, per certificate:
     sage -python aj/mincert_check.py out/mincert/8_11_g2.json # any list of files
     sage -python aj/mincert_check.py --json verdicts.json     # also write the verdicts
 
-Exit status 0 iff every admissible order of every certificate checked passes.
+Minimality is conditional on all-index annihilation and the actual sequence-value
+bindings, neither of which finite windows establish. Exit status 0 iff every
+requested check passes. A debugging subset never establishes full order coverage.
 """
 import sys, os, json, hashlib, itertools, argparse, time, math
 
@@ -1053,15 +1055,27 @@ def check_order(m, rec, info):
 
 
 def check_certificate(cert, verbose=True, orders_only=None):
-    """Returns dict(knot, g, common_ok, common_lines, orders {m: (ok, text)}, ok, admissible)."""
+    """`ok` requires every admissible order; `checked_orders_ok` may be partial.
+
+    Both are conditional checks, not an all-index annihilation certificate.
+    """
     t0 = time.time()
-    out = dict(knot=cert.get('knot'), g=cert.get('g'), orders={}, common_ok=False, common_lines=[], ok=False)
+    out = dict(knot=cert.get('knot'), g=cert.get('g'), orders={}, common_ok=False,
+               common_lines=[], ok=False, checked_orders_ok=False, coverage_complete=False,
+               unchecked_orders=[], annihilation_verified=False,
+               conditional_on=['all-index annihilation', 'actual sequence-value bindings'])
     try:
         need(cert.get('format') == 'mincert/1', "format is not mincert/1")
         need(cert.get('kind') == 'A', "kind is not A")
         u, meta, J = load_inputs(cert['knot'])
         info, lines = check_common(cert, u, meta, J)
         out['common_ok'] = True; out['common_lines'] = lines; out['admissible'] = info['admissible']
+        out['unchecked_orders'] = list(info['admissible'])
+        if orders_only is not None:
+            need(bool(orders_only), "--orders must select at least one admissible order")
+            need(all(is_int(m) for m in orders_only), "--orders must contain integers")
+            need(len(set(orders_only)) == len(orders_only), "--orders contains duplicates")
+            need(set(orders_only) <= set(info['admissible']), "--orders contains non-admissible orders")
     except CheckFail as e:
         out['common_lines'].append("FAIL: %s" % e)
         out['seconds'] = time.time() - t0
@@ -1079,12 +1093,22 @@ def check_certificate(cert, verbose=True, orders_only=None):
         if verbose:
             ok, txt, sec = out['orders'][m]
             print("    m=%-2d %s  %s  (%.1f s)" % (m, 'PASS' if ok else 'FAIL', txt, sec), flush=True)
-    all_ok = all(v[0] for v in out['orders'].values()) and (orders_only is not None or
-                                                            set(out['orders']) == set(info['admissible']))
-    out['ok'] = all_ok
+    out['unchecked_orders'] = sorted(set(info['admissible']) - set(out['orders']))
+    out['coverage_complete'] = not out['unchecked_orders']
+    out['checked_orders_ok'] = all(v[0] for v in out['orders'].values())
+    out['ok'] = out['checked_orders_ok'] and out['coverage_complete']
     out['claims_minimal'] = (cert.get('open_orders') == [] and str(cert.get('status', '')).startswith('MINIMAL'))
     out['seconds'] = time.time() - t0
     return out
+
+
+def verdict_text(res):
+    if res['ok']:
+        return ("MINIMAL at q=%s, conditional on all-index annihilation and actual sequence-value bindings"
+                % res['g'])
+    if res['checked_orders_ok']:
+        return "PARTIAL order exclusions passed; unchecked orders %s" % res['unchecked_orders']
+    return "NOT CONFIRMED"
 
 
 def main():
@@ -1096,7 +1120,12 @@ def main():
     os.chdir(ROOT)
     selftest_compound()
     files = a.files or ['out/mincert/%s_g%d.json' % (k, g) for k in DEFAULT_KNOTS for g in (2, 3)]
-    only = None if not a.orders else [int(x) for x in a.orders.split(',')]
+    only = None
+    if a.orders is not None:
+        try:
+            only = [int(x) for x in a.orders.split(',')]
+        except ValueError:
+            ap.error('--orders must be a nonempty comma-separated list of integers')
     results = []; bad = 0
     for f in files:
         cert = json.load(open(f))
@@ -1104,17 +1133,21 @@ def main():
         res = check_certificate(cert, orders_only=only)
         for line in res['common_lines']:
             print("    common: %s" % line)
-        verdict = ("MINIMAL at q=%s confirmed" % res['g']) if res['ok'] else "NOT CONFIRMED"
+        verdict = verdict_text(res)
         if res['ok'] and not res.get('claims_minimal'):
             verdict += " (but the certificate does not claim MINIMAL)"
         print("  => %s  [%.1f s]" % (verdict, res['seconds']), flush=True)
-        bad += 0 if res['ok'] else 1
+        bad += 0 if res['checked_orders_ok'] else 1
         results.append(dict(file=f, knot=res['knot'], g=res['g'], ok=res['ok'], common_ok=res['common_ok'],
+                            checked_orders_ok=res['checked_orders_ok'], coverage_complete=res['coverage_complete'],
+                            unchecked_orders=res['unchecked_orders'], annihilation_verified=res['annihilation_verified'],
+                            conditional_on=res['conditional_on'],
                             common=res['common_lines'], seconds=res['seconds'],
                             orders={str(m): dict(ok=v[0], text=v[1], seconds=v[2]) for m, v in res['orders'].items()}))
     if a.json:
         json.dump(results, open(a.json, 'w'), indent=1)
-    print("%d of %d certificates confirmed" % (len(files) - bad, len(files)))
+    print("%d of %d requested checks passed; %d complete order exclusions (conditional on annihilation)"
+          % (len(files) - bad, len(files), sum(res['ok'] for res in results)))
     sys.exit(1 if bad else 0)
 
 

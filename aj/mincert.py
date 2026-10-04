@@ -1076,7 +1076,8 @@ def certify(knot, g, routes, seed=1, eps=None, direct=False):
     log('   common part %.1fs; kills J %s; cofactor %s' % (com['seconds'], com['Ahat_g_kills_J_g'],
                                                         com.get('cofactor', {}).get('ok')))
     doc = {'format': FORMAT, 'knot': knot, 'kind': 'A', 'g': int(g), 'order': r, 'generator': 'aj/mincert.py',
-           'created': time.strftime('%Y-%m-%d %H:%M:%S'), 'eps': eps, 'common': com, 'orders': {}}
+           'created': time.strftime('%Y-%m-%d %H:%M:%S'), 'eps': eps, 'common': com, 'orders': {},
+           'conditional_on': ['all-index annihilation', 'actual sequence-value bindings']}
     adm = eps['admissible_orders'] if eps['horizontal'] else list(range(r))
     ok_g = com['lc_nonzero'] and com['tc_nonzero'] and com['Ahat_g_kills_J_g']
     cof = R is not None
@@ -1117,7 +1118,8 @@ def certify(knot, g, routes, seed=1, eps=None, direct=False):
         doc['orders'][str(m)] = cert
     open_orders = [int(m) for m, c in doc['orders'].items() if c.get('route') is None]
     doc['open_orders'] = open_orders
-    doc['status'] = 'MINIMAL (certified at q=%s)' % g if not open_orders else 'open orders %s' % open_orders
+    doc['status'] = ('MINIMAL (at q=%s, conditional on all-index annihilation and actual sequence-value bindings)' % g
+                     if not open_orders else 'open orders %s' % open_orders)
     doc['seconds'] = time.time() - t0
     return doc, {'A': A, 'R': R, 's': s, 'g': g, 'ops': ops, 'locs': locs, 'known': known, 'u': u}
 
