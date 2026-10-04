@@ -1,0 +1,51 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Column1Bindings811.lean",
+        "sha256": "f80106fe95e3dccbf698f08af10725fa64c2750c30dd4777ce2c52335281e0d1"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Column1Bindings811.olean",
+        "sha256": "6ef4906825bb9643f64bf84421fcfa8a39ba09a7267ab911b08c23957bb7fc4e"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c1_bindings_gate1.log",
+        "sha256": "2d006b53d82d7c6aac2c9e7c89f2cf9f075416d0b25eac561a805454fb14461f"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Column1Assembly811.lean",
+        "sha256": "e0b8a142b4705a7a2cf0afd16a62f5ff512b48367e32ebbedc2677c03c51ddab"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Column1Assembly811.olean",
+        "sha256": "12d8c493e31e2d406d301ab47d70e2c70697a1441a0f10f3b1821209c555fcc4"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c1_assembly_gate2.log",
+        "sha256": "8d866e00e1d474700f4318653281163451e3d4d7cc4fa1ecd6164e820323d8ce"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "residue_recipe_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column2_shared_source_kernel_gate.json",
+    "sha256": "8bf8bfeb10a74accedfccef6959be7008d81d7250b13cf8d3087ba2ec7f53b44"
+  },
+  "existing_actual_source_reuse": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorR1C1Literal811.lean",
+      "sha256": "8debdf5592b4f5dc976f4092154b90ab40c01ce8db7b8d361c773bc2d3f6dfe0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorR1C1Actual811.lean",
+      "sha256": "3cc1784b178d158bdcf391daf6276c3f1c626db47cdfaf25d5484afe188e59b0"
+    }
+  ],
+  "actual_column_checked": 1,
+  "whole_residue_vector_checked": false,
+  "ann_all_proved": false
+}

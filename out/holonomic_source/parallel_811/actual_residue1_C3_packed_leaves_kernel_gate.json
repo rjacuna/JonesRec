@@ -1,0 +1,81 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Denominator0.lean",
+        "sha256": "b7773cda2ac5f574c14f7c25567869f13d8d0096f0cae7c9be2dd6be9f417d5d"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Denominator0.olean",
+        "sha256": "34500ca037973413de6cfb6dfda4fb38c109b689953e3587c781357629a1a010"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c3_Denominator0_gate2.log",
+        "sha256": "a414f2e3f91adb712e80f8f7ba13ec90e5ef7f5d06e984bf8cab96058e4c93aa"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Denominator1.lean",
+        "sha256": "c885c81de5326c82efcad586a0e0879b0e803a6b0403b9d53c541a0994101efe"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Denominator1.olean",
+        "sha256": "9f5b65731241d01690c6e542300cba546cfa2b6bb8aaa1d719603d0dbe7d3d49"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c3_Denominator1_gate2.log",
+        "sha256": "e23ee6cc8909b0f4c7ffdb3346e81f8722f557547cbad15486ae9325d876e85b"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Denominator2.lean",
+        "sha256": "c36a248c240dc5d02b74076b121977a83e67028714788cdb95e3ac3e5ec62f95"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Denominator2.olean",
+        "sha256": "792ebb6b01a75a6f6394498ff27384feec5abac598b12e722d0d3912d8de7e47"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c3_Denominator2_gate2.log",
+        "sha256": "518e5007a97a0bd7d143420484ed28f2b4594f9bba3d3f44c6bdc25f82147afb"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Denominator3.lean",
+        "sha256": "81bffbd599bd64f717b7a9e295ced2f7904a863d3ee48e253f0ab492f6c17a28"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Denominator3.olean",
+        "sha256": "a731174efd528e31746b83a5615d03142c306c82a88df4253792e75d4eb4f3c9"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c3_Denominator3_gate2.log",
+        "sha256": "1fb0c3bcd5762cbb1b3486d4e9e7460129b3a1e28d9920a367b8146c53eb02a3"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Numerator.lean",
+        "sha256": "f518c750880b7e3f8057e8ba6b202127c61bccd626b4f143a442b6d3323ded64"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/Numerator.olean",
+        "sha256": "59bc7b33c4e24e64036132bce437d25de17106881383794b1548fac798cb3acf"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c3_Numerator_gate2.log",
+        "sha256": "fdd478bfa5ef4f5bee35eaf0c8e408763f625924313b5374e03e6f4c30ba1b98"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "actual_source_binding_complete": false,
+  "ann_all_proved": false
+}

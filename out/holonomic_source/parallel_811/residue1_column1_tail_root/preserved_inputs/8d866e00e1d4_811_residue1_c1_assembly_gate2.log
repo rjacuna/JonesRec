@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.45166117-abcc-485c-9130-b521a1e07f70.status.json
+'JonesRec.Holonomic.ThirdSourceTensorResidue1Column1Assembly811.actual_combined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorResidue1Column1Assembly811.combined_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorResidue1Column1Assembly811.linear_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorResidue1Column1Assembly811.zero_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

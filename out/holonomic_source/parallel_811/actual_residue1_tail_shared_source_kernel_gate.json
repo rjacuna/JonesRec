@@ -1,0 +1,42 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Tail811.lean",
+        "sha256": "bf0ae4863fa4c3ec6fd0983346a8dc3554c4d6d409a25c34b1542e98b0573139"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Tail811.olean",
+        "sha256": "03a79501e89bf20a59706cf12d9255c4f4987474bece3f062ffdbcaf0e36a2d2"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_tail_gate3.log",
+        "sha256": "5012481e3e5f4659052985afe72b9b97c7207d6cb95cd6ed24000bb73fd02c5a"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "recipe_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column2_shared_source_kernel_gate.json",
+    "sha256": "8bf8bfeb10a74accedfccef6959be7008d81d7250b13cf8d3087ba2ec7f53b44"
+  },
+  "columns_checked": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "original_zero_omissions_structurally_checked": true,
+  "whole_residue_vector_checked": false,
+  "ann_all_proved": false
+}

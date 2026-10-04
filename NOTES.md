@@ -8581,3 +8581,25 @@ denominator with six-term unit multiplier and two packed leaves (bounds
 with standard axioms only; umbrella passes. The direct exporter now
 rejects large nontrivial expressions to prevent repeating that failure.
 Versions unchanged; AnnAll/minimality still open; no colors checked.
+
+Residue1 shared coefficients1/3 and structural tail8..21 are kernel
+checked, joining coordinate2:17/22 coordinates, remaining0/4/5/6/7
+at this checkpoint. Root audited81 pins/six receipts, including explicit
+axiom and untracked-import audits. A copied controller had overwritten
+C2 leaf receipt with C0 metadata; root hash audit rejected the collision.
+C2 committed bytes restored, C0/C3 receipts separated; explicit-column
+receipt writer now refuses overwrite and checks named theorem axiom lists.
+No Lean source/proof changed in that repair.
+
+Third full actual minimality source bank passes:49/546 source pairs,14
+new canonical aliases; root audited423 pins/102 modules and replayed all14
+alias exports byte-for-byte. Full prefix3 matrix remains in progress.
+
+Color2 first-axis moving-pole scalar telescope now has actual strict-index
+guards and true upper-flux zero proof. Root audited382 pins and reviewed
+its restriction k1<n, k2≤n: it does not extend through the singular old
+endpoint or discard the lower face. Full weighted state/finite assembly
+and remaining color2 coordinates remain separate obligations.
+
+Combined umbrella passes under the default guard. Versions unchanged;
+AnnAll/full minimality remain unproved and colors remain deferred.

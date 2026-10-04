@@ -1,0 +1,49 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.88df3128-4fe2-4a94-818a-69453443c44b.status.json
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+JonesRec/Skein/K811Color2FirstAxisMovingPoleActual811.lean:38:59: error: unsolved goals
+case e_a
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+⊢ v ^ 6 * N ^ 2 * X - v ^ 8 * N ^ 4 = -(v ^ 2 * N ^ 2) + X
+
+case e_a
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+⊢ (1 - v ^ 8 * N ^ 4) / ((Y - v ^ 4 * N ^ 2) * (1 - v ^ 4 * N ^ 2 * X)) =
+    v ^ 6 * N ^ 2 * (1 - v ^ 8 * N ^ 4) / ((Y - v ^ 4 * N ^ 2) * (1 - v ^ 4 * N ^ 2 * X))
+JonesRec/Skein/K811Color2FirstAxisMovingPoleActual811.lean:50:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (v * v ^ n) ^ 2 - v ^ 2 * (v ^ n) ^ 2
+in the target expression
+  (v ^ (n + 1) * (v ^ (n + 1)) ^ 1 - v ^ 2 * (v ^ n) ^ 2) *
+      (v ^ 6 * (v ^ n) ^ 2 * (1 - v ^ 8 * (v ^ n) ^ 4) /
+        (((v ^ k2) ^ 2 - v ^ 4 * (v ^ n) ^ 2) * (1 - v ^ 4 * (v ^ n) ^ 2 * (v ^ (n + 1) * (v ^ (n + 1)) ^ 1)))) =
+    0
+
+K : Type u_1
+inst✝ : Field K
+v : K
+n k2 : ℕ
+he : (v * v ^ n) ^ 2 - v ^ 2 * (v ^ n) ^ 2 = 0
+⊢ (v ^ (n + 1) * (v ^ (n + 1)) ^ 1 - v ^ 2 * (v ^ n) ^ 2) *
+      (v ^ 6 * (v ^ n) ^ 2 * (1 - v ^ 8 * (v ^ n) ^ 4) /
+        (((v ^ k2) ^ 2 - v ^ 4 * (v ^ n) ^ 2) * (1 - v ^ 4 * (v ^ n) ^ 2 * (v ^ (n + 1) * (v ^ (n + 1)) ^ 1)))) =
+    0
+'JonesRec.Skein.K811Color2FirstAxisMovingPoleActual811.regular_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisMovingPoleActual811.actual_scalar_telescope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisMovingPoleActual811.flux_upper_factor' depends on axioms: [propext,
+ sorryAx,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisMovingPoleActual811.actual_upper_flux_zero' depends on axioms: [propext,
+ sorryAx,
+ Quot.sound]

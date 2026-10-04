@@ -1,0 +1,33 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.14335921-fd49-4fdb-b1ad-ef3e1c7f2ccf.status.json
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/SourceBindings.lean:37:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/SourceBindings.lean:37:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/SourceBindings.lean:35:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/SourceBindings.lean:37:14: warning: 'field_simp [hb]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/SourceBindings.lean:37:34: warning: 'ring!' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C3/SourceBindings.lean:48:93: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C3.SourceBindings.target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C3.SourceBindings.selected8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C3.SourceBindings.selected30' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C3.SourceBindings.denominator2' depends on axioms: [propext,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C3.SourceBindings.weight23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
