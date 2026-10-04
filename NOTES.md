@@ -7803,3 +7803,9 @@ raw annihilation to PointwiseAnn, explicitly retaining row comparisons
 until all14 bounded row certificates complete. This is transport of an
 identity, not a finite-window inference; it does not assume a residual
 recurrence and does not certify annihilation. All printed audits standard.
+
+Raw/normalized rows2 and3 are now fully kernel-checked and assembled,
+bringing completed whole-row bindings to4/14. Root verified every prepared
+source hash, resulting olean hash and standard axiom report. The same
+bounded serial controller continues through the remaining rows, releasing
+the shared memory lane between modules. No finite-field equality is used.
