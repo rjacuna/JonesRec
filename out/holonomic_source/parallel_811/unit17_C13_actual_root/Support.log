@@ -1,0 +1,9 @@
+'JonesRec.Holonomic.ThirdSourceTensorUnit17Column13Support811.selected_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit17Column13Support811.linear_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit17Column13Support811.zero_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

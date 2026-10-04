@@ -1,5 +1,24 @@
 # Notes
 
+## Actual shared Unit17 column13 closed (2026-10-04)
+
+The full shared recipe at column13 now vanishes in Lean under the original
+domain guards. The proof checks the exact five-term sparse support, all5 actual
+source fractions, immutable recipe coefficient coherence, and bounded packed
+arithmetic. Nonvanishing reuses column9 through D9=v²N²D13, proved exactly.
+All8 arithmetic modules,3 actual-source/recipe modules, support/assembly and
+umbrella pass with standard axioms under the default watchdog. Four odd columns
+remain:15,17,19,21. This is not yet the whole source relation or AnnAll.
+
+Root audited26 pins for the reused Unit18C13 source/arithmetic dependencies and
+found no unaccounted untracked imports. Complete logs/receipts are under
+`unit17_C13_actual_root` and `unit17_C13_arithmetic_root`. Two failed attempts
+are explicitly excluded and preserved: a leftover column9 numeral in the first
+assembly statement, and a successful guard proof whose olean output directory
+was missing. Both were corrected and cleanly rechecked; no failed receipt is
+counted as success. Jones-color checks remain deferred, versions unchanged.
+
+
 ## Actual raw3 classes3 and4 excluded (2026-10-04)
 
 Both full117-module certificate chains passed the kernel, including the actual

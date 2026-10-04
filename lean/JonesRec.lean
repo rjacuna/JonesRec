@@ -879,3 +879,5 @@ import JonesRec.Holonomic.ThirdSourceTensorUnitWeight113Binding811
 import JonesRec.Holonomic.ThirdSourceTensorUnitWeight1313Binding811
 import JonesRec.Ore.Check.K811.SharedWeightedClass3.Actual
 import JonesRec.Ore.Check.K811.SharedWeightedClass4.Actual
+
+import JonesRec.Holonomic.ThirdSourceTensorUnit17Column13Actual811
