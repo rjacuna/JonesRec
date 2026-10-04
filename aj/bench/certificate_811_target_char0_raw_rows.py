@@ -18,10 +18,33 @@ from monic_fraction_units import normalize_fraction_units
 from literal_serialization_equal import atomic_literal_save
 from streaming_sage_pickle import load
 from certificate_811_target_source_sparse_solve import validate_origins
-from certificate_811_target_char0_pullback import row_path, preserve
+from certificate_811_target_char0_pullback import row_path, sharded_row_path, preserve
 
 OUT = ROOT / 'out/holonomic_source/parallel_811'
 RAW_SHA = '519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41'
+
+
+def physical_readout(step):
+    """Consume the exact row, including bounded-memory sharded outputs."""
+    path = row_path(step)
+    sharded = sharded_row_path(step)
+    if path.exists() and sharded.exists():
+        raise ArithmeticError('ambiguous physical readout artifacts at offset '+str(step))
+    if path.exists():
+        data = load(str(path))
+        fingerprint = origin(path)
+    elif sharded.is_dir():
+        from sharded_born_checkpoint import load_output
+        data = load_output(sharded)
+        fingerprint = origin(sharded / 'manifest.json')
+    else:
+        raise FileNotFoundError('missing exact physical readout at offset '+str(step))
+    validate_origins(data['report'], origin)
+    if (data['report']['physical_offset'] != step
+            or data['report']['coefficient_field'] != 'QQ(v,N)'
+            or len(data['row']) != 1319):
+        raise ArithmeticError('physical readout field, offset or dimension mismatch')
+    return data['row'], fingerprint
 
 
 def raw_weights(P, literal, offset):
@@ -94,14 +117,10 @@ def main():
         if step == 0:
             row[0] = normalize_fraction_units(row[0]+weight)
         else:
-            path = row_path(step)
-            data = load(str(path))
-            validate_origins(data['report'], origin)
-            if data['report']['physical_offset'] != step:
-                raise ArithmeticError('physical readout offset mismatch')
-            inputs.append(origin(path))
+            physical, fingerprint = physical_readout(step)
+            inputs.append(fingerprint)
             row = vector(F,[normalize_fraction_units(a+weight*normalize_fraction_units(b))
-                for a,b in zip(row,data['row'])])
+                for a,b in zip(row,physical)])
         print(json.dumps(dict(stage='char0_raw_readout_added', target_offset=i,
             physical_offset=step, seconds=time.perf_counter()-started)), flush=True)
     if row.apply_map(specialize).change_ring(G) != modular['row']:

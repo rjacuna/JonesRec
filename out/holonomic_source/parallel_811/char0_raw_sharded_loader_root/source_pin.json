@@ -1,0 +1,6 @@
+{
+  "path": "aj/bench/certificate_811_target_char0_raw_rows.py",
+  "sha256": "ff580c4d8a8a49a6223a917d7227626ca4d1e0319fa14d05bbf0b94cd1bd2950",
+  "purpose": "enable exact Ui assembly to consume already completed sharded char0 W6/W7",
+  "gate": "loader branch and field/offset/dimension/input rejection; no actual row arithmetic rerun"
+}

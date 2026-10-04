@@ -1,0 +1,13 @@
+{
+  "passed": [
+    "missing-row",
+    "monolithic-row",
+    "ambiguous-row",
+    "sharded-manifest-origin",
+    "wrong-offset",
+    "wrong-field",
+    "truncated-row",
+    "changed-input-pin"
+  ],
+  "scope": "dispatch and rejection boundary using isolated loader function; no Sage or coefficient identity claimed"
+}
