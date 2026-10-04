@@ -1,0 +1,359 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.6bc15300-a7b5-46a2-86ea-937652669aa2.status.json
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:9:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:9:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:13:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:13:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:17:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:17:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:21:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:21:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:25:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:25:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:29:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:29:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:33:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:33:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:37:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:37:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:47:123: warning: This simp argument is unused:
+  coefficient29_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2̵9̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:47:160: warning: This simp argument is unused:
+  coefficient30_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵0̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:47:197: warning: This simp argument is unused:
+  coefficient31_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵1̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:47:234: warning: This simp argument is unused:
+  coefficient32_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵2̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:47:271: warning: This simp argument is unused:
+  coefficient33_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵3̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:47:308: warning: This simp argument is unused:
+  unit29_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲u̵n̵i̵t̵2̵9̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:47:338: warning: This simp argument is unused:
+  unit45_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵u̵n̵i̵t̵4̵5̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:50:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:50:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass42PrimitiveBinding811.primitive20_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:55:13: warning: This simp argument is unused:
+  coefficient15_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵5̵_̵a̵l̵i̵a̵s̵[̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲6̲_̲a̲l̲i̲a̲s̲ v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵6̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:55:50: warning: This simp argument is unused:
+  coefficient16_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵6̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:55:87: warning: This simp argument is unused:
+  coefficient2_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:55:197: warning: This simp argument is unused:
+  coefficient31_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵1̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:55:234: warning: This simp argument is unused:
+  coefficient32_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵2̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:55:271: warning: This simp argument is unused:
+  coefficient33_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵3̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:55:338: warning: This simp argument is unused:
+  unit45_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵u̵n̵i̵t̵4̵5̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:58:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:58:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass42PrimitiveBinding811.primitive32_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:63:13: warning: This simp argument is unused:
+  coefficient15_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵5̵_̵a̵l̵i̵a̵s̵[̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲6̲_̲a̲l̲i̲a̲s̲ v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵6̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:63:50: warning: This simp argument is unused:
+  coefficient16_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵6̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:63:87: warning: This simp argument is unused:
+  coefficient2_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:63:123: warning: This simp argument is unused:
+  coefficient29_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2̵9̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:63:160: warning: This simp argument is unused:
+  coefficient30_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵0̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, unit29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:63:308: warning: This simp argument is unused:
+  unit29_alias v N Y (v ^ 2 * Y) Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient16_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient29_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient30_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient31_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z, coefficient33_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z,
+  ̲  ̲ ̲ ̲u̵n̵i̵t̵2̵9̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵(̵v̵^̵2̵*̵Y̵)̵ ̵Z̵,̵ ̵unit45_alias v N Y (̵v̵^̵2̵*̵Y̵)̵(̲v̲ ̲^̲ ̲2̲ ̲*̲ ̲Y̲)̲ Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:66:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.PhysicalSecondClass42PrimitiveBinding811.primitive48_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:71:13: warning: This simp argument is unused:
+  coefficient15_alias v N Y Y Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵Y̵ ̵Z̵,̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵6_alias v N Y Y Z, coefficient2_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient29_alias v N Y Y Z, coefficient30_alias v N Y Y Z, coefficient31_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y Y Z, coefficient33_alias v N Y Y Z, unit29_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y Y Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:71:44: warning: This simp argument is unused:
+  coefficient16_alias v N Y Y Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y Y Z, coefficient1̵6̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵Y̵ ̵Z̵,̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient29_alias v N Y Y Z, coefficient30_alias v N Y Y Z, coefficient31_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y Y Z, coefficient33_alias v N Y Y Z, unit29_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y Y Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:71:75: warning: This simp argument is unused:
+  coefficient2_alias v N Y Y Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y Y Z, coefficient16_alias v N Y Y Z,
+  ̲ c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2̵_̵a̵l̵i̵a̵s̵ v̵ N̵ Y̵ ̵Y̵ ̵Z̵,̵ ̵coefficient29_alias v N Y Y Z, coefficient30_alias v N Y Y Z, coefficient31_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y Y Z, coefficient33_alias v N Y Y Z, unit29_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y Y Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:71:105: warning: This simp argument is unused:
+  coefficient29_alias v N Y Y Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y Y Z, coefficient16_alias v N Y Y Z,
+  ̲ c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2̵_̵a̵l̵i̵a̵s̵ v̵ N̵ Y̵ ̵Y̵ ̵Z̵,̵ ̵coefficient29̵_alias v N Y Y Z, coefficient30_alias v N Y Y Z, coefficient31_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y Y Z, coefficient33_alias v N Y Y Z, unit29_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y Y Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:71:136: warning: This simp argument is unused:
+  coefficient30_alias v N Y Y Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y Y Z, coefficient16_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y Y Z, coefficient29_alias v N Y Y Z, coefficient30̵_̵a̵l̵i̵a̵s̵ ̵v̵ ̵N̵ ̵Y̵ ̵Y̵ ̵Z̵,̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵1_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient32_alias v N Y Y Z, coefficient33_alias v N Y Y Z, unit29_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲unit45_alias v N Y Y Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:71:260: warning: This simp argument is unused:
+  unit29_alias v N Y Y Z
+
+Hint: Omit it from the simp argument list.
+  simp only [coefficient15_alias v N Y Y Z, coefficient16_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient2_alias v N Y Y Z, coefficient29_alias v N Y Y Z, coefficient30_alias v N Y Y Z,
+  ̲  ̲ ̲ ̲coefficient31_alias v N Y Y Z, coefficient32_alias v N Y Y Z, coefficient33_alias v N Y Y Z,
+  ̲ u̵n̵i̵t̵2̵9̵_̵a̵l̵i̵a̵s̵ v̵ N̵ Y̵ ̵Y̵ ̵Z̵,̵ ̵unit45_alias v N Y Y Z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalSecondClass42PrimitiveBinding811.lean:74:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.PhysicalSecondClass42PrimitiveBinding811.primitive62_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

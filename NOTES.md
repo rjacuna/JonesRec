@@ -10177,3 +10177,13 @@ quotient terms. Guarded quotient_gate1 exits0; standard axioms only, no Ann
 or regularity premise. Primitive/matrix and full balance remain; standalone
 checked, not integrated. Coverage42/44; W2/closure/Ann/minimality open.
 Colors deferred, versions unchanged.
+
+
+### Class42 original primitive bindings completed
+
+PhysicalSecondClass42PrimitiveBinding811 proves coefficient aliases and
+shifted primitives6/12/13 plus old primitive13 from original expressions.
+Guarded primitive_gate1 exits0; standard axioms only, no Ann or added nonzero
+premise. Matrix bindings and full balance remain; standalone checked, not
+integrated. Coverage42/44; W2/closure/Ann/minimality open. Colors deferred,
+versions unchanged.
