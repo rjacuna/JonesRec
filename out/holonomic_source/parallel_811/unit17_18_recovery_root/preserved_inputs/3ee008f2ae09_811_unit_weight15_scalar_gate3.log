@@ -1,0 +1,37 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1ef69441-57d3-487e-afad-c578aeeacbd0.status.json
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean:19:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean:25:98: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean:25:110: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean:25:135: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight15Scalar811.scalar115' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean:37:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight15Scalar811.reduced915' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean:49:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean:55:98: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean:55:110: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean:55:135: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight15Scalar811.scalar915' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

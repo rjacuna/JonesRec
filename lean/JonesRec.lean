@@ -922,3 +922,4 @@ import JonesRec.Holonomic.ThirdSourceTensorUnit17Finite811
 import JonesRec.Holonomic.ThirdSourceTensorUnit17Coupled811
 import JonesRec.Holonomic.ThirdSourceTensorUnit18Coupled811
 import JonesRec.Skein.K811E0BornLiteralAllNat811
+import JonesRec.Holonomic.ThirdSourceTensorUnitRecovery811

@@ -8478,3 +8478,18 @@ combined umbrella with actual174 unit readouts passes. Main1068 and
 born55 saved aliases are complete; signed diagonal11 and whole1319 alias
 remain open. No full C174 transport, target closure, AnnAll, or whole
 minimality inferred. No colors checked; versions unchanged.
+
+Omitted unit moments recovered as actual174 readouts: UnitRecovery811
+actual_recovered17/18 divide the previously checked unit rows by b0,
+recovering the finite sourceSlice sums at coordinates1/3. Root read
+b0_ne_at: nonzero follows from the original strict k3<n lattice guards,
+not a supplied source-zero hypothesis. Endpoint hypotheses retain
+Field+Algebra ℚ K, QGeneric and Transcendental ℚ v; both original faces
+remain in the recovered rows. Root audited307 pins/41 receipts and passed
+combined integration under the watchdog.
+
+These are actual moment-recovery identities, not yet equalities with the
+savedM174 rows. Corresponding residue families0/2 and exact saved-row
+aliases remain to be proved before they discharge future-source/closure
+obligations. No full transport, AnnAll, minimality or color-check claim.
+Versions unchanged.

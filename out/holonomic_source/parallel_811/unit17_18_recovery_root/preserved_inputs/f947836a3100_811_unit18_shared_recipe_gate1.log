@@ -1,0 +1,12 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.b54d77c8-99bf-4cfa-a9c8-bfd60e74fcf7.status.json
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Recipe811.column1_selected28' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Recipe811.column1_selected44' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Recipe811.column1_zero1' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Recipe811.column1_zero3' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Recipe811.column3_selected30' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Recipe811.column3_selected46' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Recipe811.column3_zero1' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Recipe811.column3_zero3' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Recipe811.combined_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

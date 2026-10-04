@@ -1,0 +1,31 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitRecovery811.lean",
+        "sha256": "788c813b67588d63527f88d83eb4e38ebdfb3db821cd81d42659b6240cd03930"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitRecovery811.olean",
+        "sha256": "726c12a4aa390e31ba7a393fd68232d0ea49f427e97bdecadc7614e204b2e972"
+      },
+      "log": {
+        "path": "/tmp/811_unit_recovered17_18_gate1.log",
+        "sha256": "13e79593d9a1ce80e6380febbe4123d8ad9674e00c2c7da4020ecc13d53f52a2"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "finite_coupled_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_unit17_18_finite_coupled_source_kernel_gate.json",
+    "sha256": "9d45ef59fca40bdad7ad980b3af2f2e72ab2ba4da538d0cd4283d7a0aa0f329f"
+  },
+  "actual_original_b0_guard_used": true,
+  "strict_domain": "k3<n",
+  "recovered_original_source_slice_columns": [
+    1,
+    3
+  ],
+  "saved_M174_alias_checked": false,
+  "ann_all_proved": false
+}

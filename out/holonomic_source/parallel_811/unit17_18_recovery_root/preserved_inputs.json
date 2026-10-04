@@ -1,0 +1,437 @@
+[
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR18C19_ActualCoefficient_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/54e1279d2c72_811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR18C19_ActualCoefficient_gate1.log",
+    "sha256": "54e1279d2c720e9fa38fb34b7861b49f817ba2787107c65e55cc1f3fabd3d10f"
+  },
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR18C19_SourceBindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/4f696cc66686_811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR18C19_SourceBindings_gate1.log",
+    "sha256": "4f696cc66686e2b38533e2035fadd344238bd01accb4145b36341e112e054a62"
+  },
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceTensorUnit18Column19Assembly811_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/bdd4b31ab50f_811_C19_renamed_ThirdSourceTensorUnit18Column19Assembly811_gate1.log",
+    "sha256": "bdd4b31ab50f0af5a07a73f6bf81dcf34b5483b4a0709781319b593b15904529"
+  },
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceTensorUnit18Column19Recipe811_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/caa4173bf233_811_C19_renamed_ThirdSourceTensorUnit18Column19Recipe811_gate1.log",
+    "sha256": "caa4173bf233052c315dd16cb6a1b644ddcbe44425203343ab7c9928f07691a2"
+  },
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceTensorUnitColumn19Binding811_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/6a8044764d91_811_C19_renamed_ThirdSourceTensorUnitColumn19Binding811_gate1.log",
+    "sha256": "6a8044764d9198e14a8dd8b70e5021c6c17d37f6a570baa0fed389cf6da0bfb4"
+  },
+  {
+    "original": "/tmp/811_unit17_coupled_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/36060b0511bb_811_unit17_coupled_gate2.log",
+    "sha256": "36060b0511bba33218daef1defef7b3dc1c56ecf0aa8522aac781c36d42232d2"
+  },
+  {
+    "original": "/tmp/811_unit17_finite_root.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f9fcb367b702_811_unit17_finite_root.log",
+    "sha256": "f9fcb367b702e70d3e6aa0015fbdd306d0dbe14b3d3ee72af0ba3ebde743a75b"
+  },
+  {
+    "original": "/tmp/811_unit18_C11_actual_coefficient_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/4095ec76028b_811_unit18_C11_actual_coefficient_gate1.log",
+    "sha256": "4095ec76028b34d57cc7ee4e4f880c6256db312669ee727f2ed030752a8b5e96"
+  },
+  {
+    "original": "/tmp/811_unit18_C11_actual_shared_assembly_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/7fb24944e841_811_unit18_C11_actual_shared_assembly_gate1.log",
+    "sha256": "7fb24944e8416282a1a1a1f86f515d7fa7aaaa927de4f9d8ce78bc78a8dc63c4"
+  },
+  {
+    "original": "/tmp/811_unit18_C11_fractions_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/dba9a9bf5cb7_811_unit18_C11_fractions_gate2.log",
+    "sha256": "dba9a9bf5cb7e88957ff3ed764dddb2c75a59fff09e04851c0ee3df778ca7646"
+  },
+  {
+    "original": "/tmp/811_unit18_C11_shared_recipe_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/42a7a862d4a4_811_unit18_C11_shared_recipe_gate1.log",
+    "sha256": "42a7a862d4a461e22bab2d10c31d4789984183b9d8d12d0da37c3b279fc30fa6"
+  },
+  {
+    "original": "/tmp/811_unit18_C11_source_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/a67122b03f9f_811_unit18_C11_source_bindings_gate1.log",
+    "sha256": "a67122b03f9f25bbfd78ac3cb1b950986c9a5fe444fceb89afb4fb82ad38cd71"
+  },
+  {
+    "original": "/tmp/811_unit18_C13_actual_coefficient_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/7910232b5a76_811_unit18_C13_actual_coefficient_gate1.log",
+    "sha256": "7910232b5a762b4efe62e2bdc669237752b83d328e6e7b0f9b364f172b29f64a"
+  },
+  {
+    "original": "/tmp/811_unit18_C13_actual_shared_assembly_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/bb5e01eda6bd_811_unit18_C13_actual_shared_assembly_gate2.log",
+    "sha256": "bb5e01eda6bdbfc4312054709edb9bcc74a69b4cfce04fde068d233ccd71a602"
+  },
+  {
+    "original": "/tmp/811_unit18_C13_fractions_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/fa14ec2020b4_811_unit18_C13_fractions_gate1.log",
+    "sha256": "fa14ec2020b4b3d3a85243e1fa279b013579205382d9a77349aae7b7989c0092"
+  },
+  {
+    "original": "/tmp/811_unit18_C13_full_assembly_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f4ab76ef9d71_811_unit18_C13_full_assembly_gate2.log",
+    "sha256": "f4ab76ef9d71d39b3a68ccca13bd37140c4b634fe20d0be216f041f00f3fb487"
+  },
+  {
+    "original": "/tmp/811_unit18_C13_recipe_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/466485dea43a_811_unit18_C13_recipe_gate1.log",
+    "sha256": "466485dea43a66ba9a86608064a76dbc43bfac1b08cc6b01a78af31ac2349404"
+  },
+  {
+    "original": "/tmp/811_unit18_C13_source_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/8365afe6ed33_811_unit18_C13_source_bindings_gate1.log",
+    "sha256": "8365afe6ed33e39fac818acb76910de5c03020d8447268ff4c2ac497d74b8353"
+  },
+  {
+    "original": "/tmp/811_unit18_C15_SourceBindings_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f0d92091760b_811_unit18_C15_SourceBindings_source_gate1.log",
+    "sha256": "f0d92091760ba8387e5b918eecebc2dd1d8cce414654ef679bef11fd5497290a"
+  },
+  {
+    "original": "/tmp/811_unit18_C15_ThirdSourceTensorUnit18Column15Assembly811_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/81097e117efb_811_unit18_C15_ThirdSourceTensorUnit18Column15Assembly811_source_gate1.log",
+    "sha256": "81097e117efb83d1e37724ac193c1d9d1eda60ec15cd03230763ceefadbc6806"
+  },
+  {
+    "original": "/tmp/811_unit18_C15_ThirdSourceTensorUnit18Column15Recipe811_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/b3c271fdf7d8_811_unit18_C15_ThirdSourceTensorUnit18Column15Recipe811_source_gate1.log",
+    "sha256": "b3c271fdf7d89f68101028ed2e9ba250dd51b0d752b812ac461df5381ed8ed9a"
+  },
+  {
+    "original": "/tmp/811_unit18_C15_actual_coefficient_gate3.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/8ce2bd613e97_811_unit18_C15_actual_coefficient_gate3.log",
+    "sha256": "8ce2bd613e97d3e4a1b4604d41e93e3df0f6d8f03c41f6ad625d2860da6c1ed6"
+  },
+  {
+    "original": "/tmp/811_unit18_C15_fractions_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/389bb97030b3_811_unit18_C15_fractions_gate2.log",
+    "sha256": "389bb97030b386e42da5fa906b638f53be1591ac2bdd47323ded1f0b48934719"
+  },
+  {
+    "original": "/tmp/811_unit18_C17_ThirdSourceTensorUnit18Column17Assembly811_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/c92f706b2368_811_unit18_C17_ThirdSourceTensorUnit18Column17Assembly811_source_gate1.log",
+    "sha256": "c92f706b236865210a37f319b920ca6a4893a798a8e1082a2c350cfaa595ec0d"
+  },
+  {
+    "original": "/tmp/811_unit18_C17_ThirdSourceTensorUnit18Column17Recipe811_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/5fb0c40e8384_811_unit18_C17_ThirdSourceTensorUnit18Column17Recipe811_source_gate1.log",
+    "sha256": "5fb0c40e8384b9723f19f26b1ea5789885d55a1d07bf901a0abc928460597d64"
+  },
+  {
+    "original": "/tmp/811_unit18_C17_actual_coefficient_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/9fbecefcf218_811_unit18_C17_actual_coefficient_gate1.log",
+    "sha256": "9fbecefcf21877f12e06c2ebbc27106994272df2244be6282434fbf95f942b7e"
+  },
+  {
+    "original": "/tmp/811_unit18_C17_fractions_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f49b2bd2d5ba_811_unit18_C17_fractions_gate1.log",
+    "sha256": "f49b2bd2d5bab5a41a4e9fab87cd31138dfbbc37f8af47e186b861e1e0c1542f"
+  },
+  {
+    "original": "/tmp/811_unit18_C17_source_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/0f0610a4f692_811_unit18_C17_source_bindings_gate1.log",
+    "sha256": "0f0610a4f6921b95f9a9dbfd428169d740f3f228e3b5a2cd0ce2cd8c98e8a74f"
+  },
+  {
+    "original": "/tmp/811_unit18_C19_fractions_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f1f077391fca_811_unit18_C19_fractions_gate1.log",
+    "sha256": "f1f077391fca4ad4f6215670b3ceb8cceb9ac8a00f410cb3f03baa179ca83381"
+  },
+  {
+    "original": "/tmp/811_unit18_C1_actual_coefficient_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/cb581ee0d1b7_811_unit18_C1_actual_coefficient_gate2.log",
+    "sha256": "cb581ee0d1b7eb4e6bbaf1eabae8f970a2439cdf97d28447481a42c98e7b6346"
+  },
+  {
+    "original": "/tmp/811_unit18_C1_fractions_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f62885fd89eb_811_unit18_C1_fractions_gate1.log",
+    "sha256": "f62885fd89ebbfaaa919e2a64ffd787027e8a8dc1ad2ab864a26e72a9f0d5c1d"
+  },
+  {
+    "original": "/tmp/811_unit18_C1_selected_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/3440194dd90c_811_unit18_C1_selected_bindings_gate1.log",
+    "sha256": "3440194dd90cb2f88139434c25cf5d20c798e7b264a3bc07d88b8244f0153eab"
+  },
+  {
+    "original": "/tmp/811_unit18_C1_weight_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/54eb378ee0bb_811_unit18_C1_weight_bindings_gate1.log",
+    "sha256": "54eb378ee0bbbbdaddb7d2c0c2abecc2f521645f4045021ed4fab0e6b3312832"
+  },
+  {
+    "original": "/tmp/811_unit18_C21_ThirdSourceTensorUnit18Column21Assembly811_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/b69352cc24b0_811_unit18_C21_ThirdSourceTensorUnit18Column21Assembly811_source_gate1.log",
+    "sha256": "b69352cc24b0ae052e2c2338fd675cd1cdb6d5f4f8c991364f17ec6b19580df0"
+  },
+  {
+    "original": "/tmp/811_unit18_C21_ThirdSourceTensorUnit18Column21Recipe811_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/1a5a1e1978e8_811_unit18_C21_ThirdSourceTensorUnit18Column21Recipe811_source_gate1.log",
+    "sha256": "1a5a1e1978e86b4e7dcf72572413e28dc9455e508cff3f06c149b8a6cbf8648a"
+  },
+  {
+    "original": "/tmp/811_unit18_C21_actual_coefficient_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/95ba9a369d77_811_unit18_C21_actual_coefficient_gate1.log",
+    "sha256": "95ba9a369d77e70fa6ef6ffd74bb84021549f93cc83e5924ffe4d1e10e3aacd8"
+  },
+  {
+    "original": "/tmp/811_unit18_C21_fractions_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/1b3d6de21357_811_unit18_C21_fractions_gate1.log",
+    "sha256": "1b3d6de213576d8c2a93210504c12cd7c9c701f5d5a759e6a33d3fa358aa3de5"
+  },
+  {
+    "original": "/tmp/811_unit18_C21_source_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/2a169e6dde32_811_unit18_C21_source_bindings_gate1.log",
+    "sha256": "2a169e6dde3215a2d8c0943f464e502fd30525f2c3b6f89633f45813e5622c15"
+  },
+  {
+    "original": "/tmp/811_unit18_C3_actual_coefficient_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/b9d9e86ca8d5_811_unit18_C3_actual_coefficient_gate2.log",
+    "sha256": "b9d9e86ca8d5f456076c69d9d5fd456b76e88a105dc72a539aba3bd8139a6a2a"
+  },
+  {
+    "original": "/tmp/811_unit18_C3_selected_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/fadd85c1adcb_811_unit18_C3_selected_bindings_gate1.log",
+    "sha256": "fadd85c1adcb1fa196d28b8327c28ea03a6e776be96895750f4c02b5af7df81b"
+  },
+  {
+    "original": "/tmp/811_unit18_C3_target_binding_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f9a15797d694_811_unit18_C3_target_binding_gate1.log",
+    "sha256": "f9a15797d694f93855588d4399a8ad6d5f4ecf1af33aaabe4ef7e9898d3385ef"
+  },
+  {
+    "original": "/tmp/811_unit18_C3_weight_bindings_gate3.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/ce7893c50a3a_811_unit18_C3_weight_bindings_gate3.log",
+    "sha256": "ce7893c50a3ae8834b17e9191fcefba7364adeea6ec1c40aa376e6a2450f3a8a"
+  },
+  {
+    "original": "/tmp/811_unit18_C5_actual_coefficient_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/5b18412fccc3_811_unit18_C5_actual_coefficient_gate1.log",
+    "sha256": "5b18412fccc3bc2466d9ab91de4078172ef1414cfde2373c35015f51df2bd918"
+  },
+  {
+    "original": "/tmp/811_unit18_C5_actual_shared_assembly_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/e2848571a903_811_unit18_C5_actual_shared_assembly_gate2.log",
+    "sha256": "e2848571a903d67c7a666c3433619cbab033fc7d6bb665f68731a244c36b1f41"
+  },
+  {
+    "original": "/tmp/811_unit18_C5_fractions_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/51b8ca34f621_811_unit18_C5_fractions_gate1.log",
+    "sha256": "51b8ca34f621860a342d64c94e6ead8f6d9f5f298e35d6f48afd78afdc91f3c1"
+  },
+  {
+    "original": "/tmp/811_unit18_C5_shared_recipe_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/a1eaef486ce7_811_unit18_C5_shared_recipe_gate1.log",
+    "sha256": "a1eaef486ce7a1f0be5b8fb368891df08ef355a7638d339df124ddb84d44c7ed"
+  },
+  {
+    "original": "/tmp/811_unit18_C5_top_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/b7bd2da1921e_811_unit18_C5_top_bindings_gate1.log",
+    "sha256": "b7bd2da1921ee0e2ca9ef6a1522a43ac817d0ad5b2462061d5b1b6cbd47e1481"
+  },
+  {
+    "original": "/tmp/811_unit18_C5_weight15_35_bindings_gate3.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/ec856747f142_811_unit18_C5_weight15_35_bindings_gate3.log",
+    "sha256": "ec856747f142287165fdb596036da5d17ab0bab6907fd77f483242ad548c4cd9"
+  },
+  {
+    "original": "/tmp/811_unit18_C7_actual_shared_assembly_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/bd03a396eb3f_811_unit18_C7_actual_shared_assembly_gate1.log",
+    "sha256": "bd03a396eb3fbbca6718a231352cb21fabb8fcc3e3748b5353b917dd7925358d"
+  },
+  {
+    "original": "/tmp/811_unit18_C7_fractions_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/85ef2ad64f60_811_unit18_C7_fractions_gate1.log",
+    "sha256": "85ef2ad64f60fd6d9f1bbd320ea701df4f4c256c8c5059615943a88162a8da0b"
+  },
+  {
+    "original": "/tmp/811_unit18_C7_shared_recipe_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/2f27d04933bb_811_unit18_C7_shared_recipe_gate1.log",
+    "sha256": "2f27d04933bbddde8b2a5b73116e1cc05dc216effc5420621feaeb8098e7abe4"
+  },
+  {
+    "original": "/tmp/811_unit18_C7_source_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/57e522d5f4d9_811_unit18_C7_source_bindings_gate1.log",
+    "sha256": "57e522d5f4d9583d9660cd1b4f3af2225fedc17f8a0a3cf0f9486577d400308f"
+  },
+  {
+    "original": "/tmp/811_unit18_C9_actual_coefficient_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/d8da175d6dd9_811_unit18_C9_actual_coefficient_gate2.log",
+    "sha256": "d8da175d6dd9ba6e3c3abca965764c6193affc64792f3b90fcecfbd855f6ab40"
+  },
+  {
+    "original": "/tmp/811_unit18_C9_actual_shared_assembly_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f11b89bd6de1_811_unit18_C9_actual_shared_assembly_gate1.log",
+    "sha256": "f11b89bd6de1652b9670dc52b97966057adb216924a2f6ad09df565e725c7d26"
+  },
+  {
+    "original": "/tmp/811_unit18_C9_fractions_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/2c146fd4b890_811_unit18_C9_fractions_gate1.log",
+    "sha256": "2c146fd4b8902e8d226944fe115c7f177ef367f7c961603072e64c452ea7377b"
+  },
+  {
+    "original": "/tmp/811_unit18_C9_restored_consumer_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/3b1e25edbc5e_811_unit18_C9_restored_consumer_gate1.log",
+    "sha256": "3b1e25edbc5e5b5d06cc0ef0a63f791bd1cd8690a807caa95be77fbb7d147c64"
+  },
+  {
+    "original": "/tmp/811_unit18_C9_shared_recipe_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/bbb6619b7d42_811_unit18_C9_shared_recipe_gate1.log",
+    "sha256": "bbb6619b7d42d96c74c8bcf7dfeb09b67d4c8819aa438ab509acd569ea6ddace"
+  },
+  {
+    "original": "/tmp/811_unit18_C9_source_bindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/214ad797d175_811_unit18_C9_source_bindings_gate1.log",
+    "sha256": "214ad797d175fcb696d665b0f04f9e01834a0bced407a6e6012d1a89c4326da0"
+  },
+  {
+    "original": "/tmp/811_unit18_all22_columns_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/666fd780de89_811_unit18_all22_columns_gate2.log",
+    "sha256": "666fd780de89b4082352e6e74496a52f2a0523940e7886c1781066d7a61c96ed"
+  },
+  {
+    "original": "/tmp/811_unit18_coupled_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/696888ef5405_811_unit18_coupled_gate2.log",
+    "sha256": "696888ef540583959a8014b7544e4baf62c3e5164cfad8a87080f2e02bafc6e3"
+  },
+  {
+    "original": "/tmp/811_unit18_cross57_source_gate3.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/5c5a9fa7fa44_811_unit18_cross57_source_gate3.log",
+    "sha256": "5c5a9fa7fa445fa5a350ee770f4acda5ab16d21d10d0730cfa7564f34a7dfe76"
+  },
+  {
+    "original": "/tmp/811_unit18_finite_gate4.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f4b8a99598e2_811_unit18_finite_gate4.log",
+    "sha256": "f4b8a99598e274614a4ca58ce4edbfe2318d8fbacf571a34fa3e2bf8114f5cde"
+  },
+  {
+    "original": "/tmp/811_unit18_shared_recipe_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/f947836a3100_811_unit18_shared_recipe_gate1.log",
+    "sha256": "f947836a3100c35558a5fc88c5f68eb51b45da1ae0f875da1a6a0a59e2f1eca3"
+  },
+  {
+    "original": "/tmp/811_unit_column21_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/35fe39782622_811_unit_column21_source_gate1.log",
+    "sha256": "35fe39782622c78266265299fa6cc1b62bdb6606350841e0ce64fd831c06d5d8"
+  },
+  {
+    "original": "/tmp/811_unit_recovered17_18_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/13e79593d9a1_811_unit_recovered17_18_gate1.log",
+    "sha256": "13e79593d9a1ce80e6380febbe4123d8ad9674e00c2c7da4020ecc13d53f52a2"
+  },
+  {
+    "original": "/tmp/811_unit_weight111_source_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/ca314688ca0a_811_unit_weight111_source_gate2.log",
+    "sha256": "ca314688ca0a9b35199259c16ac729acf271deaff765385b0ea0f1920a246b2f"
+  },
+  {
+    "original": "/tmp/811_unit_weight119_structure_gate4.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/6f218d118573_811_unit_weight119_structure_gate4.log",
+    "sha256": "6f218d118573dbca99800a70e0672c51d5ffa780bc30fc62d1c176ab7dd5d895"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_direct_scalar_gate7.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/eabb1f27a8bb_811_unit_weight15_direct_scalar_gate7.log",
+    "sha256": "eabb1f27a8bb1fa4ce5155ccee814443b57728bb23f8a6154382b21de2e164f3"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_numerator_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/d1075ad23017_811_unit_weight15_numerator_gate1.log",
+    "sha256": "d1075ad230173ed1bb911ee4f0691b2a7cc00328850757a58a7da12e23004e05"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_scalar_gate3.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/3ee008f2ae09_811_unit_weight15_scalar_gate3.log",
+    "sha256": "3ee008f2ae09145bd55463137b50f39f61c1b4e29c3bbd47ae19bf2efcc169a2"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/5909a757680b_811_unit_weight15_source_gate1.log",
+    "sha256": "5909a757680b4e0fc9081356283d0e9c83f0c19ce8404ea43d8ea12cc6266a38"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_structure_gate3.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/75c428c534d1_811_unit_weight15_structure_gate3.log",
+    "sha256": "75c428c534d16d5e0889b271f947b1c5298f1dc44d7ff2f1f6cdfa447b47f13a"
+  },
+  {
+    "original": "/tmp/811_unit_weight17_scalar_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/c0f3d7bfbd80_811_unit_weight17_scalar_gate2.log",
+    "sha256": "c0f3d7bfbd80f7ef6a56c2381e132d8030656e93e4fcb4cec90002d303dbe664"
+  },
+  {
+    "original": "/tmp/811_unit_weight17_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/365cac1a92bc_811_unit_weight17_source_gate1.log",
+    "sha256": "365cac1a92bcd48fbbe07f51ed71e2cc6aa06ea48e7a6a5464c430044a3aab0e"
+  },
+  {
+    "original": "/tmp/811_unit_weight17_structure_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/56ba9ec89816_811_unit_weight17_structure_gate1.log",
+    "sha256": "56ba9ec8981652e68fa8b73a9f865a3606a135878537e1dcdfc413b2f81ad6bd"
+  },
+  {
+    "original": "/tmp/811_unit_weight19_numerator_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/7983ba186a9d_811_unit_weight19_numerator_gate1.log",
+    "sha256": "7983ba186a9d497ce5f5d63bae428c72ab3c32b705512b3fcf69da9bc3f53638"
+  },
+  {
+    "original": "/tmp/811_unit_weight19_original_restored_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/99a395c4d481_811_unit_weight19_original_restored_gate1.log",
+    "sha256": "99a395c4d481fc0c1babf2cbf6fc4017d99276aa4ce462e2c8757360291b383f"
+  },
+  {
+    "original": "/tmp/811_unit_weight19_scalar_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/58212840c913_811_unit_weight19_scalar_gate2.log",
+    "sha256": "58212840c913f88ad7cb388b16989812508a8fc9247c9bf9cf70f47d67bd2979"
+  },
+  {
+    "original": "/tmp/811_unit_weight19_source_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/28b2a341de7e_811_unit_weight19_source_gate2.log",
+    "sha256": "28b2a341de7e22e75c7c803ad7f064c747ca08cee57e6f43210f12942674eff7"
+  },
+  {
+    "original": "/tmp/811_unit_weight19_structure_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/cc4a0685ff66_811_unit_weight19_structure_gate1.log",
+    "sha256": "cc4a0685ff661d52a2b58837bc22ec36b2a4852c2006a01755e8d056e476aa80"
+  },
+  {
+    "original": "/tmp/811_unit_weight21_scalar_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/3c7a60b05523_811_unit_weight21_scalar_gate2.log",
+    "sha256": "3c7a60b05523b1846a6552ac5b7ed5756e290f8fe96cee453c078753b52ad6c5"
+  },
+  {
+    "original": "/tmp/811_unit_weight21_structure_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/13101be55662_811_unit_weight21_structure_gate1.log",
+    "sha256": "13101be5566235a3442ca37f30852912e1b89f5c0b4a7a73c45568eefd7f2d12"
+  },
+  {
+    "original": "/tmp/811_unit_weight99_cancellation_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/ef5a20a5f12f_811_unit_weight99_cancellation_gate2.log",
+    "sha256": "ef5a20a5f12f6f81d1c13ce250ae24025f2f209224c59a36d43be3dae29ff42f"
+  },
+  {
+    "original": "/tmp/811_unit_weight99_numerator_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/87371bb4914d_811_unit_weight99_numerator_gate1.log",
+    "sha256": "87371bb4914d3f3258442583ef43b2f87ff458e9af26999d567ab5bc2a858c2a"
+  },
+  {
+    "original": "/tmp/811_unit_weight99_structure_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/209e7f666c12_811_unit_weight99_structure_gate1.log",
+    "sha256": "209e7f666c122cc4477c8eb86b38bf33b656e71fdf0d35de887712bb0faca8dd"
+  },
+  {
+    "original": "/tmp/811_unit_weight9_scalar_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/b11bb129acf3_811_unit_weight9_scalar_gate2.log",
+    "sha256": "b11bb129acf30975e7bc41e2e8fc3794519372e40bce1f44e7cd0207a5e4efe5"
+  },
+  {
+    "original": "/tmp/811_unit_weight9_source_gate5.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_18_recovery_root/preserved_inputs/a8f8d6a4dd25_811_unit_weight9_source_gate5.log",
+    "sha256": "a8f8d6a4dd25affdc4ecbf1801f059eeace653f8d38831fca14b56febe22c7b8"
+  }
+]
