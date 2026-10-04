@@ -10862,3 +10862,22 @@ Repairs qualified slope, rewrote only present slope identities, and applied
 the quotient identity before its numerator chart rewrite. No Jones color
 checks or new search. This replaces the untrusted all-zero residue evidence
 with actual kernel proofs, including color zero and the terminal index.
+
+## Restore inverse scaling in the actual head moment chart
+
+K811Color2MovingPoleSecondScaleChart811 supplies the explicit action of
+Y/(Y-p) on the five-shape basis, when its input has zero mixed-pole coefficient.
+matrix_mixed_zero/core_mixed_zero establish that condition for the original
+scaled matrix and its retained contraction. inverse_scale identifies the
+reciprocal raisedFactor with inverseScale*Y/(Y-p), and restore_chart combines
+both. actual_head_chart consumes the proved positive-pole cancellation and
+all actual lattice guards, expressing the physical head contraction directly
+in five shapes with explicit headWeights independent of k2.
+
+This does not yet serialize the general second-axis moments: their saved
+ordinary chart has four shapes, so any linear-Y component must be accounted
+for. The other tail pair, finite boundaries and second-created prefix still
+need full assembly. W2/closure/Ann/full minimality remain open. No color checks.
+Guarded second_scale_chart_gate3 compiled successfully, standard axioms only;
+peak physical footprint 1729107808 bytes, no swap growth. Repairs normalized
+the empty Fin sum/addition association and closed a residual 1-1 guard goal.
