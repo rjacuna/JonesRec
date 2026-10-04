@@ -10702,3 +10702,28 @@ minimality are still open. Guarded module gate4 and umbrella_gate1 passed,
 standard axioms. Repairs handled zero products in the child conditional and
 commuted the two finite sums in the shifted row product. No searches,
 Jones color checks or version change.
+
+## Actual second-axis finite primitive and physical old-box reduction
+
+K811Color2MovingPoleSecondFinite811.actual_finite_relation sums the actual
+44-state interior transport with SelectedMomentAssembly.contracted_terminal.
+It retains the lower flux and canceled upper contraction, including n=0.
+actual_row_decomposition uses the previously proved actual partial fractions;
+actual_old_sum consumes it and the physical oldReadout binding to replace the
+entire second-axis old-box sum by the explicit remaining44 sum plus both
+boundary terms. Neither theorem assumes source vanishing or annihilation.
+
+The remaining row still contains the general four-tail matrix. This does not
+assert it lies in the saved source layout or that its future pole disappears.
+Its reduction and the actual second-created face remain necessary before W2;
+full target closure, Ann and minimality are still open. Module gate2 passed
+with standard axioms only. No coefficient searches or Jones color checks.
+The broad lake build hit watchdog exit86 (6 GiB family footprint, zero swap
+increase) because Lake launched many stale dependencies concurrently. It was
+not repeated. The new module was instead compiled alone against existing
+imports (compile_gate1); the umbrella is checked directly in a second serial
+Lean invocation. This preserves the shared cap and avoids unrelated rebuilds.
+Direct umbrella_gate2 is blocked by the unrelated missing compiled import
+Skein/FusionCouponCanonical.olean. Thus this checkpoint claims the new module
+passed and its source is umbrella-imported, not a successful full umbrella
+build. No unrelated missing dependencies were rebuilt to inflate this gate.
