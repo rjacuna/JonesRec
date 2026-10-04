@@ -10681,3 +10681,24 @@ second-created contributions. Full W2/closure/Ann/minimality remain open.
 Guarded module gate2 and umbrella_gate1 passed, standard axioms only. Gate1
 needed simp only rather than unfold for definitions occurring in just one
 branch of a conjunction. No coefficient search, color checks or version change.
+
+## General 44-state second-axis canceled transport
+
+K811Color2MovingPoleSecondTransport811 proves that the actual strict-index
+sourceMatrix factors, after multiplying by N^2-Y, as the already proved
+canceled retained core times the general four-tail node matrix. Direct,
+rank-four and genuine child rows are all included. actual_shifted_product
+contracts the concrete normalized future flux44 with this actual matrix;
+actual_interior_flux consumes actual_source_k2 and proves its scalar flux
+difference on the genuine source44. No endpoint-specialized born transport
+is substituted for the general source law.
+
+The general tail matrix is retained explicitly, including its upper-left
+entry; nodeD cancellation from the born endpoint alone cannot remove that
+entry's shifted future pole. The next obligations are the full finite
+primitive with its canceled terminal row, the remaining tail-dependent
+rational row, and the actual second-created face. Full W2, closure, Ann and
+minimality are still open. Guarded module gate4 and umbrella_gate1 passed,
+standard axioms. Repairs handled zero products in the child conditional and
+commuted the two finite sums in the shifted row product. No searches,
+Jones color checks or version change.
