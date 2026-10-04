@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step03Column12",
+  "source_sha256": "8740a896c270ff95faf01d2f9bc4cf738c8203bf8040965e1f0c2a93eff59c29",
+  "manifest_sha256": "08a91ba6a37d17f742eb399e2d20ccd1176ad7524d50fef82cbb3d6de5c03fe4",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step03Column12.actual_residue"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "629a7f090335d0eb7f8e7b70157430b1608c3b30260c13e084798b2b1cff4193",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step03Column12.actual_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

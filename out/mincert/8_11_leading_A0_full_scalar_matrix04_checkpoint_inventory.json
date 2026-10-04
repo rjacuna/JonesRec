@@ -1,0 +1,1551 @@
+{
+  "format": "actual-leading-full-scalar-matrix-checked-inventory/1",
+  "records": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Data",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Data.companion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Data.costs_checked": [
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Data.actual_entry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Data.lean",
+      "source_sha256": "92ccdfb8f3b6b839ac5e721ae1399ee7706550b10d55403c1e5884554b0f140b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Data.olean",
+      "olean_sha256": "5eb9df4cdc571d9edbd2173afd2554e72b69c17d6f10b0f4d2b7e3e1bad00571",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Data.checked.json",
+      "receipt_sha256": "29ea3a6e41df3d254c185eaf8084382f7c9977181bbdcd378ab1362ea8e6c00e",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Data.lean.log",
+      "log_sha256": "1cf6aa7b14d94b00dd0f1b591b6a38633e61d7d95b47451148fa72451ff83fdd"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance00Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance00Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance00Column09.lean",
+      "source_sha256": "486cca9667f12cda947bad607e312413e9de045b8b252d10a7a344379d0f2de5",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance00Column09.olean",
+      "olean_sha256": "51c65456eb53bfdf57afdeff032ad427fbf42b21ed29efe1cbae74cec660d91b",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance00Column09.checked.json",
+      "receipt_sha256": "41c7c2d6c86e928d9aa67da9e9b9063ff75ec2ebb6a3a586f97681e68f3271af",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance00Column09.lean.log",
+      "log_sha256": "993cacd8475ee400bfc67fafb9f564995d364cc703c797324a84514cdd0dcb8a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance00Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance00Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance00Column10.lean",
+      "source_sha256": "5e250367763bea5fffbf5c10c6429d70dc9c36cc857d3f726906a3b1bdd99788",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance00Column10.olean",
+      "olean_sha256": "591cfce41afb067203850426e1ef2570202214f6643462728e38709552a42677",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance00Column10.checked.json",
+      "receipt_sha256": "0cc41475905b128d20f21f87f72b3259d86661561802e36222e6523ef9b95728",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance00Column10.lean.log",
+      "log_sha256": "b9346e376ff05a3b97f897788c06db8105b455f4d7cd7332474e5a8d931013c1"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance00Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance00Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance00Column11.lean",
+      "source_sha256": "8fc7f34813fa0a0b1f8f43c36e67118c77c1b6dd12c1e75cc67c3877096f8943",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance00Column11.olean",
+      "olean_sha256": "3ce8d90e0779fdb2f24e6af56a2f83cbb02da3d393c5f9c6c12f0cfbe4e8638d",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance00Column11.checked.json",
+      "receipt_sha256": "a229f9693600500ee9f5799cd2f73a1e49a1d4dc5ffd32926fc8471914aeb3b1",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance00Column11.lean.log",
+      "log_sha256": "be92b09fd4783cec0c4dabcc60c60fef28732d6f54856be54372e15ceef55636"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance00Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance00Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance00Column12.lean",
+      "source_sha256": "f12ffebc9f12709e914d23b738951de18124b751750bfea4efd51009f9dc08ca",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance00Column12.olean",
+      "olean_sha256": "445031762153758d72266a2c6ea44ac72275505864e7ba07788b3e34effc5138",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance00Column12.checked.json",
+      "receipt_sha256": "16c8e759eb139effa9cfd6a488eaf8ec8d143a93706333ac55be564723a4fc0f",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance00Column12.lean.log",
+      "log_sha256": "ad1799c0194dc5a9aa45ec081ab7a530715316238eb25771090af005f46def32"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row00",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row00.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row00.lean",
+      "source_sha256": "526401aa91bebed648917815a55c614d4d06d6785da1023f3fbac716a63fd701",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row00.olean",
+      "olean_sha256": "77dd6e1be6236743b3d6a2dbdfdaeeda9ccd7cc4d286c0ab770fab2632000766",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row00.checked.json",
+      "receipt_sha256": "39a3441d8df31928ef132afcfc1d6e43a5980dfbf80c910d3585b16a8da250a5",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row00.lean.log",
+      "log_sha256": "7e5d4bd21a94112246e25b57c6871032d9adec068a48d583811ab8addac5d339"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance01Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance01Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance01Column09.lean",
+      "source_sha256": "76d1e7b5bd4c0a33f859cb02aa3119862cc7f2988aa777902f3db10eb2c54fad",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance01Column09.olean",
+      "olean_sha256": "b5b9a64316ccef03a085951f1d83cf9e02eccc1ae67d9639bb1aa26acf6c233c",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance01Column09.checked.json",
+      "receipt_sha256": "c7c8f20ad8cfe4907ee014603ed8bc890922e584daca7cf24ba5f002475520e6",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance01Column09.lean.log",
+      "log_sha256": "3b8169693ca77248e9762d951ab27b3d3eec1925d42923b1e64f3154032847f8"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance01Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance01Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance01Column10.lean",
+      "source_sha256": "df0b685c90b309133d04840e31db9b3e1e61b18ebd067e3b560540a725b2c80a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance01Column10.olean",
+      "olean_sha256": "6a45b49fd9a3dc1b974445b6f73eeb14389edbc2c330605acb543db051a1e9ca",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance01Column10.checked.json",
+      "receipt_sha256": "4f215f70b44bd38b6b5621c1a641ecc50146f9dc4484b978be3c961c11850a10",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance01Column10.lean.log",
+      "log_sha256": "a97facaadc80d12d38a392078bcf1c33d8f3752b5d53aa93d462c6b2f052726e"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance01Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance01Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance01Column11.lean",
+      "source_sha256": "56fdb794d082c607b066cf7779dba628eadb2d3b534c942dd3d3ccc39f3b7c3d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance01Column11.olean",
+      "olean_sha256": "394a28e4fe7834b983502d9aadc72df76d9946e95fdd250ad7a67a01ecb0e2b8",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance01Column11.checked.json",
+      "receipt_sha256": "c3f3d6c14fd42f61e910870fd0b17f6874b41397db093c4148aa6b3baa925fc3",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance01Column11.lean.log",
+      "log_sha256": "4c7457c6275c20e87913a55afc77ed0f3b0aeb959ab95f3c8a37563d45df18db"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance01Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance01Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance01Column12.lean",
+      "source_sha256": "aafeeb55253198c612d3162e39efc020803770ad2c9390a49904e32783fab464",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance01Column12.olean",
+      "olean_sha256": "cae73a71462435a1c44c8ec599b231610b4f8ebdbc4a3ac02b89c3e4d7c08947",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance01Column12.checked.json",
+      "receipt_sha256": "0c6a567fa0f20de2fc77e082d732ca09c828f4d9d082e33f136f22563ff0a88d",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance01Column12.lean.log",
+      "log_sha256": "5ef59192047585df449fe0b69142ff470cef03563ed1003849ff11906860ac65"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row01",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row01.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row01.lean",
+      "source_sha256": "14edc903b649086c1425a933b50075ab847c7c8c2d8f4905bdc52a85539e4961",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row01.olean",
+      "olean_sha256": "718bacfca523a0fa71ad346026965677eeb0a6f7f11543f7f0120e5123941677",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row01.checked.json",
+      "receipt_sha256": "06c7fc736b63ab360abff2dc70eddcea0093e1b7eb037a56e5c913adb4e7fd33",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row01.lean.log",
+      "log_sha256": "9ec031ca964c7b624f1cff9ffec625ecc1505083fdb24a82cd43197350060394"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance02Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance02Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance02Column09.lean",
+      "source_sha256": "aeef37282be25d6d3fd5030e1262e3ed13ca24430481cadea29922dfb0fcbfce",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance02Column09.olean",
+      "olean_sha256": "848a762084e0848f6de4ecfef6b0decc729dd2f664d2b55e8439071fe7eff550",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance02Column09.checked.json",
+      "receipt_sha256": "f1cdb6aece1ece526a8c06515a190e2044bf0181b486b51d959d51a130eec21b",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance02Column09.lean.log",
+      "log_sha256": "c95882741f27d82d22be46ac27a10d4eac666896bb55e095e58c233404bddbe5"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance02Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance02Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance02Column10.lean",
+      "source_sha256": "7dbeb57bdcde637c9ac821708f43e43f0f48e7a904820654a1f327229836adc3",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance02Column10.olean",
+      "olean_sha256": "997a5abdb2668667104d783d3daf9e3930491a2dff37c4b57c7a1880d18ada36",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance02Column10.checked.json",
+      "receipt_sha256": "b804e3c0bac9de18bff4f0f487972fc92db5d05fd06fae5031267b1f948edeb5",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance02Column10.lean.log",
+      "log_sha256": "7f47c984d099f115af6afcc3e7ca02843e4235c39dcf833e0daca3974c7a13c9"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance02Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance02Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance02Column11.lean",
+      "source_sha256": "cc4ae28beb5a742c30d372a945835a8ee04a3ad4579d377ed9dd49e7c969e825",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance02Column11.olean",
+      "olean_sha256": "2a6306377726e9d29d7ede559e4e1705159a1cfe5564b53c5121263223cb1a70",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance02Column11.checked.json",
+      "receipt_sha256": "59128019c41ec10327940b579c8820f6016f6c2ca697c0dde52ed68d0c834e43",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance02Column11.lean.log",
+      "log_sha256": "d14903448e0df4aa1d830b23c6108d16e015c654e2b2af65dfab695e22161268"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance02Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance02Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance02Column12.lean",
+      "source_sha256": "1a5cdf9a43bf6140dd743c6f94d6516fb82f8af59a1eb9f1b8801879965a3dcc",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance02Column12.olean",
+      "olean_sha256": "f8bf84fb8e5211940cb560292d69afc13fcdce9c631e9ca4bade06361f4d68e4",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance02Column12.checked.json",
+      "receipt_sha256": "69227943cc289f0d79c00d25ec2d7f736e93c071f6535acac7f3e67498804083",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance02Column12.lean.log",
+      "log_sha256": "f68a347e77dbaa5edd171aed11ced4aa9ea6553c6a73062602454af775d012b2"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row02",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row02.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row02.lean",
+      "source_sha256": "1954b9a92dba79f408dc4f74d83c7a66cc4a53aa79913d322f2a43a008a74841",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row02.olean",
+      "olean_sha256": "fa8990e0879e6ee08ad180dae6ba0bd5fd51a1eca1dc49c077e208d001bf179b",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row02.checked.json",
+      "receipt_sha256": "0913199f58c3832548ec8c4cda33270dcf5e7f2f7a5ff67efd0cb41ab9e7455b",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row02.lean.log",
+      "log_sha256": "34cb3b06b54e3678c9094cbc34b82c81e05dd55f6d49872d26a2b4470de645cc"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance03Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance03Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance03Column09.lean",
+      "source_sha256": "ead667909c8ab9c6cb33b3e9886213b0e57c2c85ad2f5ed1a67533daf10964ac",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance03Column09.olean",
+      "olean_sha256": "0b320c752444d89cfe96bdd5cc232255d5300a5178f7fbde20b886aa1df6d225",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance03Column09.checked.json",
+      "receipt_sha256": "ff861387953c8109bf1d7157ae34a30d168b7a253d346e9facf11b9b7e02288b",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance03Column09.lean.log",
+      "log_sha256": "d01d8a2dc16636c5dc117c1d3bc0ae76299cfb9d889c77a6bd337c4fd4a967eb"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance03Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance03Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance03Column10.lean",
+      "source_sha256": "b3e5e4caee0dc2af170420c55e1190a3c8ef405973c3c8aea2febe9d278aa936",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance03Column10.olean",
+      "olean_sha256": "48eecfa61811000a48f48aab1c0c55a566ba51edd2d308ae2eaae251d8f6e5cc",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance03Column10.checked.json",
+      "receipt_sha256": "5873dc21fd3b3990cec03319ce194aeaceb4d9318ba6e36361096fc916f46bb1",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance03Column10.lean.log",
+      "log_sha256": "1ca34efaecff61fdfe64205269c69220baa95ca6081b2fa591f277aa215546da"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance03Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance03Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance03Column11.lean",
+      "source_sha256": "1af7aa8ab6248ea6928730b04e419df2d67c43114aa73364019b89e6aaa3b043",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance03Column11.olean",
+      "olean_sha256": "e0810ca30c7d6c5071555388b1e4dcbd6552a8e4f7ad9a71fbca8cfcb4682fbd",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance03Column11.checked.json",
+      "receipt_sha256": "f06572a11e6ae389a466bf94b03b4c78f08eaefe3290b0d6faf924ae7593080a",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance03Column11.lean.log",
+      "log_sha256": "ca16737c56a7e7e535193d4a3978c586e5675e988be4b00969c5e5e78a0846ce"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance03Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance03Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance03Column12.lean",
+      "source_sha256": "7bf088140a16b485816aa4e213c6ded4d2e40433561cfdf72e343456ebc28baa",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance03Column12.olean",
+      "olean_sha256": "3667c279a85edc5c86f48aec6d40fd93e068601fb30ac796afdb86b3005e7b90",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance03Column12.checked.json",
+      "receipt_sha256": "7e6c0ed237fb67389604945efcbc4c234ba1c4861c3c21f7fdfcc47491653df9",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance03Column12.lean.log",
+      "log_sha256": "e850f80f9c2164c7a5c269817a65cf4f6dbf61a0a29530d49c2002675577b62b"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row03",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row03.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row03.lean",
+      "source_sha256": "a615101bf5d46eae4639b6b5d8cc27786a7f6c69d5e14b5fd8431c2513355c31",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row03.olean",
+      "olean_sha256": "b8e58a07e4486b77816dc669756d05e1ab7b1dc148f314ed1d7c5f0762780051",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row03.checked.json",
+      "receipt_sha256": "8c58f59a572d18add92f4f75389745723a56e9410eb5b637075a2800f83566c4",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row03.lean.log",
+      "log_sha256": "48e933b95f401b3319d1a75e24212f23251c3dedbdec251102e24166eba331a3"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column00",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column00.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column00.lean",
+      "source_sha256": "bf5ee5f2166d946e469522bdc5cb031a422e94c855e567d6b9cbb30ed8fa5b63",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column00.olean",
+      "olean_sha256": "d3fd735a2c93a4541933b6abcbfea8b420bfb39cfe73e42fb2d48a64dd80833a",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column00.checked.json",
+      "receipt_sha256": "558fba9a288418f5f919a1c325fa8ce8b0de3d1c304e35c19dd6634cb43a2c17",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column00.lean.log",
+      "log_sha256": "8a5eaa520e08e4cd8347d08533acf63cf75afc50b8078fe98e601fdead809321"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column09.lean",
+      "source_sha256": "ddaa0246790cd93865782af53087c2535c0829dca7c2f5bbd06c32719843db37",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column09.olean",
+      "olean_sha256": "0c91e576415b3a7d9bb42e07ec374ce584e3cd0ca07687dcc68cd126a1eb5646",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column09.checked.json",
+      "receipt_sha256": "8ec3b147a3a2af22328790bde657e96706c669dde1b640dae9ef9341164c6180",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column09.lean.log",
+      "log_sha256": "35cddb143167f0f2de1f4e6e358471450720ca00184071cd4be2762c02ee33b1"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column10.lean",
+      "source_sha256": "2703c411f07c25f768868d13ac81949d558817dfdf3acee0c46774ec168fa332",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column10.olean",
+      "olean_sha256": "ff1434c29ea9fb645639dbab4665570fe639d9085bbfc95c345ed2cbe921a6fa",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column10.checked.json",
+      "receipt_sha256": "0a76d30771c5914596b4b4e6d93c9b0ea7af05319c6cdb00390b5ca86b391f00",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column10.lean.log",
+      "log_sha256": "4a54574d5046730a6c951e9a8be3e785a3539dcf56a70ec275f6dedc3ec707aa"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column11.lean",
+      "source_sha256": "1e4fb19551c04e5a056a39eb4e7da75fdde34ca813ee91370608fb3c52734549",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column11.olean",
+      "olean_sha256": "911ba1f25002a5dfdce232fcac48b392fd057b161e438472efcb1b9b5bf901d6",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column11.checked.json",
+      "receipt_sha256": "b363b03925bac15533e97acec1846a823c2135d0fdcf610bd096fe035df20258",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column11.lean.log",
+      "log_sha256": "c821965bf77c153c87d7cdc5f354741cd9213b4557650be8ffb979acd61e0c06"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance04Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column12.lean",
+      "source_sha256": "1f743bc7a9c000e54b206b9eb82d08431209a014f558639edd50063e0dfc79c0",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance04Column12.olean",
+      "olean_sha256": "d016263db32aea7433e9818ad3234b8d890307c985414d56e7ab598e39372169",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column12.checked.json",
+      "receipt_sha256": "a6366a3d8024f77cbb3d7665f1db387699c7fd3fe6039156ee8d98c42ecd5042",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance04Column12.lean.log",
+      "log_sha256": "84a853f69e03c6c90a1da93e85f909c3385fb3a82ab37484727cc0f3eec98d12"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row04",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row04.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row04.lean",
+      "source_sha256": "02b55f2c5aeac3bfd5c11057b91f63fa16bfc2cc1742b0c8c6cae7641e921914",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row04.olean",
+      "olean_sha256": "1646c197a005de65fbdc53eaf8745500d350d808b9fd1de9179a7ae54b41a110",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row04.checked.json",
+      "receipt_sha256": "7f25e17790597ea1a7985c37fc1986f80bcdd0cb0949805b38ade783d99f1e95",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row04.lean.log",
+      "log_sha256": "3266b3b4a724f8144f1132e010dda151cb74f3ad529999682d708be44ed12b6e"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column01",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column01.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column01.lean",
+      "source_sha256": "c4f57b135af6cb7896d8446578fbc5804343a1f1fe52ae133357b72dee751d54",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column01.olean",
+      "olean_sha256": "63c4c9580ee153706ca97a29462d019b75b4155933a22e375abcd2dbfd7dc314",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column01.checked.json",
+      "receipt_sha256": "474f4657b3253770abe75ed70e7c2c7a9e7714986952b0bfc56e658205087107",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column01.lean.log",
+      "log_sha256": "79be4a5e77fbd1e4853451f96b6c5b6cbcb903d960ca324bf399861dc13234f1"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column09.lean",
+      "source_sha256": "6966028db891ea329593ea9d79dbd740955c2acf306d50b2c9216f20f5802793",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column09.olean",
+      "olean_sha256": "872d0631471f718a3b7ba21aee61b4cfc72a545f801a207d47567b888815e471",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column09.checked.json",
+      "receipt_sha256": "f2771c5dfe387d6738f7e56c18853a417dd26bb7299097890fcc1007c88b799b",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column09.lean.log",
+      "log_sha256": "6486cb9c5ae4b1928a8de31e918ef9da658b647c0f4598e8a3854ae85211f73f"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column10.lean",
+      "source_sha256": "9d0e49b1c282421b294ccea81bdc18195a233b27b1f78c51d7d884888c383b27",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column10.olean",
+      "olean_sha256": "69546422cf314aecae558faa30e737337b673a11f38c265f6a6fb18cdc914302",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column10.checked.json",
+      "receipt_sha256": "57133a5487199b0fbe80d05a13392d102092da0197fc602ac9cb1ec219d2a503",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column10.lean.log",
+      "log_sha256": "33e1a12182fa75f83d0e4b5d37fc8c6357b22efa5859e5ce8f7cb8e9bb5c637a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column11.lean",
+      "source_sha256": "93ff70b040f20d285d75d87888e56e7a755ea0d07317eb259ef9f85f4c8e93d6",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column11.olean",
+      "olean_sha256": "fbea8848c8ca79409f16ca04c2961c5ef1745c8dd1add7906a98ff2473ccbc27",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column11.checked.json",
+      "receipt_sha256": "1b81a62e5db0917997a370fab1ddcdbe1cab39d00dd0fa677cad094afb97b6d3",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column11.lean.log",
+      "log_sha256": "474cdf04631d5c5f0f4201a6a5df6dfbded573c8367e9ee8bc71a2a1924de3cb"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance05Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column12.lean",
+      "source_sha256": "1827046eb2c50068fe1a3b3764365739cff7751c6d19d5612eaa1012a19cd6c5",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance05Column12.olean",
+      "olean_sha256": "30ae12cd0a2e51e134d652fe66b37398a44c863f7aa98f77bd6e7b09ffaf2d5c",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column12.checked.json",
+      "receipt_sha256": "efd929cd479ef82816600f5ee6d5594149c15e19bfe1f2a4cfcd5f18d77dfc4d",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance05Column12.lean.log",
+      "log_sha256": "2cd401e7d405e62a9367e87b77eb7dd20cc383dbbbaa436e22f2269637561017"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row05",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row05.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row05.lean",
+      "source_sha256": "f159fc97dfa6fde1ab5a8395ac4cab042cf63ccf3456e1424e24902d97bcb176",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row05.olean",
+      "olean_sha256": "0b39e0056e127faf77c92745e92ada671ac89d369013ca93cda211cc3c070c27",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row05.checked.json",
+      "receipt_sha256": "5203a110c9ceb67b8c4ff9a51371182e8ba6a9b7d7ca14b7d1fb693b23e63656",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row05.lean.log",
+      "log_sha256": "84ae609767a66480681111cbed45517768521fa9363b70338760b0bda5b89311"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column02",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column02.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column02.lean",
+      "source_sha256": "5c150e263e822f78258f95b1746e1d5492b284dea7d829c51420e6f3c7b2435c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column02.olean",
+      "olean_sha256": "c733908e3655ad6868407fd8a6ed33f41c451be2c4119c13040063b8dc4acc2c",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column02.checked.json",
+      "receipt_sha256": "b0810353f3e2ec0ac64f4c160e70395ecb6eda9997357ef80f58cbb3e88d799d",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column02.lean.log",
+      "log_sha256": "c911375be6fffb7bb19470616b7eb53a190097df99480b463e2c2a0096ef53d7"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column09.lean",
+      "source_sha256": "cdbb5bd9c3f1089b75a23056b0808bdc5e898372cf404cfdc8bef91c9eacb8ed",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column09.olean",
+      "olean_sha256": "8ddd850a93ce2e53f22f8aad9909f9492b0909b6492fb6ee11ce058dfe9d9f77",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column09.checked.json",
+      "receipt_sha256": "2b54dcf433fa0925ca4276bad50b80a062de50da87e70a34582502934d622290",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column09.lean.log",
+      "log_sha256": "2d68c4bc82b3bfbef56b986bf27b1a5352009f7ef980d0bf307bd7e38fcad226"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column10.lean",
+      "source_sha256": "6c55ac21fdc7a28984606e608cb82d5a6c3a1b20a536761e0f92312c951869f4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column10.olean",
+      "olean_sha256": "bb7b4d0a9a0fce1bdc104191b52bed3da2192c854c5dc296d34adca52f69a3c0",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column10.checked.json",
+      "receipt_sha256": "93a7afeb7a0b923d87eded031bc58701b1e0bd4ca68c0dbc57f89516fe28ad4e",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column10.lean.log",
+      "log_sha256": "b6adbc12464f566684ffd408b55282d3e71b8774ce5b2d00b89b38e0919654a4"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column11.lean",
+      "source_sha256": "6d43fb48b489ea512589358988186c48d98244dc1da6fcb795c65b2101fa5e11",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column11.olean",
+      "olean_sha256": "02ff5fcf704320c293ed67aa4a38b82c7d31e6d887b01647a2d233dc8f840108",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column11.checked.json",
+      "receipt_sha256": "cc273e7fd00b05c6b35ef33d7cfb578328d625b7dff9bf41b1723d579428b0e5",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column11.lean.log",
+      "log_sha256": "11afa5378931922af244b7ee5d926ddb8bc2a69eab18070fc2f801e73a307e81"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance06Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column12.lean",
+      "source_sha256": "f3af3fed6069fd1ab131ee844c1212c581728f3643a34c5a4b97d308303c620c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance06Column12.olean",
+      "olean_sha256": "b428922a53ece859c4a39b51745785040bb8009b93b81a4baaaebb6f459897c3",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column12.checked.json",
+      "receipt_sha256": "23cd818b4014332d96bbc5ebd413910900162ca4517dd5f52bf37be327b1dd10",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance06Column12.lean.log",
+      "log_sha256": "696780ec9bf8b6e23c059ad9df676f36379073814f50662a70d353f5d10b5988"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row06",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row06.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row06.lean",
+      "source_sha256": "2afcb2647466ec6397eb4ec458e529153e3113a4a17abbd529e57a7e592779f1",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row06.olean",
+      "olean_sha256": "bbe9b1a3a0de72fd2bf04ea0f1ce50469e0bb795fd1e6f3b223d73fecd36a972",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row06.checked.json",
+      "receipt_sha256": "1bc708411b0619ffcf0f7d300e8eaaf4b33ca7db79d36a206620efd5d8146c98",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row06.lean.log",
+      "log_sha256": "ba0213d504521978c71d6c820d89921d5d971403014c0b45bfef9689c9297136"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column03",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column03.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column03.lean",
+      "source_sha256": "6f9edeb4b17a6957f85efa919aef23cfddc398f25dbae7d376ea7013cec14c0f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column03.olean",
+      "olean_sha256": "29a5d264ef84bca680d97dd86a03652173c1a15772c9d7ce1558ffd97c974c39",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column03.checked.json",
+      "receipt_sha256": "bf2b4d211eddaff3eca0eee3744e6c52261d5f4ee2a08cec537fbdd57881feec",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column03.lean.log",
+      "log_sha256": "dd9084e8f55d2ab053bc5031c30a29c829c4afeb6824c198eb76b68bc04d6156"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column09.lean",
+      "source_sha256": "246fe9594bee0af95d096c0fadbcf442404c64da7c42bcec7d00ff231faa527a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column09.olean",
+      "olean_sha256": "04a487a96852b6c6c83c2c4fe8730b13c5b3fae9bf21075cb1024e2006da05c7",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column09.checked.json",
+      "receipt_sha256": "1c1fcd890c599bd87d2ee3d578915fe89b44bc428582fb7abcccc3be7d0bcbc0",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column09.lean.log",
+      "log_sha256": "ed93fca243dd7a0a3fa44ba664f0eb562f82298817f0db9ff0acfae445508c8c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column10.lean",
+      "source_sha256": "4faf5b9c3111894e996f94f9709386ad88dca8063769aaa5d26788c14d2bc2b2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column10.olean",
+      "olean_sha256": "537aa3f61056015ed43f7c4dcb1d98babdec5e443f9419251008e311a61d3798",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column10.checked.json",
+      "receipt_sha256": "f87feb7d194e83eb14b2d16b441065b4e645f91558ec3356b443f123629fec20",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column10.lean.log",
+      "log_sha256": "dd47391c0e57c665bda054f7f7a7fbc893bb3bd350970fd3ef109d9ade546dc5"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column11.lean",
+      "source_sha256": "653023785c0e0940947658319eacaa38c3ba53814d127d5b422adbc0f8f33085",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column11.olean",
+      "olean_sha256": "f47992c00e53c91c9d38431c4879ae399330489865a3ef8786ca6cdd63ac5611",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column11.checked.json",
+      "receipt_sha256": "69d778bdd2b1a438a7b1d17214ef180f305b56168769f078256a41770239e2b8",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column11.lean.log",
+      "log_sha256": "00eec87ad8bfcef9d60ab1efd2b653f276846e0612940b38d20a28f35c3195dd"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance07Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column12.lean",
+      "source_sha256": "322f8958a13449cc07589fa09de37deb81c36c92942c8107f98b011d4ded7c16",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance07Column12.olean",
+      "olean_sha256": "d7ddd5b9067729277a8c648f03740e362dd0b091be66beb065326637f549f07a",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column12.checked.json",
+      "receipt_sha256": "43bf4e478e74f8eeb3e24b9399bfc33724ac650a3b0be6699e3d60db4f8a829a",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance07Column12.lean.log",
+      "log_sha256": "fbc87afaa7e9ac91e2f90f1498a73f57a5f006827fbff628604b39f782b22a41"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row07",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row07.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row07.lean",
+      "source_sha256": "43d62261e862192bacea6249026c2879ecec27a1b114272e682414732eb8cf93",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row07.olean",
+      "olean_sha256": "bd4a2132c233e9e57ba0aff9ea373d67ca28286245d3d02d3673b7fffb99512a",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row07.checked.json",
+      "receipt_sha256": "60617b1b7e6d4539d0793d24af9b4ca5d356931242a097e49a946ebcef986f11",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row07.lean.log",
+      "log_sha256": "4a066460dd3c52fa427758ed21f90418a3d52c0472b85609a0abadf487c9907a"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column04",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column04.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column04.lean",
+      "source_sha256": "3bcd1494000d5db7a92e9dedd994db7886032a78ec50a1be54bc886414ab0527",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column04.olean",
+      "olean_sha256": "e74d768c7ecaaf5a8e353f6f52974b8eecaaf6ab775125bab701c2854614405b",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column04.checked.json",
+      "receipt_sha256": "54676eb6a2acfd8e18bf0f82f8cc3505bc518aeb9d6758d1a4e6352d1329c964",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column04.lean.log",
+      "log_sha256": "35d44e9bd9dba82cc49cc1703242b5535fc502a86efac69c4b098038e825386f"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column09.lean",
+      "source_sha256": "bb2fceeca3fa50f48380c5880679e4dd67eec989ca952acfd641e710d7d32841",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column09.olean",
+      "olean_sha256": "78ed5651b956063f337e8caee4f3263f92ca05a7e89f56dbe9c24534c0a6b6c9",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column09.checked.json",
+      "receipt_sha256": "b160b7aa9da99d7c4cc6520914902a2356fe85c9b4199b1b201e48e125ddc1ac",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column09.lean.log",
+      "log_sha256": "94a7d4a114f7e8e4090f7b96664ce97d9eeb397084d12e6af5b05a81994cdbae"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column10.lean",
+      "source_sha256": "f50a56003ab7169f03089b38eb5088eb0a6b12b51b5b7390584b880ec905fcfb",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column10.olean",
+      "olean_sha256": "42a2e2573ea7d8f1ae871df2372952b2189b3775ad2746783a6a1dbbb702328e",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column10.checked.json",
+      "receipt_sha256": "7ab5d520e6cc5bbdbae45a0a98ad89042c062c73e77bea99dc58486e057169ca",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column10.lean.log",
+      "log_sha256": "3bea0f4531f326ec0fea9391050e1f7b42e57bdcc74fa4519043b48a8967d551"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column11.lean",
+      "source_sha256": "899f03c931fa759d4690f21a4c8720e821a1a9169d22da3d475608127671eadf",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column11.olean",
+      "olean_sha256": "8570b721bee7966204795d7443efe3d477de9093f559fc9015ee105ced4fe810",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column11.checked.json",
+      "receipt_sha256": "7ba6ec3dcf856753b0e472e2141b4dece349a95d62eef3f6f625eb685b3b2141",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column11.lean.log",
+      "log_sha256": "979f98e99b7c27ae056e4b69a2592b6f4922831118f6cc67e817c87405e3b52f"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance08Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column12.lean",
+      "source_sha256": "12f762af35952f1e9279686a08f31f0b3b9837eead2e05919feea335e54ff2e2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance08Column12.olean",
+      "olean_sha256": "6a7ce14d2a7255f6e484bbfb5201fd604cebf3dd25f7d5cca14c4aa5e41242fa",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column12.checked.json",
+      "receipt_sha256": "288f73af4b00da925c867025499074ed214bc0d6e34a184863e1a9264255e003",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance08Column12.lean.log",
+      "log_sha256": "1eabde857b020a251c43fad2f2163297076611186455c85415afa913b4d3a7b9"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row08",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row08.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row08.lean",
+      "source_sha256": "7679000d4855d81cd10a9213d9863d271a27690b54ab5e4dc2f4f4a38a817e28",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row08.olean",
+      "olean_sha256": "6391068c10b748ae8fd4ee20b13eda28d33085668acc278b934607845bbb0224",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row08.checked.json",
+      "receipt_sha256": "330079074af900bae671b2313f60975b51401d2f5178e2737d86b9f67e936cf5",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row08.lean.log",
+      "log_sha256": "06365c49f4bcd74194b2001deaa42ea6d9ec7046184f419c5aa1463bea11e756"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column05",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column05.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column05.lean",
+      "source_sha256": "69f6e5c18a1d1b44cbc2596c53562f93df555d887c49ba59c6626b56b98e4880",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column05.olean",
+      "olean_sha256": "74b6efbca3691ba5d0c36c68901c21bc1853577e21bdfdf19f82aca3a669b293",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column05.checked.json",
+      "receipt_sha256": "c5dacac413f0fffa6f2f1a706d9d41ae2e829737fbfb286a6a5f8f49d7b3f6ad",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column05.lean.log",
+      "log_sha256": "eb1b87d9ecb63166e90c4469745819f6e9f42712a99458eb54cee4d7c2afa9fc"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column09.lean",
+      "source_sha256": "7f7b032938c588ea3db464906fec33705922624651d547dac9b088eb8251a337",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column09.olean",
+      "olean_sha256": "2a56ca84a59d1ab8e660cd4d387652d4eae75ce77d470eed229d10fe6e0d1c18",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column09.checked.json",
+      "receipt_sha256": "d4bd4f5101288a871f76b5d7c1dcba6fd64ff9eeb9eb446cdc7782b598f9ab93",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column09.lean.log",
+      "log_sha256": "5099a572777d239daf0ef8f40801985ca1073534abad782b6a339b9d0b411023"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column10.lean",
+      "source_sha256": "5970e5ba8489b474605b83b53ad5ec98a86e7502c04e24b27383269313b9f0a9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column10.olean",
+      "olean_sha256": "e2bfec712891a3b0e9f619aec5f3865a39ccc3ab9b910fbe2fd819b2dec42466",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column10.checked.json",
+      "receipt_sha256": "6a7662682d657c73e9f43bb7f548a2f1053d7656ef2bc40c6e86e242c23ab0f5",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column10.lean.log",
+      "log_sha256": "6b8471ac1f09ac76efa59874231f645c0eb9620be2f6efda3e9e8d8957400882"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column11.lean",
+      "source_sha256": "fb137b5c7ef7023879bbbde535bd02a8100d3d9344e720d4ac477bb821218bd9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column11.olean",
+      "olean_sha256": "2dee67204b332aa9922e9a7f18394a587d97b35c55775e991ddac7529c9ac48b",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column11.checked.json",
+      "receipt_sha256": "df3d3317e4277a492bdba932abc02d0c4805be31cf06abe11cd3954a3f6720be",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column11.lean.log",
+      "log_sha256": "2560b4d0188f887e3a1a648f06bc1d3dbc20d83c4a892843531894ac5ff2002d"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance09Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column12.lean",
+      "source_sha256": "b1b933fd794b6d6107ebe432a4f68bcc6e910286aee1cbf7e3f25f675e8267be",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance09Column12.olean",
+      "olean_sha256": "9ecbbdb34268298617fa6060c04b9d70bbe03ee78b8c8a05452feb7786e7871e",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column12.checked.json",
+      "receipt_sha256": "81895b0d4e3915729f975bb4ae99839296a966c6a6b2a2ef542af25206c56696",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance09Column12.lean.log",
+      "log_sha256": "6a485265390646f068e8909897cb005ae42e9d07244689b42941ca7ad4ac8aaf"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row09.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row09.lean",
+      "source_sha256": "941e8143d1c4e61354e3f8f108a8351ffd1cc46244cf3ec8d148ca01d39b64ae",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row09.olean",
+      "olean_sha256": "72150f4b42f0e6aadce43869e5c34bc8f9dc3fa39e9e0283fec07716b2c61524",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row09.checked.json",
+      "receipt_sha256": "aecd824db15d1ab2e64d3404783d8d45b457417016e65765cc52ee87eca0eb39",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row09.lean.log",
+      "log_sha256": "af63a4f03c335636d79fcdf53acdda89269907b1abae33ee83d7986218a5c856"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column06",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column06.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column06.lean",
+      "source_sha256": "3b9a1f40ad08ad93a57f902864edd63d2475f80f3752655d899acda4f075c623",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column06.olean",
+      "olean_sha256": "b5cdddeada21000c4e7d5b3349a286ea825245d03a3933c577b64091f379a60b",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column06.checked.json",
+      "receipt_sha256": "9386d59a5cb1c2defb50647b3fbc0c300aada9b7a515acb9e21800c25bdcf57c",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column06.lean.log",
+      "log_sha256": "0da9e5db9f0693e93c26f3c73841440d24329d1ef2ce3ba01867f42ef7b0eaf5"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column09.lean",
+      "source_sha256": "3daa3be7a7e13e3d2d2568957153f9741cfcc4fcddb2b704d21a34c667b895ff",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column09.olean",
+      "olean_sha256": "f1f97de9bd90ce675eb2adc26b768ba7e35a7bda43a8bfe757151351166a5679",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column09.checked.json",
+      "receipt_sha256": "5727ebf1f4d8ab0d755be3ca9b4947f508c8f845affe55ea20a802454cb03fb2",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column09.lean.log",
+      "log_sha256": "66ca4ab7c8136142d11c2b868d197ebbc16745997f9f4087b00636e3a24151fb"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column10.lean",
+      "source_sha256": "bd899973eed15970dd42cf0ebb9b7dfab9c162d38eab2c6fcba475cff1a16a0e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column10.olean",
+      "olean_sha256": "1fc5b1ddb04e2f460d9f2d83622c99ed425c0c9e642cc779907214a146c5774d",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column10.checked.json",
+      "receipt_sha256": "7e2c3f4ad77b012ec86aa9baf01cbdd4e98986ccdcb0b7205fd7a78e0fc887e2",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column10.lean.log",
+      "log_sha256": "544d9bd4a10022753e52ae12d4f882574d8dc08bdc2ea1c8b61f0794422b8853"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column11.lean",
+      "source_sha256": "cb0bd57bb0e88d288f6244bb6583e88d9863f0d1f0cefa809eaa4cceaca71262",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column11.olean",
+      "olean_sha256": "cd4d64c76e7ae54d2981a75c5e2c50b73f80c30191bba6b6225d9fb6afd77fee",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column11.checked.json",
+      "receipt_sha256": "b6362c1d9a36a9b479787817bc37d929ced19989387f83b596a2fc86da63ecfa",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column11.lean.log",
+      "log_sha256": "4cbae5c9d4f0a648e593983b839dda39627a11e9f0c4af9d9bcff577a7c7c801"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance10Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column12.lean",
+      "source_sha256": "d25569eb4adc5085fb977ae9d9cccf2216a131b9b99f4fb9fd7b6db0b9e4e5ee",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance10Column12.olean",
+      "olean_sha256": "c71b7d21f7745d8ecb07f729c66b1d55a1151fdca736147d93e2fb40ef31c2e1",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column12.checked.json",
+      "receipt_sha256": "d370a1801d8ea26bf6cc3af7ff3e9cc105cafe72dee8fde5575db162d2413688",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance10Column12.lean.log",
+      "log_sha256": "57c508b9eb75c388eb4f8a6d24f836d4c0f2e6d421a6cb1a34b13cc185e0da48"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row10.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row10.lean",
+      "source_sha256": "345ec72c5f601e562167f1787b5d0ce3b3651c22442877dfb6e17e077206b531",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row10.olean",
+      "olean_sha256": "02b137b1707107907924c684f5a73199349de428fc980bcdf6acbdb6ed99adbb",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row10.checked.json",
+      "receipt_sha256": "bca0de1fdebe4a1694728b6f30e32aec3ac986468c6c753bf80171c94131156e",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row10.lean.log",
+      "log_sha256": "b7751d46d8d489048336f25dc5a342d3400f0f0d84a5295ee36395c1f121562b"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column07",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column07.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column07.lean",
+      "source_sha256": "2c9b79b4f1895a6d4f701043a77818493e0149d95eb2d862c5f0ba81938bca0c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column07.olean",
+      "olean_sha256": "4839887da496a7e76821951952d5836f1783965aa6f5db7cfe7793c05c3c054e",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column07.checked.json",
+      "receipt_sha256": "289b27737b8165353feed4a925759f1adc28d45400dc589abbd1d6dde42a3cc5",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column07.lean.log",
+      "log_sha256": "72e8c44704121d7dd587de6f52958b31c83d2689d90c89284245989ab5be9231"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column09.lean",
+      "source_sha256": "51b438bf29af9acc4d171a5eb745963901863105fe3381dd1b866b1d4435bdf7",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column09.olean",
+      "olean_sha256": "c1481fce4b745d9ec68937050805ed1e322574c6a542088922724f5f4ff74ce1",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column09.checked.json",
+      "receipt_sha256": "26683446c458831d5c2f6acd7aceaefee3405ee1da305ff707414f7ad99608eb",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column09.lean.log",
+      "log_sha256": "3e876b590eeaeaec392ee7fe9686665c22a66dc669a7208ae115a386bf62b141"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column10.lean",
+      "source_sha256": "7b63d5de4cfd99a03a098df8eea5f9ee570b575a811015e5af67a0acede135cb",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column10.olean",
+      "olean_sha256": "2b137559f0d08d0c55414e9393c87a16af56288919438e99262fa350fd2d5d19",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column10.checked.json",
+      "receipt_sha256": "0b0eb7901e45f9d1ebe62e792d5f4764b1486f581f5e1373ca4db20e6d6d30f7",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column10.lean.log",
+      "log_sha256": "6f1499252192b8f4d4107fa2859e7cdd9d1b300459e243262da2b40e5ada4dae"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column11.lean",
+      "source_sha256": "18b86e944c60c048c01db0bdec47dcdbacf44d193bd58c794deaf63ded53a757",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column11.olean",
+      "olean_sha256": "98c1a0dcb80c6654b1896935adf319303aed87ede2ebd0f6acf181dd8feef9a4",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column11.checked.json",
+      "receipt_sha256": "6d573b14f1092297af65ffe67c588b1b1f375f0d4f3fc042cf9280b18c0790e4",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column11.lean.log",
+      "log_sha256": "5b107562577f3a2036f85b546d11ff2e91b0d5a256190775d1ee43759c6922d2"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column12.lean",
+      "source_sha256": "e8054711107c5832f59b89510002ee9e46fcadad8de87f25201bc547d512ee6f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance11Column12.olean",
+      "olean_sha256": "178fdf8ed76388206d1254714d89809253fa9e376b697efb3f87a05ef86eb991",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column12.checked.json",
+      "receipt_sha256": "db8c329f08a5006ffb9373df2848cb9f0dbf4780eda65b338c2170ca8d0799e4",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance11Column12.lean.log",
+      "log_sha256": "1a3b7013a84614fe538e57e243ef87818ac04c693c89d85860d180112a7982c8"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row11.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row11.lean",
+      "source_sha256": "bf58144226fd6fed22c250d72409a2c1824715a2afcab6748665d55415d89801",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row11.olean",
+      "olean_sha256": "56ad030c1984ce320e5c8d716e615516013dc58173b74eeaf6e37ad61b06af01",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row11.checked.json",
+      "receipt_sha256": "f2760b9ce483bc161dabb369875c04135bb92d8a46e615e58562a249f040b238",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row11.lean.log",
+      "log_sha256": "333d77eddf28b1e5e8927fd20b10a6bb972e2b5d4ed29c40280622a45c52064e"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column08",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column08.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column08.lean",
+      "source_sha256": "c187a3a4747e5548cd3d594164dc6edd7c843fbc28e8c50b514f685c100060fc",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column08.olean",
+      "olean_sha256": "fc6ad39e2a7abbb836a4d212510c524ee5d8c046c97eb80b31538bbde8cc26eb",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column08.checked.json",
+      "receipt_sha256": "6e8fd5b9bc2d4221de481414884068e2bb780c43595e88df1326f00b89c856fa",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column08.lean.log",
+      "log_sha256": "abd68a171e6e3cb50e1a66842c005d19b3d5b1f66a82a9eff69a5bf4bef07574"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column09",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column09.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column09.lean",
+      "source_sha256": "9b590789fff44eae1916c2160f8ddafb151da437d7842ff01c8f48d8afaa9fcb",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column09.olean",
+      "olean_sha256": "b6ef56a407159fbe5bfc17e436e97d56eba52001221ed920b0a78ef75526255a",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column09.checked.json",
+      "receipt_sha256": "1b97731235da4dce31f4e4e12ef9c1934ad2ca767d2f3bc6d1c4486ef4fb67ce",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column09.lean.log",
+      "log_sha256": "87b909e49a3c0ec7fe502fd31a20d14cd5af6c6407b2607a352a70627da9da28"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column10",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column10.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column10.lean",
+      "source_sha256": "660bcf64991fbbb3ab8398ea78af675f0a2bda436f3190ae39147de142682156",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column10.olean",
+      "olean_sha256": "47c58d3432a4be839563f2f67aaa3f23c06fbeb3dfa2fbb991dcea798c55b1f4",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column10.checked.json",
+      "receipt_sha256": "18d9ef641d2deb980c1784227f24334f70e9f2b121946323f0efefcbd0cab3fd",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column10.lean.log",
+      "log_sha256": "917d8726a361887121deba82e9e206acd09b51b12642d4af14cc71f9ee04f51b"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column11",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column11.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column11.lean",
+      "source_sha256": "c67683bc5935729da21e0ad87e6ab41ce4544b821f6d8c51528120ac6f7a0101",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column11.olean",
+      "olean_sha256": "2211f06c46ba7e49e52e6246d61adeb79be6d84cd6792d0ddd0c8fd86d6fd007",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column11.checked.json",
+      "receipt_sha256": "25ce6d6397e6df7a0668471b28c84036e714f51aaacf1530f57996b33e438bde",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column11.lean.log",
+      "log_sha256": "50d5e6b694730c2c79cdb5b6adc153dd3c993cdd5b311f1deb4eca3a72ab8fde"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance12Column12.balance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column12.lean",
+      "source_sha256": "b7e5d9793a2033f50c0a64c1085a7bad068f75e26c28d649f50455040a5822b7",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Balance12Column12.olean",
+      "olean_sha256": "b7417468269fbe54f0832d16e5532ae1fd78a4b658d6ee0189856e50c9187e58",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column12.checked.json",
+      "receipt_sha256": "d631873a16eb7198a5a909fb915bb839ba3fbf2e3dbbc34922200316d9e06666",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Balance12Column12.lean.log",
+      "log_sha256": "cae77d25a599c2f64cd6046125603bb89a1c084d4f16dbd24c18a4ec8f9abd1c"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row12",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row12.actual_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row12.lean",
+      "source_sha256": "c42c5a0dfbef06958fcd53389b19f8489bd5aec80339b027eb9df0aceafd4726",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Row12.olean",
+      "olean_sha256": "17addbe3424021f1d40aa45b395e732b8ae3b13d0ef6c44d183401fd7260b0bf",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row12.checked.json",
+      "receipt_sha256": "cfb3df083174d46f642e9db86b406136c032c02e769258fa5a0498f7194bc5e9",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_manifest.json",
+      "manifest_sha256": "b4d979804d847a83c273a447c93e3f5affc5bdd70aa6ea866048fae4246a9e58",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_checks/Row12.lean.log",
+      "log_sha256": "d76f13e5d2729c4da3b3dca23cdc4a3502af549e188546dff5dd55546f6b66e2"
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Actual",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Actual.actual_matrix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Actual.lean",
+      "source_sha256": "e3d97668802a116ec7aa9b4088338f2b0e5bb4646b808667dd46f76b3d8fd791",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage04/Actual.olean",
+      "olean_sha256": "e46eaf9b6514f53d4a76e3710c6b527fe3b5c15338bc13a0035dedd2dbc58248",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_actual_checks/Actual.checked.json",
+      "receipt_sha256": "295844088f5395826a41c7f36628163bba2dd0693531899234ff902bb6b26a48",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_actual_manifest.json",
+      "manifest_sha256": "46c2c67ceed028534c4e223904c8fe9883e1da326988e9c32c9f9f56b6d6e965",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_scalar_matrix04_actual_checks/Actual.lean.log",
+      "log_sha256": "be0daee9b334e5c3c3161867bc8d39b888a892720fdc5ed137846edd7f8dbbe4"
+    }
+  ],
+  "prefix": 4,
+  "actual_matrix_entries": 169,
+  "input_certificates": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_valuation_leading_probe.json",
+      "sha256": "821647f83e61be0bfe592f421bc8ad62ac35d2a407c0291a358e9eacf70543d2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_full_matrix_step4_remaining_certificate.json",
+      "sha256": "9701f1481e89c331dbbc832cec17d5869ad0ee97ce237daaa05cf472bcefba72"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_step03_all_constant_alias_certificate.json",
+      "sha256": "1e3f4024ccd876d1c17d0013e8af5df11bc97775fee8c6a65609cfaf5ab06073"
+    }
+  ],
+  "whole_divisibility": false,
+  "whole_minimality": false
+}

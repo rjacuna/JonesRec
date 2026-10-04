@@ -1,0 +1,30 @@
+import JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Data
+import JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column07
+import JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column09
+import JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column10
+import JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column11
+import JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Balance11Column12
+set_option autoImplicit false
+namespace JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row11
+open Polynomial JonesRec.Ore.Native JonesRec.Ore.DCurv
+open JonesRec.Ore.DCurv.LeadingResidue JonesRec.Ore.Check.K811.LeadingA0InitialRow
+theorem actual_row (j : Fin 13) :
+    Capped Source.pi 6 (Data.bound 11 j) ((Phi0 Source.rb 13 (2 : ℚ) 4) 11 j) (C (Data.scalar 11 j)) := by
+  apply Data.actual_entry 11 j
+  intro hb
+  fin_cases j
+  · norm_num [Data.bound, Data.bounds] at hb
+  · norm_num [Data.bound, Data.bounds] at hb
+  · norm_num [Data.bound, Data.bounds] at hb
+  · norm_num [Data.bound, Data.bounds] at hb
+  · norm_num [Data.bound, Data.bounds] at hb
+  · norm_num [Data.bound, Data.bounds] at hb
+  · norm_num [Data.bound, Data.bounds] at hb
+  · exact Balance11Column07.balance
+  · norm_num [Data.bound, Data.bounds] at hb
+  · exact Balance11Column09.balance
+  · exact Balance11Column10.balance
+  · exact Balance11Column11.balance
+  · exact Balance11Column12.balance
+end JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row11
+#print axioms JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Row11.actual_row
