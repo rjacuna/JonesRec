@@ -1,0 +1,79 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f263d462-a9fb-4af0-8b3b-8cd67e7f3b5c.status.json
+JonesRec/Skein/K811Color2MovingPoleRetained811.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  a 3
+in the target expression
+  -(b0 * z0 + b1 * z1) +
+      (a 0 * x 0 +
+        (a (Fin.succ 0) * x (Fin.succ 0) +
+          (a (Fin.succ 0).succ * x (Fin.succ 0).succ +
+            (a (Fin.succ 0).succ.succ * x (Fin.succ 0).succ.succ +
+              (a (Fin.succ 0).succ.succ.succ * x (Fin.succ 0).succ.succ.succ +
+                (a (Fin.succ 0).succ.succ.succ.succ * x (Fin.succ 0).succ.succ.succ.succ +
+                  (a (Fin.succ 0).succ.succ.succ.succ.succ * x (Fin.succ 0).succ.succ.succ.succ.succ +
+                    (a (Fin.succ 0).succ.succ.succ.succ.succ.succ * x (Fin.succ 0).succ.succ.succ.succ.succ.succ +
+                      (a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ *
+                          x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ +
+                        (a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ *
+                            x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ +
+                          (a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ *
+                              x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ +
+                            (a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ *
+                                x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ +
+                              a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ.succ *
+                                x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ.succ)))))))))))) =
+    a 0 * x 0 +
+        (a 1 * x 1 +
+          (a 2 * x 2 +
+            (a 4 * x 4 +
+              (a 5 * x 5 +
+                (a 6 * x 6 +
+                  (a 7 * x 7 +
+                    ((a 8 - a 12 * g0) * x 8 + (a 10 * x 10 + ((a 11 - a 12 * gs) * x 11 + -a 12 * b * zb))))))))) +
+      (-b0 * z0 + (-b1 - a 12 * l) * z1)
+
+K : Type u_1
+inst✝ : Field K
+a x : Fin 13 → K
+g0 gs l b b0 b1 z0 z1 zb : K
+h3 : a 3 = 0
+h9 : a 9 = 0
+hs : g0 * x 8 + gs * x 11 + x 12 + l * z1 + b * zb = 0
+⊢ -(b0 * z0 + b1 * z1) +
+      (a 0 * x 0 +
+        (a (Fin.succ 0) * x (Fin.succ 0) +
+          (a (Fin.succ 0).succ * x (Fin.succ 0).succ +
+            (a (Fin.succ 0).succ.succ * x (Fin.succ 0).succ.succ +
+              (a (Fin.succ 0).succ.succ.succ * x (Fin.succ 0).succ.succ.succ +
+                (a (Fin.succ 0).succ.succ.succ.succ * x (Fin.succ 0).succ.succ.succ.succ +
+                  (a (Fin.succ 0).succ.succ.succ.succ.succ * x (Fin.succ 0).succ.succ.succ.succ.succ +
+                    (a (Fin.succ 0).succ.succ.succ.succ.succ.succ * x (Fin.succ 0).succ.succ.succ.succ.succ.succ +
+                      (a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ *
+                          x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ +
+                        (a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ *
+                            x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ +
+                          (a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ *
+                              x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ +
+                            (a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ *
+                                x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ +
+                              a (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ.succ *
+                                x (Fin.succ 0).succ.succ.succ.succ.succ.succ.succ.succ.succ.succ.succ)))))))))))) =
+    a 0 * x 0 +
+        (a 1 * x 1 +
+          (a 2 * x 2 +
+            (a 4 * x 4 +
+              (a 5 * x 5 +
+                (a 6 * x 6 +
+                  (a 7 * x 7 +
+                    ((a 8 - a 12 * g0) * x 8 + (a 10 * x 10 + ((a 11 - a 12 * gs) * x 11 + -a 12 * b * zb))))))))) +
+      (-b0 * z0 + (-b1 - a 12 * l) * z1)
+'JonesRec.Skein.K811Color2MovingPoleRetained811.actual_full_volume' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleRetained811.actual_retained_balance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleRetained811.actual_retained_readout' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,20 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d8dc07e9-382a-4c9d-b613-938deb6a63ba.status.json
+JonesRec/Skein/K811Color2MovingPoleSourceRow811.lean:77:13: warning: This simp argument is unused:
+  Finset.sum_add_distrib
+
+Hint: Omit it from the simp argument list.
+  simp only [̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵a̵d̵d̵_̵d̵i̵s̵t̵r̵i̵b̵,̵m̵u̵l̵_̵a̵d̵d̵]̵[̲m̲u̲l̲_̲a̲d̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Skein.K811Color2MovingPoleSourceRow811.created_denominator_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSourceRow811.actual_created_moving_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSourceRow811.source_rows_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSourceRow811.actual_complete_first_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

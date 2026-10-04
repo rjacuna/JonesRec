@@ -9264,3 +9264,27 @@ not the whole W2 readout. Other contributions, remaining-axis reductions,
 created-color faces and placement into the retained source still need assembly.
 The W10+/closure hold remains. All eight concrete final certificate leaves,
 AnnAll and full minimality remain unfinished; versions stay unchanged.
+
+
+### Complete moving-pole first-index retained-source assembly
+
+K811Color2MovingPoleRetained811 consumes the actual rank-four source relation
+to eliminate the squared-pole moment into the retained 44 coordinates, while
+preserving its lower-source and born-face corrections. The complete physical
+first-index sum in K811Color2MovingPoleSourceRow811 includes k1=n+1 through
+PhysicalFirstBorn811.actual_created_children. actual_complete_first_readout
+identifies that sum with sourceRow44/source44 plus lowerRow8/lowerSource8.
+There is no supplied Ann, recurrence, or source-zero premise. All seven printed
+endpoints use only propext/Classical.choice/Quot.sound.
+
+The retained gate repair normalized finite indices in the algebraic contraction;
+the source-row guard repair rewrote only the required power identity, avoiding
+an unwanted normalization of v^6. Failed sources and logs are preserved.
+These are actual downstream consumers, not additional hypothetical interfaces.
+The first-index born face is now included; other contributions and remaining
+axes still separate this theorem from whole W2. The W10+/closure hold remains.
+AnnAll and full minimality remain open. Jones color checks remain deferred.
+Versions stay Lean 1.34.0 / solver 1.33.0.
+
+Both new modules and the integrated umbrella pass the default memory guard.
+Receipt: out/qholo/811_color2_moving_pole_consumer_root/retained_source_root_acceptance.json.
