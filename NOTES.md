@@ -9434,3 +9434,20 @@ assumed by actual_denominators beyond the stated transcendence and range.
 The product factors still need their physical coefficient aliases. Standalone
 module accepted; umbrella integration pending. Whole W2/Ann/minimality remain
 open, color checks deferred, versions unchanged.
+
+
+### Remaining saved classes bound to the physical old-color row
+
+PhysicalThirdCreatedActualProducts811 proves endpoint_alias, bare1_alias,
+and bare2_alias by direct numerator/denominator equality. actual_class1 and
+actual_class2 consume the kernel product identities AND actual_denominators,
+binding catalog3 and catalog105 to physical oldColorRow coordinates 1 and10
+for transcendental v and k≤n. There are no extra denominator, source-transition,
+or Ann hypotheses. Five endpoints pass guarded physical_third_actual_products_gate1
+with standard axioms. Together with the earlier class-zero binding this closes
+the three distinct product classes. The literal complete serialized vector
+and its physical contraction still need assembly; whole W2/Ann/minimality are
+not proved. Colors deferred; versions unchanged.
+
+The actual product module imports the guards and is now umbrella-integrated;
+the guarded umbrella passes (physical_third_actual_products_umbrella_gate1.log).

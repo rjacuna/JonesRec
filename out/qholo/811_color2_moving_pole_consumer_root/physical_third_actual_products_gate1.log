@@ -1,0 +1,36 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.79a96e68-8bac-45fb-9769-06ae1a1e4d84.status.json
+JonesRec/Holonomic/PhysicalThirdCreatedActualProducts811.lean:21:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalThirdCreatedActualProducts811.lean:21:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalThirdCreatedActualProducts811.lean:27:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalThirdCreatedActualProducts811.lean:27:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalThirdCreatedActualProducts811.lean:36:39: warning: This simp argument is unused:
+  Nat.mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [pow_succ, pow_mul, N̵a̵t̵.̵m̵u̵l̵_̵c̵o̵m̵m̵,̵ ̵mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalThirdCreatedActualProducts811.lean:45:39: warning: This simp argument is unused:
+  Nat.mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [pow_succ, pow_mul, N̵a̵t̵.̵m̵u̵l̵_̵c̵o̵m̵m̵,̵ ̵mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Holonomic.PhysicalThirdCreatedActualProducts811.endpoint_alias' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreatedActualProducts811.bare1_alias' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreatedActualProducts811.bare2_alias' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreatedActualProducts811.actual_class1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreatedActualProducts811.actual_class2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
