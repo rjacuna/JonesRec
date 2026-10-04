@@ -10901,3 +10901,23 @@ chart includes linear Y, and the saved ordinary chart has only four shapes
 plus selected aliases. Linear reduction/alias coverage, both finite boundary
 rows, and the second-created prefix remain to be assembled. Full W2, target
 closure, Ann and minimality remain open.
+
+## No linear second-axis moment is needed
+
+K811Color2MovingPoleSecondFourChart811 proves every original cubic numerator
+has zero cubic coefficient, hence coefficientWeights, scalarWeights and
+matrixWeights have zero linear-Y slot. This propagates through coreWeights,
+the positive-pole quotient, inverse scaling and both tail pairs:
+remaining_linear_zero proves the complete remaining row has no linear term.
+No extra primitive search or enlarged moment source is required for Y.
+
+fourWeights drops only that proved-zero slot. four_shape_binding translates
+the four surviving fractions to ThirdSourceMoments811.literalShape using the
+existing nested_fraction_binding. actual_remaining_four_chart applies it to
+all 44 actual source coefficients for k2<=n. The ambient four-by-44 chart is
+not yet identified with the selected 130 rows; omitted-coordinate aliases
+and finite boundary/second-created assembly remain necessary. W2, closure,
+Ann and full minimality remain open. No Jones color checks.
+Guarded second_four_chart_gate3 compiled with standard axioms only. Repairs
+unfolded a Pi.single projection and rewrote equality of shape functions
+before expanding the dot product. The complete four-shape theorem passed.
