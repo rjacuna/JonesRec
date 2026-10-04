@@ -10411,3 +10411,26 @@ only. Repairs made the Fin5xFin11 slot equalities explicit and used the
 proved append contraction four times; no exhaustive color checks performed.
 Remaining retained/lower row products and terminal weightedPrefix still
 need reduction, then full W2, closure and Ann/minimality. Versions unchanged.
+
+
+### Full retained row has shared affine-over-linear form
+
+K811Color2MovingPoleRetainedAffine811 proves numerator_affine for all13
+saved coefficients and denominator_factor for the11 nonzero entries:
+D_i(Y)=(D_i(0)-D_i(1))*(v^4*N^2-Y). Entries3/9 have zero numerators and are
+handled separately. saved_affine is valid without extra denominator
+premises, using the field's total division consistently.
+
+retained_affine propagates this through the actual thirteen-to-eleven
+rank-four elimination, including gConst, gSelf and literalBirth.
+actual_retained_row binds the complete actual born retainedRow to the
+compact common factor times its affine-over-linear row plus the genuine
+child term. Both child contributions are present; the previous childRow55
+was only the genuine-created term. This establishes the exact coefficient
+shape required for the remaining future-pole reduction; it does not itself
+remove that pole or prove the full fixed W2 row.
+
+Guarded weighted_retained_affine_gate3 and umbrella_gate1 passed, standard
+axioms only. Gate2 needed ordinary simp for Fin vector coordinates after
+fin_cases; fixed. No numerical fitting, new certificate search, color checks
+or memory-cap changes. Versions unchanged; W2/closure/Ann/minimality open.
