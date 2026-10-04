@@ -1,0 +1,16 @@
+{
+  "source_sha256": "5f990b4fee40cdd05c4d72e7f55a302b25b0b1a616333c3643251215ea24157b",
+  "log_sha256": "42fcd5037328b9c61596b00163ac637cf2e0952f27412f708df2a71f63974f3e",
+  "exit_code": 0,
+  "actual_class_exclusions": 23,
+  "unit17_odd_columns_remaining": [
+    9,
+    13,
+    15,
+    17,
+    19,
+    21
+  ],
+  "ann_all_proved": false,
+  "whole_minimality_proved": false
+}

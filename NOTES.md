@@ -8138,3 +8138,9 @@ numerator/fraction identity. Actual source fraction bindings remain open,
 so column9 is not counted as a completed shared-recipe zero equation. The
 initial omitted row11/13 support claim was rejected by Lean; its failed
 source/log are preserved. The corrected support retains every contribution.
+
+Combined JonesRec umbrella passes with unit17 column11 and the actual
+Class2 exclusion. Root also checkpoints the exact original log paths named
+by C5/C7/C9/C11 arithmetic/source receipts (in addition to root log copies),
+so those receipt links remain usable from a fresh checkout.23/87 actual
+exclusions; final source closure, terminal assembly, AnnAll/minimality open.
