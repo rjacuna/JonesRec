@@ -10167,3 +10167,13 @@ Guarded complete_gate1 and umbrella_gate1 exit0; standard axioms only, no
 Ann premise. All dependencies integrated. Coverage42/44 across sixteen
 classes; only class42 and twelve terminal balances remain locally. Whole
 W2, symbolic closure, Ann and minimality open. Colors deferred, versions unchanged.
+
+
+### Class42 full quotient contraction bound
+
+PhysicalSecondClass42QuotientBinding811 identifies values3/20 and their
+moment shapes, proving the full130 contraction at column42 equals original
+quotient terms. Guarded quotient_gate1 exits0; standard axioms only, no Ann
+or regularity premise. Primitive/matrix and full balance remain; standalone
+checked, not integrated. Coverage42/44; W2/closure/Ann/minimality open.
+Colors deferred, versions unchanged.
