@@ -864,3 +864,7 @@ import JonesRec.Skein.K811PhysicalTerminalOriginalDomain
 import JonesRec.Ore.Check.K811.SharedWeightedClass1.Actual
 import JonesRec.Holonomic.ThirdSourceTensorUnit17Column11Actual811
 import JonesRec.Ore.Check.K811.SharedWeightedClass2.Actual
+
+import JonesRec.Ore.Sys.LeadingResidueDivision
+import JonesRec.Holonomic.ThirdSourceTensorUnitWeight13Numerator811
+import JonesRec.Holonomic.ThirdSourceTensorUnitWeight13Structure811

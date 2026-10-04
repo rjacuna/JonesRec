@@ -1,5 +1,26 @@
 # Notes
 
+## Leading-residue divisibility and C13 source reductions (2026-10-04)
+
+`Ore/Sys/LeadingResidueDivision.lean` now kernel-checks exact leading-residue
+transport over any commutative ring: normalized quotient witnesses, products,
+sums, weakening to a common bound, residue replacement, and promotion by one
+power when the leading residue vanishes. It does not assume annihilation,
+nonzero factors, roots, or an integral domain. This supports the quadratic
+small-orbit factor as well as linear factors. The concrete A0/A1/A2 leading
+residue diagnostic remains an untrusted producer result; its actual matrix
+bindings and residue certificates must still be checked before claiming Divs.
+
+C13 source numerator6 and numerator11 are definitionally equal, their small
+factorization is checked, and source entries (1,13) and (9,13) are independently
+bound to their scalar formulas. Whole C13 fraction cancellation and assembly
+remain open. All three modules and the umbrella passed under the shared memory
+guard with standard axioms only. Reproducibility pins and logs:
+`out/holonomic_source/parallel_811/leading_residue_and_C13_root/checkpoint.json`.
+No AnnAll, whole minimality, numerical cutoff, or version increment is claimed.
+Concrete Jones-color kernel checks remain deferred as requested.
+
+
 ## Physical second assembly now needs scalar checks only (2026-10-03)
 
 PhysicalSecondScalarAssembly811 assembles the actual physical coupled color
