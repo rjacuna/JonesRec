@@ -8107,3 +8107,9 @@ weighted row identities and a new inverse connect to the actual Rop.
 No Ann/SysFacts premise is used in the leaf; all axioms are standard.
 Completed actual exclusions:22/87,65 remain. Candidate coverage/SysFacts
 and small-orbit division obligations remain separate; no whole minimality.
+
+The combined JonesRec umbrella passes with actual Class1 exclusion, all14
+original-flux aliases/domain helper, and unit17 whole-recipe columns5/7.
+This verifies their integration with the earlier actual44 interior and
+minimality proofs. Current actual exclusions22/87; seven odd unit17 columns
+remain. Full terminal/source closure and final AnnAll/minimality stay open.

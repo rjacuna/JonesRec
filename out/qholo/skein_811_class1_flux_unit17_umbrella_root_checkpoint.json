@@ -1,0 +1,23 @@
+{
+  "source": {
+    "path": "lean/JonesRec.lean",
+    "sha256": "36f06d6f6b7f0f56ad60fd703b6c0e4b6c4e020c4aa0ea5e6fbe93b0c59c3192"
+  },
+  "log": {
+    "path": "out/qholo/skein_811_class1_flux_unit17_umbrella_root.log",
+    "sha256": "0d2dbb841f9aba6c8d986f6946fe5e721d11d95052f110d514b0aa07a2b01f0d"
+  },
+  "exit_code": 0,
+  "actual_class_exclusions": 22,
+  "unit17_odd_columns_remaining": [
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21
+  ],
+  "ann_all_proved": false,
+  "whole_minimality_proved": false
+}
