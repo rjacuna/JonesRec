@@ -1,0 +1,66 @@
+{
+  "scope": "six polynomial leaves only; original denominator guards and source aliases remain",
+  "rows": [
+    {
+      "module": "JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C3/Denominator0.lean",
+      "source_sha256": "5f55b893b50b7880d68a9721550940aab99c8a104d02c87503ca61ffacde572c",
+      "log": "/tmp/811_unit18_C3_Denominator0_gate1.log",
+      "log_sha256": "77bf5151c581172aa10e1a162e47bb95e6cdd1914a8d451e22015d710a7aee84",
+      "exit_code": 0,
+      "seconds": 0.00041174888610839844,
+      "standard_axioms_only": true,
+      "olean_sha256": "4cd8311ee284b24bef592c650e1df10040bcd7e189d7a409a18fe0c464ad607f"
+    },
+    {
+      "module": "JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C3/Denominator1.lean",
+      "source_sha256": "b80386e82c2b6f1c869e923483ef26f6ccf8592855e708e5ee022442af024bf2",
+      "log": "/tmp/811_unit18_C3_Denominator1_gate1.log",
+      "log_sha256": "93c9d3d28eb65fa1be65a0e40ab060ce3f286a354cccec2041da7d62d0baba1d",
+      "exit_code": 0,
+      "seconds": 3.272057056427002,
+      "standard_axioms_only": true,
+      "olean_sha256": "e111c1874de554f313a4dd99dd91c5d870314578bbb2d76ab402dd73f9ff0bde"
+    },
+    {
+      "module": "JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C3/Denominator2.lean",
+      "source_sha256": "cd251f5bd5e327aa705c27c834d1556f9809eaa79566077f893646098131e929",
+      "log": "/tmp/811_unit18_C3_Denominator2_gate1.log",
+      "log_sha256": "5e864381a5a16452a9430ca8fe669c0c893c58e144e15247ef68ac93cf4c335b",
+      "exit_code": 0,
+      "seconds": 3.2903947830200195,
+      "standard_axioms_only": true,
+      "olean_sha256": "b351fcee8441918fbb4a34bf7c08b23fb65f2068b39062299046eba7a04a6612"
+    },
+    {
+      "module": "JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C3/Denominator3.lean",
+      "source_sha256": "508c13e61035ed01f60b96a201193fc731103434dc1ade43abf5074cb9cafacc",
+      "log": "/tmp/811_unit18_C3_Denominator3_gate1.log",
+      "log_sha256": "359a5490309fe316c7fc4505fc6b8d0c6b7adc344dc5dc09266e537e60fc078d",
+      "exit_code": 0,
+      "seconds": 3.2724223136901855,
+      "standard_axioms_only": true,
+      "olean_sha256": "05f129be5909850c96377955af5eae6ed23c5847e306a51b2d373b49765a18ea"
+    },
+    {
+      "module": "JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C3/Denominator4.lean",
+      "source_sha256": "ac2d7072dbf4b9d9b3e0c5ba77cc034977d7db48a69fa9604085c6dd1ac15754",
+      "log": "/tmp/811_unit18_C3_Denominator4_gate1.log",
+      "log_sha256": "84431aa78fa7fc55afbe254c8487bde4f630f15cdb643ca5c61cf24c82c196ef",
+      "exit_code": 0,
+      "seconds": 3.2521820068359375,
+      "standard_axioms_only": true,
+      "olean_sha256": "1da03cd25d758bb9889b3ce4cb3b7644ffae055c8de1282ab04e67a7150bb40b"
+    },
+    {
+      "module": "JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C3/Numerator.lean",
+      "source_sha256": "3076cfd8c459a872642387909b49f4a82651a3cf16cef91c0b61920001647593",
+      "log": "/tmp/811_unit18_C3_Numerator_gate1.log",
+      "log_sha256": "2e3c376cbd1f68a23ff113d07496de554f013cf977939ef15c403e2224350886",
+      "exit_code": 0,
+      "seconds": 3.316849946975708,
+      "standard_axioms_only": true,
+      "olean_sha256": "9926d76625ba71cd4bd9fc61c05959318abee13d84427e6ea2abddc367ac3cba"
+    }
+  ],
+  "complete": true
+}

@@ -8003,3 +8003,13 @@ so they can be extracted from finite sums. Column3's literal common
 denominator is v^4*N² times column1's: this scaling and nonvanishing are
 kernel checked, with no product-guard expansion. Its four-term rational
 assembly passed; actual-source binding is using checked unit18 fractions.
+
+Unit17 column3 now passes actual_coefficient with standard axioms, strict
+k3<n and QGeneric only. All four actual-source fraction bindings are
+definitional reuse of the independently checked unit18 column3 proofs;
+no duplicated rational normalization. Root checked/staged those shared
+source/olean/log pins as well as the eight new column3 proof modules.
+A reusable exporter now assembles any such finite fraction packet against
+a separately checked DirectGuard API and refuses to overwrite a source.
+Unit17 has checked columns1/3 plus all11 even columns structurally; nine
+odd columns and full finite-source assembly remain, so Ann is not claimed.
