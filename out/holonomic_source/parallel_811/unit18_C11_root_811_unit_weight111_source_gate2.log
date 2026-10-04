@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.710bbc8e-c634-436c-95cb-be3c6fc236e2.status.json
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight111Binding811.lean:22:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight111Binding811.lean:24:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight111Binding811.lean:26:75: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight111Binding811.actual_weight111' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

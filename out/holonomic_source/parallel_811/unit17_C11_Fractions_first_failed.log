@@ -1,0 +1,213 @@
+Try this:
+  [apply] ring_nf!
+  
+  The `ring!` tactic failed to close the goal. Use `ring_nf!` to obtain a normal form.
+    
+  Note that `ring!` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/Fractions.lean:37:2: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+v N Z Y : K
+h : Recon.PolynomialCircuit.eval ![v, N, Z, Y] Denominator0.circuit = 0
+⊢ v ^ 18 * N ^ 8 * ![v, N, Z, Y] 2 - v ^ 18 * N ^ 10 - v ^ 20 * N ^ 8 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 2 -
+                                                                        v ^ 20 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * 2 +
+                                                                      v ^ 20 * N ^ 10 * ![v, N, Z, Y] 2 * 2 +
+                                                                    v ^ 20 * N ^ 10 * ![v, N, Z, Y] 3 * 2 +
+                                                                  v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 *
+                                                                    ![v, N, Z, Y] 3 ^ 2 +
+                                                                v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 *
+                                                                  4 +
+                                                              v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 -
+                                                            v ^ 22 * N ^ 10 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 4 -
+                                                          v ^ 22 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 -
+                                                        v ^ 22 * N ^ 10 * ![v, N, Z, Y] 3 ^ 2 -
+                                                      v ^ 24 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 * 2 -
+                                                    v ^ 24 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 * 2 +
+                                                  v ^ 24 * N ^ 10 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 * 2 +
+                                                v ^ 24 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 2 -
+                                              v ^ 24 * N ^ 12 * ![v, N, Z, Y] 2 +
+                                            v ^ 24 * N ^ 14 +
+                                          v ^ 26 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 ^ 2 -
+                                        v ^ 26 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 +
+                                      v ^ 26 * N ^ 12 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 2 +
+                                    v ^ 26 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * 2 -
+                                  v ^ 26 * N ^ 14 * ![v, N, Z, Y] 2 * 2 -
+                                v ^ 26 * N ^ 14 * ![v, N, Z, Y] 3 * 2 -
+                              v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 -
+                            v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 4 -
+                          v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 +
+                        v ^ 28 * N ^ 14 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 4 +
+                      v ^ 28 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 +
+                    v ^ 28 * N ^ 14 * ![v, N, Z, Y] 3 ^ 2 +
+                  v ^ 30 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 * 2 +
+                v ^ 30 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 * 2 -
+              v ^ 30 * N ^ 14 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 * 2 -
+            v ^ 30 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 2 -
+          v ^ 32 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 ^ 2 +
+        v ^ 32 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 -
+      CommonDenominatorR17C3.DirectGuard.denominator v N Z Y =
+    0
+Try this:
+  [apply] ring_nf!
+  
+  The `ring!` tactic failed to close the goal. Use `ring_nf!` to obtain a normal form.
+    
+  Note that `ring!` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/Fractions.lean:40:2: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+v N Z Y : K
+h : Recon.PolynomialCircuit.eval ![v, N, Z, Y] Denominator1.circuit = 0
+⊢ v ^ 18 * N ^ 8 * ![v, N, Z, Y] 2 - v ^ 18 * N ^ 10 - v ^ 20 * N ^ 8 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 2 -
+                                                                        v ^ 20 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * 2 +
+                                                                      v ^ 20 * N ^ 10 * ![v, N, Z, Y] 2 * 2 +
+                                                                    v ^ 20 * N ^ 10 * ![v, N, Z, Y] 3 * 2 +
+                                                                  v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 *
+                                                                    ![v, N, Z, Y] 3 ^ 2 +
+                                                                v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 *
+                                                                  4 +
+                                                              v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 -
+                                                            v ^ 22 * N ^ 10 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 4 -
+                                                          v ^ 22 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 -
+                                                        v ^ 22 * N ^ 10 * ![v, N, Z, Y] 3 ^ 2 -
+                                                      v ^ 24 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 * 2 -
+                                                    v ^ 24 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 * 2 +
+                                                  v ^ 24 * N ^ 10 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 * 2 +
+                                                v ^ 24 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 2 -
+                                              v ^ 24 * N ^ 12 * ![v, N, Z, Y] 2 +
+                                            v ^ 24 * N ^ 14 +
+                                          v ^ 26 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 ^ 2 -
+                                        v ^ 26 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 +
+                                      v ^ 26 * N ^ 12 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 2 +
+                                    v ^ 26 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * 2 -
+                                  v ^ 26 * N ^ 14 * ![v, N, Z, Y] 2 * 2 -
+                                v ^ 26 * N ^ 14 * ![v, N, Z, Y] 3 * 2 -
+                              v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 -
+                            v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 4 -
+                          v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 +
+                        v ^ 28 * N ^ 14 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 4 +
+                      v ^ 28 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 +
+                    v ^ 28 * N ^ 14 * ![v, N, Z, Y] 3 ^ 2 +
+                  v ^ 30 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 * 2 +
+                v ^ 30 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 * 2 -
+              v ^ 30 * N ^ 14 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 * 2 -
+            v ^ 30 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 2 -
+          v ^ 32 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 ^ 2 +
+        v ^ 32 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 -
+      CommonDenominatorR17C3.DirectGuard.denominator v N Z Y =
+    0
+Try this:
+  [apply] ring_nf!
+  
+  The `ring!` tactic failed to close the goal. Use `ring_nf!` to obtain a normal form.
+    
+  Note that `ring!` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/Fractions.lean:43:2: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+v N Z Y : K
+h : Recon.PolynomialCircuit.eval ![v, N, Z, Y] Denominator2.circuit = 0
+⊢ v ^ 18 * N ^ 8 * ![v, N, Z, Y] 2 - v ^ 18 * N ^ 10 - v ^ 20 * N ^ 8 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 2 -
+                                                                        v ^ 20 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * 2 +
+                                                                      v ^ 20 * N ^ 10 * ![v, N, Z, Y] 2 * 2 +
+                                                                    v ^ 20 * N ^ 10 * ![v, N, Z, Y] 3 * 2 +
+                                                                  v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 *
+                                                                    ![v, N, Z, Y] 3 ^ 2 +
+                                                                v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 *
+                                                                  4 +
+                                                              v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 -
+                                                            v ^ 22 * N ^ 10 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 4 -
+                                                          v ^ 22 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 -
+                                                        v ^ 22 * N ^ 10 * ![v, N, Z, Y] 3 ^ 2 -
+                                                      v ^ 24 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 * 2 -
+                                                    v ^ 24 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 * 2 +
+                                                  v ^ 24 * N ^ 10 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 * 2 +
+                                                v ^ 24 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 2 -
+                                              v ^ 24 * N ^ 12 * ![v, N, Z, Y] 2 +
+                                            v ^ 24 * N ^ 14 +
+                                          v ^ 26 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 ^ 2 -
+                                        v ^ 26 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 +
+                                      v ^ 26 * N ^ 12 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 2 +
+                                    v ^ 26 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * 2 -
+                                  v ^ 26 * N ^ 14 * ![v, N, Z, Y] 2 * 2 -
+                                v ^ 26 * N ^ 14 * ![v, N, Z, Y] 3 * 2 -
+                              v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 -
+                            v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 4 -
+                          v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 +
+                        v ^ 28 * N ^ 14 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 4 +
+                      v ^ 28 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 +
+                    v ^ 28 * N ^ 14 * ![v, N, Z, Y] 3 ^ 2 +
+                  v ^ 30 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 * 2 +
+                v ^ 30 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 * 2 -
+              v ^ 30 * N ^ 14 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 * 2 -
+            v ^ 30 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 2 -
+          v ^ 32 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 ^ 2 +
+        v ^ 32 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 -
+      CommonDenominatorR17C3.DirectGuard.denominator v N Z Y =
+    0
+Try this:
+  [apply] ring_nf!
+  
+  The `ring!` tactic failed to close the goal. Use `ring_nf!` to obtain a normal form.
+    
+  Note that `ring!` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/Fractions.lean:46:2: error: unsolved goals
+K : Type u_1
+inst✝ : Field K
+v N Z Y : K
+h : Recon.PolynomialCircuit.eval ![v, N, Z, Y] Denominator3.circuit = 0
+⊢ v ^ 18 * N ^ 8 * ![v, N, Z, Y] 2 - v ^ 18 * N ^ 10 - v ^ 20 * N ^ 8 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 2 -
+                                                                        v ^ 20 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * 2 +
+                                                                      v ^ 20 * N ^ 10 * ![v, N, Z, Y] 2 * 2 +
+                                                                    v ^ 20 * N ^ 10 * ![v, N, Z, Y] 3 * 2 +
+                                                                  v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 *
+                                                                    ![v, N, Z, Y] 3 ^ 2 +
+                                                                v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 *
+                                                                  4 +
+                                                              v ^ 22 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 -
+                                                            v ^ 22 * N ^ 10 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 4 -
+                                                          v ^ 22 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 -
+                                                        v ^ 22 * N ^ 10 * ![v, N, Z, Y] 3 ^ 2 -
+                                                      v ^ 24 * N ^ 8 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 * 2 -
+                                                    v ^ 24 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 * 2 +
+                                                  v ^ 24 * N ^ 10 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 * 2 +
+                                                v ^ 24 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 2 -
+                                              v ^ 24 * N ^ 12 * ![v, N, Z, Y] 2 +
+                                            v ^ 24 * N ^ 14 +
+                                          v ^ 26 * N ^ 8 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 ^ 2 -
+                                        v ^ 26 * N ^ 10 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 +
+                                      v ^ 26 * N ^ 12 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 2 +
+                                    v ^ 26 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * 2 -
+                                  v ^ 26 * N ^ 14 * ![v, N, Z, Y] 2 * 2 -
+                                v ^ 26 * N ^ 14 * ![v, N, Z, Y] 3 * 2 -
+                              v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 -
+                            v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 4 -
+                          v ^ 28 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 +
+                        v ^ 28 * N ^ 14 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 * 4 +
+                      v ^ 28 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 +
+                    v ^ 28 * N ^ 14 * ![v, N, Z, Y] 3 ^ 2 +
+                  v ^ 30 * N ^ 12 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 * 2 +
+                v ^ 30 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 * 2 -
+              v ^ 30 * N ^ 14 * ![v, N, Z, Y] 2 * ![v, N, Z, Y] 3 ^ 2 * 2 -
+            v ^ 30 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 * 2 -
+          v ^ 32 * N ^ 12 * ![v, N, Z, Y] 2 ^ 3 * ![v, N, Z, Y] 3 ^ 2 +
+        v ^ 32 * N ^ 14 * ![v, N, Z, Y] 2 ^ 2 * ![v, N, Z, Y] 3 ^ 2 -
+      CommonDenominatorR17C3.DirectGuard.denominator v N Z Y =
+    0
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/Fractions.lean:52:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/Fractions.lean:52:131: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C11.Fractions.denominator_identities' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C11.Fractions.numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C11.Fractions.fraction_identity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

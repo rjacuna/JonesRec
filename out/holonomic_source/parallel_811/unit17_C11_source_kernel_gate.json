@@ -1,0 +1,57 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/SourceBindings.lean",
+        "sha256": "b61722352f1ff05d4e33a5139b2df45d851b539468e19bba37924f710e805e6f"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C11_SourceBindings_kernel.log",
+        "sha256": "84bbe3791f93f58320c245a45f800e25e77939adf898c0f980309ed614f5baf2"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/SourceBindings.olean",
+        "sha256": "90f0e38d2f3df01c23ce5595539e98e5642243b05ff7f23e7ca79f56b735b2ad"
+      },
+      "exit_code": 0,
+      "standard_axioms_only": true,
+      "seconds": 3.1037668749922886
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/ActualCoefficient.lean",
+        "sha256": "5fd9e05296564f7b6a8c33f4127813fa364811442f32ce633a172e53943495df"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C11_ActualCoefficient_kernel.log",
+        "sha256": "a652bf0da29bd500ca60b7121b9cb6ec3286d4e5e943a049e61064a48bfac7af"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C11/ActualCoefficient.olean",
+        "sha256": "a73891ac05cbc2b2e074b0b522331f36a91560d6f236b32fc9aa11080abef081"
+      },
+      "exit_code": 0,
+      "standard_axioms_only": true,
+      "seconds": 7.983606458001304
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceTensorUnit17Column11Actual811.lean",
+        "sha256": "0fa52418e397f889ddb2fd5073576cbfd949221fa36fc370e453285af17d5922"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C11_SharedRecipe_kernel.log",
+        "sha256": "51a2b991d224cb2ede424645559dca91f345cfc2f8f0ab13be2aecd7041e198d"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit17Column11Actual811.olean",
+        "sha256": "92360b50323c999e28a1f7d476c290990b3e32908de8b0877db1e51c31040b58"
+      },
+      "exit_code": 0,
+      "standard_axioms_only": true,
+      "seconds": 4.639482250000583
+    }
+  ],
+  "complete": true,
+  "ann_all_proved": false
+}

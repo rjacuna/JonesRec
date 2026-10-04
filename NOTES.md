@@ -8121,3 +8121,13 @@ SysFacts assumption enters this leaf. Typed frame reuse and fresh weighted
 rows/inverse now give23/87 completed actual exclusions,64 remaining.
 Class2 reproduction uses the committed default producer; the subsequent
 optional fixed-base producer change is left for the Class3 checkpoint.
+
+Unit17 column11 now proves the full shared-recipe equation, standard
+axioms only, any Field with QGeneric and strict k3<n. Its common denominator
+is literally the already checked C3 denominator; the original guard is
+reused exactly. Fractions assembly required explicit unfolding of that
+alias; the failed first draft/log are retained with matching hashes. Four
+actual source fractions reuse audited unit18 C11 bindings. Six odd columns
+remain:9,13,15,17,19,21. Column9 has six terms (including zero rows11/13);
+its first four-term support draft was rejected and corrected, without
+changing any earlier checked column. No whole source relation or AnnAll.
