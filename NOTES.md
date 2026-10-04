@@ -10948,3 +10948,26 @@ new abstract source coordinates or repeated large producer. Next: export
 and kernel-bind the selected row, correction flux and endpoint coefficients,
 then combine these faces with the preceding finite primitive and genuine
 second-created prefix. W2/closure/Ann/full minimality remain open.
+
+## Projection flux uses only existing primitives; all factor guards proved
+
+certificate_811_four_project_primitives.py extracts and exactly verifies all44
+flux entries as A*(Y-x0)+B*(1/Y-1/x0), with x0=v^2*N^2. Thus the two canonical
+primitive laws already proved in Lean cover the full correction. It saves
+linear/reciprocal coefficient vectors and inventories denominators of the
+130 selected coefficients,88 primitive coefficients and88 face coefficients.
+All306 entries use eleven factors: v,N,v^2*N±1,v^3*N^2±1,v^4*N^2+1,Z,v*N±1,
+and2*Z-1. Exact extraction/inventory completed in0.22 seconds under the guard.
+
+K811Color2MovingPoleSecondProjectionGuards811.actual_factor_ne proves each
+factor nonzero for N=v^n,Z=(v^k3)^2 and transcendental v, with no strict-index
+restriction. actual_product_ne covers arbitrary powers and a nonzero scalar
+unit. actual_combined_finite assembles arbitrary weighted combinations of the
+existing canonical primitive source laws and retains both finite endpoints,
+including n=0. Guarded projection_guards_gate1 passed, standard axioms only.
+
+The raw exported denominator polynomials still need binding to these factor
+products; the eleven-factor inventory alone is not that proof. Exported
+selected-row and primitive coefficient bindings are likewise still open.
+No new source-law assumption, primitive search, color check or source dimension
+was introduced. W2/closure/Ann/full minimality remain open.
