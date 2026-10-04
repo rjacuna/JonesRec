@@ -10005,3 +10005,15 @@ selected rows02/18/26 at column26. Guarded matrix_gate1 exits0; three
 endpoints use only propext and Quot.sound. Full contraction and balance
 assembly remain; standalone checked, not integrated. Coverage32/44;
 W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
+
+
+### Full class26 actual balances completed
+
+PhysicalSecondClass26Binding811 proves complete actual source balances at26/27.
+The incoming original row is definitionally zero; the proof consumes its
+checked arithmetic with originalNode0 unfolded, full quotient and actual
+serialized flux contraction. Guarded complete_gate2 and umbrella_gate1 exit0;
+both endpoints standard axioms only. Gate1 needed the literal zero unfolded.
+All dependencies integrated. Coverage34/44 across twelve classes; remaining
+classes30/34/38/40/42 and twelve terminal balances. W2/closure/Ann/minimality
+open. Colors deferred, versions unchanged.
