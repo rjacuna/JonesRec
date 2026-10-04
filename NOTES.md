@@ -10146,3 +10146,14 @@ Guarded primitive_gate1 exits0; standard axioms only, no Ann or additional
 nonzero premise. Incoming kind2 binding and full balance remain; standalone
 checked, not integrated. Coverage40/44; W2/closure/Ann/minimality open.
 Colors deferred, versions unchanged.
+
+
+### Class40 incoming kind2 source binding completed
+
+PhysicalSecondClass40InputBinding811 factors the compact denominator and
+proves the fraction equals commonChild, then binds it to actual original
+source column40 via original2_eq. All guards are discharged from the existing
+transcendence hypothesis; no new premise or Ann assumption. Guarded input_gate1
+exits0, standard axioms only. Full class40 balance assembly remains; standalone
+not integrated. Coverage40/44; W2/closure/Ann/minimality open. Colors deferred,
+versions unchanged.
