@@ -1,0 +1,28 @@
+{
+  "schema": "unit17.shared_recipe.kernel.v1",
+  "pins": [
+    {
+      "path": "aj/bench/certificate_811_unit17_recipe_lean.py",
+      "sha256": "602d6301feabe73336eeb6ec033ca2ae7e968bbb0a88d4ff6dd293a926df4aed"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorUnit17Recipe811.lean",
+      "sha256": "24cfa440e0d4b55c6148350301183b90acd2b24c16f6be303d3490618195eb45"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit17Recipe811.olean",
+      "sha256": "90ab66637bc429ecb41372b8c27cb510b2ce0278ceb833b9662e204302a1ebb8"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/unit17_shared_recipe_kernel.log",
+      "sha256": "ce7e9f814416e570db749e5f815835d9206d1087a6e045a55f13e4672b31e28a"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_integrated_third_core_eliminator_families.json",
+      "sha256": "b5bc2bee947bd0fc87916336fce5b3e5cb35d969b64b4bcf749f3e5d2ad9036a"
+    }
+  ],
+  "checked": "eight coefficient coherence identities and all eleven even columns",
+  "whole_source_relation_proved": false,
+  "ann_all_proved": false
+}

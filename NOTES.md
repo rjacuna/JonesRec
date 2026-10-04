@@ -8032,3 +8032,19 @@ Combined umbrella now also passes with SharedWeightedClass0.Actual
 imported alongside the unit17/unit18 source identities. This excludes
 namespace/integration failures for the new leaf;21/87 remains the actual
 class count, with final minimality and annihilation still open.
+
+Unit17 now has one literal recovery recipe exported from immutable row17,
+with kernel-checked coherence against both C1/C3 coefficient packets and
+all eleven even-column combinations. This prevents independently chosen
+column weights from being mistaken for one source relation. Full odd-column
+assembly is still open. The first unrestricted assembly rewrite attempts
+exceeded the 6 GiB watchdog cap (logs retained); use abstract coefficient
+functions and finite support before instantiating the large literal weights.
+
+The actual full44 interior theorem has landed from the skein worker. Root
+read its original-matrix statement and recursively rehashed285 receipt pins
+without mismatches. Expanded import-closure audit identified nine older
+unpinned local04/06/Atoms dependencies; unchanged scoped checks are underway
+before checkpointing the complete source closure. Terminal contractions
+are checked, but reduced-role fraction aliases/guards remain. Neither
+AnnAll nor whole minimality is established; concrete colors stay deferred.
