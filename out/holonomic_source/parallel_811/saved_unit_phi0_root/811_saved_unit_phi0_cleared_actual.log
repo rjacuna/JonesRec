@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d4f212fd-b0ef-4dd4-a3a5-429db7ee23e7.status.json
+JonesRec/Holonomic/SavedUnitPhi0Bindings811/Channel00Zero19Cleared/Actual.lean:17:2: error: 'change' tactic failed, pattern
+  unitDen v N Z * multiplier v N Z + -1 * originalDen v N Z = 0
+is not definitionally equal to target
+  Recon.PolynomialCircuit.eval ![v, N, Z, 1] Denominator.circuit = 0
+JonesRec/Holonomic/SavedUnitPhi0Bindings811/Channel00Zero19Cleared/Actual.lean:21:2: error: 'change' tactic failed, pattern
+  unitNum v N Z * multiplier v N Z + residueNum v N Z + -1 * originalNum v N Z = 0
+is not definitionally equal to target
+  Recon.PolynomialCircuit.eval ![v, N, Z, 1] Numerator.circuit = 0
+'JonesRec.Holonomic.SavedUnitPhi0Bindings811.Channel00Zero19Cleared.coefficient_binding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

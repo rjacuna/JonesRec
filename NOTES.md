@@ -8565,3 +8565,19 @@ Stable scalar matrix exporters and bounded source-slice merger retained.
 This is prefix2 of12, not final window divisibility. Actual source coverage
 38/546 and class exclusions25/87 unchanged; AnnAll/minimality remain open.
 Versions unchanged; color kernel checks deferred.
+
+Original phi0 saved-row binding work: bounded extraction verifies all218
+T/A/C coefficient identities for core rows0/1 against a0*basis+unit+residue,
+retaining131 nontrivial bindings. Two literal identities now kernel-pass:
+channel0 selected0 and channel0 zero19 (largest expression). Their
+denominator assumptions are explicit; recipe aliases and actual-domain
+guards still need connection. No new actual M174 semantics is claimed.
+
+The first direct fraction/ring proof of zero19 hit the default6GiB guard
+(exit86, peak6608352912 bytes). Failed source/log/status are archived in
+saved_unit_phi0_root. Replaced it, without raising limits, by a shared
+denominator with six-term unit multiplier and two packed leaves (bounds
+57972 and18690 bits). Both leaves and abstract fraction assembly pass
+with standard axioms only; umbrella passes. The direct exporter now
+rejects large nontrivial expressions to prevent repeating that failure.
+Versions unchanged; AnnAll/minimality still open; no colors checked.

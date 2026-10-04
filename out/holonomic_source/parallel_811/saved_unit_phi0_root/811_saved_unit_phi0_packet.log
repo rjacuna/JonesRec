@@ -1,0 +1,2 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d878b9a7-27cc-4f24-a758-c1b844079c65.status.json
+{"format": "saved-unit-phi0-coefficient-bindings/1", "original_core_rows": [0, 1], "actual_selected_indices": [[0, 1], [2, 3]], "coefficient_checks": 218, "nontrivial_bindings": 131, "kernel_checked": false, "actual_future_source_semantics": false, "ann_all_proved": false}

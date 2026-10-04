@@ -1,0 +1,24 @@
+{
+  "state": "terminated",
+  "pid": 99840,
+  "guardian_pid": 99841,
+  "physical_footprint_bytes": 6608352912,
+  "peak_footprint_bytes": 6608352912,
+  "max_bytes": 6442450944,
+  "pressure_level": 1,
+  "swap_growth_bytes": 0,
+  "processes": [
+    {
+      "pid": 99840,
+      "start": 2278918473773,
+      "bytes": 125654504
+    },
+    {
+      "pid": 99868,
+      "start": 2278927399198,
+      "bytes": 6482698408
+    }
+  ],
+  "updated_at": 1791090478.2902222,
+  "reason": "family_memory_limit"
+}

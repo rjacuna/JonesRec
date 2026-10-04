@@ -1,0 +1,10 @@
+{
+  "umbrella_exit_code": 0,
+  "endpoint": "SavedUnitPhi0Bindings811.Channel00Zero19Cleared.coefficient_binding",
+  "kernel_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "literal_scope_only": true
+}

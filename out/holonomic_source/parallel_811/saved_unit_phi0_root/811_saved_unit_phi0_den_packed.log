@@ -1,0 +1,8 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.491e961b-2188-44d6-bc5c-9930a49fb469.status.json
+'JonesRec.Holonomic.SavedUnitPhi0Bindings811.Channel00Zero19Cleared.Denominator.checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/SavedUnitPhi0Bindings811/Channel00Zero19Cleared/Denominator.lean:12:0: error: Unexpected name `JonesRec.Holonomic.SavedUnitPhi0Bindings811.Channel00Zero19Cleared.Denominator` after `end`: The current section is unnamed
+
+Hint: Delete the name `JonesRec.Holonomic.SavedUnitPhi0Bindings811.Channel00Zero19Cleared.Denominator` to end the current unnamed scope; outer named scopes can then be closed using additional `end` command(s):
+  end ̵J̵o̵n̵e̵s̵R̵e̵c̵.̵H̵o̵l̵o̵n̵o̵m̵i̵c̵.̵S̵a̵v̵e̵d̵U̵n̵i̵t̵P̵h̵i̵0̵B̵i̵n̵d̵i̵n̵g̵s̵8̵1̵1̵.̵C̵h̵a̵n̵n̵e̵l̵0̵0̵Z̵e̵r̵o̵1̵9̵C̵l̵e̵a̵r̵e̵d̵.̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵
