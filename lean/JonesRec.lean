@@ -938,3 +938,4 @@ import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step00Column10
 import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step00Column11
 import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step00Column12
 import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step00Column13
+import JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01Scalar

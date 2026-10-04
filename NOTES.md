@@ -8508,3 +8508,18 @@ prefix1 of the12-step A0 window, not a terminal Divs theorem. Remaining
 stages, exact compressed-residue balance checks/final cancellation, other
 small orbits and SysFacts/minimality assembly remain open. No AnnAll or
 Jones-color checks inferred; versions unchanged.
+
+All169 actual prefix1 matrix entries now have checked canonical scalar
+residues via Matrix01Canonical/Matrix01Scalar, reusing all14 checked
+source aliases. Generic LeadingResidueConstantMatrix transports exact
+scalar balances only below the valuation cap; saturated entries retain
+divisibility without a fictitious extra residue condition. Its premises
+still require the actual previous state and source certificates. Root
+reviewed the generic and concrete endpoints, audited10 pins/3 modules,
+and passed combined umbrella integration. This enables bounded rational
+checks in later stages without expanding full polynomial states.
+
+No full-window Divs or minimality claim. The existing9-dimensional
+closure checks at three finite-field fibers remain diagnostic only; no
+characteristic-zero closure is inferred. Actual source coverage27/546,
+class exclusions25/87 unchanged. Versions unchanged; no colors checked.

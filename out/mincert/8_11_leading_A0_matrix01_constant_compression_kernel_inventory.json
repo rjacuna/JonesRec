@@ -1,0 +1,76 @@
+{
+  "format": "leading-source-direct-kernel-log-checkpoint/1",
+  "records": [
+    {
+      "module": "JonesRec.Ore.Sys.LeadingResidueConstantMatrix",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/LeadingResidueConstantMatrix.lean",
+      "source_sha256": "13da513687346c0f6b0ee6c5ef628ee1ab2b64f77f4e6c0bb5bd30024d9f8b62",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/LeadingResidueConstantMatrix.olean",
+      "olean_sha256": "5c1ab61196b6dcc723a89052aae54cc73eeea6b44d09829b306d86319089b9f8",
+      "log": "/tmp/811_leading_residue_constant_matrix_check.log",
+      "log_sha256": "074bedab8cd380616e9862ee1cbb9bc5741e1c417dfa8f11a6d7bdeee0f6f1d6",
+      "axioms": {
+        "JonesRec.Ore.DCurv.LeadingResidue.capped_replace_below": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.DCurv.LeadingResidue.sum_constant_products": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.DCurv.LeadingResidue.capped_phi0_next_constant_entry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01Canonical",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Rows/Matrix01Canonical.lean",
+      "source_sha256": "c5424fc4729316d2f410414a5e2b436004cdef1fd5dd3f524c115e70289d349a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Rows/Matrix01Canonical.olean",
+      "olean_sha256": "c1dfe53f0296450d80d24920d1440e9f9eb0aa4f4fc47a9efd55fa42f2f4ecf5",
+      "log": "/tmp/811_leading_A0_matrix01_canonical_branch_check.log",
+      "log_sha256": "e462007b8cfbc1ed8422b3d030e3dbdf18027b7fd3429885ffc96a48562e343e",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01Canonical.source_value": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01Canonical.canonical_leading": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01Canonical.actual_matrix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01Scalar",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Rows/Matrix01Scalar.lean",
+      "source_sha256": "cbb9fb82dfafffcc024296a956d1e64d96f12a7b600cac8219aafa32d966f76a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Rows/Matrix01Scalar.olean",
+      "olean_sha256": "94df4182e51a882d739aa3b391e00af0d7de4eed38bbf52370971700e1fb2201",
+      "log": "/tmp/811_leading_A0_matrix01_scalar_check.log",
+      "log_sha256": "e93e8d4c9ea75cb6f3c77deb0a652c1e6f35665d35f7a5d95d86f613314a23be",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01Scalar.actual_matrix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "actual_phi0_matrix": "prefix1, all169entries canonical constant residues"
+}
