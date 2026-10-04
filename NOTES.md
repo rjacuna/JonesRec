@@ -7985,3 +7985,13 @@ b0 target now all bind to the checked fraction packet. A reusable
 b0_fraction lemma cancels only original guarded factors before arithmetic.
 No source-zero or Ann premise is introduced. Assembly and odd-row support
 are being checked separately; this remains one of22 source columns.
+
+Unit17 column1 now has its assembled actual_coefficient theorem: the
+four original selected/primitive contributions equal b0 on k3<n, with
+only QGeneric and original-domain guards. Kernel/std3 verified. Odd
+primitive support is exactly rows1/3 for this column. The separately
+checked selected support is6/28/44: a first draft omitted row6 and was
+rejected; this row is absent from the unit17 recipe, so no fraction
+identity or prior certificate changed. Full22-column assembly remains.
+Finite-index normalization in final arithmetic required ring_nf!, not
+a mathematical premise or an additional computation axiom.
