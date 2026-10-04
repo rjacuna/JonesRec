@@ -9762,3 +9762,14 @@ parameter. All dependencies umbrella integrated. Coverage now16/44 across
 five classes00/02/04/06/24; twelve classes and twelve terminal balances remain.
 Whole W2, target closure, Ann and minimality remain open. Colors deferred;
 versions unchanged.
+
+
+### Class08 original primitive and matrix bindings
+
+PhysicalSecondClass08PrimitiveBinding811 binds the checked Skein class08
+original leaves to coefficients5/6/2, its shifted and old expressions to
+originalPrimitive2, and its sole matrix leaf to selected row08 column8.
+Guarded primitive_matrix_gate1 exits0; printed endpoints standard axioms
+only, no Ann or regularity premise. Quotient contraction and full class08
+balance remain. Standalone checked, not umbrella integrated. Full coverage
+remains16/44; W2/closure/Ann/minimality open, colors deferred, versions unchanged.
