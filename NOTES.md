@@ -8556,3 +8556,12 @@ Root audited37 pins/two receipts, no untracked import gaps, and passed
 umbrella integration under the memory guard. This is one coordinate of
 the required residue vector, not the whole vector or saved M174 equality.
 No AnnAll or whole minimality conclusion; versions unchanged.
+
+Actual A0 prefix2 matrix complete: all169 entries carry canonical capped
+residues, backed by actual source/state identities and37 exact scalar
+balances. Root audited213 pins/52 modules, found no untracked import
+gaps, replayed all52 exports byte-for-byte, and passed umbrella integration.
+Stable scalar matrix exporters and bounded source-slice merger retained.
+This is prefix2 of12, not final window divisibility. Actual source coverage
+38/546 and class exclusions25/87 unchanged; AnnAll/minimality remain open.
+Versions unchanged; color kernel checks deferred.

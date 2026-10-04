@@ -1,0 +1,14 @@
+{
+  "compared_modules": 52,
+  "differences": [],
+  "producer_pins": [
+    {
+      "path": "aj/factor_811_leading_scalar_matrix_export.py",
+      "sha256": "d473f10b190cb44bc7e9afaf6c32b8731864914f4245f9a7557204762a7b55a6"
+    },
+    {
+      "path": "aj/factor_811_leading_scalar_matrix_assembly.py",
+      "sha256": "ecd40e1a3e7eb3d08594cd6a3fd0f7c1abe361a0fd1fe85682ce296f473ec29e"
+    }
+  ]
+}

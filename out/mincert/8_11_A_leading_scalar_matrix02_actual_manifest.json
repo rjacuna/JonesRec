@@ -1,0 +1,72 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "input_pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row00.lean",
+      "sha256": "a6393e63d4de5d90311b3e6102354e7e9d6f4910ef67bb6386c6e49168594e84"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row01.lean",
+      "sha256": "9f3ce81a7a73977fd855cee224a28da730d0f08758658e5515845ba6e753f698"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row02.lean",
+      "sha256": "b48a0d2e383455116c4654758ff529a142c1f9c8c31f33fce39491c864243055"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row03.lean",
+      "sha256": "13befaaa30d47e1f05991b8be983691449eac6488f6bbe15ced4bd076e7e0129"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row04.lean",
+      "sha256": "1926c6ddd7627d22ffd5abb72778e2b3705c3237af2f6245284d38970f75aacd"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row05.lean",
+      "sha256": "be2aea90b0dc4c815ec17be4120d7245d811fb9df29d1b35e16142b1dfda05d8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row06.lean",
+      "sha256": "6904e05b5dfe9e8b18d29965299bc168ec34f334c54af946b9af34f3cf661a8d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row07.lean",
+      "sha256": "9851f5852245e7a1f4b54b26dcb7861e4a490224e855232340388902daca3883"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row08.lean",
+      "sha256": "5c438369c1bbecb4269926178453f66f3e3b78680dc21dcd9d7ce75a07779d49"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row09.lean",
+      "sha256": "30c749254944a367695612f6c233534c3d2a3c4f85bd1d42be3832d0cb2d5ef5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row10.lean",
+      "sha256": "8a3b1c1077351780922ab99eb4e85072b6210e1bc6daf26db7f9c68a5a5821a4"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row11.lean",
+      "sha256": "9465773868dab9798b7a2206474ef8707536252564a34a9f4386c1cd69563cb3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Row12.lean",
+      "sha256": "c555ffd1161176df937797075a28cae3fbafa3feee70d9a7c4e4c70e36d2b6ed"
+    }
+  ],
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "source_bank": "actual A0/q2, cap6",
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage02.Actual",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage02/Actual.lean",
+      "source_sha256": "a8096993b3a7adb2809b0f87b8f625c970e5fe5d3f622705452d2b9453325d9f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage02.Actual.actual_matrix"
+      ],
+      "semantic_division": false
+    }
+  ]
+}
