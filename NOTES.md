@@ -7792,3 +7792,14 @@ pins for the completed upper model, denominator foundations and literal
 endpoint. This closes upper coefficient binding only: the terminal-source
 balances and actual interior44 source identity still need assembly before
 the full color law is available. The target closure is still separate.
+
+Pointwise action transport is now kernel-checked. IntegralPointwiseAction
+identifies the Laurent residual with the actual Ore pointwise action and
+transports a symbolic identity from any transcendental parameter. The
+8_11 Sequence adapter proves, uniformly in every index, that the sequence
+used by minimality evaluates to the actual braid source at q=A^-4, reusing
+existing plat correctness. Action.pointwise_of_raw_action then connects
+raw annihilation to PointwiseAnn, explicitly retaining row comparisons
+until all14 bounded row certificates complete. This is transport of an
+identity, not a finite-window inference; it does not assume a residual
+recurrence and does not certify annihilation. All printed audits standard.

@@ -1,0 +1,6 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.ab700d46-9db2-4004-9e90-2c865abb4299.status.json
+'JonesRec.Ore.coeffAt_integral_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.eval_integral_at_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.ofLaurent_integralResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.eval_integralResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.pointwise_of_transcendental_action' depends on axioms: [propext, Classical.choice, Quot.sound]
