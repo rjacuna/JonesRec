@@ -9540,3 +9540,17 @@ with standard axioms. This binds the negative incoming term of the existing
 class00 arithmetic identity to the real source law. Moment and flux terms,
 other class aliases and full terminal balances remain. Standalone checked;
 umbrella integration pending. No colors or arithmetic cohort reruns.
+
+
+### Class00 arithmetic consumes actual moment entries
+
+PhysicalSecondLocalInputBinding811.moment_entries binds the two original
+shape leaves to selectedMatrix130 rows0/10 column0. actual_zero_moment_balance
+consumes literal_coefficient_at and actual_input_zero, giving the actual
+incoming first-color coefficient as the two literal quotient coefficients
+multiplying actual selected moment entries. Class00 has no flux terms.
+Guarded second_local_moment_gate2 passes with standard axioms; gate1 failed
+only because simp did not reduce finProdFinEquiv.symm 0, repaired by change/rfl.
+The complete quotient coefficient vector and all other classes/terminal
+balances still require assembly. This does not assert full InteriorCoefficient.
+Standalone module checked; umbrella integration pending. Colors deferred.
