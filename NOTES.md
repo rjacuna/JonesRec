@@ -9467,3 +9467,24 @@ Whole W2 and target closure, AnnAll and minimality remain open. Colors deferred.
 
 The saved-row module is umbrella-integrated and the guarded umbrella passes
 (physical_third_saved_row_umbrella_gate1.log); versions unchanged.
+
+
+### Original full diagonal row consumed by physical created-third face
+
+BornDiagonalLiteral811.actual_source_row already proves the full original
+D11 row on actual sources modulo the two proved upper relations. Reuse it;
+do not reprove eleven entry identities. PhysicalThirdCreatedSavedRow811 now
+defines savedDiagonalRow as the checked original created-top circuit times
+that original D11 row. actual_saved_diagonal equates its contraction to the
+physical corner; actual_saved_complete_face combines it with the complete
+saved interior row. Four endpoints pass physical_third_saved_diagonal_gate1
+under the default guard with only standard axioms. This closes the original
+factorized-row source meaning for the created-third physical face. It does
+not assert coefficientwise equality of the physical diagonal row and D11:
+the contraction uses actual upper constraints, which is essential.
+A flattened generic_created_born_diagonal11 catalog export may still need an
+arithmetic binding to this factorized row if the final consumer uses it.
+Whole W2, symbolic target closure, AnnAll and minimality remain open. Versions
+unchanged; colors deferred. No new source production or color checks.
+
+The integrated umbrella also passes physical_third_saved_diagonal_umbrella_gate1.

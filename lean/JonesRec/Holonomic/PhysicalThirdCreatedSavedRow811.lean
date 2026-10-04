@@ -1,5 +1,6 @@
 import JonesRec.Holonomic.PhysicalThirdCreatedActualProducts811
 import JonesRec.Holonomic.PhysicalThirdCreatedBindings811
+import JonesRec.Holonomic.BornDiagonalLiteral811
 
 namespace JonesRec.Holonomic.PhysicalThirdCreatedSavedRow811
 open PhysicalThirdCreated811 PhysicalThirdCreatedBindings811
@@ -54,6 +55,32 @@ theorem actual_saved_face (v : K) [Ore.QGeneric v] (hv : Transcendental ℚ v) (
   intro k hk
   rw [actual_saved_row v hv n k (by have h := Finset.mem_range.mp hk; omega)]
 
+/-- Original created-top circuit times the already verified original D11 row. -/
+def savedDiagonalRow (v N : K) (i : Fin 11) : K :=
+  Recon.RationalCircuit.eval (PhysicalReductionOffset1BornCreatedTop811.xs v N 1)
+    PhysicalReductionOffset1BornUpperCoordinate0.node1 * BornDiagonalLiteral811.originalRow v N i
+
+theorem actual_saved_diagonal (v : K) [Ore.QGeneric v]
+    (hv : Transcendental ℚ v) (n : ℕ) :
+    dotProduct (cornerRow v n) (ThirdEndpointSource811.born3Source v n n) =
+    dotProduct (savedDiagonalRow v (v^n)) (ThirdEndpointSource811.born3Source v n n) := by
+  rw [← actual_corner_readout, BornDiagonalLiteral811.actual_source_row v hv n,
+    saved_corner_weight v n 1]
+  simp only [savedDiagonalRow, dotProduct, Finset.mul_sum, mul_assoc]
+
+/-- The complete created-third physical face consumes original saved interior
+coefficients and the original diagonal transport, including its corner. -/
+theorem actual_saved_complete_face (v : K) [Ore.QGeneric v]
+    (hv : Transcendental ℚ v) (n : ℕ) :
+    (∑ k2 ∈ Finset.range (n+2), ∑ k1 ∈ Finset.range (n+2),
+      TwistedSource811.scale v (n+1)*ChannelNetwork811.term v (n+1) k1 k2 (n+1)) =
+    (∑ k ∈ Finset.range (n+1), dotProduct (savedRow v (v^n) (v^(2*k)))
+      (ThirdEndpointSource811.born3Source v n k)) +
+      dotProduct (savedDiagonalRow v (v^n)) (ThirdEndpointSource811.born3Source v n n) := by
+  rw [actual_saved_face v hv n, actual_saved_diagonal v hv n]
+
+#print axioms actual_saved_diagonal
+#print axioms actual_saved_complete_face
 #print axioms actual_saved_row
 #print axioms actual_saved_face
 end
