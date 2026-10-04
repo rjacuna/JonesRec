@@ -10589,3 +10589,26 @@ Guarded cubic gate2, chart gate4 and umbrella gate1 passed with standard
 axioms. Chart repairs addressed the zero-normalizer vector simplification
 and clearing the normalized expanded square denominator. Failed chart gates
 are not accepted evidence. No Jones color checks or version changes.
+
+## Rank-four row chart and five direct/child scalar charts
+
+K811Color2MovingPoleBornRankFourChart811 assembles the fifteen scalar charts
+into both full rank-four rows, preserving gConst, gSelf and literalBirth
+and the original eleven retained columns. actual_shapes identifies the
+chart's five-shape order definitionally with actual bornShape.
+
+K811Color2MovingPoleBornDirectChart811 supplies the five scalar charts used
+by all eight direct rows: constant, mixed, self, topCoefficient and
+topMultiplier after multiplication by raisedFactor*indexFactor. Their
+numerators are explicit quadratics in Y over the common self-square
+shape. child_chart proves the canceled child's scaled expression uses the
+same chart as topMultiplier. All coefficient formulas are symbolic field
+identities, not fitted values. These chart components still need matrix
+assembly and contraction with bornMoments55; this is not yet the complete
+physical W2 readout. The lower-source sum, closure, Ann and minimality remain
+open.
+
+Guarded rankfour gate1, direct gate3 and umbrella_gate1 passed, standard
+axioms. Direct gates1/2 needed explicit nonzero forms of the expanded self
+square and self-square*mixed denominators for clearing the child identity;
+fixed. No searches, color checks, version changes or cap increases.

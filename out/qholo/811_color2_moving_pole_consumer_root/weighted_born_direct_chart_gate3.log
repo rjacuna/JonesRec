@@ -1,0 +1,22 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a834641d-9741-428b-9f37-f84ed5351519.status.json
+JonesRec/Skein/K811Color2MovingPoleBornDirectChart811.lean:71:43: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleBornDirectChart811.lean:73:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleBornDirectChart811.lean:75:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleBornDirectChart811.lean:76:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleBornDirectChart811.lean:77:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornDirectChart811.scalar_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornDirectChart811.child_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
