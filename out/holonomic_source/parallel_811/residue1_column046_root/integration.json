@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "umbrella_sha256": "a68ba2760d6925b3dbd8c47c06560224ee540349f965a8f3a3c9b2abd60e9122",
+  "log_sha256": "99bdd4b531ac77f3450d3721318e566098def5298b449e01defe2e54f7916435",
+  "new_columns": [
+    0,
+    4,
+    6
+  ],
+  "integrated_residue1_columns": 20,
+  "total_columns": 22,
+  "ann_all": false
+}

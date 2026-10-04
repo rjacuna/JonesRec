@@ -8628,3 +8628,7 @@ Scheduling lesson: interrupted the overlong original controller after 127 comple
 ### 8_11 actual minimality matrix prefix four (2026-10-04)
 
 Integrated all 169 entries of the fourth actual A0 matrix, retaining Capped semantics at valuation cap six. Root checked 698 hashes across 170 modules (94 source/alias modules and 76 matrix modules), including logs and standard axiom inventories, with no missing imports. Matrix producer replay reproduced all 76 sources byte-for-byte. JonesRec umbrella passed under the shared watchdog. Frozen source-bank coverage is now 59/546; this checkpoint proves neither the complete twelve-stage window divisibility nor minimality. Evidence: out/mincert/8_11_leading_matrix04_root. Versions remain unchanged.
+
+### 8_11 residue1 components 0, 4, 6 (2026-10-04)
+
+Integrated actual shared-source identities for components 0, 4, and 6. Combined committed residue1 coverage is now 20/22 (components 5 and 7 are not claimed by this checkpoint). Root recursively audited 150 pins across nine receipts, source imports, logs and standard axiom sets; the umbrella passed under the shared watchdog. Components 4/6 retain [Algebra ℚ K], transcendence and strict k3<n: the factor 2Z−1 must not be silently treated as a QGeneric-only consequence. No source-zero or annihilation assumption replaces the coefficient identity. Evidence: out/holonomic_source/parallel_811/residue1_column046_root. Full vector/finite-source assembly and AnnAll remain open; versions unchanged.

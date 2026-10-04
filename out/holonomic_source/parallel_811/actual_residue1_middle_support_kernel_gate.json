@@ -1,0 +1,40 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean",
+        "sha256": "c2d237a8f2ea8c26c3452aa76940e22ba969a8b086656a259550e1d01d39e5ef"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.olean",
+        "sha256": "18ea1ecf8d181cd6727d9e24acb6e75a9bb779924ede5fb607875d4f053f5f6c"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_middle_support_gate1.log",
+        "sha256": "2d0c1e089d95cacce50dcd010fe8593af14e14239594bdd37aa6b587c32ddc03"
+      },
+      "standard_axioms_only": true,
+      "theorems": [
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.selected4",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.linear4",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.zero4",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.selected5",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.linear5",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.zero5",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.selected6",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.linear6",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.zero6",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.selected7",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.linear7",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.zero7"
+      ]
+    }
+  ],
+  "shared_recipe_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column2_shared_source_kernel_gate.json",
+    "sha256": "8bf8bfeb10a74accedfccef6959be7008d81d7250b13cf8d3087ba2ec7f53b44"
+  },
+  "actual_original_support_checked": true,
+  "full_middle_coefficient_equations_checked": false,
+  "ann_all_proved": false
+}

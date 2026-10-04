@@ -1,0 +1,96 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator0.lean",
+        "sha256": "d6a4a89b19a914a04f2a1bbed94dd0e7112178d6c8d91fd18ec5fc0afe21043d"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator0.olean",
+        "sha256": "3e6868e428d6739f10ca363976fe53639f4426874a658a716bf1227e9703994a"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c4_Denominator0_gate1.log",
+        "sha256": "15e701bba69bf47f5098ebdae19fb7ad7e85ee269dd81523e96ed8f69161c6fb"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator1.lean",
+        "sha256": "939a5f88f3e3cf31346b64597a1789809f469104034fba0a11813be17283e7d7"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator1.olean",
+        "sha256": "eb15a15b03924c1929509e5dc46b0d6d5584db1f79c5bae196c6093f53d1151f"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c4_Denominator1_gate1.log",
+        "sha256": "166bad4aca7ba94b23e4863a35f61ba297a8f829d61109061232f433902904a4"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator2.lean",
+        "sha256": "da90c2c4ab6f3b0be07242afbb0feeef8c3cc0ddb6ecb197a583d574fae8e3d7"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator2.olean",
+        "sha256": "5b100ce65963ae892d90e02fbd0c3226d21b1c237e8049a6e6642082a099cc67"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c4_Denominator2_gate1.log",
+        "sha256": "0aff8dd5c5d775157cf4e93d59b7ab8ad6509b6fca0f8b324bdef854e6e167a0"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator3.lean",
+        "sha256": "2c3f0054e5aacb39ac41eaefb413e6288dd42f32a72cc5c480113396dda87958"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator3.olean",
+        "sha256": "0444827c5a8a736715fcdec5f743decdf7b13838f1032402ac68862f244a4cff"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c4_Denominator3_gate1.log",
+        "sha256": "16efcf09ab0e139e9bd5ca1da4245916ba5dcef269f5e36211835249db27f9c5"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator4.lean",
+        "sha256": "0a024cba8eac355af681778333b87123e6aaeaf41046a37538b083b719febf28"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Denominator4.olean",
+        "sha256": "ce58bb9c10c071b7bfc4a267a5b8bf050ae6a89939ccb98f4ee51a693df18e8f"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c4_Denominator4_gate1.log",
+        "sha256": "e5df3561b01f548296c93d359c2b07e90878587c6d531d2484db1cd562263043"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Numerator.lean",
+        "sha256": "4d4754a66301d2985b96224d98cb53f470d9e1e222113b57759bc07d9fe4fc08"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C4/Numerator.olean",
+        "sha256": "f80934b59bc3555e89bccbaae8fef11334f1a6b9a5a8bd01bcf45efe68b9143f"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c4_Numerator_gate1.log",
+        "sha256": "b679aa0802ef8088cf9ae1db711ae3aab21f5c0e790400fa16339931699cfa14"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "actual_source_binding_complete": false,
+  "ann_all_proved": false
+}

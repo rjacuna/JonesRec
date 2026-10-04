@@ -1,0 +1,16 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.3e478f77-6c39-4e0f-bcdc-30c3e98a0d23.status.json
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C6.Fractions.denominator_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C6.Fractions.numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C6.Fractions.denominator_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C6.Fractions.denominator_ne_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1C6.Fractions.fraction_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

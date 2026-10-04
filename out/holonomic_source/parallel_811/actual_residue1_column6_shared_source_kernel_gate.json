@@ -1,0 +1,118 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C6/Factor.lean",
+        "sha256": "b7aff2ab08830d59ad2cb2bd85d277d2d9c0ac03f03881275bfd7e1a94ee3505"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C6/Factor.olean",
+        "sha256": "8941350fc70fe748910f29ffd28c859da8ef56b1167e5e1eb6a3af8ff9ae4412"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c6_factor_kernel_gate3.log",
+        "sha256": "63602140445e08840a14c115ce0d02a79ee0be5ac0ddb8e2ca2bcd84f4b1fadc"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C6/Fractions.lean",
+        "sha256": "06a40977bf81c95e732caef4279125e90089afb9ea88dc439d6fac832105ac3b"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C6/Fractions.olean",
+        "sha256": "f79faa688d1020a50d90a6bf11399e072ed9363206eeee8159b8a7e2c241d110"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c6_fractions_gate3.log",
+        "sha256": "5015a0ecb5b127b1ba419cdb2b5e0a40acb2adfb037eff2154b39e84860d1c21"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C6/SourceBindings.lean",
+        "sha256": "499ddbe461248edf651834e56837fe4cd4ae42af363200628aff405e84550dbb"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C6/SourceBindings.olean",
+        "sha256": "9e0351e42a0d09d6131ee7abf0d9da3f393a79c0852029052fe0498e21ba8e9c"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c6_source_gate3.log",
+        "sha256": "4083297826933e327234e7b1524bc63ef92a99852818813d30f3df55b6242182"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C6/ActualCoefficient.lean",
+        "sha256": "4d0aff414d79c0d6c1d9cb3defdd7b325e369acf0ba5ae939ec349fa5f1bc2bb"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR1C6/ActualCoefficient.olean",
+        "sha256": "ae558c9005b096f7d8adf95d1f020ff37783731326e89c919dc3b59b70b56476"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c6_actual_gate3.log",
+        "sha256": "532f0dc6bede7362a5d6c46795eafbb30cc6dbc0c20c772f0beb278cd21534c9"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Column6Bindings811.lean",
+        "sha256": "51d776dd80cc9a842cbb60565e3f5f106adbb3776b8bd7928a75f3f48e59e464"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Column6Bindings811.olean",
+        "sha256": "2d2170f91dfd3b646786b9aea04aaafa9340fe8e0f09b82e218ab339bef3dcf9"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c6_bindings_gate3.log",
+        "sha256": "a0f5814ee477f48a36f8886a9cf9a6a04a153512f97d616c8ac0a1a9be8f391e"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Column6Assembly811.lean",
+        "sha256": "8104ac0fa7cce4775bb8254f4b29187d69d61f8ba98eda17807d8cffc11af0f4"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Column6Assembly811.olean",
+        "sha256": "fdefeaf19791eacf9911981550003abc92022a09109ae31f91bffb2011619db9"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_c6_assembly_gate3.log",
+        "sha256": "e02ccd72c422e978a88d8d708a5a0ed86c0184c52c125c97a6654a5b934d280c"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "packed_leaf_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_C6_packed_leaves_kernel_gate.json",
+    "sha256": "1c020264a954149e91477da47bbcb11e8588b7059d8d490275cfb5198267ffcd"
+  },
+  "packet": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_third_core_common_denominators_R1C6.json",
+    "sha256": "c52c37c13860961bbb8b58df58310730faa458110a1a04046b7f7e2d31c879c9"
+  },
+  "middle_support_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_middle_support_kernel_gate.json",
+    "sha256": "4bf5e091fe67ff23aea349d4fb97d9db9edca15871d4b9927596ac9649666848"
+  },
+  "shared_recipe_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column2_shared_source_kernel_gate.json",
+    "sha256": "8bf8bfeb10a74accedfccef6959be7008d81d7250b13cf8d3087ba2ec7f53b44"
+  },
+  "reused_guard_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column4_shared_source_kernel_gate.json",
+    "sha256": "44617df0d89422085e864287f9496ead9f0bbbf4ab805e4713fb041f3c01730c"
+  },
+  "strict_domain": "k3<n; Transcendental \u211a v",
+  "actual_column_checked": 6,
+  "whole_residue_vector_checked": false,
+  "ann_all_proved": false
+}

@@ -979,3 +979,6 @@ import JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage03.Actual
 import JonesRec.Holonomic.SavedUnitPhi0FactorLiterals811
 import JonesRec.Holonomic.SavedUnitPhi0Checked811
 import JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage04.Actual
+import JonesRec.Holonomic.ThirdSourceTensorResidue1Column0Assembly811
+import JonesRec.Holonomic.ThirdSourceTensorResidue1Column4Assembly811
+import JonesRec.Holonomic.ThirdSourceTensorResidue1Column6Assembly811
