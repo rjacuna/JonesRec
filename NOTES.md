@@ -7853,3 +7853,11 @@ whole-row assemblies. Root verified all26 module records against current
 source, manifest and olean hashes and standard-only axiom audits. Whole-row
 coverage is now6/14; rows6–13 remain in the live serial guarded controller.
 The source-annihilation theorem is not inferred from coefficient agreement.
+
+Actual first44 source bridge now kernel-checks: compact literal fractions
+are bound to genuine remainingColor/c0/c1 and commonChild terms, with
+all-natural guards; actual originalFirstRow44 equals literalFirst44.
+The genuine second-matrix model and its serialized counterpart are bound
+on the strict interior k2<n. Root checked the frozen receipt's transitive
+pins. These are source identities, not assumed coefficient equalities.
+Interior/terminal contraction assembly and final color law remain open.
