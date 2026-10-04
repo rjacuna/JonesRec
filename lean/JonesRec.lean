@@ -1063,3 +1063,5 @@ import JonesRec.Skein.K811Color2MovingPoleBoundaryReduction811
 import JonesRec.Skein.K811Color2MovingPoleBornColor811
 
 import JonesRec.Skein.K811Color2MovingPoleBornCompression811
+
+import JonesRec.Skein.K811Color2MovingPoleBornRows811

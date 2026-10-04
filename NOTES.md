@@ -10344,3 +10344,26 @@ Guarded weighted_born_compression_gate3 and umbrella_gate1 passed, standard
 axioms only. Gate1 required simp rather than sequential simp_rw for nested
 finite-sum distribution; repaired. Module umbrella-integrated. Versions
 unchanged, colors deferred, no experiments, original memory cap retained.
+
+
+### Explicit rational rows for the compressed born face
+
+K811Color2MovingPoleBornRows811 defines common, childCoefficient,
+retainedRow11 and lowerRow2 as rational expressions in v,N,V (Y=V^2).
+actual_rows proves their contraction is compressedBornReadout at N=v^n,
+V=v^k, k<=n. It consumes the existing rational outsideColorRatio and
+weightedTail bindings, reciprocal quantum-top formula and nonzero old
+outsideRatio. actual_born_face applies this to the entire finite k2 box,
+separating the retained11 and genuine lower2 row sums. Both actual sources
+are preserved; no quotient of source values or new moment family occurs.
+
+A tempting direct replacement of solverReduced by child10 would introduce
+factorial/quadratic-exponent ratios before further normalization; it was
+not implemented or assumed to lie in the fixed rational coefficient field.
+The lower row remains explicit for its proper second-index reduction.
+This is coefficient binding, not yet reduction to born55/source1319.
+Terminal weightedPrefix, whole W2 binding, closure, Ann/minimality remain.
+
+Guarded weighted_born_rows_gate2 and umbrella_gate1 pass with standard
+axioms only. Module umbrella-integrated. Versions unchanged; colors
+remain deferred; no certificate search or memory-limit change.

@@ -1,0 +1,16 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f0f08c23-3c09-4216-b0c3-299e86147d30.status.json
+JonesRec/Skein/K811Color2MovingPoleBornRows811.lean:33:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleBornRows811.lean:53:16: warning: This simp argument is unused:
+  one_div
+
+Hint: Omit it from the simp argument list.
+  simp only [childCoefficient, ̲K811Color2MovingPoleBoundaryReduction811.poleDenominator,
+        pow_succ',o̵n̵e̵_̵d̵i̵v̵,̵ ̲mul_inv_rev, ̲hi, ̲div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Skein.K811Color2MovingPoleBornRows811.actual_born_face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornRows811.actual_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
