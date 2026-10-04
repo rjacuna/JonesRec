@@ -1,5 +1,18 @@
 # Notes
 
+## C13 actual source entry (9,13) closed (2026-10-04)
+
+`ThirdSourceTensorUnitWeight913Binding811.actual_weight913` now proves the
+actual canonical coreWeight entry equals its reduced rational fraction under
+the original outer/moment regularity and Y-nonzero guards. The proof isolates
+small scalar cancellation from matrix projection, then composes the two
+checked equalities. This avoids the dense-array unfolding that caused earlier
+memory failures. Scalar proof, actual-source wrapper and umbrella (also adding
+order-three coverage imports) passed under the default shared watchdog with
+standard axioms. Logs/pins: `out/holonomic_source/parallel_811/C13_actual913_root`.
+The other C13 source entries and complete column assembly remain open.
+
+
 ## Actual order-three candidate coverage checked (2026-10-04)
 
 All23 CoverageOrder3 modules passed guarded Lean checks; root independently

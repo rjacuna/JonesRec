@@ -868,3 +868,7 @@ import JonesRec.Ore.Check.K811.SharedWeightedClass2.Actual
 import JonesRec.Ore.Sys.LeadingResidueDivision
 import JonesRec.Holonomic.ThirdSourceTensorUnitWeight13Numerator811
 import JonesRec.Holonomic.ThirdSourceTensorUnitWeight13Structure811
+
+import JonesRec.Holonomic.ThirdSourceTensorUnitWeight913Binding811
+import JonesRec.Ore.Check.K811.CoverageOrder3.Actual
+import JonesRec.Ore.Check.K811.CoverageOrder3.Choices
