@@ -1021,3 +1021,4 @@ import JonesRec.Holonomic.PhysicalThirdCreatedLiteralProducts811
 import JonesRec.Holonomic.PhysicalThirdCreatedActualProducts811
 import JonesRec.Holonomic.PhysicalThirdCreatedSavedRow811
 import JonesRec.Holonomic.PhysicalNextColorAssembly811
+import JonesRec.Holonomic.PhysicalSecondLocalInputBinding811
