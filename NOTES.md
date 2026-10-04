@@ -9527,3 +9527,16 @@ PhysicalSecondScalarAssembly811.actual_old_box will remove the remaining k2
 sum once these concrete obligations are supplied. Do not regenerate17-class
 arithmetic or add another conditional assembly interface. Whole W2, Ann and
 minimality remain open; colors deferred.
+
+
+### Second local class00 actual input binding
+
+PhysicalSecondLocalInputBinding811.actual_input_zero identifies class00's
+p2/p3 compact incoming fraction with originalFirstRow44 coordinate0 on the
+actual lattice. compact_zero proves its equality to remainingColor*c0;
+actual_input_zero consumes PhysicalFirstLiteral811.original0_eq with guards
+proved by monomial nonvanishing. Both pass guarded second_local_input_gate1
+with standard axioms. This binds the negative incoming term of the existing
+class00 arithmetic identity to the real source law. Moment and flux terms,
+other class aliases and full terminal balances remain. Standalone checked;
+umbrella integration pending. No colors or arithmetic cohort reruns.

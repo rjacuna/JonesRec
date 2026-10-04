@@ -1,0 +1,17 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4722347f-8253-441d-9ae3-8d28a26b285e.status.json
+JonesRec/Holonomic/PhysicalSecondLocalInputBinding811.lean:10:24: warning: Variable name `hy` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Holonomic/PhysicalSecondLocalInputBinding811.lean:10:45: warning: Variable name `hz` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'JonesRec.Holonomic.PhysicalSecondLocalInputBinding811.compact_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocalInputBinding811.actual_input_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
