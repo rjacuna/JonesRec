@@ -884,3 +884,6 @@ import JonesRec.Holonomic.ThirdSourceTensorUnit17Column13Actual811
 
 import JonesRec.Holonomic.ThirdSourceTensorUnit17Column15Assembly811
 import JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C15.Fractions
+
+import JonesRec.Holonomic.ThirdSourceTensorUnit17Column17Assembly811
+import JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C17.Fractions

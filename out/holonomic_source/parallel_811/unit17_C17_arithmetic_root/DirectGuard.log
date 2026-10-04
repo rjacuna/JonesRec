@@ -1,0 +1,5 @@
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C17.DirectGuard.same' depends on axioms: [propext,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C17.DirectGuard.nonzero_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

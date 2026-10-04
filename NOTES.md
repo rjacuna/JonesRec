@@ -1,5 +1,19 @@
 # Notes
 
+## C17 four-term support and packed arithmetic checked (2026-10-04)
+
+Column17 reduces exactly to linear row17 plus zero-family rows1,11,17. Lean
+checks the sparse support and generic four-term assembly. Its common denominator
+is definitionally the same polynomial as C7's, so the original-domain guard is
+reused directly. DirectGuard, all4 denominator leaves, numerator and fractions,
+plus support/assembly and umbrella pass under the default watchdog with standard
+axioms. Actual source-fraction bindings remain open: C17 is not a completed
+shared-recipe identity and no AnnAll conclusion follows from these checks.
+Pins/logs: `out/holonomic_source/parallel_811/unit17_C17_arithmetic_root`.
+The next C19 packet has been generated (five terms); it is not kernel-checked.
+Colors remain deferred and the full annihilation/minimality goal remains open.
+
+
 ## C15 six-term support and packed arithmetic checked (2026-10-04)
 
 The actual shared Unit17 expression at column15 reduces to linear row15 and
