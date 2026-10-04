@@ -1,0 +1,110 @@
+{
+  "kernel_checked": true,
+  "annihilation_proved": false,
+  "records": [
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part00.checked.json",
+      "receipt_sha256": "f30a674224075553a378824bca6efad432c0fdcc4d5ef58ee74c818b722ad648"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part01.checked.json",
+      "receipt_sha256": "c4a74f92833d6af80dddb8fd218d412d95d50e48e707c21dac8e31a93e21bc02"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part02.checked.json",
+      "receipt_sha256": "a99e4469881604cd82bac488bed14cf07726d91e893d0069b9649b1487360ee5"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part03.checked.json",
+      "receipt_sha256": "ba3454ac3733ef7f6bd23aed3f95813d77a2a22dcc83dfde35b4eaa895226c82"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part04.checked.json",
+      "receipt_sha256": "8eb5826b79637ed7b9c07c68f5d5a27e44276d3e35e8a5ace61f57bbb2275a0e"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part05.checked.json",
+      "receipt_sha256": "a6bb47914f43bc1852731c5fce1df3ae27010c47e32a3d81153ca41a399cada4"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part06.checked.json",
+      "receipt_sha256": "dc676388cbb502aab38b4464659ea28968a52f9475f041c736826bc564f428ee"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part07.checked.json",
+      "receipt_sha256": "9e8b4b85129b14f17227940355b6e7b82caea01d9f6336faa181b088a4f21457"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part08.checked.json",
+      "receipt_sha256": "b03232f63bcacfac360b87b8fa543a9b5ff172a5b6badbc427ad975be4f27d20"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part09.checked.json",
+      "receipt_sha256": "902a677fc8ce082563fc517aaf2d425bab2041461f9f80b4071d270aca643079"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part10.checked.json",
+      "receipt_sha256": "b20c612967f48b9fae062bf978411ba0c76b854cbf49ef2081e970409be61d6b"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Part11.checked.json",
+      "receipt_sha256": "37e70dd0ccc7d380d88aa35716aae5f8181da4b008763518ca6f4aa3327b1ce6"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Row04.checked.json",
+      "receipt_sha256": "26797c25b42ec9a24a4c54f583c08d988e25eb1c5f30ac34c1365f132ec6464c"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part00.checked.json",
+      "receipt_sha256": "bc915ba37ef312a824b32c10523fc0be1377acb252c4790a855de919dd0c5c16"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part01.checked.json",
+      "receipt_sha256": "ef4508ab73c7dab15d0ad6574d8582e6c210e750d322f5c088e81cc611aac448"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part02.checked.json",
+      "receipt_sha256": "bd01e5cd976ec9ae948dec632206f4f52f22ba33483b492c934e7dddcb3d4c2f"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part03.checked.json",
+      "receipt_sha256": "90160f76410448142e1d67f08a1f4e0dbda97724f92a7268a3de7b763120ccb6"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part04.checked.json",
+      "receipt_sha256": "eebfdd5c12888c020e4dddd36b5324cd12c90d9fa0e49e9b9ac1cb82dcdfcb57"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part05.checked.json",
+      "receipt_sha256": "482e13a85cc8c0c1912f14131324e2a676266e5a62b2f1dd2384d5aee99c3859"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part06.checked.json",
+      "receipt_sha256": "e55127c21a734777a934148add23e5deb232a1728f65e8b76776ee8e035e93d9"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part07.checked.json",
+      "receipt_sha256": "a11e4004b0a8579d45405e2281688c894734e77166bb181872d85d182d7fa0e1"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part08.checked.json",
+      "receipt_sha256": "4596daf80899ee34d0ece46449b0b8ffd8437b82f342407c73c6552ee67f0c78"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part09.checked.json",
+      "receipt_sha256": "0f6c6fbd6166972d4af895ffa1e6c97d14c14fb126e9118212cf1b33ddb1c814"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part10.checked.json",
+      "receipt_sha256": "873147db364b1ea3dd4ac144a03d7fed623ee74c69fbf0450cbb78d089518eef"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Part11.checked.json",
+      "receipt_sha256": "1fe4f06cca649e293b3b008bff56344ba282f74ce295d531de37d2f6c854980c"
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Row05.checked.json",
+      "receipt_sha256": "f193622392f894f4e64e77afbe2c18906a1aca2fc66b8bceab0c0bec644d9afd"
+    }
+  ]
+}

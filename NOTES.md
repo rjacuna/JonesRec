@@ -7847,3 +7847,9 @@ products. It reuses Mathlib taylorEquiv and X_pow_dvd_iff. This provides
 an optional truncated-convolution interface, not a new concrete Divs
 certificate or an established speedup. The umbrella integrating color174,
 terminal12 fraction balances and pointwise Action also passes.
+
+Raw/normalized rows4 and5 have completed their bounded kernel checks and
+whole-row assemblies. Root verified all26 module records against current
+source, manifest and olean hashes and standard-only axiom audits. Whole-row
+coverage is now6/14; rows6–13 remain in the live serial guarded controller.
+The source-annihilation theorem is not inferred from coefficient agreement.
