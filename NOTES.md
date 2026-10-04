@@ -9017,3 +9017,28 @@ tokenb96469bb-e824-4fa2-a20b-7147776027e1. Root receipt is in
 out/mincert/8_11_A_prefix6_root_integration/integration.json. The theorem covers
 all169 capped Phi0 entries at cap6. Terminal Stage12 actual_orbit_window_division,
 full SysFacts, remaining orders and Ann are still open. Versions unchanged.
+
+### Accept actual saved M1 by polynomial cross multiplication (2026-10-04)
+
+Incident repair5 uses one abstract triple_fraction lemma, explicit factored
+nonzero denominators, and nine polynomial cross identities. Zero matrix entries
+simplify directly. This avoids inverse normalization and preserves the literal
+matrix and strict actual domain. Guarded session28475 exits0, token
+41cb47c4-8cb8-4940-b75c-78a8f5792feb. All three printed endpoints have only standard
+axioms. Source SHA9f47fd2e053e649df6735bca2e6b39e2be0f89e9d2f53984b7a0f032bd607232;
+accepted receipt out/qholo/811_saved_source_algebra_repair_root/gate5/incident.accepted.json.
+Both saved prerequisites are accepted. Whole W2 and Ann remain unproved.
+
+The first admitted product/state/readout sequence, consumer_gate2, was stopped
+by the default watchdog at 6532035496 bytes, exit86/token
+213b9843-b1d0-4221-95d5-9fc6f5ebe0d6, zero additional swap. It was still in Products'
+shifted_flux_alias, no state/readout phase ran, no final result exists. Frozen
+source/exporter/status evidence is in gate2_memory_stop; preserve it rather
+than increasing the cap. Consumer_gate3 changes the expansion to explicit
+simp-only circuit evaluation, separating needed numerator/denominator references.
+This reduces unrelated simplification and duplicate definitions. The changed
+sequence session43567 runs under the same default guard and is pending; its
+sources are unaccepted and excluded from umbrella. The prepared actual strict
+readout retains all sixteen coordinates, genuine old upper/lower fluxes and
+literal Boundary13 contributions; it remains only one W2 contribution.
+Versions remain Lean1.34.0/solver1.33.0.

@@ -1,0 +1,643 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.213b9843-b1d0-4221-95d5-9fc6f5ebe0d6.status.json
+{"phase": "K811Color2FirstAxisMovingPoleProducts811"}
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:24:27: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:24:29: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:24:31: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:25:29: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:25:31: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:25:33: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:36:27: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:36:29: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:36:31: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:37:29: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:37:31: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:37:33: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:45:29: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:49:29: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:75:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:105:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:60:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:65:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:70:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:80:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:85:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:90:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:95:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:100:49: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:110:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:115:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:120:50: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:75:41: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:105:41: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:129:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:134:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:139:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:144:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:165:30: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p11
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵1̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲1̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲_̲c̲h̲u̲n̲k̲1̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:165:80: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p11_chunk0
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵1̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲_̲c̲h̲u̲n̲k̲1̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:166:139: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵1̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲1̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲_̲c̲h̲u̲n̲k̲1̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:166:188: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5_chunk0
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵1̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲1̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲_̲c̲h̲u̲n̲k̲1̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:166:244: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C1.p5_chunk1
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵1̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵5̵_̵c̵h̵u̵n̵k̵1̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲1̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲5̲_̲c̲h̲u̲n̲k̲0̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:170:30: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C2.p12
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵N̵u̵m̵e̵r̵a̵t̵o̵r̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵1̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵1̵2̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵5̵_̵c̵h̵u̵n̵k̵0̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲N̲u̲m̲e̲r̲a̲t̲o̲r̲2̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲1̲2̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲5̲_̲c̲h̲u̲n̲k̲0̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:170:80: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C2.p12_chunk0
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵N̵u̵m̵e̵r̵a̵t̵o̵r̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵1̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵1̵2̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵5̵_̵c̵h̵u̵n̵k̵0̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲N̲u̲m̲e̲r̲a̲t̲o̲r̲2̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲1̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲5̲_̲c̲h̲u̲n̲k̲0̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:171:139: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C2.p5
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵1̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵1̵2̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵5̵_̵c̵h̵u̵n̵k̵0̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲2̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲1̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲1̲2̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲5̲_̲c̲h̲u̲n̲k̲0̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:171:188: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C2.p5_chunk0
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵1̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵1̵2̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵2̵.̵p̵5̵_̵c̵h̵u̵n̵k̵0̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲2̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲1̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲1̲2̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲2̲.̲p̲5̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:175:30: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedNumerator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:175:85: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedNumerator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0̵,̵K̵8̵11̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵1̵,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:175:147: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedNumerator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵2̵,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:175:209: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedNumerator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1̵1̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵3̵,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:175:271: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedNumerator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1̵1̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2̵2̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:175:333: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedNumerator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1̵1̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2̵2̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3̵3̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:175:395: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedNumerator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6_̵c̵h̵u̵n̵k̵6̵,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:175:457: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedNumerator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:175:519: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedNumerator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6̵6̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p1̵6_̵c̵h̵u̵n̵k̵7̵,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:176:583: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedDenominator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:176:637: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0
+
+Hint: Omit it from the simp argument list.
+  simp [̵s̵h̵i̵f̵t̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵3̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵4̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵6̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵1̵6̵_̵c̵h̵u̵n̵k̵7̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵0̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵3̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵4̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵6̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵7̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵8̵,̵e̵v̵a̵l̵]̵[̲s̲h̲i̲f̲t̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲,̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲1̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲1̲6̲_̲c̲h̲u̲n̲k̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲1̲6̲_̲c̲h̲u̲n̲k̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲1̲6̲_̲c̲h̲u̲n̲k̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲1̲6̲_̲c̲h̲u̲n̲k̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲1̲6̲_̲c̲h̲u̲n̲k̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲1̲6̲_̲c̲h̲u̲n̲k̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲1̲6̲_̲c̲h̲u̲n̲k̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲1̲6̲_̲c̲h̲u̲n̲k̲7̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲6̲_̲c̲h̲u̲n̲k̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲6̲_̲c̲h̲u̲n̲k̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲6̲_̲c̲h̲u̲n̲k̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲6̲_̲c̲h̲u̲n̲k̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲6̲_̲c̲h̲u̲n̲k̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲6̲_̲c̲h̲u̲n̲k̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲6̲_̲c̲h̲u̲n̲k̲7̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲3̲S̲p̲l̲i̲t̲.̲p̲6̲_̲c̲h̲u̲n̲k̲8̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:176:698: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedDenominator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵2̵,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:176:759: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedDenominator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1̵1̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵3̵,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:176:820: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedDenominator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1̵1̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2̵2̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:176:881: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedDenominator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1̵1̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2̵2̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3̵3̲,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:176:942: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedDenominator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6_̵c̵h̵u̵n̵k̵6̵,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:176:1003: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedDenominator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk6̵,̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵3̵S̵p̵l̵i̵t̵.̵p̵6̵_̵c̵h̵u̵n̵k̵7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk8, ̲eval]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean:176:1064: warning: This simp argument is unused:
+  K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk7
+
+Hint: Omit it from the simp argument list.
+  simp [shiftedDenominator3, ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk5,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p16_chunk7,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk0,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk1,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk2,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk3,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.p6_chunk4,
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Spli

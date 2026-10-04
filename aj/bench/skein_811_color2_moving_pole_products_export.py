@@ -72,8 +72,7 @@ def nonzero_lines(expression, definition, factor_recipe, indent="  "):
         product += f" * (factorValue v N X Y {index})^{exponent}"
         proof = f"(mul_ne_zero {proof} (pow_ne_zero {exponent} (hF {index})))"
     return [f"{indent}have he : {expression} = {product} := by",
-            f"{indent}  unfold {definition}" + (" factorValue" if factors else ""),
-            f"{indent}  ring",
+            f"{indent}  simp [{definition}" + (",factorValue" if factors else "") + "] <;> ring",
             f"{indent}rw [he]", f"{indent}exact {proof}"]
 
 
@@ -154,13 +153,14 @@ def main():
     for c in range(1, 4):
         ns, definitions, arrays = circuit_data(c)
         num, den = arrays[0][5], arrays[1][5]
-        deps = ",".join(ns + "." + d for d in dependencies(definitions, [num, den]))
+        num_deps = ",".join(ns + "." + d for d in dependencies(definitions, [num]))
+        den_deps = ",".join(ns + "." + d for d in dependencies(definitions, [den]))
         L += [
             f"  · change shiftedNumerator{c} v N X Y / shiftedDenominator{c} v N X Y =",
             f"      eval ![v,N,v^2*X,Y] {ns}.{num} / eval ![v,N,v^2*X,Y] {ns}.{den}",
             "    apply congrArg₂ (fun a b : K => a/b)",
-            f"    · simp [shiftedNumerator{c},{deps},eval]; ring",
-            f"    · simp [shiftedDenominator{c},{deps},eval]; ring",
+            f"    · simp only [shiftedNumerator{c},{num_deps},eval,Matrix.cons_val_zero,Matrix.cons_val_succ] <;> ring",
+            f"    · simp only [shiftedDenominator{c},{den_deps},eval,Matrix.cons_val_zero,Matrix.cons_val_succ] <;> ring",
         ]
     for i, target in [(0, "constant"), (1, "pole_coefficient")]:
         L += [
@@ -229,7 +229,7 @@ def main():
                       f"    change {lhs} = -(shiftedNumerator{j} v N X Y / shiftedDenominator{j} v N X Y) *",
                       f"      (numerator{j}{c} v N X Y / denominator{j}{c} v N X Y)",
                       "    apply neg_product_fraction _ _ _ _ _ _ ha hb hc",
-                      f"    simp [{refs},eval,shiftedNumerator{j},shiftedDenominator{j},numerator{j}{c},denominator{j}{c}]",
+                      f"    simp only [{refs},eval,Matrix.cons_val_zero,Matrix.cons_val_succ,shiftedNumerator{j},shiftedDenominator{j},numerator{j}{c},denominator{j}{c}]",
                       "    all_goals ring"]
             else:
                 i = r-6
@@ -248,13 +248,13 @@ def main():
                     L += [f"    have hc : ({bd}) ≠ 0 := by norm_num"]
                 else:
                     L += [f"    have hc : ({bd}) ≠ 0 := by",
-                          f"      have he : ({bd}) = {product} := by unfold factorValue; ring",
+                          f"      have he : ({bd}) = {product} := by simp [factorValue] <;> ring",
                           "      rw [he]", f"      exact {proof}"]
                 L += [
                       f"    change {lhs} = -(coefficientNumerator{i} v N Y / coefficientDenominator{i} v N Y) *",
                       f"      (({bn}) / ({bd}))",
                       "    apply neg_product_fraction _ _ _ _ _ _ ha hb hc",
-                      f"    simp [{refs},eval,coefficientNumerator{i},coefficientDenominator{i}]",
+                      f"    simp only [{refs},eval,Matrix.cons_val_zero,Matrix.cons_val_succ,coefficientNumerator{i},coefficientDenominator{i}]",
                       "    all_goals ring"]
     L += ["#print axioms shifted_flux_alias"] + [f"#print axioms original_terms{c}_alias" for c in range(1, 4)]
     L += ["end", f"end JonesRec.Skein.{NAME}"]

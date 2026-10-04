@@ -51,100 +51,90 @@ theorem denominator_nonzero (v N X Y : K)
   fin_cases i <;> fin_cases j
   · change denominator00 v N X Y ≠ 0
     have he : denominator00 v N X Y = (1 : K) * (factorValue v N X Y 3)^1 * (factorValue v N X Y 0)^1 := by
-      unfold denominator00 factorValue
-      ring
+      simp [denominator00,factorValue] <;> ring
     rw [he]
     exact (mul_ne_zero (mul_ne_zero (by norm_num : (1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 1 (hF 0)))
   · change denominator01 v N X Y ≠ 0
     have he : denominator01 v N X Y = (-1 : K) * (factorValue v N X Y 3)^1 * (factorValue v N X Y 4)^1 * (factorValue v N X Y 5)^1 * (factorValue v N X Y 6)^1 * (factorValue v N X Y 0)^1 := by
-      unfold denominator01 factorValue
-      ring
+      simp [denominator01,factorValue] <;> ring
     rw [he]
     exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num : (-1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 1 (hF 4))) (pow_ne_zero 1 (hF 5))) (pow_ne_zero 1 (hF 6))) (pow_ne_zero 1 (hF 0)))
   · change denominator02 v N X Y ≠ 0
     have he : denominator02 v N X Y = (1 : K) * (factorValue v N X Y 3)^1 * (factorValue v N X Y 4)^1 * (factorValue v N X Y 5)^1 * (factorValue v N X Y 6)^1 * (factorValue v N X Y 0)^1 := by
-      unfold denominator02 factorValue
-      ring
+      simp [denominator02,factorValue] <;> ring
     rw [he]
     exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num : (1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 1 (hF 4))) (pow_ne_zero 1 (hF 5))) (pow_ne_zero 1 (hF 6))) (pow_ne_zero 1 (hF 0)))
   · change denominator03 v N X Y ≠ 0
     have he : denominator03 v N X Y = (-1 : K) * (factorValue v N X Y 3)^1 * (factorValue v N X Y 4)^2 * (factorValue v N X Y 5)^2 * (factorValue v N X Y 6)^2 * (factorValue v N X Y 0)^1 := by
-      unfold denominator03 factorValue
-      ring
+      simp [denominator03,factorValue] <;> ring
     rw [he]
     exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num : (-1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 2 (hF 4))) (pow_ne_zero 2 (hF 5))) (pow_ne_zero 2 (hF 6))) (pow_ne_zero 1 (hF 0)))
   · change denominator10 v N X Y ≠ 0
     have he : denominator10 v N X Y = (1 : K) := by
-      unfold denominator10
-      ring
+      simp [denominator10] <;> ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator11 v N X Y ≠ 0
     have he : denominator11 v N X Y = (-1 : K) * (factorValue v N X Y 3)^1 * (factorValue v N X Y 4)^1 := by
-      unfold denominator11 factorValue
-      ring
+      simp [denominator11,factorValue] <;> ring
     rw [he]
     exact (mul_ne_zero (mul_ne_zero (by norm_num : (-1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 1 (hF 4)))
   · change denominator12 v N X Y ≠ 0
     have he : denominator12 v N X Y = (1 : K) := by
-      unfold denominator12
-      ring
+      simp [denominator12] <;> ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator13 v N X Y ≠ 0
     have he : denominator13 v N X Y = (1 : K) * (factorValue v N X Y 8)^2 * (factorValue v N X Y 9)^2 * (factorValue v N X Y 3)^1 * (factorValue v N X Y 4)^2 * (factorValue v N X Y 5)^1 * (factorValue v N X Y 6)^1 := by
-      unfold denominator13 factorValue
-      ring
+      simp [denominator13,factorValue] <;> ring
     rw [he]
     exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num : (1 : K) ≠ 0) (pow_ne_zero 2 (hF 8))) (pow_ne_zero 2 (hF 9))) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 2 (hF 4))) (pow_ne_zero 1 (hF 5))) (pow_ne_zero 1 (hF 6)))
   · change denominator20 v N X Y ≠ 0
     have he : denominator20 v N X Y = (1 : K) := by
-      unfold denominator20
-      ring
+      simp [denominator20] <;> ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator21 v N X Y ≠ 0
     have he : denominator21 v N X Y = (1 : K) := by
-      unfold denominator21
-      ring
+      simp [denominator21] <;> ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator22 v N X Y ≠ 0
     have he : denominator22 v N X Y = (1 : K) * (factorValue v N X Y 3)^1 * (factorValue v N X Y 4)^1 := by
-      unfold denominator22 factorValue
-      ring
+      simp [denominator22,factorValue] <;> ring
     rw [he]
     exact (mul_ne_zero (mul_ne_zero (by norm_num : (1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 1 (hF 4)))
   · change denominator23 v N X Y ≠ 0
     have he : denominator23 v N X Y = (1 : K) * (factorValue v N X Y 3)^1 * (factorValue v N X Y 4)^2 * (factorValue v N X Y 5)^1 * (factorValue v N X Y 6)^1 := by
-      unfold denominator23 factorValue
-      ring
+      simp [denominator23,factorValue] <;> ring
     rw [he]
     exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num : (1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 2 (hF 4))) (pow_ne_zero 1 (hF 5))) (pow_ne_zero 1 (hF 6)))
   · change denominator30 v N X Y ≠ 0
     have he : denominator30 v N X Y = (1 : K) := by
-      unfold denominator30
-      ring
+      simp [denominator30] <;> ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator31 v N X Y ≠ 0
     have he : denominator31 v N X Y = (1 : K) := by
-      unfold denominator31
-      ring
+      simp [denominator31] <;> ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator32 v N X Y ≠ 0
     have he : denominator32 v N X Y = (1 : K) := by
-      unfold denominator32
-      ring
+      simp [denominator32] <;> ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator33 v N X Y ≠ 0
     have he : denominator33 v N X Y = (-1 : K) * (factorValue v N X Y 8)^2 * (factorValue v N X Y 9)^2 * (factorValue v N X Y 3)^1 * (factorValue v N X Y 4)^2 := by
-      unfold denominator33 factorValue
-      ring
+      simp [denominator33,factorValue] <;> ring
     rw [he]
     exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num : (-1 : K) ≠ 0) (pow_ne_zero 2 (hF 8))) (pow_ne_zero 2 (hF 9))) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 2 (hF 4)))
+private theorem triple_fraction (a b c d e f x y : K)
+    (hb : b ≠ 0) (hd : d ≠ 0) (hf : f ≠ 0) (hy : y ≠ 0)
+    (hcross : x*(b*d*f) = (a*c*e)*y) :
+    x/y = a/b * (c/d) * (e/f) := by
+  rw [div_mul_div_comm,div_mul_div_comm]
+  exact (div_eq_div_iff hy (mul_ne_zero (mul_ne_zero hb hd) hf)).2 hcross
 theorem saved_incident_alias (v N X Y : K)
     (hF : ∀ r, factorValue v N X Y r ≠ 0) (hX : X ≠ 0)
     (hS : v^2-1 ≠ 0) (i j : Fin 4) :
@@ -162,116 +152,81 @@ theorem saved_incident_alias (v N X Y : K)
   fin_cases i <;> fin_cases j
   · have hd := denominator_nonzero v N X Y hF (0 : Fin 4) (0 : Fin 4)
     change denominator00 v N X Y ≠ 0 at hd
-    simp only [denominator00] at hd
-    simp [savedIncident,numerator,denominator,numerator00,denominator00,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
+    change numerator00 v N X Y / denominator00 v N X Y =
+      ((-N^2*X^2*(v^2-1)^4) / ((v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1))) * ((-v*(v^2*X-1)) / ((v^2-1)^2)) * ((-v*(v^2*X-1)*(v^2*X*Y-1)) / (X*(v^2-1)^2))
+    apply triple_fraction _ _ _ _ _ _ _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed) (pow_ne_zero 2 hS) (mul_ne_zero hX (pow_ne_zero 2 hS)) hd
+    unfold numerator00 denominator00
+    ring
   · have hd := denominator_nonzero v N X Y hF (0 : Fin 4) (1 : Fin 4)
     change denominator01 v N X Y ≠ 0 at hd
-    simp only [denominator01] at hd
-    simp [savedIncident,numerator,denominator,numerator01,denominator01,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
+    change numerator01 v N X Y / denominator01 v N X Y =
+      ((-N^2*X^2*(v^2-1)^4) / ((v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1))) * ((-v*(v^2*X-1)) / ((v^2-1)^2)) * ((-v^5*(v^2*N^2-1)*(v^2*N^2-X)*(v^2*N^2-Y)) / ((v^2-1)^2*(v^6*N^4-1)))
+    apply triple_fraction _ _ _ _ _ _ _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed) (pow_ne_zero 2 hS) (mul_ne_zero (pow_ne_zero 2 hS) hcolor) hd
+    unfold numerator01 denominator01
+    ring
   · have hd := denominator_nonzero v N X Y hF (0 : Fin 4) (2 : Fin 4)
     change denominator02 v N X Y ≠ 0 at hd
-    simp only [denominator02] at hd
-    simp [savedIncident,numerator,denominator,numerator02,denominator02,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
+    change numerator02 v N X Y / denominator02 v N X Y =
+      ((-N^2*X^2*(v^2-1)^4) / ((v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1))) * (((v^2*N^2-1)*(v^2*N^2-X)) / (N^2*X*v*(v^2-1)^2*(v^6*N^4-1))) * ((-v*(v^2*X-1)*(v^2*X*Y-1)) / (X*(v^2-1)^2))
+    apply triple_fraction _ _ _ _ _ _ _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed) (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)) hcolor) (mul_ne_zero hX (pow_ne_zero 2 hS)) hd
+    unfold numerator02 denominator02
+    ring
   · have hd := denominator_nonzero v N X Y hF (0 : Fin 4) (3 : Fin 4)
     change denominator03 v N X Y ≠ 0 at hd
-    simp only [denominator03] at hd
-    simp [savedIncident,numerator,denominator,numerator03,denominator03,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
-  · have hd := denominator_nonzero v N X Y hF (1 : Fin 4) (0 : Fin 4)
-    change denominator10 v N X Y ≠ 0 at hd
-    simp only [denominator10] at hd
-    simp [savedIncident,numerator,denominator,numerator10,denominator10,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
+    change numerator03 v N X Y / denominator03 v N X Y =
+      ((-N^2*X^2*(v^2-1)^4) / ((v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1))) * (((v^2*N^2-1)*(v^2*N^2-X)) / (N^2*X*v*(v^2-1)^2*(v^6*N^4-1))) * ((-v^5*(v^2*N^2-1)*(v^2*N^2-X)*(v^2*N^2-Y)) / ((v^2-1)^2*(v^6*N^4-1)))
+    apply triple_fraction _ _ _ _ _ _ _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed) (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)) hcolor) (mul_ne_zero (pow_ne_zero 2 hS) hcolor) hd
+    unfold numerator03 denominator03
+    ring
+  · simp [savedIncident,numerator,denominator,numerator10,denominator10,
+      firstMatrix,leaf,node,Holonomic.ChannelState811.upper,tailBits]
   · have hd := denominator_nonzero v N X Y hF (1 : Fin 4) (1 : Fin 4)
     change denominator11 v N X Y ≠ 0 at hd
-    simp only [denominator11] at hd
-    simp [savedIncident,numerator,denominator,numerator11,denominator11,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
-  · have hd := denominator_nonzero v N X Y hF (1 : Fin 4) (2 : Fin 4)
-    change denominator12 v N X Y ≠ 0 at hd
-    simp only [denominator12] at hd
-    simp [savedIncident,numerator,denominator,numerator12,denominator12,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
+    change numerator11 v N X Y / denominator11 v N X Y =
+      ((-N^2*X^2*(v^2-1)^4) / ((v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1))) * ((-v*(v^2*X-1)) / ((v^2-1)^2)) * (((v^2*N^2-X)*(v^4*N^2*X-1)) / (N^2*X*v*(v^2-1)^2))
+    apply triple_fraction _ _ _ _ _ _ _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed) (pow_ne_zero 2 hS) (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)) hd
+    unfold numerator11 denominator11
+    ring
+  · simp [savedIncident,numerator,denominator,numerator12,denominator12,
+      firstMatrix,leaf,node,Holonomic.ChannelState811.upper,tailBits]
   · have hd := denominator_nonzero v N X Y hF (1 : Fin 4) (3 : Fin 4)
     change denominator13 v N X Y ≠ 0 at hd
-    simp only [denominator13] at hd
-    simp [savedIncident,numerator,denominator,numerator13,denominator13,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
-  · have hd := denominator_nonzero v N X Y hF (2 : Fin 4) (0 : Fin 4)
-    change denominator20 v N X Y ≠ 0 at hd
-    simp only [denominator20] at hd
-    simp [savedIncident,numerator,denominator,numerator20,denominator20,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
-  · have hd := denominator_nonzero v N X Y hF (2 : Fin 4) (1 : Fin 4)
-    change denominator21 v N X Y ≠ 0 at hd
-    simp only [denominator21] at hd
-    simp [savedIncident,numerator,denominator,numerator21,denominator21,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
+    change numerator13 v N X Y / denominator13 v N X Y =
+      ((-N^2*X^2*(v^2-1)^4) / ((v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1))) * (((v^2*N^2-1)*(v^2*N^2-X)) / (N^2*X*v*(v^2-1)^2*(v^6*N^4-1))) * (((v^2*N^2-X)*(v^4*N^2*X-1)) / (N^2*X*v*(v^2-1)^2))
+    apply triple_fraction _ _ _ _ _ _ _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed) (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)) hcolor) (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)) hd
+    unfold numerator13 denominator13
+    ring
+  · simp [savedIncident,numerator,denominator,numerator20,denominator20,
+      firstMatrix,leaf,node,Holonomic.ChannelState811.upper,tailBits]
+  · simp [savedIncident,numerator,denominator,numerator21,denominator21,
+      firstMatrix,leaf,node,Holonomic.ChannelState811.upper,tailBits]
   · have hd := denominator_nonzero v N X Y hF (2 : Fin 4) (2 : Fin 4)
     change denominator22 v N X Y ≠ 0 at hd
-    simp only [denominator22] at hd
-    simp [savedIncident,numerator,denominator,numerator22,denominator22,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
+    change numerator22 v N X Y / denominator22 v N X Y =
+      ((-N^2*X^2*(v^2-1)^4) / ((v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1))) * (((v^2*N^2-X)*(v^4*N^2*X-1)) / (N^2*X*v*(v^2-1)^2)) * ((-v*(v^2*X-1)*(v^2*X*Y-1)) / (X*(v^2-1)^2))
+    apply triple_fraction _ _ _ _ _ _ _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed) (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)) (mul_ne_zero hX (pow_ne_zero 2 hS)) hd
+    unfold numerator22 denominator22
+    ring
   · have hd := denominator_nonzero v N X Y hF (2 : Fin 4) (3 : Fin 4)
     change denominator23 v N X Y ≠ 0 at hd
-    simp only [denominator23] at hd
-    simp [savedIncident,numerator,denominator,numerator23,denominator23,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
-  · have hd := denominator_nonzero v N X Y hF (3 : Fin 4) (0 : Fin 4)
-    change denominator30 v N X Y ≠ 0 at hd
-    simp only [denominator30] at hd
-    simp [savedIncident,numerator,denominator,numerator30,denominator30,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
-  · have hd := denominator_nonzero v N X Y hF (3 : Fin 4) (1 : Fin 4)
-    change denominator31 v N X Y ≠ 0 at hd
-    simp only [denominator31] at hd
-    simp [savedIncident,numerator,denominator,numerator31,denominator31,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
-  · have hd := denominator_nonzero v N X Y hF (3 : Fin 4) (2 : Fin 4)
-    change denominator32 v N X Y ≠ 0 at hd
-    simp only [denominator32] at hd
-    simp [savedIncident,numerator,denominator,numerator32,denominator32,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
+    change numerator23 v N X Y / denominator23 v N X Y =
+      ((-N^2*X^2*(v^2-1)^4) / ((v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1))) * (((v^2*N^2-X)*(v^4*N^2*X-1)) / (N^2*X*v*(v^2-1)^2)) * ((-v^5*(v^2*N^2-1)*(v^2*N^2-X)*(v^2*N^2-Y)) / ((v^2-1)^2*(v^6*N^4-1)))
+    apply triple_fraction _ _ _ _ _ _ _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed) (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)) (mul_ne_zero (pow_ne_zero 2 hS) hcolor) hd
+    unfold numerator23 denominator23
+    ring
+  · simp [savedIncident,numerator,denominator,numerator30,denominator30,
+      firstMatrix,leaf,node,Holonomic.ChannelState811.upper,tailBits]
+  · simp [savedIncident,numerator,denominator,numerator31,denominator31,
+      firstMatrix,leaf,node,Holonomic.ChannelState811.upper,tailBits]
+  · simp [savedIncident,numerator,denominator,numerator32,denominator32,
+      firstMatrix,leaf,node,Holonomic.ChannelState811.upper,tailBits]
   · have hd := denominator_nonzero v N X Y hF (3 : Fin 4) (3 : Fin 4)
     change denominator33 v N X Y ≠ 0 at hd
-    simp only [denominator33] at hd
-    simp [savedIncident,numerator,denominator,numerator33,denominator33,
-      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,
-      Holonomic.ChannelState811.upper,tailBits]
-    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)
+    change numerator33 v N X Y / denominator33 v N X Y =
+      ((-N^2*X^2*(v^2-1)^4) / ((v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1))) * (((v^2*N^2-X)*(v^4*N^2*X-1)) / (N^2*X*v*(v^2-1)^2)) * (((v^2*N^2-X)*(v^4*N^2*X-1)) / (N^2*X*v*(v^2-1)^2))
+    apply triple_fraction _ _ _ _ _ _ _ _ (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed) (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)) (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)) hd
+    unfold numerator33 denominator33
+    ring
 theorem actual_saved_incident (v : K) [Ore.QGeneric v] (n k1 k2 : ℕ)
     (h1 : k1 < n) (h2 : k2 ≤ n) (i j : Fin 4) :
     savedIncident v (v^n) ((v^k1)^2) ((v^k2)^2) i j =

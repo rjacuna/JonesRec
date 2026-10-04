@@ -1,0 +1,130 @@
+{
+  "schema": "811.actual.moving.pole.consumer.gate.v1",
+  "inputs": [
+    {
+      "path": "aj/bench/skein_811_color2_moving_pole_consumer_gate.py",
+      "bytes": 5214,
+      "sha256": "e52c8fdd8718244808415b9b68e137a17d957c22e52f0893692587df12226ad3"
+    },
+    {
+      "path": "aj/bench/skein_811_color2_moving_pole_products_export.py",
+      "bytes": 14777,
+      "sha256": "2870c33e1870e8af97c3944e157082aa257f9592b70b70fc600869e84f541c15"
+    },
+    {
+      "path": "aj/bench/skein_811_color2_saved_incident_export.py",
+      "bytes": 7621,
+      "sha256": "7d8b7c4f13e2adc6078b19fa2b9867c1b89cb92bae07bdc9d1d19ffbd9a29512"
+    },
+    {
+      "path": "aj/bench/skein_811_color2_saved_basis_export.py",
+      "bytes": 5315,
+      "sha256": "e57bd43f1d38bee6119dd1d563003b0b9a6c71ce24763873c6f231a3a19beecc"
+    },
+    {
+      "path": "aj/bench/certificate_811_w1_e0_binding.py",
+      "bytes": 4201,
+      "sha256": "76b6be842fdf5031ed1856c23312a3511440ac3dde4a2711f8bf2415b3f69138"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean",
+      "bytes": 76710,
+      "sha256": "62aed8946677c421211720e240c50c37b2739941eaad20d65ce6969e6ec0f074"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleStateBalance811.lean",
+      "bytes": 8833,
+      "sha256": "e53f9c0ce7fe2eb88d7622eed4ae600243cd76074ec1aa2a2a53040b4afbcf70"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleReadout811.lean",
+      "bytes": 4871,
+      "sha256": "dfe887d8f1b05231d5bcabfe113f27bd10643ae88dd6b57a78b347196954873f"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean",
+      "bytes": 4158,
+      "sha256": "b59fd795fe387b22805ee1c2565a2692a07922236d941359c6f55bec10edc525"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisSavedIncident811.lean",
+      "bytes": 21327,
+      "sha256": "a72b5cc21368aaa18a490a5ef3b72d6cea70fff882cd8c1489c8f7250762982c"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_color2_first_axis_moving_pole_bundle.json",
+      "bytes": 302178,
+      "sha256": "90f758921a08bd2895ad7765eaab4dcd63d9f759f05f9482563bbc867523a5b4"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_color2_first_axis_all_guard_factors.json",
+      "bytes": 211120,
+      "sha256": "8be5f424b369e12b3af67717967f9403a48f7d3bbcfde69db35b0785691d40ba"
+    }
+  ],
+  "prerequisites": [
+    {
+      "pid": 30081,
+      "observed_identity": "Sun Oct  4 20:11:42 2026     /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/drakezhard/Projects/JonesRec/aj/memory_guard.py --cwd /Users/drakezhard/Projects/JonesRec/lean -- python3 -c import subprocess,sys,json\\012commands=[['/usr/local/bin/sage','-python','/Users/drakezhard/Projects/JonesRec/aj/bench/certificate_811_w1_e0_binding.py'],['lake','env','lean','-o','.lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisSavedIncident811.olean','JonesRec/Skein/K811Color2FirstAxisSavedIncident811.lean']]\\012for command in commands:\\012 print(json.dumps({'command':command}),flush=True)\\012 result=subprocess.run(command)\\012 print(json.dumps({'exit_code':result.returncode}),flush=True)\\012 if result.returncode: sys.exit(result.returncode)\\012",
+      "session_id": 32059,
+      "log": "/tmp/811_w1_binding_saved_incident_gate2_a72b5cc21368aaa1.log",
+      "olean": "lean/.lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisSavedIncident811.olean",
+      "endpoints": [
+        "JonesRec.Skein.K811Color2FirstAxisSavedIncident811.denominator_nonzero",
+        "JonesRec.Skein.K811Color2FirstAxisSavedIncident811.saved_incident_alias",
+        "JonesRec.Skein.K811Color2FirstAxisSavedIncident811.actual_saved_incident"
+      ]
+    },
+    {
+      "pid": 27743,
+      "observed_identity": "Sun Oct  4 20:06:08 2026     /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/drakezhard/Projects/JonesRec/aj/memory_guard.py --cwd /Users/drakezhard/Projects/JonesRec/lean -- lake env lean -o .lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisSavedBasis811.olean JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean",
+      "session_id": 72378,
+      "log": "/tmp/811_saved_basis_gate2_b59fd795fe387b22.log",
+      "olean": "lean/.lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisSavedBasis811.olean",
+      "endpoints": [
+        "JonesRec.Skein.K811Color2FirstAxisSavedBasis811.saved_basis_alias",
+        "JonesRec.Skein.K811Color2FirstAxisSavedBasis811.actual_saved_basis",
+        "JonesRec.Skein.K811Color2FirstAxisSavedBasis811.actual_saved_basis_state"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "module": "K811Color2FirstAxisMovingPoleProducts811",
+      "source": "JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean",
+      "olean": ".lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.olean",
+      "endpoints": [
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleProducts811.shifted_flux_alias",
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleProducts811.original_terms1_alias",
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleProducts811.original_terms2_alias",
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleProducts811.original_terms3_alias"
+      ]
+    },
+    {
+      "module": "K811Color2FirstAxisMovingPoleStateBalance811",
+      "source": "JonesRec/Skein/K811Color2FirstAxisMovingPoleStateBalance811.lean",
+      "olean": ".lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleStateBalance811.olean",
+      "endpoints": [
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleStateBalance811.actual_coefficient_balance",
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleStateBalance811.actual_saved_flux_difference",
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleStateBalance811.actual_state_balance",
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleStateBalance811.actual_strict_finite_balance"
+      ]
+    },
+    {
+      "module": "K811Color2FirstAxisMovingPoleReadout811",
+      "source": "JonesRec/Skein/K811Color2FirstAxisMovingPoleReadout811.lean",
+      "olean": ".lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleReadout811.olean",
+      "endpoints": [
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleReadout811.actual_sum_first_states",
+        "JonesRec.Skein.K811Color2FirstAxisMovingPoleReadout811.actual_strict_moving_pole_readout"
+      ]
+    }
+  ],
+  "log": "out/qholo/811_color2_moving_pole_consumer_root/consumer_gate1.log",
+  "output": "out/qholo/811_color2_moving_pole_consumer_root/consumer_gate1_result.json",
+  "whole_W2_readout_proved": false,
+  "ann_all_proved": false,
+  "root_acceptance_pending": true,
+  "default_shared_guard_required": true
+}

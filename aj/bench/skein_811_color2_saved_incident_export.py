@@ -91,10 +91,16 @@ def main():
             lines += [
                 f"  · change denominator{i}{j} v N X Y ≠ 0",
                 f"    have he : denominator{i}{j} v N X Y = {product} := by",
-                f"      unfold denominator{i}{j}" + (" factorValue" if factors else ""), "      ring",
+                f"      simp [denominator{i}{j}" + (",factorValue" if factors else "") + "] <;> ring",
                 "    rw [he]", f"    exact {proof}",
             ]
     lines += [
+        "private theorem triple_fraction (a b c d e f x y : K)",
+        "    (hb : b ≠ 0) (hd : d ≠ 0) (hf : f ≠ 0) (hy : y ≠ 0)",
+        "    (hcross : x*(b*d*f) = (a*c*e)*y) :",
+        "    x/y = a/b * (c/d) * (e/f) := by",
+        "  rw [div_mul_div_comm,div_mul_div_comm]",
+        "  exact (div_eq_div_iff hy (mul_ne_zero (mul_ne_zero hb hd) hf)).2 hcross",
         "theorem saved_incident_alias (v N X Y : K)",
         "    (hF : ∀ r, factorValue v N X Y r ≠ 0) (hX : X ≠ 0)",
         "    (hS : v^2-1 ≠ 0) (i j : Fin 4) :",
@@ -109,16 +115,39 @@ def main():
         "    rw [he]", "    exact mul_ne_zero (hF 5) (hF 6)",
         "  fin_cases i <;> fin_cases j",
     ]
+    index_num = "-N^2*X^2*(v^2-1)^4"
+    index_den = "(v^2*X-1)^2*(N^2-X)*(v^4*N^2*X-1)"
+    index_ne = "mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hself) hinterior) hmixed"
+    leaf_den = "N^2*X*v*(v^2-1)^2"
+    leaf_ne = "mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hN) hX) hv) (pow_ne_zero 2 hS)"
+    leaf_entries = {
+        (0,0): ("-v*(v^2*X-1)", "(v^2-1)^2", "pow_ne_zero 2 hS"),
+        (0,1): ("(v^2*N^2-1)*(v^2*N^2-X)", leaf_den+"*(v^6*N^4-1)", f"mul_ne_zero ({leaf_ne}) hcolor"),
+        (1,1): ("(v^2*N^2-X)*(v^4*N^2*X-1)", leaf_den, leaf_ne),
+    }
+    node_entries = {
+        (0,0): ("-v*(v^2*X-1)*(v^2*X*Y-1)", "X*(v^2-1)^2", "mul_ne_zero hX (pow_ne_zero 2 hS)"),
+        (0,1): ("-v^5*(v^2*N^2-1)*(v^2*N^2-X)*(v^2*N^2-Y)", "(v^2-1)^2*(v^6*N^4-1)", "mul_ne_zero (pow_ne_zero 2 hS) hcolor"),
+        (1,1): ("(v^2*N^2-X)*(v^4*N^2*X-1)", leaf_den, leaf_ne),
+    }
     for i in range(4):
         for j in range(4):
+            leaf_entry = leaf_entries.get((i//2,j//2))
+            node_entry = node_entries.get((i%2,j%2))
+            if leaf_entry is None or node_entry is None:
+                lines += [f"  · simp [savedIncident,numerator,denominator,numerator{i}{j},denominator{i}{j},",
+                          "      firstMatrix,leaf,node,Holonomic.ChannelState811.upper,tailBits]"]
+                continue
+            cn, cd, cne = leaf_entry
+            en, ed, ene = node_entry
             lines += [
                 f"  · have hd := denominator_nonzero v N X Y hF ({i} : Fin 4) ({j} : Fin 4)",
                 f"    change denominator{i}{j} v N X Y ≠ 0 at hd",
-                f"    simp only [denominator{i}{j}] at hd",
-                f"    simp [savedIncident,numerator,denominator,numerator{i}{j},denominator{i}{j},",
-                "      firstMatrix,leaf,node,Holonomic.ThirdSourceIndex811.indexFactor,",
-                "      Holonomic.ChannelState811.upper,tailBits]",
-                "    all_goals (field_simp [hd,hv,hN,hX,hS,hmixed,hself,hinterior,hcolor] <;> ring)",
+                f"    change numerator{i}{j} v N X Y / denominator{i}{j} v N X Y =",
+                f"      (({index_num}) / ({index_den})) * (({cn}) / ({cd})) * (({en}) / ({ed}))",
+                f"    apply triple_fraction _ _ _ _ _ _ _ _ ({index_ne}) ({cne}) ({ene}) hd",
+                f"    unfold numerator{i}{j} denominator{i}{j}",
+                "    ring",
             ]
     lines += [
         "theorem actual_saved_incident (v : K) [Ore.QGeneric v] (n k1 k2 : ℕ)",
