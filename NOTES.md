@@ -10819,3 +10819,22 @@ vanishing nor this extraction is a proof of residue cancellation. Guarded
 second_residue_gate2 compiled, standard axioms only. Gate1 expanded inverses
 before matching guards; controlled unfolding repaired it. No color checks.
 W2, target closure, Ann and full minimality remain open.
+
+## Endpoint residue calculation and kernel-proved sparsity
+
+Exact QQ(v,N) arithmetic in certificate_811_head_residue_exact.py gives zero
+for all eleven coordinates of futureRow vecMul core at Y=v^2*N^2. The script
+reads original first-axis and rank-four polynomial recipes; it assembles the
+endpoint direct rows explicitly. This is an untrusted derivation, not a Lean
+proof of all eleven cancellations. Gate2 reports all zeros; gate3 also prints
+factored future and rank-four rows. Gate1 only failed printing factor(0).
+
+K811Color2MovingPoleSecondEndpointZeros811 DOES kernel-prove ten original
+canceled rank-four entries vanish at that endpoint, by their polynomial
+numerators. core_endpoint_sparse consumes them and the actual direct/child
+definitions: every matrix entry outside columns 0,4,6 is zero, without any
+nonzero assumptions. Thus only three scalar contraction cancellations remain.
+Guarded endpoint_zeros_gate3 compiled with standard axioms only. Gate2 needed
+qualification of the two distinct coefficientMatrix definitions. No color
+checks. Do not claim full residue cancellation until columns 0,4,6 are proved;
+W2, closure, Ann and full minimality remain open.

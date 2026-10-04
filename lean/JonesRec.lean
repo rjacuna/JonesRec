@@ -1113,3 +1113,5 @@ import JonesRec.Skein.K811Color2MovingPoleSecondHead811
 import JonesRec.Skein.K811Color2MovingPoleSecondHeadBoundary811
 
 import JonesRec.Skein.K811Color2MovingPoleSecondResidue811
+
+import JonesRec.Skein.K811Color2MovingPoleSecondEndpointZeros811
