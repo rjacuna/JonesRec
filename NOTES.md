@@ -10727,3 +10727,23 @@ Direct umbrella_gate2 is blocked by the unrelated missing compiled import
 Skein/FusionCouponCanonical.olean. Thus this checkpoint claims the new module
 passed and its source is umbrella-imported, not a successful full umbrella
 build. No unrelated missing dependencies were rebuilt to inflate this gate.
+
+## General second-axis tail splits; off-diagonal future pole canceled
+
+K811Color2MovingPoleSecondTail811 proves the exact four-tail column sums:
+columns 0/1 are the head entry a, while 2/3 are b+nodeD. actual_raised_split
+extracts the already proved simplifiedRaised born row from the latter pair
+on every k<=n, including the terminal. actual_divided_cross cancels the
+shifted future pole from dividedShift*b with actual QGeneric guards;
+actual_cross_row contracts this identity with the retained core. The resulting
+reducedCrossFactor has no normalizationPoint-Y denominator. These are actual
+rational identities, not sampled evidence or a presumed source relation.
+
+The head pair still has its different scalar factor. This checkpoint does
+not remove that pole or bind the remaining row to the source1319 layout.
+That reduction, the second-created boundary, W2, closure, Ann and full
+minimality remain open. Guarded second_tail_gate4 compiled the module and
+printed only standard axioms. Earlier gates needed ordinary Fin-vector simp
+and explicit ring normalization of a negated fraction. No searches or Jones
+color checks. Umbrella import added; the earlier unrelated missing compiled
+FusionCouponCanonical dependency still prevents claiming a full umbrella pass.

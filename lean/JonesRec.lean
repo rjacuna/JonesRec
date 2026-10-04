@@ -1103,3 +1103,5 @@ import JonesRec.Skein.K811Color2MovingPoleSecondRow811
 import JonesRec.Skein.K811Color2MovingPoleSecondTransport811
 
 import JonesRec.Skein.K811Color2MovingPoleSecondFinite811
+
+import JonesRec.Skein.K811Color2MovingPoleSecondTail811

@@ -1,0 +1,25 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9388b9c2-d05f-43ff-9e71-766e4f8801e6.status.json
+JonesRec/Skein/K811Color2MovingPoleSecondTail811.lean:97:23: warning: This simp argument is unused:
+  mul_neg
+
+Hint: Omit it from the simp argument list.
+  simp [dividedShift, ̲crossFactor, ̲ThirdSourceIndex811.nodeFlat,
+  ̵  ̵ ̵ ̵ChannelState811.upper,
+  ̲ ̲ ̲ ̲ ̲Matrix.cons_val_zero, ̲Matrix.cons_val_one,
+      K811Color2MovingPoleBornPartialFractions811.futurePoint, ̲he,
+  ̵  ̵ ̵ ̵reducedCrossFactor,m̵u̵l̵_̵ ̲neg,̵n̵e̵g̵_mul,
+  ̲ ̲ ̲ ̲ ̲mul_div_assoc] at hc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Skein.K811Color2MovingPoleSecondTail811.actual_cross_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondTail811.actual_divided_cross' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondTail811.tail_column_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondTail811.actual_raised_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
