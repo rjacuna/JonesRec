@@ -1,0 +1,22 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9581cfc0-a13e-4f80-b935-cd222d32f464.status.json
+JonesRec/Holonomic/PhysicalSecondClass12QuotientBinding811.lean:38:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/PhysicalSecondClass12QuotientBinding811.lean:38:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/PhysicalSecondClass12QuotientBinding811.lean:45:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/PhysicalSecondClass12QuotientBinding811.lean:45:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/PhysicalSecondClass12QuotientBinding811.lean:52:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/PhysicalSecondClass12QuotientBinding811.lean:52:14: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.PhysicalSecondClass12QuotientBinding811.actual_quotient_terms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
