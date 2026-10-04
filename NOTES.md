@@ -9602,3 +9602,20 @@ supplied when assembling full InteriorCoefficient. Other15 classes and the
 terminal balances remain. Updated module checked standalone (already imported
 by the umbrella); no unchanged dependency rebuild was needed. Colors deferred,
 versions unchanged, whole W2/Ann/minimality open.
+
+
+### Full local balances for classes00 and24
+
+PhysicalSecondFluxZeroClasses811 proves originalPrimitiveRow zeros and
+selected-matrix column zeros at 0,1,16,17,24,25,36,37. sparse_contraction
+reduces the complete44 flux row to its original32 supported rows for ANY
+matrix. actual_transport_zero consumes actual_selected_matrix_at to prove
+the actual shifted flux contraction vanishes at strict k2<n. Combining this
+with the complete quotient-vector results gives actual_local_balance with
+all original incoming, moment, shifted-matrix-flux and old-flux terms.
+This closes the actual local scalar balance for eight columns, not just
+incoming/moment equality. Five endpoints pass guarded balance_gate2 with
+standard axioms; balance_gate1's tactic choice was replaced with explicit
+class cases. Other15 classes and terminal balances remain; standalone module
+checked, umbrella integration pending. Whole W2/Ann/minimality open; colors
+deferred and versions unchanged.

@@ -1,0 +1,55 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.da58c2a9-6030-4782-920d-1577f2a61c0a.status.json
+JonesRec/Holonomic/PhysicalSecondFluxZeroClasses811.lean:53:80: error: unsolved goals
+K : Type u_1
+inst✝² : Field K
+inst✝¹ : Algebra ℚ K
+v : K
+inst✝ : Ore.QGeneric v
+hv : Transcendental ℚ v
+n k2 k3 : ℕ
+hk : k2 < n
+⊢ False
+JonesRec/Holonomic/PhysicalSecondFluxZeroClasses811.lean:53:80: error: unsolved goals
+K : Type u_1
+inst✝² : Field K
+inst✝¹ : Algebra ℚ K
+v : K
+inst✝ : Ore.QGeneric v
+hv : Transcendental ℚ v
+n k2 k3 : ℕ
+hk : k2 < n
+⊢ False
+JonesRec/Holonomic/PhysicalSecondFluxZeroClasses811.lean:53:80: error: unsolved goals
+K : Type u_1
+inst✝² : Field K
+inst✝¹ : Algebra ℚ K
+v : K
+inst✝ : Ore.QGeneric v
+hv : Transcendental ℚ v
+n k2 k3 : ℕ
+hk : k2 < n
+⊢ False
+JonesRec/Holonomic/PhysicalSecondFluxZeroClasses811.lean:53:80: error: unsolved goals
+K : Type u_1
+inst✝² : Field K
+inst✝¹ : Algebra ℚ K
+v : K
+inst✝ : Ore.QGeneric v
+hv : Transcendental ℚ v
+n k2 k3 : ℕ
+hk : k2 < n
+⊢ False
+'JonesRec.Holonomic.PhysicalSecondFluxZeroClasses811.actual_local_balance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondFluxZeroClasses811.primitive_zero' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondFluxZeroClasses811.selected_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondFluxZeroClasses811.sparse_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondFluxZeroClasses811.actual_transport_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
