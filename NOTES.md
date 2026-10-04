@@ -9965,3 +9965,14 @@ to selected rows02/22 column22. Guarded primitive_gate1 and matrix_gate1
 exit0, standard axioms only. Full balance assembly remains; standalone
 checked, not yet integrated. Coverage30/44; W2/closure/Ann/minimality open.
 Colors deferred, versions unchanged.
+
+
+### Full class22 actual balances completed
+
+PhysicalSecondClass22Binding811 proves complete source balances at22/23
+from the full quotient and actual serialized flux contraction. Guarded
+complete_gate1 and umbrella_gate1 exit0; both endpoints standard axioms
+only, no Ann assumption. All dependencies integrated. Coverage32/44 across
+eleven classes00/02/04/06/08/10/12/14/18/22/24; six classes and twelve terminal
+balances remain. Whole W2, symbolic closure, Ann and minimality open.
+Colors deferred, versions unchanged.
