@@ -1,0 +1,52 @@
+{
+  "records": [
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C9/SourceBindings.lean",
+        "sha256": "cac82fb030b801a859e495d5882b6f34d21b012d0a7b69bbb5983e5d55ce28c1"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C9/SourceBindings.olean",
+        "sha256": "f9903f3b7d055679a7e713b6908a2711e8090f963f5c5ac93e95f71c0a452b26"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C9_actual_root/SourceBindings.log",
+        "sha256": "11ed3697ee613e14b63fbc8f7d592dea5807ac8698db6c5bf2a817a5aaa62c9e"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C9/ActualCoefficient.lean",
+        "sha256": "584830eba14977935ee2f5f7b5ed7349bb236a4db4ace718c884d1f4bdce4f52"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C9/ActualCoefficient.olean",
+        "sha256": "635d01f751e946ca5ebd1e62bb2a00415c2ce9b657e264213ada08edb440c15c"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C9_actual_root/ActualCoefficient.log",
+        "sha256": "7e38be14ac1dc82df2deab36f6474532997d814404946e7fd671977ea0c3bec6"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceTensorUnit17Column9Actual811.lean",
+        "sha256": "74090de82e80e937adad654af11b63b80757bae80b9042ea70e3f58da5e1abfb"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit17Column9Actual811.olean",
+        "sha256": "22369830666cc231c3f3c4263126acaab070d590ca6927c7300636cfc846d2b6"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C9_actual_root/ThirdSourceTensorUnit17Column9Actual811.log",
+        "sha256": "129bdba33ac7ed0ff03c1236dc73284b2deb94e40a9d01bff34bf373dd11f41c"
+      }
+    }
+  ],
+  "guarded_checks_passed": true,
+  "actual_shared_column9_proved": true,
+  "whole_source_relation_proved": false,
+  "ann_all_proved": false,
+  "umbrella_passed": true,
+  "umbrella_log_sha256": "2c176a6507b8cce0570e40358da989b49da045e50aedb634146e76d7cc5cadeb"
+}

@@ -1,0 +1,10 @@
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight1313Structure811.lean:12:39: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵o̵r̵e̵W̵e̵i̵g̵h̵t̵,̵c̵o̵r̵e̵P̵r̵o̵d̵u̵c̵t̵,̵h̵r̵,̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵]̵[̲c̲o̲r̲e̲W̲e̲i̲g̲h̲t̲,̲ ̲c̲o̲r̲e̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲h̲r̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight1313Structure811.canonical1313' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

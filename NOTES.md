@@ -1,5 +1,23 @@
 # Notes
 
+## Shared Unit17 column9 and remaining C13 source weights checked (2026-10-04)
+
+The actual Unit17 shared recipe now vanishes at column9, with all six actual
+source fractions and the original regularity guards. Root verified50 source,
+compiled-file, packet and log pins, including all7 reusable R18C9 packed leaves;
+its imported source closure has no unaccounted untracked modules. Three new
+Unit17 modules and umbrella passed under the shared guard. Complete odd columns
+are now1,3,5,7,9,11 (all11even already checked);13,15,17,19,21 remain.
+
+C13 actual row1 follows from the exact coefficient6/coefficient11 color-factor
+ratio, and actual row13 follows from isolated scalar cancellation plus a shallow
+source-matrix projection. Together with row9, all three zero-source rational
+formulas for C13 are checked. Full C13 coefficient assembly is still open.
+Pins/logs: `unit17_C9_actual_root` and `C13_remaining_weights_root` under
+`out/holonomic_source/parallel_811`. No full source relation, AnnAll or whole
+minimality is claimed; concrete Jones colors remain deferred.
+
+
 ## C13 actual source entry (9,13) closed (2026-10-04)
 
 `ThirdSourceTensorUnitWeight913Binding811.actual_weight913` now proves the

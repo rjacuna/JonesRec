@@ -872,3 +872,6 @@ import JonesRec.Holonomic.ThirdSourceTensorUnitWeight13Structure811
 import JonesRec.Holonomic.ThirdSourceTensorUnitWeight913Binding811
 import JonesRec.Ore.Check.K811.CoverageOrder3.Actual
 import JonesRec.Ore.Check.K811.CoverageOrder3.Choices
+
+import JonesRec.Holonomic.ThirdSourceTensorUnit17Column9Actual811
+import JonesRec.Holonomic.ThirdSourceTensorUnitWeight113Binding811

@@ -1,0 +1,57 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.996663f4-edee-4c90-9075-f70526971435.status.json
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:52:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:52:120: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:55:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:55:120: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:58:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:58:120: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:61:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:61:120: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:64:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:64:120: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:67:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:67:120: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:70:20: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/Fractions.lean:70:131: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C9.Fractions.denominator_identities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C9.Fractions.numerator_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C9.Fractions.denominator_factor' depends on axioms: [propext,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C9.Fractions.denominator_ne_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C9.Fractions.fraction_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
