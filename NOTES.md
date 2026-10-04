@@ -10393,3 +10393,21 @@ Guarded weighted_born_common_gate5 and umbrella_gate1 passed with standard
 axioms only. Repairs corrected power_difference_ne namespace and explicit
 Fin5/vector evaluation in the born55 consumer. Module umbrella-integrated;
 versions unchanged, colors deferred, original memory limits retained.
+
+
+### Genuine born child contribution embedded in fixed source1319
+
+K811Color2MovingPoleBornChild811.actual_child_sum proves that the finite
+sum of common*childCoefficient*born3Source10 is the explicit childRow55
+supported at slots10 and32. actual_retained_face peels this completed part
+from retainedRow, keeping the remaining common*v*retainedCoefficient row.
+actual_child_source embeds the contribution in the original five-block
+source1319 for arbitrary frame/future profiles (zero entries in their blocks).
+The corresponding full-source positions are1252 and1274. It does not claim
+to identify the entire saved W2 row or remove any remaining source term.
+
+Guarded weighted_born_child_gate3 and umbrella_gate1 passed, standard axioms
+only. Repairs made the Fin5xFin11 slot equalities explicit and used the
+proved append contraction four times; no exhaustive color checks performed.
+Remaining retained/lower row products and terminal weightedPrefix still
+need reduction, then full W2, closure and Ann/minimality. Versions unchanged.
