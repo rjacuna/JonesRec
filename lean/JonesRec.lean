@@ -1027,3 +1027,5 @@ import JonesRec.Holonomic.PhysicalSecondFluxZeroClasses811
 import JonesRec.Holonomic.PhysicalSecondClass04Binding811
 
 import JonesRec.Holonomic.PhysicalSecondClass02Binding811
+
+import JonesRec.Holonomic.PhysicalSecondClass06Binding811

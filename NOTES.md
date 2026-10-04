@@ -9747,3 +9747,18 @@ endpoints use standard axioms only. No Ann or extra regularity premise.
 Quotient contraction and full class06 balance remain; standalone checked,
 not umbrella integrated yet. Full completed coverage remains14/44. Whole
 W2, closure, Ann and minimality remain open; colors deferred, versions unchanged.
+
+
+### Full class06 actual balances completed
+
+Class06QuotientBinding811 contracts the full saved130 quotient at column6
+and binds its three leaves and shapes. Class06Binding811 proves full actual
+balances for columns6/7, consuming the original arithmetic and serialized
+flux contraction. Guarded quotient_gate1, complete_gate3 and umbrella_gate1
+exit0; endpoints have standard axioms only. Earlier gates caught copied
+column indices and the missing transcendence argument required by class06;
+both corrected, no hypotheses added beyond the existing transcendence
+parameter. All dependencies umbrella integrated. Coverage now16/44 across
+five classes00/02/04/06/24; twelve classes and twelve terminal balances remain.
+Whole W2, target closure, Ann and minimality remain open. Colors deferred;
+versions unchanged.
