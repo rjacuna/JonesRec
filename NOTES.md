@@ -10971,3 +10971,26 @@ products; the eleven-factor inventory alone is not that proof. Exported
 selected-row and primitive coefficient bindings are likewise still open.
 No new source-law assumption, primitive search, color check or source dimension
 was introduced. W2/closure/Ann/full minimality remain open.
+
+## 2026-10-05: Concrete second projection data and actual finite correction
+
+Exported all 306 rational coefficients in thirteen Lean batches, with 93
+factored denominator definitions. All batches, denominator nonvanishing lemmas,
+and root assembly passed scoped guarded Lean checks. The independent generated
+Lean readback reproduced all 306 exact rational coefficients. This validates
+export fidelity externally; it does not prove the projection identities.
+Denominators are defined directly as guarded factor products, avoiding a
+separate equality to an expanded denominator representation.
+
+SecondProjectionFinite811.actual_finite assembles the actual finite correction
+from the exported linear and reciprocal rows. Its upper and lower rows are
+defined using the canonical canceled source products and primitive values.
+Thus this theorem needs no reconstructed boundary identity, source-zero premise,
+or annihilation assumption. It retains both endpoints, including n=0. The
+exported lower/upper coefficient banks remain available but are not used as
+unproved replacements for these canonical boundaries.
+
+Still required: kernel equality of the full physical row to the selected130
+row plus this correction, subsequent boundary integration and complete physical
+source action, symbolic target closure, annihilation, and full minimality.
+No Jones color verification performed; full umbrella build not claimed.

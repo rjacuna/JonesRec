@@ -1,0 +1,21 @@
+{
+  "status": "generated_lean_coefficients_read_back_exactly",
+  "entries": 306,
+  "denominators": 93,
+  "batch_sha256": {
+    "Batch0.lean": "c3b943ebd1dbf347f920d867b68b317b99a5bb4c88f37e550f7eaf33687d85af",
+    "Batch1.lean": "ed10f48fbca22022ec71384f8e6417f94fc6209807da4d16f1e22b638db088ae",
+    "Batch10.lean": "ea0869195c98e9879bb57e52792435fa8857a91bab49db5fb3037f56457018ab",
+    "Batch11.lean": "f306fd484e809cf11ed1676f9f882df2e3c4c758ac4e7ae712e407dcfbbd542f",
+    "Batch12.lean": "4fab06ed0d047064082de0021c62217c7c06e09cf218e020e1074f8c88ee6a4b",
+    "Batch2.lean": "61ed77a2e65c16229f82c0ab266e8d321ce8709712c02afb3d1e5a107e27f956",
+    "Batch3.lean": "a64e5d97b3eb9a5b80236cb8bf16efb8623651f309ebc39dc33deccf78982cc4",
+    "Batch4.lean": "4bc29e7b268bf15dac1c85d49b07066303e4e40c204ded502ec75907e88d0c5a",
+    "Batch5.lean": "e1d78348f2db38c831c36aca67b0df4a889e15e4b11c3446f455c4759b6f3bb3",
+    "Batch6.lean": "c36866b46f0731fbd16c67602dd6ba54946b54c5bcc71b248f2c3a4714f9680c",
+    "Batch7.lean": "e49fdb94159fed3bed46c3d831afaef45e106af90841775ef429ba7d5223187e",
+    "Batch8.lean": "6238bba85c925b093b97553e1f96841a118a45c3e224133ea37fc976ee6cd3fe",
+    "Batch9.lean": "68ecda62c200ec014ce11b0c3b4673818a7d3043ccafcb8c0fc54533e71d0ccc"
+  },
+  "kernel_identity_binding": false
+}

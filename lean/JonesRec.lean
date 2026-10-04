@@ -1125,3 +1125,5 @@ import JonesRec.Skein.K811Color2MovingPoleSecondCrossChart811
 import JonesRec.Skein.K811Color2MovingPoleSecondFourChart811
 
 import JonesRec.Skein.K811Color2MovingPoleSecondProjectionGuards811
+
+import JonesRec.Skein.K811Color2MovingPoleSecondProjectionFinite811
