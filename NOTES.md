@@ -10747,3 +10747,21 @@ printed only standard axioms. Earlier gates needed ordinary Fin-vector simp
 and explicit ring normalization of a negated fraction. No searches or Jones
 color checks. Umbrella import added; the earlier unrelated missing compiled
 FusionCouponCanonical dependency still prevents claiming a full umbrella pass.
+
+## Actual next-color readout consumes second-axis finite and tail reductions
+
+K811Color2MovingPoleSecondReadout811.actual_next_readout now combines the
+physical coupled-coordinate2 theorem with the completed born face and the
+finite second-axis reduction. reducedRemaining44 consumes the two-tail-class
+split and actual_cross_row cancellation; actual_reduced_box substitutes it
+at every summation index and at the upper boundary. The next-color physical
+sum is therefore expressed in reducedBox, the existing completeRow1319 born
+readout and all actual second-created faces, including the corner exactly
+once. There are no certificate, source-zero or Ann assumptions.
+
+This is a consumer of the preceding proofs, not a claim that reducedBox is
+yet a fixed source1319 row. Its head term, remaining shape integration and
+second-created weighted prefix still need reduction. W2/closure/Ann/full
+minimality remain open. Guarded second_readout_gate1 compiled successfully,
+standard axioms only. No color checks or experiments; full umbrella build
+remains subject to the previously recorded missing compiled dependency.
