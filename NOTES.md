@@ -9683,3 +9683,15 @@ node fixed it. Matrix leaves and quotient shape terms still need binding to
 complete class02's nonzero-flux balance. Standalone module checked; umbrella
 integration pending. Full completed classes remain00/04/24 (12 columns).
 Other14 class bindings and terminal balances remain; colors deferred.
+
+
+### Class02 original matrix leaves bound
+
+PhysicalSecondClass02MatrixBinding811 proves originalNode24 equals selected
+row02 column2 and originalNode36 equals selected row06 column2 over any
+field, with no guard or annihilation assumption. Guarded matrix_gate1 exits0;
+both endpoints use only propext and Quot.sound. Together with the primitive
+bindings this identifies both nonzero flux products of class02. Quotient
+contraction and complete class02 balance remain; standalone checked, not yet
+umbrella integrated. Full W2, target closure, Ann and minimality remain open.
+Colors remain deferred and versions unchanged.
