@@ -10507,3 +10507,22 @@ in the two rank-four matrix rows, combine the direct and child rows, and
 contract the resulting regular terminal matrix with the divided future
 flux. The whole terminal contraction, W2, closure, Ann and minimality are
 still open. Versions unchanged; no color checks.
+
+## Full canceled born transport matrix and shifted product
+
+K811Color2MovingPoleBornCanceledMatrix811 assembles the fifteen canceled
+coefficients into the two rank-four rows, retains their literal elimination
+(gConst, gSelf, literalBirth), and cancels the direct and child scalar rows.
+matrix_binding proves every entry of (N^2-Y)*compactK11 equals the explicit
+canceled matrix away from the terminal pole. shifted_product consumes the
+specific future-flux factorization and binds its full row/matrix product to
+dividedShift times this matrix. Original coefficient identities are reused;
+no sampled or presumed source identity is introduced.
+
+Guarded module gate4 and umbrella_gate1 passed, with standard axioms only.
+Gate1 required ordinary simp for Fin vector entries; gate3 required an
+explicit scalar change after vecMul unfolding. Those failed logs are not
+accepted proof evidence. The canceled terminal expression must still be
+contracted with the actual terminal born source and its remaining guards
+bound; full W2, closure, Ann and minimality are not yet proved. Versions
+unchanged and Jones color checks remain deferred.

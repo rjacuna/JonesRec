@@ -1079,3 +1079,5 @@ import JonesRec.Skein.K811Color2MovingPoleBornMomentAssembly811
 import JonesRec.Skein.K811Color2MovingPoleBornFutureFlux811
 
 import JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811
+
+import JonesRec.Skein.K811Color2MovingPoleBornCanceledMatrix811
