@@ -28,6 +28,18 @@ def export(prefix,manifest):
             '  have hz : ∀ i j : Fin 13, scalar i j = 0 := by decide +kernel',
             '  exact capped_final (actual_matrix i j) (hb i j) (by rw [hz i j, C_0]; simp)']
         audits.append('final_division')
+        orbit = 'JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding'
+        point = 'JonesRec.Ore.Check.K811.LeadingA0Source00Column00.OrbitBinding'
+        out += ['open JonesRec.Ore.Sys',
+            'theorem actual_orbit_window_division (i j : Fin 13) :',
+            f'    ptPoly (2 : ℚ) (canOf K811N.orbsA {orbit}.orbitIndex)',
+            f'      (aOf K811N.orbsA {orbit}.orbitIndex) ^',
+            f'      (∑ t ∈ Finset.range (wOf K811N.orbsA {orbit}.orbitIndex),',
+            f'        onOf K811N.orbsA {orbit}.orbitIndex t) ∣',
+            f'    Phi0 Source.rb 13 (2 : ℚ) (wOf K811N.orbsA {orbit}.orbitIndex) i j := by',
+            f'  rw [{orbit}.orbit_power, {orbit}.orbit_w, ← {point}.actual_point_binding]',
+            '  exact final_division i j']
+        audits.append('actual_orbit_window_division')
     out += ['end '+ns]+['#print axioms '+ns+'.'+x for x in audits]+['']
     p=ROOT/'lean'/Path(*ns.split('.')).with_suffix('.lean')
     if p.exists():raise FileExistsError('preserve actual stage source')

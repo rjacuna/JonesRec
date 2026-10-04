@@ -8603,3 +8603,15 @@ and remaining color2 coordinates remain separate obligations.
 
 Combined umbrella passes under the default guard. Versions unchanged;
 AnnAll/full minimality remain unproved and colors remain deferred.
+
+Full actual A0 prefix3 matrix now kernel checked, all169 entries. Root
+audited262 pins/64 modules and reproduced all64 generated modules exactly.
+Combined umbrella passes. Prefix3 of12 is not full window divisibility;
+the last frozen full source inventory remains49/546 and25/87 classes.
+
+All11 distinct original phi0 denominator factor polynomials now have
+checked literal aliases and actual strict-domain nonzero proofs, reusing
+ThirdSourceGuard.TransportRegular. Transcendental ℚ v is retained: the
+factor2Z−1 cannot be justified by QGeneric alone. This does not yet prove
+all48 denominator factorizations (84 occurrences), which are separate
+packed obligations. Versions unchanged; AnnAll/minimality remain open.

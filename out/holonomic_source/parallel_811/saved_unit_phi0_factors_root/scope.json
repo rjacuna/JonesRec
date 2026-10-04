@@ -1,0 +1,13 @@
+{
+  "actual_nonzero_factors": 11,
+  "literal_aliases_checked": 11,
+  "assumptions": [
+    "Field K",
+    "Algebra \u211a K",
+    "Transcendental \u211a v",
+    "k<n"
+  ],
+  "denominator_factorizations_kernel_checked": false,
+  "ann_all": false,
+  "umbrella_exit_code": 0
+}

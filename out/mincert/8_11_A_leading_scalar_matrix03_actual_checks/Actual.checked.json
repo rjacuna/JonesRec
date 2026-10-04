@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage03.Actual",
+  "source_sha256": "8dfaeab7a396e5fc4d33292f71da1cd0f37b87647b724e9881e204cffd517be8",
+  "manifest_sha256": "fbea1ab06b07dd6eceec6636a6da5619bf407f36dc13a85f7a1813a79c06706f",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage03.Actual.actual_matrix"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "d6de6811dd3c3b3f249c5465c61524d601dbd2548b30b7eae709da78ac3964e2",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage03.Actual.actual_matrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
