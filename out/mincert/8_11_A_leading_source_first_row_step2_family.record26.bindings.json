@@ -1,0 +1,92 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "original_record_index": 26,
+  "input_certificate_sha256": "903ce737ae669dd8757d674c249a2197c1ae52d0cc46b26a14cb1d5b4c069001",
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Quotient",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Quotient.lean",
+      "source_sha256": "13f8fd2c895c3598c4342d884dd5e23940c3312cf57a1daa28ec7f7de94e2e00",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Quotient.relation"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Residue",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Residue.lean",
+      "source_sha256": "d3d81d2355ed0e14ca3e2ae718d54abb833bb7af8421d2d104075603300fe381",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Residue.relation"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Data",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Data.lean",
+      "source_sha256": "b8a35ecda3f84078ca44f3fcf06c64726f7ee9b5803b6fcdabe495ecd89a676e",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Data.point_numerator"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.SourceBinding",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/SourceBinding.lean",
+      "source_sha256": "83b787fd607b72778f481cf460671c4307ef74205ff7657d9cc2a79b04e41408",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.SourceBinding.actual_source_scaled",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.SourceBinding.mapped_source"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PowerBinding",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/PowerBinding.lean",
+      "source_sha256": "09233c58fca1c36525276cd7115baf87224351c8fd2d15aa1ecf8bec0ab33817",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PowerBinding.power_list",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PowerBinding.power_binding",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PowerBinding.mapped_power"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/ResidueAliases.lean",
+      "source_sha256": "3dd03bd8eab08686f134b7699d56d17f0bd66f01e7e19493429f856f0ef98054",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.quotient_alias",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.residue_alias",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.point_alias",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.mapped_quotient",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.mapped_residue",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.mapped_point"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PointBinding",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/PointBinding.lean",
+      "source_sha256": "e091ddd8b27dfe41d7105372c3a8dbfb5ea0200b8e4d61cdbc5a8ff547da5c1c",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PointBinding.point_binding"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Actual",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Actual.lean",
+      "source_sha256": "34d64cdba888ea78b2e6c595965580005780744b2142915e4632b77ffa01671f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Actual.cleared_quotient_identity",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Actual.cleared_residue_identity",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Actual.actual_source_holds"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

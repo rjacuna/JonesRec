@@ -8382,3 +8382,21 @@ objects can hide this fresh-source regression. C19 integration is withheld
 until the original module is restored, new module distinctly named, and
 affected source dependents rebuilt. No C19 completion checkpoint accepted
 on the basis of the stale cached imports.
+
+C19 collision repaired and accepted after fresh checks. Original tracked
+UnitWeight19Binding (row1,col9) restored byte-for-byte; its R18C9 consumer
+freshly rebuilt. New column19 binding is UnitColumn19Binding811; every
+new affected descendant rebuilt. Root audited63 current pins across6
+receipts with no mismatch. Superseded collision receipts are preserved
+as history, and their obsolete nested pins are not current proof evidence.
+Unit17/18 C19 complete:21/22 columns, only21 remains. Combined umbrella
+passes with repaired C19 and the actual two-step minimality row.
+
+Minimality source coverage reaches7/546: additional records26/27/207
+(kernel-checked including bound2). LeadingA0SecondRow proves all13 actual
+row0 entries of Phi0 at prefix2 from checked source residues and exact
+source shift; saturated entries assert only required divisibility. Root
+audited112 pins/28 modules and separately verified/preserved both bounded
+input certificates. Saved numerical residue aliases/full-window divisibility
+and whole minimality remain open.25/87 class exclusions unchanged.
+Versions unchanged; no concrete Jones-color checks added.

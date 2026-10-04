@@ -1,0 +1,717 @@
+{
+  "format": "actual-leading-source-and-row-checked-inventory/1",
+  "records": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Quotient",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/Quotient.lean",
+      "source_sha256": "98f7d168e1473454a27927ad8bab4d50d4746a9f3558b14fa5b7b1d7fcceaf09",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/Quotient.olean",
+      "olean_sha256": "35c37e842c6e929243faa417c8773640c4882b7aafd074e146b3125a97c0982f",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/Quotient.checked.json",
+      "receipt_sha256": "2255b84f470586b70f0c6568374f6b168e152cdfab3778a23974ab7b43b71a7a",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family.record207.bindings.json",
+      "manifest_sha256": "69b36ffdfff258effc642232c98996947c87ed5eba22195f74aebf6af431da23",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/Quotient.lean.log",
+      "log_sha256": "e44881976c697b9d7a81c2f49fe44c1927776fd18bf69ef88548725272fd8bc0",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Quotient.relation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Residue",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/Residue.lean",
+      "source_sha256": "9aba9a8502dc04896f08a9a9edc4e13c5146a69bbb84d35d1224dc06fda6d098",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/Residue.olean",
+      "olean_sha256": "796b51b6b868e202c1d1fc8cf77c0fcd7dd5297896c17b037b1f3ab13b69fb77",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/Residue.checked.json",
+      "receipt_sha256": "2ce4fb8a3fa4943ec58544e5ee11277fa31188028578943c23c2e6d195ef9f59",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family.record207.bindings.json",
+      "manifest_sha256": "69b36ffdfff258effc642232c98996947c87ed5eba22195f74aebf6af431da23",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/Residue.lean.log",
+      "log_sha256": "53869cb24650487ea239e23b0fd383b9f4bc9840022ef35473122abb018b42c0",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Residue.relation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Data",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/Data.lean",
+      "source_sha256": "894ca417255b79690540262603ffe4c868bde98f87701fa168600355bd353dee",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/Data.olean",
+      "olean_sha256": "6b523d2b8028b7f8d1406157880408872c416c77187da38a8d8633847e4a1858",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/Data.checked.json",
+      "receipt_sha256": "ff62ea2ffa472f49c853c20c53fcb2c4862206327656293466294497e70bab83",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family.record207.bindings.json",
+      "manifest_sha256": "69b36ffdfff258effc642232c98996947c87ed5eba22195f74aebf6af431da23",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/Data.lean.log",
+      "log_sha256": "149b41d361b072c6f073afc574ef132a716b1c8f7c15397ebcfedd2c144fd716",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Data.point_numerator": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.SourceBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/SourceBinding.lean",
+      "source_sha256": "57f354940b0decb2dff1f2e3e796a5fc1030ee3d40311b677a405775bbd3ed77",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/SourceBinding.olean",
+      "olean_sha256": "3029e230fb05ebe6de60921960e142560fe12097b0f0dc4cf4213427180848b9",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/SourceBinding.checked.json",
+      "receipt_sha256": "37fc0a47ad6c53a69eadf2aa0f96076b548cf05fdf4aa487c4ccdbabab0ccd28",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family.record207.bindings.json",
+      "manifest_sha256": "69b36ffdfff258effc642232c98996947c87ed5eba22195f74aebf6af431da23",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/SourceBinding.lean.log",
+      "log_sha256": "0df7159079c98e7c1dc701ed6012cc9b651cc3d8dd6e47c697128eac651fae9d",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.SourceBinding.actual_source_scaled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.SourceBinding.mapped_source": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.PowerBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/PowerBinding.lean",
+      "source_sha256": "61865c92fab1b02a2be505892e432d03cd0650148495a871d8cb1cdbcfe1bd47",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/PowerBinding.olean",
+      "olean_sha256": "91a6dd660e36e36fd42f8299893d3f7a7c2dd262ff5a33437cc61df2c1a62919",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/PowerBinding.checked.json",
+      "receipt_sha256": "ca514e12ead8b2e13784ff0a589dc0081d48884f1bc02934f0e41bae5eb3c837",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family.record207.bindings.json",
+      "manifest_sha256": "69b36ffdfff258effc642232c98996947c87ed5eba22195f74aebf6af431da23",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/PowerBinding.lean.log",
+      "log_sha256": "a2fc5b1cde39952f024db339f4f4d19d4b8853532bf8946d674b47df3afb3153",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.PowerBinding.power_list": [
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.PowerBinding.power_binding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.PowerBinding.mapped_power": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.ResidueAliases",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/ResidueAliases.lean",
+      "source_sha256": "b3df27e60b747d77b84e2551e169dde84884c3f343b586d91d7a4e9060880191",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/ResidueAliases.olean",
+      "olean_sha256": "c7fe4d98576b498518ced681b9f72bd24a55fd08dac6a8cad9b7303302a08a41",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/ResidueAliases.checked.json",
+      "receipt_sha256": "fc346a1932cb0ddbcaa397c0cbe3263c9263608532c68897aa44188814a50224",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family.record207.bindings.json",
+      "manifest_sha256": "69b36ffdfff258effc642232c98996947c87ed5eba22195f74aebf6af431da23",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/ResidueAliases.lean.log",
+      "log_sha256": "12873441b5cbebed277edacc40c37b3296f8fc503709d3a47b560cfa2b63bc9b",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.ResidueAliases.quotient_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.ResidueAliases.residue_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.ResidueAliases.point_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.ResidueAliases.mapped_quotient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.ResidueAliases.mapped_residue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.ResidueAliases.mapped_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.PointBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/PointBinding.lean",
+      "source_sha256": "1b5ad13037649dce2d812075e7e9f1b71c08d00c4bd3f1714dc646097a741f69",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/PointBinding.olean",
+      "olean_sha256": "db5ea71cdac1b748bb371fa5e03b13269a64673919e55cb085800ade23bfd440",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/PointBinding.checked.json",
+      "receipt_sha256": "84674679d66dbd86558cd69c6d1a05c82e99bc8aee5a098bf63dadf13d67e93e",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family.record207.bindings.json",
+      "manifest_sha256": "69b36ffdfff258effc642232c98996947c87ed5eba22195f74aebf6af431da23",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/PointBinding.lean.log",
+      "log_sha256": "3466fc2bb2a0cdb2e9cdf60d87500e54b67f776b1bf0ead7fc715e773f838a32",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.PointBinding.point_binding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Actual",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/Actual.lean",
+      "source_sha256": "3a8f92f2aa14c7c3082cda91457b47a77ca1ec415223b3228f20494c07a3b5b4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA1Source02Column11/Actual.olean",
+      "olean_sha256": "fddae8eb254af74d70a257fe5fa173cb16575b106193effc0f738f2a7650feb3",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/Actual.checked.json",
+      "receipt_sha256": "2673b523de8cdad885addec0efa9a9cf45515399bd1a59f097c23e8e6f78a061",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family.record207.bindings.json",
+      "manifest_sha256": "69b36ffdfff258effc642232c98996947c87ed5eba22195f74aebf6af431da23",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_family_checks/record207/Actual.lean.log",
+      "log_sha256": "7efdb496cb462a3aef92b543c97bbd110d5eb47479c78590b50ed3120ee82bf0",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Actual.cleared_quotient_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Actual.cleared_residue_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA1Source02Column11.Actual.actual_source_holds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Quotient",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Quotient.lean",
+      "source_sha256": "13f8fd2c895c3598c4342d884dd5e23940c3312cf57a1daa28ec7f7de94e2e00",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Quotient.olean",
+      "olean_sha256": "5eb693efd6683a1843d211cafb1e770a32ab021d3c9daa2415d58b693c8f6494",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/Quotient.checked.json",
+      "receipt_sha256": "8445caff028f31614c608bd8c6d2e77b80b4c3ad41547cb2c8a4c9c76fcf1004",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record26.bindings.json",
+      "manifest_sha256": "359bf0ff129487f08a5605db355081080ca689d45dcf1efcd8a3c2ac9284862e",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/Quotient.lean.log",
+      "log_sha256": "694b5262af095688255ce9a225f0ec3a08cfc1b20c674244c9fde80dd01222a0",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Quotient.relation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Residue",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Residue.lean",
+      "source_sha256": "d3d81d2355ed0e14ca3e2ae718d54abb833bb7af8421d2d104075603300fe381",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Residue.olean",
+      "olean_sha256": "a2335d5fa161b67cd70f2aebd7a9f160e6ebac8fabca710cc2fe561408d61f7b",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/Residue.checked.json",
+      "receipt_sha256": "7fe656053a9f385cc9aeccca41f6540ca34b4785b430863eaaffef093d7bd733",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record26.bindings.json",
+      "manifest_sha256": "359bf0ff129487f08a5605db355081080ca689d45dcf1efcd8a3c2ac9284862e",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/Residue.lean.log",
+      "log_sha256": "bfb50e5b3eebc8fdda6b6ea177f98a0bb849de2c44d89f11df029da219796660",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Residue.relation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Data",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Data.lean",
+      "source_sha256": "b8a35ecda3f84078ca44f3fcf06c64726f7ee9b5803b6fcdabe495ecd89a676e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Data.olean",
+      "olean_sha256": "ff101ba07586cb629a2a2be8b150516f75e8bed365d0942a3cc1a5e0834c46a2",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/Data.checked.json",
+      "receipt_sha256": "8b8a3678af7d883a2a014c212ec21bc4da04ed00bc6c23f516fa65677501309b",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record26.bindings.json",
+      "manifest_sha256": "359bf0ff129487f08a5605db355081080ca689d45dcf1efcd8a3c2ac9284862e",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/Data.lean.log",
+      "log_sha256": "25ab6b99919834761ab0cc3f6dbf6d2f69d60261d22f5a2298eca447bd4f8adb",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Data.point_numerator": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.SourceBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/SourceBinding.lean",
+      "source_sha256": "83b787fd607b72778f481cf460671c4307ef74205ff7657d9cc2a79b04e41408",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/SourceBinding.olean",
+      "olean_sha256": "f497d6e76f1337ffac608c213fff40a39106f8b47335277571d56b6fa05b825d",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/SourceBinding.checked.json",
+      "receipt_sha256": "f21a2eeba0cfb01cbc7e9a77494e84d02a185c9f6f8cbcf07c03c70805149fdc",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record26.bindings.json",
+      "manifest_sha256": "359bf0ff129487f08a5605db355081080ca689d45dcf1efcd8a3c2ac9284862e",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/SourceBinding.lean.log",
+      "log_sha256": "9be197becacf9f178b04fb80ae0c4fa4676d3b77f72c74b7b454b609666b208b",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.SourceBinding.actual_source_scaled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.SourceBinding.mapped_source": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PowerBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/PowerBinding.lean",
+      "source_sha256": "09233c58fca1c36525276cd7115baf87224351c8fd2d15aa1ecf8bec0ab33817",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/PowerBinding.olean",
+      "olean_sha256": "d6f39a64221d91b7f51b5a74bc7ba2eff6ca9d3ece9b48fe51eedddc3eff2029",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/PowerBinding.checked.json",
+      "receipt_sha256": "b96f4660517e84a6eba109fcb1879f4c8e32d6571dc0d153dffccc1f0cb76180",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record26.bindings.json",
+      "manifest_sha256": "359bf0ff129487f08a5605db355081080ca689d45dcf1efcd8a3c2ac9284862e",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/PowerBinding.lean.log",
+      "log_sha256": "d6c750d5f51bab4e4a9cbe3592325217100cbeca180912d495eac22f565eb81b",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PowerBinding.power_list": [
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PowerBinding.power_binding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PowerBinding.mapped_power": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/ResidueAliases.lean",
+      "source_sha256": "3dd03bd8eab08686f134b7699d56d17f0bd66f01e7e19493429f856f0ef98054",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/ResidueAliases.olean",
+      "olean_sha256": "d35db6c5b5928d775f9b74423cc8268fb569a3b606f30727a1c7df6b3159dde2",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/ResidueAliases.checked.json",
+      "receipt_sha256": "5ab9e31118d136ebe5421e6c713aef25b0706dadf8873e688c7a15e13c765174",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record26.bindings.json",
+      "manifest_sha256": "359bf0ff129487f08a5605db355081080ca689d45dcf1efcd8a3c2ac9284862e",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/ResidueAliases.lean.log",
+      "log_sha256": "58a397a1b883b0e9ee65a9214055efe874ceb271882f49a4adfb0e511020de93",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.quotient_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.residue_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.point_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.mapped_quotient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.mapped_residue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.ResidueAliases.mapped_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PointBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/PointBinding.lean",
+      "source_sha256": "e091ddd8b27dfe41d7105372c3a8dbfb5ea0200b8e4d61cdbc5a8ff547da5c1c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/PointBinding.olean",
+      "olean_sha256": "572b3534dc950589ea8fe9b2465fefe52dd8ee50679fb5c14a92e46926bda278",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/PointBinding.checked.json",
+      "receipt_sha256": "4afb78db8d2a933ac0f97c45b688195ebdd79aa8995c1e8cb343cb7f9bbf9711",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record26.bindings.json",
+      "manifest_sha256": "359bf0ff129487f08a5605db355081080ca689d45dcf1efcd8a3c2ac9284862e",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/PointBinding.lean.log",
+      "log_sha256": "7fbebff24acf03f25f3952cbb2a5037943f09c1919b910c58ac855a2c2241cc9",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.PointBinding.point_binding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Actual",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Actual.lean",
+      "source_sha256": "34d64cdba888ea78b2e6c595965580005780744b2142915e4632b77ffa01671f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column12/Actual.olean",
+      "olean_sha256": "131168d6c99f60ef8e372c69621077bcb03396ac63c9f6a9e45597d8f87b554b",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/Actual.checked.json",
+      "receipt_sha256": "27c6580ea622fe1a6f0bd7354ae634718a62affeea9a1b24eda43f562302a310",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record26.bindings.json",
+      "manifest_sha256": "359bf0ff129487f08a5605db355081080ca689d45dcf1efcd8a3c2ac9284862e",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record26/Actual.lean.log",
+      "log_sha256": "46194a08a78789c2872c91be72bdf84deb5ee6e213a69e7273a9ed6f3016bf66",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Actual.cleared_quotient_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Actual.cleared_residue_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column12.Actual.actual_source_holds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Quotient",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/Quotient.lean",
+      "source_sha256": "4cf6bbdb19f88500cb4f13125e842f56d7e9f1de8d09f158ee04aa3d398799c3",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/Quotient.olean",
+      "olean_sha256": "4799fb65f22074a7c19080136bb4de17150686a61cd37e91e12ddae16238859c",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/Quotient.checked.json",
+      "receipt_sha256": "7502cf5bd99bb714440fbd34bbbaa3037eb622a3f2f8cb4cd8595c20b45c335f",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record27.bindings.json",
+      "manifest_sha256": "653f3185c7fcfb83bb9db5ac343f1c8a1528d5031368c4b4a13903eea0c9cea3",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/Quotient.lean.log",
+      "log_sha256": "875cd3154a065e299fd57855f077f1ada6a5ecb2ac65455a12fdc3ef9d8f939f",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Quotient.relation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Residue",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/Residue.lean",
+      "source_sha256": "264cceeb61bf9eed871a50cd755e2d6fab297582090ae731d5d33115f46945a1",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/Residue.olean",
+      "olean_sha256": "1ab6fe086892eadc8ff36cfb82e06cb212f48550dbab58e11bbc68b6a4015bbe",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/Residue.checked.json",
+      "receipt_sha256": "1aff3ddb0e1e7e9b60577b2b18a781b38723fb78766d15f0d13a9b15590c8cc2",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record27.bindings.json",
+      "manifest_sha256": "653f3185c7fcfb83bb9db5ac343f1c8a1528d5031368c4b4a13903eea0c9cea3",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/Residue.lean.log",
+      "log_sha256": "33f70335101b36ce2ba3aeef389d624331bb25702e9fc835c6d7c4733e7d99e1",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Residue.relation": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Data",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/Data.lean",
+      "source_sha256": "3d7eddce89899094213da90ad37324339b679e5959b27e5558f0f5df73d679dc",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/Data.olean",
+      "olean_sha256": "200787ed009b27a16a8f0a5de17ba923d0a0d8881be02d3a7fe20aa5856446f8",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/Data.checked.json",
+      "receipt_sha256": "85a6fd6e8bfbdcec588cceac0f62bb3c9d69f6e8fbbb8459388ba09a9f479f9f",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record27.bindings.json",
+      "manifest_sha256": "653f3185c7fcfb83bb9db5ac343f1c8a1528d5031368c4b4a13903eea0c9cea3",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/Data.lean.log",
+      "log_sha256": "98e3b80edc0efef4152c9cefd5bbae7aa955b72223dd65af3125a1b23656db69",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Data.point_numerator": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.SourceBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/SourceBinding.lean",
+      "source_sha256": "af8135b3b6675ac642877a0bbc62185555176c0d32402c8f7653b83778008133",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/SourceBinding.olean",
+      "olean_sha256": "da29ea4b1df35bdc3bab714c915fd5f8595080778175971e7fb3b17d517cd438",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/SourceBinding.checked.json",
+      "receipt_sha256": "b0a3ec79dd2de733d4bcbc5a3b6ef7961c434f197024c45d8fbbb6d39dda1213",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record27.bindings.json",
+      "manifest_sha256": "653f3185c7fcfb83bb9db5ac343f1c8a1528d5031368c4b4a13903eea0c9cea3",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/SourceBinding.lean.log",
+      "log_sha256": "c99a6f661341dfd3ba3e262af0cbb0453eacadf3cb4ff4b4f11a06f328c7b280",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.SourceBinding.actual_source_scaled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.SourceBinding.mapped_source": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.PowerBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/PowerBinding.lean",
+      "source_sha256": "ac6b0a73b7c18fa1e09d0bab912547e8ddecd805165d1f55f7aa6bf01ba4c166",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/PowerBinding.olean",
+      "olean_sha256": "e8bf7dab22b35e2a2c5e911f5dff2151986f403157433c280c05080e1edff7f8",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/PowerBinding.checked.json",
+      "receipt_sha256": "9e9505a2fb6c87b637c09f62a6345115220eaf95d4dd73ba70dd3389a6f002f6",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record27.bindings.json",
+      "manifest_sha256": "653f3185c7fcfb83bb9db5ac343f1c8a1528d5031368c4b4a13903eea0c9cea3",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/PowerBinding.lean.log",
+      "log_sha256": "8ef7388d815b7a301a5c38b3497633c9c2eabc137f00af3249401f4a9e46a54d",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.PowerBinding.power_list": [
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.PowerBinding.power_binding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.PowerBinding.mapped_power": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.ResidueAliases",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/ResidueAliases.lean",
+      "source_sha256": "80d6a1ba8026ab6d60b333e21fec17405df0e2911c906c0e2b3fa0b3fcd7fd90",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/ResidueAliases.olean",
+      "olean_sha256": "8b1b6575a1fe371507b143b5918501342d7d5f2b1fbb3ef62f083d0096b508c2",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/ResidueAliases.checked.json",
+      "receipt_sha256": "bb5fe1c40bccad8ee284a88e883ae7fca541d02e54e632678a9fd211a633a9dd",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record27.bindings.json",
+      "manifest_sha256": "653f3185c7fcfb83bb9db5ac343f1c8a1528d5031368c4b4a13903eea0c9cea3",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/ResidueAliases.lean.log",
+      "log_sha256": "48d821dc40e6deae050331293f9b8abe42495935b09ca67c445d7b6f88887fe6",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.ResidueAliases.quotient_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.ResidueAliases.residue_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.ResidueAliases.point_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.ResidueAliases.mapped_quotient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.ResidueAliases.mapped_residue": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.ResidueAliases.mapped_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.PointBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/PointBinding.lean",
+      "source_sha256": "f358305328b8d8f0792b76be1ac8ae5a1c553e747ec2e0c7846d8b3fd93fe074",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/PointBinding.olean",
+      "olean_sha256": "eca66b8922fa941f55fb947f6b2dd82770df517c1971f7c70291d797ce13e44e",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/PointBinding.checked.json",
+      "receipt_sha256": "009e1d235235561656f433c3cb4592331af0a93bbcaf2d59314a6d8677f87e77",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record27.bindings.json",
+      "manifest_sha256": "653f3185c7fcfb83bb9db5ac343f1c8a1528d5031368c4b4a13903eea0c9cea3",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/PointBinding.lean.log",
+      "log_sha256": "e0043f859a981b03983f4f102dd6f59147533c231f823c09b53b42c7fea7007e",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.PointBinding.point_binding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Actual",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/Actual.lean",
+      "source_sha256": "721686f840d31e16cce97247e95f36c24213749676d4886e8154af42fc4ffc66",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column13/Actual.olean",
+      "olean_sha256": "df8ef227ebfbdb7714371d1a021428bfd786bdb3b605219eae65e2476c9d2277",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/Actual.checked.json",
+      "receipt_sha256": "aa30ae3a051988622ba7bf89dcb3882b3206f2ac260e5fea414d41ef453303b4",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family.record27.bindings.json",
+      "manifest_sha256": "653f3185c7fcfb83bb9db5ac343f1c8a1528d5031368c4b4a13903eea0c9cea3",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_family_checks/record27/Actual.lean.log",
+      "log_sha256": "350c41b88ab3c1cf7e102b4fbe28c2d9d477a4d768f39c7572a8eded5f719046",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Actual.cleared_quotient_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Actual.cleared_residue_identity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column13.Actual.actual_source_holds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Sys.IntegralSourceShift",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/IntegralSourceShift.lean",
+      "source_sha256": "67edf984c2eede65a21683452642ff2b9292a5bdbf18cf06a36c56c63c8ecb93",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/IntegralSourceShift.olean",
+      "olean_sha256": "36c8b0ad2ce71c286a64fce9ddabb26d933f8124ae4f56034230c10529d291e2",
+      "log": "/tmp/811_integral_source_shift_ordered_check.log",
+      "log_sha256": "8577c80eac68951b55bdefedd4e0a4f92f1e3a7d298d5a23812cd0670f21f86c",
+      "axioms": {
+        "JonesRec.Ore.Native.mapped_integral_source_shift": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0InitialRow",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0InitialRow.lean",
+      "source_sha256": "d5e92f818c8f61f2541ee4b029e42c5d6975cfb005e8495e8a13c4fe18706a54",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0InitialRow.olean",
+      "olean_sha256": "cd26ab222c50c8f8f66b741da85c82137cea76c2b25ee77ba5f72a20d5f585ab",
+      "log": "/tmp/811_leading_A0_actual_initial_row_minimal_check.log",
+      "log_sha256": "8ce1ba6a46a13945614db23cbf098086c1df66155d78bf251c471d94ce3c50ba",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0InitialRow.actual_companion_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0InitialRow.actual_phi0_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0SecondRowShape",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0SecondRowShape.lean",
+      "source_sha256": "6ef12230e2434a79a8a2af68a0790d4cfba4554007390dc54e4e1441779671e3",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0SecondRowShape.olean",
+      "olean_sha256": "46e02019e3fccf14790babbf09136a26756ff91a8de46ab4d9a9eaa230720053",
+      "log": "/tmp/811_leading_A0_second_row_shape_check.log",
+      "log_sha256": "a3698cc0bf244e5e04cb514cd8bb7644562cf5b557d7999ea4266db0de5a8808",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0SecondRowShape.actual_phi0_two_entry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0SecondRow",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0SecondRow.lean",
+      "source_sha256": "a156dbc1c382874eff9cb09bc3fe183ecb20559fd0c49867a0efc801974ad364",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0SecondRow.olean",
+      "olean_sha256": "e4e870b7ca371ddf6ed2824ba6e09379c843f2c9d4a35b54c60f4ddb0727c814",
+      "log": "/tmp/811_leading_A0_actual_second_row_minimal_check.log",
+      "log_sha256": "95ffce11356747a3ff16e9f7a6d9dd510661690e3e2fa2c8df7b99f7a5d47ad3",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0SecondRow.actual_phi0_two_row": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "new_actual_source_records": [
+    26,
+    27,
+    207
+  ],
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "actual_phi0_row": "row0 at prefix2, all13entries",
+  "numerical_saved_residue_aliases": false,
+  "input_certificates": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_record207_bound2_certificate.json",
+      "sha256": "4df626c6dc9ad7436fd13dc5de5602abdc5c392f76aa5001940e1a49b6f8117c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_first_row_step2_certificate.json",
+      "sha256": "903ce737ae669dd8757d674c249a2197c1ae52d0cc46b26a14cb1d5b4c069001"
+    }
+  ]
+}

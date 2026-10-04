@@ -1,0 +1,92 @@
+[
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR17C19_ActualCoefficient_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/3f0d3f940e41_811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR17C19_ActualCoefficient_gate1.log",
+    "sha256": "3f0d3f940e419c5b3fb0cb9d78d252c04524bd77d4259f6a78b1cfeb36bcab78"
+  },
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR17C19_SourceBindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/d6b9d8cd4f55_811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR17C19_SourceBindings_gate1.log",
+    "sha256": "d6b9d8cd4f5552eabb6cc867279b6825d432681cfd1b2a027901ee6cebb96fbb"
+  },
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR18C19_SourceBindings_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/4f696cc66686_811_C19_renamed_ThirdSourceCanonicalCoefficient811_CommonDenominatorR18C19_SourceBindings_gate1.log",
+    "sha256": "4f696cc66686e2b38533e2035fadd344238bd01accb4145b36341e112e054a62"
+  },
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceTensorUnit17Column19Actual811_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/47f0ca7fb5e6_811_C19_renamed_ThirdSourceTensorUnit17Column19Actual811_gate1.log",
+    "sha256": "47f0ca7fb5e6b7dc0820aa755ce8d78b6e708c90e0c8cf291e04ee3d480b41fc"
+  },
+  {
+    "original": "/tmp/811_C19_renamed_ThirdSourceTensorUnitColumn19Binding811_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/6a8044764d91_811_C19_renamed_ThirdSourceTensorUnitColumn19Binding811_gate1.log",
+    "sha256": "6a8044764d9198e14a8dd8b70e5021c6c17d37f6a570baa0fed389cf6da0bfb4"
+  },
+  {
+    "original": "/tmp/811_unit18_C15_SourceBindings_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/f0d92091760b_811_unit18_C15_SourceBindings_source_gate1.log",
+    "sha256": "f0d92091760ba8387e5b918eecebc2dd1d8cce414654ef679bef11fd5497290a"
+  },
+  {
+    "original": "/tmp/811_unit18_C15_fractions_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/389bb97030b3_811_unit18_C15_fractions_gate2.log",
+    "sha256": "389bb97030b386e42da5fa906b638f53be1591ac2bdd47323ded1f0b48934719"
+  },
+  {
+    "original": "/tmp/811_unit18_C19_fractions_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/f1f077391fca_811_unit18_C19_fractions_gate1.log",
+    "sha256": "f1f077391fca4ad4f6215670b3ceb8cceb9ac8a00f410cb3f03baa179ca83381"
+  },
+  {
+    "original": "/tmp/811_unit18_C9_restored_consumer_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/3b1e25edbc5e_811_unit18_C9_restored_consumer_gate1.log",
+    "sha256": "3b1e25edbc5e5b5d06cc0ef0a63f791bd1cd8690a807caa95be77fbb7d147c64"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_direct_scalar_gate7.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/eabb1f27a8bb_811_unit_weight15_direct_scalar_gate7.log",
+    "sha256": "eabb1f27a8bb1fa4ce5155ccee814443b57728bb23f8a6154382b21de2e164f3"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_numerator_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/d1075ad23017_811_unit_weight15_numerator_gate1.log",
+    "sha256": "d1075ad230173ed1bb911ee4f0691b2a7cc00328850757a58a7da12e23004e05"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_scalar_gate3.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/3ee008f2ae09_811_unit_weight15_scalar_gate3.log",
+    "sha256": "3ee008f2ae09145bd55463137b50f39f61c1b4e29c3bbd47ae19bf2efcc169a2"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_source_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/5909a757680b_811_unit_weight15_source_gate1.log",
+    "sha256": "5909a757680b4e0fc9081356283d0e9c83f0c19ce8404ea43d8ea12cc6266a38"
+  },
+  {
+    "original": "/tmp/811_unit_weight15_structure_gate3.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/75c428c534d1_811_unit_weight15_structure_gate3.log",
+    "sha256": "75c428c534d16d5e0889b271f947b1c5298f1dc44d7ff2f1f6cdfa447b47f13a"
+  },
+  {
+    "original": "/tmp/811_unit_weight19_numerator_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/7983ba186a9d_811_unit_weight19_numerator_gate1.log",
+    "sha256": "7983ba186a9d497ce5f5d63bae428c72ab3c32b705512b3fcf69da9bc3f53638"
+  },
+  {
+    "original": "/tmp/811_unit_weight19_original_restored_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/99a395c4d481_811_unit_weight19_original_restored_gate1.log",
+    "sha256": "99a395c4d481fc0c1babf2cbf6fc4017d99276aa4ce462e2c8757360291b383f"
+  },
+  {
+    "original": "/tmp/811_unit_weight19_scalar_gate2.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/58212840c913_811_unit_weight19_scalar_gate2.log",
+    "sha256": "58212840c913f88ad7cb388b16989812508a8fc9247c9bf9cf70f47d67bd2979"
+  },
+  {
+    "original": "/tmp/811_unit_weight19_structure_gate1.log",
+    "saved": "out/holonomic_source/parallel_811/unit17_C19_actual_root/preserved_inputs/cc4a0685ff66_811_unit_weight19_structure_gate1.log",
+    "sha256": "cc4a0685ff661d52a2b58837bc22ec36b2a4852c2006a01755e8d056e476aa80"
+  }
+]

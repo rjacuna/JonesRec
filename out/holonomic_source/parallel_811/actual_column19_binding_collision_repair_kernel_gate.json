@@ -1,0 +1,36 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight19Binding811.lean",
+        "sha256": "fc1284934fce3bfec44a01eb659318fdc11a02271623e79f9b0e0154f6b5ae21"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight19Binding811.olean",
+        "sha256": "3a58f455ee5f407a7a98432c98bdd1268aec75d2c51368a2055655020fb781bd"
+      },
+      "log": {
+        "path": "/tmp/811_unit_weight19_original_restored_gate1.log",
+        "sha256": "99a395c4d481fc0c1babf2cbf6fc4017d99276aa4ce462e2c8757360291b383f"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/SourceBindings.lean",
+        "sha256": "ef8017569beb85e272ebdc62fbcd199f8ed297ad1eeefca471e0ca96e9cd6f91"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C9/SourceBindings.olean",
+        "sha256": "eb41e912774661cb524817a7ea2ee344eb59434a0fd9210632a902cbedd58384"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C9_restored_consumer_gate1.log",
+        "sha256": "3b1e25edbc5e5b5d06cc0ef0a63f791bd1cd8690a807caa95be77fbb7d147c64"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "tracked_source_exactly_restored": true,
+  "renamed_new_module": "ThirdSourceTensorUnitColumn19Binding811"
+}
