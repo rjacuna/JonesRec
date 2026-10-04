@@ -1,6 +1,7 @@
 import JonesRec.Holonomic.PhysicalSecondLocal04Assembly811
 import JonesRec.Holonomic.PhysicalSecondQuotientRow811
 import JonesRec.Holonomic.PhysicalSecondScalarAssembly811
+import JonesRec.Holonomic.PhysicalSecondFluxZeroClasses811
 namespace JonesRec.Holonomic.PhysicalSecondClass04Binding811
 open PhysicalSecondLocal04Data811
 variable {K : Type*} [Field K]
@@ -75,6 +76,69 @@ theorem actual_four_moment [Algebra ℚ K] (v : K) [Ore.QGeneric v]
     Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.sum_univ_zero, add_zero] at h
   linear_combination -h
 
+theorem column_5_alias (v N Y Z : K) :
+    PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 5 =
+      PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 4 := by
+  unfold PhysicalSecondScalarAssembly811.momentRow
+  simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero]
+  dsimp [PhysicalSecondQuotientRow811.row, ThirdSourceMoments811.selectedMatrix130,
+    ThirdSourceMoments811.momentCoordinates, ThirdSourceMoments811.originalKeep130,
+    finProdFinEquiv, Fin.divNat, Fin.modNat]
+  simp
+
+theorem column_20_alias (v N Y Z : K) :
+    PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 20 =
+      PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 4 := by
+  unfold PhysicalSecondScalarAssembly811.momentRow
+  simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero]
+  dsimp [PhysicalSecondQuotientRow811.row, ThirdSourceMoments811.selectedMatrix130,
+    ThirdSourceMoments811.momentCoordinates, ThirdSourceMoments811.originalKeep130,
+    finProdFinEquiv, Fin.divNat, Fin.modNat]
+  simp
+
+theorem column_21_alias (v N Y Z : K) :
+    PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 21 =
+      PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 4 := by
+  unfold PhysicalSecondScalarAssembly811.momentRow
+  simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero]
+  dsimp [PhysicalSecondQuotientRow811.row, ThirdSourceMoments811.selectedMatrix130,
+    ThirdSourceMoments811.momentCoordinates, ThirdSourceMoments811.originalKeep130,
+    finProdFinEquiv, Fin.divNat, Fin.modNat]
+  simp
+
+def Class04 (j : Fin 44) : Prop := j=4 ∨ j=5 ∨ j=20 ∨ j=21
+
+theorem flux_zero (v N Y Z : K) (j : Fin 44) (hj : Class04 j) :
+    PhysicalSecondPrimitiveData811.originalPrimitiveRow v N Y Z j = 0 := by
+  rcases hj with rfl | rfl | rfl | rfl <;> rfl
+
+theorem selected_zero (v N Y Z : K) (i : Fin 32) (j : Fin 44) (hj : Class04 j) :
+    PhysicalSecondSelectedM811.Assembly.selectedMatrix v N Y Z i j = 0 := by
+  rcases hj with rfl | rfl | rfl | rfl <;> fin_cases i <;> rfl
+
+theorem actual_local_balance [Algebra ℚ K] (v : K) [Ore.QGeneric v]
+    (hv : Transcendental ℚ v) (n k2 k3 : ℕ) (hk : k2<n)
+    (j : Fin 44) (hj : Class04 j) :
+    PhysicalCoupledColorDecomposition811.originalFirstRow44 v (v^n) ((v^k2)^2) ((v^k3)^2) j =
+      PhysicalSecondScalarAssembly811.momentRow v (v^n) ((v^k2)^2)
+        (PhysicalSecondQuotientRow811.row v (v^n) ((v^k3)^2)) j +
+      (Matrix.vecMul (PhysicalSecondPrimitiveData811.originalPrimitiveRow v (v^n) ((v^(k2+1))^2) ((v^k3)^2))
+        (SecondSourceAssembly811.serializedMatrix v n k2 k3)) j -
+      PhysicalSecondPrimitiveData811.originalPrimitiveRow v (v^n) ((v^k2)^2) ((v^k3)^2) j := by
+  rw [PhysicalSecondFluxZeroClasses811.actual_selected_contraction v n k2 k3 hk j,
+    flux_zero v (v^n) ((v^k2)^2) ((v^k3)^2) j hj]
+  simp_rw [selected_zero v (v^n) ((v^k2)^2) ((v^k3)^2) _ j hj, mul_zero,
+    Finset.sum_const_zero, add_zero, sub_zero]
+  have h := actual_four_moment v hv n k2 k3 hk
+  rcases hj with rfl | rfl | rfl | rfl
+  · exact h
+  · rw [column_5_alias]; exact h
+  · rw [column_20_alias]; exact h
+  · rw [column_21_alias]; exact h
+
+#print axioms flux_zero
+#print axioms selected_zero
+#print axioms actual_local_balance
 #print axioms column_four
 #print axioms actual_four_moment
 #print axioms compact_four

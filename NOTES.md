@@ -9651,3 +9651,20 @@ and actual flux-zero contraction must still be assembled to obtain its full
 local balance. Standalone checked; umbrella integration pending. Other class
 bindings, terminal balances, whole W2, Ann and minimality remain open. Colors
 deferred; versions unchanged.
+
+
+### Full class04 local balances completed
+
+PhysicalSecondClass04Binding811 now proves all repeated moment columns
+4,5,20,21, original flux zeros, and selected-matrix column zeros. Its
+actual_local_balance consumes the all-column actual shifted contraction
+and the checked class04 moment identity. All full source-level local terms
+are present with the literal complete quotient vector and original flux.
+Guarded second_class04_complete_gate1 passes with standard axioms. Completed
+coverage is now12/44 columns in classes00,04,24; remaining14 classes still
+need source bindings. All17 arithmetic classes already exist. The twelve
+terminal balances are separate and remain unfinished. Whole W2/target closure,
+AnnAll/minimality open. Colors deferred; versions unchanged.
+
+Class04 is umbrella-integrated; guarded second_class04_complete_umbrella_gate1
+passes. No remaining arithmetic cohort was rerun.

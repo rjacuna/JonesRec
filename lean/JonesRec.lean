@@ -1024,3 +1024,4 @@ import JonesRec.Holonomic.PhysicalNextColorAssembly811
 import JonesRec.Holonomic.PhysicalSecondLocalInputBinding811
 import JonesRec.Holonomic.PhysicalSecondQuotientContraction811
 import JonesRec.Holonomic.PhysicalSecondFluxZeroClasses811
+import JonesRec.Holonomic.PhysicalSecondClass04Binding811

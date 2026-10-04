@@ -1,0 +1,32 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.56c9468b-4b92-4559-9a48-7d522b65ea0d.status.json
+JonesRec/Holonomic/PhysicalSecondClass04Binding811.lean:9:24: warning: Variable name `hy` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Holonomic/PhysicalSecondClass04Binding811.lean:9:45: warning: Variable name `hz` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'JonesRec.Holonomic.PhysicalSecondClass04Binding811.flux_zero' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass04Binding811.selected_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass04Binding811.actual_local_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass04Binding811.column_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass04Binding811.actual_four_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass04Binding811.compact_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass04Binding811.actual_input_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass04Binding811.value1_binding' depends on axioms: [propext, Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass04Binding811.value2_binding' depends on axioms: [propext, Quot.sound]
