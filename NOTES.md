@@ -9488,3 +9488,20 @@ Whole W2, symbolic target closure, AnnAll and minimality remain open. Versions
 unchanged; colors deferred. No new source production or color checks.
 
 The integrated umbrella also passes physical_third_saved_diagonal_umbrella_gate1.
+
+
+### Full next-color physical finite-box decomposition
+
+PhysicalNextColorAssembly811.actual_next_channel_source joins the complete
+created-third saved face to PhysicalCoupledColorDecomposition811's original
+first-row plus created-second-face terminal12 contribution at every old third
+index. Thus the full next-color channelSource is expressed on old-color
+sources, with all new faces included. Guarded gate1 passes, standard axioms.
+This is a finite-box decomposition, not the fixed 1319-state W2 readout:
+oldSlice still contains the actual k2 sum of the original first row and its
+terminal contribution; the remaining primitive reductions must consume it.
+No transition or Ann premise, no numerical Jones windows, no new experiments.
+Versions unchanged; whole W2/target closure/Ann/minimality remain open.
+
+The next-color assembly is umbrella-integrated; the guarded umbrella passes
+physical_next_color_assembly_umbrella_gate1.log.
