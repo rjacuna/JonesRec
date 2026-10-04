@@ -75,7 +75,7 @@ theorem denominator_nonzero (v N X Y : K)
     exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num : (-1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 2 (hF 4))) (pow_ne_zero 2 (hF 5))) (pow_ne_zero 2 (hF 6))) (pow_ne_zero 1 (hF 0)))
   · change denominator10 v N X Y ≠ 0
     have he : denominator10 v N X Y = (1 : K) := by
-      unfold denominator10 factorValue
+      unfold denominator10
       ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
@@ -87,7 +87,7 @@ theorem denominator_nonzero (v N X Y : K)
     exact (mul_ne_zero (mul_ne_zero (by norm_num : (-1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 1 (hF 4)))
   · change denominator12 v N X Y ≠ 0
     have he : denominator12 v N X Y = (1 : K) := by
-      unfold denominator12 factorValue
+      unfold denominator12
       ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
@@ -99,13 +99,13 @@ theorem denominator_nonzero (v N X Y : K)
     exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num : (1 : K) ≠ 0) (pow_ne_zero 2 (hF 8))) (pow_ne_zero 2 (hF 9))) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 2 (hF 4))) (pow_ne_zero 1 (hF 5))) (pow_ne_zero 1 (hF 6)))
   · change denominator20 v N X Y ≠ 0
     have he : denominator20 v N X Y = (1 : K) := by
-      unfold denominator20 factorValue
+      unfold denominator20
       ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator21 v N X Y ≠ 0
     have he : denominator21 v N X Y = (1 : K) := by
-      unfold denominator21 factorValue
+      unfold denominator21
       ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
@@ -123,19 +123,19 @@ theorem denominator_nonzero (v N X Y : K)
     exact (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num : (1 : K) ≠ 0) (pow_ne_zero 1 (hF 3))) (pow_ne_zero 2 (hF 4))) (pow_ne_zero 1 (hF 5))) (pow_ne_zero 1 (hF 6)))
   · change denominator30 v N X Y ≠ 0
     have he : denominator30 v N X Y = (1 : K) := by
-      unfold denominator30 factorValue
+      unfold denominator30
       ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator31 v N X Y ≠ 0
     have he : denominator31 v N X Y = (1 : K) := by
-      unfold denominator31 factorValue
+      unfold denominator31
       ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)
   · change denominator32 v N X Y ≠ 0
     have he : denominator32 v N X Y = (1 : K) := by
-      unfold denominator32 factorValue
+      unfold denominator32
       ring
     rw [he]
     exact (by norm_num : (1 : K) ≠ 0)

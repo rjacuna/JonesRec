@@ -8924,3 +8924,33 @@ balance or source binding is insufficient. This is an operational safeguard,
 not a mathematical proof or a new trust premise. A lightweight direct call
 confirmed the refusal. The running W9 producer and its loaded helpers were
 not modified; versions unchanged.
+
+### Correct the unstarted saved-source gates (2026-10-04)
+
+Source inspection found two elaboration defects before the queued jobs began:
+SavedBasis referred to coord through VectorTransport811, whereas its declaration
+is Holonomic.FirstAxisSourceRow811.coord; seven constant SavedIncident denominator
+branches tried to unfold factorValue after the denominator reduced to 1. The
+latter is the same irrelevant-unfolding defect found by the independent expert
+in the product exporter. Corrected the qualified references and omitted
+factorValue unfolding for empty factor recipes. Both exporters reproduce the
+changed sources byte-for-byte. No mathematical statement, coordinate, matrix
+entry or domain changed.
+
+Before editing, verified each old supervisor was still queued with no child
+process and an empty log, preserved its source/exporter/command evidence, and
+sent SIGTERM only to that unstarted supervisor. Old basis session9701/PID17274
+and W1/incident session62147/PID94917 are terminal; they did not run Lean or Sage.
+This was cancellation before admission, not a failed kernel proof. Evidence is
+under out/qholo/811_basis_qualification_repair_root and
+out/qholo/811_incident_constant_denominator_repair_root. The live W9 process and
+loaded producers were untouched.
+
+Changed guarded checks are queued: basis session72378/PID27743,
+log /tmp/811_saved_basis_gate2_b59fd795fe387b22.log; W1/E0 then incident
+session32059/PID30081, log /tmp/811_w1_binding_saved_incident_gate2_a72b5cc21368aaa1.log.
+Their source hashes are b59fd795fe387b22805ee1c2565a2692a07922236d941359c6f55bec10edc525
+and a72b5cc21368aaa18a490a5ef3b72d6cea70fff882cd8c1489c8f7250762982c.
+Both remain unaccepted and outside the umbrella. Older pending manifests and
+draft pins are historical, not acceptance of these changed inputs. Versions
+remain Lean1.34.0/solver1.33.0.

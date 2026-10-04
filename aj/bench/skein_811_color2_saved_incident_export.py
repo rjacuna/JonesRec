@@ -91,7 +91,7 @@ def main():
             lines += [
                 f"  · change denominator{i}{j} v N X Y ≠ 0",
                 f"    have he : denominator{i}{j} v N X Y = {product} := by",
-                f"      unfold denominator{i}{j} factorValue", "      ring",
+                f"      unfold denominator{i}{j}" + (" factorValue" if factors else ""), "      ring",
                 "    rw [he]", f"    exact {proof}",
             ]
     lines += [

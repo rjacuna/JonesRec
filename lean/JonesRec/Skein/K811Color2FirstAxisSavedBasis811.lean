@@ -44,13 +44,13 @@ theorem actual_saved_basis_state (v : K) [Ore.QGeneric v] (n k1 k2 k3 : ℕ)
     (i : Fin 13) (t : Fin 4) :
     (∑ j : Fin 4, savedBasis v (v^n) ((v^k1)^2) ((v^k2)^2) i j *
       Holonomic.WeightedChannelState811.state v n k1 k2 k3
-        (K811Color2FirstAxisVectorTransport811.coord
+        (Holonomic.FirstAxisSourceRow811.coord
           (tailBits j).1 (tailBits j).2 (tailBits t).1 (tailBits t).2)) =
       Holonomic.Boundary13State811.state v n k1 k2 k3 (i,t) := by
   simp_rw [actual_saved_basis v n k1 k2]
   fin_cases i <;> simp [Fin.sum_univ_succ,tailBits,incident,
     Holonomic.Boundary13State811.state,Holonomic.Boundary13State811.coordinate,
-    K811Color2FirstAxisVectorTransport811.coord]
+    Holonomic.FirstAxisSourceRow811.coord]
 #print axioms saved_basis_alias
 #print axioms actual_saved_basis
 #print axioms actual_saved_basis_state

@@ -1,0 +1,30 @@
+{
+  "schema": "811.saved.incident.queued.attempt.cancelled.v1",
+  "supervisor_pid": 94917,
+  "session_id": 62147,
+  "observed_command": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python /Users/drakezhard/Projects/JonesRec/aj/memory_guard.py --cwd /Users/drakezhard/Projects/JonesRec/lean -- python3 -c import subprocess,sys,json\\012commands=[['/usr/local/bin/sage','-python','/Users/drakezhard/Projects/JonesRec/aj/bench/certificate_811_w1_e0_binding.py'],['lake','env','lean','-o','.lake/build/lib/lean/JonesRec/Skein/K811Color2FirstAxisSavedIncident811.olean','JonesRec/Skein/K811Color2FirstAxisSavedIncident811.lean']]\\012for command in commands:\\012 print(json.dumps({'command':command}),flush=True)\\012 result=subprocess.run(command)\\012 print(json.dumps({'exit_code':result.returncode}),flush=True)\\012 if result.returncode: sys.exit(result.returncode)\\012",
+  "observed_children": [],
+  "log": "/tmp/811_w1_binding_and_saved_incident_gate1.log",
+  "log_bytes": 0,
+  "kernel_started": false,
+  "w1_comparison_started": false,
+  "kernel_checked": false,
+  "reason": "Seven constant-denominator branches unfold factorValue although it is absent, the same elaboration defect identified in the product review",
+  "action": "SIGTERM only to unstarted W1/incident supervisor",
+  "inputs": [
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisSavedIncident811.lean",
+      "bytes": 21411,
+      "sha256": "44b714838770028d7e7d666f6143d8bcbb31a6c3d8effdcdfaae7816c7b652b7",
+      "preserved_path": "out/qholo/811_incident_constant_denominator_repair_root/pre_admission/K811Color2FirstAxisSavedIncident811.lean"
+    },
+    {
+      "path": "aj/bench/skein_811_color2_saved_incident_export.py",
+      "bytes": 7595,
+      "sha256": "d26b1a6e2d0075f6751d113b0e83957ab2c2290cd8d4cac6fb566b5780922e4a",
+      "preserved_path": "out/qholo/811_incident_constant_denominator_repair_root/pre_admission/skein_811_color2_saved_incident_export.py"
+    }
+  ],
+  "live_w9_untouched": true,
+  "ann_all_proved": false
+}
