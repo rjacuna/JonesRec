@@ -1071,3 +1071,5 @@ import JonesRec.Skein.K811Color2MovingPoleBornCommon811
 import JonesRec.Skein.K811Color2MovingPoleBornChild811
 
 import JonesRec.Skein.K811Color2MovingPoleRetainedAffine811
+
+import JonesRec.Skein.K811Color2MovingPoleBornPartialFractions811

@@ -10434,3 +10434,19 @@ Guarded weighted_retained_affine_gate3 and umbrella_gate1 passed, standard
 axioms only. Gate2 needed ordinary simp for Fin vector coordinates after
 fin_cases; fixed. No numerical fitting, new certificate search, color checks
 or memory-cap changes. Versions unchanged; W2/closure/Ann/minimality open.
+
+## Full retained born row: partial fractions and actual finite sum
+
+K811Color2MovingPoleBornPartialFractions811 proves the complete eleven-coordinate
+retainedRow decomposition into constant, original mixed pole, and future pole.
+Pole separation and actual-index guards are proved from QGeneric. The theorem
+actual_coordinate_sum consumes that identity in the actual finite sum: the
+constant and mixed pieces bind to existing bornMoments55 slots (0,j) and (2,j),
+while the future-pole sum remains explicit. No vanishing or source-reduction
+assumption is introduced. Both child contributions remain included.
+
+Guarded weighted_born_partial_fractions_gate2 and umbrella_gate1 passed;
+printed axioms are propext, Classical.choice, Quot.sound only. This closes the
+coefficient-to-finite-sum binding, not the future-pole reduction, lower-source
+reduction, full W2 action, target closure, Ann, or minimality. No color checks
+or new certificate searches. Lean 1.34.0 / solver 1.33.0 unchanged.
