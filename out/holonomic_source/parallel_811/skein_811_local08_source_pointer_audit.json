@@ -1,0 +1,47 @@
+{
+  "schema": "811.local08.actual.matrix.pointer.audit.v1",
+  "inputs": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_selected_M_actual_matrix_recipe.json",
+      "sha256": "85db4155824d7ae1335c46bd19938e24ecc5598a3bccd3eb2ac3f37621bb9d58"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/R08.lean",
+      "sha256": "b3186cb33246f3b4582eab30750b183f0d9c7e43d7a175944174127cf689e905"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/PhysicalSecondSelectedM811/Bindings.lean",
+      "sha256": "d4333ab897686a882c1ad55cc7c5a67af84b92333632ba3c4a66f9c927bea130"
+    }
+  ],
+  "address": {
+    "row": 8,
+    "column": 8,
+    "original_catalog_fraction": 357,
+    "named_recipe": 12,
+    "reduced_value": 11,
+    "source_kind": "original_direct",
+    "original_actual_recipe": {
+      "kind": "original_direct",
+      "incident": 1,
+      "tail": 0,
+      "column_group": 2,
+      "column_tail": 0,
+      "literal_scalar_id": 4,
+      "node_upper_entry": 0,
+      "kernel_api": "SecondSourceDirectBinding811.originalDirectMatrix"
+    }
+  },
+  "semantic_binding": "R08.actual_matrix_at and Bindings.binding12",
+  "draft_corrections": [
+    {
+      "incorrect_named_id": 11,
+      "reason": "named11 binds reduced value10, not address(8,8)"
+    },
+    {
+      "other_named_id": 22,
+      "reason": "shares reduced value11 but is a distinct created-child semantic pointer; not used for actual direct row8"
+    }
+  ],
+  "generic_identity_or_ann_proved": false
+}

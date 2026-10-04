@@ -7894,3 +7894,12 @@ SysFacts premise; small R division windows remain unfinished. The attempted
 SplitLeafPilot5 import was incomplete (only an early chunk existed); the
 already-checked standalone class5 was instead migrated and rechecked.
 This corrects integration, adds no new excluded class and leaves20/87.
+
+Actual interior coordinate8 now kernel-checks against genuine first44,
+actual k2 source matrix[8,8], old/shifted F2 and literal quotient entries
+18/62/94, with original strict-interior guards and no Ann/source-zero
+premise. Root verified the three completed module gates and preserved
+failed drafts separately. An exact address audit corrected a draft's
+matrix pointer11 to genuine recipe12; sharing a reduced value with another
+recipe was not accepted as semantic identity. Full44 interior and actual
+terminal-role contraction remain open.

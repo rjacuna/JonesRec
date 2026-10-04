@@ -1,0 +1,133 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.c17ab6ec-a59e-4f0c-a95c-ef2e9aa62e9b.status.json
+JonesRec/Skein/K811PhysicalLocal08Actual.lean:42:2: error: ring failed, ring expressions not equal
+K : Type u_1
+inst✝² : Field K
+inst✝¹ : Algebra ℚ K
+v : K
+inst✝ : Ore.QGeneric v
+hv : Transcendental ℚ v
+n k2 k3 : ℕ
+hk : k2 < n
+hm :
+  Holonomic.PhysicalSecondSelectedM811.Data.named12 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2) =
+    Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8
+hc : originalFirstRow44 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2) 8 = compact0 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)
+h :
+  ![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+          literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+          literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+          originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+            Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+          -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+          -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+        0 +
+      (![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+            literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+            literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+            originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+              Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+            -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+            -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+          (Fin.succ 0) +
+        (![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+              literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+              literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+              originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+              -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+              -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+            (Fin.succ 0).succ +
+          (![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                  Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+              (Fin.succ 0).succ.succ +
+            (![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                  literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                  literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                  originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                    Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                  -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                  -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+                (Fin.succ 0).succ.succ.succ +
+              (![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                    literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                    literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                    originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                      Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                    -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                    -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+                  (Fin.succ 0).succ.succ.succ.succ +
+                ∑ i,
+                  ![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                      literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                      literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                      originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                        Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                      -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                      -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+                    i.succ.succ.succ.succ.succ.succ))))) =
+    0
+⊢ originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2) +
+                          ![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                              literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                              literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                              originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                                Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                              -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                              -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+                            0 +
+                        ![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                            literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                            literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                            originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                              Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                            -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                            -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+                          (Fin.succ 0) +
+                      ![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                          literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                          literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                          originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                            Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                          -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                          -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+                        (Fin.succ 0).succ +
+                    ![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                        literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                        literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                        originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                          Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                        -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                        -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+                      (Fin.succ 0).succ.succ +
+                  ![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                      literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                      literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                      originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                        Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                      -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                      -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+                    (Fin.succ 0).succ.succ.succ +
+                ![literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1,
+                    literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2,
+                    literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3,
+                    originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+                      Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8,
+                    -originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2),
+                    -originalNode2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2)]
+                  (Fin.succ 0).succ.succ.succ.succ -
+              literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 18 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 1 -
+            literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 62 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 2 -
+          literalQuotient130 v (v ^ n) ((v ^ k3) ^ 2) 94 * literalShape v (v ^ n) ((v ^ k2) ^ 2) 3 -
+        originalPrimitive2 v (v ^ n) (v ^ 2 * (v ^ k2) ^ 2) ((v ^ k3) ^ 2) *
+          Holonomic.SecondSourceAssembly811.serializedMatrix v n k2 k3 8 8 +
+      originalPrimitive2 v (v ^ n) ((v ^ k2) ^ 2) ((v ^ k3) ^ 2) =
+    0
+'JonesRec.Skein.K811PhysicalLocal08Actual.actual_coordinate8' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
