@@ -9806,3 +9806,15 @@ contraction at column10. Guarded quotient_gate1 exits0, standard axioms only,
 no Ann or regularity premise. Primitive/matrix terms and complete class10
 balance remain; standalone checked, not umbrella integrated. Coverage stays
 20/44. W2/closure/Ann/minimality open; colors deferred, versions unchanged.
+
+
+### Class10 original primitive bindings completed
+
+PhysicalSecondClass10PrimitiveBinding811 proves ten rational coefficient
+aliases, four shifted primitives0..3 and old primitive3 directly from the
+original expression DAG. The quadratic primitive is handled by ring after
+original coefficient substitution; no normalization/nonzero premise added.
+Guarded primitive_gate1 exits0; all five endpoints standard axioms only.
+Matrix bindings and full class10 balance remain, standalone not yet umbrella
+integrated. Coverage20/44; W2/closure/Ann/minimality open. Colors deferred,
+versions unchanged.
