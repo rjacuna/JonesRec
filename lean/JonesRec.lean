@@ -940,3 +940,17 @@ import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step00Column12
 import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step00Column13
 import JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix01Scalar
 import JonesRec.Skein.K811E0WholeLiteralActual811
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column00
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column01
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column02
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column03
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column04
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column05
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column06
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column07
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column08
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column09
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column10
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column11
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column12
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step01Column13

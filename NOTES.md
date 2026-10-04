@@ -8538,3 +8538,12 @@ This closes the saved first-readout binding, not target closure. Higher
 readouts (offsets2..13), required actual source relations and pullbacks,
 symbolic closure and final AnnAll remain open. Minimality remains open.
 Versions Lean1.34.0 / solver1.33.0 unchanged; color checks remain deferred.
+
+Actual minimality source stage1 bank is complete:11 further source pairs
+and all14 canonical constant aliases passed kernel checks. Root audited
+423 pins/102 modules with no untracked import gaps; all14 alias exports
+replayed byte-for-byte and combined umbrella passed under the guard.
+Actual source coverage is38/546. This does not establish the complete
+prefix2 matrix or full12-step window divisibility, much less minimality.
+The remaining matrix stages and class exclusions are still required.
+Versions unchanged; Jones colors remain deferred.

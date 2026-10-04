@@ -11,7 +11,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def export(certificate,manifest):
+def export(certificate,manifest,output_root=None):
+    destination_root=ROOT if output_root is None else output_root.resolve()
     d=json.loads(certificate.read_text())
     if d['format']!='small-orbit-leading-source-integral-identities/1' or d['bank']!='A':
         raise ValueError('actual A source certificate required')
@@ -37,7 +38,7 @@ def export(certificate,manifest):
             '  rw [constant_scaled_singletons]',
             f'  have h : {scale}⁻¹ * (({a} : ℚ) - ({b} : ℚ)) = value := by decide +kernel',
             '  exact congrArg C h','end '+ns,'#print axioms '+ns+'.actual_residue','']
-        p=ROOT/'lean'/Path(*ns.split('.')).with_suffix('.lean')
+        p=destination_root/'lean'/Path(*ns.split('.')).with_suffix('.lean')
         if p.exists():
             raise FileExistsError('preserve source')
         p.parent.mkdir(parents=True,exist_ok=True);p.write_text('\n'.join(out))
@@ -50,5 +51,5 @@ def export(certificate,manifest):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--certificate',type=Path,required=True)
-    p.add_argument('--manifest',type=Path,required=True);a=p.parse_args()
-    print(json.dumps(export(a.certificate,a.manifest)),flush=True)
+    p.add_argument('--manifest',type=Path,required=True);p.add_argument('--output-root',type=Path);a=p.parse_args()
+    print(json.dumps(export(a.certificate,a.manifest,a.output_root)),flush=True)
