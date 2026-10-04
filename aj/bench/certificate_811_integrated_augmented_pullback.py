@@ -245,9 +245,22 @@ class ActualFiber:
         upper=self.row_multiply(flux.apply_map(self.shift),self.M).apply_map(lambda f:self.at(f,self.e)).change_ring(F)
         return coeff,flux,lower,upper
     def pullback(self,incoming):
+        weighted=self.weighted(incoming[:1068],new=True)
+        literal=self.row_multiply(weighted,self.C)
+        checkpoint=getattr(self,'color_action_checkpoint',None)
+        if checkpoint is not None:
+            checkpoint(dict(incoming=incoming,weighted=weighted,literal=literal))
+        return self.pullback_from_color(incoming=incoming,weighted=weighted,literal=literal)
+    def pullback_from_color(self,*,incoming,weighted,literal):
+        coeff,flux,lower,upper=self.reduce(literal)
+        state=dict(incoming=incoming,weighted=weighted,literal=literal,
+            coeff=coeff,flux=flux,lower=lower,upper=upper)
+        checkpoint=getattr(self,'third_reduction_checkpoint',None)
+        if checkpoint is not None:checkpoint(state)
+        return self.pullback_from_reduced(**state)
+    def pullback_from_reduced(self,*,incoming,weighted,literal,coeff,flux,lower,upper):
         F,K=self.F,self.K;b=self.born;KY=b.K;e=self.e
-        weighted=self.weighted(incoming[:1068],new=True);literal=self.row_multiply(weighted,self.C)
-        coeff,flux,lower,upper=self.reduce(literal);created=weighted.apply_map(lambda f:self.at(f,self.q*e)).change_ring(F)
+        created=weighted.apply_map(lambda f:self.at(f,self.q*e)).change_ring(F)
         created_box=self.row_multiply(self.row_multiply(created[:130].change_ring(KY),self.Bnext),self.Enext)
         old_box=self.row_combine(self.row_multiply(created_box,b.C),self.row_multiply(self.row_multiply(upper[:130].change_ring(KY),self.B),self.E))
         old_lower=self.row_multiply(self.row_multiply(created[130:162],self.Elnext.apply_map(lambda f:b.at(f,F(1))).change_ring(F)),b.C0)

@@ -68,6 +68,10 @@ def main():
         help='save and verify checkpoint coordinates with separate bounded pickle memos')
     ap.add_argument('--sharded-output', action='store_true',
         help='save outgoing row and all original vector recipes in separate checked shards')
+    ap.add_argument('--save-transport-stages', action='store_true',
+        help='checkpoint exact color action and third-source reduction separately')
+    ap.add_argument('--resume-transport-stage', type=Path,
+        help='resume one hash-bound completed color/reduction stage')
     args = ap.parse_args()
     # The original color matrix has the separately checked shared leaf
     # [[R,R],[0,1]]. Factoring it after the two87-core products avoids doing
@@ -94,6 +98,10 @@ def main():
         ap.error('--check-tensor174-binding requires --tensor174-action')
     if args.sharded_born_stage and not args.save_born_stage:
         ap.error('--sharded-born-stage requires --save-born-stage')
+    if args.resume_transport_stage and args.resume_born_stage:
+        ap.error('resume only one completed stage')
+    if args.initialize and (args.save_transport_stages or args.resume_transport_stage):
+        ap.error('transport checkpoints require a physical step')
     started = time.perf_counter()
     if args.initialize:
         preserve(CACHE)
@@ -191,6 +199,25 @@ def main():
                 return F(f.numerator()(v, v*N))/f.denominator()(v, v*N)
         seed = previous['row'].apply_map(shift).change_ring(F)
         del previous  # The previous source recipes are not needed by this step.
+    physical_inputs = list(inputs)
+    if args.save_transport_stages:
+        from sharded_born_checkpoint import save_state
+        def transport_checkpoint(role):
+            def checkpoint(state):
+                path = OUT / ('actual_raw9_physical_pullback_char0_offset' +
+                    str(args.step) + '_' + role + '_sharded')
+                preserve(path)
+                trace(role + '_save_begin')
+                report = dict(physical_offset=args.step, inputs=list(inputs),
+                    physical_inputs=physical_inputs, stage_role=role,
+                    ann_all_proved=False, status='exact_transport_stage')
+                save_state(path, state, report)
+                report['artifact'] = origin(path / 'manifest.json')
+                path.with_suffix('.json').write_text(json.dumps(report, indent=2)+'\n')
+                trace(role + '_save_complete', path=str(path))
+            return checkpoint
+        fiber.color_action_checkpoint = transport_checkpoint('color_stage')
+        fiber.third_reduction_checkpoint = transport_checkpoint('third_stage')
     if args.resume_born_stage:
         if args.resume_born_stage.is_dir():
             from sharded_born_checkpoint import load_state
@@ -202,7 +229,7 @@ def main():
         validate_origins(stage['report'], origin)
         if stage['report']['physical_offset'] != args.step:
             raise ValueError('saved born stage belongs to a different physical offset')
-        if stage['report']['inputs'] != inputs:
+        if stage['report'].get('physical_inputs', stage['report']['inputs']) != physical_inputs:
             raise ValueError('saved born stage has different original input artifacts')
         if stage['state']['incoming'] != seed:
             raise ArithmeticError('saved born stage differs from the exact shifted prior row')
@@ -217,6 +244,7 @@ def main():
             def checkpoint(state):
                 trace('born_stage_save_begin')
                 stage_report = dict(physical_offset=args.step, inputs=list(inputs),
+                    physical_inputs=physical_inputs,
                     ann_all_proved=False, status='exact_third_source_state_before_born')
                 if args.sharded_born_stage:
                     from sharded_born_checkpoint import save_state
@@ -228,7 +256,31 @@ def main():
                 stage_path.with_suffix('.json').write_text(json.dumps(stage_report, indent=2)+'\n')
                 trace('born_stage_save_complete', path=str(stage_path))
             fiber.pullback_checkpoint = checkpoint
-        row, recipe = fiber.pullback(seed)
+        if args.resume_transport_stage:
+            from sharded_born_checkpoint import load_state
+            stage = load_state(args.resume_transport_stage)
+            validate_origins(stage['report'], origin)
+            report = stage['report']
+            if report['physical_offset'] != args.step or report['physical_inputs'] != physical_inputs:
+                raise ValueError('transport stage has different physical inputs')
+            role = report['stage_role']
+            expected = {'incoming': 1319, 'weighted': 174, 'literal': 174}
+            if role == 'third_stage':
+                expected.update(coeff=1068, flux=174, lower=174, upper=174)
+            elif role != 'color_stage':
+                raise ValueError('unknown transport stage role')
+            if set(stage['state']) != set(expected) or any(
+                    len(stage['state'][name]) != size for name, size in expected.items()):
+                raise ValueError('transport stage vector bindings differ')
+            if stage['state']['incoming'] != seed:
+                raise ArithmeticError('transport stage differs from exact shifted prior row')
+            inputs.append(origin(args.resume_transport_stage / 'manifest.json'))
+            if role == 'color_stage':
+                row, recipe = fiber.pullback_from_color(**stage['state'])
+            else:
+                row, recipe = fiber.pullback_from_reduced(**stage['state'])
+        else:
+            row, recipe = fiber.pullback(seed)
     row = row.apply_map(normalize_fraction_units)
     modular_path = OUT / ('actual_raw9_physical_pullback_symbolic_N_v4' +
         ('' if args.step == 1 else '_offset'+str(args.step)) + '.sobj')
@@ -255,6 +307,9 @@ def main():
         born_infinity_solver='normalized_required_row' if args.normalized_born_solve else 'full_inverse',
         parameter_shift_backend='sparse_monomial' if args.sparse_parameter_shift else 'polynomial_substitution',
         scalar_unit_backend='monic_denominator' if args.flat_matrix_action else 'default',
+        flat_row_restoration='consuming_private_products' if args.flat_matrix_action else 'default',
+        transport_checkpoint_backend='sharded_color_and_third' if args.save_transport_stages else 'none',
+        resumed_transport_stage=(str(args.resume_transport_stage) if args.resume_transport_stage else None),
         ann_all_proved=False, inputs=inputs+[origin(modular_path)],
         seconds=time.perf_counter()-started)
     if args.sharded_output:

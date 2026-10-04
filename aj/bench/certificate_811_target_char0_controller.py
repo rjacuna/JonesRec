@@ -113,7 +113,8 @@ def main():
                 (['--flat-gcd', '--flat-matrix-action', '--bulk-lowering',
                   '--tensor174-action', '--normalized-born-solve',
                   '--sparse-parameter-shift', '--save-born-stage',
-                  '--sharded-born-stage', '--sharded-output'] if args.bounded_tensor else []),
+                  '--sharded-born-stage', '--sharded-output',
+                  '--save-transport-stages'] if args.bounded_tensor else []),
                 stdout=stream, stderr=subprocess.STDOUT)
         print(json.dumps(dict(step=step, exit_code=code, log=str(log))), flush=True)
         if code:

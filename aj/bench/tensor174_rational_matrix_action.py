@@ -7,6 +7,7 @@ existing bulk flat backend. No source/annihilation claim is made.
 import json,time
 from sage.all import vector
 from bulk_flat_rational_matrix_action import BulkFlatRowAction
+from consuming_flat_rows import restore_tensor_into
 
 
 class Tensor174RowAction(BulkFlatRowAction):
@@ -68,10 +69,11 @@ class Tensor174RowAction(BulkFlatRowAction):
             if u[i]:a[j]=self.normalize_flat(a[j]+u[i]*c)
             if w[i]:b[j]=self.normalize_flat(b[j]+w[i]*c)
         report('tensor174_core_products')
-        values=[]
-        for x,y in zip(a,b):
-            values.extend([self.normalize_flat(self.R*x),self.normalize_flat(self.S*x+y)])
+        del u,w
+        def leaf_pair(x,y):
+            return self.normalize_flat(self.R*x),self.normalize_flat(self.S*x+y)
+        report('tensor174_consuming_restore_begin')
+        answer=restore_tensor_into(vector(self.K,174),a,b,leaf_pair,self.from_flat)
         report('tensor174_leaf_products')
-        answer=vector(self.K,[self.from_flat(x) for x in values])
         report('tensor174_row_restored')
         return answer

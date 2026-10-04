@@ -5,6 +5,7 @@ field is used only for arithmetic; independent certificate replay is required.
 """
 from sage.all import PolynomialRing, matrix, vector, QQ
 from monic_fraction_units import normalize_fraction_units
+from consuming_flat_rows import restore_row_into
 import json
 import time
 
@@ -95,7 +96,8 @@ class FlatRowAction:
             if converted[i]:
                 result[j] = self.normalize_flat(result[j]+converted[i]*coefficient)
         report('flat_row_product')
-        answer = vector(self.K, [self.from_flat(f) for f in result])
+        del converted
+        answer = restore_row_into(vector(self.K,original.ncols()),result,self.from_flat)
         report('flat_row_restored')
         return answer
 

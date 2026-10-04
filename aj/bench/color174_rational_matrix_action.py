@@ -6,6 +6,7 @@ the full zero support before caching. Unrelated matrices retain Bulk fallback.
 import json,time
 from sage.all import vector
 from tensor174_rational_matrix_action import Tensor174RowAction
+from consuming_flat_rows import restore_tensor_into
 
 class Color174RowAction(Tensor174RowAction):
     def __init__(self,nested,color_matrix,trace=False):
@@ -39,11 +40,12 @@ class Color174RowAction(Tensor174RowAction):
             if u[i]:a[j]=self.normalize_flat(a[j]+u[i]*c)
             if w[i]:b[j]=self.normalize_flat(b[j]+w[i]*c)
         report('color174_core_products')
-        values=[]
-        for x,y in zip(a,b):
+        del u,w
+        def leaf_pair(x,y):
             rx=self.normalize_flat(self.R*x)
-            values.extend([rx,self.normalize_flat(rx+y)])
+            return rx,self.normalize_flat(rx+y)
+        report('color174_consuming_restore_begin')
+        answer=restore_tensor_into(vector(self.K,174),a,b,leaf_pair,self.from_flat)
         report('color174_leaf_products')
-        answer=vector(self.K,[self.from_flat(x) for x in values])
         report('color174_row_restored')
         return answer
