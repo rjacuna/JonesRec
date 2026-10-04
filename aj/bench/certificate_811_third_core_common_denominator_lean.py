@@ -24,6 +24,7 @@ def main():
     ap.add_argument('--row', type=int, default=20)
     ap.add_argument('--column', type=int, default=11)
     ap.add_argument('--max-packed-bits', type=int, default=50000000)
+    ap.add_argument('--ring-guard', action='store_true', help='check the product guard by ring normalization instead of packed evaluation')
     ap.add_argument('--omit-guard', action='store_true', help='use a separately kernel-proved original-domain common-denominator guard')
     args = ap.parse_args()
     path = OUT / f'actual_integrated_third_core_common_denominators_R{args.row}C{args.column}.json'
@@ -46,8 +47,8 @@ def main():
         profiles.append(dict(label=label, degrees=ds, degree_guard=L, base_bits=bits, packed_bits_bound=packed))
     report = dict(source_sha256=hashlib.sha256(path.read_bytes()).hexdigest(), row=args.row, column=args.column,
                   original_recipes_retained=True, leaves=profiles, kernel_checked=False, actual_source_binding_complete=False,
-                  product_guard_omitted=args.omit_guard, common_denominator_nonzero_still_required=True)
-    if max(p['packed_bits_bound'] for p in profiles) > args.max_packed_bits:
+                  product_guard_omitted=args.omit_guard, product_guard_backend='ring' if args.ring_guard else 'packed', common_denominator_nonzero_still_required=True)
+    if max(p['packed_bits_bound'] for p in profiles if not (args.ring_guard and p['label'] == 'Guard')) > args.max_packed_bits:
         report['status'] = 'deferred_oversized_common_denominator_leaf'
     else:
         label = f'CommonDenominatorR{args.row}C{args.column}'
@@ -59,10 +60,13 @@ def main():
                'set_option exponentiation.threshold 100000000']
         for (name, expr), profile in zip(leaves, profiles):
             base = 1 << profile['base_bits']
+            proof = (['  simp only [circuit, Recon.PolynomialCircuit.eval, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_succ]', '  ring']
+                     if args.ring_guard and name == 'Guard' else
+                     [f'  exact Recon.PolynomialCircuit.check_sound circuit {profile["degree_guard"]} {base} [{base}] 0 (by decide) ![v,N,Z,Y]'])
             lines = ['import JonesRec.Recon.PackedModularCircuit'] + pre + [
                 f'def circuit : Recon.PolynomialCircuit.Expr 4 := {emit(expr)}',
                 'theorem checked (v N Z Y : K) : Recon.PolynomialCircuit.eval ![v,N,Z,Y] circuit = 0 := by',
-                f'  exact Recon.PolynomialCircuit.check_sound circuit {profile["degree_guard"]} {base} [{base}] 0 (by decide) ![v,N,Z,Y]',
+                *proof,
                 '#print axioms checked', 'end', f'end {ns}']
             # Each module uses its own namespace to avoid duplicate circuit names.
             lines = [line.replace(ns, ns + '.' + name) for line in lines]

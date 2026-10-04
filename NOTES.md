@@ -7963,3 +7963,10 @@ Root verified all seven receipt pins, standard endpoint axioms and the
 1.20GB/zero-swap successful guard. Arbitrary coefficients are retained;
 no numerical zeros are dropped. This closes the flux transport interface,
 not the remaining quotient aliases or full44 interior assembly.
+
+Unit17C1 five denominator leaves and numerator pass kernel checking with
+standard axioms. Product Guard via ring normalization hit watchdog86;
+its source and log are preserved, with no retry or cap increase. The
+source identity is not claimed. Next use the checked multiplier1=1
+denominator identity and original-pair nonvanishing, eliminating this
+redundant expanded-product proof rather than enlarging it.
