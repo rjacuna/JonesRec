@@ -10994,3 +10994,39 @@ Still required: kernel equality of the full physical row to the selected130
 row plus this correction, subsequent boundary integration and complete physical
 source action, symbolic target closure, annihilation, and full minimality.
 No Jones color verification performed; full umbrella build not claimed.
+
+## 2026-10-05: Single-threaded direct symbolic forward-identity route
+
+User directs single-threaded work, no further multi-agent work, and no further
+symbolic finite-field route. The preceding queued Lean computations were
+canceled at the user's stop request. Their unfinished selected/zero modules
+remain outside the umbrella and are not verified checkpoints.
+
+The user's proposed forward identity is valid. In stored indexing F(s)=J(s+1),
+write Ahat=sum_{r=0}^{13} a_r(q,Q) E^r. For n>=13 set s=n-13. The action is zero
+iff F(n)=-sum_{r=0}^{12} a_r(q,q^s) F(s+r)/a_13(q,q^s), provided the denominator
+is nonzero. Since s runs over all natural indices, proving this symbolic
+identity for all n>=13 covers every action index; there is no extra missing
+residual prefix.
+
+The leading denominator has an elementary exact proof. The original E^13
+coefficient has 20853 terms. Its distinguished term is 8*q^638*Q^114; all other
+terms have q-exponent<638, and all terms have Q-exponent<=114. Therefore for
+s>=0 its unique highest term is 8*q^(638+114*s), so it is nonzero in Q(q).
+certificate_811_forward_identity.py checks these finite inequalities against
+every original top-coefficient term and pins the raw operator hash in
+out/qholo/811_direct_symbolic/leading_envelope.json. Negative q-exponents are
+preserved. This is an informal characteristic-zero proof, not a Lean theorem,
+and proves no Jones sum identity.
+
+certificate_811_direct_symbolic.wl presents the actual proved channel source
+as held factorial sums (four supported channel sums inside the triple sum),
+using [t]!_v=v^(-t*(t-1)/2)*(v^2;v^2)_t/(1-v^2)^t. It imports the unchanged raw
+operator, preserves F(s) and q=v^-2, and defines the exact forward equation and
+residual. Loading does not launch simplification or assume a recurrence.
+The guarded Wolfram input load passes; this is syntax/input validation only.
+The independent symbolic sum identity remains unproved. No new Lean code or
+Jones color check was run. The next mathematical obligation is an inspectable
+characteristic-zero sum reduction or hand derivation of this identity, before
+resuming formalization. CAS support for symbolic q-summation does not alone
+prove that the particular nested identity reduces automatically.
