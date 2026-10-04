@@ -9505,3 +9505,25 @@ Versions unchanged; whole W2/target closure/Ann/minimality remain open.
 
 The next-color assembly is umbrella-integrated; the guarded umbrella passes
 physical_next_color_assembly_umbrella_gate1.log.
+
+
+### Corrected second-index local-class status from current artifacts
+
+The old 4/17 status is obsolete. All thirteen remaining classes
+08,10,12,14,18,22,24,26,30,34,38,40,42 already have accepted Skein modules.
+The current source AND olean SHA256 values for all 52 Data/Polynomial/Guards/
+Assembly modules match their existing kernel receipts. Evidence is recorded
+in remaining_second_classes_current_pins.json under the moving-pole root.
+No unchanged builds were rerun. Together with Holonomic00/02/04/06, all17
+local arithmetic classes exist. Their literal_coefficient_at endpoints still
+express originalSignedTerms, not the full InteriorCoefficient source law.
+
+The concrete remaining second-index work is binding those original signed
+terms and the manifest's44 aliases to originalFirstRow44, momentRow, actual
+serializedMatrix and flux, then assembling InteriorCoefficient. The twelve
+full contracted terminal balances still require their own assembly; the
+already proved canonical upper contribution alone is not those balances.
+PhysicalSecondScalarAssembly811.actual_old_box will remove the remaining k2
+sum once these concrete obligations are supplied. Do not regenerate17-class
+arithmetic or add another conditional assembly interface. Whole W2, Ann and
+minimality remain open; colors deferred.
