@@ -10116,3 +10116,13 @@ rows02/18/26/38 at column38. Guarded matrix_gate1 exits0; all endpoints use
 only propext and Quot.sound. Full contraction and balance assembly remain;
 standalone checked, not integrated. Coverage38/44; W2/closure/Ann/minimality
 open. Colors deferred, versions unchanged.
+
+
+### Full class38 actual balances completed
+
+PhysicalSecondClass38Binding811 proves complete source balances at38/39
+using zero full quotient contractions and actual serialized flux. Guarded
+complete_gate1 and umbrella_gate1 exit0; standard axioms only, no Ann premise.
+All dependencies integrated. Coverage40/44 across fifteen classes; remaining
+40/42 and twelve terminal balances. W2/closure/Ann/minimality remain open.
+Colors deferred, versions unchanged.
