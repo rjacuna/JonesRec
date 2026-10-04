@@ -1,0 +1,20 @@
+{
+  "schema": "changed.W9.admission.v1",
+  "commit": "b665364e",
+  "source_sha256": "49e37a55b7b6919392f14ec1ae0f1a0c04e4afea816408480a631902a1ddff7f",
+  "log": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset9_build_consuming_checkpointed_49e37a55b7b69193.log",
+  "previous_attempt_preserved": true,
+  "default_guard_limits": true,
+  "save_color_and_third_and_born_stages": true,
+  "completed_output": false,
+  "session_id": 85965,
+  "guard_token": "4f4ba313-99d3-45f0-8463-6faf02d207b3",
+  "command_pid": 81248,
+  "family_process_pids": [
+    81248,
+    81257
+  ],
+  "status_path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4f4ba313-99d3-45f0-8463-6faf02d207b3.status.json",
+  "observed_running_at": 1791109263.0065742,
+  "remainder_controller_not_restarted": true
+}
