@@ -7824,3 +7824,11 @@ SmallR orbit0 actual companion prefix3 now independently audited:
 manifest and olean hashes, with standard-only axiom audits. Prefix03
 binds checkpoint3 to actual Phi0; it does not assert the whole-window
 Divs property. The remaining steps and final zero remainder remain open.
+
+Arithmetic design correction: the existing IntegralA0 checkpoint states
+already lie in the quotient of degree<6. Taylor jets at-1 therefore do
+not reduce their dimension further and do not inherently remove the
+6721-digit coefficient growth. Their possible benefit is replacing
+repeated division by(Q+1)^6 with truncated nilpotent convolution. A generic
+Taylor/divisibility interface is being checked using Mathlib; no speedup
+or new A0 division window is claimed from that design alone.
