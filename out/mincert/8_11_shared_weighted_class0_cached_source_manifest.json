@@ -1,0 +1,15 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass0.Prelude",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Prelude.lean",
+      "source_sha256": "07d8699c75757af72a72a156c57ac1dadf76201e0ade8d25fa0ec82d38ad56d1",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class0.cached_rv"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

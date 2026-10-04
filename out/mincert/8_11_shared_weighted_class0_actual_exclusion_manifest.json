@@ -1,0 +1,18 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "scope": "actual class exclusion; not full minimality",
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass0.Actual",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Actual.lean",
+      "source_sha256": "4ccfe31cd9641f021c20dea552b1ca087c6a1e0318cb6bdf98192cf8231aa7c5",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class0.actual_matrix_0",
+        "JonesRec.Ore.Sys.K811Q2Order3Class0.actual_nonsingular_0",
+        "JonesRec.Ore.Sys.K811Q2Order3Class0.class_excluded_0"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

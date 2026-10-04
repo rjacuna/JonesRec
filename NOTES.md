@@ -8018,3 +8018,12 @@ The combined JonesRec umbrella passes with unit17 column1/3, inner-index
 independence, structural even support and unit18 column3 imported. This
 checks integration of the committed proof modules, not the missing nine
 odd unit17 columns, full finite-source relation or final annihilation.
+
+A new raw3/class0 actual exclusion is complete using shared frames,
+46 class weights and66 packed final row balances. Root independently
+rehashed all215 source/manifest/receipt/olean records and read the final
+actual_matrix_0 → actual_nonsingular_0 → class_excluded_0 chain. It has
+standard axioms and no source/Ann/SysFacts premise in the leaf. This is
+one new exclusion:21/87 actual classes,66 remaining. Broader translation
+still requires missing SysFacts/small-orbit division windows; no whole
+minimality claim. Shared frame/weight row bounds remain explicit.

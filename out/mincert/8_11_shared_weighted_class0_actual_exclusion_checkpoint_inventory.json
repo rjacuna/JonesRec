@@ -1,0 +1,1728 @@
+{
+  "format": "shared-witness-checkpoint/1",
+  "actual_scope": "actual raw3 class0 exclusion via shared frame finite sum and packed66 row balances",
+  "whole_class_exclusion": true,
+  "whole_minimality": false,
+  "records": [
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/WitnessWeightedSum.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_weighted_sum_checks/WitnessWeightedSum.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_weighted_sum_manifest.json",
+      "source_sha256": "ce72a74bbffe8a1cc25ef64160b82a9a4478ec192d6d7c9637e3b80e5feb02a9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/WitnessWeightedSum.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_weighted_sum_checks/WitnessWeightedSum.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/WitnessWeightedFinite.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_weighted_finite_repaired_checks/WitnessWeightedFinite.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_weighted_finite_repaired_manifest.json",
+      "source_sha256": "3d58e384230d97597f859e569ba32241afd66bfa57313277b576c16cf99a7dc7",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/WitnessWeightedFinite.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_weighted_finite_repaired_checks/WitnessWeightedFinite.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/WitnessWeightedRows.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_weighted_rows_checks/WitnessWeightedRows.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_weighted_rows_manifest.json",
+      "source_sha256": "68cdf52e3460fc78f29a22c68c5f54f72ed98cd189257ed5dd73548c6b20c906",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/WitnessWeightedRows.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_weighted_rows_checks/WitnessWeightedRows.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/System.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_first_frame_checks/System.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_first_frame_manifest.json",
+      "source_sha256": "35c8bf123f559a914946a42fa21f82a8761c6159477c8b0cfeddd2aeb84d5a62",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/System.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_first_frame_checks/System.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frame00.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_first_frame_noncomputable_checks/Frame00.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_first_frame_noncomputable_manifest.json",
+      "source_sha256": "1f4f2f7915e7a16a2008a67ac19af93011ca3e9f265c9d22e67afb7c647f1230",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frame00.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_first_frame_noncomputable_checks/Frame00.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/WitnessPackedSum.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_packed_sum_cast_repaired_checks/WitnessPackedSum.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_packed_sum_cast_repaired_manifest.json",
+      "source_sha256": "c9eab34c47673a75b576e172e60ff21f57350ad85cc30b4c60b620d935572980",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/WitnessPackedSum.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_witness_packed_sum_cast_repaired_checks/WitnessPackedSum.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Prelude.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_cached_source_checks/Prelude.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_cached_source_manifest.json",
+      "source_sha256": "07d8699c75757af72a72a156c57ac1dadf76201e0ade8d25fa0ec82d38ad56d1",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Prelude.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_cached_source_checks/Prelude.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame00.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_frames_shape_repaired_checks/Frame00.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_frames_shape_repaired_manifest.json",
+      "source_sha256": "0702ac4d871142fe6a01d6320b1f45dcd827efc9da37fa0fb92fd1da283fc85d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame00.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_frames_shape_repaired_checks/Frame00.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame01.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_frames_shape_repaired_checks/Frame01.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_frames_shape_repaired_manifest.json",
+      "source_sha256": "7e0e8ce89e9af72d03bcf210988b9313ada5b081c2fd66db4cdec441edf4e9cb",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame01.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_frames_shape_repaired_checks/Frame01.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame02.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame02.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "af14fe370ee61825352642779f34adfdb1cd1fd3d76014b7b4cc5252bc99aedd",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame02.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame02.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame03.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame03.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "b7fa87aca87f6bdaa282910097b78f2d6fc63b1ed5fd47220051c8dfc03e924e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame03.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame03.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame04.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame04.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "81be994adca6370bcb2ed1c8e7d5709d758a77539d03aded7a8d471d126e58c4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame04.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame04.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame05.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame05.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "7ab642b24257161f303b1fd7857dec170641cb8a9272e8903d997916e9a873f2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame05.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame05.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame06.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame06.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "cc65ec05e8eccbae3f5060249f689af9179298320e41b1c1030e3fae484c8928",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame06.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame06.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame07.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame07.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "4a41bd1bf7c0fc15d36fb8f969f0e604f8d7b457e0d8579f7d94afe2b3fc4e34",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame07.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame07.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame08.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame08.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "bd40e0aec2d1f7a6965fe45efe67b8bcede3c94a81b1df7b295e3f0fdf0a073f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame08.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame08.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame09.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame09.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "512c6dde1f4620a7462cb4ffacb7bf2981a3161deb20504be1de1b5f9267af3a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame09.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame09.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame10.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame10.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "aa8946b4803ca1c0c3f14dcde32ea93855e3e8edb6505b607aba9083337c4ef7",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame10.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame10.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame11.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame11.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "b549587cbd5e08e9adb2afa7eec5d0ea18999b7e513e331b3523234ff5119b96",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame11.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame11.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame12.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame12.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "bf808e1a9bb86d186c8c4adb3065fae91be14c957658fb0b8729aa2ca1be78c6",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame12.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame12.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame13.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame13.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "bf5c3cff30f8e3528f3491d904a6b648b5aae4c94c4e12a83dbc39811077a78c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame13.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame13.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame14.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame14.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "50f45d4d557ffe161d2bb3dbfb3cf350aa490adc1bef01bfe4c3d8223baf20cb",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame14.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame14.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame15.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame15.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "f00751aedf80695514ee4e41ceb358ce2366196f25e2a60d16658181c7f242e1",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame15.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame15.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame16.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame16.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "752208708909b61efb52af97206600ee79d8a0a25a7d6ea77461f9a8e4dd737b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame16.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame16.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame17.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame17.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "c724df1588a707bc42a7aa0f083a2fa574143c3dbf9a89e5a26250e8a24a004b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame17.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame17.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame18.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame18.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "28fdf2bb7d9d618146485463b50f47511a9376f8897b0cd54261f8bef20fc156",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame18.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame18.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame19.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame19.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "4a8e903643f5225b67b477209f0997fd1470d2c8e8a63a273c30759ac2a9b075",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame19.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame19.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame20.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame20.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "6f5e48f913a25771d7daee745bc0f336ae697159e98e394c6ed5efba9581006c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame20.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame20.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame21.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame21.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "2d8f205c5b5a8a74b5d7ba4d9e0daf7b807eb118c046887d712be87850814549",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame21.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame21.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame22.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame22.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "0a08701d55932d870801d0d0b1f88ffb414f5ae1409b2211d9596e410b58eb33",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame22.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame22.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame23.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame23.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "da349e778b5e32df17a806f93edb073248afffbaca4c729d9e94fb7e94b69c70",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame23.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame23.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame24.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame24.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "b51beedd3cec26ff04a4f8a78ab995861145111e03a6ec8af0b332a8c4b649a2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame24.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame24.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame25.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame25.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "52c9c85ff715e30f2b53fd892cf0fa4772999650dfddc36be5d262cd74cd9fed",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame25.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame25.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame26.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame26.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "3d1a9054626e04f4c38fa82bf566c4a668c87a64320433edda33770e460dceba",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame26.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame26.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame27.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame27.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "39e5477390e74e668395fbb67cef893bf15a88a5af22d4114bcdefc942c0bb1a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame27.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame27.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame28.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame28.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "badf66ae7c9cb02136f7bd81d658d42a508106dd8e6fc70c81a74207e54fc95c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame28.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame28.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame29.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame29.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "69db13588c0e357045effe1b6a4bc117a5d43121524b92ff30cf28af450324a2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame29.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame29.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame30.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame30.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "fc7291ba94ef204e928d0c397726384fed32832a8e55f67cf7ab991b2ff6a2dc",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame30.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame30.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame31.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame31.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "56ab8696f9b7536eabadb827f4afa59e32c82d474f76a9ea6121f7f2390f7bc7",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame31.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame31.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame32.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame32.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "f7153b465b1870a3426fe598f0b643cf66ec26b5e493421553a66b006d2a4611",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame32.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame32.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame33.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame33.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "78ace76da4f007fd693896657ff35b474a4c4fb9b5df02958e3900873ad8e87e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame33.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame33.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame34.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame34.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "432d867b1ef95a0a76548e7feb95d1651eb643d10cdb0d3b06b3f9193568dd69",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame34.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame34.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame35.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame35.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "d498fc3a0c7d8dac90ff34940722fbb3b9a88166ed920151bbd545ae04706f4a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame35.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame35.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame36.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame36.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "4fd86976a538db9b03d86abf15c5e3b2ad4d8e85b355751a672bc58fe66844da",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame36.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame36.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame37.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame37.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "38a5b45c17a8d84a6df649a584bc8d6b018efba6089e26ec918d8218b275fb4a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame37.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame37.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame38.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame38.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "8c8a5eded4d182010790a61fe9b2f526c3d1f7eef2019202362ce3bbe22d063f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame38.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame38.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame39.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame39.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "e82b14036e7d294f2226c2ccc5fe615665501535c7b72605e083cf18bfd26e46",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame39.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame39.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame40.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame40.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "54d98c19afed1f95791eb15aa3080d73fdb7a4a887d3aaa9b0d97147835a43f9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame40.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame40.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame41.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame41.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "b2e3d875dafb56ffe9f1b12de59a22b5fe382e69d2dc3f5d85f791256c643384",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame41.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame41.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame42.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame42.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "90340749861857d6422cf4fe6c5c6e11bb586fa67e6c5ac970c9dfe1f7bf93de",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame42.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame42.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame43.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame43.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_manifest.json",
+      "source_sha256": "7fad78f127bb9fab31098571ed744ae5e04efa4eca692f645742cda70a05222d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame43.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining42_frames_checks/Frame43.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame44.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_terminal_frames_checks/Frame44.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_terminal_frames_manifest.json",
+      "source_sha256": "cea128babaf9afe4bea20ac082316bbcda4b44e181a87893b64099a7d6e82423",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame44.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_terminal_frames_checks/Frame44.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame45.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_terminal_frames_checks/Frame45.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_terminal_frames_manifest.json",
+      "source_sha256": "197547e9d1e26fb3d5e75db4f5820810a5a26438e7d192132ba65dfedf33e5b4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Frames/Frame45.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_terminal_frames_checks/Frame45.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight00.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_weights_checks/Weight00.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_weights_manifest.json",
+      "source_sha256": "2550820c4c0bd08df773b410ddd7ebd38b29d0d05584baa678ae1df12e82fdd2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight00.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_weights_checks/Weight00.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight01.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_weights_checks/Weight01.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_weights_manifest.json",
+      "source_sha256": "4773c95513e199b0492375a2b00f0eff6e5b7a70693dfed9fe00060094478107",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight01.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_weights_checks/Weight01.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight02.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight02.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "d4c75e377900f51490bc369c96dc8e3707c57eba2a38b0b5332483e562f8342b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight02.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight02.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight03.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight03.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "4af15a2b2d110dd0aa5ebc33b037a0e5bd02003d287682a24bb6ef3ecd147c08",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight03.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight03.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight04.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight04.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "730c5865ddbb73485c53e83b34af3431233867d84b73f3ae8d0695122a60740d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight04.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight04.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight05.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight05.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "d8e6b53edbe668de08f137be1fedfe4a6499a2cc30f68b849627e3d5ec51727c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight05.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight05.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight06.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight06.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "5c460487986e6de90eb5036d3a51c08b1b4ef4d256d2ca012b93431e8ae8e170",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight06.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight06.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight07.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight07.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "d2e92e908246d271811b06798bb817b59788a13f879ba3182ad6cbd30e5db104",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight07.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight07.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight08.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight08.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "2ae43734353939a3382b7a885843e8f24f54304b360f68847e6e97a7d8b6ec19",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight08.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight08.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight09.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight09.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "6e3a86897d9847115035eeff4aa876c6cdb713580290d3940017610048a345a8",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight09.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight09.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight10.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight10.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "d60d50ca1c5a7ba39b7a78fd95ca1b9031bbbccd1d0f7463b88e796ca31dae82",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight10.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight10.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight11.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight11.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "325d5ab3252794a45f6132ab1ea047bcef26f7dca8a74dbdad8345b1baa3d454",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight11.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight11.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight12.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight12.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "3a5287aff8409b58032ddbf9b4ee9c607f4b5aedf31f0ce9d20e9f3e22b0fbb4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight12.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight12.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight13.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight13.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "45df1586a5d6850f93bcc7dac1d869f59ab489ff1b8140a522a80ba3c06b8833",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight13.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight13.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight14.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight14.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "e9d638ed3d6b7b583380ed7c0af91001c2b007f27d7ac99aa890ad539719fe8b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight14.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight14.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight15.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight15.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "aada514d2d13cf0dadca1b6606f8f9fd2ae278858db04713ccc5da9fdb4280ec",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight15.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight15.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight16.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight16.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "d7a5e96bcf7c3b12e2269e039ef64c4e43adf2f2efe28db6bba05c15c8675033",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight16.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight16.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight17.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight17.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "513532f2b7180e8e6b796ab4064d098f199b18eea33e19ff7a1504136d8aa635",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight17.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight17.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight18.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight18.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "a85892a76c7b6e5b4add36b62dbf5c2fe90d9feba55352e32f3ee9eaad19b72a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight18.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight18.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight19.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight19.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "583080d08558c050428a1ed720f20c0f37cb7f9c82a3c4d077ae79b168234343",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight19.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight19.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight20.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight20.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "5c5900a574039ce41be92648ee6b9abc1f3327cc022bceb656a11802c245c663",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight20.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight20.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight21.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight21.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "728a8f69e69806a1a0ed66fbcda263bcdfe3f512d7c47d173894735b37b33a85",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight21.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight21.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight22.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight22.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "bcf80b30cdf291e0bba2c7d1c580c38e1d8fc72fe06f1c7f6a6742a879da5def",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight22.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight22.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight23.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight23.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "f7769a46bec8fa14bb7ba7ff4d19f6c1b4607b548608af1254d9c1ad164ae21d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight23.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight23.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight24.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight24.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "187740c51538a7a32589b0d57138b5b669fd1a20a529bc1a1614986f335095bc",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight24.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight24.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight25.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight25.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "1b9636836d003c9bf963e08001057e1de468e5a0fd8e3d3f52d110511084c917",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight25.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight25.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight26.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight26.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "341c4d48bcc2eb9ad78f6211b07c4aaf2929e652f51b9d8ca66dfaa0e57daff2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight26.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight26.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight27.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight27.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "62d5dee0446ca46969e52a7699d9033d08a5e2c2060e34aa0c9d7f4fda3cf22e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight27.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight27.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight28.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight28.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "302dcc36474be5aee681e15e3d54d18e5613a7e5263492623924afd81b3ffa51",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight28.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight28.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight29.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight29.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "69796b8f261ae89982729ae48cdf77f1f8eb4ec07f3355be4700a811ff24bfa5",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight29.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight29.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight30.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight30.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "cf9456c781a18b9e0ff1c60fcb4025463beee0e9681c17bced9a6c32bc04a07e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight30.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight30.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight31.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight31.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "9d436f1e568004f9efb6b145b682d2ad305b21b03bfff2d80a2f4263390d9a62",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight31.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight31.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight32.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight32.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "9c3f10fc8b578d05df04ecb4df5657e2c4f0de82cf0f9791a977e7b92925d13c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight32.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight32.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight33.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight33.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "eeef3cfa8cf26503822245e3e1f386c980e837fd2e0c3d2ca674dedae6884933",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight33.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight33.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight34.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight34.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "63d587a32018f2a8cb34aa24f808752f1399db193f7537a22c573442c678d215",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight34.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight34.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight35.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight35.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "caddf6ca58584da9143dcfabb4f2ee0d2dd13b014a2acea27da39e41fbd4bbd3",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight35.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight35.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight36.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight36.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "dba30472a24c98e7844bfb6c728188880b16698b1d6f9dfe5137cdd5dc0fa19e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight36.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight36.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight37.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight37.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "448af95d783254a0d6898c7fc73a8b65250e9906c2738178a78c7b94639336af",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight37.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight37.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight38.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight38.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "d7acce41239d11bf93ad47c734df129deae2511887761014c7c4f293e67825b4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight38.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight38.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight39.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight39.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "1166694bb6170dcf1b1cc8ce9114c30f00120c9231067a85b4b84aa1d7306f2b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight39.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight39.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight40.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight40.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "89d3eb6f714a5d2bd04cff900e4239357a276e1c81f0b861bf5674106a9220dd",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight40.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight40.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight41.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight41.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "26685681c9449816ce98329ef9abe7a147a2a540a1d647f33843bc860bee237a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight41.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight41.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight42.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight42.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "84d372aab9b011101a574bc9971b7815ecf7f8c7a315ff9cda6165546dbc0af2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight42.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight42.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight43.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight43.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "9663e1819972c001333b3cbf3a9dcd5a0ed99f0a53546203a8935e01e47056d4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight43.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight43.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight44.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight44.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "d179d83b469d2dc235f184b60977c1667538bbfd8abaf4e393cd3cfcf3da3b15",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight44.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight44.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight45.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight45.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_manifest.json",
+      "source_sha256": "172c56b7e1611a17014094a55d3687561b0732416858023d8540073fa3e4f79b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Weights/Weight45.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_remaining44_weights_checks/Weight45.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/ActualLoop.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_actual_loop_checks/ActualLoop.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_actual_loop_manifest.json",
+      "source_sha256": "cf72eec18d1a97d927788948f7ef23e0938d48f0a8e5d2193fb7223433d53a55",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/ActualLoop.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_actual_loop_checks/ActualLoop.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack00.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack00.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "94e73e526b93ae389d9da7d748710410d1dd92cc92c3eaf6f32c27fc4d00219a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack00.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack00.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack01.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack01.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "16c896ae5a372860943234ddbb097a0f3d19f272974eb13462c7ab62b554983e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack01.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack01.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack02.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack02.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "9caea8d96c0d94a44aee6476727ad0928c5cebeb1e0936ecd4445369bf0112c3",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack02.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack02.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack03.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack03.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "3e77d4a03b9e629bc4846fdd9717bec1cdd8e724de0bf328bd5f0263129b47f4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack03.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack03.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack04.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack04.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "115d4e89b0228f6fd28939274674db6734acbfed77a351052e2bd441c984586a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack04.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack04.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack05.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack05.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "b602fe09bc345ec7ce593d3e3c96279ce5541b15cd43ac7ef61b41a385635672",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack05.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack05.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack06.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack06.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "07b0d8ecc8a32131d9eb7b90867140c5b1b03217caf5109bb085bd4584e2566d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack06.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack06.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack07.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack07.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "0665e66b6d3797f8766008b7184eb98189f9620e42a3092101d2125821abb2d2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack07.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack07.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack08.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack08.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "32789bd4f99a921ee0e592d12a86b3c54158066abfb01254b74bb96983afd2b6",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack08.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack08.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack09.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack09.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "8626e7737fdd978490b239bd30c42acaf170e40b13f280fe720108e393d4688c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack09.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack09.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack10.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack10.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "caa81544d93a4015e585294d96c1332ba1a83ec5c9a775ca2eddaeddce1613a9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack10.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack10.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack11.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack11.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "2a954b2deb02956eba93777937c677aaa6ccef330455f323139d1fe26787b5a0",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack11.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack11.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack12.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack12.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "ed466e52634454fd6cbfb82b834f30084aa7e30b889b77f5b9067c06abcf9707",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack12.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack12.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack13.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack13.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "9345660cacc5bb4058d1d8d650b053819e11184daf1b73d9d2b1b92501ee007e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack13.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack13.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack14.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack14.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "beaefeecf7b80f81df155d5d52cd0d9039f8a7ae6a944281fd42fc5cef4c1b89",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack14.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack14.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack15.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack15.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "a01ad911d4efd77e78dd3b4fa2ffb1bb52bf95c1ecbbab2bb9739a6322908351",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack15.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack15.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack16.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack16.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "a002927c3a683be06b73fb618260e02035dc80cff1483a4a9a476001cdc2a0fa",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack16.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack16.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack17.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack17.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "051eeb3e824b7dfd5ea1653b5b2fca81a76f9de10efccbc4fcef9330daa45783",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack17.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack17.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack18.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack18.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "957b6760bf8cfe3fe5a9d48ee4dfe24235e46e178224933d6128091f379997ca",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack18.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack18.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack19.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack19.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "153cb51f7e3a1886530950c98860e72a9266fecfd4586b662a68a14bb0c865ab",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack19.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack19.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack20.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack20.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "b2efee8db1cb0f3fe4c01d932d3dcd6127a9690de517589cfbd66d3a4ad10b17",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack20.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack20.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack21.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack21.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "08bef6d723319b9bdcef23903db62897267dfd77ddfdd83d75b701abef25e6c3",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack21.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack21.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack22.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack22.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "cf204d98b03d20ffba8a99b0e6353260c798e29a61b456ec433035044f0cb53a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack22.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack22.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack23.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack23.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "784184b071747389077106b3d01e7933c9782dfd5cdd106358f160e1c91289bb",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack23.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack23.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack24.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack24.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "b3b705cc32f1aaa19fe5d89e1647310349c10c6a6966b24711d3299b7490af71",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack24.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack24.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack25.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack25.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "9da1e855327105c4382a5a3e1e65602f64679f372e578a74ea669ff991f6d098",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack25.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack25.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack26.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack26.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "ebbb4e5e181c5cdcfcfdac6c7381ca42a3c9bbc7f077f6f998d8a750a680a917",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack26.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack26.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack27.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack27.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "e5fca819fa200f7e38bf01242e561a94cb4f3982c517a57a098f178646f080cc",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack27.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack27.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack28.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack28.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "3a736857c726eefce9513ab29b9d4f27cc65dd85965acf53d7167e23873f2aa9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack28.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack28.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack29.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack29.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "39acb0f58c6acf9c2fdbf0fdd09c8d707b8a58bc40cd3efe4dda99459f930cb4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack29.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack29.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack30.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack30.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "5031bb3ec843e7e8d39d6156146ff616c85cbbab6c74879a4902c6d0ebb94dc1",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack30.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack30.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack31.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack31.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "8e66b21865bb82e47428c6777a71279d0b0651aac504000d9c3d3452849d0aa2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack31.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack31.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack32.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack32.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "8f43e589184340d452c5bf760b9d96951297afbb81f0bf23c4c7832812ecee32",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack32.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack32.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack33.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack33.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "3bff5b5c1671bc27ccf78cb466a8d3634862781111fd0db152534ea8601e71f7",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack33.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack33.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack34.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack34.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "c841f40ef07e80657c262257815e30e2dc387643659366132ebd3cabaab965c9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack34.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack34.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack35.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack35.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "2b972c8c0d842c9717a1bd04d73ce1a5ef9076f10791779a0bd95b0136f87c56",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack35.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack35.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack36.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack36.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "a60db8920a29eaff16dafc4da4887d24543fa6f7b949f2140220408c7ea51a75",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack36.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack36.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack37.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack37.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "574093fc7b88482369629bbad5c863dc3b7db2ab7241e09607479ff1f1fd8698",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack37.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack37.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack38.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack38.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "3c437b92d161a4ee07a99f30c0c8d1f1e04f62b709b03dd04feed9f6e8123598",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack38.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack38.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack39.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack39.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "5b72613b02fbe18665090cae29db0082dea0627e88848efc223a3dcefd44a5e3",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack39.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack39.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack40.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack40.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "eec1f7ed4974d138e8f4508709e994dd37972294a87bb1a30ba58540a10ca98a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack40.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack40.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack41.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack41.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "29bb9d1924a6bdf302a6e89ef3c3dc9eade5a32707e07ead9d755760708fa8be",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack41.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack41.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack42.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack42.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "92575a34502390558a6effaf32178188a54eb60b5d2775c222cc00a222ca0ca2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack42.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack42.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack43.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack43.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "d2000cffdda4fedaea389e424dd1d3b97311edf8ffcdc41c898c9895be75a774",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack43.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack43.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack44.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack44.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "dffaf2d0211d2e315f0c750f53fc7b9e19cfdf9ac0dd16d70a6fe5c18684c0e1",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack44.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack44.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack45.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack45.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_manifest.json",
+      "source_sha256": "49a91106d164c016cbf5ecbd59b4f669a0eeb4302c42e39daa5fdca1df47d85b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Packs/Pack45.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_row_packs_checks/Pack45.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/PackBank.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_pack_bank_checks/PackBank.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_pack_bank_manifest.json",
+      "source_sha256": "a79b421345261f11aeb2d130deb57f00a98a747b8beb20dd27bd3002979928d4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/PackBank.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_pack_bank_checks/PackBank.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Inverse.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_inverse_checks/Inverse.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_inverse_manifest.json",
+      "source_sha256": "95e1beea690bed1c5bfcd5b2a60998363176338f04c366777d12fe14b0ea4985",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Inverse.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_inverse_checks/Inverse.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row00.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row00.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "a0ed5d7e1e1842d84e5cb960b0cd925abdd207dd17b0b36bab5912ca79c19b34",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row00.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row00.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row01.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row01.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "82c345d2e652925915605deee1c63dd69468cc70d946b59e8e9772ff7f8b017d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row01.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row01.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row02.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row02.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "e373a407908ff4a0e9167ab5d7a65941811e2a22c6f48df867629098e9ea6bcd",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row02.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row02.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row03.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row03.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "b0be23bc7a3b163a766a8e1ecf84f6db7866c08d2f436cf79da0bf5da41bea28",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row03.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row03.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row04.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row04.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "7eb6126e259cba2a408e7ce532512bb26cc7ed34afafb1470b2403f307046a22",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row04.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row04.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row05.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row05.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "45bbe6d505a5d4933558a3eb283f6ccc1e9cdee68ee4232db6555867287bf664",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row05.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row05.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row06.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row06.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "9f8708847b82d4ca0b48a40741633963e2049db1513b522a0fbeff33f902787f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row06.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row06.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row07.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row07.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "e1a79aaf6cba757f36683dbbd85b3610f29e906e891de0519eb2f8887d6fc6ad",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row07.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row07.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row08.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row08.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "8ac61ab8b984af262ba0d9b85aa0c7efb21ba2872ad753afebda9994958eb630",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row08.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row08.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row09.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row09.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "6c156df9fdcedb103471e7d765206d660e126ff14a49d277e8dda0a44f045f43",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row09.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row09.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row10.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row10.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "8da271d6b8f340a5c7a488b01507bfa7d7a79ff4ac00d3453210ada7e9b63941",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row10.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row10.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row11.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row11.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "cb5651ccbddbeef2f1319c7beaee8ab274d5a9d9722bc9ed7df92a381005ce89",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row11.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row11.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row12.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row12.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "230bf96b26386c6eb36b15f23db4aaf88427b54608ee06a1a865cb7cf7ca0307",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row12.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row12.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row13.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row13.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "a301fffed441f6c4ec72e6b14225832827e4507f67ca5a0c546e1fc566977c10",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row13.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row13.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row14.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row14.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "8bca5fc813b02decffc2b0ef518d0bcfb1735bc10e27c74c5d77752aec2ec950",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row14.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row14.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row15.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row15.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "7ebdfdd5547fb1f8021ec5c93a6c80de5e5fb24bf779f7ec820542f37ecbe59a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row15.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row15.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row16.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row16.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "a0e4e182f5416f07d1bae2714edac28e054ce1103d4335121f67a3e3886bf8bc",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row16.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row16.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row17.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row17.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "a78b20f70904a87107b4b3ce4ef239a8524a26e3523d853e241f7e5e9563fbad",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row17.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row17.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row18.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row18.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "5c55744bc31226017acb9084f87ea06098ddac410ddc303cbdd07179c5d7bced",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row18.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row18.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row19.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row19.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "67dd7a895d77f321a076b3ad1bef154955173960fd35a31c4fe572edbb10e513",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row19.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row19.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row20.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row20.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "b66735195daf0b1693efb25d54d961467fdb9548afb1d1853ba6597fec237378",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row20.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row20.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row21.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row21.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "969a2c104b85132d1eb85511717e82f38cf8971f7bcac1b7fc50d4c368b11e81",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row21.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row21.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row22.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row22.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "84b976982644d32479d4df046ea1192d4fa2cf20456d8dac068fabaeee6b719e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row22.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row22.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row23.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row23.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "059633a800f767fbdfa53a9e48da48a0cd061f24ca99070c520be9c7118a7068",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row23.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row23.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row24.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row24.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "7f3ed3051b2b82c77fa5bc9d3a8b19cd7e377402fe14e58e9083532a3af2239f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row24.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row24.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row25.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row25.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "dcedfba19e1fed316488a306649a850127399885f06654f80ff4dbab1f60acb0",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row25.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row25.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row26.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row26.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "eb3f9181733eede33bb838e8d58b0acec8e933fef6f9adb8f1174ba1ed8ec205",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row26.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row26.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row27.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row27.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "2ea0a6c878eec2669214371384b1aafb77b082c5b089c97fe7d5a8dd2d7d6fda",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row27.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row27.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row28.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row28.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "95125e467b3306d73255a28998de5c27d645265bda3f4a426aa091ccb2f343f5",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row28.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row28.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row29.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row29.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "4db4d61d627ec96edb71bb650b1f29a3430cf5f202821acd1177e03f3326c459",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row29.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row29.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row30.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row30.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "7ecf6fbc3d0601b88bbd0468398c676fdb4d418afa0860b0dd0cdfca734fca53",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row30.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row30.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row31.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row31.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "92ecc896b004e63d225d4b675d1c7ab14f29db2b92d037b0d608c403bae335b9",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row31.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row31.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row32.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row32.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "6dc8f3cde08b9bde4aa1f75f04b4e3b7af117eec8051009e3457200d72bd78a4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row32.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row32.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row33.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row33.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "f7461225ce31307bd485529f9975da0b4f52c461a173a67af26bf484acfd7f32",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row33.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row33.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row34.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row34.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "67133fdf638ae53ffe7a00d04b496342e66c12058b49f5d66c75ad6783d68d55",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row34.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row34.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row35.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row35.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "326e57d3315e236f72cd335c67257c35f1fc04a5e809f0679577ed54674455ae",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row35.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row35.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row36.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row36.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "91bd3de49926eae3290cd78763b67351672228abafe5309d57e96c4e1ef117dd",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row36.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row36.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row37.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row37.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "256bf46749cf785fc5a86c94c78678d22f7898f7c3b62757d4bf318b54a7a626",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row37.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row37.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row38.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row38.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "ccd6fad4eca321ccd70c25ef2ae324ab2a6b67474fbba9c2ac64116b70f6dc16",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row38.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row38.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row39.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row39.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "4502eac807c130c3262b3eb1d5222477bbcdf43a73222f1b2c6da4170526c056",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row39.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row39.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row40.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row40.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "5e90553c8232c5c7f2034a7429efe7827c4f36adca89eaf17329d70d2332a029",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row40.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row40.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row41.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row41.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "fa1d7b7ac53b1bc02424c1d73842135d9d1095c5d52e89a6d6b3ff6e80750b76",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row41.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row41.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row42.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row42.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "2105c7b2ebbaa0d766a104fa4f4075dd09f433d37f671efe8682f7a60be3dad2",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row42.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row42.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row43.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row43.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "272421800453369332ddd11c1bc8c7c9f9bc456a275b9ad30f7f38efcad1c8b4",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row43.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row43.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row44.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row44.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "4f35d947a22010394dc250e433297524cca0264fb65e302ce0469a4c3f9011a7",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row44.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row44.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row45.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row45.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "e2a97968356ebbaaddc698392c6c90a6dde7ab5520b94486f19869ab43ad772c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row45.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row45.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row46.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row46.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "3986daa1aa1d77421e834b4d4d351e5949fdcf9cc22d80f405f29ae76665ca7e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row46.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row46.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row47.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row47.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "34c49c3239d52d51e415debfd85d6a0da12d81f492fc7938b893f735acd4ee47",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row47.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row47.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row48.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row48.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "66631612b5a8f6308193c5f0e700d218373673623562132164517affa888dddd",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row48.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row48.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row49.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row49.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "f58d6e934bdfbb4fcf879908ea759cda789cfb1cdf3c95233b682b58f52dda32",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row49.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row49.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row50.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row50.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "0ac462b326657dbf82deb700399970604f3ce8533719ad7ef51e600e47552963",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row50.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row50.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row51.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row51.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "9ab240ee74b70a72def6b9cb4a0c7fa9f42f1ac3ba7612c8b009c0a8478a1632",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row51.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row51.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row52.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row52.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "f7aeddbb915f7cae4aeb22a5837c9db387cb1c8ee75c36b706398df2357ca11b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row52.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row52.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row53.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row53.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "96fe3cc5f2902b665118e44ed71bda939860de03335ae9bbe39705820838e076",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row53.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row53.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row54.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row54.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "c01c40dccec9eca822a156c367fc6146e0743570e95553728c911fefa7d5ec94",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row54.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row54.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row55.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row55.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "9237f11cdd67f1965716c07917ae637c018eab42c60781b344b2cb7ac60ce9b1",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row55.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row55.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row56.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row56.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "d03a25101bc2ac697ed8a426c0513ccbf69173722204e5f5fcaf6e86c2b34507",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row56.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row56.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row57.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row57.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "c443792cbacebf813256c5b690dd4d4986d3576ec506830db1c7a479f010b93c",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row57.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row57.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row58.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row58.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "e423389730ae618723a92370c4418ff9eed10ee4a7bdc5c8a25c3ea479e319cd",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row58.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row58.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row59.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row59.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "ab9749787f183e270fbfa47b4821987710ba91ba3b7668f13a20eef88212977a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row59.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row59.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row60.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row60.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "5c6eafe0e6df95339a25eb10157792118269f444926a83f39414713ceef8bb60",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row60.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row60.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row61.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row61.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "a8a78231a1f9f78f43b0d2f8491f38773d50537ebbc6fd7bd443a90f2af70212",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row61.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row61.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row62.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row62.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "19f92dc285ddd8847af01aa8f64d5a29cf0d5ba46154224d1cd23ad08a018a19",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row62.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row62.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row63.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row63.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "f3661c2ad42cfdc2da39c3fdc04852bb87cd3edee77336643d56c0255251f1a0",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row63.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row63.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row64.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row64.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "63384d80ef36852a7f50fae5a9bec92018158934ed1ed372eba279d29d94f007",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row64.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row64.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row65.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row65.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_manifest.json",
+      "source_sha256": "740a038d8a7035a4c8891a388443b45f01e0c19f20c9fb44c550e2d7a30f7f58",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Balances/Row65.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_balances_checks/Row65.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Actual.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_actual_exclusion_checks/Actual.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_actual_exclusion_manifest.json",
+      "source_sha256": "4ccfe31cd9641f021c20dea552b1ca087c6a1e0318cb6bdf98192cf8231aa7c5",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/Actual.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_shared_weighted_class0_actual_exclusion_checks/Actual.lean.log"
+    }
+  ]
+}

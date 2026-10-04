@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.SharedWeightedClass0.Inverse",
+  "source_sha256": "95e1beea690bed1c5bfcd5b2a60998363176338f04c366777d12fe14b0ea4985",
+  "manifest_sha256": "8ef006ea579e002e091290406578fdbdf25c62cdba029f69cefcf8d2e88e9eee",
+  "audited_theorems": [
+    "Packed811Order3Class0.nonsingular"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "8bd2cfc1f02117a40cb41cec6411ba0e951be0a87e015f83fe96cd3f6c82b661",
+  "axioms": {
+    "Packed811Order3Class0.nonsingular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

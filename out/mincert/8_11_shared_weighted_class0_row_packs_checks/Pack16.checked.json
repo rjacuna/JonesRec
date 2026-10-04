@@ -1,0 +1,33 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.SharedWeightedClass0.Packs.Pack16",
+  "source_sha256": "a002927c3a683be06b73fb618260e02035dc80cff1483a4a9a476001cdc2a0fa",
+  "manifest_sha256": "5e8a03b42d728e30b2bb13a34af7e5fad84171dd05940329dea5b6fd24d2eef0",
+  "audited_theorems": [
+    "JonesRec.Ore.Sys.K811Q2Order3Class0.frame_cast16",
+    "JonesRec.Ore.Sys.K811Q2Order3Class0.frame_pack16",
+    "JonesRec.Ore.Sys.K811Q2Order3Class0.frame_sum16"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "51a88a5d0f74879babd6251bde371b5c6130a953ad01a5825dc13d5514d3f137",
+  "axioms": {
+    "JonesRec.Ore.Sys.K811Q2Order3Class0.frame_cast16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Sys.K811Q2Order3Class0.frame_pack16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Sys.K811Q2Order3Class0.frame_sum16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

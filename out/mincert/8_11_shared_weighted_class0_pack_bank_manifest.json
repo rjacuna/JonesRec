@@ -1,0 +1,18 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass0.PackBank",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass0/PackBank.lean",
+      "source_sha256": "a79b421345261f11aeb2d130deb57f00a98a747b8beb20dd27bd3002979928d4",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class0.all_frame_casts",
+        "JonesRec.Ore.Sys.K811Q2Order3Class0.all_frame_packs",
+        "JonesRec.Ore.Sys.K811Q2Order3Class0.all_frame_sums",
+        "JonesRec.Ore.Sys.K811Q2Order3Class0.actual_weight_casts"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Sys.WitnessPackedSum",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/WitnessPackedSum.lean",
+      "source_sha256": "c9eab34c47673a75b576e172e60ff21f57350ad85cc30b4c60b620d935572980",
+      "audited_theorems": [
+        "JonesRec.Ore.Native.weighted_sum_of_packed"
+      ],
+      "semantic_division": false
+    }
+  ]
+}
