@@ -10157,3 +10157,13 @@ transcendence hypothesis; no new premise or Ann assumption. Guarded input_gate1
 exits0, standard axioms only. Full class40 balance assembly remains; standalone
 not integrated. Coverage40/44; W2/closure/Ann/minimality open. Colors deferred,
 versions unchanged.
+
+
+### Full class40 actual balances completed
+
+PhysicalSecondClass40Binding811 proves complete source balances at40/41
+using the kind2 incoming binding, full quotient and actual serialized flux.
+Guarded complete_gate1 and umbrella_gate1 exit0; standard axioms only, no
+Ann premise. All dependencies integrated. Coverage42/44 across sixteen
+classes; only class42 and twelve terminal balances remain locally. Whole
+W2, symbolic closure, Ann and minimality open. Colors deferred, versions unchanged.
