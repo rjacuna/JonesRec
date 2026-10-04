@@ -1,0 +1,31 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage09.Data",
+  "source_sha256": "b412cde6ee8c70b282964e59acce2b234548a0750f712fb9f49d08ef2bbc1397",
+  "manifest_sha256": "093a9e8252f80edaf5c0ef1389e883518b9e94d5dcde13b69d29f0fb06a38e93",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage09.Data.companion",
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage09.Data.costs_checked",
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage09.Data.actual_entry"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "6cb054abf3190ea915c914f9e6111c3d7071b46d1d9e37ab9c12ba5609da79c3",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage09.Data.companion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage09.Data.costs_checked": [
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage09.Data.actual_entry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

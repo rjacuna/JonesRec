@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column11",
+  "source_sha256": "07a69d60aa2b2485f7fa837447717c700363a12d66d00351346cfff5cf09bdca",
+  "manifest_sha256": "3f5ba004642af8158ad592f76d11c19d6b8089aaf970a09b4cede2a571f7ee20",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column11.balance"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "fb19c382aab512d6aedc436fd61b8b232e116aa3e45b85a3e24aa5aadc04e14f",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column11.balance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

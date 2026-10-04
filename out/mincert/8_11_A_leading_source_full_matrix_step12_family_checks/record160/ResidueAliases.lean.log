@@ -1,0 +1,18 @@
+'JonesRec.Ore.Check.K811.LeadingA0Source11Column06.ResidueAliases.quotient_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.LeadingA0Source11Column06.ResidueAliases.residue_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.LeadingA0Source11Column06.ResidueAliases.point_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.LeadingA0Source11Column06.ResidueAliases.mapped_quotient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.LeadingA0Source11Column06.ResidueAliases.mapped_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.LeadingA0Source11Column06.ResidueAliases.mapped_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

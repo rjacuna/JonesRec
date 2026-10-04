@@ -9165,3 +9165,24 @@ remaining-face assembly. Whole W2, all eight concrete final certificate leaves,
 Ann and full minimality remain unfinished; W10+/closure hold stays in force.
 A0 controller73124 is observed live in prefix12 source-family checks; prefix12
 terminal division is not yet claimed. Colors remain deferred, versions unchanged.
+
+### Close the actual A0 terminal orbit window (2026-10-04)
+
+The existing guarded rollout controller73124 completed prefix12 and is now
+terminal (PID absent). Its final current Actual.checked.json matches both
+source and olean. Stage12.Actual.actual_matrix, final_division and
+actual_orbit_window_division all print only standard axioms. Unlike prefix6's
+capped residues, final_division proves pi^6 divides every actual Phi0 entry at
+window12. The orbit theorem binds this to the exact canonical A0 orbit and its
+stored multiplicity sum; no Ann or sequence-value premise enters that proof.
+
+Reused accepted prefix6. Metadata-only inventory collection revalidated the
+1430 accepted modules for prefixes7..12, including source/olean/manifest/receipt
+hashes and axiom logs. Root also verified each associated default watchdog
+batch ended with exit0 within the physical-footprint and swap limits. Integrated
+one Stage12.Actual import; the guarded umbrella passes. Frozen receipts:
+out/mincert/8_11_A_prefix12_integration_inventory.json and
+out/mincert/8_11_A_prefix12_root_acceptance.json. No unchanged Lean cohort was
+rebuilt. This discharges the A0 orbit division leaf only: full SysFacts, other
+orbit divisions/irreducibilities, remaining order exclusions and Ann still need
+completion. Actual colors remain deferred. Versions remain unchanged.

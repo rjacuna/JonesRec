@@ -1,0 +1,482 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "input_pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_valuation_leading_probe.json",
+      "sha256": "821647f83e61be0bfe592f421bc8ad62ac35d2a407c0291a358e9eacf70543d2"
+    }
+  ],
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "checked_data_dependency": null,
+  "selected_rows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Data",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Data.lean",
+      "source_sha256": "5240e753363c456fa92a399dbd7e81f961161bd34eeac658b91db0d7c0f399fa",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Data.companion",
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Data.costs_checked",
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Data.actual_entry"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row00",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row00.lean",
+      "source_sha256": "4839084354a634723a4da2b7a00175bd7a108a164ba9a8a5d8ad954a989453d2",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row00.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row01",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row01.lean",
+      "source_sha256": "a4166716acc7f9910bccf61dfab44772fcd9d0dd11dd873bf3f410240a2aa8ac",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row01.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row02",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row02.lean",
+      "source_sha256": "3d16a8bef1b8e48b3fca97cccbf5161636d2a5ddf8b9c6781961f38ae1885b47",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row02.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row03",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row03.lean",
+      "source_sha256": "d8cd1ed615ce67dbb75a500c2f80a2bf4c7f46db379edea0eb425244fde1f71e",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row03.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row04",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row04.lean",
+      "source_sha256": "d20c54dda5dad21a6784d6ffc5430cc7b83343d21393b6a94b1e485a77b68665",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row04.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row05",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row05.lean",
+      "source_sha256": "26200c912e9cd96832c9200ecb26e005b1685ad00a2b06da43b015b4b29c26ac",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row05.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance06Column07.lean",
+      "source_sha256": "394bd84712576e2b5a87d3343a320604dfe43856b1b9ee2a3d1b3903aa47210d",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column07.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance06Column08.lean",
+      "source_sha256": "b81aecc651fe53e2bb8dc6262bb64a12453d6fcf4c931b8c3131c2933701cdca",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column08.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance06Column09.lean",
+      "source_sha256": "cd5646fbfe0a6116f91bfc4c26892aa779de2968946cf70008ff650a9cb07fc6",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column09.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance06Column10.lean",
+      "source_sha256": "7789ff57e0e1e70995c0f9f4fa752aa3d0d3e75e492314899ae956e082be160f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column10.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance06Column11.lean",
+      "source_sha256": "07a69d60aa2b2485f7fa837447717c700363a12d66d00351346cfff5cf09bdca",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column11.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance06Column12.lean",
+      "source_sha256": "d8f2136d746e625509b5bc26f49cab8d96b71a8160c84dd7f85ee06d2e578166",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance06Column12.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row06",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row06.lean",
+      "source_sha256": "e0b5bb12c58b6bc5cb9fce103d663428a03db96114ebd364b6a757c5a43c2fa4",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row06.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance07Column07.lean",
+      "source_sha256": "352380c050b2ec869bb0c2a6ff3a609db468ad828d844a12b2949b9f04c04c6b",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column07.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance07Column08.lean",
+      "source_sha256": "b2e09b20c880d7efb8ea9f7e24e22a061f46be8ebe03aa00acdeda070a2f4476",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column08.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance07Column09.lean",
+      "source_sha256": "85dae739752f61e036f4d7d413190b138730b19702827f188aef177cec666842",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column09.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance07Column10.lean",
+      "source_sha256": "6dcfcd5788a63cd206f40d14fcb7c3646bce03442853e33fd43bf2c2b7749bdc",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column10.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance07Column11.lean",
+      "source_sha256": "a1fbd11848478f02724b591d153db7f850e7c112256c5420211fbe8f0420f79f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column11.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance07Column12.lean",
+      "source_sha256": "489a5014af4d4166307a88873ba8c6606b722191d7c03497afc8fd5d0661060d",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance07Column12.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row07.lean",
+      "source_sha256": "564066bb271cf2fb8660ae1957e426379d694a74272f0ea0e207380bc6e3a210",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row07.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance08Column07.lean",
+      "source_sha256": "190168b9e5e080d567929e627362d2264fd29ec63b6685566d6d4a96533a78f8",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column07.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance08Column08.lean",
+      "source_sha256": "30c2b939b65a0977fd374f28e23a2231af35b70d43479cfb7acfd0c73dafbe91",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column08.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance08Column09.lean",
+      "source_sha256": "1d60757744f3474c17038e512247935d4d0ce11bbb68cdcde32d8e7573d61ece",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column09.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance08Column10.lean",
+      "source_sha256": "4742caf414800f0937040841cbe7642a7038948a50c72a6959ce1efcd18beb31",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column10.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance08Column11.lean",
+      "source_sha256": "9dd09fc358c4957b7e4ee7ed94cd8b948cfbff3680ef385168c27e4cdd0d6818",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column11.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance08Column12.lean",
+      "source_sha256": "9f99fbcf1b957c03f75e7bb30685ffa9c15cdad65cdcbfae08021c02eb795f4f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance08Column12.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row08.lean",
+      "source_sha256": "ea8ef79d170ce65679ca9c67d0ee1eb315ef401550dd1870d97ec6938a534d4b",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row08.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance09Column07.lean",
+      "source_sha256": "c35d068cae268cee062e4ee84dc78b6547f22b619e8a3bdfbe5974005796cc87",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column07.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance09Column08.lean",
+      "source_sha256": "ca267e4ad4cfdcfba214897714b7475bbca67d071c275a99ac81226bef33fa69",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column08.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance09Column09.lean",
+      "source_sha256": "e9592005398d99109d82349b047e6a4b157cf0dc150c9b52900e571899684c2d",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column09.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance09Column10.lean",
+      "source_sha256": "b90dc1e68c54c7dee98609dd5efd90e7df73f54bbac130525044deaee94df964",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column10.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance09Column11.lean",
+      "source_sha256": "242e47f4b10f3744f0b5258284f2dba014ff47a489f30ec96ab116ff7651e21b",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column11.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance09Column12.lean",
+      "source_sha256": "4c9a07a4eaffa57f1501d3a73caf27e7d4cf597ebf5b52cdd44f742476b631dd",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance09Column12.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row09.lean",
+      "source_sha256": "fd7bbee540fd9e66dda8b20169960f90d439e7e7497a6f6b081e8a63432b4fdd",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row09.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance10Column07.lean",
+      "source_sha256": "4f35ee77f2bceb5993a8fa3fea226031e4470fc55958e08ce9002ba54b2f4f3f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column07.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance10Column08.lean",
+      "source_sha256": "694bffad55a4ae20c9984df7379c9a81e6fb995ee6bbe1a66cb02897dc95dc34",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column08.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance10Column09.lean",
+      "source_sha256": "fbdf819a7ec1509958ad2cbce4912dee6e9b66ed79bbe7e94d15fa55c4592e9a",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column09.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance10Column10.lean",
+      "source_sha256": "dd0ddc10b2770f1917e60a6a837cbabbc53ef5d2273205f9fee4c8fc7061af0e",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column10.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance10Column11.lean",
+      "source_sha256": "3655804851c8355863d96ffa75fb64073afd04d30354e9355967d0bcdd22bb66",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column11.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance10Column12.lean",
+      "source_sha256": "4513c563092e49480d45795e234972637582a81ac5626c41745ee7d13800a3b3",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance10Column12.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row10.lean",
+      "source_sha256": "cd28ec2d3833a8b2c5aa85a3ebe2d7ec146a293c7895c8dde7ca3009ce15f6b9",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row10.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance11Column07.lean",
+      "source_sha256": "1ad9aea40c6a9bd3301971b5ae08a02b568f7741723cc3ad9165a3cf93ca96dc",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column07.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance11Column08.lean",
+      "source_sha256": "4309add04251e6e30e2c355f83c534c9c41c8a1c0bef56a471a0aaa76b3d169f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column08.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance11Column09.lean",
+      "source_sha256": "e8eb7f4571bea7c1b1f28c6e437bd23b85720849c403a023520f57977c682a36",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column09.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance11Column10.lean",
+      "source_sha256": "5b8e7ffc8f666a5b12f857f1d790fd6c13e3b421fe9f8d8e0581a78f8dcb5b78",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column10.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance11Column11.lean",
+      "source_sha256": "627d165f8ac2a9787c974962f0fe443975b6cbb882a8b7286d92d4f659cbf39f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column11.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Balance11Column12.lean",
+      "source_sha256": "35812e2f4cb9198826690081eaa6ea9cf96f81a20fa2b620bf009cf8fcafaa7b",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Balance11Column12.balance"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row11.lean",
+      "source_sha256": "0225866cfe859a1b62c6acbf6ac247fd7348a07735cf9c0da595e4c8c56260c4",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row11.actual_row"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0ScalarMatrices/Stage12/Row12.lean",
+      "source_sha256": "0534e548cff56620189a41aa4273f91a775d81ab58bce047391f0e4903bed1f5",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Row12.actual_row"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

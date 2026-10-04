@@ -1,0 +1,7 @@
+'JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage07.Data.companion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage07.Data.costs_checked' depends on axioms: [propext]
+'JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage07.Data.actual_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

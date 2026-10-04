@@ -1,0 +1,51 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases",
+  "source_sha256": "8b06ad1ac0db9253e5837155c1e7ff6d055ae23b6df3ad98397acf9085b509f1",
+  "manifest_sha256": "e89b9bda9a569338446fdba2674669c669b405af71d18be6a0104778c6e7466c",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.quotient_alias",
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.residue_alias",
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.point_alias",
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.mapped_quotient",
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.mapped_residue",
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.mapped_point"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "c8e396c757d8cfa1bd0b229c1ca7026e5a63f55db0dac04582fa1f257063013b",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.quotient_alias": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.residue_alias": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.point_alias": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.mapped_quotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.mapped_residue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column11.ResidueAliases.mapped_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

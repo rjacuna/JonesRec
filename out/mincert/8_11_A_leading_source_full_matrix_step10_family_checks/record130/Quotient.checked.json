@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0Source09Column04.Quotient",
+  "source_sha256": "a98588143c7cae3c790a959aadcedf0367b3795b3e4730b5926afd7804013427",
+  "manifest_sha256": "dd479f6f5c684f6bc1fbac63684dd8aeb8502e1b4ec878a66a382a1e43ecd3de",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column04.Quotient.relation"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "41f8ac02284a92c3cb433def72aeeec170eecd8dcdd70daa7577afa923745474",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0Source09Column04.Quotient.relation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

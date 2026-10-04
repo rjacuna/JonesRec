@@ -1,0 +1,31 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0Source08Column06.PowerBinding",
+  "source_sha256": "15ea02bc24f0a5c4bfde76a637b8e8b25944caacc025e17d01881415c67f1d84",
+  "manifest_sha256": "38f63a3c53bd105d7ebee88a75257cbf5a73f1363783168a3f7a5e3b569ba2e7",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0Source08Column06.PowerBinding.power_list",
+    "JonesRec.Ore.Check.K811.LeadingA0Source08Column06.PowerBinding.power_binding",
+    "JonesRec.Ore.Check.K811.LeadingA0Source08Column06.PowerBinding.mapped_power"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "7cb78607d7474dd51de04d83eed67caa726d49040d089b29de941253c9dca9dc",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0Source08Column06.PowerBinding.power_list": [
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source08Column06.PowerBinding.power_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source08Column06.PowerBinding.mapped_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

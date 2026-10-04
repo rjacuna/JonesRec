@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0Source07Column01.PointBinding",
+  "source_sha256": "0b0ec1fe872e3e9596767d57b912a407fe551e0ce464dfe3edda09aad0f2ebac",
+  "manifest_sha256": "e9cf3e4f7c48e44e5b2539d7adbc9775b0a06c230b8f9ff0dd8eeef663adaba5",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0Source07Column01.PointBinding.point_binding"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "eb17bbcd14fa4ef365a187418527bd9d8730f538a622d0b1aed9d2c64c897038",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0Source07Column01.PointBinding.point_binding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

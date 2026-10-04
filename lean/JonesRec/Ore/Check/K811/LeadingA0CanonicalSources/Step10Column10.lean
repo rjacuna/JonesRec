@@ -1,0 +1,13 @@
+import JonesRec.Ore.Check.K811.LeadingA0Source10Column10.Data
+import JonesRec.Ore.Sys.SignedConstantPolynomial
+set_option autoImplicit false
+namespace JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step10Column10
+open Polynomial JonesRec.Ore.Native
+def value : ℚ := (-500493565267313364076975967327367574528563977960875102175787571717731035204737413199050714857959439670786807534517547109928730914350945614334051803262184783473488529094726132108573808025600 : ℚ) / 1
+theorem actual_residue : JonesRec.Ore.Check.K811.LeadingA0Source10Column10.Data.smallResidue = C value := by
+  change C (JonesRec.Ore.Check.K811.LeadingA0Source10Column10.Data.dl⁻¹) * (signedNatPoly [0] [500493565267313364076975967327367574528563977960875102175787571717731035204737413199050714857959439670786807534517547109928730914350945614334051803262184783473488529094726132108573808025600]).map (Int.castRingHom ℚ) = C value
+  rw [constant_scaled_singletons]
+  have h : JonesRec.Ore.Check.K811.LeadingA0Source10Column10.Data.dl⁻¹ * ((0 : ℚ) - (500493565267313364076975967327367574528563977960875102175787571717731035204737413199050714857959439670786807534517547109928730914350945614334051803262184783473488529094726132108573808025600 : ℚ)) = value := by decide +kernel
+  exact congrArg C h
+end JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step10Column10
+#print axioms JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step10Column10.actual_residue

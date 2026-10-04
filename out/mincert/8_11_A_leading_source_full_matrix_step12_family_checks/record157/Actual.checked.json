@@ -1,0 +1,33 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0Source11Column03.Actual",
+  "source_sha256": "5c7b51065de7e230a823fed8694d60976214d9c2abb6d0ccc820c34b12b46810",
+  "manifest_sha256": "c6ff2ab80a011f78b687280d4813727c0a8eb000786e1ae79a0004f5413b956f",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0Source11Column03.Actual.cleared_quotient_identity",
+    "JonesRec.Ore.Check.K811.LeadingA0Source11Column03.Actual.cleared_residue_identity",
+    "JonesRec.Ore.Check.K811.LeadingA0Source11Column03.Actual.actual_source_holds"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "2aac8371b435ab30b28e5430cdb6f6e0526cacb5a6c6b83fe4494b9e702f6743",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0Source11Column03.Actual.cleared_quotient_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source11Column03.Actual.cleared_residue_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source11Column03.Actual.actual_source_holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

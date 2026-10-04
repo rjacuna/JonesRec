@@ -1,0 +1,140 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "input_pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source_full_matrix_step8_certificate.json",
+      "sha256": "a12d2af4f67fcbd1502077a7665fd8bfbfe580d08350660d4b47156b3f74b297"
+    }
+  ],
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column00",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column00.lean",
+      "source_sha256": "182708ffeaa63575f4894d10c5d82e59e151a9691016b79d7a4cea977402e76e",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column00.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column01",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column01.lean",
+      "source_sha256": "0ad96944f0f4f696dd9902a7466e37b47fe39c796a385bb0599f91c531c0bff4",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column01.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column02",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column02.lean",
+      "source_sha256": "482a1b654f08efed61f91b4a8e9350bc3241d5e061dace801a41569a5be2fbf1",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column02.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column03",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column03.lean",
+      "source_sha256": "3e3ae312d5acd89d7843cbcb135899bd6f9092404ef59a6f3b6d21019d9594eb",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column03.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column04",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column04.lean",
+      "source_sha256": "bdb842be1119d4150d2ac7f1c3fa56c256aca2a51f8664121a8d77c49fe859b0",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column04.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column05",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column05.lean",
+      "source_sha256": "3742086bdd2b0d2290539346168e6a6dbd11ecbab90569fa36b330715e1e14f0",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column05.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column06",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column06.lean",
+      "source_sha256": "1d2641f73ed25a834a204aed608abc0f168ca559fac250a98546f1b14685292b",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column06.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column07.lean",
+      "source_sha256": "6a1a01b5940555389269b63e00569b4c6fe683d2be98405640c836bc2f4bb354",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column07.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column08.lean",
+      "source_sha256": "a2328f7748f36feb13c9fbdcce10b9a7da02734b86c7f4b5074a0fecb48230ee",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column08.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column09.lean",
+      "source_sha256": "848086c20106b3b2d824367b0e1275a7b294c11cd9701dc7d2692f490dd0f72d",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column09.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column10.lean",
+      "source_sha256": "ff9be0b617b330edeb276745591b218daa79763be689f2b3d6157d05d3105dc9",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column10.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column11.lean",
+      "source_sha256": "db67d26ac082c676ecc790bafc9eed519daf1b730f66b1aa904256fc548c53ef",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column11.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column12.lean",
+      "source_sha256": "ba57781fb5983ee2ea0eeb370b0bc8c71566aae5d69f0891c3c42496a0f9f385",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column12.actual_residue"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column13",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0CanonicalSources/Step07Column13.lean",
+      "source_sha256": "ba2cfb62d201186cae1b9dc3372b4f10f621066d59335552a8f19ece82d69467",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step07Column13.actual_residue"
+      ],
+      "semantic_division": false
+    }
+  ]
+}
