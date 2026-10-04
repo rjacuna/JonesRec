@@ -10098,3 +10098,12 @@ Guarded quotient_gate1 exits0; standard axioms only, no Ann or regularity
 premise. Class38 has no quotient terms; primitive/matrix and full balances
 remain. Standalone checked, not integrated. Coverage38/44; W2/closure/Ann/
 minimality open. Colors deferred, versions unchanged.
+
+
+### Class38 original primitive bindings completed
+
+PhysicalSecondClass38PrimitiveBinding811 proves original coefficient aliases
+and shifted primitives0/6/8/11 plus old primitive11. Guarded primitive_gate1
+exits0; standard axioms only, no Ann or added nonzero premise. Matrix bindings
+and full balances remain; standalone checked, not integrated. Coverage38/44;
+W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
