@@ -1,0 +1,31 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4e8996d2-71f7-409a-a8a6-ad8288c56136.status.json
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Binding811.actual_weight117' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Binding811.cross1117' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Binding811.lean:28:57: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Binding811.lean:28:69: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Binding811.lean:28:90: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Binding811.lean:27:83: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Binding811.lean:28:57: warning: 'ring_nf' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Binding811.lean:28:69: warning: 'field_simp [hsn]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Binding811.lean:28:90: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Binding811.actual_weight1117' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

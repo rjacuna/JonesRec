@@ -8461,3 +8461,20 @@ source and notified the worker to bind subsequent checks to that hash.
 Combined umbrella passes. Saved174 row identification and the full closure
 remain open; no all-index annihilation/minimality or color-check claim.
 Versions unchanged.
+
+Actual Unit17/18 finite relations are now bound to actualCoupled174:
+actual_unit_row evaluates concrete selected-singleton and original
+upper/lower boundary rows against the actual source, recovering b0 times
+the finite odd moment at coordinates1/3. Both original faces remain.
+Coupled endpoints retain Transcendental ℚ v plus QGeneric and original
+strict k3<n; finite endpoints need no annihilation/sourcezero assumption.
+Root read these endpoints, audited303 pins/40 receipts and checked that
+all untracked imports were covered. Saved174 row identities remain open.
+
+Complete saved e0 born55 identification is checked for everyNat:
+K811E0BornLiteralAllNat811.actual_born55_alias uses actual original
+denominator factors and QGeneric. Root audited2996 pins/38 receipts;
+combined umbrella with actual174 unit readouts passes. Main1068 and
+born55 saved aliases are complete; signed diagonal11 and whole1319 alias
+remain open. No full C174 transport, target closure, AnnAll, or whole
+minimality inferred. No colors checked; versions unchanged.

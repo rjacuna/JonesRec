@@ -1,0 +1,37 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a121071f-ffa1-492f-abc2-7dead5c96ab6.status.json
+JonesRec/Holonomic/ThirdSourceTensorUnit18Column7Recipe811.lean:9:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorUnit18Column7Recipe811.linear7`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Column7Recipe811.linear7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorUnit18Column7Recipe811.lean:12:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorUnit18Column7Recipe811.zero1`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Column7Recipe811.zero1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorUnit18Column7Recipe811.lean:15:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorUnit18Column7Recipe811.zero3`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Column7Recipe811.zero3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorUnit18Column7Recipe811.lean:18:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorUnit18Column7Recipe811.zero7`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'JonesRec.Holonomic.ThirdSourceTensorUnit18Column7Recipe811.zero7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

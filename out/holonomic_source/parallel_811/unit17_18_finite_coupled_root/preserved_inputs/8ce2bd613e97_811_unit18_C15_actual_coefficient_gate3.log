@@ -1,0 +1,24 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.5605e78c-d3f2-4411-8248-38c21b24c537.status.json
+C15: start
+C15: guards
+C15: expanded
+C15: source rewrites
+C15: alias
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/ActualCoefficient.lean:17:2: warning: 'trace "C15: start"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/ActualCoefficient.lean:27:2: warning: 'trace "C15: guards"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/ActualCoefficient.lean:29:2: warning: 'trace "C15: expanded"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/ActualCoefficient.lean:35:2: warning: 'trace "C15: source rewrites"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/ActualCoefficient.lean:37:2: warning: 'trace "C15: alias"' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C15.ActualCoefficient.actual_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

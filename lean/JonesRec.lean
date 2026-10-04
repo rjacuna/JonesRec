@@ -919,3 +919,6 @@ import JonesRec.Ore.Check.K811.LeadingA0Rows.Row04
 import JonesRec.Ore.Check.K811.LeadingA0Rows.Matrix00
 import JonesRec.Holonomic.ThirdSourceTensorUnit18AllColumns811
 import JonesRec.Holonomic.ThirdSourceTensorUnit17Finite811
+import JonesRec.Holonomic.ThirdSourceTensorUnit17Coupled811
+import JonesRec.Holonomic.ThirdSourceTensorUnit18Coupled811
+import JonesRec.Skein.K811E0BornLiteralAllNat811
