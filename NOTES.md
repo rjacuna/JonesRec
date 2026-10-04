@@ -9570,3 +9570,20 @@ PhysicalSecondLocalInputBinding811 is now umbrella-imported; its integrated
 build passes second_local_input_umbrella_gate1. The new quotient data module
 is checked standalone, not yet umbrella imported. Ann/minimality open; colors
 deferred; versions unchanged.
+
+
+### Full quotient-vector contraction at column zero
+
+PhysicalSecondQuotientContraction811.column_zero contracts the COMPLETE saved
+Fin130 quotient row against selectedMatrix130 column0, proving only its two
+original moment terms survive. actual_zero_coefficient then consumes the
+class00 arithmetic/source bindings to identify the actual incoming coefficient
+with PhysicalSecondScalarAssembly811.momentRow of that complete vector.
+Both pass guarded second_quotient_contraction_gate2 with standard axioms.
+Gate1 simplification left finite-index encodings unreduced; explicit dsimp of
+Fin.divNat/Fin.modNat and vector entries repaired it, without changing data.
+No full InteriorCoefficient/terminal balance is yet claimed. Remaining class
+aliases and flux bindings still needed. Colors deferred; versions unchanged.
+
+The quotient-vector data and contraction are now umbrella-integrated; the
+guarded umbrella passes second_quotient_contraction_umbrella_gate1.log.
