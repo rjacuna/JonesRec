@@ -8366,3 +8366,19 @@ under the watchdog. Standard axioms only. Saved char0 row aliases, higher
 shifted offsets2..13, selected pullbacks through22, actual closure and
 final AnnAll remain open. This proves a first-row readout, not full C174
 transport. Versions unchanged; Jones-color checks remain deferred.
+
+First actual capped matrix row checked: LeadingA0InitialRow proves all13
+entries of the actual A2 companion/Phi0 first row at step1. The only
+nonzero entry uses the checked actual source residue with its sign; zero
+entries use capped divisibility, without asserting an extra valuation.
+Root reviewed both endpoints and verified the four inventory pins. This
+is one row, not a full small-orbit window divisibility theorem.
+
+Source integration audit caught a filename collision before accepting
+C19: ThirdSourceTensorUnitWeight19Binding811 historically means row1,
+column9, and supplies actual_weight19 to R18C9.SourceBindings. A new
+column19 draft replaced it, removing that still-used theorem. Cached
+objects can hide this fresh-source regression. C19 integration is withheld
+until the original module is restored, new module distinctly named, and
+affected source dependents rebuilt. No C19 completion checkpoint accepted
+on the basis of the stale cached imports.
