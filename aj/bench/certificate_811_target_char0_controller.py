@@ -16,6 +16,19 @@ sys.path[:0] = [str(ROOT / 'aj/bench')]
 from certificate_811_target_source_sparse_finish import process_identity, artifact_hash
 
 
+def require_actual_w2_semantics():
+    """Hold later production until the complete literal W2 theorem is accepted.
+
+    This deliberately has no CLI bypass or coefficient-receipt substitute.
+    Replace this hold with pinned kernel evidence only when the concrete W2
+    endpoint (including genuine faces) exists; partial source bindings do not
+    discharge it. The already running W9 producer does not call this gate.
+    """
+    raise ArithmeticError(
+        'W10+/closure admission withheld: complete actual saved W2 readout '
+        'has not been kernel accepted; coefficient receipts are insufficient')
+
+
 def receipt_checked(path, expected_offset=None):
     data = json.loads(path.read_text())
     if data['coefficient_field'] != 'QQ(v,N)' or data['ann_all_proved']:
@@ -100,6 +113,8 @@ def main():
         receipt = artifact.with_suffix('.json')
         if completed_readout(step):
             continue
+        if step >= 10:
+            require_actual_w2_semantics()
         # No retry under another script fingerprint after a failed attempt.
         previous_logs = list(OUT.glob(stem+'*build*.log'))
         if previous_logs:

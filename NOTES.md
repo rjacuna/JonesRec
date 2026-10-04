@@ -8911,3 +8911,16 @@ until their prerequisite checks have actual outcomes. Complete old/new faces,
 remaining-color contraction, moment placement and the whole literal W2
 readout still remain after this consumer. No final draft leaf, AnnAll or
 full minimality was discharged here; versions remain Lean1.34.0/solver1.33.0.
+
+### Enforce the W2 admission hold in the controllers (2026-10-04)
+
+Closed the fresh review's latent scheduling gap: the readout controller now
+refuses new W10+ production, and the closure coordinator refuses admission
+before waits or coefficient work. require_actual_w2_semantics deliberately
+has no CLI bypass or coefficient-receipt substitute. Replace this explicit
+hold with pinned accepted kernel evidence only after the complete actual
+literal W2 theorem, including genuine faces, exists. A partial moving-pole
+balance or source binding is insufficient. This is an operational safeguard,
+not a mathematical proof or a new trust premise. A lightweight direct call
+confirmed the refusal. The running W9 producer and its loaded helpers were
+not modified; versions unchanged.

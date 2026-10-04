@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'out/holonomic_source/parallel_811'
 sys.path.insert(0, str(ROOT / 'aj/bench'))
-from certificate_811_target_char0_controller import completed_readout
+from certificate_811_target_char0_controller import completed_readout, require_actual_w2_semantics
 from certificate_811_target_source_sparse_finish import process_identity, artifact_hash
 
 
@@ -51,6 +51,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--wait-for-readout-controller-pid', type=int)
     args = parser.parse_args()
+    require_actual_w2_semantics()
     if args.wait_for_readout_controller_pid:
         pid = args.wait_for_readout_controller_pid
         identity = process_identity(pid)
