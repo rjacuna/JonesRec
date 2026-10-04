@@ -1,0 +1,60 @@
+{
+  "source": {
+    "path": "lean/JonesRec/Skein/K811Color2MovingPoleThirdEndpoint811.lean",
+    "sha256": "4cad920d3cc16d0320c421d2f1ea191a401cc50dad3155726c716d75b70c110f"
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811Color2MovingPoleThirdEndpoint811.olean",
+    "sha256": "0b5ead64de6467efc1ecfa7c325359080a3d9b092cc2c2cb411aee7782ce0590"
+  },
+  "umbrella": {
+    "path": "lean/JonesRec.lean",
+    "sha256": "de02be633885950de23366276faad8f4024bc7e3593dce9957f4eda8791fd335"
+  },
+  "checks": [
+    {
+      "log": {
+        "path": "out/qholo/811_color2_moving_pole_consumer_root/third_endpoint_gate2.log",
+        "sha256": "618cf01e3d76c4cc1edbadaca3c7efee1334eb9a5380aca933ebcccf47d4870f"
+      },
+      "status": {
+        "state": "finished",
+        "pid": 24805,
+        "guardian_pid": 24806,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 986589216,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791126581.1982121
+      },
+      "token": "007ad7d0-5b18-4ba8-a312-4436ceb0c36f"
+    },
+    {
+      "log": {
+        "path": "out/qholo/811_color2_moving_pole_consumer_root/third_endpoint_umbrella_gate1.log",
+        "sha256": "f0b2f1bc0f6cb26241303f6267940fb785323e985050375a92f7139797edb471"
+      },
+      "status": {
+        "state": "finished",
+        "pid": 24951,
+        "guardian_pid": 24952,
+        "physical_footprint_bytes": 0,
+        "peak_footprint_bytes": 1589342928,
+        "max_bytes": 6442450944,
+        "pressure_level": 1,
+        "swap_growth_bytes": 0,
+        "processes": [],
+        "updated_at": 1791126696.2946749
+      },
+      "token": "b8c78c8d-36b8-4bc1-be15-38fe9fa59a5c"
+    }
+  ],
+  "old_third_endpoint": true,
+  "created_third_face": false,
+  "whole_W2": false,
+  "ann_all": false,
+  "minimality": false,
+  "colors_deferred": true
+}

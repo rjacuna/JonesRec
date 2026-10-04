@@ -1014,3 +1014,4 @@ import JonesRec.Skein.K811Color2FirstAxisMovingPoleReadout811
 import JonesRec.Skein.K811Color2FirstAxisMovingPoleFiniteSource811
 import JonesRec.Skein.K811Color2MovingPoleFullReadout811
 import JonesRec.Skein.K811Color2MovingPoleSourceRow811
+import JonesRec.Skein.K811Color2MovingPoleThirdEndpoint811

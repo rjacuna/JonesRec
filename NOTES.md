@@ -9302,3 +9302,13 @@ sum. Both endpoints pass guarded Lean with only standard axioms
 ThirdEndpointTail811 namespace; the repaired gate has no sorryAx. The module
 is checked standalone; umbrella integration is pending. Whole W2, AnnAll and
 minimality remain open; versions unchanged and color checks deferred.
+
+
+The third-endpoint module is now imported by JonesRec.lean; the guarded umbrella
+passes (third_endpoint_root_acceptance.json). The created k3=n+1 face is not
+covered by this old-color endpoint theorem. PhysicalSecondCreated811 proves
+the k2=n+1 face; it cannot be silently reused as the third face, since the
+terminal leaf and adjacent vertex have different channel parameters. Existing
+ThirdEndpointTail811 middle_source_top/leaf_source_top give the required
+single-term top-channel identities at color n+1; their contraction still needs
+to be bound to the saved created-third source profile before claiming W2.
