@@ -11117,3 +11117,14 @@ footprint is approximately 633 MB, with zero additional swap and no zero result.
 No new heavy computation, Lean build, Jones-color check, finite-field job, agent,
 or release-version bump was made. This checkpoint preserves useful reductions
 and recovered proof content; AnnAll and full minimality remain unproved.
+
+Further provenance inspection recovers the already completed characteristic-zero
+second_four_projection check: all 44 rational-function coordinates of
+a*B_ambient=b*B_retained+f(v^2*Y)*M(Y)-f(Y) were verified externally, as were
+the two-primitive decomposition and 44 canceled terminal coefficient equations.
+Streaming hash checks in this session confirm the source chart and all three
+saved certificate artifacts still match the export manifest; no Sage job was
+rerun. Manual M29 records the exact equation and finite source reduction.
+The projection gap is its kernel/actual-physical-row binding, not a need to
+repeat the rational coefficient search. Full raw readout and target closure
+are still unfinished; no AnnAll claim follows from this recovered stage.

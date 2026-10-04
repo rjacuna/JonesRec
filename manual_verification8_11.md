@@ -849,6 +849,83 @@ the final Ahat identity. Its useful contribution is the precise accounting
 of the remaining source and coefficient identities, alongside the concrete
 face formulas recovered in M23–M27.
 
+## M29. Recovered exact projection certificate: no new search is needed here
+
+Tracing the exported Lean coefficients to their producer finds an existing
+CHARACTERISTIC-ZERO check of the projection, not just sampled evidence:
+
+    out/qholo/811_color2_moving_pole_consumer_root/second_four_projection.json
+
+records `exact_four_shape_projection_verified`, with all 44 coordinates
+checked as rational functions. The input coefficient field is Q(v,N,Z),
+with the remaining index variable Y and shift Y -> v^2 Y. In the producer's
+notation its literal identity is
+
+    a * B_ambient
+      = b * B_retained + f(v^2 Y) * M(Y) - f(Y).       (M29*)
+
+Here a has 176 entries, b has 130, both B matrices have 44 columns, M is
+the original second-source connection, and f is a 44-entry rational flux
+row. `aj/bench/certificate_811_four_project_exact.py` constructs b and f
+from the stored source chart and then asserts equality of EACH coordinate
+of M29*, independently of any source vector or vanishing condition.
+Its recorded run took about one second; that is the original report, not
+a rerun while Mathematica holds the lane.
+
+`second_four_projection_primitives.json` records exact decomposition of
+all 44 flux coefficients as
+
+    f_j(Y)=alpha_j*(Y-v^2 N^2)
+              +beta_j*(1/Y-1/(v^2 N^2)).
+
+This is precisely M27's two-primitive family. The coefficients alpha,beta
+are independent of Y; the extractor multiplies f_j by Y, checks that its
+numerator has degree <=2 and denominator degree zero in Y, extracts the
+quadratic and constant coefficients, then verifies the displayed identity.
+
+`second_four_projection_boundaries.json` records another 44 exact terminal
+coefficient checks after rational cancellation. It defines
+
+    lower=f(1),
+    upper=(f(v^2 Y)M(Y)) evaluated at Y=N^2 AFTER cancellation,
+
+checks the terminal identity, and rejects any residual endpoint denominator
+zero. Thus the upper formula is not the invalid specialization 0*M(N^2).
+
+On an actual source with the matching connection, M29* and M27 imply
+
+    sum_{k=0}^s (a B_ambient(Y_k)) x_k
+      =sum_{k=0}^s (b B_retained(Y_k)) x_k
+         +upper*x_s-lower*x_0,
+    Y_k=v^(2k).
+
+This follows by applying the interior equality for k<s and the separately
+checked terminal equality at k=s, then summing actual flux differences.
+It is the concrete reduction to use for the second-axis readout in the
+manual proof. No projection search or interpolation is necessary for this
+part: the existing rational coefficient certificate supplies the equation.
+
+A lightweight streaming SHA256 audit in this session confirms the current
+source chart matches the projection report's hash
+`cd092c82c302064df5cabadfe7fda9c90e58c4e77673105a58995ef87c1bec97`.
+All three saved projection, boundary, and primitive artifacts match the
+input hashes in `second_projection_lean_export.json`.
+`second_projection_lean_readback.json` additionally records exact readback
+of all 306 coefficients from the generated Lean banks. This establishes
+artifact consistency; the hash check is not a new rational identity replay.
+
+**Status refinement:** M27's missing projection equality is missing as a
+kernel binding to the actual physical row, but its rational-function
+certificate has ALREADY passed exact external verification. To make it a
+completed informal source reduction, use the precise definitions of the
+ambient physical row and matrices; do not equate an unrelated source row
+to a merely matching sampled vector. To formalize it, replay M29*'s 44
+coefficient identities and their semantic bindings, reusing the existing
+generic source and canonical finite theorems. It still supplies only this
+stage of the complete operator readout, not the full target closure or
+Ahat annihilation. This is recovered earlier work, not a claim of a new
+completed 44-coordinate kernel proof.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around
@@ -894,7 +971,7 @@ is authorized by this document while that cancellation remains unknown.
 M1–M8 consolidate the earlier derivation in
 `out/qholo/811_direct_symbolic/INFORMAL_PROOF.md`. M9–M13 spell out existing
 local algebra for this manual proof. M14–M22 are the subsequent hand reduction;
-M23–M28 translate and connect the existing Lean work after the user's request
+M23–M29 translate and connect the existing Lean work after the user's request
 to inspect it. The explicit local primitives are recorded in full, with guards
 and endpoint terms, rather than merely relying on theorem names.
 The operator-specific cancellation remains open. No new kernel build has
