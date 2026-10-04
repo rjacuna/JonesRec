@@ -8081,3 +8081,8 @@ support proves every omitted selected/linear/zero contribution vanishes.
 Unused AlgebraQQ premises were removed from the coefficient coherence
 lemmas and the final source rechecked. Eight odd columns remain:7,9,11,13,
 15,17,19,21. No whole source relation or AnnAll claim.
+
+Column5 now also passes the combined JonesRec umbrella with the actual44
+interior and existing minimality leaves. Column7 structural support and
+generic four-term assembly pass separately; its actual zero equation is
+still being connected to the arithmetic/source checks.
