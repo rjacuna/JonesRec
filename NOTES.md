@@ -7832,3 +7832,18 @@ not reduce their dimension further and do not inherently remove the
 repeated division by(Q+1)^6 with truncated nilpotent convolution. A generic
 Taylor/divisibility interface is being checked using Mathlib; no speedup
 or new A0 division window is claimed from that design alone.
+
+Denominator-cleared closure assembly now passes Lean: multiplying the
+pullback by one final scalar d(n) permits polynomial step/relation data.
+The induction requires only d(n) nonzero after firstIndex, not every chart
+pivot nonzero at every color. Actual pullbacks, source relations, target
+readout, initial invariants and prefix checks remain explicit obligations.
+No concrete symbolic closure has thereby been proved. Original physical
+source guards are not removed by clearing chart denominators.
+
+TaylorJetDivision now kernel-checks linear-power divisibility iff the
+first r Taylor coefficients vanish, and agreement under scalar/matrix
+products. It reuses Mathlib taylorEquiv and X_pow_dvd_iff. This provides
+an optional truncated-convolution interface, not a new concrete Divs
+certificate or an established speedup. The umbrella integrating color174,
+terminal12 fraction balances and pointwise Action also passes.
