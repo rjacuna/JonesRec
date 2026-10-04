@@ -8027,3 +8027,8 @@ standard axioms and no source/Ann/SysFacts premise in the leaf. This is
 one new exclusion:21/87 actual classes,66 remaining. Broader translation
 still requires missing SysFacts/small-orbit division windows; no whole
 minimality claim. Shared frame/weight row bounds remain explicit.
+
+Combined umbrella now also passes with SharedWeightedClass0.Actual
+imported alongside the unit17/unit18 source identities. This excludes
+namespace/integration failures for the new leaf;21/87 remains the actual
+class count, with final minimality and annihilation still open.
