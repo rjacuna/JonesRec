@@ -1,0 +1,88 @@
+{
+  "schema": "actual.third.saved.top36.actual.kernel.v1",
+  "saved_even_rows": 36,
+  "shared_scalar_aliases": 21,
+  "checked_cancellations": 2,
+  "original_rows": [
+    18,
+    19,
+    22,
+    23,
+    38,
+    39,
+    42,
+    43,
+    46,
+    47,
+    50,
+    51,
+    62,
+    63,
+    64,
+    65,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    94,
+    95,
+    98,
+    99,
+    114,
+    115,
+    118,
+    119,
+    122,
+    123,
+    126,
+    127
+  ],
+  "with_prior_odd54_saved_selected_rows": 90,
+  "selected_rows_total": 130,
+  "remaining_selected_even_rows": 40,
+  "scope": "actual futureCoupled174 row transport on strict k3<n; real lower32/upper12 faces retained by boundaryRow; no supplied Ann or source-zero premise",
+  "actual_endpoints": [
+    "JonesRec.Holonomic.ThirdSourceTensorSavedTopFirst174811.actual_saved_future_row",
+    "JonesRec.Holonomic.ThirdSourceTensorSavedTopSecond174811.actual_saved_future_row",
+    "JonesRec.Holonomic.ThirdSourceTensorSavedTopThird174811.actual_saved_future_row"
+  ],
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_third_saved_top36_transitive_inventory.json",
+      "sha256": "98add58e2e589ad3002fd5c11af63cfd052a4ca16f71285e701f15f04df74560"
+    },
+    {
+      "path": "/tmp/811_ThirdSourceTensorSavedTopFirst174811_gate2.log",
+      "sha256": "18a40537fcfc291a6faba7614031ccc145ae9672753895cfd75da8831d0a0a63"
+    },
+    {
+      "path": "/tmp/811_saved_top36_second12_rows_gate2.log",
+      "sha256": "2532d1df38bfd443832d08fd05f90254c891f8d519c15aedca7f00e3c1365727"
+    },
+    {
+      "path": "/tmp/811_saved_top36_third12_rows_gate1.log",
+      "sha256": "9c3742e05b8e1035d689bd52d9921b14cb04ddc46b542e26993392c5db647dc5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_third_saved_top36_C20_shared_denominator_readback.json",
+      "sha256": "f6035c0af227cf59fbeff3405a41ec25fe84f4322996ca0be65afa13410262cf"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_third_saved_top36_first12_actual_kernel_gate.json",
+      "sha256": "807903eb9b052d733a218357bf8d03b380f6ec4520d3ba808194e98ecdd95d4f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_third_saved_top36_scaled_scalars_kernel_gate.json",
+      "sha256": "4d3a148479f4898ce9635e619a9593e3fcb2f10fc70f33a7131454912282392c"
+    }
+  ]
+}

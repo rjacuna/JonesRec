@@ -7903,3 +7903,13 @@ failed drafts separately. An exact address audit corrected a draft's
 matrix pointer11 to genuine recipe12; sharing a reduced value with another
 recipe was not accepted as semantic identity. Full44 interior and actual
 terminal-role contraction remain open.
+
+All36 saved-even actual future rows now kernel-check against the original
+saved matrices, retaining lower32/upper12 faces and strict k3<n guards.
+Together with54 odd rows this binds90/130 selected saved rows;40 remain.
+Root checked682 transitive source pins,18 newly imported oleans and all
+three actual endpoint gates. All21 shared scalar aliases and both
+cancellations are included. C20 expanded arithmetic hit watchdog86 at
+6.496GB; changed shared-denominator cancellation passed at1.356GB with
+zero swap. The failed source/readback is preserved; no cap increase or
+unchanged retry was used. Concrete cleared target closure is still open.

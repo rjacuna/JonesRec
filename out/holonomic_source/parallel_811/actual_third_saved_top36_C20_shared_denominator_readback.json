@@ -1,0 +1,41 @@
+{
+  "schema": "actual.third.saved.scalar20.shared.denominator.readback.v1",
+  "exact_denominator_equalities": 2,
+  "exact_cleared_numerator_equalities": 1,
+  "mutations_rejected": 4,
+  "prior_expanded_gate_exit": 86,
+  "prior_family_peak_bytes": 6496360912,
+  "changed_family_peak_bytes": 1355680488,
+  "changed_swap_growth_bytes": 0,
+  "kernel_standard_axioms_only": true,
+  "pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_third_core_common_denominators_R11C5.json",
+      "sha256": "7dce288eb554f870f4afc2cee25773e1664be4564f9a13dfb98ee0411b1b0f7c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_third_saved_top36_alias.json",
+      "sha256": "415ff41e93912cc45c780c4af29e07d1ceb42b3c0cb46c1172677af09ef3b3aa"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopMixed811/C20.lean",
+      "sha256": "e96e2889c6c8407c866330695ba1e689ef5afaec720dd31f9e3fbe572b910d69"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopMixed811/C20.olean",
+      "sha256": "fe7eaf7cc869d8d6aceaf15c6fbdb08576dbe9b16924ba55a419e83a2f7bf1bb"
+    },
+    {
+      "path": "/tmp/811_saved_top36_mixed_C20_shared_denominator_gate2.log",
+      "sha256": "93866eb9261764c0a5335a2190190012e6857606edb2a3e000315e8a693b02ef"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.20b0dedf-0a31-4deb-9d3f-3534cf2aefd7.status.json",
+      "sha256": "083ac5ac0f49999ff10a495d010c33a42dfd9671d4bc75879b2433a890f5f504"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/aj/bench/certificate_811_third_saved_top36_common_denominator20_lean.py",
+      "sha256": "1d9381fc591804388fe5d4c59ae429c2dc9e5c89be08061016652c2aeaf688ac"
+    }
+  ]
+}

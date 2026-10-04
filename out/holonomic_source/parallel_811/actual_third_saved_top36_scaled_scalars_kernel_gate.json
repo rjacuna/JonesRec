@@ -1,0 +1,183 @@
+{
+  "schema": "actual.third.saved.top36.scaled.scalar.kernel.v1",
+  "scope": "all12 monomial-scaled original scalar aliases; affine0/1 separately checked;7 mixed coefficients and saved36 row assembly pending",
+  "coefficient_indices": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    13,
+    17,
+    19
+  ],
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pins": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C02.lean",
+      "sha256": "a013c5bef2312a366752d2f587bef2d603e64a1bf22f5103952eb97216f78aa2"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C02.olean",
+      "sha256": "c1363299b5ecb496a809cae9c9ad58b04495624f68c33dd109041ea173915629"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C02_gate3.log",
+      "sha256": "a77a0c174d29778820c6f3ca2ed81ba6e9c436b72790fea71bd9a40837c29e18"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C03.lean",
+      "sha256": "2b01f96c2d1aaaeb5bba9ffc18fb6520e53eabd080959a02da65e62158b93254"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C03.olean",
+      "sha256": "f5c583be39449de549ca2923cb276def87f00ef0002765336123735125bd1462"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C03_gate1.log",
+      "sha256": "d30df5d11a4183964416f2b836a69888a60e0f0c30c64c3d2e49afbb5f83c653"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C04.lean",
+      "sha256": "079ad63fc129a8b642da084585e0e0a6a5e8404b768456665f337391f806e7f8"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C04.olean",
+      "sha256": "09709c6b0a784b8c8e8a49aa93ddc3cbbb29801e07e92b2eb297cca2b21c9e27"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C04_gate1.log",
+      "sha256": "00a2f2b3c74ef2ff7c3b945ea34d7901fd1f1b95e845f8a3a2c43684240f317b"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C05.lean",
+      "sha256": "03652c59e6f25563abd025798cf60c7c86bd90a6fe3415de9af4c70e40cfa2a5"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C05.olean",
+      "sha256": "b1d236b7ccf34794ade3cedf77e546090ffb65ded30c00a383e44e64f6ca3f10"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C05_gate1.log",
+      "sha256": "95a59e8b8f96716afcf1cafbe97a0d2c3e3e473262fe5ef30653fe74593a28aa"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C06.lean",
+      "sha256": "1d34229fff31ff93c6e118bc35ed2cf076053d90bfa8d9cf137b9ea5fb7f75c0"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C06.olean",
+      "sha256": "ddff65f915e6af9f543b8ad6452181b7bc094501c792fd964d7f624460f881a8"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C06_gate1.log",
+      "sha256": "5c5ab7c68e3855750d99b3528c597c6f3402bc86eed6c462131f545e8ba39c50"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C07.lean",
+      "sha256": "563acf89ec059b1bab3be18657f647f4f4bd1ca779f0fc94e2e961dc98993bed"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C07.olean",
+      "sha256": "e0280a2f3be7130bc69cd0db15cbef015ea65ca51f2c420072099a511929da8e"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C07_gate1.log",
+      "sha256": "cced25dc57f815b45243d9c2a91c6ea8a2cba99b4340366fafe3b16a2472710d"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C08.lean",
+      "sha256": "b65aa3fa759fc4b320a963e6a172ec3ccb63345681e41f0e8131985924d466c3"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C08.olean",
+      "sha256": "365f0b5ce477940fe8ceff76cda461fbe023a6f5d934c6b0f58026a04fab8ba3"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C08_gate1.log",
+      "sha256": "aa4aef2f2a3386190eaf7089535f08e1a756fafd00b11b6e8ac75694813b2a3f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C10.lean",
+      "sha256": "ec4fc7b87a4a29bf9fa5fe70dbe4f26a26ee78af325cdf98da826e48494ae624"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C10.olean",
+      "sha256": "f869aaefea1d6c9c60a815cdc3f9f8cd6e5cfc3a67259764ca8a78cbfa350fd7"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C10_gate1.log",
+      "sha256": "1caa1a7a59c2feea253818c7cbeaa5e3caabd711b4e16f33a7357cc2b818dee7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C11.lean",
+      "sha256": "47325e90c3f474939b6dbf865f2a8eb7441390410ebf5a2f0fa06d1dcbd9282a"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C11.olean",
+      "sha256": "093763c0daa0d2d1108c6a0f4891da34d97e6fa0dd907414ae3f5ced9ff79f98"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C11_gate1.log",
+      "sha256": "c11aed89f7a40cc763b6a4b99ca836ca087ee0f1c699d89fe127ba6994a1e390"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C13.lean",
+      "sha256": "ddf45ca7e5bd8de02d43bb477302d67efedaecc361f84551a94f87789043c49f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C13.olean",
+      "sha256": "faf3531a49d08109b58652e2b6a98b8ac52b7534b3eac850b46ef39e7318bda9"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C13_gate1.log",
+      "sha256": "99102f877ab20ac86c3a15d47ad5b4a8956eece2ec6a044c9bfadb755737d3de"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C17.lean",
+      "sha256": "bae9683bf553e0260737ae6101ec2e5bf8d7537d4d47a23c3aa440f643b4b22f"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C17.olean",
+      "sha256": "779e3e1dfa17a21de00c6fd322b7e0b868290f0650bc60adc9333b93c2f9d3cd"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C17_gate1.log",
+      "sha256": "d2429cc8faaee0106c0f8ab799ec20cb397050813b6f0824dd6d0506ff63f11e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C19.lean",
+      "sha256": "291b738ae9304b0e51627027e3a654a40dfcf1e1cff714849b0e065bd73bc0b7"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorSavedTopScaled811/C19.olean",
+      "sha256": "77c2545cf241d596dacd2278dcaab5d6810730c1e3edff0ea79b3717f984edc6"
+    },
+    {
+      "path": "/tmp/811_saved_top36_scaled_C19_gate1.log",
+      "sha256": "13cee48c65bf311298ddce5372559fec272fc67369f87e15241c36d3ff8e655a"
+    }
+  ],
+  "logs": [
+    "/tmp/811_saved_top36_scaled_C02_gate3.log",
+    "/tmp/811_saved_top36_scaled_C03_gate1.log",
+    "/tmp/811_saved_top36_scaled_C04_gate1.log",
+    "/tmp/811_saved_top36_scaled_C05_gate1.log",
+    "/tmp/811_saved_top36_scaled_C06_gate1.log",
+    "/tmp/811_saved_top36_scaled_C07_gate1.log",
+    "/tmp/811_saved_top36_scaled_C08_gate1.log",
+    "/tmp/811_saved_top36_scaled_C10_gate1.log",
+    "/tmp/811_saved_top36_scaled_C11_gate1.log",
+    "/tmp/811_saved_top36_scaled_C13_gate1.log",
+    "/tmp/811_saved_top36_scaled_C17_gate1.log",
+    "/tmp/811_saved_top36_scaled_C19_gate1.log"
+  ]
+}

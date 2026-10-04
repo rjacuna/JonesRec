@@ -1,0 +1,23 @@
+{
+  "kernel_checked": true,
+  "actual_selected_saved_rows": 90,
+  "remaining_selected_rows": 40,
+  "transitive_source_pins_checked": 682,
+  "new_olean_pins_checked": 18,
+  "inventory_sha256": "98add58e2e589ad3002fd5c11af63cfd052a4ca16f71285e701f15f04df74560",
+  "receipt_sha256": "c4e969b5d389f66fd1f2d38c754383d19f48f59d816ffc5f0ecb65b96c10d27b",
+  "logs": [
+    {
+      "path": "out/holonomic_source/parallel_811/811_ThirdSourceTensorSavedTopFirst174811_gate2.log",
+      "sha256": "18a40537fcfc291a6faba7614031ccc145ae9672753895cfd75da8831d0a0a63"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_saved_top36_second12_rows_gate2.log",
+      "sha256": "2532d1df38bfd443832d08fd05f90254c891f8d519c15aedca7f00e3c1365727"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/811_saved_top36_third12_rows_gate1.log",
+      "sha256": "9c3742e05b8e1035d689bd52d9921b14cb04ddc46b542e26993392c5db647dc5"
+    }
+  ]
+}
