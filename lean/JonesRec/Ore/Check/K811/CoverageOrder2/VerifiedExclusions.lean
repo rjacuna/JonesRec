@@ -21,7 +21,7 @@ theorem actual_all_classes_excluded : ∀ t ∈ choices c.roots0 c.k,
   · exact JonesRec.Ore.Sys.K811Q2Order2Class2.class_excluded_2
   · exact JonesRec.Ore.Sys.K811Q2Order2Class3.class_excluded_3
   · exact JonesRec.Ore.Sys.K811Q2Order2Class4.class_excluded_4
-  · exact JonesRec.Ore.Sys.K811Q2Order2Class5.class_excluded_5
+  · exact JonesRec.Ore.Sys.K811Q2Order2Class5Historical.class_excluded_5
   · exact JonesRec.Ore.Sys.K811Q2Order2Class6.class_excluded_6
   · exact JonesRec.Ore.Sys.K811Q2Order2Class7.class_excluded_7
 theorem actual_Rop_tc : JonesRec.Ore.Check.K811.Rop.coeff 0 ≠ 0 := by

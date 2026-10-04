@@ -7922,3 +7922,11 @@ coverage assembly reference updated. The original standalone33-record
 checkpoint remains historical evidence; two records are stale for the
 current edited files until the replacement check completes. The failed
 umbrella log is preserved; no green combined-build claim is made.
+
+Namespace collision repaired: the historical actual and packed class5
+names are isolated from SplitLeafPilot5.System, preserving shared cache
+imports. The renamed leaf and all-eight assembly recheck standard-only;
+root reaudited all33 current records. The combined umbrella now passes
+with90 saved rows, actual first44/model/local08, degree-derived cleared
+guards, shared witness/Taylor helpers and both coverage banks. This closes
+the import defect, not missing SysFacts, concrete closure or annihilation.

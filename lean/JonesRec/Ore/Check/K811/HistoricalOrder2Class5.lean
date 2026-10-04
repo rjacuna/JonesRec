@@ -4,7 +4,7 @@ import JonesRec.Ore.Sys.Dec
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 /-! Untrusted specialized class data; no source binding or minimality claim. -/
-namespace JonesRec.Ore.Sys.K811Q2Order2Class5
+namespace JonesRec.Ore.Sys.K811Q2Order2Class5Historical
 def c : SysCert := { g := 2, n := 12, k := 1, roots0 := [{ gamma := 6, factor := [(-8192 / 1 : ℚ), (1 / 1 : ℚ)], mult := 1 },
 { gamma := 6, factor := [(-2048 / 1 : ℚ), (1 / 1 : ℚ)], mult := 2 },
 { gamma := 3, factor := [(128 / 1 : ℚ), (1 / 1 : ℚ)], mult := 1 },
@@ -150,11 +150,11 @@ theorem side_check_5 : WitSideCheck c sourceRows w5 := by
   unfold WitSideCheck
   exact ⟨side_5_0, side_5_1, side_5_2, side_5_3, side_5_4, side_5_5, side_5_6, side_5_7, side_5_8⟩
 #print axioms side_check_5
-end JonesRec.Ore.Sys.K811Q2Order2Class5
+end JonesRec.Ore.Sys.K811Q2Order2Class5Historical
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-namespace Packed811Order2Class5
+namespace Packed811Order2Class5Historical
 open JonesRec.Ore.PackedNat
 abbrev n := 12
 abbrev p := 1074134489
@@ -178,9 +178,9 @@ theorem nonsingular : (A.map (Nat.cast : ℕ → ZMod p)).det ≠ 0 := by
     exact lt_of_le_of_lt (Nat.mul_le_mul (row_bound i) (col_bound j)) (by decide +kernel)
   · exact packed_product
 #print axioms nonsingular
-end Packed811Order2Class5
+end Packed811Order2Class5Historical
 
-namespace JonesRec.Ore.Sys.K811Q2Order2Class5
+namespace JonesRec.Ore.Sys.K811Q2Order2Class5Historical
 open JonesRec.Ore.DCurv
 noncomputable abbrev rv := fun (l : ℕ) (y : ZMod w5.p) => hornerZ (sourceRows l) y
 abbrev ww := w5
@@ -891,17 +891,17 @@ theorem suffix0 : witLoop kk nn LL rv numv denv DD iv gg Di ee 43 0 xx0 ss0 VV0 
 theorem witness_rows : witnessML kk nn rv numv denv DD iv gg (ww.x0 : ZMod ww.p) ww.d = AA43 := by
   exact suffix0
 #print axioms witness_rows
-end JonesRec.Ore.Sys.K811Q2Order2Class5
+end JonesRec.Ore.Sys.K811Q2Order2Class5Historical
 
-namespace JonesRec.Ore.Sys.K811Q2Order2Class5
+namespace JonesRec.Ore.Sys.K811Q2Order2Class5Historical
 open Matrix
  theorem actual_matrix_5 : w5.actualMatrix c sourceRows =
-    Packed811Order2Class5.A.map (Nat.cast : ℕ → ZMod w5.p) := by
+    Packed811Order2Class5Historical.A.map (Nat.cast : ℕ → ZMod w5.p) := by
   rw [WitHint.actualMatrix, witness_rows]
   decide +kernel
  theorem actual_nonsingular_5 : (w5.actualMatrix c sourceRows).det ≠ 0 := by
    rw [actual_matrix_5]
-   exact Packed811Order2Class5.nonsingular
+   exact Packed811Order2Class5Historical.nonsingular
  theorem class_excluded_5 :
     ¬ HasPolySol (JonesRec.Ore.Check.K811.Rop) c.n c.k
       (c.ratio (List.replicate c.orbits.length 0) w5.t0)
@@ -914,4 +914,4 @@ open Matrix
    · exact JonesRec.Ore.Check.K811.Rop_exactOrd.2
    · change Nat.Prime 1074134489; norm_num
  #print axioms class_excluded_5
-end JonesRec.Ore.Sys.K811Q2Order2Class5
+end JonesRec.Ore.Sys.K811Q2Order2Class5Historical
