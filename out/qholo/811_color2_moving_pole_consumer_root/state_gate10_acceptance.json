@@ -1,0 +1,51 @@
+{
+  "schema": "811.actual.moving.pole.state.acceptance.v1",
+  "kernel_checked": true,
+  "source": {
+    "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleStateBalance811.lean",
+    "bytes": 9256,
+    "sha256": "fc31a279621a378ae39f9f5a3e0e6c443ed7d19189d22124f5dd8e86eeb2d8e0"
+  },
+  "olean_sha256": "36868dd40ba14600e1a7539d6156c418c6e5f4a4f71f75cf655d9fa439d19f34",
+  "endpoint_reports": [
+    {
+      "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleStateBalance811.actual_coefficient_balance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleStateBalance811.actual_saved_flux_difference",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleStateBalance811.actual_state_balance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleStateBalance811.actual_strict_finite_balance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "individual_phase_exit_code": 0,
+  "parent_batch_exit_code": 1,
+  "parent_batch_success": false,
+  "guard_status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1705ed96-ef3c-412d-adb5-6a547ea529b9.status.json",
+  "guard_peak_bytes": 1261529480,
+  "whole_W2_readout_proved": false,
+  "ann_all_proved": false
+}

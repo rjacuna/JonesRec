@@ -53,7 +53,7 @@ theorem actual_coefficient_balance (v : K) [Ore.QGeneric v]
           · unfold K811Color2FirstAxisLiteral811.denominator6; ring
         _ = _ := K811Color2FirstAxisLiteral811.literal6_alias _ _ _ _ hR
     simp only [Fin.sum_univ_succ,incident_first_column] at ⊢
-    simp [savedBasis,K811Color2FirstAxisSavedBasis811.literal0,
+    simp [incident_first_column,savedBasis,K811Color2FirstAxisSavedBasis811.literal0,
       K811Color2FirstAxisSavedBasis811.literal1,shifted_flux_alias,
       coefficient0_alias,coefficient1_alias,hp,originalFlux,tailBits,
       K811Color2FirstAxisLiteral811.literal0_alias _ _ _ _ hR,
@@ -62,21 +62,21 @@ theorem actual_coefficient_balance (v : K) [Ore.QGeneric v]
   · have hs := K811Color2FirstAxisOriginalActual811.actual_original_balance1
       v n k1 k2 h1 h2
     simp_rw [original_terms1_alias _ _ _ _ hF] at hs
-    simp only [termMeaning,Fin.sum_univ_succ] at hs
+    simp only [termMeaning,Fin.sum_univ_succ,Matrix.cons_val_zero,Matrix.cons_val_succ,Matrix.cons_val] at hs
     simp only [Fin.sum_univ_succ]
-    linear_combination hs
+    linear_combination (norm := ring!) hs
   · have hs := K811Color2FirstAxisOriginalActual811.actual_original_balance2
       v n k1 k2 h1 h2
     simp_rw [original_terms2_alias _ _ _ _ hF] at hs
-    simp only [termMeaning,Fin.sum_univ_succ] at hs
+    simp only [termMeaning,Fin.sum_univ_succ,Matrix.cons_val_zero,Matrix.cons_val_succ,Matrix.cons_val] at hs
     simp only [Fin.sum_univ_succ]
-    linear_combination hs
+    linear_combination (norm := ring!) hs
   · have hs := K811Color2FirstAxisOriginalActual811.actual_original_balance3
       v n k1 k2 h1 h2
     simp_rw [original_terms3_alias _ _ _ _ hF] at hs
-    simp only [termMeaning,Fin.sum_univ_succ] at hs
+    simp only [termMeaning,Fin.sum_univ_succ,Matrix.cons_val_zero,Matrix.cons_val_succ,Matrix.cons_val] at hs
     simp only [Fin.sum_univ_succ]
-    linear_combination hs
+    linear_combination (norm := ring!) hs
 
 def firstState (v : K) (n k1 k2 k3 : ℕ) (t c : Fin 4) : K :=
   Holonomic.WeightedChannelState811.state v n k1 k2 k3
@@ -141,7 +141,9 @@ theorem actual_state_balance (v : K) [Ore.QGeneric v]
       congr 1
       apply Finset.sum_congr rfl
       intro i _
-      rw [firstState,actual_saved_basis_state v n k1 k2 k3 i t]
+      simpa only [firstState] using congrArg
+        (fun z : K => savedCoefficient v (v^n) ((v^k2)^2) i * z)
+        (actual_saved_basis_state v n k1 k2 k3 i t)
 
 /-- Strict finite reduction with the literal coefficients pulled outside the
 first-index sum. Both real old-box boundary states remain in the conclusion. -/
@@ -164,7 +166,8 @@ theorem actual_strict_finite_balance (v : K) [Ore.QGeneric v]
       intro k hk
       exact actual_state_balance v n k k2 k3 (Finset.mem_range.mp hk) h2 t
     _ = _ := by
-      rw [Finset.sum_add_distrib,Finset.sum_range_sub]
+      rw [Finset.sum_add_distrib,Finset.sum_range_sub
+        (fun k => originalFluxState v n k k2 k3 (tailBits t).1 (tailBits t).2) n]
       congr 1
       rw [Finset.sum_comm]
       simp only [Finset.mul_sum]

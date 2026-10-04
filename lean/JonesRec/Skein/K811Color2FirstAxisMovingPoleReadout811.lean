@@ -27,19 +27,14 @@ private def pairedCoordinates : Fin 4 × Fin 4 ≃ (Fin 4 → Fin 2) where
     rcases p with ⟨a,b⟩
     fin_cases a <;> fin_cases b <;> rfl
   right_inv d := by
+    have hp (a b : Fin 2) : tailBits (pairIndex a b) = (a,b) := by
+      fin_cases a <;> fin_cases b <;> rfl
     change Holonomic.FirstAxisSourceRow811.coord
       (tailBits (pairIndex (d 0) (d 1))).1 (tailBits (pairIndex (d 0) (d 1))).2
       (tailBits (pairIndex (d 2) (d 3))).1 (tailBits (pairIndex (d 2) (d 3))).2 = d
-    ext i
-    fin_cases i
-    · generalize d 0 = a, d 1 = b
-      fin_cases a <;> fin_cases b <;> rfl
-    · generalize d 0 = a, d 1 = b
-      fin_cases a <;> fin_cases b <;> rfl
-    · generalize d 2 = a, d 3 = b
-      fin_cases a <;> fin_cases b <;> rfl
-    · generalize d 2 = a, d 3 = b
-      fin_cases a <;> fin_cases b <;> rfl
+    simp only [hp]
+    funext i
+    fin_cases i <;> rfl
 
 private theorem sum_coordinates (s : (Fin 4 → Fin 2) → K) :
     (∑ d, s d) = ∑ t : Fin 4, ∑ c : Fin 4,

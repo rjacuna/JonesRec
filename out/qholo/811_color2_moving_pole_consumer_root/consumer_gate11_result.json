@@ -1,0 +1,33 @@
+{
+  "schema": "811.actual.moving.pole.consumer.gate.result.v1",
+  "manifest": "out/qholo/811_color2_moving_pole_consumer_root/gate11.json",
+  "log": "/Users/drakezhard/Projects/JonesRec/out/qholo/811_color2_moving_pole_consumer_root/consumer_gate11.log",
+  "exit_code": 0,
+  "endpoint_reports": [
+    {
+      "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleReadout811.actual_sum_first_states",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "endpoint": "JonesRec.Skein.K811Color2FirstAxisMovingPoleReadout811.actual_strict_moving_pole_readout",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "actual_moving_pole_component_checked": true,
+  "resource": {
+    "status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.c0ed7193-3282-4208-a456-9e9bbefe0c08.status.json",
+    "token": "c0ed7193-3282-4208-a456-9e9bbefe0c08",
+    "exit_code": 0
+  },
+  "whole_W2_readout_proved": false,
+  "ann_all_proved": false,
+  "root_acceptance_pending": true
+}

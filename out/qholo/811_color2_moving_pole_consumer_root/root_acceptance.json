@@ -1,0 +1,46 @@
+{
+  "schema": "811.actual.moving.pole.consumer.root.acceptance.v1",
+  "kernel_checked": true,
+  "semantic_scope": "Complete actual moving-pole first-axis contraction, strict finite sum, and all16-coordinate readout; genuine old upper/lower flux retained",
+  "product_cohort": "out/qholo/811_color2_moving_pole_consumer_root/products_gate5_acceptance.json",
+  "state_acceptance": "out/qholo/811_color2_moving_pole_consumer_root/state_gate10_acceptance.json",
+  "readout_acceptance": "out/qholo/811_color2_moving_pole_consumer_root/consumer_gate11_result.json",
+  "input_pins": [
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisSavedIncident811.lean",
+      "source_sha256": "9f47fd2e053e649df6735bca2e6b39e2be0f89e9d2f53984b7a0f032bd607232",
+      "olean_sha256": "7a8f3a02dff95cb3584de720f1613f334b5436f3096380a9f266b8fdae701af7"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean",
+      "source_sha256": "f00d375f791e0090e7814fee5e43c0a4448e68adb631df57c7d8e531b08a9cad",
+      "olean_sha256": "653e6083b1723dbfa98790143ab3be9f440fe71ea06f36a20cc4991520d73c49"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleProducts811.lean",
+      "source_sha256": "5346d725a4cb4a6d495dc7f9adb8cc6f9b93cb592114e0f4b5737fd51763ed2c",
+      "olean_sha256": "1e967afa7081308ba6736ca082254963bfde2adeebb057a2132267a1187313ff"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleStateBalance811.lean",
+      "source_sha256": "fc31a279621a378ae39f9f5a3e0e6c443ed7d19189d22124f5dd8e86eeb2d8e0",
+      "olean_sha256": "36868dd40ba14600e1a7539d6156c418c6e5f4a4f71f75cf655d9fa439d19f34"
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisMovingPoleReadout811.lean",
+      "source_sha256": "eedd73061325b7467f2e9b0568f2d8800642625a9fd3ce895ee43bac3c976a40",
+      "olean_sha256": "c7fad3262e2c6d5b9cba08a7e68e20fb55f50dc20cd735a370733bf248713a06"
+    }
+  ],
+  "umbrella_resource": {
+    "status": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d224294f-eeb6-45c4-b430-0cc4c394ffba.status.json",
+    "token": "d224294f-eeb6-45c4-b430-0cc4c394ffba",
+    "exit_code": 0
+  },
+  "umbrella_exit_code": 0,
+  "whole_W2_readout_proved": false,
+  "actual_genuine_faces_assembled": false,
+  "ann_all_proved": false,
+  "full_minimality_proved": false,
+  "actual_color_kernel_checks_deferred": true
+}

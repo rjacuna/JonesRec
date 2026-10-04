@@ -9070,3 +9070,36 @@ rewriting firstState by equations, and inference of the telescope function.
 Their failed source is preserved in gate5_state_failure. Session9802/gate6 checks
 only the changed state/readout; the unchanged59 product modules are not rerun.
 The consumer theorem and whole W2 remain pending, versions unchanged.
+
+### Close the actual strict moving-pole consumer (2026-10-04)
+
+The complete actual_coefficient_balance, actual_saved_flux_difference,
+actual_state_balance and actual_strict_finite_balance pass Lean with standard
+axioms in gate10. Explicit tuple reduction and the documented ring! atom
+reducibility complete the three coefficient cases. Intermediate attempted
+numeral normalizations did not close them and are preserved as FAILED; they
+are not mathematical progress or accepted proofs. No unchanged product cohort
+was rerun. The finite theorem uses Mathlib sum_range_sub with its function
+specified, and congrArg of the accepted actual basis contraction.
+
+Readout gate11 passes both actual_sum_first_states and
+actual_strict_moving_pole_readout with standard axioms and default guard exit0.
+The inverse-coordinate proof is simplified to a generic two-bit pair identity
+plus function extensionality. This retains every actual coordinate and proves
+its finite reindexing. The actual outside color factor is pulled out only
+because it is independent of the first index.
+
+The accepted result is the actual incoming first-color moving-pole contribution
+over k<n, expressed using the thirteen genuine weighted basis contributions
+and BOTH real flux states at old n and zero. There is no supplied balance,
+source-zero, transition, residual recurrence or Ann premise. This closes the
+specific immediate semantic consumer requested by the expert reviews, not the
+whole W2 theorem. Genuine faces, other contributions and moment placement
+still need assembly. The operational W10+/closure hold remains in force.
+
+Root acceptance: out/qholo/811_color2_moving_pole_consumer_root/root_acceptance.json.
+One Readout umbrella import integrates all newly accepted consumers and saved
+transition; guarded umbrella session50202 exits0. No final A811 draft leaf,
+AnnAll or complete minimality is claimed; actual color checks stay deferred.
+A0 prefix6 is integrated, terminal Stage12/SysFacts and remaining orders stay
+open. Versions remain Lean1.34.0/solver1.33.0.
