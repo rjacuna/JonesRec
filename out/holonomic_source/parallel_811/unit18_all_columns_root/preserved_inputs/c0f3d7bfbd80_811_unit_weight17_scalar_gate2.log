@@ -1,0 +1,14 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.8af04ef7-89ac-4857-a470-f84960858687.status.json
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Scalar811.numerator8_factor' depends on axioms: [propext, Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Scalar811.lean:16:37: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Scalar811.lean:16:37: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Scalar811.cancel8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Scalar811.scalar117' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,58 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/ActualCoefficient.lean",
+        "sha256": "ef677e483a196317f0d944b7d89622918fd0f1cc9d42d11140823470a6cbf525"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/ActualCoefficient.olean",
+        "sha256": "0cecd0e8e6d12bc67199b725b19e7fbb74f30cc562eee52fc1eefa74175219a2"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C21_actual_coefficient_gate1.log",
+        "sha256": "95ba9a369d77e70fa6ef6ffd74bb84021549f93cc83e5924ffe4d1e10e3aacd8"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column21Recipe811.lean",
+        "sha256": "7977147551f4a99adb0d0f1c57300ac70ed0101814eb34e1b4e0915314dfb28b"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column21Recipe811.olean",
+        "sha256": "c9821b15ec5a76144c4ba203666330ea5c732a9118dc1e5e5de9b8c12fc8e85f"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C21_ThirdSourceTensorUnit18Column21Recipe811_source_gate1.log",
+        "sha256": "1a5a1e1978e86b4e7dcf72572413e28dc9455e508cff3f06c149b8a6cbf8648a"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column21Assembly811.lean",
+        "sha256": "6566af4875ecd9f69f9969961dc0215a6346b9e292c3a666bd8f209ab328615a"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column21Assembly811.olean",
+        "sha256": "9ce9bdd6211b42368ac4f39ce24bfbf8de6e8cddc886e358eb1aa530884e20d8"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C21_ThirdSourceTensorUnit18Column21Assembly811_source_gate1.log",
+        "sha256": "b69352cc24b0ae052e2c2338fd675cd1cdb6d5f4f8c991364f17ec6b19580df0"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "reusable_source_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_unit18_C21_reusable_source_kernel_gate.json",
+    "sha256": "1ec3c605fa17f201448143f6844a7a9b4763c2ccaf4db668b677f000081fd457"
+  },
+  "whole_original_shared_recipe_row": 18,
+  "whole_original_shared_recipe_column": 21,
+  "strict_domain": "k3<n",
+  "actual_full_source_relation_checked": false,
+  "ann_all_proved": false
+}

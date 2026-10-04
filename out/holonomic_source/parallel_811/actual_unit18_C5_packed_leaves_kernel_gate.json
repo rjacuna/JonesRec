@@ -1,0 +1,57 @@
+{
+  "modules": [
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/Denominator0.lean",
+      "source_sha256": "7e8360fefa7415f6733cd4476b910ab0e58659cc3192c6733dcc8be3c9fc06ce",
+      "log": "/tmp/811_unit18_C5_Denominator0_gate1.log",
+      "log_sha256": "359e6153f3bdb2658816418faa607d9d40d134b458a17971cfc47aa942d9c427",
+      "exit_code": 0,
+      "seconds": 4.869663953781128,
+      "standard_axioms_only": true,
+      "olean_sha256": "6d376d1d0aadac9f58fe5824ebcc41f37a82a3f2c10f27b0fde84deefbc9f96a"
+    },
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/Denominator1.lean",
+      "source_sha256": "0f5b4ef3c524d6f25417206e1c373551e8b249d9bcaa06e03f318702b73c0656",
+      "log": "/tmp/811_unit18_C5_Denominator1_gate1.log",
+      "log_sha256": "d1d87e93a84e4edca749ae704b0fdfa9dc3db34efe27544e93c9e80fd9b8a5dc",
+      "exit_code": 0,
+      "seconds": 3.856299877166748,
+      "standard_axioms_only": true,
+      "olean_sha256": "275a4e4858e1608167a1bf708e55eb54e8a6166c493dc9669127c5439be46ccb"
+    },
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/Denominator2.lean",
+      "source_sha256": "1cce254948b54d11ecc32bd2f67b0718706b613f5b7586c1443525d54679b984",
+      "log": "/tmp/811_unit18_C5_Denominator2_gate1.log",
+      "log_sha256": "97948a882b2c79bb545d4201b8006f167c22b96c51b66be42b2e4bc42df39d66",
+      "exit_code": 0,
+      "seconds": 3.803176164627075,
+      "standard_axioms_only": true,
+      "olean_sha256": "63eeb374790be00cc15f664f4aa7458dac01a6d50185911b4b44328230ac8fb2"
+    },
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/Denominator3.lean",
+      "source_sha256": "1b4f0df6faae68a915117d7cc0a69a02003114240f067b491e5cf1f25250775d",
+      "log": "/tmp/811_unit18_C5_Denominator3_gate1.log",
+      "log_sha256": "e6f50bb83ea06076c72a3aede712daa3c059cfe1f18d858d5a0139f2dac04517",
+      "exit_code": 0,
+      "seconds": 3.775463819503784,
+      "standard_axioms_only": true,
+      "olean_sha256": "170e0552fb2ff77372274028e8c91bbb50f11c60d501682c2a306aabe3e295d9"
+    },
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/Numerator.lean",
+      "source_sha256": "401603318e00f78741008317e74403c54fe4527d19bf5110ae3ae282c77d12cc",
+      "log": "/tmp/811_unit18_C5_Numerator_gate1.log",
+      "log_sha256": "fb8cf0370e428082bf9e837bf6b4b6c60cafd7b84eb6f219c46ca50e089615b9",
+      "exit_code": 0,
+      "seconds": 45.626856088638306,
+      "standard_axioms_only": true,
+      "olean_sha256": "049c26058c460b0ace1f4b2c1f8c3ab98c0706769639728457edede7f9def591"
+    }
+  ],
+  "all_passed": true,
+  "actual_source_binding_complete": false,
+  "ann_all_proved": false
+}

@@ -8445,3 +8445,19 @@ and source coefficients explicitly tied to A2. This does not prove all
 residue compression/cancellation remains required. Combined umbrella
 passes under the watchdog.25/87 exclusions unchanged; no AnnAll/whole
 minimality claim, no concrete color checks, versions unchanged.
+
+Unit18 complete22-column target is integrated (Pi.single3 b0), with
+root audit483 pins/40 receipts covering all imported untracked sources.
+An older R18C7 actual-coefficient module lacked a complete dependency pin;
+root freshly checked it under the watchdog. Historical failed C15 records
+remain logs only, excluded from current proof evidence.
+
+Unit17 actual finite relation is kernel-checked: its selected moments and
+linear/zero primitive boundaries equal b0 times the finite sourceSlice
+sum at coordinate1. Both original faces are retained through the existing
+core finite theorem; no Ann/sourcezero premise. Root's equivalent Unit17
+derivation overlapped the source worker, then froze the current checked
+source and notified the worker to bind subsequent checks to that hash.
+Combined umbrella passes. Saved174 row identification and the full closure
+remain open; no all-index annihilation/minimality or color-check claim.
+Versions unchanged.

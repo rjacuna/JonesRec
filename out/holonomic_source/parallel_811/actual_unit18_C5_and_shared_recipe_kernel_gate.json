@@ -1,0 +1,82 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/Fractions.lean",
+        "sha256": "c14b78a98c6524874a8ff5e988b28af1995ba1a9c5dec6ef7b2cc5d87f77abe7"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/Fractions.olean",
+        "sha256": "9d48132031e2d7f603012b292dcc8d6a6bf222a72860d4c91ddcc18030c15e14"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C5_fractions_gate1.log",
+        "sha256": "51b8ca34f621860a342d64c94e6ead8f6d9f5f298e35d6f48afd78afdc91f3c1"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/TopBindings.lean",
+        "sha256": "6fe81a425366a430564ebb46d4822fffd633a0982e95d7f5e6fa09b544a9f12f"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/TopBindings.olean",
+        "sha256": "061b9bb44bf83262504399b28301f700e870eefc00b7576345b642b4ce2c46b1"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C5_top_bindings_gate1.log",
+        "sha256": "b7bd2da1921ee0e2ca9ef6a1522a43ac817d0ad5b2462061d5b1b6cbd47e1481"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/WeightBindings.lean",
+        "sha256": "adb5593e5767c3696d3f9d42570cd9b9c4c326f559308e264e62006a4674d5b1"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/WeightBindings.olean",
+        "sha256": "d44f4f853563a7d96ff82a7525af0f81e5f52c43e57bd8ed41ee1a24d5ffd022"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C5_weight15_35_bindings_gate3.log",
+        "sha256": "ec856747f142287165fdb596036da5d17ab0bab6907fd77f483242ad548c4cd9"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/ActualCoefficient.lean",
+        "sha256": "97fe6128468fd55c682e5ee6f242e2f625b7680f55988e8bbfc4ac58274fbcc8"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/ActualCoefficient.olean",
+        "sha256": "8fb1999a85595bd65d358a4d8e157f3ff0c91889e04c6e3732f35368ecb7438e"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C5_actual_coefficient_gate1.log",
+        "sha256": "5b18412fccc3bc2466d9ab91de4078172ef1414cfde2373c35015f51df2bd918"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column5Recipe811.lean",
+        "sha256": "013d2bd3eea1c559afec211d48371499b172f1ac7c36dea83598ce89304a491f"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column5Recipe811.olean",
+        "sha256": "cecc58f789862af80a3974d2d3aff4fa340e46a0ca016fe685ba8908aaa99244"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C5_shared_recipe_gate1.log",
+        "sha256": "a1eaef486ce7a1f0be5b8fb368891df08ef355a7638d339df124ddb84d44c7ed"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "scope": "Actual original unit18,column5 coefficient zero and shared recovery-weight coherence; finite-source relation and other odd columns pending",
+  "actual_full_source_relation_checked": false,
+  "ann_all_proved": false
+}

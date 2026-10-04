@@ -1,0 +1,67 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column13Assembly811.lean",
+        "sha256": "eec94dcae1e4fd96928ccf1a44b110d607980664dddc58985a309147571eed4f"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column13Assembly811.olean",
+        "sha256": "47af4dfc728a1ed9322d7d4b0685f04fce93e45161d09634f52fac3da5dc7480"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C13_actual_shared_assembly_gate2.log",
+        "sha256": "bb5e01eda6bdbfc4312054709edb9bcc74a69b4cfce04fde068d233ccd71a602"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column5Assembly811.lean",
+        "sha256": "2ee76c367f2fb4f5ad265609c829bda244d56f7469109021604ec2b85d2e941d"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column5Assembly811.olean",
+        "sha256": "e7a83958c59ee932bdbfeab6f65224744fa3b6c770b4f07dc43f7522d4d0a9ec"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C5_actual_shared_assembly_gate2.log",
+        "sha256": "e2848571a903d67c7a666c3433619cbab033fc7d6bb665f68731a244c36b1f41"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column7Recipe811.lean",
+        "sha256": "c5a55c53dfefe7b67e1cce44d074d6278eaec995cb4cca43e117a1c050322936"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column7Recipe811.olean",
+        "sha256": "0540543e7d5bd9c8b1081e352f992bd919d3f8a3681fe1ebc020cfc29431d10a"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C7_shared_recipe_gate1.log",
+        "sha256": "2f27d04933bbddde8b2a5b73116e1cc05dc216effc5420621feaeb8098e7abe4"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column7Assembly811.lean",
+        "sha256": "beab963bce019b17b9d60fcb04676c60f029b73dab594ef7b3690ab417ba061b"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column7Assembly811.olean",
+        "sha256": "deebf68bce64f0dc32aeffc730eacc373dce51f9d81eaa8956e9b81f10d99868"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C7_actual_shared_assembly_gate1.log",
+        "sha256": "bd03a396eb3fbbca6718a231352cb21fabb8fcc3e3748b5353b917dd7925358d"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "scope": "Shared original Unit18 recipe: columns1/3/5/7 only, with full structural support, original strict interior guards. Not whole22 relation/Ann.",
+  "actual_full_source_relation_checked": false,
+  "ann_all_proved": false
+}

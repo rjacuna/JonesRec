@@ -1,0 +1,27 @@
+{
+  "modules": [
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column21Recipe811.lean",
+      "source_sha256": "7977147551f4a99adb0d0f1c57300ac70ed0101814eb34e1b4e0915314dfb28b",
+      "log": "/tmp/811_unit18_C21_ThirdSourceTensorUnit18Column21Recipe811_source_gate1.log",
+      "log_sha256": "1a5a1e1978e86b4e7dcf72572413e28dc9455e508cff3f06c149b8a6cbf8648a",
+      "exit_code": 0,
+      "seconds": 17.463792085647583,
+      "standard_axioms_only": true,
+      "olean_sha256": "c9821b15ec5a76144c4ba203666330ea5c732a9118dc1e5e5de9b8c12fc8e85f"
+    },
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column21Assembly811.lean",
+      "source_sha256": "6566af4875ecd9f69f9969961dc0215a6346b9e292c3a666bd8f209ab328615a",
+      "log": "/tmp/811_unit18_C21_ThirdSourceTensorUnit18Column21Assembly811_source_gate1.log",
+      "log_sha256": "b69352cc24b0ae052e2c2338fd675cd1cdb6d5f4f8c991364f17ec6b19580df0",
+      "exit_code": 0,
+      "seconds": 3.8592450618743896,
+      "standard_axioms_only": true,
+      "olean_sha256": "9ce9bdd6211b42368ac4f39ce24bfbf8de6e8cddc886e358eb1aa530884e20d8"
+    }
+  ],
+  "all_passed": true,
+  "actual_source_binding_complete": false,
+  "ann_all_proved": false
+}

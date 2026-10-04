@@ -1,0 +1,58 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/ActualCoefficient.lean",
+        "sha256": "37a5f64c935736f3f9beb2eb3c83165af17399fe73c861352e726e4d8878d4b9"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/ActualCoefficient.olean",
+        "sha256": "55eb911f5e54f3975f7af348c6fa307b95b29a3bab95d6049282af69c277986e"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C15_actual_coefficient_gate3.log",
+        "sha256": "8ce2bd613e97d3e4a1b4604d41e93e3df0f6d8f03c41f6ad625d2860da6c1ed6"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column15Recipe811.lean",
+        "sha256": "33fe7279aaecf7f61b925a364ae888d4a292b227625d8b59601bc0848407a5af"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column15Recipe811.olean",
+        "sha256": "14be9cd951acb918ae8716c3de865756a45771ddadeceacf8581131118ed1687"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C15_ThirdSourceTensorUnit18Column15Recipe811_source_gate1.log",
+        "sha256": "b3c271fdf7d89f68101028ed2e9ba250dd51b0d752b812ac461df5381ed8ed9a"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column15Assembly811.lean",
+        "sha256": "f3b5d92c9aefb3c45ea46b16d14e432e76e7429f5691274015fb6f95d17beda0"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit18Column15Assembly811.olean",
+        "sha256": "3084e3c84c50f10f767199dcd4e0e706821012092ce3d81bfae81c2d501f8835"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C15_ThirdSourceTensorUnit18Column15Assembly811_source_gate1.log",
+        "sha256": "81097e117efb83d1e37724ac193c1d9d1eda60ec15cd03230763ceefadbc6806"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "reusable_source_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_unit18_C15_reusable_source_kernel_gate.json",
+    "sha256": "8700af5cc63b84cf91a4ad6e08cab01eaa179d9e87b489a421a873b8722f7dc3"
+  },
+  "whole_original_shared_recipe_column": 15,
+  "strict_domain": "k3<n",
+  "actual_full_source_relation_checked": false,
+  "ann_all_proved": false,
+  "representation_lesson": "Use Fin.sum_univ_six and syntax-only coefficient/add_assoc normalization; expanded successor indices plus linear_combination over large coefficient literals exceeded whnf heartbeats."
+}

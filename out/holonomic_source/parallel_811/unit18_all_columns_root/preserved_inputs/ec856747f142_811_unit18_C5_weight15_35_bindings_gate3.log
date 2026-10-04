@@ -1,0 +1,25 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.ff2dfacc-820a-4cbc-a65f-1d3e171ee495.status.json
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/WeightBindings.lean:21:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/WeightBindings.lean:36:34: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/WeightBindings.lean:38:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C5/WeightBindings.lean:40:75: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C5.WeightBindings.actual_weight15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C5.WeightBindings.actual_weight35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C5.WeightBindings.fraction_weight15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C5.WeightBindings.fraction_weight35' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
