@@ -1,0 +1,17 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row10Chunks.Part01",
+  "source_sha256": "f47bfce3130e6003cc67808695c11ce602ecda6495b0e921d16b1ed74da6dfa9",
+  "manifest_sha256": "db6861f0c05dd6a94c5ebbd744034096c9f692f2b8cf42387c16fa1bea206402",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.RawOperatorBridge.Row10Chunks.Part01.exact_terms"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "fbf055f50047c4680447ce3a733dd11f136d843330a73e6356f03be79bcdef19",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.RawOperatorBridge.Row10Chunks.Part01.exact_terms": []
+  }
+}

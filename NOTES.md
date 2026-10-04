@@ -7936,3 +7936,13 @@ kernel checking on the original strict third-index domain k3<n, using
 index and actual leaf-diagonal nonvanishing. No source-zero or Ann premise
 is used. This only licenses division by b0; the actual unit-family
 coefficient identities and their finite-source assembly remain to prove.
+
+All14 raw/normalized operator-row identities now kernel-check, including
+all457100 literal raw coefficients and the q^140 normalization. The final
+AllRows.all_coefficient_identities and pointwise_of_braid_ann pass with
+standard axioms only. The latter has exactly the raw all-index braid
+annihilation hypothesis: coefficient aliases, faithful q=A^-4 substitution
+and actual sequence identification are discharged. No cached-color equality
+or sample-to-annihilation inference is used. Root verified every row2–13
+receipt plus final source/olean/guard, and current raw artifact SHA519d9657.
+The source closure/annihilation proof remains a separate open obligation.

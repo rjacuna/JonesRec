@@ -1,0 +1,25 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09",
+  "source_sha256": "918cfed6afbe2fc4b8d22c66ce41a7095c6260bd67200af39fedf6137a3f7559",
+  "manifest_sha256": "48055f810aeb7fa20acab8958bb5d9ebd3c0eabd48a9858f12d0f6e677984cea",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09.exact_terms",
+    "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09.coefficient_identity"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "826f6905a65d0a231d17b921e4b6dc175e0f6a1ad4cb07634c245d805a109b83",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09.exact_terms": [
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09.coefficient_identity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part00.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part00",
+      "source_sha256": "8be4477370c8e770541bfa5ca42ae439f5c46fcb46adc2087df2ce216e883b07",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part00.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part01.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part01",
+      "source_sha256": "f60a5d7794b09015a79aa497fcbc19851d931339fd0a975b9bf98c9c3e81f9c7",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part01.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part02.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part02",
+      "source_sha256": "092ffd9ab4f5435077899fcfb5e3efc2ab6084568d3c7e7c3d30ed1177db63f7",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part02.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part03.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part03",
+      "source_sha256": "fb1a89fce6095fe82c1182ceb3a13b75d80abcfbaa3347879956958eb214b368",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part03.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part04.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part04",
+      "source_sha256": "f6ce47fe0e92bc70f233fd3c1f2e4a0355443cc1f342adc7949cc81b43a1a357",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part04.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part05.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part05",
+      "source_sha256": "6d6c5001564d35cfc9ffc86c7db06bf4a1d87cd3d95907c975303332d80dfe48",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part05.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part06.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part06",
+      "source_sha256": "1889954bdb7997ccb8d06761e1bf37047d4b264226eb1cc054e8d1ce9149d2a9",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part06.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part07.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part07",
+      "source_sha256": "d4c2711fd89f486bd3dd803d219a3e0a65d46b827af539971cf9dbb5b60e6cd7",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part07.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part08.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part08",
+      "source_sha256": "9b86a3e6a1ed34ef4bb375ddf87a0b87861d1f91b553552fc089f1f447e4a87b",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part08.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part09.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part09",
+      "source_sha256": "2346eb463d6151e8ac6e77aa2cdaf1888918d63af5d770579fbe62e53af5c5d8",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part09.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part10.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part10",
+      "source_sha256": "1f52afcd74cc823a2950845ac94b7aece155593e4166dfbf08c2638671c743dd",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part10.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09Chunks/Part11.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part11",
+      "source_sha256": "6749711a769aacb8e33fd6a2ea4891557658cc6e8fc56df3602a7b1fcef9baa6",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09Chunks.Part11.exact_terms"
+      ],
+      "semantic_division": false
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Row09.lean",
+      "module": "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09",
+      "source_sha256": "918cfed6afbe2fc4b8d22c66ce41a7095c6260bd67200af39fedf6137a3f7559",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09.exact_terms",
+        "JonesRec.Ore.Check.K811.RawOperatorBridge.Row09.coefficient_identity"
+      ],
+      "semantic_division": false
+    }
+  ]
+}
