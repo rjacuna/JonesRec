@@ -9328,3 +9328,15 @@ not a proof of every moving-pole face or a full W2 identity. Its remaining
 consumer must bind weightedTail to the saved created_born_box11 row and apply
 the old-box/diagonal color transport. Standalone module checked; umbrella
 integration pending. Colors deferred; versions unchanged; Ann/minimality open.
+
+
+PhysicalThirdCreated811 now transports the old second-index box using the
+original BornPhysicalLiteral811.originalRow and the original next-color
+ThirdEndpointRational811.tailFraction. actual_created_face_old_color leaves
+only the genuine diagonal corner in next-color coordinates. Four endpoints
+pass physical_third_created_transport_gate1.log with standard axioms only.
+The expanded JSON/circuit row binding and diagonal transport remain; this
+is not whole W2 or AnnAll. No color checks or producer experiments were run.
+
+The expanded PhysicalThirdCreated811 module is now umbrella-imported; the
+default guarded umbrella exits zero (physical_third_created_umbrella_gate1.log).

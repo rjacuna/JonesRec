@@ -1,4 +1,6 @@
 import JonesRec.Holonomic.PhysicalSecondCreated811
+import JonesRec.Holonomic.BornPhysicalLiteral811
+import JonesRec.Holonomic.ThirdEndpointRational811
 
 /-! The actual newly created third face, with both other index boxes complete.
 This uses the next-color source, not an old-color endpoint substitution. -/
@@ -29,6 +31,34 @@ theorem actual_created_face (v : K) [Ore.QGeneric v] (n : ℕ) :
   intro k2 hk2
   exact actual_created_first_box v n k2 (by have h := Finset.mem_range.mp hk2; omega)
 
+/-- The original endpoint fraction times the original born color row. -/
+def oldColorRow (v : K) (n k : ℕ) (i : Fin 11) : K :=
+  ThirdEndpointRational811.tailFraction v (v^(n+1)) ((v^k)^2) 0 *
+    BornPhysicalLiteral811.originalRow v (v^n) ((v^k)^2) i
+
+theorem actual_old_color_readout (v : K) [Ore.QGeneric v]
+    (n k : ℕ) (hk : k ≤ n) :
+    weightedTail v (n+1) k 0 * born3Source v (n+1) k 0 =
+      dotProduct (oldColorRow v n k) (born3Source v n k) := by
+  rw [BornPhysicalLiteral811.actual_source_row v n k hk,
+    ThirdEndpointRational811.original_tail_at]
+  simp only [dotProduct, oldColorRow, Finset.mul_sum, mul_assoc]
+
+/-- The old second-index box is transported by the original born color row;
+the genuine new corner remains explicit for diagonal transport. -/
+theorem actual_created_face_old_color (v : K) [Ore.QGeneric v] (n : ℕ) :
+    (∑ k2 ∈ Finset.range (n+2), ∑ k1 ∈ Finset.range (n+2),
+      TwistedSource811.scale v (n+1)*ChannelNetwork811.term v (n+1) k1 k2 (n+1)) =
+    (∑ k ∈ Finset.range (n+1), dotProduct (oldColorRow v n k) (born3Source v n k)) +
+      weightedTail v (n+1) (n+1) 0 * born3Source v (n+1) (n+1) 0 := by
+  rw [actual_created_face, show n+2=(n+1)+1 by omega, Finset.sum_range_succ]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro k hk
+  exact actual_old_color_readout v n k (by have h := Finset.mem_range.mp hk; omega)
+
+#print axioms actual_old_color_readout
+#print axioms actual_created_face_old_color
 #print axioms actual_created_first_box
 #print axioms actual_created_face
 end
