@@ -9387,3 +9387,18 @@ serialized proposal vector still requires its literal coordinate mapping.
 No new polynomial production is needed for the repeated class. No claim of
 whole W2, AnnAll or minimality is made. Existing umbrella imports this module;
 its updated standalone check passed, without repeating unchanged dependencies.
+
+
+### Exact saved created-third row layout recovered
+
+The pinned actual_physical_e0_pullback_char0_recipe.json supplies
+combined_created_born_C11_row with catalog104 at 0,2,4,7; catalog3 at 1,3,5,8;
+catalog105 at 10; zeros at 6,9. Exact sparse rational polynomial cross-products
+confirm 104=100*101, 3=100*102, 105=100*103, where 100 is the genuine
+created-box weight and 101/102/103 are the original bare born row classes.
+The checked eleven-position layout and source hash are recorded in
+created_third_literal_class_map.json under the moving-pole consumer root.
+This is exact external provenance evidence, NOT a kernel proof. It identifies
+the remaining Lean literal products precisely (catalog3 and catalog105) and
+avoids creating certificates for repeated coordinates. No Sage/large job,
+new pullback or Jones color evaluation was needed; the sparse check was small.
