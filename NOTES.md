@@ -10783,3 +10783,21 @@ the third index). Reduction to the saved layout still requires the actual
 source relations. The core retains its own poles; no claim of full polynomial
 reduction is made. Second-created weighted prefix, W2, target closure, Ann
 and full minimality remain open. No sampling or Jones color verification.
+
+## Reuse actual future support for head-supported boundary rows
+
+K811Color2MovingPoleSecondHeadBoundary811 specializes the existing
+PhysicalSecondPrimitiveTop811.actual_regularized_future theorem: head tails
+0/1 are inactive for every retained coordinate, including the genuine child.
+actual_head_future_contraction proves any finite head-supported row contracts
+to zero against that actual regularized future source, for all n,k3.
+Guarded gate3 compiled with standard axioms. A typed finProdFinEquiv inverse
+identity was needed for rewriting the serialized source index.
+
+IMPORTANT LIMIT: this is a finite-row boundary theorem. It does not show that
+a singular coefficient times a vanishing source has zero regularized value;
+that product must be canceled first. The interior positive-pole sum remains
+unreduced, and the result must not be counted as closing it. The existing
+common primitive laws use Y-x0 and 1/Y-1/x0 and do not by themselves solve
+this residue. No new certificate family or computation was launched. W2,
+closure, Ann and full minimality remain open; color verification deferred.
