@@ -1,5 +1,23 @@
 # Notes
 
+## C15 six-term support and packed arithmetic checked (2026-10-04)
+
+The actual shared Unit17 expression at column15 reduces to linear row15 and
+zero-family rows1,9,11,13,15. Unlike previous columns its linear family is not
+zero. Lean checks this support and the generic six-term assembly. The common
+denominator factors exactly as v⁸N⁶(N²−Z)(v²N²−1)(v²Y−1)²(v²Z−1)²(v⁶N⁴−1)³;
+its original-domain nonvanishing is proved. All6 denominator leaves, numerator
+cancellation, fraction assembly and umbrella pass under the watchdog with
+standard axioms. This remains arithmetic plus structural support: actual source
+fraction bindings are still required, so column15 is not counted complete.
+Pins/logs: `out/holonomic_source/parallel_811/unit17_C15_arithmetic_root`.
+
+The generated next C17 packet has four terms (linear17; zero1/11/17), and its
+common denominator is literally equal to C7's polynomial data. Reuse of that
+guard is the next proof step; no C17 kernel certificate is claimed yet.
+Full annihilation/minimality stay open; colors remain deferred, versions unchanged.
+
+
 ## Actual shared Unit17 column13 closed (2026-10-04)
 
 The full shared recipe at column13 now vanishes in Lean under the original

@@ -881,3 +881,6 @@ import JonesRec.Ore.Check.K811.SharedWeightedClass3.Actual
 import JonesRec.Ore.Check.K811.SharedWeightedClass4.Actual
 
 import JonesRec.Holonomic.ThirdSourceTensorUnit17Column13Actual811
+
+import JonesRec.Holonomic.ThirdSourceTensorUnit17Column15Assembly811
+import JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C15.Fractions
