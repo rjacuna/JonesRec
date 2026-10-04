@@ -8092,3 +8092,10 @@ with standard axioms and the original domain hypotheses. Four source
 fractions reuse audited unit18 C7/Cross57 bindings; D17=v^4*N²*D18 and
 five bounded polynomial leaves handle its arithmetic. Seven odd columns
 remain:9,11,13,15,17,19,21. This is still not the full source relation.
+
+All14 original nested flux expressions now have kernel-checked flat
+fraction aliases, with the original denominator guards retained. Root
+rehashed97 recursive pins, read the guarded source_flat statements and
+checkpointed the actual wrapper and terminal-domain helper. Nonzero F4/F12
+are preserved. This removes repeated nested expansion from terminal-role
+proofs; it does not yet establish TerminalCoefficient or AnnAll.

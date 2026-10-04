@@ -1,0 +1,98 @@
+{
+  "schema": "811.original.F14.flat.actual.kernel.receipt.v1",
+  "modules": [
+    {
+      "module": "K811PhysicalOriginalFFlatActual",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalOriginalFFlatActual.lean",
+        "sha256": "c1aeee144e74bdeaffc6af2e247ab37ca7c00f97e4c394e3c7644650bac479b8",
+        "bytes": 3979
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalOriginalFFlatActual.olean",
+        "sha256": "c8a5c369e12648431fda0b0902dedf657633ed98391419bc5a0e8de2d43c59c7",
+        "bytes": 243328
+      },
+      "log": {
+        "path": "/tmp/skein_811_original_F_flat_actual.log",
+        "sha256": "fef8d4248216c3368c09d2587213920fd3c373b391699757ff92d07d54b4cf45",
+        "bytes": 418
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.37bd81b5-65ca-4bcc-9072-a760baf0e4ed.status.json",
+        "sha256": "a7df5b19f999b749942a052437b23f963fa284c343b98d38087288cba3df876c",
+        "bytes": 265
+      },
+      "exit_code": 0,
+      "axiom_reports": 2
+    },
+    {
+      "module": "K811PhysicalTerminalOriginalDomain",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalOriginalDomain.lean",
+        "sha256": "f35db0ec67d1d7788fbd109915bab05ac4fda47369ab412707958edc04a822df",
+        "bytes": 1558
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalOriginalDomain.olean",
+        "sha256": "50c02529d829e6ad9ee5220c23f60e2de61e4da6cd89c55ebe23878ff826cda7",
+        "bytes": 311984
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_original_domain_repair1.log",
+        "sha256": "d7428891395c2e4eac612839dae5490eda0aba93d3a6ab9e3f8aa6a110abc708",
+        "bytes": 742
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.69ec61de-65a8-4859-8463-18cbb5258879.status.json",
+        "sha256": "2b620b5356bd1d4b57e5accdf19316ff4254e3f0acb21f7d8dca402473d84f09",
+        "bytes": 269
+      },
+      "exit_code": 0,
+      "axiom_reports": 1
+    }
+  ],
+  "prerequisite_receipts": [
+    {
+      "path": "out/qholo/skein_811_original_F_flat_batch_lean_receipt.json",
+      "sha256": "8870b5c31345d00a5fb229e022b9457a57e2ad090ed9bfffb75a5dd84b98cb3d",
+      "bytes": 14242
+    }
+  ],
+  "data_guard_status": {
+    "path": "out/memory_guard.jsonl.462f4041-9be9-4fa9-b1d4-ddec4c9ee418.status.json",
+    "sha256": "f0a13268db6dc315c45927907a3df19c4a7e7f6025eec03040e809c556edbd09",
+    "bytes": 268
+  },
+  "inputs": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_canonical_top.json",
+      "sha256": "37de560bdd7454113bf78e965d0109abc3706dbe7bd8d82c5cf5f9a0a4e9d5df",
+      "bytes": 410403
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveData811.lean",
+      "sha256": "bcdb50ccf33528d1b7850fd0d6a5bca8147ec4157f8f1fe9193facfeafac1686",
+      "bytes": 86903
+    }
+  ],
+  "producer": {
+    "path": "aj/bench/skein_811_original_F_flat.py",
+    "sha256": "b7abdc0dfcb8031a4a0e5a0857e29cf321034fba953a21fb9b3b6258993d1866",
+    "bytes": 8113
+  },
+  "controller": {
+    "path": "aj/bench/skein_811_original_F_flat_gate.py",
+    "sha256": "b04ec2f1d1a0dfd31af98cd4c3da6085cd0e4d4f3fa215a9efafdd99bf09b3e6",
+    "bytes": 2184
+  },
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "all_original_F14_flat_bound": true,
+  "allNat_domain_from_original_guards": true,
+  "original_nested_denominators_retained": true,
+  "F4_F12_preserved_nonzero": true,
+  "terminal_role_fraction_aliases_checked": false,
+  "terminal_coefficient_complete": false,
+  "ann_all_proved": false
+}
