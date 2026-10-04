@@ -9587,3 +9587,18 @@ aliases and flux bindings still needed. Colors deferred; versions unchanged.
 
 The quotient-vector data and contraction are now umbrella-integrated; the
 guarded umbrella passes second_quotient_contraction_umbrella_gate1.log.
+
+
+### Eight incoming/moment columns now bound to the complete quotient vector
+
+PhysicalSecondQuotientContraction811.actual_class00 covers serialized columns
+0,1,16,17 by the saved-vector column aliases and the existing coordinate0
+arithmetic. actual_class24 covers 24,25,36,37 directly: both the incoming row
+and full saved-vector moment contraction vanish definitionally. No polynomial
+certificate was regenerated for this zero class. Guarded class00_gate1 and
+class24_gate1 pass with standard axioms. These endpoints identify incoming
+and moment coefficients; explicit flux-row/transport zeros must still be
+supplied when assembling full InteriorCoefficient. Other15 classes and the
+terminal balances remain. Updated module checked standalone (already imported
+by the umbrella); no unchanged dependency rebuild was needed. Colors deferred,
+versions unchanged, whole W2/Ann/minimality open.
