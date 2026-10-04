@@ -10765,3 +10765,21 @@ second-created weighted prefix still need reduction. W2/closure/Ann/full
 minimality remain open. Guarded second_readout_gate1 compiled successfully,
 standard axioms only. No color checks or experiments; full umbrella build
 remains subject to the previously recorded missing compiled dependency.
+
+## Head-tail scalar reduced to regular term plus explicit positive pole
+
+K811Color2MovingPoleSecondHead811.actual_head_row proves the general head
+contraction equals (regularFactor + residueFactor/(v^2*N^2-Y)) times
+futureRow vecMul core. The scalar regularFactor is -v^3/(gap*(v^2-1)^2)
+and residueFactor is v*(v^4*N^2*Z-1)/(gap*Z*(v^2-1)^2), where gap is
+futurePoint-normalizationPoint. actual_pole_guard proves v^2*N^2-Y nonzero
+for every k<=n; the proof includes the terminal and n=0. Guarded gate3
+compiled the module, standard axioms only. Repairs normalized the concrete
+matrix entry before field_simp and the sign in dividedShift.
+
+This exposes rather than discards the remaining pole. It is a SECOND-index
+pole, so it is not automatically a futureMoments12 coordinate (those sum over
+the third index). Reduction to the saved layout still requires the actual
+source relations. The core retains its own poles; no claim of full polynomial
+reduction is made. Second-created weighted prefix, W2, target closure, Ann
+and full minimality remain open. No sampling or Jones color verification.
