@@ -66,3 +66,54 @@ no Jones recurrence or missing source equation is supplied as an assumption.
 No CAS reduction to zero or informal proof of the remaining sum identity
 has been obtained at this checkpoint. Do not start Lean expansion of that
 identity until a mathematical reduction or inspectable CAS derivation exists.
+
+## Exact shift reduction and disjoint source domains
+
+Define the seven-coordinate summand T_s(k1,k2,k3,j1,j2,j3,j4) from the above
+factorial expression. Its supported domain D_s is
+
+    0 <= ji <= s (i=1,...,4),
+    0 <= k1 <= min(j1,j2),
+    0 <= k2 <= min(j2,j3),
+    0 <= k3 <= min(j3,j4).
+
+Finite reordering of the original supported sums gives S_v(s)=sum_{D_s} T_s.
+Every vertex factor depends only on the k's and j's. Therefore on D_s, for
+r>=0, factorial product cancellation proves
+
+    T_{s+r}(x) = T_s(x) R_r(v,s,k1,k2,k3),
+
+    R_r = v^(-2*r*(2*s+r+2)) * [s+1]_v/[s+r+1]_v *
+          product_{a=1}^3 product_{t=1}^r [s-ka+t]_v/[s+ka+1+t]_v.
+
+Proof: [m+r]!_v/[m]!_v=product_{t=1}^r [m+t]_v by the factorial definition.
+Apply it to the numerator and denominator of each H(s,ka); the [ka]! factors
+cancel. Dividing the scalar normalizations gives the displayed power of v and
+quantum-integer quotient. All factorial indices in this argument are
+nonnegative on D_s, and all denominator quantum integers have positive index.
+They are nonzero as rational functions of the indeterminate v.
+
+D_s is a subset of D_{s+r}. Partition its complement by the first vertex label
+ji exceeding s. The four resulting shells are disjoint: in shell i, earlier
+labels are <=s, ji is in {s+1,...,s+r}, and later labels are <=s+r. The k bounds
+remain the adjacent minima. Thus, with no omitted terms,
+
+    S_v(s+r) = sum_{D_s} T_s R_r + sum_{i=1}^4 sum_{shell_i} T_{s+r}.
+
+This proves an exact decomposition of the full residual into
+
+    sum_{D_s} T_s * (sum_{r=0}^{13} a_r(v^-2,v^(-2s)) R_r)
+       + sum_{r=1}^{13} a_r(v^-2,v^(-2s))
+                           * sum_{i=1}^4 sum_{shell_i} T_{s+r}.
+
+The rational R_r contains at most 3*r+1 nontrivial quantum-integer quotients
+and one monomial. Writing N=v^s and Ka=v^ka makes it a rational expression in
+five independent variables v,N,K1,K2,K3; it does not require finite-field
+specialization. The file certificate_811_direct_shift_normalization.wl gives
+this expression and each actual shell explicitly.
+
+The statement that these interior and shell contributions cancel is still
+unproved. The direct full Mathematica Activate/FullSimplify attempt timed out
+at 180 seconds after assembling the exact target (3667314 expression leaves);
+peak physical footprint was 2425129768 bytes with no swap growth. This is a
+failed proof attempt, not evidence for or against the identity's truth.

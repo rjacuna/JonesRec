@@ -1,0 +1,105 @@
+{
+  "source_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "coefficients": [
+    {
+      "order": 0,
+      "original_terms": 20853,
+      "core_terms": 12563,
+      "cyclotomic_factors": 18,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 1,
+      "original_terms": 26575,
+      "core_terms": 16779,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 2,
+      "original_terms": 31486,
+      "core_terms": 19518,
+      "cyclotomic_factors": 18,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 3,
+      "original_terms": 35512,
+      "core_terms": 22787,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 4,
+      "original_terms": 36897,
+      "core_terms": 23653,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 5,
+      "original_terms": 38085,
+      "core_terms": 24421,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 6,
+      "original_terms": 39142,
+      "core_terms": 25142,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 7,
+      "original_terms": 39142,
+      "core_terms": 25142,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 8,
+      "original_terms": 38085,
+      "core_terms": 24421,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 9,
+      "original_terms": 36897,
+      "core_terms": 23653,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 10,
+      "original_terms": 35512,
+      "core_terms": 22787,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 11,
+      "original_terms": 31486,
+      "core_terms": 19518,
+      "cyclotomic_factors": 18,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 12,
+      "original_terms": 26575,
+      "core_terms": 16779,
+      "cyclotomic_factors": 17,
+      "exact_expansion_passed": true
+    },
+    {
+      "order": 13,
+      "original_terms": 20853,
+      "core_terms": 12563,
+      "cyclotomic_factors": 18,
+      "exact_expansion_passed": true
+    }
+  ],
+  "all_complete": true,
+  "ann_all_proved": false
+}

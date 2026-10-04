@@ -1,0 +1,15 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.2189eb92-59c2-41d2-a5e0-2c45b520e277.status.json
+{
+	"phase":"operator_and_source_loaded",
+	"seconds":4.000172744354982e9
+}
+{
+	"phase":"exact_target_assembled",
+	"leaves":3667314
+}
+{
+	"phase":"symbolic_sum_reduction_finished",
+	"zero":false,
+	"timed_out":true,
+	"leaves":1
+}

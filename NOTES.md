@@ -11030,3 +11030,34 @@ Jones color check was run. The next mathematical obligation is an inspectable
 characteristic-zero sum reduction or hand derivation of this identity, before
 resuming formalization. CAS support for symbolic q-summation does not alone
 prove that the particular nested identity reduces automatically.
+
+## 2026-10-05: Direct identity attempts and exact factorial-shift reduction
+
+The requested full symbolic identity is NOT proved. The direct characteristic-
+zero Mathematica target assembled exactly with 3667314 leaves; activating its
+sums and FullSimplify timed out at 180 seconds. Peak physical footprint was
+2425129768 bytes, with no swap growth. The normalized attempt used factored
+coefficients, a single common interior domain and four disjoint moving-boundary
+shells; it assembled 4585756 leaves and timed out at 120 seconds. Neither
+attempt returned zero or supplies an annihilation certificate. No time-limit
+failure is evidence of nonexistence or falsity of the recurrence.
+
+Exact progress: all fourteen coefficient factorizations multiply back to the
+original 457100 monomials, reducing expanded cores to 289726 terms. The actual
+seven-binder source was reordered by its four vertex labels. On the common
+supported domain, factorial product cancellation gives
+T_(s+r)=T_s*R_r, with
+R_r=v^(-2*r*(2*s+r+2))*[s+1]/[s+r+1]*
+product_(a=1..3,t=1..r) [s-k_a+t]/[s+k_a+1+t].
+All thirteen finite-product composition identities passed exact rational CAS
+checks, including R_0=1. The extra domain is partitioned by its first vertex
+label exceeding s, retaining all four disjoint shells. The complete informal
+argument and explicit CAS definitions are under
+out/qholo/811_direct_symbolic/INFORMAL_PROOF.md and
+aj/bench/certificate_811_direct_shift_normalization.wl.
+
+What remains is proving cancellation of the weighted common interior sum and
+all shifted shell sums for this actual fixed operator. It is not an algebraic
+consequence of rearranging the recurrence or of the product checks. No Lean,
+Jones-color replay, finite-field computation or subagent was used in this
+checkpoint. Do not claim AnnAll, a CAS zero result or a completed hand proof.
