@@ -10187,3 +10187,12 @@ Guarded primitive_gate1 exits0; standard axioms only, no Ann or added nonzero
 premise. Matrix bindings and full balance remain; standalone checked, not
 integrated. Coverage42/44; W2/closure/Ann/minimality open. Colors deferred,
 versions unchanged.
+
+
+### Class42 original matrix entries bound
+
+PhysicalSecondClass42MatrixBinding811 proves nodes21/33/49 equal selected
+rows18/40/42 at column42. Guarded matrix_gate1 exits0; endpoints use only
+propext and Quot.sound. Full balance assembly remains; standalone checked,
+not integrated. Coverage42/44; W2/closure/Ann/minimality open. Colors deferred,
+versions unchanged.
