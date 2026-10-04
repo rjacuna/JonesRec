@@ -10469,3 +10469,22 @@ proved only for k<n; the terminal contribution at k=n must be retained and
 bound when consuming this flux. Do not infer it from the zero at n+1.
 No numerical search, color checking, or version change. Full W2, closure,
 annihilation and minimality remain open.
+
+## Literal future-pole flux and terminal factor
+
+K811Color2MovingPoleBornFutureFlux811 defines the actual futureRow-normalized
+flux b(Y)=futureRow*(1/(v^4*N^2-Y)-1/(v^4*N^2-v^2*N^2)).
+shifted_factor proves b(v^2*Y)=(N^2-Y)*dividedShift. Both denominators of
+dividedShift are proved nonzero on every actual k<=n, including the terminal
+index. actual_interior consumes the existing actual originalMomentK11
+transport for this concrete flux at k<n. This supplies the factor needed
+for product-before-evaluation; it does not justify substituting b(n+1)=0
+into the singular matrix product. The canceled terminal matrix contraction
+is still needed. The common indexFactor and childScalar visibly have the
+N^2-Y denominator; rank-four rows require their own coefficient binding.
+
+Guarded weighted_born_future_flux_gate1 and umbrella_gate1 passed, standard
+axioms only. Existing TargetClosureBornPrimitive811 already supplies the
+finite-sum assembly theorem; reuse it after the terminal coefficient identity
+is established. No additional generic telescope is needed. No color checks,
+search jobs, version changes, or full-W2/Ann/minimality completion claim.
