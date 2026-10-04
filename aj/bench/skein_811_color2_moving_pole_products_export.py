@@ -159,8 +159,8 @@ def main():
             f"  · change shiftedNumerator{c} v N X Y / shiftedDenominator{c} v N X Y =",
             f"      eval ![v,N,v^2*X,Y] {ns}.{num} / eval ![v,N,v^2*X,Y] {ns}.{den}",
             "    apply congrArg₂ (fun a b : K => a/b)",
-            f"    · simp only [shiftedNumerator{c},{num_deps},eval,Matrix.cons_val_zero,Matrix.cons_val_succ] <;> ring",
-            f"    · simp only [shiftedDenominator{c},{den_deps},eval,Matrix.cons_val_zero,Matrix.cons_val_succ] <;> ring",
+            f"    · simp only [shiftedNumerator{c},{num_deps},eval,Matrix.cons_val_zero,Matrix.cons_val_succ,Matrix.cons_val] <;> ring",
+            f"    · simp only [shiftedDenominator{c},{den_deps},eval,Matrix.cons_val_zero,Matrix.cons_val_succ,Matrix.cons_val] <;> ring",
         ]
     for i, target in [(0, "constant"), (1, "pole_coefficient")]:
         L += [
@@ -229,7 +229,7 @@ def main():
                       f"    change {lhs} = -(shiftedNumerator{j} v N X Y / shiftedDenominator{j} v N X Y) *",
                       f"      (numerator{j}{c} v N X Y / denominator{j}{c} v N X Y)",
                       "    apply neg_product_fraction _ _ _ _ _ _ ha hb hc",
-                      f"    simp only [{refs},eval,Matrix.cons_val_zero,Matrix.cons_val_succ,shiftedNumerator{j},shiftedDenominator{j},numerator{j}{c},denominator{j}{c}]",
+                      f"    simp only [{refs},eval,Matrix.cons_val_zero,Matrix.cons_val_succ,Matrix.cons_val,shiftedNumerator{j},shiftedDenominator{j},numerator{j}{c},denominator{j}{c}]",
                       "    all_goals ring"]
             else:
                 i = r-6
@@ -254,19 +254,72 @@ def main():
                       f"    change {lhs} = -(coefficientNumerator{i} v N Y / coefficientDenominator{i} v N Y) *",
                       f"      (({bn}) / ({bd}))",
                       "    apply neg_product_fraction _ _ _ _ _ _ ha hb hc",
-                      f"    simp only [{refs},eval,Matrix.cons_val_zero,Matrix.cons_val_succ,coefficientNumerator{i},coefficientDenominator{i}]",
+                      f"    simp only [{refs},eval,Matrix.cons_val_zero,Matrix.cons_val_succ,Matrix.cons_val,coefficientNumerator{i},coefficientDenominator{i}]",
                       "    all_goals ring"]
     L += ["#print axioms shifted_flux_alias"] + [f"#print axioms original_terms{c}_alias" for c in range(1, 4)]
     L += ["end", f"end JonesRec.Skein.{NAME}"]
-    destination = ROOT / f"lean/JonesRec/Skein/{NAME}.lean"
-    source = "\n".join(L) + "\n"
-    if destination.exists() and destination.read_text() != source:
-        raise ValueError("preserve existing product source before changing attempt")
-    destination.write_text(source)
-    print(json.dumps(dict(path=str(destination.relative_to(ROOT)), bytes=len(source.encode()),
-                          sha256=hashlib.sha256(source.encode()).hexdigest(),
-                          original_balances_reused=True, kernel_checked=False,
-                          actual_state_balance_proved=False, whole_W2_proved=False)))
+    # Each term proof is compiled in a fresh Lean process. The shared definitions
+    # and final joins retain precisely the same statement, but one large module
+    # no longer retains all preceding circuit-expansion proof states.
+    first = L.index("theorem original_terms1_alias (v N X Y : K)")
+    start = L.index(f"namespace JonesRec.Skein.{NAME}")
+    end_header = next(i for i, line in enumerate(L) if line.startswith("def coefficientNumerator0"))
+    header = L[start:end_header]
+    footer = ["end", f"end JonesRec.Skein.{NAME}"]
+    modules = []
+
+    def emit(suffix, lines, endpoints):
+        module = f"JonesRec.Skein.{NAME}" + ("." + suffix if suffix else "")
+        destination = ROOT / "lean" / (module.replace(".", "/") + ".lean")
+        source = "\n".join(lines) + "\n"
+        if destination.exists() and destination.read_text() != source:
+            raise ValueError("preserve existing product source before changing attempt")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(source)
+        modules.append(dict(module=module,source=str(destination.relative_to(ROOT / "lean")),
+                            olean=".lake/build/lib/lean/" + module.replace(".", "/") + ".olean",
+                            sha256=hashlib.sha256(source.encode()).hexdigest(),
+                            bytes=len(source.encode()),endpoints=endpoints))
+
+    core = [line.replace("private theorem neg_product_fraction", "theorem neg_product_fraction")
+            for line in L[:first]]
+    core_endpoints = [f"JonesRec.Skein.{NAME}." + t for t in
+                      ["shifted_flux_alias", "coefficient0_alias", "coefficient1_alias", "incident00_literal"]]
+    emit("Core", core + ["#print axioms " + e for e in core_endpoints] + footer,core_endpoints)
+    joins = []
+    leaves = []
+    for c in range(1,4):
+        begin = L.index(f"theorem original_terms{c}_alias (v N X Y : K)")
+        stop = L.index(f"theorem original_terms{c+1}_alias (v N X Y : K)") if c < 3 else \
+            next(i for i in range(begin,len(L)) if L[i].startswith("#print axioms"))
+        statement = L[begin:begin+4]
+        assert statement[-1].endswith(" := by")
+        assert L[begin+4] == "  fin_cases r"
+        branch_starts = [i for i in range(begin+5,stop) if L[i].startswith("  ·")]
+        assert len(branch_starts)==19
+        ns, _, arrays = circuit_data(c)
+        for r, bs in enumerate(branch_starts):
+            be = branch_starts[r+1] if r < 18 else stop
+            body = ["  " + L[bs][4:]] + [line[2:] for line in L[bs+1:be]]
+            theorem = f"original_term{c}_{r}_alias"
+            endpoint=f"JonesRec.Skein.{NAME}.{theorem}"
+            leaf_statement=[f"theorem {theorem} (v N X Y : K)",
+                            "    (hF : ∀ r, factorValue v N X Y r ≠ 0) :",
+                            f"    eval ![v,N,X,Y] ({ns}.originalNumeratorCircuits {r}) /",
+                            f"      eval ![v,N,X,Y] ({ns}.originalDenominatorCircuits {r}) = termMeaning v N X Y {c} {r} := by"]
+            suffix=f"TermC{c}R{r:02}"
+            emit(suffix,[f"import JonesRec.Skein.{NAME}.Core",*header,*leaf_statement,*body,
+                         "#print axioms " + endpoint,*footer],[endpoint])
+            leaves.append(f"import JonesRec.Skein.{NAME}.{suffix}")
+        joins += statement + ["  fin_cases r"] + \
+            [f"  · exact original_term{c}_{r}_alias v N X Y hF" for r in range(19)]
+    endpoints=[f"JonesRec.Skein.{NAME}.original_terms{c}_alias" for c in range(1,4)]
+    emit("",leaves+header+joins+["#print axioms "+e for e in endpoints]+footer,endpoints)
+    manifest=OUT / "skein_811_color2_moving_pole_product_modules.json"
+    manifest.write_text(json.dumps(dict(schema="811.moving.pole.product.modules.v1",modules=modules,
+                                       kernel_checked=False,whole_W2_proved=False,ann_all_proved=False),indent=2)+"\n")
+    print(json.dumps(dict(manifest=str(manifest.relative_to(ROOT)),modules=len(modules),
+                          original_balances_reused=True,kernel_checked=False,whole_W2_proved=False)))
 
 
 if __name__ == "__main__":

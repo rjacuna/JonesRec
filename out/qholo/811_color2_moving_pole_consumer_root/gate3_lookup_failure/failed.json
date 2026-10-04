@@ -1,0 +1,9 @@
+{
+  "session_id": 43567,
+  "exit_code": 130,
+  "stopped_observed_supervisor": 59835,
+  "kernel_checked": false,
+  "reason": "Known elaboration errors: simp-only eval leaves literal tuple indices1,2,3 unevaluated; stopped failing module before unused remaining work",
+  "memory_limit_hit": false,
+  "repair": "include Matrix.cons_val simproc explicitly"
+}

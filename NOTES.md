@@ -9042,3 +9042,31 @@ sources are unaccepted and excluded from umbrella. The prepared actual strict
 readout retains all sixteen coordinates, genuine old upper/lower fluxes and
 literal Boundary13 contributions; it remains only one W2 contribution.
 Versions remain Lean1.34.0/solver1.33.0.
+
+### Kernel-accept exact moving-pole product cohort (2026-10-04)
+
+Consumer_gate4 reached later product classes but hit the default 6 GiB cap;
+its preserved source/status are in gate4_memory_stop. Gate3 was explicitly
+stopped after known tuple-index errors (exit130), not a memory failure; those
+errors are corrected by Mathlib's Matrix.cons_val simproc.
+
+Changed representation: Core contains the shared literals and four semantic
+bindings, each of the57 original term meanings has a separate bounded Lean
+module, and the final module joins all nineteen terms for each of the three
+nontrivial coefficient balances. The algebra and original circuits are
+unchanged; no accepted nineteen-term balance is recomputed. Consumer_gate5
+compiled all59 product modules successfully, with standard axioms and matching
+current source/olean pins. The cohort is accepted in products_gate5_acceptance.json.
+These are exact generic-field rational identities under the proved guards,
+not finite-field samples or source-vanishing assumptions.
+
+The parent batch then FAILED only in StateBalance (exit1). Its guard finished
+within the default cap, peak4225018920 bytes, zero additional swap. This does
+not revoke the earlier completed Lean phases, and it does not admit the failed
+state/readout. The partial acceptance explicitly records parent_batch_success=false
+and individual module exit0; it does not use a successful batch verdict.
+The reported errors are tuple indices left by explicit sum simplification,
+rewriting firstState by equations, and inference of the telescope function.
+Their failed source is preserved in gate5_state_failure. Session9802/gate6 checks
+only the changed state/readout; the unchanged59 product modules are not rerun.
+The consumer theorem and whole W2 remain pending, versions unchanged.
