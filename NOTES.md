@@ -10248,3 +10248,29 @@ proved; the remaining-axis weighted reductions and full saved W2 binding
 must be supplied. Keep the W10+/closure hold. Color checks stay deferred.
 Evidence: existing_next_jones_reconciliation.json in the moving-pole root
 receipt directory. Versions unchanged.
+
+
+### Actual complete moving-pole finite box, with all created faces
+
+K811Color2MovingPoleThirdCreated811 proves actual_pole_source: the physical
+first-index sum weighted by 1/(X-1/(v^4*N^2)) is exactly retained source44
+coordinate(1,0). At color n+1 this is the required moving pole
+1/(X-1/(v^6*(v^n)^2)). Consequently the genuine new third face equals
+weightedTail times born3Source coordinate1 at color n+1, including the new
+second-index corner. This differs from the already proved unweighted face,
+which uses coordinate0. No new source family or certificate search was used.
+
+K811Color2MovingPoleBox811.actual_second_face retains the pole in the exact
+created-prefix sum. actual_complete_box combines the complete first-index
+readout on the old k2/k3 box with the genuine second face and third face.
+All three ranges run through n+1; created faces are counted exactly once.
+The resulting terms are old source44/lower8, weightedPrefix, and new-color
+born coordinate1 including its corner. Reduction of these terms into fixed
+old-color moments and the whole saved W2 binding remain open. This is not
+full C174 transport, target closure, Ann or minimality.
+
+Guarded weighted_third_created_gate2, weighted_complete_box_gate1 and
+weighted_complete_box_umbrella_gate1 passed; standard axioms only. Gate1
+of the third-face module failed only because the QSeries namespace was not
+opened; repaired before acceptance. Both modules umbrella-integrated.
+Versions unchanged, color checks deferred, W10+/closure hold retained.
