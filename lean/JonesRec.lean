@@ -1000,3 +1000,4 @@ import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column13
 import JonesRec.Skein.K811Color2FirstAxisUpper811
 import JonesRec.Skein.K811Color2FirstAxisOriginalActual811
 import JonesRec.Skein.K811Color2FirstAxisFinite811
+import JonesRec.Holonomic.ThirdSourceTensorResidue1Column7Assembly811

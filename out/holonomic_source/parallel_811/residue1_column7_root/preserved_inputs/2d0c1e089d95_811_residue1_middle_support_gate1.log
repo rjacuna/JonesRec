@@ -1,0 +1,153 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.ee3c5ec2-0a1d-4678-9a40-72ef4e99f1ea.status.json
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:10:25: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.selected4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:19:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:19:27: warning: 'change (0 : K) * _ - 0 = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:19:49: warning: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.linear4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:25:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:25:27: warning: 'change (0 : K) * _ - 0 = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:25:49: warning: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.zero4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:28:25: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.selected5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:37:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:37:92: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:37:27: warning: 'change (0 : K) * _ - 0 = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:37:49: warning: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:37:92: warning: '(change (_ : K) * (0 : K) - 0 = 0; simp)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.linear5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:43:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:43:92: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:43:27: warning: 'change (0 : K) * _ - 0 = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:43:49: warning: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:43:92: warning: '(change (_ : K) * (0 : K) - 0 = 0; simp)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.zero5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:46:25: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.selected6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:55:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:55:27: warning: 'change (0 : K) * _ - 0 = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:55:49: warning: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.linear6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:61:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:61:27: warning: 'change (0 : K) * _ - 0 = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:61:49: warning: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.zero6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:64:25: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.selected7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:73:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:73:92: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:73:27: warning: 'change (0 : K) * _ - 0 = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:73:49: warning: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:73:92: warning: '(change (_ : K) * (0 : K) - 0 = 0; simp)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.linear7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:79:49: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:79:92: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:79:27: warning: 'change (0 : K) * _ - 0 = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:79:49: warning: 'simp' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorResidue1MiddleSupport811.lean:79:92: warning: '(change (_ : K) * (0 : K) - 0 = 0; simp)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1MiddleSupport811.zero7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
