@@ -1,0 +1,177 @@
+{
+  "stages": [
+    {
+      "stage": "raw0",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "0"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset0.json"
+    },
+    {
+      "stage": "raw1",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "1"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset1.json"
+    },
+    {
+      "stage": "raw2",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "2"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset2.json"
+    },
+    {
+      "stage": "raw3",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "3"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset3.json"
+    },
+    {
+      "stage": "raw4",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "4"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset4.json"
+    },
+    {
+      "stage": "raw5",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "5"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset5.json"
+    },
+    {
+      "stage": "raw6",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "6"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset6.json"
+    },
+    {
+      "stage": "raw7",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "7"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset7.json"
+    },
+    {
+      "stage": "raw8",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "8"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset8.json"
+    },
+    {
+      "stage": "raw9",
+      "producer": "certificate_811_target_char0_raw_rows.py",
+      "arguments": [
+        "--offset",
+        "9"
+      ],
+      "receipt": "actual_raw9_raw_target_char0_offset9.json"
+    },
+    {
+      "stage": "projection7",
+      "producer": "certificate_811_target_char0_projection.py",
+      "arguments": [
+        "--offset",
+        "7"
+      ],
+      "receipt": "actual_raw9_source_projected_target_char0_offset7.json"
+    },
+    {
+      "stage": "projection8",
+      "producer": "certificate_811_target_char0_projection.py",
+      "arguments": [
+        "--offset",
+        "8"
+      ],
+      "receipt": "actual_raw9_source_projected_target_char0_offset8.json"
+    },
+    {
+      "stage": "projection9",
+      "producer": "certificate_811_target_char0_projection.py",
+      "arguments": [
+        "--offset",
+        "9"
+      ],
+      "receipt": "actual_raw9_source_projected_target_char0_offset9.json"
+    },
+    {
+      "stage": "solve7",
+      "producer": "certificate_811_target_char0_source_finish.py",
+      "arguments": [
+        "--solve",
+        "7"
+      ],
+      "receipt": "actual_raw9_source_sparse_solved_char0_offset7.json"
+    },
+    {
+      "stage": "solve8",
+      "producer": "certificate_811_target_char0_source_finish.py",
+      "arguments": [
+        "--solve",
+        "8"
+      ],
+      "receipt": "actual_raw9_source_sparse_solved_char0_offset8.json"
+    },
+    {
+      "stage": "solve9",
+      "producer": "certificate_811_target_char0_source_finish.py",
+      "arguments": [
+        "--solve",
+        "9"
+      ],
+      "receipt": "actual_raw9_source_sparse_solved_char0_offset9.json"
+    },
+    {
+      "stage": "closure",
+      "producer": "certificate_811_target_char0_source_finish.py",
+      "arguments": [
+        "--closure"
+      ],
+      "receipt": "actual_raw9_source_sparse_target_closure_char0.json"
+    },
+    {
+      "stage": "readback",
+      "producer": "certificate_811_target_char0_source_finish.py",
+      "arguments": [
+        "--readback"
+      ],
+      "receipt": "actual_raw9_source_sparse_target_closure_char0_readback.json"
+    }
+  ],
+  "waiting_session": 28218,
+  "observed_readout_controller_pid": 73706,
+  "source": {
+    "path": "aj/bench/certificate_811_target_char0_closure_controller.py",
+    "sha256": "48d4137a46b41822340c875fa9448e5248f485cabb79f9d1b8ee541c3e302b3a"
+  },
+  "final_gate": {
+    "coefficient_field": "QQ(v,N)",
+    "original_raw_target_replayed": true,
+    "coordinates_checked": 1319
+  },
+  "source_semantics": false,
+  "ann_all": false
+}
