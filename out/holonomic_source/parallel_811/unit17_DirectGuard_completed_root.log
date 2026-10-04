@@ -1,0 +1,9 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f3a4c6cb-69a7-4441-9de1-88b78bae084d.status.json
+JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C1/DirectGuard.lean:12:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C1.DirectGuard.factor' depends on axioms: [propext,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C1.DirectGuard.nonzero_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

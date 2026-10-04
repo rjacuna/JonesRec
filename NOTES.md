@@ -7970,3 +7970,12 @@ its source and log are preserved, with no retry or cap increase. The
 source identity is not claimed. Next use the checked multiplier1=1
 denominator identity and original-pair nonvanishing, eliminating this
 redundant expanded-product proof rather than enlarging it.
+
+Unit17C1 replacement guard and complete five-term rational identity now
+pass kernel checks with standard axioms. DirectGuard factors the literal
+D as N^6*v^14*(N²-Z)*(v²Z-1)²*(v⁶N⁴-1)*(v²Y-1)² and proves it
+nonzero for arbitrary k2 and k3<n using original Regular. Peak0.975GB,
+zero swap; no annihilation or denominator premise. Fractions assembles
+the six checked polynomial leaves into fraction_identity on that domain.
+This supersedes the failed product guard without retrying its expansion.
+Actual source-row aliases and structural-zero support are still required.
