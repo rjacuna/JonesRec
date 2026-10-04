@@ -9186,3 +9186,37 @@ out/mincert/8_11_A_prefix12_root_acceptance.json. No unchanged Lean cohort was
 rebuilt. This discharges the A0 orbit division leaf only: full SysFacts, other
 orbit divisions/irreducibilities, remaining order exclusions and Ann still need
 completion. Actual colors remain deferred. Versions remain unchanged.
+
+### Fresh independent proof-advancement audit (2026-10-04)
+
+The user-requested independent expert audit of HEAD bda29fde is recorded in
+out/holonomic_source/parallel_811/proof_advancement_fresh_audit/REVIEW.md,
+with findings.json and pin_audit.json. It rejects the claim that every historical
+attempt advanced the proof. The singular endpoint correction, complete old-box
+flux telescope and terminal A0 orbit division are genuine new proof assets, but
+have not yet been consumed to discharge a concrete final certificate premise.
+All eight final draft leaves remain admitted; Ann and full minimality are open.
+
+The next semantic consumer has TWO obligations: bind the normalized endpoint
+coefficient meanings at X=N² to the regularized unweighted incident row, AND
+bind the physical incoming term at k1=n. The existing physical moving-pole
+readout remains restricted to k1<n. Only then assemble the retained moments and
+genuine faces. Whole W2 remains the chosen producer gate; the existing selected
+functional/Horner interface does not logically require all expanded readouts.
+No cheaper concrete selected-functional construction is yet established.
+
+Correction to the preceding broad remaining-work list: ABankChecked and
+RBankChecked already prove all four actual canonical orbit irreducibilities;
+CoverageOrder1.SharedOrbitFacts already transfers A irreducibility. Do not redo
+these proofs. A0 division supplies A orbit0 and TwoStepPackedA.LargeOrbitDivision
+supplies A orbit3; remaining actual window divisions, SysFacts construction and
+class/order consumers need assembly.
+
+The reviewer checked149 artifact pins:148 matched. The sole mismatch is the
+historical boundary umbrella source hash, explained by the later Stage12 import;
+it is not changed boundary mathematics. No Lean/Sage/color jobs were run. This
+audit is quality control, not a newly discharged mathematical leaf. Stop broad
+repeated reviews until a certificate premise, mathematical route, trust boundary
+or exact failure changes. At milestones, audit only changed statements, actual
+consumers, assumptions/axioms and new pins. W10+/closure hold and deferred color
+checks remain in force. Versions remain Lean1.34.0/solver1.33.0.
