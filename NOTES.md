@@ -9996,3 +9996,12 @@ original expressions. Guarded primitive_gate1 exits0; standard axioms only,
 no Ann or additional nonzero premise. Matrix bindings and complete balance
 remain; standalone checked, not integrated. Coverage32/44; W2/closure/Ann/
 minimality open. Colors deferred, versions unchanged.
+
+
+### Class26 original matrix entries bound
+
+PhysicalSecondClass26MatrixBinding811 proves original nodes20/32/44 equal
+selected rows02/18/26 at column26. Guarded matrix_gate1 exits0; three
+endpoints use only propext and Quot.sound. Full contraction and balance
+assembly remain; standalone checked, not integrated. Coverage32/44;
+W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
