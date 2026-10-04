@@ -9375,3 +9375,15 @@ unchanged. Logs: physical_third_bindings_gate1/gate2 in the moving-pole root.
 
 The bindings are imported by JonesRec.lean and the guarded umbrella passes
 (physical_third_bindings_umbrella_gate1.log).
+
+
+The physical oldColorRow has only three nonzero coefficient classes.
+PhysicalThirdCreatedBindings811.saved_old_zero_class reuses the proved node13
+binding for coordinates 0,2,4,7; old_row_zero_coordinates proves coordinates
+6,9 vanish. Both pass guarded physical_third_binding_classes_gate1.log with
+standard axioms. The remaining nonzero classes are original1 at 1,3,5,8 and
+original2 at 10. This is coverage of the physical row; equality to an entire
+serialized proposal vector still requires its literal coordinate mapping.
+No new polynomial production is needed for the repeated class. No claim of
+whole W2, AnnAll or minimality is made. Existing umbrella imports this module;
+its updated standalone check passed, without repeating unchanged dependencies.
