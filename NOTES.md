@@ -9986,3 +9986,13 @@ Guarded quotient_gate1 exits0; standard axioms only, no Ann or regularity
 premise. Primitive/matrix and full balance remain; standalone checked,
 not integrated. Coverage32/44; W2/closure/Ann/minimality open. Colors deferred,
 versions unchanged.
+
+
+### Class26 original primitive bindings completed
+
+PhysicalSecondClass26PrimitiveBinding811 binds original coefficient leaves
+and proves shifted primitives0/6/8 plus old primitive8 directly from the
+original expressions. Guarded primitive_gate1 exits0; standard axioms only,
+no Ann or additional nonzero premise. Matrix bindings and complete balance
+remain; standalone checked, not integrated. Coverage32/44; W2/closure/Ann/
+minimality open. Colors deferred, versions unchanged.
