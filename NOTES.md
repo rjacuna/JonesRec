@@ -9619,3 +9619,21 @@ standard axioms; balance_gate1's tactic choice was replaced with explicit
 class cases. Other15 classes and terminal balances remain; standalone module
 checked, umbrella integration pending. Whole W2/Ann/minimality open; colors
 deferred and versions unchanged.
+
+
+### Original selected flux contraction bound for every column
+
+PhysicalSecondFluxZeroClasses811.actual_selected_contraction now identifies
+the complete actual shifted F44*M44 contraction with the original shifted
+primitive row on its32 supported entries times the saved selectedMatrix,
+for ALL44 columns and strict k2<n. It proves the shift v^(k2+1)^2=v²(v^k2)²
+and consumes actual_selected_matrix_at, rather than assuming source transport.
+actual_transport_zero and the eight completed balances now consume this
+common binding. Guarded all_columns_gate2 passes, standard axioms only.
+The remaining class bindings must identify their signed arithmetic terms
+with this actual contraction and the full quotient row; no new source law
+or arithmetic experiment is required. Terminal balances still unfinished.
+Colors deferred, versions unchanged, whole W2/Ann/minimality remain open.
+
+The flux module and eight full local balances are now umbrella-integrated;
+the guarded umbrella passes second_flux_all_columns_umbrella_gate1.log.
