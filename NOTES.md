@@ -8400,3 +8400,14 @@ audited112 pins/28 modules and separately verified/preserved both bounded
 input certificates. Saved numerical residue aliases/full-window divisibility
 and whole minimality remain open.25/87 class exclusions unchanged.
 Versions unchanged; no concrete Jones-color checks added.
+
+Actual A0 Phi0 row0 through prefix3 now kernel-checked for all13entries,
+using generic right-prefix transport and source39/40/41. Generic
+Phi0_succ_right, capped_phi0_next_entry and shifted companion binding
+retain explicit proof obligations and correct capped semantics. Root read
+the generic and concrete endpoints, audited110 pins/27 modules including
+the bounded input certificate, and passed umbrella integration. Actual
+source pairs10/546; class exclusions25/87 unchanged. Symbolic leading
+sums still need checked saved-residue compression/final cancellation;
+whole-window Divs and whole minimality are not yet proved. No color
+checks added. Versions unchanged.
