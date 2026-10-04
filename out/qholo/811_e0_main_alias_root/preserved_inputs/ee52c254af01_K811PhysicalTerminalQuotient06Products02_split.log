@@ -1,0 +1,209 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.59f749e6-f5d0-4431-ae13-94e474351614.status.json
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:13:509: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:17:397: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:21:395: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:25:751: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:28:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.q8_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:31:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.s8_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:34:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:34:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:35:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.En8_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:36:193: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:37:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.Ed8_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:38:195: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:42:127: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811PhysicalTerminalQuotient06.product8' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:45:509: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:49:397: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:53:464: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:57:759: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:60:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.q9_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:63:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.s9_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:66:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:66:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:67:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.En9_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:68:193: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:69:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.Ed9_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:70:204: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:74:145: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811PhysicalTerminalQuotient06.product9' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:77:512: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:81:340: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:85:527: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:89:762: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:92:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.q10_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:95:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.s10_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:98:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:98:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:99:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.En10_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:100:204: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:101:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.Ed10_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:102:206: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:106:184: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811PhysicalTerminalQuotient06.product10' depends on axioms: [propext, Classical.choice, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:109:571: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:113:340: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:117:583: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:121:842: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:124:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.q11_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:127:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.s11_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:130:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:130:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:131:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.En11_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:132:195: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:133:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient06.Ed11_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:134:207: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean:138:214: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811PhysicalTerminalQuotient06.product11' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,7 @@
+"""Freeze main1068 immutable e0 aliases; born/diagonal equality stays unproved."""
+import json,pathlib
+from skein_811_terminal_alias_receipts import R,O,pin,checked
+from skein_811_terminal_actual_endpoint_receipt import closure
+p=O/'skein_811_e0_main1068_literal_lean_receipt.json'
+d=dict(schema='811.e0.main1068.literal.kernel.receipt.v1',modules=[checked('K811E0WholeLiteral811','/tmp/K811E0WholeLiteral811_structural_repair1.log'),checked('K811E0MainLiteralAliases811','/tmp/K811E0MainLiteralAliases811_repair1.log')],producer=pin(R/'aj/bench/skein_811_e0_whole_literal_export.py'),auditor=pin(pathlib.Path(__file__)),immutable_packet=pin(R/'out/holonomic_source/parallel_811/actual_physical_e0_pullback_char0_recipe.json'),prerequisite_receipts=[pin(O/'skein_811_physical_first_two_readouts1319_lean_receipt.json')],import_closure=closure(['JonesRec.Skein.K811E0MainLiteralAliases811']),kernel_passed=True,standard_axioms_only=True,main1068_saved_literal_alias_proved=True,born55_alias_proved=False,diagonal11_alias_proved=False,whole1319_alias_proved=False,full_C174_proved=False,ann_all_proved=False,failed_proof_provenance=[pin('/tmp/K811E0WholeLiteral811_repair1.log'),pin(R/'out/memory_guard.jsonl.f2fb492f-264c-4e14-ad62-53bde608f98d.status.json')],memory_lesson='Flat1044 decide repeatedly normalizes1068-vector; replaced by independently serialized6x174 banks and append24 padding. Main bank equality is kernel definitional, with original packet addresses preserved.')
+p.write_text(json.dumps(d,indent=2)+'\n');print(json.dumps(pin(p)))

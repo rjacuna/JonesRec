@@ -1,0 +1,24 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.5d90e53e-29e7-4dff-a248-abefa80c97c3.status.json
+'JonesRec.Skein.K811PhysicalInteriorModel.actual_quotient_vector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811PhysicalInteriorModel.lean:51:21: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811PhysicalInteriorModel.lean:51:23: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811PhysicalInteriorModel.lean:51:25: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811PhysicalInteriorModel.lean:51:27: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

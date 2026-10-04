@@ -8427,3 +8427,21 @@ interpreted as a zero-vector assertion; Unit18 analogously targets
 column3. This closes Unit17 coefficient assembly, not its finite source
 relation or the full target closure/AnnAll. Versions unchanged and no
 concrete color checks added.
+
+Saved e0 main1068 coefficient identification now kernel-checked and
+integrated: K811E0MainLiteralAliases811.actual_main1068_alias identifies
+the immutable packet's main block with the proved ordinaryRow plus24
+zero slots. Root audited2980 pins across37 receipts and read the exact
+structural6×174-bank/padding proof. The flat-vector decision attempt
+stopped86; the structural proof passed without a cap increase. Born55,
+diagonal11 and whole1319 aliases remain distinct open obligations.
+
+Actual minimality row0 now reaches prefix4; generic full13×13 identity
+stage0 also checked. Four new actual source records52–55 bring checked
+source coverage14/546. Root audited143 pins/34 modules including bounded
+source and bound-table inputs. Numeric inequalities are kernel-decided,
+and source coefficients explicitly tied to A2. This does not prove all
+169 terminal window entries; rollout is now matrix-valued, and final
+residue compression/cancellation remains required. Combined umbrella
+passes under the watchdog.25/87 exclusions unchanged; no AnnAll/whole
+minimality claim, no concrete color checks, versions unchanged.
