@@ -1,0 +1,19 @@
+{
+  "kernel_checked": true,
+  "guard_token": "e8636a6f-f537-4087-be24-7ddf60beda92",
+  "unit_source_identities_proved": false,
+  "pins": [
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorUnitGuard811.lean",
+      "sha256": "55145833f22c3f74e19dbb97bbf5550492adf8a298dfa628428e1a78be3c7e14"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitGuard811.olean",
+      "sha256": "b45520149767d585077f181079c1687898b22779eeee5e001ef354a553a8e2d0"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_unit_b0_guard_root_checked.log",
+      "sha256": "b444951e3c6c694eced8c6382b262c0ce67ab4b117afe07a8ee597203b05901a"
+    }
+  ]
+}

@@ -7930,3 +7930,9 @@ root reaudited all33 current records. The combined umbrella now passes
 with90 saved rows, actual first44/model/local08, degree-derived cleared
 guards, shared witness/Taylor helpers and both coverage banks. This closes
 the import defect, not missing SysFacts, concrete closure or annihilation.
+
+The b0 recovery guard for the five missing odd unit families now passes
+kernel checking on the original strict third-index domain k3<n, using
+index and actual leaf-diagonal nonvanishing. No source-zero or Ann premise
+is used. This only licenses division by b0; the actual unit-family
+coefficient identities and their finite-source assembly remain to prove.
