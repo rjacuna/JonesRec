@@ -10069,3 +10069,12 @@ quotient terms. Guarded quotient_gate1 exits0; standard axioms only, no Ann
 or regularity premise. Primitive/matrix and full balance remain; standalone
 checked, not integrated. Coverage36/44; W2/closure/Ann/minimality open.
 Colors deferred, versions unchanged.
+
+
+### Class34 original primitive bindings completed
+
+PhysicalSecondClass34PrimitiveBinding811 proves original coefficient aliases,
+shifted primitives0/7/4/10 and old primitive10. Guarded primitive_gate1 exits0;
+standard axioms only, no Ann or added nonzero premise. Matrix bindings and
+full balance remain; standalone checked, not integrated. Coverage36/44;
+W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
