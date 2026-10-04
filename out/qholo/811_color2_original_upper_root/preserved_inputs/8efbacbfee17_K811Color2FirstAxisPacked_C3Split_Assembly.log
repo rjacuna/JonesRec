@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a6aaf7aa-88bd-4c77-8d6d-ee621a23dba4.status.json
+'JonesRec.Skein.K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.cross_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisPacked.FULLINCIDENT_N_1_C3Split.original_rational_algebra' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

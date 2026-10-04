@@ -8640,3 +8640,9 @@ Component 5 actual source identity is integrated, bringing committed residue1 co
 ### 8_11 fifth actual minimality source bank (2026-10-04)
 
 Integrated 14 further source pairs (records 56–69), with 112 source modules and 14 exact constant-residue aliases. Audited coverage is 73/546. Root verified 521 pins across 126 modules, axiom logs and import completeness; all fourteen aliases reproduced byte-for-byte. Umbrella passed under the shared watchdog. The prefix-five matrix is not part of this checkpoint, nor full window divisibility or minimality. Evidence: out/mincert/8_11_leading_source05_root. Versions unchanged.
+
+### 8_11 contracted color-two scalar identities and true upper domain (2026-10-04)
+
+Integrated the original first-axis scalar balances for components 1/2/3, with all 127 original preproduct/term/common denominator leaves checked nonzero on strict k1<n,k2≤n using QGeneric only. At the actual upper first face k1=n+1, all three flux numerators vanish and their original term/preproduct denominators are nonzero. Root recursively audited 657 pins and eleven receipts; accepted proof logs use only standard axioms. Data-only modules have no theorem/axiom/sorry declaration. Failed draft logs remain historical evidence. The full umbrella passed.
+
+This checkpoint also preserves prerequisite scalar/state/finite strict-box identities and the actual moving-pole incoming readout. It does not prove the full vector transport or complete W2. In particular Y−v^4N^2 vanishes at new k2=n+2: never specialize the old rational chart on this face; its birth contribution must be contracted separately. Both old/new color faces and higher-source forcings remain explicit. Evidence: out/qholo/811_color2_original_upper_root. Versions unchanged; concrete color kernel checks deferred.

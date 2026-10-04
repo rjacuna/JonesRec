@@ -1,0 +1,17 @@
+{"module": "Cross00", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross00.log"}
+{"module": "Cross01", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross01.log"}
+{"module": "Cross02", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross02.log"}
+{"module": "Cross03", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross03.log"}
+{"module": "Cross05", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross05.log"}
+{"module": "Cross06", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross06.log"}
+{"module": "Cross07", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross07.log"}
+{"module": "Cross08", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross08.log"}
+{"module": "Cross09", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross09.log"}
+{"module": "Cross10", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross10.log"}
+{"module": "Cross11", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross11.log"}
+{"module": "Cross12", "exit_code": 0, "log": "/tmp/K811Color2FirstAxisPacked_C3Split_Cross12.log"}
+Traceback (most recent call last):
+  File "/Users/drakezhard/Projects/JonesRec/aj/bench/skein_811_color2_first_axis_c3_batch.py", line 19, in <module>
+    (R/'out/qholo/skein_811_color2_first_axis_c3_batch_'+str(time.time_ns())+'.json').write_text(json.dumps(rows,indent=2)+'\n')
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'

@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.355915ff-5549-4518-885e-0903b255c372.status.json
+'JonesRec.Skein.K811Color2FirstAxisBoundary811.actual_upper_denominator_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisBoundary811.actual_lower_flux_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

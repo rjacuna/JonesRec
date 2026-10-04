@@ -1,0 +1,129 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a80f5958-93f5-4f3a-8e71-088e1723ca9d.status.json
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:10:13: error: unexpected token ':='; expected command
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:11:13: error: unexpected token ':='; expected command
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:12:13: error: unexpected token ':='; expected command
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:15:21: error(lean.unknownIdentifier): Unknown identifier `C1.originalNumeratorCircuits`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:16:23: error(lean.unknownIdentifier): Unknown identifier `C1.originalDenominatorCircuits`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:17:25: error(lean.unknownIdentifier): Unknown identifier `C1.p1`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:17:49: error(lean.unknownIdentifier): Unknown identifier `C1.p7`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:18:13: error(lean.unknownIdentifier): Unknown identifier `C1.p1`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:18:19: error(lean.unknownIdentifier): Unknown identifier `C1.p7`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:16:79: error: unsolved goals
+case hx
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+⊢ eval ![v, N, X, Y] sorry = -(v ^ 6 * N ^ 2 * X) + v ^ 8 * N ^ 4
+
+case hy
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+⊢ eval ![v, N, X, Y] sorry = 1 - v ^ 4 * N ^ 2 * X - v ^ 6 * N ^ 2 * X + v ^ 10 * N ^ 4 * X ^ 2
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:18:25: warning: This simp argument is unused:
+  eval
+
+Hint: Omit it from the simp argument list.
+  simp only [C1.p1, ̲C1.p7,e̵v̵a̵ ̲l,̵l̵iteral0, ̲numerator0, ̲denominator0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:22:21: error(lean.unknownIdentifier): Unknown identifier `C2.originalNumeratorCircuits`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:23:23: error(lean.unknownIdentifier): Unknown identifier `C2.originalDenominatorCircuits`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:24:25: error(lean.unknownIdentifier): Unknown identifier `C2.p1`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:24:49: error(lean.unknownIdentifier): Unknown identifier `C2.p9`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:25:13: error(lean.unknownIdentifier): Unknown identifier `C2.p1`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:25:19: error(lean.unknownIdentifier): Unknown identifier `C2.p9`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:23:79: error: unsolved goals
+case hx
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+⊢ eval ![v, N, X, Y] sorry = -(v ^ 6 * N ^ 2 * X) + v ^ 8 * N ^ 4
+
+case hy
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+⊢ eval ![v, N, X, Y] sorry = 1 - v ^ 4 * N ^ 2 * X - v ^ 6 * N ^ 2 * X + v ^ 10 * N ^ 4 * X ^ 2
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:25:25: warning: This simp argument is unused:
+  eval
+
+Hint: Omit it from the simp argument list.
+  simp only [C2.p1, ̲C2.p9,e̵v̵a̵ ̲l,̵l̵iteral0, ̲numerator0, ̲denominator0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:29:21: error(lean.unknownIdentifier): Unknown identifier `C3.originalNumeratorCircuits`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:30:23: error(lean.unknownIdentifier): Unknown identifier `C3.originalDenominatorCircuits`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:31:25: error(lean.unknownIdentifier): Unknown identifier `C3.p1`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:31:49: error(lean.unknownIdentifier): Unknown identifier `C3.p12`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:32:13: error(lean.unknownIdentifier): Unknown identifier `C3.p1`
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:32:19: error(lean.unknownIdentifier): Unknown identifier `C3.p12`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:30:79: error: unsolved goals
+case hx
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+⊢ eval ![v, N, X, Y] sorry = -(v ^ 6 * N ^ 2 * X) + v ^ 8 * N ^ 4
+
+case hy
+K : Type u_1
+inst✝ : Field K
+v N X Y : K
+⊢ eval ![v, N, X, Y] sorry = 1 - v ^ 4 * N ^ 2 * X - v ^ 6 * N ^ 2 * X + v ^ 10 * N ^ 4 * X ^ 2
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:32:26: warning: This simp argument is unused:
+  eval
+
+Hint: Omit it from the simp argument list.
+  simp only [C3.p1, ̲C3.p12,e̵v̵a̵ ̲l,̵l̵iteral0, ̲numerator0, ̲denominator0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Skein.K811Color2FirstAxisSourceAliases811.C1.C2.C3.original_source1_alias' depends on axioms: [propext,
+ sorryAx,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisSourceAliases811.C1.C2.C3.original_source2_alias' depends on axioms: [propext,
+ sorryAx,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisSourceAliases811.C1.C2.C3.original_source3_alias' depends on axioms: [propext,
+ sorryAx,
+ Quot.sound]
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:38:0: error: Missing name after `end`: Expected the current scope name `C3`
+
+Hint: To end the current scope `C3`, specify its name:
+  end ̲C̲3̲
+JonesRec/Skein/K811Color2FirstAxisSourceAliases811.lean:39:0: error: Invalid name after `end`: Expected `C1.C2.C3`, but found `JonesRec.Skein.K811Color2FirstAxisSourceAliases811`

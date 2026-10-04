@@ -1,0 +1,22 @@
+{
+  "start_receipt": "out/qholo/skein_811_color2_first_axis_upper_lean_receipt.json",
+  "start_sha256": "22e9bf06bf3b59d455562b749c724885ab175808e0f7bf56f565748e2d43caa4",
+  "accepted_module_records": 46,
+  "verified_pins": 657,
+  "receipts": [
+    "out/qholo/skein_811_color2_first_axis_balance_lean_receipt.json",
+    "out/qholo/skein_811_color2_first_axis_finite_lean_receipt.json",
+    "out/qholo/skein_811_color2_first_axis_original_actual_lean_receipt.json",
+    "out/qholo/skein_811_color2_first_axis_original_guards_lean_receipt.json",
+    "out/qholo/skein_811_color2_first_axis_packed_c12_lean_receipt.json",
+    "out/qholo/skein_811_color2_first_axis_packed_c3_split_lean_receipt.json",
+    "out/qholo/skein_811_color2_first_axis_seed_lean_receipt.json",
+    "out/qholo/skein_811_color2_first_axis_source_alias_lean_receipt.json",
+    "out/qholo/skein_811_color2_first_axis_state_lean_receipt.json",
+    "out/qholo/skein_811_color2_first_axis_upper_lean_receipt.json",
+    "out/qholo/skein_811_color2_moving_pole_actual_readout_lean_receipt.json"
+  ],
+  "errors": [],
+  "ann_all_proved": false,
+  "full_C174_operator_transport_proved": false
+}

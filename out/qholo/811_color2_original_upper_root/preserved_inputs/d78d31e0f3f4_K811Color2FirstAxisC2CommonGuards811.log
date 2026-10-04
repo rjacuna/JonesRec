@@ -1,0 +1,10 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.143acd42-4e04-43bb-b55a-67e9ed3b7f0d.status.json
+'JonesRec.Skein.K811Color2FirstAxisC2CommonGuards811.factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisC2CommonGuards811.original_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisC2CommonGuards811.actual_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

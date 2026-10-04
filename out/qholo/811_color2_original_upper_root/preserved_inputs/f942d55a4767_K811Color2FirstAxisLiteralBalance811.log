@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.acf84161-4ea9-4533-871b-6db53fa0105a.status.json
+'JonesRec.Skein.K811Color2FirstAxisLiteralBalance811.original_scalar_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisLiteralBalance811.actual_original_scalar_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

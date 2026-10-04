@@ -1,0 +1,31 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d8101f83-e2f0-4a36-9d73-a9e5d1139aa8.status.json
+JonesRec/Skein/K811Color2FirstAxisFinite811.lean:54:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i ∈ Finset.range ?n, (?f (i + 1) - ?f i)
+in the target expression
+  ∑ x ∈ Finset.range n, (fluxState v n (x + 1) k2 k3 a b - fluxState v n x k2 k3 a b) +
+        ∑ x ∈ Finset.range n, remainderTerm v n x k2 k3 a b -
+      ∑ x ∈ Finset.range n, defectTerm v n x k2 k3 a b =
+    fluxState v n n k2 k3 a b - fluxState v n 0 k2 k3 a b + ∑ k1 ∈ Finset.range n, remainderTerm v n k1 k2 k3 a b -
+      ∑ k1 ∈ Finset.range n, defectTerm v n k1 k2 k3 a b
+
+K : Type u_1
+inst✝¹ : Field K
+v : K
+inst✝ : Ore.QGeneric v
+n k2 k3 : ℕ
+h2 : k2 ≤ n
+a b : Fin 2
+hp :
+  ∀ k1 < n,
+    sourceTerm v n k1 k2 k3 a b =
+      fluxState v n (k1 + 1) k2 k3 a b - fluxState v n k1 k2 k3 a b + remainderTerm v n k1 k2 k3 a b -
+        defectTerm v n k1 k2 k3 a b
+⊢ ∑ x ∈ Finset.range n, (fluxState v n (x + 1) k2 k3 a b - fluxState v n x k2 k3 a b) +
+        ∑ x ∈ Finset.range n, remainderTerm v n x k2 k3 a b -
+      ∑ x ∈ Finset.range n, defectTerm v n x k2 k3 a b =
+    fluxState v n n k2 k3 a b - fluxState v n 0 k2 k3 a b + ∑ k1 ∈ Finset.range n, remainderTerm v n k1 k2 k3 a b -
+      ∑ k1 ∈ Finset.range n, defectTerm v n k1 k2 k3 a b
+'JonesRec.Skein.K811Color2FirstAxisFinite811.actual_strict_box' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

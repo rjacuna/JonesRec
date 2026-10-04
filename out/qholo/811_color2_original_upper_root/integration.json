@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "umbrella_sha256": "16901f964a73a6f59e9d3f3b8139af8fb07e6a10d962ff84608c7cdd6ffaa347",
+  "log_sha256": "baccd63917a4746e4364af2e1172147c67873ef4e35b71fd7339f5cd534d7c9f",
+  "original_scalar_balances": [
+    1,
+    2,
+    3
+  ],
+  "strict_domain": "k1<n, k2<=n",
+  "upper_guard_domain": "k1=n+1, k2<=n",
+  "whole_W2": false,
+  "ann_all": false
+}

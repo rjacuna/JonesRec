@@ -1,0 +1,276 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.e2e96773-8de2-4e58-9261-0c6e69182e7d.status.json
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:7:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:8:24: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:11:24: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:13:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:16:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:19:20: warning: Variable name `X` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:20:22: warning: Variable name `X` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:22:20: warning: Variable name `X` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:23:22: warning: Variable name `X` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:25:20: warning: Variable name `X` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:25:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:26:24: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:39:13: warning: This simp argument is unused:
+  numerator0
+
+Hint: Omit it from the simp argument list.
+  simp only [n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵ ̵colorEdge, rho1, flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:39:36: warning: This simp argument is unused:
+  rho1
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator0, colorEdge, r̵h̵o̵1̵,̵ ̵flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:39:42: warning: This simp argument is unused:
+  flux
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator0, colorEdge, rho1, f̵l̵u̵x̵,̵ ̵constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:39:48: warning: This simp argument is unused:
+  constant
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator0, colorEdge, rho1, flux, c̵o̵n̵s̵t̵a̵n̵t̵,̵ ̵pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:39:58: warning: This simp argument is unused:
+  pole_coefficient
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator0, colorEdge, rho1, flux, constant,̵ ̵p̵o̵l̵e̵_̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:32:58: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:40:85: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:53:2: error: No goals to be solved
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:52:13: warning: This simp argument is unused:
+  numerator1
+
+Hint: Omit it from the simp argument list.
+  simp only [n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵ ̵colorEdge, rho1, flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:52:25: warning: This simp argument is unused:
+  colorEdge
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator1, c̵o̵l̵o̵rE̵d̵g̵e̵,̵ ̵r̵ho1, flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:52:42: warning: This simp argument is unused:
+  flux
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator1, colorEdge, rho1, f̵l̵u̵x̵,̵ ̵constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:52:48: warning: This simp argument is unused:
+  constant
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator1, colorEdge, rho1, flux, c̵o̵n̵s̵t̵a̵n̵t̵,̵ ̵pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:52:58: warning: This simp argument is unused:
+  pole_coefficient
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator1, colorEdge, rho1, flux, constant,̵ ̵p̵o̵l̵e̵_̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:66:2: error: No goals to be solved
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:65:13: warning: This simp argument is unused:
+  numerator2
+
+Hint: Omit it from the simp argument list.
+  simp only [n̵u̵m̵e̵r̵a̵t̵o̵r̵2̵,̵ ̵colorEdge, rho1, flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:65:25: warning: This simp argument is unused:
+  colorEdge
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator2, c̵o̵l̵o̵rE̵d̵g̵e̵,̵ ̵r̵ho1, flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:65:36: warning: This simp argument is unused:
+  rho1
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator2, colorEdge, r̵h̵o̵1̵,̵ ̵flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:65:48: warning: This simp argument is unused:
+  constant
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator2, colorEdge, rho1, flux, c̵o̵n̵s̵t̵a̵n̵t̵,̵ ̵pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:65:58: warning: This simp argument is unused:
+  pole_coefficient
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator2, colorEdge, rho1, flux, constant,̵ ̵p̵o̵l̵e̵_̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:79:2: error: No goals to be solved
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:78:13: warning: This simp argument is unused:
+  numerator3
+
+Hint: Omit it from the simp argument list.
+  simp only [n̵u̵m̵e̵r̵a̵t̵o̵r̵3̵,̵ ̵colorEdge, rho1, flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:78:25: warning: This simp argument is unused:
+  colorEdge
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator3, c̵o̵l̵o̵rE̵d̵g̵e̵,̵ ̵r̵ho1, flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:78:36: warning: This simp argument is unused:
+  rho1
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator3, colorEdge, r̵h̵o̵1̵,̵ ̵flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:78:48: warning: This simp argument is unused:
+  constant
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator3, colorEdge, rho1, flux, c̵o̵n̵s̵t̵a̵n̵t̵,̵ ̵pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:78:58: warning: This simp argument is unused:
+  pole_coefficient
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator3, colorEdge, rho1, flux, constant,̵ ̵p̵o̵l̵e̵_̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:90:2: error: No goals to be solved
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:89:25: warning: This simp argument is unused:
+  colorEdge
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator4, c̵o̵l̵o̵rE̵d̵g̵e̵,̵ ̵r̵ho1, flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:89:36: warning: This simp argument is unused:
+  rho1
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator4, colorEdge, r̵h̵o̵1̵,̵ ̵flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:89:42: warning: This simp argument is unused:
+  flux
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator4, colorEdge, rho1, f̵l̵u̵x̵,̵ ̵constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:89:58: warning: This simp argument is unused:
+  pole_coefficient
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator4, colorEdge, rho1, flux, constant,̵ ̵p̵o̵l̵e̵_̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:101:2: error: No goals to be solved
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:100:25: warning: This simp argument is unused:
+  colorEdge
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator5, c̵o̵l̵o̵rE̵d̵g̵e̵,̵ ̵r̵ho1, flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:100:36: warning: This simp argument is unused:
+  rho1
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator5, colorEdge, r̵h̵o̵1̵,̵ ̵flux, constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:100:42: warning: This simp argument is unused:
+  flux
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator5, colorEdge, rho1, f̵l̵u̵x̵,̵ ̵constant, pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:100:48: warning: This simp argument is unused:
+  constant
+
+Hint: Omit it from the simp argument list.
+  simp only [numerator5, colorEdge, rho1, flux, c̵o̵n̵s̵t̵a̵n̵t̵,̵ ̵pole_coefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisLiteral811.lean:113:2: error: `simp` made no progress
+'JonesRec.Skein.K811Color2FirstAxisLiteral811.literal0_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisLiteral811.literal1_alias' depends on axioms: [propext, Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisLiteral811.literal2_alias' depends on axioms: [propext, Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisLiteral811.literal3_alias' depends on axioms: [propext, Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisLiteral811.literal4_alias' depends on axioms: [propext, Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisLiteral811.literal5_alias' depends on axioms: [propext, Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisLiteral811.literal6_alias' depends on axioms: [propext, sorryAx, Quot.sound]

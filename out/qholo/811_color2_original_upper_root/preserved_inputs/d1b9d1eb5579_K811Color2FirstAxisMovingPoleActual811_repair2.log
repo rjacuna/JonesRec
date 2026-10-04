@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.75e2f749-82b8-4a7c-be48-5621bb6e4c99.status.json
+'JonesRec.Skein.K811Color2FirstAxisMovingPoleActual811.regular_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisMovingPoleActual811.actual_scalar_telescope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisMovingPoleActual811.flux_upper_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisMovingPoleActual811.actual_upper_flux_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

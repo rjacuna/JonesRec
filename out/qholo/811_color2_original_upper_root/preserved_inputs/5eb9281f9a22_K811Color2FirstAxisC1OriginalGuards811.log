@@ -1,0 +1,36 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.90ccf39e-5fc4-49c6-a77f-5810bc015e47.status.json
+JonesRec/Skein/K811Color2FirstAxisC1OriginalGuards811.lean:44:65: warning: This simp argument is unused:
+  factorValue
+
+Hint: Omit it from the simp argument list.
+  simp [̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵0̵,̵e̵v̵a̵l̵,̵f̵a̵c̵t̵o̵r̵V̵a̵l̵u̵e̵]̵[̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲0̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisC1OriginalGuards811.lean:47:65: warning: This simp argument is unused:
+  factorValue
+
+Hint: Omit it from the simp argument list.
+  simp [̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵F̵i̵r̵s̵t̵A̵x̵i̵s̵P̵a̵c̵k̵e̵d̵.̵F̵U̵L̵L̵I̵N̵C̵I̵D̵E̵N̵T̵_̵N̵_̵1̵_̵C̵1̵.̵p̵1̵0̵,̵e̵v̵a̵l̵,̵f̵a̵c̵t̵o̵r̵V̵a̵l̵u̵e̵]̵[̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲F̲i̲r̲s̲t̲A̲x̲i̲s̲P̲a̲c̲k̲e̲d̲.̲F̲U̲L̲L̲I̲N̲C̲I̲D̲E̲N̲T̲_̲N̲_̲1̲_̲C̲1̲.̲p̲1̲0̲,̲ ̲e̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2FirstAxisC1OriginalGuards811.lean:45:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811Color2FirstAxisC1OriginalGuards811.lean:48:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811Color2FirstAxisC1OriginalGuards811.lean:45:4: warning: 'all_goals ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Skein/K811Color2FirstAxisC1OriginalGuards811.lean:48:4: warning: 'all_goals ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Skein.K811Color2FirstAxisC1OriginalGuards811.factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisC1OriginalGuards811.original_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisC1OriginalGuards811.actual_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
