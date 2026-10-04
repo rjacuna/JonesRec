@@ -8066,3 +8066,8 @@ The terminal and color-row transport obligations remain open.
 Combined JonesRec umbrella passes with actual44 interior, both unit17
 whole-recipe column assemblies, and the existing actual minimality
 exclusions. Integration is checked; final AnnAll and minimality remain open.
+
+Root audited the eight unit18 C5 arithmetic/source modules now reused by
+unit17 C5. All four actual source fraction pairs match literally. The
+shared domain guard applies with strict k3<n; no recurrence or source-zero
+assumption enters these identities. Root receipts preserve durable logs.
