@@ -1,0 +1,116 @@
+{
+  "schema": "projected.minimality.existing.bridge.evidence.v1",
+  "existing_bridge_commit": "cc957490",
+  "existing_concrete_coefficient_theorem": "JonesRec.Ore.Check.K811.RawOperatorBridge.all_coefficient_identities",
+  "existing_action_consumer": "JonesRec.Ore.Check.K811.RawOperatorBridge.pointwise_of_braid_ann",
+  "existing_sequence_binding": "JonesRec.Ore.Check.K811.RawOperatorBridge.actualSequence_eval",
+  "remaining_sequence_image_assumption": false,
+  "new_coefficient_table_assumption": false,
+  "normalization": "q^140 only",
+  "pins": [
+    {
+      "path": "lean/JonesRec/Ore/Check/K811/RawOperatorBridge/AllRows.lean",
+      "sha256": "fed307b61b4109eb32faa32363c001e070f3526ab129550193ab048271fa62a5"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Action.lean",
+      "sha256": "14be298414df3f523d8067d3ae0daecf7e5f1cbb9589aeeae0b0858ab96e8858"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/K811/RawOperatorBridge/Sequence.lean",
+      "sha256": "37eea5a5505178cd2ff14630115f5acfbccd9c9e581739231e851369045cc828"
+    },
+    {
+      "path": "lean/JonesRec/Ore/Check/K811/RawOperatorBridge/FormalParameter.lean",
+      "sha256": "e0ab2dfb93900dff0f12cd083577b5dea5f903645582c908ecbcf9bba78a6683"
+    },
+    {
+      "path": "lean/JonesRec/Recon/LaurentOperatorRowBridge.lean",
+      "sha256": "f0da7a0e2cfed0b7c09b9eb8b0cbc6ef10cb60a415748791a58f39f34219328f"
+    },
+    {
+      "path": "lean/JonesRec/Holonomic/ProjectedMinimalityBridge811.lean",
+      "sha256": "7784ab758a34f1c53766034ca2ee93c7abb04635ac9813e220854e838d336a8c"
+    },
+    {
+      "path": "out/qholo/8_11_ahat.json",
+      "sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41"
+    }
+  ],
+  "row_receipts_rechecked": [
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row02_checks/Row02.checked.json",
+      "sha256": "0a612eec0e655dcd59e463a67d8f319c2f9fb8a2104366582a128bc8540fef4d",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row03_checks/Row03.checked.json",
+      "sha256": "2e3c1d132e660ce163a22306b7e41b8f8cc9361e80ac4a6ddc202a25cee90b9e",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row04_checks/Row04.checked.json",
+      "sha256": "26797c25b42ec9a24a4c54f583c08d988e25eb1c5f30ac34c1365f132ec6464c",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row05_checks/Row05.checked.json",
+      "sha256": "f193622392f894f4e64e77afbe2c18906a1aca2fc66b8bceab0c0bec644d9afd",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row06_checks/Row06.checked.json",
+      "sha256": "f2a8dc39236a4526dd05a254a76efa88c42c155c3819aced8a79c052fc655cfa",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row07_checks/Row07.checked.json",
+      "sha256": "89099928bbdfdb0ff8b5966f84ce6131028a465c461bf3aaac8bfe5f370f493d",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row08_checks/Row08.checked.json",
+      "sha256": "2678ae384fd6ff628db05e8a0e73ed407cac74ae0fc276b7ea7c21ee42785e40",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row09_checks/Row09.checked.json",
+      "sha256": "a5ea4d66fa8aec63d16e0ee3e8acf5622bf2665707960fc6fd4e278e9a2de334",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row10_checks/Row10.checked.json",
+      "sha256": "cd978b10d68eb278b46c5f783f8c904b7bf01f9b991c15ec925ad1a765b68b7e",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row11_checks/Row11.checked.json",
+      "sha256": "e2e8164266b071823bcf062056f478399b1a4a166f5d9a37655db63434ad2aec",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row12_checks/Row12.checked.json",
+      "sha256": "0defa30ed590d3c4f48587bb1929652cbb586fb1132f89acdd625348239a1fb5",
+      "current_source_and_olean_hashes_match": true
+    },
+    {
+      "receipt": "out/mincert/8_11_raw_normalized_row13_checks/Row13.checked.json",
+      "sha256": "6ad1f1fbeed3de1ee5e6ecfe90c5061dad241d92a53eefe903b4c25d7bc2376d",
+      "current_source_and_olean_hashes_match": true
+    }
+  ],
+  "new_join_source_gate_pending": true,
+  "new_join_kernel_checked": false,
+  "new_join_session": 5925,
+  "raw_ann_all_proved": false,
+  "remaining_concrete_certificate_obligations": [
+    "ActualPullback",
+    "ClearedCoefficientClosure",
+    "cleared leading scalar nonzero on tail",
+    "ActualRelations",
+    "RawReadout",
+    "TargetInclusion",
+    "InitialInvariants",
+    "PrefixChecks"
+  ]
+}
