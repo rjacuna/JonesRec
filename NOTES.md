@@ -9637,3 +9637,17 @@ Colors deferred, versions unchanged, whole W2/Ann/minimality remain open.
 
 The flux module and eight full local balances are now umbrella-integrated;
 the guarded umbrella passes second_flux_all_columns_umbrella_gate1.log.
+
+
+### Class04 representative bound to actual moment product
+
+PhysicalSecondClass04Binding811 binds its compact incoming fraction to actual
+originalFirstRow44 column4 and its two quotient classes to saved values1/2.
+column_four contracts the full130 row against the actual selected moment
+matrix; actual_four_moment consumes the existing class04 arithmetic theorem.
+Six endpoints pass guarded second_class04_moment_gate1 with standard axioms.
+No polynomial cohort was regenerated. The remaining class04 repeated columns
+and actual flux-zero contraction must still be assembled to obtain its full
+local balance. Standalone checked; umbrella integration pending. Other class
+bindings, terminal balances, whole W2, Ann and minimality remain open. Colors
+deferred; versions unchanged.
