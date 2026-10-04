@@ -7809,3 +7809,12 @@ bringing completed whole-row bindings to4/14. Root verified every prepared
 source hash, resulting olean hash and standard axiom report. The same
 bounded serial controller continues through the remaining rows, releasing
 the shared memory lane between modules. No finite-field equality is used.
+
+Full174 coefficient layout now kernel-checks against the unchanged saved
+color row: quotient130 + actual lower32 + actual upper12. All twelve signed
+four-role terminal fraction balances also kernel-check, with original
+denominator guards retained. Root audited70 transitive pins. These do not
+yet identify each fraction with its actual finite-source contraction;
+InteriorCoefficient and TerminalCoefficient source bindings remain open.
+Thus this checkpoint closes the terminal arithmetic and full row layout,
+not the color law or annihilation. Receipts explicitly retain those flags.

@@ -1,0 +1,42 @@
+{
+  "schema": "811.actual.color174.literal.layout.kernel.receipt.v1",
+  "source": {
+    "path": "lean/JonesRec/Skein/K811PhysicalColorRowLiterals.lean",
+    "sha256": "f9127626e0d65afa9c128226ce0870123aceb2d34746b4d962d4d126608d7da8",
+    "bytes": 2031
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalColorRowLiterals.olean",
+    "sha256": "119aabb4cd3324471d2395704f803250e38e1739cca497f59b38dc987492cbbc",
+    "bytes": 104728
+  },
+  "log": {
+    "path": "/tmp/skein_811_actual_color_row_literals_repair2.log",
+    "sha256": "0350d4af959b5a63c70e3383bfe3cf02388096be79afad9ceb0314837a5df35f",
+    "bytes": 289
+  },
+  "guard_status": {
+    "path": "out/memory_guard.jsonl.48f333ef-ffa7-4757-b37e-b5afab9fb96c.status.json",
+    "sha256": "e96ecb2d87fa75b38b0513f8f3cd3af3c1105ea6197b41c76879ec39d30df7e5",
+    "bytes": 265
+  },
+  "foundation_receipts": [
+    {
+      "path": "out/qholo/skein_811_actual_lower32_literals_lean_receipt.json",
+      "sha256": "2470121420851d58a4e99419e349a979a3c620cff9361bc5aceed82f727a2e32",
+      "bytes": 4022
+    },
+    {
+      "path": "out/qholo/skein_811_actual_upper12_literals_lean_receipt.json",
+      "sha256": "b4278afc385577929812e6e1ae28e7250a73a6cbf5fe115fe60535eaa7405f39",
+      "bytes": 2894
+    }
+  ],
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "actual_coefficient_layout_literal_alias_proved": true,
+  "finite_source_color_law_proved": false,
+  "interior_source44_coefficient_proved": false,
+  "terminal12_source_contraction_proved": false,
+  "ann_all_proved": false
+}

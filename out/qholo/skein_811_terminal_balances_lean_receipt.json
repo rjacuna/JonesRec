@@ -1,0 +1,47 @@
+{
+  "schema": "811.terminal12.four.role.balance.kernel.receipt.v1",
+  "source": {
+    "path": "lean/JonesRec/Skein/K811PhysicalTerminalBalances.lean",
+    "sha256": "74a7032747aba14ce2d0ab152a70cc88ebfc4bac2cee8677d5c1aa708ea2842c",
+    "bytes": 405291
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalBalances.olean",
+    "sha256": "5aa8ff1555248a5043926512ac15480d09ddde0c95dce4f5f9c9084c6749f031",
+    "bytes": 27919864
+  },
+  "log": {
+    "path": "/tmp/skein_811_terminal_balances_repair1.log",
+    "sha256": "29fcba1d5784c09c99a78a52a085f53693ea1e92036c0ee702a6bcee3a0b1ea9",
+    "bytes": 33086
+  },
+  "guard_status": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.c85addc4-e2b6-4927-9641-f54e33d3accc.status.json",
+    "sha256": "921e3dd50403d50a4bf761a1c68d1d0dec7aeacd83e4b8f80fb4f098ae20210a",
+    "bytes": 266
+  },
+  "producer": {
+    "path": "aj/bench/skein_811_terminal_balances_lean.py",
+    "sha256": "34cb0258794d920db9677f087fe68c95b22a75a0cfe69420f6f666dd3d93bcad",
+    "bytes": 5572
+  },
+  "inputs": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_terminal_coefficient12.json",
+      "sha256": "02c5cf2df8776d3ed61a4ef0f822aeb305761f04c2cafe6a94723a7857e78b0c",
+      "bytes": 940160
+    },
+    {
+      "path": "out/qholo/skein_811_upper_all12_denominator_diagnostic.json",
+      "sha256": "2ecf86cae1e7f85a9bb60aa06aa6ff89888680bc51960e536a44091da1573799",
+      "bytes": 375186
+    }
+  ],
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "all12_four_signed_contracted_role_fraction_balances_proved": true,
+  "original_leaf_denominator_guards_retained": true,
+  "actual_source44_contracted_role_bindings_proved": false,
+  "actual_terminal_coefficient_proved": false,
+  "ann_all_proved": false
+}
