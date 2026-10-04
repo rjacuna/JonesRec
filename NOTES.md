@@ -8013,3 +8013,8 @@ A reusable exporter now assembles any such finite fraction packet against
 a separately checked DirectGuard API and refuses to overwrite a source.
 Unit17 has checked columns1/3 plus all11 even columns structurally; nine
 odd columns and full finite-source assembly remain, so Ann is not claimed.
+
+The combined JonesRec umbrella passes with unit17 column1/3, inner-index
+independence, structural even support and unit18 column3 imported. This
+checks integration of the committed proof modules, not the missing nine
+odd unit17 columns, full finite-source relation or final annihilation.
