@@ -8827,3 +8827,26 @@ or strict telescope alone is not the complete saved W2 readout. Stop new
 alias cohorts once these necessary bindings are available and assemble
 that consumer. No new physical row or Jones color was computed here and
 versions remain unchanged.
+
+### Preserve completed W9 color stage (2026-10-04)
+
+The changed W9 attempt completed both original color core products, restored
+the complete174-coordinate literal row by consuming its flat products, and
+published the atomic color-stage checkpoint. Root checked the exact cache
+and W8 manifest pins, all vector lengths (incoming1319, weighted174,
+literal174), and all1670 parent/coordinate shard hashes (167714300 bytes).
+The producer verified every saved coordinate's literal numerator/denominator
+replay before publication. The manifest SHA is
+77570ffcf3e62c32146b75c3a0fc0eca3fbc54582901b91afb1e33e01c630d2c;
+root evidence is offset9_color_stage_root_checkpoint.json under
+out/holonomic_source/parallel_811. Preserve this exact completed stage if
+later reduction fails; a changed retry can resume it without repeating the
+completed color action.
+
+The same guarded session85965/PID81257 continues third-source reduction.
+Peak physical footprint so far was3159461056 bytes and additional swap was
+zero when the checkpoint was recorded; this is not the final resource
+receipt. Full W9 output, its final specialization readback, third/born
+reductions, actual source semantics, exact closure and AnnAll remain
+unfinished. The W1/E0 binding and saved-incident kernel gate remain queued
+under the shared guard. No Jones colors were checked; versions unchanged.
