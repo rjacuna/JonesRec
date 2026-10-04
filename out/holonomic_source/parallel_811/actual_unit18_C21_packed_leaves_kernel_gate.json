@@ -1,0 +1,47 @@
+{
+  "modules": [
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/Denominator0.lean",
+      "source_sha256": "dc49a6812ff2f7d3806f6bbba5d6a7229450ce8d04ac999a4d1114a4a8c44ebc",
+      "log": "/tmp/811_unit18_C21_Denominator0_gate1.log",
+      "log_sha256": "a95ee2314d72b6c534e0391af0cbad87bbb8630a35c91ede3524434ea34a83d8",
+      "exit_code": 0,
+      "seconds": 9.133522987365723,
+      "standard_axioms_only": true,
+      "olean_sha256": "f2234fb80c9a585e9c9f058ea56f3459343e49e12d1c86dcb6ca7b8aba1f95d6"
+    },
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/Denominator1.lean",
+      "source_sha256": "be422ab3d1d274843933e715325e5dda0ecda746a59261599c3f3cca9ece6a3b",
+      "log": "/tmp/811_unit18_C21_Denominator1_gate1.log",
+      "log_sha256": "fb6d06af9d61dd10a520dbd32d5eb6c1841985d4a6348562e542b4279c36be22",
+      "exit_code": 0,
+      "seconds": 19.471455097198486,
+      "standard_axioms_only": true,
+      "olean_sha256": "2d467d821500f2dbdd7e1a13bde8268b592a43bd6687bd71b3e4cb4f7fac2154"
+    },
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/Denominator2.lean",
+      "source_sha256": "285e13221b5204f3cdd2389879cddba1b1940305b2d638a66686f25f4982c1bc",
+      "log": "/tmp/811_unit18_C21_Denominator2_gate1.log",
+      "log_sha256": "49228af65c4d11e76f59a2ee807f749bb8c96883d956a27a2df9a2aac8922915",
+      "exit_code": 0,
+      "seconds": 3.8481662273406982,
+      "standard_axioms_only": true,
+      "olean_sha256": "c8d311f3516bdfd2609736cc1a0851df83375a98a4c010e3803976aba80f8008"
+    },
+    {
+      "module": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/Numerator.lean",
+      "source_sha256": "ffe9f8e355a7e93014612c18be402e70db02964f4142f45538550174e4f7c13f",
+      "log": "/tmp/811_unit18_C21_Numerator_gate1.log",
+      "log_sha256": "bbff155fb3ac4f97974252cbb7dbe260549a667a27ca4bdfbdbe863b63c8dcdd",
+      "exit_code": 0,
+      "seconds": 3.2775378227233887,
+      "standard_axioms_only": true,
+      "olean_sha256": "8ea32b2d7b318cd9a27d42ced5e83054b1770a1523d53e4a92adc9a1266c7af4"
+    }
+  ],
+  "all_passed": true,
+  "actual_source_binding_complete": false,
+  "ann_all_proved": false
+}

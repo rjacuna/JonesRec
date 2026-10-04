@@ -8411,3 +8411,19 @@ source pairs10/546; class exclusions25/87 unchanged. Symbolic leading
 sums still need checked saved-residue compression/final cancellation;
 whole-window Divs and whole minimality are not yet proved. No color
 checks added. Versions unchanged.
+
+Unit17 complete22-column target identity is now kernel-checked and
+integrated: ThirdSourceTensorUnit17AllColumns811.actual_combined_target
+states combined=Pi.single1 b0, with actual_dotProduct=b0*x1. Hypotheses
+are Field K, Algebra ℚ K (required by earlier C5/C7 proofs), QGeneric v
+and original strict k3<n. No source-zero or Ann premise. Root audited54
+pins across5 receipts for C21 dependencies; all standard axioms and the
+combined umbrella pass under the watchdog.
+
+The first all-columns draft incorrectly targeted zero. Lean rejected it:
+C1 recovers b0. Failed draft/log are preserved, and the corrected theorem
+retains this affine contribution. Completed column counts must never be
+interpreted as a zero-vector assertion; Unit18 analogously targets
+column3. This closes Unit17 coefficient assembly, not its finite source
+relation or the full target closure/AnnAll. Versions unchanged and no
+concrete color checks added.

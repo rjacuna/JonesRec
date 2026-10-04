@@ -1,0 +1,15 @@
+{
+  "start_receipt": "out/holonomic_source/parallel_811/unit17_all_columns_root/kernel_gate.json",
+  "start_sha256": "eff9daf738c0114cf3c3b2f9b5aff4d791fcafbb4c5376737be726b4ad99c4b3",
+  "verified_pins": 54,
+  "receipts": [
+    "out/holonomic_source/parallel_811/actual_unit18_C15_packed_leaves_kernel_gate.json",
+    "out/holonomic_source/parallel_811/actual_unit18_C15_reusable_source_kernel_gate.json",
+    "out/holonomic_source/parallel_811/actual_unit18_C21_packed_leaves_kernel_gate.json",
+    "out/holonomic_source/parallel_811/actual_unit18_C21_reusable_source_kernel_gate.json",
+    "out/holonomic_source/parallel_811/unit17_all_columns_root/kernel_gate.json"
+  ],
+  "errors": [],
+  "ann_all_proved": false,
+  "full_C174_operator_transport_proved": false
+}

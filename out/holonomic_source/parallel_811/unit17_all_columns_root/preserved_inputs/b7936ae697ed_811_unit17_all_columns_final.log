@@ -1,0 +1,28 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.344df8ab-37e9-4ce5-9fc8-5cb0292dd0e6.status.json
+JonesRec/Holonomic/ThirdSourceTensorUnit17AllColumns811.lean:23:46: warning: This simp argument is unused:
+  Fin.reduceEq
+
+Hint: Omit it from the simp argument list.
+  simp only [Pi.single_apply, F̵i̵n̵.̵r̵e̵d̵u̵c̵e̵E̵q̵,̵ ̵ite_true, ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/ThirdSourceTensorUnit17AllColumns811.lean:23:60: warning: This simp argument is unused:
+  ite_true
+
+Hint: Omit it from the simp argument list.
+  simp only [Pi.single_apply, Fin.reduceEq, ite_t̵r̵u̵e̵,̵ ̵i̵t̵e̵_̵false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/ThirdSourceTensorUnit17AllColumns811.lean:23:70: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  simp only [Pi.single_apply, Fin.reduceEq, ite_true,̵ ̵i̵t̵e̵_̵f̵a̵l̵s̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Holonomic.ThirdSourceTensorUnit17AllColumns811.actual_dotProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit17AllColumns811.actual_combined_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,94 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight21Structure811.lean",
+        "sha256": "cc10d55685ffa93b399b1797ad272b8d70ffffb4460114a26711726b9b06c070"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight21Structure811.olean",
+        "sha256": "98437c0ba8d264723b37114a0fbca886676a269307fd63b287ef6eddd710f399"
+      },
+      "log": {
+        "path": "/tmp/811_unit_weight21_structure_gate1.log",
+        "sha256": "13101be5566235a3442ca37f30852912e1b89f5c0b4a7a73c45568eefd7f2d12"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight21Scalar811.lean",
+        "sha256": "f2f2752fe9feba2fa8d777a5e2a285cc6b5b94046604c76fdd08378bff59ae59"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight21Scalar811.olean",
+        "sha256": "3ee4669ed9af3a3bc27fc18a11dda728113cd723c795ada3d82648459731a226"
+      },
+      "log": {
+        "path": "/tmp/811_unit_weight21_scalar_gate2.log",
+        "sha256": "3c7a60b05523b1846a6552ac5b7ed5756e290f8fe96cee453c078753b52ad6c5"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitColumn21Binding811.lean",
+        "sha256": "f452d7081d162bf73ea8d25fae35a3a696cd02a5a3aa75ec05b17ddf4fa5fcaf"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitColumn21Binding811.olean",
+        "sha256": "58f22c070a5a466a22182efb5759b8cb26374c7d535fcfd6343ab164f28c3750"
+      },
+      "log": {
+        "path": "/tmp/811_unit_column21_source_gate1.log",
+        "sha256": "35fe39782622c78266265299fa6cc1b62bdb6606350841e0ce64fd831c06d5d8"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/Fractions.lean",
+        "sha256": "bf3018abc23d8b045601e59639ce7849eabfd4ce5d082c13412b97dc1d958b92"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/Fractions.olean",
+        "sha256": "e4643a2319e9ee1a97947246f5c6378809827375dc9ca802386a08e4ca01cbda"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C21_fractions_gate1.log",
+        "sha256": "1b3d6de213576d8c2a93210504c12cd7c9c701f5d5a759e6a33d3fa358aa3de5"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/SourceBindings.lean",
+        "sha256": "4990193658961c08907f767b584c52293acfbde2b60e2ce37b12e3307b918f5b"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C21/SourceBindings.olean",
+        "sha256": "3595984cf4bb6df13ed349991f9fe837d4e566753f324a5885caed1949ddf736"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C21_source_bindings_gate1.log",
+        "sha256": "2a169e6dde3215a2d8c0943f464e502fd30525f2c3b6f89633f45813e5622c15"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "packet": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_third_core_common_denominators_R18C21.json",
+    "sha256": "13d0074f05b57e7086e5ee7d1558c4c9870549eed55ab411c3c0df3180172809"
+  },
+  "packed_leaves_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_unit18_C21_packed_leaves_kernel_gate.json",
+    "sha256": "4579170bd091a3412e4fa8d15af399aeb28ac1ae57c7587f9f4bce792928201b"
+  },
+  "source15_reuse_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_unit18_C15_reusable_source_kernel_gate.json",
+    "sha256": "8700af5cc63b84cf91a4ad6e08cab01eaa179d9e87b489a421a873b8722f7dc3"
+  },
+  "actual_full_source_relation_checked": false,
+  "ann_all_proved": false,
+  "scope": "Three actual original source fraction bindings. Literal birth preserves color1/color2 guards, full strict k3<n guard inherited from unchanged source."
+}

@@ -1,0 +1,14 @@
+{
+  "umbrella_passed": true,
+  "umbrella_source_sha256": "d82404cfc5f13c4001c2e5c6e976e40b33ee55bda00b397432dc98f8bdc65810",
+  "all22_columns_checked": true,
+  "target": "Pi.single 1 b0",
+  "hypotheses": [
+    "Field K",
+    "Algebra \u211a K",
+    "QGeneric v",
+    "k3<n"
+  ],
+  "finite_source_relation_proved": false,
+  "ann_all_proved": false
+}
