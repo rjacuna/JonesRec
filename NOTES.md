@@ -10196,3 +10196,17 @@ rows18/40/42 at column42. Guarded matrix_gate1 exits0; endpoints use only
 propext and Quot.sound. Full balance assembly remains; standalone checked,
 not integrated. Coverage42/44; W2/closure/Ann/minimality open. Colors deferred,
 versions unchanged.
+
+
+### Class42 full source balances completed: 44/44 local columns
+
+PhysicalSecondClass42Binding811 proves actual_local_balance and
+actual_local_balance_forty_three, binding the original incoming row, full
+quotient contraction, selected matrix contraction and original primitives.
+Guarded second_class42_complete_gate1 and complete_umbrella_gate1 passed;
+endpoint axioms are propext, Classical.choice and Quot.sound. Integrated in
+JonesRec.lean. All 44 columns across the 17 local classes now have actual
+source balance proofs. The unified all-column assembly and its finite-sum
+consumers still need integration: this does not establish the complete W2
+readout, twelve terminal balances, symbolic target closure, Ann or minimality.
+Jones color kernel checks remain deferred. Versions unchanged.
