@@ -10450,3 +10450,22 @@ printed axioms are propext, Classical.choice, Quot.sound only. This closes the
 coefficient-to-finite-sum binding, not the future-pole reduction, lower-source
 reduction, full W2 action, target closure, Ann, or minimality. No color checks
 or new certificate searches. Lean 1.34.0 / solver 1.33.0 unchanged.
+
+## Complete moving-pole born-face moment assembly
+
+K811Color2MovingPoleBornMomentAssembly811 now consumes all eleven coordinate
+sum identities. actual_retained_sum binds the complete retained row to a
+single fixedRow55 dot product plus the explicit futureMoments vector.
+actual_born_face substitutes this into the actual compressed physical face,
+retaining both actual rank-four lower sources. actual_fixed_source embeds
+fixedRow55 in the original [1068,174,55,11,11] source1319 layout. This is a
+physical finite-sum assembly, not a claim that the future or lower remainder
+vanishes. Guarded module gate2 and umbrella gate1 passed with standard axioms.
+
+The remaining pole v^4*N^2 is q*x0 in the existing BornFiber reduction
+(aj/bench/certificate_811_integrated_augmented_pullback.py, reduce). Its saved
+rule subtracts a normalized flux at x0. The actual born source transport is
+proved only for k<n; the terminal contribution at k=n must be retained and
+bound when consuming this flux. Do not infer it from the zero at n+1.
+No numerical search, color checking, or version change. Full W2, closure,
+annihilation and minimality remain open.
