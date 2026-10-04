@@ -1,0 +1,11 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.b0af63c6-f5cf-4481-92cf-8be1c1a34c56.status.json
+'JonesRec.Holonomic.PhysicalThirdCreatedSavedRow811.actual_saved_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreatedSavedRow811.actual_saved_face' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/PhysicalThirdCreatedSavedRow811.lean:59:0: error: Unexpected name `JonesRec.Holonomic.PhysicalThirdCreatedSavedRow811` after `end`: The current section is unnamed
+
+Hint: Delete the name `JonesRec.Holonomic.PhysicalThirdCreatedSavedRow811` to end the current unnamed scope; outer named scopes can then be closed using additional `end` command(s):
+  end ̵J̵o̵n̵e̵s̵R̵e̵c̵.̵H̵o̵l̵o̵n̵o̵m̵i̵c̵.̵P̵h̵y̵s̵i̵c̵a̵l̵T̵h̵i̵r̵d̵C̵r̵e̵a̵t̵e̵d̵S̵a̵v̵e̵d̵R̵o̵w̵8̵1̵1̵

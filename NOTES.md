@@ -9451,3 +9451,19 @@ not proved. Colors deferred; versions unchanged.
 
 The actual product module imports the guards and is now umbrella-integrated;
 the guarded umbrella passes (physical_third_actual_products_umbrella_gate1.log).
+
+
+### Complete created-third saved interior row consumed
+
+PhysicalThirdCreatedSavedRow811 assembles the eleven-entry savedRow using
+the pinned catalog layout (node13 for104, catalog3, catalog105, and zeros).
+actual_saved_row proves equality to the complete physical oldColorRow on
+k≤n, and actual_saved_face consumes it in the complete physical created-third
+sum. The corner remains the proved physical cornerRow; no assertion is made
+that the entire saved diagonal row is bound. Both endpoints pass guarded
+gate2 with standard axioms. Gate1 proved the endpoints but failed to close
+the unnamed noncomputable section; adding the missing end fixed the module.
+Whole W2 and target closure, AnnAll and minimality remain open. Colors deferred.
+
+The saved-row module is umbrella-integrated and the guarded umbrella passes
+(physical_third_saved_row_umbrella_gate1.log); versions unchanged.
