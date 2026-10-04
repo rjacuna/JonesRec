@@ -8750,3 +8750,43 @@ Split the existing pullback at its completed color action and completed third-so
 Four lightweight coordinate/object-lifetime regressions passed. One guarded algebra/storage gate passed: ten independent full-matrix source/color/fallback comparisons, five source tensor checks including matrix-mutation rejection, and exact nested checkpoint roundtrip/mutation/overwrite checks. These are correctness regressions on small inputs, not timing experiments or a new physical readout. Peak footprint was recorded by the default guard. Frozen gate and source pins: out/holonomic_source/parallel_811/consuming_transport_restart_root/gate.json. No actual Jones colors were checked. Versions unchanged.
 
 One changed W9 production job is admitted from commit b665364e under the unchanged default guard, session85965/token4f4ba313-99d3-45f0-8463-6faf02d207b3. Its fresh consuming/checkpointed log preserves the old stopped attempt. Both original source/color bindings passed in this process; a completed output and resource viability are not yet claimed. The W10–W22/closure coordinators have not been restarted. Admission is pinned in consuming_transport_restart_root/admission.json. Actual A0 prefix6 source bindings and canonical aliases have completed; its final matrix assembly is still pending, so no whole prefix6 acceptance is claimed here.
+
+### Independent proof-value review: gate further readouts on actual W2 semantics (2026-10-04)
+
+The fresh independent mathematics/computer-science review is preserved in
+out/holonomic_source/parallel_811/independent_proof_value_review/REVIEW.md.
+Its verdict is genuine partial proof progress, not support for the claim that
+every attempt advanced the final proof. No recent local theorem fills one of
+the eight concrete final-draft leaves. Exact closure remains a candidate and
+higher source semantics remain a mathematical obligation, not routine data
+replay. Kernel module/coordinate/hash counts must not be used as completion
+percentages. The review inspected source and existing matching build evidence;
+it did not run a fresh library build or large algebra replay.
+
+An initial review suggestion to prove W1 semantics was corrected by finding
+the existing Skein endpoints. K811PhysicalFirstReadout1319 proves both actual
+physical readouts at offsets0/1 for every natural index. Its complete literal
+row, including born55 and signed diagonal11, is already bound by
+K811E0WholeLiteralActual811.actual_whole1319_alias and
+actual_next_jones_saved_e0. These are accepted umbrella imports from older
+commits9682ec10/3c7bd402. Do not duplicate these proofs. A narrow equality
+between the later offset1.sobj coefficient row and the proved E0 literal
+packet was not found; certificate_811_w1_e0_binding.py prepares an exact
+1319-coordinate QQ(v,N) comparison of these fixed artifacts. It has only
+passed Python syntax checking at this checkpoint, is not yet run under Sage,
+and supplies no new kernel theorem or Ann assertion.
+
+Preserve the live changed W9 job and any completed stages. On lane release,
+finish the queued A0 prefix6 and its fixed prefix12 terminal divisibility
+chain. Before admitting W10 and later readout production, discharge the
+complete actual saved W2 identity, exactly i=2 of
+ProjectedCertificate811.raw_readout_from_shifted_sources.hrows: the genuine
+sum at color n+2 equals the evaluated literal W2 row contracted with the
+actual source1319 at n, for a proved valid range and literal profiles. This
+must include old/new faces, moving poles, saved matrix/basis aliases and
+guards, without a supplied transition, recurrence, source-zero or Ann
+premise. W2 already exists; an export, specialization check or another
+conditional telescope is not this milestone. The new admission gate changes
+the previous instruction to continue W10–W22 immediately after W9. Actual
+Jones-color kernel checks remain deferred to the final pass; versions remain
+Lean1.34.0/solver1.33.0.
