@@ -1,0 +1,15 @@
+{
+  "source": {
+    "path": "lean/JonesRec.lean",
+    "sha256": "c65e64787b9035dbd049267885a1fde25a64e7b2b9b2f6602c6d55467b26b0ef"
+  },
+  "log": {
+    "path": "out/qholo/skein_811_interior_unit17_umbrella_root.log",
+    "sha256": "cf7979e29c8a480347204f76822a539f3fbc1bf6f85290374cacd136caebd6b7"
+  },
+  "exit_code": 0,
+  "actual_interior_complete": true,
+  "unit17_full_source_relation": false,
+  "ann_all_proved": false,
+  "whole_minimality_proved": false
+}

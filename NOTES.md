@@ -8062,3 +8062,7 @@ olean and axiom logs are pinned. Root checkpoint includes durable copies
 of temporary evidence. actual_interior44 proves the original44 coefficient
 identity from QGeneric/transcendence, with no source-zero/Ann hypothesis.
 The terminal and color-row transport obligations remain open.
+
+Combined JonesRec umbrella passes with actual44 interior, both unit17
+whole-recipe column assemblies, and the existing actual minimality
+exclusions. Integration is checked; final AnnAll and minimality remain open.
