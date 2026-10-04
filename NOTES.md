@@ -10661,3 +10661,23 @@ and born_lower_original_factors. Parser path/zero-factor printing errors
 were fixed before accepting that calculation. Lean repairs supplied the
 opposite-sign denominator guard and actual power/Fin normalization. No
 sampling, source vanishing premise, Jones color checks, or version change.
+
+## Second-axis old-box row reuses the completed born coefficient row
+
+K811Color2MovingPoleSecondRow811.actual_source_row proves sourceRow44 at
+(n,k2,k3) equals thirdScale(v,N,Z) times the existing complete retainedRow
+at (v,N,V2), for every retained coordinate and each of the four tails.
+thirdScale=(v^6*N^4-1)/(v*N^2*(v^2-1))*colorEdge(v,N,Z) is independent of k2.
+The equality includes the genuine created-child term via the independently
+proved PhysicalColorCompact811.actual_face_coefficient. All denominator
+guards are discharged from QGeneric. actual_old_readout consumes the
+identity together with actual_lower_row8_zero on the physical old-box sum.
+
+This allows reuse of the existing born coefficient partial fractions in the
+second-axis calculation. It does NOT identify general source44 transport
+with endpoint-specialized born3 transport: the four-tail source law at
+arbitrary third index still has to be consumed, with its terminal and
+second-created contributions. Full W2/closure/Ann/minimality remain open.
+Guarded module gate2 and umbrella_gate1 passed, standard axioms only. Gate1
+needed simp only rather than unfold for definitions occurring in just one
+branch of a conjunction. No coefficient search, color checks or version change.

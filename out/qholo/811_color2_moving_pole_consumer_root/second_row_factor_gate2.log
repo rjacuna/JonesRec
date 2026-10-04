@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.79d9a7ad-173f-4e8d-9f79-e689f485c4e5.status.json
+JonesRec/Skein/K811Color2MovingPoleSecondRow811.lean:28:42: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811Color2MovingPoleSecondRow811.lean:28:42: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'JonesRec.Skein.K811Color2MovingPoleSecondRow811.actual_source_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondRow811.actual_old_readout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
