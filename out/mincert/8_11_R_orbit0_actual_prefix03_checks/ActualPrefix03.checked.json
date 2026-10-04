@@ -1,0 +1,39 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03",
+  "source_sha256": "69a4d8e7c1b9c07f2377379e1a5de3025905ec2163aaf4f03e7aa85e58b7ef15",
+  "manifest_sha256": "f292f946cf1aefbc1f5af7e8175c4ba4f461fcd6f082df7388d728d50e432fed",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.initial_state",
+    "JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.all_steps",
+    "JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.all_sources",
+    "JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.actual_checkpoint"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "ecb9f9a8e57232e105827a6092af96d8e8c8edd7d138d4a3990a04ba22471a90",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.initial_state": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.all_steps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.all_sources": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.actual_checkpoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

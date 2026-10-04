@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a28a16f1-e2bb-45cf-876a-10bcb8a5b139.status.json
+'JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.initial_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.all_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.all_sources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.RemainderR0.ActualPrefix03.actual_checkpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

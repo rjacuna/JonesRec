@@ -7818,3 +7818,9 @@ yet identify each fraction with its actual finite-source contraction;
 InteriorCoefficient and TerminalCoefficient source bindings remain open.
 Thus this checkpoint closes the terminal arithmetic and full row layout,
 not the color law or annihilation. Receipts explicitly retain those flags.
+
+SmallR orbit0 actual companion prefix3 now independently audited:
+180 transitive records (53 beyond prefix2) match their exact source,
+manifest and olean hashes, with standard-only axiom audits. Prefix03
+binds checkpoint3 to actual Phi0; it does not assert the whole-window
+Divs property. The remaining steps and final zero remainder remain open.

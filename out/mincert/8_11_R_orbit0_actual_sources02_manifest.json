@@ -1,0 +1,15 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.RemainderR0.ActualSources02",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/RemainderR0/ActualSources02.lean",
+      "source_sha256": "ac52383612c7fc5502d573dedc931e59fab442ab4a2643dd44f36f616bdb3970",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.RemainderR0.ActualSources02.all_sources"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

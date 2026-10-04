@@ -1,0 +1,19 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.5a829a72-e652-41d8-bf93-8d19998f847e.status.json
+'JonesRec.Ore.Check.K811.RemainderR0.SourceStep02Row03.source_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.RemainderR0.SourceStep02Row03.mapped_source_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.RemainderR0.SourceStep02Row03.divisor_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.RemainderR0.SourceStep02Row03.remainder_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.RemainderR0.SourceStep02Row03.quotient_relation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.RemainderR0.SourceStep02Row03.actual_source_quotient_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
