@@ -10801,3 +10801,21 @@ unreduced, and the result must not be counted as closing it. The existing
 common primitive laws use Y-x0 and 1/Y-1/x0 and do not by themselves solve
 this residue. No new certificate family or computation was launched. W2,
 closure, Ann and full minimality remain open; color verification deferred.
+
+## Exact residue extraction in the scaled retained chart
+
+K811Color2MovingPoleSecondResidue811 proves division of the existing five-shape
+chart by x-Y: the regular quotient has explicit quotientWeights, and the
+remaining 1/(x-Y) coefficient is the chart evaluated at x. coreWeights is
+bound to raisedFactor*(futureRow vecMul core) by the original matrix_chart.
+actual_core_division consumes this binding with x=(v^(n+1))^2 and discharges
+all mixed, self and positive-pole guards for k<=n. residueRow gives an exact
+eleven-entry formula, independent of the summation index, not a sampled fit.
+
+The formula is for the SCALED core contraction. The known raisedFactor must
+still be accounted for in the physical head row, and the eleven residue
+entries have not been simplified or proved zero. Neither source-support
+vanishing nor this extraction is a proof of residue cancellation. Guarded
+second_residue_gate2 compiled, standard axioms only. Gate1 expanded inverses
+before matching guards; controlled unfolding repaired it. No color checks.
+W2, target closure, Ann and full minimality remain open.
