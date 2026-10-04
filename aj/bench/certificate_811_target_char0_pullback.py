@@ -163,7 +163,7 @@ def main():
         if not previous_path.exists() and sharded_row_path(args.step-1).is_dir():
             previous_path = sharded_row_path(args.step-1)
             from sharded_born_checkpoint import load_output
-            previous = load_output(previous_path)
+            previous = load_output(previous_path, row_only=True)
             previous_origin = origin(previous_path / 'manifest.json')
         else:
             previous = load(str(previous_path))

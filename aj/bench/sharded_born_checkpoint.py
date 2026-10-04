@@ -45,7 +45,8 @@ def save_state(path, state, report):
     return manifest
 
 
-def load_state(path):
+def load_state(path, *, names=None):
+    """Load and hash-check only requested vectors, or the complete state."""
     path = Path(path)
     manifest = json.loads((path / 'manifest.json').read_text())
     if manifest['format'] != 'born-vectors-v1':
@@ -60,8 +61,12 @@ def load_state(path):
             raise ArithmeticError('checkpoint shard hash changed: ' + filename)
         return load(str(shard))
 
+    selected = manifest['vectors'] if names is None else tuple(names)
+    if any(name not in manifest['vectors'] for name in selected):
+        raise ValueError('requested vector is absent from checkpoint')
     state = {}
-    for name, entry in manifest['vectors'].items():
+    for name in selected:
+        entry = manifest['vectors'][name]
         if len(entry['coordinates']) != entry['length']:
             raise ArithmeticError('checkpoint vector length differs')
         ring = checked(entry['parent'], entry['parent_sha256'])
@@ -85,10 +90,17 @@ def save_output(path, payload):
                                        recipe_metadata=metadata))
 
 
-def load_output(path):
-    payload = load_state(path)
+def load_output(path, *, row_only=False):
+    """Read only the physical row when the consumer does not use flux recipes.
+
+    Only consumed shards are loaded and checked. The caller must still bind
+    the manifest and its original input hashes.
+    """
+    payload = load_state(path, names=('row',) if row_only else None)
     state = payload['state']
     row = state.pop('row')
+    if row_only:
+        return dict(row=row, report=payload['report']['output_report'])
     recipe = dict(payload['report']['recipe_metadata'])
     recipe.update(state)
     return dict(row=row, recipe=recipe, report=payload['report']['output_report'])

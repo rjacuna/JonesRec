@@ -35,7 +35,7 @@ def physical_readout(step):
         fingerprint = origin(path)
     elif sharded.is_dir():
         from sharded_born_checkpoint import load_output
-        data = load_output(sharded)
+        data = load_output(sharded, row_only=True)
         fingerprint = origin(sharded / 'manifest.json')
     else:
         raise FileNotFoundError('missing exact physical readout at offset '+str(step))
