@@ -9946,3 +9946,12 @@ standard axioms only. All dependencies integrated; no Ann assumption.
 Coverage30/44 across ten classes00/02/04/06/08/10/12/14/18/24. Seven classes
 and twelve terminal balances remain; whole W2, symbolic closure, Ann and
 minimality open. Colors deferred, versions unchanged.
+
+
+### Class22 full quotient contraction bound
+
+PhysicalSecondClass22QuotientBinding811 binds original leaves to values2/5/12
+and their moment shapes, proving the full130 contraction at column22. Guarded
+quotient_gate1 exits0; standard axioms only, no Ann or regularity premise.
+Primitive/matrix and full balance remain; standalone checked, not integrated.
+Coverage30/44; W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
