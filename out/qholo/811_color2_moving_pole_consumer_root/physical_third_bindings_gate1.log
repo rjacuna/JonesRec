@@ -1,0 +1,23 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.18de6e34-e7ee-41b2-a32f-dfefa9ea9d29.status.json
+JonesRec/Holonomic/PhysicalThirdCreatedBindings811.lean:19:39: warning: This simp argument is unused:
+  Nat.mul_comm
+
+Hint: Omit it from the simp argument list.
+  simp [pow_succ, pow_mul, N̵a̵t̵.̵m̵u̵l̵_̵c̵o̵m̵m̵,̵ ̵mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalThirdCreatedBindings811.lean:22:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.PhysicalThirdCreatedBindings811.saved_corner_weight`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'JonesRec.Holonomic.PhysicalThirdCreatedBindings811.saved_old_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreatedBindings811.saved_corner_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalThirdCreatedBindings811.actual_saved_corner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

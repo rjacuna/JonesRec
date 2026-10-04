@@ -9357,3 +9357,21 @@ minimality remain open, versions unchanged, colors deferred.
 
 Integrated umbrella passes; physical_third_created_root_acceptance.json records
 the checked source and guarded runs for this completed face transport.
+
+
+### Physical created-third saved coefficient consumers
+
+PhysicalThirdCreatedBindings811.saved_old_zero binds the original node13
+interior circuit to PhysicalThirdCreated811.oldColorRow coordinate zero.
+saved_corner_weight binds the original node1 upper circuit to the actual
+next-color endpoint weight; actual_saved_corner combines it with the actual
+physical diagonal transition. Three endpoints pass guarded gate2 with only
+standard axioms. The algebra structure is required only by the transcendental
+old-box guard theorem, not by either corner theorem. Gate1 passed but reported
+unused assumptions/simp arguments; gate2 removes those. Remaining old-row
+coordinate classes and the serialized full diagonal row are not claimed.
+Whole W2, AnnAll and minimality remain unfinished; colors deferred and versions
+unchanged. Logs: physical_third_bindings_gate1/gate2 in the moving-pole root.
+
+The bindings are imported by JonesRec.lean and the guarded umbrella passes
+(physical_third_bindings_umbrella_gate1.log).
