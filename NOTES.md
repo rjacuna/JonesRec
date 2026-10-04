@@ -10921,3 +10921,30 @@ Ann and full minimality remain open. No Jones color checks.
 Guarded second_four_chart_gate3 compiled with standard axioms only. Repairs
 unfolded a Pi.single projection and rewrote equality of shape functions
 before expanding the dot product. The complete four-shape theorem passed.
+
+## Concrete exact projection of the completed four-shape row into quotient130
+
+certificate_811_four_support_exact.py assembles the already derived rational
+fourWeights formulas over QQ(v,N,X3). All 46 ambient slots omitted by
+originalKeep130 have nonzero coefficients; dropping any of them is unsound.
+The existing characteristic-zero source chart has rank46 (zero22/linear24),
+so no new relation family was searched for.
+
+certificate_811_four_project_exact.py applies that existing projection to the
+full row and verifies all44 rational coordinate identities
+ambient = selected130*B + shifted(flux)*M - flux. The exact check finished in
+about one second and saved second_four_projection.sobj (306 KiB) with a
+verified flag and pinned source-chart SHA256. This is coefficient production,
+not a Lean export binding. The companion boundaries script contracts the
+shifted flux with M BEFORE substituting Y=N^2, verifies every denominator is
+nonzero as a symbolic rational function, and checks all44 terminal identities.
+It saves both lower44 and canceled upper44 in
+second_four_projection_boundaries.sobj. Actual lattice nonzero guards and
+Lean bindings remain necessary; symbolic nonsingularity does not supply them.
+
+Reports/logs are in out/qholo/811_color2_moving_pole_consumer_root. Both jobs
+passed the shared watchdog. No Jones colors, source vanishing assumptions,
+new abstract source coordinates or repeated large producer. Next: export
+and kernel-bind the selected row, correction flux and endpoint coefficients,
+then combine these faces with the preceding finite primitive and genuine
+second-created prefix. W2/closure/Ann/full minimality remain open.
