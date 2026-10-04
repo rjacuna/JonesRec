@@ -9893,3 +9893,15 @@ primitive5 from the original expressions. Guarded primitive_gate1 exits0,
 standard axioms only and no added nonzero or Ann premise. Matrix bindings
 and full class14 balance remain; standalone checked, not yet integrated.
 Coverage26/44; W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
+
+
+### Full class14 actual balances completed
+
+Class14MatrixBinding811 binds the four original matrix leaves to selected
+rows02/06/12/14. Class14Binding811 proves the full actual balances at14/15
+using the complete quotient and original serialized flux contraction.
+Guarded matrix_gate1, complete_gate1 and umbrella_gate1 exit0, standard
+axioms only. All dependencies integrated; no Ann premise. Coverage28/44
+across nine classes00/02/04/06/08/10/12/14/24. Eight classes and twelve
+terminal balances remain; W2/closure/Ann/minimality open. Colors deferred,
+versions unchanged.
