@@ -10210,3 +10210,18 @@ source balance proofs. The unified all-column assembly and its finite-sum
 consumers still need integration: this does not establish the complete W2
 readout, twelve terminal balances, symbolic target closure, Ann or minimality.
 Jones color kernel checks remain deferred. Versions unchanged.
+
+
+### Full second interior coefficient obligation discharged
+
+PhysicalSecondInterior811.actual_interior consumes all 44 actual local
+balances and proves PhysicalSecondScalarAssembly811.InteriorCoefficient
+for the concrete quotient row and original primitive row. No annihilation
+or transport identity is assumed. Guarded second_interior_gate2 and
+second_interior_umbrella_gate1 passed, with only standard axioms. First
+attempt required unfolding the finite column membership predicates; fixed.
+Integrated into JonesRec.lean. Versions unchanged; colors deferred.
+Follow-up source inspection found an existing tracked terminal assembly in
+Skein/K811PhysicalTerminalActual12.lean (182a4496). Earlier status summaries
+calling all terminal balances unfinished must be reconciled with that
+commit and its verification evidence before further terminal work.
