@@ -1,0 +1,113 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1AllColumns811.lean",
+        "sha256": "116d795d3ba110857e2c160235b5606ebcedbfcb0547175937f427230679b51c"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1AllColumns811.olean",
+        "sha256": "f0dbb7249fffabf4e481e086f03823bc94b89f662860523b7c6bc1c8083634e3"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_all_columns_gate1.log",
+        "sha256": "fdc52efd24a020d86082e7ff8545283a56d2366998682f1bfa0fe01b079d6642"
+      },
+      "standard_axioms_only": true,
+      "theorems": [
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1AllColumns811.actual_combined_all",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1AllColumns811.actual_combined_vector"
+      ]
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Finite811.lean",
+        "sha256": "f181988d038607c4cb94d08a3febaa902753535a262a3eb8ec2b444b982860b5"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Finite811.olean",
+        "sha256": "dd8db72fe556a561a0636a59d25913427a4e6979ca54721769d70a62a5e49e5d"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_finite_gate4.log",
+        "sha256": "4d9e2b2fd579d82ae0ff713a018e010dbcca984ed96e24e733e23d5bc4de5a99"
+      },
+      "standard_axioms_only": true,
+      "theorems": [
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1Finite811.actual_finite",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1Finite811.actual_contraction"
+      ]
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Coupled811.lean",
+        "sha256": "c6b82294d5083c25d1ed5f2cf9c137884aa4081856073def175a3aff13fcc5d2"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorResidue1Coupled811.olean",
+        "sha256": "874ca173e4131d913138edd01b6ad428d4c7ec1e622503d1526d164824f80171"
+      },
+      "log": {
+        "path": "/tmp/811_residue1_coupled_gate4.log",
+        "sha256": "4946d29504e329c1c0004b83b3f1e35e2345c38f52825b3ebf54e8a551d72d6d"
+      },
+      "standard_axioms_only": true,
+      "theorems": [
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1Coupled811.actual_residue_row",
+        "JonesRec.Holonomic.ThirdSourceTensorResidue1Coupled811.actual_coupled_readout"
+      ]
+    }
+  ],
+  "coefficient_receipts": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column0_shared_source_kernel_gate.json",
+      "sha256": "abfa17eccdab208cd600aebea25f9fd566078d0c8b1264a6579a88e07dbe7f35"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column1_shared_source_kernel_gate.json",
+      "sha256": "812794ffbadfed3381ed57b2396397baa70cd3ce6744403cbc6df2962fbadf69"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column2_shared_source_kernel_gate.json",
+      "sha256": "8bf8bfeb10a74accedfccef6959be7008d81d7250b13cf8d3087ba2ec7f53b44"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column3_shared_source_kernel_gate.json",
+      "sha256": "b7d39d939d6a1a89417e4c8a0884a0c69c1d82dc3578810697ba81763a8907af"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column4_shared_source_kernel_gate.json",
+      "sha256": "44617df0d89422085e864287f9496ead9f0bbbf4ab805e4713fb041f3c01730c"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column5_shared_source_kernel_gate.json",
+      "sha256": "ae01fa948feb04756aac52d76c9f573d5a86733b58140f4200c6d56bd677bac1"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column6_shared_source_kernel_gate.json",
+      "sha256": "78957fea95a8146fe3b14e9d98294b0a560a4eb9284f5dcd067c331be15e046e"
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_column7_shared_source_kernel_gate.json",
+      "sha256": "6d887ebf2703ed866963e19dbf978650d52e84fd982dc3f2af18b4291db618b1"
+    }
+  ],
+  "tail_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_tail_shared_source_kernel_gate.json",
+    "sha256": "9ecbfdb11537c85bbbabe527e7118820149a324bcbc4801d0087ffe58610551f"
+  },
+  "middle_support_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_residue1_middle_support_kernel_gate.json",
+    "sha256": "4bf5e091fe67ff23aea349d4fb97d9db9edca15871d4b9927596ac9649666848"
+  },
+  "strict_domain": "k3<n; Transcendental \u211a v; QGeneric v",
+  "target": "Pi.single2(a1/Y)+Pi.single3(b1/Y)",
+  "whole_residue_vector_checked": true,
+  "actual_finite_source_law_checked": true,
+  "actual174_residue_readout_checked": true,
+  "both_original_faces_retained": true,
+  "source_zero_or_Ann_assumptions": false,
+  "saved_M174_aliases_complete": false,
+  "dense_residue0_complete": false,
+  "ann_all_proved": false
+}

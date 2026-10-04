@@ -1,0 +1,13 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.c1f2b232-6cd2-472c-9861-a4142a6c5a40.status.json
+JonesRec/Holonomic/ThirdSourceTensorResidue1Column4Assembly811.lean:12:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.ThirdSourceTensorResidue1Column4Assembly811.combined_aux`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'JonesRec.Holonomic.ThirdSourceTensorResidue1Column4Assembly811.combined_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorResidue1Column4Assembly811.actual_combined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
