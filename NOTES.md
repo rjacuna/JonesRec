@@ -10088,3 +10088,13 @@ complete_gate1 and umbrella_gate1 exit0; standard axioms only, no Ann premise.
 All dependencies integrated. Coverage38/44 across fourteen classes; remaining
 38/40/42 and twelve terminal balances. W2/closure/Ann/minimality remain open.
 Colors deferred, versions unchanged.
+
+
+### Class38 full quotient contractions vanish
+
+PhysicalSecondClass38QuotientBinding811 proves the complete saved130 moment
+contractions at38/39 are zero directly from the literal matrix and row.
+Guarded quotient_gate1 exits0; standard axioms only, no Ann or regularity
+premise. Class38 has no quotient terms; primitive/matrix and full balances
+remain. Standalone checked, not integrated. Coverage38/44; W2/closure/Ann/
+minimality open. Colors deferred, versions unchanged.
