@@ -1,5 +1,28 @@
 # Notes
 
+## First actual small-residue source endpoint closed (2026-10-04)
+
+The LeadingA0Source00Column00 endpoint now proves an exact quotient and the
+reduced small residue for actual A2 coefficient0 at the actual orbit0/start−13
+point. It uses kernel-checked signed packed integer identities, explicit source
+scaling and nonzero rational-unit cancellations, and an actual orbit alias.
+There is no Ann or source-identity premise. The generic matrix adapter retains
+all entry identities, lower-bound inequalities and final residue-divisibility
+obligations; it is not a full matrix window proof.
+
+Root audited7 semantic and2 arithmetic records plus2 formerly untracked
+IntegralA0 dependency proofs, with source/olean/log pins and standard axioms.
+The umbrella passes. A bounded103KB record slice reproduces Quotient, Residue
+and ResidueAliases byte-for-byte; the full79MB producer certificate is not
+required for this pilot replay. Both original parent SHA and record index are
+retained. Four producer scripts and proof artifacts are checkpointed. Records:
+`out/mincert/8_11_leading_small_residue_root/checkpoint.json`.
+
+Only1/546 source pairs is closed by this pilot. Remaining545 pairs, matrix
+residue transport and full DivsOK remain open. Actual class exclusions stay25/87;
+no whole minimality/AnnAll claim or version increment. Colors remain deferred.
+
+
 ## C17 four-term support and packed arithmetic checked (2026-10-04)
 
 Column17 reduces exactly to linear row17 plus zero-family rows1,11,17. Lean

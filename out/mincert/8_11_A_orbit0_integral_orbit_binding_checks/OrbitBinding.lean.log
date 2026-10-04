@@ -1,0 +1,11 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.e87983ed-9318-4c97-b485-856fc1daaacc.status.json
+'JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_can' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.forward_modulus_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.forward_actual_modulus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

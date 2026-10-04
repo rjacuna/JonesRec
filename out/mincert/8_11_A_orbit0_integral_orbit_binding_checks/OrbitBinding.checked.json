@@ -1,0 +1,51 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding",
+  "source_sha256": "da0c03978ec49907b6edfd290c25bb4fcdd965b2e99634f113d207d58bb0be9d",
+  "manifest_sha256": "306ded2a176c7b182e60dfaba032691768cb08ece2c9be974f924058b48e53eb",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_can",
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_a",
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_w",
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_power",
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.forward_modulus_list",
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.forward_actual_modulus"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "9269b22a19817ef0815b6e17c4ad360dae0f0e8905e126fdf386e682ca4428bc",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_can": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_a": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_w": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.orbit_power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.forward_modulus_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.IntegralA0.OrbitBinding.forward_actual_modulus": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

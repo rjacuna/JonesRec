@@ -1,0 +1,159 @@
+{
+  "format": "leading-source-direct-kernel-log-checkpoint/1",
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "actual_source_index": [
+    0,
+    0,
+    0
+  ],
+  "canonical_small_residue_binding": "kernel_checked",
+  "checked_arithmetic_inventory": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_packed_checkpoint_inventory.json",
+  "checked_arithmetic_inventory_sha256": "7e7c1c7da35d1be85e19d8a7f15d5eacd3d7795d4e656751ca2f6405f288754e",
+  "previous_inventory": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_leading_actual_source_pilot_kernel_log_inventory.json",
+  "previous_inventory_sha256": "11db5fdcc6f881974078e07f8d87df2a7a880b80f7be0230b4eee291761bbc7f",
+  "records": [
+    {
+      "module": "JonesRec.Ore.Sys.LeadingResidueMatrix",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/LeadingResidueMatrix.lean",
+      "source_sha256": "48a569b2859dcec89201ed2bf3b31501e1eb56db69550b926be607bd1f99c422",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/LeadingResidueMatrix.olean",
+      "olean_sha256": "347a1bc25e3004738c2087a7aab89f60a42098d2321a2b36ecc29c7813862919",
+      "log": "/tmp/811_leading_residue_matrix_check.log",
+      "log_sha256": "bd5b7f9e27d33cc2bc096ae91fa16cd11e3964623d6940f3fe8c6710cc54474c",
+      "axioms": {
+        "JonesRec.Ore.DCurv.LeadingResidue.matrix_mul_entry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.DCurv.LeadingResidue.matrix_mul_entry_promote": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Sys.SignedScaledSourceBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/SignedScaledSourceBinding.lean",
+      "source_sha256": "5bf24d46e3e4e267f8718910a7ee67680d397bff24dfadf6a62440bfde482fff",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Sys/SignedScaledSourceBinding.olean",
+      "olean_sha256": "27a4b41505e063d64347534020a183fdf2622ce6648eeffce3c109edb2680302",
+      "log": "/tmp/811_signed_scaled_source_binding_generic_check.log",
+      "log_sha256": "4ef6e9335f0d4b2f80d659b6920d059dc75d4ea53a518cae85cc7e613f768f8a",
+      "axioms": {
+        "JonesRec.Ore.Native.signedNatPoly_eq_scaled_signed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.SourceBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/SourceBinding.lean",
+      "source_sha256": "ff7a8ab3ddf53fcc3c974ad3cadb8834c721164b476803328c60663e7c98643b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/SourceBinding.olean",
+      "olean_sha256": "a5a85c90d0c2af632baf0132acde234f82fcfeb3a346996888ca7e2bfc7f4d95",
+      "log": "/tmp/811_A_leading_source00_column00_source_binding_check.log",
+      "log_sha256": "3782a8e8d23f80ea001841339d0ed45dc57d14aaecf8ef38a6438ebd202f2c45",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.SourceBinding.actual_source_scaled": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.QuotientBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/QuotientBinding.lean",
+      "source_sha256": "98468c5e0bf2a3c193d406211a5daf26b3e121e9801635bbf747e45c86c5780d",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/QuotientBinding.olean",
+      "olean_sha256": "5c40460d3cc2cd3f9fb9f173f3374ef1f409e9b7a6534b0d4ff245691b98d1e6",
+      "log": "/tmp/811_A_leading_source00_column00_quotient_binding_inverse_unit_check.log",
+      "log_sha256": "bffd790a6f8258b0bb782b57385221181bb683bbee3fe16bbbda37ec290422e4",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.QuotientBinding.actual_quotient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.QuotientBinding.actual_source_holds": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.OrbitBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/OrbitBinding.lean",
+      "source_sha256": "c7dd01784c85b31726887236d1060b6cef117535ab72edff16cec5c069601a2a",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/OrbitBinding.olean",
+      "olean_sha256": "22ab31a682e13377a16e2f6d7f1ee66027f0a66dea5c2baf4fa1253e50b0eb7e",
+      "log": "/tmp/811_A_leading_source00_column00_orbit_binding_cast_check.log",
+      "log_sha256": "0f764b3f2c27d4bf40a05c51200599655a1ea59a9133d6f8f1a183df2dfbf37b",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.OrbitBinding.actual_point_binding": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.OrbitBinding.actual_source_holds_at_actual_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.ResidueAliases",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/ResidueAliases.lean",
+      "source_sha256": "f8393ba5c00965487f1fce3c6916a55a3b7fabcf4137b68ba597469e5846bd2b",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/ResidueAliases.olean",
+      "olean_sha256": "4bd595969beb0a83e17efec397868ee421b130ec3658cf9fec4d4489eba06155",
+      "log": "/tmp/811_A_leading_source00_column00_residue_alias_check.log",
+      "log_sha256": "152d7167eea02f23cb4023f357b1722b8e9b2808353113ec0c5249228c04c602",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.ResidueAliases.quotient_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.ResidueAliases.residue_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.ResidueAliases.point_alias": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.ResidueBinding",
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/ResidueBinding.lean",
+      "source_sha256": "dd1d19a59c66839be68612f34083b3d315ac53112b39f171ced4633be3597b29",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/ResidueBinding.olean",
+      "olean_sha256": "ec51b3449f543f11ee13078026e267efa0407b6eb4b8185ddd116419641d6bff",
+      "log": "/tmp/811_A_leading_source00_column00_residue_binding_namespace_check.log",
+      "log_sha256": "45c28ecc2cb3008404e16c75bc81999b4c0bf1467e63159454f0d9b0e826c24a",
+      "axioms": {
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.ResidueBinding.quotient_residue_division": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.ResidueBinding.actual_source_holds_small_residue_at_actual_point": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ]
+}

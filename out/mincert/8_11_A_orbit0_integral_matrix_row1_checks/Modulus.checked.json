@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.IntegralA0.Modulus",
+  "source_sha256": "7c93bc40c413d4cddb8c78f96a018f5c82d4aaa51240c8233168a815f32f574a",
+  "manifest_sha256": "b8ca6a0b920dbc7def8d0f51bd97d4a0da6d9869458819491ab001aefdf23358",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.IntegralA0.Modulus.monic"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "93aaabd4170deaebc7970ecf86a9d92c91d4bd84412fc4657861f3840b7a981a",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.IntegralA0.Modulus.monic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

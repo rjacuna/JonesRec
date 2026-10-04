@@ -1,0 +1,24 @@
+{
+  "format": "actual-leading-source-integer-checkpoint/1",
+  "semantic_source_binding": false,
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "records": [
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/Quotient.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_packed_checks/Quotient.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_packed_manifest.json",
+      "source_sha256": "c85e2630c1c13fbacead89bb4caff49ead7553b9c47b121cb9c333550921a92f",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/Quotient.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_packed_checks/Quotient.lean.log"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/Residue.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_packed_checks/Residue.checked.json",
+      "manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_packed_manifest.json",
+      "source_sha256": "5d3d2730e8f36335df99a1cdd311433beda7a3cf256f92321d8c2ed42620a72e",
+      "olean": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/Residue.olean",
+      "log": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_packed_checks/Residue.lean.log"
+    }
+  ]
+}

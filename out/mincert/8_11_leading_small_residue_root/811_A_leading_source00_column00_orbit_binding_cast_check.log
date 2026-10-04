@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.aff1ceed-be07-45d4-86b0-1b5983812625.status.json
+'JonesRec.Ore.Check.K811.LeadingA0Source00Column00.OrbitBinding.actual_point_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Ore.Check.K811.LeadingA0Source00Column00.OrbitBinding.actual_source_holds_at_actual_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

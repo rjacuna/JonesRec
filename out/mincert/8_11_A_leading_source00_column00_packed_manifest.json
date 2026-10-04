@@ -1,0 +1,27 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "semantic_source_binding": false,
+  "source_record": 0,
+  "certificate_sha256": "191506b4681bbddef9b79ac012fd5d1d245a85db6c4959f26413908c50be4bd1",
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.Quotient",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/Quotient.lean",
+      "source_sha256": "c85e2630c1c13fbacead89bb4caff49ead7553b9c47b121cb9c333550921a92f",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.Quotient.relation"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.Residue",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/Residue.lean",
+      "source_sha256": "5d3d2730e8f36335df99a1cdd311433beda7a3cf256f92321d8c2ed42620a72e",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source00Column00.Residue.relation"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "verified_records": [
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/LeadingResidueMatrix.lean",
+      "source_sha256": "48a569b2859dcec89201ed2bf3b31501e1eb56db69550b926be607bd1f99c422",
+      "olean_sha256": "347a1bc25e3004738c2087a7aab89f60a42098d2321a2b36ecc29c7813862919",
+      "saved_log": "out/mincert/8_11_leading_small_residue_root/811_leading_residue_matrix_check.log",
+      "log_sha256": "bd5b7f9e27d33cc2bc096ae91fa16cd11e3964623d6940f3fe8c6710cc54474c"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Sys/SignedScaledSourceBinding.lean",
+      "source_sha256": "5bf24d46e3e4e267f8718910a7ee67680d397bff24dfadf6a62440bfde482fff",
+      "olean_sha256": "27a4b41505e063d64347534020a183fdf2622ce6648eeffce3c109edb2680302",
+      "saved_log": "out/mincert/8_11_leading_small_residue_root/811_signed_scaled_source_binding_generic_check.log",
+      "log_sha256": "4ef6e9335f0d4b2f80d659b6920d059dc75d4ea53a518cae85cc7e613f768f8a"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/SourceBinding.lean",
+      "source_sha256": "ff7a8ab3ddf53fcc3c974ad3cadb8834c721164b476803328c60663e7c98643b",
+      "olean_sha256": "a5a85c90d0c2af632baf0132acde234f82fcfeb3a346996888ca7e2bfc7f4d95",
+      "saved_log": "out/mincert/8_11_leading_small_residue_root/811_A_leading_source00_column00_source_binding_check.log",
+      "log_sha256": "3782a8e8d23f80ea001841339d0ed45dc57d14aaecf8ef38a6438ebd202f2c45"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/QuotientBinding.lean",
+      "source_sha256": "98468c5e0bf2a3c193d406211a5daf26b3e121e9801635bbf747e45c86c5780d",
+      "olean_sha256": "5c40460d3cc2cd3f9fb9f173f3374ef1f409e9b7a6534b0d4ff245691b98d1e6",
+      "saved_log": "out/mincert/8_11_leading_small_residue_root/811_A_leading_source00_column00_quotient_binding_inverse_unit_check.log",
+      "log_sha256": "bffd790a6f8258b0bb782b57385221181bb683bbee3fe16bbbda37ec290422e4"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/OrbitBinding.lean",
+      "source_sha256": "c7dd01784c85b31726887236d1060b6cef117535ab72edff16cec5c069601a2a",
+      "olean_sha256": "22ab31a682e13377a16e2f6d7f1ee66027f0a66dea5c2baf4fa1253e50b0eb7e",
+      "saved_log": "out/mincert/8_11_leading_small_residue_root/811_A_leading_source00_column00_orbit_binding_cast_check.log",
+      "log_sha256": "0f764b3f2c27d4bf40a05c51200599655a1ea59a9133d6f8f1a183df2dfbf37b"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/ResidueAliases.lean",
+      "source_sha256": "f8393ba5c00965487f1fce3c6916a55a3b7fabcf4137b68ba597469e5846bd2b",
+      "olean_sha256": "4bd595969beb0a83e17efec397868ee421b130ec3658cf9fec4d4489eba06155",
+      "saved_log": "out/mincert/8_11_leading_small_residue_root/811_A_leading_source00_column00_residue_alias_check.log",
+      "log_sha256": "152d7167eea02f23cb4023f357b1722b8e9b2808353113ec0c5249228c04c602"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/ResidueBinding.lean",
+      "source_sha256": "dd1d19a59c66839be68612f34083b3d315ac53112b39f171ced4633be3597b29",
+      "olean_sha256": "ec51b3449f543f11ee13078026e267efa0407b6eb4b8185ddd116419641d6bff",
+      "saved_log": "out/mincert/8_11_leading_small_residue_root/811_A_leading_source00_column00_residue_binding_namespace_check.log",
+      "log_sha256": "45c28ecc2cb3008404e16c75bc81999b4c0bf1467e63159454f0d9b0e826c24a"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/Quotient.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_packed_checks/Quotient.checked.json",
+      "receipt_sha256": "626b616c090b768beb5b7b47f2cb478cc01cb8df99735859b6c4a786367893d1"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source00Column00/Residue.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_source00_column00_packed_checks/Residue.checked.json",
+      "receipt_sha256": "ce8666360d495d24927585ed6fa4ab78a88c494134358ae86694568ac09058db"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/IntegralA0/Modulus.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_orbit0_integral_matrix_row1_checks/Modulus.checked.json",
+      "receipt_sha256": "17789dc7cd785fb5797aa860526d79c593e83da7ded6c903aee96e0df9e64cc2"
+    },
+    {
+      "source": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/IntegralA0/OrbitBinding.lean",
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_orbit0_integral_orbit_binding_checks/OrbitBinding.checked.json",
+      "receipt_sha256": "4f33bf101244d7b769691255fa29b637bb9fbb92fbe81c57dee5835a03a52600"
+    }
+  ],
+  "root_audit_passed": true,
+  "umbrella_passed": true,
+  "actual_small_residue_at_actual_point_proved": true,
+  "source_pairs_completed": 1,
+  "source_pairs_remaining": 545,
+  "whole_window_divisibility_proved": false,
+  "whole_minimality_proved": false,
+  "reproduction_slice_sha256": "d92365913b6d41f0018dd7a02d96fb56a9db53539d2c5ea014c29136edb3b6f6",
+  "unaccounted_untracked_imports": []
+}
