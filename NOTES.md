@@ -8113,3 +8113,11 @@ original-flux aliases/domain helper, and unit17 whole-recipe columns5/7.
 This verifies their integration with the earlier actual44 interior and
 minimality proofs. Current actual exclusions22/87; seven odd unit17 columns
 remain. Full terminal/source closure and final AnnAll/minimality stay open.
+
+Actual raw3/class2 exclusion is complete. Root audited118 immutable
+source/manifest/receipt/olean records, all standard axioms, and read the
+actual_matrix_2 → actual_nonsingular_2 → class_excluded_2 chain. No Ann or
+SysFacts assumption enters this leaf. Typed frame reuse and fresh weighted
+rows/inverse now give23/87 completed actual exclusions,64 remaining.
+Class2 reproduction uses the committed default producer; the subsequent
+optional fixed-base producer change is left for the Class3 checkpoint.

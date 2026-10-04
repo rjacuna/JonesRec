@@ -1,0 +1,1123 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.System",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/System.lean",
+      "source_sha256": "6ea87ddb45c5e565bffeb47841eb811f9f66ba857d3f8d41f1e330cc556b068e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.side_check_2"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.FrameBank",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/FrameBank.lean",
+      "source_sha256": "17d787da0d06a4d24665708c476c20992e39fc949b37d32a05233a0ca7b2a462",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.vpos0",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.vpos45",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.frame_cast0",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.frame_pack45"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight00",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight00.lean",
+      "source_sha256": "d24c4dcd4d9b7dbc4a65c49d4abf6ac3abec0e1f4126d5f17c9b9247a73ed228",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient0",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos0"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight01",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight01.lean",
+      "source_sha256": "637d8d82f2cb0882002a52f3e7dc474b2f4a34dde2ec96f6173bf3ac48192f90",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient1",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos1"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight02",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight02.lean",
+      "source_sha256": "2ff0be0aa6d46f2780dfd91a59c04baf3a02338dea1180ede15230e8ee8824e7",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient2",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos2"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight03",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight03.lean",
+      "source_sha256": "1bb8dc68d693858c4b781961594b423ce197d37a64a451f81caa3b6920f28c66",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient3",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos3"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight04",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight04.lean",
+      "source_sha256": "f0973f444ad6173f42686d5c28875ca6d81f5057553e88b759c54f942717130e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient4",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos4"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight05",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight05.lean",
+      "source_sha256": "2c19726b628bc405513fcaf21540d3c3e7ca674efd38464d6034d60bd3ea42b1",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient5",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos5"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight06",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight06.lean",
+      "source_sha256": "4d14456d3bee5e9a334f18bc61b5149f4e9cd58e572a028f96d5644e26441955",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient6",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos6"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight07.lean",
+      "source_sha256": "5b3a09cc9f8d61099ca20f4f08784aa6d91c7da8f2fbf031a500bf9730fc6ac3",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient7",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos7"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight08.lean",
+      "source_sha256": "fb0730aee833d051f781b953fe34beca6f2c8ecff1e2ecd9547e9ade1751f394",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient8",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos8"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight09.lean",
+      "source_sha256": "c04e3cdc7b4afdad1539c2b62fd7a14d035db4916b2ef32826dffbbfa3d44fe3",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient9",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos9"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight10.lean",
+      "source_sha256": "cebaa9a26903327c7b4d2759d8da2fa01476c1bc119656a9c902593edac404fa",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient10",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos10"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight11.lean",
+      "source_sha256": "953ff3dc81369614e336166a7b0c466e9ffcdc80da5a286e17c453c323ecd900",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient11",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos11"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight12.lean",
+      "source_sha256": "c95b240d86d9f4c00deb7cb58a4db594c60af011d2369a8d91cfa9d2f4a3701d",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient12",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos12"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight13",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight13.lean",
+      "source_sha256": "1a628166d8076a01fc2e94d742024c5c1cdaeaa258838cd86f328b83a92363a4",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient13",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos13"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight14",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight14.lean",
+      "source_sha256": "96d08ef274f9a9920f7204bbb54f4221c13db46bac8e23e2f68e43585ed13131",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient14",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos14"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight15",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight15.lean",
+      "source_sha256": "f058f068b603f54b7f93f92c4756aa9e2ff01d5678e416484da6b6542f6dccb6",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient15",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos15"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight16",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight16.lean",
+      "source_sha256": "aafb3ae8f1e181e1099d71231f96436c3fbd1dd57b86d6ae281712c3e7bb281b",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient16",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos16"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight17",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight17.lean",
+      "source_sha256": "6228c918a3b7b9ae44687dfa374aea627cf9fef76a95d0dba0931bb74c5df91e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient17",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos17"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight18",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight18.lean",
+      "source_sha256": "702aa47362731db4650e6f9adf1600876752fa4baf18a1e722c5d94f4db37446",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient18",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos18"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight19",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight19.lean",
+      "source_sha256": "b3ae45d94bb52db6fffc6c09ee6c6709e7186986750d6f34b7eb800e2caed59a",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient19",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos19"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight20",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight20.lean",
+      "source_sha256": "b1f1a1230607ac4b6845ddd9c009650b867b27895a349ad34dd971f690c99d03",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient20",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos20"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight21",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight21.lean",
+      "source_sha256": "16952f065f9f93a41fc3d80735d21749954b606d0d8add807bf4b64f254419e5",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient21",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos21"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight22",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight22.lean",
+      "source_sha256": "862d70bf3f605e996081a6d6d633fcf3b66b04c7f2730055657510346cef3675",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient22",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos22"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight23",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight23.lean",
+      "source_sha256": "c5bfe357290fe507e7be1cc212b34a59fdd404cfd2af82c5218924a3873a54d4",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient23",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos23"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight24",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight24.lean",
+      "source_sha256": "9057f4f51015c91f1c62420c63dfb1070d8447049d08534a22aaeec0f96bd1c2",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient24",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos24"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight25",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight25.lean",
+      "source_sha256": "e93427da65307b4452aa86da6b1a2c1ef416df3cb5703a657b59c04d92f0b778",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient25",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos25"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight26",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight26.lean",
+      "source_sha256": "3a6b246c70fe12c74cef77d86151eac836ff051e94405b702aa00e73dc96ec8d",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient26",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos26"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight27",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight27.lean",
+      "source_sha256": "39bb3ec0b5671fea0b3a494d9fab0651083fc5dc752ae8de354b9341999c0d03",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient27",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos27"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight28",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight28.lean",
+      "source_sha256": "db7445bb3e3da775d7e765bf4fe46bcfe134882a40a05f3a6081e7adeb526e36",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient28",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos28"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight29",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight29.lean",
+      "source_sha256": "c957bea4950ccbd646b1ae1ea0948a15e8c6548c578936322fad627eae670376",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient29",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos29"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight30",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight30.lean",
+      "source_sha256": "7f79d43bfe68403cb32427376e03aa5589c067282e985e3288276bb803a93277",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient30",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos30"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight31",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight31.lean",
+      "source_sha256": "412767db055863af7826309dc001f76ee4115ad97516d38d6f41c6c3f4233c71",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient31",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos31"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight32",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight32.lean",
+      "source_sha256": "1b1d2d25905b8c1da628f703bbc33ad7f9ad2d7035b2838ec7eb38366952ca47",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient32",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos32"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight33",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight33.lean",
+      "source_sha256": "92106cbb0369d081be2071cb62ed526359a41e7464d8e50506758c7e822545a9",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient33",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos33"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight34",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight34.lean",
+      "source_sha256": "31048692f656ca18622ee2a0d618a3c41af0a7fe90c6476e5a66f08149547d3d",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient34",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos34"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight35",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight35.lean",
+      "source_sha256": "b265fd144076839f36f8ad4c616127dd78de5ebba3e1a4cbbfffbfd3a59c0401",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient35",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos35"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight36",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight36.lean",
+      "source_sha256": "e61fadf968cf3493c4730bf1a377b2231d40013776edb916660eb6d76dd7009c",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient36",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos36"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight37",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight37.lean",
+      "source_sha256": "2a5461e8dcc992dad6681c11be3b5d062e7fe8dba8655dc0316ba25912ac1cdf",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient37",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos37"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight38",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight38.lean",
+      "source_sha256": "4a6f50c0ee420d60008a70637ed9e0d19e4da6eae2ee9211e30f8d9937c1b731",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient38",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos38"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight39",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight39.lean",
+      "source_sha256": "876d77b71a9be15d288fc619627207116f0e0eb3baea0e739a9ef5f6d6a0f5d3",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient39",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos39"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight40",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight40.lean",
+      "source_sha256": "32c97505751cc07357f05c4d5c9ec3cc12316832aaaaf8c1176c4700d47f50af",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient40",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos40"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight41",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight41.lean",
+      "source_sha256": "908445cdf54f929e8bcf29ea20d757052ad58bbb04df39fbbd63bf7b10393ad6",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient41",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos41"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight42",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight42.lean",
+      "source_sha256": "95cca5e222a9c71d0ef0409233412c918ce87757621f9d88843384dcf8123def",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient42",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos42"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight43",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight43.lean",
+      "source_sha256": "00e3754233fd6459a35a51ccdbc51a927c4b5af1e9320f9b4c7619ad6e877f5f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient43",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos43"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight44",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight44.lean",
+      "source_sha256": "733d9e1dd9c36f3800851f6fe1799e3c862b14194c8ce50ddd3cb69f0b79f150",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient44",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos44"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Weights.Weight45",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Weights/Weight45.lean",
+      "source_sha256": "6aad81e94c136b8e91b44413ed9e17db24809bef41bc53f406516d8170ce2082",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.coefficient45",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.spos45"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.ActualLoop",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/ActualLoop.lean",
+      "source_sha256": "e05d585d3ae1a61c3e6a42982a2d8aa87a19ea84051b7b8ec889ce88f72f857e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.actual_matrix_sum"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.PackBank",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/PackBank.lean",
+      "source_sha256": "a27915ee5e39e2cb89a24f1be47eba576589bb6f7662c0a09a0ca7433c259c68",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.all_frame_casts",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.all_frame_packs",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.all_frame_sums",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.actual_weight_casts"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Inverse",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Inverse.lean",
+      "source_sha256": "bfbb503e37c2fe9a7085d97fe0126a634baad7eb255e7ffe81f445b77f625ccf",
+      "audited_theorems": [
+        "Packed811Order3Class2.nonsingular"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row00",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row00.lean",
+      "source_sha256": "05f1ce42b1630e638d008ea5744e69a0bb2b7e608a8950e8ee063a0b7da2f805",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial0"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row01",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row01.lean",
+      "source_sha256": "4a1e4255730cd9a6fe93e82760b1a6ef7e00a5a68d51b81b9976a919016c3bcc",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial1"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row02",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row02.lean",
+      "source_sha256": "25d0b313adcf6cef76def9bbd6bf66d357cfea077840e73a80808401d36e13ae",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial2"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row03",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row03.lean",
+      "source_sha256": "1a33b6d517dc364386c3b649ddb348836a22072ca0ed67d8d027e54399d14799",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial3"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row04",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row04.lean",
+      "source_sha256": "7e04df660a7e7094ec58fef35be39f3ae850aac18fa136cc9ae80df77fe90c38",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial4"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row05",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row05.lean",
+      "source_sha256": "7c50f249af451dc9eef94f2bcdc225c86505457822a3bd88b29a2ad4f64ec44f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial5"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row06",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row06.lean",
+      "source_sha256": "025a8594a6869efd34a0a533ba78fff13403c70ee42775f60e57ccfc4dc8c931",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial6"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row07",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row07.lean",
+      "source_sha256": "0de26714aa192849daebe6e4a2067e03ca2514934e66bd44024068200f13aba0",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial7"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row08",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row08.lean",
+      "source_sha256": "3fd0790101ef65a83ab6ae3ac207f4103f109c407a6a5b17aa7c5c3210d11bb0",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial8"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row09",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row09.lean",
+      "source_sha256": "688cf3076f5c2bb506083daaad3d20e90a870a6cf3e7ac377cf11eee6f5efafa",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial9"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row10",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row10.lean",
+      "source_sha256": "1e183d5e843670d07d6d3b1d913492a8cf73f178ea09de83fd028d4f295dc1e3",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial10"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row11",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row11.lean",
+      "source_sha256": "d0d1a78dc3ef361fc27992a8ec0ea02ebe998207b96a7f05727035d84a16bb43",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial11"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row12",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row12.lean",
+      "source_sha256": "1e9d20252ccf60d842d9d717be722813f9f740af636de42bc6a4959f0327d461",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial12"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row13",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row13.lean",
+      "source_sha256": "506c8e1592765515bcfbaca1de1aaa9b30addeb542b0e91ebe57b05d83c2c1c2",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial13"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row14",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row14.lean",
+      "source_sha256": "e5f6d472455fc7962ad69167178cb4956d32e735b1ba90c69503fab3a94a35ea",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial14"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row15",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row15.lean",
+      "source_sha256": "5fa07a8fb15b3c9d8d13caaa8f990a28d3f1a6c04636561419d1d0600bca769a",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial15"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row16",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row16.lean",
+      "source_sha256": "0aa3b248c2047a3c19ec9bcd468382f37b11f03affa9d7b15ed5997211e9204f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial16"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row17",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row17.lean",
+      "source_sha256": "5f3443b2486147fc6eabdfa1a135de54984bb0c48f697be3bbc1ae92b1f1fa98",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial17"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row18",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row18.lean",
+      "source_sha256": "1360b9a1b9a79fb12a70ab167a34fb8e373ecf7d3c904e6fe5d121f8439901a6",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial18"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row19",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row19.lean",
+      "source_sha256": "16b40ebd0aaa81031e75d52d65ca4394dea6c611be4da9e095fd314c5a063d2e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial19"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row20",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row20.lean",
+      "source_sha256": "47e8f08e0e371b72db1dcf7cd97b70f07357715754fe3e8906f915983aa312e0",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial20"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row21",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row21.lean",
+      "source_sha256": "90a04e9dbf1b4510071f8a5d35468b54dc46052612ca7bd721c80a32f67c5b7e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial21"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row22",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row22.lean",
+      "source_sha256": "32b1fd71b89492e0071f20065dc27e55d69d545b9664c918b8c7a655402c6709",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial22"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row23",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row23.lean",
+      "source_sha256": "fef6d610d0202a88d0d65516e2e673b1ea9fdada3c388b77286438ea183ef263",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial23"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row24",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row24.lean",
+      "source_sha256": "ffd71ebbadf6500da8dcdd475a7a00b8afddc9ca344bf51c41f0b84b178b07bc",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial24"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row25",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row25.lean",
+      "source_sha256": "65855839c7ba6f96ea1405a350b470a61bc90605fce715f8ff713d9108562529",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial25"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row26",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row26.lean",
+      "source_sha256": "8933c5adee0be465b2d7b6a3db7d788e8df04b72d28ac9ae6d0d60c5b09c3d61",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial26"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row27",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row27.lean",
+      "source_sha256": "2a71c587ee2899a1e3aeb8690edf4604d3056756193f0b801120f1dbb5c8bdfe",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial27"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row28",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row28.lean",
+      "source_sha256": "f41f8ddaebf28b6b49d851bbfef379a62cae8d89e3c50b36539bc70d72b6a4ff",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial28"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row29",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row29.lean",
+      "source_sha256": "e8179e75d0bf88fa2f78326cf47af33d2f1bab5194ffb11785d24d8d83e41fac",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial29"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row30",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row30.lean",
+      "source_sha256": "a95fd452a127886e6592a33fe4531829c0c55579ae51753959680cae640643fb",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial30"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row31",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row31.lean",
+      "source_sha256": "83a9f47d7df02e73a44a9d9b59bf058e9a976677f97be0c1f709c97d706ce81e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial31"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row32",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row32.lean",
+      "source_sha256": "eacb215d3246ce8050f6d077f9e234bbbd6c6316a71114088c7ec5ce2bf96e8f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial32"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row33",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row33.lean",
+      "source_sha256": "1f0d7592b73c6df1daa8f265910a7aeb69cf6d478c6d8e37e385d744f87f7aa9",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial33"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row34",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row34.lean",
+      "source_sha256": "7927d13e54f2eb1079ff1e59e6d59b5123eccd6d2356bfaa53ccae1ea5e9464f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial34"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row35",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row35.lean",
+      "source_sha256": "0abc174e81f62ff3a8ade446153ce5a952a52f01ab742a8681d2c116ba479b8f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial35"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row36",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row36.lean",
+      "source_sha256": "fd37fdd9e7c5b36b2c31ddea51220bcb251c9ea40f4cfd98d7e88cdc7eb3bc5a",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial36"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row37",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row37.lean",
+      "source_sha256": "f003be7ec8288d9d235d310db4ab575a200346889defb370b9a100b77f4f2819",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial37"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row38",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row38.lean",
+      "source_sha256": "b71d2009f3fde69e1e765bf65f22ba1d7975e6d79328ea27f06e11fcb407ddb7",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial38"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row39",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row39.lean",
+      "source_sha256": "45fa1b82a3b5be95ac6a662773e16949902ec7c6955319a9d573217e72d6562f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial39"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row40",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row40.lean",
+      "source_sha256": "098018880a757b0982fd401c3307699526e9dbca1d0c8e2e8d28e3df770ff548",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial40"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row41",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row41.lean",
+      "source_sha256": "736c634b812161dfd02a59a576b3c7cfb09af23030781c0dd6af256610a37d2a",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial41"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row42",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row42.lean",
+      "source_sha256": "09d7f291215e4ca86ba41930646567accd68f7143f002ed68f641624569761f5",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial42"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row43",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row43.lean",
+      "source_sha256": "fa095d35133de7f4749bf87a2b7584f1a545667f236a0a9831737868e49e6152",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial43"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row44",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row44.lean",
+      "source_sha256": "23eb37fbf74d58e63988439b3ff8064173018a11bc2530eecd5980e8ccb21390",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial44"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row45",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row45.lean",
+      "source_sha256": "387eb161f3bbd323e9151509c8693edfc84d0d6db9003919a12dd728216ed59f",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial45"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row46",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row46.lean",
+      "source_sha256": "a9a37a0a5d9b25604199f11d04f26f7459175a4a07af5a3dff72a8234d457671",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial46"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row47",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row47.lean",
+      "source_sha256": "dda859e8878be4118c6156473cc832e75b3fb8b9434fe21c08c33add6f2a0fd5",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial47"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row48",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row48.lean",
+      "source_sha256": "c76690c0e2442fe154cd8f5167c36231a11a010dbd39d19e9d79ff6e4f12d630",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial48"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row49",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row49.lean",
+      "source_sha256": "49cd23d6ae363907a3d846c64b00d4568b35bbcdc8d196f1dd4f33df0d924e26",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial49"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row50",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row50.lean",
+      "source_sha256": "22aca1dc02b791f71d90294bc71b88aec728e2f7e4598e126a9d76ffb6c16513",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial50"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row51",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row51.lean",
+      "source_sha256": "e63d92e252297fc0682151f0134f444fc3e433d9c621c1e8f08e480187230e26",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial51"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row52",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row52.lean",
+      "source_sha256": "00a3ab29ad17f87fa0d848bab242f909675d5c62e770600237a50108dfdc8ef9",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial52"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row53",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row53.lean",
+      "source_sha256": "80c85b0b1ebcae72f7ab77ab51a3bb412cd835c5cf9df905a15df4f1b25a2bb7",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial53"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row54",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row54.lean",
+      "source_sha256": "45e9619928e34e066d23d7f80c8616925843b550ec57c0a441bad93549715aee",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial54"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row55",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row55.lean",
+      "source_sha256": "6f70380c37d12d39d8ff4236914de397ac61c24c54f57c884cf3e5cb25b39fed",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial55"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row56",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row56.lean",
+      "source_sha256": "f6dd8aa988e1aee088dd8e7f56a527c910259804877a3f9491d70ec2a9823d13",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial56"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row57",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row57.lean",
+      "source_sha256": "ecab0e9eff379fb5069519d3ed71dd634502717752e772e3296b441626017343",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial57"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row58",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row58.lean",
+      "source_sha256": "d4cd8216632e14904dbff2f0608b506ece5eb4b4183fa9923b6c097a84c6fbf1",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial58"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row59",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row59.lean",
+      "source_sha256": "afe4950355502adc4dd97fd3168ee7a1c39700985e0f8f45229aa8577ae168a2",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial59"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row60",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row60.lean",
+      "source_sha256": "31f8cb0a594843ef8cf9de27cc3468dec94b93b1e1b758a3aef19ae2651c0a16",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial60"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row61",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row61.lean",
+      "source_sha256": "e95a09f295cf8f7fb0f5ebcadf7e9730eba19129a5bbafd862abf3959d56df0e",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial61"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row62",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row62.lean",
+      "source_sha256": "599d142e95ce0ee36263f5d70eb5d51283a9f51533cd4ddc5dd6365a0bb215f3",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial62"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row63",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row63.lean",
+      "source_sha256": "89ba6cbd82669e740669444e0667982427b9a0c5cf68bed75d399d15af4acadd",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial63"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row64",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row64.lean",
+      "source_sha256": "50d6162cf9f9590aee56fa6f5850d9e064aae4228f3cb37ef716a4dbd4575056",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial64"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Balances.Row65",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Balances/Row65.lean",
+      "source_sha256": "70852b2040421791d63acf1b0e4b87ca328e78263425648ea8250e7862982fe2",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.row_polynomial65"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.SharedWeightedClass2.Actual",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/SharedWeightedClass2/Actual.lean",
+      "source_sha256": "e3d5a22212d2e0e0743829c2486814e4786bb07bf4ffe9274892f093a878e5c9",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.actual_matrix_2",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.actual_nonsingular_2",
+        "JonesRec.Ore.Sys.K811Q2Order3Class2.class_excluded_2"
+      ],
+      "semantic_division": false
+    }
+  ],
+  "scope": "fresh class-specific weights/output/inverse with typed46-frame cache reuse; not certified yet"
+}

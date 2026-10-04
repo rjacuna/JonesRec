@@ -1,0 +1,20 @@
+{
+  "format": "common-prime-and-point-probe/1",
+  "target_order": 3,
+  "class_index": 2,
+  "source_operator": "R",
+  "specialization": 2,
+  "prime": 1074134489,
+  "x0": 777276031,
+  "exterior_order": 2,
+  "matrix_dimension": 66,
+  "degree": 44,
+  "original_prime": 1079874427,
+  "original_x0": 477170186,
+  "original_certificate_sha256": "456cdcab41bd9eac019f8e8903586fb5f650489d5e55df0f664dc3e73217a789",
+  "certificate_sha256": "d54adc8defd93fa73d98e245d872cd498b4d79afc84da2fe386d6dbb30b99f35",
+  "matrix_sha256": "d080395863dbcdd2d1ac019fdfc9f8e3e0209ea3fdc5e1b4c00ee8a600472379",
+  "seconds": 0.05170245798944961,
+  "kernel_checked": false,
+  "minimality": "not_certified"
+}
