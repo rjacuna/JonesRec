@@ -1,0 +1,808 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.6caf274b-cfb8-4367-afb9-eac1138fa269.status.json
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:20:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:20:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:24:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:24:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:28:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:32:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:32:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:36:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:38:32: warning: Variable name `hv` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:38:43: warning: Variable name `hN` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:48:4: warning: This simp argument is unused:
+  childScalar
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵M̵u̵l̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵c̵o̵r̵e̵,̵r̵e̵d̵u̵c̵e̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵M̵o̵v̵i̵n̵g̵P̵o̵l̵e̵B̵o̵r̵n̵C̵a̵n̵c̵e̵l̵e̵d̵M̵a̵t̵r̵i̵x̵8̵1̵1̵.̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵M̵a̵t̵r̵i̵x̵,̵d̵i̵r̵e̵c̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵i̵n̵c̵i̵d̵e̵n̵t̵M̵a̵t̵r̵i̵x̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵m̵i̵x̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵t̵o̵p̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵R̵a̵n̵k̵F̵o̵u̵r̵P̵r̵i̵m̵i̵t̵i̵v̵e̵8̵1̵1̵.̵t̵o̵p̵M̵u̵l̵t̵i̵p̵l̵i̵e̵r̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵h̵i̵l̵d̵S̵c̵a̵l̵a̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵5̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵7̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵8̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵9̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵2̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵3̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵4̵_̵z̵e̵r̵o̵,̵h̵e̵]̵[̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲M̲u̲l̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲c̲o̲r̲e̲,̲ ̲r̲e̲d̲u̲c̲e̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲M̲o̲v̲i̲n̲g̲P̲o̲l̲e̲B̲o̲r̲n̲C̲a̲n̲c̲e̲l̲e̲d̲M̲a̲t̲r̲i̲x̲8̲1̲1̲.̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲d̲i̲r̲e̲c̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲i̲n̲c̲i̲d̲e̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲m̲i̲x̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲t̲o̲p̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲R̲a̲n̲k̲F̲o̲u̲r̲P̲r̲i̲m̲i̲t̲i̲v̲e̲8̲1̲1̲.̲t̲o̲p̲M̲u̲l̲t̲i̲p̲l̲i̲e̲r̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲2̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲3̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲5̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲7̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲8̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲9̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲2̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲3̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲4̲_̲z̲e̲r̲o̲,̲ ̲h̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:53:34: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵]̵[̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:54:27: warning: This simp argument is unused:
+  slope5
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵l̵o̵p̵e̵0̵,̵s̵l̵o̵p̵e̵1̵,̵s̵l̵o̵p̵e̵5̵,̵s̵l̵o̵p̵e̵6̵,̵s̵l̵o̵p̵e̵7̵]̵[̲s̲l̲o̲p̲e̲0̲,̲ ̲s̲l̲o̲p̲e̲1̲,̲ ̲s̲l̲o̲p̲e̲6̲,̲ ̲s̲l̲o̲p̲e̲7̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:54:34: warning: This simp argument is unused:
+  slope6
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵l̵o̵p̵e̵0̵,̵s̵l̵o̵p̵e̵1̵,̵s̵l̵o̵p̵e̵5̵,̵s̵l̵o̵p̵e̵6̵,̵s̵l̵o̵p̵e̵7̵]̵[̲s̲l̲o̲p̲e̲0̲,̲ ̲s̲l̲o̲p̲e̲1̲,̲ ̲s̲l̲o̲p̲e̲5̲,̲ ̲s̲l̲o̲p̲e̲7̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:54:41: warning: This simp argument is unused:
+  slope7
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵l̵o̵p̵e̵0̵,̵s̵l̵o̵p̵e̵1̵,̵s̵l̵o̵p̵e̵5̵,̵s̵l̵o̵p̵e̵6̵,̵s̵l̵o̵p̵e̵7̵]̵[̲s̲l̲o̲p̲e̲0̲,̲ ̲s̲l̲o̲p̲e̲1̲,̲ ̲s̲l̲o̲p̲e̲5̲,̲ ̲s̲l̲o̲p̲e̲6̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:57:25: warning: This simp argument is unused:
+  canceledCoefficient4
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:57:46: warning: This simp argument is unused:
+  canceledCoefficient6
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:58:4: warning: This simp argument is unused:
+  canceledCoefficient10
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:58:26: warning: This simp argument is unused:
+  canceledCoefficient11
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:59:25: warning: This simp argument is unused:
+  canceledDenominator4
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:59:46: warning: This simp argument is unused:
+  canceledDenominator6
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:60:4: warning: This simp argument is unused:
+  canceledDenominator10
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:60:26: warning: This simp argument is unused:
+  canceledDenominator11
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:61:15: warning: This simp argument is unused:
+  numerator4
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:61:26: warning: This simp argument is unused:
+  numerator6
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0, ̲numerator4, ̲numerator6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵10, ̲numerator11,
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient, ̲SecondSourceDirectVolume811.selfCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:61:37: warning: This simp argument is unused:
+  numerator10
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0, ̲numerator4, ̲numerator6, ̲numerator10̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵11̵,
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient, ̲SecondSourceDirectVolume811.selfCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:61:49: warning: This simp argument is unused:
+  numerator11
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0, ̲numerator4, ̲numerator6, ̲numerator10,n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient, ̲SecondSourceDirectVolume811.selfCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:63:52: warning: This simp argument is unused:
+  SecondSourceDirectVolume811.selfCoefficient
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0, ̲numerator4, ̲numerator6, ̲numerator10, ̲numerator11,
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:42:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:43:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:65:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleSecondEndpointCancel811.column0_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:68:32: warning: Variable name `hv` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:68:43: warning: Variable name `hN` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:78:4: warning: This simp argument is unused:
+  childScalar
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵M̵u̵l̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵c̵o̵r̵e̵,̵r̵e̵d̵u̵c̵e̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵M̵o̵v̵i̵n̵g̵P̵o̵l̵e̵B̵o̵r̵n̵C̵a̵n̵c̵e̵l̵e̵d̵M̵a̵t̵r̵i̵x̵8̵1̵1̵.̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵M̵a̵t̵r̵i̵x̵,̵d̵i̵r̵e̵c̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵i̵n̵c̵i̵d̵e̵n̵t̵M̵a̵t̵r̵i̵x̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵m̵i̵x̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵t̵o̵p̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵R̵a̵n̵k̵F̵o̵u̵r̵P̵r̵i̵m̵i̵t̵i̵v̵e̵8̵1̵1̵.̵t̵o̵p̵M̵u̵l̵t̵i̵p̵l̵i̵e̵r̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵h̵i̵l̵d̵S̵c̵a̵l̵a̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵5̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵7̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵8̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵9̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵2̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵3̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵4̵_̵z̵e̵r̵o̵,̵h̵e̵]̵[̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲M̲u̲l̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲c̲o̲r̲e̲,̲ ̲r̲e̲d̲u̲c̲e̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲M̲o̲v̲i̲n̲g̲P̲o̲l̲e̲B̲o̲r̲n̲C̲a̲n̲c̲e̲l̲e̲d̲M̲a̲t̲r̲i̲x̲8̲1̲1̲.̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲d̲i̲r̲e̲c̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲i̲n̲c̲i̲d̲e̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲m̲i̲x̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲t̲o̲p̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲R̲a̲n̲k̲F̲o̲u̲r̲P̲r̲i̲m̲i̲t̲i̲v̲e̲8̲1̲1̲.̲t̲o̲p̲M̲u̲l̲t̲i̲p̲l̲i̲e̲r̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲2̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲3̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲5̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲7̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲8̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲9̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲2̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲3̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲4̲_̲z̲e̲r̲o̲,̲ ̲h̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:83:34: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵]̵[̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:84:20: warning: This simp argument is unused:
+  slope1
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵l̵o̵p̵e̵0̵,̵s̵l̵o̵p̵e̵1̵,̵s̵l̵o̵p̵e̵5̵,̵s̵l̵o̵p̵e̵6̵,̵s̵l̵o̵p̵e̵7̵]̵[̲s̲l̲o̲p̲e̲0̲,̲ ̲s̲l̲o̲p̲e̲5̲,̲ ̲s̲l̲o̲p̲e̲6̲,̲ ̲s̲l̲o̲p̲e̲7̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:87:4: warning: This simp argument is unused:
+  canceledCoefficient0
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:87:46: warning: This simp argument is unused:
+  canceledCoefficient6
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:88:26: warning: This simp argument is unused:
+  canceledCoefficient11
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:89:4: warning: This simp argument is unused:
+  canceledDenominator0
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:89:46: warning: This simp argument is unused:
+  canceledDenominator6
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:90:26: warning: This simp argument is unused:
+  canceledDenominator11
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:91:4: warning: This simp argument is unused:
+  numerator0
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4, ̲numerator6, ̲numerator10, ̲numerator11,
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient, ̲SecondSourceDirectVolume811.selfCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:91:26: warning: This simp argument is unused:
+  numerator6
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0, ̲numerator4, ̲numerator6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵10, ̲numerator11,
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient, ̲SecondSourceDirectVolume811.selfCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:91:49: warning: This simp argument is unused:
+  numerator11
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0, ̲numerator4, ̲numerator6, ̲numerator10,n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient, ̲SecondSourceDirectVolume811.selfCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:93:52: warning: This simp argument is unused:
+  SecondSourceDirectVolume811.selfCoefficient
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0, ̲numerator4, ̲numerator6, ̲numerator10, ̲numerator11,
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:72:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:73:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:95:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleSecondEndpointCancel811.column4_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:98:32: warning: Variable name `hv` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:98:43: warning: Variable name `hN` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:108:4: warning: This simp argument is unused:
+  childScalar
+
+Hint: Omit it from the simp argument list.
+  simp [̵M̵a̵t̵r̵i̵x̵.̵v̵e̵c̵M̵u̵l̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵c̵o̵r̵e̵,̵r̵e̵d̵u̵c̵e̵d̵,̵
+  ̵ ̵ ̵ ̵ ̵K̵8̵1̵1̵C̵o̵l̵o̵r̵2̵M̵o̵v̵i̵n̵g̵P̵o̵l̵e̵B̵o̵r̵n̵C̵a̵n̵c̵e̵l̵e̵d̵M̵a̵t̵r̵i̵x̵8̵1̵1̵.̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵M̵a̵t̵r̵i̵x̵,̵d̵i̵r̵e̵c̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵i̵n̵c̵i̵d̵e̵n̵t̵M̵a̵t̵r̵i̵x̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵m̵i̵x̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵
+  ̵ ̵ ̵ ̵ ̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵t̵o̵p̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵R̵a̵n̵k̵F̵o̵u̵r̵P̵r̵i̵m̵i̵t̵i̵v̵e̵8̵1̵1̵.̵t̵o̵p̵M̵u̵l̵t̵i̵p̵l̵i̵e̵r̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵h̵i̵l̵d̵S̵c̵a̵l̵a̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵2̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵3̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵5̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵7̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵8̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵9̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵2̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵3̵_̵z̵e̵r̵o̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵4̵_̵z̵e̵r̵o̵,̵h̵e̵]̵[̲M̲a̲t̲r̲i̲x̲.̲v̲e̲c̲M̲u̲l̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲c̲o̲r̲e̲,̲ ̲r̲e̲d̲u̲c̲e̲d̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲C̲o̲l̲o̲r̲2̲M̲o̲v̲i̲n̲g̲P̲o̲l̲e̲B̲o̲r̲n̲C̲a̲n̲c̲e̲l̲e̲d̲M̲a̲t̲r̲i̲x̲8̲1̲1̲.̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲d̲i̲r̲e̲c̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲i̲n̲c̲i̲d̲e̲n̲t̲M̲a̲t̲r̲i̲x̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲m̲i̲x̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲
+  ̲ ̲ ̲ ̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲t̲o̲p̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲R̲a̲n̲k̲F̲o̲u̲r̲P̲r̲i̲m̲i̲t̲i̲v̲e̲8̲1̲1̲.̲t̲o̲p̲M̲u̲l̲t̲i̲p̲l̲i̲e̲r̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲2̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲3̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲5̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲7̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲8̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲9̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲2̲_̲z̲e̲r̲o̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲3̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲4̲_̲z̲e̲r̲o̲,̲ ̲h̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:113:34: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  simp only [̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵]̵[̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:114:20: warning: This simp argument is unused:
+  slope1
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵l̵o̵p̵e̵0̵,̵s̵l̵o̵p̵e̵1̵,̵s̵l̵o̵p̵e̵5̵,̵s̵l̵o̵p̵e̵6̵,̵s̵l̵o̵p̵e̵7̵]̵[̲s̲l̲o̲p̲e̲0̲,̲ ̲s̲l̲o̲p̲e̲5̲,̲ ̲s̲l̲o̲p̲e̲6̲,̲ ̲s̲l̲o̲p̲e̲7̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:114:34: warning: This simp argument is unused:
+  slope6
+
+Hint: Omit it from the simp argument list.
+  simp only [̵s̵l̵o̵p̵e̵0̵,̵s̵l̵o̵p̵e̵1̵,̵s̵l̵o̵p̵e̵5̵,̵s̵l̵o̵p̵e̵6̵,̵s̵l̵o̵p̵e̵7̵]̵[̲s̲l̲o̲p̲e̲0̲,̲ ̲s̲l̲o̲p̲e̲1̲,̲ ̲s̲l̲o̲p̲e̲5̲,̲ ̲s̲l̲o̲p̲e̲7̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:117:4: warning: This simp argument is unused:
+  canceledCoefficient0
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:117:25: warning: This simp argument is unused:
+  canceledCoefficient4
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:118:4: warning: This simp argument is unused:
+  canceledCoefficient10
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:119:4: warning: This simp argument is unused:
+  canceledDenominator0
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:119:25: warning: This simp argument is unused:
+  canceledDenominator4
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:120:4: warning: This simp argument is unused:
+  canceledDenominator10
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲ K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:121:4: warning: This simp argument is unused:
+  numerator0
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4, ̲numerator6, ̲numerator10, ̲numerator11,
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient, ̲SecondSourceDirectVolume811.selfCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:121:15: warning: This simp argument is unused:
+  numerator4
+
+Hint: Omit it from the simp argument list.
+  simp [̵f̵u̵t̵u̵r̵e̵P̵o̵i̵n̵t̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵1̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵5̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵c̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵N̵u̵m̵e̵r̵a̵t̵o̵r̵7̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵
+  ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵
+  ̵ ̵ ̵ ̵ ̵n̵u̵m̵e̵r̵a̵t̵o̵r̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵4̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵6̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵0̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵1̵1̵,̵[̲f̲u̲t̲u̲r̲e̲P̲o̲i̲n̲t̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲1̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲c̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲N̲u̲m̲e̲r̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲6̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲0̲,̲ ̲n̲u̲m̲e̲r̲a̲t̲o̲r̲1̲1̲,̲
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵c̵o̵n̵s̵t̵a̵n̵t̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵l̵u̵m̵e̵8̵1̵1̵.̵s̵e̵l̵f̵C̵o̵e̵f̵f̵i̵c̵i̵e̵n̵t̵]̵S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲c̲o̲n̲s̲t̲a̲n̲t̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲,̲ ̲S̲e̲c̲o̲n̲d̲S̲o̲u̲r̲c̲e̲D̲i̲r̲e̲c̲t̲V̲o̲l̲u̲m̲e̲8̲1̲1̲.̲s̲e̲l̲f̲C̲o̲e̲f̲f̲i̲c̲i̲e̲n̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:121:37: warning: This simp argument is unused:
+  numerator10
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0, ̲numerator4, ̲numerator6, ̲numerator10̵,̵n̵u̵m̵e̵r̵a̵t̵o̵r̵11̵,
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.constantCoefficient, ̲SecondSourceDirectVolume811.selfCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:123:4: warning: This simp argument is unused:
+  SecondSourceDirectVolume811.constantCoefficient
+
+Hint: Omit it from the simp argument list.
+  simp [futurePoint, ̲numerator, ̲coefficientNumerator0, ̲coefficientNumerator1, ̲coefficientNumerator5,
+      coefficientNumerator6, ̲coefficientNumerator7,
+  ̵  ̵ ̵ ̵canceledCoefficient0, ̲canceledCoefficient4,
+  ̲ ̲ ̲ ̲ ̲canceledCoefficient6,
+  ̵  ̵ ̵ ̵canceledCoefficient10, ̲canceledCoefficient11,
+  ̵  ̵ ̵ ̵canceledDenominator0,
+  ̲ ̲ ̲ ̲ ̲canceledDenominator4, ̲canceledDenominator6,
+  ̵  ̵ ̵ ̵canceledDenominator10, ̲canceledDenominator11,
+      numerator0, ̲numerator4, ̲numerator6, ̲numerator10, ̲numerator11,
+      K811Color2MovingPoleBornCanceledMatrix811.indexFactor,
+      SecondSourceDirectVolume811.c̵o̵n̵st̵a̵n̵t̵C̵o̵ef̵f̵i̵c̵i̵e̵n̵t̵,̵S̵e̵c̵o̵n̵d̵S̵o̵u̵r̵c̵e̵D̵i̵r̵e̵c̵t̵V̵o̵lu̵m̵e̵8̵1̵1̵.̵s̵e̵l̵fCoefficient]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:102:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:103:60: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleSecondEndpointCancel811.lean:125:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleSecondEndpointCancel811.column6_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondEndpointCancel811.endpoint_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondEndpointCancel811.actual_residue_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondEndpointCancel811.actual_core_division_no_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondEndpointCancel811.actual_head_without_positive_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -10838,3 +10838,27 @@ Guarded endpoint_zeros_gate3 compiled with standard axioms only. Gate2 needed
 qualification of the two distinct coefficientMatrix definitions. No color
 checks. Do not claim full residue cancellation until columns 0,4,6 are proved;
 W2, closure, Ann and full minimality remain open.
+
+## Kernel closes all endpoint residues and removes physical head positive pole
+
+K811Color2MovingPoleSecondEndpointCancel811 proves the three remaining
+columns 0,4,6 cancel, directly from the original future-row and canceled core
+coefficients. endpoint_zero combines them with core_endpoint_sparse and
+proves futureRow vecMul core(v,N,v^2*N^2)=0. actual_residue_zero then closes
+all eleven residueRow entries on the actual lattice. No external calculation
+or source-vanishing premise enters these theorems.
+
+actual_core_division_no_pole removes the explicit positive-pole term from
+the five-shape division. actual_raised_factor_ne supplies the scaling guard;
+actual_head_without_positive_pole restores that scaling in the actual head
+contraction. Its formula has no normalizationPoint-Y denominator. It still
+contains the inverse of raisedFactor, whose mixed-pole factor requires
+integration with the existing shape chart; this is not yet a source1319 row.
+The other tail, finite boundaries, and second-created prefix still require
+their final fixed-layout assembly. W2/closure/Ann/full minimality remain open.
+
+Guarded endpoint_cancel_gate5 compiled all results, standard axioms only.
+Repairs qualified slope, rewrote only present slope identities, and applied
+the quotient identity before its numerator chart rewrite. No Jones color
+checks or new search. This replaces the untrusted all-zero residue evidence
+with actual kernel proofs, including color zero and the terminal index.
