@@ -1,0 +1,90 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.299acdbd-a203-4892-9689-33c158d00a26.status.json
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:11:14: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:11:16: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:11:18: warning: Variable name `X` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:11:20: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:12:14: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:12:16: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:12:18: warning: Variable name `X` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:12:20: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:13:20: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:14:14: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:14:16: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:14:20: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:15:16: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:15:20: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:16:16: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean:16:20: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'JonesRec.Skein.K811Color2FirstAxisSavedBasis811.saved_basis_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisSavedBasis811.actual_saved_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2FirstAxisSavedBasis811.actual_saved_basis_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

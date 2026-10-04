@@ -1,0 +1,25 @@
+{
+  "schema": "811.w1.saved.e0.literal.binding.v1",
+  "inputs": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_physical_e0_pullback_char0_recipe.json",
+      "sha256": "2a4a41326cd5c818d0a5349861be2ad3ca4d738de9db27e07d4fdca7de4dd6ff",
+      "bytes": 229753
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset1.sobj",
+      "sha256": "f6d33c930374edc3c02e45a78c8b12c03221aa7b5d99c2b0dff289cc08430165",
+      "bytes": 125991
+    }
+  ],
+  "coefficient_field": "QQ(v,N)",
+  "coordinates_checked": 1319,
+  "nonzero": 301,
+  "exact_coefficient_binding": true,
+  "semantic_endpoint": "JonesRec.Skein.K811E0WholeLiteralActual811.actual_next_jones_saved_e0",
+  "producer_sha256": "76b6be842fdf5031ed1856c23312a3511440ac3dde4a2711f8bf2415b3f69138",
+  "new_physical_row_computed": false,
+  "jones_colors_evaluated": false,
+  "kernel_coefficient_replay": false,
+  "ann_all_proved": false
+}

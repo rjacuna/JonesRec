@@ -1,0 +1,33 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4f4ba313-99d3-45f0-8463-6faf02d207b3.status.json
+{"stage": "color174_source_binding_complete", "seconds": 9.906452583003556, "rows": 174, "core_rows": 87, "core_nonzeros": 1885, "nonzero_blocks_checked": 1885, "block_entries_checked": 7540, "zero_blocks_checked_by_original_support": 5684, "leaf": "actual color [[R,R],[0,1]]", "row_order": "original quotient130,lower32,terminal12", "source_immutable": true, "ann_all_proved": false, "matrix_role": "actual color174"}
+{"stage": "tensor174_source_binding_complete", "seconds": 12.100393583008554, "rows": 174, "core_rows": 87, "core_nonzeros": 971, "nonzero_blocks_checked": 971, "block_entries_checked": 3884, "zero_blocks_checked_by_original_support": 6598, "leaf": "actual normalized [[R,S],[0,1]]", "row_order": "original quotient130,lower32,terminal12", "source_immutable": true, "ann_all_proved": false}
+{"stage": "color174_action_begin", "rows": 174, "core_rows": 87, "seconds": 1.45800004247576e-06}
+{"stage": "color174_matrix_bound", "rows": 174, "core_rows": 87, "seconds": 0.0022769999923184514}
+{"stage": "color174_row_bound", "rows": 174, "core_rows": 87, "seconds": 11.28670849998889}
+{"stage": "color174_core_products", "rows": 174, "core_rows": 87, "seconds": 3478.8882499159954}
+{"stage": "color174_consuming_restore_begin", "rows": 174, "core_rows": 87, "seconds": 3478.9308332079963}
+{"stage": "color174_leaf_products", "rows": 174, "core_rows": 87, "seconds": 3575.1161752909975}
+{"stage": "color174_row_restored", "rows": 174, "core_rows": 87, "seconds": 3575.1162430409895}
+{"stage": "color_stage_save_begin", "seconds": 3650.2214350410068}
+{"stage": "color_stage_save_complete", "seconds": 3764.805190833009, "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset9_color_stage_sharded"}
+{"stage": "tensor174_action_begin", "rows": 174, "core_rows": 87, "seconds": 2.0000006770715117e-06}
+{"stage": "tensor174_matrix_bound", "rows": 174, "core_rows": 87, "seconds": 0.0002818750072037801}
+{"stage": "tensor174_row_bound", "rows": 174, "core_rows": 87, "seconds": 3.887881250004284}
+{"stage": "tensor174_core_products", "rows": 174, "core_rows": 87, "seconds": 890.6734237080091}
+{"stage": "tensor174_consuming_restore_begin", "rows": 174, "core_rows": 87, "seconds": 890.690877208006}
+{"stage": "tensor174_leaf_products", "rows": 174, "core_rows": 87, "seconds": 940.7003853330098}
+{"stage": "tensor174_row_restored", "rows": 174, "core_rows": 87, "seconds": 940.7004528329999}
+{"stage": "tensor174_action_begin", "rows": 174, "core_rows": 87, "seconds": 1.0410003596916795e-06}
+{"stage": "tensor174_matrix_bound", "rows": 174, "core_rows": 87, "seconds": 5.8416000683791935e-05}
+{"stage": "tensor174_row_bound", "rows": 174, "core_rows": 87, "seconds": 2.8753108750097454}
+{"stage": "tensor174_core_products", "rows": 174, "core_rows": 87, "seconds": 174.3189910830115}
+{"stage": "tensor174_consuming_restore_begin", "rows": 174, "core_rows": 87, "seconds": 174.3300105829985}
+{"stage": "tensor174_leaf_products", "rows": 174, "core_rows": 87, "seconds": 187.76322191600048}
+{"stage": "tensor174_row_restored", "rows": 174, "core_rows": 87, "seconds": 187.76327741600107}
+{"stage": "tensor174_action_begin", "rows": 174, "core_rows": 87, "seconds": 9.170034900307655e-07}
+{"stage": "tensor174_matrix_bound", "rows": 174, "core_rows": 87, "seconds": 5.699999746866524e-05}
+{"stage": "tensor174_row_bound", "rows": 174, "core_rows": 87, "seconds": 7.577846333006164}
+{"stage": "tensor174_core_products", "rows": 174, "core_rows": 87, "seconds": 1131.5621026669978}
+{"stage": "tensor174_consuming_restore_begin", "rows": 174, "core_rows": 87, "seconds": 1131.5929170000018}
+{"stage": "tensor174_leaf_products", "rows": 174, "core_rows": 87, "seconds": 1197.478947124997}
+{"stage": "tensor174_row_restored", "rows": 174, "core_rows": 87, "seconds": 1197.4790114170028}

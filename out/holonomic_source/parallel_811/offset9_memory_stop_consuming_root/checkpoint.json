@@ -1,0 +1,35 @@
+{
+  "schema": "811.offset9.changed.memory.stop.root.v1",
+  "session_id": 85965,
+  "guard_token": "4f4ba313-99d3-45f0-8463-6faf02d207b3",
+  "exit_code": 86,
+  "reason": "family_memory_limit",
+  "peak_footprint_bytes": 6488463672,
+  "max_bytes": 6442450944,
+  "additional_swap_bytes": 0,
+  "artifacts": [
+    {
+      "original": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4f4ba313-99d3-45f0-8463-6faf02d207b3.status.json",
+      "preserved_path": "out/holonomic_source/parallel_811/offset9_memory_stop_consuming_root/memory_guard.jsonl.4f4ba313-99d3-45f0-8463-6faf02d207b3.status.json",
+      "bytes": 491,
+      "sha256": "58c761c00ce969b0c49a61df1fdc9323f239347ab8f768bd2b5becdc7657ba48"
+    },
+    {
+      "original": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset9_build_consuming_checkpointed_49e37a55b7b69193.log",
+      "preserved_path": "out/holonomic_source/parallel_811/offset9_memory_stop_consuming_root/actual_raw9_physical_pullback_char0_offset9_build_consuming_checkpointed_49e37a55b7b69193.log",
+      "bytes": 4012,
+      "sha256": "8065e60888428e49ce2159eb4f737e7938b51013557ef4050ddf246973bccb5b"
+    }
+  ],
+  "color_checkpoint": {
+    "path": "out/holonomic_source/parallel_811/actual_raw9_physical_pullback_char0_offset9_color_stage_sharded/manifest.json",
+    "sha256": "77570ffcf3e62c32146b75c3a0fc0eca3fbc54582901b91afb1e33e01c630d2c",
+    "root_receipt": "out/holonomic_source/parallel_811/offset9_color_stage_root_checkpoint.json",
+    "unchanged_shards_not_reaudited": true
+  },
+  "third_checkpoint_present": false,
+  "full_W9_produced": false,
+  "unchanged_retry_admitted": false,
+  "ann_all_proved": false,
+  "future_recovery": "Preserve color checkpoint; change later reduction/combination representation before another guarded attempt."
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "811.saved.source.algebra.repair.pending.v1",
+  "source": "lean/JonesRec/Skein/K811Color2FirstAxisSavedIncident811.lean",
+  "sha256": "f076e8ce093278627f44960a0ae9c9d9897007281f89d70f7fab5051abb63314",
+  "bytes": 21087,
+  "log": "/tmp/811_saved_incident_gate3_f076e8ce09327862.log",
+  "kernel_checked": false,
+  "whole_W2_readout_proved": false,
+  "ann_all_proved": false,
+  "session_id": 86837,
+  "exit_code": 1,
+  "reason": "constant branches close before ring; default simp normalizes uncancelled fraction inverses"
+}

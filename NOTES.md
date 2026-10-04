@@ -8954,3 +8954,55 @@ and a72b5cc21368aaa18a490a5ef3b72d6cea70fff882cd8c1489c8f7250762982c.
 Both remain unaccepted and outside the umbrella. Older pending manifests and
 draft pins are historical, not acceptance of these changed inputs. Versions
 remain Lean1.34.0/solver1.33.0.
+
+### Independent proof-effort audit and actual failures (2026-10-04)
+
+The user requested a fresh expert audit of whether every attempted step advances
+the proof. Report: out/holonomic_source/parallel_811/proof_effort_independent_expert/REVIEW.md.
+The reviewer independently checked current source/olean/receipt hashes and actual
+guard exits. Verdict: the universal claim is false; accepted work is substantial,
+but historical detours and repeated limited checks did not discharge the decisive
+obligations. Eight concrete final annihilation leaves remain admitted, and full
+minimality still needs SysFacts.divs and the remaining order aggregates. Follow
+actual incident binding -> moving-pole consumer -> whole W2 with true faces;
+continue the fixed A0 terminal divisibility lane independently. No new modular
+rank probes, equivalent final interfaces, full inverses or color campaigns.
+
+The changed W9 attempt is TERMINAL, exit86: token
+4f4ba313-99d3-45f0-8463-6faf02d207b3, peak6488463672 bytes above the default
+6442450944 cap, zero additional swap. Its completed color checkpoint is preserved;
+three third-source actions/restorations finished, but no third save or full W9
+receipt exists. Failure evidence is in offset9_memory_stop_consuming_root.
+Do not repeat the same job or raise its cap. A future attempt must consume the
+retained color stage and change the later reduction/combination representation.
+
+The changed saved-source gate2 jobs actually ran and FAILED with exit1: basis
+session72378, incident session32059. Neither produced an olean, and their printed
+endpoints contain sorryAx. Sources/exporters/logs/statuses are preserved under
+out/qholo/811_saved_source_algebra_failure_root/gate2. W1/E0 exact comparison
+passed all1319 QQ(v,N) coordinates,301 nonzero, but explicitly remains external
+coefficient provenance, not kernel replay or Ann. Its comparison should not be
+rerun unchanged while repairing Lean.
+
+Basis repair3 proves retained/self inverse shapes and the square by structured
+field identities, removing needless denominator guards from the generic alias.
+Its guarded kernel check session95111 exits0; token299acdbd-a203-4892-9689-33c158d00a26.
+All three endpoints use only propext/Classical.choice/Quot.sound. Accepted source
+hash f00d375f791e0090e7814fee5e43c0a4448e68adb631df57c7d8e531b08a9cad;
+receipt out/qholo/811_saved_source_algebra_repair_root/gate3/basis.accepted.json.
+This binds every saved basis row to its actual weighted source. It is not whole W2.
+
+Incident repair3 still failed: constants closed before the trailing ring, and
+fraction normalization left uncancelled polynomial inverses. Repair4 corrected
+the constants but dsimp also failed and produced internal simplifier diagnostics.
+Both terminal failed attempts are preserved; they are not proofs. The next
+changed proof uses an explicit triple-fraction cross multiplication with separate
+nonzero denominators and a polynomial ring identity, instead of repeatedly
+normalizing rational expressions. The literal matrix and actual domain are unchanged.
+Products likewise reduce factorValue vector lookups before polynomial equality,
+with guarded tactic sequencing on already-closed constant branches.
+
+All product/state/readout consumers remain outside the umbrella pending kernel
+checks. The accepted basis and A0 prefix6 are being integrated, using the frozen
+226-source inventory; prefix6 is capped residues only, not terminal pi^6 division.
+Versions remain Lean1.34.0/solver1.33.0; no maturity milestone is claimed.
