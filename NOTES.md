@@ -8318,3 +8318,19 @@ Actual minimality exclusions stand at25/87. Full symbolic target closure,
 its actual source relations/guards, AnnAll, and whole minimality remain
 open. Lean1.34.0 / solver1.33.0 unchanged. These are checked local advances,
 not evidence that finite samples alone imply annihilation.
+
+Unit17 and Unit18 actual column17 are kernel-checked with standard axioms,
+including literal source fraction bindings and complete shared-recipe
+identities. Unit17 now20/22 columns;19 and21 remain. Root audited51 pins
+across5 source receipts. Column21 support/assembly, three denominator
+identities, numerator and fraction identity pass. Its nonzero denominator
+follows from checked D15=v^4*N^2*D21; actual source bindings remain open.
+The failed support draft omitted the syntactic (-0) factor at row1; its
+source/log are retained and the corrected zero proof passes.
+
+Actual next-Jones readout is now connected to source1319 plus the genuine
+born/corner contribution, for arbitrary frame/future profiles (their row
+coefficients vanish). No source-zero or Ann premise is used. Root audited
+2949 pins across35 receipts with no mismatch. Combined umbrella passes
+under guardd4d858cc. This is offset1 transport, not whole target closure
+or AnnAll. Versions unchanged; concrete color checks still deferred.

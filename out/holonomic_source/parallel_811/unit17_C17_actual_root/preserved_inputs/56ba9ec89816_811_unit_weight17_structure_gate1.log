@@ -1,0 +1,20 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d1cb29ce-9490-4111-a26e-d7a796d3c467.status.json
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Structure811.canonical117' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Structure811.canonical1117' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/ThirdSourceTensorUnitWeight17Structure811.lean:25:39: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵o̵r̵e̵W̵e̵i̵g̵h̵t̵,̵c̵o̵r̵e̵P̵r̵o̵d̵u̵c̵t̵,̵h̵r̵,̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵]̵[̲c̲o̲r̲e̲W̲e̲i̲g̲h̲t̲,̲ ̲c̲o̲r̲e̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲h̲r̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Structure811.canonical1717' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnitWeight17Structure811.same_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

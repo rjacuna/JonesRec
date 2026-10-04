@@ -1,0 +1,21 @@
+JonesRec/Holonomic/ThirdSourceTensorUnit17Column21Support811.lean:17:65: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/ThirdSourceTensorUnit17Column21Support811.lean:17:65: warning: 'change (_ * (0 : K)) * _ - 0 = 0' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/ThirdSourceTensorUnit17Column21Support811.lean:25:31: error: 'change' tactic failed, pattern
+  ?m.1257 * 0 * ?m.1261 - 0 = 0
+is not definitionally equal to target
+  coreWeight 1 v N Y Z (zeroRows ((fun i => i) ⟨0, ⋯⟩)) 21 = 0
+JonesRec/Holonomic/ThirdSourceTensorUnit17Column21Support811.lean:20:8: error: (kernel) declaration has metavariables 'JonesRec.Holonomic.ThirdSourceTensorUnit17Column21Support811.zero_tail'
+'JonesRec.Holonomic.ThirdSourceTensorUnit17Column21Support811.selected_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit17Column21Support811.linear_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.ThirdSourceTensorUnit17Column21Support811.zero_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ zero_tail]

@@ -1,0 +1,6 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.43e280e2-b465-41c4-b595-212be7059997.status.json
+'JonesRec.Skein.K811PhysicalInteriorActual44.moment_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Skein.K811PhysicalInteriorActual44.flux_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Skein.K811PhysicalInteriorActual44.actual_interior44' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
