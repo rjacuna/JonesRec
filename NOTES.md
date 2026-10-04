@@ -9796,3 +9796,13 @@ contraction. Guarded complete_gate1 and complete_umbrella_gate1 exit0; all four
 endpoints standard axioms only. Full coverage now20/44 across six classes
 00/02/04/06/08/24. Eleven classes, twelve terminal balances, whole W2 and
 symbolic target closure remain; Ann/minimality open. Colors deferred, versions unchanged.
+
+
+### Class10 complete quotient contraction bound
+
+PhysicalSecondClass10QuotientBinding811 identifies the two original quotient
+leaves and shapes and proves their sum equals the full saved130 moment
+contraction at column10. Guarded quotient_gate1 exits0, standard axioms only,
+no Ann or regularity premise. Primitive/matrix terms and complete class10
+balance remain; standalone checked, not umbrella integrated. Coverage stays
+20/44. W2/closure/Ann/minimality open; colors deferred, versions unchanged.
