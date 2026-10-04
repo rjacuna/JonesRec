@@ -10526,3 +10526,27 @@ accepted proof evidence. The canceled terminal expression must still be
 contracted with the actual terminal born source and its remaining guards
 bound; full W2, closure, Ann and minimality are not yet proved. Versions
 unchanged and Jones color checks remain deferred.
+
+## Actual future-pole finite reduction with both endpoint terms
+
+K811Color2MovingPoleBornFutureReduction811 now binds the canceled raised
+row to the actual strict-index originalMomentK11 action. It consumes the
+existing TargetClosureBornPrimitive811.actual_primitive_relation (no new
+generic telescope) to prove actual_finite_relation on the actual born3Source.
+actual_future_reduction rewrites the future-pole sum as a remaining rational
+row sum plus the literal lower flux minus the canceled raised terminal row.
+Both faces survive; no source identity or endpoint vanishing is assumed.
+This includes color zero.
+
+actual_divided_node also proves that the common nodeD factor cancels the
+shifted future denominator, including the actual terminal index. The new
+raisedFactor has no Y-dependent future-pole denominator. It remains to
+assemble this simplification across the full row, reduce the remaining
+rational shapes and bind the resulting rows into the fixed source readout.
+The rank-four lower-source sum is still separate. These statements are not
+full W2, closure, Ann or minimality.
+
+Guarded module gate3 and umbrella_gate1 passed, standard printed axioms only.
+Gate2 needed explicit arguments and neg_mul normalization for the scalar
+cancellation application; repaired. No searches or Jones color checks.
+Versions unchanged.
