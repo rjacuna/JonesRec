@@ -10294,3 +10294,28 @@ compression of the explicit old-color weighted summands into the fixed
 moment layout, reduction of born coordinate1 on the old second-index box,
 and binding the full saved W2. Ann/minimality remain open; no colors checked,
 no producer experiments or raised limits, versions unchanged.
+
+
+### Moving-pole born coordinate1 reduced and coupled coordinate2 identified
+
+K811Color2MovingPoleBornColor811.actual_born_color proves the actual color
+shift of born3Source coordinate1 on k2<=n using edge_color, the two channel
+source_n_succ identities, the proved created prefix and outsideColorRatio.
+Its RHS is an explicit sum of old-color channel-state components plus the
+existing born3Source coordinate10 child. actual_complete_box consumes it:
+no next-color born source remains in the complete weighted-box readout.
+The old weighted summands are still not compressed into the fixed moments.
+
+actual_coupled_pole identifies the first-index pole moment with actual
+coupled174 coordinate2: originalKeep130 row2 is ambient column4, namely
+retained source44 coordinate(1,0) with constant second-axis shape.
+actual_coupled_box binds the full moving-pole physical box exactly to the
+sum of actualCoupled174 at next color, coordinate2. Thus these boundary
+reductions are tied to the concrete C174 source transport target.
+
+Guarded weighted_born_color_gate6 and umbrella_gate2 passed with standard
+axioms only. Earlier attempts needed the BirthStratumPrimitive namespace,
+explicit edgeColorRatio unfolding and normalization of the constant shape
+1/1; no failed proof was accepted. autoImplicit false enabled in the new
+module. Fixed-moment compression and saved W2, closure, Ann/minimality
+remain open. Versions unchanged; color checks deferred; no experiments.
