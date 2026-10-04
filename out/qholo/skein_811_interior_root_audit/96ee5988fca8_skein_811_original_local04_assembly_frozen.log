@@ -1,0 +1,47 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.bf272ef5-77ab-4808-9c4f-b23b547a21b8.status.json
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondLocal04Assembly811.lean:11:37: warning: Variable name `h` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/PhysicalSecondLocal04Assembly811.lean:15:37: warning: Variable name `h` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.common_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.original_signed_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.literal_coefficient_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.node0_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.node1_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.node2_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.node3_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.node4_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.node5_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.node6_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.node7_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondLocal04Assembly811.node8_reduced' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

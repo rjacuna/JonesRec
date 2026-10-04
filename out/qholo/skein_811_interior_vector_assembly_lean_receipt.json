@@ -1,0 +1,45 @@
+{
+  "schema": "811.actual.interior.source44.grouping.kernel.receipt.v1",
+  "source": {
+    "path": "lean/JonesRec/Skein/K811PhysicalInteriorVectorAssembly.lean",
+    "sha256": "696347e72e5ea02db482e843d06dbf5a6abf839a6d47ea70e134944e4196fd1e",
+    "bytes": 20408
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorVectorAssembly.olean",
+    "sha256": "e79f8e14098fa3241556ce5c7ed5690800a8bd50f3d69783bc75fc7bddfaa924",
+    "bytes": 4077000
+  },
+  "log": {
+    "path": "/tmp/skein_811_interior_vector_assembly_repair2.log",
+    "sha256": "1130ac14dd14071eb9a7b4714dcb993da2a247a8cc88ed3a917b9587cf4894b9",
+    "bytes": 420
+  },
+  "guard_status": {
+    "path": "out/memory_guard.jsonl.1400a052-f17a-4caf-b3da-84a74e57eeaa.status.json",
+    "sha256": "c0f97023f4781df94ec8c19fcc5875f8f7f6a3f95249257c03f011506479e011",
+    "bytes": 269
+  },
+  "producer": {
+    "path": "aj/bench/skein_811_interior_vector_assembly.py",
+    "sha256": "b53c895fc5ca04a3d98e852103762a9d2c10aa1d8156304e77d76840c3257cef",
+    "bytes": 2146
+  },
+  "prerequisite_receipt": {
+    "path": "out/qholo/skein_811_all17_interior_source_classes_lean_receipt.json",
+    "sha256": "dd83d838b9c99d4942b42a9cec205120a6f78e439837e73a7c3acd28e87f4ad9",
+    "bytes": 17891
+  },
+  "exit_code": 0,
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "source44_residual_zero_proved": true,
+  "true_matrix_column_binding_complete": false,
+  "full_interior44_assembled": false,
+  "terminal_source_contractions_complete": false,
+  "ann_all_proved": false,
+  "failed_drafts_preserved": [
+    "/tmp/skein_811_interior_vector_assembly.log",
+    "/tmp/skein_811_interior_vector_assembly_repair1.log"
+  ]
+}

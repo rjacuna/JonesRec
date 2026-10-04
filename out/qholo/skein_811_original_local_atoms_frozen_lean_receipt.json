@@ -1,0 +1,29 @@
+{
+  "schema": "811.original.local.atoms.frozen.kernel.receipt.v1",
+  "source": {
+    "path": "lean/JonesRec/Holonomic/PhysicalSecondLocalAtoms811.lean",
+    "sha256": "c6fed192c64cddf2103cf74d5d89f35985d251eef6ae8d284765d1d3b6516aaa",
+    "bytes": 2400
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/PhysicalSecondLocalAtoms811.olean",
+    "sha256": "b542cd54b33b6cdb3705aa630698fa22829fdc7259d28271e9a9d3378b2642a2",
+    "bytes": 245472
+  },
+  "log": {
+    "path": "/tmp/skein_811_local_atoms_frozen.log",
+    "sha256": "2be6a189b636838a53e868cc01732aa546cab21e6277714132f347c4a9ffb35c",
+    "bytes": 9281
+  },
+  "guard_status": {
+    "path": "out/memory_guard.jsonl.becb410c-96a1-447f-a50b-b4858ee5d8b8.status.json",
+    "sha256": "99683c300cb7a80c94c272e162d3dedd9136782f6203ec94a3cdfc6d63a614b1",
+    "bytes": 268
+  },
+  "exit_code": 0,
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "source_unchanged": true,
+  "standalone_generator_not_found": true,
+  "ann_all_proved": false
+}

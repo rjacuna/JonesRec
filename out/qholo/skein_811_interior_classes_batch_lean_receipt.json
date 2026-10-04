@@ -1,0 +1,375 @@
+{
+  "schema": "811.actual.interior.source.classes.kernel.receipt.v1",
+  "modules": [
+    {
+      "module": "K811PhysicalInteriorClass04",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass04.lean",
+        "sha256": "e41f8b122f5f6a3277dc6797f7759c93fe2026943f3c2bd4fbae5c60151c0bc9",
+        "bytes": 1765
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass04.olean",
+        "sha256": "616c8f772a208416919046406fa24c06946f3daa4ed2dfce938a1bf3a74d592a",
+        "bytes": 135816
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class04.log",
+        "sha256": "1cdbbbc05c8836b5e0631db1d52b1d602bef08cb99fba15d00127523e6d50196",
+        "bytes": 19353
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.3bb8f77c-b76c-4c12-be70-52a639d5bc3c.status.json",
+        "sha256": "aa4ecca71ce6a91ede443c2ca43a86db56f5780832bee8b0f81486faa754ff40",
+        "bytes": 267
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass06",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass06.lean",
+        "sha256": "3b8b4ab61f60eefc9a73aec4d7d8bedc04bc2c9b2e0357abba2751e107aeb678",
+        "bytes": 3748
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass06.olean",
+        "sha256": "36fd2b6623505e537942ffc454f2008c59cb1217b3d35cdfb7ff7f7becffca55",
+        "bytes": 271816
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class06.log",
+        "sha256": "08301e42368cba745c41c834277b90503fdfbcf55de8c759a68a794d8cdcde0c",
+        "bytes": 112091
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.1fd8f47d-329d-4201-b695-99aeb533c3df.status.json",
+        "sha256": "5cf8d0d893115198909ae9f80210555bf11fde80f53b5b667c901bfd05a5aa9c",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass08",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass08.lean",
+        "sha256": "aeacefc74b2e8bf7d902da48ad3240543d5224282af684a424d66565534a1150",
+        "bytes": 3207
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass08.olean",
+        "sha256": "c78d5ba83c49c8c01177053377a9a67b04d92d5a01de7ea0b9bb9fb36a51892b",
+        "bytes": 223984
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class08.log",
+        "sha256": "262416f193ba25e56f4f2f4a7462b3ab81519e5a8fced39272d7018b1d0ad7d6",
+        "bytes": 76001
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.d844887a-c633-4d69-b7ce-b4e1dada2d74.status.json",
+        "sha256": "c560567c10e243544bedaa9b7386c2337eac28d1d16740ab4b5a4813707b3568",
+        "bytes": 269
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass10",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass10.lean",
+        "sha256": "be020f4d62a215c8bb16097e871890aa70b9eeb6816d9e7321ca759e44181948",
+        "bytes": 5052
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass10.olean",
+        "sha256": "b7eaaa260ef1739890e3a714ff30a85d1e2713ba2e02bf67e5700b61356fa781",
+        "bytes": 499088
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class10.log",
+        "sha256": "148395d016748296244a4ca7060e1f68f63ec4a50cc9c87550226034cf27ef97",
+        "bytes": 325181
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.eeaeba0d-ced9-443f-8433-a1ec099c1325.status.json",
+        "sha256": "a90666d1d508d81417bb93468da78e04a04ae784f56a9ffd2b8bba36c6acb6cc",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass12",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass12.lean",
+        "sha256": "8e41cb122deb6a2985ca600de36f0e0e663c4f39218755668e8d75e20ffb2eb2",
+        "bytes": 3206
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass12.olean",
+        "sha256": "e1db43cf559ecc6868156348d2d8adeee431860650596dca5d0d0bd8aee0d01b",
+        "bytes": 223864
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class12.log",
+        "sha256": "b3bb50c3d1b27b03774fd6f5d4e0d370feed650176edd7615447291f5c1b3795",
+        "bytes": 75904
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.9c021305-eb1b-4dd9-958e-ab13d23afe3d.status.json",
+        "sha256": "b47c64fa7d415204dae49de920b85bab26955b4ad262f81a069947ade016b585",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass14",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass14.lean",
+        "sha256": "53d8eba7f0234fdac2d6cc75e5f6ed7a3ffab58763f77c099752ac8b38b4a03a",
+        "bytes": 5052
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass14.olean",
+        "sha256": "f814239dd62a1cc1e4fc9f12ebf7f8d5c879dbe8bc18744fbe41d36ba309b1c6",
+        "bytes": 481816
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class14.log",
+        "sha256": "3ed8387460634adfebe377ef9e764b4ad33db3788605e83822b38e883296b5a0",
+        "bytes": 307931
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.467b4f30-60fa-4e2d-8e84-64b12e0ee7eb.status.json",
+        "sha256": "cec80098d64cda911293dc055c1b4a848167bb999f86c97821472f7cf5d92c7c",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass18",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass18.lean",
+        "sha256": "b846c80d813e07d5535a4dffd9b0d15bba024178de73c97adf089627f0e15c11",
+        "bytes": 4784
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass18.olean",
+        "sha256": "8797f60dd800550c1fab23fb02be27a5b2edbb16af5a9bb2b51fdf521e2a5948",
+        "bytes": 405016
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class18.log",
+        "sha256": "50ae7ab35938cc8dfef0f3eebea687b19b672fc3ade43d6618652f1caf7415a4",
+        "bytes": 223860
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.ceb876b3-6d2e-41dd-83cd-d85aabf46f9e.status.json",
+        "sha256": "25ff835ef330c559c8210b4ffb1fbc9e4981f1669682181a3f3fce345fca65bb",
+        "bytes": 266
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass22",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass22.lean",
+        "sha256": "db8fb6ef9b9302e32ef3bf9859cff37eb987935e3fd6b630f0979254cd99c521",
+        "bytes": 3748
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass22.olean",
+        "sha256": "2342847ba1c04d2f87d9cf906b2e6dc5d7bfd0a7204d0cfa938dd34eb6382c91",
+        "bytes": 271840
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class22.log",
+        "sha256": "9ecd88fe5425db7a12931196f57b0b3c7e11384fecb1fe9ee58699cc808024c5",
+        "bytes": 112076
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.e44c906e-b77f-4bd9-b0a5-05c08b5e6c70.status.json",
+        "sha256": "981af52b6a93c036e9c9bf734a527a8bc8105b520fb65f00a98f78525e2b1996",
+        "bytes": 267
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass24",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass24.lean",
+        "sha256": "84c44d4f053bd3401a7099c8978f18db3f9b1d572847c40b3f1d63ed88518161",
+        "bytes": 1348
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass24.olean",
+        "sha256": "814475aac0a2cf837d437ca8b2145e3b28d6f7fd4b9645c3171bbc1bf4f27866",
+        "bytes": 101536
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class24.log",
+        "sha256": "d4b81d1f852ae0bbe3893558c46fc133e61fa1bc166c2f18381d7e05876c5b10",
+        "bytes": 19638
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.ac28c95f-5732-4d1c-b8ee-fd1206d6c628.status.json",
+        "sha256": "75d469f36e1a2fd21de1485aa66ec6d307299a45cb6dd4797da1d111ef60a4c1",
+        "bytes": 267
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass26",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean",
+        "sha256": "4440fe06a5d07eebafca58697cbf0b0ed0b29786708aefbf21b3acfb2957895e",
+        "bytes": 4084
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass26.olean",
+        "sha256": "13ddd9573afd3cdb587df877c90c41dac086ba468b07b355795c16c631fb6a3b",
+        "bytes": 317128
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class26.log",
+        "sha256": "28b7c85156226a4b3bea1bfdb5ba66f7facbc56db908b937ebceeb0e32b3b9e9",
+        "bytes": 158144
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.ed4b7577-fc42-4095-9286-e02909d4ddf4.status.json",
+        "sha256": "231af945c9e197cb87e41a93ceb1e2df7631b910484d1f94e6f7630b1ada2d03",
+        "bytes": 267
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass30",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass30.lean",
+        "sha256": "034998e21b9c19c3f4da7db57cbe597ad403a8eff31a6ddb9d9e5ea22d9f2f85",
+        "bytes": 6089
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass30.olean",
+        "sha256": "bc1b2db21863467f973c0d5f75972fa5c07fe30efdf8adee6da7a882e8641243",
+        "bytes": 632576
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class30.log",
+        "sha256": "384f332027931d165b30a95de9e4967abf6a5725c498c43f56cc1d33c08eb7fc",
+        "bytes": 437731
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.c91f8492-1278-470b-a2b4-f471d9d8705f.status.json",
+        "sha256": "c8af43ad0ff3b7307440b2c7238bd64f3a7786d9e01deca06d49ddc6d485a118",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass34",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass34.lean",
+        "sha256": "a584deb2fba808172a607deff7c72f188dc59dbb6327ca60d8f5c0803adcf389",
+        "bytes": 5052
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass34.olean",
+        "sha256": "972510f27193a1028e0ddd443ee8faa7c8ae35eb00334c885fada796236fa42d",
+        "bytes": 481824
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class34.log",
+        "sha256": "4238d8e2095fd0f3acb8f40e7ef8813bb540cd965fe219c74da80999c4c17bf6",
+        "bytes": 307936
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.9282be11-fb66-4741-abbd-b445eb0d2739.status.json",
+        "sha256": "bf42682cc181587be43f521a2ce2788c63752b986ac280f7da69724c15d346d1",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass38",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass38.lean",
+        "sha256": "8a988263de9f439132a9e7a310f62507a5c8ac0401da1335f1409c34a4bb6abb",
+        "bytes": 4687
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass38.olean",
+        "sha256": "10f1dfde4dc7188a3686672c84911e45afcc73acdef6510926c91aa12907e20a",
+        "bytes": 410816
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class38.log",
+        "sha256": "f436b3b7042bb01b32d16340917449f11b303104ff3be11341f6c28bba95fa7b",
+        "bytes": 261743
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.38cce595-cc80-4cc8-9fea-2ddeb2354964.status.json",
+        "sha256": "01e71b60ece288dccde0658348d329032a5fc70b972ad5d7fe85195ceb4a7d51",
+        "bytes": 269
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass40",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass40.lean",
+        "sha256": "9104b06b8b4b35bf402f27b111baed1017071586c7d0dde40462847796a00eb7",
+        "bytes": 3206
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass40.olean",
+        "sha256": "11d284a64529582f75286651f951d1f5b7fed37f8d19ce8786a6a3eecc721cf5",
+        "bytes": 223872
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class40.log",
+        "sha256": "700036591a72b11b42b2ff9e7fdfd59ac9289eea290e564d82427a5141e40263",
+        "bytes": 75915
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.4b1ee5c0-ecd2-4228-86d8-cdb147364b29.status.json",
+        "sha256": "7b0639a4bb7e29f24fcc0ed3292ef4dbee21eb8d4e6ef695d3310cdcaabf7c70",
+        "bytes": 267
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalInteriorClass42",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalInteriorClass42.lean",
+        "sha256": "a79c2c36e8b7474255bf975fd8017eb8eaba029802f78b4ac24cc026bc02c903",
+        "bytes": 4510
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalInteriorClass42.olean",
+        "sha256": "904fae48c7404eb9b622834bd2663a37a8600544bbd34f263fb89a086ccbee55",
+        "bytes": 402032
+      },
+      "log": {
+        "path": "/tmp/skein_811_interior_class42.log",
+        "sha256": "fd5bdfe276271982b2999a24e215834889a42a7c1cd236728a6d91931d58f0bf",
+        "bytes": 240161
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.175a6ac6-0e1b-4ad0-9aa5-262966f85401.status.json",
+        "sha256": "18f9bcbb429c248dc3f401cb29035a0cd650b37ca233c449adbf1cd624107bf6",
+        "bytes": 268
+      },
+      "exit_code": 0
+    }
+  ],
+  "producer": {
+    "path": "aj/bench/skein_811_interior_class_transport.py",
+    "sha256": "a4270fdaed6924d7e771b7e10192418544302171c8de37052eb384d2b8bf1057",
+    "bytes": 3520
+  },
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "original_nested_denominators_retained": true,
+  "full_interior44_assembled": false,
+  "ann_all_proved": false
+}

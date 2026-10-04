@@ -8054,3 +8054,11 @@ merely the retained-term equations. All omitted linear/selected/zero
 rows are eliminated structurally. Abstract finite-support reduction avoids
 large literal rewrites; final proofs use only standard axioms. Nine odd
 columns remain before full source assembly.
+
+Actual44 interior import closure is now audited:503 recursive pins and
+all102 previously untracked source dependencies accounted for. The nine
+older LocalAtoms/04/06 files passed fresh unchanged guarded checks; source,
+olean and axiom logs are pinned. Root checkpoint includes durable copies
+of temporary evidence. actual_interior44 proves the original44 coefficient
+identity from QGeneric/transcendence, with no source-zero/Ann hypothesis.
+The terminal and color-row transport obligations remain open.

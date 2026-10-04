@@ -1,0 +1,1578 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.ed4b7577-fc42-4095-9286-e02909d4ddf4.status.json
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:629: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:815: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵11̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:877: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵11̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵1̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:940: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵3,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1003: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11̵1̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1066: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵5,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1129: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1192: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵81̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵8̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1255: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1̵8̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵26̵D̵a̵t̵a̵8̵11̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵1̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1381: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18̵8̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21̵1̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1444: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵6̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1507: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1570: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27
+
+Hint: Omit it from the simp argument list.
+  simp only [̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵P̵r̵i̵m̵i̵t̵i̵v̵e̵A̵l̵i̵a̵s̵e̵s̵.̵p̵r̵i̵m̵i̵t̵i̵v̵e̵_̵n̵o̵d̵e̵1̵9̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵P̵r̵i̵m̵i̵t̵i̵v̵e̵A̵l̵i̵a̵s̵e̵s̵.̵p̵r̵i̵m̵i̵t̵i̵v̵e̵_̵n̵o̵d̵e̵3̵1̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵P̵r̵i̵m̵i̵t̵i̵v̵e̵A̵l̵i̵a̵s̵e̵s̵.̵p̵r̵i̵m̵i̵t̵i̵v̵e̵_̵n̵o̵d̵e̵4̵3̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵P̵r̵i̵m̵i̵t̵i̵v̵e̵A̵l̵i̵a̵s̵e̵s̵.̵p̵r̵i̵m̵i̵t̵i̵v̵e̵_̵n̵o̵d̵e̵5̵4̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵2̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵3̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵5̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵6̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵2̵0̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵3̵2̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵4̵4̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵0̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵7̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵0̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵3̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵4̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵5̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵7̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵8̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵3̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵4̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵6̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵7̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵0̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵3̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵5̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵6̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵8̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵2̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵5̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵6̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵7̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵8̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵0̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵2̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵3̵]̵[̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲P̲r̲i̲m̲i̲t̲i̲v̲e̲A̲l̲i̲a̲s̲e̲s̲.̲p̲r̲i̲m̲i̲t̲i̲v̲e̲_̲n̲o̲d̲e̲1̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲P̲r̲i̲m̲i̲t̲i̲v̲e̲A̲l̲i̲a̲s̲e̲s̲.̲p̲r̲i̲m̲i̲t̲i̲v̲e̲_̲n̲o̲d̲e̲3̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲P̲r̲i̲m̲i̲t̲i̲v̲e̲A̲l̲i̲a̲s̲e̲s̲.̲p̲r̲i̲m̲i̲t̲i̲v̲e̲_̲n̲o̲d̲e̲4̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲P̲r̲i̲m̲i̲t̲i̲v̲e̲A̲l̲i̲a̲s̲e̲s̲.̲p̲r̲i̲m̲i̲t̲i̲v̲e̲_̲n̲o̲d̲e̲5̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲2̲,̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲5̲,̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲2̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲3̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲4̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲7̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲7̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲8̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲8̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲7̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲8̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲5̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲5̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲5̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲5̲3̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1633: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode2̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1696: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵33̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1822: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33̵3̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵6̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1885: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵81̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵8̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:1948: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36̵6̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2011: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36̵6̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38̵8̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode3̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2074: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵26̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵2̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2137: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41̵1̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵5,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2263: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2326: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47
+
+Hint: Omit it from the simp argument list.
+  simp only [̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵P̵r̵i̵m̵i̵t̵i̵v̵e̵A̵l̵i̵a̵s̵e̵s̵.̵p̵r̵i̵m̵i̵t̵i̵v̵e̵_̵n̵o̵d̵e̵1̵9̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵P̵r̵i̵m̵i̵t̵i̵v̵e̵A̵l̵i̵a̵s̵e̵s̵.̵p̵r̵i̵m̵i̵t̵i̵v̵e̵_̵n̵o̵d̵e̵3̵1̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵P̵r̵i̵m̵i̵t̵i̵v̵e̵A̵l̵i̵a̵s̵e̵s̵.̵p̵r̵i̵m̵i̵t̵i̵v̵e̵_̵n̵o̵d̵e̵4̵3̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵P̵r̵i̵m̵i̵t̵i̵v̵e̵A̵l̵i̵a̵s̵e̵s̵.̵p̵r̵i̵m̵i̵t̵i̵v̵e̵_̵n̵o̵d̵e̵5̵4̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵2̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵3̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵5̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵6̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵2̵0̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵3̵2̵,̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵L̵o̵c̵a̵l̵2̵6̵R̵e̵m̵a̵i̵n̵i̵n̵g̵A̵l̵i̵a̵s̵e̵s̵.̵l̵e̵a̵f̵_̵n̵o̵d̵e̵4̵4̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵0̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵7̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵0̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵3̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵4̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵5̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵7̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵1̵8̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵3̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵4̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵6̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵7̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵2̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵0̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵3̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵5̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵6̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵8̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵3̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵2̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵5̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵6̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵7̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵8̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵0̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵1̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵2̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵3̵]̵[̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲P̲r̲i̲m̲i̲t̲i̲v̲e̲A̲l̲i̲a̲s̲e̲s̲.̲p̲r̲i̲m̲i̲t̲i̲v̲e̲_̲n̲o̲d̲e̲1̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲P̲r̲i̲m̲i̲t̲i̲v̲e̲A̲l̲i̲a̲s̲e̲s̲.̲p̲r̲i̲m̲i̲t̲i̲v̲e̲_̲n̲o̲d̲e̲3̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲P̲r̲i̲m̲i̲t̲i̲v̲e̲A̲l̲i̲a̲s̲e̲s̲.̲p̲r̲i̲m̲i̲t̲i̲v̲e̲_̲n̲o̲d̲e̲4̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲P̲r̲i̲m̲i̲t̲i̲v̲e̲A̲l̲i̲a̲s̲e̲s̲.̲p̲r̲i̲m̲i̲t̲i̲v̲e̲_̲n̲o̲d̲e̲5̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲2̲,̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲5̲,̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲2̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲3̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲L̲o̲c̲a̲l̲2̲6̲R̲e̲m̲a̲i̲n̲i̲n̲g̲A̲l̲i̲a̲s̲e̲s̲.̲l̲e̲a̲f̲_̲n̲o̲d̲e̲4̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲7̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲7̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲1̲8̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲7̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲2̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲8̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲3̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲5̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲6̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲8̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲4̲9̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲5̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲5̲1̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲5̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲J̲o̲n̲e̲s̲R̲e̲c̲.̲S̲k̲e̲i̲n̲.̲K̲8̲1̲1̲P̲h̲y̲s̲i̲c̲a̲l̲S̲e̲c̲o̲n̲d̲L̲o̲c̲a̲l̲2̲6̲D̲a̲t̲a̲8̲1̲1̲.̲o̲r̲i̲g̲i̲n̲a̲l̲N̲o̲d̲e̲5̲3̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2389: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵4̵9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2452: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48̵8̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4̵9̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2515: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵11̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵1̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2578: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵26̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵2̵,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2641: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51̵1̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵3]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:14:2704: warning: This simp argument is unused:
+  JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode53
+
+Hint: Omit it from the simp argument list.
+  simp only [K811PhysicalLocal26PrimitiveAliases.primitive_node19,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node31,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node43,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26PrimitiveAliases.primitive_node54,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node2, ̲K811PhysicalLocal26RemainingAliases.leaf_node3,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node5, ̲K811PhysicalLocal26RemainingAliases.leaf_node6,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node20,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node32,
+  ̲ ̲ ̲ ̲ ̲K811PhysicalLocal26RemainingAliases.leaf_node44,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode0,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode1,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode4,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode7,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode9,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode10,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode11,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode13,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode14,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode15,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode17,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode18,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode21,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode23,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode24,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode26,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode27,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode29,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode30,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode33,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode35,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode36,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode38,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode39,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode41,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode42,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode45,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode46,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode47,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode48,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode49,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode50,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode51̵1̲,
+  ̲ ̲ ̲ ̲ ̲JonesRec.Skein.K811PhysicalSecondLocal26Data811.originalNode52̵,̵J̵o̵n̵e̵s̵R̵e̵c̵.̵S̵k̵e̵i̵n̵.̵K̵8̵1̵1̵P̵h̵y̵s̵i̵c̵a̵l̵S̵e̵c̵o̵n̵d̵L̵o̵c̵a̵l̵2̵6̵D̵a̵t̵a̵8̵1̵1̵.̵o̵r̵i̵g̵i̵n̵a̵l̵N̵o̵d̵e̵5̵3̵2̲]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:39: warning: This simp argument is unused:
+  q0
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:42: warning: This simp argument is unused:
+  q1
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:45: warning: This simp argument is unused:
+  q2
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:48: warning: This simp argument is unused:
+  q3
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:51: warning: This simp argument is unused:
+  q4
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:54: warning: This simp argument is unused:
+  q5
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:57: warning: This simp argument is unused:
+  q6
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:60: warning: This simp argument is unused:
+  q7
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:63: warning: This simp argument is unused:
+  q8
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:69: warning: This simp argument is unused:
+  q10
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:73: warning: This simp argument is unused:
+  q11
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:77: warning: This simp argument is unused:
+  q12
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲3̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:81: warning: This simp argument is unused:
+  q13
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:85: warning: This simp argument is unused:
+  q14
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:89: warning: This simp argument is unused:
+  q15
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲4̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:93: warning: This simp argument is unused:
+  q16
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲4̲,̲ ̲q̲1̲5̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:97: warning: This simp argument is unused:
+  q17
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲4̲,̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:105: warning: This simp argument is unused:
+  q19
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲4̲,̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲2̲0̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalInteriorClass26.lean:15:109: warning: This simp argument is unused:
+  q20
+
+Hint: Omit it from the simp argument list.
+  simp only [̵c̵l̵a̵s̵s̵R̵e̵s̵i̵d̵u̵a̵l̵2̵6̵,̵q̵0̵,̵q̵1̵,̵q̵2̵,̵q̵3̵,̵q̵4̵,̵q̵5̵,̵q̵6̵,̵q̵7̵,̵q̵8̵,̵q̵9̵,̵q̵1̵0̵,̵q̵1̵1̵,̵q̵1̵2̵,̵q̵1̵3̵,̵q̵1̵4̵,̵q̵1̵5̵,̵q̵1̵6̵,̵q̵1̵7̵,̵q̵1̵8̵,̵q̵1̵9̵,̵q̵2̵0̵]̵[̲c̲l̲a̲s̲s̲R̲e̲s̲i̲d̲u̲a̲l̲2̲6̲,̲ ̲q̲0̲,̲ ̲q̲1̲,̲ ̲q̲2̲,̲ ̲q̲3̲,̲ ̲q̲4̲,̲ ̲q̲5̲,̲ ̲q̲6̲,̲ ̲q̲7̲,̲ ̲q̲8̲,̲ ̲q̲9̲,̲ ̲q̲1̲0̲,̲ ̲q̲1̲1̲,̲ ̲q̲1̲2̲,̲ ̲q̲1̲3̲,̲
+  ̲ ̲ ̲ ̲ ̲q̲1̲4̲,̲ ̲q̲1̲5̲,̲ ̲q̲1̲6̲,̲ ̲q̲1̲7̲,̲ ̲q̲1̲8̲,̲ ̲q̲1̲9̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Skein.K811PhysicalInteriorClass26.source_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Skein.K811PhysicalInteriorClass26.actual_source_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

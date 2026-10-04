@@ -1,0 +1,28 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.22a5be01-a331-4eb6-9c76-f0383f237643.status.json
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal40PrimitiveAliases.lean:12:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal40PrimitiveAliases.lean:12:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal40PrimitiveAliases.coefficient_node12' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal40PrimitiveAliases.lean:16:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal40PrimitiveAliases.lean:16:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal40PrimitiveAliases.coefficient_node16' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal40PrimitiveAliases.lean:20:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal40PrimitiveAliases.lean:20:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal40PrimitiveAliases.coefficient_node20' depends on axioms: [propext, Quot.sound]
+'JonesRec.Skein.K811PhysicalLocal40PrimitiveAliases.primitive_node23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalLocal40PrimitiveAliases.primitive_node34' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,107 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.782fc1a4-34c9-425d-a9d7-c55c81df9947.status.json
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:12:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:12:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node9' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:16:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:16:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node13' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:20:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:20:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node17' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:24:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:24:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node23' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:28:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:28:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node26' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:32:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:32:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node29' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:36:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:36:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node35' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:40:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:40:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node38' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:44:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:44:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node41' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:48:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:48:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node47' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:52:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:52:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node50' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:56:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:56:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node53' depends on axioms: [propext, Quot.sound]
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:60:2: warning: 'all_goals (congr 1 <;> ring)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalLocal14PrimitiveAliases.lean:60:12: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.coefficient_node57' depends on axioms: [propext, Quot.sound]
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.primitive_node20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.primitive_node32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.primitive_node44' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.primitive_node60' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalLocal14PrimitiveAliases.primitive_node74' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

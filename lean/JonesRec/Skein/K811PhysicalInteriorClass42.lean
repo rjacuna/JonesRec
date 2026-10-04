@@ -1,0 +1,24 @@
+import JonesRec.Skein.K811PhysicalInteriorModel
+import JonesRec.Skein.K811PhysicalSecondLocal42Assembly811
+import JonesRec.Skein.K811PhysicalLocal42PrimitiveAliases
+import JonesRec.Skein.K811PhysicalLocal42RemainingAliases
+namespace JonesRec.Skein.K811PhysicalInteriorClass42
+open K811PhysicalInteriorModel
+open scoped BigOperators
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+noncomputable section
+variable {K : Type*} [Field K]
+theorem source_transport (v N Y Z : K) : (∑ i : Fin 7, JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalSignedTerms v N Y Z i) = classResidual42 v N Y Z := by
+  simp only [JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalSignedTerms,Fin.sum_univ_succ,Matrix.cons_val_succ,Matrix.cons_val_zero]
+  all_goals simp only [K811PhysicalLocal42PrimitiveAliases.primitive_node20,K811PhysicalLocal42PrimitiveAliases.primitive_node32,K811PhysicalLocal42PrimitiveAliases.primitive_node48,K811PhysicalLocal42PrimitiveAliases.primitive_node62,K811PhysicalLocal42RemainingAliases.leaf_node2,K811PhysicalLocal42RemainingAliases.leaf_node3,K811PhysicalLocal42RemainingAliases.leaf_node4,K811PhysicalLocal42RemainingAliases.leaf_node6,K811PhysicalLocal42RemainingAliases.leaf_node7,K811PhysicalLocal42RemainingAliases.leaf_node21,K811PhysicalLocal42RemainingAliases.leaf_node33,K811PhysicalLocal42RemainingAliases.leaf_node49,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode0,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode1,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode5,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode8,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode10,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode11,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode12,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode14,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode15,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode16,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode18,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode19,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode22,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode24,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode25,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode27,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode28,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode30,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode31,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode34,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode36,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode37,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode39,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode40,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode42,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode43,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode44,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode46,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode47,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode50,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode51,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode52,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode53,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode54,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode55,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode56,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode57,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode58,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode59,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode60,JonesRec.Skein.K811PhysicalSecondLocal42Data811.originalNode61]
+  all_goals simp only [classResidual42,q0,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,q11,q12,q13,q14,q15,q16,q17,q18,q19,q20]
+  all_goals ring
+#print axioms source_transport
+variable [Algebra ℚ K]
+theorem actual_source_zero (v : K) [Ore.QGeneric v] (hv : Transcendental ℚ v) (n k2 k3 : ℕ) (hk : k2<n) : classResidual42 v (v^n) ((v^k2)^2) ((v^k3)^2) = 0 := by
+  rw [← source_transport]
+  exact JonesRec.Skein.K811PhysicalSecondLocal42Assembly811.literal_coefficient_at v hv n k2 k3 hk
+#print axioms actual_source_zero
+end
+end JonesRec.Skein.K811PhysicalInteriorClass42
