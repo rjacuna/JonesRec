@@ -7995,3 +7995,11 @@ rejected; this row is absent from the unit17 recipe, so no fraction
 identity or prior certificate changed. Full22-column assembly remains.
 Finite-index normalization in final arithmetic required ring_nf!, not
 a mathematical premise or an additional computation axiom.
+
+Unit17's eleven even columns vanish by an actual-source structural proof
+for arbitrary coefficients on its selected/linear/zero recipe rows. The
+column1 recovery weights are also proved independent of the inner index,
+so they can be extracted from finite sums. Column3's literal common
+denominator is v^4*N² times column1's: this scaling and nonvanishing are
+kernel checked, with no product-guard expansion. Its four-term rational
+assembly passed; actual-source binding is using checked unit18 fractions.
