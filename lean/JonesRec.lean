@@ -1017,3 +1017,4 @@ import JonesRec.Skein.K811Color2MovingPoleSourceRow811
 import JonesRec.Skein.K811Color2MovingPoleThirdEndpoint811
 import JonesRec.Holonomic.PhysicalThirdCreated811
 import JonesRec.Holonomic.PhysicalThirdCreatedBindings811
+import JonesRec.Holonomic.PhysicalThirdCreatedLiteralProducts811

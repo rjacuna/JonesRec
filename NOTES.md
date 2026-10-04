@@ -9402,3 +9402,21 @@ This is exact external provenance evidence, NOT a kernel proof. It identifies
 the remaining Lean literal products precisely (catalog3 and catalog105) and
 avoids creating certificates for repeated coordinates. No Sage/large job,
 new pullback or Jones color evaluation was needed; the sparse check was small.
+
+
+### Remaining created-third literal product identities kernel checked
+
+PhysicalThirdCreatedLiteralProducts811 embeds the pinned recipe's exact
+numerator/denominator polynomials for catalog 3,100,102,103,105. product3 and
+product105 prove the two remaining literal products by field_simp and ring,
+with all three literal denominator nonzero hypotheses explicit. Both pass
+the shared guarded Lean check with standard axioms only; no native_decide,
+finite-field inference, or Ann premise occurs. The source includes the exact
+recipe SHA. These are rational identities on their original domain, not yet
+actual-lattice bindings: next prove denominator guards and identify catalog100
+with the endpoint fraction and catalogs102/103 with original1/original2.
+The old physical row classes then supply all repeated coordinates. No colors
+were checked; versions unchanged; whole W2/Ann/minimality remain open.
+
+Both literal product theorems are umbrella-imported; the integrated guarded
+build passes (physical_third_literal_products_umbrella_gate1.log).
