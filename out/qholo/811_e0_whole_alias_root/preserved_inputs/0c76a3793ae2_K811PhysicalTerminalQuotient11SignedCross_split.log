@@ -1,0 +1,5 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4498c8be-94f7-4ff8-b6e5-5de05b00e32f.status.json
+'JonesRec.Skein.K811PhysicalTerminalQuotient11.packedSignedCross_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalTerminalQuotient11.signed_cross' depends on axioms: [propext, Classical.choice, Quot.sound]

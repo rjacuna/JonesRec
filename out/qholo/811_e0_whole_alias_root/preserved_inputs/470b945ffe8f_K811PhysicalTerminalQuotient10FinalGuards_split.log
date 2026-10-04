@@ -1,0 +1,16 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.7a259f8f-8c4e-4054-b86d-de20137fe829.status.json
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient10FinalGuards.lean:27:1148: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient10FinalGuards.lean:31:1141: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient10FinalGuards.lean:34:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalQuotient10.target_clearing`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient10FinalGuards.lean:35:385: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

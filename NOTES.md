@@ -8523,3 +8523,18 @@ No full-window Divs or minimality claim. The existing9-dimensional
 closure checks at three finite-field fibers remain diagnostic only; no
 characteristic-zero closure is inferred. Actual source coverage27/546,
 class exclusions25/87 unchanged. Versions unchanged; no colors checked.
+
+Complete saved e0 readout checkpoint: K811E0WholeLiteralActual811 proves
+all1319 literal coefficients equal the actual first physical readout and
+proves actual_next_jones_saved_e0 for every natural index, with arbitrary
+frame/future profiles. Exact layout [1068,174,55,11,11] and signed diagonal
+are preserved; original denominator guards are proved at every index.
+No annihilation or source-zero assumption enters this readout theorem.
+Root audited3045 pins across39 receipts and passed umbrella integration
+under the default memory guard. Explicit Fin.append split sizes repaired
+the wrapper elaboration; all eight diagonal exports replay identically.
+
+This closes the saved first-readout binding, not target closure. Higher
+readouts (offsets2..13), required actual source relations and pullbacks,
+symbolic closure and final AnnAll remain open. Minimality remains open.
+Versions Lean1.34.0 / solver1.33.0 unchanged; color checks remain deferred.

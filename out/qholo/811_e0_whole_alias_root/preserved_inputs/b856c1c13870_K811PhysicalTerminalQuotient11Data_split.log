@@ -1,0 +1,2466 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.d1fdf243-cc12-4fe8-be82-8a7d6751a379.status.json
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:15:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:17:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:19:14: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:19:16: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:19:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:19:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:21:14: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:21:16: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:21:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:21:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:23:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:23:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:25:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:25:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:26:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:26:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:28:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:29:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:29:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:31:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:32:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:33:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:34:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:36:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:38:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:40:14: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:40:16: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:40:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:40:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:42:14: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:42:16: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:42:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:42:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:44:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:44:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:46:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:46:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:48:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:50:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:51:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:53:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:55:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:57:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:57:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:59:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:59:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:61:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:61:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:63:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:63:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:64:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:64:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:66:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:67:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:67:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:69:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:70:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:71:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:72:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:74:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:76:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:78:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:78:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:80:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:80:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:82:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:84:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:85:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:87:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:89:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:90:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:91:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:93:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:95:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:97:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:97:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:99:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:99:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:101:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:101:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:103:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:103:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:104:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:104:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:106:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:108:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:109:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:110:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:112:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:114:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:116:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:116:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:118:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:118:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:120:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:122:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:123:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:125:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:127:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:128:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:129:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:131:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:133:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:135:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:135:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:137:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:137:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:139:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:139:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:141:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:141:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:143:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:145:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:146:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:148:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:150:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:152:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:152:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:154:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:154:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:156:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:158:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:160:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:162:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:163:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:165:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:167:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:169:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:169:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:171:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:171:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:173:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:173:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:175:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:175:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:177:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:179:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:180:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:182:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:184:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:186:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:186:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:188:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:188:20: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:190:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:192:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:194:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:196:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:197:18: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:199:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:201:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:203:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:203:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:205:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:205:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:207:15: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:207:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:207:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:207:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:209:15: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:209:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:209:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:209:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:211:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:213:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:215:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:217:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:219:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:219:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:221:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:221:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:223:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:225:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:227:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:229:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:231:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:233:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:235:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:235:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:235:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:237:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:237:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:239:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:241:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:242:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:244:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:245:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:246:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:248:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:249:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:250:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:252:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:253:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:255:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:257:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:257:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:257:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:259:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:259:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:261:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:261:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:263:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:263:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:264:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:264:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:266:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:267:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:269:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:270:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:271:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:272:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:273:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:275:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:276:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:278:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:280:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:280:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:280:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:282:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:282:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:284:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:286:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:288:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:289:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:290:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:292:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:293:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:295:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:296:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:298:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:300:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:300:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:300:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:302:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:302:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:304:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:304:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:306:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:306:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:308:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:309:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:311:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:312:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:313:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:315:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:316:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:318:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:320:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:320:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:320:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:322:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:322:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:324:15: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:324:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:324:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:324:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:326:15: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:326:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:326:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:326:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:328:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:329:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:331:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:332:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:334:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:336:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:338:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:338:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:338:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:340:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:340:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:342:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:344:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:345:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:347:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:348:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:350:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:351:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:352:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:354:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:356:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:358:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:358:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:358:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:360:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:360:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:362:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:362:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:364:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:364:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:365:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:365:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:367:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:368:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:370:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:371:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:372:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:373:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:374:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:375:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:377:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:379:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:381:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:381:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:381:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:383:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:383:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:385:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:387:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:388:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:390:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:392:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:393:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:395:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:396:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:398:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:400:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:400:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:400:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:402:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:402:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:404:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:406:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:408:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:409:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:411:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:412:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:414:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:416:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:418:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:418:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:418:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:420:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:420:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:422:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:422:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:424:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:424:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:426:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:428:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:429:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:430:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:432:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:434:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:436:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:436:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:436:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:438:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:438:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:440:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:442:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:444:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:446:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:447:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:449:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:451:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:453:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:453:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:453:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:455:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:455:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:457:15: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:457:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:457:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:457:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:459:15: warning: Variable name `v` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:459:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:459:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:459:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:461:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:463:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:464:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:466:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:468:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:470:17: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:470:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:470:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:472:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:472:21: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:474:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:476:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:478:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:480:19: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:482:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:483:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:484:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:485:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:486:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:487:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:488:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:489:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:490:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:491:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:492:23: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:493:23: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:495:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:497:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:498:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:500:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:502:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:503:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:505:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:506:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:508:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:509:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:511:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:512:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:513:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:515:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:516:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:517:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:519:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:520:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:521:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:523:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:524:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:525:26: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:527:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:528:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:529:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:530:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:531:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:533:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:534:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:535:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:536:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:537:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:539:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:541:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:541:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:543:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:544:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:546:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:546:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:547:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:547:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:549:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:549:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:550:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:550:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:552:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:554:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:554:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:556:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:557:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:559:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:560:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:562:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:562:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:563:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:563:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:565:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:566:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:567:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:569:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:569:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:570:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:570:29: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:572:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:573:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:574:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:575:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:576:27: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:578:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:579:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:580:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:581:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:582:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:583:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:584:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:585:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:586:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:587:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:588:23: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:589:23: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:590:23: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:591:23: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:592:23: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:594:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:595:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:596:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:597:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:598:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:599:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:600:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:601:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:602:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:603:22: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:604:23: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:605:23: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:607:29: warning: Variable name `N` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:607:31: warning: Variable name `Y` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalQuotient11Data.lean:607:33: warning: Variable name `Z` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

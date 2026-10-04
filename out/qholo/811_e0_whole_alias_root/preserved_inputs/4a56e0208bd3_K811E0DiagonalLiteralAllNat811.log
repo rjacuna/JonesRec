@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1e04dc4a-bb71-4eca-90b1-cc8b7295f790.status.json
+'JonesRec.Skein.K811E0DiagonalLiteralAllNat811.diagonal11_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811E0DiagonalLiteralAllNat811.actual_diagonal11_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,10 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f2626fda-2e37-4bbb-8cb9-a720415b0fed.status.json
+'JonesRec.Skein.K811PhysicalTerminalSparse09.first_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalTerminalSparse09.quotient_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalTerminalSparse09.old_flux_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
