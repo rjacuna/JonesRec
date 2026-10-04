@@ -11061,3 +11061,15 @@ all shifted shell sums for this actual fixed operator. It is not an algebraic
 consequence of rearranging the recurrence or of the product checks. No Lean,
 Jones-color replay, finite-field computation or subagent was used in this
 checkpoint. Do not claim AnnAll, a CAS zero result or a completed hand proof.
+
+## 2026-10-05: User-requested unbounded Mathematica run
+
+Started prove_normalized_unbounded.wl for the same exact normalized 8_11
+symbolic identity. Removed both outer TimeConstrained wrappers and set
+FullSimplify's TimeConstraint to Infinity. No wall-time limit is imposed.
+The repository memory guard retains its default shared lane, 6 GiB family
+physical-footprint cap, pressure cutoff and 256 MiB swap-growth cutoff.
+This is a single Mathematica kernel, with no parallel computations or agents.
+The exact target assembled (4585756 leaves); the Wolfram kernel was observed
+live in the reduction phase. Log: out/qholo/811_direct_symbolic/normalized_unbounded.log.
+No zero result or proof is claimed while this computation is running.
