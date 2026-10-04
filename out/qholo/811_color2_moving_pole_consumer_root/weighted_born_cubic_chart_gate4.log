@@ -1,0 +1,68 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.5323599a-8921-4a8b-9546-da697c37c636.status.json
+JonesRec/Skein/K811Color2MovingPoleBornCubicChart811.lean:32:46: warning: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  simp only [̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵s̵u̵c̵c̵,̵w̵e̵i̵g̵h̵t̵s̵,̵s̵h̵a̵p̵e̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵,̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵a̵d̵d̵_̵z̵e̵r̵o̵,̵m̵u̵l̵_̵o̵n̵e̵,̵z̵e̵r̵o̵_̵m̵u̵l̵,̵z̵e̵r̵o̵_̵a̵d̵d̵]̵[̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲s̲u̲c̲c̲,̲ ̲w̲e̲i̲g̲h̲t̲s̲,̲ ̲s̲h̲a̲p̲e̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲
+  ̲ ̲ ̲ ̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲F̲i̲n̲.̲s̲u̲m̲_̲u̲n̲i̲v̲_̲z̲e̲r̲o̲,̲ ̲a̲d̲d̲_̲z̲e̲r̲o̲,̲ ̲m̲u̲l̲_̲o̲n̲e̲,̲ ̲z̲e̲r̲o̲_̲m̲u̲l̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleBornCubicChart811.lean:35:37: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleBornCubicChart811.lean:37:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleBornCubicChart811.lean:38:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleBornCubicChart811.lean:39:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCubicChart811.scaled_chart14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

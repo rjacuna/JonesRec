@@ -1,0 +1,91 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.7d28ff73-2c31-404e-92bb-c48332010724.status.json
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:36:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:65:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:94:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:123:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:152:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:181:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:210:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:239:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:268:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:297:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:326:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:355:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:384:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:413:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Skein/K811Color2MovingPoleBornCubic811.lean:442:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleBornCubic811.scaled_cubic14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

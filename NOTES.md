@@ -10568,3 +10568,24 @@ Full W2, target closure, annihilation and minimality remain open. Guarded
 module gate2 and umbrella_gate1 passed with standard axioms. Gate1 needed
 ring instead of rfl for the additive/subtractive endpoint notation. No
 searches, color checks or version changes.
+
+## Fixed-shape chart for all fifteen scaled rank-four coefficients
+
+K811Color2MovingPoleBornCubic811 proves exact cubic-over-self-square forms
+for raisedFactor*canceledCoefficient0 through14. The original polynomial
+numerators are factored as Y times a cubic by ring proofs; the mixed and Y
+factors cancel algebraically. K811Color2MovingPoleBornCubicChart811 proves a
+shared cubic partial-fraction identity and applies it to all fifteen entries.
+The weights use the existing five-shape order [1,Y,mixed,self,self^2], with
+mixed coefficient zero. No new moments, numerical fits, guessed sequence
+identities or Ann assumptions are involved. The constant normalizer may be
+zero in the generic field theorem; its zero case is handled explicitly.
+
+This closes the scalar shape decomposition for the two rank-four rows.
+The rank-four elimination must consume these weights, and the direct/child
+rows need their corresponding shape decomposition before full row assembly.
+The separate lower-source sum and full W2/closure/Ann/minimality remain open.
+Guarded cubic gate2, chart gate4 and umbrella gate1 passed with standard
+axioms. Chart repairs addressed the zero-normalizer vector simplification
+and clearing the normalized expanded square denominator. Failed chart gates
+are not accepted evidence. No Jones color checks or version changes.

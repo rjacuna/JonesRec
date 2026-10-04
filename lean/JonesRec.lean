@@ -1085,3 +1085,6 @@ import JonesRec.Skein.K811Color2MovingPoleBornCanceledMatrix811
 import JonesRec.Skein.K811Color2MovingPoleBornFutureReduction811
 
 import JonesRec.Skein.K811Color2MovingPoleBornReducedReadout811
+
+import JonesRec.Skein.K811Color2MovingPoleBornCubic811
+import JonesRec.Skein.K811Color2MovingPoleBornCubicChart811
