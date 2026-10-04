@@ -9851,3 +9851,13 @@ equals its original quotient terms. Guarded quotient_gate1 exits0, standard
 axioms only, no Ann or regularity premise. Primitive/matrix bindings and
 full class12 balance remain; standalone checked, not umbrella integrated.
 Coverage22/44; W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
+
+
+### Class12 original primitive and matrix bindings
+
+PhysicalSecondClass12PrimitiveBinding811 binds original coefficients10/11/2,
+shifted and old primitive4, and the matrix leaf at row12 column12. Guarded
+primitive_gate1 exits0; standard axioms only, no added Ann or nonzero premise.
+Full contraction and balance assembly remain; standalone checked, not yet
+umbrella integrated. Coverage22/44; W2/closure/Ann/minimality open. Colors
+deferred and versions unchanged.

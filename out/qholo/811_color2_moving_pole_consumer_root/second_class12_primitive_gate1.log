@@ -1,0 +1,32 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.b9f9c52d-1427-4d79-96ac-2c6afb6c9596.status.json
+JonesRec/Holonomic/PhysicalSecondClass12PrimitiveBinding811.lean:10:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass12PrimitiveBinding811.lean:10:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass12PrimitiveBinding811.lean:15:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass12PrimitiveBinding811.lean:15:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Holonomic/PhysicalSecondClass12PrimitiveBinding811.lean:20:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass12PrimitiveBinding811.lean:20:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass12PrimitiveBinding811.primitive23_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass12PrimitiveBinding811.primitive34_alias' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+JonesRec/Holonomic/PhysicalSecondClass12PrimitiveBinding811.lean:45:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass12PrimitiveBinding811.lean:45:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass12PrimitiveBinding811.matrix24_alias' depends on axioms: [propext, Quot.sound]
