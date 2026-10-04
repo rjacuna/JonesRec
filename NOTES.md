@@ -9668,3 +9668,18 @@ AnnAll/minimality open. Colors deferred; versions unchanged.
 
 Class04 is umbrella-integrated; guarded second_class04_complete_umbrella_gate1
 passes. No remaining arithmetic cohort was rerun.
+
+
+### Class02 original primitive expression bindings
+
+PhysicalSecondClass02PrimitiveBinding811 binds five original rational leaves
+to originalCoefficient0..4, then proves node23 is originalPrimitive0 at v²Y,
+node35 is originalPrimitive1 at v²Y, and node46 is originalPrimitive0 at Y.
+These are identities of the original nested fractions over any field, with
+no extra nonzero assumption or Ann premise. Guarded gate2 passes; three
+printed primitive endpoints have only standard axioms. Gate1 had a failed
+change after leaving originalNode13 unexpanded; expanding the constant-power
+node fixed it. Matrix leaves and quotient shape terms still need binding to
+complete class02's nonzero-flux balance. Standalone module checked; umbrella
+integration pending. Full completed classes remain00/04/24 (12 columns).
+Other14 class bindings and terminal balances remain; colors deferred.
