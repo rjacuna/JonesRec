@@ -9883,3 +9883,13 @@ contraction at column14. Guarded quotient_gate1 exits0, standard axioms only,
 no Ann or regularity hypothesis. Primitive/matrix bindings and full balance
 remain; standalone checked, not umbrella integrated. Coverage26/44; whole
 W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
+
+
+### Class14 original primitive bindings completed
+
+PhysicalSecondClass14PrimitiveBinding811 binds original rational leaves to
+coefficients0..4/10..14 and proves shifted primitives0/1/4/5 plus old
+primitive5 from the original expressions. Guarded primitive_gate1 exits0,
+standard axioms only and no added nonzero or Ann premise. Matrix bindings
+and full class14 balance remain; standalone checked, not yet integrated.
+Coverage26/44; W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
