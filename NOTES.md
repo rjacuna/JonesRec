@@ -7979,3 +7979,9 @@ zero swap; no annihilation or denominator premise. Fractions assembles
 the six checked polynomial leaves into fraction_identity on that domain.
 This supersedes the failed product guard without retrying its expansion.
 Actual source-row aliases and structural-zero support are still required.
+
+Unit17C1 actual selected28/44, actual primitive weights1/3 and negative
+b0 target now all bind to the checked fraction packet. A reusable
+b0_fraction lemma cancels only original guarded factors before arithmetic.
+No source-zero or Ann premise is introduced. Assembly and odd-row support
+are being checked separately; this remains one of22 source columns.

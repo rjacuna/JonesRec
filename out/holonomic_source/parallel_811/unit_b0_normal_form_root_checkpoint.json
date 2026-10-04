@@ -1,0 +1,19 @@
+{
+  "kernel_checked": true,
+  "theorem": "b0_fraction",
+  "files": [
+    {
+      "path": "lean/JonesRec/Holonomic/ThirdSourceTensorUnitNormalForm811.lean",
+      "sha256": "83229ea9a751e6f292806d0f3737f223f05f320881e532db9a32fd05c72a2c6e"
+    },
+    {
+      "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitNormalForm811.olean",
+      "sha256": "25f177106ba4c198044569c5ac5467c125496b33b803032bcb844eae21f36935"
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/unit_b0_normal_form_root.log",
+      "sha256": "24462d45a370e428d307f6cdd305fc7dbbde719fc0abb31f8629d885b20b859d"
+    }
+  ],
+  "ann_all_proved": false
+}

@@ -1,0 +1,74 @@
+{
+  "records": [
+    {
+      "name": "TargetBinding",
+      "files": [
+        {
+          "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C1/TargetBinding.lean",
+          "sha256": "cc0ef20ec1cc2504f3cfc2ec46690c8714a8db5cbe411e9dffe8eb24d47e75cd"
+        },
+        {
+          "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C1/TargetBinding.olean",
+          "sha256": "3c8ffaa4a66929aa3b60d3e20d5e233a2639afd968b7658fa1cbd8ce059c82b9"
+        },
+        {
+          "path": "out/holonomic_source/parallel_811/unit17_TargetBinding_root.log",
+          "sha256": "5858372f4f2147b3346133c98184d5679b81bf6e4cfdbc58cc1a7741ffde223d"
+        },
+        {
+          "path": "out/memory_guard.jsonl.9570ed50-bdd5-439b-bb18-139bd1fa4315.status.json",
+          "sha256": "1a882ca3aef19611b5f76a97ba2bd85e20c4d36d38d32da9f61d77a26c2e8879"
+        }
+      ],
+      "peak_footprint_bytes": 948897936
+    },
+    {
+      "name": "Weight1Binding",
+      "files": [
+        {
+          "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C1/Weight1Binding.lean",
+          "sha256": "94e59034574f8adca9f5b06c6f594335d99937ab63336485f0c67cbe0e108ba1"
+        },
+        {
+          "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C1/Weight1Binding.olean",
+          "sha256": "17b0af7f84d0908469a8de18c40c5893ecb214cd3a483097204b88c003eb8784"
+        },
+        {
+          "path": "out/holonomic_source/parallel_811/unit17_Weight1Binding_root.log",
+          "sha256": "4a4cf72508551f86255c12a2a263ea79af0091d77f32dfcb19ade07c641ee8d4"
+        },
+        {
+          "path": "out/memory_guard.jsonl.3758be6c-144f-4ab6-a6fb-d3b144cdc8a8.status.json",
+          "sha256": "dd0cd2c7544e35314b5c6b082f60c03f7f18b308f84ff96c313fef379a4ad288"
+        }
+      ],
+      "peak_footprint_bytes": 974904976
+    },
+    {
+      "name": "Weight3Binding",
+      "files": [
+        {
+          "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C1/Weight3Binding.lean",
+          "sha256": "c83eeeb0f74f059c73c9045847bda54cb1ca4155f4cb50ced0acf21aa9e0c4a2"
+        },
+        {
+          "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C1/Weight3Binding.olean",
+          "sha256": "6d6102c5f8315bc51dc59a666ecbf061950209e85931064b7b4ce21ba16c1ca9"
+        },
+        {
+          "path": "out/holonomic_source/parallel_811/unit17_Weight3Binding_root.log",
+          "sha256": "deae5c36adf5160bce10f99616bf6dd3eaa0d6f78cf230a1614b0b082d5f0e7e"
+        },
+        {
+          "path": "out/memory_guard.jsonl.4a419378-8c3d-4d5c-a170-4fc79091d1df.status.json",
+          "sha256": "70bfcf31c99bf4a91f976fe2152790de2ff2f8b2a2d7a009baaec339595484d2"
+        }
+      ],
+      "peak_footprint_bytes": 976150136
+    }
+  ],
+  "kernel_checked": true,
+  "all_five_term_bindings_proved": true,
+  "full22_column_relation_proved": false,
+  "ann_all_proved": false
+}
