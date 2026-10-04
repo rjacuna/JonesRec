@@ -10550,3 +10550,21 @@ Guarded module gate3 and umbrella_gate1 passed, standard printed axioms only.
 Gate2 needed explicit arguments and neg_mul normalization for the scalar
 cancellation application; repaired. No searches or Jones color checks.
 Versions unchanged.
+
+## Reduced raised row and both endpoint source1319 blocks
+
+K811Color2MovingPoleBornReducedReadout811 consumes actual_divided_node over
+all eleven matrix rows. actual_raised_simplified removes the common shifted
+future denominator from the full raised row. actual_remaining applies this
+to the residual moment row. endpointRow1319 places the lower flux and minus
+the simplified raised terminal row in the existing final two eleven-state
+blocks. actual_endpoint_source proves that exact layout binding, and
+actual_future_readout combines it with the actual finite reduction. No new
+source coordinate, guessed vanishing, or dropped endpoint is involved.
+
+The remaining simplified rational row must still be expressed in fixed
+bornMoments55 shapes, and the separate rank-four lower-source sum reduced.
+Full W2, target closure, annihilation and minimality remain open. Guarded
+module gate2 and umbrella_gate1 passed with standard axioms. Gate1 needed
+ring instead of rfl for the additive/subtractive endpoint notation. No
+searches, color checks or version changes.
