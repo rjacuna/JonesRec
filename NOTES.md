@@ -8636,3 +8636,7 @@ Integrated actual shared-source identities for components 0, 4, and 6. Combined 
 ### 8_11 residue1 component 5 and bounded proof repair (2026-10-04)
 
 Component 5 actual source identity is integrated, bringing committed residue1 coverage to 21/22. Root audited 123 pins across seven receipts; umbrella passed. The earlier raw fraction wrapper exceeded the watchdog memory cap. Its source, log, and guard status are preserved as historical failure evidence, explicitly excluded from accepted proof sources. The replacement uses opaque exact circuit bindings and a separate packed factor identity, preserving the same original source equation and strict domain. This resolves the arithmetic resource issue without raising the cap or weakening the theorem. Evidence: out/holonomic_source/parallel_811/residue1_column5_root. Full vector assembly and finite transport remain open. Versions unchanged.
+
+### 8_11 fifth actual minimality source bank (2026-10-04)
+
+Integrated 14 further source pairs (records 56–69), with 112 source modules and 14 exact constant-residue aliases. Audited coverage is 73/546. Root verified 521 pins across 126 modules, axiom logs and import completeness; all fourteen aliases reproduced byte-for-byte. Umbrella passed under the shared watchdog. The prefix-five matrix is not part of this checkpoint, nor full window divisibility or minimality. Evidence: out/mincert/8_11_leading_source05_root. Versions unchanged.

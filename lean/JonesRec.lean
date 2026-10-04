@@ -983,3 +983,17 @@ import JonesRec.Holonomic.ThirdSourceTensorResidue1Column0Assembly811
 import JonesRec.Holonomic.ThirdSourceTensorResidue1Column4Assembly811
 import JonesRec.Holonomic.ThirdSourceTensorResidue1Column6Assembly811
 import JonesRec.Holonomic.ThirdSourceTensorResidue1Column5Assembly811
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column00
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column01
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column02
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column03
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column04
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column05
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column06
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column07
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column08
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column09
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column10
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column11
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column12
+import JonesRec.Ore.Check.K811.LeadingA0CanonicalSources.Step04Column13

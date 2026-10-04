@@ -1,0 +1,27 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.LeadingA0Source04Column07.SourceBinding",
+  "source_sha256": "90c91697c15b9b68112ad0c56d23f280a72a8eeca3517f7cd7ddd926c0562ac7",
+  "manifest_sha256": "b70b785b65251a488a932d4828bbc1bc15070798f7c41da213fe053f15c2f509",
+  "audited_theorems": [
+    "JonesRec.Ore.Check.K811.LeadingA0Source04Column07.SourceBinding.actual_source_scaled",
+    "JonesRec.Ore.Check.K811.LeadingA0Source04Column07.SourceBinding.mapped_source"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "307f0fb2a9a05780b70f2b67a0f252e4860d65ed605bf75eafb04a84713f69ee",
+  "axioms": {
+    "JonesRec.Ore.Check.K811.LeadingA0Source04Column07.SourceBinding.actual_source_scaled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Check.K811.LeadingA0Source04Column07.SourceBinding.mapped_source": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
