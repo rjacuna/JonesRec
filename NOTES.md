@@ -10136,3 +10136,13 @@ quotient terms. Guarded quotient_gate1 exits0; standard axioms only, no Ann
 or regularity premise. Primitive/matrix and full balance remain; standalone
 checked, not integrated. Coverage40/44; W2/closure/Ann/minimality open.
 Colors deferred, versions unchanged.
+
+
+### Class40 original primitive and matrix bindings completed
+
+PhysicalSecondClass40PrimitiveBinding811 binds coefficients29/30/2, shifted
+and old primitive12, and the original matrix leaf at row40 column40.
+Guarded primitive_gate1 exits0; standard axioms only, no Ann or additional
+nonzero premise. Incoming kind2 binding and full balance remain; standalone
+checked, not integrated. Coverage40/44; W2/closure/Ann/minimality open.
+Colors deferred, versions unchanged.
