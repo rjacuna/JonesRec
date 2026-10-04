@@ -1,0 +1,23 @@
+import JonesRec.Ore.Check.K811.SharedWeightedClass1.PackBank
+import JonesRec.Ore.Sys.WitnessPackedSum
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option Elab.async false
+namespace JonesRec.Ore.Sys.K811Q2Order3Class1
+open JonesRec.Ore.Sys JonesRec.Ore.Native JonesRec.Ore.DCurv Polynomial
+def outputRow0 : List ℕ := [160800764, 489062821, 505010303, 550302313, 1018025051, 271353829, 83745306, 560968059, 1016239976, 393206673, 687979533, 291472715, 465026830, 130801114, 860249274, 464250034, 353090856, 222998033, 676711868, 608532084, 560459191, 262847035, 1018236243, 1035085650, 1007690556, 940160702, 908834104, 1057158915, 270565236, 112585648, 890673418, 344295905, 207820904, 196925096, 641778100, 315340051, 1017440954, 161554393, 510622626, 489325036, 179631196, 215515903, 215827349, 57842646, 301053440, 1002287094, 873043086, 2200751, 544478195, 120133570, 584013961, 203575884, 829977039, 193513049, 582367258, 163299395, 1043099681, 307574579, 354643330, 318838860, 85079846, 919757037, 808453096, 447111781, 690275375, 73813064]
+def correctionRow0 : List ℕ := [6525594392, 8656885279, 9397678321, 6808140710, 7957532189, 8189987336, 7400975999, 7129467642, 9086107862, 8331375463, 8727145585, 9851064348, 8693036688, 6951782653, 7817110331, 7708199695, 6849549023, 8008630412, 9457511263, 8099080454, 8606746405, 8729513353, 9027735271, 6795064361, 6028388074, 7385362805, 8725305416, 9876506740, 7949860532, 9264252730, 6554477870, 7708520806, 8465743781, 6983933074, 7515922041, 8160747049, 8002183090, 8081892097, 8300652371, 8203059242, 5621136855, 7088622794, 8614574207, 7363909784, 7070142482, 9262007987, 8180690444, 6045106320, 7171483297, 7288734368, 7582827049, 7831922072, 7815525844, 8826509677, 7874368508, 8865544007, 6690598114, 8886037607, 8528712162, 9091944838, 8590841009, 8322601985, 8284850042, 7734890036, 10357574497, 8458778115]
+theorem left_bound0 : (∑ j : Fin 45, natWeights j * sumFrameRow j ⟨0, by omega⟩) < packBase := by decide +kernel
+theorem right_bound0 : outputRow0.sum + ww.p * correctionRow0.sum < packBase := by decide +kernel
+theorem packed_balance0 : (∑ j : Fin 45, natWeights j * packFrameRow j ⟨0, by omega⟩) = Nat.ofDigits packBase outputRow0 + ww.p * Nat.ofDigits packBase correctionRow0 := by decide +kernel
+theorem row_polynomial0 :
+    (∑ j : Fin 45, C (weights j.val) * polyL ((frames j.val).getD 0 [])) =
+      polyL (outputRow0.map (Nat.cast : ℕ → ZMod ww.p)) := by
+  have h := weighted_sum_of_packed ww.p packBase 45 natWeights
+    (fun j => natFrameRow j ⟨0, by omega⟩) outputRow0 correctionRow0
+    (by decide +kernel)
+    (by simpa only [all_frame_sums] using left_bound0) right_bound0
+    (by simpa only [all_frame_packs] using packed_balance0)
+  simpa only [all_frame_casts, actual_weight_casts] using h
+end JonesRec.Ore.Sys.K811Q2Order3Class1
+#print axioms JonesRec.Ore.Sys.K811Q2Order3Class1.row_polynomial0

@@ -8099,3 +8099,11 @@ rehashed97 recursive pins, read the guarded source_flat statements and
 checkpointed the actual wrapper and terminal-domain helper. Nonzero F4/F12
 are preserved. This removes repeated nested expansion from terminal-role
 proofs; it does not yet establish TerminalCoefficient or AnnAll.
+
+Actual raw3/class1 is now excluded in the kernel. Root audited117 new
+source/receipt/manifest/olean records and read actual_matrix_1 through
+class_excluded_1. Typed shared-frame reuse plus45 fresh weights,66 fresh
+weighted row identities and a new inverse connect to the actual Rop.
+No Ann/SysFacts premise is used in the leaf; all axioms are standard.
+Completed actual exclusions:22/87,65 remain. Candidate coverage/SysFacts
+and small-orbit division obligations remain separate; no whole minimality.
