@@ -14,7 +14,7 @@ def pack(base, cells):
     for z in reversed(cells): a=a*base+z
     return a
 
-def produce(leaf,matrix,shared,out,row_wise=False):
+def produce(leaf,matrix,shared,out,row_wise=False,fixed_base=None):
     txt=leaf.read_text();data=json.loads(matrix.read_text());p=data['p'];A=data['A'];m=len(A)
     if not all(len(row)==m for row in A): raise ValueError('non-square output')
     frames={int(j):ast.literal_eval(v) for j,v in re.findall(r'^def VV(\d+) :[^\n]+ := (\[.*\])$',txt,re.M)}
@@ -48,6 +48,10 @@ def produce(leaf,matrix,shared,out,row_wise=False):
     if row_wise:
         row_left=[sum(sums[i*m:(i+1)*m]) for i in range(m)]
         base=1<<max(1,max(row_left,default=0).bit_length())
+        if fixed_base is not None:
+            if fixed_base < 2 or max(row_left, default=0) >= fixed_base:
+                raise ValueError('requested shared base does not satisfy every explicit row-sum bound')
+            base=fixed_base
         frame_packs=[[str(pack(base,frames[j][i])) for i in range(m)] for j in range(count)]
         row_cert=[]
         for i in range(m):
@@ -68,5 +72,8 @@ def produce(leaf,matrix,shared,out,row_wise=False):
     return dict(count=count,dimension=m,matched_shared_prefix=matched_prefix,base_bits=base.bit_length(),kernel_checked=False,certificate=str(cert))
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--leaf',type=Path,required=True);p.add_argument('--matrix',type=Path,required=True);p.add_argument('--shared',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--row-wise',action='store_true');a=p.parse_args();print(json.dumps(produce(a.leaf,a.matrix,a.shared,a.output,a.row_wise)))
+    p=argparse.ArgumentParser();p.add_argument('--leaf',type=Path,required=True);p.add_argument('--matrix',type=Path,required=True);p.add_argument('--shared',type=Path,required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--row-wise',action='store_true');p.add_argument('--fixed-base',type=int,help='reuse an explicit shared packing base; checked against every row bound');a=p.parse_args()
+    if a.fixed_base is not None and not a.row_wise:
+        p.error('--fixed-base currently requires --row-wise')
+    print(json.dumps(produce(a.leaf,a.matrix,a.shared,a.output,a.row_wise,a.fixed_base)))
 if __name__=='__main__':main()

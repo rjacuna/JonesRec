@@ -1,5 +1,22 @@
 # Notes
 
+## Actual raw3 classes3 and4 excluded (2026-10-04)
+
+Both full117-module certificate chains passed the kernel, including the actual
+operator-matrix binding, nonsingularity and class exclusion. Root independently
+verified all234 source/manifest/olean hashes and standard-only axiom receipts,
+and inspected the final theorems: neither Ann nor SysFacts is assumed. The
+umbrella including both endpoints and C13 row13 also passed. Count:25/87 actual
+classes excluded;62 remain. Candidate coverage and small-orbit divisibility are
+separate obligations, so this is not whole minimality.
+
+The two inventories/root checkpoints are under `out/mincert`, named
+`8_11_shared_weighted_class{3,4}_actual_exclusion_*`. Concrete frame and weighted
+row inputs are checkpointed with the optional `--fixed-base` producer change:
+it rejects bases below2 or not exceeding every explicit row sum, preserving
+old behavior when omitted. Versions stay Lean1.34.0/solver1.33.0.
+
+
 ## Shared Unit17 column9 and remaining C13 source weights checked (2026-10-04)
 
 The actual Unit17 shared recipe now vanishes at column9, with all six actual

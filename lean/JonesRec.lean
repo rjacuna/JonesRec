@@ -875,3 +875,7 @@ import JonesRec.Ore.Check.K811.CoverageOrder3.Choices
 
 import JonesRec.Holonomic.ThirdSourceTensorUnit17Column9Actual811
 import JonesRec.Holonomic.ThirdSourceTensorUnitWeight113Binding811
+
+import JonesRec.Holonomic.ThirdSourceTensorUnitWeight1313Binding811
+import JonesRec.Ore.Check.K811.SharedWeightedClass3.Actual
+import JonesRec.Ore.Check.K811.SharedWeightedClass4.Actual

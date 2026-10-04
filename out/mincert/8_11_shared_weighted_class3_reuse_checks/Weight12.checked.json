@@ -1,0 +1,27 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.SharedWeightedClass3.Weights.Weight12",
+  "source_sha256": "24e2fd9c3ca1fb3b6b7ddcf6ddaff7d8c51059cb616421c98c0827f11aa6dafe",
+  "manifest_sha256": "c403150f048144ee9d1cd78e5e01eba3fad712aec9fb7f9352ea60d862afe0a4",
+  "audited_theorems": [
+    "JonesRec.Ore.Sys.K811Q2Order3Class3.coefficient12",
+    "JonesRec.Ore.Sys.K811Q2Order3Class3.spos12"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "8fc422e134ffe83ff5e22136a1037197e4f882d2fb14e8b739680ab9bd5ffe1d",
+  "axioms": {
+    "JonesRec.Ore.Sys.K811Q2Order3Class3.coefficient12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "JonesRec.Ore.Sys.K811Q2Order3Class3.spos12": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

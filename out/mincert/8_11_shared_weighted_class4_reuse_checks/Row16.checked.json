@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.SharedWeightedClass4.Balances.Row16",
+  "source_sha256": "4c069a28e66c551a90bcde1d38599a0abe7625c65962d2edd9696a4c4f6ad565",
+  "manifest_sha256": "92aca5f1f2dd25f4053b996f1b3a32029896839c7fd28be3dd65c40d334a87da",
+  "audited_theorems": [
+    "JonesRec.Ore.Sys.K811Q2Order3Class4.row_polynomial16"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "57b6ddea90f4529b0ecb790a27b8f2609c6feca5dd0901482278ca8eb4eecd9c",
+  "axioms": {
+    "JonesRec.Ore.Sys.K811Q2Order3Class4.row_polynomial16": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.SharedWeightedClass3.ActualLoop",
+  "source_sha256": "faa40efb1d5e807216822421aea897acf3a099d25fc3c5f07409e7ca3e083ea7",
+  "manifest_sha256": "c403150f048144ee9d1cd78e5e01eba3fad712aec9fb7f9352ea60d862afe0a4",
+  "audited_theorems": [
+    "JonesRec.Ore.Sys.K811Q2Order3Class3.actual_matrix_sum"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "0dc282d0252874dc7e43e20750d1494d7f3a92a75567dee22192b67ac6b5614a",
+  "axioms": {
+    "JonesRec.Ore.Sys.K811Q2Order3Class3.actual_matrix_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
