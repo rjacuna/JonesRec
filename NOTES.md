@@ -8086,3 +8086,9 @@ Column5 now also passes the combined JonesRec umbrella with the actual44
 interior and existing minimality leaves. Column7 structural support and
 generic four-term assembly pass separately; its actual zero equation is
 still being connected to the arithmetic/source checks.
+
+Unit17 column7 now also proves its whole shared recipe is zero, kernel-only
+with standard axioms and the original domain hypotheses. Four source
+fractions reuse audited unit18 C7/Cross57 bindings; D17=v^4*N²*D18 and
+five bounded polynomial leaves handle its arithmetic. Seven odd columns
+remain:9,11,13,15,17,19,21. This is still not the full source relation.

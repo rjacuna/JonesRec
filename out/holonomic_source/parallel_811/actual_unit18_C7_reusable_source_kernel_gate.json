@@ -1,0 +1,60 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C7/Fractions.lean",
+        "sha256": "50c749ca55b04572bde67473c2cf0d2471acd10ebab6d1fd8e26dc695ae18066"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C7/Fractions.olean",
+        "sha256": "e4d57e557968bf4e421fa4b19092fd538fdbe0846bd6d39dfcccf1a6aab1cd54"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C7_fractions_gate1.log",
+        "sha256": "85ef2ad64f60fd6d9f1bbd320ea701df4f4c256c8c5059615943a88162a8da0b"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C7/SourceBindings.lean",
+        "sha256": "7ec902a3266e79023e62ee561b86f9b06284354f6dafa60f68816a5d3f757452"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C7/SourceBindings.olean",
+        "sha256": "25068aeb94c0fe11d637d69ff1c6ce491d1a8aac0317456f1f451e2fda0b1a45"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C7_source_bindings_gate1.log",
+        "sha256": "57e522d5f4d9583d9660cd1b4f3af2225fedc17f8a0a3cf0f9486577d400308f"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitCross57Binding811.lean",
+        "sha256": "2833ba9aabc6700ad850d0ab46910336c98bdd103450d8c8d419a0f749a9280b"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitCross57Binding811.olean",
+        "sha256": "12a79d2ed30977fba53d56c07f0f0e66cd3d0fb082e63a57d89061fb840e25b3"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_cross57_source_gate3.log",
+        "sha256": "5c5a9fa7fa445fa5a350ee770f4acda5ab16d21d10d0730cfa7564f34a7dfe76"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "packed_leaves_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_unit18_C7_packed_leaves_kernel_gate.json",
+    "sha256": "205bdabde10229c7bfb7cc2de7a87cae8f651ec3fc1b09512f0a9ec0b72a74bc"
+  },
+  "packet": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_third_core_common_denominators_R18C7.json",
+    "sha256": "fc593751fa9b795563e7df75bc460b4f724d91c6fa0403ccbe153b8d2adf7688"
+  },
+  "scope": "Reusable C7 arithmetic, original guard and four actual source fractions; whole Unit18 finite-source relation pending",
+  "actual_full_source_relation_checked": false,
+  "ann_all_proved": false
+}
