@@ -9925,3 +9925,13 @@ DAG. Guarded primitive_gate1 exits0; standard axioms only, no Ann or added
 nonzero premise. Matrix bindings and complete class18 balance remain;
 standalone checked, not integrated. Coverage28/44; W2/closure/Ann/minimality
 open. Colors deferred, versions unchanged.
+
+
+### Class18 original matrix leaves bound
+
+PhysicalSecondClass18MatrixBinding811 proves original matrix nodes24/36/48
+equal selected rows02/18/22 at column18, and explicitly binds the shared
+node48 to row26 as well. Guarded matrix_gate1 exits0; four endpoints use
+only propext and Quot.sound. Full contraction and balance assembly remain;
+standalone checked, not integrated. Coverage28/44; W2/closure/Ann/minimality
+open. Colors deferred, versions unchanged.
