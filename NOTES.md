@@ -9828,3 +9828,16 @@ use only propext and Quot.sound. Together with the already checked quotient
 and primitive bindings, the remaining work is full contraction and balance
 assembly for columns10/11. Standalone checked, not yet umbrella integrated.
 Coverage20/44; W2/closure/Ann/minimality open; colors deferred, versions unchanged.
+
+
+### Full class10 actual balances completed
+
+PhysicalSecondClass10Binding811 proves the four-product selected contraction
+and full actual balance at column10, then the repeated contraction and
+quotient equality at column11 and its full balance. Both consume the actual
+serialized matrix and existing checked arithmetic, with no Ann assumption.
+Guarded complete_gate1 and complete_umbrella_gate1 exit0; standard axioms only.
+All class10 dependencies umbrella integrated. Coverage22/44 across seven
+classes00/02/04/06/08/10/24; ten classes and twelve terminal balances remain.
+Whole W2, symbolic closure, Ann and minimality remain open; colors deferred,
+versions unchanged.
