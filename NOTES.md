@@ -10634,3 +10634,30 @@ annihilation or minimality.
 Guarded matrix chart gate2, fixed readout gate2 and umbrella gate1 passed.
 All printed axioms are standard. Matrix gate1 needed a final explicit split
 of the child-column conditional. No searches, color checks or version changes.
+
+## Complete born face closed; first-axis lower correction cancels everywhere
+
+The exact symbolic contraction of the four original lower flux entries
+showed retainedLowerCoefficient is identically zero: lower0=0 and
+lower1+savedCoefficient12*literalLower=0. This was then proved in Lean,
+not accepted from the external calculation. K811Color2MovingPoleLowerFactors811
+binds six numerator/denominator endpoint expressions directly to the stored
+polynomial circuits. K811Color2MovingPoleLowerCancellation811 proves the
+boundary embedding, both rational cancellations, and every actual QGeneric
+guard for k<=n. actual_retained_lower_zero has no third-index premise.
+
+actual_born_face now proves the COMPLETE compressed physical born-face
+sum equals dot completeRow1319 source1319, with no leftover lower sum or
+future moment. actual_lower_row8_zero also removes the old-box first-axis
+lower correction. actual_coupled_readout consumes both results in the
+next-color coordinate2 sum: only the old second-axis source44 sums and the
+second-created faces/corner remain explicit. This is not yet complete W2,
+characteristic-zero target closure, Ann or minimality.
+
+Guarded factors gate2, cancellation gate5 and umbrella_gate1 passed, standard
+axioms only. A small guarded exact Sage contraction was used to derive the
+cancellation formulas; its logs are in born_lower_exact_coefficients_gate3
+and born_lower_original_factors. Parser path/zero-factor printing errors
+were fixed before accepting that calculation. Lean repairs supplied the
+opposite-sign denominator guard and actual power/Fin normalization. No
+sampling, source vanishing premise, Jones color checks, or version change.
