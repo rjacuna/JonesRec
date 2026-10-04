@@ -1,0 +1,73 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.e97550e5-e900-4b0f-b35c-aa071df18362.status.json
+JonesRec/Skein/K811Color2MovingPoleBornCanceledCoefficients811.lean:241:36: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵o̵n̵l̵y̵ ̵[̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵2̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵2̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵3̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵4̵]̵s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲s̲u̲c̲c̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲2̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲3̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲4̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Skein/K811Color2MovingPoleBornCanceledCoefficients811.lean:241:57: warning: This simp argument is unused:
+  Matrix.cons_val_succ
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵o̵n̵l̵y̵ ̵[̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵s̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵z̵e̵r̵o̵,̵M̵a̵t̵r̵i̵x̵.̵c̵o̵n̵s̵_̵v̵a̵l̵_̵s̵u̵c̵c̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵2̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵3̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵4̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵5̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵6̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵7̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵8̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵9̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵0̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵1̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵2̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵3̵,̵c̵a̵n̵c̵e̵l̵e̵d̵D̵e̵n̵o̵m̵i̵n̵a̵t̵o̵r̵1̵4̵]̵s̲i̲m̲p̲ ̲o̲n̲l̲y̲ ̲[̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲s̲,̲ ̲M̲a̲t̲r̲i̲x̲.̲c̲o̲n̲s̲_̲v̲a̲l̲_̲z̲e̲r̲o̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲0̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲2̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲3̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲4̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲5̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲6̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲7̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲8̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲9̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲0̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲1̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲2̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲3̲,̲ ̲c̲a̲n̲c̲e̲l̲e̲d̲D̲e̲n̲o̲m̲i̲n̲a̲t̲o̲r̲1̲4̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.actual_terminal_guards' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding7' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleBornCanceledCoefficients811.canceled_binding14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

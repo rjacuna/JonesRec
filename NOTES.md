@@ -10488,3 +10488,22 @@ axioms only. Existing TargetClosureBornPrimitive811 already supplies the
 finite-sum assembly theorem; reuse it after the terminal coefficient identity
 is established. No additional generic telescope is needed. No color checks,
 search jobs, version changes, or full-W2/Ann/minimality completion claim.
+
+## Terminal cancellation: all fifteen rank-four coefficients
+
+K811Color2MovingPoleBornCanceledCoefficients811 reuses the original fifteen
+FirstK2CoefficientRecipes811 numerators and their proved denominator
+factorizations. Each canceled_binding proves (N^2-Y)*originalCoefficient =
+canceledCoefficient for N^2-Y nonzero. actual_terminal_guards proves all
+fifteen new denominators nonzero at Y=(v^n)^2, without an interior-index
+premise. Thus these are regular expressions for the canceled product, not
+an evaluation of the singular original coefficient at the endpoint.
+
+Guarded gate2 and umbrella_gate1 passed. All sixteen printed theorem axiom
+sets are standard. Gate1 needed div_eq_mul_inv instead of rfl in the shared
+field cancellation lemma; repaired. No original numerator expansion or
+certificate search was required. Next consume these coefficient bindings
+in the two rank-four matrix rows, combine the direct and child rows, and
+contract the resulting regular terminal matrix with the divided future
+flux. The whole terminal contraction, W2, closure, Ann and minimality are
+still open. Versions unchanged; no color checks.
