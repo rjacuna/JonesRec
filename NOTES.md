@@ -10017,3 +10017,13 @@ both endpoints standard axioms only. Gate1 needed the literal zero unfolded.
 All dependencies integrated. Coverage34/44 across twelve classes; remaining
 classes30/34/38/40/42 and twelve terminal balances. W2/closure/Ann/minimality
 open. Colors deferred, versions unchanged.
+
+
+### Class30 full quotient contraction bound
+
+PhysicalSecondClass30QuotientBinding811 identifies values1/14 and both
+moment shapes, proving the complete130 contraction at column30 equals
+the original quotient terms. Guarded quotient_gate1 exits0; standard axioms
+only, no Ann or regularity premise. Primitive/matrix and full balance remain;
+standalone checked, not integrated. Coverage34/44; W2/closure/Ann/minimality
+open. Colors deferred, versions unchanged.
