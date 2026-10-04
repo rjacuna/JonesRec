@@ -9312,3 +9312,19 @@ terminal leaf and adjacent vertex have different channel parameters. Existing
 ThirdEndpointTail811 middle_source_top/leaf_source_top give the required
 single-term top-channel identities at color n+1; their contraction still needs
 to be bound to the saved created-third source profile before claiming W2.
+
+
+### Genuine physical created third face
+
+PhysicalThirdCreated811.actual_created_face now proves that the physical
+k3=n+1 face, with BOTH k1 and k2 ranging through n+1, equals the next-color
+born3Source coordinate-zero sum weighted by the actual next-color weightedTail.
+This consumes PhysicalSecondCreated811.physical_source_readout and
+ThirdEndpointSource811.actual_source_component at color n+1. No guessed
+recurrence, Ann, or new channel identity is assumed. Both endpoints pass the
+shared guarded Lean check with standard axioms only
+(physical_third_created_gate1.log). This is the physical unweighted Jones face,
+not a proof of every moving-pole face or a full W2 identity. Its remaining
+consumer must bind weightedTail to the saved created_born_box11 row and apply
+the old-box/diagonal color transport. Standalone module checked; umbrella
+integration pending. Colors deferred; versions unchanged; Ann/minimality open.
