@@ -1,0 +1,6 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.01dee362-5eef-4b30-8833-3cde1a063050.status.json
+'JonesRec.Ore.DCurv.LeadingResidue.capped_replace' depends on axioms: [propext]
+'JonesRec.Ore.DCurv.LeadingResidue.capped_matrix_mul_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JonesRec.Ore.DCurv.LeadingResidue.capped_matrix_mul_entry_final' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

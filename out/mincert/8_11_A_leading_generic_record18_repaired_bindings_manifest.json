@@ -1,0 +1,76 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "original_record_index": 18,
+  "input_certificate_sha256": "89f3f0aedb1698be56fb25aa9f141cb7e38d9e67212b6d3ddf478c8ed38f194d",
+  "whole_divisibility": false,
+  "whole_minimality": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.Data",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column04/Data.lean",
+      "source_sha256": "fdd82681a336096df862e91f19fac2125c1d5d613f2b585a8a7f6a972a8ac9ec",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.Data.point_numerator"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.SourceBinding",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column04/SourceBinding.lean",
+      "source_sha256": "48e7ae9a1f6c5f152a197c03286d2fdbe84a683f92750656bb312f2f3123d052",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.SourceBinding.actual_source_scaled",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.SourceBinding.mapped_source"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.PowerBinding",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column04/PowerBinding.lean",
+      "source_sha256": "e647c142e5a58c07b0cb823df700ddb6e47b932b767a2624a39ad3f1d85ffa81",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.PowerBinding.power_list",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.PowerBinding.power_binding",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.PowerBinding.mapped_power"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.ResidueAliases",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column04/ResidueAliases.lean",
+      "source_sha256": "ba26ded732b74fe510014b3b955431b2bdfaee36f03447800c4de65e91bfef09",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.ResidueAliases.quotient_alias",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.ResidueAliases.residue_alias",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.ResidueAliases.point_alias",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.ResidueAliases.mapped_quotient",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.ResidueAliases.mapped_residue",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.ResidueAliases.mapped_point"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.PointBinding",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column04/PointBinding.lean",
+      "source_sha256": "e2c75b5e77cb6b8733c01bd8583235070e4a76d791be01f614ded2ca957beed0",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.PointBinding.point_binding"
+      ],
+      "semantic_division": false
+    },
+    {
+      "module": "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.Actual",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/LeadingA0Source01Column04/Actual.lean",
+      "source_sha256": "00e267e61f020d16273a70d858863a3d4d63c9b6466fdd1db41bbc98a7eaa6e1",
+      "audited_theorems": [
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.Actual.cleared_quotient_identity",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.Actual.cleared_residue_identity",
+        "JonesRec.Ore.Check.K811.LeadingA0Source01Column04.Actual.actual_source_holds"
+      ],
+      "semantic_division": false
+    }
+  ],
+  "checked_arithmetic_manifest": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_generic_three_semantic_manifest.json",
+  "checked_arithmetic_receipts": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_A_leading_generic_three_semantic_checks"
+}

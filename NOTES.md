@@ -8334,3 +8334,21 @@ coefficients vanish). No source-zero or Ann premise is used. Root audited
 2949 pins across35 receipts with no mismatch. Combined umbrella passes
 under guardd4d858cc. This is offset1 transport, not whole target closure
 or AnnAll. Versions unchanged; concrete color checks still deferred.
+
+Leading-residue source checkpoint: three further actual source pairs
+(records18,168,364) pass, bringing coverage to4/546. They exercise shifted
+linear, zero-bound/trailing-zero source, and quadratic-orbit cases. Root
+audited119 pins/29 Lean modules, standard axioms only; no untracked import
+was missing. Fresh bounded exporter replay reproduced24 modules byte for
+byte, and the combined JonesRec umbrella passes. Frozen inventories and
+root audit/replay logs live under out/mincert/8_11_leading_generic_root.
+
+Critical representation correction: a valuation saturated at cap6 with
+a stored zero residue establishes only divisibility by p^6, not Holds
+p 6 f 0 (which would imply p^7). New generic Capped and CappedMatrix
+lemmas preserve this distinction and combine uncapped leading residues
+with saturated divisibility. No incorrect theorem was accepted; the
+previous matrix adapter required explicit stronger premises. Actual
+window divisibility and whole minimality remain open;25/87 exclusions
+unchanged. Per-record receipt namespaces prevent basename collisions.
+Versions unchanged, no Jones-color kernel checks added.

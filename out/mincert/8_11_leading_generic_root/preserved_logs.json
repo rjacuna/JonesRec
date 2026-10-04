@@ -1,0 +1,27 @@
+[
+  {
+    "original": "/tmp/811_leading_residue_capped_matrix_check.log",
+    "saved": "out/mincert/8_11_leading_generic_root/preserved_logs/d2dad5eb41eb_811_leading_residue_capped_matrix_check.log",
+    "sha256": "d2dad5eb41eb1f2dbf670cae3afea2362aa08ca4bfb34b7c1ee00369d71d2234"
+  },
+  {
+    "original": "/tmp/811_leading_residue_capped_repaired_check.log",
+    "saved": "out/mincert/8_11_leading_generic_root/preserved_logs/c215ca4df3a8_811_leading_residue_capped_repaired_check.log",
+    "sha256": "c215ca4df3a832740f0d50f6489ea912db042e34b711655747b3cfa523c5939b"
+  },
+  {
+    "original": "/tmp/811_leading_residue_cleared_generic_minimal_check.log",
+    "saved": "out/mincert/8_11_leading_generic_root/preserved_logs/39774d5f22ca_811_leading_residue_cleared_generic_minimal_check.log",
+    "sha256": "39774d5f22ca429b719c156d145d20ef793e2754d3a352fa5d3b0942a1bcda62"
+  },
+  {
+    "original": "/tmp/811_signed_polynomial_powers_generic_check.log",
+    "saved": "out/mincert/8_11_leading_generic_root/preserved_logs/cdc820455b30_811_signed_polynomial_powers_generic_check.log",
+    "sha256": "cdc820455b304c1e38ab5d43ec7c8d013a60fa524a90eb2b5bc0f539a9cf7e28"
+  },
+  {
+    "original": "/tmp/811_signed_shifted_source_binding_generic_check.log",
+    "saved": "out/mincert/8_11_leading_generic_root/preserved_logs/9bac44543653_811_signed_shifted_source_binding_generic_check.log",
+    "sha256": "9bac44543653cc8c48c368d6e24e4608ec0b68357ecbcc4b13b4fe6fbae73d76"
+  }
+]
