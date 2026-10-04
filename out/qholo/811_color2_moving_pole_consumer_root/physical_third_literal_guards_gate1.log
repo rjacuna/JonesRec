@@ -1,0 +1,102 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.6be5fb14-92bc-4d1b-8685-0f78adff1856.status.json
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:6:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.PhysicalThirdCreatedLiteralGuards811.factor3`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:10:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.PhysicalThirdCreatedLiteralGuards811.factor100`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:14:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.PhysicalThirdCreatedLiteralGuards811.factor102`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:18:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.PhysicalThirdCreatedLiteralGuards811.factor103`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:22:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Holonomic.PhysicalThirdCreatedLiteralGuards811.factor105`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:49:328: error: Tactic `tauto` failed
+
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Algebra ℚ K
+v : K
+hv : Transcendental ℚ v
+n k : ℕ
+hk : k ≤ n
+hp : ThirdSourceGuard811.ProjectionRegular v (v ^ n) (v ^ (2 * k))
+h4 : v ^ 4 * (v ^ n) ^ 2 - 1 ≠ 0
+h6 : v ^ 6 * (v ^ n) ^ 4 - 1 ≠ 0
+h10 : v ^ 10 * (v ^ n) ^ 4 - 1 ≠ 0
+hplus : 1 + v ^ 4 * (v ^ n) ^ 2 ≠ 0
+hmix : v ^ 4 * (v ^ n) ^ 2 * v ^ (2 * k) - 1 ≠ 0
+hmove : v ^ (2 * k) - v ^ 4 * (v ^ n) ^ 2 ≠ 0
+⊢ ¬(((v ^ n = 0 ∨ v = 0) ∨ v ^ 4 * (v ^ n) ^ 2 - 1 = 0) ∨ v ^ (2 * k) - v ^ 4 * (v ^ n) ^ 2 = 0)
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:49:438: error: Tactic `tauto` failed
+
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : Algebra ℚ K
+v : K
+hv : Transcendental ℚ v
+n k : ℕ
+hk : k ≤ n
+hp : ThirdSourceGuard811.ProjectionRegular v (v ^ n) (v ^ (2 * k))
+h4 : v ^ 4 * (v ^ n) ^ 2 - 1 ≠ 0
+h6 : v ^ 6 * (v ^ n) ^ 4 - 1 ≠ 0
+h10 : v ^ 10 * (v ^ n) ^ 4 - 1 ≠ 0
+hplus : 1 + v ^ 4 * (v ^ n) ^ 2 ≠ 0
+hmix : v ^ 4 * (v ^ n) ^ 2 * v ^ (2 * k) - 1 ≠ 0
+hmove : v ^ (2 * k) - v ^ 4 * (v ^ n) ^ 2 ≠ 0
+⊢ ¬((((v ^ n = 0 ∨ v = 0) ∨ v ^ 4 * (v ^ n) ^ 2 - 1 = 0) ∨ v ^ 6 * (v ^ n) ^ 4 - 1 = 0) ∨
+      v ^ (2 * k) - v ^ 4 * (v ^ n) ^ 2 = 0)
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:49:187: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [ne_eq,
+  ̲  ̲ ̲ ̲mul_eq_zero, pow_eq_zero_iff, OfNat.ofNat_ne_zero, a̵nd̵_̵f̵a̵l̵s̵e̵,̵ ̵n̵ot_false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:49:297: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [ne_eq,
+  ̲  ̲ ̲ ̲mul_eq_zero, pow_eq_zero_iff, OfNat.ofNat_ne_zero, a̵nd̵_̵f̵a̵l̵s̵e̵,̵ ̵n̵ot_false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:49:407: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [ne_eq,
+  ̲  ̲ ̲ ̲mul_eq_zero, pow_eq_zero_iff, OfNat.ofNat_ne_zero, a̵nd̵_̵f̵a̵l̵s̵e̵,̵ ̵n̵ot_false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+JonesRec/Holonomic/PhysicalThirdCreatedLiteralGuards811.lean:49:517: warning: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  simp only [ne_eq,
+  ̲  ̲ ̲ ̲mul_eq_zero, pow_eq_zero_iff, OfNat.ofNat_ne_zero, a̵nd̵_̵f̵a̵l̵s̵e̵,̵ ̵n̵ot_false_eq_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'JonesRec.Holonomic.PhysicalThirdCreatedLiteralGuards811.actual_denominators' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

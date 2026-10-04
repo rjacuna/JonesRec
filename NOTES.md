@@ -9420,3 +9420,17 @@ were checked; versions unchanged; whole W2/Ann/minimality remain open.
 
 Both literal product theorems are umbrella-imported; the integrated guarded
 build passes (physical_third_literal_products_umbrella_gate1.log).
+
+
+### Actual lattice guards for saved created-third products
+
+PhysicalThirdCreatedLiteralGuards811 proves exact denominator factorizations
+for catalog3,100,102,103,105 and actual_denominators for transcendental v and
+k≤n. The moving factor follows from transport_regular_at at n+2; all other
+factors use existing monomial nonvanishing and v/N nonzero. Guarded gate3
+passes with standard axioms. Gates1/2 failed only in final propositional/power
+normalization; simp with the proved nonzero facts repairs this. No guard is
+assumed by actual_denominators beyond the stated transcendence and range.
+The product factors still need their physical coefficient aliases. Standalone
+module accepted; umbrella integration pending. Whole W2/Ann/minimality remain
+open, color checks deferred, versions unchanged.
