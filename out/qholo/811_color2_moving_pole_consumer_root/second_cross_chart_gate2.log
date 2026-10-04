@@ -1,0 +1,22 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.32667f87-c6be-4255-b538-8934d85c5b0f.status.json
+JonesRec/Skein/K811Color2MovingPoleSecondCrossChart811.lean:26:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+JonesRec/Skein/K811Color2MovingPoleSecondCrossChart811.lean:57:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+JonesRec/Skein/K811Color2MovingPoleSecondCrossChart811.lean:57:6: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Skein/K811Color2MovingPoleSecondCrossChart811.lean:81:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811Color2MovingPoleSecondCrossChart811.actual_remaining_chart44' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondCrossChart811.actual_cross_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811Color2MovingPoleSecondCrossChart811.cross_linear_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

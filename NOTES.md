@@ -10881,3 +10881,23 @@ need full assembly. W2/closure/Ann/full minimality remain open. No color checks.
 Guarded second_scale_chart_gate3 compiled successfully, standard axioms only;
 peak physical footprint 1729107808 bytes, no swap growth. Repairs normalized
 the empty Fin sum/addition association and closed a residual 1-1 guard goal.
+
+## Full general second-axis remaining row now has a fixed shape chart
+
+K811Color2MovingPoleSecondCrossChart811.actual_cross_chart restores the
+off-diagonal contribution as amplitude times division of coreWeights by Y-p.
+The explicit divideWeights preserves the five shapes and has zero linear-Y
+coefficient. All actual mixed/self/separation/scaling guards are discharged.
+actual_raised_chart combines it with actual_head_chart and the born scaled
+core chart for both tail pairs. actual_remaining_chart44 then includes the
+original constant/mixed/future-normalization terms: every one of the 44
+remaining coefficients is now a dot product of remainingWeights44 with the
+fixed five-shape basis, with coefficients independent of k2.
+
+Guarded second_cross_chart_gate2 compiled, all printed axioms standard. No
+source-zero or annihilation assumption, no sampling, no Jones color checks.
+This is not yet the saved 130-coordinate second moment row: the five-shape
+chart includes linear Y, and the saved ordinary chart has only four shapes
+plus selected aliases. Linear reduction/alias coverage, both finite boundary
+rows, and the second-created prefix remain to be assembled. Full W2, target
+closure, Ann and minimality remain open.

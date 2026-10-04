@@ -1119,3 +1119,5 @@ import JonesRec.Skein.K811Color2MovingPoleSecondEndpointZeros811
 import JonesRec.Skein.K811Color2MovingPoleSecondEndpointCancel811
 
 import JonesRec.Skein.K811Color2MovingPoleSecondScaleChart811
+
+import JonesRec.Skein.K811Color2MovingPoleSecondCrossChart811
