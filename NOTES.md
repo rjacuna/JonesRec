@@ -7869,3 +7869,11 @@ and axiom receipt. This permits sharing a frame bank without storing every
 intermediate accumulator matrix. Concrete frame/scalar bindings, final
 packed sum and inverse remain required; no additional excluded class is
 counted at this checkpoint.
+
+Twelve original saved-even first-shape future rows are now bound to the
+actual coupled source, including the genuine lower/upper boundary adapter.
+Root verified all664 transitive source hashes and the10 newly imported
+source/olean pairs, retaining the successful actual endpoint log. These
+rows are18/19/22/23/38/39/42/43/46/47/50/51. Saved-row bindings are now66/130
+including54 odd rows. The remaining24 saved-even rows and40 other even
+future rows are not claimed by this checkpoint.
