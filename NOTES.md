@@ -11073,3 +11073,47 @@ This is a single Mathematica kernel, with no parallel computations or agents.
 The exact target assembled (4585756 leaves); the Wolfram kernel was observed
 live in the reduction phase. Log: out/qholo/811_direct_symbolic/normalized_unbounded.log.
 No zero result or proof is claimed while this computation is running.
+
+## 2026-10-05: Persistent hand verification and reuse of symbolic Lean identities
+
+The user requests comprehensive hand derivations in manual_verification8_11.md
+while the unbounded guarded Mathematica run continues, then directs inspection
+of the earlier Lean work for reusable reductions. That root document now records
+M1–M28, with explicit formulas, source provenance, support guards, actual flux
+endpoints, and the unproved operator-specific cancellation kept separate.
+
+The exact common-cube residual is reduced to sixteen actual channel states.
+Each color transport has an explicit triangular two-state matrix with a short
+sum B and a closed factorial product P, for shifts up to thirteen. Outer k-shells
+retain both short incident channels, including their newly supported first term.
+The four twists sum to zero; the all-upper state's weight consequently factors
+into three one-label factors. An independent edge contraction recovers that
+factorization and reduces the original seven-index source to four outer labels
+with three one-variable kernels. The four local channel scalar identities were
+expanded on both sides by small exact Laurent arithmetic (6,4,6,10 monomials).
+None of these reductions alone proves the stored operator annihilates the source.
+
+Inspection confirms substantial existing work is already symbolic in arbitrary
+color over generic fields, rather than solely finite-field samples. The actual
+sixteen-state color transport and retained finite-box assembly already exist.
+NegativeFace811 and LowerQBinomial811 give explicit primitives which evaluate
+the negative-middle lower face and contract a subsequent positive channel sum;
+their full hand derivations and the resulting k2=0 source-face formula are now
+recorded. LowerFirstQBinomial811 contributes a second reciprocal-factorial
+moment primitive with its essential positive-index guard. VerifiedSourceRelations49_811
+provides 49 actual all-color source relations, not the full target closure.
+
+The second-axis canonical primitive correction is already summed with both
+endpoints. Its formal primitive vanishes at the next upper label, but its
+canceled product with the singular transition need not vanish; replacing that
+upper row by zero would invalidate the proof. Still missing is the full physical
+projection equality, followed by the remaining operator-specific coefficient
+and closure bindings. The final closure assembler is conditional; its hypotheses
+must not be counted as proved for the sampled candidate. Backward Horner readout
+assembly offers thirteen selected pullbacks without fourteen expanded shifts.
+
+Mathematica remains running under its original guard; the latest observed family
+footprint is approximately 633 MB, with zero additional swap and no zero result.
+No new heavy computation, Lean build, Jones-color check, finite-field job, agent,
+or release-version bump was made. This checkpoint preserves useful reductions
+and recovered proof content; AnnAll and full minimality remain unproved.
