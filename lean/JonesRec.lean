@@ -890,3 +890,10 @@ import JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR1
 
 import JonesRec.Ore.Sys.LeadingResidueMatrix
 import JonesRec.Ore.Check.K811.LeadingA0Source00Column00.ResidueBinding
+
+import JonesRec.Holonomic.ThirdSourceTensorUnit17Column19Assembly811
+import JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C19.Fractions
+
+import JonesRec.Holonomic.ThirdSourceTensorUnit17Column15Actual811
+import JonesRec.Skein.K811PhysicalColorRowActual174
+import JonesRec.Skein.K811PhysicalJonesColorActual811

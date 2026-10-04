@@ -1,0 +1,86 @@
+{
+  "schema": "811.terminal.local.products.module.split.v1",
+  "original": {
+    "path": "out/qholo/K811PhysicalTerminalOldFlux10_unsplit_source.lean.txt",
+    "sha256": "fc4ffef75772a322f6606126ed28e29cf9f64906e4a9b0488e36b5a0c6b7bf46",
+    "bytes": 124717
+  },
+  "data": {
+    "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Data.lean",
+    "sha256": "4a3773b26a66bd0b1bd87710e75170dec15e7d3edb40938725500be2717ad426",
+    "bytes": 80541
+  },
+  "product_modules": [
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products00.lean",
+      "sha256": "5d47101a332886ad40dd58ee175c5c5be250706f168866d55a9623fe14f478b9",
+      "bytes": 4509
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products01.lean",
+      "sha256": "c27acaccc5d208d7393ffcc32021694788cfb36b9cedda8ea3aad369a8e5a6f6",
+      "bytes": 4530
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products02.lean",
+      "sha256": "fd87a3db7c86f2ea8847f2912ac069d10ae2e4cbc0445fa549d99e6529b3ebec",
+      "bytes": 29697
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products03.lean",
+      "sha256": "7771c019c8bf3b42965499718189bcaace804cc45d2566692473037b989673b9",
+      "bytes": 4107
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products04.lean",
+      "sha256": "12c72713f0083875cc1d42bfae2411f248616fee58f6514c6451eebdeb64a621",
+      "bytes": 4090
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products05.lean",
+      "sha256": "2d6abaad1a1f4d9625d2decfaf9375c93d289f3086f0dbe90d38d08d61937450",
+      "bytes": 24812
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean",
+      "sha256": "860403f51c042417020a1ac1f703d896a69ce3a6906880c134bfa489707c1de5",
+      "bytes": 4206
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products07.lean",
+      "sha256": "6918ef240f8ad42f07d646875c7c082b6266fdaa5de954adcb9ae22d174a6984",
+      "bytes": 3695
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products08.lean",
+      "sha256": "133fde063777e76a6e927d37b78b2438b5d85278a630767a12e5c4b25e70e289",
+      "bytes": 33039
+    }
+  ],
+  "assembly": {
+    "path": "lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10.lean",
+    "sha256": "671d9aad5f5e2649435939940aa18be77d64d785acf81fe86c06a5f3127d75f5",
+    "bytes": 11291
+  },
+  "producer": {
+    "path": "aj/bench/skein_811_terminal_split.py",
+    "sha256": "eef320eb70db494ff427ff05b688eb1fec662ff37d0283ec9d76f9eba1a43b57",
+    "bytes": 2457
+  },
+  "chunk": 1,
+  "statements_and_proofs_preserved": false,
+  "kernel_checked": false,
+  "packed_cross_producer": {
+    "path": "aj/bench/skein_811_terminal_packed_product.py",
+    "sha256": "2f54e1ad36bd7d76809066a7d842fc3e52c74fc41d74de9aeedc9b7973c45a20",
+    "bytes": 4278
+  },
+  "large_crosses_use_packed_kernel": true,
+  "statements_preserved": true,
+  "large_ring_crosses_replaced_by_packed_kernel": true,
+  "packed_producer": {
+    "path": "aj/bench/skein_811_terminal_packed_product.py",
+    "sha256": "2f54e1ad36bd7d76809066a7d842fc3e52c74fc41d74de9aeedc9b7973c45a20",
+    "bytes": 4278
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "modules": [
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Structure811.lean",
+        "sha256": "22aa41491c75d81685bf1deceb9319213a876789347e91a2ceb28ecf3474c35f"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Structure811.olean",
+        "sha256": "75f6c32f28c29795a0185eb0a427cf2e44abbba0628fd10581c3424a70346ff7"
+      },
+      "log": {
+        "path": "/tmp/811_unit_weight15_structure_gate3.log",
+        "sha256": "75c428c534d16d5e0889b271f947b1c5298f1dc44d7ff2f1f6cdfa447b47f13a"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Numerator811.lean",
+        "sha256": "f4cf3dde2b7254d4b215389aa7cc8caab3a72bb9479482f3f3940be676f98a05"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Numerator811.olean",
+        "sha256": "bbefd8edc6339efd331e1394504fa0e6e850e777f3d63e2ca0c624f80fc2914c"
+      },
+      "log": {
+        "path": "/tmp/811_unit_weight15_numerator_gate1.log",
+        "sha256": "d1075ad230173ed1bb911ee4f0691b2a7cc00328850757a58a7da12e23004e05"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.lean",
+        "sha256": "1a5ecfad042db6540796a23520aa8d0752bc9e70630541ba1790a423d397cc76"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Scalar811.olean",
+        "sha256": "94dbb3a8fdb68d9a52f8bca1dad246fde78e40c44df8c0a07124a61cd2acce5d"
+      },
+      "log": {
+        "path": "/tmp/811_unit_weight15_scalar_gate3.log",
+        "sha256": "3ee008f2ae09145bd55463137b50f39f61c1b4e29c3bbd47ae19bf2efcc169a2"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15DirectScalar811.lean",
+        "sha256": "430825e0c5ec79190bb623fda2872c0e3f27ba820fafea34f035f57d2159195d"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15DirectScalar811.olean",
+        "sha256": "7d7d376a7924ed70f737f6fdd1cc3cfea27e73f2fdee63cbe2bb9262641c40f8"
+      },
+      "log": {
+        "path": "/tmp/811_unit_weight15_direct_scalar_gate7.log",
+        "sha256": "eabb1f27a8bb1fa4ce5155ccee814443b57728bb23f8a6154382b21de2e164f3"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Binding811.lean",
+        "sha256": "b488175a857290f51e021cd0242370cc3e84359e1e8d36d3b1d4fd19695d0de7"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnitWeight15Binding811.olean",
+        "sha256": "27f9000150d6ff57af29ff00138d15a8a97d858478c8040b032d48beada295f1"
+      },
+      "log": {
+        "path": "/tmp/811_unit_weight15_source_gate1.log",
+        "sha256": "5909a757680b4e0fc9081356283d0e9c83f0c19ce8404ea43d8ea12cc6266a38"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/Fractions.lean",
+        "sha256": "939fbaf7dfff7f9c9b2656e2f8ab1c5d04eb8da4d57f33f406547aac4164deef"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/Fractions.olean",
+        "sha256": "ba38d57eba29a59663d9eec2b39acad83cca17fe3bec3286423ff8a824a942f7"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C15_fractions_gate2.log",
+        "sha256": "389bb97030b386e42da5fa906b638f53be1591ac2bdd47323ded1f0b48934719"
+      },
+      "standard_axioms_only": true
+    },
+    {
+      "source": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/SourceBindings.lean",
+        "sha256": "7739d2eacc35cbaf12f80464efd57c2e828027c032dd379416b0b615b45967a0"
+      },
+      "olean": {
+        "path": "/Users/drakezhard/Projects/JonesRec/lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/SourceBindings.olean",
+        "sha256": "4dfc5f43b97b86a26a0199dbfa0e55af0c6ff89932f8ddd9b47704452cc4c8b9"
+      },
+      "log": {
+        "path": "/tmp/811_unit18_C15_SourceBindings_source_gate1.log",
+        "sha256": "f0d92091760ba8387e5b918eecebc2dd1d8cce414654ef679bef11fd5497290a"
+      },
+      "standard_axioms_only": true
+    }
+  ],
+  "packet": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_integrated_third_core_common_denominators_R18C15.json",
+    "sha256": "697e0d8c8c5860c42a4e622e830dde94331fb0217a9b80af9b039562485130d8"
+  },
+  "packed_leaves_receipt": {
+    "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_unit18_C15_packed_leaves_kernel_gate.json",
+    "sha256": "5c7ae8e4b4147df82aa45617b659d5fd1cedcda777830fc67e1742f4b69018d1"
+  },
+  "actual_full_source_relation_checked": false,
+  "ann_all_proved": false,
+  "scope": "All six actual original source fraction bindings, with original strict source and moment guards. gConst row9 retains color1,color2 guards."
+}

@@ -1,0 +1,192 @@
+{
+  "schema": "811.terminal.quotient06.full.kernel.receipt.v1",
+  "modules": [
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Data.lean",
+        "sha256": "fa2eab9084f201a44d3a4857b101443d1843f477d4c9071747a2a62e6f863053",
+        "bytes": 167454
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Data.olean",
+        "sha256": "d3cf0e74783eb27bf704061fe8cb1c158edd05db6832eb96eb4ba9b1460af90b",
+        "bytes": 5766744
+      },
+      "log": {
+        "path": "/tmp/K811PhysicalTerminalQuotient06Data_split.log",
+        "sha256": "c8c1800eba1507fb9f42d87de1c5b40da582f75c2a53bb8a93d75c7871943a7c",
+        "bytes": 140002
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.77ad3249-9ebf-4e8e-bb85-c6a91e70b544.status.json",
+        "sha256": "daf3aa932ca0c0dfe2e75fdff5466a30ce4581136d50006014e19e3486889e4e",
+        "bytes": 264
+      },
+      "exit_code": 0
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products00.lean",
+        "sha256": "0c98e81737b527b86872b6edebfcb618e10d8843dece2b2e2ad310d5790deb17",
+        "bytes": 21696
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products00.olean",
+        "sha256": "36952d82a4fcf1b1ab919afe01e912a8f2cc958a695c8b3fcc9003f7ed0e3156",
+        "bytes": 26033176
+      },
+      "log": {
+        "path": "/tmp/K811PhysicalTerminalQuotient06Products00_split.log",
+        "sha256": "0c167f65234533059d8ec32a6c9c94d11f1e1ad6ac8147ecf9feedebf2792484",
+        "bytes": 19817
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.fdac969d-fa07-411a-9e0a-a8fd1b3d82a5.status.json",
+        "sha256": "dd6171630956f429eccd89f3e0df0cc6bad57a15e89eee618ac553b7e6b867b5",
+        "bytes": 267
+      },
+      "exit_code": 0
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products01.lean",
+        "sha256": "ea7892e2d161546d6599d466a6c85f311e9344712b69229e46c67747315d2abe",
+        "bytes": 23064
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products01.olean",
+        "sha256": "d780a1b980a637a293f399755c91f2fc09944029c71e00bb955670e45cc08f1f",
+        "bytes": 51806784
+      },
+      "log": {
+        "path": "/tmp/K811PhysicalTerminalQuotient06Products01_split.log",
+        "sha256": "ffc57d19c5dcf85365fb65ed5e3cae1a3a947f4e68a06727fa2675ee469683af",
+        "bytes": 17921
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.8c9c53f2-d061-4015-83c1-0906931690b1.status.json",
+        "sha256": "8f9270f6d49bb702366adb0053ac47f1136b73fd8d6d704fc3ca01224a59619a",
+        "bytes": 266
+      },
+      "exit_code": 0
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.lean",
+        "sha256": "e930b4a24b85a9ca795ca7161c815094845877cf7ee025e331ad7d53bee240f8",
+        "bytes": 23381
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products02.olean",
+        "sha256": "d7d95fdcc127291d0ac51fb6b5a3e387fcfa88527c8abc99058ab576c6110adf",
+        "bytes": 80569912
+      },
+      "log": {
+        "path": "/tmp/K811PhysicalTerminalQuotient06Products02_split.log",
+        "sha256": "ee52c254af01ae7e958431550c4946788a57ae8819d3676689e4362fb868563d",
+        "bytes": 17931
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.59f749e6-f5d0-4431-ae13-94e474351614.status.json",
+        "sha256": "d622a8a9f1c714d4967b28e18572166ceebacbb6284493b19e0652f0cfd543f2",
+        "bytes": 266
+      },
+      "exit_code": 0
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products03.lean",
+        "sha256": "69eb98d71ea2b2adb0a56a0519d41c7d0d0d45a11c64fad048da4a5aebb078f5",
+        "bytes": 22456
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products03.olean",
+        "sha256": "c2f1387be12261392874eebf5220017ad88b409ab3d6bf93b713bacbd29279cc",
+        "bytes": 58324088
+      },
+      "log": {
+        "path": "/tmp/K811PhysicalTerminalQuotient06Products03_split.log",
+        "sha256": "f65bdeae4c42bafbb97dbc92a0f70d42dbb4a5c1b7303dda34a29288e5e3717c",
+        "bytes": 17941
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.aaa5f7f3-d505-4f77-ac77-900a7f94a32c.status.json",
+        "sha256": "be35002d18840de7e0d9907491c7f827d32dda115736dd56c8240ba94c8942ef",
+        "bytes": 266
+      },
+      "exit_code": 0
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products04.lean",
+        "sha256": "11bf33ac81d5f36fa22c64d840c63a8cf2fe04b0ccf84fc83958c4e65bf470dd",
+        "bytes": 22602
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products04.olean",
+        "sha256": "97af2078349b8ed19ece83c5f320a563d001a87108afed7b99b7cd8b75dce226",
+        "bytes": 95331560
+      },
+      "log": {
+        "path": "/tmp/K811PhysicalTerminalQuotient06Products04_split.log",
+        "sha256": "a7ae8da870ced690623ee3071155ddac68225f45c1a6bd549c7b995cb488b841",
+        "bytes": 17941
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.b7dfcd71-7a51-43cc-9cea-063985944fe6.status.json",
+        "sha256": "b1bcc853521ad085196b02a7ad5677ffe7f206ac05bb01aa7ac179f41cf03619",
+        "bytes": 267
+      },
+      "exit_code": 0
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products05.lean",
+        "sha256": "67e213e4d5e4a1a657a21742e4a562f73240609f03440b2c5dafd22944cd6c98",
+        "bytes": 11304
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Products05.olean",
+        "sha256": "ede68107dec7d8d2dbf26c9b49ae960b643cae85b254021597b5d7e453985746",
+        "bytes": 27146992
+      },
+      "log": {
+        "path": "/tmp/K811PhysicalTerminalQuotient06Products05_split.log",
+        "sha256": "129d55d62df6662c92323d5e0234f9af631a6520030ef6617cecf0af587666a1",
+        "bytes": 9040
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.b8c890f4-4289-4068-9cbf-9af6538047bd.status.json",
+        "sha256": "4ee701f95fa846c659bfda872938ac2bb8a89e80605db679b69bc55378279cfc",
+        "bytes": 266
+      },
+      "exit_code": 0
+    }
+  ],
+  "prerequisite_receipts": [
+    {
+      "path": "out/qholo/skein_811_terminal_quotient06_clearings_split_lean_receipt.json",
+      "sha256": "d638b97805fc9fd1bb8d4577514681bf54ae2841796da2634bc0d08848ff824f",
+      "bytes": 7733
+    }
+  ],
+  "producer": {
+    "path": "aj/bench/skein_811_terminal_quotient_aliases.py",
+    "sha256": "7a34253d25ca6b5bb08c2ed038c47a5b15a3aa88b70c38a443c8beceb3c0ea86",
+    "bytes": 10815
+  },
+  "splitter": {
+    "path": "aj/bench/skein_811_terminal_split.py",
+    "sha256": "eef320eb70db494ff427ff05b688eb1fec662ff37d0283ec9d76f9eba1a43b57",
+    "bytes": 2457
+  },
+  "original_unsplit_source": {
+    "path": "out/qholo/K811PhysicalTerminalQuotient06_unsplit_source.lean.txt",
+    "sha256": "a42c77dba33094f7a541c16886c4ab4822cb6d53220dc96577fc70206a5678f8",
+    "bytes": 309026
+  },
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "terminal_coefficient_complete": false,
+  "ann_all_proved": false
+}

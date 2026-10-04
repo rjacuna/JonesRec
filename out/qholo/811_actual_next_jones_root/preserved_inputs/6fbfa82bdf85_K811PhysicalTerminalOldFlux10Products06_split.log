@@ -1,0 +1,41 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.8fe7158a-cacb-4cdd-8311-9471e1e70669.status.json
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean:16:512: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean:20:697: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean:23:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalOldFlux10.Fn6_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean:25:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalOldFlux10.Fd6_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean:27:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalOldFlux10.En6_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean:28:193: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean:29:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Skein.K811PhysicalTerminalOldFlux10.Ed6_source`:
+  [Algebra ℚ K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Algebra ℚ K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean:30:195: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Skein/K811PhysicalTerminalOldFlux10Products06.lean:34:110: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'JonesRec.Skein.K811PhysicalTerminalOldFlux10.product6' depends on axioms: [propext, Classical.choice, Quot.sound]

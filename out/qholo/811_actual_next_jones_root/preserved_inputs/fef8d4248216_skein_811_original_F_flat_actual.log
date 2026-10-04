@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.37bd81b5-65ca-4bcc-9072-a760baf0e4ed.status.json
+'JonesRec.Skein.K811PhysicalOriginalFFlatActual.original14_eq_flat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalOriginalFFlatActual.actual_original14_flat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

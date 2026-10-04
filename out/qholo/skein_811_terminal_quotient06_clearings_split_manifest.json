@@ -1,0 +1,47 @@
+{
+  "schema": "811.terminal.clearing.modules.split.v1",
+  "data": {
+    "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Clearings00.lean",
+    "sha256": "9692acc0577193a4b94c5f73f28c56e74c592629e1876c2df5d83b313aa9bca3",
+    "bytes": 1901
+  },
+  "product_modules": [
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Clearings01.lean",
+      "sha256": "048be3c0df8db56b28c61dcdeabd8c7b22dd7459a68c60c5bc1c15e28e591e01",
+      "bytes": 1867
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Clearings02.lean",
+      "sha256": "cf0e9f6e04b157b466596eadfd20382745fac53f679743c714fc74c37a6d4c86",
+      "bytes": 1878
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Clearings03.lean",
+      "sha256": "9cd65ce50157dc0b0f58995ce95b52471134126705acc7768c216a7995c30dcc",
+      "bytes": 1968
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Clearings04.lean",
+      "sha256": "c444c2631fc7718e982189153e9ac99d9c9f5b8f5a05fe9d8d0331e0ed49296b",
+      "bytes": 1934
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06Clearings05.lean",
+      "sha256": "b9885b916fe520d25d8a9cbfc0dfa9adb1f87324558c910d465746e2d97c06cc",
+      "bytes": 1200
+    }
+  ],
+  "assembly": {
+    "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient06.lean",
+    "sha256": "d96e3750715d26eae8b7bf7921d43fe8a1c92abfc7adcd7c7c05e39b462e22be",
+    "bytes": 13713
+  },
+  "producer": {
+    "path": "aj/bench/skein_811_terminal_clearings_split.py",
+    "sha256": "2b29cab1a2efc8d0adef115abfc9787ded91ba78c7e5f45355e2573d6c69f605",
+    "bytes": 1406
+  },
+  "kernel_checked": false,
+  "original_source_proofs_unchanged": true
+}

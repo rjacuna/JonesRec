@@ -1,0 +1,36 @@
+{
+  "records": [
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C15/ActualCoefficient.lean",
+        "sha256": "f52c8b78ac91164f6e71fc70200e372973ae4117d9bededc3bc0836774df1b6b"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C15/ActualCoefficient.olean",
+        "sha256": "8dc172474d2ba8c625e40f90cd1fc146a7752f7ae88d865596ad088634b6e89e"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C15_actual_corrected_root/ActualCoefficient.log",
+        "sha256": "9d795e59fdb1aba9393e8b86f01523427e3b301d1f8ba81f6f59d23798ce7673"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceTensorUnit17Column15Actual811.lean",
+        "sha256": "8771ea03129a86bfc24e90cea2f4ae46546d156a74db5f9953287876876c17d9"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceTensorUnit17Column15Actual811.olean",
+        "sha256": "e6dc94f6c695cfd130d1d65d9bf75d7dcdb0d5e20936910b0936924c1acf804e"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C15_actual_corrected_root/ThirdSourceTensorUnit17Column15Actual811.log",
+        "sha256": "0d4c22fa1e29a819708ad0daadfdff0e3464dd4585879b8e989c10d301ab56cc"
+      }
+    }
+  ],
+  "guarded_checks_passed": true,
+  "actual_shared_column15_proved": true,
+  "whole_source_relation_proved": false,
+  "ann_all_proved": false
+}

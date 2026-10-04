@@ -1,0 +1,355 @@
+{
+  "schema": "811.terminal.first12.actual.fraction.kernel.receipt.v1",
+  "modules": [
+    {
+      "module": "K811PhysicalTerminalFirst00",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst00.lean",
+        "sha256": "484381162693e6c36314d808fd84ea417d97af529ea72159967a53857fb7d819",
+        "bytes": 56596
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst00.olean",
+        "sha256": "fac0db3576b5bc5ddac76be0d141bb006b37e86ae653cb0fea0d5bdf84c2dd07",
+        "bytes": 18722888
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first00.log",
+        "sha256": "5ed99e55de8e61851ed088307cd4b4ed6f7bff4df0d91c981f0488c5ff97b8ed",
+        "bytes": 46055
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.92b81562-3a2f-49c2-a2f8-e3b0777b9c9b.status.json",
+        "sha256": "434c3d05461179311bebd98269dfc1c83d34867287664c66ae9b624159fd1c86",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst01",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst01.lean",
+        "sha256": "a56859f6990e61148ead73ce3a0ca2e451cb5f42bc38ab54bcce09feb593c905",
+        "bytes": 56571
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst01.olean",
+        "sha256": "df6c086ad6561fae9bd9603edb1297198b6f3471f5c841e0ddfed24ddb69bb24",
+        "bytes": 18754896
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first01.log",
+        "sha256": "3ed5738fe0719e7ba5ec000e5be6c5f4c0a817e320a5d3b2c4228c26f6c58c2a",
+        "bytes": 52697
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.2ba10f6b-9e71-4360-bd2c-1cc5c2f50af4.status.json",
+        "sha256": "0fbe2f691f1b8ecaa8e7bd24f8c8db2bb9337bd6d688eae31e77e3c1ecfd5609",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst02",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst02.lean",
+        "sha256": "ae9370dad75fe88622eea2683babb32f3dd0e8ce781f28ae8896312ba10f3f6d",
+        "bytes": 33832
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst02.olean",
+        "sha256": "59bc79168e3e104639158453e1d36f5faf1b6fe81341ef6053350c2c9a790c49",
+        "bytes": 5710456
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first02.log",
+        "sha256": "79fe52a33a9400a57c0efe91182bab0565741f865520d600c3971666c49d11f1",
+        "bytes": 38213
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.67ee3c93-de30-4696-8fad-c1571f5502ec.status.json",
+        "sha256": "3a5d2cee953f8678ae13ee64fabffcc8e48a9c3f67f15effc67d21a44b74226d",
+        "bytes": 269
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst03",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst03.lean",
+        "sha256": "9d136cc1e25f6ca37893a49b5469a40fc46f947831f171791a72a262a2f5c0de",
+        "bytes": 33832
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst03.olean",
+        "sha256": "b6a9be2929f4a2c858741b60af7658e78969be9cd296cd85b4c97c4acb99da9b",
+        "bytes": 5710360
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first03.log",
+        "sha256": "b0808f8250bedf1d5066c08ca22ce56ddbfa839e241682817a49df5fd3381282",
+        "bytes": 38213
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.5672ac48-ba34-4a8f-b31c-4e22bb3c8294.status.json",
+        "sha256": "7468ef53ea06fe93e6722eea866e9ca957f74c958a25e27cc17b37f634c0d246",
+        "bytes": 269
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst04",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst04.lean",
+        "sha256": "5fa2140a49d163ebf07d14552b038c8789ed0515a94ff796a10fc51f4f4de998",
+        "bytes": 71907
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst04.olean",
+        "sha256": "03f7188333f237ceddd2fcd63a65b0d7c665af58ed9438e3e3ff2f00c82aaaff",
+        "bytes": 17609408
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first04.log",
+        "sha256": "ff2ef8194d9252e4444c8a832a60ae19e4a81c62f462d472871331dbe7432765",
+        "bytes": 70695
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.d10d8101-c4ba-4038-8f7e-e4863b4b173c.status.json",
+        "sha256": "98c3112744a1d59d13135c334cfc9ee4e8e1d1c7cad972ca5a3a468836cd3638",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst05",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst05.lean",
+        "sha256": "f2be26a9d247c6b3e05a6fdc10387ced49873ec2480a0519b1743d0270617de1",
+        "bytes": 71965
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst05.olean",
+        "sha256": "5240796e2e2b4314fd61fd3b1c668aaf5761628207b6b9e13f316a0066a15a28",
+        "bytes": 17525944
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first05.log",
+        "sha256": "9d16b7a5922d0f488c1b00db05c81cb37c7abfff66d36f0d6d070cdbf3c68cf4",
+        "bytes": 70695
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.375eda15-d6c7-4395-baa7-d8bf0255ffaf.status.json",
+        "sha256": "506861eb048f9b669921d5ed740fd45178c5701f1af8ea97242a19da4d94f257",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst06",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst06.lean",
+        "sha256": "aad1db5320d1a336715b3154b63790ab90b9ee25438de51468acfe1bc80b56c1",
+        "bytes": 92265
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst06.olean",
+        "sha256": "bb83a58e6c4468c501bf72606da8fd5e357725f8e89b570b58a8beba20037019",
+        "bytes": 76001024
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first06.log",
+        "sha256": "2c328d16051a3f5d723244b979e92318c6b15164e446e998981b50a19b84fdca",
+        "bytes": 75188
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.3d567050-65ed-4c62-a3f8-b6301ea661fd.status.json",
+        "sha256": "514808c7829699bd34a088b410dd9b2995008662f6895e43d9e5456d89ec3b39",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst07",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst07.lean",
+        "sha256": "817b89b31bd9a92e21d22725d215680b1bf2a892e6c506a2fa21bbe34ba2cbd7",
+        "bytes": 92224
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst07.olean",
+        "sha256": "dd7e03ba5008d59ccd5d9e158c0fb538edd6a548e8fdbc169b6aaf2d3766686c",
+        "bytes": 75947568
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first07.log",
+        "sha256": "8ac529cca9a37ff1aaffe7295ad14f07c62115c4a3d485ca982c232c7ade9276",
+        "bytes": 75188
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.ac22dcb6-85d1-47e8-9a69-8324b8e65821.status.json",
+        "sha256": "ef418a26d1e6a3c1305acae51ac7630b5a8981145b0d2f2f0595d2f427ecab37",
+        "bytes": 269
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst08",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst08.lean",
+        "sha256": "b458a2f7801075aeca548b61723f64686fa041f803a264589160e6b3bdfd2f27",
+        "bytes": 33790
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst08.olean",
+        "sha256": "b6186436791eefe5b13e157ae2c542eb0f4028d65a8b437ca9be27380cb15cba",
+        "bytes": 5484816
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first08.log",
+        "sha256": "b24b15660b14e27327e4b17e09996fbffd515269869ea226f475900386550661",
+        "bytes": 38213
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.3b643c7d-0c7d-4a5a-bfaa-e61435d3fbcc.status.json",
+        "sha256": "77a877beaccca1eb27252bc46f44100940d99482249261da8f677fed1e908d55",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst09",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst09.lean",
+        "sha256": "f1b8c95c3fa532110c0efb561d3f156155259a583e71033d9715a9b12d2fc04e",
+        "bytes": 33790
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst09.olean",
+        "sha256": "55ea51588b8b82ee2628a5079e2834f01c6fa5e4c893a511a97214169ddda9dc",
+        "bytes": 5484816
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first09.log",
+        "sha256": "c6561f9786c94b577b5dcf3d8a798cc319e212e1918c0ea872779204a2807198",
+        "bytes": 38213
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.f9096d95-1fbf-4254-8434-a380f66083e7.status.json",
+        "sha256": "e8c64aa9c6b1e93353b04fa545b1aaaecc31c7b724c7d3ebc8babd00d5082c75",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst10",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst10.lean",
+        "sha256": "56318a1b5cb9de21c99855d0ce672f0edfc8abb30823ca97fc3e0108acd32846",
+        "bytes": 106732
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst10.olean",
+        "sha256": "5d3940c06264deccf6744f136b50944aad981e77bd1be56b1b988d87c4e93889",
+        "bytes": 72152872
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first10.log",
+        "sha256": "1f318d607b0fac8a0c8702cdf06d2ce5741e3b8cca5fedad8d64dd7c0c71bb3a",
+        "bytes": 93259
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.97c31a39-042d-4dc9-b98e-e2c6603c6903.status.json",
+        "sha256": "25cc91a3b4d9e04ee2fbf13c5a2c59db04fe25deec7c4faf1f45e75419dab15b",
+        "bytes": 268
+      },
+      "exit_code": 0
+    },
+    {
+      "module": "K811PhysicalTerminalFirst11",
+      "source": {
+        "path": "lean/JonesRec/Skein/K811PhysicalTerminalFirst11.lean",
+        "sha256": "e6bef70ed4d2da1d77d7eaa08e9232b308c42b699459c1678256c2c859a9f59d",
+        "bytes": 106732
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalFirst11.olean",
+        "sha256": "3ab0f50cd88cff9077d3195df246270f587314fda60235a70ae4c6c18f1dea5b",
+        "bytes": 72152896
+      },
+      "log": {
+        "path": "/tmp/skein_811_terminal_first11.log",
+        "sha256": "e31f83f9bc2b29dfe5a3dcfe4170665d732a15b04052551d94a2495e19722cc4",
+        "bytes": 93259
+      },
+      "guard_status": {
+        "path": "out/memory_guard.jsonl.cfd0afb8-70c5-484a-9e95-1167b8559f0f.status.json",
+        "sha256": "d750703ae95b9481b7f5153dcba5a97b80a449f2d912f201a8cdab348d661392",
+        "bytes": 264
+      },
+      "exit_code": 0
+    }
+  ],
+  "producer": {
+    "path": "aj/bench/skein_811_terminal_first_aliases.py",
+    "sha256": "c66a1f691f39bd128363b049fd05308ab3c2c289c2e8f307aa6334c0f6049aa0",
+    "bytes": 10290
+  },
+  "controller": {
+    "path": "aj/bench/skein_811_terminal_first_gate.py",
+    "sha256": "f449017c725f1ce82e2659c3fc6886a60662710f26b8093afc71d2da34d493fa",
+    "bytes": 2681
+  },
+  "prerequisite_receipts": [
+    {
+      "path": "out/qholo/skein_811_original_F_flat_actual_lean_receipt.json",
+      "sha256": "8ce0fda124680a56c9ade4f59df8d690df5f0c138d407608733e88b7d3476c18",
+      "bytes": 3645
+    },
+    {
+      "path": "out/qholo/skein_811_terminal_sparse_batch_lean_receipt.json",
+      "sha256": "1f6839f560138efd740860f13eebd30eef6624b68bf1e92183ca7f908db27b03",
+      "bytes": 11786
+    }
+  ],
+  "inputs": [
+    {
+      "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_terminal_coefficient12.json",
+      "sha256": "02c5cf2df8776d3ed61a4ef0f822aeb305761f04c2cafe6a94723a7857e78b0c",
+      "bytes": 940160
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_terminal_coefficient12_common.json",
+      "sha256": "702c73ce7dcb35cd005d84ca645b697f82f2ed6e4a237b8d4864e0f6cb6045e4",
+      "bytes": 1417849
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_canonical_top.json",
+      "sha256": "37de560bdd7454113bf78e965d0109abc3706dbe7bd8d82c5cf5f9a0a4e9d5df",
+      "bytes": 410403
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_terminal_original_canonical_recovery_readback.json",
+      "sha256": "09b42067e65a5a38a3e74fbed2f0d429fae76016e37e2cbf593c50c7f43431cc",
+      "bytes": 429800
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_source_schema.json",
+      "sha256": "92d62eaed88dd0d307fea5c397931b74bd70c3f6bfd5b8e44762c9ba4a3d7d8d",
+      "bytes": 48074
+    },
+    {
+      "path": "out/qholo/skein_811_upper_all12_denominator_diagnostic.json",
+      "sha256": "2ecf86cae1e7f85a9bb60aa06aa6ff89888680bc51960e536a44091da1573799",
+      "bytes": 375186
+    }
+  ],
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "original_nested_denominators_retained": true,
+  "all12_first_signed_terminal_fractions_bound": true,
+  "old_flux_role_aliases_checked": false,
+  "quotient_role_aliases_checked": false,
+  "terminal_coefficient_complete": false,
+  "ann_all_proved": false
+}

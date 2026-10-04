@@ -8298,3 +8298,23 @@ Class2 exclusion. Root also checkpoints the exact original log paths named
 by C5/C7/C9/C11 arithmetic/source receipts (in addition to root log copies),
 so those receipt links remain usable from a fresh checkout.23/87 actual
 exclusions; final source closure, terminal assembly, AnnAll/minimality open.
+
+Checkpoint: full twelve actual terminal balances, actual first C174 color
+row, and actual_next_jones_literal now pass kernel checks and the combined
+JonesRec umbrella (guard27ca25f5). The literal next-Jones readout retains
+old, born, and diagonal contributions; it is not an annihilation theorem
+and does not assert whole C174 transport. Root streamed 2843 matching pins
+across34 dependency receipts; pinned inputs/logs are preserved in
+out/qholo/811_actual_next_jones_root. No concrete color checks were added.
+
+Unit17 whole shared-recipe column15 also passes:19/22 columns complete,
+remaining17,19,21. Column19 support, guard, and packed arithmetic pass; its
+actual source bindings remain open. Column15's failed broad ring attempt
+is retained; exact six-term sum transport closes it within default limits.
+Terminal dense normalization was similarly replaced with packed signed
+crosses and opaque sum transport, without raising the memory cap.
+
+Actual minimality exclusions stand at25/87. Full symbolic target closure,
+its actual source relations/guards, AnnAll, and whole minimality remain
+open. Lean1.34.0 / solver1.33.0 unchanged. These are checked local advances,
+not evidence that finite samples alone imply annihilation.

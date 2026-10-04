@@ -1,0 +1,50 @@
+{
+  "schema": "811.terminal.canonical12.balance.operands.kernel.receipt.v1",
+  "source": {
+    "path": "lean/JonesRec/Skein/K811PhysicalTerminalCanonicalFractions.lean",
+    "sha256": "9cdf3e4b1c92194840a743103695f13ea99390652b8ded489f6ed4f9aef2a93c",
+    "bytes": 16362
+  },
+  "olean": {
+    "path": "lean/.lake/build/lib/lean/JonesRec/Skein/K811PhysicalTerminalCanonicalFractions.olean",
+    "sha256": "0d5f5a95a9e7819e4c61c250c37fa25d3df3a4b24339fda081001be115e1ec28",
+    "bytes": 1635968
+  },
+  "log": {
+    "path": "/tmp/skein_811_terminal_canonical_fractions.log",
+    "sha256": "9afebdc6f19a49f4d5df59c6931ce4fa819f8b91827994d4a024693ee489f8fc",
+    "bytes": 25779
+  },
+  "guard_status": {
+    "path": "out/memory_guard.jsonl.2553b541-3645-41cf-a66c-3d17024ac129.status.json",
+    "sha256": "dbf0c83de2ac54fba8c866adf9b96247db2af24bb5f297bbad9acadc324cffc1",
+    "bytes": 268
+  },
+  "producer": {
+    "path": "aj/bench/skein_811_terminal_canonical_aliases.py",
+    "sha256": "34198f705a64041ab2296e67af91a732a10c05492c2d496336dd8257763e919e",
+    "bytes": 2612
+  },
+  "canonical_source": {
+    "path": "lean/JonesRec/Holonomic/PhysicalSecondPrimitiveTopCoefficients811/Data.lean",
+    "sha256": "2a229c7b0dc6cd270751856f3ca6a1ad78f4bd23e72ec51d703d609c5998d004",
+    "bytes": 48929
+  },
+  "balance_source": {
+    "path": "lean/JonesRec/Skein/K811PhysicalTerminalBalances.lean",
+    "sha256": "74a7032747aba14ce2d0ab152a70cc88ebfc4bac2cee8677d5c1aa708ea2842c",
+    "bytes": 405291
+  },
+  "input": {
+    "path": "out/holonomic_source/parallel_811/actual_physical_e0_second_terminal_coefficient12.json",
+    "sha256": "02c5cf2df8776d3ed61a4ef0f822aeb305761f04c2cafe6a94723a7857e78b0c",
+    "bytes": 940160
+  },
+  "exit_code": 0,
+  "axiom_reports": 13,
+  "kernel_passed": true,
+  "standard_axioms_only": true,
+  "original_numerator_denominator_equality_separately_checked": true,
+  "terminal_coefficient_complete": false,
+  "ann_all_proved": false
+}

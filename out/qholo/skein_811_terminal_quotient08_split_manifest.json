@@ -1,0 +1,63 @@
+{
+  "schema": "811.terminal.local.products.module.split.v1",
+  "original": {
+    "path": "out/qholo/K811PhysicalTerminalQuotient08_unsplit_source.lean.txt",
+    "sha256": "20a5bbab6edef1feb32f86446cdb4f27c6bc47847345d7311a9dbdd92c1014af",
+    "bytes": 91984
+  },
+  "data": {
+    "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient08Data.lean",
+    "sha256": "bf2eaf8eb1b8afc3159eb4ec8c84f16de1e00e71410f511d962fcf5070bcda9d",
+    "bytes": 32210
+  },
+  "product_modules": [
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient08Products00.lean",
+      "sha256": "e2834bf955f87601ab32cb316ea1fd80ea815bf93a69653bafa918b7509ea6fb",
+      "bytes": 22004
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient08Products01.lean",
+      "sha256": "453514c3c5d1a71d17fec2087d0a84bc3ac604f2310b2a22811aae0d7339d252",
+      "bytes": 20604
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient08Products02.lean",
+      "sha256": "034c4f6c4e9c9fed32cfda868497b8c6034ea0d81ad2da09c042ae80e1914377",
+      "bytes": 10436
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient08Clearings00.lean",
+      "sha256": "217aa92814b97dd4a2702b333e9058b53389e741c20446ce7b8092679b6c54d3",
+      "bytes": 1382
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient08Clearings01.lean",
+      "sha256": "855138b4aa883e24f79f34d7ba47a3e0ba18bfba93d95b47595f86d30a4a1989",
+      "bytes": 1382
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient08Clearings02.lean",
+      "sha256": "02611f61ed3930def28dd1a924d030d631fd7f649c86099b5668572c5b986641",
+      "bytes": 946
+    }
+  ],
+  "assembly": {
+    "path": "lean/JonesRec/Skein/K811PhysicalTerminalQuotient08.lean",
+    "sha256": "7f13a7b51241a0c6635deeccf96fd2de35e12dbc0c877023daf5764e67183fe3",
+    "bytes": 6971
+  },
+  "producer": {
+    "path": "aj/bench/skein_811_terminal_split.py",
+    "sha256": "eef320eb70db494ff427ff05b688eb1fec662ff37d0283ec9d76f9eba1a43b57",
+    "bytes": 2457
+  },
+  "chunk": 4,
+  "statements_and_proofs_preserved": true,
+  "kernel_checked": false,
+  "clearing_split": {
+    "path": "out/qholo/skein_811_terminal_quotient08_clearings_split_manifest.json",
+    "sha256": "525efb1bd401d0c11af8673e050c5227800a1e53dead6b4eee8c273782371dab",
+    "bytes": 1130
+  }
+}

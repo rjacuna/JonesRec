@@ -1,0 +1,119 @@
+{
+  "records": [
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/DirectGuard.lean",
+        "sha256": "31857ea7a40c627c310ac1bfcfbb33dc9e0bcfcc179e7f7fb41be3143c5239d0"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/DirectGuard.olean",
+        "sha256": "4651d3868adaccf925d027d7561d616465d6c51f6319fadf4d42c689425c8b81"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C19_arithmetic_root/DirectGuard.log",
+        "sha256": "0757f3cbd18e593d350c711335274a964798d77a8f7973ff1e26cb0709a52485"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator0.lean",
+        "sha256": "8320544c1777154f52972e07cb3f27b29d815ec5f871abf540d97ea83ca44987"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator0.olean",
+        "sha256": "ae19cbf494873eadd178809ca2312fdd2a5c076c8f76a47fc84ed17fdab78942"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C19_arithmetic_root/Denominator0.log",
+        "sha256": "5317a476c5318eacc7d7a9759769e366aa76948973d7a7069b79b3a8bbb5a520"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator1.lean",
+        "sha256": "b55d03f1d2b8451769977755ca9fe4029dde6efe3f32e4ce7f2c6a43dced872a"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator1.olean",
+        "sha256": "00d38de1fd6c7dd39c6922668fb673c0716bfc4a5f73a8aab0914fa4db7584b2"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C19_arithmetic_root/Denominator1.log",
+        "sha256": "7bc586acccce1a3852b21b1acd2f9c5d755fe97b388b1c09ae230b08a6e1088b"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator2.lean",
+        "sha256": "68b95547cefec252e33cd35520471b00f7bb5c2aa8d37819993222b42dee8759"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator2.olean",
+        "sha256": "8140398a30458e0ba934a2b10543dedebb58832c7d3c908812ba19d204b231e0"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C19_arithmetic_root/Denominator2.log",
+        "sha256": "e69c17f527919e46fbfa67aca32470567556cd02a5368caba864c911fac3018a"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator3.lean",
+        "sha256": "3c581ea56a9c2a3b21541fe83882e3801dd517944c4ebc70a522e92925318b83"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator3.olean",
+        "sha256": "7aa1136092a9ed5a7d912f83024bf55fb09a739c247bffaa5e10dc57129c27c4"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C19_arithmetic_root/Denominator3.log",
+        "sha256": "aaca815f944629683cb0d2891983238e2260124b01261d6ea9a3a045e557cc50"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator4.lean",
+        "sha256": "3799fd8c4b57f9d470f13c2aa977ed273d1c5777eb02ecc67752de99ee061ca1"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Denominator4.olean",
+        "sha256": "f840d2089db345a067d2bd7c65c4feaf945c8fa6b7a564053b2ed8de44a8ee20"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C19_arithmetic_root/Denominator4.log",
+        "sha256": "db6fb7f73870ecb6220dee7f83b0e7375dd17986e81b8578b5c7cd61d2d27fa1"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Numerator.lean",
+        "sha256": "9ff777b803c2870591d863ea2a57502b607b876485ef283397f843e5afd855a7"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Numerator.olean",
+        "sha256": "c88f884f5d4d7cef857350621d107df74751e59e1a3917cde21eaed3108ae08c"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C19_arithmetic_root/Numerator.log",
+        "sha256": "ea42a888c28ba83a1825c80825c4cec598c7bfcc13fa6495d59971de62df80ed"
+      }
+    },
+    {
+      "source": {
+        "path": "lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Fractions.lean",
+        "sha256": "07fa07c17a34acacd95ff57c6f53ad21400d657e387c3ca32c54206c5e47b256"
+      },
+      "olean": {
+        "path": "lean/.lake/build/lib/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/Fractions.olean",
+        "sha256": "6de9e621d9c780cd6cd3c0b609b7086967c4868aadd450df034343b4b7115ff1"
+      },
+      "log": {
+        "path": "out/holonomic_source/parallel_811/unit17_C19_arithmetic_root/Fractions.log",
+        "sha256": "ac9db5bf4a8101bfc887d13c0f35bc781a6a968097cbb30b95a22961323ec4e3"
+      }
+    }
+  ],
+  "guarded_checks_passed": true,
+  "source_fractions_bound": false,
+  "ann_all_proved": false
+}

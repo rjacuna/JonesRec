@@ -1,0 +1,1381 @@
+{
+  "schema": "actual.physical.e0.second.local.exact.classes.manifest.v1",
+  "sources": [
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_primitive_source_schema.json",
+      "sha256": "92d62eaed88dd0d307fea5c397931b74bd70c3f6bfd5b8e44762c9ba4a3d7d8d",
+      "bytes": 48074
+    },
+    {
+      "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_first_C44_original_compact_comparison.json",
+      "sha256": "d17e774d81c46551ef348cd25410d6bc05e1d0cc70d32533d0cae4b0746f90a5",
+      "bytes": 68136
+    }
+  ],
+  "classes17": [
+    {
+      "representative": 0,
+      "coordinates": [
+        0,
+        1,
+        16,
+        17
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "compact_first_kind": 0,
+        "old_F": null,
+        "shifted_F_M": []
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate00.json",
+        "sha256": "2fe25644bc59ef54538563b2a31f1f2b0527546d92f4d7a7717b0f8a0656ab0f",
+        "bytes": 14523
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate00_independent_readback.json",
+        "sha256": "b0bc9351c8191410b33b4436cc5b170b174d527e03bca8af4b8af26eb6d89dfa",
+        "bytes": 768
+      },
+      "profile": {
+        "rational_nodes": 9,
+        "signed_final_terms": 3,
+        "polynomial_count": 20,
+        "maximum_polynomial_terms": 54,
+        "maximum_variable_degrees": [
+          36,
+          24,
+          2,
+          2
+        ],
+        "denominator_factor_count": 6
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.95db5176-30b6-4057-82fa-a6a30dcbf12a.status.json",
+          "sha256": "a1feab71170a638b43e1f172d657f8311c054e1ebac4749b718070e9ec06e58c",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 150766600,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": false,
+        "reason": "Small independent Python readback ran without a guard; no footprint is inferred."
+      }
+    },
+    {
+      "representative": 2,
+      "coordinates": [
+        2,
+        3
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            11,
+            3
+          ]
+        ],
+        "compact_first_kind": 0,
+        "old_F": 0,
+        "shifted_F_M": [
+          [
+            0,
+            338
+          ],
+          [
+            1,
+            353
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate02.json",
+        "sha256": "c156535eab363709c43f90ea7817a37b3ddd9fd8ded79f4469fa458fd6658c55",
+        "bytes": 85599
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate02_independent_readback.json",
+        "sha256": "a4b311cc674bacf1375b5c9def721ce0eed43a9dcbebffddbe8f72b7ea650517",
+        "bytes": 772
+      },
+      "profile": {
+        "rational_nodes": 47,
+        "signed_final_terms": 7,
+        "polynomial_count": 106,
+        "maximum_polynomial_terms": 254,
+        "maximum_variable_degrees": [
+          50,
+          36,
+          7,
+          3
+        ],
+        "denominator_factor_count": 9
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9014af1e-5008-48b0-9814-2aa523505596.status.json",
+          "sha256": "3964139fd970edc1822513b3e47d2b1658bbd5e15c3b66e899b1aa4d0890c1e0",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 136578056,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": false,
+        "reason": "Small independent Python readback ran without a guard; no footprint is inferred."
+      }
+    },
+    {
+      "representative": 4,
+      "coordinates": [
+        4,
+        5,
+        20,
+        21
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "compact_first_kind": 1,
+        "old_F": null,
+        "shifted_F_M": []
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate04.json",
+        "sha256": "13cb1ce28f9eed920cd43211db6d1efbfff87450a5a05630ebe25a73f9a84bc4",
+        "bytes": 16818
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate04_independent_readback.json",
+        "sha256": "189525c67cf402b856c6316276242780bdadf8e0639eb2da4ffb499ba70af4f1",
+        "bytes": 768
+      },
+      "profile": {
+        "rational_nodes": 9,
+        "signed_final_terms": 3,
+        "polynomial_count": 20,
+        "maximum_polynomial_terms": 68,
+        "maximum_variable_degrees": [
+          46,
+          30,
+          2,
+          2
+        ],
+        "denominator_factor_count": 6
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f2ae3691-406b-4173-a222-0a8153488b5d.status.json",
+          "sha256": "d4cc2a055d4d1b988cb0afdd20d62310d3148c4ce554cc50c491341330c7ad41",
+          "bytes": 268
+        },
+        "peak_footprint_bytes": 135349256,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": false,
+        "reason": "Small independent Python readback ran without a guard; no footprint is inferred."
+      }
+    },
+    {
+      "representative": 6,
+      "coordinates": [
+        6,
+        7
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            12,
+            3
+          ]
+        ],
+        "compact_first_kind": 1,
+        "old_F": 1,
+        "shifted_F_M": [
+          [
+            0,
+            339
+          ],
+          [
+            1,
+            354
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate06.json",
+        "sha256": "b23aee4049840ef9ca38ff759d8518159c632927e1441a3417977f60fb0683c2",
+        "bytes": 86962
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate06_independent_readback.json",
+        "sha256": "e42b91ee0b1249685f574e8e1cee02e67e5fb6470db33939691c7ae9f34987a3",
+        "bytes": 772
+      },
+      "profile": {
+        "rational_nodes": 47,
+        "signed_final_terms": 7,
+        "polynomial_count": 107,
+        "maximum_polynomial_terms": 202,
+        "maximum_variable_degrees": [
+          54,
+          36,
+          6,
+          3
+        ],
+        "denominator_factor_count": 9
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.8fe9d0a4-8237-4c63-bacf-c07471b46850.status.json",
+          "sha256": "8e66e31cf9e9ff29ef792281fcec8d3a12704ce7945bf3abec000bf77833a08e",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 135808008,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": false,
+        "reason": "Small independent Python readback ran without a guard; no footprint is inferred."
+      }
+    },
+    {
+      "representative": 8,
+      "coordinates": [
+        8,
+        9,
+        28,
+        29
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            1,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            13,
+            3
+          ]
+        ],
+        "compact_first_kind": 0,
+        "old_F": 2,
+        "shifted_F_M": [
+          [
+            2,
+            357
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate08.json",
+        "sha256": "919c2f14d036bec8dde0592783a4422dc47b91d39ee2ba3647618929a9bb8a8b",
+        "bytes": 64427
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate08_independent_readback.json",
+        "sha256": "fcc42fdcdb61de8f8b4bbb7274f7043eb6700a12cbc75d584cb198e0936650d0",
+        "bytes": 772
+      },
+      "profile": {
+        "rational_nodes": 35,
+        "signed_final_terms": 6,
+        "polynomial_count": 79,
+        "maximum_polynomial_terms": 247,
+        "maximum_variable_degrees": [
+          36,
+          28,
+          6,
+          6
+        ],
+        "denominator_factor_count": 10
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.4f9354a5-3fec-498d-ae7a-8597b31ef978.status.json",
+          "sha256": "d4e77985ddd4ae136b7fe8001ccfc22a67dff8b2a3350fcbe54ce204fca443aa",
+          "bytes": 268
+        },
+        "peak_footprint_bytes": 135136264,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": false,
+        "reason": "Small independent Python readback ran without a guard; no footprint is inferred."
+      }
+    },
+    {
+      "representative": 10,
+      "coordinates": [
+        10,
+        11
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            3
+          ]
+        ],
+        "compact_first_kind": 0,
+        "old_F": 3,
+        "shifted_F_M": [
+          [
+            0,
+            340
+          ],
+          [
+            1,
+            355
+          ],
+          [
+            2,
+            358
+          ],
+          [
+            3,
+            359
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate10.json",
+        "sha256": "736cb22cb40bf61fc04ad904da2078d010c4649ad11070e3cff0ff897c755b6b",
+        "bytes": 472822
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate10_independent_readback.json",
+        "sha256": "61bef5388800d615771827a976bdc07334455ceb0a0bceb1c78489b1b3e46fc7",
+        "bytes": 774
+      },
+      "profile": {
+        "rational_nodes": 75,
+        "signed_final_terms": 8,
+        "polynomial_count": 164,
+        "maximum_polynomial_terms": 2331,
+        "maximum_variable_degrees": [
+          72,
+          52,
+          8,
+          6
+        ],
+        "denominator_factor_count": 15
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.0588f674-b90e-4c2c-8330-8d70f4660ea1.status.json",
+          "sha256": "2d7628be8435892bc5be0e81b9a786dbedea8e06ada569290fc24843d7896daf",
+          "bytes": 268
+        },
+        "peak_footprint_bytes": 197166112,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.2252810e-5afc-4079-8afa-f50c54040780.status.json",
+          "sha256": "d60c86c1a0a157d6cce3cdcc16ad872c2eba5b819766568b776905e044d4d807",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 54985208,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 12,
+      "coordinates": [
+        12,
+        13,
+        32,
+        33
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            15,
+            3
+          ]
+        ],
+        "compact_first_kind": 1,
+        "old_F": 4,
+        "shifted_F_M": [
+          [
+            4,
+            357
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate12.json",
+        "sha256": "7e5c3766e04a2cd25444a5d2ed4cee5e1c2dad8fa55ad1ff33c55dd28382d143",
+        "bytes": 82174
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate12_independent_readback.json",
+        "sha256": "8ec075faed5b6a253b49d537023a93d5d9cf24a667531bfee8b1dd67ca932c9c",
+        "bytes": 773
+      },
+      "profile": {
+        "rational_nodes": 35,
+        "signed_final_terms": 6,
+        "polynomial_count": 79,
+        "maximum_polynomial_terms": 352,
+        "maximum_variable_degrees": [
+          50,
+          36,
+          6,
+          6
+        ],
+        "denominator_factor_count": 10
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.060d4fb4-e9f6-4dac-86eb-65706e5766df.status.json",
+          "sha256": "b92fcb94308463648a863bf79d936b9100842eeef453aa3db474bedc123244ac",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 137217032,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": false,
+        "reason": "Small independent Python readback ran without a guard; no footprint is inferred."
+      }
+    },
+    {
+      "representative": 14,
+      "coordinates": [
+        14,
+        15
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            2,
+            1
+          ],
+          [
+            16,
+            3
+          ]
+        ],
+        "compact_first_kind": 1,
+        "old_F": 5,
+        "shifted_F_M": [
+          [
+            0,
+            339
+          ],
+          [
+            1,
+            356
+          ],
+          [
+            4,
+            358
+          ],
+          [
+            5,
+            359
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate14.json",
+        "sha256": "007353167be6f2fffadcddc1e753de42d4522167b85bdea01767ddf473af5fc7",
+        "bytes": 391534
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate14_independent_readback.json",
+        "sha256": "ec62ad5e16e6deba8d53442d36057d76c266d85d490bb64a5dab510e92e22e35",
+        "bytes": 774
+      },
+      "profile": {
+        "rational_nodes": 75,
+        "signed_final_terms": 8,
+        "polynomial_count": 169,
+        "maximum_polynomial_terms": 1896,
+        "maximum_variable_degrees": [
+          68,
+          48,
+          8,
+          6
+        ],
+        "denominator_factor_count": 15
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.718e627d-1318-4bc9-b054-91af77212066.status.json",
+          "sha256": "1ba0b5e0eb4e6307d2f15d02ade963ce864cb3ac3348aba65fbc9cf596ede69d",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 137266184,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.fb3e9ab1-2215-482d-8054-56663c13adc3.status.json",
+          "sha256": "6eb19d4c5a4c38144aae71a4734a08497431dbd2a84a5d5160d0ad4019317843",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 52691400,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 18,
+      "coordinates": [
+        18,
+        19
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            1,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            17,
+            3
+          ]
+        ],
+        "compact_first_kind": 0,
+        "old_F": 6,
+        "shifted_F_M": [
+          [
+            0,
+            341
+          ],
+          [
+            6,
+            370
+          ],
+          [
+            7,
+            353
+          ],
+          [
+            8,
+            353
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate18.json",
+        "sha256": "f0f85dc0c15753395638cec8108d243cc2554c1c8f4fc7ca8aca11bdfec9d7ea",
+        "bytes": 160986
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate18_independent_readback.json",
+        "sha256": "8f511dbc1f744909abdd6d8c48b18044f89d96c1fcb18a6648ad9a1943fbabf9",
+        "bytes": 774
+      },
+      "profile": {
+        "rational_nodes": 70,
+        "signed_final_terms": 9,
+        "polynomial_count": 160,
+        "maximum_polynomial_terms": 538,
+        "maximum_variable_degrees": [
+          58,
+          40,
+          7,
+          3
+        ],
+        "denominator_factor_count": 11
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.42da4853-425f-49d6-9cc4-3b9038d54b60.status.json",
+          "sha256": "dde84c99035b4edd8bad5ff00418c1daa628a79ee46f78818ff52d009649903d",
+          "bytes": 268
+        },
+        "peak_footprint_bytes": 139723784,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.749b375d-bdfc-4963-98d9-0cc5aea88aa5.status.json",
+          "sha256": "2d09bd4c3e2cb8b15ab5ef512bd10c1607b5d8a3a0b34390e78eb4a070c31af7",
+          "bytes": 266
+        },
+        "peak_footprint_bytes": 40239560,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 22,
+      "coordinates": [
+        22,
+        23
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            12,
+            3
+          ]
+        ],
+        "compact_first_kind": 1,
+        "old_F": 7,
+        "shifted_F_M": [
+          [
+            0,
+            339
+          ],
+          [
+            7,
+            354
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate22.json",
+        "sha256": "677d45f53e155f4bcae68ff8685e43ee56e5751d116508843365d2ed5a828762",
+        "bytes": 87254
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate22_independent_readback.json",
+        "sha256": "d6645ac552f2317caa34bb7b81b742ccf997083ce464adc8aaafc1c14b05bb62",
+        "bytes": 773
+      },
+      "profile": {
+        "rational_nodes": 47,
+        "signed_final_terms": 7,
+        "polynomial_count": 110,
+        "maximum_polynomial_terms": 202,
+        "maximum_variable_degrees": [
+          54,
+          36,
+          6,
+          3
+        ],
+        "denominator_factor_count": 9
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f952b1a1-6fd8-41ff-a1ee-f756392faca9.status.json",
+          "sha256": "29a4ca82e433ae81e83e4934698f8efee07d362c3df1f75940225f803cb77879",
+          "bytes": 268
+        },
+        "peak_footprint_bytes": 138626056,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9d3c61d2-71cd-4a4a-9490-7585a5815e46.status.json",
+          "sha256": "59af733855231547ab2822b2ebbad4aeb7170b97c9733e06d182b62e89d6d0df",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 39846344,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 24,
+      "coordinates": [
+        24,
+        25,
+        36,
+        37
+      ],
+      "source_fingerprint": {
+        "Cq_B": [],
+        "compact_first_kind": null,
+        "old_F": null,
+        "shifted_F_M": []
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate24.json",
+        "sha256": "246ef08bdb3c47385e83b660e8f665d1fd19f9a56b7e4e2d212b3d299b199b99",
+        "bytes": 2969
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate24_independent_readback.json",
+        "sha256": "3539306a58614369d0147e3007782644bd23add8347d5ccd2d0b54d79fc90a8d",
+        "bytes": 768
+      },
+      "profile": {
+        "rational_nodes": 2,
+        "signed_final_terms": 1,
+        "polynomial_count": 2,
+        "maximum_polynomial_terms": 1,
+        "maximum_variable_degrees": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "denominator_factor_count": 0
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.daac7c94-c0fc-4536-b2d0-e59ad9798948.status.json",
+          "sha256": "6376bade40aa499fb477200e5c9c42d821ae6d19d5e364221adc5cbd82dc2f47",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 136348680,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.eaaec139-ab03-4ee8-a2de-3e56c7fced6a.status.json",
+          "sha256": "22b2a3a722c6cd508b7f3dacc1be14def735185620ee8c1eaf0a8a164b008680",
+          "bytes": 266
+        },
+        "peak_footprint_bytes": 38977992,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 26,
+      "coordinates": [
+        26,
+        27
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            9,
+            2
+          ],
+          [
+            18,
+            3
+          ]
+        ],
+        "compact_first_kind": null,
+        "old_F": 8,
+        "shifted_F_M": [
+          [
+            0,
+            342
+          ],
+          [
+            6,
+            371
+          ],
+          [
+            8,
+            379
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate26.json",
+        "sha256": "01c54b94629fd98d89418346fcf095285f5f620a71245a3950c4791c4d6dcb2e",
+        "bytes": 109695
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate26_independent_readback.json",
+        "sha256": "4a7738a3eb855d4654d43b120d0610ef61b9669e00e0400ec4ab917dac53f7a5",
+        "bytes": 774
+      },
+      "profile": {
+        "rational_nodes": 55,
+        "signed_final_terms": 7,
+        "polynomial_count": 115,
+        "maximum_polynomial_terms": 435,
+        "maximum_variable_degrees": [
+          54,
+          40,
+          6,
+          3
+        ],
+        "denominator_factor_count": 10
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.7e044f5a-b32b-426d-b178-db2b943c592c.status.json",
+          "sha256": "91e3e97365b276f4d37e2934706b7da26c2de042a75766b9518150292dcf45c9",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 137266160,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.0c7b11a3-75c9-4387-9dc9-0a78b14ca1f0.status.json",
+          "sha256": "b8b67992652302a83d587d81b10a3e4ed664b85bb0d786571d37c9671aff6bd9",
+          "bytes": 266
+        },
+        "peak_footprint_bytes": 40075720,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 30,
+      "coordinates": [
+        30,
+        31
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            3
+          ]
+        ],
+        "compact_first_kind": 0,
+        "old_F": 9,
+        "shifted_F_M": [
+          [
+            0,
+            343
+          ],
+          [
+            2,
+            358
+          ],
+          [
+            6,
+            372
+          ],
+          [
+            7,
+            355
+          ],
+          [
+            8,
+            355
+          ],
+          [
+            9,
+            359
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate30.json",
+        "sha256": "5984e392684dd09b6b02e1aa59836831d23d43bcec156e56f850844e11c94ebe",
+        "bytes": 811316
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate30_independent_readback.json",
+        "sha256": "ff8023ec4af3a3a4bec8989ae0fe8d36a162a0ac31337b8a4a080f6216b125b0",
+        "bytes": 775
+      },
+      "profile": {
+        "rational_nodes": 98,
+        "signed_final_terms": 10,
+        "polynomial_count": 223,
+        "maximum_polynomial_terms": 3767,
+        "maximum_variable_degrees": [
+          90,
+          64,
+          8,
+          6
+        ],
+        "denominator_factor_count": 15
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.2081f9f0-db91-4040-b444-14f8f8865419.status.json",
+          "sha256": "4149d41f15339b05a5a0c5918ffb5cf592d728c811bcfec6a8e5d38fc40eb3cd",
+          "bytes": 266
+        },
+        "peak_footprint_bytes": 209880120,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.086d2fca-de6b-411d-a779-57238c1b1641.status.json",
+          "sha256": "b3a00f66203eb960e8955a5fbab6027ba47b274cb5d27b9b45a9e20b46823d58",
+          "bytes": 266
+        },
+        "peak_footprint_bytes": 70091232,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 34,
+      "coordinates": [
+        34,
+        35
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            2,
+            1
+          ],
+          [
+            16,
+            3
+          ]
+        ],
+        "compact_first_kind": 1,
+        "old_F": 10,
+        "shifted_F_M": [
+          [
+            0,
+            339
+          ],
+          [
+            4,
+            358
+          ],
+          [
+            7,
+            356
+          ],
+          [
+            10,
+            359
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate34.json",
+        "sha256": "8df96c656c3982522f5ee8e2dee3af8a8020d98beda4e0245d38b35af90c1f4a",
+        "bytes": 392546
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate34_independent_readback.json",
+        "sha256": "35a706568230dc90a4f2de4fd234797bd1257ee122a0bf4485157afa2573e499",
+        "bytes": 774
+      },
+      "profile": {
+        "rational_nodes": 75,
+        "signed_final_terms": 8,
+        "polynomial_count": 173,
+        "maximum_polynomial_terms": 1896,
+        "maximum_variable_degrees": [
+          68,
+          48,
+          8,
+          6
+        ],
+        "denominator_factor_count": 15
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.976a07e1-7b5a-4d35-b7ff-e2d267832e82.status.json",
+          "sha256": "29787c2320f8d096ff74043c440b6a23b2f065aaf77fca6bb6f758f6e109e941",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 137970696,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1e739b5f-6d2f-4940-9c15-495d71b16f39.status.json",
+          "sha256": "4e8c01e08a1b0c632350a8c4cccacd15f0ade732cf7f1897dd9ae826009571ba",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 52789728,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 38,
+      "coordinates": [
+        38,
+        39
+      ],
+      "source_fingerprint": {
+        "Cq_B": [],
+        "compact_first_kind": null,
+        "old_F": 11,
+        "shifted_F_M": [
+          [
+            0,
+            344
+          ],
+          [
+            6,
+            373
+          ],
+          [
+            8,
+            380
+          ],
+          [
+            11,
+            359
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate38.json",
+        "sha256": "6687a616e768f979e7ed9fb4d47eea64e8ac740e30835a2758a74cb01b3f603d",
+        "bytes": 232914
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate38_independent_readback.json",
+        "sha256": "d7659a5cf05890f1fc4d0f066095a79d6c5d547eaaf1bd251e23cdd64d631523",
+        "bytes": 774
+      },
+      "profile": {
+        "rational_nodes": 68,
+        "signed_final_terms": 6,
+        "polynomial_count": 134,
+        "maximum_polynomial_terms": 896,
+        "maximum_variable_degrees": [
+          54,
+          40,
+          8,
+          3
+        ],
+        "denominator_factor_count": 12
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.b7ae1ad2-d714-41c1-9136-aeddaacef9a7.status.json",
+          "sha256": "e8ea8608fe4dbd1e2cb56f4825b58b28c6b5e05160912bef23705f187f0be40a",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 138937352,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9e0b86f6-0ea4-4424-accc-bd044afc92f9.status.json",
+          "sha256": "1e9725fb23cc46d8886c6dcc6858e8497c2c97b6a2ebf2649f08a61f0df7fb01",
+          "bytes": 266
+        },
+        "peak_footprint_bytes": 39780808,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 40,
+      "coordinates": [
+        40,
+        41
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            3,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            19,
+            3
+          ]
+        ],
+        "compact_first_kind": 2,
+        "old_F": 12,
+        "shifted_F_M": [
+          [
+            12,
+            357
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate40.json",
+        "sha256": "2697e086c461671a53bc3e7957e151e825d272aba7ee009491b17a09018a2076",
+        "bytes": 105363
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate40_independent_readback.json",
+        "sha256": "5f187db89d38cedbcd970f4f916bcdd089428b283fe0ad7eb2e7f17ff9f8c562",
+        "bytes": 774
+      },
+      "profile": {
+        "rational_nodes": 35,
+        "signed_final_terms": 6,
+        "polynomial_count": 79,
+        "maximum_polynomial_terms": 489,
+        "maximum_variable_degrees": [
+          40,
+          28,
+          6,
+          6
+        ],
+        "denominator_factor_count": 12
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.ade2747b-e785-47db-ab32-fa5370989f4b.status.json",
+          "sha256": "4d4c7347fee8ca33afa941f611e4b0f553b458ffab3652957156e3cdee9b6864",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 140329992,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.8b2ea392-019c-4a7c-896c-a00ee4e22152.status.json",
+          "sha256": "bb77779d920a31bb98fbb95490441e3510bb31f9df9ca7515950fc81a1a58028",
+          "bytes": 265
+        },
+        "peak_footprint_bytes": 40092104,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    },
+    {
+      "representative": 42,
+      "coordinates": [
+        42,
+        43
+      ],
+      "source_fingerprint": {
+        "Cq_B": [
+          [
+            3,
+            1
+          ],
+          [
+            20,
+            3
+          ]
+        ],
+        "compact_first_kind": 2,
+        "old_F": 13,
+        "shifted_F_M": [
+          [
+            6,
+            374
+          ],
+          [
+            12,
+            358
+          ],
+          [
+            13,
+            359
+          ]
+        ]
+      },
+      "certificate": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate42.json",
+        "sha256": "6bbd6c1ae8852d061c6e41b0ba7ee3712b4fcfabf48eeaa167ecdf169b158d63",
+        "bytes": 744755
+      },
+      "independent_readback": {
+        "path": "/Users/drakezhard/Projects/JonesRec/out/holonomic_source/parallel_811/actual_physical_e0_second_local_coordinate42_independent_readback.json",
+        "sha256": "db45f1a16a03edea10ccd25ed0f7dbf0219c5b9ee1ed705e5eacc41fe9dca832",
+        "bytes": 774
+      },
+      "profile": {
+        "rational_nodes": 63,
+        "signed_final_terms": 7,
+        "polynomial_count": 151,
+        "maximum_polynomial_terms": 3651,
+        "maximum_variable_degrees": [
+          76,
+          52,
+          8,
+          6
+        ],
+        "denominator_factor_count": 15
+      },
+      "producer_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9ed7ee6c-cabd-46ff-b9c7-e464cf67b207.status.json",
+          "sha256": "ed6fa74e46c0332d2293312b4c234eb640c3af8d9bb564e6da7111053cfa0460",
+          "bytes": 268
+        },
+        "peak_footprint_bytes": 208553016,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      },
+      "reader_guard": {
+        "measured": true,
+        "status": {
+          "path": "/Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.40ba0289-32e5-49f3-83e7-daf9da937e0d.status.json",
+          "sha256": "72364255c1fc4ed3be650d33f3a800d706a2671dba49f92e7263e3ea5b671087",
+          "bytes": 267
+        },
+        "peak_footprint_bytes": 67092960,
+        "swap_growth_bytes": 0,
+        "state": "finished"
+      }
+    }
+  ],
+  "coordinate_alias_map44": [
+    0,
+    0,
+    2,
+    2,
+    4,
+    4,
+    6,
+    6,
+    8,
+    8,
+    10,
+    10,
+    12,
+    12,
+    14,
+    14,
+    0,
+    0,
+    18,
+    18,
+    4,
+    4,
+    22,
+    22,
+    24,
+    24,
+    26,
+    26,
+    8,
+    8,
+    30,
+    30,
+    12,
+    12,
+    34,
+    34,
+    24,
+    24,
+    38,
+    38,
+    40,
+    40,
+    42,
+    42
+  ],
+  "variables": [
+    "v",
+    "N",
+    "Y",
+    "Z"
+  ],
+  "generic_QQ_coefficient_coverage44": true,
+  "literal_source_circuit_alias_equality": true,
+  "independent_representative_readbacks17": true,
+  "signed_common_denominator_sum_zero_per_representative": true,
+  "guard_resource_summary": {
+    "maximum_measured_family_footprint_bytes": 209880120,
+    "all_measured_added_swap_bytes": 0,
+    "unmeasured_small_reader_count": 6
+  },
+  "kernel_coefficient_coverage44": false,
+  "actual_second_finite_source_law_proved": false,
+  "canonical_primitive_top_and_genuine_new_face_separate": true,
+  "no_full_M174_source_law_assumed": true,
+  "original_raw_operator_sha256": "519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41",
+  "raw_target_divided": false,
+  "source_zero_or_Ann_assumption_used": false,
+  "ann_all_proved": false
+}
