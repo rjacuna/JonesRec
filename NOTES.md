@@ -9955,3 +9955,13 @@ and their moment shapes, proving the full130 contraction at column22. Guarded
 quotient_gate1 exits0; standard axioms only, no Ann or regularity premise.
 Primitive/matrix and full balance remain; standalone checked, not integrated.
 Coverage30/44; W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
+
+
+### Class22 original primitive and matrix bindings
+
+Class22PrimitiveBinding811 proves shifted primitives0/7 and old primitive7
+from original leaves; Class22MatrixBinding811 binds original matrix leaves
+to selected rows02/22 column22. Guarded primitive_gate1 and matrix_gate1
+exit0, standard axioms only. Full balance assembly remains; standalone
+checked, not yet integrated. Coverage30/44; W2/closure/Ann/minimality open.
+Colors deferred, versions unchanged.
