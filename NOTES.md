@@ -10612,3 +10612,25 @@ Guarded rankfour gate1, direct gate3 and umbrella_gate1 passed, standard
 axioms. Direct gates1/2 needed explicit nonzero forms of the expanded self
 square and self-square*mixed denominators for clearing the child identity;
 fixed. No searches, color checks, version changes or cap increases.
+
+## Complete retained born-face fixed source reduction
+
+K811Color2MovingPoleBornMatrixChart811 assembles the eight direct incident
+rows and both rank-four rows plus child into the full 11x11 scaled-core
+chart. K811Color2MovingPoleBornFixedReadout811 contracts that chart with the
+literal futureRow, adds its normalization constant, and proves the actual
+finite sum is dot remainingRow55 bornMoments55. The original fixed-moment
+part, this remaining part, and both endpoint rows combine into
+completeRow1319 in the unchanged source1319 layout.
+
+actual_complete_born_face is the concrete physical consumer: the complete
+compressed born-face sum equals dot completeRow1319 source1319 plus only
+the separate actual rank-four lower-source sum. There is no unresolved
+future moment or new source coordinate in this theorem. This closes the
+retained eleven-coordinate born-face reduction. It does not close that
+lower-source sum, the other W2 contributions, full W2, target closure,
+annihilation or minimality.
+
+Guarded matrix chart gate2, fixed readout gate2 and umbrella gate1 passed.
+All printed axioms are standard. Matrix gate1 needed a final explicit split
+of the child-column conditional. No searches, color checks or version changes.
