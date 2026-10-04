@@ -1,0 +1,16 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder2.SharedOrbitFacts",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder2/SharedOrbitFacts.lean",
+      "source_sha256": "afc6950ae400e238ac2e18da6637cfdd2a112b07a96a6760a53e360f5e5aee97",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order2.actual_orbits_binding",
+        "JonesRec.Ore.Sys.K811Q2Order2.actual_irreducible_orbits"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

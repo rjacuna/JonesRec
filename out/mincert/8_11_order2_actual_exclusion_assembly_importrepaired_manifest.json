@@ -1,0 +1,17 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.CoverageOrder2.VerifiedExclusions",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/CoverageOrder2/VerifiedExclusions.lean",
+      "source_sha256": "35c9ad4baf7e8eea03c6ff215b25ba44679e604251cd0f1e4995688923c54f5c",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order2.actual_all_classes_excluded",
+        "JonesRec.Ore.Sys.K811Q2Order2.actual_Rop_tc",
+        "JonesRec.Ore.Sys.K811Q2Order2.actual_no_Rop_right_factor_order1"
+      ],
+      "semantic_division": false
+    }
+  ]
+}

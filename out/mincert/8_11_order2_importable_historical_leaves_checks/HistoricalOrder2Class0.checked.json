@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.HistoricalOrder2Class0",
+  "source_sha256": "a1449553c088417b3bb176985c71eaf9316fecb527cf24a1e39e2feaffc6151e",
+  "manifest_sha256": "b389c9b9ca4d7684c9550d4dc7f2caf3e77f65cf89f8607230967fde5a6f1df5",
+  "audited_theorems": [
+    "JonesRec.Ore.Sys.K811Q2Order2Class0.class_excluded_0"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "ba8871d8abf3ff6124f6dccab10f700d7583caf381099f884d7166a6f886ac1b",
+  "axioms": {
+    "JonesRec.Ore.Sys.K811Q2Order2Class0.class_excluded_0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

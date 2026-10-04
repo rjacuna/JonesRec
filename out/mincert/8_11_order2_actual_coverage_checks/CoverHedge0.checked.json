@@ -1,0 +1,21 @@
+{
+  "format": "actual-two-step-binding/1",
+  "kernel_checked": true,
+  "module": "JonesRec.Ore.Check.K811.CoverageOrder2.CoverHedge0",
+  "source_sha256": "2dbc3b207d0fa1a6528c6c5d8c45f040657cd34b93c3b039c5fe50be2c8b48e0",
+  "manifest_sha256": "b0348ce7f9f927bee2db6b4b26595864e986c021c338ce8aebaa12ca94877b3b",
+  "audited_theorems": [
+    "JonesRec.Ore.Sys.K811Q2Order2.cover_hedge0"
+  ],
+  "semantic_division": false,
+  "sysfacts": "not_certified",
+  "minimality": "not_certified",
+  "olean_sha256": "d9f88539351ff92bf6b6d74d9dc48cbea88f954b7092d8c7a638f8f1d4b749e2",
+  "axioms": {
+    "JonesRec.Ore.Sys.K811Q2Order2.cover_hedge0": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

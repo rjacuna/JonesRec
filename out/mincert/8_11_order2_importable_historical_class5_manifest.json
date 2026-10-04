@@ -1,0 +1,16 @@
+{
+  "format": "actual-two-step-binding-pilot/1",
+  "kernel_checked": false,
+  "modules": [
+    {
+      "module": "JonesRec.Ore.Check.K811.HistoricalOrder2Class5",
+      "path": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/Check/K811/HistoricalOrder2Class5.lean",
+      "source_sha256": "e722a91575b294e6d4deec2c2dc22b4e189b7645eb71a00068ced6cc1087015b",
+      "audited_theorems": [
+        "JonesRec.Ore.Sys.K811Q2Order2Class5.class_excluded_5"
+      ],
+      "semantic_division": false
+    }
+  ],
+  "original_receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_packed_checkpoint_leaves/order2_class5.checked.json"
+}

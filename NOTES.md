@@ -7886,3 +7886,11 @@ transcendence of the source parameter, not HasRecurrenceBounds or an
 assumed residual recurrence. Assembly requires the independently checked
 cleared source identity plus initial/prefix values. No numerical cutoff
 exists yet because the actual cleared leading polynomial is still absent.
+
+Order2 coverage and all eight actual exclusions are now assembled in-tree,
+with the actual R orbit irreducibility binding. Root audited33 module
+records. The final no-right-factor statement still has the explicit
+SysFacts premise; small R division windows remain unfinished. The attempted
+SplitLeafPilot5 import was incomplete (only an early chunk existed); the
+already-checked standalone class5 was instead migrated and rechecked.
+This corrects integration, adds no new excluded class and leaves20/87.

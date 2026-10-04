@@ -1,0 +1,139 @@
+{
+  "kernel_checked": true,
+  "sysfacts_discharged": false,
+  "inventory_sha256": "31eb9c524b0f076fd0bfbac7b0b8a06a9673a88ead045203e9816b5377e2f0ed",
+  "records": [
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/Data.checked.json",
+      "receipt_sha256": "063fb0577ea3a19c80d99b7066339cb37de7215c2b52bffa6f31d65be446bc22"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverCan.checked.json",
+      "receipt_sha256": "20e266a0a654973b9bf0f90703160e6a5eb8efbabc61abd5aa438a103b42d2fa"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverEdge.checked.json",
+      "receipt_sha256": "9b9eb4a12ee90c5561431ee49999f0a7bc2c75fa5cb7fc35b44c7ab0ba526367"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverLin.checked.json",
+      "receipt_sha256": "3d7102d8a0c26663b98aea321fdbc5f82e76de3a4307e77cc0c2cbc6a42f7168"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverDeg.checked.json",
+      "receipt_sha256": "f793babab703588b5ee638b6471b0264bfaa4e0516c140c8c3294d5a3585a47a"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverUnimod.checked.json",
+      "receipt_sha256": "68679cbb55f73a1ad9f3eb5a64b48d7a8357d2176feef8d68d01ea9f85b26630"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverN0.checked.json",
+      "receipt_sha256": "2418c3e947619cf14eda0d57076ed500db1ee6a5e8833ec2976b2e5326e38ef9"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverNi.checked.json",
+      "receipt_sha256": "203a19f22f3e59101b5b187e326be0fc8fe3b08a6ed46b4a8c41b76ab5fb1a95"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverHedge0.checked.json",
+      "receipt_sha256": "8ff75807e708852e6e663da944d7fba043b8eb7336d8c529c3ec15b46b9d5008"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverCov0.checked.json",
+      "receipt_sha256": "9938afd78b2655fd19e7a16a4556d0841e65d4db15298f082c3b93300739513e"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverHedgei.checked.json",
+      "receipt_sha256": "4eaa5ba991241309a81f30844b5c5d0006f1c99d5f278ab319e5bd3206d3a030"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverCovi.checked.json",
+      "receipt_sha256": "52900c8ec6949d74396bcf6ba35c704fd91479074d2a4274f86d736f4473f5e4"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverDual0.checked.json",
+      "receipt_sha256": "bf9e7c6e3b7e863a92fe64cced43a2ed55e09147f09ff9a33ed104c6a8ea7e50"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverDuali.checked.json",
+      "receipt_sha256": "20d0a5a8852c98af0344bd0dfcea866540c2e3bb027bef8aaa8c034347aa3377"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverNorm.checked.json",
+      "receipt_sha256": "41e1e3bcaed4db83a495ada97a2035e8e417d17f0c314076c407c4f1af68d447"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverNodup.checked.json",
+      "receipt_sha256": "08f48ea37309b10d58f68bca4c0757aaca307fb789c24915a5e7de71fb923f80"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverOsum.checked.json",
+      "receipt_sha256": "3c76bf05895a875d057027002eb9c8a36e53424f25b3cc4b8bdcd19f04382b5c"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverC0.checked.json",
+      "receipt_sha256": "5390684832f70c5d6dad8047fe9a5f6a8fcec878d173b3735eeed0e80ce82123"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverFac0.checked.json",
+      "receipt_sha256": "f4922730fc5b39a64382b7a357c6f1f19a20e5bec729e02d853beb80247ae692"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverCn.checked.json",
+      "receipt_sha256": "f04075ab0d35f844eb52bb53a9e0c061f6dd4d972b806e12fe54d597eb657078"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/CoverFacn.checked.json",
+      "receipt_sha256": "b6ad1d5f28f2723b5ecefec34bc596ea57ad586ca9d3c258adb628253e8ac2d8"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/Actual.checked.json",
+      "receipt_sha256": "08474b9155f2193486e795f54088418012f490a4a8481a3d2c8ee25e5a7eaac8"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_coverage_checks/Choices.checked.json",
+      "receipt_sha256": "c50b931a5f53733e0b73c1ccae238af1545e87acbe98ddb95ab6aabf68823e8c"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_orbit_facts_checks/SharedOrbitFacts.checked.json",
+      "receipt_sha256": "2bf1fffc469af7916ce6cb262453f0290d5bda71f928080cdc6a1edae90cd3b4"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_importable_historical_leaves_checks/HistoricalOrder2Class0.checked.json",
+      "receipt_sha256": "97940dfd99bd668970665ba9fddcc6f23dca40a3d016dcbdcdc25e6e61a9457d"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_importable_historical_leaves_checks/HistoricalOrder2Class1.checked.json",
+      "receipt_sha256": "d55598724ecd2839220dd4490ddfd5344cfecbcca99a84a0d64e07ab7f0b73e6"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_importable_historical_leaves_checks/HistoricalOrder2Class2.checked.json",
+      "receipt_sha256": "7f6ea936795f721583abd09ce8e0fd9348af696cd0d02ac76a3753509fcb052c"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_importable_historical_leaves_checks/HistoricalOrder2Class3.checked.json",
+      "receipt_sha256": "5bfef4f48cf05b1111152be645ac4d88e117b569237ceb144082d3d428e670c8"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_importable_historical_leaves_checks/HistoricalOrder2Class4.checked.json",
+      "receipt_sha256": "bc9b2446de51f319b2acaf707ed2b50475ba14b077f85d55b1fbacc99ec23428"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_importable_historical_leaves_checks/HistoricalOrder2Class6.checked.json",
+      "receipt_sha256": "857d074bcbcd47a908f09252470e3d347d1e56a5ad6826297f068f65faae0ee3"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_importable_historical_leaves_checks/HistoricalOrder2Class7.checked.json",
+      "receipt_sha256": "edb4112cd93284d1062ba833f6189d0639deedaafbd2e41c7f6bb9a3e3cf65fa"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_importable_historical_class5_checks/HistoricalOrder2Class5.checked.json",
+      "receipt_sha256": "c503882499cfca119e13b074f20729ea8667cd9bc932fee675bb1ad27a938fc0"
+    },
+    {
+      "receipt": "/Users/drakezhard/Projects/JonesRec/out/mincert/8_11_order2_actual_exclusion_assembly_importrepaired_checks/VerifiedExclusions.checked.json",
+      "receipt_sha256": "a44c17e8b841b90d58094d651ff09d52ef87464727e0aba61e13268ed23d7da9"
+    }
+  ]
+}
