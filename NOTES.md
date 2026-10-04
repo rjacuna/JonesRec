@@ -9915,3 +9915,13 @@ complete saved130 contraction at column18. Guarded quotient_gate1 exits0;
 standard axioms only, no Ann or regularity premise. Primitive/matrix and full
 balance remain; standalone checked, not integrated. Coverage28/44;
 W2/closure/Ann/minimality open. Colors deferred, versions unchanged.
+
+
+### Class18 original primitive bindings completed
+
+PhysicalSecondClass18PrimitiveBinding811 proves original leaf aliases and
+shifted primitives0/6/7/8 plus old primitive6 directly from the expression
+DAG. Guarded primitive_gate1 exits0; standard axioms only, no Ann or added
+nonzero premise. Matrix bindings and complete class18 balance remain;
+standalone checked, not integrated. Coverage28/44; W2/closure/Ann/minimality
+open. Colors deferred, versions unchanged.
