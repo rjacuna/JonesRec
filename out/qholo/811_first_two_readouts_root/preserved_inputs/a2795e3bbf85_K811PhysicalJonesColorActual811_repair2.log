@@ -1,0 +1,7 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.a423a67c-c694-490c-9691-8693412d330a.status.json
+'JonesRec.Skein.K811PhysicalJonesColorActual811.literal_readout_binding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Skein.K811PhysicalJonesColorActual811.actual_next_jones_literal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -8352,3 +8352,17 @@ previous matrix adapter required explicit stronger premises. Actual
 window divisibility and whole minimality remain open;25/87 exclusions
 unchanged. Per-record receipt namespaces prevent basename collisions.
 Versions unchanged, no Jones-color kernel checks added.
+
+Complete actual first-shift Jones/source readout is kernel-checked:
+K811PhysicalFirstReadout1319.actual_first_two_readouts covers offsets0/1
+in the finite-sum shape required by ProjectedCertificate811. The source
+row retains the exact[1068,174,55,11,11] layout, incorporating born55
+constant/pole banks and the original signed diagonal11. No born remainder
+or assumed source-zero/recurrence remains in this theorem. Original
+denominator guards cover k≤n including endpoints. Arbitrary frame/future
+profiles have zero weights. Root read all four new modules, audited2967
+pins across36 receipts with no mismatch, and checked the combined umbrella
+under the watchdog. Standard axioms only. Saved char0 row aliases, higher
+shifted offsets2..13, selected pullbacks through22, actual closure and
+final AnnAll remain open. This proves a first-row readout, not full C174
+transport. Versions unchanged; Jones-color checks remain deferred.
