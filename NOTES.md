@@ -9818,3 +9818,13 @@ Guarded primitive_gate1 exits0; all five endpoints standard axioms only.
 Matrix bindings and full class10 balance remain, standalone not yet umbrella
 integrated. Coverage20/44; W2/closure/Ann/minimality open. Colors deferred,
 versions unchanged.
+
+
+### Class10 four original matrix leaves bound
+
+PhysicalSecondClass10MatrixBinding811 proves node21/33/45/61 equal selected
+rows02/06/08/10 at column10. Guarded matrix_gate1 exits0; all four endpoints
+use only propext and Quot.sound. Together with the already checked quotient
+and primitive bindings, the remaining work is full contraction and balance
+assembly for columns10/11. Standalone checked, not yet umbrella integrated.
+Coverage20/44; W2/closure/Ann/minimality open; colors deferred, versions unchanged.
