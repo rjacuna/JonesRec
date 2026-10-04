@@ -10225,3 +10225,26 @@ Follow-up source inspection found an existing tracked terminal assembly in
 Skein/K811PhysicalTerminalActual12.lean (182a4496). Earlier status summaries
 calling all terminal balances unfinished must be reconciled with that
 commit and its verification evidence before further terminal work.
+
+
+### Status correction: use the previously completed first-color proof
+
+Reconciled commit182a4496 against the current checkout: all2220 source and
+olean hashes in skein_811_actual_next_jones_literal_lean_receipt.json match.
+The existing K811PhysicalInteriorActual44, K811PhysicalTerminalActual12,
+K811PhysicalColorRowActual174 and K811PhysicalJonesColorActual811 already
+close interior44, terminal12 and the actual all-index first-color readout.
+These are already umbrella-imported. Recent claims that the twelve terminal
+balances remain unfinished were incorrect. The recent Holonomic local-column
+assembly overlaps that existing work and must not be counted as closing a new
+first-color obligation. Do not rebuild or reimplement this completed chain.
+
+The unresolved task is the next shift: full C174 transport / fixed W2 readout
+in the source1319 layout, then symbolic target closure and Ann/minimality.
+The moving-pole sourceRow44+lower8 is a different weighted contribution:
+the unweighted first-color local balances cannot discharge its remaining-axis
+reductions. Its complete first-index readout and old-third endpoint are
+proved; the remaining-axis weighted reductions and full saved W2 binding
+must be supplied. Keep the W10+/closure hold. Color checks stay deferred.
+Evidence: existing_next_jones_reconciliation.json in the moving-pole root
+receipt directory. Versions unchanged.
