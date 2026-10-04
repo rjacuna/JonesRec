@@ -1,0 +1,62 @@
+{
+  "schema": "811.color2.saved.source.bindings.pending.v1",
+  "input_source_pins": [
+    {
+      "path": "aj/bench/certificate_811_w1_e0_binding.py",
+      "sha256": "76b6be842fdf5031ed1856c23312a3511440ac3dde4a2711f8bf2415b3f69138",
+      "bytes": 4201
+    },
+    {
+      "path": "aj/bench/skein_811_color2_saved_incident_export.py",
+      "sha256": "d26b1a6e2d0075f6751d113b0e83957ab2c2290cd8d4cac6fb566b5780922e4a",
+      "bytes": 7595
+    },
+    {
+      "path": "aj/bench/skein_811_color2_saved_basis_export.py",
+      "sha256": "9275b5511debfa67cbe36c2facf0297210995e3b653b51e09a2e1c30a65eec97",
+      "bytes": 5327
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisSavedIncident811.lean",
+      "sha256": "44b714838770028d7e7d666f6143d8bcbb31a6c3d8effdcdfaae7816c7b652b7",
+      "bytes": 21411
+    },
+    {
+      "path": "lean/JonesRec/Skein/K811Color2FirstAxisSavedBasis811.lean",
+      "sha256": "b9fcf46258e73c1d7c42144b3e8395a644be0b9f4620d651b62bd3fe66db856f",
+      "bytes": 4170
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_color2_first_axis_moving_pole_bundle.json",
+      "sha256": "90f758921a08bd2895ad7765eaab4dcd63d9f759f05f9482563bbc867523a5b4",
+      "bytes": 302178
+    },
+    {
+      "path": "out/holonomic_source/parallel_811/skein_811_color2_first_axis_all_guard_factors.json",
+      "sha256": "8be5f424b369e12b3af67717967f9403a48f7d3bbcfde69db35b0785691d40ba",
+      "bytes": 211120
+    }
+  ],
+  "incident_entries": 16,
+  "basis_entries": 52,
+  "basis_unique_fractions": 6,
+  "actual_saved_incident_kernel_passed": false,
+  "actual_saved_basis_kernel_passed": false,
+  "w1_e0_binding_checked": false,
+  "umbrella_integrated": false,
+  "whole_W2_readout_proved": false,
+  "ann_all_proved": false,
+  "guarded_gate": {
+    "session_id": 62147,
+    "supervisor_pid": 94917,
+    "log": "/tmp/811_w1_binding_and_saved_incident_gate1.log",
+    "state": "queued_behind_live_W9",
+    "commands": [
+      "exact_W1_E0_coefficient_binding",
+      "saved_incident_Lean_module"
+    ]
+  },
+  "basis_gate_admitted": false,
+  "no_new_physical_readout_computed": true,
+  "no_jones_colors_evaluated": true
+}

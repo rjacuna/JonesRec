@@ -8790,3 +8790,40 @@ conditional telescope is not this milestone. The new admission gate changes
 the previous instruction to continue W10–W22 immediately after W9. Actual
 Jones-color kernel checks remain deferred to the final pass; versions remain
 Lean1.34.0/solver1.33.0.
+
+### Pending saved first-axis source bindings for W2 (2026-10-04)
+
+Prepared K811Color2FirstAxisSavedIncident811 from the unchanged moving-pole
+bundle: all16 saved M1 entries are mapped, in00/01/10/11 order and original
+row-action orientation, to the complete actual incident matrix. Original
+denominators have explicit factor proofs; the actual transport remains
+restricted to k1<n and k2≤n. Prepared K811Color2FirstAxisSavedBasis811 from
+the same bundle: all52 basis entries (six distinct fractions) map to the
+genuine Boundary13 weighted states with both tail bits retained. The basis
+identity covers endpoints; it does not extend the singular incident
+transport there. No supplied transition, coefficient balance, source-zero
+or Ann premise is a hypothesis of these proposed actual bindings.
+
+Both modules are UNVERIFIED and excluded from the umbrella at this
+checkpoint. The two small Python exporters passed syntax checks, not a
+kernel gate. Source/input pins are preserved in
+out/qholo/811_color2_saved_source_bindings_root/pending.json. The exact
+W1/E0 comparison followed by the saved-incident Lean check is queued behind
+live W9 under the default shared guard: session62147, supervisor94917,
+log /tmp/811_w1_binding_and_saved_incident_gate1.log. The basis gate has not
+been admitted. Do not overwrite this attempt's inputs or claim its success
+before its real exit/axiom evidence exists.
+
+The independent reviewer examined only these new changes and found no
+mathematical coordinate/sign/domain error. The addendum is
+out/holonomic_source/parallel_811/independent_proof_value_review/NEW_SOURCE_BINDINGS.md.
+It identifies their exact required consumer: connect the packed negative
+shifted-flux/M1 product terms and negative coefficient13/basis terms, then
+derive the complete actual four-coordinate moving-pole state balance.
+Use the already checked coefficient balances; do not search for another
+full polynomial balance. Sum over the strict old box retaining both old n
+and zero boundaries, then prove genuine old/new faces. A completed alias
+or strict telescope alone is not the complete saved W2 readout. Stop new
+alias cohorts once these necessary bindings are available and assemble
+that consumer. No new physical row or Jones color was computed here and
+versions remain unchanged.
