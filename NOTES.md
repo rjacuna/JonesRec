@@ -9707,3 +9707,18 @@ gate1 exits0 with standard axioms only. This closes the quotient binding
 needed by the existing class02 arithmetic proof; full flux contraction and
 local balance assembly remain. Standalone checked; full W2/Ann/minimality
 remain open, colors deferred, versions unchanged.
+
+
+### Class02 representative full actual balance completed
+
+PhysicalSecondClass02Binding811.actual_local_balance proves column2 of the
+actual originalFirstRow44 equals the complete saved quotient moment row plus
+actual shifted originalPrimitiveRow times serializedMatrix minus the old
+primitive. It consumes the checked seven-term arithmetic, both original
+matrix leaves, all quotient terms, and the all-column actual contraction.
+No Ann or source transport assumption was introduced. Guarded balance_gate1
+and balance_umbrella_gate1 exit0; endpoint standard axioms only. The module
+and its dependencies are now umbrella integrated. Full coverage is13/44
+columns; class02 repeated columns still need assembly. Twelve terminal
+balances, whole W2, symbolic target closure, Ann and minimality remain open.
+Colors deferred; versions unchanged.

@@ -1025,3 +1025,5 @@ import JonesRec.Holonomic.PhysicalSecondLocalInputBinding811
 import JonesRec.Holonomic.PhysicalSecondQuotientContraction811
 import JonesRec.Holonomic.PhysicalSecondFluxZeroClasses811
 import JonesRec.Holonomic.PhysicalSecondClass04Binding811
+
+import JonesRec.Holonomic.PhysicalSecondClass02Binding811
