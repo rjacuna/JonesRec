@@ -9861,3 +9861,15 @@ primitive_gate1 exits0; standard axioms only, no added Ann or nonzero premise.
 Full contraction and balance assembly remain; standalone checked, not yet
 umbrella integrated. Coverage22/44; W2/closure/Ann/minimality open. Colors
 deferred and versions unchanged.
+
+
+### Full class12 actual balances completed
+
+PhysicalSecondClass12Binding811 proves complete original source balances for
+columns12/13/32/33 using the saved quotient, actual serialized contraction,
+and existing arithmetic. Guarded complete_gate2 and umbrella_gate1 exit0;
+all four endpoints standard axioms only. Gate1 caught unreplaced column
+literals and alias names from the template; these were corrected. All
+dependencies integrated. Coverage26/44 across eight classes00/02/04/06/08/10/12/24.
+Nine classes, twelve terminal balances, whole W2 and symbolic closure remain.
+Ann/minimality open; colors deferred, versions unchanged.

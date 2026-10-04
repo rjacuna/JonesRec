@@ -1,0 +1,19 @@
+memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.3aedb4a4-d79e-44d7-979c-f2b127383deb.status.json
+JonesRec/Holonomic/PhysicalSecondClass12Binding811.lean:29:14: warning: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+JonesRec/Holonomic/PhysicalSecondClass12Binding811.lean:29:14: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'JonesRec.Holonomic.PhysicalSecondClass12Binding811.actual_local_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass12Binding811.actual_local_balance_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass12Binding811.actual_local_balance_32' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JonesRec.Holonomic.PhysicalSecondClass12Binding811.actual_local_balance_33' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
