@@ -1057,3 +1057,5 @@ import JonesRec.Holonomic.PhysicalSecondClass42Binding811
 import JonesRec.Holonomic.PhysicalSecondInterior811
 
 import JonesRec.Skein.K811Color2MovingPoleBox811
+
+import JonesRec.Skein.K811Color2MovingPoleBoundaryReduction811

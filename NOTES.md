@@ -10274,3 +10274,23 @@ weighted_complete_box_umbrella_gate1 passed; standard axioms only. Gate1
 of the third-face module failed only because the QSeries namespace was not
 opened; repaired before acceptance. Both modules umbrella-integrated.
 Versions unchanged, color checks deferred, W10+/closure hold retained.
+
+
+### Moving-pole boundary reduction to old-color prefix data
+
+K811Color2MovingPoleBoundaryReduction811.actual_old_prefix reduces the
+complete weightedPrefix, multiplied by qfac(2*n+1), to explicit old-color
+channel summands and the original firstChild. It uses the existing proved
+pointwise prefix identity and genuine child identity, retaining the pole
+in every term. pole_ne proves that denominator is nonzero at every natural
+index. actual_corner identifies weightedTail*new born coordinate1 at the
+new corner with secondFace at k3=n+1. actual_complete_box consumes this
+identity, eliminating the independent new-color corner from the full box.
+
+Guarded weighted_boundary_reduction_gate2 and umbrella_gate1 pass with
+standard axioms only. Gate1's nested division needed div_div rather than
+ring; corrected. The module is umbrella-integrated. This still requires
+compression of the explicit old-color weighted summands into the fixed
+moment layout, reduction of born coordinate1 on the old second-index box,
+and binding the full saved W2. Ann/minimality remain open; no colors checked,
+no producer experiments or raised limits, versions unchanged.
