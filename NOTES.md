@@ -10049,3 +10049,13 @@ source row, so primitive equality alone does not identify matrix rows.
 Corrected against rowIds28. Full contraction/balance remains, standalone
 not integrated. Coverage34/44; W2/closure/Ann/minimality open. Colors deferred,
 versions unchanged.
+
+
+### Full class30 actual balances completed
+
+PhysicalSecondClass30Binding811 proves the six-product actual contraction
+and complete source balances at30/31. Guarded complete_gate1 and umbrella_gate1
+exit0; endpoints standard axioms only, no Ann premise. All dependencies
+integrated. Coverage36/44 across thirteen classes; remaining34/38/40/42 and
+twelve terminal balances. Whole W2, symbolic closure, Ann and minimality
+remain open. Colors deferred, versions unchanged.
