@@ -9785,3 +9785,14 @@ and balance_umbrella_gate1 exit0; endpoint standard axioms only. All dependencie
 umbrella integrated. Coverage now17/44; repeated class08 columns9/28/29
 remain, as do eleven other classes and twelve terminal balances. Whole W2,
 target closure, Ann and minimality remain open. Colors deferred, versions unchanged.
+
+
+### Full class08 coverage completed
+
+PhysicalSecondClass08Binding811 now proves all repeated selected contractions
+and complete quotient moment identities at columns9/28/29. Each full actual
+balance consumes the representative column8 proof and the actual serialized
+contraction. Guarded complete_gate1 and complete_umbrella_gate1 exit0; all four
+endpoints standard axioms only. Full coverage now20/44 across six classes
+00/02/04/06/08/24. Eleven classes, twelve terminal balances, whole W2 and
+symbolic target closure remain; Ann/minimality open. Colors deferred, versions unchanged.

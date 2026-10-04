@@ -48,4 +48,113 @@ theorem actual_local_balance [Algebra ℚ K] (v : K) [Ore.QGeneric v]
   linear_combination -ha
 
 #print axioms actual_local_balance
+theorem selected_contraction_9 (v N Y Z : K) :
+    (∑ i : Fin 32, shiftedOriginalPrimitiveRow v N Y Z (sourceRows32 i) *
+      selectedMatrix v N Y Z i 9) = originalNode25 v N Y Z := by
+  simp only [originalNode25, primitive23_alias, matrix24_alias]
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero]
+  dsimp [shiftedOriginalPrimitiveRow, originalPrimitiveRow, sourceRows32, selectedMatrix,
+    row02, row03, row06, row07, row08, row09, row10, row11, row12, row13, row14, row15, row18, row19, row22, row23, row26, row27, row28, row29, row30, row31, row32, row33, row34, row35, row38, row39, row40, row41, row42, row43,
+    rowIds02, rowIds03, rowIds06, rowIds07, rowIds08, rowIds09, rowIds10, rowIds11, rowIds12, rowIds13, rowIds14, rowIds15, rowIds18, rowIds19, rowIds22, rowIds23, rowIds26, rowIds27, rowIds28, rowIds29, rowIds30, rowIds31, rowIds32, rowIds33, rowIds34, rowIds35, rowIds38, rowIds39, rowIds40, rowIds41, rowIds42, rowIds43]
+  simp
+
+theorem moment_9 (v N Y Z : K) :
+    PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 9 =
+    PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 8 := by
+  unfold PhysicalSecondScalarAssembly811.momentRow
+  simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero]
+  dsimp [PhysicalSecondQuotientRow811.row, ThirdSourceMoments811.selectedMatrix130,
+    ThirdSourceMoments811.momentCoordinates, ThirdSourceMoments811.originalKeep130,
+    finProdFinEquiv, Fin.divNat, Fin.modNat]
+  simp
+
+theorem actual_local_balance_9 [Algebra ℚ K] (v : K) [Ore.QGeneric v]
+    (hv : Transcendental ℚ v) (n k2 k3 : ℕ) (hk : k2<n) :
+    PhysicalCoupledColorDecomposition811.originalFirstRow44 v (v^n) ((v^k2)^2) ((v^k3)^2) 9 =
+      PhysicalSecondScalarAssembly811.momentRow v (v^n) ((v^k2)^2)
+        (PhysicalSecondQuotientRow811.row v (v^n) ((v^k3)^2)) 9 +
+      (Matrix.vecMul (originalPrimitiveRow v (v^n) ((v^(k2+1))^2) ((v^k3)^2))
+        (SecondSourceAssembly811.serializedMatrix v n k2 k3)) 9 -
+      originalPrimitiveRow v (v^n) ((v^k2)^2) ((v^k3)^2) 9 := by
+  have h := actual_local_balance v hv n k2 k3 hk
+  rw [PhysicalSecondFluxZeroClasses811.actual_selected_contraction v n k2 k3 hk,
+    selected_contraction] at h
+  rw [PhysicalSecondFluxZeroClasses811.actual_selected_contraction v n k2 k3 hk,
+    selected_contraction_9, moment_9]
+  exact h
+
+#print axioms actual_local_balance_9
+theorem selected_contraction_28 (v N Y Z : K) :
+    (∑ i : Fin 32, shiftedOriginalPrimitiveRow v N Y Z (sourceRows32 i) *
+      selectedMatrix v N Y Z i 28) = originalNode25 v N Y Z := by
+  simp only [originalNode25, primitive23_alias, matrix24_alias]
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero]
+  dsimp [shiftedOriginalPrimitiveRow, originalPrimitiveRow, sourceRows32, selectedMatrix,
+    row02, row03, row06, row07, row08, row09, row10, row11, row12, row13, row14, row15, row18, row19, row22, row23, row26, row27, row28, row29, row30, row31, row32, row33, row34, row35, row38, row39, row40, row41, row42, row43,
+    rowIds02, rowIds03, rowIds06, rowIds07, rowIds08, rowIds09, rowIds10, rowIds11, rowIds12, rowIds13, rowIds14, rowIds15, rowIds18, rowIds19, rowIds22, rowIds23, rowIds26, rowIds27, rowIds28, rowIds29, rowIds30, rowIds31, rowIds32, rowIds33, rowIds34, rowIds35, rowIds38, rowIds39, rowIds40, rowIds41, rowIds42, rowIds43]
+  simp
+
+theorem moment_28 (v N Y Z : K) :
+    PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 28 =
+    PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 8 := by
+  unfold PhysicalSecondScalarAssembly811.momentRow
+  simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero]
+  dsimp [PhysicalSecondQuotientRow811.row, ThirdSourceMoments811.selectedMatrix130,
+    ThirdSourceMoments811.momentCoordinates, ThirdSourceMoments811.originalKeep130,
+    finProdFinEquiv, Fin.divNat, Fin.modNat]
+  simp
+
+theorem actual_local_balance_28 [Algebra ℚ K] (v : K) [Ore.QGeneric v]
+    (hv : Transcendental ℚ v) (n k2 k3 : ℕ) (hk : k2<n) :
+    PhysicalCoupledColorDecomposition811.originalFirstRow44 v (v^n) ((v^k2)^2) ((v^k3)^2) 28 =
+      PhysicalSecondScalarAssembly811.momentRow v (v^n) ((v^k2)^2)
+        (PhysicalSecondQuotientRow811.row v (v^n) ((v^k3)^2)) 28 +
+      (Matrix.vecMul (originalPrimitiveRow v (v^n) ((v^(k2+1))^2) ((v^k3)^2))
+        (SecondSourceAssembly811.serializedMatrix v n k2 k3)) 28 -
+      originalPrimitiveRow v (v^n) ((v^k2)^2) ((v^k3)^2) 28 := by
+  have h := actual_local_balance v hv n k2 k3 hk
+  rw [PhysicalSecondFluxZeroClasses811.actual_selected_contraction v n k2 k3 hk,
+    selected_contraction] at h
+  rw [PhysicalSecondFluxZeroClasses811.actual_selected_contraction v n k2 k3 hk,
+    selected_contraction_28, moment_28]
+  exact h
+
+#print axioms actual_local_balance_28
+theorem selected_contraction_29 (v N Y Z : K) :
+    (∑ i : Fin 32, shiftedOriginalPrimitiveRow v N Y Z (sourceRows32 i) *
+      selectedMatrix v N Y Z i 29) = originalNode25 v N Y Z := by
+  simp only [originalNode25, primitive23_alias, matrix24_alias]
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero]
+  dsimp [shiftedOriginalPrimitiveRow, originalPrimitiveRow, sourceRows32, selectedMatrix,
+    row02, row03, row06, row07, row08, row09, row10, row11, row12, row13, row14, row15, row18, row19, row22, row23, row26, row27, row28, row29, row30, row31, row32, row33, row34, row35, row38, row39, row40, row41, row42, row43,
+    rowIds02, rowIds03, rowIds06, rowIds07, rowIds08, rowIds09, rowIds10, rowIds11, rowIds12, rowIds13, rowIds14, rowIds15, rowIds18, rowIds19, rowIds22, rowIds23, rowIds26, rowIds27, rowIds28, rowIds29, rowIds30, rowIds31, rowIds32, rowIds33, rowIds34, rowIds35, rowIds38, rowIds39, rowIds40, rowIds41, rowIds42, rowIds43]
+  simp
+
+theorem moment_29 (v N Y Z : K) :
+    PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 29 =
+    PhysicalSecondScalarAssembly811.momentRow v N Y (PhysicalSecondQuotientRow811.row v N Z) 8 := by
+  unfold PhysicalSecondScalarAssembly811.momentRow
+  simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero]
+  dsimp [PhysicalSecondQuotientRow811.row, ThirdSourceMoments811.selectedMatrix130,
+    ThirdSourceMoments811.momentCoordinates, ThirdSourceMoments811.originalKeep130,
+    finProdFinEquiv, Fin.divNat, Fin.modNat]
+  simp
+
+theorem actual_local_balance_29 [Algebra ℚ K] (v : K) [Ore.QGeneric v]
+    (hv : Transcendental ℚ v) (n k2 k3 : ℕ) (hk : k2<n) :
+    PhysicalCoupledColorDecomposition811.originalFirstRow44 v (v^n) ((v^k2)^2) ((v^k3)^2) 29 =
+      PhysicalSecondScalarAssembly811.momentRow v (v^n) ((v^k2)^2)
+        (PhysicalSecondQuotientRow811.row v (v^n) ((v^k3)^2)) 29 +
+      (Matrix.vecMul (originalPrimitiveRow v (v^n) ((v^(k2+1))^2) ((v^k3)^2))
+        (SecondSourceAssembly811.serializedMatrix v n k2 k3)) 29 -
+      originalPrimitiveRow v (v^n) ((v^k2)^2) ((v^k3)^2) 29 := by
+  have h := actual_local_balance v hv n k2 k3 hk
+  rw [PhysicalSecondFluxZeroClasses811.actual_selected_contraction v n k2 k3 hk,
+    selected_contraction] at h
+  rw [PhysicalSecondFluxZeroClasses811.actual_selected_contraction v n k2 k3 hk,
+    selected_contraction_29, moment_29]
+  exact h
+
+#print axioms actual_local_balance_29
+
 end JonesRec.Holonomic.PhysicalSecondClass08Binding811
