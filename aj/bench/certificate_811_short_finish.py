@@ -2,14 +2,16 @@
 """Small sufficient certificate family for the final single-index sum.
 
 The family is U(H)=(H-1)u+((1-qNH)^-1-(1-qN)^-1)v. It has zero
-lower endpoint. A solution must pass both exact row and upper-endpoint
-identities. Absence of a solution does not disprove Jones annihilation.
+lower endpoint. A solution must pass the exact row identity modulo the
+four proved M136 source relations, and the upper-endpoint identity.
+Absence of a solution does not disprove Jones annihilation.
 Large solves must run through the repository memory guard.
 """
 from fractions import Fraction as F
 
 from certificate_811_spectral_normalform import (
     add,scale,rowmul,eye,matadd,scale_matrix,moment_h_cleared,moment_h_closure,
+    moment_k_relations,quotient_moment_row,
 )
 from certificate_811_second_reduction import evaluate,endpoint_explicit_row
 
@@ -29,12 +31,16 @@ def profile(q,N,H,u,v):
 
 
 def equations(q,N,reduced,endpoint):
-    """Ten H values and seven upper conditions: degree-nine identity test."""
-    for node in range(1,11):
+    """M136: twelve H values modulo four proved source relations, plus the top."""
+    for node in range(1,13):
         H=-q**0*node
         Du,Dv=matrices(q,N,H)
-        rhs=evaluate(q,N,H,reduced)
+        relations=moment_k_relations(q,N,H)
+        project=lambda row:quotient_moment_row(q,N,H,row,relations)
+        Du,Dv=[project(row) for row in Du],[project(row) for row in Dv]
+        rhs=project(evaluate(q,N,H,reduced))
         for column in range(42):
+            if column in (2,3,8,9):continue
             yield ('H',node,column),[Du[i][column] for i in range(42)]+[
                 Dv[i][column] for i in range(42)],rhs[column]
     upper_map=[endpoint_explicit_row(q,N,row) for row in eye(42)]
@@ -84,11 +90,13 @@ def sparse_solve(equation_rows,nvars):
 
 
 def find_certificate(q,N,reduced,endpoint):
-    # This family has at most a simple pole at H=N. Do not waste a solve
-    # when the actual reduced row already contradicts that necessary condition.
-    bad={str(key):[i for i,c in enumerate(row) if c]
-         for key,row in reduced['poles'].items()
-         if key[:2]==('minus',0) and key[2]>1 and any(row)}
+    # The projected family has at most a simple pole at H=N. Its triple
+    # coefficient is obtained by projecting at N, where the projector is
+    # regular. A double coefficient also depends on the derivative of the
+    # projector when a triple pole is present, so do not reject it unprojected.
+    triple=reduced['poles'].get(('minus',0,3),[0]*42)
+    highest=quotient_moment_row(q,N,N,triple)
+    bad={'projected_triple_N':[i for i,c in enumerate(highest) if c]} if any(highest) else {}
     if bad:
         return dict(status='higher_N_poles_remain',coordinates=bad,
                     annihilation_disproved=False)
@@ -104,13 +112,16 @@ def find_certificate(q,N,reduced,endpoint):
     for H in (q**0*F(2,7),q**0*F(3,11)):
         delta=add(rowmul(profile(q,N,q*H,u,v),moment_h_closure(q,N,H)),
                   scale(-1,profile(q,N,H,u,v)))
-        if delta!=evaluate(q,N,H,reduced):
+        error=add(delta,scale(-1,evaluate(q,N,H,reduced)))
+        if any(quotient_moment_row(q,N,H,error)):
             raise ArithmeticError('independent short-profile identity failed')
     if any(profile(q,N,q**0,u,v)):
         raise ArithmeticError('short profile lost its lower zero')
     if any(endpoint_explicit_row(q,N,add(endpoint,profile(q,N,N,u,v)))):
         raise ArithmeticError('short profile failed the actual upper conditions')
-    result.update(u=u,v=v,exact_H_identity=True,lower_zero=True,upper_conditions=True)
+    result.update(u=u,v=v,exact_H_identity_mod_source_relations=True,
+                  source_relations='M136 four first-label finite differences',
+                  lower_zero=True,upper_conditions=True)
     return result
 
 

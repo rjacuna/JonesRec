@@ -430,6 +430,38 @@ def normal_coefficients(q,N,H,packet,top):
             double_coefficients(q,N,H,packet['double'])+compress_spectral_top(q,N,H,top))
 
 
+def moment_k_relations(q,N,H):
+    """M136: four exact zero relations on the actual forty-two moments.
+
+    They are the finite sums of D[(1-K)/K*u], where u*C(1/q)=0.
+    Each row has a unit pivot at 2,3,8,9, respectively, and zero at
+    the other three pivots. No independence of the moments is assumed.
+    """
+    parts=chart_parts(q,N,H)
+    L=1/(q*q*N)
+    middle=(1+1/q-H,q**0,-q*N/(1-q*N)**2)
+    relations=[]
+    for alpha in range(2):
+        for beta in range(2):
+            u=zeros()
+            for j,c in enumerate(middle):u[(alpha*3+j)*2+beta]=c
+            constant=add(u,scale(-1,rowmul(u,parts['inf'])))
+            n=scale(1/(q*N*(1-q*N)),rowmul(u,parts['cn']))
+            l=scale(1/(q*L*(1-q*L)),rowmul(u,parts['cl']))
+            top=compress_spectral_top(q,N,H,scale(-(1-N)/N,u))
+            relations.append(constant+n+l+[0]*4+top)
+    return relations
+
+
+def quotient_moment_row(q,N,H,row,relations=None):
+    """Preserve the actual moment value while clearing four known zero rows."""
+    relations=moment_k_relations(q,N,H) if relations is None else relations
+    out=list(row)
+    for pivot,relation in zip((2,3,8,9),relations):
+        if out[pivot]:out=add(out,scale(-out[pivot],relation))
+    return out
+
+
 def polynomial_profile(q,N,H,degree,row,parts):
     """D[(1-K)^2 K^(degree-2) v] for positive degree."""
     if degree == 1:

@@ -11737,3 +11737,12 @@ The new seven-state update computes them from their product initial values;
 This closes an auxiliary source-evaluation step, not the raw Ahat cancellation
 or L=H_rec. The original CAS remains running; the actual target projection
 remains queued behind the one shared guard. No maturity version changes.
+
+M136 proves four explicit zero relations among the42 source moments by
+summing the primitive (1-K)/K*u, with u*C(1/q)=0. Its bottom is zero and
+its top is retained exactly. Unit pivots give an explicit projection that
+preserves the source value; the final checker now uses these relations
+instead of requiring every raw coefficient to vanish. The new degree11
+bound gives463 equations in the same84 unknowns, including the seven
+upper conditions. The actual raw target has not yet been run; these
+source relations do not themselves establish Ann or L=H_rec.

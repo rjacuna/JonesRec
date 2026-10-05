@@ -6225,13 +6225,15 @@ This yields420 scalar equations, followed by the seven upper equations.
 These evaluations are justified by the proved rational-function bound;
 they are not samples of the original sequence.
 
-The small solver certificate_811_short_finish.py uses incremental exact
+The initial small solver certificate_811_short_finish.py used incremental exact
 echelon elimination, retains every overdetermined equation, then checks
 the returned solution by independent substitution and the actual upper
-map. Before solving, it rejects this family if Rred has a nonzero double
+map. Before solving, that initial version rejected this family if Rred had a nonzero double
 or triple N pole: Du and Dv have only a simple N pole, so that family
 cannot remove those terms. Such rejection does NOT disprove annihilation;
 further actual-source relations or a different certificate can be needed.
+M136 below supplies four such source relations and replaces this raw row
+test with a strictly more permissive, still exact quotient test.
 
 The exact target pilot saves its full projection before attempting this
 finish, so a stopped computation does not lose completed reductions.
@@ -6387,6 +6389,140 @@ coordinates against the independent product/sum definitions through s=7.
 These checks audit the formulas; M135b--M135f give their all-index proof.
 The actual raw-coefficient projection still awaits the shared computation
 lane. No new Lean, Jones-color check, finite-field run, or version bump.
+
+## M136. Four exact source relations for the final comparison
+
+The forty-two moments Psi are not independent. Four concrete relations
+follow from first-label primitives that were not used in M120. These
+relations strengthen the actual target check; they are not inferred from
+finite samples or assumed because the source has a certain dimension.
+
+Write C(K)=(1-qK)^2*M_k(K)=P(K) tensor B(K,H) tensor I2,
+and keep the chart data CN,CL,M_inf from M120. At K=1/q the first
+column of B is zero, and its nonzero columns are
+
+    ( -q, q+1-qH, 0 )^T,
+    ( 0, -q, -(1-qN)^2/N )^T.
+
+Consequently the explicit row
+
+    w(H)=(1+1/q-H, 1, -qN/(1-qN)^2)
+
+satisfies w(H)*B(1/q,H)=0. For alpha,beta in {0,1}, let
+u=e_alpha tensor w tensor e_beta. Then u*C(1/q)=0, regardless of
+the invertible outside P factor. Take the first-label primitive
+
+    U(K)=(1-K)/K*u.
+
+It is regular at every actual K=q^k, including the two endpoints;
+U(1)=0. Its finite difference is
+
+    DU(K)=u*C(K)/(qK*(1-qK))-u/K+u.              (M136a)
+
+The apparent pole at K=0 cancels because C(0)=qI; the apparent pole
+at K=1/q cancels by the displayed null row. Only the two simple poles
+N and L=1/(q^2*N) remain. Its constant at infinity is u*(I-M_inf).
+Computing each principal coefficient gives the exact rational identity
+
+    DU(K)=u*(I-M_inf)
+        +[u*CN/(qN*(1-qN))]/(1-K/N)
+        +[u*CL/(qL*(1-qL))]/(1-K/L).             (M136b)
+
+Sum only over k=0,...,s-1, where the source shift law is already proved.
+The finite difference sums to U(N)*G*(s,s,h); its lower value is zero.
+Thus the following FORTY-TWO-entry row annihilates the actual Psi(s,h):
+
+    C_(alpha,beta)(H)=( u*(I-M_inf),
+          u*CN/(qN*(1-qN)), u*CL/(qL*(1-qL)),
+          0,0,0,0, -compress_top((1-N)/N*u) ).   (M136c)
+
+This is valid for 0<=h<=s, including s=0, when the interior is empty
+and (1-N)/N=0. Every denominator is guarded by q being formal and the
+positive exponents in 1-q^m. In particular no actual summand is evaluated
+at the chart's K=0 or K=1/q: those evaluations prove a rational identity.
+
+The four rows have respective unit pivots at zero-based coordinates
+2,3,8,9 and zeros at the other three pivots. For any coefficient row r,
+the explicit projection
+
+    pi_H(r)=r-sum_(alpha,beta)r[pivot_(alpha,beta)]*C_(alpha,beta)(H)
+
+therefore preserves its value on Psi(s,h) while clearing those coordinates.
+This does not claim that the remaining38 coordinates are independent.
+At H=N each of the four rows also maps to the ZERO seven-entry endpoint
+row in M132; there is no new or omitted upper-boundary contribution.
+
+For the final M133 certificate it now suffices that
+
+    pi_H(Rred-u*Du-v*Dv)=0,
+    endpoint_explicit_row(Ered+U(N))=0.           (M136d)
+
+If the first identity holds, its unprojected error is the explicit linear
+combination of the four zero rows, with coefficients equal to its four
+pivot entries. Thus it really vanishes on the source. Finite telescoping
+and the second identity then give delta_s=0, and hence L=H_rec by M123.
+This is a conditional finishing criterion; its actual coefficients still
+need to be calculated and the identities proved over Q(q,N).
+
+The exact finite check has a modest new degree bound. Every C row has
+polynomial growth at most H and only a simple pole at H=1/(qN). To see
+the first claim without guessing, at R=N or L its middle residue row is
+
+    w(H)*B(R,H)=((1-qR)*(q+1-qR-qH), q*(1-qR), -q^2*R),
+
+because B's last diagonal term vanishes there. Its top compression is
+bounded at H infinity and has only the stated simple pole. Thus multiplying
+the M133 common denominator by one additional (1-qNH) clears the projected
+identity. The new denominator has degree8, the projected rational row
+grows at most as H^3, and the numerator has degree at most11. Twelve
+distinct H values suffice exactly over Q(q,N). Removing the four zero
+columns gives12*38+7=463 scalar equations in the same84 unknowns.
+
+The implementation now uses that projection. Its early obstruction check
+projects the TRIPLE N-pole coefficient at H=N, where pi is regular. It
+does not reject a raw double coefficient: its projection also receives
+a derivative contribution from any triple coefficient. All overdetermined
+equations and the final independent substitutions remain checked. A
+rational(q,N) pilot remains only a pilot, not an all-parameter proof.
+
+Bounded audits verified192 rational identity coordinates at independent
+K values,80 relations against the actual finite source at two rational v
+values and s=0,...,3, and32 zero endpoint rows. These audits check the
+transcription; the finite primitive M136a--c proves the source relation.
+No claim that the actual raw target passes M136d has yet been made.
+
+These four relations also form an invariant subspace for the h shift.
+This is useful if subsequent arithmetic works directly with38 coordinates.
+Let Crel be the4-by42 matrix of the rows in M136c, and let Pminus be the
+two-by-two leaf matrix from M125. The exact transport is
+
+    Crel(qH)*M42(H)=(I2 tensor Pminus(H))*Crel(H). (M136e)
+
+Here is the underlying small identity. With D(K,H) as in M125,
+
+    w(qH)*D(1,H)=(1-qH)^2*w(H).
+
+Its middle coordinate is (1-qH)^2. Its first coordinate factors as
+(1-qH)*[1+1/q-(q+2)H+qH^2]=(1-qH)^2*(1+1/q-H).
+The last uses
+(1-H/N)*(1-q^2*NH)-(1-qH)^2=-H*(1-qN)^2/N,
+whose product with w's last coordinate is qH, canceling D's -qH.
+
+For the finite-difference derivation write M_h(K)=A+KB. Transporting
+the primitive at qH gives
+
+    (1-K)/K*u(qH)*M_h(K)
+      =(1-K)/K*u(qH)*A+(1-K)*u(qH)*B.
+
+The linear-profile reduction of the second term subtracts the primitive
+-(1-K)^2/K*u(qH)*B, leaving (1-K)/K*u(qH)*(A+B).
+Its coefficient is u(qH)*M_h(1), which by the small identity above equals
+the appropriate Pminus combination of the four original u rows. Source
+flatness commutes this h transport with the k difference. The exact upper
+fluxes are included in M42's construction, so their transformation is the
+same combination as well. This proves M136e by the same normal-form
+construction, without assuming independence of any source quantities.
+An additional336 exact coordinate checks agree with this transfer formula.
 
 ## CAS record and checks to preserve
 
