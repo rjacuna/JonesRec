@@ -11712,3 +11712,10 @@ q-hypergeometric sum. All42 endpoint quantities now have a seven-entry
 row on explicit products/one-index sums, with420 direct source-coordinate
 checks. This evaluates the boundary source; it does NOT show that Ahat's
 boundary row or its remaining interior row vanishes.
+
+Execution update09:56UTC: exact_target_projection is queued on the default
+guard (session63863, token e7bbc192-6030-4afc-872d-8e7697370d29); no second
+heavy calculation has started. It waits behind Mathematica41701. User
+permission to stop that unbounded job is still pending. At the review
+pause cancel the queued job if it is still waiting, so no new goal work
+starts after the requested stop.

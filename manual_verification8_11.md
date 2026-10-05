@@ -6166,6 +6166,16 @@ not directly give1-qJ^2. No absence of a more general telescope is
 inferred. T_s remains the explicit sum M132a; its value is never assumed
 zero or replaced by a guessed recurrence.
 
+
+Execution update at09:56UTC: the exact target projection has now been
+QUEUED through the default repository guard, session63863, token
+e7bbc192-6030-4afc-872d-8e7697370d29. The guard reports waiting_for_single_lane;
+the actual arithmetic has not started. It may begin if the original CAS
+releases the lane. This does not terminate or interrupt Mathematica. The
+question about stopping the old unbounded job is still pending. If this
+queued job is still unstarted at the requested review pause, cancel the
+waiting job rather than letting new goal work start after the pause.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around
