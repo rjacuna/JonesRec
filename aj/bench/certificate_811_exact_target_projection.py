@@ -49,6 +49,14 @@ def main():
     parser.add_argument('--output',type=Path,
                         default=ROOT/'out/qholo/811_direct_symbolic/exact_target_projection.json')
     args=parser.parse_args()
+    def producer_hashes():
+        return {name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
+                for name in ('certificate_811_exact_target_projection.py',
+                             'certificate_811_second_reduction.py',
+                             'certificate_811_spectral_normalform.py',
+                             'certificate_811_manual_source12.py',
+                             'certificate_811_short_finish.py')}
+    starting_producers=producer_hashes()
     sys.set_int_max_str_digits(0)
     q,N=F(args.q),F(args.N)
     start=time.monotonic()
@@ -106,12 +114,8 @@ def main():
         if rhs!=evaluate(q,N,H,initial):
             raise ArithmeticError('second reduction failed an exact holdout')
     record=dict(raw_sha256=sha,q=encode_scalar(q),N=encode_scalar(N),
-                producer_sha256={name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
-                                 for name in ('certificate_811_exact_target_projection.py',
-                                              'certificate_811_second_reduction.py',
-                                              'certificate_811_spectral_normalform.py',
-                                              'certificate_811_manual_source12.py',
-                                              'certificate_811_short_finish.py')},
+                producer_sha256=starting_producers,
+                producers_unchanged_when_saved=producer_hashes()==starting_producers,
                 coefficient_field='Q after exact rational q,N specialization; H remains symbolic',
                 normalized_operator=encode_row([F(c,coefficients[-1]) for c in coefficients]),
                 projected_primitive_operator=encode_row(coefficients),
@@ -132,7 +136,7 @@ def main():
           nonzero_endpoint_coordinates=sum(bool(x) for x in endpoint),annihilation_proved=False)
     if not args.skip_short_finish:
         finish=find_certificate(q,N,reduced,endpoint)
-        record['short_finish']={key:encode_row(value) if key in ('u','v') else value
+        record['short_finish']={key:encode_row(value) if key in ('u','v','quadratic') else value
                                 for key,value in finish.items()}
         args.output.write_text(json.dumps(record,separators=(',',':'))+'\n')
         phase('short_finish_complete',status=finish['status'],rank=finish.get('rank'),

@@ -11746,3 +11746,12 @@ instead of requiring every raw coefficient to vanish. The new degree11
 bound gives463 equations in the same84 unknowns, including the seven
 upper conditions. The actual raw target has not yet been run; these
 source relations do not themselves establish Ann or L=H_rec.
+
+M137 adds the two explicit quadratic primitive directions corresponding
+to C42's cubic double-to-core entries. They enlarge the sufficient final
+family from84 to86 unknowns without increasing its463 equations or
+degree11 bound. Their finite differences and exact upper contributions
+are included;336 bounded coordinate checks pass. This removes a concrete
+restriction of the first linear family, but is not a completeness claim
+and not an actual Ahat cancellation. Both guarded jobs remain live, with
+the target calculation waiting behind the unbounded Mathematica job.

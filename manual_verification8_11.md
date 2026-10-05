@@ -6524,6 +6524,66 @@ same combination as well. This proves M136e by the same normal-form
 construction, without assuming independence of any source quantities.
 An additional336 exact coordinate checks agree with this transfer formula.
 
+## M137. Include the two quadratic directions forced by the displayed matrix
+
+There is one specific reason the purely linear polynomial part of M133's
+primitive family can be too restrictive. In C42(H) the four cubic entries
+are, for beta=0,1,
+
+    C3[38+beta,12+beta]=q^4*N^2,
+    C3[38+beta,18+beta]=q^6*N^3.
+
+All other cubic entries vanish, as proved in M127. Define the two rows
+
+    W_beta=e_(12+beta)+q^2*N*e_(18+beta).
+
+The simple-N block in M121 gives W_beta*C3=0 and W_beta*C2=q*W_beta:
+both selected middle-zero coordinates have limiting h multiplier1/q,
+and these simple-pole rows have no upper-edge component. This also
+follows by inserting the displayed pencil in M121's simple-pole rule.
+
+For the linear primitive U0=(H-1)*e_(38+beta), the H^2 coefficient of
+DU0 is q^3*N^2*W_beta: the shifted multiplier contributes qH and
+M42=C42/(1-qH)^2 contributes H*C3/q^2. On the other hand, take
+
+    U2=(H-1)^2*W_beta.
+
+Its exact difference, including all lower terms, is simply
+
+    DU2=W_beta*C42(H)-(H-1)^2*W_beta,             (M137a)
+
+because (qH-1)^2 cancels the denominator of M42. The H^2 coefficient
+is (q-1)*W_beta. Hence the explicit combined primitive
+
+    (H-1)*e_(38+beta)
+          -q^3*N^2/(q-1)*(H-1)^2*W_beta
+
+has no quadratic contribution from this coupling. This exhibits an
+actual cancellation mechanism missing from the initial linear family;
+it is not an inference from a sampled rank.
+
+The checker now permits BOTH new quadratic rows, with independent
+coefficients t0,t1. Thus it retains every previous candidate and adds
+the displayed cancellation mechanism. The final primitive family is
+
+    U(H)=(H-1)*u+[1/(1-qNH)-1/(1-qN)]*v
+                    +(H-1)^2*(t0*W0+t1*W1).     (M137b)
+
+It has86 unknowns. Its lower endpoint is still zero, and its upper
+contribution is augmented by (N-1)^2*(t0*W0+t1*W1). Formula M137a
+has only the original three simple poles and polynomial degree at most2.
+After M136's projection the same degree11 numerator bound therefore
+holds: the checker still uses463 scalar equations at12 H values plus
+the seven upper conditions. This is a stronger sufficient family, not
+a completeness theorem for arbitrary rational certificates.
+
+Bounded exact audits verified336 new profile coordinates and both
+leading-coefficient identities at two rational parameter pairs. The
+saved certificate will retain t0,t1 along with u,v. No solve using the
+actual Ahat coefficients has yet run. The queued driver now records its
+producer hashes at startup, with a separate check for any later change,
+rather than attributing a running calculation to files read only at its end.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around
