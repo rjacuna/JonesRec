@@ -13,41 +13,41 @@ assuming that the reconstructed operator annihilates Jones.
 No new Lean proof, finite-field experiment, or Jones-color verification is
 being run. Existing correctness of the Jones source is used.
 
-**Current conclusion:** the forward rearrangement, its nonzero denominator,
-the source-domain reductions, and the local channel identities below are
-established. They do not yet prove the stored annihilator. The new reduction
-in M14–M22 expresses its residual using sixteen channel states and explicit
-short boundary sums. Cancellation of that residual remains the obligation.
-M23–M28 recover concrete lower-face evaluations and canonical finite
-corrections from the existing Lean proof, with their hand derivations.
-M53–M55 now prove and apply the complete negative-middle-crossing contraction:
-the independent source becomes a three-vertex sum, or a pairing of two
-oppositely twisted leaf transforms. Matching all fourteen operator coefficients
-and proving their total cancellation is still unfinished.
-M60–M64 subsequently evaluate both leaf channels and linearize the positive
-middle channel into leaves. They express the precise comparison through a
-degree-(2,1) polynomial evaluated at two base channel sums; its explicit finite
-factorial coefficients still require their complete cancellation.
-M82–M86 now reduce all four middle-endpoint coefficients of the ACTUAL
-fourteen-color comparison by explicit pole removal, retaining their upper
-flux. A new untwisted finite primitive evaluates the remaining middle moment
-in closed form. This yields M86's smaller two-label expression for L-H;
-its four coupled-channel terms and the retained corrections still need their
-total cancellation. The operator-specific identity is not proved.
-For the direct comparison read M30 first, then the current reduced identity
-M86. M87–M88 prove the explicit local identities for its remaining coupled
-channel; those identities still have to cancel M86's actual coefficients.
+**Current conclusion (2026-10-05, through M137): L=H_rec is NOT proved.**
+The remaining central step is the PARTICULAR stored operator's coefficient
+cancellation over Q(q,N), with N=q^s. The manual reductions below turn it
+into explicit single-sum and endpoint identities; none sets that error to
+zero by assumption. No solver or Lean maturity milestone is claimed.
 
-Latest resumed-task progress: M90–M93 define and unfold the actual thirteen-seed
-H_rec, so the user's GLOBAL comparison is S-H_rec; the older local difference
-is S-U and is related to it by the exact M92 triangular unfolding. M95–M114
-derive a twelve-component actual source, simpler scalar target-row updates,
-source-only moment recursions, further contractions and retained top edges.
-M114 evaluates the ENTIRE rationally weighted G_(1,2,1) contribution of the
-direct common square by bounded products. The other seven nonzero target
-components, moving domains and their particular raw-coefficient cancellation
-still prevent a proof of S=H_rec. None of the auxiliary recursions assumes
-Ann(S), and no solver or Lean maturity milestone is claimed.
+The current route, in dependency order, is:
+
+| Sections | Completed derivation or remaining obligation |
+| --- | --- |
+| M3, M90–M93 | Nonzero leading coefficient; thirteen-seed recursion; explicit path/matrix unfolding of H_rec; exact global error formula. |
+| M95–M120 | Actual twelve-component source; spectral gauge; first-label reduction to forty moments and two supported top values. |
+| M121–M127 | Exact second-label shift of those forty-two quantities, including its guards, small-block inverse, and three finite poles. |
+| M123–M124 | Substitution into L-H_rec and complete moving-domain accounting. The added rectangles and corner are included. |
+| M128–M129 | Second-label reduction with every upper contribution retained; a proved H-denominator and degree bound for the actual target row. |
+| M130–M132, M135 | All forty-two upper values expressed using seven explicit scalar sequences; those seven have proved color updates from their own finite definitions. |
+| M136 | Four exact source zero relations, their unit-pivot projection, and their compatibility with the second-label shift. |
+| M133, M136–M137 | A sufficient final certificate family and exact verification equations: 456 equations at twelve H values and seven upper equations, with 86 unknowns. **The actual coefficient solve has not run.** |
+| M134 | Available specialization-guard tools, to apply to an actual rational certificate once obtained. |
+
+For the user's formula comparison, start with M90–M93, then M123–M124.
+The final required identity is M136d with the enlarged primitive M137b.
+A successful rational(q,N) pilot alone would not prove it over Q(q,N).
+The unbounded Mathematica job remains running; the focused coefficient
+calculation is queued on the same repository guard. Its actual result,
+the all-parameter identity, and any certificate-specific denominator guards
+must all be distinguished from the source derivations already completed.
+
+Earlier routes are retained as derivation history: M14–M28 use sixteen
+channel states and recover lower-face corrections from Lean; M53–M64
+contract the negative middle and outer leaves; M82–M89 reduce the older
+one-step comparison. M95–M114 simplify the direct common-square source
+and evaluate its weighted G_(1,2,1) contribution. Their historical lists
+of missing pieces are superseded by the current status above, while their
+displayed identities and proofs remain part of this record.
 
 ## M1. Indexing, scalars, and the exact operator
 
