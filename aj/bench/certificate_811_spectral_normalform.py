@@ -158,8 +158,40 @@ def bare_vertex_poles(q,N,r,t):
     return out
 
 
-def initial_target(q,N,H,coefficients):
+def target_color_factors(q,N,r):
+    """H-independent factors of the displayed M107 color row, at one shift."""
+    color=prod((-q**6*(q**i*N)**3*(1-q**(i+1)*N)/(1-q**(i+2)*N)
+                for i in range(r)),start=q**0)
+    ainf=(-1)**r*q**(-r*(r+3)//2)*N**(-r)
+    axes=[]
+    for p in range(2,r+2):
+        L=root(q,N,('plus',p))
+        residue=prod((L-q**i*N for i in range(1,r+1)),start=1)/prod(
+            (1-q**i*N*L for i in range(2,r+2) if i != p),start=q**0)
+        axes.append((p,residue,phi(q,N,L,r,'plus')))
+    vertices=[]
+    for t in range(r):
+        nt=q**t*N
+        colorv=q**4*nt*nt*(1-q**3*nt*nt)/(1-q*q*nt)
+        colorv*=prod((-q**6*(q**i*N)**3*(1-q**(i+1)*N)/(1-q**(i+2)*N)
+                      for i in range(t+1,r)),start=q**0)
+        minus,plus=endpoint_shift_axis_poles(q,N,r,t,'plus')
+        vertices.append((t,colorv,minus,plus,bare_vertex_poles(q,N,r,t)))
+    return color,ainf,axes,vertices
+
+
+def prepare_target_factors(q,N,coefficients):
+    """Bounded, caller-owned reuse across H nodes; no global arithmetic cache."""
+    return dict(q=q,N=N,order=len(coefficients)-1,
+                shifts={r:target_color_factors(q,N,r)
+                        for r,b in enumerate(coefficients) if r and b})
+
+
+def initial_target(q,N,H,coefficients,factors=None):
     """Complete target partial fractions, with arbitrary fixed b_r."""
+    if factors is not None and (factors['q']!=q or factors['N']!=N or
+                                factors['order']!=len(coefficients)-1):
+        raise ValueError('target factors belong to different parameters or order')
     constant=zeros()
     poles={}
     if coefficients:
@@ -169,29 +201,18 @@ def initial_target(q,N,H,coefficients):
             continue
         xm=phi(q,N,H,r,'minus')
         ah=axis(q,N,H,r)
-        color=prod((-q**6*(q**i*N)**3*(1-q**(i+1)*N)/(1-q**(i+2)*N)
-                    for i in range(r)),start=q**0)
-        ainf=(-1)**r*q**(-r*(r+3)//2)*N**(-r)
+        color,ainf,axes,vertices=(target_color_factors(q,N,r) if factors is None
+                                  else factors['shifts'][r])
         for beta,ym in enumerate((1,xm)):
             constant[beta]+=b*color*ainf*ah*ym
-        for p in range(2,r+2):
-            L=root(q,N,('plus',p))
-            residue=prod((L-q**i*N for i in range(1,r+1)),start=1)/prod(
-                (1-q**i*N*L for i in range(2,r+2) if i != p),start=q**0)
-            xp=phi(q,N,L,r,'plus')
+        for p,residue,xp in axes:
             row=zeros()
             for alpha,xpval in enumerate((1,xp)):
                 for beta,xmval in enumerate((1,xm)):
                     row[(alpha*3)*2+beta]=b*color*residue*ah*xpval*xmval
             put(poles,('plus',p),row)
-        for t in range(r):
-            nt=q**t*N
-            colorv=q**4*nt*nt*(1-q**3*nt*nt)/(1-q*q*nt)
-            colorv*=prod((-q**6*(q**i*N)**3*(1-q**(i+1)*N)/(1-q**(i+2)*N)
-                          for i in range(t+1,r)),start=q**0)
+        for t,colorv,minus,plus,bare in vertices:
             vh=vertex_axis(q,N,H,r,t)
-            minus,plus=endpoint_shift_axis_poles(q,N,r,t,'plus')
-            bare=bare_vertex_poles(q,N,r,t)
             for alpha,mn,pl in ((0,{},bare),(1,minus,plus)):
                 for kind,values in (('minus',mn),('plus',pl)):
                     for p,value in values.items():
@@ -209,9 +230,9 @@ def evaluate(q,N,K,packet):
     return add(out,scale(1/(1-K/N)**2,packet['double'])) if any(packet['double']) else out
 
 
-def reduce_target(q,N,H,coefficients):
+def reduce_target(q,N,H,coefficients,factors=None):
     """Whole raw-compatible row -> constant, N, N^2, L2 plus exact top."""
-    packet=initial_target(q,N,H,coefficients)
+    packet=initial_target(q,N,H,coefficients,factors)
     top=evaluate(q,N,N,packet)
     parts=chart_parts(q,N,H)
     profiles=[]
@@ -684,9 +705,9 @@ def corner_coefficient(q,N,r):
     return total
 
 
-def whole_target_interior(q,N,H,coefficients):
+def whole_target_interior(q,N,H,coefficients,factors=None):
     """The complete H-dependent row, including all new first-label strips."""
-    common,top,_=reduce_target(q,N,H,coefficients)
+    common,top,_=reduce_target(q,N,H,coefficients,factors)
     interior=normal_coefficients(q,N,H,common,top)
     for r,b in enumerate(coefficients):
         if not r or not b: continue

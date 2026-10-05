@@ -13,7 +13,7 @@ assuming that the reconstructed operator annihilates Jones.
 No new Lean proof, finite-field experiment, or Jones-color verification is
 being run. Existing correctness of the Jones source is used.
 
-**Current conclusion (2026-10-05, through M137): L=H_rec is NOT proved.**
+**Current conclusion (2026-10-05, through M138): L=H_rec is NOT proved.**
 The remaining central step is the PARTICULAR stored operator's coefficient
 cancellation over Q(q,N), with N=q^s. The manual reductions below turn it
 into explicit single-sum and endpoint identities; none sets that error to
@@ -6584,6 +6584,35 @@ actual Ahat coefficients has yet run. The queued driver now records its
 producer hashes at startup, with a separate check for any later change,
 rather than attributing a running calculation to files read only at its end.
 
+## M138. Reuse the exact color factors across the finite H reconstruction
+
+The M129 reconstruction previously recomputed the H-independent part of
+M107 at every H node. For a fixed shift r, these quantities are the color
+prefactor, its K-infinity coefficient, the residues at K=1/(q^p*N), the
+positive-leaf values at those roots, and the vertex coefficients and their
+K-pole decompositions. Inspection of their displayed product formulas shows
+that none contains H. Only phi_minus(H), axis(H), and vertex_axis(H) in
+the initial row need a new value when the H node changes.
+
+The implementation now forms these factors once in a caller-owned context,
+then inserts them into the SAME initial_target formula at each node.
+The context checks q, N and operator order, stores only shifts whose input
+coefficient is nonzero, and is released with this reconstruction. There is
+no global arithmetic cache. First-label reduction and the moving right
+rectangles still run at each H value; their mathematical formulas and the
+69-node bound are unchanged. With all thirteen nonzero positive shifts,
+this reduces factor preparations from 13*69=897 to13, not a claimed69-fold
+speedup of the whole calculation. The independent holdout evaluations still
+use the uncached path.
+
+Small exact comparisons against the previous committed implementation
+matched all24 complete target rows at orders0,...,3, two rational parameter
+pairs and three H values. Eight mismatched-parameter contexts were rejected.
+The three complete H reconstructions at orders0,1,2 also matched exactly.
+These checks took less than a second each and did not evaluate the raw knot
+operator or claim its cancellation. The original guarded Mathematica job
+remains running; the revised exact target job is still queued, unstarted.
+
 ## CAS record and checks to preserve
 
 Audit at2026-10-05 10:21UTC: the expected older characteristic-zero
@@ -6606,6 +6635,13 @@ marker precedes BOTH Activate[...,Sum] and FullSimplify, so that log
 does not establish which of those operations is taking the time. The
 new exact target projection remains queued on the shared lane, with no
 arithmetic output yet. No result from either job is being counted as proof.
+
+At10:36UTC a one-second read-only process sample was saved to
+out/qholo/811_direct_symbolic/mathematica_sample_20261005_1036.txt.
+The active main-thread frames are inside libWolframEngine, but their
+function names are unavailable. The sample therefore does not identify
+a particular summation/simplification operation or a completion estimate.
+No process was stopped or restarted for this observation.
 
 The running command is the repository memory guard around
 `wolframscript -file out/qholo/811_direct_symbolic/prove_normalized_unbounded.wl`.

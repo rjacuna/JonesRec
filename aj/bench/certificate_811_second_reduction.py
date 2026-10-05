@@ -10,7 +10,7 @@ from fractions import Fraction as F
 from certificate_811_spectral_normalform import (
     add, scale, rowmul, root, moment_h_parts, moment_h_closure,
     moment_h_inverse_row, matrix_product, matadd, scale_matrix, eye,
-    whole_target_interior, whole_target_endpoint,
+    whole_target_interior, whole_target_endpoint, prepare_target_factors,
 )
 
 
@@ -100,11 +100,12 @@ def target_packet(q,N,coefficients,on_node=None):
         for _ in range(multiplicity):
             denominator=scalar_poly_mul(denominator,[1,-1/root(q,N,key)])
     degree=5*r+3
+    color_factors=prepare_target_factors(q,N,coefficients)
     values=[]
     for i in range(degree+1):
         H=-q**0*(i+1)
         values.append(scale(scalar_poly_value(denominator,H),
-                            whole_target_interior(q,N,H,coefficients)))
+                            whole_target_interior(q,N,H,coefficients,color_factors)))
         if on_node is not None:on_node(i+1,degree+1)
     # Newton forward differences at x=-H-1=0,1,...,degree.
     numerator=[zrow() for _ in range(degree+1)]

@@ -11755,3 +11755,12 @@ are included;336 bounded coordinate checks pass. This removes a concrete
 restriction of the first linear family, but is not a completeness claim
 and not an actual Ahat cancellation. Both guarded jobs remain live, with
 the target calculation waiting behind the unbounded Mathematica job.
+
+M138 separates the H-independent color factors from the repeated target
+evaluations. The 69-node reconstruction now prepares each active shift
+once in a caller-owned context, while the independent holdouts retain
+the uncached path. Twenty-four complete target rows and three complete
+small-order reconstructions match the previous committed implementation
+exactly; eight mismatched-parameter contexts are rejected. This removes
+repeated coefficient work but is not a new annihilation result. The actual
+target job remains queued and the original Mathematica job is unchanged.
