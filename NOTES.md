@@ -11655,3 +11655,24 @@ d49cee86,69887b17,69b1614c. The original Mathematica handle41701 was
 confirmed live at08:12UTC, about787 MB physical footprint, zero additional
 swap, no zero result. It stays running under the original repository guard
 while manual work pauses for the user's requested review.
+
+
+Resumed manual interval, 2026-10-05 09:37UTC (review due11:38:23UTC):
+M119–M125 replace the middle source coordinate by its spectral moment.
+The complete first-label target now has40 normal slots and2 supported top
+values; those42 ACTUAL source quantities close under the second summation
+label. The shift determinant and a block inverse are derived explicitly.
+This is an h-shift, not a Jones color recurrence or an annihilation proof.
+All moving rectangles now reduce into the same42 quantities, with an
+explicit endpoint row. M123 and M124e translate these reductions directly
+into L(n)-H_rec(n), where H_rec depends only on the first13 Jones values.
+The older one-step predictor U is kept distinct. The specific raw-operator
+cancellation remains open; no Ann premise is inserted.
+
+The new spectral_normalform script implements these reductions over any
+characteristic-zero field using bounded products, partial fractions and
+small matrix blocks. Small exact source audits include all boundary cases
+s=0..2; the general first-label audit includes order13. No new Lean,
+Jones-color kernel verification, finite-field work or maturity bump. The
+original guarded Mathematica job remains live with no result, about801 MB
+physical footprint and no additional swap at the latest check.

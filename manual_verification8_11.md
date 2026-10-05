@@ -5151,6 +5151,495 @@ growth. Leave that user-requested unbounded calculation running under
 its original guard. No restart, raised cap or parallel heavy job occurred.
 The pause applies to this manual goal work, not to that existing CAS job.
 
+## M118. Resumed 121-minute interval and the next actual obligation
+
+The user resumed the goal on2026-10-05 at09:37:23UTC and requested review
+after121 minutes, at11:38:23UTC. The previous checkpoint is progress, not
+completion. Git history and the current M114–M117 files were re-read;
+the separate maturity milestones remain unchanged. The original Mathematica
+session41701 was polled and confirmed live again, with no result.
+
+The next obligation is to apply exact reductions to the WHOLE target and
+close the second summation variable. Repeating the thirteen-seed unfolding
+does not discharge this. All work stays single threaded, in characteristic
+zero, with the original guarded CAS job preserved.
+
+## M119. A spectral moment frame makes the label laws symmetric
+
+Replace the middle coordinate zcal_1 by
+
+    w=zcal_1+lambda(K)*zcal_0,
+    lambda(K)=1/(qK)+K-1-1/q.
+
+Since lambda(K)=v*delta^2*Lambda_k, w is exactly the same gauge multiple
+of the ACTUAL spectral moment sum X*P_k(X)*P_h(X). It is symmetric in
+k,h. This is an invertible triangular change of frame of determinant1
+at every supported K, not a new source or a vanishing assumption. Write
+G* for the resulting twelve-vector. Its coordinates0 and2 in the middle
+are unchanged. The target M107 has zero middle-coordinate1 coefficients,
+so its row is unchanged by this transformation.
+
+In this frame the coupled k matrix is
+
+    B_k=[[ -lambda(K),1,0],
+         [-(K-1/q)*(H-1/q),H-1/q-1/(qK),1],
+         [0,0,(1-q^2*N*K)*(1-N/K)/(qN)]],           (M119a)
+
+and B_h is obtained just by interchanging K,H. For the k calculation,
+the new second coefficient is lambda(qK)-b=H-1/q-1/(qK), and
+-d-(lambda(qK)-b)*lambda(K)=-(K-1/q)*(H-1/q). These are direct Laurent
+expansions of M89. For h use eta=lambda(K)-lambda(H); the same calculation
+or the symmetry of the actual moment proves the interchanged formula.
+
+Let J(K)=(K-N)*(1-q^2*N*K), and set
+
+    P(K)=[[-N/J(K),-q^2*N*K/J(K)],[0,1]],
+    B(K)=[[q*(1-K)*(1-qK),-q^2*K,0],
+          [K*(1-qK)*(1-qH),q*(1+K-qKH),-q^2*K],
+          [0,0,q*(1-K/N)*(1-q^2*N*K)]].
+
+Multiplying the unchanged outside-leaf and factorial ratios gives the
+especially useful exact full chart
+
+    M*_k(K,H)=(P(K) tensor B(K) tensor I2)/(1-qK)^2. (M119b)
+
+In particular it is REGULAR at K=0, with M*_k(0,H)=q*I12. Its limit
+at infinity is zero in the first outside-leaf block and, in the other
+block, is the following matrix tensored with I2:
+
+    C_inf=[[1,0,0],[H-1/q,0,0],[0,0,q]].            (M119c)
+
+The h chart is a matrix polynomial of degree at most1 in K. This follows
+directly from B_h in M119a: its K dependence is only the two entries of
+its second row; all outside-leaf and factorial factors depend on H alone.
+That fact is essential to the finite second-label closure below.
+
+The new chart was checked against the original ACTUAL finite source in
+384 transported coordinates. Its explicitly canceled K=0 value was
+checked in864 coordinates. The proofs are the displayed change of frame
+and exact scalar expansions, not these specializations.
+
+## M120. Whole-target first-label reduction now has forty slots
+
+M113's future-pole algorithm applies to M*_k, using the conjugated inverse
+at future-plus roots. All its divisors have the same supported guards.
+The new charts have no K=0 pole, so the future profiles create none.
+They leave a polynomial part of degree at most1, a simple pole at
+L=1/(q^2*N), and at most a double pole at N.
+
+Remove the K-linear part K*r by U=(1-K)^2*v/K, with
+v=r*(q*M*_k(infinity)-I)^(-1). This inverse exists: its eigenvalues
+are-1,q-1,q^2-1. At K=0 the possible pole cancels because
+U(qK)*M*_k(0)=v/K+O(1)=U(K)+O(1). Thus this step creates no zero
+pole. Keep the constant row; there is no need to force it away and
+introduce the artificial K^-2,K^-3 classes of the older frame.
+
+The double-pole coefficient at N lies in the row space of the principal
+part of M*_k there. Let a=q^2*N and let b0,b1 be the first two rows of
+B(N) in M119b. That row space is spanned, for each beta, by
+
+    D_(j,beta)=(b_j,a*b_j) in the outside-leaf blocks,
+    with the indicated fixed beta, j=0,1.           (M120a)
+
+Its dimension is exactly4: b0 has second coordinate-q^2*N and third0,
+while b1 has third-q^2*N. These are units. For any row in this space,
+its coefficients are extracted without an H-dependent pivot:
+
+    y_beta=-row_(0,2,beta)/(q^2*N),
+    x_beta=(row_(0,1,beta)-y_beta*b1_1)/(-q^2*N).
+
+Only the last future-minus profile creates a double pole, and its
+coefficient is a row times the chart's principal part. Subsequent
+linear-part removal has at most simple poles, so this constraint remains.
+
+The resulting basis has12 constant rows,12 rows divided by1-K/N,
+12 rows divided by1-K/L, and the FOUR D_(j,beta)/(1-K/N)^2:
+FORTY scalar coefficient slots over Q(q,N,H). The current top ledger is
+retained exactly as in M115. In the new frame its middle factors are
+(ctop(H),lambda(N)*ctop(H),1), so it still compresses to two actual
+coordinates G*_(1,2,beta)(s,s,h).
+
+The full target reduction is implemented in
+aj/bench/certificate_811_spectral_normalform.py, not just its denominator
+inventory. initial_target constructs the exact partial fractions of all
+eight nonzero target coordinates from the fourteen b_r. For the middle0
+part, the rho_r numerator cancels every future-minus pole of phi_+;
+its future-plus residues are evaluated directly and its constant at infinity
+is explicit. For middle2 it uses M114's residues, also including the bare
+v_(r,t) case when alpha=0. reduce_target subtracts the actual future
+profiles, updates every base-pole coefficient and top flux, and removes
+the linear part. Its output is a concrete forty-slot row and two top
+coefficients for ANY supplied b_r, hence for the unchanged stored operator.
+
+The subtraction uses a fixed partial fraction decomposition of
+C(K)=(1-qK)^2*M*_k(K):
+
+    C=C0+C1*K+C2*K^2+CN/(1-K/N)+CL/(1-K/L).
+
+Here CN,CL follow by evaluating P's two residues times B, C2=q^2*M_inf,
+C0=qI-CN-CL, and C1=C'(0)-CN/N-CL/L. For a future profile with
+R its current pole and T=R/q, expand C/(1-K/T), using
+K/(1-K/T)=T/(1-K/T)-T and
+K^2/(1-K/T)=T^2/(1-K/T)-T^2-TK. For distinct A,T,
+1/((1-K/A)*(1-K/T))=T/(T-A)/(1-K/A)-A/(T-A)/(1-K/T).
+If T=N, the N term is instead its explicit double pole. Subtract the
+known division of (1-K)^2/(1-K/R). This is the complete arithmetic in
+profile_difference; it requires no rational-function search or CAS.
+
+## M121. The forty moments and two top values CLOSE under the second label
+
+Define Psi(s,h) to contain the forty ACTUAL moments obtained by summing
+M120's basis rows against G*(s,k,h), k=0,...,s-1, followed by the two
+values G*_(1,2,beta)(s,s,h). Empty first-label sums are zero when s=0.
+Write the h chart as A(H)+K*B(H), as proved in M119. Then, for h<s,
+
+    Psi(s,h+1)=M42(q,N,H)*Psi(s,h).                 (M121a)
+
+Every entry of M42 is explicitly constructed, as follows.
+
+For a constant basis row e_j, its shifted row is e_j*A+K*e_j*B.
+Apply the linear-profile step of M120. Its remainder is in the constant,
+simple-N and simple-L blocks; its upper flux compresses to the last two
+coordinates. For a simple pole at R=N or L, multiplication uses
+K/(1-K/R)=R/(1-K/R)-R, giving constant row-R*e_j*B and pole row
+e_j*(A+R*B). No boundary correction is needed for this algebraic step.
+
+For a double-N row D_j(H), the shifted row has double coefficient
+D_j(qH)*(A+N*B) and simple-N coefficient-N*D_j(qH)*B. The double
+coefficient is in the SAME four-dimensional row space. This is an
+identity of rational matrices, not an inference from source independence:
+the label compatibility from M89, transported through the invertible
+gauge, gives
+
+    Res_N(M*_k(K,qH))*M*_h(N,H)
+      =M*_h(qN,H)*Res_N(M*_k(K,H)).
+
+The h chart is polynomial in K, so taking this residue is valid. M120a
+spans the residue row space and its fixed-unit pivots give the four
+coefficients directly. Finally the two top coordinates use their actual
+outside-leaf chart
+
+    [[q^2*H^2,H],[0,(1-H/N)*(1-q^2*N*H)]]/(1-qH)^2.
+
+This completes an explicit42-by42 matrix over Q(q,N,H). In particular,
+it avoids the previous possible cycle of alternately removing k-future
+and h-future poles: the second-label action is applied to the forty
+integrated moments and does not require an inverse h chart in K.
+
+moment_h_closure implements exactly these rows. Against independently
+constructed finite source sums, all504 coordinates at v=2,3/2 and
+1<=s<=3,h<s agree. Initial whole-row reductions and their four-dimensional
+highest-pole bindings also passed exact rational checks. These are
+transcription audits; the all-index proof is finite reindexing, the
+displayed rational partial fractions and matrix compatibility.
+
+This is a closure in the SECOND SUMMATION LABEL h. It is not yet a color
+recurrence for Jones, and it does not assert that the particular b_r give
+a zero sum. It reduces that remaining problem to a single-index exact
+certificate using an explicit closed source, rather than an unspecified
+two-variable source closure.
+
+## M122. Exact determinant of the closed second-label matrix and its guards
+
+The matrix M42 is generically invertible, with the explicit determinant
+
+    det M42=-q^38*N^3*H^42*(1-qNH)^4*(H-qN)^4
+              /((1-q^2*N*H)^5*(H-N)^7*(1-qH)^62).  (M122a)
+
+Here is a derivation, to avoid relying on sampled rank. Order its blocks
+as the36 constant/simple-pole moments, the four double moments and the
+two top values. Its determinant is the product of those three diagonal
+block determinants. Let M*_h(K)=A+KB and
+
+    gamma=q^12*N^2*H^12/((1-q^2*N*H)^2*(H-N)^2*(1-qH)^20).
+
+The Kronecker factors in the actual h chart give
+det(A+KB)=gamma*(1-qHK)^4. The derivative B has rank4: write B=UV
+with V's middle row (-(H-1/q),1,0), and U supported on the middle1
+outputs. Then V*A^(-1)*U=-qH*I4. The Schur complement of the two
+simple-pole blocks in the36 block therefore reduces to a4-by4 determinant.
+
+For completeness its simplification uses J=q*M_inf-I and V*J^(-1)=-V.
+Let Z=A^(-1)*U. The middle part of Z is
+-q^2*H^2/(1-qH)*(1,lambda(H),0)^T. Direct multiplication of B(K)
+from M119 gives
+
+    V*C(K)*Z=-q^2*H*(1-qHK)*P(K) tensor I2.
+
+After substituting C's constant, derivative and two residues from M120,
+the small Schur matrix is (1-qH)^2*I4. The cancellation uses
+P'(0)=Res_N(P)/N+Res_L(P)/L, since P has no polynomial part of positive
+degree. Thus the36 block determinant is
+
+    det A * det(A+NB) * det(A+LB) * (1-qH)^8.
+
+For the four-double block, the induced middle-plane determinant is
+(1-qH)*(1-q^2*N*H)/(q^2*H^2). One way to see this is to quotient the
+three-dimensional middle h chart by its actual top kernel vector
+(1,lambda(N),1/ctop(H)); its first-coordinate multiplier is
+lambda(N)-lambda(H). Dividing the middle determinant by that multiplier
+and including the outside-leaf factor gives double-block determinant
+q^4*N^2*H^4/((H-N)^2*(1-qH)^6). The top2 block determinant is
+q^2*H^2*(1-H/N)*(1-q^2*N*H)/(1-qH)^4. Multiplying and simplifying
+gives M122a. Two exact rational determinant evaluations of all42 rows
+agree with this formula; the factor derivation supplies the identity.
+
+In particular at a future-plus root H=1/(q^p*N),p>=3, every factor in
+M122a is a unit after N=q^s,s>=0. Its potential zero1-qNH becomes
+1-q^(1-p), and H-qN cannot vanish since p+1+2s>0. Its pole factors
+are also nonzero because p>=3. Thus future-plus pole elimination in this
+closed single-index system has an independently proved inverse and
+all-index guards. No annihilation of the candidate is used.
+
+## M123. Translate the source reductions into the ACTUAL recursive comparison
+
+The user's clarification on2026-10-05 is important: the new source formulas
+were still stated for the local operator action. M90–M93 already unfolded
+the thirteen-seed H_rec, but the substitution of M119–M122 into that global
+comparison had not been written explicitly. This section supplies it.
+
+Keep L(n)=S(n)=J(n+1), as in M30. The proposed faster formula is the
+INDEPENDENTLY DEFINED H_rec of M90, whose only Jones inputs are S(0),...,S(12).
+Its explicit value is the path sum M91a or the matrix product M91b. Thus
+the target is L(n)-H_rec(n)=0; it is not a redefinition of H_rec using
+thirteen later, independently evaluated Jones values.
+
+Step1. For a base color s, put b_13(s)=1 and define the actual local error
+
+    delta_s=sum_(r=0..13)b_r(s)*S(s+r)=Delta(s+13).
+
+This uses source formulas for every S(s+r). It is not assumed zero. By
+M92, the difference between the source and the recursively defined formula is
+
+    L(n)-H_rec(n)=sum_(s=0..n-13) K(n,s+13)*delta_s, n>=13. (M123a)
+
+Here K is precisely the descending-path coefficient defined in M92;
+K(n,n)=1. For n<13 the difference is zero by the seed definition. Formula
+M123a follows by substitution and strong induction, without Ann(S).
+
+Step2. Translate EACH delta_s into the actual channel source. Write
+g_t(k,h)=G*(t,k,h)_(0,0,0). Then S(t)=sum_(k,h=0..t)g_t(k,h).
+Let R_s(K,H) be the eight-entry common-square row M107/M120, formed with
+the coefficients b_r(s), all evaluated at the SAME original base s. Define
+the disjoint, still explicitly retained moving-domain contribution
+
+    B_s=sum_(r=1..13)b_r(s)*[
+          sum_(k=s+1..s+r) sum_(h=0..s+r) g_(s+r)(k,h)
+        + sum_(k=0..s) sum_(h=s+1..s+r) g_(s+r)(k,h)].
+
+The two rectangles do not overlap. Actual color transport on k,h<=s gives
+
+    delta_s=sum_(k,h=0..s) R_s(q^k,q^h)*G*(s,k,h)+B_s. (M123b)
+
+The first term contains the old square; B_s contains EVERY added index,
+including the new-new corner exactly once. This is an equality of explicit
+finite sums; no boundary vanishing is assumed.
+
+Step3. Apply the completed first-label reduction M120 at each fixed h.
+Let t_s(H) be its forty normal coefficients followed by its TWO compressed
+top coefficients, in exactly the order of Psi in M121. The finite difference
+profiles vanish at k=0; their upper values and the original k=s value are
+included in these two top coefficients. Consequently
+
+    delta_s=sum_(h=0..s)t_s(q^h)*Psi(s,h)+B_s.       (M123c)
+
+Substitute this exact formula into Step1:
+
+    L(n)-H_rec(n)=sum_(s=0..n-13) K(n,s+13)*
+          [sum_(h=0..s)t_s(q^h)*Psi(s,h)+B_s].       (M123d)
+
+This is the requested translation of the new reductions into a comparison
+with the actual recursively defined formula. It uses only the independent
+source definition, the stored operator coefficients, and thirteen seeds.
+
+Step4. M121–M122 provide an explicit way to manipulate the inner h sum:
+Psi(s,h+1)=M42(q,q^s,q^h)*Psi(s,h), with the stated guards. This relation is
+proved from the SOURCE, not from the guessed recurrence. To finish via local
+cancellation, a row V_s(H) must give the actual t_s(H) as a finite difference
+V_s(qH)M42(H)-V_s(H), with all remaining terms and B_s accounted for. The
+last shift may require treating h=s separately, since M121 is stated for
+h<s. Alternatively one can evaluate the complete weighted sum M123d
+directly. Neither cancellation has yet been proved.
+
+In particular, setting the bracket in M123d to zero without proving it
+would simply assume the desired result. M123d is an explicit REDUCTION of
+L-H_rec, not a claim that it vanishes. The unbounded Mathematica job still
+acts on delta_s (up to nonzero normalization), not on an unfolded H_rec;
+this documentation change does not change or restart that job.
+
+## M124. Complete moving-domain assembly into the SAME forty-two states
+
+M123 left B_s as explicit rectangles. It can now be absorbed into the same
+forty-two states without introducing a new unknown sequence. This is a finite
+source identity for arbitrary b_0,...,b_13, not an annihilation claim.
+
+First the spectral-frame color matrix also has a short product formula.
+Let C_r(N,K,H) take G*(s,k,h) to G*(s+r,k,h) on k,h<=s. In M107's
+scalar updates keep the two outside triangular products and replace the
+middle block by
+
+    [[rho_r,0,V_r],[0,rho_r,W_r],[0,0,1]].
+
+Start rho_0=1,V_0=W_0=0. At step t, with N_t=q^t*N, use the same rho
+and birth B as M107, and set
+
+    rho_(t+1)=rho*rho_t,
+    V_(t+1)=rho*V_t+B,
+    W_(t+1)=rho*W_t+lambda(q*N_t)*B.              (M124a)
+
+Indeed the old shifted middle birth, plus lambda(K) times its zero-th
+birth, is lambda(q*N_t)*B. This follows from the new endpoint's spectral
+value. Thus there is no new pole at K=0. This proves spectral_color by
+induction on r; the scalar loops are bounded by13 for this application.
+
+Now partition the square of color s+r into four DISJOINT rectangles:
+old k,h<=s; right k>s,h<=s; top k<=s,h>s; corner k>s,h>s.
+Let A[u] be the ordered product of u k-shifts at color s+r, beginning
+at k=s. Let B[v] be the ordered product of v h-shifts at that color,
+beginning at h=s; its K argument is retained. Products multiply the
+earliest shift on the right. Every intermediate label stays at most s+r.
+
+For the right rectangle, the base k-top vector is F(N,H) times the two
+values (G*_(1,2,0),G*_(1,2,1))(s,s,h), where F is the12-by2 matrix from
+M116/M120. Its exact row coefficient is
+
+    R_r(H)=sum_(u=1..r)e0*A[u](H)*C_r(N,N,H)*F(N,H). (M124b)
+
+This proves right_strip_coefficients. Add b_r*R_r to the last two
+coordinates of t_s(H). No k-sum remains in this rectangle.
+
+For the top rectangle, the exact row against G*(s,k,s) is
+
+    P_r(K)=sum_(v=1..r)e0*B[v](K)*C_r(N,K,N).       (M124c)
+
+Each h-shift is linear in K by M119. Evaluate the sum of ordered products
+by Horner's rule; it is a polynomial row of degree at most r BEFORE the
+color matrix is applied. Its outside plus index is still0. The scalar
+color formulas M124a give only the existing future-minus and future-plus
+simple poles, together with a finite polynomial part. Multiplying a
+polynomial p(K) by1/(1-K/R) uses
+
+    p(K)/(1-K/R)=p(R)/(1-K/R)-R*(p(K)-p(R))/(K-R).
+
+Thus top_strip_packet constructs its exact partial fractions using
+synthetic division, without interpolation or expansion of Jones values.
+
+Extend M120's polynomial reduction to a term K^d*r, d>=2, by the profile
+U=(1-K)^2*K^(d-2)*v. Its leading difference is
+K^d*v*(q^d*M_k(infinity)-I). This matrix is invertible: its eigenvalues
+are-1,q^d-1,q^(d+1)-1. The only new rational terms are simple poles at
+N,L; no new future poles or zero poles occur. Descend in d. The d=1
+step is precisely M120. The upper flux is N^(d-2)*(1-N)^2*v; at the
+lower endpoint it is zero. Therefore the ENTIRE top rectangle reduces
+to an explicit row E_r of length42 against Psi(s,s). This proves
+reduce_polynomial_packet and normal_coefficients for this application.
+
+For the corner, the base source G*(s,s,s) is Gamma_s times the known
+rank-one vector from M116. First apply C_r(N,N,N), then u k-shifts,
+then v h-shifts at the resulting K=q^u*N; sum e0 of these vectors for
+1<=u,v<=r. This gives a scalar c_r with corner=c_r*Gamma_s. Since
+Gamma_s=Psi(s,s)_41 (zero-based), add b_r*c_r to E's last coordinate.
+This proves corner_coefficient. No old source is evaluated above its
+support: all added shifts occur AFTER moving to the larger color.
+
+The completed formulas are consequently
+
+    T_s(H)=t_s(H)+sum_(r=1..13)b_r(s)*(0,...,0,R_r(H)),
+    E_s=sum_(r=1..13)b_r(s)*(E_r+c_r*e41),
+    delta_s=sum_(h=0..s)T_s(q^h)*Psi(s,h)+E_s*Psi(s,s). (M124d)
+
+Equivalently the final h=s term has row T_s(N)+E_s, and the remaining
+h-sum ends at s-1. This last form fits M121's proven range h<s exactly.
+All row recipes are implemented in whole_target_rows. The formula is
+valid at s=0 as well: the first forty moments are empty sums, while
+the two supported top values and corner formulas remain defined.
+
+Substituting into M123a gives the ACTUAL recursive-formula comparison
+
+    L(n)-H_rec(n)=sum_(s=0..n-13)K(n,s+13)*[
+        sum_(h=0..s-1)T_s(q^h)*Psi(s,h)
+        +(T_s(q^s)+E_s)*Psi(s,s)].                 (M124e)
+
+The missing step is evaluation of this expression at the raw operator's
+coefficients. Its vanishing is not inferred from the assembly.
+
+Independent exact source checks at v=2,3/2, s=0,1,2 and r=1,2,3 verified
+1008 color-transport coordinates,36 right rectangles,18 corners,36 top
+source rows and18 complete top reductions. The general first-label
+partial-fraction audit also now includes order13. These are bounded
+transcription audits, not a finite-color proof of annihilation. The
+all-index derivation is the ordered source transport, disjoint partition,
+synthetic division and finite differences written above.
+
+## M125. Explicit inverse of the forty-two-state shift without large elimination
+
+The inverse needed for future-plus reduction can be implemented using
+three12-by12 Kronecker inverses and blocks of size4 and2. This avoids
+generic42-by42 symbolic Gaussian elimination and its expression growth.
+
+Write the regular h chart as
+
+    M_h(K,H)=I2 tensor D(K,H) tensor Pminus(H)/(1-qH)^2,
+    D=[[ (1-H)*(1-qH), -qH, 0],
+       [ H*(1-qH)*(1-qK)/q, 1+H-qHK, -qH],
+       [0,0,(1-H/N)*(1-q^2*N*H)]],
+    Pminus=[[-q^2*N*H^2/Jh,-N*H/Jh],[0,1]],
+    Jh=(H-N)*(1-q^2*N*H).
+
+The leading2-by2 determinant of D is (1-qH)*(1-qHK). Invert this
+block and its final diagonal entry; invert the triangular Pminus directly.
+This proves the formula implemented in spectral_h_inverse. It uses only
+the displayed factors, so its evaluation at K=0,N,L is guarded at every
+future-plus H=1/(q^p*N), p>=3, where L=1/(q^2*N).
+
+Let M_h(K)=A+KB, and let C',CN,CL denote the first-label chart data from
+M120, with C' the derivative at K=0. Set
+
+    dN=CN/(qN), dL=CL/(qL), d0=C'/q+2I-dN-dL,
+    A_N=A+NB, A_L=A+LB,
+    T=d0+N*dN*A_N^-1*B+L*dL*A_L^-1*B,
+    S=A+B*T.
+
+The36-by36 core of M42 is
+
+    [[A+B*d0, B*dN, B*dL],[-NB,A_N,0],[-LB,0,A_L]].
+
+For row right-hand sides (r0,rN,rL), block substitution gives
+
+    x0=(r0+N*rN*A_N^-1*B+L*rL*A_L^-1*B)*S^-1,
+    xN=(rN-x0*B*dN)*A_N^-1,
+    xL=(rL-x0*B*dL)*A_L^-1.                       (M125a)
+
+The small Schur identity of M122 gives the particularly short inverse
+
+    S^-1=A^-1-A^-1*B*T*A^-1/(1-qH)^2.             (M125b)
+
+Here are the scalar cancellations behind that identity. Factor B=UV with
+V's middle row (1/q-H,1,0), and let Z=A^-1*U. Then VZ=-qH*I4 and
+A_R^-1*U=Z/(1-qHR). M122 gives
+
+    V*C(K)*Z=-q^2*H*(1-qHK)*P(K) tensor I2.
+
+Taking its derivative at0 and its two principal coefficients yields
+
+    V*T*Z=-qH*P'(0)+q^2*H^2*I-2qH*I
+             +qH*Res_N(P)/N+qH*Res_L(P)/L
+           =((1-qH)^2-1)*I4.
+
+The last equality uses P'(0)=Res_N(P)/N+Res_L(P)/L. Multiplying out
+(A+UVT) times M125b now gives I: the remaining U,V,T term cancels by
+this displayed4-dimensional scalar identity. Thus M125b is a rational
+matrix identity, not an inference from the determinant alone.
+
+Finally the four-double block only maps to itself and the36 core; solve
+it first, using its4-by4 adjugate and the nonzero determinant in M122.
+Subtract its contribution from the core right-hand side and use M125a.
+The last two coordinates use their triangular2-by2 block after subtracting
+the core's upper-edge contribution. This is moment_h_inverse_row. Direct
+exact checks of the three Kronecker inverses and the full42-coordinate
+inverse at two rational parameter triples pass. No raw target vanishing
+was assumed or tested by these inverse checks.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

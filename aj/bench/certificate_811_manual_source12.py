@@ -81,6 +81,48 @@ def source_label_inverse_k(q,N,K,H):
     return scale_matrix(1/scalar,tensor(pinv,ainv,[[1,0],[0,1]]))
 
 
+def spectral_lambda(q,K):
+    return 1/(q*K)+K-1-1/q
+
+
+def spectral_source(vector,q,K):
+    """M119: replace middle coordinate1 by its spectral-X moment."""
+    out = list(vector)
+    for alpha in range(2):
+        for beta in range(2):
+            out[(alpha*3+1)*2+beta] += spectral_lambda(q,K)*vector[(alpha*3)*2+beta]
+    return out
+
+
+def spectral_middle(q,N,K,H,axis):
+    """Symmetric actual channel transport in the spectral-X frame."""
+    L,R = (K,H) if axis == 'k' else (H,K)
+    return [[-spectral_lambda(q,L),1,0],
+            [-(L-1/q)*(R-1/q),R-1/q-1/(q*L),1],
+            [0,0,(1-q*q*N*L)*(1-N/L)/(q*N)]]
+
+
+def spectral_source_label(q,N,K,H,axis):
+    I = [[1,0],[0,1]]
+    if axis == 'k':
+        P = [[-1/K,-q*q],[0,(1-q*q*N*K)*(1-N/K)/N]]
+        c = -q*q*N*K/((1-N/K)*(1-q*K)**2*(1-q*q*N*K))
+        return scale_matrix(c,tensor(P,spectral_middle(q,N,K,H,axis),I))
+    P = [[-q*q*H,-1],[0,(1-q*q*N*H)*(1-N/H)/N]]
+    c = -q*N*H/((1-N/H)*(1-q*H)**2*(1-q*q*N*H))
+    return scale_matrix(c,tensor(I,spectral_middle(q,N,K,H,axis),P))
+
+
+def spectral_source_label_k_regular(q,N,K,H):
+    """M119: explicit k-chart regular at K=0; interior top still excluded."""
+    J = (K-N)*(1-q*q*N*K)
+    B = [[q*(1-K)*(1-q*K),-q*q*K,0],
+         [K*(1-q*K)*(1-q*H),q*(1+K-q*K*H),-q*q*K],
+         [0,0,q*(1-K/N)*(1-q*q*N*K)]]
+    P = [[-N/J,-q*q*N*K/J],[0,1]]
+    return scale_matrix(1/(1-q*K)**2,tensor(P,B,[[1,0],[0,1]]))
+
+
 def source_color(q,N,K,H):
     """Old square color chart; new-label births are separate in M97."""
     Cp = [[1,q**-2*N**-2*(1-q**3*N*N)/(K-q*N)],
@@ -371,7 +413,7 @@ def compress_supported_top_h(q,N,K,row):
                  for i,mi in enumerate(middle)),0) for alpha in range(2)]
 
 
-def audit(v):
+def audit(v, *, return_source=False):
     q,delta = v**-2,v-1/v
     power = v*delta*delta
     sg = lambda n: -1 if n % 2 else 1
@@ -421,6 +463,9 @@ def audit(v):
         w = framing(s)*edge(s,k)*edge(s,h)*power**(-k-h)
         return [w*a*b*c for a in cp for b in z for c in cm]
 
+    if return_source:
+        return source
+
     counts = dict(coupled_color_coordinates=0, source_label_coordinates=0,
                   source_color_coordinates=0, source_endpoint_bindings=0,
                   facet_terms=0, corner_values=0, birth_gaussian_transforms=0,
@@ -436,7 +481,8 @@ def audit(v):
                   gaussian_laurent_reductions=0, twist_two_pure_boundaries=0,
                   coupled_single_endpoint_contractions=0, supported_top_bindings=0,
                   coupled_future_plus_inverse_coordinates=0, coupled_interior_fluxes=0,
-                  full_shift_endpoint_contributions=0, exact_corner_products=0)
+                  full_shift_endpoint_contributions=0, exact_corner_products=0,
+                  spectral_source_transports=0, spectral_regular_zero_coordinates=0)
     for s in range(3):
         N = q**s
         for k in range(s+1):
@@ -453,6 +499,13 @@ def audit(v):
                         nxt = source(s,k+1,h) if axis == 'k' else source(s,k,h+1)
                         assert act(source_label(q,N,K,H,axis),actual) == nxt
                         counts['source_label_coordinates'] += 12
+                        gauged = spectral_source(actual,q,K)
+                        next_gauged = spectral_source(nxt,q,q*K if axis == 'k' else K)
+                        matrix = spectral_source_label(q,N,K,H,axis)
+                        assert act(matrix,gauged) == next_gauged
+                        if axis == 'k':
+                            assert spectral_source_label_k_regular(q,N,K,H) == matrix
+                        counts['spectral_source_transports'] += 12
                 c = sg(k+h)*v**(4-k-h)*(1-q)**2/(fac(k)**2*fac(h)**2)
                 for alpha in range(2):
                     for beta in range(2):
@@ -460,6 +513,9 @@ def audit(v):
                         um = leaf(s,h,-1) if beta == 0 else endpoint(s,h,-1)
                         assert actual[(alpha*3+2)*2+beta] == c*up*um
                         counts['source_endpoint_bindings'] += 1
+        at_zero = spectral_source_label_k_regular(q,N,F(0),F(3,7))
+        assert at_zero == [[q if i == j else F(0) for j in range(12)] for i in range(12)]
+        counts['spectral_regular_zero_coordinates'] += 144
     for n in range(1,5):
         pm = v**(3*n*n)*fac(2*n+1)/(qi(n+1)*fac(n)**2)
         pp = v**(-3*n*(n+2))*fac(2*n+1)/(qi(n+1)*fac(n)**2)
