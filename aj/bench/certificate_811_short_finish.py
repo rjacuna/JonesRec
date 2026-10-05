@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Small sufficient certificate family for the final single-index sum.
+
+The family is U(H)=(H-1)u+((1-qNH)^-1-(1-qN)^-1)v. It has zero
+lower endpoint. A solution must pass both exact row and upper-endpoint
+identities. Absence of a solution does not disprove Jones annihilation.
+Large solves must run through the repository memory guard.
+"""
+from fractions import Fraction as F
+
+from certificate_811_spectral_normalform import (
+    add,scale,rowmul,eye,matadd,scale_matrix,moment_h_cleared,moment_h_closure,
+)
+from certificate_811_second_reduction import evaluate,endpoint_explicit_row
+
+
+def matrices(q,N,H):
+    """D U = u*Du+v*Dv, after canceling the guaranteed lower zero."""
+    C=moment_h_cleared(q,N,H)
+    A=q*N
+    Du=matadd(scale_matrix(1-H,eye(42)),scale_matrix(-1/(1-q*H),C))
+    Dv=matadd(scale_matrix(1/(1-A)-1/(1-A*H),eye(42)),
+              scale_matrix(-A/((1-A)*(1-q*H)*(1-q*A*H)),C))
+    return Du,Dv
+
+
+def profile(q,N,H,u,v):
+    return add(scale(H-1,u),scale(1/(1-q*N*H)-1/(1-q*N),v))
+
+
+def equations(q,N,reduced,endpoint):
+    """Ten H values and seven upper conditions: degree-nine identity test."""
+    for node in range(1,11):
+        H=-q**0*node
+        Du,Dv=matrices(q,N,H)
+        rhs=evaluate(q,N,H,reduced)
+        for column in range(42):
+            yield ('H',node,column),[Du[i][column] for i in range(42)]+[
+                Dv[i][column] for i in range(42)],rhs[column]
+    upper_map=[endpoint_explicit_row(q,N,row) for row in eye(42)]
+    rhs=endpoint_explicit_row(q,N,endpoint)
+    u_scale=N-1
+    v_scale=1/(1-q*N*N)-1/(1-q*N)
+    for j in range(7):
+        yield ('upper',j),[u_scale*upper_map[i][j] for i in range(42)]+[
+            v_scale*upper_map[i][j] for i in range(42)],-rhs[j]
+
+
+def sparse_solve(equation_rows,nvars):
+    """Incremental exact echelon solve, preserving all overdetermined rows."""
+    basis={}
+    provenance=[]
+    count=0
+    exact=lambda x:F(x) if isinstance(x,int) else x
+    for label,coefficients,right in equation_rows:
+        count+=1
+        row={i:exact(x) for i,x in enumerate(coefficients) if x}
+        right=exact(right)
+        for pivot in sorted(basis):
+            factor=row.get(pivot,0)
+            if not factor:continue
+            known,value=basis[pivot]
+            for j,c in known.items():
+                new=row.get(j,0)-factor*c
+                if new:row[j]=new
+                else:row.pop(j,None)
+            right-=factor*value
+        if not row:
+            if right:
+                return dict(status='inconsistent',rank=len(basis),rows_checked=count,
+                            inconsistent_row=label,pivot_rows=provenance)
+            continue
+        pivot=min(row)
+        divisor=row[pivot]
+        row={j:c/divisor for j,c in row.items()}
+        basis[pivot]=(row,right/divisor)
+        provenance.append(label)
+    answer=[F(0)]*nvars
+    for pivot in sorted(basis,reverse=True):
+        row,right=basis[pivot]
+        answer[pivot]=right-sum((c*answer[j] for j,c in row.items() if j!=pivot),0)
+    return dict(status='solved',rank=len(basis),rows_checked=count,
+                pivot_rows=provenance,solution=answer)
+
+
+def find_certificate(q,N,reduced,endpoint):
+    # This family has at most a simple pole at H=N. Do not waste a solve
+    # when the actual reduced row already contradicts that necessary condition.
+    bad={str(key):[i for i,c in enumerate(row) if c]
+         for key,row in reduced['poles'].items()
+         if key[:2]==('minus',0) and key[2]>1 and any(row)}
+    if bad:
+        return dict(status='higher_N_poles_remain',coordinates=bad,
+                    annihilation_disproved=False)
+    result=sparse_solve(equations(q,N,reduced,endpoint),84)
+    if result['status']!='solved':
+        result['annihilation_disproved']=False
+        return result
+    answer=result.pop('solution')
+    u,v=answer[:42],answer[42:]
+    for label,coefficients,rhs in equations(q,N,reduced,endpoint):
+        if sum((a*b for a,b in zip(coefficients,answer)),0)!=rhs:
+            raise ArithmeticError(('independent linear substitution failed',label))
+    for H in (q**0*F(2,7),q**0*F(3,11)):
+        delta=add(rowmul(profile(q,N,q*H,u,v),moment_h_closure(q,N,H)),
+                  scale(-1,profile(q,N,H,u,v)))
+        if delta!=evaluate(q,N,H,reduced):
+            raise ArithmeticError('independent short-profile identity failed')
+    if any(profile(q,N,q**0,u,v)):
+        raise ArithmeticError('short profile lost its lower zero')
+    if any(endpoint_explicit_row(q,N,add(endpoint,profile(q,N,N,u,v)))):
+        raise ArithmeticError('short profile failed the actual upper conditions')
+    result.update(u=u,v=v,exact_H_identity=True,lower_zero=True,upper_conditions=True)
+    return result
+
+
+def audit():
+    # Tiny exact systems exercise zero rows, free variables, late pivots,
+    # and inconsistency without launching a large symbolic computation.
+    rows=[('a',[0,2,1],7),('b',[3,1,0],5),('c',[6,2,0],10)]
+    solved=sparse_solve(rows,3)
+    assert solved['status']=='solved' and solved['rank']==2
+    assert all(sum(F(x)*y for x,y in zip(row,solved['solution']))==right for _,row,right in rows)
+    assert sparse_solve(rows+[('d',[6,2,0],11)],3)['status']=='inconsistent'
+    assert sparse_solve([('z',[0,0],0)],2)['solution']==[0,0]
+    count=0
+    for q,N in ((F(1,4),F(1,16)),(F(4,9),F(16,81))):
+        u=[F((-1)**i*(i+1),i+2) for i in range(42)]
+        v=[F(i+2,i+3) for i in range(42)]
+        assert not any(profile(q,N,F(1),u,v))
+        for H in (F(2,3),F(5,7)):
+            Du,Dv=matrices(q,N,H)
+            direct=add(rowmul(profile(q,N,q*H,u,v),moment_h_closure(q,N,H)),
+                       scale(-1,profile(q,N,H,u,v)))
+            assert direct==add(rowmul(u,Du),rowmul(v,Dv))
+            count+=42
+    return dict(small_solver_checks=3,short_profile_coordinates=count,
+                actual_operator_solved=False,annihilation_proved=False)
+
+
+if __name__=='__main__':
+    import json
+    print(json.dumps(audit(),indent=2))

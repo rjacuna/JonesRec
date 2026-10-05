@@ -11719,3 +11719,12 @@ heavy calculation has started. It waits behind Mathematica41701. User
 permission to stop that unbounded job is still pending. At the review
 pause cancel the queued job if it is still waiting, so no new goal work
 starts after the requested stop.
+
+M133 turns a sufficient final certificate into an explicit427-equation,
+84-unknown linear system, including all seven upper-boundary conditions.
+Its ten H evaluation points are justified by a degree-nine cleared
+identity bound. A successful rational parameter pilot would still need
+the all-parameter identity and its specialization guards. The queued
+pilot now saves the projection before this optional finishing solve.
+M134 identifies existing Lean denominator-specialization theorems that
+can be reused, with no sequence-recurrence premise. No new Lean is added.

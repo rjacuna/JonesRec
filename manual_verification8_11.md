@@ -6176,6 +6176,120 @@ question about stopping the old unbounded job is still pending. If this
 queued job is still unstarted at the requested review pause, cancel the
 waiting job rather than letting new goal work start after the pause.
 
+## M133. A finite sufficient certificate for the remaining single sum
+
+M128 has reduced the actual local error to
+sum_(h=0..s-1)Rred_s(q^h)*Psi(s,h)+Ered_s*Psi(s,s).
+The remaining certificate can be sought in the explicit family
+
+    U(H)=(H-1)*u+[1/(1-qNH)-1/(1-qN)]*v,           (M133a)
+
+with constant rows u,v of length42 over Q(q,N). This is a sufficient
+family, not a proved complete search space. It allows a simple pole at
+L1 and only a first-order zero at the lower endpoint, unlike the earlier
+profiles' imposed second-order zero. In every case U(1)=0 and U(N) is
+defined at all natural source colors.
+
+Write C=C42(H), A=qN, a=q^2*N. Direct cancellation gives
+
+    DU=u*Du+v*Dv,
+    Du=(1-H)*I-C/(1-qH),
+    Dv=[1/(1-A)-1/(1-AH)]*I
+                  -A*C/[(1-A)*(1-qH)*(1-aH)].      (M133b)
+
+This follows by substituting qH in M133a and multiplying by
+M42=C/(1-qH)^2. The single guaranteed zero qH-1 cancels one factor
+1-qH. No zero of an actual source component is used in this identity.
+
+The equations to finish are the actual rational-row identity
+Rred=u*Du+v*Dv and the seven upper equations
+
+    endpoint_explicit_row(Ered+U(N))=0.             (M133c)
+
+If they hold over Q(q,N) with their color-specialization guards proved,
+finite telescoping makes delta_s=0 for all s. M123 then proves
+L(n)=H_rec(n) for every n. In particular the upper equations are part
+of the certificate, not an omitted boundary obligation.
+
+This is an explicit finite linear system in84 scalar unknowns. To check
+the row identity, multiply by the common denominator
+
+    (1-H/N)^3*(1-qNH)*(1-q^2*NH)^2*(1-qH).
+
+It has degree7. Rred has polynomial degree at most1, N pole order at
+most3 and simple L1,L2 poles. Du has polynomial degree at most2 and
+Dv at most1; their poles are covered by the same denominator. Thus
+every cleared coordinate of Rred-u*Du-v*Dv is a polynomial of degree
+at most9. Checking at H=-1,...,-10 is EXACTLY sufficient over Q(q,N).
+This yields420 scalar equations, followed by the seven upper equations.
+These evaluations are justified by the proved rational-function bound;
+they are not samples of the original sequence.
+
+The small solver certificate_811_short_finish.py uses incremental exact
+echelon elimination, retains every overdetermined equation, then checks
+the returned solution by independent substitution and the actual upper
+map. Before solving, it rejects this family if Rred has a nonzero double
+or triple N pole: Du and Dv have only a simple N pole, so that family
+cannot remove those terms. Such rejection does NOT disprove annihilation;
+further actual-source relations or a different certificate can be needed.
+
+The exact target pilot saves its full projection before attempting this
+finish, so a stopped computation does not lose completed reductions.
+At a rational(q,N) pilot, even a successful short finish proves only the
+H identity at that parameter pair. It does not satisfy the required
+all-parameter identity or all-color denominator guards. Those remain
+explicit obligations before any Ann or L=H_rec claim.
+
+Three small solver cases check consistency, free variables and a late
+inconsistent equation. At two rational parameter pairs,168 coordinates
+check M133b against the direct shifted-profile definition. No actual
+operator solve has run yet; the queued guarded job is still waiting.
+
+## M134. Reuse the existing Lean guard theorem after an actual certificate lands
+
+Source inspection found that the needed polynomial specialization argument
+is already implemented: Ore.specializeQ_ne_zero in
+lean/JonesRec/Ore/BoundedKernelWindow.lean proves that a nonzero polynomial
+in q,N remains nonzero after N=q^s when s exceeds its q-degree. This is
+an algebraic theorem without a sequence-recurrence assumption. The later
+recurrence theorems in that file are not needed here. Likewise
+Holonomic.DominantExponentTailGuard supplies a sparse leading-term
+certificate from any explicitly checked first index. No new Lean file
+or build is required for this manual step.
+
+For clarity, there is an even smaller finite set to inspect once the
+actual certificate denominator is known. Clear Laurent powers and take
+a nonzero combined monomial c*q^i0*N^j0 of a nonzero denominator D(q,N).
+If D(q,q^s)=0 as a polynomial, its q^(i0+s*j0) coefficient must cancel
+with at least one OTHER support monomial c'*q^i*N^j. Hence
+
+    i0+s*j0=i+s*j,
+    s=(i-i0)/(j0-j),                               (M134a)
+
+where j!=j0 and s is a nonnegative integer. There are finitely many such
+candidates, at most one per other monomial. Checking the full specialized
+polynomial at those candidates gives the exact exceptional set. Outside
+it the selected monomial survives. Choosing maximal j0 and then maximal
+i0 within that j0 also proves that every candidate lies below the q-width
+of the support. Products of known denominator factors can be checked
+factor by factor, without expanding the product.
+
+This addresses only denominator guards of a certificate that has actually
+been produced and checked. If an exceptional color remains, it must be
+handled by another valid certificate or direct source identity there;
+clearing a denominator that becomes the zero polynomial does not prove
+anything at that color. Neither this guard theorem nor the finite candidate
+set is a substitute for the still-missing Ahat coefficient cancellation.
+
+The queued pilot now keeps primitive INTEGER coefficients at its rational
+parameter pair, recording their exact nonzero scale relative to the raw
+operator. This avoids propagating one huge common monic denominator through
+all row arithmetic. Dividing its resulting identity by the final primitive
+coefficient restores the monic comparison used in M123. The output retains
+both normalizations and hashes all participating producer files. Progress
+is reported during the69 H evaluations, and the projection is saved before
+the optional84-unknown short finish starts.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

@@ -85,7 +85,7 @@ def row_poly_value(poly,H):
     return value
 
 
-def target_packet(q,N,coefficients):
+def target_packet(q,N,coefficients,on_node=None):
     """Exact univariate-H reconstruction, with the proved M129 degree bound.
 
     q,N and all operator coefficients remain in the coefficient field.
@@ -105,6 +105,7 @@ def target_packet(q,N,coefficients):
         H=-q**0*(i+1)
         values.append(scale(scalar_poly_value(denominator,H),
                             whole_target_interior(q,N,H,coefficients)))
+        if on_node is not None:on_node(i+1,degree+1)
     # Newton forward differences at x=-H-1=0,1,...,degree.
     numerator=[zrow() for _ in range(degree+1)]
     basis=[q**0]
