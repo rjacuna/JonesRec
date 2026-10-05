@@ -71,14 +71,37 @@ class Arithmetic:
         value = key[1]
         return str(value.numerator) if value.denominator == 1 else f'({value.numerator}/{value.denominator})'
 
-    def emit(self, stream):
+    def emit(self, stream, outputs):
         symbols = {'add': '+', 'mul': '*', 'div': '/'}
+        needed = set()
+        pending = [x.index for x in outputs if isinstance(x,Expression) and x.index is not None]
+        while pending:
+            i = pending.pop()
+            if i in needed: continue
+            needed.add(i)
+            pending.extend(arg[1] for arg in self.nodes[i][1:]
+                           if isinstance(arg,tuple) and arg[0]=='node')
+        last_use = {i:i for i in needed}
+        dependent = {}
+        for i,node in enumerate(self.nodes):
+            if i not in needed: continue
+            parents = [arg[1] for arg in node[1:] if isinstance(arg,tuple) and arg[0]=='node']
+            dependent[i] = (node[0]=='atom' and node[1].startswith('heldActual[')) or any(dependent[j] for j in parents)
+            for j in parents: last_use[j] = i
+        for x in outputs:
+            if isinstance(x,Expression) and x.index is not None: last_use[x.index]=len(self.nodes)
+        release = {}
+        for i,last in last_use.items(): release.setdefault(last,[]).append(i)
         for i, node in enumerate(self.nodes):
+            if i not in needed: continue
             op, *args = node
             if op == 'atom': rhs = args[0]
             elif op == 'pow': rhs = f'({self.reference(args[0])})^({args[1]})'
             else: rhs = f'({self.reference(args[0])}){symbols[op]}({self.reference(args[1])})'
+            if op != 'atom':
+                rhs = f'Collect[{rhs},heldCoefficients,Cancel]' if dependent[i] else f'Cancel[{rhs}]'
             stream.write(f't[{i}]={rhs};\n')
+            for dead in release.get(i,[]): stream.write(f't[{dead}]=.;\n')
             if i and i % 10000 == 0:
                 stream.write(f'phase["explicit_arithmetic",<|"nodes"->{i}|>];\n')
 
@@ -125,7 +148,7 @@ def main():
         raise ValueError('unexpected seed polynomial syntax')
     graph = Arithmetic()
     q, z, h = (graph.atom(name) for name in ('q','z','h'))
-    actual = [graph.atom(f'actualA[[{r+1}]]') for r in range(14)]
+    actual = [graph.atom(f'heldActual[{r+1}]') for r in range(14)]
     print(json.dumps({'phase':'compile_explicit_source_rows','operator_sha256':RAW_SHA}),flush=True)
     interior = whole_target_interior(q,z,h,actual)
     boundary = whole_target_endpoint(q,z,actual)
@@ -150,18 +173,19 @@ def main():
         stream.write(f'Get[{quote(str(ROOT/"aj/bench/certificate_811_direct_symbolic.wl"))}];\n')
         stream.write(f'Get[{quote(str(ROOT/"out/qholo/811_direct_symbolic/factored_coefficients.wl"))}];\n')
         stream.write('actualA=Table[factoredCoefficient[r,q,z],{r,0,13}];\n')
+        stream.write('heldCoefficients=Array[heldActual,14]; actualCoefficientRules=Thread[heldCoefficients->actualA];\n')
         stream.write('seedValues={'+','.join('('+value+')' for value in seeds)+'};\n')
         stream.write('explicitH[n_Integer]/;0<=n<13:=(seedValues[[n+1]]/.q->v^(-2));\n')
         stream.write('explicitH[n_Integer]/;n>=13:=explicitH[n]=-(Sum[(actualA[[r+1]]/.{q->v^(-2),z->v^(-2(n-13))})*explicitH[n-13+r],{r,0,12}])/(actualA[[14]]/.{q->v^(-2),z->v^(-2(n-13))});\n')
         stream.write('explicitL[n_]:=sourceExpression[v,n];\n')
         stream.write('phase["explicit_operator_and_thirteen_seeds_loaded"];\n')
-        graph.emit(stream)
+        graph.emit(stream,interior+boundary)
         refs = lambda row:'{'+','.join(graph.reference(graph.constant(x).key()) for x in row)+'}'
         stream.write('interior='+refs(interior)+'; boundary='+refs(boundary)+';\n')
-        stream.write('Put[{interior,boundary},FileNameJoin[{out,"actual_rows_uncombined.wl"}]];\n')
+        stream.write('Put[{interior,boundary,actualCoefficientRules},FileNameJoin[{out,"actual_rows_with_bound_coefficients.wl"}]];\n')
         stream.write('Clear[t]; phase["explicit_source_rows_assembled"];\n')
-        stream.write('Do[phase["interior_coordinate_started",<|"coordinate"->i|>]; value=Cancel[Together[interior[[i]]]]; Put[value,FileNameJoin[{out,"interior_"<>ToString[i]<>".wl"}]]; phase["interior_coordinate_saved",<|"coordinate"->i,"zero"->SameQ[value,0],"leaves"->LeafCount[value]|>],{i,42}];\n')
-        stream.write('Do[phase["boundary_coordinate_started",<|"coordinate"->i|>]; value=Cancel[Together[boundary[[i]]]]; Put[value,FileNameJoin[{out,"boundary_"<>ToString[i]<>".wl"}]]; phase["boundary_coordinate_saved",<|"coordinate"->i,"zero"->SameQ[value,0],"leaves"->LeafCount[value]|>],{i,42}];\n')
+        stream.write('Do[phase["interior_coordinate_started",<|"coordinate"->i|>]; value=Cancel[Together[interior[[i]]/.actualCoefficientRules]]; Put[value,FileNameJoin[{out,"interior_"<>ToString[i]<>".wl"}]]; phase["interior_coordinate_saved",<|"coordinate"->i,"zero"->SameQ[value,0],"leaves"->LeafCount[value]|>],{i,42}];\n')
+        stream.write('Do[phase["boundary_coordinate_started",<|"coordinate"->i|>]; value=Cancel[Together[boundary[[i]]/.actualCoefficientRules]]; Put[value,FileNameJoin[{out,"boundary_"<>ToString[i]<>".wl"}]]; phase["boundary_coordinate_saved",<|"coordinate"->i,"zero"->SameQ[value,0],"leaves"->LeafCount[value]|>],{i,42}];\n')
         stream.write('phase["explicit_comparison_rows_saved",<|"annihilation_proved"->False|>]; Exit[0];\n')
     print(json.dumps({'phase':'launch_mathematica','arithmetic_nodes':len(graph.nodes),'program':str(program)}),flush=True)
     os.execvp('wolframscript',['wolframscript','-file',str(program)])

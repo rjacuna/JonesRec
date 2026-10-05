@@ -6660,9 +6660,13 @@ The entry point is aj/bench/certificate_811_explicit_mathematica.py. It
 compiles the existing M124 arithmetic into a shared Wolfram expression
 program. It performs no numerical parameter specialization. Mathematica
 loads the fourteen actual coefficient polynomials BEFORE executing that
-program. The compiler's symbols for them refer to those concrete formulas,
-not to unassigned coefficients. The emitted program also contains the
-explicit H definition and the original source L definition above.
+program. In the revised representation it retains each as heldActual[i]
+together with the complete actualCoefficientRules binding it to the
+loaded polynomial. It substitutes these exact values before saving any
+reported actual coefficient. A row still containing these held names is
+only an intermediate expression, not a completed coefficient check.
+The emitted program also contains the explicit H definition and the
+original source L definition above.
 
 The first output is the ACTUAL pair (T_s(H),B_s) in
 
@@ -6671,8 +6675,9 @@ The first output is the ACTUAL pair (T_s(H),B_s) in
 
 Here B_s is only the moving-domain row; T_s(q^s) must still be added at
 the top. All forty-two interior and forty-two boundary coefficients are
-combined exactly by Mathematica and saved individually. The uncombined
-rows are saved first. Their being computed does not mean they vanish:
+to be combined exactly by Mathematica and saved individually. The reduced
+rows with their complete coefficient bindings are saved first. Their
+being computed does not mean they vanish:
 the remaining finite-difference certificate must cancel the actual sum
 and its endpoint. No generic rank experiment or rational-parameter pilot
 is part of this run.
@@ -6684,6 +6689,23 @@ source theorem file, compiler and arithmetic-producer hashes. Outputs and
 checkpoints are in that same directory. The execution log is
 out/qholo/811_direct_symbolic/explicit_mathematica.log. Ann and L=H remain
 unproved until the subsequent exact cancellation has actually passed.
+
+The first compiled evaluation inserted the large polynomial expressions
+at every intermediate use and did not cancel the small rational factors
+until the output. It reached node60000 but returned no target coefficient.
+The expression-graph inspection showed severe unreduced-tree growth;
+this representation was stopped deliberately (session97348, exit130),
+before any memory-guard failure. Its exact input and log are preserved in
+811_explicit_comparison_uncombined_attempt and
+explicit_mathematica_uncombined_attempt.log. This was not a successful
+proof computation and supplies no cancellation result.
+
+The revised evaluator cancels small rational arithmetic as it goes,
+collects linear terms in the bound coefficient names, removes unused
+expression nodes, and releases intermediates after their last use. The
+actual stored coefficient polynomials are then substituted in each output
+and the resulting expression combined. These are representation changes
+to the SAME explicit identity, not a return to a generic or sampled target.
 
 ## CAS record and checks to preserve
 

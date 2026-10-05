@@ -11778,3 +11778,11 @@ The thirteen seed equalities remain the user's allowed assumption. No
 finite-color check, numerical pilot, or generic coefficient family is a
 substitute for the required cancellation. This run has651826 arithmetic
 nodes and saves coefficients individually; it is not yet an Ann proof.
+
+The first explicit evaluator was stopped after unreduced-expression growth,
+with no coefficient result. Its input/log are preserved under the
+811_explicit_comparison_uncombined_attempt names. The revised evaluator
+normalizes rational factors, keeps the actual polynomials as named bound
+subexpressions until output substitution, and releases dead intermediates.
+Every reported actual coefficient must have those bindings substituted;
+an expression still containing heldActual names is only intermediate data.
