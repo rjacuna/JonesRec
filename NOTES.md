@@ -11362,3 +11362,35 @@ t=0 and all upper corners. All passed. No Jones colors, total raw residuals,
 new Lean proofs, Sage jobs, symbolic finite fields or subagents were used.
 All-index proofs are in the manual, not inferred from the transcription tests.
 The raw operator and both maturity versions remain unchanged.
+
+## 2026-10-05: Exact target readout and cancellation of surplus denominators
+
+Manual M77 gives closed finite color iterates for the actual(Z,B) frame,
+including all13 shifts of this operator. The first row is(1,Gamma_r) and
+the B ratio is an explicit signed Laurent/factorial product. Its tensor
+readout expresses the precise common-domain L-H target as an explicit
+eight-coordinate rational row R against the actual simplex source f_s,
+plus the retained moving-color outer region. No channel sums occur inside R.
+Every coefficient b_r retains the fixed original base s and the raw operator
+is unchanged. M78 cancels the k/h future-minus-label Gamma denominators
+against rho_r term by term. The remaining middle factors are[s-m+p]; p=1
+is handled by the proved canonical primitive pole cancellation, while p>=2
+has a positive-index guard on both the old simplex and the next upper facet.
+
+The still-missing concrete task is to match ALL EIGHT coefficients of R
+to actual primitive profiles, then show the corresponding explicit upper
+contractions cancel the moving-color outer sum. No profiles, row-span
+membership, or completed cancellation are assumed. The six-polynomial
+alternative M64 is still only an exact expression, not an independent-base
+variable argument proving vanishing.
+
+336 direct color-readout checks and336 B iterates covered both twists,
+s<=2, every supported old label and EVERY r=0,...,13 at v=2 and3/2.
+2184 additional exact checks audited the denominator cancellations. All
+passed without evaluating Jones colors or total raw operator residuals.
+The raw input hash still equals519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41.
+At02:01:25UTC, PID85027 was authoritatively running at2h38m under its
+original unbounded guarded CAS invocation, with no returned result. The
+requested60-minute review remains scheduled for02:16:34UTC; the hand
+annihilation proof is still unfinished. No Lean proof/build, extra heavy
+job, new agent, finite-field work or maturity bump was introduced.

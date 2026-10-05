@@ -2929,6 +2929,101 @@ primitive contractions to their derived facets; no Jones color or raw
 operator action was evaluated. Arbitrary-index proofs are M74–M76's
 coefficient cancellation, actual-source transport and finite reindexing.
 
+## M77. Exact fourteen-color readout in the new actual source frame
+
+For a supported old label ell<=s, the finite iterate of M70b is explicitly
+
+    y_epsilon(s+r,ell)=[[1,Gamma_(epsilon,r)(s,ell)],
+                           [0,D_(epsilon,r)(s,ell)]]*y_epsilon(s,ell),
+
+    D_(epsilon,r)=(-1)^r*v^(3epsilon*r*(2s+r+2))
+                       *product_(u=1..r) [s+ell+u+1]/[s-ell+u],
+
+    Gamma_(epsilon,r)=sum_(u=1..r)
+       (-1)^(u-1)*v^(3epsilon*((2u-1)*s+u^2+u-1))*[2s+2u+1]
+          *product_(p=2..u)[s+ell+p]/product_(p=1..u)[s-ell+p]. (M77a)
+
+For r=0 the matrix is the identity. The D formula follows by dividing the
+two explicit B endpoints. The u-th Gamma term is the ratio of the ACTUAL
+new vertex term at j=s+u to B_epsilon(s,ell): its sign, exponent and
+factorial successor products give exactly M77a. Thus neither formula
+assumes a source recurrence beyond the defining finite-sum identity. Every
+divisor is positive-index under ell<=s and u>=1.
+
+In tensor order (k,m,h), define the row entries for all eight bits sigma:
+
+    R_sigma(s;k,h,m)=rho_13(s;k,h)
+                      *product_(j:sigma_j=1) Gamma_(epsilon_j,13)(s,ell_j)
+       +sum_(r=0..12) b_r(s)*rho_r(s;k,h)
+                      *product_(j:sigma_j=1) Gamma_(epsilon_j,r)(s,ell_j),
+    (ell_1,ell_2,ell_3)=(k,m,h), (epsilon_1,epsilon_2,epsilon_3)=(1,1,-1).
+
+An empty selected product is1, so the zero-color term is b_0 only in
+coordinate000. This is the completely explicit rational coefficient row for
+the common-domain formula comparison against the ACTUAL f_s from M71:
+
+    Delta(n)=sum_(x in D_s) R(s;x)*f_s(x)
+               +Vtriangle(s,13)+sum_(r=1..12) b_r(s)*Vtriangle(s,r). (M77*)
+
+No channel sums remain inside R. Its entries are rational functions of
+v,v^s,v^a,v^b,v^c (equivalently the three label units), with at most13 terms
+per Gamma and the unchanged stored coefficient values b_r(s). The actual
+source and all color-domain births remain in f and Vtriangle. The raw
+coefficient table is still the immutable one in M1.
+
+This identifies the exact missing coefficient task. One possible proof
+certificate would give profiles g_(i,tau) such that all EIGHT coordinates
+of the explicit row R equal a finite sum of the primitive rows from M75.
+The common-domain sum would then equal the corresponding explicit M76
+upper contractions, which must cancel Vtriangle's actual moving layers.
+No profiles or row-span membership are supplied or assumed here. Both the
+coefficient identity and that final boundary cancellation remain proof
+obligations, rather than new hypotheses claiming the target already vanishes.
+
+## M78. Cancel spurious label denominators in the target coefficients
+
+M77a initially writes each Gamma with a product of [s-ell+p] divisors.
+For the k and h leaves they cancel against rho_r's numerator BEFORE any
+coefficient matching. This is a useful exact simplification of the raw target.
+
+Let gamma_(epsilon,u)(s,k) denote the u-th term in Gamma_(epsilon,r).
+The k-factor of rho_r is product_(p=1..r)[s-k+p]/[s+k+p+1]. Its product
+with that term has factorial part exactly
+
+    product_(p=u+1..r)[s-k+p]
+                                  /product_(p=u+1..r+1)[s+k+p]. (M78a)
+
+Its scalar term is still
+(-1)^(u-1)*v^(3epsilon*((2u-1)*s+u^2+u-1))*[2s+2u+1]. At u=r the
+numerator is empty and the denominator is the single [s+k+r+1]. The
+h cancellation is identical, with epsilon=-1. If both bits are selected,
+apply the two independent cancellations term by term. This proves that the
+target row need not carry any [s-k+p] or [s-h+p] denominators at all.
+
+The middle Gamma has no corresponding rho numerator, so its possible
+divisors are genuinely product_(p=1..u)[s-m+p], 1<=u<=13. The first
+[s+1-m] matches the canonical middle-B primitive divisor in M74. Products
+with p>=2 are nonzero both on the old simplex and on its next upper facet:
+there m<=s+1 implies s-m+p>=p-1>=1. Consequently profile denominators of
+that future-factor form have explicit guards and introduce no new upper
+specialization pole. Future factors [s+k+p],[s+h+p] with p>=2 are positive
+as well. The color-only factors and a_13 guard remain those already proved.
+
+This cancellation is an all-index factorial-product identity, not an
+experiment or an inferred degree bound. It narrows the genuine source pole
+inventory of the eight target coefficients and identifies where the already
+proved regularized upper primitives are needed. It does not by itself solve
+the rational profile matching or prove Delta=0.
+
+Exact Fraction checks at v=2 and v=3/2, s<=2, all supported old leaf labels,
+both twists, and EVERY r=0,...,13 checked336 color-readout identities and
+336 B color iterates against the defining vertex sums and explicit endpoints.
+Another2184 checks verified the target denominator cancellation term by term.
+All passed. These verify only the scalar/source conversions, not a raw
+operator action or Jones color. A fresh streaming SHA256 check still gives
+519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41 for the
+immutable raw operator input.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around
@@ -2989,5 +3084,15 @@ M47 proves arbitrary one-edge moment reduction with nonzero leading coefficients
 M48 records exact transcription audits, including their corrected parity handling.
 M49–M51 derive the actual endpoint color charts and the closed negative
 single-crossing transform from those finite-source identities.
+M53–M55 prove the entire negative-middle contraction. M56–M59 give the
+two-edge source and its eight-state comparison. M60–M64 evaluate the leaves,
+linearize the positive middle channel and identify the two-base-sum formula.
+M65–M73 put the source on a simplex with one moving outer region, prove its
+eight-coordinate transports and their rational compatibility, and retain
+actual upper values. M74–M76 prove24 concrete canonical primitive families
+and the12 nonzero upper formulas with all corner cancellations performed.
+M77–M78 give the exact fourteen-color target row and simplify its genuine
+denominator inventory. The missing step is to find profiles matching that
+row and prove their upper contributions cancel the moving-color layers.
 The operator-specific cancellation remains open. No new kernel build has
 been claimed.
