@@ -14,6 +14,10 @@ in M14–M22 expresses its residual using sixteen channel states and explicit
 short boundary sums. Cancellation of that residual remains the obligation.
 M23–M28 recover concrete lower-face evaluations and canonical finite
 corrections from the existing Lean proof, with their hand derivations.
+M53–M55 now prove and apply the complete negative-middle-crossing contraction:
+the independent source becomes a three-vertex sum, or a pairing of two
+oppositely twisted leaf transforms. Matching all fourteen operator coefficients
+and proving their total cancellation is still unfinished.
 
 ## M1. Indexing, scalars, and the exact operator
 
@@ -1368,6 +1372,716 @@ zero-support terms. All three expressions agreed. These checks computed no
 Jones values, used no finite field, and are not the proof for arbitrary indices;
 that proof is the two partial-fraction arguments and product cancellation above.
 
+## M41. NEW HAND REDUCTION: the edge kernel is a Newton polynomial kernel
+
+Write Lambda_j=[j][j+1] and beta=v+v^-1. Define the ordinary polynomial
+
+    P_k(X)=product_{h=0}^{k-1}(X-Lambda_h),   P_0=1.
+
+The quantum balance from M25 gives
+
+    Lambda_j-Lambda_k=[j+k+1][j-k].
+
+Together with M9's global incident-label shift and initial value
+[j]!rf(j)=1, this proves by induction on k
+
+    [j+k]!rf(j-k)=P_k(Lambda_j)             (j,k>=0).
+
+This polynomial is automatically zero when k>j, because its product then
+contains X-Lambda_j. Thus no divided support law has been introduced.
+For j,ell<=t the exact edge formula becomes
+
+    E_t(j,ell)=sum_{k=0}^t H(t,k)P_k(Lambda_j)P_k(Lambda_ell). (M41*)
+
+Its symmetry is immediate. For fixed ell, it is a polynomial of degree
+ell in Lambda_j: terms k>ell vanish, and the degree-ell coefficient
+H(t,ell)P_ell(Lambda_ell)=H(t,ell)[2ell]! is nonzero.
+Also E_t(0,ell)=1/[t+1] for every ell<=t.
+
+## M42. NEW HAND PROOF: a self-adjoint finite difference equation
+
+For functions on the grid 0,...,t define
+
+    (D_t f)(j)=a_j(f(j+1)-f(j))+c_j(f(j-1)-f(j)),
+    a_j=[j+1]^2[t-j][t+j+2]/([2j+1][2j+2]),
+    c_j=[j]^2[t-j+1][t+j+1]/([2j][2j+1])    (j>=1),
+    c_0=0.
+
+At j=0 omit the backward term; at j=t omit the forward term since a_t=0.
+All actually divided quantum integers have positive index. This operator
+is derived for the edge kernel; it is not the guessed Jones operator Ahat.
+
+A discarded intermediate coefficient choice used only [j+1] and [j] in
+the numerators of a,c, rather than their squares. It fails the coefficient
+of [t+1]^2 in the calculation below and was rejected before any conclusion.
+The squares are necessary for both the eigenidentity and the adjoint relation.
+
+For k>=1 define b_k=[k]^2[t-k+1][t+k+1]. The exact polynomial action is
+
+    D_t(P_k(Lambda_j))
+      =-Lambda_k P_k(Lambda_j)+b_k P_{k-1}(Lambda_j).   (M42a)
+
+For k=0 the action is zero. Here is the complete scalar derivation for
+j>=k>=1. The factorial shifts give
+
+    (P_k(Lambda_{j+1})-P_k(Lambda_j))/P_k(Lambda_j)
+      =([j+k+1]-[j+1-k])/[j+1-k],
+    (P_k(Lambda_{j-1})-P_k(Lambda_j))/P_k(Lambda_j)
+      =([j-k]-[j+k])/[j+k].
+
+Use [a+b]-[a-b]=[b](v^a+v^-a), and
+[2a]=[a](v^a+v^-a), to simplify the divided action to
+
+    [k]/[2j+1]
+      *([j+1][t-j][t+j+2]/[j+1-k]
+         -[j][t-j+1][t+j+1]/[j+k]).
+
+Put p=[j], q=[j+1], r=[k], h=[k-1], u=[k+1],
+A=[j+k], B=[j+1-k], O=[2j+1], S=[t+1]^2. Direct quantum-integer
+product identities, each obtained by substituting the definition in M4, are
+
+    qA-pB=Or,          pA-qB=Oh,
+    p^2+q^2=beta*p*q+1,
+    h+u=beta*r,        r^2-hu=1,
+    AB=p*q-hr,
+    [t-j][t+j+2]=S-q^2,
+    [t-j+1][t+j+1]=S-p^2,
+    [t-k+1][t+k+1]=S-r^2.
+
+In particular
+
+    q^3 A-p^3 B
+      =(p^2+q^2)(qA-pB)-pq(pA-qB)
+      =O*((beta*p*q+1)r-pqh)
+      =O*(r+pqu)
+      =O*(r^3+uAB),
+
+where the last equality uses AB=pq-hr and r^2-hu=1. It follows that
+
+    q(S-q^2)A-p(S-p^2)B
+      =O*(r(S-r^2)-uAB).
+
+Divide by OAB and multiply by r. The resulting action ratio is
+
+    -ru+r^2(S-r^2)/AB
+      =-Lambda_k+b_k/(P_k(Lambda_j)/P_{k-1}(Lambda_j)),
+
+since P_k/P_{k-1}=[j+k][j-k+1]=AB. This proves M42a on j>=k.
+
+At j=k-1, P_k vanishes but its next value is [2k]!; the backward value
+also vanishes. Thus M42a reduces to
+a_{k-1}[2k]!=b_k[2k-2]!, true from the displayed a coefficient. At
+j<k-1 all three P_k values and P_{k-1} are zero. For k=1,j=0 the same
+boundary calculation applies without a backward value. These cases prove
+M42a globally on the finite grid without dividing by a support zero.
+
+Apply M42a to the finite expansion M41*. M18's exact coefficient ratio gives
+
+    b_{k+1}H(t,k+1)=-H(t,k)             (k<t),
+    P_{k+1}(Lambda_ell)=(Lambda_ell-Lambda_k)P_k(Lambda_ell).
+
+Consequently each P_k coefficient, for k<t, becomes
+-Lambda_ell*H(t,k)P_k(Lambda_ell). The last coefficient k=t also has that
+value: its possible difference contains P_{t+1}(Lambda_ell)=0 for ell<=t.
+Therefore the actual edge eigenidentity is
+
+    D_t(E_t(j,ell))=-Lambda_ell E_t(j,ell),    0<=j,ell<=t. (M42*)
+
+It follows directly from the source's finite polynomial expansion, without
+an assumed recurrence for any Jones sequence or for Delta.
+
+## M43. NEW HAND PROOF: exact orthogonality and normalization
+
+Set w_j=[2j+1]. The difference coefficients obey
+
+    w_j a_j=w_{j+1}c_{j+1}                    (0<=j<t).
+
+Both sides are [j+1]^2[t-j][t+j+2]/[2j+2]. Pair adjacent finite terms,
+using a_t=c_0=0, to prove the self-adjoint identity
+
+    sum_{j=0}^t w_j f(j)(D_t g)(j)
+      =sum_{j=0}^t w_j g(j)(D_t f)(j).                (M43a)
+
+Equivalently the difference of the two sums is a sum of adjacent fluxes
+a_j*w_j*(f(j)g(j+1)-f(j+1)g(j)) and its negative shifted counterpart;
+the internal terms cancel and both external coefficients are zero.
+
+Use f=E_t(.,ell), g=E_t(.,m), and M42*. Distinct natural eigenvalues
+Lambda_ell and Lambda_m have nonzero difference: their Laurent numerator
+has different highest exponents 2ell+1 and 2m+1. Hence
+
+    sum_j w_j E_t(j,ell)E_t(j,m)=0        (ell!=m).
+
+To prove the diagonal norm, let E be the symmetric finite kernel matrix and
+W the diagonal matrix of w_j. We have just proved EWE is diagonal. Therefore
+D=EWEW is diagonal, and D commutes with EW because D=(EW)^2. Its (0,ell)
+entry gives D_0*E(0,ell)*w_ell=D_ell*E(0,ell)*w_ell. The factors
+E(0,ell)=1/[t+1] and w_ell are nonzero, so every D_ell equals D_0.
+
+Finally [j+1]^2-[j]^2=[2j+1], so finite telescoping yields
+sum_j w_j=[t+1]^2. Since E(j,0)=1/[t+1], D_0=1. We have proved
+
+    sum_{j=0}^t [2j+1]E_t(j,ell)E_t(j,m)
+      =if ell=m then 1/[2ell+1] else 0,               (M43*)
+    EWEW=I.
+
+All arguments are over Q(v); the normalization uses actual finite sums and
+the row-zero formula, not positivity or a chosen real value of v.
+
+## M44. NEW HAND CONSEQUENCE: exact low- and upper-moment selection
+
+For a<=t and any polynomial p of degree <=a in Lambda_j, M41's polynomials
+E_t(j,ell), ell=0,...,a, form a basis of that polynomial space. Orthogonality
+therefore gives
+
+    sum_j [2j+1]p(Lambda_j)E_t(j,ell)=0          if ell>a.
+
+M39's degree-d polynomials R_{t,d}, d=0,...,a, also form a basis. Since
+K_t(j)R_{t,d}(Lambda_j)=E_t(t-d,j), orthogonality similarly gives
+
+    sum_j [2j+1]K_t(j)p(Lambda_j)E_t(j,ell)=0  if ell<t-a. (M44*)
+
+Thus an UNTWISTED upper-edge moment of degree <=12 selects only the last
+thirteen edge coordinates (or the whole grid when t<12). These exact zeros
+can be used where that weight actually occurs. The Jones source has twist
+weights w_alpha(j), so M44 cannot be applied by discarding them. The next
+section explicitly accounts for their contribution.
+
+## M45. NEW HAND REDUCTION: exact polynomial contributions of the twists
+
+Let omega_alpha(j)=(-1)^(alpha*j)v^(alpha*j*(j+1)). Its shifts are
+omega(j+1)/omega(j)=(-1)^alpha*v^(2alpha*(j+1)), and
+omega(j-1)/omega(j)=(-1)^alpha*v^(-2alpha*j). Hence, from D_t's definition,
+
+    D_t omega_alpha(j)=omega_alpha(j) T_alpha(Lambda_j;S),
+    S=[t+1]^2,
+
+for the four twists used by the source. The resulting explicit polynomials
+(same alpha=2 formula for both positive vertices) are
+
+    T_-1(X;S)=v^-2 X+v^-1(1-S),
+    T_2(X;S)=-v^3 delta^2 X^2
+                +(v^2 delta^2 S-2v^3 delta)X+v^2 delta(S-1).
+
+For alpha=-3 put U=delta^2 X+beta and write its degree-three polynomial as
+
+    T_-3(X;S)
+      =-S*(v^-3(U^2-1)-2v^-2 U+2v^-1)
+        +delta^-2*(v^-4(U^3-2U)-4v^-3(U^2-1)
+                            +7v^-2 U-7v^-1+v).
+
+Here is the derivation, including the cancellations rather than an assumed
+twist eigenrelation. Put x=v^(2j+1), U=x+x^-1, a=[j]^2, b=[j+1]^2,
+O=[2j+1]=(x-x^-1)/delta. Then
+
+    a=(v^-1 x+v x^-1-2)/delta^2,
+    b=(v x+v^-1 x^-1-2)/delta^2,
+    a+b=beta*Lambda_j+1,     ab=Lambda_j^2,
+    U=delta^2 Lambda_j+beta.
+
+For alpha=2, the shift factors minus 1 are
+delta*v^(2j+2)[2j+2] and -delta*v^(-2j)[2j]. Cancel those factors against
+D_t's corresponding denominators. The remaining scalar is
+
+    delta^2*v/(x-x^-1)*(x*b*(S-b)-x^-1*a*(S-a)).
+
+Direct Laurent expansion gives
+
+    (x*b-x^-1*a)/(x-x^-1)=(vU-2)/delta^2,
+    (x*b^2-x^-1*a^2)/(x-x^-1)
+      =(v^2 U^2-4vU+6-v^2-v^-2)/delta^4.
+
+Substitute U=delta^2 X+beta and use v^2-1=v*delta to obtain T_2 above.
+
+For alpha=-1, the shifts minus 1 are -(1+v^(-2j-2)) and -(1+v^(2j)).
+Cancel their cosh factors against [2j+2]=[j+1](v^(j+1)+v^(-j-1)) and
+[2j]=[j](v^j+v^-j). Put f=(x/v-1)/delta=v^j[j] and
+g=(1-1/(vx))/delta=v^(-j-1)[j+1]. Then f+g=O/v and
+
+    (g*b+f*a)/O=(v^-2 U+v-3v^-1)/delta^2
+               =v^-2 X+v^-1.
+
+The remaining scalar is -S/v+(g*b+f*a)/O, giving T_-1.
+
+For alpha=-3 factor 1+y^3=(1+y)(1-y+y^2) in both shift terms. After
+the same cosh cancellation, replace f by f*(1-x/v+x^2/v^2) and g by
+g*(1-1/(vx)+1/(v^2 x^2)). Their sum divided by O is
+
+    v^-3(U^2-1)-2v^-2 U+2v^-1.
+
+Their a,b weighted sum divided by O is
+
+    delta^-2*(v^-4(U^3-2U)-4v^-3(U^2-1)
+                                     +7v^-2 U-7v^-1+v).
+
+To check the last expansion explicitly, write y=x/v and z=1/(vx).
+The f numerator is y^3-2y^2+2y-1, and the g numerator is
+1-2z+2z^2-z^3. Multiplication by the corresponding squared quantum
+integers gives
+
+    (y^3-2y^2+2y-1)(y+y^-1-2)
+      =y^4-4y^3+7y^2-7y+4-y^-1,
+    (1-2z+2z^2-z^3)(z+z^-1-2)
+      =-z^4+4z^3-7z^2+7z+z^-1-4.
+
+Add these, divide by x-x^-1 and delta^2, and use
+(x^2-x^-2)/(x-x^-1)=U,
+(x^3-x^-3)/(x-x^-1)=U^2-1,
+(x^4-x^-4)/(x-x^-1)=U^3-2U. This gives T_-3 as displayed.
+At j=0 the backward coefficient is omitted; the canceled g/f formulas
+remain valid because the corresponding [j] factor is zero. At j=t the
+forward coefficient has [t-j]=0. Thus these identities retain both endpoints.
+
+## M46. Exact source moment relations, including the two-edge cross term
+
+For a one-edge twisted transform define the actual finite moment
+
+    F_alpha(t,ell)=sum_{j=0}^t [2j+1]omega_alpha(j)E_t(j,ell).
+
+Self-adjointness M43a applied to omega and the kernel, followed by M42 and
+M45, proves the source relation
+
+    sum_j [2j+1]omega_alpha(j)E_t(j,ell)
+             *(Lambda_ell+T_alpha(Lambda_j;S))=0.        (M46a)
+
+For alpha=-1, for example, this explicitly eliminates the first moment:
+
+    sum_j [2j+1]omega_-1(j)Lambda_j E_t(j,ell)
+      =(v*(S-1)-v^2 Lambda_ell)F_-1(t,ell).
+
+For alpha=2 the corresponding relation eliminates a second moment; for
+alpha=-3 it eliminates a third, since their leading polynomial coefficients
+are nonzero. These are independently proved finite-source relations, not
+the assumption that Delta=0. They must be applied with their exact weights;
+multiplying M46a by an arbitrary j-dependent factor is not justified.
+
+For a two-edge vertex, retain the exact product-rule cross term. Put
+
+    Gamma(f,g)(j)=a_j(f(j+1)-f(j))(g(j+1)-g(j))
+                    +c_j(f(j-1)-f(j))(g(j-1)-g(j)).
+
+Finite distributivity gives D_t(fg)=f D_t g+g D_t f+Gamma(f,g). Thus with
+f=E_t(.,ell), g=E_t(.,m), self-adjointness proves
+
+    sum_j [2j+1]omega_alpha(j)
+       *((Lambda_ell+Lambda_m+T_alpha(Lambda_j;S))
+                                E_t(j,ell)E_t(j,m)
+          -Gamma(E_t(.,ell),E_t(.,m))(j))=0.            (M46b)
+
+This is the correct relation for the two middle vertices in the Jones source.
+Omitting Gamma would incorrectly turn one-edge moment reduction into a
+two-edge theorem. Source boundary weights and Gamma are explicit and safe
+at both endpoints. Equations M46a/b supply new source identities with which
+to reduce the bounded-degree shell moments and interior terms of Delta.
+Their simultaneous combination with the actual fourteen comparison
+coefficients, and the proof of complete cancellation, remain unfinished.
+
+## M47. NEW HAND PROOF: arbitrary one-edge twist moments reduce finitely
+
+M46a only treats the unweighted moment relation. One must not multiply it
+by a j-dependent factor. Instead derive a NEW self-adjoint relation for
+each polynomial weight, as follows. This closes arbitrary one-edge moments
+for the endpoint twists rather than just the first two or three moments.
+
+Work first with an independent x and write
+
+    X=(x+x^-1-beta)/delta^2,
+    X_plus=(v^2*x+v^-2*x^-1-beta)/delta^2,
+    X_minus=(v^-2*x+v^2*x^-1-beta)/delta^2,
+    a=(v^-1*x+v*x^-1-2)/delta^2,
+    b=(v*x+v^-1*x^-1-2)/delta^2,
+    O=(x-x^-1)/delta,
+    O_plus=(v*x-v^-1*x^-1)/delta,
+    O_minus=(v^-1*x-v*x^-1)/delta.
+
+Thus X_plus-X=O_plus and X_minus-X=-O_minus. On the actual grid these
+are Lambda_{j+1}, Lambda_{j-1}, [j]^2, [j+1]^2, [2j+1], [2j+2], [2j].
+For alpha in {2,-1,-3} put sigma=(-1)^alpha and
+
+    h_plus=sigma*v^alpha*x^alpha,
+    h_minus=sigma*v^alpha*x^-alpha.
+
+For m>=1, define the divided DIFFERENCE POLYNOMIALS, without rational poles,
+
+    U_plus,m=sum_{h=0}^{m-1}X_plus^(m-1-h)*X^h,
+    U_minus,m=sum_{h=0}^{m-1}X_minus^(m-1-h)*X^h.
+
+For m=0 define both to be zero. Finite geometric factorization gives
+X_plus^m-X^m=O_plus*U_plus,m and
+X_minus^m-X^m=-O_minus*U_minus,m. Substitution into D_t from M42 yields
+
+    D_t(omega_alpha(j)*Lambda_j^m)
+      =omega_alpha(j) Q_alpha,m(Lambda_j;S),
+    Q_alpha,m(X;S)=X^m*T_alpha(X;S)
+       +(b(S-b)h_plus U_plus,m-a(S-a)h_minus U_minus,m)/O. (M47a)
+
+Although the displayed construction uses x, it defines an ordinary polynomial
+in X. Here is a proof, not a numerical observation. Its second numerator is
+a Laurent polynomial in x. Under x -> x^-1, a and b swap, h_plus and
+h_minus swap, X_plus and X_minus swap, and X is unchanged. Thus the numerator
+changes sign. Any antisymmetric Laurent polynomial is a finite linear
+combination of x^r-x^-r; each is divisible by x-x^-1. Each resulting quotient
+is symmetric and is a polynomial in x+x^-1, by the recurrence
+
+    (x^(r+1)-x^(-r-1))/(x-x^-1)
+      =(x+x^-1)*(x^r-x^-r)/(x-x^-1)
+          -(x^(r-1)-x^(-r+1))/(x-x^-1).
+
+Since x+x^-1=delta^2 X+beta, M47a is polynomial in X. Its coefficients are
+in Q(v,S); its construction introduces only nonzero scalar denominators,
+not color-dependent evaluation poles. Its degree is at most m+abs(alpha):
+the antisymmetric numerator's largest Laurent exponent is at most
+m+abs(alpha)+1, and division by x-x^-1 lowers it by one. The first term has
+the same bound from M45.
+
+The leading coefficient is actually nonzero, so the degree is exactly
+m+abs(alpha). To compute it, use the original difference expression before
+splitting out T. As x has large positive exponent, its forward coefficient
+b(S-b)/(O*O_plus) has leading constant -v/delta^2, and its backward
+coefficient a(S-a)/(O_minus*O) has leading constant -1/(v*delta^2).
+X has leading term x/delta^2, X_plus has v^2*x/delta^2, and X_minus has
+v^-2*x/delta^2. For alpha=2 only the forward h_plus term contributes the
+largest exponent. For alpha=-1 or -3 only the backward h_minus term does.
+This computes the leading X coefficients
+
+    Q_2,m:  -v^(3+2m)*delta^2,
+    Q_-1,m:  v^(-2-2m),
+    Q_-3,m:  v^(-4-2m)*delta^4.                        (M47b)
+
+Each is nonzero in Q(v), for all m>=0. This calculation is comparison of
+Laurent leading terms, not a real limit or an assumption about the sequence.
+For m=0 it recovers the leading coefficients already shown in M45.
+At j=0 the a=[j]^2 factor is zero and the canceled M47a is regular; the
+omitted backward term is respected. At j=t the b(S-b) factor is zero and
+the upper term vanishes. Thus the polynomial identity holds on the whole
+finite grid, with both endpoint conditions derived rather than guessed.
+
+Now let the actual one-edge moments be
+
+    M_r=sum_{j=0}^t [2j+1]omega_alpha(j)Lambda_j^r E_t(j,ell).
+
+Self-adjointness applied to omega_alpha*Lambda^m and E_t(.,ell) gives
+
+    Lambda_ell*M_m + sum_{h=0}^{m+abs(alpha)} q_h(S)M_h=0,
+    Q_alpha,m(X;S)=sum_h q_h(S)X^h.                    (M47c)
+
+For r>=abs(alpha), take m=r-abs(alpha) and solve this INDEPENDENTLY PROVED
+identity for its highest moment:
+
+    M_r=-(Lambda_ell*M_m+sum_{h=0}^{r-1}q_h(S)M_h)/q_r(S).
+
+The divisor q_r is one of the nonzero monomials in M47b, not a pivot whose
+nonvanishing requires searching colors. Strong induction on r proves that
+ALL moments lie in the span of M_0,...,M_(abs(alpha)-1). In particular the
+positive endpoint twist needs at most two base moments and the negative
+endpoint twist needs at most three, even for the degree-twelve shell weights.
+This is an all-color symbolic source reduction with an explicit recurrence
+for its POLYNOMIAL MOMENTS; it assumes no recurrence or vanishing of Jones
+or Delta. It does not yet identify the full operator coefficients.
+
+For a two-edge vertex the same derivation retains its exact extra term:
+
+    sum_j [2j+1]omega_alpha(j) E_t(j,ell)E_t(j,m')
+       *(Q_alpha,r(Lambda_j;S)+(Lambda_ell+Lambda_m')Lambda_j^r)
+      =sum_j [2j+1]omega_alpha(j)Lambda_j^r
+                         Gamma(E_t(.,ell),E_t(.,m'))(j).
+
+The Gamma moments need their own reductions. The one-edge span bound must
+not be used to declare those coupled moments absent. This is the remaining
+middle-vertex obstruction to applying the endpoint reduction to the entire
+Delta comparison.
+
+## M48. Exact transcription audits of the new source identities
+
+Small Fraction-arithmetic checks at v=2 and v=3/2 gave the following results:
+
+* M42a: 182 cases with t<=5, every j,k<=t, including support creation and
+  both boundary points.
+* M45 twist polynomials: 90 cases, t<=4, every j<=t, all three distinct twists.
+* M43 orthogonality/norm: 110 cases, t<=4, every pair ell,m<=t.
+* M46a: 90 one-edge finite moment identities on that range.
+* M46b: 330 two-edge identities, including their explicit Gamma cross term.
+
+The initial audit wrote (-1)**(alpha*j) with a negative integer exponent;
+Python converted this to a float, causing a spurious tiny nonzero sum. The
+audit was corrected to use the exact parity sign (-1 if alpha*j is odd,
+otherwise 1). All rerun checks used only exact Fraction operations and passed.
+No Jones color was computed. These checks audit transcription and boundaries;
+the arbitrary-color proofs are M41–M47's finite algebra and self-adjointness.
+
+## M49. NEW HAND PROOF: cleared color shift for the upper kernel moments
+
+For the upper kernel K_t(j), factorial cancellation proves on j<=t
+
+    K_{t+1}(j)/K_t(j)
+      =[t+1]^2/([t+1-j][t+j+2])
+      =[t+1]^2/(Lambda_{t+1}-Lambda_j).
+
+Use K_t(j)=0 for j>t to write the CLEARED identity on the whole new grid:
+
+    (Lambda_{t+1}-Lambda_j)K_{t+1}(j)=[t+1]^2 K_t(j),
+                       0<=j<=t+1.                    (M49a)
+
+At j=t+1 both sides are zero, but K_{t+1}(t+1) itself is nonzero. Thus the
+cleared law correctly retains the newly created upper term and must not be
+divided there. For the actual endpoint moments
+
+    M_h(t)=sum_{j=0}^t [2j+1]omega_alpha(j)K_t(j)Lambda_j^h,
+
+multiply M49a by [2j+1]omega_alpha(j)Lambda_j^h and sum the full new grid.
+The zero extension of K_t removes its last term on the right. This proves
+
+    M_{h+1}(t+1)=lambda*M_h(t+1)-A*M_h(t),
+    lambda=Lambda_{t+1}, A=[t+1]^2, h>=0.             (M49*)
+
+This is an exact color link between the DEFINING sums, independent of any
+guessed recurrence. It is particularly useful because M47 already eliminates
+the high moments within each color.
+
+## M50. NEW HAND PROOF: explicit finite color charts for endpoint transforms
+
+Put d=abs(alpha), m=t+1, lambda=Lambda_m, A=[m]^2, S_new=[m+1]^2, and write
+
+    T_alpha(X;S_new)=sum_{h=0}^d c_h X^h,
+    D_alpha=lambda+T_alpha(lambda;S_new).
+
+At the NEW color m, M46a uses the actual spectral endpoint ell=m. It gives
+lambda*M_0(m)+sum_h c_h M_h(m)=0. Iterating the cleared link M49* gives
+
+    M_h(m)=lambda^h M_0(m)
+               -A*sum_{i=0}^{h-1}lambda^(h-1-i)M_i(t).
+
+Substitute into that independently proved finite-source relation to obtain
+
+    D_alpha*M_0(m)
+      =A*sum_{i=0}^{d-1}
+             (sum_{h=i+1}^d c_h lambda^(h-1-i)) M_i(t). (M50a)
+
+We now prove the divisor nonzero, without assuming a pivot guard. Evaluate
+the twist identity at j=m, the upper endpoint of its actual new-color grid.
+Here a_m=0 and c_m=[m]^2/[2m]. Set z=v^m. Since [2m]=[m](z+z^-1),
+
+    D_alpha=[m]*([m+1]
+                   +(((-1)^alpha)*z^(-2alpha)-1)/(z+z^-1)).
+
+For our three distinct twists this simplifies exactly to
+
+    D_-1=v^-1[m]^2,
+    D_2=[m]*(v[m]+z^-3),
+    D_-3=[m]^2*(v^-1-delta*z^4).                      (M50b)
+
+For alpha=-1 use (-(z^2)-1)/(z+z^-1)=-z and
+[m+1]-z=v^-1[m]. For alpha=2 use
+(z^-4-1)/(z+z^-1)=-z^-1+z^-3 and [m+1]=v[m]+z^-1.
+For alpha=-3, factor z^6+1=(z^2+1)(z^4-z^2+1) and use
+[m+1]-z=v^-1[m], z^2-1=delta*z*[m]. These give M50b with no endpoint pole.
+
+m=t+1>=1, so [m] is nonzero. The alpha=2 factor v[m]+v^(-3m) is a Laurent
+polynomial with strictly positive coefficients, since
+[m]=v^(m-1)+v^(m-3)+...+v^(-m+1); it cannot vanish over Q(v).
+For alpha=-3 the remaining factor is
+v^-1-v^(4m+1)+v^(4m-1), whose unique highest exponent is 4m+1 with
+coefficient -1. It too is nonzero. Thus every divisor in M50a is nonzero
+at EVERY natural base color, rather than only after a numerical specialization.
+
+Define the row entries
+
+    r_i=A/D_alpha*sum_{h=i+1}^d c_h lambda^(h-1-i), i=0,...,d-1.
+
+The actual d-component color chart has row zero r. For k=1,...,d-1 its
+row is lambda^k*r minus the row with entries A*lambda^(k-1-i) for i<k
+and zero otherwise. This follows directly from M49* and M50a. Its determinant
+is A^d*c_d/D_alpha: subtract lambda times each previous original row from
+row k to obtain -A*e_(k-1); expand the resulting determinant along the
+last column. All three factors are nonzero by M45 and M50b.
+
+This gives a two-component invertible color chart for alpha=2 and a
+three-component one for alpha=-3. All entries are explicit rational functions
+of v and z=v^(t+1), with established guards. The initial actual moments at
+t=0 are M_0=1 and M_h=0 for h>0. The chart therefore propagates those
+particular source transforms for every color. It is derived from their
+finite sums; no unrelated certified recurrence is supplied as a hypothesis.
+
+## M51. NEW HAND CLOSED EVALUATION: the negative single-crossing transform
+
+For alpha=-1, d=1, c_1=v^-2 and D_-1=v^-1 A. Equation M50a therefore is
+
+    M_0(t+1)=v^-1 M_0(t),   M_0(0)=1.
+
+Induction yields the complete defining-sum identity
+
+    sum_{j=0}^t [2j+1](-1)^j v^(-j(j+1))
+                *(-1)^j[t]!^2/([t-j]![t+j+1]!)
+      =v^-t.                                         (M51*)
+
+Both signs shown are needed: one is the twist sign and the other is the
+upper-kernel sign. This evaluates an actual one-edge negative-crossing
+transform, independently of the operator Ahat. It can replace precisely
+that transform where it occurs in the boundary and endpoint reductions.
+It cannot replace the two-edge negative-middle vertex in the full source;
+that vertex still has the explicit Gamma term from M46b.
+
+## M52. Endpoint-chart transcription audit
+
+Small exact Fraction checks at v=2 and v=3/2, for t=0,...,4, verified
+150 cleared moment color links, 30 chart equations with their simplified
+nonzero divisors, and 10 evaluations M51*. The audit obtained the cubic
+coefficients of T_-3 by exact degree-three interpolation only to check the
+transcription of M45; this is not a substitute for its polynomial derivation.
+It computed no Jones colors. All tests passed.
+
+## M53. NEW HAND PROOF: negative transform at every spectral label
+
+Write F_alpha(t,l)=sum_(j=0..t) w_j*omega_alpha(j)*E_t(j,l), with
+w_j=[2j+1]. This is a defining finite sum, not the Jones sequence F from M1.
+Keep t fixed in this section, and put S=[t+1]^2.
+
+Symmetry of E and M42 give the dual identity
+
+    D_l E_t(j,l)=-Lambda_j E_t(j,l).
+
+Consequently D_l F_-1(t,l)=-sum_j w_j*omega_-1(j)*Lambda_j*E_t(j,l).
+M46a with T_-1 therefore proves
+
+    D_l F_-1(t,l)=(v^2*Lambda_l+v*(1-S))*F_-1(t,l). (M53a)
+
+Quantum integers, S, Lambda, and D are unchanged by v -> v^-1. Applying
+this field involution to the already proved twist identity for omega_-1
+gives, WITHOUT a new summation assumption,
+
+    D_l omega_1(l)=(v^2*Lambda_l+v*(1-S))*omega_1(l).
+
+At l=t, M51 gives F_-1(t,t)=v^-t. Define
+
+    C_t=(-1)^t*v^(-t*(t+2)).
+
+Then C_t*omega_1(t)=v^-t as well. The equation M53a uniquely determines a
+solution on the entire finite grid from its value at the upper endpoint:
+at l=t its a_t term vanishes, and c_t=[t]^2/[2t] is nonzero for t>=1;
+at each successive l>=1, solve for the previous value using c_l, whose
+quantum-integer factors all have positive indices. Thus descending induction
+proves the equality at every l, with no division by a_t. When t=0 the
+single defining term gives it directly. We have proved
+
+    F_-1(t,l)=C_t*omega_1(l),  0<=l<=t.              (M53*)
+
+This extends M51 from the upper spectral label to every actual label.
+
+## M54. NEW HAND PROOF: collapse the entire negative middle crossing
+
+The claim is the exact TWO-edge identity
+
+    U_-1(t;l,m):=sum_(j=0..t) w_j*omega_-1(j)*E_t(j,l)*E_t(j,m)
+       =C_t*omega_1(l)*omega_1(m)*E_t(l,m),
+                         0<=l,m<=t.                (M54*)
+
+It is not obtained by deleting M46b's Gamma term. We now prove it using a
+second, independently derived identity for the actual finite edge kernel.
+
+Let Omega(l)=omega_1(l), and conjugate the actual finite difference operator:
+
+    Dtilde f(l)=Omega(l)^-1 * D_l(Omega*f)(l).
+
+Use the Newton polynomials P_k from M41. The field involution v -> v^-1
+applied to M47's alpha=-1 polynomial calculation shows Dtilde maps a
+degree-k polynomial to a polynomial of degree at most k+1, whose leading
+coefficient for monic input is v^(2k+2). This uses the same regular endpoint
+expression and scalar denominators as M47, so introduces no grid poles.
+
+For k>=1, Dtilde P_k vanishes at l=0,...,k-2: P_k and both of its existing
+neighbor values vanish there. The distinct roots Lambda_0,...,Lambda_(k-2)
+therefore imply divisibility by P_(k-1). Degree and leading coefficient give
+
+    Dtilde P_k=A_k P_(k+1)+B_k P_k+C_k P_(k-1),
+    A_k=v^(2k+2), C_k=-v^(2k)*b_k,
+    b_k=[k]^2[t-k+1][t+k+1].                         (M54a)
+
+To obtain C_k, evaluate at l=k-1. Only the forward neighbor is nonzero.
+Relative to M42's support-creation calculation, its additional factor is
+Omega(k)/Omega(k-1)=-v^(2k). The original value there is b_k P_(k-1).
+For k=0 there is no lower term, and Dtilde P_0=v^2 P_1+v*(1-S)P_0.
+The scalar B_k need not be expanded: it contributes symmetrically below.
+At k=t the P_(t+1) term vanishes on the entire finite grid, as required.
+
+The original source coefficients satisfy H_t(k+1)*b_(k+1)=-H_t(k). Hence
+
+    H_t(k+1)*C_(k+1)=H_t(k)*A_k,  0<=k<t.          (M54b)
+
+Apply Dtilde in each variable to the proved polynomial expansion
+E_t(l,m)=sum_(k=0..t) H_t(k)*P_k(Lambda_l)*P_k(Lambda_m).
+Every B_k term is symmetric. The neighboring-degree terms match by M54b;
+the absent lower term and the zero P_(t+1) upper term retain both boundaries.
+Therefore
+
+    Dtilde_l E_t(l,m)=Dtilde_m E_t(l,m)             (M54c)
+
+on the whole grid. In particular the proposed right side
+V(l,m)=C_t*Omega(l)*Omega(m)*E_t(l,m) satisfies D_l V=D_m V.
+
+The defining sum U_-1 satisfies D_l U_-1=D_m U_-1 as well: applying either
+operator to its respective edge gives the identical factor -Lambda_j in
+each summand. Its column at m=0 is F_-1(t,l)/[t+1], because E_t(j,0)=1/[t+1].
+By M53*, this is precisely V(l,0).
+
+Finally the commutation equation propagates a column forward in m. At
+m=0 omit the nonexistent previous column; for m<t, the coefficient of
+column m+1 is a_m, with positive-index numerator and denominator factors,
+and is nonzero. Thus solve
+
+    a_m U(l,m+1)=D_l U(l,m)+(a_m+c_m)U(l,m)-c_m U(l,m-1).
+
+The same equation holds for V. Induction from their equal column zero proves
+M54* for every column. For t=0 the defining sum is 1. This completes the
+arbitrary-color hand proof with no recurrence for Jones and no assumed
+target cancellation.
+
+An exact Fraction transcription audit at v=2 and v=3/2 checked all 110
+instances with t<=4 and l,m<=t against the defining double-edge sum. Every
+case passed. The proof is the finite-grid argument above, not these samples.
+Separate exact audits on t<=5 checked 42 all-label identities M53* and
+182 conjugated-kernel commutation identities M54c, including both boundaries.
+All passed; no Jones color was computed.
+
+## M55. Apply the proved middle-crossing collapse to BOTH formulas
+
+In M22's exact four-vertex source, the j2 vertex has twist -1 and its two
+incident edges are E_t(j1,j2) and E_t(j2,j3). Its full range is 0,...,t.
+Thus M54* performs its ENTIRE sum, including both endpoints. Multiplying
+the new omega_1 factors by the original omega_2 weights gives omega_3,
+since omega_a(j)*omega_b(j)=omega_(a+b)(j) including the parity signs.
+With d_t=c_t*C_t=(-1)^t*v^(-3*t*(t+2))/[t+1], the independent source is
+
+    S(t)=d_t * sum_(a,b,c=0..t)
+          w_a*w_b*w_c*omega_3(a)*omega_3(b)*omega_-3(c)
+                    *E_t(a,b)*E_t(b,c).             (M55a)
+
+Equivalently, independently summing its two leaves gives
+
+    S(t)=d_t * sum_(b=0..t) w_b*omega_3(b)
+                           *F_3(t,b)*F_-3(t,b).     (M55b)
+
+These are exact finite-sum regroupings, not a guessed Jones recurrence. The
+F_3 and F_-3 symbols remain their independent defining edge transforms;
+M55b does not assert they are already closed rational functions.
+
+Denote the triple sum in M55a by T(t). Apply the proved source equality at
+each of the fourteen colors in M30 separately. The user's precise comparison
+is now
+
+    L(n)=d_(s+13)*T(s+13),
+    H(n)=-sum_(r=0..12) b_r(s)*d_(s+r)*T(s+r),
+    Delta(n)=d_(s+13)*T(s+13)
+                   +sum_(r=0..12) b_r(s)*d_(s+r)*T(s+r).
+
+All b_r are evaluated at the SAME base s=n-13. Each T retains its OWN full
+finite range. Performing the contraction before a shell partition is valid;
+applying M54* to a truncated j2 shell separately would not be valid without
+retaining its omitted terms. This reduction eliminates the coupled negative
+middle vertex and one complete sum. The remaining positive-three middle
+vertex, the positive/negative-three leaf transforms, and the actual fourteen
+operator coefficients still require their complete cancellation. No equality
+Delta=0 is claimed by this reduction alone.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around
@@ -1422,5 +2136,11 @@ M36 is a new hand proof of the upper-edge finite summation; M37 applies it
 to source boundaries in that comparison.
 M38–M40 extend it to all near-upper rows and prove a degree-twelve moment
 bound for the actual order-thirteen moving vertex shells.
+M41–M46 derive the edge difference equation, exact orthogonality, and the
+actual one- and two-edge twisted moment relations for the remaining cancellation.
+M47 proves arbitrary one-edge moment reduction with nonzero leading coefficients;
+M48 records exact transcription audits, including their corrected parity handling.
+M49–M51 derive the actual endpoint color charts and the closed negative
+single-crossing transform from those finite-source identities.
 The operator-specific cancellation remains open. No new kernel build has
 been claimed.

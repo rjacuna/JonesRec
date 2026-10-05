@@ -11182,3 +11182,50 @@ arbitrary-index proof and computes no Jones colors. No Lean build, Sage job,
 finite-field computation, or subagent was used. The whole interior-plus-boundary
 cancellation remains unfinished; the goal stays active. Latest guarded CAS
 family footprint approximately652MB, zero swap growth, no zero result observed.
+
+## 2026-10-05: Hand proof eliminates the full negative middle crossing
+
+Manual M41–M47 derive the Newton-polynomial edge kernel, its independent
+finite-grid difference eigenidentity, exact weighted orthogonality (including
+the norm), twist polynomial identities, and reductions of all one-edge moments
+to finitely many base moments. The two-edge product rule explicitly retains
+Gamma; it is never silently removed. M49–M51 derive cleared upper-kernel color
+links, invertible two/three-component endpoint charts with all-color divisor
+guards, and the closed negative single-crossing upper transform v^-t.
+
+The important new step toward the complete source comparison is M53–M55.
+The negative single-crossing transform is evaluated at every spectral label:
+F_-1(t,l)=C_t*omega_1(l), C_t=(-1)^t*v^(-t*(t+2)). Duality and a descending
+finite-grid induction prove this from the upper transform. Conjugating the
+edge difference operator by omega_1 gives a three-term Newton-basis action.
+Its off-diagonal coefficients match the actual H_t weights, proving an exact
+two-variable commutation identity. Column induction, with nonzero coefficients
+at every required step, then proves the FULL negative two-edge contraction
+
+  sum_j [2j+1]*omega_-1(j)*E_t(j,l)*E_t(j,m)
+    =C_t*omega_1(l)*omega_1(m)*E_t(l,m).
+
+This resolves the negative coupled middle vertex without dropping Gamma or
+assuming any Jones recurrence. The actual four-vertex source now becomes
+
+  S(t)=(-1)^t*v^(-3*t*(t+2))/[t+1]
+       *sum_(b=0..t) [2b+1]*omega_3(b)*F_3(t,b)*F_-3(t,b),
+
+where both F transforms retain their independent defining finite sums. M55
+substitutes this exact source into L and H separately, with the original
+fixed-base coefficients b_r(s) and each source's full color domain. The
+contraction must precede shell partitioning; its full-sum identity cannot
+be used on an isolated truncated shell without corrections.
+
+Small exact Fraction audits at v=2 and3/2 verified150 cleared color links,
+30 chart equations,10 closed upper transforms,110 full middle contractions,
+42 all-label negative transforms and182 conjugated-kernel commutations.
+They check transcription and boundaries, not the arbitrary-color proof;
+no Jones color was computed. No new Lean, Sage, finite-field job, or agent
+was launched. At the authoritative process check PID85027 was running at
+1h30m under the original memory guardian, with no returned CAS zero result.
+
+The full equality L-H=0 remains unproved. The positive-three middle vertex,
+its leaf transforms and the fourteen raw operator coefficients still need
+their complete joint cancellation. This is a solver proof checkpoint only;
+no Lean or solver maturity version was increased.
