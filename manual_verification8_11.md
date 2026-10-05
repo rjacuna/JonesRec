@@ -5640,6 +5640,65 @@ exact checks of the three Kronecker inverses and the full42-coordinate
 inverse at two rational parameter triples pass. No raw target vanishing
 was assumed or tested by these inverse checks.
 
+## M126. A compact exact representation of the second-label matrix
+
+For the next coefficient calculation use C42(H)=(1-qH)^2*M42(H).
+There are THREE possible finite poles, not just the two inherited from
+the interior h chart:
+
+    N, L2=1/(q^2*N), L1=1/(q*N).
+
+The first two come from Pminus. The third is present in the retained
+upper-edge contribution, because ctop(H) contains1/(1-qNH). It is in
+the last two columns only. Omitting this pole would lose part of the
+actual formula difference. All three roots are distinct after N=q^s,
+s>=0, and L1 and L2 are outside the supported h interval.
+
+Each pole is at most simple. To see this directly, the assembly in M121
+is LINEAR in the two coefficients A,B of the h pencil. Its other factors
+are polynomial in H except for ctop(H), whose only denominator is L1.
+The denominator of A and B, after clearing(1-qH)^2, is
+(H-N)*(1-q^2*N*H); it has distinct simple roots. At N and L2 the
+top compression is regular; at L1 the pencil is regular. Hence these
+factors do not produce any repeated pole.
+
+The polynomial part has degree at most4. Indeed the cleared pencil
+grows at most as H^2. The first-label chart's polynomial/residue matrices
+grow at most linearly in H, so the36 core grows at most as H^3. For the
+four-double block, multiplying its defining row D_j(qH) adds at most one
+degree, and extracting its coefficients with M120's unit pivots adds
+at most one more. Thus this block grows at most as H^4. The last two
+columns and the two-by-two edge block have no greater growth. Subtracting
+simple principal parts does not increase this degree bound.
+
+This supplies an exact, fixed-size reconstruction over Q(q,N): compute
+the THREE principal coefficient matrices directly, subtract them, and
+evaluate the polynomial remainder at H=-1,-2,-3,-4,-5. The degree-four
+Lagrange formula then gives its five coefficient matrices. Here q and N
+remain indeterminates; this is not specialization of q or finite-field
+reconstruction. Its correctness is the proved pole/degree bound.
+
+For the N residue substitute into the cleared pencil the leaf matrix
+[[q^2*N^2/(1-q^2*N^2),N/(1-q^2*N^2)],[0,0]]. For the L2 residue use
+the leaf matrix [[-q^2*N*L2^2/(L2-N),-N*L2/(L2-N)],[0,0]]. Run the
+same linear assembly, with zero standalone edge block, at the respective
+root. For the L1 residue only the upper-edge compression survives:
+replace(ctop,lambda(N)*ctop,1) by
+
+    q^2*N^2/(1-qN)*(1,lambda(N),0)
+
+at H=L1, retaining the same outside-leaf factors. Set all but the last
+two columns to zero. This proves the explicit residue recipes.
+
+moment_h_parts implements this formula. The helper assembly is shared
+with the actual source closure, and h_cleared_pencil explicitly cancels
+its removable H=0 singularity. Exact reconstruction checks at H=0,2/3,5/7
+for two independent rational(q,N) pairs pass. In those checks the degree4
+coefficient vanishes and only four entries have degree3; the rigorous
+bound used by the reconstruction remains4, so it does not depend on that
+observation. The L1 residue is nonzero in both checks. No raw-operator
+cancellation has yet been checked by this representation change.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

@@ -11676,3 +11676,11 @@ s=0..2; the general first-label audit includes order13. No new Lean,
 Jones-color kernel verification, finite-field work or maturity bump. The
 original guarded Mathematica job remains live with no result, about801 MB
 physical footprint and no additional swap at the latest check.
+
+M126 gives a fixed-size characteristic-zero representation of the second
+label matrix: three explicit simple principal parts and a polynomial part
+of degree at most4, recovered by exact Lagrange interpolation in the dummy
+label variable H while q,N remain symbolic. The third pole, H=1/(qN),
+comes from the retained top contribution and must not be omitted. Six
+small exact reconstruction checks and the source/inverse audits pass.
+This does not yet evaluate the raw target or prove L-H_rec=0.

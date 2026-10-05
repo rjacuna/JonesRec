@@ -280,10 +280,10 @@ def compress_spectral_top(q,N,H,row):
             for beta in range(2)]
 
 
-def moment_h_closure(q,N,H):
-    """Exact 42-state h action for forty k moments and two supported tops."""
-    A=spectral_source_label(q,N,0,H,'h')
-    B=matadd(spectral_source_label(q,N,1,H,'h'),scale_matrix(-1,A))
+def _moment_h_from_pencil(q,N,H,A,B,edge_matrix,compress=None):
+    """Linear assembly; also used on principal parts of the h chart."""
+    if compress is None:
+        compress=lambda row: compress_spectral_top(q,N,H,row)
     parts=chart_parts(q,N,H)
     out=[]
     # Constant k weights: remove the only K-linear term, retaining its top.
@@ -292,7 +292,7 @@ def moment_h_closure(q,N,H):
         constant=add(A[j],scale(-1,delta['constant']))
         n=scale(-1,delta['poles'][('minus',0)])
         l=scale(-1,delta['poles'][('plus',2)])
-        edge=compress_spectral_top(q,N,H,scale((1-N)**2/N,v))
+        edge=compress(scale((1-N)**2/N,v))
         out.append(constant+n+l+[0]*4+edge)
     # Simple poles multiply by K using K/(1-K/R)=R/(1-K/R)-R.
     for pole_kind,R in (('n',N),('l',1/(q*q*N))):
@@ -308,12 +308,81 @@ def moment_h_closure(q,N,H):
         highest=rowmul(row,at_n)
         lower=scale(-N,rowmul(row,B))
         out.append(zeros()+lower+zeros()+double_coefficients(q,N,H,highest)+[0]*2)
-    denom=(1-q*H)**2
-    edge_matrix=[[q*q*H*H/denom,H/denom],
-                 [0,(1-H/N)*(1-q*q*N*H)/denom]]
     for row in edge_matrix:
         out.append([0]*40+row)
     return out
+
+
+def h_middle(q,N,K,H):
+    return [[(1-H)*(1-q*H),-q*H,0],
+            [H*(1-q*H)*(1-q*K)/q,1+H-q*H*K,-q*H],
+            [0,0,(1-H/N)*(1-q*q*N*H)]]
+
+
+def h_cleared_pencil(q,N,H,leaf=None):
+    """A+KB=(1-qH)^2 M_h(K,H), including its regular value at H=0."""
+    if leaf is None:
+        J=(H-N)*(1-q*q*N*H)
+        leaf=[[-q*q*N*H*H/J,-N*H/J],[0,1]]
+    A=tensor(eye(2),h_middle(q,N,0,H),leaf)
+    B=matadd(tensor(eye(2),h_middle(q,N,1,H),leaf),scale_matrix(-1,A))
+    return A,B
+
+
+def moment_h_cleared(q,N,H):
+    A,B=h_cleared_pencil(q,N,H)
+    edge=[[q*q*H*H,H],[0,(1-H/N)*(1-q*q*N*H)]]
+    return _moment_h_from_pencil(q,N,H,A,B,edge)
+
+
+def moment_h_closure(q,N,H):
+    """Exact 42-state h action, with the removable H=0 poles canceled."""
+    return scale_matrix(1/(1-q*H)**2,moment_h_cleared(q,N,H))
+
+
+def moment_h_parts(q,N):
+    """Degree-four polynomial and three simple poles of (1-qH)^2 M42.
+
+    Lagrange interpolation is over Q(q,N), in the single dummy variable H.
+    Five evaluations suffice by the independently derived degree bound.
+    No q or N specialization, prime, or guessed degree is needed.
+    """
+    a=q*q*N
+    roots={'n':N,'l2':1/a,'l1':1/(q*N)}
+    residues={}
+    for key in ('n','l2'):
+        H=roots[key]
+        leaf=([[q*q*N*N/(1-a*N),N/(1-a*N)],[0,0]] if key=='n' else
+              [[-q*q*N*H*H/(H-N),-N*H/(H-N)],[0,0]])
+        A,B=h_cleared_pencil(q,N,H,leaf)
+        residues[key]=_moment_h_from_pencil(q,N,H,A,B,[[0,0],[0,0]])
+    H=roots['l1']
+    A,B=h_cleared_pencil(q,N,H)
+    ct=q*q*N*N/(1-q*N)
+    def compress_residue(row):
+        return [sum((row[(alpha*3+i)*2+beta]*left*middle
+                     for alpha,left in enumerate((-a,1))
+                     for i,middle in enumerate((ct,ct*spectral_lambda(q,N),0))),0)
+                for beta in range(2)]
+    edge_residue=_moment_h_from_pencil(q,N,H,A,B,[[0,0],[0,0]],compress_residue)
+    residues['l1']=[[0]*40+row[40:42] for row in edge_residue]
+    polynomial=[[[0]*42 for _ in range(42)] for _ in range(5)]
+    nodes=[-q**0*i for i in range(1,6)]
+    for i,H in enumerate(nodes):
+        value=moment_h_cleared(q,N,H)
+        for key,R in roots.items():
+            value=matadd(value,scale_matrix(-1/(1-H/R),residues[key]))
+        basis=[q**0]
+        for j,node in enumerate(nodes):
+            if i==j: continue
+            nxt=[0]*(len(basis)+1)
+            for k,c in enumerate(basis):
+                nxt[k]+=-node*c/(H-node)
+                nxt[k+1]+=c/(H-node)
+            basis=nxt
+        for k,c in enumerate(basis):
+            polynomial[k]=matadd(polynomial[k],scale_matrix(c,value))
+    return dict(poly=polynomial,poles=residues,roots=roots)
 
 
 def actual_moments(v,s,h,source):
@@ -678,7 +747,18 @@ def audit():
     counts=dict(chart_decompositions=0,profile_partial_fractions=0,target_partial_fractions=0,
                 whole_target_reductions=0,highest_pole_bindings=0,closed_source_coordinates=0,
                 spectral_color_coordinates=0,right_strip_bindings=0,corner_bindings=0,
-                top_strip_bindings=0,top_strip_reductions=0,block_inverse_coordinates=0)
+                top_strip_bindings=0,top_strip_reductions=0,block_inverse_coordinates=0,
+                second_chart_partial_fraction_coordinates=0)
+    for q,N in ((F(1,4),F(1,16)),(F(4,9),F(16,81))):
+        parts=moment_h_parts(q,N)
+        for H in (0,F(2,3),F(5,7)):
+            reconstructed=scale_matrix(0,eye(42))
+            for row in reversed(parts['poly']):
+                reconstructed=matadd(scale_matrix(H,reconstructed),row)
+            for key,R in parts['roots'].items():
+                reconstructed=matadd(reconstructed,scale_matrix(1/(1-H/R),parts['poles'][key]))
+            assert reconstructed == moment_h_cleared(q,N,H)
+            counts['second_chart_partial_fraction_coordinates']+=42*42
     for q,N,H in ((F(1,4),F(1,16),F(2,3)),(F(4,9),F(16,81),F(3,5))):
         for K in (0,N,1/(q*q*N)):
             assert matrix_product(spectral_h_inverse(q,N,K,H),
