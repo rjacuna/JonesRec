@@ -11764,3 +11764,17 @@ small-order reconstructions match the previous committed implementation
 exactly; eight mismatched-parameter contexts are rejected. This removes
 repeated coefficient work but is not a new annihilation result. The actual
 target job remains queued and the original Mathematica job is unchanged.
+
+Scope correction,2026-10-05: the user required the actual Ahat coefficients
+and actual symbolic Jones source, and rejected further generic work in
+place of their cancellation. Both old jobs are now stopped: Mathematica
+41701 exited130; the queued rational pilot63863 exited143 without running.
+M139 records the explicit thirteen-seed H, the Lean source L, and the exact
+induction step using the stored coefficient polynomials. The replacement
+entry point certificate_811_explicit_mathematica.py runs under memory_guard,
+loads all fourteen actual coefficients, keeps q,z=q^s,H=q^h symbolic,
+and computes the complete M124 interior and boundary rows in Mathematica.
+The thirteen seed equalities remain the user's allowed assumption. No
+finite-color check, numerical pilot, or generic coefficient family is a
+substitute for the required cancellation. This run has651826 arithmetic
+nodes and saves coefficients individually; it is not yet an Ann proof.

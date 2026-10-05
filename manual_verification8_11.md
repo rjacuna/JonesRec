@@ -13,7 +13,7 @@ assuming that the reconstructed operator annihilates Jones.
 No new Lean proof, finite-field experiment, or Jones-color verification is
 being run. Existing correctness of the Jones source is used.
 
-**Current conclusion (2026-10-05, through M138): L=H_rec is NOT proved.**
+**Current conclusion (2026-10-05, through M139): L=H_rec is NOT proved.**
 The remaining central step is the PARTICULAR stored operator's coefficient
 cancellation over Q(q,N), with N=q^s. The manual reductions below turn it
 into explicit single-sum and endpoint identities; none sets that error to
@@ -36,10 +36,11 @@ The current route, in dependency order, is:
 For the user's formula comparison, start with M90–M93, then M123–M124.
 The final required identity is M136d with the enlarged primitive M137b.
 A successful rational(q,N) pilot alone would not prove it over Q(q,N).
-The unbounded Mathematica job remains running; the focused coefficient
-calculation is queued on the same repository guard. Its actual result,
-the all-parameter identity, and any certificate-specific denominator guards
-must all be distinguished from the source derivations already completed.
+The old unbounded Mathematica job and the queued rational-parameter pilot
+were both stopped at the user's explicit instruction. The replacement
+M139 computation supplies the ACTUAL stored coefficients to Mathematica
+and keeps all parameters symbolic. Its result, the final cancellation,
+and any certificate-specific denominator guards remain distinct obligations.
 
 Earlier routes are retained as derivation history: M14–M28 use sixteen
 channel states and recover lower-face corrections from Lean; M53–M64
@@ -6612,6 +6613,77 @@ The three complete H reconstructions at orders0,1,2 also matched exactly.
 These checks took less than a second each and did not evaluate the raw knot
 operator or claim its cancellation. The original guarded Mathematica job
 remains running; the revised exact target job is still queued, unstarted.
+
+## M139. Correct the scope: the explicit H, actual Ahat, and Lean source L
+
+On2026-10-05 the user explicitly rejected further generic reductions in
+place of computing the requested identity. The previous hand work left b_r
+as parameters too long. Applicability to the stored operator is not the
+same as proving its actual coefficient cancellation. The former unbounded
+Mathematica job was terminated (session41701, exit130); the queued rational
+pilot was cancelled before execution (session63863, exit143). Neither
+returned an annihilation proof.
+
+The replacement calculation uses precisely these inputs:
+
+* Ahat: the M1 raw operator, SHA256
+  519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41.
+  Its fourteen factored coefficient formulas have the exact-expansion
+  receipts in out/qholo/811_direct_symbolic/factored_coefficients.json.
+* Seeds: the thirteen explicit Laurent polynomials J(1),...,J(13) from
+  out/ladder/8_11_cjones.json. Their equality to the corresponding Jones
+  source values is the user's permitted seed assumption; no color check
+  is being substituted for the all-index proof.
+* L(n): ChannelNetwork811.channelSource, identified with the braid-defined
+  Jones sequence by ChannelNetwork811.jones_channel_source. Its exact CAS
+  transcription is sourceExpression[v,n], with q=v^-2 and L(n)=J(n+1).
+
+Write j_i(q) for the supplied polynomial J(i+1). The job defines the
+ACTUAL recursively generated function, with no free coefficient parameters:
+
+    H(i)=j_i(v^-2), 0<=i<13,
+    H(n)=-sum_(r=0..12) a_r(v^-2,v^(-2(n-13)))*H(n-13+r)
+                            /a_13(v^-2,v^(-2(n-13))), n>=13.
+
+The induction-step expression being computed is
+
+    E_s=sum_(r=0..13) a_r(v^-2,v^-2s)*L(s+r).
+
+It is used for the precise comparison as follows. If H(i)=L(i) for i<n,
+subtract the displayed definition of H(n) from L(n). Multiplication by
+the nonzero a_13(v^-2,v^(-2(n-13))) gives E_(n-13), with the ACTUAL
+coefficients. Thus proving E_s=0 from the explicit source establishes
+L(n)=H(n) by strong induction and the thirteen supplied initial equalities.
+This is not a supplied recurrence for a residual, and E_s=0 is not assumed.
+
+The entry point is aj/bench/certificate_811_explicit_mathematica.py. It
+compiles the existing M124 arithmetic into a shared Wolfram expression
+program. It performs no numerical parameter specialization. Mathematica
+loads the fourteen actual coefficient polynomials BEFORE executing that
+program. The compiler's symbols for them refer to those concrete formulas,
+not to unassigned coefficients. The emitted program also contains the
+explicit H definition and the original source L definition above.
+
+The first output is the ACTUAL pair (T_s(H),B_s) in
+
+    E_s=sum_(h=0..s-1) T_s(q^h)*Psi(s,h)
+                         +(T_s(q^s)+B_s)*Psi(s,s).
+
+Here B_s is only the moving-domain row; T_s(q^s) must still be added at
+the top. All forty-two interior and forty-two boundary coefficients are
+combined exactly by Mathematica and saved individually. The uncombined
+rows are saved first. Their being computed does not mean they vanish:
+the remaining finite-difference certificate must cancel the actual sum
+and its endpoint. No generic rank experiment or rational-parameter pilot
+is part of this run.
+
+The generated input has651826 shared arithmetic nodes. The default
+repository memory guard covers BOTH generation and the Wolfram process.
+out/qholo/811_explicit_comparison/inputs.json pins its operator, seeds,
+source theorem file, compiler and arithmetic-producer hashes. Outputs and
+checkpoints are in that same directory. The execution log is
+out/qholo/811_direct_symbolic/explicit_mathematica.log. Ann and L=H remain
+unproved until the subsequent exact cancellation has actually passed.
 
 ## CAS record and checks to preserve
 
