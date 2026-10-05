@@ -2082,6 +2082,145 @@ vertex, the positive/negative-three leaf transforms, and the actual fourteen
 operator coefficients still require their complete cancellation. No equality
 Delta=0 is claimed by this reduction alone.
 
+## M56. The reduced source has two edges and three channel sums
+
+Expand BOTH edge kernels in M55a by M41, then perform the three independent
+finite vertex sums. The result is an exact two-edge channel formula
+
+    S(t)=d_t sum_(k,h=0..t) H_t(k)*H_t(h)
+                  *Z_3(t,k)*Z_3(t,k,h)*Z_-3(t,h),     (M56*)
+    d_t=(-1)^t*v^(-3*t*(t+2))/[t+1].
+
+The Z definitions are precisely those of M6, with incident label lists
+(k), (k,h), and (h). Indeed P_k(Lambda_j)=[j+k]!rf(j-k), including its
+zero support, so each expanded vertex sum is its stated Z. No extra factors
+of [t+1] enter this regrouping. The original four-vertex source had three
+edge sums and four vertex sums; this has two and three respectively.
+
+Every term in the expanded five-index formula is explicitly
+
+    d_t*H_t(k)*H_t(h)
+       *t_3((k),a)*t_3((k,h),b)*t_-3((h),c),
+
+on 0<=k,h,a,b,c<=t, with a>=k, b>=max(k,h), c>=h imposed by zero support.
+This is the independent symbolic source, not a recurrence-defined sequence.
+It is proper to use M56* at each of the fourteen colors in L-H, because
+M54 performed a complete finite sum before this new domain decomposition.
+
+## M57. Exact color shifts for the reduced comparison
+
+For k,h<=s and r>=0, the color-dependent factor of M56* satisfies
+
+    d_(s+r)*H_(s+r)(k)*H_(s+r)(h)
+        =d_s*H_s(k)*H_s(h)*rho_r(s;k,h),
+
+    rho_r=(-1)^r*v^(-3*r*(2*s+r+2))*[s+1]/[s+r+1]
+       *product_(u=1..r)
+           ([s+u-k]*[s+u-h]/([s+u+k+1]*[s+u+h+1])). (M57a)
+
+This follows by dividing the positive-index factorial expressions:
+d_(s+r)/d_s has exactly the displayed sign, v power and quantum-integer
+ratio; each H ratio is product [s+u-k]/[s+u+k+1]. All divided indices
+are positive. Empty products give rho_0=1. No vertex label occurs in rho.
+
+For each of the three vertices i, let alpha_i=(3,3,-3),
+I_i=((k),(k,h),(h)), z_i=Z_(alpha_i)(s,I_i), and
+tau_i=t_(alpha_i)(I_i,s+1). For common edge labels k,h<=s, tau_i is nonzero:
+every factorial and inverse-factorial index is supported and [2s+3] is nonzero.
+The source summand's exact vertex shift ratio is
+
+    eta_alpha(I,j)=t_alpha(I,j+1)/t_alpha(I,j)
+      =(-1)^alpha*v^(2*alpha*(j+1))*[2j+3]/[2j+1]
+                         *product_(k in I) [j+k+1]/[j+1-k].
+
+Only j>=s+1 is used below, so every divided index is positive. Define the
+explicit SHORT scalar sums
+
+    beta_(i,r)=sum_(u=0..r-1)
+                     product_(p=0..u-1) eta_(alpha_i)(I_i,s+1+p),
+    beta_(i,0)=0.
+
+They have at most thirteen terms for this operator. Finite splitting gives
+
+    Z_(alpha_i)(s+r,I_i)=z_i+tau_i*beta_(i,r).       (M57b)
+
+No large symbolic sum is being claimed zero by these shift rules. They put
+the largest-color and every lower-color formula into the SAME actual source
+states, with only short rational products left in their coefficients.
+
+## M58. Eight exact common-domain states for L-H
+
+For epsilon in {0,1}^3 put
+
+    Xtilde_epsilon=product_(i=1..3)
+                         (tau_i if epsilon_i=1, otherwise z_i),
+    Wtilde_s(k,h)=d_s*H_s(k)*H_s(h).
+
+M57, finite distributivity, and b_13=1 give the exact common-square
+contribution to the user's comparison:
+
+    sum_(k,h=0..s) Wtilde_s(k,h)
+                    *sum_epsilon Ctilde_epsilon(s;k,h)*Xtilde_epsilon,
+
+    Ctilde_epsilon=
+       rho_13*product_(i:epsilon_i=1) beta_(i,13)
+       +sum_(r=0..12) b_r(s)*rho_r
+                              *product_(i:epsilon_i=1) beta_(i,r). (M58*)
+
+The empty beta product is 1. Thus the r=0 term contributes b_0 only to
+epsilon=000, because beta_(i,0)=0 on every selected tau factor. The signs
+are plus in the difference L-H, and all b_r retain the SAME base s. The
+rho factors must not be replaced with M14's former three-edge ratio.
+
+This is an exact reduction from sixteen to eight common interior states.
+It does NOT imply the eight scalar coefficients vanish individually; the
+actual finite source relations and their boundary contributions must still
+cancel the full expression. The raw operator is unchanged.
+
+## M59. Two complete outer regions, with short supported channels
+
+At color t=s+r, split the edge-label square disjointly as
+
+    common: 0<=k,h<=s,
+    region 1: s<k<=t, 0<=h<=t,
+    region 2: 0<=k<=s, s<h<=t.
+
+Let Vtilde_i(s,r) be the sum of the ACTUAL M56* summand over region i,
+including d_t. Define both Vtilde_i(s,0)=0. The complete difference, including
+all domains of both formulas, is now exactly
+
+    Delta(n)=sum_(k,h=0..s) Wtilde_s(k,h)
+                            *sum_epsilon Ctilde_epsilon*Xtilde_epsilon
+       +Vtilde_1(s,13)+Vtilde_2(s,13)
+       +sum_(r=1..12) b_r(s)*(Vtilde_1(s,r)+Vtilde_2(s,r)). (M59*)
+
+In region 1, Z_3(t,k) and Z_3(t,k,h) start at k and max(k,h), respectively,
+and therefore have at most r<=13 supported terms each. The remaining
+Z_-3(t,h) keeps its full defining range. In region 2, Z_3(t,k,h) and
+Z_-3(t,h) likewise have at most thirteen terms, while Z_3(t,k) keeps its
+full range. No zero H_s outside its support was divided out. Their actual
+H_t factors have supported factorial indices and must be used directly.
+
+For reference, the short two-incident channel is explicitly
+
+    Z_alpha(t,k,h)=sum_(j=max(k,h)..t)
+         omega_alpha(j)*[2j+1]
+                *[j+k]!*[j+h]!/([j-k]!*[j-h]!),
+
+and the analogous one-incident sum has just its respective single factorial
+ratio. Thus M59* leaves eight common interior states and two boundary regions,
+with two short channels on each boundary term. Both original formulas are
+covered at every s>=0. The remaining obligation is the complete cancellation
+of THIS explicit expression using the actual raw coefficients, not a sample
+test or a separately assumed Jones recurrence.
+
+Small exact Fraction audits at v=2 and v=3/2, with s,r=0,...,3 and every
+k,h<=s, checked 240 identities M57a and 720 vertex-shift identities M57b
+against their direct factorial products and finite vertex sums. All passed,
+including r=0. No Jones color or total operator residual was evaluated.
+The all-index derivation remains the finite regrouping and product algebra
+above. A complete arbitrary-index cancellation certificate is still needed.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

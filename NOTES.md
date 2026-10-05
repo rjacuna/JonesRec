@@ -11229,3 +11229,36 @@ The full equality L-H=0 remains unproved. The positive-three middle vertex,
 its leaf transforms and the fourteen raw operator coefficients still need
 their complete joint cancellation. This is a solver proof checkpoint only;
 no Lean or solver maturity version was increased.
+
+## 2026-10-05: Reduce the full comparison to eight states and two outer regions
+
+The previous goal turn made mathematical progress: M54 proved the entire
+negative middle contraction and committed its hand derivation. Following it,
+M56 regroups the independent source into the exact two-edge/three-channel form
+
+  S(t)=d_t sum_(k,h=0..t) H_t(k)*H_t(h)
+                     *Z_3(t,k)*Z_3(t,k,h)*Z_-3(t,h),
+  d_t=(-1)^t*v^(-3*t*(t+2))/[t+1].
+
+M57 derives its explicit color ratio rho_r, depending only on k,h and the
+base s, and the three short vertex tail sums beta_(i,r). All denominators
+have positive quantum-integer indices on the stated domain. M58 distributes
+these three channel shifts into EIGHT common actual source states; its exact
+coefficients contain rho_13 and the twelve lower shifts with the fixed-base
+b_r(s). No individual coefficient is asserted zero. M59 retains the complete
+two-region disjoint outer decomposition of BOTH L and H. On each region two
+of the three channels have at most13 supported terms; the other channel keeps
+its actual full range. No unsupported old-color H factor is divided out.
+
+This removes one edge and one vertex from the original seven-index expression,
+and replaces16 common states/3 outer regions with8 common states/2 regions.
+It is a structural reduction of the actual target L-H, rather than a theorem
+conditional on its vanishing. The raw operator remains unchanged. Exact small
+Fraction checks audited240 color-product identities and720 vertex shifts; no
+Jones colors, Lean builds, Sage jobs, or finite-field computations were run.
+
+The complete cancellation of the eight-state expression plus its boundaries
+against the stored fourteen coefficients remains unfinished. The existing
+Mathematica PID85027 was authoritatively live at1h39m under the unchanged
+memory watchdog. Its seven-index target has not returned a zero result and
+was not restarted. No maturity/version bump is warranted.
