@@ -4,6 +4,12 @@ Started 2026-10-05. This is the persistent derivation record, intended to
 support the eventual Lean proof. Stable labels below distinguish elementary
 identities from the operator-specific cancellation that is still open.
 No recurrence for the Jones sequence is assumed in this derivation.
+Terminology for the resumed task: M30–M89 use H(n) for the ONE-STEP
+predictor whose inputs are actual S values. The user's recursively generated
+H, using only thirteen initial S values, is defined separately in M90.
+M91–M93 give its exact unfolding and relate its error to that one-step
+difference. This distinction is about the definitions, not an extra premise
+assuming that the reconstructed operator annihilates Jones.
 No new Lean proof, finite-field experiment, or Jones-color verification is
 being run. Existing correctness of the Jones source is used.
 
@@ -3626,6 +3632,594 @@ The third diagonal coefficient is just T(K)*T(H), and the other entries
 match directly. This proves full matrix compatibility without assuming
 the three source components are independent. It is a local channel
 identity; no bound on the Jones recurrence order is inferred from its size.
+
+## M90. The genuine recursive H from thirteen initial values
+
+The user resumes on2026-10-05 at06:13:04UTC with a120-minute hand-proof
+interval, asks for project-history review first, and proposes unfolding the
+recursive H. The requested review pause is08:13:04UTC.
+
+For this part write H_rec for that actual recursive sequence, and U(n) for
+the expression previously called H(n) in M30–M89. Use the same stored
+indexing S(n)=J(n+1). For r<13 let b_r(s)=a_r(s)/a_13(s), as before.
+Define WITHOUT an annihilation premise
+
+    H_rec(i)=S(i),                         0<=i<13,
+    H_rec(n)=-sum_(r=0..12) b_r(n-13)*H_rec(n-13+r), n>=13. (M90a)
+
+All recursive arguments are strictly smaller than n; strong recursion on
+Nat therefore defines one unique sequence. Every required a_13(s) is
+nonzero by M3. Its only source inputs are S(0),...,S(12), i.e. the first
+thirteen dimension-indexed colored Jones values J(1),...,J(13).
+The old one-step predictor is instead
+
+    U(n)=-sum_(r=0..12)b_r(n-13)*S(n-13+r).
+
+H_rec and U need not be equal before S=H_rec is proved. The old discrepancy
+Delta(n)=S(n)-U(n) is the explicitly reduced expression in M86. The
+new GLOBAL error is D(n)=S(n)-H_rec(n). These symbols must not be conflated.
+The raw operator annihilates H_rec by its defining recursion. This says
+nothing yet about its annihilation of the independently defined S.
+
+## M91. Fully unfold H_rec as paths or a companion-matrix product
+
+For n>=13 and a jump d in {1,...,13}, put
+
+    c(n,d)=-b_(13-d)(n-13).
+
+A seed path is n=n_0>n_1>...>n_l=i, with jumps1..13, all nonterminal
+nodes at least13, and terminal i<13. Its weight is
+product_(j=0..l-1)c(n_j,n_j-n_(j+1)). For n<13 take the single length-zero
+path to i=n with weight1. Strict descent makes every path finite; its
+length is at most n-12 when n>=13. Repeated substitution, or strong
+induction grouping paths by their first jump, proves the explicit formula
+
+    H_rec(n)=sum_(i=0..12) S(i)
+                   *sum_(seed paths n to i) weight(path).             (M91a)
+
+This expression uses only the thirteen seeds and the stored coefficients.
+It is not the fourteen-source formula of M30. Fully enumerating paths
+duplicates subproblems; memoized evaluation of M90 uses thirteen products
+and additions per new index, counted as field operations. Coefficient
+evaluation and growth of rational-function sizes are separate costs.
+
+For a compact exact unfolding, form the13 by13 row-shift matrix C(s):
+C(s)[j,j+1]=1 for j<12, C(s)[12,r]=-b_r(s), and all other entries zero.
+With column V_H(s)=(H_rec(s),...,H_rec(s+12)), the definition gives
+
+    V_H(s+1)=C(s)*V_H(s),
+    Phi(0)=I, Phi(t+1)=C(t)*Phi(t),
+    H_rec(n)=e_12^T*Phi(n-12)*(S(0),...,S(12))^T, n>=12. (M91b)
+
+The ordered product is Phi(t)=C(t-1)*...*C(0), not the reverse order.
+For n<12 use the stated seeds. The recurrence proof of M91b is just the
+shift of the first twelve coordinates and the explicit final row.
+This is a fixed-size matrix product for the desired recursive algorithm.
+
+The existing Lean Casoratian.fundState/fundSeq constructs solutions from
+coordinate-basis initial vectors, and fundSeq_rec verifies their defining
+recurrence at each nonzero leading coefficient. It is an existing generic
+foundation for M91b; it does not bind this fundamental system to S or prove
+the actual all-index equality S=H_rec.
+
+## M92. Exact unrolling of the GLOBAL error, with no source recurrence premise
+
+Direct subtraction of M90 from the definition of Delta gives
+
+    D(i)=0 for i<13,
+    D(n)=Delta(n)-sum_(r=0..12)b_r(n-13)*D(n-13+r), n>=13. (M92a)
+
+This is an inhomogeneous identity DERIVED from the two definitions, not a
+supplied or guessed recurrence for a residual. Its forcing Delta is still
+the independent finite-source expression that needs to be proved zero.
+
+For13<=m<=n let K(n,m) be the sum of weights of all descending jump paths
+from n to m, with the same c as M91. Include the length-zero path when
+n=m, so K(n,n)=1. Unfolding M92 by grouping first jumps proves
+
+    D(n)=sum_(m=13..n) K(n,m)*Delta(m).                 (M92b)
+
+For n<13 its empty sum is0. The companion-state version is equally explicit:
+
+    E(s)=(D(s),...,D(s+12))^T,
+    E(s+1)=C(s)*E(s)+e_12*Delta(s+13), E(0)=0,
+    E(s)=sum_(t=0..s-1) C(s-1)*...*C(t+1)*e_12*Delta(t+13). (M92c)
+
+The product is empty when t=s-1. Thus, for13<=m<=n,
+K(n,m)=e_12^T*C(n-13)*...*C(m-12)*e_12, with the empty product when m=n.
+
+The first three explicit cases make the difference of definitions visible:
+
+    D(13)=Delta(13),
+    D(14)=Delta(14)-b_12(1)*Delta(13),
+    D(15)=Delta(15)-b_12(2)*Delta(14)
+                   +(b_12(2)*b_12(1)-b_11(2))*Delta(13).
+
+For every cutoff t, vanishing of all Delta(13),...,Delta(t) is equivalent
+to vanishing of all D(13),...,D(t). Proof: the finite transformation M92b
+is triangular with diagonal1; alternatively M92a gives strong induction
+in either direction. In particular forall n S(n)=H_rec(n) is equivalent
+to forall n>=13 Delta(n)=0. This equivalence does not prove either side.
+It does show precisely how a proof using a fully unfolded H would establish
+the requested annihilator theorem, and how the completed source reductions
+of Delta remain usable in that proof.
+
+## M93. A denominator-free exact unfolding
+
+Set A(s)=a_13(s) and P_n=product_(s=0..n-13)A(s) for n>=13, P_n=1
+for n<13. Every P_n is nonzero by M3. Along a seed path each source index
+n_j-13 occurs at most once, since its parent nodes decrease strictly.
+Consequently its product of leading denominators divides P_n. Multiplying
+M91a through gives the completely finite Laurent-polynomial expression
+
+    P_n*H_rec(n)=sum_(i<13) S(i)*sum_(seed paths n to i)
+       (-1)^l*product_(edges n_j to n_(j+1)) a_(13-(n_j-n_(j+1)))(n_j-13)
+       *product_(s in {0,...,n-13} not used by the path) A(s). (M93a)
+
+There are no inverses in this expression. The original coefficients and
+initial colored Jones polynomials lie in Z[q,q^-1], so its whole right
+side does too. This does not assert that P_n cancels out of H_rec.
+It supplies a concrete polynomial equality that would suffice for the
+unfolded proof: compare M93a with P_n*S(n), for every n.
+
+For dynamic evaluation set T_n=P_n*H_rec(n). From M90 obtain
+
+    T_n=-sum_(r=0..12)a_r(n-13)*(P_(n-1)/P_(n-13+r))*T_(n-13+r). (M93b)
+
+Here each ratio is the ACTUAL polynomial product
+product_(s=max(0,n-13+r-12)..n-14)A(s), with an empty product equal1.
+Thus M93b is also division-free; it is a DAG compression of M93a.
+
+M3 additionally determines P_n's unique leading term. For n>=13 it is
+
+    8^(n-12)*q^(638*(n-12)+57*(n-13)*(n-12)).          (M93c)
+
+This is the product of its n-12 unique leading terms and the exact sum of
+the arithmetic progression0,...,n-13. It proves the clearing factor is
+nonzero, without assigning any value to S-H_rec or assuming annihilation.
+All formulas keep the immutable operator and the original Q-index convention.
+
+## M94. Review of what was attempted and what an unfolded proof must supply
+
+The inspected recent history progresses from exact raw/source bindings and
+large finite-field/characteristic-zero source certificate work, to the
+current manual channel contractions and target reduction M86. The inspected
+direct CAS input and normalized unbounded job compare fourteen actual S
+formulas. Neither defines H_rec or unfolds it from thirteen seeds.
+The generic fundState construction mentioned in M91 predates this task;
+no inspected8_11 endpoint equates it or a path product with the braid source.
+
+An unfolded proof can work if one proves that the source S has the path
+formula M91a, matrix-product formula M91b, or cleared formula M93a.
+Those are precise independent targets. Defining V_S(s) as the window
+(S(s),...,S(s+12)) and asserting V_S(s+1)=C(s)*V_S(s) would leave exactly
+Delta(s+13)=0 as its last-row obligation; it would not finish the proof.
+An independently derived presentation state with a proved map to C(s),
+or a proved finite-sum/path identity, would finish that obligation.
+
+Unfolding also expands the global discrepancy to M92b. It may be beneficial
+if the weighted sum has a direct cancellation or determinant evaluation,
+but the transformation's triangularity alone is not such an evaluation.
+The work to pursue is the actual identity, not proof of a sequence defined
+by the desired recurrence. M90–M93 put that actual recursive alternative
+in the manual without adding it as a new unproved source hypothesis.
+
+The small synthetic audit `aj/bench/certificate_811_manual_recursive_unfolding.py`
+checked43 recursive/path values,43 cleared path identities,43 denominator-free
+DAG values,43 global error unfoldings and133 companion-product coordinates,
+at orders1,2,3 and13. Its24 nonzero local errors are intentional: the source
+is not a recurrence solution. No knot operator or Jones value was evaluated.
+The all-index proofs are the strong-recursion, path grouping and finite
+matrix-product arguments above; these checks audit signs and index ranges.
+
+## M95. Exact COLOR transport for the coupled source in M89
+
+For old supported labels k,h<=s, split the defining channel at its new
+vertex j=s+1. M87a's actual endpoint Theta gives
+
+    Z_3(s+1,k,h)-Z_3(s,k,h)=c0*Theta(s;k,h),
+    c0=v^(3*(s+1))*[2s+3]/([s+1][s+1-k][s+1-h]).
+
+The second component uses P_(k+1)(Lambda_(s+1))=
+[s+1-k][s+k+2]*P_k(Lambda_(s+1)), hence
+
+    Z_3(s+1,k+1,h)-Z_3(s,k+1,h)=c1*Theta(s;k,h),
+    c1=v^(3*(s+1))*[2s+3][s+k+2]/([s+1][s+1-h]).
+
+This remains valid at k=s: the old Z(s,s+1,h) is zero, while the new
+one is explicitly created by the displayed term. No unsupported old
+channel is divided by. The independent endpoint ratio is
+
+    Theta(s+1;k,h)/Theta(s;k,h)
+      =-v^(3*(2s+3))*[s+2][s+k+2][s+h+2]
+                                     /([s+1][s+1-k][s+1-h]).
+
+All indices divided here are positive on k,h<=s. Under M89's zcal gauge
+and c=-delta^2*v^(-k-h-1), these three identities give
+
+    zcal_(s+1)(k,h)=Cz(N,K,H)*zcal_s(k,h),
+    Cz=[[1,0,g0],[0,1,g1],[0,0,d0]],
+    g0=-(1-q^3*N^2)
+                   /(q^2*N*K*H*(1-q*N)*(1-q*N/K)*(1-q*N/H)),
+    g1=-(1-q^3*N^2)*(1-q^2*N*K)
+                   /(q^4*N^2*K*H*(1-q*N)*(1-q*N/H)),
+    d0=-(1-q^2*N)*(1-q^2*N*K)*(1-q^2*N*H)
+                   /(q^6*N^3*K*H*(1-q*N)*(1-q*N/K)*(1-q*N/H)). (M95*)
+
+Derivation: the ungauged entries are c0/c, v*delta^2*c1/c and the
+Theta ratio. Substituting quantum integers gives respectively the v powers
+v^(2s+2k+2h+4), v^(4s+2k+2h+8), v^(6s+2k+2h+12), with minus signs.
+They are the displayed q powers and index units. The common gauge
+(v*delta^2)^(k+h) does not change under a color step. Thus this is an
+explicit source-derived color rule, over exactly Q(q,N,K,H), independent
+of the guessed operator. New labels k=s+1 or h=s+1 still require their
+actual births; they are not obtained by specializing this old-domain chart.
+
+## M96. A small ACTUAL source with complete label and color laws
+
+Use tensor order (positive leaf, coupled channel, negative leaf), of sizes
+2,3,2. Define the actual12-component source on0<=k,h<=s by
+
+    G_s(k,h)=d_s*H_s(k)*H_s(h)*(v*delta^2)^(-k-h)
+       *ytilde_+(s,k) tensor zcal_s(k,h) tensor ytilde_-(s,h). (M96a)
+
+Its(0,0,0) component is precisely the M56 source summand; the middle gauge
+cancels. Therefore S(s)=sum_(k,h=0..s)G_s(k,h)_(0,0,0) is independently
+proved by M54–M56. This definition is not a state window built from S.
+
+For a scalar label unit L put
+
+    P_+(L)=[[-L^-1,-q^2],[0,N^-1*(1-q^2*N*L)*(1-N/L)]],
+    P_-(L)=[[-q^2*L,-1],[0,N^-1*(1-q^2*N*L)*(1-N/L)]].
+
+The actual endpoint gauge in M82 makes the leaf label matrices
+v^-1*(1-q)^-2*P_+ and v*(1-q)^-2*P_- respectively. Also
+
+    H_s(k+1)/H_s(k)=-N*K*(1-q)^4
+                      /((1-N/K)*(1-q*K)^2*(1-q^2*N*K)),
+
+by the exact factorial ratio -1/([s-k][k+1]^2[s+k+2]). Combining that
+ratio, the source gauge and M89 proves the INTERIOR label transports
+
+    G_s(k+1,h)=Mk*G_s(k,h),
+    Mk=-q^2*N*K/((1-N/K)*(1-q*K)^2*(1-q^2*N*K))
+                              *(P_+(K) tensor Ak tensor I_2),
+    G_s(k,h+1)=Mh*G_s(k,h),
+    Mh=-q*N*H/((1-N/H)*(1-q*H)^2*(1-q^2*N*H))
+                              *(I_2 tensor Ah tensor P_-(H)).       (M96b)
+
+The first uses k<s, the second h<s; all their denominator indices are
+positive. The endpoint charts, and explicit facet values below, replace
+any attempted division at k=s or h=s. The different q powers q^2 and q
+come from v^-3 in the middle gauge and v^-1 or v in the leaf gauge.
+
+On the old full square k,h<=s the COLOR transport is
+
+    G_(s+1)(k,h)=Mcolor*G_s(k,h),
+    Mcolor=rho_1*(Ctilde_+(N,K) tensor Cz(N,K,H)
+                                          tensor Ctilde_-(N,H)),     (M96c)
+
+with rho_1 from M82 and all matrices from M82/M95. These are twelve-by-twelve
+matrices of explicit rational functions of q,N,K,H. Every law was derived
+from the actual channel sums and quantum factorials, without an Ann premise.
+
+For r>=0 set Color_r=Mcolor(q^(r-1)N)*...*Mcolor(N), with the K,H
+arguments fixed and Color_0=I. The unchanged stored operator thus has the
+ACTUAL common-square target row
+
+    Rdirect=sum_(r=0..13)b_r(s)*e_(0,0,0)^T*Color_r.    (M96d)
+
+Its four middle-coordinate1 entries are zero: the first row of every Cz
+is(1,0,g0), and this property survives multiplication. The other eight
+entries are explicit13-step rational products. This is the exact row,
+not a matrix fitted at particular colors. Add the actual moving-label sums
+Vtilde_1(s,13)+Vtilde_2(s,13)+sum_(r=1..12)b_r(Vtilde_1(s,r)+Vtilde_2(s,r))
+from M59 to obtain precisely Delta(s+13).
+
+The M86 representation is also a row against the SAME source G: its entries
+are A_(alpha,beta) in middle-coordinate0, zero in coordinate1, and
+-q^-1*zeta_(alpha,beta) in coordinate2, plus its separately retained upper
+and triangular moving-layer terms. Indeed exact cancellation gives
+
+    d_s*H_s(k)*H_s(h)*Theta(s;k,h)
+                          =-(-1)^(k+h)*v^3/([k]!^2[h]!^2),
+    G_s(k,h)_(alpha,2,beta)
+       =(-1)^(k+h)*v^(4-k-h)*(1-q)^2/([k]!^2[h]!^2)
+                         *u_alpha(k)*z_beta(h).                    (M96e)
+
+M85's W is exactly -q^-1 times this scalar, so M86's correction terms
+are now bound to the actual middle-endpoint component of G, rather than
+introduced as an unrelated new source.
+
+This closes the local source-definition/law task for a SMALL characteristic-zero
+frame relevant to both proof routes. It does not show that its sum evolves
+by the guessed13-component companion. Mcolor depends on k,h, and may not
+be pulled outside the finite sum. A concrete rational divergence certificate,
+or an independently proved source-to-companion map with all births, is still
+required. Matrix size alone gives neither a recurrence-order bound nor Ann.
+
+## M97. Explicit one-step births in this source
+
+At a new color n, the new label facets are k=n or h=n in M56. Saturated
+leaves and the middle channel use only their actual j=n vertex:
+
+    H_n(n)*Z_(3epsilon)(n,n)=v^(3epsilon*n*(n+1))/[n]!^2,
+    Z_3(n,n,h)=(-1)^n*v^(3*n*(n+1))*[2n+1]!*P_h(Lambda_n).
+
+The other edge factor satisfies H_n(h)*P_h(Lambda_n)=
+(-1)^h/([h]!^2[n+h+1]). Consequently the COMPLETE k=n facet is
+
+    Lminus(n)=v^(3*n^2)*[2n+1]!/([n+1][n]!^2)
+                       *sum_(h=0..n)(-1)^h*Z_-3(n,h)/([h]!^2[n+h+1]),
+
+and the COMPLETE h=n facet is
+
+    Lplus(n)=v^(-3*n*(n+2))*[2n+1]!/([n+1][n]!^2)
+                       *sum_(k=0..n)(-1)^k*Z_3(n,k)/([k]!^2[n+k+1]).
+
+Both include the corner, whose actual value is
+
+    Corner(n)=v^(-3*n)*[2n+1]![2n]!/([n+1][n]!^4).
+
+The exact new-label contribution is therefore
+
+    Birth(n)=Lminus(n)+Lplus(n)-Corner(n).             (M97a)
+
+The framing signs cancel as displayed; the positive and negative facets
+have different v powers. This follows directly at every n, including n=0.
+For n>=1 it is the difference between the full color-n square and its
+old label square0<=k,h<=n-1, with no double counting of the corner.
+
+M36's proved upper-edge kernel evaluates the finite transforms further.
+Let
+
+    B_alpha(n)=sum_(k=0..n)(-1)^k*Z_alpha(n,k)/([k]!^2[n+k+1]).
+
+Since H_n(k)*P_k(Lambda_n)=(-1)^k/([k]!^2[n+k+1]), expand Z and interchange
+the finite sums to obtain
+
+    B_alpha(n)=sum_(j=0..n)[2j+1]*omega_alpha(j)*E_n(n,j)
+      =[n]!^2*sum_(j=0..n)(-1)^((alpha+1)*j)*v^(alpha*j*(j+1))
+                                  *[2j+1]/([n-j]![n+j+1]!).        (M97b)
+
+For alpha=+/-3 its signs are all positive. This is a completed reduction
+of EACH actual one-step birth from two nested leaf sums to a single
+explicit finite sum. It is not a guessed expression for the birth or an
+assumption that it vanishes. Repeated color steps in M96 accumulate these
+actual births with their old-domain transport. Their final weighted
+cancellation for the raw operator remains an obligation.
+
+## M98. NEW HAND PROOF: both birth Gaussian sums have first-order recursions
+
+Write (q;q)_m=product_(i=1..m)(1-q^i), m>=0. All these factors are
+nonzero for the formal q=v^-2. Define the ACTUAL normalized birth moments
+
+    W_+(n)=v^n*B_3(n),     W_-(n)=v^(-n)*B_-3(n).
+
+From M97b and [m]!=v^(m*(m-1)/2)*(q;q)_m/(1-q)^m obtain
+
+    W_+(n)=sum_(j=0..n) (1-q^(2j+1))*tau(n,j),
+    tau(n,j)=(q;q)_n^2*q^(-j*(j+2))
+                              /((q;q)_(n-j)*(q;q)_(n+j+1)).        (M98a)
+
+Extend tau by0 for j>n. The exponent calculation is explicit: the two
+denominator factorial powers total n^2+j^2+j, the summand numerator
+power is3j(j+1)+2j, and [n]!^2 contributes n(n-1). The remaining
+v power is -n+2j(j+2); multiplication by v^n gives the displayed q power.
+All (1-q) powers cancel.
+
+For n>=0 set A=q^(n+1), J=q^j, and use the actual largest color n+1.
+The exact old-color ratio and summation-index ratio are
+
+    tau(n,j)/tau(n+1,j)
+       =(1-A/J)*(1-q*A*J)/(1-A)^2,
+    tau(n+1,j+1)/tau(n+1,j)
+       =q^-3*(J-A)/(J^3*(1-q^2*A*J)).                (M98b)
+
+The first holds on the old support. At j=n+1 its canceled numerator
+1-A/J=0 gives the old supported zero without division by tau(n,j).
+The second holds through the upper endpoint j=n+1, where the next tau
+is zero. All remaining divided factors have positive q exponents.
+
+Choose the EXPLICIT finite primitive
+
+    F(j)=q*J^2*(1-q*A*J)*tau(n+1,j).
+
+Multiplying its shifted factor by M98b cancels1-q^2*A*J, leaving
+
+    F(j+1)-F(j)=tau(n+1,j)
+                        *(1-A/J-q*J^2+q^2*A*J^3).
+
+The elementary polynomial identity
+
+    (1-q*J^2)*((1-A/J)*(1-q*A*J)-q*A^2)
+                       =1-A/J-q*J^2+q^2*A*J^3
+
+therefore proves the GLOBAL pointwise relation, for0<=j<=n+1,
+
+    (1-A)^2*(1-q*J^2)*tau(n,j)
+           -q*A^2*(1-q*J^2)*tau(n+1,j)=F(j+1)-F(j).
+
+Its upper flux F(n+2) is0 by actual tau support, with a finite multiplier.
+Its lower flux is NOT zero: tau(n+1,0)=1/(1-qA), so F(0)=q.
+Finite summation proves
+
+    (1-q^(n+1))^2*W_+(n)-q^(2n+3)*W_+(n+1)=-q,
+    W_+(0)=1.                                         (M98c)
+
+This is a proved first-order INHOMOGENEOUS recurrence for an independently
+defined finite birth sum. It is not a recurrence guessed for Jones or
+assumed for the target discrepancy. Its leading q power never vanishes.
+
+Quantum integers and factorials are fixed by v -> v^-1. Thus
+W_-(n)=W_+(n) with q replaced by q^-1. Apply that field involution to
+M98c and multiply by q^(2n+3) to get
+
+    W_-(n+1)=q*(1-q^(n+1))^2*W_-(n)+q^(2n+2),
+    W_-(0)=1.                                         (M98d)
+
+Both recursions are now proved at EVERY natural index, from their finite
+sum definitions and their explicit boundary values. They compute the two
+actual birth moments from one initial value each, without any Jones Ann
+premise or sampled extrapolation.
+
+## M99. Fully unfolded birth evaluation and pure-q boundary formula
+
+Solve M98c forward and let a_n=q^(-2n-3)*(1-q^(n+1))^2.
+Its product from0 to n-1 is q^(-n*(n+2))*(q;q)_n^2. Divide the n-th
+value by this nonzero product and telescope the inhomogeneous increments:
+
+    W_+(n)=q^(-n*(n+2))*(q;q)_n^2
+                           *sum_(k=0..n)q^(k^2)/(q;q)_k^2.          (M99a)
+
+For its increment at step j, the normalized forcing is
+q^(-2j-2)/[q^(-(j+1)*(j+3))*(q;q)_(j+1)^2]
+=q^((j+1)^2)/(q;q)_(j+1)^2. The initial1 is the k=0 term.
+
+The inverse-base Pochhammer identity
+(q^-1;q^-1)_n=(-1)^n*q^(-n*(n+1)/2)*(q;q)_n
+then gives from the same field involution
+
+    W_-(n)=q^n*(q;q)_n^2*sum_(k=0..n)q^k/(q;q)_k^2.  (M99b)
+
+This is an actual successful recursive unfolding: the independent Gaussian
+sum M97b equals the unfolded one-seed recurrence formula for all n.
+Its proof consists of M98's finite telescope and the scalar product above.
+It is a completed part of the source boundary calculation, not a proof
+of the unrelated thirteen-seed equality S=H_rec.
+
+For a fully q-index boundary let
+
+    f_n=(q;q)_(2n+1)/(1-q^(n+1)),
+    A_n=sum_(k=0..n)q^k/(q;q)_k^2,
+    B_n=sum_(k=0..n)q^(k^2)/(q;q)_k^2.
+
+Substitution in the already proved M97a yields the concrete formula
+
+    Birth(n)=f_n*(q^(-2n^2)*A_n+q^n*B_n
+                  -q^(-n^2+n)*(q;q)_(2n)/(q;q)_n^4).  (M99*)
+
+To check every phase, the common facet prefactor from M97 is
+[2n+1]!/([n+1][n]!^2)=v^(n^2+n)*f_n/(q;q)_n^2.
+Its negative-leaf term multiplies v^(3n^2+n)*W_-, giving q^(-2n^2)*f_n*A_n.
+Its positive-leaf term multiplies v^(-3n^2-7n)*W_+, giving q^n*f_n*B_n.
+The corner uses [2n]!/[n]!^2=v^(n^2)*(q;q)_(2n)/(q;q)_n^2,
+giving exactly the third term. This also returns Birth(0)=1.
+No remaining quantum factorial or nested channel sum occurs in M99*.
+
+The small exact source audit also checked54 pointwise birth flux coordinates,
+24 scalar recursions,24 unfolded Gaussian values and12 pure-q birth values
+against the independent source definitions. These audit signs and shifts;
+the quantified proofs are the finite telescope and product arguments above.
+
+## M100. HAND PROOF: evaluate an actual endpoint source coordinate
+
+This section evaluates the sum of G_(1,2,1) in the twelve-component
+source, not a synthetic solution of the proposed Jones recurrence. First
+prove the needed terminating scalar identity directly. Write
+
+    (a;q)_k=product_(i=0..k-1)(1-a*q^i),
+    U_s(k)=(q^-s;q)_k*(q^(s+2);q)_k/(q;q)_k^2,
+    F_s(z)=sum_(k=0..s) U_s(k)*z^k.
+
+All these are finite expressions over Q(q). Empty products are1. The
+terminating factor permits U_s(k)=0 for k>s, with no negative factorial.
+
+For arbitrary parameters a,c over Q(q,c), establish
+
+    sum_(k=0..s)(q^-s;q)_k*(a;q)_k*q^k
+                  /((q;q)_k*(c;q)_k)
+      =product_(j=0..s-1)(a-c*q^j)/(c;q)_s.             (M100a)
+
+Here is a proof, rather than an appeal to a named summation formula. The
+finite q-binomial identity is
+
+    sum_(k=0..s)(q^-s;q)_k*z^k/(q;q)_k=(z*q^-s;q)_s.
+
+Prove it by induction on s: its coefficients c_(s,k) obey
+c_(s+1,k)=c_(s,k)-q^(-s-1)*c_(s,k-1), with coefficients outside
+0..s equal zero. For1<=k<=s divide by c_(s,k) and use
+c_(s,k-1)/c_(s,k)=(1-q^k)/(1-q^(-s+k-1)); the resulting numerator
+is1-q^(-s-1). The constant and k=s+1 coefficients give the same recurrence
+directly. Multiplication of the right product by1-z*q^(-s-1) proves
+the induction step.
+
+The left side of M100a is a polynomial in a of degree at most s. At
+a=c*q^t,0<=t<s, its parameter ratio is
+
+    (c*q^t;q)_k/(c;q)_k=(c*q^k;q)_t/(c;q)_t.
+
+This is a polynomial in q^k of degree t. Each of its monomials therefore
+has sum proportional to (q^(u+1-s);q)_s for0<=u<=t<s, by the just-proved
+q-binomial identity. That product contains1-q^0 and is zero. Thus the
+polynomial has the s distinct roots c,cq,...,cq^(s-1). Its leading
+coefficient comes only from k=s. Using
+
+    (q^-s;q)_s=(-1)^s*q^(-s*(s+1)/2)*(q;q)_s,
+    leading_a((a;q)_s)=(-1)^s*q^(s*(s-1)/2)
+
+shows that coefficient is1/(c;q)_s. This proves M100a, including s=0.
+
+Set a=q^(s+2),c=q and evaluate the product. It gives
+
+    F_s(q)=(-1)^s*q^(s*(s+1)/2)
+                        *(1-q^(s+1))/(1-q).            (M100b)
+
+Now substitute q^-1 for q in this proved equality. The coefficient U_s(k)
+is invariant under this substitution: converting its two numerator
+Pochhammer products contributes q^(-2k-k*(k-1)), exactly the factor
+from its two denominator products. Consequently the substituted left
+side is F_s(q^-1), and
+
+    F_s(q^-1)=(-1)^s*q^(-s*(s+3)/2)
+                        *(1-q^(s+1))/(1-q).            (M100c)
+
+To evaluate the missing z=1 value use an actual finite flux. Put N=q^s,
+H=q^h, g(H)=(1-H)^2/H. The ratio of successive U_s terms is
+
+    lambda(H)=(1-H/N)*(1-q^2*N*H)/(1-q*H)^2.
+
+The elementary difference is
+
+    lambda(H)*g(qH)-g(H)
+      =(q^-1-1)/H+2-1/(qN)-qN+(q-1)*H.
+
+Multiplication by U_s(h) and summation gives zero: the lower flux is
+g(1)*U_s(0)=0, and the upper flux contains U_s(s+1)=0. Thus
+
+    (2-1/(qN)-qN)*F_s(1)
+      =(1-q)*(F_s(q)-q^-1*F_s(q^-1)).
+
+The multiplier is -(1-qN)^2/(qN), nonzero over Q(q) for every s>=0.
+Substitute M100b/c and simplify to obtain
+
+    F_s(1)=(-1)^s*q^(-s*(s+1)/2)
+                     *(1-q^((s+1)^2))/(1-q^(s+1)).     (M100d)
+
+Now bind this directly to the actual source. M96e gives
+G_(1,2,1)=(-1)^(k+h)*v^(4-k-h)*(1-q)^2
+          *Btilde_+(s,k)*Btilde_-(s,h)/([k]!^2*[h]!^2).
+The endpoint definitions cancel both color phases and both color signs.
+Their remaining v exponent is h-k, so this coordinate is
+
+    G_(1,2,1)(s,k,h)
+       =q^(-s-2)*(1-q^(s+1))^2*q^k*U_s(k)*U_s(h).    (M100e)
+
+For explicit factorial verification,
+(-1)^k*[s+k+1]!/([s-k]!*[k]!^2)=[s+1]*U_s(k).
+The two sides have the same k=0 value and their successive ratios both
+equal (1-q^(k-s))*(1-q^(s+k+2))/(1-q^(k+1))^2.
+Also v^4*(1-q)^2*[s+1]^2=q^(-s-2)*(1-q^(s+1))^2.
+There is no use of Ann(S) in any of these bindings. Summing M100e and
+using M100b/d proves the closed actual endpoint moment
+
+    sum_(k,h=0..s)G_(1,2,1)(s,k,h)
+      =q^(-s-2)*(1-q^(s+1))^2
+                      *(1-q^((s+1)^2))/(1-q).         (M100f)
+
+This removes the constant-weight moment of one genuine target source
+coordinate. It does not evaluate its arbitrary rationally weighted
+moments, and does not establish the fourteen-coefficient target vanishing.
 
 ## CAS record and checks to preserve
 

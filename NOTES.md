@@ -11534,3 +11534,74 @@ ended at target assembly with no result. The requested review pause is
 04:28:21UTC after this resumed hour. Hand-proof work stops for that review;
 the separately authorized unbounded Mathematica run remains under the same
 watchdog. No subagents or additional heavy computations were launched.
+
+## 2026-10-05: Genuine recursive H, project review and two-hour task
+
+The user resumes at06:13:04UTC, requests120 minutes of hand proof and a
+pause at08:13:04UTC, and asks first for history review and investigation
+of unfolding H from the first13 Jones values. Recent scoped commits show
+the source-certificate branch followed by the manual channel contractions,
+triangular reduction and exact middle pole elimination. CHANGELOG keeps
+Lean maturity v1.34.0 and solver maturity v1.33.0 in the shared tag sequence;
+unfinished proof work remains scoped commits, not a new maturity release.
+The previous goal turn made progress: it changed the authoritative manual,
+completed finite-sum reductions and preserved passing exact transcription
+audits. It was not merely a wait or status restatement.
+
+Review correction: M30's H was a ONE-STEP predictor using actual source
+values S(n-13+r); it was not the recursively generated sequence the user
+now specifies. Manual M90 explicitly defines H_rec from S(0),...,S(12),
+i.e. J(1),...,J(13) in dimension indexing. It uses only the stored operator
+and its independently proved nonzero leading coefficient, without Ann(S).
+No other source values enter that recursive definition.
+
+M91 proves its full decreasing-path expansion and ordered13-component
+companion matrix product. M92 proves the global error S-H_rec is the
+triangular weighted sum of the existing local discrepancies Delta, with
+diagonal1. Thus both proof routes target the same all-index equality;
+neither is assumed true. M93 gives a denominator-free path expansion and
+polynomial DAG, using P_n=product a13(s), plus its exact unique leading
+term. M94 records that no inspected8_11 file previously unfolded this H;
+Casoratian.fundState supplies an existing generic Lean recursion foundation
+but has no actual Jones-source equality. The current Mathematica input
+still compares fourteen independent source expressions rather than H_rec.
+
+The small recursive audit uses synthetic sources with24 nonzero local
+errors. It passed43 path,43 cleared-path,43 cleared-DAG,43 global-error
+identities and133 matrix-product coordinates, at orders1,2,3 and13.
+No Jones colors, raw operator samples or new Lean work were performed.
+
+M95 then derives the ACTUAL coupled-channel color matrix directly from
+its new vertex and explicit Theta endpoint. It is triangular over
+Q(q,N,K,H). M96 combines it with M89's label laws and the two leaves
+into an explicit12-component source whose physical coordinate is the
+independent M56 source. All interior label shifts and old-domain color
+shifts are concrete rational matrices. The raw target has an explicit
+13-step row in this frame, with four middle-coordinate1 entries zero.
+M86's correction coordinates also bind to this SAME source: their scalar
+is exactly -q^-1 times its middle-endpoint coordinate. A source-to-companion
+map or rational divergence identity, with births, is still missing.
+The k,h-dependent color matrix is not pulled outside the finite sum.
+
+M97 evaluates both one-step new-label facets, subtracts their exact shared
+corner, and uses the proved upper-edge kernel to turn each birth transform
+into a single explicit finite Gaussian sum. The boundary is retained;
+it is not asserted zero. The all-index operator-specific cancellation and
+the actual equality S=H_rec remain unfinished. No version bump is warranted.
+
+The original Mathematica session41701 was confirmed live at the start of
+the resumed run. Its guard reported about766 MB physical footprint and
+zero additional swap, with no result past target assembly. It remains
+unbounded under the existing shared watchdog; no restart or parallel heavy
+computation was launched. Work remains single threaded.
+
+Manual M98 proves both birth Gaussian recursions by an explicit finite flux;
+M99 unfolds them from1 and gives the pure-q birth formula. The exact small
+source audit passed54 pointwise flux coordinates,24 recursions,24 unfoldings
+and12 birth values. M100 independently proves a terminating q-summation
+identity by polynomial roots and the finite q-binomial identity, derives
+the three scalar moments at q,1,q^-1, and uses them to evaluate the actual
+constant-weight middle-endpoint/leaf-endpoint source coordinate G_(1,2,1).
+These are actual source evaluations, not an assumed Jones recurrence.
+The rationally weighted endpoint moments and the operator-specific final
+cancellation remain open, as does S=H_rec. No new Lean or version bump.
