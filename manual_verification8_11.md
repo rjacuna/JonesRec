@@ -18,6 +18,10 @@ M53–M55 now prove and apply the complete negative-middle-crossing contraction:
 the independent source becomes a three-vertex sum, or a pairing of two
 oppositely twisted leaf transforms. Matching all fourteen operator coefficients
 and proving their total cancellation is still unfinished.
+M60–M64 subsequently evaluate both leaf channels and linearize the positive
+middle channel into leaves. They express the precise comparison through a
+degree-(2,1) polynomial evaluated at two base channel sums; its explicit finite
+factorial coefficients still require their complete cancellation.
 
 ## M1. Indexing, scalars, and the exact operator
 
@@ -2220,6 +2224,206 @@ against their direct factorial products and finite vertex sums. All passed,
 including r=0. No Jones color or total operator residual was evaluated.
 The all-index derivation remains the finite regrouping and product algebra
 above. A complete arbitrary-index cancellation certificate is still needed.
+
+## M60. NEW HAND TELESCOPING: both remaining leaf channels
+
+For epsilon in {1,-1}, alpha=3*epsilon, and natural k,j, define the actual
+primitive
+
+    Pi_epsilon(k,j)=(-1)^j*v^(3*epsilon*j^2)
+                                *[j+k]!*rf(j-k-1).
+
+Here rf is the global zero extension from M4. Its value at j=0 is zero,
+including k=0. The claim is the GLOBAL summand identity
+
+    Pi(k,j+1)-Pi(k,j)=t_(3epsilon)((k),j)*R_epsilon(k,Lambda_j),
+    R_epsilon(k,X)=-v^(epsilon*(k+2))*(delta^2*X+beta)
+                                      +v^(epsilon*(1-k)). (M60a)
+
+For epsilon=1 use the factorial successor and rf_prev, without dividing
+by [j-k]. Factoring omega_3(j)*[j+k]!*rf(j-k) leaves
+
+    -v^(3j+3)*[j+k+1]-v^(-3j)*[j-k].
+
+Set x=v^(2j+1). Expansion of the two quantum integers gives this as
+
+    -v^(k+2)*(x^2-x^-2)/delta
+                             +v^(1-k)*(x-x^-1)/delta
+      =[2j+1]*(-v^(k+2)*(x+x^-1)+v^(1-k)).
+
+Since x+x^-1=delta^2*Lambda_j+beta, this is M60a. Applying v -> v^-1
+proves epsilon=-1, because quantum integers and Lambda are fixed by that
+involution. The proof using rf_prev covers j<k, j=k and the support edge
+without division. In particular neither a sampled identity nor a recurrence
+for the Jones source is assumed.
+
+Finite telescoping over j=0,...,t yields the endpoint
+
+    B_epsilon(t,k)=Pi_epsilon(k,t+1)
+      =(-1)^(t+1)*v^(3*epsilon*(t+1)^2)
+                                      *[t+k+1]!*rf(t-k).
+
+Use the GLOBAL Newton identity
+P_(k+1)(Lambda_j)=(Lambda_j-Lambda_k)*P_k(Lambda_j). Therefore the first
+Lambda moment of the one-incident channel is
+Z_(3epsilon)(t,k+1)+Lambda_k*Z_(3epsilon)(t,k). Substituting into M60a and
+using delta^2*Lambda_k=v^(2k+1)+v^(-2k-1)-beta gives the exact local relation
+
+    delta^2*Z_(3epsilon)(t,k+1)
+         +v^(epsilon*(2k+1))*Z_(3epsilon)(t,k)
+       =-v^(-epsilon*(k+2))*B_epsilon(t,k).          (M60*)
+
+This holds for ALL natural t,k, including k=t and k>t. For k>t both
+channels and the endpoint are zero. At k=t, Z(t,t+1)=0 but B(t,t) is NONZERO;
+it must not be discarded. The equation then gives exactly the direct upper
+value (-1)^t*v^(3*epsilon*t*(t+1))*[2t+1]!. This supplies a concrete leaf
+source relation with its required boundary contribution.
+
+## M61. Explicit closed finite-factorial expression for every leaf
+
+M60* can be solved backwards from the actual supported value Z(t,t+1)=0.
+All divided coefficients are powers of v, and hence nonzero over Q(v):
+
+    Z(t,k)=-delta^2*v^(-epsilon*(2k+1))*Z(t,k+1)
+                                  -v^(-3*epsilon*(k+1))*B_epsilon(t,k).
+
+Iterating this exact relation, not a guessed recurrence, proves
+
+    Z_(3epsilon)(t,k)=(-1)^t sum_(m=k..t)
+       (-delta^2)^(m-k)
+       *v^(epsilon*(3*t*(t+2)-m*(m+3)+k^2))
+                                      *[t+m+1]!/[t-m]!,  k<=t. (M61*)
+
+The product of backward coefficients before the m-th endpoint is
+(-delta^2)^(m-k)*v^(-epsilon*(m^2-k^2)); multiplication by the explicit
+-v^(-3epsilon*(m+1))*B(t,m) gives exactly the displayed sign and exponent.
+All factorial indices are nonnegative. For k>t the empty sum and the defining
+channel are both zero. Thus this is a fully evaluated leaf formula with
+only factorials, Laurent monomials, and a single finite sum remaining.
+It is a proved alternate expression for the independent source ingredients,
+not a definition of Jones through the operator Ahat.
+
+Exact Fraction audits at v=2 and v=3/2 checked196 global primitives for
+j,k<=6,132 local channel relations for t<=5 (including unsupported k),
+and132 closed leaf expressions. All passed. No Jones colors were computed.
+
+## M62. NEW HAND REDUCTION: the positive middle channel linearizes into leaves
+
+The incident-label factors are the ordinary Newton polynomials P_k(X).
+For K=max(k,h) and H=min(k,h), their product has the exact expansion
+
+    P_K(X)*P_H(X)=sum_(r=0..H) c_(K,H,r)*P_(K+r)(X). (M62a)
+
+There is a denominator-free, explicit finite recurrence for these coefficients:
+
+    c_(K,0,0)=1,
+    c_(K,l+1,r)=(Lambda_(K+r)-Lambda_l)*c_(K,l,r)
+                                         +c_(K,l,r-1),
+
+with c_(K,l,r)=0 outside 0<=r<=l. To prove it, multiply the l-th expansion
+by X-Lambda_l and use
+(X-Lambda_l)P_(K+r)=P_(K+r+1)+(Lambda_(K+r)-Lambda_l)P_(K+r).
+Finite induction reaches l=H. Its quantum coefficient can be written
+
+    Lambda_(K+r)-Lambda_l=[K+r+l+1]*[K+r-l].
+
+In every nonzero term at a step l<H, K>=H>l, so those indices are positive.
+In particular this construction has no color poles, no division and no
+unverified linear solve. The top coefficient is1. Its constant coefficient
+is P_H(Lambda_K)=[K+H]!/[K-H]!, a useful endpoint check.
+
+Multiply M62a by omega_3(j)*[2j+1] and sum j=0,...,t. M41's GLOBAL support
+identity identifies the actual middle channel with these polynomial factors.
+We have proved
+
+    Z_3(t,k,h)=sum_(r=0..H) c_(K,H,r)*Z_3(t,K+r).    (M62*)
+
+For supported k,h<=t, terms K+r>t are zero, so the sum can stop at
+min(H,t-K). If K>t the defining channel and every leaf on the right are
+zero. Substitution of M61* yields a wholly explicit factorial expression
+for the middle channel as well. It is not the incorrect two-edge reduction
+obtained by dropping Gamma: this proof is ordinary polynomial linearization
+before the finite sum, followed by the genuine leaf identity M60*.
+An exact Fraction audit at v=2 and v=3/2, t<=4, checked450 Newton-product
+equalities on the finite grid,110 middle-channel linearizations and110
+affine middle-channel expressions from M63 below. All passed. This computes
+channel identities only; no Jones color or operator residual was computed.
+
+## M63. Two scalar channel values suffice to express the reduced source
+
+For fixed t define the two independent base sums
+
+    z_plus(t)=Z_3(t,0), z_minus(t)=Z_-3(t,0).
+
+Define a_(epsilon,k)=-v^(epsilon*(2k+1))/delta^2 and
+b_(epsilon,t,k)=-v^(-epsilon*(k+2))*B_epsilon(t,k)/delta^2.
+The forward version of M60* gives an exact AFFINE expression
+
+    Z_(3epsilon)(t,k)=A_(epsilon,k)*z_epsilon(t)+e_(epsilon,t,k),
+    A_(epsilon,k)=(-1)^k*v^(epsilon*k^2)/delta^(2k),
+    e_(epsilon,t,0)=0,
+    e_(epsilon,t,k+1)=a_(epsilon,k)*e_(epsilon,t,k)+b_(epsilon,t,k).
+
+All coefficients are explicit finite factorial/Laurent expressions; no
+unknown channel sum occurs in e. M62* gives a corresponding affine form
+for the actual positive middle channel:
+
+    Z_3(t,k,h)=M_(t,k,h)*z_plus(t)+g_(t,k,h),
+    M=sum_(r=0..min(H,t-K)) c_(K,H,r)*A_(1,K+r),
+    g=sum_(r=0..min(H,t-K)) c_(K,H,r)*e_(1,t,K+r),
+
+for k,h<=t. These coefficients may depend on t,k,h and keep their full
+finite sums; no rationality in v^t is asserted without evaluating them.
+
+Substitute these three affine forms into M56*. For coefficient variables U,V,
+define the explicit polynomial
+
+    C_t(U,V)=d_t sum_(k,h=0..t) H_t(k)*H_t(h)
+       *(A_(1,k)*U+e_(1,t,k))*(M_(t,k,h)*U+g_(t,k,h))
+                                   *(A_(-1,h)*V+e_(-1,t,h)). (M63a)
+
+It has degree at most2 in U and at most1 in V. Finite distributivity proves
+
+    S(t)=C_t(z_plus(t),z_minus(t)).                  (M63*)
+
+Thus the three channels can all be removed from the coefficient expressions:
+only TWO scalar base sums remain. The six polynomial coefficients of C_t
+still contain actual finite factorial sums. Their mere explicitness does not
+prove their cancellation against the stored operator.
+
+## M64. Apply the affine source reduction to the precise formula comparison
+
+The two base sums have direct finite color tails because their incident
+label is0 and P_0=1:
+
+    z_epsilon(s+r)=z_epsilon(s)+theta_(epsilon,r)(s),
+    theta_(epsilon,r)(s)=sum_(j=s+1..s+r)
+                             (-1)^j*v^(3epsilon*j*(j+1))*[2j+1].
+
+Each tail has at most13 terms for this operator and is explicit. Therefore
+define the degree-(2,1) polynomial with actual finite-sum coefficients
+
+    D_s(U,V)=C_(s+13)(U+theta_(1,13),V+theta_(-1,13))
+       +sum_(r=0..12) b_r(s)*C_(s+r)(U+theta_(1,r),V+theta_(-1,r)).
+
+The user's target is EXACTLY
+
+    L(n)-H(n)=D_s(z_plus(s),z_minus(s)), s=n-13.     (M64*)
+
+Every original color domain is inside its actual C_(s+r); there are no lost
+outer regions or truncated-channel substitutions. All operator coefficients
+are still evaluated at the fixed s. This is an alternative to the eight-state
+and two-region expression M59*, derived by evaluating its source channels
+before doing color comparison.
+
+Proving all six coefficients of D_s zero would be a SUFFICIENT all-index
+proof of the target, but is not asserted here and is not necessary without
+an independence theorem for the two base sums. They are actual Laurent
+polynomials, not independent formal indeterminates. If coefficients remain,
+their evaluation at the actual base sums must still be canceled by a proved
+identity. Do not infer a completed annihilation proof merely from the
+degree bound or replace the remaining finite factorial sums with guessed
+rational coefficient functions.
 
 ## CAS record and checks to preserve
 

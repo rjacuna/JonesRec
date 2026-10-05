@@ -11262,3 +11262,46 @@ against the stored fourteen coefficients remains unfinished. The existing
 Mathematica PID85027 was authoritatively live at1h39m under the unchanged
 memory watchdog. Its seven-index target has not returned a zero result and
 was not restarted. No maturity/version bump is warranted.
+
+## 2026-10-05: Prove actual leaf telescopers and remove the middle channel
+
+Manual M60 gives a new global summand primitive for alpha=+/-3:
+Pi_eps(k,j)=(-1)^j*v^(3*eps*j^2)*[j+k]!*rf(j-k-1). Its exact finite
+difference is the defining leaf summand times a linear polynomial in
+Lambda_j=[j][j+1]. The proof uses rf_prev rather than division at support
+zeros. Finite telescoping proves the concrete source relation
+
+  delta^2*Z_(3eps)(t,k+1)+v^(eps*(2k+1))*Z_(3eps)(t,k)
+     =-v^(-eps*(k+2))*Pi_eps(k,t+1).
+
+The actual upper term is nonzero at k=t and explicitly preserved. Backward
+induction from the supported zero Z(t,t+1)=0 yields M61's closed finite
+factorial sum for every leaf. This proof does not assume Jones annihilation
+or a guessed recurrence. Exact small checks audited196 global primitives,
+132 local relations and132 closed leaf expressions, including support cases.
+
+M62 proves a denominator-free Newton product linearization P_k*P_h, with
+explicit quantum-integer coefficients and both endpoint coefficients checked.
+It expresses the positive middle channel as a finite sum of actual leaves.
+This resolves the coupled channel through polynomial algebra before summing,
+without discarding the Gamma term of an invalid two-edge moment argument.
+450 product equalities,110 channel linearizations and110 affine channel
+expressions passed exact small transcription audits. No Jones colors or
+total operator residuals were evaluated.
+
+M63 derives affine forms for every supported channel in the two base sums
+z_plus(t)=Z_3(t,0) and z_minus(t)=Z_-3(t,0). Substitution into the actual
+source produces a polynomial C_t(U,V) of degree at most2 in U and1 in V.
+Its six coefficients are explicit finite factorial sums, not yet evaluated
+rational functions of v^t. The two base sums shift by explicit tails of
+at most13 terms. M64 applies this to every color in L-H at the original fixed
+base s, retaining all domains inside their individual C_(s+r) coefficients.
+
+The exact target is now D_s(z_plus(s),z_minus(s))=0 for this degree-(2,1)
+polynomial. Vanishing of all six coefficients would suffice, but is neither
+proved nor asserted necessary: the actual base sums are not free variables.
+The real remaining task is cancellation of this expression with the stored
+fourteen coefficients. All local reductions above are proved, but the full
+annihilation proof remains unfinished. The unchanged guarded Mathematica
+kernel PID85027 was live at1h48m and had returned no result. No new heavy
+computation, Lean proof, finite-field job, subagent or version bump was used.
