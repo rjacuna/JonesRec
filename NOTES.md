@@ -11637,3 +11637,12 @@ constant moment, but still only one of the eight direct target coordinates.
 The other seven, the moving domains, and the particular raw-coefficient
 cancellation still prevent a proof of S=H_rec. No raw operator/Jones colors
 were tested and no Lean files or maturity versions were changed.
+
+M115 further proves a bounded normal form for the FULL direct row in one
+label: at most72 scalar coefficient slots over Q(q,N,H), supported interior
+only, with the original top row and every added flux kept in a ledger.
+The polynomial part is removed using the explicitly diagonal leading
+matrix at infinity; all new profiles have zero bottom value. A residual
+with a top pole is NEVER evaluated at that top; only its interior is used.
+This is not a two-label invariant closure or an order bound for Jones.
+The actual coefficient reduction and second-label closure remain to run.

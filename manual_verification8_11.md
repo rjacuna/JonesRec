@@ -5016,6 +5016,117 @@ interior flux sums. The quantified proofs are the finite-product, residue
 and finite-telescoping arguments above; numerical checks only audit their
 transcription and include the support endpoints.
 
+## M115. A bounded whole-row normal form in ONE summation label
+
+The full-row pole steps can be finished in the first label without a
+generic ansatz. This section does NOT assert an invariant closure under
+both labels. Treat H as part of the coefficient field Q(q,N,H).
+
+The actual direct target M107 has only simple future-plus and future-minus
+K poles and is bounded at K=infinity. After M113 removes all future-minus
+and all future-plus poles farther than L_2, its additional poles come only
+from M_k and the displayed profiles. The canceled matrix (1-qK)^2*M_k
+has possible poles at K=0,K=N,K=L_2, and no pole at q^-1. Its pole at
+K=0 has order at most1, and its poles at N,L_2 have order at most1.
+These facts follow by inserting the explicit Pplus,Ak into c from M96;
+the factors K^-1,K^-2 there are multiplied by c, whose order at0 is K^2.
+
+For a future profile g=(1-K)^2/(1-K/P), the shifted factor(1-qK)^2
+cancels the chart's matching denominator. The new shifted profile pole
+can coincide with K=N only at the last future-minus step, giving order
+at most2 there. The future-plus p=3 step has its current pole at L_2,
+but its shifted pole is L_3, so does not double the chart pole at L_2.
+At0 these profiles are regular. Their differences have polynomial part
+of degree at most1. Thus after the finite future-pole descent the
+remaining row has only poles0,N,L_2, of respective orders at most1,2,1,
+and a polynomial part of degree at most1. Coefficients in H may have
+additional outside-support poles and higher orders, retained explicitly.
+
+Remove its polynomial part by a second exact step. Direct leading-power
+calculation in M96 gives
+
+    M_k(infinity)=diag(0,0,0,0,0,0,0,0,q,q,q,q)=M_inf. (M115a)
+
+For example c~1/(q^2*K^2), Pplus(1,1)~-q^2*K, and
+Ak(1,1),Ak(2,2)~-q*K; these give the four q entries. Every other
+product tends zero. If a residual row has leading polynomial term K^D*r,
+D>=0, set
+
+    v=r*(q^D*M_inf-I)^(-1),
+    U_D(K)=K^(D-2)*(1-K)^2*v.                       (M115b)
+
+The inverse is simply diagonal division by-1 in the first eight entries
+and q^(D+1)-1 in the last four. All are units over Q(q). The leading
+coefficient of DU_D is then exactly r, so subtraction lowers the polynomial
+degree. For this actual target only D=1 and D=0 can be needed. The
+profile vanishes at K=1, is finite at K=N, and is valid in M113's supported
+interior formula. Its shifted factor cancels (1-qK)^2 just as before.
+It adds no new future pole; at0 it can raise the order to at most3,
+since U_0(qK) has order K^-2 and the canceled matrix at0 has order K^-1.
+It leaves the N,L_2 pole orders unchanged.
+
+For sequential reductions initialize the top ledger with the ORIGINAL
+R(N,H), then add U(N,H) at every subtraction Rinterior<-Rinterior-DU.
+Only the interior sum is reduced after the first step. Never evaluate
+the new residual row at K=N: it may have the retained top pole. The
+invariant is originalSquare=interiorSum(Rinterior)+topLedger*G_s(s,h),
+proved each time by summing M113a over k<s. This distinction is essential
+for the pole-order argument and preserves the full supported target.
+
+Therefore the ACTUAL entire direct target, reduced in k while retaining
+its exact current upper edge, has a residual row in the fixed span
+
+    K^-1,K^-2,K^-3,(1-K/N)^-1,(1-K/N)^-2,(1-q^2*N*K)^-1
+
+in EACH of its twelve coordinates: at most72 scalar row coefficient slots.
+Its polynomial part is gone. All steps are explicit residues, inverses
+of the displayed small matrices and leading coefficients; no factor of
+the actual Jones sequence has been divided out. On0<=k<s, K=N is
+excluded and all remaining basis denominators are units; the omitted
+top is bound by M112a and carried by M113b. The s=0 interior is empty.
+
+This is a finite rational-function normal form in ONE variable, with
+coefficient field Q(q,N,H). It is NOT the desired target-containing
+two-variable closure or an order72 recurrence for Jones. Reducing h can
+reintroduce k-future poles through its matrix inverse, and must be
+accounted for rather than declaring these72 slots invariant. Carrying
+the actual raw coefficient rows through this one-variable normal form,
+then closing the second-label classes and exact edge/moving balances,
+is still unfinished. This identifies a concrete bounded coefficient
+calculation rather than using guessed source vanishing as a premise.
+
+## M116. Compress the retained top ledger and its actual shared corner
+
+For the twelve-entry k-top ledger C from M115, M112a gives its two
+actual scalar coefficients without another source expansion:
+
+    edgeBeta=-a*ctop(H)*C_(0,0,beta)-a*C_(0,2,beta)
+                 +ctop(H)*C_(1,0,beta)+C_(1,2,beta), beta=0,1.
+
+The complete k-top contribution is sum_beta edgeBeta*G_(1,2,beta)(s,s,h).
+Middle-coordinate1 entries drop because their ACTUAL top value is zero,
+not because their coefficients were presumed zero. For an h-top ledger,
+its two coefficients are sum_i m'_i*(-C_(alpha,i,0)/a+C_(alpha,i,1))
+against G_(alpha,2,1)(s,k,s). All these expressions use the exact M112
+factors and can be computed by a fixed number of field operations.
+
+If both reductions retain their supported tops, the shared corner must
+be accounted for once according to the chosen domain partition. Its
+actual twelve-vector has only ONE independent source coordinate: the
+two leaf vectors are (-a,1) and (-1/a,1), and the middle vector is
+(ctop(N),0,1). The base coordinate is the explicit positive product
+
+    G_(1,2,1)(s,s,s)
+       =q^(-s^2-s-2)*(q;q)_(2s+1)^2/(q;q)_s^4.     (M116a)
+
+Indeed the endpoint phases cancel, leaving
+v^(4-2s)*(1-q)^2*[2s+1]!^2/[s]!^4. Converting the factorial ratio
+contributes v^(2s*(s+2))/(1-q)^2, giving the displayed exponent.
+Multiplying this base by ctop(N) recovers the physical corner M97a,
+since (-a)*(-1/a)=1. This binds the entire corner ledger to an explicit
+source product and keeps the corner signs and double-counting visible.
+It is not a claim that any terminal ledger coefficient is zero.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

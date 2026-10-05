@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact compact source matrices and boundary moments from manual M95--M114.
+"""Exact compact source matrices and boundary moments from manual M95--M116.
 
 The matrix generators use only field arithmetic, so they can also be used
 over a characteristic-zero rational function field. The current executable
@@ -356,6 +356,21 @@ def endpoint_direct_coordinate(q,N,coefficients,fsq,fs1,rs,upper_minus):
     return q**-2/N*(1-q*N)**2*result
 
 
+def compress_supported_top_k(q,N,H,row):
+    """M116: supported top ledger against the two ACTUAL edge coordinates."""
+    a = q*q*N
+    ct = q*q*N*N/((1-q*N)*(1-q*N*H))
+    return [-a*ct*row[beta]-a*row[4+beta]+ct*row[6+beta]+row[10+beta]
+            for beta in range(2)]
+
+
+def compress_supported_top_h(q,N,K,row):
+    a = q*q*N
+    middle = (q*q*N*N/((1-q*N)*(1-q*N*K)),q*N*(1-N/K)/(1-q*N),1)
+    return [sum((mi*(-row[(alpha*3+i)*2]/a+row[(alpha*3+i)*2+1])
+                 for i,mi in enumerate(middle)),0) for alpha in range(2)]
+
+
 def audit(v):
     q,delta = v**-2,v-1/v
     power = v*delta*delta
@@ -421,7 +436,7 @@ def audit(v):
                   gaussian_laurent_reductions=0, twist_two_pure_boundaries=0,
                   coupled_single_endpoint_contractions=0, supported_top_bindings=0,
                   coupled_future_plus_inverse_coordinates=0, coupled_interior_fluxes=0,
-                  full_shift_endpoint_contributions=0)
+                  full_shift_endpoint_contributions=0, exact_corner_products=0)
     for s in range(3):
         N = q**s
         for k in range(s+1):
@@ -690,6 +705,8 @@ def audit(v):
             (edge(s,k)*leaf(s,k,1)*leaf_twist(s,k,4) for k in range(s+1)),F(0))
         assert actual_minus == expected_minus
         counts['coupled_single_endpoint_contractions'] += 2
+        assert source(s,s,s)[11] == q**(-s*s-s-2)*poch(2*s+1)**2/poch(s)**4
+        counts['exact_corner_products'] += 1
         for h in range(s+1):
             H = q**h
             top = source(s,s,h)
