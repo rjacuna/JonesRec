@@ -11149,3 +11149,36 @@ normalized to produce Delta. Stored/dimension indexing is stated explicitly.
 This completes the written translation, not the cancellation proof. The CAS
 continues on the equivalent undivided target; no job was restarted and no new
 Lean or heavy computation was launched. Full equality L=H remains unproved.
+
+## 2026-10-05: New hand summation of upper and near-upper edge kernels
+
+Active goal: prove L(n)-H(n)=0 by hand. The preceding translation checkpoint
+was progress, but did not prove cancellation. Current source inspection confirms
+the Mathematica kernel PID85027 remains live under its original guardian; no
+replacement job or unguarded worker was launched. Some old closure manifests
+are plans or finite-field data and cannot be counted as characteristic-zero
+proofs; the existing sampled source bank also does not directly contain target0.
+
+Manual M36 now gives a completed arbitrary-color hand proof of
+E_s(s,l)=(-1)^l*[s]!^2/([s-l]![s+l+1]!) for l<=s. It follows by partial
+fractions in an independent variable, matching all simple denominator roots,
+then specializing with nonzero denominator guards. M37 records actual upper
+source-face reductions from this identity.
+
+M38 extends this proof to every near-upper row:
+E_t(t-d,l)=sum_(r=0..d) A_(t,d,r)*K_(t-r)(l), with
+A=(-1)^(d-r)*[2t-r+1]!/([2t-r-d+1]![r]![d-r]!), and K_m(l) the closed upper
+kernel extended by zero for l>m. Both partial-fraction proofs, every power/sign
+cancellation, and every support edge are recorded explicitly in the manual.
+M39 rewrites this as K_t(l) times an explicit degree-d polynomial in [l][l+1].
+M40 applies it to all order-thirteen moving vertex shells: d<=12, so their
+incident edge sums become bounded-degree moments. The earlier-label restrictions
+of the disjoint shell partition remain in place. A short factorial color ratio
+puts K_(s+r)(l) at the common base on l<=s; larger labels retain their own domain.
+
+An independent small rational transcription audit at v=2 and3/2 checked182
+instances of the new formulas, including zero-support cases. This is not the
+arbitrary-index proof and computes no Jones colors. No Lean build, Sage job,
+finite-field computation, or subagent was used. The whole interior-plus-boundary
+cancellation remains unfinished; the goal stays active. Latest guarded CAS
+family footprint approximately652MB, zero swap growth, no zero result observed.

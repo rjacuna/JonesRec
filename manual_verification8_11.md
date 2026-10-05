@@ -1057,6 +1057,317 @@ Equivalence with the operator action lets us reuse prior algebra; it does not
 make the unresolved identity automatic or make CAS simplification cheaper
 merely by dividing it by the leading coefficient.
 
+## M36. NEW HAND PROOF: closed upper-edge kernel by partial fractions
+
+This is a new completed symbolic summation, not a translation of an assumed
+annihilation law. It applies to M22's actual edge kernel and will be used on
+upper vertex boundaries in the comparison. For 0<=ell<=s, the claim is
+
+    E_s(s,ell)=(-1)^ell [s]!^2/([s-ell]![s+ell+1]!).     (M36*)
+
+By symmetry the same expression is E_s(ell,s). A preliminary small exact
+rational test at v=2 checked all 15 pairs with s<=4 and found agreement.
+That test only suggested the identity. The proof below is over Q(v), for
+arbitrary s and ell, and does not use those values or Jones colors.
+
+Step 1: cancel the factorials in each supported summand of M22. Since
+k<=ell<=s, all canceled factors are nonzero and nonnegative-index:
+
+    E_s(s,ell)=sum_{k=0}^ell c_k/[s+k+1],
+    c_k=(-1)^k [ell+k]!/([k]!^2[ell-k]!).
+
+Specifically, [s-k]! cancels its denominator, and
+[s+k]!/[s+k+1]!=1/[s+k+1]. No support term is lost.
+
+Step 2: prove the following rational-function identity in an INDEPENDENT
+variable T over Q(v):
+
+    sum_{k=0}^ell c_k v^k/(T v^(2k)-1)
+      =(-1)^ell v^(ell(ell+1))
+          *product_{h=1}^ell(T v^(-2h)-1)
+          /product_{m=0}^ell(T v^(2m)-1).               (M36a)
+
+Let D(T)=product_{m=0}^ell(T v^(2m)-1). After multiplying M36a by D,
+both sides are polynomials of degree at most ell. The ell+1 roots
+T_k=v^(-2k) are distinct because v is indeterminate. It therefore suffices
+to prove equality at each T_k; a nonzero polynomial of degree <=ell cannot
+have ell+1 distinct roots.
+
+Step 3: at T_k, every left summand except k contains the vanishing factor
+(T v^(2k)-1). Equality at that root is equivalent to
+
+    c_k v^k
+      =(-1)^ell v^(ell(ell+1))
+          *product_{h=1}^ell(v^(-2(k+h))-1)
+          /product_{0<=m<=ell,m!=k}(v^(2(m-k))-1).       (M36b)
+
+All factors divided here are nonzero since m!=k. Use
+
+    v^(2a)-1=delta v^a[a],
+    v^(-2a)-1=-delta v^(-a)[a]              (a positive).
+
+The numerator product in M36b is
+
+    (-1)^ell delta^ell
+      *v^(-ell*k-ell(ell+1)/2) [k+ell]!/[k]!.
+
+Split its denominator product into m<k and m>k. It becomes
+
+    (-1)^k delta^ell
+      *v^(-k(k+1)/2+(ell-k)(ell-k+1)/2) [k]![ell-k]!.
+
+Including M36b's initial prefactor, the sign is
+(-1)^(ell+ell-k)=(-1)^k. Its exponent simplifies to
+
+    ell(ell+1)-ell*k-ell(ell+1)/2
+       +k(k+1)/2-(ell-k)(ell-k+1)/2 = k.
+
+Its factorial quotient is [k+ell]!/([k]!^2[ell-k]!). Thus the right side
+is exactly c_k v^k. This proves the ell+1 polynomial evaluations, hence
+M36a as a rational-function identity. Empty products handle ell=0.
+
+Step 4: specialize T=z^2 with z=v^(s+1), and multiply M36a by delta*z.
+Every denominator factor is now v^(2(s+k+1))-1, which is nonzero for s>=0.
+Since
+
+    1/[s+k+1]=delta*z*v^k/(z^2 v^(2k)-1),
+
+the left side is the desired edge sum. The factorial expression on M36*'s
+right is
+
+    (-1)^ell product_{h=1}^ell[s+1-h]
+                    /product_{h=0}^ell[s+1+h].
+
+Rewrite [s+1-h]=z^-1 v^h(z^2 v^(-2h)-1)/delta and
+[s+1+h]=z^-1 v^-h(z^2 v^(2h)-1)/delta. Their quotient has prefactor
+(-1)^ell delta*z*v^(ell(ell+1)) and precisely M36a's product quotient.
+It is therefore the specialized right side. M36* follows.
+
+The range ell<=s is essential to this factorial form. Do not extend it to
+negative factorial arguments or to a kernel with unsupported color indices
+by silently canceling the rf zero extension. All divisions used in the
+proof have been justified over Q(v), and the induction-free polynomial
+root argument supplies the full arbitrary-index identity.
+
+## M37. Apply the new identity to actual upper boundaries of L-H
+
+In M22 write g_alpha(j)=w_alpha(j)[2j+1]. Its four-index summand at color t
+is c_t product_i g_{alpha_i}(ji) times its three edge kernels. Define
+
+    K_t(ell)=(-1)^ell[t]!^2/([t-ell]![t+ell+1]!),   0<=ell<=t.
+
+By M36, setting the first vertex label j1=t gives its exact contribution
+
+    Upper1(t)=c_t g_2(t)
+       *sum_{j2,j3,j4=0}^t
+          g_-1(j2)g_2(j3)g_-3(j4)
+          *K_t(j2)E_t(j2,j3)E_t(j3,j4).
+
+The entire k1 edge sum has disappeared. Setting the last label j4=t gives
+
+    Upper4(t)=c_t g_-3(t)
+       *sum_{j1,j2,j3=0}^t
+          g_2(j1)g_-1(j2)g_2(j3)
+          *E_t(j1,j2)E_t(j2,j3)K_t(j3).
+
+For the second label j2=t, both adjacent edge sums evaluate. Finite
+distributivity separates the first label sum completely:
+
+    Upper2(t)=c_t g_-1(t)
+       *(sum_{j1=0}^t g_2(j1)K_t(j1))
+       *(sum_{j3,j4=0}^t
+             g_2(j3)g_-3(j4)K_t(j3)E_t(j3,j4)).
+
+For j3=t, the reflected statement is
+
+    Upper3(t)=c_t g_2(t)
+       *(sum_{j1,j2=0}^t
+             g_2(j1)g_-1(j2)E_t(j1,j2)K_t(j2))
+       *(sum_{j4=0}^t g_-3(j4)K_t(j4)).
+
+These are actual faces of the four-index source. They include intersections
+if added naively. To use them in a disjoint shell, retain the first-exceeding
+label restrictions from M8; apply M36 at j_i=t and keep any restricted ranges
+on the other labels. For the original source j_i always ranges 0..t, so every
+K argument obeys its proved guard. A layer j_i<t cannot be treated as this
+upper edge of E_t by replacing t with j_i.
+
+Translate each reduction to the formula comparison by applying it at t=s+13
+for L and t=s+r for each lower-color source, with coefficients b_r(s), as in
+M33. Coefficient weights independent of a contracted edge index can be kept
+outside its sum. If a weight depends on that index, M36 does not evaluate
+the weighted sum without a further identity. The complete Delta cancellation
+still remains, but these upper-face terms now have proved simpler formulas.
+
+## M38. NEW HAND PROOF: all near-upper edge rows reduce to short closed sums
+
+M36 extends to every row a fixed distance d from the upper edge. This is
+particularly useful because the moving j-shells in M32 have d<=12. Define
+K_m(ell) by M37 for ell<=m and define it to be zero for ell>m. For
+0<=d<=t and 0<=ell<=t, the exact claim is
+
+    E_t(t-d,ell)=sum_{r=0}^d A_{t,d,r} K_{t-r}(ell),
+    A_{t,d,r}=(-1)^(d-r)[2t-r+1]!/
+                 ([2t-r-d+1]![r]![d-r]!).              (M38*)
+
+Every factorial index here is nonnegative; in fact 2t-r-d+1>=1.
+No guessed recurrence is used in this identity.
+
+Step 1: compare the summand to the upper-edge summand. With the coefficients
+c_k=(-1)^k[ell+k]!/([k]!^2[ell-k]!) of M36, factorial cancellation gives
+
+    E_t(t-d,ell)=sum_{k=0}^ell
+       c_k/[t+k+1] product_{h=0}^{d-1}[t-k-h]/[t+k-h].  (M38a)
+
+For k<=t-d this is the supported factorial formula. If t-d<k<=ell<=t,
+the product has a zero factor at h=t-k, which lies in 0,...,d-1. Thus the
+extra terms are zero, exactly matching the original rf support cutoff.
+All divided indices t+k-h are >=t-d+1>0. Extending the sum to ell is
+therefore justified by a CLEARED support zero, not a negative factorial.
+
+Step 2: set u=v^(2k), T=v^(2t+2), and A_h=v^(2(t-h)). Then
+
+    [t-k-h]/[t+k-h]=(A_h-u)/(A_h*u-1),
+    1/[t+k+1]=delta*v^(t+1)*v^k/(T*u-1).
+
+Define the proper rational function of the independent variable u
+
+    f_d(u)=product_{h=0}^{d-1}(A_h-u)
+                /((T*u-1)product_{h=0}^{d-1}(A_h*u-1)).
+
+Its d+1 denominator parameters are B_m=v^(2m+2), with m=t-d,...,t,
+all nonzero and distinct. Partial fractions give
+
+    f_d(u)=sum_{m=t-d}^t theta_m/(B_m*u-1),
+    theta_m=product_{h=0}^{d-1}(A_h-B_m^-1)
+                   /product_{p=t-d,...,t,p!=m}(B_p/B_m-1). (M38b)
+
+Proof: multiply by the common denominator. Both numerator polynomials have
+degree <=d; evaluate at its d+1 distinct roots u=B_m^-1. Only the m-th
+summand survives and yields the displayed theta. This proves the rational
+identity, including d=0.
+
+Step 3: substitute M38b into the finite sum M38a and exchange its two finite
+sums. M36a gives the inner sum at B_m. Specifically,
+
+    delta*v^(m+1) sum_{k=0}^ell c_k*v^k/(B_m*v^(2k)-1)
+      =K_m(ell).
+
+For ell<=m this is M36. For ell>m, the product numerator in M36a has its
+zero factor at h=m+1, whereas its denominator factors are all nonzero;
+therefore the sum is zero, agreeing with the definition of K_m. Hence
+
+    E_t(t-d,ell)=sum_{m=t-d}^t v^(t-m)theta_m K_m(ell).  (M38c)
+
+Step 4: write m=t-r, 0<=r<=d, and simplify each coefficient. Use
+
+    A_h-B_m^-1=delta*v^(t-h-m-1)[t-h+m+1],
+    B_p/B_m-1=delta*v^(p-m)[p-m].
+
+Negative differences p-m cause no division by zero; use [-a]=-[a]. The
+denominator quantum product is
+
+    product_{p=t-d,...,t,p!=m}[p-m]
+      =(-1)^(d-r)[r]![d-r]!.
+
+The numerator quantum product is
+
+    product_{h=0}^{d-1}[t-h+m+1]
+      =[2t-r+1]!/[2t-r-d+1]!.
+
+The remaining exponent, including v^(t-m), is
+
+    (t-m)+d(t-m-1)-d(d-1)/2
+       -((d+1)(t-m)-d(d+1)/2)=0.
+
+All delta powers cancel, leaving precisely A_{t,d,r}. This proves M38*.
+For d=1 the explicit first correction is especially simple:
+
+    E_t(t-1,ell)=[2t]K_{t-1}(ell)-[2t+1]K_t(ell), t>=1.
+
+This is a completed arbitrary-color identity with at most d+1 terms.
+
+## M39. NEW HAND PROOF: those short rows are bounded-degree moments
+
+The K values in M38 can all be expressed against K_t, with their support
+zeros retained. For r<=t and ell<=t, factorial cancellation gives
+
+    K_{t-r}(ell)=K_t(ell) P_r(t,ell),
+    P_r(t,ell)=product_{h=0}^{r-1}
+           [t-ell-h][t+ell+1-h]/[t-h]^2.               (M39a)
+
+If ell<=t-r, use the factorial products directly. If ell>t-r, the product
+contains its zero factor at h=t-ell in 0,...,r-1 and both sides are zero.
+The denominators [t-h] are always positive-index, even when r=t.
+
+Apply the scalar balance from M25 with j=t-h and k=ell:
+
+    [t-ell-h][t+ell+1-h]=[t-h][t-h+1]-[ell][ell+1].
+
+It follows that P_r is a degree-r polynomial in the scalar
+Lambda_ell=[ell][ell+1], explicitly
+
+    P_r(t,ell)=product_{h=0}^{r-1}
+          ([t-h][t-h+1]-Lambda_ell)/[t-h]^2.
+
+Therefore define the explicit polynomial
+
+    R_{t,d}(X)=sum_{r=0}^d A_{t,d,r}
+          product_{h=0}^{r-1}([t-h][t-h+1]-X)/[t-h]^2.
+
+M38–M39 now give the exact compact edge formula
+
+    E_t(t-d,ell)=K_t(ell) R_{t,d}(Lambda_ell).           (M39*)
+
+Its degree is exactly d: only r=d supplies degree d, and its leading
+coefficient is (-1)^d A_{t,d,d}/product_{h=0}^{d-1}[t-h]^2, nonzero.
+The identity remains valid at every natural label ell<=t, including all
+support edges. There is no sampling or finite-field argument in this proof.
+
+## M40. Apply the bounded-degree formula to EVERY moving vertex shell
+
+In M32's seven-variable alternative, a shell label j_i is in
+s+1,...,s+r at the shifted color t=s+r. Set d=t-j_i. Then
+
+    0<=d<=r-1<=12.
+
+After the exact edge contraction M22, each edge incident to that vertex is
+E_t(j_i,ell) or its symmetric version, where ell is its neighboring vertex
+label and 0<=ell<=t. M39 applies uniformly. A shell at endpoint vertex i=1
+or 4 therefore replaces its single incident kernel by
+K_t(ell)R_{t,d}(Lambda_ell), a moment polynomial of degree <=12. At vertex
+i=2 or 3, both incident kernels reduce, one for each neighboring label,
+each with the same d and each of degree <=12.
+
+This is stronger than M37's d=0 faces: it covers every layer in every moving
+j-shell needed by the order-thirteen formula comparison. The first-exceeding
+label partition from M8 remains disjoint, and its restrictions on other
+labels are retained. This procedure reduces actual sums, not only hypothetical
+flux faces, and does not insert any annihilation assumption.
+
+On a common neighboring-label range ell<=s the upper kernel itself also
+has a short exact color ratio, for r>=0:
+
+    K_{s+r}(ell)/K_s(ell)
+      =product_{h=1}^r [s+h]^2/([s-ell+h][s+ell+1+h]).   (M40a)
+
+Derive it directly from K's factorial definition. Every denominator index
+is positive because ell<=s. This puts those shell moments at the common
+base color, if useful for comparison. Labels ell>s must be kept in their
+own bounded domains; do not divide by the zero-extended K_s there.
+
+The full moving-shell part of Delta now has an explicit bounded-degree
+moment description (degrees <=12), rather than long incident edge sums.
+What remains is matching and canceling those moment expressions with the
+interior comparison. M40 does not assert that the shell sums vanish separately.
+
+Transcription audit after the hand derivation: exact Fraction arithmetic at
+v=2 and v=3/2 checked M38* and M39* against the defining factorial edge sum
+for every t<=5, every d<=t, and every ell<=t (182 cases), including ell>t-r
+zero-support terms. All three expressions agreed. These checks computed no
+Jones values, used no finite field, and are not the proof for arbitrary indices;
+that proof is the two partial-fraction arguments and product cancellation above.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around
@@ -1107,5 +1418,9 @@ to inspect it. The explicit local primitives are recorded in full, with guards
 and endpoint terms, rather than merely relying on theorem names.
 M30–M35 explicitly translate these reductions to the difference between the
 independent symbolic Jones formula and the proposed recurrence formula.
+M36 is a new hand proof of the upper-edge finite summation; M37 applies it
+to source boundaries in that comparison.
+M38–M40 extend it to all near-upper rows and prove a degree-twelve moment
+bound for the actual order-thirteen moving vertex shells.
 The operator-specific cancellation remains open. No new kernel build has
 been claimed.
