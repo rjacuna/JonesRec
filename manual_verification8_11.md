@@ -926,6 +926,137 @@ stage of the complete operator readout, not the full target closure or
 Ahat annihilation. This is recovered earlier work, not a claim of a new
 completed 44-coordinate kernel proof.
 
+## M30. Explicit comparison of the two formulas
+
+Before this section, M2 translated the overall goal, but later reductions were
+mostly stated for the operator action. They were not yet written step by step
+as the user's comparison. M30–M35 supply that translation, without asserting
+that the still-open cancellation has been proved.
+
+Fix a stored target index n>=13 and set s=n-13. Define INDEPENDENT expressions
+using the braid-derived source S on both sides:
+
+    L(n)=S(n),
+    H(n)=-sum_{r=0}^{12} a_r(s)S(s+r)/a_13(s).
+
+L is the known symbolic formula; H is the proposed formula assembled from
+the lower-index symbolic formulas. No value of S is defined recursively by H.
+The target is equality of these expressions, or equivalently
+
+    Delta(n)=L(n)-H(n)
+      =S(s+13)+sum_{r=0}^{12} b_r(s)S(s+r)=0,
+    b_r(s)=a_r(s)/a_13(s),    b_13(s)=1.                 (M30*)
+
+M3 proves the denominator nonzero at every s>=0. Multiplying by a_13(s)
+recovers the operator action; dividing any independently proved identity for
+that action gives a comparison identity. Division does not prove vanishing.
+The coefficients of H are -b_r; the coefficients of the difference are +b_r.
+
+With dimension indexing S(t)=J(t+1), this compares J(N) at N=n+1>=14,
+using base s=N-14. With the repository's stored zero-based convention, the
+target index is n>=13. This is only an indexing conversion.
+
+## M31. Translate all interior shifts to the same source states
+
+Apply M14 independently to L=S(s+13) and to each S(s+r) in H. On the common
+cube 0<=ka<=s their respective summands are
+
+    L: W_s R_13 product_i(z_i+B_{i,13}tau_i),
+    H: -W_s sum_{r=0}^{12} b_r R_r product_i(z_i+B_{i,r}tau_i).
+
+Subtract and distribute the products. Define
+
+    C_epsilon=R_13 product_{i:epsilon_i=1}B_{i,13}
+        +sum_{r=0}^{12} b_r R_r product_{i:epsilon_i=1}B_{i,r}.
+
+The common-domain difference is exactly
+
+    sum_{k1,k2,k3=0}^s W_s(k) sum_epsilon C_epsilon(s,k)X_epsilon(s,k).
+
+C_epsilon=D_epsilon/a_13(s) from M16. M14 and M20's explicit short B and
+factorial-product P formulas apply without modification. This puts both
+formulas in the SAME actual states; it does not assert C_epsilon=0.
+
+## M32. Retain the additional domains of BOTH formulas
+
+L's cube ends at s+13, whereas the r-th source in H ends at s+r. Using M16's
+three actual outer shells, the complete comparison is
+
+    Delta(n)=sum_{k1,k2,k3=0}^s W_s(k)
+                     sum_epsilon C_epsilon(s,k)X_epsilon(s,k)
+       +sum_{a=1}^3 V_a(s,13)
+       +sum_{r=1}^{12} b_r(s)sum_{a=1}^3 V_a(s,r).      (M32*)
+
+The first shell sum comes from L. Subtracting H gives the plus b_r signs of
+the last terms. The r=0 term has no shell. M17's short supported-channel
+formulas apply on each shell, without dividing an unsupported H(s,k).
+
+The alternative seven-variable comparison, by M8, is
+
+    Delta(n)=sum_{D_s} T_s*(R_13+sum_{r=0}^{12}b_r R_r)
+       +sum_{i=1}^4 sum_{shell_i(s,13)} T_{s+13}
+       +sum_{r=1}^{12} b_r sum_{i=1}^4 sum_{shell_i(s,r)} T_{s+r}.
+
+This is the running normalized CAS target divided by a_13(s); their zero
+sets agree because the divisor is nonzero. The running script still uses the
+undivided target. No script edit or restart is claimed by this translation.
+
+## M33. Translate the existing face and projection identities
+
+M23–M25 hold at EVERY natural color. Apply them at s+13 on L and separately
+at s+r on each source in H, retaining their respective color arguments.
+For example M24's unweighted k2=0 source face is
+
+    Face(t)=c_t H(t,0)d_t Z_3(t,0)
+                      *sum_{k=0}^t H(t,k)Z_2(t,k)Z_-3(t,k).
+
+If that face occurs in the comparison, its contribution is
+Face(s+13)+sum_{r=0}^{12}b_r(s)Face(s+r), with any original orientation signs
+and weights retained. It need not vanish separately; an arbitrary k-dependent
+weight cannot be removed using the unweighted face formula.
+
+M29's projection is a rational row equality BEFORE any vanishing assertion.
+Its actual finite-source reduction replaces the matching row contraction by
+the retained-row contraction plus upper*x_s-lower*x_0. Divide this exact
+equality by a_13(s) to reduce Delta(n). That fixed factor is independent of
+the summed k, so it scales BOTH endpoint terms as well as the interior.
+Alternatively reduce each of the fourteen independent source formulas at its
+own color and multiply by b_r(s). The coefficient evaluation remains the
+FIXED original base s, never s+r. Both uses follow from finite linearity.
+Their missing actual-row bindings remain obligations after normalization.
+
+## M34. Translate cleared coefficients and backward assembly
+
+M28 proves a_r(s)=lambda_s*tilde_a_r(s) with the same nonzero lambda_s for
+every r. Therefore the forward formula can use the existing cleared bank:
+
+    b_r(s)=tilde_a_r(s)/tilde_a_13(s),
+    Delta(n)=cleared_source_action(s)/tilde_a_13(s).
+
+The cleared leading coefficient is nonzero because a_13 and lambda_s are.
+This changes neither formula and assumes no recurrence for S.
+
+Normalize M28's backward source functionals by the fixed tilde_a_13(s).
+Their terminal functional is L(n)=S(s+13); each preceding step adds
+b_i(s)S(s+i); the resulting initial functional is exactly Delta(n).
+Thus the Horner assembler becomes an assembler for the formula difference.
+Its independently proved source pullbacks still must be supplied; dividing
+the conditional theorem does not discharge them.
+
+## M35. What this translation establishes and what remains
+
+The remaining claim is that the explicit expression M32* is zero for every
+s>=0: the independent Jones source formula L(n) equals the proposed H(n).
+The leading guard, all common-domain shifts, both additional domains, face
+identities, projection reductions, coefficient clearing and backward assembly
+are now explicitly translated into this comparison.
+
+The complete cancellation and missing actual-source/coefficient bindings are
+NOT proved here. This is not a sequence defined by the guessed recurrence.
+Equivalence with the operator action lets us reuse prior algebra; it does not
+make the unresolved identity automatic or make CAS simplification cheaper
+merely by dividing it by the leading coefficient.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around
@@ -974,5 +1105,7 @@ local algebra for this manual proof. M14–M22 are the subsequent hand reduction
 M23–M29 translate and connect the existing Lean work after the user's request
 to inspect it. The explicit local primitives are recorded in full, with guards
 and endpoint terms, rather than merely relying on theorem names.
+M30–M35 explicitly translate these reductions to the difference between the
+independent symbolic Jones formula and the proposed recurrence formula.
 The operator-specific cancellation remains open. No new kernel build has
 been claimed.

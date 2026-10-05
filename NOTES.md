@@ -11128,3 +11128,24 @@ rerun. Manual M29 records the exact equation and finite source reduction.
 The projection gap is its kernel/actual-physical-row binding, not a need to
 repeat the rational coefficient search. Full raw readout and target closure
 are still unfinished; no AnnAll claim follows from this recovered stage.
+
+## 2026-10-05: Explicit translation to comparing the two Jones formulas
+
+The user correctly points out that M2 gave the forward equivalence, while
+most subsequent notes still reduced Ahat's action rather than explicitly
+comparing the independent Jones formula with the proposed right-hand side.
+Manual M30–M35 now perform that translation. For stored n>=13 and s=n-13,
+L=S(n), H=-sum_(r=0..12) a_r(s)S(s+r)/a13(s), and Delta=L-H.
+Every S remains the independently braid-derived source; none is defined by H.
+
+The normalized comparison coefficients have b13=1 and br=ar/a13 for r<13.
+The common sixteen-state coefficient is Depsilon/a13; all largest-color and
+lower-color shell contributions are explicitly retained with the correct signs.
+The notes translate the lower-face formulas at each source's own color, scale
+both endpoints of each primitive reduction, and use the existing cleared bank
+by canceling its common Laurent unit. Backward Horner assembly is likewise
+normalized to produce Delta. Stored/dimension indexing is stated explicitly.
+
+This completes the written translation, not the cancellation proof. The CAS
+continues on the equivalent undivided target; no job was restarted and no new
+Lean or heavy computation was launched. Full equality L=H remains unproved.
