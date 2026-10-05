@@ -652,25 +652,37 @@ def corner_coefficient(q,N,r):
     return total
 
 
-def whole_target_rows(q,N,H,coefficients):
-    """Exact complete target = sum_h T(H) Psi(h) + E Psi(s).
-
-    Includes all moving domains; this is not a claim that the result is zero.
-    """
+def whole_target_interior(q,N,H,coefficients):
+    """The complete H-dependent row, including all new first-label strips."""
     common,top,_=reduce_target(q,N,H,coefficients)
     interior=normal_coefficients(q,N,H,common,top)
-    endpoint=[0]*42
     for r,b in enumerate(coefficients):
         if not r or not b: continue
         right=right_strip_coefficients(q,N,H,r)
         interior[40]+=b*right[0]
         interior[41]+=b*right[1]
+    return interior
+
+
+def whole_target_endpoint(q,N,coefficients):
+    """H-independent row of the other moving strips and new-new corners."""
+    endpoint=[0]*42
+    for r,b in enumerate(coefficients):
+        if not r or not b: continue
         initial=top_strip_packet(q,N,r)
         packet,top,_=reduce_polynomial_packet(q,N,N,initial,r)
         erow=normal_coefficients(q,N,N,packet,top)
         endpoint=[x+b*y for x,y in zip(endpoint,erow)]
         endpoint[41]+=b*corner_coefficient(q,N,r)
-    return interior,endpoint
+    return endpoint
+
+
+def whole_target_rows(q,N,H,coefficients):
+    """Complete target = sum_h T(H) Psi(h) + E Psi(s), with all boundaries.
+
+    This is an exact assembly, not a claim that the result is zero.
+    """
+    return whole_target_interior(q,N,H,coefficients),whole_target_endpoint(q,N,coefficients)
 
 
 def small_inverse(matrix):

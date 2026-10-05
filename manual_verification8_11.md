@@ -5699,6 +5699,391 @@ bound used by the reconstruction remains4, so it does not depend on that
 observation. The L1 residue is nonzero in both checks. No raw-operator
 cancellation has yet been checked by this representation change.
 
+## M127. The remaining polynomial reduction has an explicit triangular inverse
+
+The conservative degree4 bound in M126 can be sharpened by direct source
+algebra. This also identifies the order in which to remove polynomial
+terms, without a new rational-solution search.
+
+First consider the four-double diagonal block. Put a=q^2*N and use the
+two rows b0,b1(H) of B(N,H) from M120. Direct multiplication by the middle
+h chart D(N,H) gives
+
+    b0*D(N,H)=(1-H)*(1-qH)*b0-qH*b1(H),
+    b1(qH)*D(N,H)=H*(1-qH)*(1-a)/q*b0
+                         +(1+H-aH)*b1(H).          (M127a)
+
+To verify these without any matrix independence assumption, compare the
+third coordinate first: it gives the coefficients -qH and1+H-aH.
+Subtract those multiples of b1(H); the second coordinate then gives the
+displayed coefficients of b0, since b0's second entry is the unit -q^2*N.
+The first coordinates agree by expansion of(1-H)*(1-qH). Thus the double
+block is exactly
+
+    [[(1-H)*(1-qH),-qH],
+     [H*(1-qH)*(1-a)/q,1+H-aH]] tensor Pminus(H)/(1-qH)^2.
+
+Its limit at infinity is
+
+    [[1/q,0],[-(1-a)/q^2,0]] tensor I2.             (M127b)
+
+In particular it satisfies X*(X-I/q)=0. Its determinant also reproduces
+the double-block determinant in M122 directly.
+
+The36 core's limit X exists. Its middle0 rows are their own coordinate
+times1/q; its middle2 rows are their own coordinate times1; each middle1
+row is a linear combination ONLY of middle0 coordinates. To check that
+no positive power of H survives in this block, use the elementary row
+identity, with V=(1/q-H,1,0),
+
+    V*B(K,H)=((1-qH)*(1-qK),q,-q^2*K).             (M127c)
+
+The derivative of the h pencil is a multiple of e1*V with scalar of
+order1/H. M127c reduces every product with the first-label residue or
+derivative matrices to a bounded expression at infinity. The stated
+row pattern follows from the same formula and the limit of D(K,H).
+It implies X*(X-I/q)*(X-I)=0. The two-edge block has limit I2.
+
+The only cubic term of C42 is in the double-to-core block. That block
+is -N*D_j(qH)*B_h. Its scalar factor is
+N*qH*b_j(qH)_1 times V tensor Pminus. For j=0 it has degree at most2;
+for j=1 its degree3 part is q^4*N^2*H^3 times the middle0 row, with
+outside-leaf weights(1,a). In zero-based42 coordinates, the only cubic
+entries are
+
+    (38,12),(39,13): q^4*N^2,
+    (38,18),(39,19): q^6*N^3.                     (M127d)
+
+The core-to-edge block has degree at most2: its extra ctop decays as1/H.
+The remaining blocks were bounded above. Thus the degree4 coefficient
+is identically zero, and M127d is the complete degree3 coefficient.
+
+For a polynomial row H^d*r, d>=2, use U=H^(d-2)*(1-H)^2*v. Its leading
+coefficient within any diagonal block is v*(q^d*X-I). These are invertible:
+the eigenvalues of X are among0,1/q,1 and d>=2. Explicitly, on the double
+block the inverse is -I+q^d*X/(q^(d-1)-1); on the edge block it is
+I/(q^d-1). On the36 core form the polynomial projectors
+
+    P_a=X*(X-I)/((1/q)*(1/q-1)),
+    P_1=X*(X-I/q)/(1-1/q).
+
+Then the inverse is
+
+    -I + q^(d-1)/(q^(d-1)-1)*P_a + q^d/(q^d-1)*P_1. (M127e)
+
+Multiplying by q^d*X-I and using X*(X-I/q)*(X-I)=0 proves this formula.
+Remove the double-block polynomial terms first, then the core terms,
+then the edge terms. M127d can increase the core degree during the first
+phase, but no later phase recreates an earlier block. Each phase descends
+in degree. The final polynomial degree is at most1; the degree1 resonance
+is retained, not divided by zero or assumed to vanish.
+
+## M128. Exact second-label pole removal and its contribution to L-H_rec
+
+Let an explicit row R(H) against Psi(s,h), regular at H=N, have only
+future-minus and future-plus poles, the two plus base poles from M126,
+and a polynomial part. A pole at N can appear during the reduction.
+For a current pole R0 and multiplicity m, take
+
+    U(H)=(1-H)^2*v/(1-H/R0)^m,
+    DU(H)=U(qH)*M42(H)-U(H).
+
+The first term is v*C42(H)/(1-H/T)^m with T=R0/q. Its partial fractions
+are completely explicit. A polynomial monomial is expanded by
+H=T*(1-z), z=1-H/T; expand(1-z)^j*z^-m by the binomial theorem. For a
+base pole A different from T, use
+
+    1/((1-H/A)*(1-H/T)^m)
+      =1/(1-A/T)^m/(1-H/A)
+       +sum_(j=1..m) [(-T/A)^(m-j)/(1-T/A)^(m-j+1)]/(1-H/T)^j.
+
+Multiplication by the common denominator proves the identity, or expand
+1/(1-T/A+(T/A)z) through degree m-1 and retain its exact remainder.
+When A=T the product is simply(1-H/T)^(-m-1). Apply the monomial rule
+also to subtract(1-H)^2*v/(1-H/R0)^m. This accounts for every coefficient;
+there is no uncomputed polynomial or endpoint remainder.
+
+At R0=q^p*N, p>=1, the coefficient of the highest CURRENT pole is
+-(1-R0)^2*v. Choose v accordingly and descend first in m, then in p.
+The shifted pole is q^(p-1)*N, so it moves toward the base pole N.
+At a future-plus target T=1/(q^p*N), p>=3, set R0=qT and choose
+v=r*C42(T)^-1, using M125. Descend in m and p. All its inverses have
+the already proved guards. Only the last minus step can increase the
+pole order at N, because it coincides with a base pole of C42.
+
+After these steps apply M127's polynomial reduction. The result Rred has
+only base poles at N,L1,L2 and degree at most1. For the actual target's
+pole bounds in the next section, the N pole has order at most3 and each
+plus base pole is simple. No claim of completeness or vanishing is
+inferred just from reaching this finite set of terms.
+
+All profiles used here vanish at H=1, and their denominators are nonzero
+at H=N. Apply the reductions on h=0,...,s-1 only. Finite reindexing and
+M121 give
+
+    sum_(h=0..s-1) DU(q^h)*Psi(s,h)=U(N)*Psi(s,s).
+
+Consequently, when R=T_s of M124 and the profiles are U_j, the exact
+formula comparison is
+
+    delta_s=sum_(h=0..s-1)Rred_s(q^h)*Psi(s,h)
+       +[T_s(N)+E_s+sum_j U_j(N)]*Psi(s,s).        (M128a)
+
+Substituting M128a into M123a is an explicit formula for L(n)-H_rec(n)
+using the reduced single sums and their retained upper values. A proof
+that the right side vanishes must still use the PARTICULAR stored b_r;
+these identities apply to arbitrary b_r and cannot themselves imply it.
+
+certificate_811_second_reduction.py implements these exact formulas.
+Its synthetic characteristic-zero tests include a double future-minus
+pole, a future-plus pole, polynomial degree4 in every block, and all
+endpoint contributions. At two independent rational(q,N) pairs,252
+coordinate checks verify the pointwise difference identity and upper
+row accounting. These tests include no Jones-window or raw-operator
+vanishing test; the proof is the binomial identities, block inverses and
+finite telescoping above.
+
+## M129. An exact finite reconstruction of the ACTUAL target row in H
+
+The source reductions now give a constructive expression T_s(H), not
+merely a proposed certificate denominator. Its H dependence can be
+reconstructed exactly over the coefficient field Q(q,N). This provides
+a finite input to the complete second-label reduction in M128.
+
+For a supplied operator of order r, every coordinate of T_s(H) has poles
+only at
+
+    P_p=q^p*N, 1<=p<=r, with order at most2,
+    L_p=1/(q^p*N), 1<=p<=r+1, with order at most1.   (M129a)
+
+Proof of this inventory: the initial color row M107 has only simple
+future poles in H. The middle0 factor phi_minus(H)*axis(H) has its
+future-minus factors canceled by the numerator of axis; the middle2
+factor has the stated distinct simple future-minus and future-plus poles.
+The first-label future-minus reductions multiply by matrices polynomial
+in H and create no new H pole. Each first-label future-plus inverse,
+at K=1/(q^p*N), has its only H denominator1-qKH. This is the simple
+factor at H=P_(p-1). Each such p is used once, so at most one extra
+power is introduced at each existing future-minus root. The final
+first-label polynomial reduction and double-pole extraction are polynomial
+in H. Its top compression adds the single pole at L1. Finally the right
+rectangles use the color matrix, followed by matrices polynomial in H;
+their original top compression has only L1. This proves M129a for the
+ENTIRE row including the moving right rectangles.
+
+The growth of T_s(H) at infinity is at most H^(2r+2). Here is a deliberately
+uniform bound, without inferring a degree from samples. The initial row
+and its first-label partial-fraction coefficients are bounded at H infinity.
+There are r first-label minus steps, each increasing growth by at most1.
+There are at most r-1 first-label plus steps. Each inverse at fixed K is
+bounded at H infinity: its only H-dependent entries are ratios of linear
+polynomials, or inverses of a linear polynomial. Each subsequent difference
+increases growth by at most1. The final linear-profile inverse is at most
+linear in H, and multiplication by the first-label chart data adds at most
+one further power. Extracting the four double coefficients adds at most
+one more power. Thus the bound is r+(r-1)+2+1=2r+2 for r>=1. For r=0
+the original constant row and top compression are already bounded.
+The right rectangles grow at most as H^r, since their initial colored
+top is bounded and each of the r label shifts is linear in H.
+
+Consequently set the KNOWN polynomial
+
+    D_r(H)=product_(p=1..r)(1-H/P_p)^2
+              *product_(p=1..r+1)(1-H/L_p).
+
+It has degree3r+1, and D_r(H)*T_s(H) is a polynomial row of degree at
+most5r+3. Its exact values at the5r+4 distinct points H=-1,-2,...,-(5r+4)
+therefore determine it. All these evaluations are in Q(q,N), with q,N
+still symbolic. At r=13 this requires69 evaluations and has numerator
+degree at most68. These are evaluations of a KNOWN rational source row
+in its summation-label variable, not finite Jones windows and not an
+attempt to infer a recurrence from sampled colors.
+
+The implementation uses Newton forward differences with x=-H-1. Its
+basis update is binomial(x,j+1)=binomial(x,j)*(-1-H/(j+1)). To extract a
+double pole at P, divide the numerator by the other denominator factors
+as a rational function f(H). Its principal coefficients are f(P) and
+-P*f'(P), because H-P=-P*(1-H/P). At a simple root the coefficient is
+just f(P). Ordinary polynomial division gives the polynomial part.
+All operations are exact; no rational reconstruction or guessed degree
+is involved in this H step.
+
+target_packet in certificate_811_second_reduction.py implements the
+recipe. The H-dependent row and the H-independent moving-endpoint row
+are now evaluated separately, avoiding recomputing the endpoint in all69
+node evaluations. Exact small checks at orders0,1,2 verify the reconstructed
+row at additional H values. The whole derivation holds at order13, but
+the actual raw coefficient run is still pending; no cancellation is claimed.
+
+The prepared guarded entry point is
+aj/bench/certificate_811_exact_target_projection.py. It pins the unchanged
+operator SHA, specializes q,N to exact rationals for a first concrete
+projection, reconstructs its H-rational row, applies M128, and saves the
+remainder, every profile, and the endpoint. This first run is explicitly
+NOT an all-parameter proof. It can show which actual coefficients and
+source relations remain to be dealt with. The unbounded Mathematica run
+still owns the one shared computation lane. The user has been asked whether
+to replace it with this concrete run; no termination or second heavy job
+has been issued while that choice is pending.
+
+## M130. The actual upper endpoint compresses from forty-two to nine quantities
+
+At h=s define X_alpha(k)=G*_(alpha,2,1)(s,k,s), alpha=0,1, and
+Gamma_s=X_1(s). Put a=q^2*N and c=q^2*N^2/(1-qN). M112 in the spectral
+frame reads
+
+    G*_(alpha,i,beta)(s,k,s)=X_alpha(k)*m_i(K)*l_beta,
+    m=(c/(1-qNK),lambda(N)*c/(1-qNK),1),
+    l=(-1/a,1).                                    (M130a)
+
+The new middle entry follows from the sole supported spectral vertex j=s:
+its spectral moment is lambda(N) times the zero-th moment. Equivalently,
+add lambda(K)*ctop(K) to the old middle1 entry in M112b; the result is
+lambda(N)*ctop(K). This is an identity of the ACTUAL supported source.
+
+For each alpha retain the four sums on k=0,...,s-1 with weights
+1, 1/(1-K/N), 1/(1-qNK), 1/(1-q^2*NK). Together with Gamma_s these
+are nine quantities. Constant, simple-N and simple-L2 rows of Psi reduce
+to them by M130a and the ordinary partial fractions of two distinct
+simple poles. In particular for R=N or L2 and L1=1/(qN),
+
+    1/((1-K/R)*(1-K/L1))
+      =1/(1-R/L1)/(1-K/R)+1/(1-L1/R)/(1-K/L1).
+
+For the four double rows use their actual middle vectors. At H=N,
+
+    b0 dot m(K)=0,
+    b1(N) dot m(K)=-q^3*N^3*(1-K/N)/(1-qNK).       (M130b)
+
+The first identity is q(1-N)(1-qN)-q^2*N*lambda(N)=0. For the second,
+the coefficient of c/(1-qNK) before subtracting q^2*N is
+(1-qN)*(1-qN^2)/N; substitution gives the displayed factor. Thus the
+first two double moments are ZERO at h=s. The other two lose one factor
+1-K/N and reduce to simple-N and simple-L1 moments of X_0+a*X_1.
+Finally Psi_40=-Gamma_s/a and Psi_41=Gamma_s. This proves the complete
+42-by9 restriction matrix in endpoint_restriction_matrix.
+
+This is a boundary relation, not a relation falsely imposed on all h.
+Its independent source checks cover all336 coordinates at v=2,3/2 and
+s=0,1,2,3, including the empty interior at s=0.
+
+## M131. HAND EVALUATION: all regular top moments and the old residual R_s
+
+Six of the eight sums in M130 can themselves be evaluated. Let
+
+    P_s=(q;q)_(2s+1)/(q;q)_s^2,
+    Z_s=q^(s*(s+2))*P_s,
+    V_s=Z_s*W_+(s),
+    A=qN, a=q^2*N, Gamma_s=q^(-s*(s+1)-2)*P_s^2.
+
+Here W_+ is the independently proved birth sum M98, with the explicit
+unfolded formula M99. This Z_s notation is LOCAL to M131; it is not
+the signed monomial called Z_s in M104.
+
+First derive a general Cauchy transform from M36, with
+V_j(k)=(q^-j;q)_k*(q^(j+1);q)_k/(q;q)_k^2 and
+A_j=(-1)^j*q^(j*(j+1)/2):
+
+    sum_(k=0..j) q^k*V_j(k)/(1-z*q^k)
+       =A_j*(z*q^-j;q)_j/(z;q)_(j+1).             (M131a)
+
+One proof is precisely M36's cleared-denominator proof, with its
+independent parameter rewritten as z. At z=q^(t+1), t>=j, conversion
+of the quantum factorials gives
+v^(t+1)/delta*K_t(j)=A_j*(q;q)_t^2/((q;q)_(t-j)*(q;q)_(t+j+1)),
+which is the displayed product. The rational identity itself does not
+require t to be an integer. In particular at t=j it equals A_j/P_j.
+
+The actual top coordinate has the form
+
+    X_0(k)=C_s*(-1)^k*v^-k*Z_3(s,k)/[k]!^2,
+    C_s=-q^(s*(s+2))*(1-q)*P_s.                  (M131b)
+
+This follows by inserting Btilde_-(s,s) in M96e; all signs combine to-1.
+Its quantum expression before conversion is
+-v^(-3s(s+2))*(1-q)^2*[2s+1]!/[s]!^2. Thus the conversion to C_s has
+no untracked framing factor.
+
+For the UNWEIGHTED full sum over k=0,...,s, M105 transforms Z_3 into
+Z_2, and M110 at the constant polynomial gives
+
+    sum X_0(k)=(q^((s+1)^2)-1)*P_s=q*Z_s-P_s.     (M131c)
+
+For the L1 weight use
+v^-k/(1-q^(s+1+k))=v^(s+1)/(delta*[s+k+1]). M97–M98 then give
+
+    sum X_0(k)/(1-qNK)=-Z_s*W_+(s)=-V_s.          (M131d)
+
+For the L2 weight replace s in this transform parameter by s+1. The
+source sum over j still stops at s. Complete it to B_3(s+1) and subtract
+its single j=s+1 term. The exact result is
+
+    sum X_0(k)/(1-aK)
+      =-Z_s*W_+(s+1)+(1-A)/(q^3*N^2*(1+A))
+      =-(1-A)^2/(q^3*N^2)*V_s-Z_s/(q^2*N^2)
+                           +(1-A)/(q^3*N^2*(1+A)). (M131e)
+
+For explicit verification of the removed term, its quantum expression is
+C_s*v^(s+2)/delta*v^(3(s+1)(s+2))*[s+1]!^2/[2s+2]!.
+Cancel [2s+1]! and [s]!^2 using M131b before conversion. It is exactly
+-(1-A)/(q^3*N^2*(1+A)); subtraction therefore has the plus sign in M131e.
+The second equality uses the PROVED birth recurrence M98c.
+
+For X_1 use M100e at h=s:
+
+    X_1(k)=Cend_s*q^k*U_s(k),
+    Cend_s=q^(-s-2)*(1-A)^2*U_s(s),
+    U_s(s)=(-1)^s*q^(-s*(s+1)/2)*P_s/(1-A).
+
+M100b gives the unweighted sum, while M105 at j=s gives the L1 sum:
+
+    sum X_1(k)=(1-A)^2/(q^2*N*(1-q))*P_s,
+    sum X_1(k)/(1-qNK)=P_s/(q^2*N).               (M131f)
+
+For L2 use the exact product relation
+
+    U_s(k)=(K-A)/(1-A)*V_(s+1)(k).
+
+It holds on the old support. At k=s+1 its right side is zero, so the
+sum can be extended by one term. Divide
+(K-A)/(1-aK)=-1/a+(1/a-A)/(1-aK), and apply M105 and M131a at j=s+1.
+The prefactor simplifies to
+Cend_s*A_(s+1)/(1-A)=-P_s/q, and
+P_(s+1)/P_s=(1+A)*(1-q*A^2)/(1-A). Therefore
+
+    sum X_1(k)/(1-aK)
+       =[P_s-(1-A)/(1+A)]/(q^3*N).               (M131g)
+
+To convert all six FULL sums to M130's interior sums, subtract their
+single k=s values. These are X_0(s)=-a*Gamma_s and X_1(s)=Gamma_s,
+with the respective weight evaluated at K=N. No limiting value or
+singular evaluation is needed for any of these six weights.
+
+Consequently every42-row endpoint is now an explicit linear combination
+over Q(q,N) of just
+
+    Y0_N, Y1_N, P_s, Z_s, V_s, Gamma_s, 1,         (M131h)
+
+where Yalpha_N is the one remaining interior sum with weight1/(1-K/N).
+endpoint_evaluated_row implements that seven-entry coefficient vector.
+The two singular moments remain explicit sums; they have not been set
+to zero or evaluated at their missing top index. Independent checks of
+the seven-entry binding verify all336 original endpoint coordinates.
+
+There is also a new closed evaluation of the old M103 residual R_s.
+M103b relates it to the weighted sum in M131g. Write
+z_s=(-1)^s*q^(-s*(s+1)/2), so U_s(s)=z_s*P_s/(1-A). Substitution of
+M131g and M100d cancels the signed inverse monomial, leaving
+
+    R_s=z_s*[1/(1-A)-q^((s+1)^2)/((1+A)*P_s)].     (M131i)
+
+This evaluates R_s by products. M104's source-derived recurrence remains
+correct, but its separate recursive evaluation is no longer necessary.
+The implementation endpoint_residual_product is checked against the
+original defining finite sum. This also makes the scalar endpoint class
+in M114 a genuine product evaluation, without that former auxiliary sum.
+None of these source evaluations assumes the target annihilation identity.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

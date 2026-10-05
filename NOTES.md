@@ -11684,3 +11684,23 @@ label variable H while q,N remain symbolic. The third pole, H=1/(qN),
 comes from the retained top contribution and must not be omitted. Six
 small exact reconstruction checks and the source/inverse audits pass.
 This does not yet evaluate the raw target or prove L-H_rec=0.
+
+Manual M127–M131 now execute the second-label reduction: future poles and
+higher polynomial terms are removed with a retained endpoint, using
+explicit block inverses. The actual H-dependent target has a proved
+denominator and degree bound; at order13,69 exact H evaluations over
+Q(q,N) reconstruct it. This is rational-row interpolation, not Jones
+window extrapolation. The complete raw-operator cancellation is still open.
+
+New source evaluation: M131 gives a closed PRODUCT formula for the former
+M103 residual R_s. Its M104 recurrence remains correct but is no longer
+needed for evaluation. All six regular upper-edge moments are evaluated;
+the entire42-state upper endpoint reduces to two explicit singular
+moments and five known expressions. The source audits check12 residual
+product identities and336 actual endpoint coordinates. No new Lean or
+finite-field work and no version bump.
+
+The guarded exact-target projection script is ready but has NOT run. The
+user has been asked whether to stop the unbounded Mathematica job to free
+the repository's one shared computation lane. No response is presumed;
+the existing Mathematica job remains running while that choice is pending.

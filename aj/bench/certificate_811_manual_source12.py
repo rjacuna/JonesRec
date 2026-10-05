@@ -288,6 +288,15 @@ def endpoint_residual_step(q,N,t):
     return (q**3*N*N*(1-q*N)*(1-q*q*N)*t+1+q*q*N-2*q**3*N*N)/denom
 
 
+def endpoint_residual_product(q,s):
+    """M131: product evaluation of the actual R_s left in M103/M104."""
+    N=q**s
+    poch=lambda n: prod((1-q**j for j in range(1,n+1)),start=q**0)
+    P=poch(2*s+1)/poch(s)**2
+    Z=(-1)**s*q**(-(s*(s+1)//2))
+    return Z*(1/(1-q*N)-q**((s+1)**2)/((1+q*N)*P))
+
+
 def vertex_polynomial_moment(q,J,coefficients,aj,bj,weighted=True):
     """M106: polynomial moment at the internal vertex, not color endpoint."""
     if not coefficients:
@@ -475,7 +484,7 @@ def audit(v, *, return_source=False):
                   endpoint_double_moments=0, endpoint_polynomial_moments=0,
                   future_minus_pointwise_reductions=0, future_minus_sum_reductions=0,
                   future_plus_pointwise_reductions=0, future_plus_sum_reductions=0,
-                  endpoint_residual_recursions=0, vertex_polynomial_moments=0,
+                  endpoint_residual_recursions=0, endpoint_residual_products=0, vertex_polynomial_moments=0,
                   coupled_endpoint_contractions=0, scalar_target_coordinates=0,
                   all_middle_endpoint_constants=0, physical_leaf_polynomial_contractions=0,
                   gaussian_laurent_reductions=0, twist_two_pure_boundaries=0,
@@ -671,6 +680,8 @@ def audit(v, *, return_source=False):
         zn = sg(ns)*q**(-ns*(ns+1)//2)
         assert endpoint_residual_step(q,N,rs/z) == rn/zn
         counts['endpoint_residual_recursions'] += 1
+        assert endpoint_residual_product(q,s)==rs
+        counts['endpoint_residual_products'] += 1
         j = s
         J = q**j
         aj,bj = sg(j)*q**(j*(j+1)//2),sg(j)*q**(-j*(j+1)//2)
