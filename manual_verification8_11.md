@@ -3024,6 +3024,41 @@ operator action or Jones color. A fresh streaming SHA256 check still gives
 519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41 for the
 immutable raw operator input.
 
+## M79. Descent of the leaf connections to the actual Q-index units
+
+To avoid unnecessary square-root index units in coefficient arithmetic,
+rescale the endpoint component to beta_epsilon(t,k)=v^(-epsilon*k)*B_epsilon(t,k).
+Let q=v^-2, Q_t=q^t and Q_k=q^k. This uses the user's convention that Q
+acts on the indexing set by multiplication by q to that index. Rescaling
+the ACTUAL source column introduces no guessed identity.
+
+Its label matrix is
+
+    Sbeta=[[ -v^epsilon*Q_k^-epsilon/delta^2, -v^(-2epsilon)/delta^2 ],
+           [ 0, v^-epsilon*T ]],
+    T=Q_t^-1*(1-q^2*Q_t*Q_k)*(1-Q_t/Q_k)/(1-q)^2.
+
+The color matrix is upper triangular with diagonal (1,d) and upper entry c:
+
+    c=v^(3epsilon+2)*Q_t^(-(3epsilon+1)/2)*Q_k^(-(epsilon+1)/2)
+                           *(1-q^3*Q_t^2)/(1-q*Q_t/Q_k),
+    d=-v^(9epsilon+1)*Q_t^(-3epsilon)*Q_k^-1
+                           *(1-q^2*Q_t*Q_k)/(1-q*Q_t/Q_k).
+
+Both displayed half-integer-looking exponents are INTEGERS for epsilon=+/-1:
+(3epsilon+1)/2 is2 or-1, and (epsilon+1)/2 is1 or0. The matrices therefore
+are rational in the actual q-index units, with v only in scalar constants.
+Their derivation is literal gauge transformation of M70: the label
+off-diagonal becomes constant, and the color off-diagonal is multiplied
+by v^(epsilon*k). Substituting
+[n]=v^(n-1)*(1-q^n)/(1-q) gives exactly the coefficients above.
+All previous positive-index guards persist. This does not prove an operator
+identity; it removes an avoidable coefficient-field enlargement from the
+remaining exact certificate matching.
+An exact Fraction transcription audit checked all three displayed coefficients
+in40 cases at v=2 and v=3/2, both twists, t<=3 and every old supported label.
+All passed. This is a source gauge check, not an annihilation check.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

@@ -11394,3 +11394,32 @@ original unbounded guarded CAS invocation, with no returned result. The
 requested60-minute review remains scheduled for02:16:34UTC; the hand
 annihilation proof is still unfinished. No Lean proof/build, extra heavy
 job, new agent, finite-field work or maturity bump was introduced.
+
+## 2026-10-05: One-hour hand-proof review checkpoint
+
+M79 additionally gives an exact endpoint gauge beta_eps=v^(-eps*k)*B_eps.
+It makes both leaf connection matrices rational in Q_t=q^t and Q_k=q^k,
+with v only in scalar coefficients and no half-integer index exponents.
+All40 exact coefficient transcription cases passed. This keeps the remaining
+certificate arithmetic in the user's actual Q-index convention.
+
+At this review checkpoint the new hand proofs include the closed triangular
+source, its actual8-coordinate connections, matrix compatibility,24 canonical
+finite primitive families, and explicit formulas for12 surviving upper
+contractions with the corner terms retained. The exact fourteen-color
+operator target row and its denominator cancellations are written in full
+formula form. The raw operator hash is unchanged. These are mathematical
+source reductions and certificate ingredients; they are not a completed
+Lean or annihilation proof.
+
+Still missing: concrete primitive profiles matching the eight rational
+target coefficients, and their full upper-versus-moving-color boundary
+cancellation. No proof that the chosen profile families span the target
+has been established. The conditional decomposition described in M77 is
+an explicit remaining obligation, never an assumed certificate.
+
+The hand-proof work stops at this checkpoint for the user's requested
+one-hour review. The user-requested unbounded Mathematica job remains under
+the same memory watchdog. Its live state and any returned result are to be
+reported separately at the pause. No new Lean check, extra heavy computation,
+subagent, finite-field work, Jones-color verification or maturity bump ran.
