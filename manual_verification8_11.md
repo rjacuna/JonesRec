@@ -13,7 +13,7 @@ assuming that the reconstructed operator annihilates Jones.
 No new Lean proof, finite-field experiment, or Jones-color verification is
 being run. Existing correctness of the Jones source is used.
 
-**Current conclusion (2026-10-05, through M139): L=H_rec is NOT proved.**
+**Current conclusion (2026-10-05, through M140): L=H_rec is NOT proved.**
 The remaining central step is the PARTICULAR stored operator's coefficient
 cancellation over Q(q,N), with N=q^s. The manual reductions below turn it
 into explicit single-sum and endpoint identities; none sets that error to
@@ -30,7 +30,7 @@ The current route, in dependency order, is:
 | M128–M129 | Second-label reduction with every upper contribution retained; a proved H-denominator and degree bound for the actual target row. |
 | M130–M132, M135 | All forty-two upper values expressed using seven explicit scalar sequences; those seven have proved color updates from their own finite definitions. |
 | M136 | Four exact source zero relations, their unit-pivot projection, and their compatibility with the second-label shift. |
-| M133, M136–M137 | A sufficient final certificate family and exact verification equations: 456 equations at twelve H values and seven upper equations, with 86 unknowns. **The actual coefficient solve has not run.** |
+| M133, M136–M137 | A sufficient final certificate family and exact verification equations: 456 equations at twelve H values and seven upper equations, with 86 unknowns. **The final cancellation solve has not run.** |
 | M134 | Available specialization-guard tools, to apply to an actual rational certificate once obtained. |
 
 For the user's formula comparison, start with M90–M93, then M123–M124.
@@ -6706,6 +6706,51 @@ expression nodes, and releases intermediates after their last use. The
 actual stored coefficient polynomials are then substituted in each output
 and the resulting expression combined. These are representation changes
 to the SAME explicit identity, not a return to a generic or sampled target.
+
+## M140. Bound the explicit computation's memory and retain the actual factors
+
+The full three-variable calculation stopped with watchdog exit86 at
+6,464,624,400 bytes of family physical footprint, with zero added swap.
+It returned no completed target coefficient. Its input and log are
+preserved as 811_explicit_comparison_three_variable_memory_stop and
+explicit_mathematica_three_variable_memory_stop.log. The cap was not raised.
+
+The next batch fixed ONLY the inner label variable H=-1. q and N=q^s
+remained symbolic. This is the first of the69 EXACT reconstruction points
+justified by M129; it is neither a sample of n nor a sample of q. That
+all-shift batch also stopped at the memory limit,6,461,757,056 bytes, with
+zero added swap and no coefficient result. It is preserved under
+811_explicit_comparison/label_01_all_shifts_memory_stop and its matching
+explicit_mathematica_label01_all_shifts_memory_stop.log.
+
+The computation is now split by the actual E-shift contribution as well.
+Linearity of the explicitly displayed reductions means that the fourteen
+fixed contributions can be saved separately and then added. This does not
+replace the supplied operator by a free coefficient family. Every batch
+records its actual shift and exact inner-label point, and the sum of all
+fourteen is required before using a reconstructed row in the proof.
+
+There is also a coefficient-specific representation improvement. Holding
+the ENTIRE a_r as an atomic name hid its known binomial factors from the
+denominators they can cancel. The actual stored factorization of a_13
+contains, for example, q^3*N^2-1 (and q^5*N^2-1, q^7*N^2-1). The new
+program keeps the displayed small factors visible and holds only the
+large polynomial core. It checks that knownFactor[r]*actualCore[r] is
+exactly the loaded a_r, for all fourteen coefficients, before evaluation.
+For example, the displayed factor in a_13 cancels a denominator
+1-q^3*N^2 by an explicit sign change, without expanding its large core.
+The core's exact stored value is substituted before any actual coefficient
+output is saved. The source and thirteen seed inputs are unchanged.
+
+The current concrete batch is
+certificate_811_explicit_mathematica.py --label-node 1 --shift 13,
+under the default watchdog. It has30827 arithmetic nodes before dependency
+pruning. Its outputs belong to
+out/qholo/811_explicit_comparison/label_01/shift_13 and its log is
+out/qholo/811_direct_symbolic/explicit_mathematica_label01_shift13.log.
+At this checkpoint it has passed the exact coefficient-decomposition
+check and is still computing. No completed coefficient, cancellation,
+or all-index equality is claimed.
 
 ## CAS record and checks to preserve
 

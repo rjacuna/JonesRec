@@ -11786,3 +11786,14 @@ normalizes rational factors, keeps the actual polynomials as named bound
 subexpressions until output substitution, and releases dead intermediates.
 Every reported actual coefficient must have those bindings substituted;
 an expression still containing heldActual names is only intermediate data.
+
+M140 records two actual memory-limit stops (exit86, no added swap), with
+inputs/logs preserved and no coefficient result claimed. The explicit
+Mathematica computation is now batched by one of M129's exact inner-label
+reconstruction points AND one actual E-shift contribution. q and q^s stay
+symbolic. The stored binomial factors of a_r are now exposed for actual
+denominator cancellation; only their large polynomial cores remain named,
+with exact values substituted before saving a coefficient. The current
+batch is --label-node 1 --shift 13,30827 graph nodes, and all fourteen
+coefficient decompositions passed the input identity check. It is still
+running; the final cancellation and L=H remain unproved.
