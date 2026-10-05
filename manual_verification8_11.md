@@ -5127,6 +5127,30 @@ since (-a)*(-1/a)=1. This binds the entire corner ledger to an explicit
 source product and keeps the corner signs and double-counting visible.
 It is not a claim that any terminal ledger coefficient is zero.
 
+## M117. Requested two-hour review checkpoint: 2026-10-05 08:13UTC
+
+The resumed interval began06:13:04UTC. At the requested end, stop the
+manual proof work for user review. The genuine S=H_rec remains UNPROVED.
+M90–M93 provide the actual thirteen-seed unfolding; M95–M116 provide
+source-only reductions, including a completed evaluation of one full
+weighted direct-target coordinate and a bounded one-label normal form.
+These do not assert the other seven coordinates or moving domains cancel.
+The full raw-coefficient reduction, second-label closure and exact edge/
+moving balance are still required. No new Lean proof or version bump.
+
+Checkpoints: d49cee86 (recursive unfolding, actual source/birth identities),
+69887b17 (endpoint evaluation and coupled pole steps),69b1614c (one-label
+normal form and retained edge ledger). The exact small source audit passed;
+its latest output is out/qholo/811_direct_symbolic/manual_source12_audit.json.
+It explicitly records annihilation_proved=false and raw_operator_evaluated=false.
+
+The ORIGINAL Mathematica session41701 was confirmed live at08:12UTC,
+with no result past4585756-leaf target assembly. Its repository guard
+reported786925152 bytes physical footprint, normal pressure and ZERO swap
+growth. Leave that user-requested unbounded calculation running under
+its original guard. No restart, raised cap or parallel heavy job occurred.
+The pause applies to this manual goal work, not to that existing CAS job.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

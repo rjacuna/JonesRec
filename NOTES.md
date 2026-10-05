@@ -11646,3 +11646,12 @@ matrix at infinity; all new profiles have zero bottom value. A residual
 with a top pole is NEVER evaluated at that top; only its interior is used.
 This is not a two-label invariant closure or an order bound for Jones.
 The actual coefficient reduction and second-label closure remain to run.
+
+Requested two-hour review pause reached2026-10-05 08:13UTC. Manual M117
+records the exact status: S=H_rec is NOT proved; the one weighted endpoint
+class is evaluated, but the other seven target coordinates, moving domains
+and raw-coefficient cancellation are unfinished. Work checkpoints are
+d49cee86,69887b17,69b1614c. The original Mathematica handle41701 was
+confirmed live at08:12UTC, about787 MB physical footprint, zero additional
+swap, no zero result. It stays running under the original repository guard
+while manual work pauses for the user's requested review.
