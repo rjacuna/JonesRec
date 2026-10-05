@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact compact source matrices and boundary moments from manual M95--M100.
+"""Exact compact source matrices and boundary moments from manual M95--M114.
 
 The matrix generators use only field arithmetic, so they can also be used
 over a characteristic-zero rational function field. The current executable
@@ -69,6 +69,18 @@ def source_label(q,N,K,H,axis):
     raise ValueError('axis must be k or h')
 
 
+def source_label_inverse_k(q,N,K,H):
+    """Explicit inverse in M113; evaluate only where its divisors are units."""
+    D = (1-q*q*N*K)*(1-N/K)
+    T = D/(q*N)
+    d = (1-q*K)*(1-q*K*H)/(q*q*K*K)
+    b = (1/q+1/q**2)/K+q*K-1-H
+    scalar = -q*q*N*K/(D*(1-q*K)**2)
+    pinv = [[-K,-q*q*K*N/D],[0,N/D]]
+    ainv = [[-b/d,-1/d,1/(d*T)],[1,0,0],[0,0,1/T]]
+    return scale_matrix(1/scalar,tensor(pinv,ainv,[[1,0],[0,1]]))
+
+
 def source_color(q,N,K,H):
     """Old square color chart; new-label births are separate in M97."""
     Cp = [[1,q**-2*N**-2*(1-q**3*N*N)/(K-q*N)],
@@ -88,6 +100,260 @@ def target_row(q,N,K,H,coefficients):
             current = matrix_product(source_color(q,q**(r-1)*N,K,H),current)
         target = [x+b*y for x,y in zip(target,current[0])]
     return target
+
+
+def target_row_scalar(q,N,K,H,coefficients):
+    """Exact scalar factorization of the same target row, manual M107."""
+    xp = xm = vmid = 0
+    ap = am = rmid = 1
+    target = [0]*12
+    for r,b in enumerate(coefficients):
+        if r:
+            nt = q**(r-1)*N
+            cp = q**-2*nt**-2*(1-q**3*nt*nt)/(K-q*nt)
+            dp = -q**-5*nt**-3*(1-q*q*nt*K)/(K-q*nt)
+            cm = nt*H*(1-q**3*nt*nt)/(H-q*nt)
+            dm = -q**4*nt**3*(1-q*q*nt*H)/(H-q*nt)
+            xp,ap = xp+cp*ap,dp*ap
+            xm,am = xm+cm*am,dm*am
+            rho = -q**6*nt**3*(K-q*nt)*(H-q*nt)*(1-q*nt)/(
+                (1-q*q*nt)*(1-q*q*nt*K)*(1-q*q*nt*H))
+            birth = q**4*nt*nt*(1-q**3*nt*nt)/(
+                (1-q*q*nt)*(1-q*q*nt*K)*(1-q*q*nt*H))
+            rmid,vmid = rho*rmid,rho*vmid+birth
+        for alpha,up in enumerate((1,xp)):
+            for beta,um in enumerate((1,xm)):
+                target[(alpha*3)*2+beta] += b*rmid*up*um
+                target[(alpha*3+2)*2+beta] += b*vmid*up*um
+    return target
+
+
+def endpoint_basis(q,N,i):
+    """Coefficient list of V_i(K)=(q^2 N K;q)_i, manual M101."""
+    out = [q**0]
+    for j in range(i):
+        a = q**(j+2)*N
+        nxt = [0]*(len(out)+1)
+        for k,c in enumerate(out):
+            nxt[k] += c
+            nxt[k+1] -= a*c
+        out = nxt
+    return out
+
+
+def endpoint_polynomial_moment(q,N,coefficients,fsq,fs1,weighted=True):
+    """Actual moment from supplied evaluated M100b/d scalar factors.
+
+    weighted=True evaluates sum K U_s P(K); otherwise sum U_s P(K).
+    No raw operator or annihilation claim is involved.
+    """
+    if not coefficients:
+        return 0
+    if not weighted:
+        return coefficients[0]*fs1+endpoint_polynomial_moment(
+            q,N,coefficients[1:],fsq,fs1,True)
+    work = list(coefficients)
+    ans = 0
+    for i in range(len(work)-1,-1,-1):
+        basis = endpoint_basis(q,N,i)
+        c = work[i]/basis[-1]
+        for j in range(i+1):
+            work[j] -= c*basis[j]
+        ratio = N**i
+        for j in range(i):
+            ratio *= (1-q**(j+2)*N)*(1-q**(-i-1+j)/N)/(1-q**(-i-1+j))
+        ans += c*ratio
+    return fsq*ans
+
+
+def future_minus_difference(q,N,p,e):
+    """Polynomial and simple-pole coefficients of D_e g_p, M102.
+
+    Pole coefficient at p means coefficient of 1/(1-K/(q^p N)).
+    This uses the canceled value at K=N when p=1.
+    """
+    assert p >= 1
+    P = q**p*N
+    if p == 1:
+        return [e-2*P+P*P,P-e*q*q*N],{p:-(1-P)**2}
+    R = P/q
+    return [e*((1/N+q*q*N)*R-q*q*R*R)-2*P+P*P,
+            P-e*q*q*R],{p:-(1-P)**2,p-1:e*(1-R/N)*(1-q*q*N*R)}
+
+
+def reduce_future_minus(q,N,poles,polynomial=None,e=1):
+    """Exact descending simple-pole reduction; retains the last flux.
+
+    Input coefficients may belong to a rational function field. Return
+    polynomial coefficient list and g_p flux coefficients. Summing the
+    returned g_1 difference has the nonzero M102c upper contribution.
+    Other returned g_p differences have zero upper contribution.
+    """
+    pending = dict(poles)
+    out = list(polynomial or [0,0])
+    if len(out) < 2:
+        out += [0]*(2-len(out))
+    fluxes = {}
+    for p in range(max(pending,default=0),0,-1):
+        r = pending.pop(p,0)
+        if not r:
+            continue
+        poly,dpoles = future_minus_difference(q,N,p,e)
+        c = r/dpoles[p]
+        fluxes[p] = c
+        for j,x in enumerate(poly):
+            out[j] -= c*x
+        if p > 1:
+            pending[p-1] = pending.get(p-1,0)-c*dpoles[p-1]
+    return out,fluxes
+
+
+def future_plus_difference(q,N,p,e):
+    """D_e h_(p-1) coefficients for p>=3, manual M103."""
+    assert p >= 3
+    a = q*q*N
+    L = 1/(q**p*N)
+    previous = q*L
+    return [e*((1/N+a)*L-q*q*L*L)-2*previous+previous*previous,
+            previous-e*q*q*L],{
+                p:e*(1-L/N)*(1-a*L),p-1:-(1-previous)**2}
+
+
+def reduce_future_plus(q,N,poles,polynomial=None,e=1):
+    """Reduce to the actual remaining p=2 scalar moment, manual M103."""
+    assert all(p >= 2 for p in poles)
+    pending = dict(poles)
+    out = list(polynomial or [0,0])
+    if len(out) < 2:
+        out += [0]*(2-len(out))
+    fluxes = {}
+    for p in range(max(pending,default=2),2,-1):
+        r = pending.pop(p,0)
+        if not r:
+            continue
+        poly,dpoles = future_plus_difference(q,N,p,e)
+        c = r/dpoles[p]
+        fluxes[p-1] = c
+        for j,x in enumerate(poly):
+            out[j] -= c*x
+        pending[p-1] = pending.get(p-1,0)-c*dpoles[p-1]
+    return out,pending.get(2,0),fluxes
+
+
+def endpoint_residual_step(q,N,t):
+    """Source-derived recursion for T_s=R_s/Z_s, manual M104f."""
+    denom = (1-q**3*N*N)*(1-q**4*N*N)
+    return (q**3*N*N*(1-q*N)*(1-q*q*N)*t+1+q*q*N-2*q**3*N*N)/denom
+
+
+def vertex_polynomial_moment(q,J,coefficients,aj,bj,weighted=True):
+    """M106: polynomial moment at the internal vertex, not color endpoint."""
+    if not coefficients:
+        return 0
+    if not weighted:
+        return coefficients[0]*bj+vertex_polynomial_moment(
+            q,J,coefficients[1:],aj,bj,True)
+    work = list(coefficients)
+    ans = 0
+    for i in range(len(work)-1,-1,-1):
+        basis = endpoint_basis(q,J/q,i)
+        c = work[i]/basis[-1]
+        for j in range(i+1):
+            work[j] -= c*basis[j]
+        ratio = J**i
+        for j in range(i):
+            ratio *= (1-q**(j+1)*J)*(1-q**(-i+j)/J)/(1-q**(-i+j))
+        ans += c*ratio
+    return aj*ans
+
+
+def reduce_gaussian_laurent(q,a,c,coefficients):
+    """M109: exact Laurent flux reduction; returns residual and profile."""
+    assert a != 0
+    width = abs(2*a)
+    work = {t:x for t,x in coefficients.items() if x}
+    profile = {}
+    def eliminate(degree,t):
+        dc = q**(a+c+t)
+        coefficient = work[degree]/(dc if degree == t+2*a else -1)
+        profile[t] = profile.get(t,0)+coefficient
+        for exponent,value in ((t+2*a,dc),(t,-1)):
+            work[exponent] = work.get(exponent,0)-coefficient*value
+            if not work[exponent]:
+                work.pop(exponent)
+    while work and max(work) >= width:
+        degree = max(work)
+        eliminate(degree,degree-2*a if a > 0 else degree)
+    while work and min(work) < 0:
+        degree = min(work)
+        eliminate(degree,degree if a > 0 else degree-2*a)
+    return work,profile
+
+
+def endpoint_shift_axis_poles(q,N,r,t,chirality):
+    """M114: partial fractions of v_(r,t)(K)*phi_(chirality,r)(K).
+
+    All products have fixed length <=r. The expression is proper, so
+    residues give its entire rational function, without a CAS expansion.
+    """
+    assert 0 <= t < r and chirality in ('plus','minus')
+    minus,positive = {},{}
+    for u in range(1,r+1):
+        sign = -1 if (u-1) % 2 else 1
+        if chirality == 'plus':
+            scalar = sign*q**((4-3*u*u-5*u)//2)*N**(1-3*u)
+        else:
+            scalar = sign*q**((3*u*u+u-4)//2)*N**(3*u-2)
+        scalar *= 1-q**(2*u+1)*N*N
+        def numerator(K):
+            return prod((K-q**p*N for p in range(t+2,r+1)),start=1)*prod(
+                (1-q**p*N*K for p in range(2,u+1)),start=1)*(K if chirality == 'minus' else 1)
+        for p in range(1,u+1):
+            P = q**p*N
+            denom = -P*prod((P-q**j*N for j in range(1,u+1) if j != p),start=1)*prod(
+                (1-q**j*N*P for j in range(t+2,r+2)),start=1)
+            minus[p] = minus.get(p,0)+scalar*numerator(P)/denom
+        for p in range(t+2,r+2):
+            L = 1/(q**p*N)
+            denom = prod((L-q**j*N for j in range(1,u+1)),start=1)*prod(
+                (1-q**j*N*L for j in range(t+2,r+2) if j != p),start=1)
+            positive[p] = positive.get(p,0)+scalar*numerator(L)/denom
+    return {p:x for p,x in minus.items() if x},{p:x for p,x in positive.items() if x}
+
+
+def endpoint_rational_moment(q,N,minus,positive,fsq,fs1,rs,upper,weighted):
+    e = q if weighted else 1
+    polynomial,minus_fluxes = reduce_future_minus(q,N,minus,e=e)
+    polynomial,remaining,_ = reduce_future_plus(q,N,positive,polynomial,e)
+    result = endpoint_polynomial_moment(q,N,polynomial,fsq,fs1,weighted)
+    result += remaining*((rs-fs1)/(q*q*N) if weighted else rs)
+    result += minus_fluxes.get(1,0)*upper
+    return result
+
+
+def endpoint_direct_coordinate(q,N,coefficients,fsq,fs1,rs,upper_minus):
+    """Entire G_(1,2,1) target contribution, M114, with exact boundaries.
+
+    Input scalar states are the independently evaluated actual U_s sums
+    M100/M104 and the M102 upper value. This does not check other target
+    coordinates or assert annihilation.
+    """
+    result = 0
+    for r,b in enumerate(coefficients):
+        if not r or not b:
+            continue
+        for t in range(r):
+            nt = q**t*N
+            color = q**4*nt*nt*(1-q**3*nt*nt)/(1-q*q*nt)
+            for i in range(t+1,r):
+                ni = q**i*N
+                color *= -q**6*ni**3*(1-q*ni)/(1-q*q*ni)
+            mp,pp = endpoint_shift_axis_poles(q,N,r,t,'plus')
+            mm,pm = endpoint_shift_axis_poles(q,N,r,t,'minus')
+            plus = endpoint_rational_moment(q,N,mp,pp,fsq,fs1,rs,q*N*upper_minus,True)
+            minus = endpoint_rational_moment(q,N,mm,pm,fsq,fs1,rs,upper_minus,False)
+            result += b*color*plus*minus
+    return q**-2/N*(1-q*N)**2*result
 
 
 def audit(v):
@@ -146,7 +412,16 @@ def audit(v):
                   thirteen_shift_readouts=0, birth_flux_coordinates=0,
                   birth_recursions=0, birth_unfoldings=0, pure_q_birth_values=0,
                   terminating_parameter_sums=0, endpoint_scalar_moments=0,
-                  endpoint_double_moments=0)
+                  endpoint_double_moments=0, endpoint_polynomial_moments=0,
+                  future_minus_pointwise_reductions=0, future_minus_sum_reductions=0,
+                  future_plus_pointwise_reductions=0, future_plus_sum_reductions=0,
+                  endpoint_residual_recursions=0, vertex_polynomial_moments=0,
+                  coupled_endpoint_contractions=0, scalar_target_coordinates=0,
+                  all_middle_endpoint_constants=0, physical_leaf_polynomial_contractions=0,
+                  gaussian_laurent_reductions=0, twist_two_pure_boundaries=0,
+                  coupled_single_endpoint_contractions=0, supported_top_bindings=0,
+                  coupled_future_plus_inverse_coordinates=0, coupled_interior_fluxes=0,
+                  full_shift_endpoint_contributions=0)
     for s in range(3):
         N = q**s
         for k in range(s+1):
@@ -190,6 +465,8 @@ def audit(v):
     coeffs = [F((-1 if r % 2 else 1)*(r+1),r+2) for r in range(14)]
     coeffs[-1] = F(1)
     row = target_row(q,q**s,q**k,q**h,coeffs)
+    assert target_row_scalar(q,q**s,q**k,q**h,coeffs) == row
+    counts['scalar_target_coordinates'] += 12
     assert all(row[(alpha*3+1)*2+beta] == 0 for alpha in range(2) for beta in range(2))
     assert sum((a*b for a,b in zip(row,source(s,k,h))),F(0)) == (
         sum((b*source(s+r,k,h)[0] for r,b in enumerate(coeffs)),F(0)))
@@ -258,6 +535,215 @@ def audit(v):
         direct = sum((source(s,k,h)[11] for k in range(s+1) for h in range(s+1)),F(0))
         assert direct == q**(-s-2)*(1-q**(s+1))**2*(1-q**((s+1)**2))/(1-q)
         counts['endpoint_double_moments'] += 1
+        N = q**s
+        us = [pprod(q**(-s),k)*pprod(q**(s+2),k)/poch(k)**2 for k in range(s+1)]
+        def peval(poly,K):
+            return sum((c*K**i for i,c in enumerate(poly)),F(0))
+        for degree in range(6):
+            coeffs = [F((-1 if i % 2 else 1)*(i+1),i+2) for i in range(degree+1)]
+            for weighted in (False,True):
+                expected = sum((us[k]*q**(k if weighted else 0)*peval(coeffs,q**k)
+                                for k in range(s+1)),F(0))
+                assert endpoint_polynomial_moment(q,N,coeffs,fs(q),fs(F(1)),weighted) == expected
+                counts['endpoint_polynomial_moments'] += 1
+        poles = {p:F((-1 if p % 2 else 1)*(p+1),p+2) for p in range(1,5)}
+        original_poly = [F(2),F(-3),F(1)]
+        for weighted in (False,True):
+            e = q if weighted else F(1)
+            residual,fluxes = reduce_future_minus(q,N,poles,original_poly,e)
+            total = F(0)
+            for k in range(s+1):
+                K = q**k
+                original = peval(original_poly,K)+sum((c/(1-K/(q**p*N))
+                                                      for p,c in poles.items()),F(0))
+                flux_difference = F(0)
+                for p,c in fluxes.items():
+                    gp = (1-K)**2/(1-K/(q**p*N))
+                    if p == 1:
+                        dgp = e*(1-q*q*N*K)-gp
+                    else:
+                        dgp = e*(1-K/N)*(1-q*q*N*K)/(1-q*K/(q**p*N))-gp
+                    flux_difference += c*dgp
+                assert original == peval(residual,K)+flux_difference
+                counts['future_minus_pointwise_reductions'] += 1
+                total += us[k]*q**(k if weighted else 0)*original
+            upper = us[-1]*(1-q*q*N*N)*q**(s+1 if weighted else 0)
+            expected = endpoint_polynomial_moment(q,N,residual,fs(q),fs(F(1)),weighted)
+            expected += fluxes.get(1,0)*upper
+            assert expected == total
+            counts['future_minus_sum_reductions'] += 1
+            positive_poles = {p:F(p-1,p+2) for p in range(2,6)}
+            residual,remaining,fluxes = reduce_future_plus(q,N,positive_poles,original_poly,e)
+            total = F(0)
+            for k in range(s+1):
+                K = q**k
+                original = peval(original_poly,K)+sum((c/(1-q**p*N*K)
+                                                       for p,c in positive_poles.items()),F(0))
+                flux_difference = F(0)
+                for p,c in fluxes.items():
+                    hp = (1-K)**2/(1-q**p*N*K)
+                    dhp = e*(1-K/N)*(1-q*q*N*K)/(1-q**(p+1)*N*K)-hp
+                    flux_difference += c*dhp
+                assert original == peval(residual,K)+remaining/(1-q*q*N*K)+flux_difference
+                counts['future_plus_pointwise_reductions'] += 1
+                total += us[k]*q**(k if weighted else 0)*original
+            remaining_sum = sum((us[k]*q**(k if weighted else 0)/(1-q*q*N*q**k)
+                                 for k in range(s+1)),F(0))
+            expected = endpoint_polynomial_moment(q,N,residual,fs(q),fs(F(1)),weighted)
+            assert total == expected+remaining*remaining_sum
+            counts['future_plus_sum_reductions'] += 1
+        rs = sum((us[k]/(1-q*q*N*q**k) for k in range(s+1)),F(0))
+        z = sg(s)*q**(-s*(s+1)//2)
+        ns = s+1
+        rn = sum((pprod(q**(-ns),k)*pprod(q**(ns+2),k)/poch(k)**2
+                  /(1-q**(ns+2+k)) for k in range(ns+1)),F(0))
+        zn = sg(ns)*q**(-ns*(ns+1)//2)
+        assert endpoint_residual_step(q,N,rs/z) == rn/zn
+        counts['endpoint_residual_recursions'] += 1
+        j = s
+        J = q**j
+        aj,bj = sg(j)*q**(j*(j+1)//2),sg(j)*q**(-j*(j+1)//2)
+        for degree in range(6):
+            coeffs = [F(i+2,i+3) for i in range(degree+1)]
+            for weighted in (False,True):
+                expected = sum((pprod(q**(-j),k)*pprod(q**(j+1),k)/poch(k)**2
+                                *q**(k if weighted else 0)*peval(coeffs,q**k)
+                                for k in range(j+1)),F(0))
+                assert vertex_polynomial_moment(q,J,coeffs,aj,bj,weighted) == expected
+                counts['vertex_polynomial_moments'] += 1
+        if s <= 3:
+            for u in range(4):
+                for w in range(4):
+                    actual = sum((q**(k*u+h*w)*source(s,k,h)[7]
+                                  for k in range(s+1) for h in range(s+1)),F(0))
+                    contracted = F(0)
+                    for j in range(s+1):
+                        J = q**j
+                        aj,bj = sg(j)*q**(j*(j+1)//2),sg(j)*q**(-j*(j+1)//2)
+                        plus = vertex_polynomial_moment(q,J,[F(0)]*u+[F(1)],aj,bj,True)
+                        minus = vertex_polynomial_moment(q,J,[F(0)]*w+[F(1)],aj,bj,False)
+                        contracted += sg(j)*v**(3*j*(j+1))*qi(2*j+1)*plus*minus
+                    assert actual == framing(s)*contracted
+                    counts['coupled_endpoint_contractions'] += 1
+        plus_sums = [q/(1-q)*(q**(-(s+1)**2)-1),
+                     -q**(-s*s-3*s-2)*(1-q*N)**2/(1-q)**2]
+        minus_sums = [sum((v**(-4*j*(j+1))*qi(2*j+1) for j in range(s+1)),F(0)),
+                      -q**(s*s+2*s+2)*(1-q**((s+1)**2))/(1-q)]
+        for alpha in range(2):
+            for beta in range(2):
+                actual = sum((source(s,k,h)[(alpha*3+2)*2+beta]
+                              for k in range(s+1) for h in range(s+1)),F(0))
+                assert actual == v**4*(1-q)**2*plus_sums[alpha]*minus_sums[beta]
+                counts['all_middle_endpoint_constants'] += 1
+        for degree in range(5):
+            coefficients = [F(0)]*degree+[F(1)]
+            for eps in (-1,1):
+                actual = sum((q**(k*degree)*sg(k)*v**(-k)*leaf(s,k,eps)/fac(k)**2
+                              for k in range(s+1)),F(0))
+                expected = F(0)
+                for j in range(s+1):
+                    J = q**j
+                    aj,bj = sg(j)*q**(j*(j+1)//2),sg(j)*q**(-j*(j+1)//2)
+                    moment = vertex_polynomial_moment(q,J,coefficients,aj,bj,True)
+                    expected += sg(j)*v**(3*eps*j*(j+1))*qi(2*j+1)*moment
+                assert actual == expected
+                counts['physical_leaf_polynomial_contractions'] += 1
+        for a,c in ((-1,0),(2,1)):
+            coeffs = {t:F(t+8,t+9) for t in range(-5,8)}
+            reduced,profile = reduce_gaussian_laurent(q,a,c,coeffs)
+            def lev(poly,J):
+                return sum((x*J**t for t,x in poly.items()),F(0))
+            lhs = sum((q**(a*j*j+c*j)*lev(coeffs,q**j) for j in range(s+1)),F(0))
+            rhs = sum((q**(a*j*j+c*j)*lev(reduced,q**j) for j in range(s+1)),F(0))
+            rhs += q**(a*(s+1)**2+c*(s+1))*lev(profile,q**(s+1))-lev(profile,F(1))
+            assert lhs == rhs
+            counts['gaussian_laurent_reductions'] += 1
+        def leaf_twist(s,k,twist):
+            return sum(((-1 if twist*j % 2 else 1)*v**(twist*j*(j+1))*qi(2*j+1)
+                        *fac(j+k)*rf(j-k) for j in range(s+1)),F(0))
+        for h in range(7):
+            spectral = {0:F(1)}
+            for i in range(h):
+                lam = qi(i)*qi(i+1)
+                factor = {-1:1/v/(1-q)**2,0:-(1+q)/v/(1-q)**2-lam,
+                          1:q/v/(1-q)**2}
+                nxt = {}
+                for t,x in spectral.items():
+                    for u,y in factor.items():
+                        nxt[t+u] = nxt.get(t+u,0)+x*y
+                spectral = nxt
+            numerator = {}
+            for t,x in spectral.items():
+                numerator[t-2] = numerator.get(t-2,0)+x/(1-q)
+                numerator[t] = numerator.get(t,0)-q*x/(1-q)
+            reduced,profile = reduce_gaussian_laurent(q,-1,0,numerator)
+            assert not reduced
+            expected = q**(-(s+1)**2)*lev(profile,q**(s+1))-lev(profile,F(1))
+            assert leaf_twist(s,h,2) == expected
+            counts['twist_two_pure_boundaries'] += 1
+        actual_plus = sum((source(s,k,h)[6] for k in range(s+1) for h in range(s+1)),F(0))
+        expected_plus = -v**4/qi(s+1)*sum((edge(s,h)*leaf(s,h,-1)*leaf_twist(s,h,2)
+                                         for h in range(s+1)),F(0))
+        assert actual_plus == expected_plus
+        actual_minus = sum((source(s,k,h)[1] for k in range(s+1) for h in range(s+1)),F(0))
+        expected_minus = -v**(-6*s*(s+2)-4)/qi(s+1)*sum(
+            (edge(s,k)*leaf(s,k,1)*leaf_twist(s,k,4) for k in range(s+1)),F(0))
+        assert actual_minus == expected_minus
+        counts['coupled_single_endpoint_contractions'] += 2
+        for h in range(s+1):
+            H = q**h
+            top = source(s,s,h)
+            ct = q*q*N*N/((1-q*N)*(1-q*N*H))
+            for alpha,la in enumerate((-q*q*N,F(1))):
+                for i,mi in enumerate((ct,F(0),F(1))):
+                    for beta in range(2):
+                        assert top[(alpha*3+i)*2+beta] == la*mi*top[10+beta]
+                        counts['supported_top_bindings'] += 1
+            top = source(s,h,s)
+            ct = q*q*N*N/((1-q*N)*(1-q*N*H))
+            for alpha in range(2):
+                for i,mi in enumerate((ct,q*N*(1-N/H)/(1-q*N),F(1))):
+                    for beta,lb in enumerate((-1/(q*q*N),F(1))):
+                        assert top[(alpha*3+i)*2+beta] == mi*lb*top[(alpha*3+2)*2+1]
+                        counts['supported_top_bindings'] += 1
+            if s <= 2:
+                for p in (3,4):
+                    L = 1/(q**p*N)
+                    mk = source_label(q,N,L,H,'k')
+                    inv = source_label_inverse_k(q,N,L,H)
+                    for multiplied in (matrix_product(mk,inv),matrix_product(inv,mk)):
+                        assert multiplied == [[F(i==j) for j in range(12)] for i in range(12)]
+                        counts['coupled_future_plus_inverse_coordinates'] += 144
+                    row = [F(i+1,i+2) for i in range(12)]
+                    vrow = [sum((row[i]*inv[i][j] for i in range(12)),F(0))/(1-q*L)**2
+                            for j in range(12)]
+                    def urow(K):
+                        return [x*(1-K)**2/(1-q**(p-1)*N*K) for x in vrow]
+                    def dot(left,right):
+                        return sum((x*y for x,y in zip(left,right)),F(0))
+                    flux_sum = F(0)
+                    for k in range(s):
+                        K = q**k
+                        mn = source_label(q,N,K,H,'k')
+                        forward = [sum((urow(q*K)[i]*mn[i][j] for i in range(12)),F(0))
+                                   for j in range(12)]
+                        difference = [x-y for x,y in zip(forward,urow(K))]
+                        flux_sum += dot(difference,source(s,k,h))
+                    assert flux_sum == dot(urow(N),source(s,s,h))
+                    counts['coupled_interior_fluxes'] += 1
+        if s <= 2:
+            upper_minus = us[-1]*(1-q*q*N*N)
+            for r in range(1,14):
+                coeffs = [F(0)]*(r+1)
+                coeffs[r] = F(1)
+                value = endpoint_direct_coordinate(q,N,coeffs,fs(q),fs(F(1)),rs,upper_minus)
+                expected = F(0)
+                for k in range(s+1):
+                    for h in range(s+1):
+                        row = target_row_scalar(q,N,q**k,q**h,coeffs)
+                        expected += row[11]*source(s,k,h)[11]
+                assert value == expected
+                counts['full_shift_endpoint_contributions'] += 1
     return counts
 
 

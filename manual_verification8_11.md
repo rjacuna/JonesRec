@@ -38,6 +38,17 @@ For the direct comparison read M30 first, then the current reduced identity
 M86. M87–M88 prove the explicit local identities for its remaining coupled
 channel; those identities still have to cancel M86's actual coefficients.
 
+Latest resumed-task progress: M90–M93 define and unfold the actual thirteen-seed
+H_rec, so the user's GLOBAL comparison is S-H_rec; the older local difference
+is S-U and is related to it by the exact M92 triangular unfolding. M95–M114
+derive a twelve-component actual source, simpler scalar target-row updates,
+source-only moment recursions, further contractions and retained top edges.
+M114 evaluates the ENTIRE rationally weighted G_(1,2,1) contribution of the
+direct common square by bounded products. The other seven nonzero target
+components, moving domains and their particular raw-coefficient cancellation
+still prevent a proof of S=H_rec. None of the auxiliary recursions assumes
+Ann(S), and no solver or Lean maturity milestone is claimed.
+
 ## M1. Indexing, scalars, and the exact operator
 
 Work over the characteristic-zero rational-function field Q(v), with v an
@@ -4220,6 +4231,790 @@ using M100b/d proves the closed actual endpoint moment
 This removes the constant-weight moment of one genuine target source
 coordinate. It does not evaluate its arbitrary rationally weighted
 moments, and does not establish the fourteen-coefficient target vanishing.
+
+## M101. All polynomial moments of the endpoint source, not only its constant
+
+Retain a=q^(s+2)=q^2*N and U_s from M100. For any fixed i>=0 define
+the polynomial V_i(K)=(a*K;q)_i. The elementary product identity
+
+    (a;q)_k*(a*q^k;q)_i=(a;q)_i*(a*q^i;q)_k
+
+and M100a give an exact finite moment. In a format with only i factors,
+
+    sum_(k=0..s)q^k*U_s(k)*V_i(q^k)=F_s(q)*R_i(q,N),
+    R_i=N^i*(q^2*N;q)_i*(q^(-i-1)/N;q)_i
+                                      /(q^(-i-1);q)_i. (M101a)
+
+For the ratio calculation use the global product identity
+(x*q^-i;q)_s/(x;q)_s=(x*q^-i;q)_i/(x*q^(s-i);q)_i
+with x=q^(-s-1). This is equality of two rearrangements of finite
+products, so remains valid when i>s. The denominator on the right is
+(q^(-i-1);q)_i, whose exponents range from-i-1 to-2 and are never zero.
+The factor q^(is) is N^i. Thus no large-index factorial or unproved
+parameter continuation is concealed in R_i.
+
+The polynomials V_0,...,V_t form a basis of polynomials of degree<=t:
+V_i has nonzero leading coefficient (-a)^i*q^(i*(i-1)/2). Subtract
+the leading multiple successively to expand any P(K)=sum_i p_i*V_i(K).
+Its weighted moment therefore has the bounded-size evaluation
+
+    sum q^k*U_s(k)*P(q^k)=F_s(q)*sum_i p_i*R_i.       (M101b)
+
+The unweighted moment follows without another unknown sum. Write
+P(K)=P(0)+K*P_1(K). Then
+
+    sum U_s(k)*P(q^k)=P(0)*F_s(1)
+                               +F_s(q)*sum_i p'_i*R_i, (M101c)
+
+where P_1=sum_i p'_i*V_i, and F_s(1) is the evaluated M100d.
+Both formulas include s=0 and degrees greater than s. They are proved
+from the actual terminating sums, independently of the guessed operator.
+
+Consequently every polynomially weighted double moment of G_(1,2,1)
+is evaluated by finitely many such scalar moments. Expand a two-variable
+polynomial into K^u*H^w, apply M101b to K and M101c to H, and multiply
+by the actual source factor q^(-s-2)*(1-qN)^2 from M100e. The number
+of evaluations depends on the polynomial degrees, not the color s.
+This closes the whole polynomial class of that actual coordinate. The
+target can also have rational poles, which require the next reduction.
+
+## M102. Exact removal of future-minus poles, with its nonzero last boundary
+
+Fix s>=0 and write P_p=q^p*N for p>=1. These are outside the supported
+labels K=q^k,0<=k<=s. The source weights for the two endpoint variables
+are t_-(k)=U_s(k) and t_+(k)=q^k*U_s(k). Their ratios at k<s are
+
+    lambda_e(K)=e*(1-K/N)*(1-a*K)/(1-qK)^2,
+    e=1 for t_- and e=q for t_+.
+
+Use the concrete bottom-zero profile
+
+    g_p(K)=(1-K)^2/(1-K/P_p),
+    D_e g_p(K)=lambda_e(K)*g_p(qK)-g_p(K).          (M102a)
+
+For p>=2 this rational difference has poles only at P_p and P_(p-1),
+and polynomial part of degree<=1. Its principal coefficient at P_p
+is exactly -(1-P_p)^2 in the basis1/(1-K/P_p). Hence a target pole
+r/(1-K/P_p) is removed by subtracting D_e of
+-r*g_p/(1-P_p)^2. The possible remaining pole is one step nearer
+the upper support. All denominators1-P_p are nonzero after N=q^s.
+Start at the largest p and descend; the profiles always have zero bottom
+value because g_p(1)=0. This gives an explicit finite reduction of any
+proper rational weight with SIMPLE poles among P_1,...,P_t to a polynomial
+of degree<=1. An existing polynomial part is carried along and is evaluated
+by M101. The coefficients may lie in any characteristic-zero extension of
+Q(q,N) independent of the reduced label; no numerical specialization is used.
+
+At p=1 the apparent shifted pole is K=N. It cancels exactly against
+1-K/N in lambda_e:
+
+    lambda_e(K)*g_1(qK)=e*(1-a*K),
+    D_e g_1=e*(1-a*K)-(1-K)^2/(1-K/(qN)).           (M102b)
+
+Do NOT treat its top flux as zero by multiplying a zero supported term
+by an undefined g_1(qN). At k<s the ordinary flux is
+t_e(k+1)*g_1(q^(k+1)). At the last step define its finite, canceled
+value from M102b, namely
+
+    topFlux_-=U_s(s)*(1-q^2*N^2),
+    topFlux_+=q^(s+1)*U_s(s)*(1-q^2*N^2).           (M102c)
+
+Then the pointwise difference identity holds at k=s as well as in the
+interior, with the first term on that last line defined by this explicit
+value. Thus summing D_e g_1 against t_e yields M102c, not zero. For
+p>=2 the shifted top denominator is nonzero, lambda_e(N)=0, and its
+top flux really is zero. The entire descending-pole calculation therefore
+retains only the coefficient of g_1 times M102c as its boundary.
+
+This last value is already an explicit product. Let
+C_s=(q;q)_(2s+2)/(q;q)_(s+1)^2. Directly evaluating the terminating
+last term gives
+
+    topFlux_-=(-1)^s*q^(-s*(s+1)/2)*(1-qN)*C_s,
+    topFlux_+=q^(s+1)*topFlux_-.                    (M102d)
+
+As a check and an explicit useful base pole, polynomial division gives
+g_1=-P_1*K+2P_1-P_1^2+(1-P_1)^2/(1-K/P_1).
+Consequently M102b at e=1, summed using M100b/d and M102d, proves
+
+    sum_(k=0..s)U_s(k)/(1-q^k/(qN))
+       =(-1)^s*q^(-s*(s+1)/2)*(1-C_s)/(1-qN).       (M102e)
+
+The cancellation uses q^(s+1)*q^(s*(s+1))=q^((s+1)^2).
+At s=0 both sides give -q/(1-q); the retained top flux is essential.
+This is a full hand evaluation of the simple future-minus pole class,
+not a claim that the whole target lies in that class. Future-plus poles
+1-q^p*N*K, and the other coupled source coordinates, still require their
+own reduction and the particular raw coefficients still must cancel.
+
+## M103. Future-plus reduction leaves one explicitly defined scalar sum
+
+For the same U_s and e=1 or q, put L_p=1/(q^p*N), p>=2. Use
+h_(p-1)(K)=(1-K)^2/(1-K/L_(p-1)) to remove a pole at L_p,
+p>=3. Its difference is
+
+    D_e h_(p-1)=e*(1-K/N)*(1-aK)/(1-K/L_p)
+                                  -(1-K)^2/(1-K/L_(p-1)).
+
+The coefficient of1/(1-K/L_p) is
+e*(1-L_p/N)*(1-a*L_p). It is nonzero for p>=3: its two potentially
+vanishing powers are q^(-p-2s) and q^(2-p), neither equal1.
+The only other pole is L_(p-1); the polynomial part has degree<=1.
+Descend from the largest p to3. Every profile has bottom zero and a
+regular top denominator1-q^p*N^2, so all these summed differences have
+ZERO top contribution. This is unlike M102's last future-minus pole.
+
+At L_2, the shifted numerator contains1-aK, so a profile at L_1
+cannot remove the L_2 pole. Retain it as the explicit actual finite sum
+
+    R_s=sum_(k=0..s)U_s(k)/(1-a*q^k), a=q^2*N.       (M103a)
+
+This definition is not a guessed recurrence. Its denominators have
+exponents s+k+2>0 and are all nonzero over Q(q). The corresponding
+weighted moment is already related to it by a pointwise identity:
+
+    sum q^k*U_s(k)/(1-a*q^k)=(R_s-F_s(1))/a.         (M103b)
+
+Together M101–M103 completely reduce a scalar rational weight with a
+polynomial part and SIMPLE poles among q^p*N (p>=1) and1/(q^p*N)
+(p>=2). Its moment is a known polynomial moment, the explicit M102d
+last boundary, and a rational multiple of R_s (or M103b). The next
+section derives a recursion for this actual remaining sum, not for Jones.
+
+## M104. HAND PROOF: the actual residual endpoint sum has a first-order law
+
+Let Z_s=(-1)^s*q^(-s*(s+1)/2), P=qN, a=q^2*N,
+D3=1-q^3*N^2, D4=1-q^4*N^2. At each old k<=s, finite-product
+cancellation in the definition gives
+
+    U_(s+1)(k)/U_s(k)
+      =C*(1-a*K)/(1-K/P), C=(1-1/P)/(1-a).          (M104a)
+
+This formula only divides nonzero supported U_s(k). Split R_(s+1)
+into its old labels0..s and its one new label s+1. The old weight is
+C*(1-aK)/((1-K/P)*(1-aqK)). Its partial fractions are
+
+    (1-aK)/((1-K/P)*(1-aqK))
+         =A/(1-K/P)+B/(1-aqK),
+    A=D3/D4, B=q^3*N^2*(1-q)/D4.                  (M104b)
+
+These coefficients satisfy A+B=1 and A*aq+B/P=a, so this identity
+is verified simply by multiplying denominators.
+
+The second fraction is the p=3 case of M103. Its bottom-zero profile
+h_2=(1-K)^2/(1-aK) has zero upper flux, and direct division gives
+
+    D_1 h_2=c0+c1*K+r3/(1-aqK)+r2/(1-aK),
+    c0=(1-P)^2/(q^3*N^2), c1=(1-q)/a,
+    r3=D3*(1-q)/(q^4*N^2), r2=-(1-a)^2/a^2.
+
+Therefore, for R3=sum U_s(k)/(1-aq*q^k),
+
+    R3=-r2/r3*R_s-(c0*F_s(1)+c1*F_s(q))/r3.       (M104c)
+
+M102e supplies the first old fraction. The one new term is also explicit:
+
+    U_(s+1)(s+1)/(1-q^4*N^2)
+        =-Z_s*D3*C_s/(P*(1-a)*D4),
+    C_s=(q;q)_(2s+2)/(q;q)_(s+1)^2.                (M104d)
+
+To see its exponent, U_(s+1)(s+1) is
+(-1)^(s+1)*q^(-(s+1)*(s+2)/2)*(q;q)_(2s+3)
+/((q;q)_(s+2)*(q;q)_(s+1)). Relative to Z_s this is
+-D3*C_s/(P*(1-a)). No unsupported old-chart formula is used at the birth.
+
+Substitute M104b/c/d and M102e into the exact old-plus-new sum. The
+C_s terms cancel between the old future-minus moment and the new endpoint.
+The coefficient of R_s is
+-q^2*N*(1-P)*(1-a)/(D3*D4). The remaining terms first take the form
+
+    -Z_s*D3/(P*(1-a)*D4)
+    +q^3*N*(1-P)^3/( (1-a)*D3*D4 )*F_s(1)
+    +q^4*N^2*(1-P)*(1-q)/( (1-a)*D3*D4 )*F_s(q).
+
+Writing Y_s=(-1)^s*q^(s*(s+1)/2), M100 gives
+F_s(q)=Y_s*(1-P)/(1-q) and
+F_s(1)=(Z_s-P*Y_s)/(1-P). The Y_s terms cancel. The remaining
+numerator factors as
+
+    -D3^2+q^4*N^2*(1-P)^2
+       =-(1-a)*(1+q^2*N-2q^3*N^2).
+
+This proves the all-index source identity
+
+    R_(s+1)=-q^2*N*(1-qN)*(1-q^2*N)/(D3*D4)*R_s
+                -Z_s*(1+q^2*N-2q^3*N^2)/(qN*D3*D4). (M104e)
+
+Normalize T_s=R_s/Z_s; Z_(s+1)=-Z_s/(qN). The same independently
+derived identity becomes the inexpensive recursion
+
+    T_0=1/(1-q^2),
+    T_(s+1)=q^3*N^2*(1-qN)*(1-q^2*N)/(D3*D4)*T_s
+                         +(1+q^2*N-2q^3*N^2)/(D3*D4). (M104f)
+
+All displayed divisors are nonzero for N=q^s,s>=0. This is a successful
+source-derived recursive evaluation: its equality to R_s/Z_s was proved
+from the terminating sum and its actual endpoint. It is not a supplied
+residual recurrence for Ahat*S and does not assume that target zero.
+
+For an explicit unfolding, the product of homogeneous coefficients in
+M104f through s=n-1 is
+
+    h_n=q^(n*(n+2))*(1-q^2)*(q;q)_n*(q;q)_(n+1)/(q;q)_(2n+2).
+
+Thus T_n=h_n*(T_0+sum_(i=0..n-1)d_i/h_(i+1)), where d_i is the
+displayed forcing term in M104f at N=q^i. This follows by division
+and telescoping and gives another fully specified expression for the
+actual source sum. It is not the thirteen-seed H_rec of M90.
+
+## M105. HAND PROOF: eliminate both endpoint leaves of the coupled source
+
+The generalized second terminating identity M100a also proves its first
+form, with no new summation assumption. Substitute q^-1,a^-1,c^-1
+in M100a. Converting the finite products back to base q gives
+
+    sum_(k=0..m)(q^-m;q)_k*(a;q)_k
+          *(c*q^m/a)^k/((q;q)_k*(c;q)_k)
+       =(c/a;q)_m/(c;q)_m.                         (M105a)
+
+The numerator and denominator conversion factors, together with q^-k,
+are exactly (c*q^m/a)^k. On the right the ratio of inverted products
+is a^-m*product_(i=0..m-1)(a-c*q^i)/(c;q)_m, which is the displayed
+Pochhammer quotient. This proves the first form directly from M100a.
+
+For a vertex j define
+
+    V_j(k)=(q^-j;q)_k*(q^(j+1);q)_k/(q;q)_k^2.
+
+The factorial-to-product conversion is
+(-1)^k*[j+k]!/([j-k]!*[k]!^2)=v^-k*V_j(k).
+Both sides start at1 and have ratio v^-1*(1-q^(k-j))
+*(1-q^(j+k+1))/(1-q^(k+1))^2. Hence the two finite transforms are
+
+    sum_(k=0..j)(-1)^k*v^-k*P_k(Lambda_j)/[k]!^2
+         =sum q^k*V_j(k)=(-1)^j*q^(j*(j+1)/2)=A_j,
+    sum_(h=0..j)(-1)^h*v^h*P_h(Lambda_j)/[h]!^2
+         =sum V_j(h)=(-1)^j*q^(-j*(j+1)/2)=B_j.     (M105b)
+
+The first is M100a with m=j,a=q^(j+1),c=q. The second is M105a
+with the same parameters, because c*q^j/a=1. In particular A_j*B_j=1.
+
+Bind this to the ACTUAL twelve-source coordinate with both outside
+endpoints and the physical coupled middle component. Canceling the
+endpoint factorials and color phases in M96 gives
+
+    G_(1,0,1)(s,k,h)=d_s*(-1)^(k+h)*v^(h-k)
+                                  *Z_3(s,k,h)/([k]!^2*[h]!^2).
+
+Insert Z_3=sum_(j=0..s)[2j+1]*omega_3(j)*P_k(Lambda_j)*P_h(Lambda_j).
+These are finite sums, so exchange their order. For a fixed j the
+terms k>j and h>j vanish by the proved support. The remaining k and h
+transforms are M105b. Their product is1, and consequently
+
+    sum_(k,h=0..s)G_(1,0,1)(s,k,h)=d_s*Z_3(s,0).    (M105c)
+
+This is an actual contraction of two summation indices from one of the
+eight nonzero direct-target coordinates. It assumes neither Ann(S) nor
+a recurrence for S, and it does not equate a generic weighted target
+coordinate with this unweighted one.
+
+## M106. Polynomially weighted version of that same contraction
+
+The contraction is not restricted to constant weights. Put J=q^j and
+a=qJ. For any i>=0 the M101 product argument, now with vertex parameters,
+gives
+
+    sum_(k=0..j)q^k*V_j(k)*(a*q^k;q)_i=A_j*r_i(q,J),
+    r_i=J^i*(qJ;q)_i*(q^-i/J;q)_i/(q^-i;q)_i.       (M106a)
+
+The denominator exponents are-i,...,-1, all nonzero. The product-shift
+proof is valid also for i>j. Expand a polynomial P(K) into the basis
+(qJ*K;q)_i by leading-degree subtraction, exactly as in M101. It follows
+that sum q^k*V_j(k)*P(q^k)=A_j*L_j(P), with L_j explicitly computed
+from r_i. If deg P=t, L_j(P) is a Laurent polynomial in J, with
+coefficients in the original coefficient field: the only new divisions
+are powers of a=qJ and products1-q^-i, never a function1-J*q^i.
+
+The unweighted transform is
+
+    sum V_j(h)*P(q^h)=P(0)*B_j+A_j*L_j((P-P(0))/K). (M106b)
+
+Therefore a polynomial weight P(K,H) in G_(1,0,1), with coefficients
+in Q(q,N), has the completely contracted form
+
+    sum_(k,h=0..s)P(q^k,q^h)*G_(1,0,1)(s,k,h)
+       =d_s*sum_(j=0..s)[2j+1]
+          *(omega_3(j)*p_3(q,N,q^j)+omega_1(j)*p_1(q,N,q^j)). (M106c)
+
+The Laurent polynomials p_3,p_1 are found by expanding P into K^u*H^w.
+For each monomial the k transform is A_j*L_j(K^u). If w=0 its h
+transform is B_j, giving p_3. If w>=1 the h transform is
+A_j*L_j(H^(w-1)), giving p_1 since
+A_j^2=q^(j*(j+1)) and omega_3(j)*A_j^2=omega_1(j).
+All transformations are identities of the actual finite sums. This
+eliminates two indices for the full polynomial class of this coupled
+source coordinate, leaving only explicitly weighted one-index leaves.
+Rational poles in this coordinate still require their own coupled
+reduction; the scalar endpoint reductions M102/103 cannot simply be
+applied to it because its coupled channel changes the label ratios.
+
+## M107. Exact eight-entry target row using only scalar updates
+
+The twelve-source matrices have enough triangular structure to avoid
+expanding their ordered matrix products. The direct target never reads
+middle-coordinate1. Set Nt=q^t*N. Let u_r=(1,x_r), w_r=(1,y_r) be
+the first rows of the ordered outside-leaf color matrices through r steps;
+let A_r,B_r be their respective endpoint diagonal products. Initialize
+x_0=y_0=0,A_0=B_0=1, and use the exact scalar updates
+
+    x_(t+1)=x_t+cplus(Nt)*A_t, A_(t+1)=dplus(Nt)*A_t,
+    y_(t+1)=y_t+cminus(Nt)*B_t, B_(t+1)=dminus(Nt)*B_t,
+
+where cplus,dplus,cminus,dminus are the four off-diagonal/endpoint
+entries of M82's Cplus,Cminus. All shifts are in color N, not label K,H.
+
+Allocate the source scalar rho to the middle color matrix. Direct
+cancellation in M95/M96 gives
+
+    rho*C_z(2,2)=1,
+    rho*C_z(0,2)=b(Nt),
+    b(N)=q^4*N^2*(1-q^3*N^2)
+                    /((1-q^2*N)*(1-q^2*N*K)*(1-q^2*N*H)).
+
+In particular the weighted middle physical row has cumulative form
+(R_r,0,V_r), with R_0=1,V_0=0 and
+
+    R_(t+1)=rho(Nt)*R_t,
+    V_(t+1)=rho(Nt)*V_t+b(Nt).                       (M107a)
+
+This follows by multiplying the actual upper-triangular middle matrices;
+the last diagonal is1 and the middle-coordinate1 entry remains0. Since
+Kronecker factors multiply separately, the EXACT r-shift physical row is
+
+    coordinate(alpha,0,beta): R_r*u_r(alpha)*w_r(beta),
+    coordinate(alpha,1,beta): 0,
+    coordinate(alpha,2,beta): V_r*u_r(alpha)*w_r(beta). (M107b)
+
+Multiply these by the unchanged b_r from the raw operator and sum r=0..13.
+This is exactly the M96 direct common-square row. There is no new source
+assumption or approximate coefficient reconstruction. The updates require
+only a fixed number of scalar rational operations per color shift instead
+of twelve-by-twelve matrix products. The independent matrix implementation
+remains available as a transcription reference.
+
+This also identifies the denominator class of the coefficient attached
+to G_(1,2,1). Each x_r,y_r has only the distinct simple future-minus poles
+K=q^p*N or H=q^p*N,1<=p<=r. In V_r=sum_(t=0..r-1)b(Nt)
+*product_(i=t+1..r-1)rho(Ni), every term has only the distinct simple
+future-plus poles1-q^p*N*K or1-q^p*N*H,2<=p<=r+1; its numerator is
+a polynomial in K,H. The two classes are disjoint over Q(q,N) and after
+N=q^s. Thus V_r*x_r*y_r has simple poles in each variable within the
+exact classes reduced in M101–M104, with no K,H-coupled denominator.
+Its double sum against the actual G_(1,2,1) can be evaluated successively
+by those scalar reductions, retaining both explicit last boundaries.
+
+This proves applicability of those reductions to an ENTIRE genuine
+direct-target coefficient class, not only its constant moment. The
+coefficient-specific reductions of the enormous raw b_r have not yet
+been carried out; the other seven nonzero coordinate classes and moving
+domains also remain. Neither matrix size nor this scalar factorization
+proves an order bound for the complete summed Jones source.
+
+## M108. All four actual middle-endpoint moments factor into one-index sources
+
+The factorization M96e is stronger than a formula for G_(1,2,1).
+Define the actual two-component sequences
+
+    fplus_alpha(s,k)=(-1)^k*v^-k*ytilde_+(s,k)_alpha/[k]!^2,
+    fminus_beta(s,h)=(-1)^h*v^-h*ytilde_-(s,h)_beta/[h]!^2.
+
+Then, pointwise on supported labels,
+
+    G_(alpha,2,beta)=v^4*(1-q)^2*fplus_alpha*fminus_beta. (M108a)
+
+No coupled channel remains in this coordinate. For the physical component,
+insert the defining one-leaf Z and exchange its finite sums. The inner
+transform is sum q^k*V_j(k)=A_j from M105b, for BOTH chiralities;
+the different endpoint gauges do not change the physical leaf component.
+Its phase products are omega_3(j)*A_j=omega_2(j) and
+omega_(-3)(j)*A_j=omega_(-4)(j). Hence
+
+    sum fplus_0=Z_2(s,0), sum fminus_0=Z_(-4)(s,0). (M108b)
+
+The plus source even evaluates elementarily. Since
+
+    [2j+1]*v^(2j*(j+1))
+       =q/(1-q)*(q^(-(j+1)^2)-q^(-j^2)),
+
+finite telescoping proves
+
+    sum fplus_0=q/(1-q)*(q^(-(s+1)^2)-1).          (M108c)
+
+The endpoint components use the already evaluated color-endpoint moments
+M100b/d. Their exact sums, with both color signs canceled, are
+
+    sum fplus_1=-q^(-s^2-3s-2)*(1-qN)^2/(1-q)^2,
+    sum fminus_1=-q^(s^2+2s+2)*(1-q^((s+1)^2))/(1-q). (M108d)
+
+For the first multiply F_s(q) by
+(-1)^(s+1)*v^(3*(s+1)^2+1)*[s+1]; for the second multiply F_s(1)
+by (-1)^(s+1)*v^(-3*(s+1)^2-1)*[s+1]. This verifies both phases
+and signs. The two (-1)^s in each product leave the displayed minus.
+
+Thus all four CONSTANT middle-endpoint moments are exactly the products
+of M108b/d times v^4*(1-q)^2. The11 product recovers M100f. The other
+three use just the single remaining actual Gaussian Z_(-4)(s,0), whose
+independent definition already gives
+
+    Z_(-4)(s+1,0)=Z_(-4)(s,0)
+                    +q^(2s^2+7s+5)*(1-q^3*N^2)/(1-q).
+
+This is a finite-sum successor identity, not a proposed Jones recurrence.
+
+For polynomial weights the same vertex transform M106 evaluates
+sum P(q^k)*fplus_0 as a weighted one-index omega_2 sum, and
+sum P(q^h)*fminus_0 as a weighted one-index omega_(-4) sum. Their
+Laurent weights in q^j are explicit bounded-degree vertex moments.
+The endpoint1 components are evaluated polynomially by M101. Expand a
+two-variable polynomial into monomials and use M108a. The entire
+polynomial class of ALL FOUR actual middle-endpoint coordinates reduces
+to products of these scalar moments. M109 finishes their Laurent reduction.
+
+The triangular label charts for these actual outside vectors are also
+explicit, by multiplying their scalar factorial ratios into M82:
+
+    fplus(k+1)=[[q/(1-qK)^2,q^3*K/(1-qK)^2],
+                    [0,q*(1-K/N)*(1-q^2*N*K)/(1-qK)^2]]*fplus(k),
+    fminus(h+1)=[[q^2*H^2/(1-qH)^2,H/(1-qH)^2],
+                    [0,(1-H/N)*(1-q^2*N*H)/(1-qH)^2]]*fminus(h).
+
+These are interior charts. Applying the scalar reductions M102/103
+unchanged to their physical components would discard the displayed
+endpoint coupling, and is invalid. In particular at the top the actual
+plus vector satisfies fplus_0(s,s)=-q^2*N*fplus_1(s,s), while the
+minus vector satisfies fminus_0(s,s)=-fminus_1(s,s)/(q^2*N).
+These follow either from the single supported leaf summand or the zero
+next-label row of the chart. A physical-component pole at the next label
+needs a coupled boundary calculation, not multiplication of a zero value
+by an undefined scalar profile. This is the remaining rational-weight
+issue for the three middle-endpoint coordinates containing a physical leaf.
+
+## M109. Finite Laurent reduction of the actual even Gaussian moments
+
+Here is an explicit complete scalar reduction, to avoid replacing the
+contracted leaves with another unspecified summation problem. For fixed
+nonzero integer a and integer c define g(j)=q^(a*j^2+c*j), J=q^j.
+The exact monomial flux is
+
+    g(j+1)*(qJ)^t-g(j)*J^t
+        =g(j)*(q^(a+c+t)*J^(t+2a)-J^t), t in Z.    (M109a)
+
+Consequently any Laurent polynomial R(J) can be reduced to exponents
+0,...,|2a|-1 by these profiles. For positive2a, eliminate the highest
+exponents with t=degree-2a and then the negative exponents with t equal
+that negative degree; every step moves its remaining exponent toward the
+stated interval. For negative2a, eliminate high exponents with t equal
+that exponent, and negative exponents with t=degree-2a. The coefficients
+q^(a+c+t) are units. For an original Laurent polynomial, this terminates
+in finitely many steps and gives the explicit identity
+
+    R(J)=sum_(r=0..|2a|-1)c_r*J^r+Dg(P)(J),
+    sum_(j=0..s)g(j)*R(q^j)
+      =sum_r c_r*sum_(j=0..s)g(j)*q^(r*j)
+                           +g(s+1)*P(qN)-P(1).       (M109b)
+
+The boundary on the right is retained in full; g(0)=1. This is finite
+reindexing of the monomial fluxes. No independence of the retained
+moments, and no minimality of a resulting recurrence, is asserted.
+
+For the plus leaf in M108 take a=-1,c=0 and
+R(J)=J^-2*(1-qJ^2)*P(J)/(1-q). This equals omega_2(j)*[2j+1]*P(q^j)
+divided by g(j), so it leaves only the TWO Gaussian moments r=0,1.
+For the minus leaf take a=2,c=1 and R(J)=(1-qJ^2)*P(J)/(1-q).
+It leaves only the FOUR Gaussian moments r=0,1,2,3. Every such moment
+has an independently defined finite sum and its immediate color successor
+adds q^(a*(s+1)^2+(c+r)*(s+1)). Thus M108's contracted polynomial
+classes have explicit finite scalar states and explicit guards/boundaries.
+These counts describe these scalar Gaussian reductions; they are NOT
+an order bound or a certificate for the complete Jones operator.
+
+## M110. NEW HAND PROOF: every twist-two spectral moment is a pure boundary
+
+M109's two Gaussian residues actually vanish for EVERY spectral polynomial
+weight in the twist-two channel. This is a statement about arbitrary
+polynomials in Lambda_j, not about finitely sampled values. Define
+
+    Lambda(J)=v^-1*(J^-1-1-q+qJ)/(1-q)^2,
+    tau(J)=q^-1/J.
+
+Then Lambda(tau(J))=Lambda(J). For any polynomial P in Lambda let
+T(J)=P(Lambda(J)); its Laurent coefficients obey T_-l=q^-l*T_l.
+The twist-two summand divided by g(j)=q^-j^2 is
+
+    R(J)=(J^-2-q)*T(J)/(1-q).                       (M110a)
+
+To inspect its M109 residues, use the following two-component linear
+map on Laurent monomials. If epsilon is the parity of t, set
+
+    mu(J^t)=q^((t^2-epsilon)/4)*e_epsilon.
+
+All exponents are integers, including negative t. The monomial difference
+q^(t-1)*J^(t-2)-J^t maps to zero, since
+q^(t-1)*q^(((t-2)^2-epsilon)/4)=q^((t^2-epsilon)/4).
+The normal representatives1,J map to e_0,e_1. Thus mu computes exactly
+the two remainder coefficients in M109's reduction. For R in M110a,
+
+    (1-q)*mu(R)=q*sum_l T_l*(q^-l-1)*mu(J^l).
+
+Pair l and-l. Their parity agrees and mu(J^-l)=mu(J^l), while
+T_-l=q^-l*T_l. The paired coefficient is
+T_l*((q^-l-1)+q^-l*(q^l-1))=0; the l=0 coefficient is itself zero.
+Hence BOTH remainder coefficients vanish. This proves there is an
+explicit finite Laurent profile p_P(J), produced by M109's reduction,
+with no residual Gaussian moment, and
+
+    sum_(j=0..s)omega_2(j)*[2j+1]*P(Lambda_j)
+       =q^(-(s+1)^2)*p_P(q^(s+1))-p_P(1).          (M110b)
+
+Use P=P_h, the Newton polynomial from M65/M87. This gives a complete
+boundary evaluation of the ACTUAL channel Z_2(s,h) for all natural s,h.
+The profile has finite Laurent support depending on h and can be built
+by polynomial multiplication and the terminating reduction M109. It does
+not require a guessed source recurrence or inversion of any channel value.
+It includes h>s: the source is zero by support and the displayed two
+boundary values then coincide by the same polynomial identity. At h=0
+p_P=q/(1-q), recovering M108c. Nonconstant profiles can have a nonzero
+bottom value; it must be retained, not silently dropped.
+
+## M111. Actual one-endpoint contractions of the remaining coupled coordinates
+
+For G_(1,0,0), the k weight H_s(k)*Btilde_+(s,k) is
+(-1)^(s+1)*v^(3*(s+1)^2+1)*(-1)^k*v^-k/[k]!^2.
+Insert the defining coupled Z_3 and use the first M105b transform in k.
+Its phase turns omega_3 into omega_2. Multiplying its color scalar by
+d_s gives exactly -v^4/[s+1], so
+
+    sum_(k,h=0..s)G_(1,0,0)(s,k,h)
+       =-v^4/[s+1]*sum_(h=0..s)H_s(h)*Z_(-3)(s,h)*Z_2(s,h). (M111a)
+
+M110 evaluates the Z_2 factor here entirely at its two endpoints.
+This is a reduction of a genuine coupled physical-middle coordinate,
+not one of the already decoupled middle-endpoint coordinates.
+
+For G_(0,0,1), the h weight H_s(h)*Btilde_-(s,h) is
+(-1)^(s+1)*v^(-3*(s+1)^2-1)*(-1)^h*v^h/[h]!^2.
+The second M105b transform turns omega_3 into omega_4. The color scalar
+times d_s is -v^(-6*s*(s+2)-4)/[s+1]. Therefore
+
+    sum_(k,h=0..s)G_(0,0,1)(s,k,h)
+       =-v^(-6*s*(s+2)-4)/[s+1]
+                *sum_(k=0..s)H_s(k)*Z_3(s,k)*Z_4(s,k). (M111b)
+
+Both statements follow by finite-sum exchange and proved transforms.
+The remaining one-index expressions still need their actual target weights;
+these unweighted identities do not substitute for their rationally weighted
+counterparts. Together with M105c they give independent simpler formulas
+for all three physical-middle coordinates containing at least one endpoint.
+The (0,0,0) coordinate is the original Jones summand and is not redefined.
+
+## M112. Explicit upper-edge bindings for the ACTUAL twelve-component source
+
+The full-row reductions below can retain the current supported top edge,
+instead of assigning a value to an undefined chart above it. The upper
+bindings are particularly small. At k=s, set a=q^2*N and
+
+    ctop(H)=q^2*N^2/((1-qN)*(1-qN*H)).
+
+The plus leaf has yplus_0=-a*yplus_1, and the middle vector has
+zcal_0=ctop(H)*zcal_2, zcal_1=0. Consequently
+
+    G_(alpha,i,beta)(s,s,h)
+        =l_alpha*m_i*G_(1,2,beta)(s,s,h),
+    l=(-a,1), m=(ctop(H),0,1).                       (M112a)
+
+The first equality comes from the sole supported leaf vertex j=s.
+For the middle ratio, cancel that sole vertex against Theta in M89:
+Z_3(s,s,h)/Theta=-v^(-3s-3)/([s+1]*[s+h+1]); divide by
+c=-delta^2*v^(-s-h-1) and convert the two quantum integers to products.
+The result is exactly ctop(H). The next-label middle value is zero by support.
+
+At h=s, the minus leaf has yminus_0=-yminus_1/(q^2*N). By symmetry
+zcal_0=ctop(K)*zcal_2. The k-successor Newton factor gives
+
+    zcal_1=qN*(1-N/K)/(1-qN)*zcal_2.
+
+Indeed v*delta^2*[s+k+1]*[s-k]=(1-qNK)*(1-N/K)/(qN), which
+multiplies ctop(K). Hence
+
+    G_(alpha,i,beta)(s,k,s)
+       =m'_i*l'_beta*G_(alpha,2,1)(s,k,s),
+    m'=(ctop(K),qN*(1-N/K)/(1-qN),1),
+    l'=(-1/(q^2*N),1).                              (M112b)
+
+All displayed denominators have positive exponents at supported labels.
+Thus either top edge requires only TWO actual source coordinates, including
+the corner s=0. This is an exact boundary binding, not a rank assertion for
+the interior source or an assumed terminal balance.
+
+## M113. Whole-row future-pole removal on the supported interior
+
+The scalar endpoint lemmas do not apply unchanged to physical leaves.
+For the full twelve-source use the ACTUAL label matrix M_k from M96.
+For any row profile U(K,H), its finite difference on k<s is
+
+    DU(K,H)=U(qK,H)*M_k(K,H)-U(K,H),
+    DU*G_s=U(qK,H)*G_s(k+1,h)-U(K,H)*G_s(k,h).     (M113a)
+
+Summing only k=0,...,s-1 avoids evaluating the chart at K=N. If U(1,H)=0,
+the entire square obeys the exact identity
+
+    sum_(k=0..s)R(K,H)*G_s(k,h)
+      =sum_(k=0..s-1)(R-DU)(K,H)*G_s(k,h)
+                          +(R(N,H)+U(N,H))*G_s(s,h). (M113b)
+
+The last source is M112a; the original R(N,H) and U(N,H) are finite
+for the future-pole profiles below. The residual row need NOT be finite
+at K=N, since that point is excluded from its remaining sum. This is a
+way to retain the exact boundary without the invalid0-times-infinity step.
+For s=0 the interior is empty and U(1,H)=U(N,H)=0, so the same statement holds.
+
+For a future-plus pole at L_p=1/(q^p*N),p>=3, let r be its row coefficient
+in the basis1/(1-K/L_p). Take
+
+    U(K,H)=(1-K)^2*v/(1-q^(p-1)*N*K),
+    v=r*M_k(L_p,H)^(-1)/(1-q*L_p)^2.                (M113c)
+
+Its shifted term has principal row coefficient r at L_p; its current
+term has only the preceding future-plus pole L_(p-1). This follows by
+multiplying DU by1-K/L_p and substituting K=L_p. The inverse exists
+and can be computed explicitly, without a guessed linear kernel. Write
+D=(1-q^2*N*K)*(1-N/K), T=D/(qN), and retain b,d from M89. In M96,
+
+    M_k=c*(Pplus tensor Ak tensor I2),
+    c=-q^2*N*K/(D*(1-qK)^2),
+    Pplus^(-1)=[[-K,-q^2*K*N/D],[0,N/D]],
+    Ak^(-1)=[[-b/d,-1/d,1/(d*T)],[1,0,0],[0,0,1/T]].
+
+These follow directly by triangular inversion and solving Ak*x=y.
+At K=L_p, the divisors D,1-qK,d,T,c are nonzero on h<=s: the new
+potential coupled divisor1-qK*H has exponent h-s+1-p<0, while
+1-q^2*N*K=1-q^(2-p) is nonzero for p>=3. Thus M113c specializes
+at EVERY supported h, not just generic H. The inverse can introduce
+future-minus H poles at H=q^(p-1)*N, which remain outside support and
+must be kept in subsequent coefficient bookkeeping.
+
+For a future-minus pole P_p=q^p*N,p>=1, use instead
+
+    U(K,H)=-(1-K)^2*r/((1-P_p)^2*(1-K/P_p)).        (M113d)
+
+The current term -U supplies the required principal row coefficient r;
+the shifted term lowers its future-minus pole to P_(p-1). At p=1 that
+is K=N, where the residual can also have a chart pole. This is allowed
+in the INTERIOR formula M113b and is not assigned a spurious upper value.
+Both profiles vanish at the bottom and are regular at the current top.
+Future-plus removal stops at L_2, where M_k is singular. In one label,
+these steps remove all farther future poles while retaining explicit
+interior base poles and the supported top row. They can raise pole orders
+or introduce future poles in the other label; no termination or dimension
+claim for an alternating two-label reduction is inferred here.
+
+This is a concrete matrix reduction for the coupled rational terms of the
+actual target, using its verified source charts. The remaining work is to
+carry it through on the raw coefficients, reduce the retained classes and
+cancel their exact upper/moving contributions. No such cancellation is
+assumed in M113.
+
+## M114. Evaluate the ENTIRE direct double-endpoint coefficient class by products
+
+The applicability statement at the end of M107 is now constructive. It
+does not need a general-purpose CAS to find partial fractions. For r>=1
+and0<=t<r define the proper one-variable function
+
+    v_(r,t)(K)=product_(i=t+2..r)(K-q^i*N)
+                        /product_(i=t+2..r+1)(1-q^i*N*K).
+
+Let x_r=phi_(+,r),y_r=phi_(-,r). From the scalar leaf updates, their
+explicit u-th summands,1<=u<=r, are
+
+    phi_+,u(K)=c_+,u*product_(i=2..u)(1-q^i*N*K)
+                                     /product_(i=1..u)(K-q^i*N),
+    c_+,u=(-1)^(u-1)*q^((4-3u^2-5u)/2)*N^(1-3u)
+                                      *(1-q^(2u+1)*N^2),
+    phi_-,u(K)=c_-,u*K*product_(i=2..u)(1-q^i*N*K)
+                                     /product_(i=1..u)(K-q^i*N),
+    c_-,u=(-1)^(u-1)*q^((3u^2+u-4)/2)*N^(3u-2)
+                                      *(1-q^(2u+1)*N^2).
+
+Sum these over u to get x_r,y_r. The exponents are integers. They
+follow by multiplying the endpoint diagonals before the u-th off-diagonal
+term, not by interpolation. Each v_(r,t)*phi_+,u has numerator degree
+two less than its denominator, and its minus counterpart has degree one
+less. Thus BOTH complete products are proper. Their only possible poles
+are distinct future-minus P_p=q^p*N,1<=p<=u, and future-plus
+L_p=1/(q^p*N),t+2<=p<=r+1, all simple.
+
+For each term let Num(K) be its displayed numerator without its scalar
+c. Its complete partial fractions can therefore be computed explicitly:
+
+    at P_p, coefficient of1/(1-K/P_p)
+      =c*Num(P_p)/(-P_p*product_(i=1..u,i!=p)(P_p-q^i*N)
+                                 *product_(i=t+2..r+1)(1-q^i*N*P_p)),
+    at L_p, coefficient of1/(1-K/L_p)
+      =c*Num(L_p)/(product_(i=1..u)(L_p-q^i*N)
+                             *product_(i=t+2..r+1,i!=p)(1-q^i*N*L_p)).
+
+Sum these coefficients over u. Numerator zeros automatically cancel
+poles; no0/0 appears because the one pole factor has already been removed
+and all other roots are distinct. These formulas prove the partial fraction
+identity: subtracting their simple principal parts leaves a polynomial,
+and properness makes that polynomial zero. They use only bounded products,
+root evaluations and field arithmetic. All cross-root denominators are
+nonzero at N=q^s since their exponents have positive p+i+2s.
+
+Evaluate each resulting scalar moment by M101–M104, retaining the explicit
+M102 last flux. Let Mplus(r,t) be sum_(k=0..s)q^k*U_s(k)*v_(r,t)(q^k)
+*x_r(q^k), and Mminus(r,t) be sum U_s(h)*v_(r,t)(q^h)*y_r(q^h).
+They are now explicit arithmetic expressions in F_s(q),F_s(1),R_s
+and the last endpoint value. R_s itself is evaluated from its proved
+one-seed recursion M104, not a recurrence assumed for Jones.
+
+Expanding M107a's V_r gives the color coefficient
+
+    c_(r,t)=q^4*(q^t*N)^2*(1-q^3*(q^t*N)^2)/(1-q^2*q^t*N)
+        *product_(i=t+1..r-1)
+                      (-q^6*(q^i*N)^3*(1-q*q^i*N)/(1-q^2*q^i*N)),
+    V_r(K,H)=sum_(t=0..r-1)c_(r,t)*v_(r,t)(K)*v_(r,t)(H).
+
+Using the ACTUAL binding M100e, the complete common-square contribution
+of coordinate G_(1,2,1), with any given coefficients b_r, is exactly
+
+    q^-2/N*(1-qN)^2
+        *sum_(r=1..13)b_r*sum_(t=0..r-1)c_(r,t)
+                                      *Mplus(r,t)*Mminus(r,t). (M114*)
+
+There is no remaining sum of length s in this expression after evaluating
+the independently proved scalar states. The bounded product construction
+is implemented as endpoint_shift_axis_poles, endpoint_rational_moment and
+endpoint_direct_coordinate in the source12 audit. At v=2 and3/2,s<=2,
+all78 single-shift contributions r=1,...,13 agreed exactly with summing
+the independently built target row against the actual coordinate G_(1,2,1).
+This audits the whole coefficient CLASS, not merely a constant weight.
+No raw knot coefficient was used for this audit and no annihilation was
+tested or claimed. The symbolic formula accepts the unchanged raw b_r;
+their operator-specific cancellations with the other seven coordinates
+and the moving domains remain the central unfinished proof obligation.
+
+M101–M114 transcription audits also passed144 endpoint polynomial moments,
+84 pointwise and24 finite reductions for EACH scalar pole family,12 actual
+R_s recursions,144 vertex polynomial moments,128 polynomial contractions
+of the two-endpoint coupled coordinate,24 scalar target-row coordinates,
+48 middle-endpoint constant moments,120 physical-leaf polynomial contractions,
+24 Gaussian Laurent reductions,84 twist-two pure-boundary values,24
+single-endpoint coupled contractions,1008 actual supported top bindings,
+6912 coordinates of the explicit future-plus chart inverse and24 coupled
+interior flux sums. The quantified proofs are the finite-product, residue
+and finite-telescoping arguments above; numerical checks only audit their
+transcription and include the support endpoints.
 
 ## CAS record and checks to preserve
 

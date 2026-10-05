@@ -11605,3 +11605,35 @@ constant-weight middle-endpoint/leaf-endpoint source coordinate G_(1,2,1).
 These are actual source evaluations, not an assumed Jones recurrence.
 The rationally weighted endpoint moments and the operator-specific final
 cancellation remain open, as does S=H_rec. No new Lean or version bump.
+
+Further hand work M101–M114 closes more of those actual source classes.
+All polynomial endpoint moments now have finite product evaluations.
+The simple future-minus scalar poles are removed with their NONZERO last
+boundary; the future-plus poles reduce to a single actual sum R_s. M104
+derives its first-order law directly from its terminating definition and
+its new endpoint, including cancellation of the central-binomial boundary.
+This is an independently proved source evaluation, not a supplied residual
+recurrence or an assumption that the Jones target is zero.
+
+M105/106 contract both endpoint leaves of the physical coupled coordinate,
+including arbitrary polynomial weights. M107 replaces the direct12x12
+color products by exact scalar updates for its eight entries. M108/109
+evaluate all polynomial middle-endpoint classes using finite Gaussian
+states. M110 proves that every twist-two SPECTRAL polynomial moment has
+zero Gaussian residues and is entirely its two explicit boundaries.
+M111 gives genuine single-endpoint contractions of the coupled source.
+
+M112 binds either supported top edge to only two actual coordinates.
+M113 derives full-row future-pole steps on the supported INTERIOR, keeping
+the original top row rather than assigning an undefined above-support
+chart value. Other-label poles and retained base classes are explicit
+remaining bookkeeping; no alternating two-label termination is claimed.
+
+M114 now evaluates the ENTIRE rationally weighted G_(1,2,1) contribution
+for all13 shifts by explicit residues and bounded products, using the
+proved scalar source states. It agrees with all78 independently assembled
+single-shift contributions in the small exact audit. This is more than a
+constant moment, but still only one of the eight direct target coordinates.
+The other seven, the moving domains, and the particular raw-coefficient
+cancellation still prevent a proof of S=H_rec. No raw operator/Jones colors
+were tested and no Lean files or maturity versions were changed.
