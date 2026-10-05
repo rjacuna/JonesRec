@@ -3420,6 +3420,23 @@ upper/moving-color cancellation still have to be proved zero. In particular
 M86 is a concrete smaller identity to prove, not a completed proof of
 L=H or an assumption that its remaining expression vanishes.
 
+Specialization guards for this rational calculation are explicit. On the
+actual domain k,h<=s and max(k,h)<=m<=s, P_p-K and P_p-H have exponent
+differences s+p-k and s+p-h, both at least p>=1. Distinct future poles
+differ by q^s*(q^p-q^j), nonzero for p!=j. The factors 1-P_p and
+1-qM have positive exponents s+p and m+1. In lambda(P_(p-1)), p>=2,
+its other denominator differences are s+p-k and s+p-h, again positive.
+The factors 1-q^u*N*K and 1-q^u*N*H in rho have u>=2. Every remaining
+factorial denominator is within its stated supported domain. Hence the
+rational coefficient identities specialize to the ACTUAL index units at
+every natural s, without a generic-point exception. The only extra operator
+denominator is a_13(s), already handled by M3. At the p=1 upper flux one
+must still use the explicitly canceled M83c, as done above.
+No Jones value, channel value Z, or value of the target difference is
+divided out. The scalar transports are proved from the factorial and
+endpoint factors and then multiplied by the other actual components,
+whether or not those components themselves vanish.
+
 Transcription audit: `aj/bench/certificate_811_manual_middle_poles.py` uses
 only standard-library exact Fractions. At v=2 and3/2 and s<=2 it passed
 312 color readouts,392 scalar color ratios,28 untwisted product sums,
@@ -3584,6 +3601,31 @@ The audit independently substituted these q-only matrices against the
 actual gauged finite channel vectors in648 coordinates, including support
 endpoints and zero-supported labels. All passed. This checks the gauge
 transcription; the proof is the explicit diagonal transformation above.
+
+For coefficient reduction these matrices also commute as RATIONAL MATRICES,
+not only after application to this actual source:
+
+    Ah(qK,H)*Ak(K,H)=Ak(K,qH)*Ah(K,H).                (M89b)
+
+Here N is fixed. Direct multiplication leaves the following scalar checks:
+
+    eta(qK,H)-b(K,H)=e(K,H),
+    e(qK,H)+b(K,qH)=T(H)-T(K),
+    d(K,H)*(T(K)-T(H))+d(K,qH)*eta(K,H)=0,
+    e(qK,H)*b(K,H)-b(K,qH)*e(K,H)=d(K,qH)-d(qK,H).
+
+The first follows by collecting 1/K,K,H terms. The second follows from
+T(K)-T(H)=(K-H)*(1-q^2*K*H)/(q*K*H). For the third, use
+eta=(K-H)*(qKH-1)/(qKH) and the displayed factorizations of d(K,H)
+and d(K,qH); the remaining factors are (1-qKH)+(qKH-1)=0.
+For the fourth put a=q^-1/K. Both sides expand to
+
+    -(1-q)*(a^2*(1+q)/q^2-a*(1+H*(1+q))/q+H).
+
+The third diagonal coefficient is just T(K)*T(H), and the other entries
+match directly. This proves full matrix compatibility without assuming
+the three source components are independent. It is a local channel
+identity; no bound on the Jones recurrence order is inferred from its size.
 
 ## CAS record and checks to preserve
 

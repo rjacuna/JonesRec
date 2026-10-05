@@ -11499,3 +11499,38 @@ both three-component label matrices lie in Q(q,N,K,H). No upper factor is
 inverted. An additional648 exact actual-source coordinates passed the
 gauge audit. This keeps the remaining coefficient problem in the actual
 q-index field and does not replace its still-missing cancellation proof.
+
+The M86 specialization audit records every new pole-removal denominator:
+future label differences have exponents s+p-k or s+p-h>=p>=1, distinct
+future poles differ by nonzero q^p-q^j, and the remaining color/middle
+factors have positive exponents. Thus the rational derivation specializes
+at every supported natural index. The only exceptional-looking upper
+factor is the already canceled p=1 flux, whose value is retained explicitly.
+
+M89b additionally proves commutation of the two full rational channel
+matrices by four displayed scalar identities. This does not assume
+independence of actual source components. Their size is not asserted to
+bound the recurrence order after the remaining outer finite summations.
+
+## 2026-10-05: Resumed-hour review checkpoint
+
+The new derivations and small exact source audit are preserved in dd4cb653;
+the subsequent review adds the complete specialization guards and rational
+matrix-compatibility proof. The raw operator's fresh SHA256 is still
+519d965781e0b759779bf7441195fb1c772c1f720234c913b773ef84d55c3b41.
+
+The current remaining identity is M86, explicitly a comparison of the
+independent symbolic Jones formula with the forward formula obtained from
+the stored operator. Four middle-endpoint sums have been evaluated in
+closed form with their actual upper terms. The other four coupled-channel
+coefficients, the resulting two-label correction terms and the moving-color
+layers still require their complete cancellation. Neither L=H nor AnnAll
+is proved, and there is no new Lean/kernel completion claim or version bump.
+
+At04:26:44UTC the original unbounded Mathematica session41701 was confirmed
+live. Its guard reported739378760 bytes of family physical footprint,
+peak740689480, pressure level1 and zero additional swap; its log still
+ended at target assembly with no result. The requested review pause is
+04:28:21UTC after this resumed hour. Hand-proof work stops for that review;
+the separately authorized unbounded Mathematica run remains under the same
+watchdog. No subagents or additional heavy computations were launched.
