@@ -11728,3 +11728,12 @@ the all-parameter identity and its specialization guards. The queued
 pilot now saves the projection before this optional finishing solve.
 M134 identifies existing Lean denominator-specialization theorems that
 can be reused, with no sequence-recurrence premise. No new Lean is added.
+
+Manual M135 proves an explicit finite primitive for the remaining endpoint
+sum T_s, including the canceled upper endpoint and the empty s=0 case.
+It closes the color evolution of all seven explicit endpoint quantities.
+The new seven-state update computes them from their product initial values;
+294 bounded exact comparisons agree with the independent sum definitions.
+This closes an auxiliary source-evaluation step, not the raw Ahat cancellation
+or L=H_rec. The original CAS remains running; the actual target projection
+remains queued behind the one shared guard. No maturity version changes.

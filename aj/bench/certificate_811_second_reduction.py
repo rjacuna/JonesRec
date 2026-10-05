@@ -243,6 +243,44 @@ def endpoint_explicit_values(q,s):
     return [T,G*(2*harmonic(s)-harmonic(2*s+1)),P,Z,Z*W,G,q**0]
 
 
+def endpoint_color_matrix(q,N):
+    """M135: exact color shift of the seven explicit endpoint sequences.
+
+    For the column B=(T,G*h,P,Z,V,G,1), B(s+1)=matrix*B(s).
+    The T row follows from the displayed finite primitive in M135;
+    the other rows follow from product ratios and the proved M98 birth
+    identity. This is not an assumed recurrence for Jones or its error.
+    """
+    cp=(1+q*N)*(1-q**3*N*N)/(1-q*N)
+    cg=cp*cp/(q*q*N*N)
+    at=q**4*N*N*cp/(1-q*N)**2
+    dh=2/(1-q*N)-1/(1-q*q*N*N)-1/(1-q**3*N*N)
+    out=[[0]*7 for _ in range(7)]
+    out[0][0]=at
+    out[0][3]=at*q*q*N*N
+    out[0][5]=at*q*q*N*(1-2*q*N*N)/(1-q*N*N)
+    out[1][1]=cg
+    out[1][5]=cg*dh
+    out[2][2]=cp
+    out[3][3]=q**3*N*N*cp
+    out[4][3]=q*cp
+    out[4][4]=(1-q*N)**2*cp
+    out[5][5]=cg
+    out[6][6]=q**0
+    return out
+
+
+def endpoint_recursive_values(q,s):
+    """Evaluate the proven endpoint formulas without their nested sums."""
+    values=[q*0,-(1-q)/(q*q),1-q,1-q,1-q,(1-q)**2/(q*q),q**0]
+    N=q**0
+    for _ in range(s):
+        matrix=endpoint_color_matrix(q,N)
+        values=[sum((x*y for x,y in zip(row,values)),q*0) for row in matrix]
+        N*=q
+    return values
+
+
 def future_profile(q,N,key,order,v,parts):
     """D[(1-H)^2*v/(1-H/R)^order] with every principal part retained."""
     kind,p=key

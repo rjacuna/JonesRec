@@ -6290,6 +6290,104 @@ both normalizations and hashes all participating producer files. Progress
 is reported during the69 H evaluations, and the projection is saved before
 the optional84-unknown short finish starts.
 
+## M135. HAND PROOF: the last endpoint sum has an explicit color update
+
+M132 left one sum T_s whose two factorial endpoints both depended on s.
+It too admits an exact finite primitive. This closes the color evolution
+of all seven independently defined endpoint quantities, without a Jones
+recurrence premise. It does not yet cancel their actual target coefficients.
+
+Write F_m=(q;q)_m, N=q^s, J=q^j, and separate the prefactor in M132:
+
+    f_s(j)=q^(-2j^2-3j)*F_(s+j)*F_(s-j-1),  0<=j<s,
+    S_s=sum_(j=0..s-1)(1-q^(2j+1))*f_s(j),
+    T_s=A_s*S_s,  A_s=q^(s*(s+3))*P_s/F_s^2.     (M135a)
+
+Here S_s is only this local auxiliary sum, not the Jones sequence S(s).
+On the old support, direct multiplication of the two added factors gives
+
+    f_(s+1)(j)/f_s(j)=(1-qNJ)*(1-N/J).
+
+For j<s-1 the label ratio is
+f_s(j+1)/f_s(j)=q^-4*J^-3*(1-qNJ)/(qJ-N). Choose the explicit multiplier
+
+    p_s(J)=-q^2*N*J^2*(J-N).
+
+Then its finite difference, divided by f_s(j), is
+
+    q^-4*J^-3*(1-qNJ)*p_s(qJ)/(qJ-N)-p_s(J)
+       =-N/J+qN^2-q^2*N^2*J^2+q^2*N*J^3
+       =(1-qJ^2)*[(1-qNJ)*(1-N/J)-1].            (M135b)
+
+The cancellation of the two terms linear in J is the useful identity.
+To include the upper endpoint, do NOT use the undefined f_s(s). Cancel
+the factor (1-q^(s-j)) in p_s(J)*f_s(j) before forming its endpoint:
+
+    B_s(j)=-q^(s+2-2j^2)*F_(s+j)*F_(s-j), 0<=j<=s.
+
+Every factorial index here is nonnegative. For j<s this is exactly
+p_s(q^j)*f_s(j), and the canceled form is also defined at j=s. Substituting
+the factorial products directly now proves, for EVERY 0<=j<s,
+
+    (1-q^(2j+1))*(f_(s+1)(j)-f_s(j))
+                              =B_s(j+1)-B_s(j). (M135c)
+
+Sum M135c and add the single new j=s term of S_(s+1). The three endpoint
+contributions are
+
+    B_s(s)=-q^(s+2-2s^2)*F_(2s),
+    -B_s(0)=q^(s+2)*F_s^2,
+    (1-q^(2s+1))*f_(s+1)(s)
+             =q^(-2s^2-3s)*(1-q^(2s+1))^2*F_(2s).
+
+The first and third combine by (1-x)^2-x^2=1-2x. Consequently
+
+    S_(s+1)-S_s=q^(s+2)*F_s^2
+             +q^(-2s^2-3s)*(1-2q^(2s+1))*F_(2s). (M135d)
+
+At s=0 the telescoping sum is empty and the same formula gives
+S_1=(1-q)^2, so no initial case is discarded. Multiplying by A_(s+1),
+and using F_(2s)=P_s*F_s^2/(1-qN^2), yields a compact update. Put
+
+    cP=(1+qN)*(1-q^3*N^2)/(1-qN),
+    aT=q^4*N^2*cP/(1-qN)^2,
+    cG=cP^2/(q^2*N^2),
+    dh=2/(1-qN)-1/(1-q^2*N^2)-1/(1-q^3*N^2).
+
+Then the actual M132 sum obeys
+
+    T_(s+1)=aT*[T_s+q^2*N^2*Z_s
+                  +q^2*N*(1-2qN^2)/(1-qN^2)*Gamma_s]. (M135e)
+
+The remaining six endpoint updates follow from their products, M98c,
+and the two newly added terms in the harmonic sum:
+
+    (Gamma*h)_(s+1)=cG*[(Gamma*h)_s+dh*Gamma_s],
+    P_(s+1)=cP*P_s,
+    Z_(s+1)=q^3*N^2*cP*Z_s,
+    V_(s+1)=cP*[(1-qN)^2*V_s+q*Z_s],
+    Gamma_(s+1)=cG*Gamma_s,  1_(s+1)=1.            (M135f)
+
+Their initial column, in the order of M132c, is
+
+    (0, -(1-q)/q^2, 1-q, 1-q, 1-q, (1-q)^2/q^2, 1).
+
+All displayed denominators remain nonzero after N=q^s for every natural s:
+apart from powers of q,N they are 1-q^m with positive m. Thus this is a
+fully source-derived seven-dimensional color system, with no exceptional
+initial colors and no Ann assumption. It can evaluate every endpoint
+without its nested sums and can be used when seeking an exact map from
+the source evolution to the thirteen-seed formula. It is NOT such a map
+by itself; the interior and the stored target coefficients remain to close.
+
+The implementation is endpoint_color_matrix / endpoint_recursive_values
+in certificate_811_second_reduction.py. Bounded exact transcription checks
+verified63 local/telescoped identities at q=1/4,4/9,2 and294 endpoint
+coordinates against the independent product/sum definitions through s=7.
+These checks audit the formulas; M135b--M135f give their all-index proof.
+The actual raw-coefficient projection still awaits the shared computation
+lane. No new Lean, Jones-color check, finite-field run, or version bump.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around
