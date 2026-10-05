@@ -17,6 +17,7 @@ from certificate_811_second_reduction import (
     target_packet, reduce, evaluate, zrow, add, scale, rowmul, root,
     whole_target_interior, whole_target_endpoint, moment_h_closure,
     endpoint_restriction, endpoint_evaluated_row,
+    endpoint_explicit_row,
 )
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -89,11 +90,17 @@ def main():
         if rhs!=evaluate(q,N,H,initial):
             raise ArithmeticError('second reduction failed an exact holdout')
     record=dict(raw_sha256=sha,q=encode_scalar(q),N=encode_scalar(N),
+                producer_sha256={name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
+                                 for name in ('certificate_811_exact_target_projection.py',
+                                              'certificate_811_second_reduction.py',
+                                              'certificate_811_spectral_normalform.py',
+                                              'certificate_811_manual_source12.py')},
                 coefficient_field='Q after exact rational q,N specialization; H remains symbolic',
                 normalized_operator=encode_row(coefficients),initial=encode_packet(initial),
                 reduced=encode_packet(reduced),endpoint=encode_row(endpoint),
                 endpoint_nine_states=encode_row(endpoint_restriction(q,N,endpoint)),
                 endpoint_seven_states=encode_row(endpoint_evaluated_row(q,N,endpoint)),
+                endpoint_explicit_sequences=encode_row(endpoint_explicit_row(q,N,endpoint)),
                 profiles=[dict(key=list(key),order=m,row=encode_row(v)) for key,m,v in profiles],
                 exact_holdouts_passed=len(holdouts),all_parameter_identity_proved=False,
                 annihilation_proved=False)

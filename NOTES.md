@@ -11704,3 +11704,11 @@ The guarded exact-target projection script is ready but has NOT run. The
 user has been asked whether to stop the unbounded Mathematica job to free
 the repository's one shared computation lane. No response is presumed;
 the existing Mathematica job remains running while that choice is pending.
+
+M132 removes the remaining channel sums from the upper endpoint as well.
+A finite-part calculation of the proved Cauchy transform expresses one
+singular moment using q-harmonic sums and the other using one explicit
+q-hypergeometric sum. All42 endpoint quantities now have a seven-entry
+row on explicit products/one-index sums, with420 direct source-coordinate
+checks. This evaluates the boundary source; it does NOT show that Ahat's
+boundary row or its remaining interior row vanishes.

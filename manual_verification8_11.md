@@ -6084,6 +6084,88 @@ original defining finite sum. This also makes the scalar endpoint class
 in M114 a genuine product evaluation, without that former auxiliary sum.
 None of these source evaluations assumes the target annihilation identity.
 
+## M132. Evaluate the two remaining singular top moments by a finite part
+
+The two sums Yalpha_N in M131 stop at k=s-1; their apparent singular
+top is omitted. They can be evaluated from the Cauchy transform M131a
+without assigning a value to that omitted term.
+
+Write H_m=sum_(j=1..m)1/(1-q^j), H_0=0, and h_s=2H_s-H_(2s+1).
+Here H_m is a finite q-harmonic sum, distinct from the recursive Jones
+formula H_rec. Let
+
+    T_s=q^(s*(s+3))*P_s/(q;q)_s^2
+        *sum_(j=0..s-1)(1-q^(2j+1))*q^(-2j^2-3j)
+                          *(q;q)_(s+j)*(q;q)_(s-j-1),
+    T_0=0.                                         (M132a)
+
+Every factorial index in this sum is nonnegative. This is a single
+explicit q-hypergeometric sum, with no channel nesting or Jones values.
+The two exact evaluations are
+
+    Y1_N=Gamma_s*(1+h_s)+N*P_s/q,
+    Y0_N=T_s-a*Gamma_s*h_s-a*Gamma_s/(1-qN^2).       (M132b)
+
+To prove the first, keep an independent parameter z and use
+U_s(k)=(K-A)*V_(s+1)(k)/(1-A), A=qN, as in M131. If
+C_j(z)=sum K*V_j(k)/(1-zK), the full Cauchy transform of X_1 is
+
+    Cend_s/(1-A)*[(1/z-A)*C_(s+1)(z)-A_(s+1)/z].
+
+The k=s+1 term is zero, so it is exactly the transform of the actual
+top source through k=s. At z0=1/N its pole is Gamma_s/(1-zN).
+Remove that term and take the regular value. For
+g(z)=(1-zN)*C_(s+1)(z), the product M131a gives
+
+    g'(z0)/(N*g(z0))
+      =sum_(m=s+1..2s+1)1/(1-q^m)
+         -sum_(m=1..s)1/(1-q^m)+q/(1-q).
+
+This is obtained by logarithmically differentiating each finite linear
+factor; no derivative of a sequence in a natural index is involved.
+In the finite part of(1/z-A)*g(z)/(1-zN), differentiate1/z as well.
+The resulting coefficient of Gamma_s is
+1/(1-q)-g'(z0)/(N*g(z0))=1+h_s. The regular final term contributes
+N*P_s/q because Cend_s*A_(s+1)/(1-A)=-P_s/q. This proves Y1_N.
+
+For X_0, interchange its finite vertex sum with C_j(z). Terms j<s
+are regular at z0. Product conversion in M131a gives, for0<=j<s,
+
+    C_j(1/N)=(-1)^(j+1)*q^(s-j*(j+1)/2)
+                     *(q;q)_(s+j)*(q;q)_(s-j-1)/(q;q)_s^2.
+
+Multiply by C_s*[2j+1]*omega_3(j) from M131b; the two signs cancel,
+and the power is q^(s*(s+3)-2j^2-3j). Their sum is precisely T_s.
+The sole remaining vertex j=s has pole X_0(s)/(1-zN), with
+X_0(s)=-a*Gamma_s. Its logarithmic derivative now has no j=s+1 term,
+and equals N*(H_(2s)-2H_s). The finite part contributes
+a*Gamma_s*(H_(2s)-2H_s). Since
+H_(2s)-2H_s=-h_s-1/(1-qN^2), this proves the second formula.
+
+Thus the ENTIRE forty-two-state upper endpoint has an explicit row on
+
+    T_s, Gamma_s*h_s, P_s, Z_s, V_s, Gamma_s, 1.     (M132c)
+
+For a row (u,v,p,z,w,g,c) on the basis M131h, the new row is
+
+    (u, v-a*u, p+v*N/q, z, w, g+v-a*u/(1-qN^2), c).
+
+endpoint_explicit_row implements this exact transformation. All seven
+scalar sequences in M132c now have product or one-index-sum definitions;
+none refers back to J or to the guessed recurrence. This is not a claim
+that they are linearly independent. Vanishing of their seven coefficients
+would suffice to kill this boundary, but has not been checked for Ahat.
+Exact source audits at v=2,3/2 and s=0,...,4 check all420 coordinates.
+
+For completeness, one attempted further summation of T_s is recorded.
+After removing1-qJ^2 from its summand, its interior j-ratio is
+q^-5*J^-4*(1-qNJ)/(1-N/(qJ)), valid for j<s-1. A trial profile
+p(J)=J^m*(J-N) cancels that denominator after shifting; its difference
+has powers m-3,m-2,m,m+1. The small individual choices m=0,...,3 do
+not directly give1-qJ^2. No absence of a more general telescope is
+inferred. T_s remains the explicit sum M132a; its value is never assumed
+zero or replaced by a guessed recurrence.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

@@ -214,6 +214,34 @@ def endpoint_evaluated_row(q,N,row):
     return rowmul(endpoint_restriction(q,N,row),matrix)
 
 
+def endpoint_explicit_row(q,N,row):
+    """M132: coefficient row on seven explicitly evaluated scalar sequences.
+
+    Basis: T_s, Gamma_s*(2*H_s-H_(2s+1)), P_s, Z_s, V_s, Gamma_s, 1.
+    T_s is the single inverse-factorial Gaussian sum in M132; H_s is the
+    finite q-harmonic sum. Neither refers to Jones values or a guessed law.
+    """
+    u,v,p,z,w,g,c=endpoint_evaluated_row(q,N,row)
+    a=q*q*N
+    return [u,v-a*u,p+v*N/q,z,w,g+v-a*u/(1-q*N*N),c]
+
+
+def endpoint_explicit_values(q,s):
+    """Direct product/one-index-sum definitions used for small source audits."""
+    from math import prod
+    poch=lambda n:prod((1-q**j for j in range(1,n+1)),start=q**0)
+    N=q**s
+    P=poch(2*s+1)/poch(s)**2
+    Z=q**(s*(s+2))*P
+    W=q**(-s*(s+2))*poch(s)**2*sum((q**(k*k)/poch(k)**2 for k in range(s+1)),q*0)
+    G=q**(-s*(s+1)-2)*P*P
+    harmonic=lambda n:sum((1/(1-q**j) for j in range(1,n+1)),q*0)
+    T=q**(s*(s+3))*P/poch(s)**2*sum(
+        ((1-q**(2*j+1))*q**(-2*j*j-3*j)*poch(s+j)*poch(s-j-1)
+         for j in range(s)),q*0)
+    return [T,G*(2*harmonic(s)-harmonic(2*s+1)),P,Z,Z*W,G,q**0]
+
+
 def future_profile(q,N,key,order,v,parts):
     """D[(1-H)^2*v/(1-H/R)^order] with every principal part retained."""
     kind,p=key
@@ -338,6 +366,7 @@ def audit():
     checks=0
     reconstruction_checks=0
     endpoint_checks=0
+    explicit_endpoint_checks=0
     for q,N in ((F(1,4),F(1,16)),(F(4,9),F(16,81))):
         parts=moment_h_parts(q,N)
         initial=packet()
@@ -377,7 +406,7 @@ def audit():
     for v in (F(2),F(3,2)):
         q=v**-2
         source=source_fixture(v,return_source=True)
-        for s in range(4):
+        for s in range(5):
             N=q**s
             poch=lambda n:prod((1-q**i for i in range(1,n+1)),start=F(1))
             P=poch(2*s+1)/poch(s)**2
@@ -386,14 +415,18 @@ def audit():
             singular=[sum((source(s,k,s)[(alpha*3+2)*2+1]/(1-q**k/N)
                            for k in range(s)),F(0)) for alpha in range(2)]
             values=singular+[P,Z,Z*W,source(s,s,s)[11],F(1)]
+            explicit_values=endpoint_explicit_values(q,s)
             expected=actual_moments(v,s,s,source)
             for i,row in enumerate(eye(42)):
                 reduced=endpoint_evaluated_row(q,N,row)
                 assert sum((x*y for x,y in zip(reduced,values)),F(0))==expected[i]
                 endpoint_checks+=1
+                explicit_row=endpoint_explicit_row(q,N,row)
+                assert sum((x*y for x,y in zip(explicit_row,explicit_values)),F(0))==expected[i]
+                explicit_endpoint_checks+=1
     return dict(exact_coordinate_checks=checks,target_reconstruction_coordinates=reconstruction_checks,
                 actual_endpoint_coordinates=endpoint_checks,raw_operator_evaluated=False,
-                annihilation_proved=False)
+                explicit_endpoint_coordinates=explicit_endpoint_checks,annihilation_proved=False)
 
 
 if __name__=='__main__':
