@@ -6573,7 +6573,7 @@ It has86 unknowns. Its lower endpoint is still zero, and its upper
 contribution is augmented by (N-1)^2*(t0*W0+t1*W1). Formula M137a
 has only the original three simple poles and polynomial degree at most2.
 After M136's projection the same degree11 numerator bound therefore
-holds: the checker still uses463 scalar equations at12 H values plus
+holds: the checker still uses456 scalar equations at12 H values plus
 the seven upper conditions. This is a stronger sufficient family, not
 a completeness theorem for arbitrary rational certificates.
 
@@ -6585,6 +6585,27 @@ producer hashes at startup, with a separate check for any later change,
 rather than attributing a running calculation to files read only at its end.
 
 ## CAS record and checks to preserve
+
+Audit at2026-10-05 10:21UTC: the expected older characteristic-zero
+target receipts were checked by exact filesystem paths, including ignored
+files, not just a source search. All ten actual_raw9_raw_target_char0_offset
+receipts, the three source-solved offsets7/8/9, and the final closure and
+readback receipts are absent. The saved actual_raw9_char0_exact_closure_chain
+log terminates with "exact readout chain is incomplete; do not restart it".
+The final_gate object in char0_raw_sharded_loader_root/exact_closure_sequence
+is a required gate in a stage manifest, NOT a successful check result.
+The actual_integrated_third_raw_target_circuits_char0 report retains
+coefficient bounds and explicitly marks full_coupled_target_flux_found
+and ann_all_proved false. These artifacts therefore supply no hidden
+completed target identity for the present proof.
+
+The current unbounded Mathematica process was revalidated as actively
+computing (kernel PID85027, approximately651 CPU minutes at10:16UTC),
+with about804 MB physical footprint and no added swap. Its last output
+marker precedes BOTH Activate[...,Sum] and FullSimplify, so that log
+does not establish which of those operations is taking the time. The
+new exact target projection remains queued on the shared lane, with no
+arithmetic output yet. No result from either job is being counted as proof.
 
 The running command is the repository memory guard around
 `wolframscript -file out/qholo/811_direct_symbolic/prove_normalized_unbounded.wl`.
