@@ -11423,3 +11423,79 @@ one-hour review. The user-requested unbounded Mathematica job remains under
 the same memory watchdog. Its live state and any returned result are to be
 reported separately at the pause. No new Lean check, extra heavy computation,
 subagent, finite-field work, Jones-color verification or maturity bump ran.
+
+## 2026-10-05: Review and exact middle-index contraction for the actual L-H target
+
+The resumed hour started03:28:21UTC, with review first and the requested
+pause at04:28:21UTC. Manual M80 records inspection of the independent
+Lean source bindings and the hand reductions. No circular AnnAll premise
+was found in the inspected source path; this is not a fresh full axiom audit
+or kernel build. M43's eigenvalue separation now uses the exact difference
+[ell+m+1][ell-m], and M54's polynomial wording distinguishes the canonical
+polynomial from a nonunique representative of a finite-grid function.
+M63 no longer calls its two base sums independent. M81 derives the negative
+first column directly from the existing negative finite primitive and
+closed q-binomial sum, shortening that proof's dependencies.
+
+The user asked whether the operator statements had actually been translated
+into comparing the proposed forward formula with the independent symbolic
+Jones formula. They have: M30–M35 define L(n)=S(n) and
+H(n)=-sum_(r<13)a_r(n-13)S(n-13+r)/a_13(n-13), with EVERY S taken from
+the independently proved source. M55 and M77 apply the later reductions
+to both sides with all growing domains retained. S(t)=J(t+1) is the
+explicit stored-index convention. Equality L=H is still the unproved goal.
+
+M82 replaces B by the actual gauge v^(epsilon*(1-label))*B and writes the
+color matrices, all13 color iterates, scalar color ratio and actual target
+entirely over Q(q,N,K,H,M), with N=q^s etc. The four middle-Z coefficients
+are independent of M. The four middle-B coefficients are proper rational
+functions of M with only simple future poles M=q^p*N, p=1,...,13.
+
+M83–M84 give a COMPLETED reduction of those four actual middle-B coefficients:
+their explicit residues determine finite fluxes with factors(M-K)(M-H),
+so every lower flux is zero. Descending pole removal has a scalar residue
+update, no profile search. Poles p>=2 have zero upper flux. The p=1 pole
+has its explicitly canceled upper contribution, including the k+h=s corner.
+A second regular primitive leaves just one fixed middle profile Chi times
+an explicit coefficient zeta for each of the four coordinates.
+
+M85 proves a new untwisted two-incident finite primitive and its closed
+product by the elementary identity
+[j+k+1][j+h+1]-[j-k][j-h]=[2j+1][k+h+1].
+Applying the already established Newton linearization evaluates the remaining
+Chi-weighted middle sum exactly. Including d_s, its scalar is
+(-1)^(k+h+1)*v^(6-k-h)*(1-q)^2/([k]!^2[h]!^2).
+Thus M86 evaluates all four middle-B sums in the ACTUAL L-H target,
+not merely a prospective source relation. It retains the other four
+coupled-channel terms, the explicit upper terms and all moving-color layers.
+Their total cancellation remains unfinished. The raw operator is unchanged.
+
+The small exact audit certificate_811_manual_middle_poles.py passed312 color
+readouts,392 scalar color ratios,28 untwisted products,28 closed moments,
+728 coefficient-identity evaluations and364 finite pole-removal sums.
+It covers both twists where applicable, v=2 and3/2, s<=2, all supported
+k,h and every shift1..13, without computing a Jones color or raw residual.
+The arbitrary-index proofs are in the manual; these tests only check the
+transcription. No new Lean, finite field, subagent, heavy CAS run or maturity
+version change was introduced. The original guarded Mathematica job remains
+separate and unbounded; its final live state is reported at the review pause.
+
+M87–M88 then derive a quadratic moment identity for the coupled channel
+remaining in M86, from the explicit primitive
+(-1)^j*v^(3j^2)*[j]*[j+k]![j+h]!*rf(j-k-1)*rf(j-h-1).
+Its Laurent expansion gives the full summand identity, including support
+zeros. Finite telescoping retains the explicit Theta upper endpoint.
+Newton multiplication converts this into a second-order label relation
+with leading coefficient v^2*delta^4, nonzero at all labels. Together with
+the immediate k/h contiguity identity and Theta's shifts it gives both
+three-component actual channel matrices. The audit passed300 pointwise
+primitive cases and648 transport coordinates, including labels beyond
+support. These are source laws for the remaining coupled terms, not proof
+that their particular raw-operator combination vanishes.
+
+M89 further simplifies the coupled-channel coefficients before large
+arithmetic: D0=(1-qK)(1-qKH)/(q^2*K^2), and a concrete nonzero gauge makes
+both three-component label matrices lie in Q(q,N,K,H). No upper factor is
+inverted. An additional648 exact actual-source coordinates passed the
+gauge audit. This keeps the remaining coefficient problem in the actual
+q-index field and does not replace its still-missing cancellation proof.

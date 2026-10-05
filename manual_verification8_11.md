@@ -22,6 +22,15 @@ M60–M64 subsequently evaluate both leaf channels and linearize the positive
 middle channel into leaves. They express the precise comparison through a
 degree-(2,1) polynomial evaluated at two base channel sums; its explicit finite
 factorial coefficients still require their complete cancellation.
+M82–M86 now reduce all four middle-endpoint coefficients of the ACTUAL
+fourteen-color comparison by explicit pole removal, retaining their upper
+flux. A new untwisted finite primitive evaluates the remaining middle moment
+in closed form. This yields M86's smaller two-label expression for L-H;
+its four coupled-channel terms and the retained corrections still need their
+total cancellation. The operator-specific identity is not proved.
+For the direct comparison read M30 first, then the current reduced identity
+M86. M87–M88 prove the explicit local identities for its remaining coupled
+channel; those identities still have to cancel M86's actual coefficients.
 
 ## M1. Indexing, scalars, and the exact operator
 
@@ -1511,8 +1520,10 @@ a_j*w_j*(f(j)g(j+1)-f(j+1)g(j)) and its negative shifted counterpart;
 the internal terms cancel and both external coefficients are zero.
 
 Use f=E_t(.,ell), g=E_t(.,m), and M42*. Distinct natural eigenvalues
-Lambda_ell and Lambda_m have nonzero difference: their Laurent numerator
-has different highest exponents 2ell+1 and 2m+1. Hence
+Lambda_ell and Lambda_m have nonzero difference by the exact product
+Lambda_ell-Lambda_m=[ell+m+1][ell-m]. The first index is positive and
+the second is a nonzero integer; M4 makes both factors nonzero in Q(v).
+This also handles ell=0 or m=0, where Lambda_0 itself is zero. Hence
 
     sum_j w_j E_t(j,ell)E_t(j,m)=0        (ell!=m).
 
@@ -1987,10 +1998,14 @@ Let Omega(l)=omega_1(l), and conjugate the actual finite difference operator:
     Dtilde f(l)=Omega(l)^-1 * D_l(Omega*f)(l).
 
 Use the Newton polynomials P_k from M41. The field involution v -> v^-1
-applied to M47's alpha=-1 polynomial calculation shows Dtilde maps a
-degree-k polynomial to a polynomial of degree at most k+1, whose leading
+applied to M47's alpha=-1 polynomial calculation gives a CANONICAL polynomial
+expression for Dtilde applied to a degree-k polynomial, of degree at most k+1,
+whose leading
 coefficient for monic input is v^(2k+2). This uses the same regular endpoint
 expression and scalar denominators as M47, so introduces no grid poles.
+The degree assertion concerns this expression before grid evaluation; it
+does not assert uniqueness of a polynomial representing a finite-grid function.
+In particular a degree-(t+1) multiple of P_(t+1) vanishes on that grid.
 
 For k>=1, Dtilde P_k vanishes at l=0,...,k-2: P_k and both of its existing
 neighbor values vanish there. The distinct roots Lambda_0,...,Lambda_(k-2)
@@ -2351,7 +2366,7 @@ channel identities only; no Jones color or operator residual was computed.
 
 ## M63. Two scalar channel values suffice to express the reduced source
 
-For fixed t define the two independent base sums
+For fixed t define the two separately specified base sums
 
     z_plus(t)=Z_3(t,0), z_minus(t)=Z_-3(t,0).
 
@@ -3059,6 +3074,517 @@ An exact Fraction transcription audit checked all three displayed coefficients
 in40 cases at v=2 and v=3/2, both twists, t<=3 and every old supported label.
 All passed. This is a source gauge check, not an annihilation check.
 
+## M80. New-agent review: what is established and what has not been checked
+
+Review begins2026-10-05 after the user resumes the one-hour task and requests
+review as its first step. The reviewed path is M1–M5, M36–M43, M47,
+M53–M56, M60–M79 and their named source dependencies. No new Lean build or
+Jones-color verification is part of this review.
+
+The source normalization agrees with the inspected Lean definitions:
+NewtonSource811.edgeWeight and labelFactor give exactly H and P from M5;
+TwistedSource811.scale and vertexWeight give its framing scalar and twists;
+ChannelNetwork811.jones_channel_source identifies that finite source with
+the braid-defined sequence at every natural index without an AnnAll premise.
+A811StoredBraidAction explicitly binds q=v^-2, the n+r offsets and reversible
+coefficient clearing. These inspected theorem statements and bodies do not
+assume annihilation or sampled residual zeros. This is source inspection,
+not a fresh transitive axiom audit or a recompiled kernel receipt.
+
+The review found no fatal error in the inspected source transformations.
+The negative-crossing collapse M54 is supported by an actual finite-grid
+operator argument, not by the numerical audits. Its polynomial-degree
+statement has been clarified to refer to the canonical polynomial expression
+before grid evaluation. M43's eigenvalue-separation argument is repaired to
+use the exact product [ell+m+1][ell-m]; the former highest-term wording
+did not explicitly cover the zero polynomial Lambda_0.
+
+M63's word "independent" has been replaced with "separately specified."
+No independence of z_plus and z_minus was proved. M64 remains an equality
+after evaluation at their ACTUAL values. Its six coefficients contain
+color-dependent finite sums of unbounded length; the degree-(2,1) statement
+does not turn the task into six fixed polynomial checks or a finite-window
+annihilation theorem. The existing sufficiency/necessity warning is essential.
+
+M74–M76 are genuine finite source identities. Their upper flux is defined
+by an explicitly canceled row, and the finite difference at the top facet
+uses that definition; the remaining upper contraction is then independently
+evaluated. This does not assume a source outside its supported domain.
+The twelve zero-upper contractions use the actual leaf's supported zero,
+while the other twelve retain the canceled B contribution at the corners.
+Their count has no implication that the older twelve operator-specific
+terminal balances are complete.
+
+The decisive missing work is unchanged: no concrete profiles have been
+shown to reproduce the eight entries of the stored operator target R, and
+no full upper/moving-color cancellation has been proved. Generic local
+source relations do not establish membership of this particular target in
+their span. A successful decomposition must be uniform in the symbolic
+color and verified against all eight rational coefficients, not solved or
+sampled separately at selected colors. No conclusion Ann(Ahat,S) follows
+from the number of sections, small tests, matrix compatibility, or source
+rank alone. The raw operator remains unmodified.
+
+## M81. Review improvement: shorter proof of the negative first column
+
+M53's closed transform can be proved directly from the existing finite
+identities M23 and M24. This removes M43 and the moment/color-chart chain
+M45–M51 from the FIRST-COLUMN proof needed by M54.
+
+For 0<=ell<=t, expand M41's actual edge kernel and exchange the finite sums:
+
+    F_-1(t,ell)=sum_(k=0..t) H_t(k)*P_k(Lambda_ell)*Z_-1(t,k),
+
+where Z_-1(t,k) is the one-incident channel. It equals the two-incident
+Z_-1(t,k,0) because P_0=1. Terms k>ell vanish by the actual Newton support.
+M23's proved negative primitive gives, for k<=ell<=t,
+
+    H_t(k)*Z_-1(t,k)=C_t*(-1)^k*v^k/[k]!^2,
+    C_t=(-1)^t*v^(-t*(t+2)).
+
+Consequently
+
+    F_-1(t,ell)=C_t*sum_(k=0..ell)
+                   (-1)^k*v^k*[ell+k]!/([k]!^2[ell-k]!)
+                =C_t*(-1)^ell*v^(ell*(ell+1)),      (M81*)
+
+where the last equality is precisely M24's closed q-binomial sum.
+All support and denominator guards are k<=ell<=t and those already proved
+in M23–M24. The actual Lean sources inspected for these two ingredients are
+NegativeFace811.source_closed and LowerQBinomial811.closed_sum. No additional
+recurrence or induction hypothesis about Jones is introduced.
+
+The rest of M54 still needs M42's edge eigenidentity and the conjugated
+Newton polynomial action. M47's alpha=-1 polynomial calculation supplies
+that action through v inversion, but its general higher-moment conclusions
+and the endpoint color charts are unnecessary for this proof path. The
+shortened dependency chain should be used for eventual formalization rather
+than re-formalizing every exploratory lemma in the manual.
+
+## M82. Put the ACTUAL target coefficients in the q-index field
+
+For M82 onward use N=q^s, K=q^k, H=q^h, M=q^m, with q=v^-2.
+These are scalar index units, not the earlier auxiliary N=v^s. H here is
+a scalar argument, distinguished from the forward formula H(n).
+Rescale each endpoint to Btilde_epsilon(s,ell)=v^(epsilon*(1-ell))*B_epsilon(s,ell).
+The actual leaf vector is ytilde=(Z_(3epsilon),Btilde_epsilon). The eight
+weighted states ftilde are M71's f with these three endpoint replacements.
+Coordinate000, and hence the independent Jones source, is unchanged.
+
+Conjugating M70b by this diagonal gauge gives the following color matrices,
+where L=q^ell and N=q^s:
+
+    Ctilde_+(N,L)=[[1, q^-2*N^-2*(1-q^3*N^2)/(L-q*N)],
+                   [0,-q^-5*N^-3*(1-q^2*N*L)/(L-q*N)]],
+    Ctilde_-(N,L)=[[1, N*L*(1-q^3*N^2)/(L-q*N)],
+                   [0,-q^4*N^3*(1-q^2*N*L)/(L-q*N)]].       (M82a)
+
+This follows by [j]=v^(j-1)*(1-q^j)/(1-q) in each entry of M70b.
+Its upper-right entry is the old one multiplied by v^(epsilon*(ell-1));
+the lower-right entry is unchanged. Thus all entries are in Q(q,N,L).
+
+The first row of the r-fold color transport is (1,phi_(epsilon,r)(L)).
+Set phi_(epsilon,0)=0. Multiplying the triangular matrices gives
+
+    phi_(+,r)(L)=sum_(u=1..r)
+       (-1)^(u-1)*q^((4-3*u^2-5*u)/2)*N^(1-3*u)
+       *(1-q^(2*u+1)*N^2)*product_(j=2..u)(1-q^j*N*L)
+       /product_(p=1..u)(L-q^p*N),
+
+    phi_(-,r)(L)=sum_(u=1..r)
+       (-1)^(u-1)*q^((3*u^2+u-4)/2)*N^(3*u-2)*L
+       *(1-q^(2*u+1)*N^2)*product_(j=2..u)(1-q^j*N*L)
+       /product_(p=1..u)(L-q^p*N).                         (M82b)
+
+For the u-th term multiply the first u-1 lower-right entries, evaluated
+at N,qN,...,q^(u-2)N, by the upper-right entry at q^(u-1)N. Collecting
+powers gives exactly the displayed exponents, which are integers. This is
+an explicit multiplication, not a new source hypothesis.
+
+The scalar color ratio from M57/M77 becomes
+
+    rho_r=(-1)^r*q^(3*r*(r+3)/2)*N^(3*r)
+       *(1-q*N)/(1-q^(r+1)*N)
+       *product_(p=1..r)((K-q^p*N)*(H-q^p*N))
+       /product_(p=2..r+1)((1-q^p*N*K)*(1-q^p*N*H)).        (M82c)
+
+At r=0 this is1. It follows either from M57's factorial products or by
+multiplying rho_1 at N,qN,...,q^(r-1)N; the (1-qN) factors telescope.
+
+For alpha,beta in {0,1}, with a selected product interpreted as1 for bit0,
+define the ACTUAL coefficient functions
+
+    A_(alpha,beta)=sum_(r=0..13) b_r*rho_r
+                         *phi_(+,r)(K)^alpha*phi_(-,r)(H)^beta,
+    F_(alpha,beta)(M)=sum_(r=1..13) b_r*rho_r
+                 *phi_(+,r)(K)^alpha*phi_(-,r)(H)^beta*phi_(+,r)(M).
+
+Here b_13=1 and all b_r are the unchanged stored values at s, as in M30.
+These are exactly Rtilde_(alpha,0,beta) and Rtilde_(alpha,1,beta), because
+Rtilde_sigma=R_sigma*product_(selected labels ell) v^(epsilon*(ell-1)).
+Thus A is independent of M, while each F is a PROPER rational function of
+M with only simple possible poles P_p=q^p*N, p=1,...,13. The plus phi
+has numerator degree u-1 and denominator degree u in each term. This
+property is established for the actual target, not a proposed ansatz.
+
+## M83. Exact middle-index pole removal, with its upper flux
+
+Fix supported k,h<=s and sum m from l=max(k,h) to U=min(k+h,s).
+For every coordinate (alpha,1,beta), its two outside leaf components are
+constant in m. M68 and the Btilde label shift give its scalar transport
+
+    ftilde_(alpha,1,beta)(m+1)=lambda(M)*ftilde_(alpha,1,beta)(m),
+    lambda(M)=q*M^2/(N*K*H)
+       *(1-K*H/M)*(1-q^2*N*M)*(1-N/M)
+       /((1-q*M)*(1-q*M/K)*(1-q*M/H)).                    (M83a)
+
+This is asserted on the interior l<=m<U. Its derivation multiplies
+[k+h-m]/([m+1][m-k+1][m-h+1]) by
+v^-1*[s+m+2][s-m]. Their v powers and (1-q) powers give M83a.
+All denominator indices on this range, and at m=U, are positive.
+
+For p>=1, set P=q^p*N, D=(P-K)*(P-H), and take any coefficient r
+independent of M. Define
+
+    w_p(M)=-r*(M-K)*(M-H)/((M-P)*D),
+    delta(w_p)(M)=lambda(M)*w_p(q*M)-w_p(M).
+
+After cancellation, the shifted term is
+
+    lambda(M)*w_p(q*M)
+      =-r*q*(M-K*H)*(1-q^2*N*M)*(M-N)
+                    /(N*(1-q*M)*(q*M-P)*D).             (M83b)
+
+The canceled factors are (qM-K)(qM-H), against the two corresponding
+denominators of lambda. The residue of delta(w_p) at M=P is r.
+For p>=2 its only other future pole is P/q, whose residue is
+-lambda(P/q)*r/q. These statements follow by multiplying by M-P or
+M-P/q and substituting, and use only rational coefficient evaluations.
+They do not evaluate the actual sequence outside its support.
+
+The current flux w_p(M)*ftilde(m) is zero at m=l, since M equals K or H.
+For p>=2 its shifted flux is also zero at m=U: M83b has a factor
+M-KH when U=k+h and a factor M-N when U=s. No denominator vanishes there.
+Consequently finite reindexing proves sum_m delta(w_p)(M)*ftilde(m)=0.
+
+For p=1 cancel qM-P=q*(M-N) FIRST in M83b. Its regular upper value at
+m=s is
+
+    h(r)=-r*(N-K*H)*(1+q*N)/(N*(q*N-K)*(q*N-H)).         (M83c)
+
+Thus its finite sum is h(r)*ftilde(s) when k+h>=s, and zero otherwise.
+If k+h=s the factor N-KH makes that boundary zero too. All lower facets
+remain zero. The upper flux here is DEFINED by the canceled expression;
+it is not obtained by multiplying an infinite coefficient by a zero source.
+This also proves the statement at s=k=h=0. The factors P-K and P-H are
+nonzero on k,h<=s because p>=1, and 1-qM is nonzero for every m>=0.
+
+## M84. Apply pole removal to ALL FOUR actual middle-endpoint coefficients
+
+Let F be any one of the four proper functions in M82. Its initial residues
+r_p^(0) are explicit: in phi_(+,r), the u-th term contributes at P_p, p<=u,
+
+    (-1)^(u-1)*q^((4-3*u^2-5*u)/2)*N^(1-3*u)
+    *(1-q^(2*u+1)*N^2)*product_(j=2..u)(1-q^(j+p)*N^2)
+    /product_(j=1..u,j!=p)(q^p*N-q^j*N).                 (M84a)
+
+Multiply by the corresponding b_r*rho_r*outside phi factors and sum
+r>=u>=p. No coefficient of the raw operator is changed by this formula.
+
+Starting at p=13 and descending to2, let r_p be the current residue,
+subtract delta(w_p), and update the next residue by
+
+    r_(p-1) <- r_(p-1) + lambda(q^(p-1)*N)*r_p/q.       (M84b)
+
+Finally use r_1 for the p=1 primitive. This is a fixed finite arithmetic
+algorithm for the ACTUAL coefficients, not a search for unknown profiles.
+Set D_p=(P_p-K)*(P_p-H), S=sum_p r_p/D_p and
+T=sum_p r_p/((1-P_p)*D_p). After these subtractions the remainder is
+
+    S*Psi(M)+T*Chi(M),
+    Psi(M)=(q-1)*M-(1/(q*N)+q*(K*H+N)-1-K-H),
+    Chi(M)=(q^-1-K*H)*(1-q*N)^2/(N*(1-q*M)).          (M84c)
+
+Proof: the remaining rational function has only a possible simple pole
+at M=q^-1 and polynomial part of degree at most1. The original F is
+proper. The polynomial part of delta(w_p) is
+r_p*((1-q)*M+1/(qN)+q*(KH+N)-1-K-H)/D_p.
+Its (1-qM)^-1 coefficient is
+-r_p*(q^-1-KH)*(1-qN)^2/(N*(1-P_p)*D_p).
+Subtracting these gives M84c. With all other poles removed, equality of
+these polynomial parts and residues proves the rational identity.
+
+There is a further exact zero-boundary primitive
+
+    w_0(M)=(M-K)*(M-H)/M,
+    delta(w_0)=Psi+Chi.                               (M84d)
+
+Substitute M83a to verify it; the apparent pole at M=0 cancels. Its
+current lower flux vanishes, and its shifted expression has the factors
+(M-KH)(M-N), so its upper flux vanishes as well. M never vanishes on the
+actual grid. Therefore, with
+
+    zeta=T-S=sum_(p=1..13) r_p*P_p/((1-P_p)*D_p),
+
+the actual finite middle sum satisfies
+
+    sum_m F(M)*ftilde_(alpha,1,beta)(m)
+      =zeta*sum_m Chi(M)*ftilde_(alpha,1,beta)(m)
+         +h(r_1)*ftilde_(alpha,1,beta)(s),             (M84*)
+
+where the last term is included only for k+h>=s. All r_p, zeta and h
+are explicitly determined from the stored b_r by M84a–b. This is already
+a proved reduction of half the ACTUAL target coordinates; it does not
+assert that the remaining coordinates or boundary sum cancel.
+
+## M85. NEW HAND EVALUATION: the remaining middle moment is a closed product
+
+First evaluate an untwisted channel directly. For k,h<=s, define
+
+    V(j)=[j+k+1]![j+h+1]!*rf(j-k)*rf(j-h)/[k+h+1].
+
+The elementary quantum-integer identity
+
+    [j+k+1][j+h+1]-[j-k][j-h]=[2j+1][k+h+1]
+
+follows by substituting [a]=(v^a-v^-a)/(v-v^-1) and canceling its four
+Laurent products. Factorial successors and rf_prev now give
+
+    V(j)-V(j-1)=[2j+1]*P_k(Lambda_j)*P_h(Lambda_j).
+
+Use the actual supported lower endpoint: V(max(k,h)-1)=0. When k=h=0
+the initial j=0 term is1 and V(-1) is defined as0, so no negative numerator
+factorial is used. All earlier summands vanish by support. Finite telescoping
+therefore proves
+
+    Z_0(s,k,h)=[s+k+1]![s+h+1]!
+                      /([s-k]![s-h]![k+h+1]).          (M85a)
+
+Taking h=0 gives
+Z_0(s,m)=[s+1]*[s+m+1]!/([s-m]![m+1]) on m<=s, and zero beyond.
+Apply the already proved Newton product linearization M65 inside this
+UNTWISTED finite sum. Since K_s(k,h,m)=H_s(k)*H_s(h)*c(k,h;m), it yields
+
+    sum_(m=max(k,h)..min(k+h,s)) K_s(k,h,m)
+                  *[s+m+1]!/([s-m]![m+1])
+       =(-1)^(k+h)/([s+1][k+h+1][k]!^2[h]!^2).       (M85b)
+
+This proof needs only the one-line primitive above and finite reordering;
+no external hypergeometric summation theorem or guessed recurrence is used.
+
+By its explicit definition,
+
+    Btilde_+(s,m)/(1-q^(m+1))
+      =(-1)^(s+1)*v^(3*(s+1)^2+1)/(1-q)
+                       *[s+m+1]!/([s-m]![m+1]).
+
+Multiply M85b by this scalar, by d_s, and by Chi's numerator. Substitute
+q^-1-KH=q^-1*(1-q)*v^(-k-h)*[k+h+1] and
+[s+1]=v^s*(1-qN)/(1-q). Every color-dependent factor cancels, giving
+
+    d_s*sum_m K_s(k,h,m)*Btilde_+(s,m)*Chi(q^m)
+      =(-1)^(k+h+1)*v^(6-k-h)*(1-q)^2/([k]!^2[h]!^2). (M85*)
+
+All denominators above have positive quantum-integer indices. This is an
+all-index hand proof of the exact middle moment left by M84, including
+k=0, h=0, k=s, h=s and s=0; it is not inferred from finite-color checks.
+
+## M86. The resulting explicit two-label formula for the target difference
+
+Write u_alpha(k)=ytilde_+(s,k)_alpha and z_beta(h)=ytilde_-(s,h)_beta.
+Let W(k,h)=(-1)^(k+h+1)*v^(6-k-h)*(1-q)^2/([k]!^2[h]!^2).
+For each alpha,beta obtain zeta_(alpha,beta) and r_(alpha,beta,1) from
+the ACTUAL F_(alpha,beta) by M84a–b. M84–M85 replace its entire middle
+sum by zeta*W*u_alpha*z_beta plus its explicit upper term.
+
+For middle bit0, A_(alpha,beta) is independent of m. Reversing only the
+proved Newton linearization gives sum_m K_s*Z_3(s,m)=
+H_s(k)*H_s(h)*Z_3(s,k,h). Thus the complete common-domain difference is
+
+    sum_(k,h=0..s) sum_(alpha,beta in {0,1}) u_alpha(k)*z_beta(h)
+       *(d_s*H_s(k)*H_s(h)*A_(alpha,beta)*Z_3(s,k,h)
+                                      +zeta_(alpha,beta)*W(k,h))
+    +sum_(0<=k,h<=s, k+h>=s) sum_(alpha,beta)
+       h(r_(alpha,beta,1))*ftilde_(alpha,1,beta)(k,h,s). (M86a)
+
+The latter source value is explicit: use M72's K_s(k,h,s), the two outside
+leaf components, and d_s*Btilde_+(s,s)=-v^(4-s)*[2s+1]!/[s+1].
+The corner k+h=s contributes zero because h(r) contains N-KH.
+
+Finally ADD the untouched moving-color part
+Vtriangle(s,13)+sum_(r=1..12)b_r(s)*Vtriangle(s,r) from M77.
+The resulting expression is exactly L(n)-H(n), n=s+13. All four
+middle-endpoint sums have now been explicitly evaluated for this target;
+the four middle-Z coefficients, the resulting two-label terms, and their
+upper/moving-color cancellation still have to be proved zero. In particular
+M86 is a concrete smaller identity to prove, not a completed proof of
+L=H or an assumption that its remaining expression vanishes.
+
+Transcription audit: `aj/bench/certificate_811_manual_middle_poles.py` uses
+only standard-library exact Fractions. At v=2 and3/2 and s<=2 it passed
+312 color readouts,392 scalar color ratios,28 untwisted product sums,
+28 closed middle moments,728 coefficient-identity evaluations and364
+finite pole-removal sums. The color and pole checks include EVERY shift
+r=1,...,13 and all supported k,h, including s=0 and upper/lower corners.
+The rational identity checks are transcription audits at two extra M values,
+not proofs by interpolation; the proofs are the pole, polynomial-part and
+finite reindexing arguments above. No raw operator, Jones color, finite
+field, Lean build or new heavy CAS job was evaluated by this audit.
+
+## M87. NEW HAND PRIMITIVE: a quadratic identity for the remaining coupled channel
+
+M86 still contains Z_3(s,k,h). Its independent defining sum admits the
+following primitive, for arbitrary natural k,h,j:
+
+    Pi2(k,h,j)=(-1)^j*v^(3*j^2)*[j]
+                    *[j+k]![j+h]!*rf(j-k-1)*rf(j-h-1).
+
+This primitive is zero at j=0, including k=h=0. Its upper value is
+
+    Theta(s;k,h)=(-1)^(s+1)*v^(3*(s+1)^2)*[s+1]
+                  *[s+k+1]![s+h+1]!*rf(s-k)*rf(s-h).   (M87a)
+
+Put beta=v+v^-1 and U=delta^2*X+beta. Define
+
+    A_(k,h)(X)=v^2*(U^2-1)-v*(1+q^k+q^h)*U
+                                         +q^k+q^h+q^(k+h).
+
+The global summand identity is
+
+    Pi2(j+1)-Pi2(j)
+       =-v^(k+h+1)/delta^2
+           *t_3((k,h),j)*A_(k,h)(Lambda_j).            (M87b)
+
+Here is the complete scalar calculation. Factor
+omega_3(j)*[j+k]![j+h]!*rf(j-k)*rf(j-h) out of the left side using
+factorial successors and rf_prev. Its remaining coefficient is
+
+    -v^(3*j+3)*[j+1][j+k+1][j+h+1]
+                             -v^(-3*j)*[j][j-k][j-h].
+
+Set x=v^(2j+1), K=q^k,H=q^h. Expanding the three quantum integers
+in each term gives this coefficient as
+
+    -(C3*(x^3-x^-3)+C2*(x^2-x^-2)+C1*(x-x^-1))/delta^3,
+    C3=v^(k+h+3),
+    C2=-v^(k+h+2)*(1+K+H),
+    C1=v^(k+h+1)*(K+H+K*H).
+
+The two constant terms cancel. Divide only by the globally nonzero delta,
+and use [2j+1]=(x-x^-1)/delta,
+(x^3-x^-3)/(x-x^-1)=(x+x^-1)^2-1 and
+(x^2-x^-2)/(x-x^-1)=x+x^-1. This proves M87b. Equivalently multiply
+these last identities through, so no special-index quotient is required.
+The use of rf_prev makes the proof valid even at zero-supported labels.
+
+Finite telescoping now proves the actual moment identity
+
+    sum_(j=0..s) t_3((k,h),j)*A_(k,h)(Lambda_j)
+                           =-delta^2*v^(-k-h-1)*Theta(s;k,h). (M87*)
+
+The extra [j] in Pi2 is essential: it gives the antisymmetric Laurent
+numerator above. The product of two one-incident primitives without this
+factor would not give the claimed quadratic polynomial. No recurrence
+for Jones or for L-H is being assumed in this calculation.
+
+## M88. Explicit label transports for the remaining actual channel
+
+Write A_(k,h)(X)=a2*X^2+a1*X+a0, explicitly
+
+    a2=v^2*delta^4,
+    a1=delta^2*(2*v^2*beta-v*(1+q^k+q^h)),
+    a0=v^2*(beta^2-1)-v*(1+q^k+q^h)*beta+q^k+q^h+q^(k+h).
+
+The Newton identities, before summation, are
+
+    X*P_k=P_(k+1)+Lambda_k*P_k,
+    X^2*P_k=P_(k+2)+(Lambda_k+Lambda_(k+1))*P_(k+1)+Lambda_k^2*P_k.
+
+Consequently M87 proves, for Z(k,h)=Z_3(s,k,h),
+
+    D2*Z(k+2,h)+D1*Z(k+1,h)+D0*Z(k,h)=c*Theta(s;k,h),
+    D2=a2,
+    D1=a2*(Lambda_k+Lambda_(k+1))+a1,
+    D0=a2*Lambda_k^2+a1*Lambda_k+a0,
+    c=-delta^2*v^(-k-h-1).                              (M88a)
+
+Its leading coefficient v^2*delta^4 is nonzero, independently of all labels.
+It therefore solves for Z(k+2,h) at every natural s,k,h, including the
+supported upper endpoints. This is derived from the actual finite source.
+
+There is also the immediate two-label identity
+
+    Z(k,h+1)=Z(k+1,h)+(Lambda_k-Lambda_h)*Z(k,h),        (M88b)
+
+obtained by subtracting P_(k+1)*P_h and P_k*P_(h+1). Theta has global
+shifts Theta(k+1,h)=[s+k+2][s-k]*Theta(k,h), and the analogous h shift,
+by the same factorial/rf successor identities. These give a completely
+explicit three-component ACTUAL channel vector z=(Z(k,h),Z(k+1,h),Theta):
+
+    z(k+1,h)=[[0,1,0],[-D0/D2,-D1/D2,c/D2],
+                     [0,0,[s+k+2][s-k]]]*z(k,h),
+
+    z(k,h+1)=[[Lambda_k-Lambda_h,1,0],
+       [-D0/D2,Lambda_(k+1)-Lambda_h-D1/D2,c/D2],
+                     [0,0,[s+h+2][s-h]]]*z(k,h).      (M88c)
+
+Every divisor is the fixed nonzero D2. The matrices are valid at lower
+and upper support, without a guessed denominator or a new boundary assumption.
+Together with the already proved outside-leaf shifts, they provide exact
+label transports for the specific coupled terms still present in M86.
+They do not prove that M86's actual raw coefficient combination cancels;
+that coefficient reduction and the retained boundary cancellation remain open.
+
+The same small exact audit now additionally checks300 instances of the
+GLOBAL primitive identity M87b and648 coordinates of the two actual channel
+transports M88c, at v=2 and3/2. It includes zero-supported labels beyond
+s and the first/last supported terms. All passed; the arbitrary-index
+proof is the displayed Laurent expansion and finite telescoping.
+
+## M89. Compact q-index matrices for those same coupled terms
+
+The coefficients in M88 simplify before any large operator arithmetic.
+For K=q^k,H=q^h,N=q^s, direct substitution gives
+
+    D0=d(K,H)=(1-q*K)*(1-q*K*H)/(q^2*K^2),
+    D1=v*delta^2*b(K,H),
+    b(K,H)=(q^-1+q^-2)/K+q*K-1-H.
+
+To check D0, set y=v*(delta^2*Lambda_k+beta)=q^-1/K+K in M87's
+polynomial. Its value is y^2-(1+K+H)*y+K+H+KH-q^-1, which cancels to
+(q^-1/K-1)*(q^-1/K-H). The displayed b follows by collecting the
+Lambda_k and Lambda_(k+1) terms in D1.
+
+Set c=-delta^2*v^(-k-h-1) as in M88 and use the actual nonzero gauge
+
+    zcal(k,h)=(v*delta^2)^(k+h)
+                        *(Z(k,h),v*delta^2*Z(k+1,h),c*Theta(s;k,h)).
+
+Then M88c becomes zcal(k+1,h)=Ak*zcal(k,h),
+zcal(k,h+1)=Ah*zcal(k,h), with NO square-root index units:
+
+    Ak=[[0,1,0],[-d,-b,1],[0,0,T(K)]],
+    Ah=[[eta(K,H),1,0],[-d,e(K,H),1],[0,0,T(H)]],
+    eta(K,H)=q^-1*(K^-1-H^-1)+K-H,
+    e(K,H)=1-q^-1/K-q^-1/H,
+    T(L)=q^-1*N^-1*(1-q^2*N*L)*(1-N/L).              (M89*)
+
+All entries lie in Q(q,N,K,H). To see the gauge cancellation, each
+ungauged k or h step has the common factor(v*delta^2)^-1. Its new gauge
+power cancels this factor. The endpoint row uses delta^2*[s+Lindex+2]*
+[s-Lindex]=T(L), and the second h row uses eta(qK,H)-b(K,H)=e(K,H).
+
+No division by T(K) or T(H) is used, so the zero upper-endpoint factors
+remain valid. These matrices are a simpler exact representation of the
+already proved M88 source transport, not an extra proof of annihilation.
+They give a characteristic-zero rational coefficient format for reducing
+the actual coupled terms still present in M86.
+
+The audit independently substituted these q-only matrices against the
+actual gauged finite channel vectors in648 coordinates, including support
+endpoints and zero-supported labels. All passed. This checks the gauge
+transcription; the proof is the explicit diagonal transformation above.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around
@@ -3131,3 +3657,13 @@ denominator inventory. The missing step is to find profiles matching that
 row and prove their upper contributions cancel the moving-color layers.
 The operator-specific cancellation remains open. No new kernel build has
 been claimed.
+M80–M81 review the proof dependencies and shorten the negative first-column
+argument. M82–M86 give an explicit q-rational target, exact removal of its
+middle poles, and a closed finite middle contraction. They replace the
+previously unspecified profiles for THESE four coordinates by explicit
+formulas. This does not close the other four coordinates or the final
+upper-versus-moving-color cancellation.
+M87–M88 derive the quadratic finite primitive and both explicit label
+transports for the coupled channel in M86; their nonzero leading divisor
+is independent of all labels. These supply the remaining source laws,
+not a proof of their required operator-specific linear combination.
