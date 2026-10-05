@@ -2425,6 +2425,510 @@ identity. Do not infer a completed annihilation proof merely from the
 degree bound or replace the remaining finite factorial sums with guessed
 rational coefficient functions.
 
+## M65. NEW HAND EVALUATION: closed Newton linearization coefficients
+
+For K>=H>=0 and 0<=r<=H, the denominator-free coefficients of M62 have
+the closed factorial expression
+
+    c_(K,H,r)=[H]!* [K+H]!* [K]!
+                 /([r]![H-r]![K+r]![K-H+r]!).        (M65*)
+
+All factorial indices are nonnegative. This formula is proved by the M62
+recurrence, not fitted from samples. At H=0 it is1. The r=0 recurrence
+multiplies by [K+H+1][K-H], giving precisely the factorial formula at H+1.
+The top r=H+1 coefficient is1 from the previous top coefficient. For
+1<=r<=H, divide by the nonzero proposed c_(K,H,r). The two ratios are
+
+    c_(K,H+1,r)/c_(K,H,r)
+      =[H+1][K+H+1][K-H+r]/[H+1-r],
+    c_(K,H,r-1)/c_(K,H,r)
+      =[r][K+r][K-H+r]/[H+1-r].
+
+The recurrence follows from the scalar product identity
+
+    [H+1-r][K+H+r+1]+[r][K+r]=[H+1][K+H+1].
+
+In general this identity is [a-b][c+b]+[b][c-a+b]=[a][c]; substitute the
+quantum-integer definition and expand to verify it. Here a=H+1,c=K+H+1.
+Multiplication by [K-H+r]/[H+1-r] establishes the required recurrence.
+The induction step is used only for H<K, so the divisions above are safe.
+This proves the arbitrary-index formula. An exact Fraction transcription
+audit at v=2 and v=3/2 checked168 coefficients for K<=6; all agreed with
+the independent denominator-free recurrence.
+
+Write m=K+r. The same coefficient has the symmetric form
+
+    c(k,h;m)=[k]![h]![k+h]!
+              /([m-k]![m-h]![k+h-m]![m]!),
+                   max(k,h)<=m<=k+h.                 (M65b)
+
+Thus the actual positive middle channel is a single sum over m of this
+explicit coefficient times Z_3(t,m), truncated at m<=t by genuine support.
+There is no longer a hidden Newton-coefficient recurrence in that expression.
+
+## M66. Triangular source with three leaves and no middle channel
+
+Substitute M65b into M56* and cancel its [k]![h]! against the H_t factors.
+For max(k,h)<=m<=min(k+h,t), define the supported coefficient
+
+    K_t(k,h,m)=(-1)^(k+h)*[t-k]![t-h]![k+h]!
+      /([k]![h]![t+k+1]![t+h+1]!
+                           *[m-k]![m-h]![k+h-m]![m]!).
+
+Finite regrouping gives the exact independent source
+
+    S(t)=d_t sum_(m=0..t) sum_(k=0..m) sum_(h=m-k..m)
+                     K_t(k,h,m)*Z_3(t,k)*Z_3(t,m)*Z_-3(t,h). (M66*)
+
+Every channel in this expression is ONE-incident and has the proved simple
+source relation M60*. The triangular inequalities ensure k,h<=m<=t, hence
+every factorial denominator is supported. No zero-supported term was
+divided out to obtain the formula.
+
+One can instead use the nonnegative triangular coordinates a=m-k,
+b=m-h,c=k+h-m: k=b+c,h=a+c,m=a+b+c and a+b+c<=t. In these coordinates
+the coefficient is explicitly
+
+    (-1)^(a+b)*[t-b-c]![t-a-c]![a+b+2c]!
+      /([b+c]![a+c]![t+b+c+1]![t+a+c+1]!
+                                      *[a]![b]![c]![a+b+c]!).
+
+This removes all max/min operations from the triangular coefficient when
+nonnegative coordinates are useful. It does not evaluate the total sum.
+
+## M67. The triangular comparison has only one moving outer region
+
+For each source color t=s+r, its triangle separates disjointly into m<=s
+and s<m<=s+r; in the first part k,h<=m already imply k,h<=s. For common
+labels the color ratio d_(s+r)K_(s+r)/d_s K_s is EXACTLY rho_r(s;k,h)
+of M57a, because the additional linearization coefficient is independent of
+color. There is no m-dependent extra factor to insert in rho.
+
+Use the three one-incident channels with labels (k,m,h), twists (3,3,-3),
+their actual z_i=Z_(alpha_i)(s,label_i), and their supported tau_i and
+short beta_(i,r) from M57b. The coefficient Ctilde_epsilon of M58 has the
+same FORM, now with beta evaluated at these three leaf labels. Define
+
+    Wtriangle_s=d_s*K_s(k,h,m),
+    Xtriangle_epsilon=product_i (tau_i if epsilon_i=1, else z_i).
+
+The exact common-domain difference is
+
+    sum_(m=0..s) sum_(k=0..m) sum_(h=m-k..m)
+           Wtriangle_s*sum_epsilon Ctriangle_epsilon*Xtriangle_epsilon.
+
+Let Vtriangle(s,r) be the ACTUAL color-(s+r) summand of M66*, including
+d_(s+r), summed over s<m<=s+r and its full triangular k,h ranges. Set
+Vtriangle(s,0)=0. The complete user's comparison is
+
+    Delta(n)=common_triangle
+          +Vtriangle(s,13)+sum_(r=1..12) b_r(s)*Vtriangle(s,r). (M67*)
+
+All b_r still have the fixed base s=n-13. The outer m region has at most13
+layers. There the Z_3(s+r,m) leaf has at most13 supported terms. The other
+two leaves may keep long ranges; no claim is made that all three are short.
+This is ONE moving outer region rather than M59's two regions. It arises
+from performing the full middle-channel linearization before splitting the
+color domains, so retains every boundary term of both formulas.
+
+## M68. Explicit local shift factors of the triangular coefficient
+
+For a supported triangular point at which BOTH the old and shifted terms
+exist, positive-index factorial cancellation gives
+
+    K_t(k+1,h,m)/K_t(k,h,m)
+      =-[k+h+1][m-k]
+           /([t-k][k+1][t+k+2][k+h-m+1]),
+    K_t(k,h+1,m)/K_t(k,h,m)
+      =-[k+h+1][m-h]
+           /([t-h][h+1][t+h+2][k+h-m+1]),
+    K_t(k,h,m+1)/K_t(k,h,m)
+      =[k+h-m]/([m+1][m-k+1][m-h+1]).                (M68a)
+
+The first shift requires k<m, the second h<m, and the third m<min(k+h,t).
+These conditions imply every displayed denominator index is positive.
+They must not be extrapolated as divided identities through absent triangle
+points; new or removed facets require the actual zero extension or explicit
+finite boundary values.
+
+For completeness, the simultaneous color shift of this coefficient is
+
+    K_(t+1)(k,h,m)/K_t(k,h,m)
+          =[t+1-k][t+1-h]/([t+k+2][t+h+2])
+
+on the old triangle. Multiplying by d_(t+1)/d_t gives rho_1, as required.
+Each leaf obeys M60* along ITS respective index. Consequently the source
+has three explicit factorial shift factors and three explicitly proved
+inhomogeneous first-order leaf relations. A certificate can combine these
+actual relations to cancel the eight common source states and the single
+outer region. This specifies the concrete local algebra needed for that
+remaining proof; it does NOT claim such a combination has already been
+found for the fourteen stored operator coefficients.
+
+## M69. NEW HAND ELIMINATION: homogeneous second-order leaf identities
+
+The actual endpoint from M60 satisfies a simple GLOBAL label shift:
+
+    B_epsilon(t,k+1)=[t+k+2][t-k]*B_epsilon(t,k).    (M69a)
+
+This follows by the numerator factorial successor and the zero-extended
+rf_prev identity in its denominator. At k=t the right side is zero and the
+new B is zero; for k>t both B terms are zero. No division by [t-k] is needed.
+
+Apply M60* at k and k+1, multiply its k equation by
+v^-epsilon*[t+k+2][t-k], and subtract to eliminate the actual endpoint.
+For Z_k=Z_(3epsilon)(t,k), T_k=[t+k+2][t-k], this proves
+
+    delta^2 Z_(k+2)
+       +(v^(epsilon*(2k+3))-v^-epsilon*T_k*delta^2) Z_(k+1)
+                              -v^(2epsilon*k)*T_k Z_k=0. (M69*)
+
+This is a genuine homogeneous recurrence DERIVED for the defining leaf
+sums, valid for every natural t,k. Its leading coefficient delta^2 is
+nonzero over Q(v). It includes k=t and unsupported indices without a
+singularity. It is not an assumed recurrence for the target Jones residual.
+
+## M70. Explicit two-component actual-source connections
+
+It is more convenient to retain the actual endpoint than to use Z_(k+1)
+as the second component. Define the column
+
+    y_epsilon(t,k)=(Z_(3epsilon)(t,k),B_epsilon(t,k))^T.
+
+M60* and M69a prove its label connection, on every natural k:
+
+    y_epsilon(t,k+1)=S_epsilon(t,k)*y_epsilon(t,k),
+    S_epsilon=[[ -v^(epsilon*(2k+1))/delta^2,
+                                 -v^(-epsilon*(k+2))/delta^2 ],
+               [ 0, [t+k+2][t-k] ]].               (M70a)
+
+There is no label-dependent denominator. This actual-source matrix is
+singular at k=t; invertibility there is neither needed nor asserted. The
+relation sends the true endpoint vector to (0,0), respecting both supported
+zeros at k=t+1.
+
+For the color connection fix k<=t. The new vertex term is
+
+    Z_(3epsilon)(t+1,k)-Z_(3epsilon)(t,k)
+        =v^(3epsilon*(t+1))*[2t+3]/[t+1-k]*B_epsilon(t,k).
+
+This follows by dividing its supported factorial expression by B(t,k).
+The endpoint factorial shift independently gives
+
+    B_epsilon(t+1,k)/B_epsilon(t,k)
+       =-v^(3epsilon*(2t+3))*[t+k+2]/[t+1-k].
+
+Thus on the OLD supported domain the exact color matrix is
+
+    y_epsilon(t+1,k)=C_epsilon(t,k)*y_epsilon(t,k),
+    C_epsilon=[[1, v^(3epsilon*(t+1))*[2t+3]/[t+1-k]],
+               [0,-v^(3epsilon*(2t+3))*[t+k+2]/[t+1-k]]]. (M70b)
+
+Its divisor [t+1-k] is nonzero because k<=t. The new label k=t+1 is NOT
+in that old domain: both old source components vanish there, while the new
+ones do not. This birth must be evaluated directly or by M61, never by
+specializing a pole times the zero old vector.
+
+Both label and color charts are rational functions of v,v^t,v^k. Their
+finite iterates therefore give explicit eight-coordinate source transport
+for the actual comparison. This is a smaller source frame than the original
+sixteen-coordinate coupled-channel frame, with all its scalar source
+relations already proved informally.
+
+## M71. Simplex shifts avoid intermediate zero-over-zero transports
+
+Use M66's nonnegative coordinates (a,b,c), with k=b+c,h=a+c,m=a+b+c.
+Let Ksimplex_t(a,b,c)=K_t(k,h,m). At m<t, the three direct coefficient
+ratios are, with these k,h,m,
+
+    R_a=Ksimplex_t(a+1,b,c)/Ksimplex_t(a,b,c)
+        =-[k+h+1]
+             /([t-h][h+1][t+h+2][a+1][m+1]),
+    R_b=Ksimplex_t(a,b+1,c)/Ksimplex_t(a,b,c)
+        =-[k+h+1]
+             /([t-k][k+1][t+k+2][b+1][m+1]),
+    R_c=Ksimplex_t(a,b,c+1)/Ksimplex_t(a,b,c)
+        =[k+h+1][k+h+2]
+          /([t-k][t-h][k+1][h+1][t+k+2][t+h+2][c+1][m+1]). (M71a)
+
+They follow directly from the factorial formula, rather than by composing
+M68 ratios through an unsupported intermediate point. For example at b=0,
+the individual h shift leaves the triangle; its apparent zero then cancels
+a pole in a subsequent m shift. The direct R_a has neither that zero nor
+that pole. Every displayed divisor is positive-index on m<t, including all
+lower simplex facets a=0,b=0,c=0.
+
+For an explicit ACTUAL eight-coordinate source column, in tensor order
+(k,m,h), set
+
+    f_t(a,b,c)=d_t*Ksimplex_t(a,b,c)
+                  *y_1(t,k) tensor y_1(t,m) tensor y_-1(t,h).
+
+Its 000 coordinate is the exact M66 source summand. Since an a shift
+increments h,m; a b shift increments k,m; and a c shift increments all
+three labels, M70 proves the following interior matrix transports:
+
+    f(a+1,b,c)=R_a*(I tensor S_1(t,m) tensor S_-1(t,h))*f(a,b,c),
+    f(a,b+1,c)=R_b*(S_1(t,k) tensor S_1(t,m) tensor I)*f(a,b,c),
+    f(a,b,c+1)=R_c*(S_1(t,k) tensor S_1(t,m) tensor S_-1(t,h))*f(a,b,c).
+
+There is no newly supplied source recurrence hypothesis: these matrices are
+products of actual defining-sum identities. At color t+1 on the old simplex,
+the color transport is rho_1(t;k,h) times
+C_1(t,k) tensor C_1(t,m) tensor C_-1(t,h). All its divisors are positive
+on the old simplex, including its upper facet m=t. New outer layers remain
+the exact births accounted for in M67*.
+
+## M72. Actual upper facet and finite simplex divergence
+
+At m=t the middle leaf and endpoint satisfy
+
+    Z_(3epsilon)(t,t)=-v^(-3epsilon*(t+1))*B_epsilon(t,t)
+       =(-1)^t*v^(3epsilon*t*(t+1))*[2t+1]!,
+
+by M60* and the supported zero at t+1. Cancellation of [t-k]! and [t-h]!
+in K gives its actual upper coefficient
+
+    K_t(k,h,t)=(-1)^(k+h)*[k+h]!
+       /([k]![h]![t+k+1]![t+h+1]![k+h-t]![t]!).
+
+Hence the combined d_t*Z_3(t,t) is
+v^(-3t)*[2t+1]!/[t+1]. This supplies an explicit upper-facet source value
+for every k,h with k+h>=t. At a=0 the k leaf is saturated too; at b=0
+the h leaf is saturated too; their common corner has all three labels=t.
+Use these actual values if a rational flux needs a regularized boundary.
+
+For any genuinely defined flux functions F_a,F_b,F_c on the needed points,
+let D_t={(a,b,c):a,b,c>=0,a+b+c<=t}. Finite reindexing proves, for each i,
+
+    sum_(x in D_t) (F_i(x+e_i)-F_i(x))
+      =sum_(x: sum(x)=t+1,x_i>=1) F_i(x)
+                         -sum_(x in D_t:x_i=0) F_i(x). (M72*)
+
+To see this, the shifted domain has x_i>=1 and sum(x)<=t+1; its overlap
+with D_t cancels exactly. What remains is its upper facet and the omitted
+lower facet. This covers t=0 as well. Summing the three identities is the
+full simplex divergence formula.
+
+For rational row fluxes against f, the finite functions and their actual
+upper values must first be defined, with pole cancellation carried out
+before boundary specialization. Do not infer an upper flux is zero merely
+because the extended leaf vector at m=t+1 is zero: a row coefficient may
+have a pole there. The preceding explicit facet values support that
+calculation but do not supply a missing flux certificate. The final goal
+still requires a concrete identity canceling the stored fourteen coefficients
+through these transports, lower facets and moving outer layers.
+
+Transcription audits for M65–M73 used exact Fractions at v=2 and v=3/2.
+They checked350 triangular local coefficient shifts and252 color shifts;
+132 homogeneous leaf relations and132 label charts (including support
+zeros),84 color charts,420 direct simplex coefficient ratios,18 finite
+simplex divergences,60 full leaf matrix commutations,720 label-transport
+coordinates and560 color-transport coordinates of the ACTUAL eight-component
+source frame, and40 upper-facet evaluations. All passed. These are source
+and scalar identities, not verification of Jones colors or of the raw target.
+
+## M73. NEW HAND COEFFICIENT IDENTITY: leaf color and label charts commute
+
+The ACTUAL leaf source identities imply commutation on source vectors, but
+we also need equality of the rational matrices themselves for reliable
+coefficient reduction. For k<t, direct multiplication proves
+
+    S_epsilon(t+1,k)*C_epsilon(t,k)
+                    =C_epsilon(t,k+1)*S_epsilon(t,k). (M73*)
+
+Here are its complete coefficient checks. The top-left entry agrees because
+the label diagonal -v^(epsilon*(2k+1))/delta^2 is independent of color;
+the lower-left entries are zero. For the lower-right entry, both sides are
+
+    -v^(3epsilon*(2t+3))*[t+k+3][t+k+2].
+
+For the upper-right entry, substitute M70's displayed coefficients, multiply
+by the common nonzero delta^2*[t+1-k], then by v^(epsilon*(k+2)). The
+remaining equality is, with A=t+k+2, B=t+1-k and A+B=2t+3,
+
+    v^(3epsilon*(A+B))*[A]-v^(3epsilon*A)*[A+B]+[B]
+       =delta^2*v^(epsilon*(2A+B))*[A][B][A+B].      (M73a)
+
+For epsilon=1 set x=v^A,y=v^B and multiply by delta. The left side expands to
+
+    x^4*y^3-x^2*y^3-x^4*y+x^2/y+y-1/y.
+
+The right side is
+x^2*y*(x-x^-1)*(y-y^-1)*(xy-x^-1*y^-1), which expands to the same Laurent
+polynomial. The involution v -> v^-1 proves epsilon=-1. This completes all
+four matrix entries over characteristic zero, without testing a specialization
+or assuming the two actual source components are independent. Both required
+divisors [t+1-k] and [t-k] are positive-index under k<t.
+
+For the simplex source, different label charts act on different tensor
+factors or apply successive shifts of the same chart, so their order agrees.
+Each scalar transport is an actual quotient of the same Ksimplex coefficients;
+the two-path scalar products telescope to the same quotient when both paths
+are inside the simplex. M73 handles the color/label part. Thus the explicit
+eight-coordinate matrix transports have exact interior compatibility, not
+just compatibility after acting on selected numerical source vectors.
+This removes a possible hidden extra-source-relation obligation from this
+new frame. It still does not construct the rational flux rows or cancel the
+stored operator's target row.
+
+## M74. NEW HAND SOURCE RELATIONS: canonical primitives with regular endpoints
+
+The simplex frame admits explicit source primitives rather than an assumed
+recurrence or an unspecified boundary limit. Write a coordinate bit vector
+sigma=(sigma_k,sigma_m,sigma_h) in the tensor order (k,m,h). Let e_sigma be
+its coordinate row. For each direction i=a,b,c, with x_i that simplex label,
+define the current primitive coefficient
+
+    P_(i,sigma)(x)=[x_i]*[t+1-k]^(1-sigma_k)*[t+1-h]^(1-sigma_h)
+                                               /[t+1-m]^sigma_m. (M74a)
+
+This is defined at EVERY old-simplex point: m<=t makes its only possible
+divisor positive-index. It vanishes on its own lower facet x_i=0.
+
+For a label ell and twist epsilon define the regular two-component ROWS
+
+    U_(epsilon,0)(t,ell)=(-v^(epsilon*(2ell+1))/delta^2,
+                                        -v^(-epsilon*(ell+2))/delta^2),
+    U_(epsilon,1)(t,ell)=(0,[t+ell+2]).
+
+The first is exactly the top row of S_epsilon. The second is its bottom
+row with the factor [t-ell] canceled BEFORE endpoint specialization.
+Let e_0=(1,0),e_1=(0,1). The shifted primitive times the ACTUAL interior
+transport has the following completely canceled row H_(i,sigma):
+
+    H_(a,sigma)=-[k+h+1]*[t+1-k]^(1-sigma_k)
+                     /([h+1][t+h+2][m+1])
+          *(e_(sigma_k) tensor U_(1,sigma_m)(t,m)
+                                      tensor U_(-1,sigma_h)(t,h)),
+
+    H_(b,sigma)=-[k+h+1]*[t+1-h]^(1-sigma_h)
+                     /([k+1][t+k+2][m+1])
+          *(U_(1,sigma_k)(t,k) tensor U_(1,sigma_m)(t,m)
+                                                   tensor e_(sigma_h)),
+
+    H_(c,sigma)=[k+h+1][k+h+2]
+              /([k+1][h+1][t+k+2][t+h+2][m+1])
+          *(U_(1,sigma_k)(t,k) tensor U_(1,sigma_m)(t,m)
+                                      tensor U_(-1,sigma_h)(t,h)). (M74b)
+
+For m<t, these are literal rational row identities
+H_(i,sigma)(x)=P_(i,sigma)(x+e_i)*e_sigma*M_i(x), where M_i is M71's
+actual simplex matrix. Here is the full cancellation mechanism. The a
+direction increments h,m, so its scalar R_a contains1/[t-h]. If sigma_h=0,
+the shifted P numerator supplies [t-h]; if sigma_h=1, the bottom row of S_h
+supplies it. The b direction does the same for k. The c direction cancels
+both k,h factors in this way. Whenever sigma_m=1, the shifted P divisor
+[t-m] cancels the bottom-row factor of S_m. Its remaining row is U_(1,1).
+The shifted [x_i+1] cancels the corresponding factorial ratio in every
+direction. Those are ALL canceled factors; M74b lists the remaining ones.
+
+Every remaining denominator in M74b has positive index on the ENTIRE old
+simplex, including m=t and every corner. Thus the rows have actual finite
+upper values; there is no unproved pole guard or substitution of zero times
+an infinity. These are24 explicit canonical primitive rows, eight per axis.
+
+## M75. NEW HAND FINITE PROOF: twelve zero-upper and twelve upper families
+
+Let g(x) be any Laurent-polynomial profile in v^a,v^b,v^c with coefficients
+defined at the fixed color t. In particular it is defined on the old simplex
+and its next upper facet. Define the finite flux on old points by
+
+    F_(i,sigma)(x)=g(x)*P_(i,sigma)(x)*e_sigma*f_t(x).
+
+On its next upper points x+e_i with m=t, define its value by the EXPLICIT
+canceled row
+
+    F_(i,sigma)(x+e_i)=g(x+e_i)*H_(i,sigma)(x)*f_t(x).
+
+Each next upper point has a unique predecessor in the chosen direction.
+Interior transport M71 and coefficient cancellation M74 give the finite
+difference identity everywhere on the old simplex, including its top facet:
+
+    F(x+e_i)-F(x)
+       =(g(x+e_i)*H_(i,sigma)(x)
+                         -g(x)*P_(i,sigma)(x)*e_sigma)*f_t(x).
+
+The lower flux vanishes because P contains[x_i]. Apply the actual finite
+simplex divergence M72 to prove, with NO target-vanishing assumption,
+
+    sum_(x in D_t) (g(x+e_i)*H_(i,sigma)(x)
+                     -g(x)*P_(i,sigma)(x)*e_sigma)*f_t(x)
+       =sum_(x in D_t:m=t) g(x+e_i)*H_(i,sigma)(x)*f_t(x). (M75*)
+
+If sigma_m=0, the middle row of H is the top row of S_1(t,t). M60 proves
+that it annihilates the ACTUAL endpoint vector y_1(t,t), since its next
+Z value is zero. All other factors are regular, so the upper contraction
+is zero. There are therefore TWELVE unconditional zero-upper source
+families: three directions times the four (sigma_k,sigma_h) choices.
+
+If sigma_m=1, its canceled middle row is (0,[2t+2]). It has generally
+nonzero upper contraction and must be retained. These are the other
+TWELVE families. Their exact upper formulas are M76 below. The distinction
+comes from explicit row cancellation and the independently proved supported
+leaf identity, not a claim that all upper source vectors vanish.
+
+This proves actual finite source relations for arbitrary profiles g with
+the stated guards. It does not assume g solves any coefficient matching
+problem. The profiles needed to cancel the fourteen stored coefficients
+are still unknown; these are proved ingredients for that remaining proof.
+
+## M76. NEW HAND EVALUATION: the twelve nonzero primitive upper contractions
+
+On m=t, the actual middle B component simplifies together with the Jones
+source prefactor to a particularly short expression:
+
+    d_t*B_1(t,t)=-v^3*[2t+1]!/[t+1].              (M76a)
+
+Indeed the two signs multiply to-1 and the exponent is
+-3t(t+2)+3(t+1)^2=3. No color-dependent quadratic exponent survives.
+Multiplying by the canceled middle row [2t+2] gives
+
+    -v^3*(v^(t+1)+v^(-t-1))*[2t+1]!,
+
+using [2t+2]=[t+1]*(v^(t+1)+v^(-t-1)).
+
+For sigma_m=1, write L_(i,sigma) for the scalar prefactor in the respective
+H row M74b evaluated at m=t. Define its remaining two-leaf contraction
+
+    G_(a,sigma)=(e_(sigma_k)*y_1(t,k))
+                            *(U_(-1,sigma_h)(t,h)*y_-1(t,h)),
+    G_(b,sigma)=(U_(1,sigma_k)(t,k)*y_1(t,k))
+                                           *(e_(sigma_h)*y_-1(t,h)),
+    G_(c,sigma)=(U_(1,sigma_k)(t,k)*y_1(t,k))
+                            *(U_(-1,sigma_h)(t,h)*y_-1(t,h)).
+
+Then the complete actual upper contraction is
+
+    H_(i,sigma)*f_t(x)
+      =-v^3*(v^(t+1)+v^(-t-1))*[2t+1]!
+                       *K_t(k,h,t)*L_(i,sigma)*G_(i,sigma). (M76*)
+
+The coefficient K_t(k,h,t) is the explicit positive-index factorial ratio
+from M72, including its sign. All remaining denominators of L are positive.
+Each G factor is either a leaf, its B endpoint, its actual next leaf when
+the bit is0, or [t+ell+2]*B when the bit is1. This formula includes all
+upper corners. If ell=t the next leaf is zero, but the bit-one regularized
+B contraction need not be zero. The surviving corner contribution therefore
+is explicitly preserved by M76*, not discarded through a naive matrix
+specialization. Substitution into M75 gives twelve fully evaluated boundary
+source relations in characteristic zero.
+
+These twelve are families in the NEW triangular source frame. Their count
+does not certify the original twelve terminal target balances in the older
+1319-coordinate frame. The stored operator coefficients still have to be
+matched to actual profiles and the full moving-color outer terms.
+
+Exact Fraction audits at v=2 and v=3/2, for t<=3, independently checked
+5760 coefficient coordinates of the interior canonical row identities,
+192 complete finite primitive balances with the nonconstant profile
+g(a,b,c)=1+v^(a+2b-c)+v^(-a+b+2c),480 zero-upper contractions and480
+explicit nonzero-family upper formulas. All passed, including t=0 and
+the full set of upper corners. The finite balances compare actual local
+primitive contractions to their derived facets; no Jones color or raw
+operator action was evaluated. Arbitrary-index proofs are M74–M76's
+coefficient cancellation, actual-source transport and finite reindexing.
+
 ## CAS record and checks to preserve
 
 The running command is the repository memory guard around

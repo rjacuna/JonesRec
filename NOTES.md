@@ -11305,3 +11305,60 @@ fourteen coefficients. All local reductions above are proved, but the full
 annihilation proof remains unfinished. The unchanged guarded Mathematica
 kernel PID85027 was live at1h48m and had returned no result. No new heavy
 computation, Lean proof, finite-field job, subagent or version bump was used.
+
+## 2026-10-05: Closed triangular frame and explicit finite source primitives
+
+User requested60 minutes of continued hand proof followed by a progress report
+and pause for review. The interval starts2026-10-05 01:16:34UTC, with the
+requested review at02:16:34UTC. The original Mathematica job remains unbounded
+under the repository watchdog; no replacement CAS or parallel heavy job runs.
+
+Manual M65 proves the Newton linearization coefficients have the closed
+factorial expression [k]![h]![k+h]!/([m-k]![m-h]![k+h-m]![m]!). Its proof
+is the exact coefficient recurrence and a quantum-integer product identity.
+M66 regroups the actual source on max(k,h)<=m<=min(k+h,t), with an explicit
+factorial coefficient K_t and THREE single-incident leaf channels. M67 puts
+the full L-H comparison into8 common states and ONE moving m region, with
+every base coefficient still evaluated at s=n-13. M68 gives all coefficient
+shift factors, with guards and no unsupported intermediate divisions.
+
+M69 eliminates the leaf's explicit B endpoint to prove a homogeneous
+second-order relation for the defining leaf sums. M70 retains(Z,B) instead
+as an explicit2-component frame, with its proved label and color matrices.
+The old-domain color divisor is positive; new-label births are explicitly
+excluded from a pole-times-zero specialization. M71 gives the actual8-component
+weighted simplex tensor frame and three direct shift matrices. Direct simplex
+shifts avoid0/0 paths through absent triangular points. M72 supplies actual
+upper-facet values and proves finite simplex divergence including t=0.
+M73 checks matrix compatibility as a characteristic-zero rational identity,
+including a complete hand expansion of its nontrivial scalar coefficient.
+
+M74 constructs24 explicit canonical primitive rows. Their current coefficients
+are [x_i]*[t+1-k]^(1-bit_k)*[t+1-h]^(1-bit_h)/[t+1-m]^bit_m. All actual
+current divisors are positive. The shifted row products cancel every prospective
+endpoint pole before specialization. M75 proves their finite-sum equations
+with all upper/lower terms. For middle bit0, the actual supported leaf
+identity kills the upper contraction:12 zero-upper families. For middle bit1,
+its pole is canceled against the B label-shift factor, leaving12 actual
+nonzero upper families. M76 evaluates these using
+d_t*B_+(t,t)=-v^3*[2t+1]!/[t+1], including all surviving corner terms.
+These are concrete source relations derived from defining sums. No target
+annihilation or separately certified residual recurrence is assumed.
+
+The12 new upper families must not be confused with completion of the original
+12 terminal target balances in the older1319-coordinate frame. No matching
+profiles for the fourteen stored operator coefficients have been found yet.
+The actual source reductions and primitive formulas are proved; the final
+coefficient identity and moving-color outer cancellation remain unfinished.
+
+Exact small Fraction audits at v=2 and3/2 checked168 closed Newton coefficients,
+350 triangular local ratios,252 color ratios,132 homogeneous leaf relations,
+132 label charts,84 color charts,420 direct simplex ratios,18 divergences,
+60 matrix commutations,720 actual label-transport coordinates,560 color-transport
+coordinates and40 upper-facet formulas. The primitive audits additionally
+checked5760 row-identity coordinates,192 finite balances with a nonconstant
+profile,480 zero-upper contractions and480 explicit upper formulas, including
+t=0 and all upper corners. All passed. No Jones colors, total raw residuals,
+new Lean proofs, Sage jobs, symbolic finite fields or subagents were used.
+All-index proofs are in the manual, not inferred from the transcription tests.
+The raw operator and both maturity versions remain unchanged.
