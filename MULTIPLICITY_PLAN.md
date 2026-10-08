@@ -103,6 +103,15 @@ exists from all of K(q) to K. It also checks the polynomial matrix family
 its minimal polynomial changes from `(T-a)^2` for nonzero t to `T-a` at zero.
 Thus regular entries alone do not preserve the minimal-polynomial degree.
 
+`Character/RegularSpecialization.lean` supplies a positive criterion. It
+constructs evaluation on `K[q]` localized at polynomials nonzero at the
+chosen point, proves that characteristic polynomials commute with this
+evaluation, and proves that a monic companion matrix over this regular
+model specializes to a matrix whose characteristic and minimal polynomials
+both equal the specialized defining polynomial. This also covers repeated
+factors. Establishing this model and its companion basis for the actual
+Jones module remains a separate obligation.
+
 ### The needed module identification is an additional theorem
 
 A specialized skein module is not automatically the cyclic module generated

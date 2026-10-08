@@ -38,6 +38,18 @@ hold over any field, including for nonreduced quotients.
 the multiplier generates the entire algebra.
 `SpecializationExamples.lean` checks the failure of evaluation on the full
 rational-function field and a regular matrix family whose minimal degree drops.
+`RegularSpecialization.lean` constructs evaluation on the localization at
+polynomial denominators nonzero at the chosen point. A companion matrix
+over that ring retains equality of characteristic and minimal polynomials
+after specialization. This does not identify an actual knot module.
+
+`RabinQuotient.lean` and `CoefficientCertificate.lean` check the larger
+finite-field certificates through polynomial quotients and integer
+coefficient lists. `gen/riley_factors.py` selects this format for 9_19,
+9_21 and 9_27; it can also be generated directly with
+`sage -python gen/riley_quotient_factors.py`. All arithmetic proof steps
+are checked by the kernel. The corruption tests in
+`../aj/test_riley_quotient_lean.py` check that altered witnesses are rejected.
 
 After the usual Lake/mathlib setup, run `python3 gen/check_character.py --memory 16000`
 from this directory to compile the development and local dependencies in

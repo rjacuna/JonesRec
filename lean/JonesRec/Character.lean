@@ -14,6 +14,7 @@ import JonesRec.Character.FieldMultiplicity
 import JonesRec.Character.QuotientResultant
 import JonesRec.Character.CyclicMultiplicity
 import JonesRec.Character.SpecializationExamples
+import JonesRec.Character.RegularSpecialization
 import JonesRec.Character.Quotients.K91
 import JonesRec.Character.Quotients.K96
 import JonesRec.Character.Quotients.K923

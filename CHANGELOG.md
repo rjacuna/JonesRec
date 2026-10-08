@@ -35,6 +35,13 @@ minimal and its stores could be corrupted by ordinary use.
   the Sylvester resultant, and have exponents `e*[E:K(psi)]`. A separate
   generation criterion proves when the minimal polynomial agrees. The
   peripheral and specialized knot-module identifications remain unproved.
+* Construct specialization on the localization of `K[q]` at denominators
+  nonzero at the evaluation point. Prove that companion form over this
+  regular model preserves equality of characteristic and minimal polynomials;
+  retain the counterexample showing that regular entries alone do not.
+* Replace three expensive Riley matrix certificates by polynomial-quotient
+  Frobenius chains with proved integer coefficient-list checking. Keep the
+  same public irreducibility statements and test rejection of corrupt data.
 * Fix `aj/certify_minimal.py` so completed factor exclusions remain conditional
   on all-index annihilation. The store's legacy `valid` flag does not prove
   that premise. `certified_minimal` remains false until a verifier supplies it.

@@ -4,6 +4,8 @@ Each certificate reuses Ore.CertFp: the characteristic polynomial is checked
 by LU evaluation or the generic companion identity (--companion). Frobenius
 powers and inverses are checked at the prime divisors of the degree.
 Gauss's lemma transfers the result to the actual factor over Z and Q.
+Three expensive matrix checks use the equivalent quotient-ring
+certificates in riley_quotient_factors instead.
 """
 import argparse
 import json
@@ -40,6 +42,9 @@ def lu(M):
 
 
 def emit(row, index, companion=False):
+    if row["knot"] in {"9_19", "9_21", "9_27"}:
+        from riley_quotient_factors import emit as emit_quotient
+        return emit_quotient(row, index)
     source = f"Check.k{row['knot']}.factor{index}"
     label = f"K{row['knot'].replace('_', '')}F{index}"
     coefficients = row["rational_factors"][index]["coefficients"]

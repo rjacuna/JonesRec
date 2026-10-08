@@ -1,0 +1,2162 @@
+{
+  "schema": "jonesrec.validation.v1",
+  "branch": "newplan",
+  "checked_at_utc": "2026-10-08T09:41:49.380078+00:00",
+  "lean_version": "4.32.2",
+  "sage_version": "10.9.beta7",
+  "method": "Source-hash audit combining the unchanged checks in the named prior audits with direct Lean compilation of all new or changed Character sources and both entry points. New checks use -j1 -M16000 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3. This is not a fresh full lake build; the repository entry point uses cached preexisting non-Character dependencies.",
+  "expected_modules": 152,
+  "passed_modules": 152,
+  "unverified_sources": [],
+  "checks": [
+    {
+      "source": "lean/JonesRec/Character/Riley.lean",
+      "sha256": "e1c7ab4d5adcaac60806e960926ad1080e9658185883fd6b1a5299139651f46f",
+      "exit_code": 0,
+      "seconds": 4.52,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/CensusEntry.lean",
+      "sha256": "bc0e7b509821a6c2b23855a1cc712267d34a82db2b280b84c4232fb27484ef9c",
+      "exit_code": 0,
+      "seconds": 3.76,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RileyData.lean",
+      "sha256": "33908a4f78b10f815e9d7eec7c19a96e7f0e8574853ebf9a04a9272c263a974b",
+      "exit_code": 0,
+      "seconds": 4.22,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RileyChecks.lean",
+      "sha256": "2a4ac06a39e4b0bb7bf5e232640d7919887c635330af19a4848c233b5c95e25d",
+      "exit_code": 0,
+      "seconds": 57.18,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Rabin.lean",
+      "sha256": "455f039ecc7c856f2ff74632f2514de18aff7f86e7b102b5761e896b02040837",
+      "exit_code": 0,
+      "seconds": 8.09,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Ore/Divisors.lean",
+      "sha256": "fef9ddbf93ad9912effed3593e7fd727d92dbd648025f1f52f85a8824b9c94fc",
+      "exit_code": 0,
+      "seconds": 5.93,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Ore/CertFp.lean",
+      "sha256": "02fefa51b6bbd51a23420f65d58d499970228c655ef27211c702be428058446f",
+      "exit_code": 0,
+      "seconds": 4.87,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K71F0.lean",
+      "sha256": "ac7803d6d0040daf389870d002114a155965697fd2e90933c81d07864952a84e",
+      "exit_code": 0,
+      "seconds": 3.66,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/SeparableCertificate.lean",
+      "sha256": "d83d3e61956852139cfdc5f8d90e9537e411f71c6776c8c787f80f9c7587c10f",
+      "exit_code": 0,
+      "seconds": 4.95,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K71.lean",
+      "sha256": "6dc0524b0d46468b1a5dca029f7d689b4f6fc479c8216c60eadee7eec8e47847",
+      "exit_code": 0,
+      "seconds": 5.05,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K72F0.lean",
+      "sha256": "c6007ecb84657e09f0c5ef7c267387925f568edcebab83885a43647859f7b04e",
+      "exit_code": 0,
+      "seconds": 4.64,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K72.lean",
+      "sha256": "8bd05718ef04ca64b3082bd79629a37642494740c68cddcaca42040ef4df9f64",
+      "exit_code": 0,
+      "seconds": 5.26,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K73F0.lean",
+      "sha256": "18c26483a760dbae92d5f3258ec18a2ebfacdfb317e840e70fddf39e7f3aba36",
+      "exit_code": 0,
+      "seconds": 5.55,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K73.lean",
+      "sha256": "5fc8ba47317c3986f132cfa2e7e84f9b8bf42c4a656ac66e66ca754466991fcd",
+      "exit_code": 0,
+      "seconds": 5.6,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K74F0.lean",
+      "sha256": "93cb808847e84fc526151cd6984b5582125dbc6c38211deca8f627df9d75877c",
+      "exit_code": 0,
+      "seconds": 3.38,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K74F1.lean",
+      "sha256": "72e813745b336e9295c9944760637bfceb0249bafb923954f2fc55887d6bae97",
+      "exit_code": 0,
+      "seconds": 3.63,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K74.lean",
+      "sha256": "350eae1ec6e25f630f6af12685d0c01a404926130bef47df3d7b58b14239eb14",
+      "exit_code": 0,
+      "seconds": 5.43,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K75F0.lean",
+      "sha256": "d63553e23e8ca4b5940c28faa2493332e7484e7347e1a7937ced1c6a57f7e291",
+      "exit_code": 0,
+      "seconds": 10.53,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K75.lean",
+      "sha256": "4680de9fcb574be23a4de57ed43430d64c8f2eeb161591c40bd5cf8028c01524",
+      "exit_code": 0,
+      "seconds": 5.37,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K76F0.lean",
+      "sha256": "48432c493d8d61e7b253eb5d657b555a3bbd825526d342997009b7892a6f241b",
+      "exit_code": 0,
+      "seconds": 24.76,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K76.lean",
+      "sha256": "d6d3f41c760422e8fb4f2f46183a81a8a06130ae6900b4d1a35153e8898d14c5",
+      "exit_code": 0,
+      "seconds": 5.63,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K77F0.lean",
+      "sha256": "89b96b5f350e4fc528f4daecad4ea1df9bf652e637a1833cdd05e27edbb062b3",
+      "exit_code": 0,
+      "seconds": 3.64,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K77F1.lean",
+      "sha256": "e431152a405df1c5bbbc70409c596addc78aab6937a405399d1f058d17ee5098",
+      "exit_code": 0,
+      "seconds": 5.35,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K77.lean",
+      "sha256": "9b1b6bc618b08eea5ba5a3b1f262b9fd8273ecf9baeca73f62ce78711830342f",
+      "exit_code": 0,
+      "seconds": 5.47,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K81F0.lean",
+      "sha256": "5a9eb637f730fad9ff41883ee4a6735a40053f6b6c7e25455e47f554cd5712ad",
+      "exit_code": 0,
+      "seconds": 7.67,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K81.lean",
+      "sha256": "24fe760cec82701d08bb10f0e6d31942d41a49f84a904ad0de183b23cd397fd8",
+      "exit_code": 0,
+      "seconds": 5.06,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K82F0.lean",
+      "sha256": "63ed1ef55c47cf83c1f6c489c8ddf98dfdec1e45f57f2b541607f1d35f55b7cd",
+      "exit_code": 0,
+      "seconds": 13.33,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K82.lean",
+      "sha256": "e1369fb6e99f73ede8160ec84b2826d579eb3c8188ff84e9bd84c38c2c356e86",
+      "exit_code": 0,
+      "seconds": 5.4,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K83F0.lean",
+      "sha256": "3305eb742523b59f88046ab029050bcc8c4c1439a91aede0204fd3c67f8ffd06",
+      "exit_code": 0,
+      "seconds": 10.94,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K83.lean",
+      "sha256": "467835b4d000339324034c2db9d4b0a48144cec465161fe024d5f34c3858ab96",
+      "exit_code": 0,
+      "seconds": 5.34,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K84F0.lean",
+      "sha256": "035d07ea164250676f4dbedd9af3390289ae4f0afaf349bc41333e041862b196",
+      "exit_code": 0,
+      "seconds": 18.89,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K84.lean",
+      "sha256": "8334cc125f6142afa9ff4977430eb9ab257dff1ea7109165034b319f0f9a38eb",
+      "exit_code": 0,
+      "seconds": 7.46,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K86F0.lean",
+      "sha256": "4fe1d128bcf5273feafb91c617d157537c7e596d8b4bd74e286ec85ba1be781a",
+      "exit_code": 0,
+      "seconds": 42.76,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K86.lean",
+      "sha256": "1691e3ffdec4e1a5733892d745d49ada73c7e12dd84dd56833d1f627fd0d512a",
+      "exit_code": 0,
+      "seconds": 6.17,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K87F0.lean",
+      "sha256": "c7ea67a339d0a193fe89c2d23f7cc333a34458fe3cbcee4072ad2783fed11d69",
+      "exit_code": 0,
+      "seconds": 52.42,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K87.lean",
+      "sha256": "e124a8aea5e12e93abf0e29c6f188f8bf666c9e943b78f3ccfb3fe80a37a96c1",
+      "exit_code": 0,
+      "seconds": 5.97,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K88F0.lean",
+      "sha256": "dc13f586f8b1fe9a686c7ec9334bd34961250dd6d8fc0288996a11baab0db64b",
+      "exit_code": 0,
+      "seconds": 51.67,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K88.lean",
+      "sha256": "2eebd1ce5429effa3abe0366e52334888deb4a3a667510b0d7ffa15b33183abc",
+      "exit_code": 0,
+      "seconds": 6.55,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K89F0.lean",
+      "sha256": "a33c9a7e151cd04abaaa660a0cfc42fe79efe1db29d5b202359dc87c30b39204",
+      "exit_code": 0,
+      "seconds": 74.41,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K89.lean",
+      "sha256": "f104efbde1f26e966dcf9e636940642daf2e971e98d8fc09786c36d5352de45f",
+      "exit_code": 0,
+      "seconds": 6.72,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K811F0.lean",
+      "sha256": "2aea8672a469554a4ee1ca68230b2506a0d91586c97fed4598df6e5d531c27ff",
+      "exit_code": 0,
+      "seconds": 3.33,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K811F1.lean",
+      "sha256": "6ddacc7e8c1d0d86c53a4e07a3c9db4fd17e6103b0d618fa01ad766f8e3db923",
+      "exit_code": 0,
+      "seconds": 19.86,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K811.lean",
+      "sha256": "e790f117f654c8aab0339e024944e7f1ea2287f27d950effea9df275247c7a6c",
+      "exit_code": 0,
+      "seconds": 6.12,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K812F0.lean",
+      "sha256": "4c0cfd43a012eec9f1db6a524f259d0e82a9c71f449abd780ae3f55345689e5c",
+      "exit_code": 0,
+      "seconds": 112.48,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K812.lean",
+      "sha256": "c86e02d8cecf9b7f5ab14cfd58e02021ec481662443cfd170c78eca637293798",
+      "exit_code": 0,
+      "seconds": 6.18,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K813F0.lean",
+      "sha256": "b606bc6ddbef7f39b34fb21ec8e71791fbbece401008d3275ebcb970c66dae2f",
+      "exit_code": 0,
+      "seconds": 101.0,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K813.lean",
+      "sha256": "2e30da0251a442c0dbafbc804a7c60bbee56748c2390968b7f2be77939d205cd",
+      "exit_code": 0,
+      "seconds": 7.07,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K814F0.lean",
+      "sha256": "c002ffb0a4995ee68e3461d7af02ebc8939560354f43ea4d2cec56e5816cb7ec",
+      "exit_code": 0,
+      "seconds": 100.4,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K814.lean",
+      "sha256": "cdee241a1f47d04bb6a112dc5cb52d67fec342a8475801854ca4e71e5cb31b52",
+      "exit_code": 0,
+      "seconds": 6.36,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/CompanionCertificate.lean",
+      "sha256": "d735e97c91d2ddd66a43a0d388ec31bf0471d0ff1c386809bdc605b0b127738a",
+      "exit_code": 0,
+      "seconds": 3.54,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K91F0.lean",
+      "sha256": "6172aa501fc7b06f129aa9f954de1947adb521dc7d75fcdb1f498fe706baeb82",
+      "exit_code": 0,
+      "seconds": 5.65,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K91F1.lean",
+      "sha256": "9394e046c48176cfd4c1c9c22de3c6ebcd22c27b55bc313fede52a2c9e8567d0",
+      "exit_code": 0,
+      "seconds": 4.37,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K91.lean",
+      "sha256": "534f09b62a6f2d1064a7b18065bd6090339a6c10c1a0ccbbdee626a9d1cce5ac",
+      "exit_code": 0,
+      "seconds": 4.95,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K92F0.lean",
+      "sha256": "6af9a79cb1fbfc74de3fdec57da467969135a5a53a901e1398492fa6f089cc20",
+      "exit_code": 0,
+      "seconds": 7.85,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K92.lean",
+      "sha256": "d988d666bfbf09ab1eae4631c15abb1b5c05a97162954eaacc28c618fc53889f",
+      "exit_code": 0,
+      "seconds": 5.5,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K93F0.lean",
+      "sha256": "6bb42bdb76c816f079657119bf5a0199fd04afb6e15900c3dca90e16feba44a5",
+      "exit_code": 0,
+      "seconds": 8.76,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K93.lean",
+      "sha256": "78a41630cf2d755a56fa18f266fcdff32a8e5cf8d72d7cddba70e71a6520c872",
+      "exit_code": 0,
+      "seconds": 5.62,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K94F0.lean",
+      "sha256": "54b74c9d394991a45da002d46cfcd3f49844b766b77dcf0a55a144b5e4ef78d2",
+      "exit_code": 0,
+      "seconds": 14.48,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K94.lean",
+      "sha256": "e4021e234471bdeb6b628e469f6a689d25ef1a05dae33ecbe74717db4167510b",
+      "exit_code": 0,
+      "seconds": 8.93,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K95F0.lean",
+      "sha256": "ba2ef746aabbb17d950d0164af9f75989cba728bfdd9b1a85431197a84aaa07b",
+      "exit_code": 0,
+      "seconds": 13.0,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K95.lean",
+      "sha256": "e4f04038c71265d113879567a8992ebf6d07dc9bc920ce203b20932c53d34623",
+      "exit_code": 0,
+      "seconds": 8.99,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K96F0.lean",
+      "sha256": "ca3796a1ee11be35f26a88cb9e9aae0cefea8e068723e77dbbcc1b5d3aad9db7",
+      "exit_code": 0,
+      "seconds": 3.45,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K96F1.lean",
+      "sha256": "8ea97cfaf6fe168f1031704535e24bfbea0d916bc77dd48a671f2be571ded195",
+      "exit_code": 0,
+      "seconds": 58.43,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K96.lean",
+      "sha256": "c0f4fcef2517604a2d190cc68cc25e6c3b90e024a6958cb357ea8327296eae2a",
+      "exit_code": 0,
+      "seconds": 6.66,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K97F0.lean",
+      "sha256": "0a3af593ba2092d95cf139407a16fc35d7ff86186f11666927ad3705dee2f545",
+      "exit_code": 0,
+      "seconds": 25.56,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K97.lean",
+      "sha256": "9f4cf1f0028d7914be7c25e235efb4cc29bfded9f59cb79365cc6960daeabf25",
+      "exit_code": 0,
+      "seconds": 6.45,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K98F0.lean",
+      "sha256": "d035d9e3c8896a490d2969fc685a37772f7b86c78f8edb393f2ac7ae762aaf4f",
+      "exit_code": 0,
+      "seconds": 212.18,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K98.lean",
+      "sha256": "04e7e68823ed0b897bc175b26b5bbce0401f8ae576088d454fed0651cd4b6ad8",
+      "exit_code": 0,
+      "seconds": 7.13,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K99F0.lean",
+      "sha256": "738a6dc0491a5d9a087f6d5f3123228c13390e94003fd2c483e7eff18dd3a17d",
+      "exit_code": 0,
+      "seconds": 67.42,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K99.lean",
+      "sha256": "0a6b5144a8140eb679178025050c932764976ca006e60e096b859c5a3bef1558",
+      "exit_code": 0,
+      "seconds": 5.93,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K910F0.lean",
+      "sha256": "63f0ed2997ab2f60e2135215580fbe30e1ff23b5a37ed5535f5cf01793a0457d",
+      "exit_code": 0,
+      "seconds": 6.18,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K910F1.lean",
+      "sha256": "7dd2e8b4db6a9e282ae438a5c71afaef47bb6e0f71a9da64c5e3dc478df57d4e",
+      "exit_code": 0,
+      "seconds": 30.12,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K910.lean",
+      "sha256": "1e04dea8da536fe02a2415de876d6adb8366747029fde812277a5f6c34c039c7",
+      "exit_code": 0,
+      "seconds": 5.79,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K911F0.lean",
+      "sha256": "a11357cef3265bdbb619bfa3da46d65042d7083cb451fc1e2eac4637bb726b55",
+      "exit_code": 0,
+      "seconds": 188.93,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K911.lean",
+      "sha256": "ab335424f00777c0ec6e91390fb801900df1569b3b003b27bb5db04e19bd30db",
+      "exit_code": 0,
+      "seconds": 5.83,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K912F0.lean",
+      "sha256": "3bec5441b756c6edd1f1e4d657f788ccbabc0a85af9de71609ef3404e2972af1",
+      "exit_code": 0,
+      "seconds": 225.37,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K912.lean",
+      "sha256": "7a3acfcc56724f4c36a537643339ee27828c1693b4f10eba7cf915b78a79e433",
+      "exit_code": 0,
+      "seconds": 6.42,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K913F0.lean",
+      "sha256": "9e2e266852dcba8fa90846e16dc09e62e9dbed6a098073364a0308b70855755e",
+      "exit_code": 0,
+      "seconds": 325.57,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K913.lean",
+      "sha256": "95e8d7ad8d345f717cb8d59309c3f927bd33a54ca6b56d2581c04920c9f26755",
+      "exit_code": 0,
+      "seconds": 6.42,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K914F0.lean",
+      "sha256": "835164e1f8995e598dcbad557358a89634bb403617dd443820f95fbf050a8ca3",
+      "exit_code": 0,
+      "seconds": 328.44,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K914.lean",
+      "sha256": "8633c272a549c5e0a21c2ad750c9d83ca261ac757434a34aeb3fea05066f2f5b",
+      "exit_code": 0,
+      "seconds": 6.78,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K915F0.lean",
+      "sha256": "fd05383e797b5759edae894615ae6d676d45388de9665870f7d80317e928426e",
+      "exit_code": 0,
+      "seconds": 494.07,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K915.lean",
+      "sha256": "3ef8d29f749af0aa28ccd86041651fce3fd89caa97d9df67a9d13b1a1dcce416",
+      "exit_code": 0,
+      "seconds": 9.9,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K917F0.lean",
+      "sha256": "bd58028e6d5b655d2f0344242f1ad205e48f740e0158a9a4d9243da080ddca7a",
+      "exit_code": 0,
+      "seconds": 10.78,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K917F1.lean",
+      "sha256": "aa339284ba39b89d166b76f3d4a90e71b27179ef51c6c5b45b0d27157cc42c49",
+      "exit_code": 0,
+      "seconds": 59.29,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K917.lean",
+      "sha256": "dee2f7279fe0b8be2178f7a861e1ecf90be7f14b114b33cedd3457818de8cab0",
+      "exit_code": 0,
+      "seconds": 17.29,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K918F0.lean",
+      "sha256": "338e7e88f52f1db0b9417a3c01af4c9f1c1264ed35d1ae7fc9842f05e42839c8",
+      "exit_code": 0,
+      "seconds": 535.78,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K918.lean",
+      "sha256": "fe84f6fea270a6b2e34e0843a6648a337a94cce82e5e90d85b7a53f0b59918e4",
+      "exit_code": 0,
+      "seconds": 45.05,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RabinQuotient.lean",
+      "sha256": "5199f855f2c649d1456f394cb0d797c5f25b61e83712e0ee903805bb1b564e7f",
+      "exit_code": 0,
+      "seconds": 3.37,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true
+    },
+    {
+      "source": "lean/JonesRec/Character/CoefficientCertificate.lean",
+      "sha256": "a01741075164f89200c896bd1ac91d4000184139c4585e04f1d1bf1b6fa143d9",
+      "exit_code": 0,
+      "seconds": 3.31,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K919F0.lean",
+      "sha256": "d12d093ba629ef62757c5c8222b0e0870bdfae327a6b832d08db85ace75587a0",
+      "exit_code": 0,
+      "seconds": 20.73,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K919.lean",
+      "sha256": "c3ea2ba1e8b25425a0218480afc82294b9caecfe4c659df90c02ee127bde35c4",
+      "exit_code": 0,
+      "seconds": 6.03,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K920F0.lean",
+      "sha256": "59c971988c6e3707e5543059d734b5f4ba7714d1054cc981b99bdc8ba7539613",
+      "exit_code": 0,
+      "seconds": 252.91,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K920.lean",
+      "sha256": "2174bb5de60061f4230fc1aac815e5636df0bb1bc268e626b5469aaf0f6225d8",
+      "exit_code": 0,
+      "seconds": 7.25,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K921F0.lean",
+      "sha256": "2f2b295237d405e5ec67d3975cc79d9b7f8b84f3e41bfcc8b0cf1c3e87ef6d80",
+      "exit_code": 0,
+      "seconds": 20.25,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K921.lean",
+      "sha256": "2c6239b4c1d5ba205d459cd1e986ce332d4fcc6e81129122c13d4c936a12500d",
+      "exit_code": 0,
+      "seconds": 8.46,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K923F0.lean",
+      "sha256": "60893d1a25ce475cfb1b678c6edd744afe910453fb3503583d155406a82bb6d9",
+      "exit_code": 0,
+      "seconds": 3.26,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K923F1.lean",
+      "sha256": "c7a64bdb0538f02a8efa303b9dd0d551f3fe0805c5a89419f39d70dda2c3e538",
+      "exit_code": 0,
+      "seconds": 4.68,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K923F2.lean",
+      "sha256": "df7d995ad7321607ee09e579a83456a85a9942612a7ece50a443aed6f3e9f84a",
+      "exit_code": 0,
+      "seconds": 141.04,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": false,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K923.lean",
+      "sha256": "4bdf31575a11265bd7aa55e3cef04fe32c56a1543002e80e7d412330dbee9083",
+      "exit_code": 0,
+      "seconds": 8.73,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K926F0.lean",
+      "sha256": "85dc76e9789b6f1cd107f10596c5651012af98d109d238708f325f69523442a6",
+      "exit_code": 0,
+      "seconds": 195.75,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K926.lean",
+      "sha256": "826a8d94a8b1cf7945fa9d258cb73e843615ebb196bd795b30e55aa75e048bf9",
+      "exit_code": 0,
+      "seconds": 8.32,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K927F0.lean",
+      "sha256": "cbb03c27c17e37992861b4d09bd484a1199998eea254c4fb95586ce1b21db28f",
+      "exit_code": 0,
+      "seconds": 36.8,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K927.lean",
+      "sha256": "57328f5cde7fdd8f50ef53e0b4e5c688c7c70fba75f8da3c32f37059a19b65ce",
+      "exit_code": 0,
+      "seconds": 8.74,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K931F0.lean",
+      "sha256": "974f4519b87a1d9e69368247724a5346dbd8b0cd2e9a0fe3c38c4e15a694dbf0",
+      "exit_code": 0,
+      "seconds": 6.69,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Factors/K931F1.lean",
+      "sha256": "8a8f4122570f6b6d81cd141df98559b62d4255bfec6a36dd6b8a6e95e4ad72d7",
+      "exit_code": 0,
+      "seconds": 86.59,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Separability/K931.lean",
+      "sha256": "60587223bd6b0c5833d1f7143a58e4a1a8e98e543bb7064fa065a7535a06b1cb",
+      "exit_code": 0,
+      "seconds": 9.74,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RileyCensus.lean",
+      "sha256": "f93ab4f2ae0f858c3fd884916b322a8033fdbf303d345496e18b3687207d7f78",
+      "exit_code": 0,
+      "seconds": 9.01,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true
+    },
+    {
+      "source": "lean/JonesRec/Character/RileyFamily.lean",
+      "sha256": "1f03830995c0bd8118f49bf58dba40d285f554a2da0596bcd8f84049a41f7519",
+      "exit_code": 0,
+      "seconds": 6.29,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RileySymmetry.lean",
+      "sha256": "1ba0cacb12526682dc148fe04a18590136ab0c495d7b68c6bb612b649d93a5a7",
+      "exit_code": 0,
+      "seconds": 8.02,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/TrefoilRewrite.lean",
+      "sha256": "2462721d59726a1542cd46376a1b9bcdc925d26288898e797b33081be9ff16a7",
+      "exit_code": 0,
+      "seconds": 6.47,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Presentations.lean",
+      "sha256": "7a0466b808da1f77159e9257fe6a38d8c5dc1f116ce560cda12165a87919df5e",
+      "exit_code": 0,
+      "seconds": 6.15,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RileyRepresentation.lean",
+      "sha256": "7a2b2e10656cfa1df5a38d37ae4897924bc6b6de008d19e0caca1c7f8849e930",
+      "exit_code": 0,
+      "seconds": 5.77,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RileyDegree.lean",
+      "sha256": "8f2058375321954d04ae5700b5acf8814dd67e654555a505d5b86b36ce71fdfe",
+      "exit_code": 0,
+      "seconds": 5.6,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RileyIrreducible.lean",
+      "sha256": "ca609824736eb68149f0cd86f8e09fd61c58fb1240b581f898b45bb9151122b1",
+      "exit_code": 0,
+      "seconds": 5.38,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/CensusGeometry.lean",
+      "sha256": "b9cd3cf7997380a999080711a7136aec85c9be37bda5f98f84dd89135c5bbffa",
+      "exit_code": 0,
+      "seconds": 5.01,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/CensusAlgebra.lean",
+      "sha256": "38673ba5e2eeb02811c35a3998718f88c9ad8f03eec9c961747e9f7c3086a46f",
+      "exit_code": 0,
+      "seconds": 3.68,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RileyFamilyRepresentation.lean",
+      "sha256": "fb39cd72e7d5cd2779fb72377998a510aa91a472c15196cc7bf94933e6b0713d",
+      "exit_code": 0,
+      "seconds": 5.02,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RepresentationIdeal.lean",
+      "sha256": "6e8a9522460d39bc082be7dfdebc0e69bcb6446b2343bc81b21ae55bdfb7a9f6",
+      "exit_code": 0,
+      "seconds": 5.92,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RepresentationEquivalence.lean",
+      "sha256": "0b60d51552872944647c9ea0dab73605024151d6ed39caf2c1caf5c272c56d1b",
+      "exit_code": 0,
+      "seconds": 5.19,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RepairFacts.lean",
+      "sha256": "fd930a022b6cd865b830948a316d3b969b2b17e1e543d63e4ee03eb13957210d",
+      "exit_code": 0,
+      "seconds": 6.3,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/NoTrefoil811.lean",
+      "sha256": "ec1d5514666c61a74bf2578e52a079b3f80ade5d786035077970305c0e7c5b6a",
+      "exit_code": 0,
+      "seconds": 6.38,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/MultiplicityCounterexample.lean",
+      "sha256": "839b5810814b7815dd27f57fb381fd0d86ff3eb6bd8323eb7278a3f4c8f58ca5",
+      "exit_code": 0,
+      "seconds": 5.65,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/FieldMultiplicity.lean",
+      "sha256": "cd9263b2b7b2b1d2c2965d356d3b82b5b920f335b68bc7cd3308356a7720d8ca",
+      "exit_code": 0,
+      "seconds": 3.88,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/CharacteristicFiltration.lean",
+      "sha256": "45d2d58bddd2bda74549cbc36b8f1b73b5a248840f89b319abb59e00a95d0e9c",
+      "exit_code": 0,
+      "seconds": 3.77,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prior_audit": "lean/validation/multiplicity-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/QuotientMultiplicity.lean",
+      "sha256": "ede7266ecd7ed846815773d00e1ecd6a8ee8316de269b636c7e4a8c44cff88b1",
+      "exit_code": 0,
+      "seconds": 5.22,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prior_audit": "lean/validation/multiplicity-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/QuotientResultant.lean",
+      "sha256": "48435ce710dd377975921ff8eb77a126e1e696ee929dd33e0b4742d514bb4ad8",
+      "exit_code": 0,
+      "seconds": 3.75,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prior_audit": "lean/validation/multiplicity-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/CyclicMultiplicity.lean",
+      "sha256": "943ab92310484d9ba334eee95e62da25d470be29ab9022d8557d2aba73857a10",
+      "exit_code": 0,
+      "seconds": 3.33,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prior_audit": "lean/validation/multiplicity-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/SpecializationExamples.lean",
+      "sha256": "031ea7581d3a1a568a29b2fc1a988909db518fab84aaafd28edcd1eff7e9412f",
+      "exit_code": 0,
+      "seconds": 3.66,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "prior_audit": "lean/validation/multiplicity-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/RegularSpecialization.lean",
+      "sha256": "5eec26505b0fe841017a62c6ace263d2f3b7b22b88f2375d1aa617a7e0bb067d",
+      "exit_code": 0,
+      "seconds": 3.42,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true
+    },
+    {
+      "source": "lean/JonesRec/Character/Quotients/K91.lean",
+      "sha256": "0b725545abf878b7b0429c0ad03ced8ac770c12a1b2e6cd520888e8d88cfb439",
+      "exit_code": 0,
+      "seconds": 5.3,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Quotients/K96.lean",
+      "sha256": "265b9baabccd602881fd43f44f8d8ab99f2099215efe619f727ed60c60165e8a",
+      "exit_code": 0,
+      "seconds": 11.38,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Quotients/K923.lean",
+      "sha256": "23868e1a606ef0ddb3ad8654acf8dec585405d1d6cccdde007a3996c82c1a9c4",
+      "exit_code": 0,
+      "seconds": 30.57,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/WirtingerQuotient.lean",
+      "sha256": "d26fc77b34c47b6358568985d5efd36431cf62588d9e5475f089f4b60f72de1d",
+      "exit_code": 0,
+      "seconds": 15.17,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Quotients/WirtingerK85.lean",
+      "sha256": "a0f1507653021c74ea14b38c15510c3da508a8520fb945cfb2620c1dd2c02e97",
+      "exit_code": 0,
+      "seconds": 7.28,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Quotients/WirtingerK810.lean",
+      "sha256": "47c089da621e087238788d81b4ec579135812b0dcdf11e3a0b1a469391eb9cd1",
+      "exit_code": 0,
+      "seconds": 6.23,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Quotients/WirtingerK819.lean",
+      "sha256": "07b83e916856650e05a1132db09383084c93078d28056d2ccd9a9cdf5fb8af71",
+      "exit_code": 0,
+      "seconds": 6.22,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/Quotients/WirtingerK820.lean",
+      "sha256": "0f258e1ee4b7aba9267e2d8ac5f28e47dd875722aa15424a529a5feddc1e3e71",
+      "exit_code": 0,
+      "seconds": 7.35,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/IntegralSmith.lean",
+      "sha256": "5073a090e45011fbe1bd4a5bc6107e6e66dac8cb6927afeedb2d2ca5a2a07da8",
+      "exit_code": 0,
+      "seconds": 6.53,
+      "printed_axioms": [],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/SmithCokernel.lean",
+      "sha256": "2e73264aeb09a89625aae6510c8b4ddfc502b6fea42c7ab76f551a8e9ce8f46f",
+      "exit_code": 0,
+      "seconds": 5.09,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedSmith/K85.lean",
+      "sha256": "d85cfe599f73b6603912820ddbd45c1b98e6f42b9ad5e23f87dd97700b034bda",
+      "exit_code": 0,
+      "seconds": 4.99,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedSmith/K810.lean",
+      "sha256": "66c3b8a86bf90e93080e0a66be2d08a1cbbc6ace9f86e2d2f1d6d61249574e52",
+      "exit_code": 0,
+      "seconds": 5.06,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedSmith/K815.lean",
+      "sha256": "94c5d7a9a46a25c2406d2054765baed8500729656c45b55a813992fd07260019",
+      "exit_code": 0,
+      "seconds": 8.55,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedSmith/K816.lean",
+      "sha256": "8f474e35cc5fa5fd559d619ca319bcdcaa51289eff17bcfda87997f45a43a2bb",
+      "exit_code": 0,
+      "seconds": 12.0,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedSmith/K817.lean",
+      "sha256": "0fa8e4eccdf63baa62544d3f6d074886921cba70f845b8fc6a20e099c456ee75",
+      "exit_code": 0,
+      "seconds": 5.35,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedSmith/K818.lean",
+      "sha256": "42701ea9ab78f3641b21c8444dce387b46c6eb2e965afb62d5fc5135f223cbe4",
+      "exit_code": 0,
+      "seconds": 5.24,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedGroups.lean",
+      "sha256": "eddc01c07da283183b5234b7d25880e6a23c573289d1b5b214f64088edf9d25e",
+      "exit_code": 0,
+      "seconds": 4.88,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedSmith/K819.lean",
+      "sha256": "9a1c7ecf371479842bd4afa0fbe8b63b8d051e7cbc5f786c77abe458798618d3",
+      "exit_code": 0,
+      "seconds": 5.03,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedSmith/K820.lean",
+      "sha256": "7dc62d13d5b2a520f5a013b83d5926acf79bfea9d99f0b6f8ca0a72895747741",
+      "exit_code": 0,
+      "seconds": 6.75,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character/BranchedSmith/K821.lean",
+      "sha256": "616d2b69cbc27a125dc78f4b963c1e5173b1404d5f11b7b070f1019df6f1affc",
+      "exit_code": 0,
+      "seconds": 9.81,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "repository_elaboration_options": true,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    {
+      "source": "lean/JonesRec/Character.lean",
+      "sha256": "8ca1d8a5939f0beffdaa7aaf8b50d5fa6628430178165728f87dd07e699c26ad",
+      "exit_code": 0,
+      "seconds": 3.18,
+      "printed_axioms": [],
+      "repository_elaboration_options": true
+    },
+    {
+      "source": "lean/JonesRec.lean",
+      "sha256": "f50d15e38450f59760488a3038f7ae8a7e3995563663e9840205e968dd30c18f",
+      "exit_code": 0,
+      "seconds": 3.73,
+      "printed_axioms": [],
+      "repository_elaboration_options": true
+    }
+  ],
+  "tests": {
+    "unchanged_regressions": {
+      "count": 22,
+      "prior_audit": "lean/validation/newplan-2026-10-08.json"
+    },
+    "quotient_certificates": {
+      "command": "sage -python aj/test_riley_quotient_lean.py",
+      "outcomes": [
+        "good: kernel accepted",
+        "wrong_remainder: kernel rejected",
+        "wrong_modulus: kernel rejected",
+        "wrong_identity: kernel rejected"
+      ],
+      "source_sha256": "5af0118aa599b9aabcbf466f3c9c2a08654a559cb3b5847a2b06472a0a6f646e"
+    },
+    "factor_regeneration": {
+      "count": 53,
+      "method": "For each census factor, call riley_factors.emit with companion selected from the stored import; compare the exact generated source.",
+      "checks": [
+        {
+          "source": "lean/JonesRec/Character/Factors/K71F0.lean",
+          "sha256": "ac7803d6d0040daf389870d002114a155965697fd2e90933c81d07864952a84e"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K72F0.lean",
+          "sha256": "c6007ecb84657e09f0c5ef7c267387925f568edcebab83885a43647859f7b04e"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K73F0.lean",
+          "sha256": "18c26483a760dbae92d5f3258ec18a2ebfacdfb317e840e70fddf39e7f3aba36"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K74F0.lean",
+          "sha256": "93cb808847e84fc526151cd6984b5582125dbc6c38211deca8f627df9d75877c"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K74F1.lean",
+          "sha256": "72e813745b336e9295c9944760637bfceb0249bafb923954f2fc55887d6bae97"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K75F0.lean",
+          "sha256": "d63553e23e8ca4b5940c28faa2493332e7484e7347e1a7937ced1c6a57f7e291"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K76F0.lean",
+          "sha256": "48432c493d8d61e7b253eb5d657b555a3bbd825526d342997009b7892a6f241b"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K77F0.lean",
+          "sha256": "89b96b5f350e4fc528f4daecad4ea1df9bf652e637a1833cdd05e27edbb062b3"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K77F1.lean",
+          "sha256": "e431152a405df1c5bbbc70409c596addc78aab6937a405399d1f058d17ee5098"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K81F0.lean",
+          "sha256": "5a9eb637f730fad9ff41883ee4a6735a40053f6b6c7e25455e47f554cd5712ad"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K82F0.lean",
+          "sha256": "63ed1ef55c47cf83c1f6c489c8ddf98dfdec1e45f57f2b541607f1d35f55b7cd"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K83F0.lean",
+          "sha256": "3305eb742523b59f88046ab029050bcc8c4c1439a91aede0204fd3c67f8ffd06"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K84F0.lean",
+          "sha256": "035d07ea164250676f4dbedd9af3390289ae4f0afaf349bc41333e041862b196"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K86F0.lean",
+          "sha256": "4fe1d128bcf5273feafb91c617d157537c7e596d8b4bd74e286ec85ba1be781a"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K87F0.lean",
+          "sha256": "c7ea67a339d0a193fe89c2d23f7cc333a34458fe3cbcee4072ad2783fed11d69"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K88F0.lean",
+          "sha256": "dc13f586f8b1fe9a686c7ec9334bd34961250dd6d8fc0288996a11baab0db64b"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K89F0.lean",
+          "sha256": "a33c9a7e151cd04abaaa660a0cfc42fe79efe1db29d5b202359dc87c30b39204"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K811F0.lean",
+          "sha256": "2aea8672a469554a4ee1ca68230b2506a0d91586c97fed4598df6e5d531c27ff"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K811F1.lean",
+          "sha256": "6ddacc7e8c1d0d86c53a4e07a3c9db4fd17e6103b0d618fa01ad766f8e3db923"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K812F0.lean",
+          "sha256": "4c0cfd43a012eec9f1db6a524f259d0e82a9c71f449abd780ae3f55345689e5c"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K813F0.lean",
+          "sha256": "b606bc6ddbef7f39b34fb21ec8e71791fbbece401008d3275ebcb970c66dae2f"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K814F0.lean",
+          "sha256": "c002ffb0a4995ee68e3461d7af02ebc8939560354f43ea4d2cec56e5816cb7ec"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K91F0.lean",
+          "sha256": "6172aa501fc7b06f129aa9f954de1947adb521dc7d75fcdb1f498fe706baeb82"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K91F1.lean",
+          "sha256": "9394e046c48176cfd4c1c9c22de3c6ebcd22c27b55bc313fede52a2c9e8567d0"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K92F0.lean",
+          "sha256": "6af9a79cb1fbfc74de3fdec57da467969135a5a53a901e1398492fa6f089cc20"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K93F0.lean",
+          "sha256": "6bb42bdb76c816f079657119bf5a0199fd04afb6e15900c3dca90e16feba44a5"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K94F0.lean",
+          "sha256": "54b74c9d394991a45da002d46cfcd3f49844b766b77dcf0a55a144b5e4ef78d2"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K95F0.lean",
+          "sha256": "ba2ef746aabbb17d950d0164af9f75989cba728bfdd9b1a85431197a84aaa07b"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K96F0.lean",
+          "sha256": "ca3796a1ee11be35f26a88cb9e9aae0cefea8e068723e77dbbcc1b5d3aad9db7"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K96F1.lean",
+          "sha256": "8ea97cfaf6fe168f1031704535e24bfbea0d916bc77dd48a671f2be571ded195"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K97F0.lean",
+          "sha256": "0a3af593ba2092d95cf139407a16fc35d7ff86186f11666927ad3705dee2f545"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K98F0.lean",
+          "sha256": "d035d9e3c8896a490d2969fc685a37772f7b86c78f8edb393f2ac7ae762aaf4f"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K99F0.lean",
+          "sha256": "738a6dc0491a5d9a087f6d5f3123228c13390e94003fd2c483e7eff18dd3a17d"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K910F0.lean",
+          "sha256": "63f0ed2997ab2f60e2135215580fbe30e1ff23b5a37ed5535f5cf01793a0457d"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K910F1.lean",
+          "sha256": "7dd2e8b4db6a9e282ae438a5c71afaef47bb6e0f71a9da64c5e3dc478df57d4e"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K911F0.lean",
+          "sha256": "a11357cef3265bdbb619bfa3da46d65042d7083cb451fc1e2eac4637bb726b55"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K912F0.lean",
+          "sha256": "3bec5441b756c6edd1f1e4d657f788ccbabc0a85af9de71609ef3404e2972af1"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K913F0.lean",
+          "sha256": "9e2e266852dcba8fa90846e16dc09e62e9dbed6a098073364a0308b70855755e"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K914F0.lean",
+          "sha256": "835164e1f8995e598dcbad557358a89634bb403617dd443820f95fbf050a8ca3"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K915F0.lean",
+          "sha256": "fd05383e797b5759edae894615ae6d676d45388de9665870f7d80317e928426e"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K917F0.lean",
+          "sha256": "bd58028e6d5b655d2f0344242f1ad205e48f740e0158a9a4d9243da080ddca7a"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K917F1.lean",
+          "sha256": "aa339284ba39b89d166b76f3d4a90e71b27179ef51c6c5b45b0d27157cc42c49"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K918F0.lean",
+          "sha256": "338e7e88f52f1db0b9417a3c01af4c9f1c1264ed35d1ae7fc9842f05e42839c8"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K919F0.lean",
+          "sha256": "d12d093ba629ef62757c5c8222b0e0870bdfae327a6b832d08db85ace75587a0"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K920F0.lean",
+          "sha256": "59c971988c6e3707e5543059d734b5f4ba7714d1054cc981b99bdc8ba7539613"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K921F0.lean",
+          "sha256": "2f2b295237d405e5ec67d3975cc79d9b7f8b84f3e41bfcc8b0cf1c3e87ef6d80"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K923F0.lean",
+          "sha256": "60893d1a25ce475cfb1b678c6edd744afe910453fb3503583d155406a82bb6d9"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K923F1.lean",
+          "sha256": "c7a64bdb0538f02a8efa303b9dd0d551f3fe0805c5a89419f39d70dda2c3e538"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K923F2.lean",
+          "sha256": "df7d995ad7321607ee09e579a83456a85a9942612a7ece50a443aed6f3e9f84a"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K926F0.lean",
+          "sha256": "85dc76e9789b6f1cd107f10596c5651012af98d109d238708f325f69523442a6"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K927F0.lean",
+          "sha256": "cbb03c27c17e37992861b4d09bd484a1199998eea254c4fb95586ce1b21db28f"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K931F0.lean",
+          "sha256": "974f4519b87a1d9e69368247724a5346dbd8b0cd2e9a0fe3c38c4e15a694dbf0"
+        },
+        {
+          "source": "lean/JonesRec/Character/Factors/K931F1.lean",
+          "sha256": "8a8f4122570f6b6d81cd141df98559b62d4255bfec6a36dd6b8a6e95e4ad72d7"
+        }
+      ]
+    }
+  },
+  "scope_limits": [
+    "KnotInfo/Sage knot labels, diagram data and their topological identifications remain external inputs.",
+    "The full parabolic census is checked; no full character quotient, absolute component classification or peripheral map is inferred.",
+    "The finite-algebra multiplicity and resultant formulas and regular companion specialization criterion are proved, but no specialized Jones-module identification or general ORS theorem is supplied.",
+    "No all-index annihilation, minimality or AJ claim for the stored 8_11 operator."
+  ]
+}

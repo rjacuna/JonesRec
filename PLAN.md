@@ -258,7 +258,10 @@ cover identification are external to this algebraic formalization.
    proves the companion characteristic-polynomial identity over any field;
    this permits small-prime certificates without LU interpolation. The
    second generator command below selects that method for the remaining
-   nine-crossing factors. See the execution report for
+   nine-crossing factors. For 9_19, 9_21 and 9_27 the generator now uses
+   `RabinQuotient.lean`: Frobenius identities in the polynomial quotient,
+   verified by `CoefficientCertificate.lean` using integer coefficient
+   lists. This avoids the expensive concrete matrix products. See the execution report for
    the exact set of completed kernel checks.
 5. `RileyFamily.lean` defines the Laurent eigenvalue family and proves its
    parabolic specialization. `RileySymmetry.lean` proves the symmetry and
@@ -349,6 +352,7 @@ variable-coefficient recurrences, cannot fill that gap.
     sage -python lean/gen/riley_checks.py
     sage -python lean/gen/riley_factors.py --all
     sage -python lean/gen/riley_factors.py --companion --knots 9_1 9_2 9_3 9_4 9_5 9_7 9_8 9_9 9_18 9_19 9_20 9_21 9_26 9_27 9_31
+    sage -python aj/test_riley_quotient_lean.py
     sage -python lean/gen/riley_separable.py
     sage -python lean/gen/trefoil_quotients.py
     sage -python lean/gen/wirtinger_quotients.py
@@ -462,3 +466,34 @@ theorem and the external topology remain open.
 AJ argument: there is no K-algebra map from all of K(q) to K, and a polynomial
 matrix family can keep its characteristic polynomial while its minimal degree
 drops from two to one. The latter requires no pole in its entries.
+
+`RegularSpecialization.lean` constructs the positive counterpart: evaluation
+on the localization at polynomial denominators nonzero at the chosen point.
+Characteristic polynomials commute with this evaluation. A monic companion
+matrix over that regular model retains its defining polynomial as both
+characteristic and minimal polynomial after specialization, including when
+it has repeated factors. No Jones-module identification is assumed or proved.
+
+**Completed validation after continuation.** All 53 irreducibility
+certificates, all 43 assembled census rows, `JonesRec.Character` and the
+repository entry point now compile. The combined source-hash audit covers
+152 of 152 targets (151 Character dependencies and the repository entry
+point), with no remaining unverified target in this set. It retains the
+unchanged checks from the historical audit and adds every new or changed
+source. See
+[`lean/validation/continued-2026-10-08.json`](lean/validation/continued-2026-10-08.json).
+This is direct Lean compilation using cached dependencies, not a fresh full
+`lake build` of the repository.
+
+All 53 factor sources regenerate exactly. The new quotient-certificate
+test accepts its valid example and rejects three independent corruptions:
+the remainder, modulus and integer multiplication identity. The 22 earlier
+regression checks remain recorded in the historical audit. No new check
+relies on `sorryAx`, native-decision trust or additional axioms.
+
+The remaining obligations are mathematical, not unfinished factor checks:
+full character quotients and absolute components, specified peripheral
+maps and their degrees, general ORS, the external topological
+identifications, and all-index annihilation/minimality for the stored 8_11
+operator. The generic regular-specialization theorem does not establish
+the missing knot-module identification or an AJ statement.

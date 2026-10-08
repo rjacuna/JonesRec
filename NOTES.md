@@ -585,6 +585,9 @@ identification with the actual Jones module remain separate obligations.
 that formula over any field, including the exponent from primary length
 and the field-map degree. `CyclicMultiplicity.lean` proves the additional
 generation criterion needed for equality with the minimal polynomial.
+`RegularSpecialization.lean` constructs evaluation on a specified regular
+localization and proves that companion form there suffices to preserve
+equality of characteristic and minimal polynomials after specialization.
 These commutative-algebra results do not discharge the knot-module obligations.
 
 ## 12. Reduction machine and sequence-index notation (2026-10-01)
