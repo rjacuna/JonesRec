@@ -3,9 +3,12 @@
 The failure mode this fixes: an extraction that returned a worse operator than one already found silently replaced it.
 Here nothing is ever updated or deleted -- the triggers below make UPDATE and DELETE raise, so the guarantee lives in
 the storage layer rather than in the calling code -- and every extraction is a new immutable revision.  Which revision
-is the current answer is a read-time decision: `best` prefers a certified one, then the smallest order (the
+is the current answer is a read-time decision: `best` prefers a window-validated one, then the smallest order (the
 mathematical goal for an annihilator), then the fewest monomials, then the most recent.  A later, worse revision is
 therefore recorded in full but cannot hide a better earlier one.
+
+The legacy ``valid`` flag is producer validation, typically finite-window
+agreement. It does not certify all-index annihilation or minimum order.
 
     from opstore import OpStore
     st = OpStore(); st.put('6_3', 'A', u, valid=True, info={...}, source='qholo ahat')
@@ -59,7 +62,7 @@ class OpStore:
                                " VALUES (?,?,?,?,?,?,?,?,?,?)", row).lastrowid
 
     def best(self, knot, kind):
-        """The current answer: certified first, then minimal order, then fewest monomials, then most recent."""
+        """Prefer producer validation, then lowest stored order, fewest monomials, most recent."""
         with self._con() as con:
             r = con.execute("SELECT * FROM ops WHERE knot=? AND kind=? ORDER BY valid DESC, ord ASC, terms ASC, id DESC"
                             " LIMIT 1", (knot, kind)).fetchone()
@@ -102,5 +105,5 @@ if __name__ == '__main__':
                 r['id'], r['knot'], r['kind'], r['ord'], r['deg'], r['terms'], r['valid'], r['source']))
     else:
         for r in st.summary():
-            print("%-5s %-2s %d revision(s), best order %d, fewest %d terms, %d certified" % (
+            print("%-5s %-2s %d revision(s), best stored order %d, fewest %d terms, %d producer-validated" % (
                 r['knot'], r['kind'], r['n'], r['best_ord'], r['fewest'], r['certified'] or 0))

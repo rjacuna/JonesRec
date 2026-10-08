@@ -1,4 +1,5 @@
 import JonesRec.QuantumInteger
+import JonesRec.Character
 import JonesRec.SixJ
 import JonesRec.KauffmanLins
 import JonesRec.BlockedElimination

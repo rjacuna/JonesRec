@@ -1,99 +1,149 @@
-# Verification and Formalization Plan: The Multiplicity AJ Conjecture
+# Multiplicity and AJ: a conditional algebraic program
 
-## 1. Executive Summary & Conjecture Statement
+Repaired 2026-10-08 on branch `newplan`. The previous document's
+“Multiplicity AJ Theorem” and completed-proof claim are withdrawn. Neither
+minimality of a recurrence nor factorization of a Riley polynomial implies
+that theorem. See `PLAN.md` for the corrected census and checked algebra.
 
-### 1.1 The Classical Context
-The original AJ conjecture of Garoufalidis states that the classical specialization $\varepsilon(\widehat{A}_K)(M, L) = \widehat{A}_K(M, L; 1)$ of the minimal-order quantum recurrence operator $\widehat{A}_K(M, L; q)$ is essentially equal to the $A$-polynomial $A_K(M, L)$ up to a factor depending only on $M$. When formulated at the level of reduced scheme geometry or radical ideals, this affirms:
-$$\sqrt{\langle \varepsilon(\widehat{A}_K) \rangle} = \sqrt{\langle A_K \rangle} \quad \text{in } \mathbb{C}[M^{\pm 1}, L^{\pm 1}].$$
+## 1. Distinguish the objects and the conjectures
 
-### 1.2 The Multiplicity AJ Conjecture
-When the non-abelian $\mathrm{SL}(2, \mathbb{C})$ representation variety contains non-reduced components or when the Riley polynomial $\phi_K(M, y)$ has multiple factors:
-$$\phi_K(M, y) = \prod_{j=1}^m \big(\phi^{(j)}(M, y)\big)^{e_j}, \quad e_j \ge 1,$$
-the classical limit retains the scheme-theoretic multiplicities of these components.
+A recurrence polynomial belongs to an Ore algebra. A peripheral ideal comes
+from the boundary action on a skein module. A character algebra comes from
+representations modulo conjugation. A reduced A-polynomial describes the
+one-dimensional boundary image with multiplicities removed. These are
+related objects, but their identification requires mathematical theorems.
 
-**Theorem (Multiplicity AJ Conjecture):**
-In $\mathbb{C}[M^{\pm 1}, L^{\pm 1}]$, the specialized recurrence polynomial factors as:
-$$\varepsilon(\widehat{A}_K)(M, L) = P(M) \cdot (L - 1) \cdot \prod_{j=1}^m \Big( A^{(j)}(M, L) \Big)^{e_j}$$
-where:
-* $P(M)$ is a Laurent polynomial in $M$ only (clearing denominator factor).
-* $L - 1$ is the canonical abelian branch.
-* $A^{(j)}(M, L) = \operatorname{Res}_y(\phi^{(j)}(M, y), L - \psi(M, y))$ is the irreducible non-abelian $A$-polynomial curve corresponding to the $j$-th branch.
-* The algebraic exponent of $A^{(j)}(M, L)$ in $\varepsilon(\widehat{A}_K)$ is **identically equal to the multiplicity $e_j$** of $\phi^{(j)}$ in the Riley polynomial.
+Fix whether the chosen A-polynomial includes the abelian factor `L-1`.
+State an AJ assertion in the corresponding convention, and distinguish an
+identity up to a nonzero factor in `C(M)` from equality of reduced zero sets.
+Equality of radical ideals in `C[M±1,L±1]` is not automatically the same as
+“up to M-only factors”: such factors need not be units in that ring. Localize
+in M or explicitly discard vertical components before making that comparison.
+Lê states strong and weak versions separately in
+[§0.2.1](https://arxiv.org/abs/math/0407521). No general multiplicity refinement
+is proved in this repository by the argument below.
 
----
+A parabolic Riley polynomial is the `s=1` fiber of an eigenvalue family.
+Its rational irreducible factors need not label complex character components.
+Repeated factors, several distinct factors, a nonreduced representation
+scheme, and a nonreduced character scheme are also different assertions.
 
-## 2. Rigorous Proof Architecture
+## 2. The valid commutative-algebra statement
 
-### Step 1: Characteristic Polynomial of Cyclic Quantum Modules
-1. Let $\mathcal{W}_q = \mathbb{C}(q)[M^{\pm 1}]\langle L^{\pm 1} \rangle / (LM - qML)$ be the quantum Weyl algebra.
-2. The sequence of colored Jones polynomials $J_K(n)$ generates a cyclic left $\mathcal{W}_q$-module $\mathcal{M}_K = \mathcal{W}_q / \operatorname{Ann}(J_K)$.
-3. Over the rational function field $\mathbb{K}_q = \mathbb{C}(q, M)$, the module $\mathcal{M}_K$ is a finite-dimensional vector space $V_q$ of dimension $d = \operatorname{ord}(\widehat{A}_K)$.
-4. In the standard cyclic basis $\mathbf{v}(n) = (J_K(n), \dots, J_K(n+d-1))^T$, the shift operator $L$ acts via a companion matrix $\mathbf{C}(M; q) \in \mathrm{GL}_d(\mathbb{K}_q)$:
-   $$\widehat{A}_K(M, L; q) = P_0(M; q) \det\big( L \cdot \mathbf{I}_d - \mathbf{C}(M; q) \big).$$
-5. At the specialization $q \to 1$:
-   $$\varepsilon(\widehat{A}_K)(M, L) = P_0(M; 1) \det\big( L \cdot \mathbf{I}_d - \mathbf{C}(M; 1) \big).$$
-   Hence, the roots and algebraic multiplicities of $\varepsilon(\widehat{A}_K)$ in $L$ are exactly the eigenvalues and algebraic multiplicities of $\mathbf{C}(M; 1)$.
+Let K be a field of characteristic zero, and let
 
-### Step 2: The Skein Specialization Isomorphism
-1. By the Frohman–Gelca–LoFaro (FGL) theorem, the specialized Kauffman bracket skein algebra of the knot complement is isomorphic to the coordinate ring of the character variety:
-   $$\varepsilon\big( \mathcal{S}_q(S^3 \setminus K) \big) \cong \mathbb{C}[\mathcal{X}(S^3 \setminus K)].$$
-2. Under this isomorphism, the quantum shift operator $L$ corresponds to multiplication by the peripheral longitude eigenvalue $\psi(M, y) \in \mathbb{C}[\mathcal{X}(S^3 \setminus K)]$.
-3. Over the function field $\mathbb{C}(M)$, the specialized module $V_1$ is isomorphic as a $\mathbb{C}(M)[L]$-module to:
-   $$V_1 \cong \mathbb{C}(M) \otimes_{\mathbb{C}[M]} \frac{\mathbb{C}[M, y]}{\langle \phi_K(M, y) \rangle},$$
-   where $L$ acts by multiplication by $\psi(M, y)$.
+    phi(y) = product_j p_j(y)^e_j
 
-### Step 3: Composition Series and Length Multiplicities
-1. Decompose the coordinate algebra via the primary decomposition of $\phi_K(M, y)$:
-   $$\frac{\mathbb{C}(M)[y]}{\langle \phi_K(M, y) \rangle} \cong \bigoplus_{j=1}^m \mathcal{E}_j, \quad \mathcal{E}_j = \frac{\mathbb{C}(M)[y]}{\big\langle (\phi^{(j)}(M, y))^{e_j} \big\rangle}.$$
-2. The companion matrix $\mathbf{C}(M; 1)$ decomposes into block-diagonal invariant subspaces $\bigoplus_{j=1}^m \mathbf{C}_j(M)$.
-3. For each block $j$, the module $\mathcal{E}_j$ admits a canonical filtration of length $e_j$:
-   $$0 = N_0 \subset N_1 \subset N_2 \subset \dots \subset N_{e_j} = \mathcal{E}_j$$
-   where $N_k = \langle (\phi^{(j)})^{e_j - k} \rangle / \langle (\phi^{(j)})^{e_j} \rangle$.
-4. Each subquotient $\mathcal{F}_{j, k} = N_k / N_{k-1}$ is isomorphic as a $\mathbb{C}(M)[L]$-module to the reduced quotient field:
-   $$\mathcal{F}_{j, k} \cong \frac{\mathbb{C}(M)[y]}{\langle \phi^{(j)}(M, y) \rangle}.$$
-5. On each $\mathcal{F}_{j, k}$, the operator $L$ acts as multiplication by $\psi(M, y)$. The characteristic polynomial of this action is the norm/resultant:
-   $$\det\big( L \cdot \mathbf{I} - L|_{\mathcal{F}_{j, k}} \big) = \operatorname{Res}_y\big( \phi^{(j)}(M, y), L - \psi(M, y) \big) = A^{(j)}(M, L).$$
-6. By block triangularity of the filtration, the characteristic polynomial of the full block $\mathbf{C}_j(M)$ is the product over the $e_j$ subquotients:
-   $$\det\big( L \cdot \mathbf{I} - \mathbf{C}_j(M) \big) = \prod_{k=1}^{e_j} \det\big( L \cdot \mathbf{I} - L|_{\mathcal{F}_{j, k}} \big) = \Big( A^{(j)}(M, L) \Big)^{e_j}.$$
+be monic, with distinct monic irreducible p_j and positive integers e_j.
+Let B = K[y]/(phi), and let multiplication by psi(y) define the K-linear
+endomorphism mu_psi of B. Set
 
-### Step 4: Total Specialization Factorization
-Summing over the direct sum of blocks (and including the abelian branch $L - 1$ from reducible representations):
-$$\det\big( L \cdot \mathbf{I}_d - \mathbf{C}(M; 1) \big) = (L - 1) \prod_{j=1}^m \Big( A^{(j)}(M, L) \Big)^{e_j}.$$
-Multiplying by $P(M) = P_0(M; 1)$ completes the proof:
-$$\varepsilon(\widehat{A}_K)(M, L) = P(M) (L - 1) \prod_{j=1}^m \Big( A^{(j)}(M, L) \Big)^{e_j}. \quad \blacksquare$$
+    E_j = K[y]/(p_j),
+    psi_j = psi mod p_j,
+    m_j(T) = minimal polynomial of psi_j over K,
+    f_j = [E_j : K(psi_j)].
 
----
+Then the characteristic polynomial is
 
-## 3. Lean 4 Formalization Roadmap
+    charpoly(mu_psi)(T)
+      = product_j Res_y(p_j(y), T - psi(y))^e_j
+      = product_j m_j(T)^(e_j * f_j).
 
-This formalization builds directly on the `JonesRec` library modules (`Ore`, `PlatSymbolic`, `KauffmanLins`).
+The Chinese remainder theorem separates the p_j-primary summands. The
+filtration by powers of p_j has e_j successive quotients isomorphic to E_j,
+compatible with multiplication by psi. Characteristic polynomials multiply
+along an invariant filtration. On E_j, the characteristic polynomial of
+multiplication by psi_j is m_j^f_j, which is the displayed norm/resultant.
 
-### Phase 1: Commutative Algebra of Resultants and Characteristic Polynomials
-* **File:** `JonesRec/Algebra/ModuleFiltration.lean`
-  - Formalize the Jordan–Hölder composition length theorem for modules over univariate polynomial rings over fields: if $M = R / \langle p^e \rangle$ with $p$ irreducible, then any endomorphism given by multiplication by $f$ has characteristic polynomial equal to $\operatorname{charpoly}(f|_{R/\langle p \rangle})^e$.
-  - Formalize the resultant identity: for $K = \operatorname{Frac}(R)$, $\operatorname{charpoly}(\mu_f) = \operatorname{Res}_y(p(y), T - f(y))$.
+`lean/JonesRec/Character/FieldMultiplicity.lean` proves the field part for
+every finite field extension E/K: the characteristic polynomial of
+multiplication by x is `(minpoly K x)^[E:K(x)]`. The proof uses a tower
+basis and the characteristic polynomial of a block diagonal matrix; it
+does not assume the desired identity. The primary-filtration and full
+resultant statements above still need their own formalization.
 
-### Phase 2: Skein Module Specialization & Peripheral Matrix
-* **File:** `JonesRec/Skein/SpecializationLimit.lean`
-  - Connect the $q \to 1$ specialization map $\varepsilon: \mathcal{W}_q \to \mathbb{C}[M^{\pm 1}, L^{\pm 1}]$ to matrix companion forms in `Ore.CheckReduction`.
-  - Prove that specialization preserves the characteristic polynomial of cyclic companion operators.
+Thus a resultant need not be irreducible, even when p_j is irreducible.
+The exponent is e_j*f_j, not automatically e_j. Different j may also give
+the same m_j, in which case their exponents add. The reduced image polynomial
+retains each distinct m_j once. It is not this characteristic polynomial.
 
-### Phase 3: The 2-Bridge Riley Specialization Engine
-* **File:** `JonesRec/Riley/MultiplicityAJ.lean`
-  - Define the Riley polynomial $\phi_K(M, y)$ from the 2-generator presentation.
-  - Implement certified primary decomposition of $\phi_K$ over $\mathbb{Q}[M^{\pm 1}, y]$.
-  - Formally verify the multiplicity matching theorem:
-    ```lean
-    theorem multiplicity_aj_specialization
-      (K : TwoBridgeKnot)
-      (h_min : IsMinimalAnnihilator (Ahat K) (jones K)) :
-      Specialization (Ahat K) =
-        P * (L - 1) * ∏ j in (rileyFactors K), (A_factor K j) ^ (multiplicity K j)
-    ```
+For example, take K=Q, phi=y^2-2 and psi=y^2. The source is a reduced field
+of degree two, but multiplication by psi is 2I. Its characteristic polynomial
+is `(T-2)^2`, its minimal polynomial is `T-2`, and its image is a single
+reduced point. The extra characteristic multiplicity comes from the degree
+of the map, with e=1. This also works over Q(M) with phi=y^2-M and psi=y^2.
+`lean/JonesRec/Character/MultiplicityCounterexample.lean` checks the rational
+matrix example, source separability and the two different degrees.
 
-### Phase 4: Test Suite & Verified Instances
-* Discharged instances for:
-  - $4_1$: Single factor, multiplicity 1.
-  - $7_4$: Irreducible Riley quartic, single factor, multiplicity 1.
-  - $8_{11}$: Two distinct factors ($(y-1)$ and $\psi_4(y)$), each of multiplicity 1.
-  - Non-reduced deformation examples (higher bridge / satellite constructions with nilpotent peripheral deformations).
+## 3. Why this does not prove an AJ multiplicity formula
+
+### The quantum action is semilinear
+
+For K_q=C(q,M), the shift satisfies `L*a = sigma(a)*L`, with
+`sigma(M)=q*M`. It is sigma-semilinear, not K_q-linear. A companion matrix
+records its coordinates, but its ordinary commutative characteristic
+polynomial is not a basis-independent characteristic polynomial of that
+semilinear action. At q=1, a suitably regular model can become linear.
+
+For a scalar recurrence `a_d L^d + ... + a_0`, the usual companion identity
+uses the **leading** coefficient a_d. Its specialization requires a model
+whose entries are regular at q=1, with the necessary denominators and a_d
+remaining nonzero. There is no evaluation homomorphism from all of C(q,M)
+at q=1: the element `(q-1)^(-1)` already prevents one.
+
+### The needed module identification is an additional theorem
+
+A specialized skein module is not automatically the cyclic module generated
+by the colored Jones sequence. Nor does an isomorphism of their reduced
+supports identify their lengths or nilpotent structure. One must construct
+the map, prove the relevant kernel and image statements, and show that
+specialization preserves the needed rank and cyclicity.
+
+For a general compact orientable 3-manifold, the classical skein-to-character
+comparison gives the reduced character ring after quotienting by the
+nilradical; it cannot be used to recover precisely the nilpotent information
+that it removes. See [Bullock](https://arxiv.org/abs/q-alg/9604014). Stronger
+reducedness statements require hypotheses. The two-bridge result in Lê,
+Corollary 5.8, is one such specific result, not an unconditional FGL theorem
+identifying all of the modules in the old argument.
+
+A meridian or longitude **trace** is a character function. An individual
+eigenvalue requires a peripheral eigenvalue cover or another specified
+extension of coordinates. Identify the longitude multiplication operator
+in those coordinates before taking its norm. Do not insert a separate
+`L-1` block unless the module and convention actually contain it.
+
+### Minimal and characteristic polynomials need not agree
+
+They agree for a cyclic linear operator, but cyclicity can fail after
+specialization. A generic cyclic family can specialize to a scalar matrix.
+The minimum-order recurrence of the actual Jones sequence therefore cannot
+be identified with the characteristic polynomial of a proposed specialized
+module without proving these missing steps.
+
+## 4. Corrected implementation order
+
+1. Use `Character/RileyFamily.lean` and `RileySymmetry.lean` for the eigenvalue
+   family and its full relator. Use `RepresentationIdeal.lean` when a full
+   matrix-coordinate presentation is needed. Character quotients and
+   peripheral eigenvalue maps remain additional constructions.
+2. Check exact factorizations and separability. The 43 two-bridge parabolic
+   polynomials in the census are squarefree. In particular, `7_4` has degrees
+   3+4, and `8_11` has degrees 3+10 with no trefoil linear factor; the previous
+   quartic and `(y-1)*psi_4` examples were wrong.
+3. Complete the finite-algebra filtration/resultant theorem above with e_j
+   and f_j both present. `FieldMultiplicity.lean` proves the field extension
+   factor f_j. The primary-filtration and resultant steps remain.
+   These are commutative-algebra theorems, not knot or recurrence theorems.
+4. For a chosen knot, construct the peripheral map and determine its generic
+   degrees. Separately prove a regular specialized model and a compatible
+   cyclic-module identification, if one is available.
+5. Prove that the specified operator annihilates the independently defined
+   Jones sequence, then discharge the actual minimality obligations in
+   `Ore/Minimal.lean`. Neither this document nor the Riley census closes
+   those obligations for the stored `8_11` operator.
+
+Acceptance requires actual data and kernel-checked theorems, with all
+remaining hypotheses visible. No axiom named “multiplicity matching” and no
+conditional statement with the desired identity as an assumption counts as
+an implementation of the missing knot-theoretic bridge.

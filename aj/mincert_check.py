@@ -1,5 +1,5 @@
 #!/usr/bin/env sage -python
-"""Independent checker for the minimality certificates `out/mincert/<knot>_g<g>.json` (format `mincert/1`).
+"""Independent checker for the conditional order-exclusion certificates `out/mincert/<knot>_g<g>.json` (format `mincert/1`).
 
 Written from `aj/MINCERT_FORMAT.md` and the mathematics of the casmin reports (A: d-curvature; B, E: the squeeze;
 C: Theorem 7 and the orbit-evaluation witness, Lemmas 8-9; P1 section 3: rigidity without squarefreeness and resolved
@@ -7,6 +7,9 @@ classes). It shares no code with the generator `aj/mincert.py` (not read, not im
 scripts. The only trusted inputs are the stored Ahat (`jdb.JDB().op(knot, 'A')`) and the honest coloured Jones values
 (`qholo.load_J`); every other number in a certificate is re-derived here or checked by exact arithmetic. Fields the
 format calls informational, and `self_check`, are ignored. No ore_algebra.
+
+The checker does not prove all-index annihilation. A passing certificate is
+conditional on that hypothesis, regardless of its legacy MINIMAL status.
 
 What is re-derived, per certificate:
   common   Ahat_g (specialisation at q = g, primitive), lc/tc != 0, J_g and its hash, Ahat_g J_g = 0 on the honest range,
@@ -1055,7 +1058,8 @@ def check_order(m, rec, info):
 def check_certificate(cert, verbose=True, orders_only=None):
     """Returns dict(knot, g, common_ok, common_lines, orders {m: (ok, text)}, ok, admissible)."""
     t0 = time.time()
-    out = dict(knot=cert.get('knot'), g=cert.get('g'), orders={}, common_ok=False, common_lines=[], ok=False)
+    out = dict(knot=cert.get('knot'), g=cert.get('g'), orders={}, common_ok=False, common_lines=[], ok=False,
+               order_exclusions_complete=False, annihilation_proved=False, certified_minimal=False, status="CHECK")
     try:
         need(cert.get('format') == 'mincert/1', "format is not mincert/1")
         need(cert.get('kind') == 'A', "kind is not A")
@@ -1079,8 +1083,11 @@ def check_certificate(cert, verbose=True, orders_only=None):
         if verbose:
             ok, txt, sec = out['orders'][m]
             print("    m=%-2d %s  %s  (%.1f s)" % (m, 'PASS' if ok else 'FAIL', txt, sec), flush=True)
-    all_ok = all(v[0] for v in out['orders'].values()) and (orders_only is not None or
-                                                            set(out['orders']) == set(info['admissible']))
+    checked_all = set(out['orders']) == set(info['admissible'])
+    all_ok = all(v[0] for v in out['orders'].values()) and (checked_all or bool(out['orders']))
+    out['order_exclusions_complete'] = all_ok and checked_all
+    out['status'] = ('CONDITIONAL (annihilation unproved)' if all_ok and checked_all else
+                     'selected checks passed (incomplete)' if all_ok else 'CHECK')
     out['ok'] = all_ok
     out['claims_minimal'] = (cert.get('open_orders') == [] and str(cert.get('status', '')).startswith('MINIMAL'))
     out['seconds'] = time.time() - t0
@@ -1104,17 +1111,17 @@ def main():
         res = check_certificate(cert, orders_only=only)
         for line in res['common_lines']:
             print("    common: %s" % line)
-        verdict = ("MINIMAL at q=%s confirmed" % res['g']) if res['ok'] else "NOT CONFIRMED"
-        if res['ok'] and not res.get('claims_minimal'):
-            verdict += " (but the certificate does not claim MINIMAL)"
+        verdict = "%s at q=%s" % (res['status'], res['g'])
         print("  => %s  [%.1f s]" % (verdict, res['seconds']), flush=True)
         bad += 0 if res['ok'] else 1
         results.append(dict(file=f, knot=res['knot'], g=res['g'], ok=res['ok'], common_ok=res['common_ok'],
-                            common=res['common_lines'], seconds=res['seconds'],
+                            common=res['common_lines'], seconds=res['seconds'], status=res['status'],
+                            order_exclusions_complete=res['order_exclusions_complete'],
+                            annihilation_proved=False, certified_minimal=False,
                             orders={str(m): dict(ok=v[0], text=v[1], seconds=v[2]) for m, v in res['orders'].items()}))
     if a.json:
         json.dump(results, open(a.json, 'w'), indent=1)
-    print("%d of %d certificates confirmed" % (len(files) - bad, len(files)))
+    print("%d of %d requested sets of factor checks passed" % (len(files) - bad, len(files)))
     sys.exit(1 if bad else 0)
 
 

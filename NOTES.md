@@ -63,37 +63,48 @@ finds inconsistent q-powers for the same r_i from three tetrahedra on.
 
 **Structure (Lê, math/0407521, Thm 2, Prop 6.1, Thm 3).** For a two-bridge knot b(p,m)
 the exterior is X = X₁ ∪ (2-handle along ω) with X₁ a thickened two-punctured disk, so
-K(X₁) = R[x, x′, y] is a commutative algebra and K(X) = R[x, y]/(g): x = x′ the meridian,
-y the loop around both bridges, g the sliding relation of y-degree (p+1)/2 with unit
-leading coefficient. K(X) is free over R[x] on 1, y, …, y^{(p−1)/2}; the filling map to
+K(X₁) = R[x, x′, y] is a commutative algebra. In K(X), x = x′ is the meridian
+and y is represented by the loop around both bridges. Sliding relations, with
+unit leading coefficient at y-degree (p+1)/2, give the free R[x]-module basis
+1, y, …, y^{(p−1)/2}. This does not give the generic knot-complement skein
+module a canonical multiplication. The filling map to
 K(S³) = R sends x, y ↦ −t² − t⁻²; the meridian acts by multiplication by x; at t = −1,
-g is the Riley polynomial in Fricke coordinates. The coloured Jones is
+g specializes to a character relation in Fricke coordinates, including the
+reducible branch; it is not the parabolic Riley polynomial used in `PLAN.md`.
+The coloured Jones is
 J_K(n+1) = (−1)ⁿ φ((0,n)_T · ∅), the n-cable of the longitude on the boundary torus
 pushed into X₁ and reduced modulo g — and that cable is *not* the algebra product
 S_n(ℓ) of the longitude element, because parallel copies on ∂X are not stacked copies
 in F × I. What the module buys is Lê's Proposition 6.1: the elements (0,a)_T · ∅ for
 a ≤ (p+3)/2 are dependent over R(M), the dependence is the peripheral polynomial
 β_K ∈ P of L-degree ≤ (p+1)/2, β_K is divisible by the recurrence polynomial α_K, and
-ε(β_K) is M-essentially (L − 1)A_K. So the recurrence is determined by finitely many
+ε(β_K) is M-essentially the peripheral polynomial B_K. Its reduced zero set
+corresponds to the boundary character image; identifying B_K itself with
+(L − 1)A_K requires further degree hypotheses. The peripheral dependence can
+be sought using finitely many
 cabled brackets, bounded by p not by n — but computing those brackets is recoupling
 theory (Masbaum's 2003 twist-knot computation is exactly this), not something the
 relation g alone provides.
 
 **What exists.** `apoly/Jones Recurrence` already does the fit this suggests, and calls
-it AJ-reconstruction (AHAT_FROM_A.md): order = 1 + deg_L A_K (for two-bridge knots this is
-Lê's (p+1)/2), the q = 1 slice pinned to content(M)·(L − 1)·A_K with the content free,
+it AJ-reconstruction (AHAT_FROM_A.md): the search assumes order = 1 + deg_L A_K
+(with A_K excluding the abelian factor). This need not equal Lê's upper bound
+(p+1)/2 for two-bridge knots; the q = 1 slice pinned to content(M)·(L − 1)·A_K with the content free,
 unknown q-band fitted over F_p from a few coloured Jones windows, multi-prime CRT.
 Stored `A`-recurrences: 3₁, 4₁, 5₁, 5₂, 6₁, 6₂, 6₃, 7₂, 8₁ — all two-bridge. Coloured
 Jones values in the cache: those knots plus 8₅ (n ≤ 13).
 
-**What the module adds, honestly.** (i) An unconditional order bound, (p+1)/2, that
-does not depend on AJ; it coincides with 1 + deg_L A_K for every two-bridge knot since
-deg_L of the Riley polynomial is (p−1)/2 whether or not it is irreducible. (ii) Nothing
-about the content: Lê's equality is M-essential. (iii) The correction that matters comes
-from SkeinA rather than from the module: the order must be 1 + deg_L of the *full*
-A-polynomial, all components, not of Culler's geometric factors — for 8₅ that is 13,
-not 9, and the 13 cached values cannot support it; the only 8₅ reconstruction ever
-attempted there was the Habiro C-recurrence (order 6), which failed validation.
+**What the module establishes (corrected 2026-10-08).** Lê's Theorem 1(a)
+gives the unconditional upper bound (p+1)/2 on recurrence order. It does not
+assert equality with 1 + deg_L A_K for every two-bridge knot: Theorem 1(c)
+explicitly adds an A-polynomial degree and irreducibility hypothesis. A
+Riley degree in its representation coordinate is not an L-degree of the
+boundary image. For example, T(2,7) has parabolic Riley degree 3 but a linear
+nonabelian A-factor. See [Lê](https://arxiv.org/abs/math/0407521) and `PLAN.md`.
+M-essential identities do not fix M-only content. For 8₅, neither the degree
+of a nonreduced elimination output nor a geometric-only factor list proves
+the minimum recurrence order. The historical order-6 Habiro C-recurrence
+attempt described here failed validation.
 
 **What would be new.** Either (a) generate coloured Jones values for a two-bridge knot
 beyond 8₁ (Levitt's algorithm, hours) and run the existing fit with SkeinA's A, or
@@ -201,9 +212,15 @@ conjecture data are consistent (up to the mirror convention).
 SkeinA's A₈₅ (deg_L 12, deg_M 106) factors as (L − M¹²)·F₁·F₂² with F₁ of (deg_L, deg_M)
 = (5, 50) and F₂ = (3, 22). Culler's A₈₅ is F₁F₂ in the mirrored convention. The factor
 L − M¹² is the pull-back of the trefoil character variety under the epimorphism
-8₅ → 3₁; F₂ appears with multiplicity two in the scheme computed by SkeinA. The reduced
-A has deg_L 9, so the AJ order is 10 (not 13 as first estimated from the non-reduced
-output, and not 9 as Culler's polynomial suggests). `out/8_5_polygon10.json` holds the
+8₅ → 3₁ according to the earlier computation. The saved Wirtinger presentation
+now has an explicit Lean-checked surjection in
+`lean/JonesRec/Character/Quotients/WirtingerK85.lean`; the topological input and
+peripheral eigenvalue normalization remain separate obligations. The repeated F₂ factor in an elimination output does
+not alone prove nonreducedness of the character scheme: a norm can repeat a
+factor because of the generic degree of the boundary map. If the reported
+reduced full A has deg_L 9 (excluding the abelian factor), order 10 is the
+corresponding AJ-based search target, not an established minimum recurrence
+order. See `MULTIPLICITY_PLAN.md` for this correction. `out/8_5_polygon10.json` holds the
 Newton polygon of (L−1)·A_red in (b, j = deg_{M²}): 157 lattice points.
 
 ### 7.3 The ported solver (`aj/rec_a.py`) on 5₂ and 6₁
@@ -499,75 +516,71 @@ held-out points; here degree 9), multiplies it out and interpolates — the same
 two-dimensional slice.  Results: rec_C(7₄) (3, 9, 76 monomials); Â(7₄) (6, 25, 3364 monomials), exact on all honest
 windows.
 
-## 11. Minimality of Â, and the structure of Â(8₁₁) (2026-09-25)
+## 11. Conditional minimality tests and the stored 8₁₁ operator
 
-**Update (2026-09-30).** Stock ore_algebra 0.5's q-case `right_factors(order=1)` is incomplete: its local data at
-x = 0 and ∞ use the Newton-edge polynomial without the twist `c_b q^(γ·C(b,2))`, its merge at infinity ignores γ, and
-its pruning over-counts when a class of solutions has dimension ≥ 2. So "finds completely" below was not true of the
-stock package. `aj/ore_patch.py` fixes all three (checked at q ∈ {2, 3, 5} on 996 stress operators, 0 misses), and
-every conclusion of this section survives the rerun with the patch. `aj/certify_minimal.py` now also runs the
-Garoufalidis–Koutschan procedure (AGT 13 (2013)): the q = 1 Newton-polygon argument (Prop. 4.3) restricts the order of a
-right factor to an L-degree of a divisor of ε(Â), the order-1 right-factor search on Â excludes order 1, and exterior
-powers exclude middle orders where affordable. With it, 28 of the 31 stored Â are certified minimal at every order
-and degree; 7_7, 8_5 and 8_11 remain open (orders {4, 5}, {3..8}, {3, 10, 11}).
-The same day the Lean formalisation (`lean/JonesRec/Ore/`, v1.27.0) showed that "R does not kill J" and "E − a does
-not kill J" need a nonzero value past the last zero of the trailing coefficient of the recurrence the value sequence
-satisfies; the checker now requires that, and no verdict changed.
+**Mathematical correction (2026-10-08).** The former unconditional minimality
+claims in this section are withdrawn. Finite exact residual windows and the
+operator store's `valid` flag do not prove that a candidate annihilates the
+independently defined Jones sequence at every index. The results below concern
+factor exclusions, conditional on that missing annihilation theorem and the
+stated specialization hypotheses. `aj/certify_minimal.py` now reports this
+scope explicitly; it cannot set `certified_minimal` to true.
 
-**Update (v1.29.0, 2026-09-30): all 31 stored Â are minimal at q = 2.** `aj/mincert.py` emits a certificate per
-admissible order by one of four routes (order-0 window; the d-curvature test, reducing q = g mod p where ḡ has finite
-order d so that E^d is central; the squeeze, a characteristic-0 degree bound against the unique mod-p factor, whose
-degree grows with d; the complete candidate search for hypergeometric solutions of the Plücker system Λ^k C_R), and
-`aj/mincert_check.py`, written independently, re-derives each one. 7_7, 8_5 and 8_11 are closed without ore_algebra
-and without an adjoint. Why 8_11 needs characteristic 0 for orders 3 and 11: ε(Â(8_11)) contains (L + M³)², and modulo
-every prime its image is a 2-dimensional block on which the d-curvature is the scalar −x^{3d}; so R(8_11) mod p always
-has order-2 and order-10 factors, and only the degree of those factors (4d + 1 for c₀, against a characteristic-0
-bound near 660) shows they do not come from characteristic 0. The design study (units A–E, the plan) is in
-`out/casmin/` (not tracked).
+Over the Ore field, the annihilator ideal of a nonzero sequence germ is a
+principal left ideal. If a candidate Â actually annihilates that germ, then
+Â = Y·A_min. Excluding right factors of order m that kill the germ therefore
+excludes **minimal order m**. It does not assert that no order-m annihilator
+exists: a smaller minimal annihilator has left multiples of larger orders.
+This distinction corrects the former order-(r−1) statements.
 
-The solver certifies that its Â annihilates J and that no SMALLER BOX holds one. That is not minimal order: a
-lower-order annihilator of another shape, or of higher degree, lies outside every box looked at. The minimal order
-matters because the AJ conjecture is about the generator of the annihilator ideal. `aj/certify_minimal.py` certifies
-what can be certified.
+The factor tests used in the earlier computations were:
 
-**The two tests.** Over `Q(q, q^N)` the annihilators of J form a left principal ideal, so a non-minimal Â of order r
-is `Y·A_min` with `Y` of order ≥ 1.
+* For a candidate of order r, compute order-1 left factors X and their right
+  cofactors R, check Â = X·R exactly, and test whether R kills the sequence.
+  A complete search can exclude minimal order r−1 under the required hypotheses.
+* At q=1, use the applicable Newton-polygon and specialization theorem to
+  restrict possible right-factor orders. Order-1 right-factor searches,
+  exterior powers and d-curvature certificates address further orders.
+* A nullspace test in a rectangle of coefficient exponents only addresses that
+  bounded search space. Empty finite boxes do not exclude all larger degrees.
 
-* **Order r − 1, any degree.** An order-(r − 1) annihilator would be the right cofactor of an order-1 LEFT factor of
-  Â. At `q = g` the order-1 left factors are the adjoint's q-hypergeometric solutions, which `ore_algebra` finds
-  completely only with the patch in `aj/ore_patch.py` (stock 0.5 can miss factors; see the 2026-09-30 update). For each left factor `X` the cofactor `R` is computed, `Â = X·R` is checked exactly, and `R` is applied
-  to the honest J values at `q = g`.
-* **Orders below r, bounded degree.** One nullspace at a point for the order-(r − 1) RECTANGLE box, every `(b, j)`
-  with `b ≤ r − 1` and `0 ≤ j ≤ span`. It holds every operator of order ≤ r − 1 with q^N-span ≤ span, of any shape.
+The 2026-09-30 computation reported bugs in stock ore_algebra 0.5's q-case
+`right_factors(order=1)` (Newton-edge twisting, merging at infinity and pruning
+higher-dimensional classes). `aj/ore_patch.py` fixes those cases and was tested
+on 996 stress operators at q in {2,3,5}. Those regression results are useful
+validation; they are not themselves a proof of a complete generic factor search.
+The former “28 of 31 certified minimal” description must consequently be read
+as a report of conditional factor exclusions.
 
-**Result: every certified Â in the store has the same structure** (27 knots, `q = 2` and `q = 3`, span 2·deg).
+The v1.29.0 work used `aj/mincert.py` and `aj/mincert_check.py` for order-zero,
+d-curvature, degree-squeeze and Plücker-system certificates at q=2, including
+7₇, 8₅ and 8₁₁. Its operator-specific algebra is separate from all-index Jones
+annihilation. In particular, proving existence of some Jones recurrence in
+`JonesHolonomicity.lean` does not identify a stored candidate as that recurrence.
+The detailed Lean obligations remain visible in `Ore/Minimal.lean`.
 
-* **One left factor.** Â has exactly one order-1 left factor `X`, and its `q → 1` limit is `L − 1`. The type is read
-  from the ratio `−a/b` of `X = a + bE`: equal degrees in `x = q^N`, and a leading coefficient that is a power of q.
-* **`R` does not kill J.** `R·J = h` is a nonzero q-hypergeometric sequence, annihilated by `X`. So no annihilator of
-  order r − 1 exists at either `q`, at any degree.
-* **Lower orders.** The rectangle probes give dimension 0.
+A nonzero residual value can rule out a candidate cofactor only with the
+appropriate germ and trailing-coefficient argument. Values before the last
+exceptional index are insufficient. Generic q conclusions also require
+regular specialization and preservation of the relevant orders; computations
+at q=2,3,5 alone do not supply those facts.
 
-This is the inhomogeneous picture Garoufalidis and Koutschan observed: `Â = X·R`, with the abelian factor `L − 1` on
-the left and the inhomogeneous recurrence `R·J = h` of order r − 1. For torus knots `R` has order 1.
+**Stored 8₁₁ computation.** The earlier run reported order 13, coefficient
+degree 144 and specialization
+`ε(Â) = (L−1)·A_K·(M⁶L+1)·B(M)`. Its reported inhomogeneous cofactor R has
+order 12 and degree 279 at q=2 or 284 at q=3,5. These are descriptions of the
+stored operators, not new minimality or AJ theorems. The polynomial
+`M⁶L+1` was previously attributed to an epimorphism onto the trefoil merely
+because 3 divides 27. That inference is invalid and is withdrawn. In the
+explicit Schubert convention the actual Riley polynomial of 8₁₁ has factor
+degrees 3+10 and value −192 at the trefoil parameter 1. `PLAN.md` gives the
+corrected polynomial and the precise standard-meridian-map obstruction.
 
-**8₁₁.** `Â(8₁₁)` has order 13, degree 144, and ε(Â) = `(L − 1)·A_K·(M⁶L + 1)·B(M)`. Its trefoil factor comes from
-the epimorphism onto 3₁ (3 | 27), and it occurs twice in ε(Â), once in CCGLS's A_K and three times in SkeinA's
-generic fibre. `Â(8₁₁) = X·R` as for every other knot, with ε(X) = `L − 1`. So ε(R) = `(M⁶L + 1)²·f₂·B(M)`: the
-repeated factor is in the inhomogeneous operator, not in how `L − 1` splits off. Every other knot has
-ε(R) = `A_K·B(M)`.
-
-`R(8₁₁)` has order 12 and degree 279 (`q = 2`) or 284 (`q = 3, 5`). The same structure holds at `q = 5`, and order-12
-rectangles up to span 800 are empty at two primes.
-
-**What remains open.** Orders ≤ r − 2 at unbounded degree. An annihilator of order `m ≤ r − 2` would make `R` have a
-right factor `G` of order `m − 1`. The argument: `R` is nonzero in `M = K[E]/Ann(J)`, its annihilator is `K[E]·X`, so
-it spans a one-dimensional submodule, and `gcrd(A_min, R)` has order `m − 1`. Proving `R` irreducible closes the gap.
-Until then, minimality holds at order r − 1 at any degree, and at orders ≤ r − 2 up to the probed span.
-
-Two further caveats. The ε-types of `X` and `R` are inferred from specialisations at `q = 2, 3` and the `q → 1`
-limit of `X`'s ratio, not from a factorisation over `Q(q)`. And a generic annihilator whose leading coefficient
-vanishes at both tested `q` would fall into the lower-order gap at both.
+Repeated factors in a specialization or elimination output do not identify
+character components or prove a multiplicity-refined AJ statement. The full
+character quotient, peripheral map, regular specialization, cyclicity and
+identification with the actual Jones module remain separate obligations.
+`MULTIPLICITY_PLAN.md` states the corrected algebraic formula and counterexample.
 
 ## 12. Reduction machine and sequence-index notation (2026-10-01)
 

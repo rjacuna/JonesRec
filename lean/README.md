@@ -1,5 +1,43 @@
 # Lean formalisation
 
+## Riley algebra and repaired plan (2026-10-08)
+
+`JonesRec/Character.lean` is the entry point for the algebraic development in
+[`../PLAN.md`](../PLAN.md). It contains the Schubert-word evaluator, the
+Laurent eigenvalue family, the general symmetry theorem, actual SL2
+representations from roots, and a matrix-coordinate representation ideal.
+General theorems prove the degree and unit leading coefficient for every
+odd numerator, no common eigenvector for the meridian matrices at a root,
+and recovery of the parameter from the product trace. `CensusGeometry.lean`
+counts distinct complex parabolic parameters and constructs their representations.
+`RepresentationEquivalence.lean` proves that ring maps out of the coordinate
+quotient correspond to representations over every commutative coefficient ring.
+The generated census covers 43 two-bridge knots with 7–9 crossings, with
+separate modular irreducibility and Bezout squarefreeness certificates.
+
+Seven explicit presentation maps onto the trefoil are checked by full word
+reductions and surjectivity: Schubert presentations for 9_1, 9_6, 9_23 and
+saved Wirtinger presentations for 8_5, 8_10, 8_19, 8_20. Nine integral Smith
+forms verify the algebra behind the three-bridge homology table. Explicit
+cokernel isomorphisms prove the group orders, cyclicity in eight cases, and
+noncyclicity for 8_18.
+
+The knot labels and identification of presentations with complements are
+external input. Parabolic factors are not asserted to count complex
+character curves. No Riley factor count proves a Jones recurrence's
+annihilation or minimality. `NoTrefoil811.lean` rules out the specified
+standard meridian map for 8_11; `MultiplicityCounterexample.lean` separates
+characteristic and minimal multiplicities. `FieldMultiplicity.lean` proves
+the field-extension exponent in the characteristic polynomial of multiplication.
+
+After the usual Lake/mathlib setup, run `python3 gen/check_character.py`
+from this directory to compile the development and local dependencies in
+order. It runs one Lean process at a time, bounds resources, and records
+source hashes and logs under `.lake/character-check*`. Generator and
+regression-test commands are in `../PLAN.md`.
+
+## Existing Jones and recoupling development
+
 What the Python test suite can check is finitely many colours; what this directory adds is the quantifier.
 `skein/test_identities_exact.py` verifies the engine's arithmetic identities symbolically over `ℚ(A)` for colours 1
 to 10, which makes each one a theorem for those colours. The statements here are proved for **every** colour, by

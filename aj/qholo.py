@@ -621,9 +621,10 @@ def cmd_ahat(a):
         #
         # The SHAPE is a bound too.  The box is the Newton polygon of (L-1) * A_K with A_K squarefree (CCGLS), and
         # that is the order deg_L A_K + 1 the AJ conjecture predicts -- but eps(Ahat) may carry a factor of A_K more
-        # than once.  8_11 = b(27, 10) is the first: its trefoil factor M^6 L + 1 (from the epimorphism onto 3_1,
-        # 3 | 27) occurs twice, the order is 13, and no margin of the squarefree polygon holds it (dimension 0 up to
-        # 433).  So when a shape holds nothing, the multiplicities are raised one factor at a time, least added
+        # than once. The stored 8_11 = b(27, 10) candidate has M^6 L + 1 twice in its specialization,
+        # has order 13, and no tested margin of the squarefree polygon holds it (dimension 0 up to
+        # 433). This is search evidence, not an epimorphism or minimality proof; see PLAN.md.
+        # So when a shape holds nothing, the multiplicities are raised one factor at a time, least added
         # L-degree first, and the margin is scanned in the first shape that holds an operator.  A shape is judged by
         # ONE probe at its cap: the boxes of one shape are nested in the margin, so an empty kernel at the cap means
         # an empty kernel at every margin below it, and the 55-probe walk is spent only where there is something.

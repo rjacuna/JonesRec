@@ -20,6 +20,26 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased — repaired Riley plan and certification scope — 2026-10-08
+
+* Replace the incorrect Riley and character-component table in `PLAN.md` with
+  exact word computations for all 43 two-bridge knots at 7–9 crossings.
+  Separate parabolic factors, complex character curves and recurrence order.
+* Add the `JonesRec.Character` algebraic development, reproducible certificate
+  generators, seven explicit surjections of presentations to the trefoil,
+  and nine integral Smith forms with explicit cokernel isomorphisms. `PLAN.md` records validation and remaining work.
+* Withdraw the unsupported multiplicity-AJ theorem in `MULTIPLICITY_PLAN.md`:
+  characteristic multiplicity also depends on the degree of the boundary map.
+* Fix `aj/certify_minimal.py` so completed factor exclusions remain conditional
+  on all-index annihilation. The store's legacy `valid` flag does not prove
+  that premise. `certified_minimal` remains false until a verifier supplies it.
+  Apply this scope to `mincert.py` and its independent checker too; partial
+  checks cannot claim complete exclusions. AJ commands report polynomial
+  comparisons. This corrects the unconditional certification wording in the
+  historical entries and `NOTES.md` §11.
+
+---
+
 ## v1.34.0 — Lean: all-index Jones and cyclotomic q-holonomicity — 2026-10-01
 
 * `JonesHolonomicity.jones_hasRecurrence` proves existence of a nonzero
@@ -868,7 +888,9 @@ reduce to the irreducibility of `R`. `NOTES.md` §11 has the argument and the ca
 
 ## 8_11 closed, and the first operator whose AJ needs a multiplicity — v1.6.1 — 2026-09-25
 
-8_11 = b(27, 10), with its trefoil factor `M⁶L + 1` from the epimorphism onto 3_1 (3 | 27).
+Correction (2026-10-08): the former inference of an 8_11-to-trefoil epimorphism
+from 3 | 27 is withdrawn; see `PLAN.md`. This historical entry records finite
+operator computations, not an all-index minimality or multiplicity-AJ theorem.
 
 * **`rec_C(8_11)`:** order 16, qk-degree 22, 548,943 q-monomials, 34 primes; recorded under v1.6.0.
 * **`Â(8_11)`:** order 13, qN-degree 144, 457,100 q-monomials in 1,802 cells (margin 108 of the shape with the trefoil
@@ -930,7 +952,8 @@ first time and none the second, with an identical operator.
 
 The box is the Newton polygon of `(L − 1)·A_K`, with `A_K` squarefree as CCGLS define it. That is the order
 `deg_L A_K + 1` the AJ conjecture predicts. 8_11 = b(27, 10) is the first knot it fails for. Its A-polynomial (equal
-to Culler's) has the trefoil factor `M⁶L + 1`, from the epimorphism onto 3_1 (3 | 27). No margin of the squarefree
+to Culler's) has the factor `M⁶L + 1`. Its former attribution to an epimorphism
+onto 3_1 from 3 | 27 is withdrawn (2026-10-08; see `PLAN.md`). No tested margin of the squarefree
 polygon, up to 433, holds an operator. With that factor squared the kernel has dimension 0 at margin 107 and exactly
 1 at 108: `Â(8_11)` has order 13, not 12.
 

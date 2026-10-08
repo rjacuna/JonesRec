@@ -1,4 +1,4 @@
-# Minimality certificates for Ahat (`out/mincert/<knot>_g<g>.json`, format `mincert/1`)
+# Conditional order-exclusion certificates for Ahat (`out/mincert/<knot>_g<g>.json`, format `mincert/1`)
 
 Written by `aj/mincert.py` (the generator). This file says what a certificate claims and how to re-check every claim,
 precisely enough to write an independent checker from it alone. A checker needs the certificate, the stored q-operator
@@ -6,16 +6,23 @@ Ahat of the knot (`OpStore().best(knot, 'A')`, a dict `{(b, j, e): c}`: the term
 coloured Jones values J(1..NJ) (`qholo.load_J(knot)`: J(N) a Laurent polynomial `{e: c}` in q). Nothing else is
 trusted: every number below is either re-derived from these inputs or checked by exact arithmetic.
 
-## 1. What is proved
+## 1. What is proved, and the missing hypothesis
 
+Assume separately that Ahat annihilates the actual Jones sequence at every index.
 Ahat has order r. If Ahat were not the minimal annihilator of J over Q(q, x), a right factor A_min of order m < r
 would kill J, m would be *admissible* (q -> 1, section 3), and at q = g its specialisation A_g would be a right factor
 of Ahat_g of exact order m that kills J_g (this needs lc and tc of Ahat nonzero at q = g; GK = Garoufalidis-Koutschan,
 AGT 13 (2013), and the docstring of `aj/certify_minimal.py`). The certificate excludes every admissible m by one
-record in `orders`. `status` is `MINIMAL (certified at q=g)` iff `open_orders` is empty.
+record in `orders`. As corrected on 2026-10-08, a complete set has status
+`CONDITIONAL (annihilation unproved; q=g)`. The added metadata fields are
+`order_exclusions_complete`, `annihilation_proved: false`, and `certified_minimal: false`.
+Older `mincert/1` files may contain a `MINIMAL` label; it is informational and
+must not be treated as proof of the missing hypothesis.
 
-The one input the checker cannot re-verify from finitely many values is that Ahat annihilates J for *every* N (the
-store's certification); the checker verifies it on the honest range (`common.Ahat_g_kills_J_g`).
+The checker cannot establish all-index annihilation from finitely many values.
+The store's validation flag does not provide it either: the common check only
+verifies the honest finite range (`common.Ahat_g_kills_J_g`). Checking a subset
+with `--orders` must also be distinguished from completing all order exclusions.
 
 ## 2. Conventions
 

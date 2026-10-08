@@ -248,7 +248,7 @@ def stage_aj(k, a):
     from check_aj import check, describe
     u, meta = JDB().op(k.name, 'A')
     ok, ori, q = check(k.name, u)
-    if not ok: print("  AJ FAILS: A_K is not a factor of eps(Ahat) in any orientation", flush=True); return False
+    if not ok: print("  POLYNOMIAL MISMATCH: A_K is not a factor of eps(Ahat) in any orientation", flush=True); return False
     text, form = describe(k.name, ori, q)
     print("  " + text, flush=True)
     if getattr(a, 'show', False):

@@ -1,6 +1,6 @@
-"""Is a certified Ahat the MINIMAL annihilator of J?  The solver finds the smallest box holding an operator, which is
+"""Conditional factor exclusions for a candidate Ahat. The solver finds the smallest box holding an operator, which is
 not a proof of minimal order: a lower-order annihilator of a different shape, or of higher degree, lies outside every
-box it looked at.  This certifies what can be certified, per knot, by the procedure of Garoufalidis and Koutschan
+box it looked at. This computes conditional order exclusions using the procedure of Garoufalidis and Koutschan
 (Irreducibility of q-difference operators and the knot 7_4, AGT 13 (2013) 3261-3286; NOTES.md section 11).
 
 Over K = Q(q, x), x = q^N, the annihilators of J form a principal left ideal K[Q] A_min, so if Ahat (order r) is not
@@ -53,8 +53,10 @@ the same day).  As a guard, a search that returned a class of dimension > 1, or 
 their total dimension (overlap), does not exclude anything: the knot is flagged CHECK.  A search that returned nothing
 is not affected (the pruning only acts after a find).
 
-Status per knot: 'MINIMAL (certified)' when every admissible order m < r (0 included) is excluded at some q = g
-whose specialisation hypotheses hold; 'open orders {...}' otherwise (the minimal order is not any of the excluded
+The store's valid flag and the checks below concern finite windows, not all-index annihilation. This script has no
+verifier for the latter. Status per knot: 'CONDITIONAL (annihilation unproved)' when every admissible order m < r
+(0 included) is excluded at some q = g whose specialisation hypotheses hold; 'open orders {...}' otherwise.
+All exclusions below are conditional on Ahat annihilating the actual sequence (the minimal order is not any of the excluded
 ones: "not r - 1" means no right factor of order r - 1 kills J, not "no annihilator of order r - 1" -- left multiples
 Q^j A_min of a lower-order A_min are annihilators of order r - 1 that do not divide Ahat on the right); 'CHECK' when
 Ahat_g does not kill the honest values, a factor kills them, or a search returned a class that is not one-dimensional
@@ -82,6 +84,7 @@ ore_patch.install()                              # before ANY right_factors call
 import qhsolve as qh
 from jdb import JDB
 from qholo import load_J, load_recC, JonesSequence
+from minimality_status import verdict
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'out', 'certify_minimal')
 GK = 'Garoufalidis-Koutschan, AGT 13 (2013)'
@@ -400,10 +403,7 @@ def certify(knot, qs, span_factor, probe=True, factor=True, kind='A', use_eps=Tr
     open_orders = [m for m in adm if not excluded[m]]
     res['open_orders'] = open_orders
     res['flags'] = killers + flags
-    if killers or flags or not factor: res['status'] = 'CHECK' if (killers or flags) else 'not tested'
-    elif not open_orders: res['status'] = 'MINIMAL (certified)'
-    else: res['status'] = 'open orders {%s}' % ', '.join(str(m) for m in open_orders)
-    res['certified_minimal'] = res['status'] == 'MINIMAL (certified)'
+    res.update(verdict(open_orders, killers + flags, factor))
     return res
 
 
@@ -453,20 +453,20 @@ if __name__ == '__main__':
         con = sqlite3.connect(os.path.join(os.path.dirname(OUT), 'jonesrec_ops.sqlite'))
         knots = [k for k, in con.execute("SELECT knot FROM ops WHERE kind=? AND valid=1 GROUP BY knot ORDER BY MIN(terms)", (a.kind,))]
     os.makedirs(OUT, exist_ok=True)
-    bad = []; cert = []; opn = []
+    bad = []; conditional = []; opn = []
     for k in knots:
         t = time.time()
         res = certify(k, qs, a.span_factor, not a.no_probe, not a.no_factor, a.kind, not a.no_eps, not a.no_ext,
                       a.ext_cap, a.ext_seconds, a.cross_check)
-        if res is None: print("%-5s no certified %s" % (k, 'Ahat' if a.kind == 'A' else 'rec_C'), flush=True); continue
+        if res is None: print("%-5s no window-validated %s" % (k, 'Ahat' if a.kind == 'A' else 'rec_C'), flush=True); continue
         res['seconds'] = time.time() - t
         json.dump(res, open(os.path.join(OUT, '%s%s.json' % (k, '' if a.kind == 'A' else '_C')), 'w'), indent=1, default=str)
         line, ok = summary(res)
         print(line + "  (%.0fs)" % res['seconds'], flush=True)
         if not ok: bad.append(k)
-        elif res['certified_minimal']: cert.append(k)
+        elif res['order_exclusions_complete']: conditional.append(k)
         else: opn.append('%s %s' % (k, res['status'][len('open orders '):] if res['status'].startswith('open') else res['status']))
-    print("\ncertified minimal (every admissible lower order excluded at any degree): %s" % (' '.join(cert) or '-'))
+    print("\nconditional order exclusions complete (all-index annihilation still unproved): %s" % (' '.join(conditional) or '-'))
     print("open: %s" % (', '.join(opn) or '-'))
     if bad: print("CHECK: " + ' '.join(bad))
     sys.exit(1 if bad else 0)

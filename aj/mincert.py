@@ -1,9 +1,11 @@
-"""Certificates that the stored Ahat is the MINIMAL annihilator of J at q = g: a generator.
+"""Conditional order-exclusion certificates for a stored Ahat at q = g.
 
-aj/certify_minimal.py decides minimality with ore_algebra's (patched) right-factor searches; its verdicts are only as
+aj/certify_minimal.py tests factor exclusions with ore_algebra's (patched) right-factor searches; its verdicts are only as
 good as those searches.  This script emits, per knot and per q = g, a certificate for every admissible order m < r
 (Garoufalidis-Koutschan, AGT 13 (2013); NOTES.md section 11) that a second program can re-check from the certificate
 plus the stored operator and J values, with no factor search at all.  The format is aj/MINCERT_FORMAT.md.
+
+All-index annihilation remains an additional hypothesis; neither finite windows nor the store flag prove it.
 
 Setting.  Ahat = sum_b a_b(q, x) Q^b, order r, x = q^N.  Ahat_g is Ahat at q = g over Q(x), E x = g x E, acting on
 sequences by (P s)(k) = sum_i p_i(g^k) s(k + i); J_g(k) = J(k + 1) at q = g (x = q^(N-1)).  If Ahat were not minimal,
@@ -1117,7 +1119,11 @@ def certify(knot, g, routes, seed=1, eps=None, direct=False):
         doc['orders'][str(m)] = cert
     open_orders = [int(m) for m, c in doc['orders'].items() if c.get('route') is None]
     doc['open_orders'] = open_orders
-    doc['status'] = 'MINIMAL (certified at q=%s)' % g if not open_orders else 'open orders %s' % open_orders
+    doc['order_exclusions_complete'] = bool(ok_g and not open_orders)
+    doc['status'] = ('CHECK' if not ok_g else 'CONDITIONAL (annihilation unproved; q=%s)' % g
+                     if not open_orders else 'open orders %s' % open_orders)
+    doc['annihilation_proved'] = False
+    doc['certified_minimal'] = False
     doc['seconds'] = time.time() - t0
     return doc, {'A': A, 'R': R, 's': s, 'g': g, 'ops': ops, 'locs': locs, 'known': known, 'u': u}
 

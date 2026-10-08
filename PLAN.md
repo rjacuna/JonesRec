@@ -1,95 +1,381 @@
-# Verification and Formalization Plan: Character Varieties, Riley Polynomials, and Knot Annihilators
+# Verification and formalization plan: repaired mathematical statements
 
-## 1. Executive Summary & Problem Scope
+Revised 2026-10-08 on branch `newplan`. This replaces the incorrect polynomial,
+component-count and minimality assertions in the previous version. Exact
+computations are recorded in `aj/data/riley_census.json`; their scope is
+**parabolic Riley polynomials over Q**, not complex character components.
 
-This document synthesizes the geometric and algebraic characterization of representation varieties for 2-bridge (4-plat) and 3-bridge (6-plat) knots, integrating recent findings regarding:
-1. **Geometric Topology Foundations:** The role of the 2-fold branched cyclic cover $\Sigma_2(K)$ and the bridge sphere in defining the algebraic environment for knot representations.
-2. **Failure of Coprimality vs. Character Variety Splitting:** The precise delineation between a composite knot determinant $\det(K)$ (allowing knot group epimorphisms $\pi_1(S^3 \setminus K) \twoheadrightarrow \pi_1(S^3 \setminus K')$) and the irreducibility of the Riley polynomial $\phi_K(y)$.
-3. **Census of 2-Bridge and 3-Bridge Knots in the Rolfsen Table:** Exhaustive classification of 2-bridge knots (at 7, 8, and 9 crossings) and 3-bridge knots (at 8 crossings) showing why naive cover divisibility does *not* necessarily induce multiple components in the non-abelian $\mathrm{SL}(2,\mathbb{C})$ character variety $X_{\mathrm{nab}}(K)$.
-4. **Lean 4 Formalization Architecture:** Integration into the `JonesRec` repository, connecting topological criteria with the formal Ore operator verification pipeline (`OreStateSequence.lean`, `OreHabiroSource.lean`, `CheckDCurv811.lean`).
+## 1. Definitions and logical boundaries
 
----
+### Plats and branched covers
 
-## 2. Geometric Topology Foundations
+Use the standard terminology: a **2m-plat** closes a braid in `B_(2m)` with
+m top caps and m bottom cups. Its bridge sphere lifts to a Heegaard splitting
+of the double branched cover of genus m-1. This gives an upper bound on the
+minimal Heegaard genus; it does not prove that the minimal genus is m-1.
+For a nontrivial two-bridge knot `b(p,q)`, the double branched cover is a lens
+space (with orientation-dependent parameter conventions), and its first
+homology is cyclic of order p = det(K). For a knot admitting a three-bridge
+presentation, H1 of the cover has at most two nontrivial invariant factors:
+`Z/d1 ⊕ Z/d2`, where d1 divides d2 and d1*d2 = det(K); allow d1=1.
 
-### 2.1 Plat Representation and Bridge Decomposition
-* An **$m$-plat** is formed from an open braid $\beta \in B_{2m}$ by connecting adjacent strand pairs at the top with $m$ caps (local maxima) and at the bottom with $m$ cups (local minima).
-* The 2-fold branched cyclic cover $\Sigma_2(K)$ of $S^3$ branched along an $m$-plat $K$ has a Heegaard splitting of genus $g = m - 1$:
-  - **4-plats (2-bridge knots):** $g = 1$. The cover $\Sigma_2(K)$ is a lens space $L(p, q)$, where $p = \det(K) = |\Delta_K(-1)|$. The homology is purely cyclic: $H_1(\Sigma_2(K); \mathbb{Z}) \cong \mathbb{Z}/p\mathbb{Z}$.
-  - **6-plats (3-bridge knots):** $g = 2$. The cover $\Sigma_2(K)$ is a genus-2 3-manifold. By the structure theorem for finitely generated abelian groups, its homology has up to two invariant factors:
-    $$H_1(\Sigma_2(K); \mathbb{Z}) \cong \mathbb{Z}/d_1\mathbb{Z} \oplus \mathbb{Z}/d_2\mathbb{Z}, \quad d_1 \mid d_2.$$
+Divisibility of determinants is an obstruction to a meridian-preserving
+knot-group epimorphism, not a construction of one. Such an epimorphism descends
+to the orbifold groups obtained by killing meridian squares, then to the
+index-two branched-cover groups and their abelianizations. A lens-space cover
+by itself supplies no compatible map of knot complements. A composite
+number p is therefore not a sufficient epimorphism criterion.
 
-### 2.2 The Riley Presentation and Variety of Representations
-For a 2-bridge knot $K = b(p, q)$ with meridian generators $x, y$ and relator $wx = yw$, Robert Riley normalized non-abelian $\mathrm{SL}(2, \mathbb{C})$ representations via:
-$$\rho(x) = \begin{pmatrix} s & 1 \\ 0 & s^{-1} \end{pmatrix}, \quad \rho(y) = \begin{pmatrix} s & 0 \\ y & s^{-1} \end{pmatrix}.$$
-The matrix relation $\rho(w)\rho(x) = \rho(y)\rho(w)$ collapses to a single characteristic polynomial $\phi_K(s, y) = 0$ (or $\phi_K(y) = 0$ for parabolic representations where $s = 1$).
+### Riley's normalization
 
-* **Theorem (Riley, Ohtsuki–Riley–Sakuma):**
-  Each $\mathbb{Q}$-irreducible factor of $\phi_K(y)$ corresponds to an irreducible curve component of the non-abelian character variety $X_{\mathrm{nab}}(K)$.
-* **The Necessary vs. Sufficient Principle:**
-  - *Necessary Condition:* A composite determinant $p = d \cdot m$ permits intermediate branched covers $L(p, q) \to L(d, q')$.
-  - *Sufficient Condition:* The knot group relator $w$ must fold compatibly, surjecting $\pi_1(S^3 \setminus K) \twoheadrightarrow \pi_1(S^3 \setminus K')$.
-  - *Riley Irreducibility:* If $\phi_K(y)$ is irreducible over $\mathbb{Q}$, the character variety contains **exactly one** non-abelian component, regardless of whether $p$ is composite.
+Fix odd coprime p,q with p>1 and 0<q<p. Use
 
----
+    G(p,q) = <x,y | w x = y w>,
+    w = x^e1 y^e2 ... x^e(p-2) y^e(p-1),  e_i = (-1)^floor(i*q/p),
+    X = [[1,1],[0,1]],  Y = [[1,0],[-u,1]],  W = w(X,Y),
+    phi_(p,q)(u) = W[0,0].
 
-## 3. Census of Failures and Component Analysis
+The polynomial has degree (p-1)/2, constant coefficient 1, and leading
+coefficient ±1. The word has `W[1,0] = -u*W[0,1]`, and its complete relator is
 
-### 3.1 Two-Bridge Knots (4-Plats)
+    W X - Y W = [[0, phi], [u*phi, 0]].
 
-#### Crossings $\le 8$:
-* **$7_4 = S(15, 4)$:** $\det = 15 = 3 \times 5$. Riley poly $\phi(y) = y^4 - 3y^3 + 4y^2 - 3y + 1$ is **irreducible** over $\mathbb{Q}$. $X_{\mathrm{nab}}(7_4)$ has **1 component**.
-* **$7_7 = S(21, 8)$:** $\det = 21 = 3 \times 7$. Riley poly $\phi(y) = y^4 - 5y^3 + 8y^2 - 5y + 1$ is **irreducible** over $\mathbb{Q}$. $X_{\mathrm{nab}}(7_7)$ has **1 component**.
-* **$8_8 = S(25, 9)$:** $\det = 25 = 5^2$. Riley poly $\phi(y) = y^5 - 5y^4 + 11y^3 - 13y^2 + 7y - 1$ is **irreducible** over $\mathbb{Q}$. $X_{\mathrm{nab}}(8_8)$ has **1 component**.
-* **$8_9 = S(25, 7)$:** $\det = 25 = 5^2$. Riley poly $\phi(y) = y^5 - 7y^4 + 17y^3 - 19y^2 + 9y - 1$ is **irreducible** over $\mathbb{Q}$. $X_{\mathrm{nab}}(8_9)$ has **1 component**.
-* **$8_{11} = S(27, 10)$:** $\det = 27 = 3^3$. Riley poly **factors** as $(y - 1)(y^4 - \dots)$. Epimorphism onto trefoil $3_1$ exists. $X_{\mathrm{nab}}(8_{11})$ has **2 components** (Geometric + Trefoil pullback).
+Thus its roots give the normalized parabolic representations. The word and
+polynomial depend on the chosen Schubert representative. We retain KnotInfo's
+input fraction and, when q is even, explicitly use the odd representative
+p-q. This may select the mirror representative; its abstract knot group is
+isomorphic, and the recorded polynomial belongs to that chosen presentation.
+Oriented peripheral data require a separate convention. Do not compare
+polynomials from different conventions without a change of coordinates. See [Kitano–Morifuji, §§1–2](https://arxiv.org/abs/1609.07819)
+and [Riley's original paper](https://doi.org/10.1112/plms/s3-24.2.217).
 
-#### 9-Crossing 2-Bridge Knots with Composite Determinants:
-* **Irreducible Riley Polynomial (1 non-abelian component):**
-  - $9_2 = S(15, 7)$ ($\\det = 15$)
-  - $9_4 = S(21, 5)$ ($\\det = 21$)
-  - $9_{10} = S(33, 10)$ ($\\det = 33$)
-  - $9_{11} = S(33, 14)$ ($\\det = 33$)
-  - $9_{12} = S(35, 13)$ ($\\det = 35$)
-  - $9_{15} = S(39, 16)$ ($\\det = 39$)
-  - $9_{17} = S(39, 14)$ ($\\det = 39$)
-  - $9_{27} = S(49, 19)$ ($\\det = 49$)
-  - $9_{31} = S(55, 21)$ ($\\det = 55$)
-* **Reducible Riley Polynomial (Splits into 2 non-abelian components):**
-  - $9_6 = S(27, 5)$ ($\\det = 27 = 3^3$): Continued fraction $[5, 2, 2]$ folds to $[3]$; surjects onto $3_1$.
-  - $9_{23} = S(45, 19)$ ($\\det = 45 = 3^2 \times 5$): Continued fraction folds to $3_1$; surjects onto $3_1$.
+### Parabolic slices, character curves and fields of definition
 
----
+Keep three different objects separate:
 
-### 3.2 Three-Bridge Knots (6-Plats)
+* The representation variety `Hom(G, SL2)`.
+* Its character variety, the affine quotient by conjugation; for a nonabelian
+  component discussion use the closure of characters of irreducible
+  representations. Reducible nonabelian representations can have the same
+  characters as abelian ones.
+* The parabolic slice, obtained by imposing meridian trace 2. For two-bridge
+  knots the above normalization reduces it to finitely many roots of phi.
 
-For 6-plats, the Wirtinger presentation requires 3 generators, yielding a 2-variable representation ideal $\mathcal{I}(y_1, y_2)$ (the generalized Riley system).
+A Q-irreducible factor of phi describes a Galois orbit of parabolic roots.
+It does **not** in general describe one irreducible complex character curve.
+Rational irreducibility is not absolute irreducibility. An irreducible curve
+can also have a reducible special fiber. An irreducible specialization can
+prove rational irreducibility of a monic family when factor degrees are
+preserved, but still does not prove geometric irreducibility.
 
-#### 8-Crossing 3-Bridge Knots:
-* **$8_{18}$:** $\det = 45 = 3^2 \times 5$. $H_1(\Sigma_2) \cong \mathbb{Z}/3\mathbb{Z} \oplus \mathbb{Z}/15\mathbb{Z}$ ($d_1 = 3 > 1$). Non-cyclic homology forces representation variety splitting. Decomposes into **$\ge 3$ components** (including abelian, dihedral, and metabelian curves).
-* **$8_{10}$:** $\det = 27 = 3^3$. Admits epimorphism $\pi_1(S^3 \setminus 8_{10}) \twoheadrightarrow \pi_1(S^3 \setminus 3_1)$. Representation variety **splits into 2 components**.
-* **$8_{20}$:** Pretzel $P(3, -3, 2)$, $\det = 9 = 3^2$. Twists cancel to allow epimorphism onto $3_1$. Representation variety **splits into 2 components**.
-* **$8_5$:** Pretzel $P(3, 3, 2)$, $\det = 21 = 3 \times 7$. Generalized Riley system is **prime/irreducible over $\mathbb{Q}$**. **1 component**.
-* **$8_{15}$:** Pretzel $P(3, 3, 1, 1)$, $\det = 33 = 3 \times 11$. Generalized Riley system is **irreducible over $\mathbb{Q}$**. **1 component**.
-* **$8_{16}$:** Alternating 3-bridge, $\det = 35 = 5 \times 7$. Generalized Riley system is **irreducible over $\mathbb{Q}$**. **1 component**.
-* **$8_{17}$:** Amphicheiral 3-bridge, $\det = 37$ (prime). **1 component**.
-* **$8_{19}$:** Torus knot $T(3, 4)$, $\det = 3$ (prime). **1 component**.
-* **$8_{21}$:** Pretzel $P(3, -2, 1, 2)$, $\det = 15 = 3 \times 5$. Generalized Riley system is **irreducible over $\mathbb{Q}$**. **1 component**.
+There is a direct knot counterexample to the old rule: `7_1 = T(2,7)` has
+prime determinant 7 and Q-irreducible parabolic phi of degree 3, but has three
+irreducible nonabelian complex character curves. For coprime integers a,b>1, `T(a,b)` has
+`(a-1)(b-1)/2` such curves and one additional abelian curve. Thus
+`8_19 = T(3,4)` has **three**, not one, nonabelian curves.
+See [Muñoz, Proposition 2.3 and Theorem 3.1](https://arxiv.org/abs/0901.1783).
 
----
+## 2. Recomputed two-bridge census
 
-## 4. Formalization Plan in Lean 4
+The following is exhaustive for two-bridge knots with 7, 8 or 9 crossings.
+The determinant is the first coordinate p. The last column lists degrees of
+**Q-irreducible parabolic factors**, with multiplicity, and never counts
+complex curves. Every listed polynomial is squarefree. Input fractions and
+bridge indices come from [KnotInfo](https://knotinfo.math.indiana.edu/);
+polynomials, factorization products, degrees, squarefreeness and full matrix
+relators are recomputed by `aj/riley.py`, not copied from the old plan.
 
-### Phase 1: Plat and Braid Algebraic Foundation
-1. **Braid Closure Embeddings:** Extend `PlatSymbolic.jones` and `ReconPlatSpecialise.lean` to define the 6-plat bridge diagram operator $B_6 \to \mathcal{TL}_6$.
-2. **Kauffman–Lins Projector Amalgamation:** Formalize the single-projector merge theorem: in a 1-component plat closure, the $2m$ Jones–Wenzl idempotents $f^{(n)}$ slide through cups/caps to collapse into a single projector on the central braid word.
+### 7 crossings
 
-### Phase 2: Riley Ideal & Characteristic Systems
-1. **Riley Ideal Definitions:** Define the coordinate polynomial ring $\mathbb{Q}[s^{\pm 1}, y]$ for 2-bridge knots and $\mathbb{Q}[s^{\pm 1}, y_1, y_2]$ for 3-bridge knots.
-2. **Epimorphism Criterion:** Implement the Ohtsuki–Riley–Sakuma continued fraction folding lemma in Lean, certifying when a quotient homomorphism $\psi: \pi_1(K) \twoheadrightarrow \pi_1(K')$ exists.
-3. **Irreducibility Certificates:** Formalize the certificate lemmas checking that $\phi_K(y)$ has no proper divisor via modular reductions (e.g., using `Rabin.lean` and `ListPoly.lean`).
+| Knot | KnotInfo (p,q) | Odd q used | deg(phi) | Rational factor degrees |
+|---|---|---:|---:|---|
+| 7_1 | (7, 1) | 1 | 3 | 3 |
+| 7_2 | (11, 5) | 5 | 5 | 5 |
+| 7_3 | (13, 3) | 3 | 6 | 6 |
+| 7_4 | (15, 11) | 11 | 7 | 3 + 4 |
+| 7_5 | (17, 5) | 5 | 8 | 8 |
+| 7_6 | (19, 7) | 7 | 9 | 9 |
+| 7_7 | (21, 8) | 13 | 10 | 4 + 6 |
 
-### Phase 3: Integration with Minimal Annihilator Certification
-1. **Character Curve to $A$-Polynomial:** Connect the irreducible components of $X_{\mathrm{nab}}(K)$ to the degree of the canonical component of the $A$-polynomial $A_K(L, M)$.
-2. **Ore Operator Degree Bounds:** Use the component count of $X_{\mathrm{nab}}(K)$ to certify the exact Newton polygon boundary slopes and lower bounds on the recurrence order $\operatorname{ord}(\widehat{A}_K)$ in `Minimal.lean`.
-3. **Automated Verification:** Hook certified Riley factorizations into `ajcertifyminimal.py` to auto-discharge the order-exclusion hypothesis for knots like $8_{11}$ and $8_{18}$.
+### 8 crossings
+
+| Knot | KnotInfo (p,q) | Odd q used | deg(phi) | Rational factor degrees |
+|---|---|---:|---:|---|
+| 8_1 | (13, 6) | 7 | 6 | 6 |
+| 8_2 | (17, 3) | 3 | 8 | 8 |
+| 8_3 | (17, 4) | 13 | 8 | 8 |
+| 8_4 | (19, 14) | 5 | 9 | 9 |
+| 8_6 | (23, 7) | 7 | 11 | 11 |
+| 8_7 | (23, 9) | 9 | 11 | 11 |
+| 8_8 | (25, 9) | 9 | 12 | 12 |
+| 8_9 | (25, 7) | 7 | 12 | 12 |
+| 8_11 | (27, 10) | 17 | 13 | 3 + 10 |
+| 8_12 | (29, 12) | 17 | 14 | 14 |
+| 8_13 | (29, 8) | 21 | 14 | 14 |
+| 8_14 | (31, 12) | 19 | 15 | 15 |
+
+### 9 crossings
+
+| Knot | KnotInfo (p,q) | Odd q used | deg(phi) | Rational factor degrees |
+|---|---|---:|---:|---|
+| 9_1 | (9, 1) | 1 | 4 | 1 + 3 |
+| 9_2 | (15, 7) | 7 | 7 | 7 |
+| 9_3 | (19, 3) | 3 | 9 | 9 |
+| 9_4 | (21, 5) | 5 | 10 | 10 |
+| 9_5 | (23, 17) | 17 | 11 | 11 |
+| 9_6 | (27, 5) | 5 | 13 | 1 + 12 |
+| 9_7 | (29, 9) | 9 | 14 | 14 |
+| 9_8 | (31, 11) | 11 | 15 | 15 |
+| 9_9 | (31, 7) | 7 | 15 | 15 |
+| 9_10 | (33, 23) | 23 | 16 | 6 + 10 |
+| 9_11 | (33, 14) | 19 | 16 | 16 |
+| 9_12 | (35, 13) | 13 | 17 | 17 |
+| 9_13 | (37, 11) | 11 | 18 | 18 |
+| 9_14 | (37, 8) | 29 | 18 | 18 |
+| 9_15 | (39, 16) | 23 | 19 | 19 |
+| 9_17 | (39, 14) | 25 | 19 | 7 + 12 |
+| 9_18 | (41, 17) | 17 | 20 | 20 |
+| 9_19 | (41, 16) | 25 | 20 | 20 |
+| 9_20 | (41, 11) | 11 | 20 | 20 |
+| 9_21 | (43, 12) | 31 | 21 | 21 |
+| 9_23 | (45, 19) | 19 | 22 | 1 + 5 + 16 |
+| 9_26 | (47, 18) | 29 | 23 | 23 |
+| 9_27 | (49, 19) | 19 | 24 | 24 |
+| 9_31 | (55, 21) | 21 | 27 | 7 + 20 |
+
+### Concrete corrections
+
+For `7_4 = b(15,11)` in the displayed convention,
+
+    phi = -(u^3 + 4u^2 + 4u - 1)(u^4 + 3u^3 + 2u^2 + 1).
+
+For `8_11 = b(27,17)`,
+
+    phi = -(u^3 + 2u^2 + u - 1)
+           (u^10 + 5u^9 + 13u^8 + 19u^7 + 17u^6 + 7u^5
+            - 2u^3 + u^2 + 2u + 1).
+
+In particular phi_(27,17)(1) = -192, so the former `(u-1)` factor is false.
+The old assertion of an epimorphism from `8_11` onto the trefoil must not be
+used. `NoTrefoil811.lean` rules out the displayed standard meridian assignment;
+it does not claim nonexistence for every possible assignment. In contrast, the listed `9_6` and `9_23` polynomials do have the trefoil
+factor `u-1`. The sufficient divisibility theorem for these specified Riley
+presentations is [Kitano–Morifuji, Theorem 3.1](https://arxiv.org/abs/1609.07819);
+invoking that published theorem is separate from proving it in Lean. For `9_1`,
+`9_6` and `9_23`, the implementation instead gives explicit surjections of the
+Schubert presentations: full relators reduce to the identity in
+`<a,b | a^2=b^3>`, and the images generate the target. No polynomial-divisibility
+implication is assumed by those proofs.
+`9_23` has three rational parabolic factors, of degrees 1,5,16, not two.
+The original census also missed reducibility at `9_10`, `9_17`, `9_31` and
+omitted the two-bridge torus knot `9_1` entirely.
+
+Even as bare polynomials, the four explicit "irreducible" examples in the
+old plan were false:
+
+    u^4 - 3u^3 + 4u^2 - 3u + 1 = (u-1)^2 (u^2-u+1),
+    u^4 - 5u^3 + 8u^2 - 5u + 1 = (u-1)^2 (u^2-3u+1),
+    u^5 - 5u^4 + 11u^3 - 13u^2 + 7u - 1
+      = (u-1)(u^4-4u^3+7u^2-6u+1),
+    u^5 - 7u^4 + 17u^3 - 19u^2 + 9u - 1
+      = (u-1)(u^4-6u^3+11u^2-8u+1).
+
+Their degrees also disagree with (p-1)/2 for the claimed knots.
+
+## 3. Three-bridge knots at eight crossings
+
+The following invariant factors are computed from the Smith form of `V+V^T`
+for a Seifert matrix V obtained from the KnotInfo diagram. The JSON retains V
+so that the computation is reproducible. Empty cyclic factors are omitted.
+No character-variety decomposition is inferred from this homology.
+
+| Knot | det(K) | Nontrivial invariant factors of H1(double cover) |
+|---|---:|---|
+| 8_5 | 21 | 21 |
+| 8_10 | 27 | 27 |
+| 8_15 | 33 | 33 |
+| 8_16 | 35 | 35 |
+| 8_17 | 37 | 37 |
+| 8_18 | 45 | 3, 15 |
+| 8_19 | 3 | 3 |
+| 8_20 | 9 | 9 |
+| 8_21 | 15 | 15 |
+
+Having three meridian generators does not automatically produce an ideal
+in two variables. Start with matrix entries for each generator, determinant
+one equations, and all relator entries; a smaller coordinate presentation
+needs its own conjugation normalization, elimination and coverage proof.
+The noncyclic homology of `8_18` is not a proof of splitting into specified
+abelian, dihedral or metabelian **curves**. Isolated representations, components
+over Q, and components over C must not be interchanged.
+
+The former pretzel identifications and component counts for `8_5`, `8_10`,
+`8_15`, `8_16`, `8_17`, `8_18`, `8_20`, `8_21` are withdrawn pending a
+presentation-specific computation or precise theorem. Epimorphisms require
+actual relator-compatible images; informal "twist cancellation" is not a
+proof. The implementation now supplies explicit surjections onto the trefoil
+presentation for the saved Wirtinger presentations of `8_5`, `8_10`, `8_19`
+and `8_20`. Every relator and surjectivity is checked in Lean. The input PD
+codes, signed relators and generator images are in
+`aj/data/trefoil_quotients.json`; the identification with the named knot
+complements remains the external KnotInfo/Sage input theorem. For `8_18`, [Cho–Kim–Kim–Yoon, §8](https://arxiv.org/abs/2204.00319)
+computes the parabolic space and its diagrammatic symmetries. Their statements
+about parabolic classes are not a count of the full complex character curves.
+
+## 4. Execution in this repository
+
+### Phase 1: reuse the existing plat formalization
+
+Do not rebuild the already general plat engine. Relevant existing modules:
+
+* `lean/JonesRec/Engine/Plat/Data.lean`: arbitrary pairings and strand counts.
+* `lean/JonesRec/TL/KLPlat.lean`: cabled plat bracket and projectors.
+* `lean/JonesRec/Recon/Plat/Specialise.lean`: specialization of plat values.
+* `lean/JonesRec/Recon/Plat/Merge.lean`: `tr_PoutP_knot` already merges cable
+  projectors for a connected plat closure, with explicit genericity hypotheses.
+
+The merge is an equality of **closed traces/brackets** with a projector on one
+cable. It is not an unqualified operator equality replacing 2m projectors by
+a projector on all 2mn strands. Six-strand instances are covered by the
+existing arbitrary-strand statements. Topological bridge-sphere and branched
+cover identification are external to this algebraic formalization.
+
+### Phase 2: compute and formally check the Riley algebra
+
+1. `aj/riley.py` supplies validated input normalization, the full matrix word,
+   exact Q-factorization and a reproducible census with explicit provenance.
+2. `lean/JonesRec/Character/Riley.lean` defines the Schubert word and matrix
+   relator. `RileyData.lean` proves that its executable coefficient evaluator
+   computes this word over every commutative ring.
+3. `RileyChecks.lean`, generated by `lean/gen/riley_checks.py`, checks actual
+   words, displayed polynomial identities, degrees and relator equivalences
+   for the complete census plus the trefoil and figure-eight controls.
+4. `lean/gen/riley_factors.py` generates modular irreducibility certificates
+   using the existing `Ore/Rabin.lean` and `Ore/CertFp.lean`. These check the
+   characteristic polynomial, Frobenius chain and inverse witnesses before
+   transferring irreducibility to Z and Q by Gauss's lemma. A factorization
+   product alone is not an irreducibility proof. `CompanionCertificate.lean`
+   proves the companion characteristic-polynomial identity over any field;
+   this permits small-prime certificates without LU interpolation. The
+   second generator command below selects that method for the remaining
+   nine-crossing factors. See the execution report for
+   the exact set of completed kernel checks.
+5. `RileyFamily.lean` defines the Laurent eigenvalue family and proves its
+   parabolic specialization. `RileySymmetry.lean` proves the symmetry and
+   the scalar/full-relator equivalence for every valid odd Schubert pair.
+   `RileyRepresentation.lean` constructs actual SL2 representations from
+   roots, over arbitrary commutative rings. `RileyFamilyRepresentation.lean`
+   does the same for the eigenvalue family, with a unit eigenvalue and the
+   actual family equation. `RileyDegree.lean` proves degree
+   (p-1)/2 and a unit leading coefficient for every odd p.
+   `RileyIrreducible.lean` proves that roots are units, the meridian pair
+   has no nonzero common eigenvector over a domain, and its product trace
+   recovers the parameter, so distinct parameters cannot be conjugate.
+6. `RepresentationIdeal.lean` uses four matrix-entry variables per generator,
+   determinant-one equations and every relator entry. It proves that points
+   of this ideal yield representations and that every representation gives
+   such a point, with uniqueness for specified generator images.
+   `RepresentationEquivalence.lean` proves the full equivalence between
+   ring maps from the coordinate quotient to any commutative ring R and
+   representations of the presented group in SL(2,R).
+7. `TrefoilRewrite.lean`, `Presentations.lean` and `WirtingerQuotient.lean`
+   check actual words and construct the seven surjective presentation maps
+   described above. This is a concrete certificate route; the full general
+   [ORS folding theorem](https://arxiv.org/abs/0904.1856) is not claimed.
+8. `IntegralSmith.lean` and `BranchedSmith/` check all nine integral Smith
+   forms, including unimodular changes of basis with explicit inverse
+   matrices. `SmithCokernel.lean` constructs the actual isomorphisms from
+   matrix cokernels to products of cyclic groups. The generated results
+   prove each cardinality and cyclicity in eight cases; `BranchedGroups.lean`
+   proves the 8_18 cokernel is not cyclic. They do not define the homology
+   of a topological branched cover.
+9. `SeparableCertificate.lean` and `Separability/` prove squarefreeness for
+   all 43 census polynomials using exact Bezout identities. `CensusEntry.lean`
+   and the generated `RileyCensus.lean` assemble words, degrees, complete
+   irreducible factorizations and squarefreeness into checked rows.
+   `CensusGeometry.lean` then gives exactly (p-1)/2 distinct complex
+   parabolic parameters per row and constructs their representations.
+   `CensusAlgebra.lean` proves that the normalized rational parabolic
+   coordinate algebra is reduced and has dimension (p-1)/2. These facts
+   do not count full character curves or establish reducedness of the
+   full representation scheme.
+
+The character quotient, absolute irreducibility, generic degrees of the
+peripheral restriction, and topological identifications need further
+proofs. A general ORS theorem is not implemented by checking seven examples.
+
+### Phase 3: keep the actual annihilator certification obligations
+
+A character-component count alone proves neither an A-polynomial degree nor
+Newton polygon boundary slopes. Boundary restriction may identify component
+images or have different degrees; the ordinary A-polynomial discards
+multiplicities. The AJ connection needs its own hypotheses and normalization.
+See [Lê–Zhang](https://arxiv.org/abs/1509.03277) for precise results under
+additional assumptions, not a blanket component-count shortcut.
+
+Consequently **do not connect a Riley factor count to automatic order
+exclusion** in `aj/certify_minimal.py`. Its former unconditional “MINIMAL
+(certified)” verdict was also incorrect: the store's `valid` flag and this
+script check finite windows, not all-index annihilation. The repaired command
+reports completed exclusions as **conditional, with annihilation unproved**,
+and keeps `certified_minimal` false. `mincert.py`, its independent checker
+and the format specification use the same explicit conditional scope; a
+partial `--orders` run cannot claim complete exclusions. `check_aj.py` and
+the pipeline report polynomial comparisons rather than asserting AJ. Tests
+cover verdict selection, both certificate paths and partial-check behavior. Retain the existing sound requirements
+of `lean/JonesRec/Ore/Minimal.lean`:
+
+1. The specified candidate actually annihilates the independently defined
+   sequence, and the sequence's germ is nonzero.
+2. The candidate's q=1 specialization preserves its order and has verified
+   divisor-degree constraints.
+3. Each remaining admissible order is excluded by an applicable right-factor,
+   exterior-power, d-curvature or complete-system certificate.
+
+`Ore/StateSequence.lean` and `Ore/HabiroSource.lean` concern actual sequence
+identification; they are not named `OreStateSequence.lean` or
+`OreHabiroSource.lean`. The existing `Ore/Check/K811/` and
+`Ore/Check/DCurv811.lean` contain operator-specific data. Their epsilon
+polynomial and d-curvature characteristic polynomial are different objects
+from a parabolic Riley polynomial, even if some factor degrees resemble one
+another. This work must not silently discharge their annihilation or
+remaining minimality hypotheses. `MISTAKES.md` explains why finite residual
+windows without a residual recurrence, and ordinary Hankel rank for
+variable-coefficient recurrences, cannot fill that gap.
+
+## 5. Reproduction and acceptance criteria
+
+    sage -python aj/riley.py --census --output aj/data/riley_census.json
+    sage -python lean/gen/riley_checks.py
+    sage -python lean/gen/riley_factors.py --all
+    sage -python lean/gen/riley_factors.py --companion --knots 9_1 9_2 9_3 9_4 9_5 9_7 9_8 9_9 9_18 9_19 9_20 9_21 9_26 9_27 9_31
+    sage -python lean/gen/riley_separable.py
+    sage -python lean/gen/trefoil_quotients.py
+    sage -python lean/gen/wirtinger_quotients.py
+    sage -python lean/gen/branched_smith.py
+    sage -python lean/gen/riley_census.py
+    sage -python -m unittest discover -s aj -p test_riley.py
+    sage -python -m unittest discover -s aj -p test_trefoil_quotients.py
+    python3 -m unittest discover -s aj -p test_minimality_status.py
+    sage -python -m unittest discover -s aj -p test_certify_minimal_status.py
+    sage -python -m unittest discover -s aj -p test_certification_scope.py
+    python3 lean/gen/check_character.py
+
+Lean validation must compile the added modules and audit the public results
+with `#print axioms`. Accept only the standard kernel axioms; no `sorry`,
+new axioms, or native-decide trust. Keep external topology, Sage-only results,
+and kernel-checked algebra clearly distinguished. The sequential checker
+compiles local dependencies and records source hashes and per-module logs in
+`lean/.lake/character-check.json`. It bounds each Lean process's memory and
+time; large modular certificates can take minutes. The one-hour execution
+report records results and remaining work.
+
+`MULTIPLICITY_PLAN.md` repairs the related unsupported multiplicity formula.
+A resultant can have additional multiplicity from the degree of a boundary
+map, and a specialized characteristic polynomial need not be a minimal
+polynomial. `MultiplicityCounterexample.lean` checks a separable quadratic
+example with characteristic degree two and minimal degree one.
+`FieldMultiplicity.lean` proves, for every finite extension of fields, the identity
+`charpoly(multiplication by x) = minpoly(x)^[E:K(x)]`. Primary thickenings
+and the complete resultant theorem remain further work. The relevant
+claims in `NOTES.md` are corrected as well.
