@@ -97,6 +97,12 @@ whose entries are regular at q=1, with the necessary denominators and a_d
 remaining nonzero. There is no evaluation homomorphism from all of C(q,M)
 at q=1: the element `(q-1)^(-1)` already prevents one.
 
+`Character/SpecializationExamples.lean` proves that no K-algebra homomorphism
+exists from all of K(q) to K. It also checks the polynomial matrix family
+`[[a,t],[0,a]]`: its characteristic polynomial stays `(T-a)^2`, whereas
+its minimal polynomial changes from `(T-a)^2` for nonzero t to `T-a` at zero.
+Thus regular entries alone do not preserve the minimal-polynomial degree.
+
 ### The needed module identification is an additional theorem
 
 A specialized skein module is not automatically the cyclic module generated

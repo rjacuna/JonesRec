@@ -1,10 +1,10 @@
 {
   "schema": "jonesrec.validation.v1",
   "branch": "newplan",
-  "checked_at_utc": "2026-10-08T09:28:22.841325+00:00",
+  "checked_at_utc": "2026-10-08T09:31:19.465233+00:00",
   "lean_version": "4.32.2",
   "method": "Direct Lean compilation with -j1 -M8192 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3; printed-axiom and source-hash audit.",
-  "passed_modules": 4,
+  "passed_modules": 5,
   "checks": [
     {
       "source": "lean/JonesRec/Character/CharacteristicFiltration.lean",
@@ -49,7 +49,18 @@
         "Quot.sound",
         "propext"
       ]
+    },
+    {
+      "source": "lean/JonesRec/Character/SpecializationExamples.lean",
+      "sha256": "031ea7581d3a1a568a29b2fc1a988909db518fab84aaafd28edcd1eff7e9412f",
+      "exit_code": 0,
+      "seconds": 3.66,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
     }
   ],
-  "scope": "The general finite-algebra multiplicity, resultant and generation theorems. No knot-module, peripheral, specialization, or AJ identification is assumed or proved."
+  "scope": "General finite-algebra multiplicity, resultant and generation theorems, and specialization counterexamples. No knot-module, peripheral, specialization compatibility, or AJ identification is assumed or proved."
 }

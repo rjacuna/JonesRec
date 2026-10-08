@@ -438,7 +438,7 @@ operator, and the proposed AJ conclusion, remain unproved by this work.
 ## 7. Continued formalization after the one-hour report
 
 The primary multiplicity and resultant obligations listed in the historical
-report above are now discharged. Four new modules compile with the repository
+report above are now discharged. Five new modules compile with the repository
 options under Lean 4.32.2 and use only `propext`, `Classical.choice` and
 `Quot.sound`; the source hashes are recorded in
 [`lean/validation/multiplicity-2026-10-08.json`](lean/validation/multiplicity-2026-10-08.json).
@@ -457,3 +457,8 @@ options under Lean 4.32.2 and use only `propext`, `Classical.choice` and
 These theorems work over any field. They do not construct a peripheral map
 or identify a specialized Jones module. Those obligations, the general ORS
 theorem and the external topology remain open.
+
+`SpecializationExamples.lean` additionally checks two barriers in the repaired
+AJ argument: there is no K-algebra map from all of K(q) to K, and a polynomial
+matrix family can keep its characteristic polynomial while its minimal degree
+drops from two to one. The latter requires no pole in its entries.

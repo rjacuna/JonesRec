@@ -36,6 +36,8 @@ the characteristic polynomial with the Sylvester resultant. These results
 hold over any field, including for nonreduced quotients.
 `CyclicMultiplicity.lean` proves equality with the minimal polynomial when
 the multiplier generates the entire algebra.
+`SpecializationExamples.lean` checks the failure of evaluation on the full
+rational-function field and a regular matrix family whose minimal degree drops.
 
 After the usual Lake/mathlib setup, run `python3 gen/check_character.py --memory 16000`
 from this directory to compile the development and local dependencies in
