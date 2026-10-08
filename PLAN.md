@@ -312,9 +312,11 @@ cover identification are external to this algebraic formalization.
    do not count full character curves or establish reducedness of the
    full representation scheme.
 
-The character quotient, absolute irreducibility, generic degrees of the
-peripheral restriction, and topological identifications need further
-proofs. A general ORS theorem is not implemented by checking seven examples.
+The later development in §8 and `MULTIPLICITY_PLAN.md` now supplies trace-algebra
+quotients, full character curves and several actual peripheral maps. Absolute
+irreducibility of the non-torus factors, the remaining generic peripheral
+degrees and topological identifications still need proofs. A general ORS
+theorem is not implemented by checking seven examples.
 
 ### Phase 3: keep the actual annihilator certification obligations
 
@@ -500,9 +502,86 @@ the remainder, modulus and integer multiplication identity. The 22 earlier
 regression checks remain recorded in the historical audit. No new check
 relies on `sorryAx`, native-decision trust or additional axioms.
 
-The remaining obligations are mathematical, not unfinished factor checks:
+At that stage, the remaining obligations were mathematical, not unfinished factor checks:
 full character quotients and absolute components, specified peripheral
 maps and their degrees, general ORS, the external topological
 identifications, and all-index annihilation/minimality for the stored 8_11
 operator. The generic regular-specialization theorem does not establish
 the missing knot-module identification or an AJ statement.
+
+
+## 8. Broader character-variety and ORS repair (30-minute follow-up)
+
+This follow-up starts at 09:46:55 UTC on 2026-10-08, with a hard stop at
+10:16:55 UTC, on branch `newplan`. Its purpose is the full character-variety,
+peripheral and multiplicity argument, rather than extending the parabolic
+census. The detailed repaired proof and remaining program are in
+[`MULTIPLICITY_PLAN.md`](MULTIPLICITY_PLAN.md), §§4–6.
+
+The principal theorem is now a whole family of rigorous special cases of
+the finite-algebra formula. For every n>0, the full nonabelian trace algebra
+of the chosen T(2,2n+1) presentation has generic eigenvalue algebra
+
+    B_n=C(M)[z]/F_n(z),  rank(B_n)=n,
+    F_0=1, F_1=z-1, F_(n+2)=z*F_(n+1)-F_n.
+
+The actual longitude is `lambda=-M^(-4n-2)`. Lean proves that F_n is monic
+of degree n and separable, constructs the universal representation over
+B_n, evaluates its peripheral word, and proves
+
+    charpoly(mu_lambda)=resultant(F_n,L-lambda)=(L-lambda)^n,
+    minpoly(mu_lambda)=L-lambda.
+
+Over C(M), B_n splits into n scalar summands. The longitude does not generate
+B_n for n>1. In particular T(2,9) has four distinct nonabelian complex lines
+with the same boundary image and norm exponent four; the minimal polynomial
+has degree one. This is the missing geometric special case, and it makes
+the old norm/minimal-polynomial identification untenable without extra
+hypotheses. Lean proves the exact full character trace sets and irreducible
+witnesses; the affine-line component/density interpretation is explained
+mathematically rather than packaged in a separate component API.
+
+The broader foundations are also proved: all two-generator word traces are
+polynomials in three trace coordinates; those coordinates generate the
+actual reduced trace algebra; and every group epimorphism induces a
+surjective map of trace algebras with the specified kernel quotient. The
+Schubert full trace equations identify this algebra with an explicit radical
+quotient via the Nullstellensatz.
+
+Three ORS continued-fraction witnesses are checked exactly. Independent
+word certificates prove the three group epimorphisms to the trefoil and
+that their actual longitudes map to the cube of the target longitude.
+For 9_6 and 9_23 the boundary matrix on the trefoil trace line is `-A^-18`.
+An infinite family of odd torus epimorphisms is proved as well. The degree
+formula uses `[E:K(lambda^d)]`, including signed powers d; it does not equate
+the longitude exponent d with the norm multiplicity.
+
+The new two-variable Schubert certificates and their validation are recorded
+with the execution audit. The parabolic polynomial is proved to be the exact
+`x=2, z=2-u` specialization of the full trace equation. The abelian longitude
+is evaluated from its actual word and equals 1.
+
+**Remaining scope.** General ORS still needs a formal tangle/Farey or
+free-group construction with its peripheral proof. Absolute irreducibility
+and other component boundary degrees for the non-torus curves remain open
+here. Knot-label and peripheral-orientation identifications with topology
+remain external input. There is still no construction of the required
+Jones/skein module comparison, all-index annihilation or minimality of the
+stored 8_11 candidate, and no proof of the proposed AJ multiplicity theorem.
+
+
+**Validation at the stop.** The consolidated audit is
+[`lean/validation/broader-final-2026-10-08.json`](lean/validation/broader-final-2026-10-08.json).
+It covers **182 of 182 imported targets**, with only standard Lean axioms.
+It checks current source hashes against successful direct Lean compilations,
+retains the unchanged earlier checks, and freshly compiles both entry points.
+This is not a fresh full `lake build`. The three peripheral certificates and
+three full-curve files regenerate exactly; deliberately false longitude
+powers and polynomial word transitions are rejected by Lean.
+
+The full 9_23 trace-curve file is generated but **not verified**: its compilation
+exceeded bounded memory during proof elaboration. It is excluded from the
+umbrella import. The separate 9_23 group epimorphism, continued-fraction and
+longitude-cubing results are verified. The full 9_6 and 8_11 trace-curve files
+are included in the successful audit. Absolute irreducibility of their
+bivariate factors is not claimed.

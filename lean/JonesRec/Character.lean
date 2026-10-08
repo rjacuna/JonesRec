@@ -38,11 +38,19 @@ import JonesRec.Character.TorusCharacterCurve
 import JonesRec.Character.TorusMultiplicity
 import JonesRec.Character.SplitTraceAlgebra
 import JonesRec.Character.PeripheralDegree
+import JonesRec.Character.ORSBoundary
+import JonesRec.Character.AbelianPeripheral
+import JonesRec.Character.TraceSpecialization
+import JonesRec.Character.SchubertIrreducible
+import JonesRec.Character.SchubertAffineQuotient
+import JonesRec.Character.Curves.K96
+import JonesRec.Character.Curves.K811
 
 /-!
 Algebraic implementation of the repaired PLAN.md. The census concerns
 parabolic polynomials, and group maps concern explicit presentations.
-The T(2,9) development separately proves the full trace set, four distinct
-complex roots and the actual longitude norm. No topological identification
-or Jones annihilation/minimality claim is inferred from parabolic factors.
+The odd torus family has full trace sets, reduced coordinate algebras and
+actual longitude norms. Schubert coordinate algebras are identified with
+explicit radical quotients. No topological identification or Jones
+annihilation/minimality claim is inferred from parabolic factors.
 -/

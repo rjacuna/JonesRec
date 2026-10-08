@@ -1,0 +1,12 @@
+[
+  {
+    "source": "JonesRec/Character/SchubertAffineQuotient.lean",
+    "sha256": "dca43f6b1e70c7e49a5ef47b19a90f98a1fa88c8e52a68da71f377bf6189c93e",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.49,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-SchubertAffineQuotient.log"
+  }
+]

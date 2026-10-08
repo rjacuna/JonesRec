@@ -20,7 +20,7 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
-## Unreleased — repaired Riley plan and certification scope — 2026-10-08
+## Unreleased — character varieties, multiplicity and certification repair — 2026-10-08
 
 * Replace the incorrect Riley and character-component table in `PLAN.md` with
   exact word computations for all 43 two-bridge knots at 7–9 crossings.
@@ -34,7 +34,20 @@ minimal and its stores could be corrupted by ordinary use.
   polynomials multiply in the concrete quotient exact sequence, agree with
   the Sylvester resultant, and have exponents `e*[E:K(psi)]`. A separate
   generation criterion proves when the minimal polynomial agrees. The
-  peripheral and specialized knot-module identifications remain unproved.
+  general peripheral calculations and specialized knot-module comparison remain open.
+* Prove full character trace sets for every odd two-strand torus presentation,
+  including point realization, irreducible witnesses, separability and a split
+  rank-n generic algebra. Evaluate the actual longitude and prove its norm is
+  `(L+M^(-4n-2))^n` while its minimal polynomial is `L+M^(-4n-2)`.
+  The longitude does not generate the algebra for n>1.
+* Construct polynomial-coordinate quotients of the reduced trace algebra and
+  identify the Schubert kernel with an explicit radical ideal using the
+  Nullstellensatz. Prove character pullback for arbitrary group epimorphisms.
+* Check three ORS continued-fraction witnesses and complete peripheral word
+  certificates, including longitude cubing for 9_1, 9_6 and 9_23. Prove the
+  resulting boundary matrix on the trefoil loci of 9_6 and 9_23, and an infinite
+  family of peripheral-preserving odd torus epimorphisms. General ORS and AJ
+  are not claimed.
 * Construct specialization on the localization of `K[q]` at denominators
   nonzero at the evaluation point. Prove that companion form over this
   regular model preserves equality of characteristic and minimal polynomials;

@@ -1,0 +1,20 @@
+[
+  {
+    "knot": "K96",
+    "regenerated_exactly": true,
+    "false_transition_rejected": true,
+    "sha256": "9f96094935b7a8d6261035c30b3ab39096f0a24ea911b2a3ebf9f365d5258ebf"
+  },
+  {
+    "knot": "K923",
+    "regenerated_exactly": true,
+    "false_transition_rejected": true,
+    "sha256": "c7f35b9034efa38c3a2220660fdae017768bd2d4b9e7e84e6610968eacecbba1"
+  },
+  {
+    "knot": "K811",
+    "regenerated_exactly": true,
+    "false_transition_rejected": true,
+    "sha256": "772e10bbbd99f65190deb004086aea6d3f8a9045d642e2465b9020db3f66d443"
+  }
+]

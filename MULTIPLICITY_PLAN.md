@@ -10,7 +10,9 @@ The concrete test case is `T(2,9)`: its **actual longitude** has characteristic
 polynomial `(L+M^-18)^4` and minimal polynomial `L+M^-18` on the full degree-four
 nonabelian trace algebra. This is a proved special case of the finite-algebra
 formula, and a counterexample to identifying that norm with a minimal
-polynomial without an additional cyclicity theorem.
+polynomial without an additional cyclicity theorem. The formal development
+extends this calculation to every T(2,2n+1), and constructs full Schubert
+trace-coordinate quotients for the broader character-variety argument.
 
 ## 1. Distinguish the objects and the conjectures
 
@@ -239,10 +241,83 @@ function is lambda, the relevant exponent is
       = [E:K(lambda)] * [K(lambda):K(lambda^d)].
 
 `PeripheralDegree.lean` proves this field-tower identity and the divisibility
-of the resulting degrees for nonnegative d. It is not automatically d. Other source components may have the same
+of the resulting degrees, including signed integer longitude powers. It is not automatically d. Other source components may have the same
 boundary image and contribute additional summands to its total exponent.
 The field-extension degrees in §2 are therefore essential, even after the
 ORS group map and its peripheral behavior are completely proved.
+
+### Full trace curves beyond the torus example
+
+The general certificate route now works in both trace variables. For the
+Schubert word w, write its matrix as
+
+    W=c0*I+c1*A+c2*B+c3*A*B,
+    Phi(x,z)=c0+x*c1+(z-1)*c3.
+
+When the universal coefficient identity c1=c2 holds, the matrix identity is
+
+    W*A-B*W=Phi(x,z)*(A-B).
+
+`SchubertTrace.lean` proves this over every commutative ring. It proves that
+over an algebraically closed field the full representation trace set is
+exactly `Phi(x,z)=0 or z=x^2-2`: it constructs representations at every point,
+including the abelian parabola. `SchubertIrreducible.lean` constructs
+irreducible witnesses when `z != 2` and `z != x^2-2`. These are actual
+representations, not just solutions to necessary trace equations.
+
+`TraceCoordinateAlgebra.lean` proves that the three trace functions generate
+the trace algebra and constructs its polynomial-ring quotient. For these
+Schubert groups, `SchubertCoordinateAlgebra.lean` identifies the kernel with
+vanishing on the displayed trace set. Finally,
+`SchubertAffineQuotient.lean` uses Mathlib's Nullstellensatz to prove the
+explicit algebra isomorphism
+
+    K[X,Y,Z] / radical(Y-X, Phi(X,Z)*(Z-X^2+2))
+       ~= reduced trace algebra of G(p,q).
+
+The radical is part of the statement. This does not assert that the raw
+representation scheme or an arbitrary defining equation has no nilpotents.
+
+The certificates in `Character/Curves/` express every word transition,
+the symmetry c1=c2, the full trace set, and polynomial factorization identities.
+The 9_6 and 8_11 files are kernel-checked. The larger 9_23 file is generated
+and reproducible, but its full compilation exceeded the bounded validation
+resources in this session; it is excluded from the umbrella import and remains
+unverified. Its already checked group and peripheral proofs are unaffected.
+The polynomial data are:
+
+| Presentation | Degree in z of Phi | Degrees in z of displayed factors |
+|---|---:|---|
+| `9_6=b(27,5)` | 13 | 1 + 12 |
+| `9_23=b(45,19)` | 22 | 1 + 5 + 16 |
+| `8_11=b(27,17)` | 13 | 3 + 10 |
+
+The full integer coefficients are saved in `aj/data/character_curves.json`.
+These are identities in x and z, not factorizations of a chosen fiber.
+Absolute irreducibility of the displayed factors is not certified here,
+so the table does not by itself count complex components. In each case
+`Phi(x,2)=1`, eliminating the second reducible trace locus.
+`TraceSpecialization.lean` proves the exact compatibility
+
+    Phi(2,2-u)=parabolic Riley polynomial(u).
+
+The first two curves contain the line z=1. The previously certified group
+surjections pull back the trefoil representations to that line.
+`ORSBoundary.lean` proves on it that the actual source longitude matrix is
+`-A^-18`, using the checked cubing of the trefoil longitude. Thus this
+locus contributes the boundary equation `L+M^-18`. Determining its total
+multiplicity in the full source norm also requires examining the other
+factors and their generic boundary-map degrees; the integer 3 in the
+longitude map is not that multiplicity.
+
+For 8_11, the cubic factor is
+
+    z^3-2*x^2*z^2+(x^4+2*x^2-3)*z-2*x^4+4*x^2-1.
+
+The full equation does not vanish at (x,z)=(2,1), so the standard trefoil
+parabolic character does not occur under the specified meridian assignment.
+This is not a proof that every abstract epimorphism to the trefoil group
+is impossible.
 
 ## 5. A rigorous full-character special case: T(2,9)
 
@@ -329,11 +404,16 @@ primary lengths e_j=1. Over C(M) there are four degree-one components with
 the same image; over Q(M) the factors have degrees 1 and 3, and their image
 field degrees are 1 and 3 because lambda already belongs to the base field.
 The factorization into rational degrees 1+3 is therefore compatible with
-**four**, not two, complex components.
+**four**, not two, complex components. The ORS pullback of the trefoil is the
+line z=1. It supplies one of these four summands; the other three lines have
+the same longitude image. Thus the ORS map identifies a contribution, but
+its longitude exponent 3 does not determine the total norm exponent 4.
 
 The reduced nonabelian boundary equation is `L+M^-18`. Including the abelian
 component appends `L-1` once to the reduced boundary equation; including its
 rank-one block in the norm appends `L-1` once to the characteristic polynomial.
+`AbelianPeripheral.lean` proves directly from every Schubert peripheral
+word that its value is 1 when both meridians have the same image.
 No statement here identifies either polynomial with the minimum recurrence
 of a colored Jones sequence.
 
@@ -387,14 +467,14 @@ This is the direct-summand interpretation of the repeated norm factor.
 
 | Obligation | Status and next acceptance criterion |
 |---|---|
-| Full two-generator trace coordinates | Proved word normal form, polynomial formulas and character classification; retain the chosen base field. |
+| Full two-generator trace coordinates | Proved word normal form, polynomial formulas, character classification, and an actual polynomial-ring quotient of the trace algebra. Schubert kernels are identified with the explicit radical ideal. |
 | Epimorphisms and character pullback | Proved algebra surjection, kernel quotient and point injection for every group epimorphism. |
 | ORS examples and peripheral words | Three continued-fraction witnesses and three full longitude certificates; infinite odd torus family proved. |
 | General ORS construction | Still external: formalize the rational-tangle/Farey action or a general free-group normal-closure identity, then prove the peripheral exponent. A numerical orbit test alone is insufficient. |
 | Odd torus full character sets | Proved for every T(2,2n+1): point-set equality, realization, irreducible witnesses and n distinct roots; affine component/density packaging remains to formalize. |
 | Knot-specific peripheral norm | Proved for every T(2,2n+1), n>0, using the actual word in its rank-n quotient algebra; reducedness, product decomposition and failure of longitude generation are proved. |
-| Other two-bridge character curves | Derive the full eigenvalue-family equation, descend to trace coordinates, prove coverage, then test absolute factorization and map degrees. Do not reuse parabolic factor counts as component counts. |
-| Other ORS boundary contributions | Construct the image character locus and compute K(lambda^d), component coincidences and ramification separately. |
+| Other two-bridge character curves | Full trace equations, coverage and factor identities checked for 9_6 and 8_11; 9_23 certificate generated but full compilation remains unverified. Absolute irreducibility and generic boundary-map degrees remain. |
+| Other ORS boundary contributions | Actual boundary equation proved on the trefoil line in 9_6 and 9_23; compute other component images, K(lambda^d), coincidences and ramification separately. |
 | Quantum specialization | General regular-localization and companion criteria proved; construct the actual Jones/skein module and compatible regular basis. |
 | AJ or minimum-order recurrence | Still open here: prove annihilation of the independently defined sequence, minimum order, and the required module comparison. |
 
@@ -403,6 +483,24 @@ For general two-bridge trace normalization and its defining equation, see
 Their second coordinate is `tr(AB^-1)`; with the convention here it is
 `x^2-z=u+2`. This coordinate change must be made before comparing formulas.
 The T(2,9) proof above derives its equation and coverage directly.
+
+The next general ORS implementation should first encode the Farey action on
+homogeneous rational pairs, with admissible alternating block words and all
+sign/orientation data. Its output must include a free-group normal-closure
+certificate for the source relator and a separate peripheral-word
+certificate. Soundness then constructs the group map, proves surjectivity
+from the meridian images, and invokes the already proved trace-algebra
+quotient theorem. A rational-number orbit calculation alone does not supply
+any of these group or peripheral conclusions.
+
+For the next non-torus multiplicity calculation, extend the existing
+four-coefficient word evaluator to the longitude, substitute
+`x=M+M^-1, u=M^2+M^-2-z`, and work in the actual quotient
+`C(M)[z]/Phi(M+M^-1,z)`. Prove the peripheral matrix preserves the chosen
+meridian eigenline there, extract its eigenvalue, then apply the existing
+resultant/primary-length theorem. Factor the boundary images and add
+exponents when images coincide. This is a concrete acceptance test before
+attempting any Jones-module comparison.
 
 Acceptance requires actual data and kernel-checked theorems, with remaining
 geometric identifications explicitly stated. No axiom named “multiplicity

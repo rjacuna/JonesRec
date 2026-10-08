@@ -1,0 +1,12 @@
+[
+  {
+    "source": "JonesRec/Character/SchubertIrreducible.lean",
+    "sha256": "5ffb55a94345ba62f3bce029ec0ba95f19a8f9b21f813cf84487e2007aa64fd1",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.43,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-SchubertIrreducible.log"
+  }
+]

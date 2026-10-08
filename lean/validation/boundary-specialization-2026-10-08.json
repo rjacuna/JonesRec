@@ -1,0 +1,32 @@
+[
+  {
+    "source": "JonesRec/Character/ORSBoundary.lean",
+    "sha256": "f8ac3c831cca427dcc2f2108e859c756e3082c58509a6561de1220de6e752346",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.54,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-ORSBoundary.log"
+  },
+  {
+    "source": "JonesRec/Character/AbelianPeripheral.lean",
+    "sha256": "a69174d772202e1f0e536595ef6c306de99723b8124b9f4e8910c08de11bd661",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.21,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-AbelianPeripheral.log"
+  },
+  {
+    "source": "JonesRec/Character/TraceSpecialization.lean",
+    "sha256": "4137873cb5bb9fa1022b0b213bf20778ca82b1a1653433bc15375b1e1ee85140",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.36,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-TraceSpecialization.log"
+  }
+]

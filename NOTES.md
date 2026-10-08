@@ -211,11 +211,12 @@ conjecture data are consistent (up to the mirror convention).
 
 SkeinA's A₈₅ (deg_L 12, deg_M 106) factors as (L − M¹²)·F₁·F₂² with F₁ of (deg_L, deg_M)
 = (5, 50) and F₂ = (3, 22). Culler's A₈₅ is F₁F₂ in the mirrored convention. The factor
-L − M¹² is the pull-back of the trefoil character variety under the epimorphism
-8₅ → 3₁ according to the earlier computation. The saved Wirtinger presentation
+L − M¹² was interpreted in the earlier computation as the boundary image of
+the trefoil character locus under a map 8₅ → 3₁. The saved Wirtinger presentation
 now has an explicit Lean-checked surjection in
-`lean/JonesRec/Character/Quotients/WirtingerK85.lean`; the topological input and
-peripheral eigenvalue normalization remain separate obligations. The repeated F₂ factor in an elimination output does
+`lean/JonesRec/Character/Quotients/WirtingerK85.lean`, but the group surjection
+alone does not identify this particular boundary factor. The topological
+input and the 8₅ peripheral eigenvalue calculation remain separate obligations. The repeated F₂ factor in an elimination output does
 not alone prove nonreducedness of the character scheme: a norm can repeat a
 factor because of the generic degree of the boundary map. If the reported
 reduced full A has deg_L 9 (excluding the abelian factor), order 10 is the

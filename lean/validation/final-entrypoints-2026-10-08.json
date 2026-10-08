@@ -1,0 +1,22 @@
+[
+  {
+    "source": "JonesRec/Character.lean",
+    "sha256": "fa0ea4712b38dac7e6f6caeb11f3c6db7e5742ca8a44869bb67714b73fcc8deb",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.07,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character.log"
+  },
+  {
+    "source": "JonesRec.lean",
+    "sha256": "f50d15e38450f59760488a3038f7ae8a7e3995563663e9840205e968dd30c18f",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.14,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec.log"
+  }
+]

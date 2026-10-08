@@ -1,0 +1,22 @@
+[
+  {
+    "source": "JonesRec/Character/SchubertTrace.lean",
+    "sha256": "ffa8510cc083472c152a7edc11ecc181484237f94f1a9097b4e99803196397b0",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.93,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-SchubertTrace.log"
+  },
+  {
+    "source": "JonesRec/Character/Curves/K923.lean",
+    "sha256": "c7f35b9034efa38c3a2220660fdae017768bd2d4b9e7e84e6610968eacecbba1",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": -9,
+    "rejected_trust": false,
+    "seconds": 53.65,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-Curves-K923.log"
+  }
+]

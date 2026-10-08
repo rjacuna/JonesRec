@@ -1,0 +1,42 @@
+[
+  {
+    "source": "JonesRec/Character/SchubertIrreducible.lean",
+    "sha256": "12bed7f895b1b5f0f6fee723c0d5023cfe549bee9efe20b08f59795f6e22c9b5",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.43,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-SchubertIrreducible.log"
+  },
+  {
+    "source": "JonesRec/Character/TraceCoordinateAlgebra.lean",
+    "sha256": "5971ffc111446d0baa11d5dbc8c8b60c1dbd1e2825c8a767dc17de450b0e9ed6",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.44,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-TraceCoordinateAlgebra.log"
+  },
+  {
+    "source": "JonesRec/Character/SchubertCoordinateAlgebra.lean",
+    "sha256": "bc1cc6699c265ad50c6b70e37830e062a4aeb7975a6c34fad3b93bc1f4979b44",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.33,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-SchubertCoordinateAlgebra.log"
+  },
+  {
+    "source": "JonesRec/Character/PeripheralDegree.lean",
+    "sha256": "82b189f11c0f5a3a8e82cca4981b2017dead544e9fdbc503ad363d9d9d3c341e",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 7.21,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-PeripheralDegree.log"
+  }
+]

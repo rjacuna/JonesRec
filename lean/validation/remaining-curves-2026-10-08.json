@@ -1,0 +1,22 @@
+[
+  {
+    "source": "JonesRec/Character/Curves/K96.lean",
+    "sha256": "9f96094935b7a8d6261035c30b3ab39096f0a24ea911b2a3ebf9f365d5258ebf",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 11.09,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-Curves-K96.log"
+  },
+  {
+    "source": "JonesRec/Character/Curves/K811.lean",
+    "sha256": "772e10bbbd99f65190deb004086aea6d3f8a9045d642e2465b9020db3f66d443",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 22.76,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-Curves-K811.log"
+  }
+]
