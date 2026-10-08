@@ -359,7 +359,7 @@ variable-coefficient recurrences, cannot fill that gap.
     python3 -m unittest discover -s aj -p test_minimality_status.py
     sage -python -m unittest discover -s aj -p test_certify_minimal_status.py
     sage -python -m unittest discover -s aj -p test_certification_scope.py
-    python3 lean/gen/check_character.py
+    python3 lean/gen/check_character.py --memory 16000
 
 Lean validation must compile the added modules and audit the public results
 with `#print axioms`. Accept only the standard kernel axioms; no `sorry`,
@@ -379,3 +379,53 @@ example with characteristic degree two and minimal degree one.
 `charpoly(multiplication by x) = minpoly(x)^[E:K(x)]`. Primary thickenings
 and the complete resultant theorem remain further work. The relevant
 claims in `NOTES.md` are corrected as well.
+
+## 6. One-hour execution report — 2026-10-08
+
+Branch: `newplan`. Requested work window: 08:23:34–09:23:34 UTC
+(16:23:34–17:23:34 Asia/Shanghai). Final audit capture: 2026-10-08T09:23:06.351265+00:00.
+
+The algebraic development now contains the complete 43-row two-bridge census,
+53 rational-factor certificate sources, 43 separability certificates, seven
+explicit surjective presentation maps and nine Smith/cokernel certificates.
+General theorems cover Schubert symmetry and degree, actual SL2 representations,
+root irreducibility and parameter separation, the coordinate-quotient universal
+property, reduced parabolic algebras and their dimension, and the field-degree
+contribution to characteristic multiplicity. The old 8_11 trefoil-map claim,
+complex-component shortcut and multiplicity-AJ proof claim are withdrawn.
+
+**Validation.** The audit records 134 of 140 Character modules and 137 of 144 total targets. Unverified targets are listed below. 49/53 factor certificates passed.
+Every accepted source hash and its printed axiom list is recorded in
+[`lean/validation/newplan-2026-10-08.json`](lean/validation/newplan-2026-10-08.json).
+Accepted checks use no `sorryAx`, native-decide trust or additional axioms.
+The checks used Lean 4.32.2; all 22 Python/Sage regression tests passed under
+SageMath 10.9.beta7. A real stored trefoil candidate was also processed by
+the certificate generator and independent checker: all its order exclusions
+passed, while `annihilation_proved` and `certified_minimal` correctly remained
+false. Factor certificate generation was checked for exact reproducibility.
+A fresh full `lake build` of the entire repository was not run.
+
+The verdict repair covers `certify_minimal.py`, `mincert.py`, its independent
+checker and certificate format. Partial `--orders` checks cannot report a
+complete exclusion proof. AJ commands now report polynomial comparisons.
+No stored operator data was replaced.
+
+A generated subset containing 39 fully verified census rows also compiled, with only standard axioms. The audit JSON records its generator command and source hash.
+
+**Unverified at audit capture:**
+
+- `JonesRec/Character/Factors/K918F0.lean`
+- `JonesRec/Character/Factors/K919F0.lean`
+- `JonesRec/Character/Factors/K921F0.lean`
+- `JonesRec/Character/Factors/K927F0.lean`
+- `JonesRec/Character/RileyCensus.lean`
+- `JonesRec/Character.lean`
+- `JonesRec.lean`
+
+**Remaining mathematics.** Topological identification of the supplied knot
+presentations and Seifert matrices is external input. Full character quotients,
+absolute component decompositions, peripheral maps and degrees, a general ORS
+theorem, and the primary-filtration/resultant theorem still need proofs. The
+new field-multiplicity theorem does not supply the missing specialized-module
+identification. All-index annihilation and minimality of the stored 8_11
+operator, and the proposed AJ conclusion, remain unproved by this work.
