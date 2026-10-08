@@ -342,3 +342,5 @@ import JonesRec.Holonomic.JonesHolonomicity
 import JonesRec.Holonomic.CyclotomicRecipe
 import JonesRec.Holonomic.CyclotomicSourceRecipe
 import JonesRec.Holonomic.CyclotomicHolonomicity
+
+import JonesRec.Holonomic.ChannelNetwork811
