@@ -1,0 +1,55 @@
+{
+  "schema": "jonesrec.validation.v1",
+  "branch": "newplan",
+  "checked_at_utc": "2026-10-08T09:28:22.841325+00:00",
+  "lean_version": "4.32.2",
+  "method": "Direct Lean compilation with -j1 -M8192 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3; printed-axiom and source-hash audit.",
+  "passed_modules": 4,
+  "checks": [
+    {
+      "source": "lean/JonesRec/Character/CharacteristicFiltration.lean",
+      "sha256": "45d2d58bddd2bda74549cbc36b8f1b73b5a248840f89b319abb59e00a95d0e9c",
+      "exit_code": 0,
+      "seconds": 3.77,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "lean/JonesRec/Character/QuotientMultiplicity.lean",
+      "sha256": "ede7266ecd7ed846815773d00e1ecd6a8ee8316de269b636c7e4a8c44cff88b1",
+      "exit_code": 0,
+      "seconds": 5.22,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "lean/JonesRec/Character/QuotientResultant.lean",
+      "sha256": "48435ce710dd377975921ff8eb77a126e1e696ee929dd33e0b4742d514bb4ad8",
+      "exit_code": 0,
+      "seconds": 3.75,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "source": "lean/JonesRec/Character/CyclicMultiplicity.lean",
+      "sha256": "943ab92310484d9ba334eee95e62da25d470be29ab9022d8557d2aba73857a10",
+      "exit_code": 0,
+      "seconds": 3.33,
+      "printed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "scope": "The general finite-algebra multiplicity, resultant and generation theorems. No knot-module, peripheral, specialization, or AJ identification is assumed or proved."
+}

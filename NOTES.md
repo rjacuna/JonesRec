@@ -581,6 +581,11 @@ character components or prove a multiplicity-refined AJ statement. The full
 character quotient, peripheral map, regular specialization, cyclicity and
 identification with the actual Jones module remain separate obligations.
 `MULTIPLICITY_PLAN.md` states the corrected algebraic formula and counterexample.
+`Character/QuotientMultiplicity.lean` and `QuotientResultant.lean` now prove
+that formula over any field, including the exponent from primary length
+and the field-map degree. `CyclicMultiplicity.lean` proves the additional
+generation criterion needed for equality with the minimal polynomial.
+These commutative-algebra results do not discharge the knot-module obligations.
 
 ## 12. Reduction machine and sequence-index notation (2026-10-01)
 

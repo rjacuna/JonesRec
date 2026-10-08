@@ -55,12 +55,18 @@ compatible with multiplication by psi. Characteristic polynomials multiply
 along an invariant filtration. On E_j, the characteristic polynomial of
 multiplication by psi_j is m_j^f_j, which is the displayed norm/resultant.
 
-`lean/JonesRec/Character/FieldMultiplicity.lean` proves the field part for
-every finite field extension E/K: the characteristic polynomial of
-multiplication by x is `(minpoly K x)^[E:K(x)]`. The proof uses a tower
-basis and the characteristic polynomial of a block diagonal matrix; it
-does not assume the desired identity. The primary-filtration and full
-resultant statements above still need their own formalization.
+The complete displayed identity is now proved in
+`lean/JonesRec/Character/QuotientMultiplicity.lean` and
+`QuotientResultant.lean`, over **any field**, without a characteristic-zero
+assumption. `CharacteristicFiltration.lean` proves multiplicativity in a
+short exact sequence with compatible endomorphisms. The concrete sequence
+`0 → K[y]/f → K[y]/(f*g) → K[y]/g → 0` multiplies by g on the left and reduces
+modulo g on the right. It works without coprimality and proves the repeated
+factor formula by induction. `FieldMultiplicity.lean` supplies the exponent
+`[E:K(x)]` using a tower basis. The resultant identity follows by scalar
+extension to an algebraic closure and factorization into linear factors.
+The formal resultant is the actual Sylvester determinant with y-degree
+bounds `deg f` and `deg psi`, not a renamed characteristic polynomial.
 
 Thus a resultant need not be irreducible, even when p_j is irreducible.
 The exponent is e_j*f_j, not automatically e_j. Different j may also give
@@ -121,6 +127,13 @@ The minimum-order recurrence of the actual Jones sequence therefore cannot
 be identified with the characteristic polynomial of a proposed specialized
 module without proving these missing steps.
 
+`Character/CyclicMultiplicity.lean` proves a sufficient condition in the
+actual finite algebra: if x generates that algebra over K, multiplication
+by x has equal characteristic and minimal polynomials. For a polynomial
+quotient, a polynomial g satisfying `g(psi)=y` in the quotient discharges
+this condition. This retains the nilpotents; recovering y only in the
+reduced quotient would not suffice.
+
 ## 4. Corrected implementation order
 
 1. Use `Character/RileyFamily.lean` and `RileySymmetry.lean` for the eigenvalue
@@ -131,10 +144,10 @@ module without proving these missing steps.
    polynomials in the census are squarefree. In particular, `7_4` has degrees
    3+4, and `8_11` has degrees 3+10 with no trefoil linear factor; the previous
    quartic and `(y-1)*psi_4` examples were wrong.
-3. Complete the finite-algebra filtration/resultant theorem above with e_j
-   and f_j both present. `FieldMultiplicity.lean` proves the field extension
-   factor f_j. The primary-filtration and resultant steps remain.
-   These are commutative-algebra theorems, not knot or recurrence theorems.
+3. The finite-algebra multiplicity and resultant formulas above are now
+   kernel-checked, with e_j and f_j both present. Their short exact sequence,
+   scalar extension and generation criteria are also proved. Applying them
+   to a knot still requires the specified algebra and peripheral function.
 4. For a chosen knot, construct the peripheral map and determine its generic
    degrees. Separately prove a regular specialized model and a compatible
    cyclic-module identification, if one is available.

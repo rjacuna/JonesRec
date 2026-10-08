@@ -30,6 +30,11 @@ minimal and its stores could be corrupted by ordinary use.
   and nine integral Smith forms with explicit cokernel isomorphisms. `PLAN.md` records validation and remaining work.
 * Withdraw the unsupported multiplicity-AJ theorem in `MULTIPLICITY_PLAN.md`:
   characteristic multiplicity also depends on the degree of the boundary map.
+  Prove the corrected finite-algebra formula in Lean: characteristic
+  polynomials multiply in the concrete quotient exact sequence, agree with
+  the Sylvester resultant, and have exponents `e*[E:K(psi)]`. A separate
+  generation criterion proves when the minimal polynomial agrees. The
+  peripheral and specialized knot-module identifications remain unproved.
 * Fix `aj/certify_minimal.py` so completed factor exclusions remain conditional
   on all-index annihilation. The store's legacy `valid` flag does not prove
   that premise. `certified_minimal` remains false until a verifier supplies it.

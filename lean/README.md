@@ -29,8 +29,15 @@ annihilation or minimality. `NoTrefoil811.lean` rules out the specified
 standard meridian map for 8_11; `MultiplicityCounterexample.lean` separates
 characteristic and minimal multiplicities. `FieldMultiplicity.lean` proves
 the field-extension exponent in the characteristic polynomial of multiplication.
+`CharacteristicFiltration.lean` proves multiplicativity for short exact
+sequences. `QuotientMultiplicity.lean` constructs the sequence for `f*g`
+and proves the full exponent `e*[E:K(psi)]`; `QuotientResultant.lean` identifies
+the characteristic polynomial with the Sylvester resultant. These results
+hold over any field, including for nonreduced quotients.
+`CyclicMultiplicity.lean` proves equality with the minimal polynomial when
+the multiplier generates the entire algebra.
 
-After the usual Lake/mathlib setup, run `python3 gen/check_character.py`
+After the usual Lake/mathlib setup, run `python3 gen/check_character.py --memory 16000`
 from this directory to compile the development and local dependencies in
 order. It runs one Lean process at a time, bounds resources, and records
 source hashes and logs under `.lake/character-check*`. Generator and

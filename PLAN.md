@@ -376,9 +376,14 @@ map, and a specialized characteristic polynomial need not be a minimal
 polynomial. `MultiplicityCounterexample.lean` checks a separable quadratic
 example with characteristic degree two and minimal degree one.
 `FieldMultiplicity.lean` proves, for every finite extension of fields, the identity
-`charpoly(multiplication by x) = minpoly(x)^[E:K(x)]`. Primary thickenings
-and the complete resultant theorem remain further work. The relevant
-claims in `NOTES.md` are corrected as well.
+`charpoly(multiplication by x) = minpoly(x)^[E:K(x)]`. The continuation adds
+`CharacteristicFiltration.lean`, `QuotientMultiplicity.lean` and
+`QuotientResultant.lean`: together these prove the complete finite-algebra
+formula, including primary thickenings and the Sylvester resultant.
+`CyclicMultiplicity.lean` proves equality with the minimal polynomial when
+the multiplier generates the actual algebra. These statements hold over any
+field; the knot-module and specialization hypotheses remain separate.
+The relevant claims in `NOTES.md` are corrected as well.
 
 ## 6. One-hour execution report — 2026-10-08
 
@@ -429,3 +434,26 @@ theorem, and the primary-filtration/resultant theorem still need proofs. The
 new field-multiplicity theorem does not supply the missing specialized-module
 identification. All-index annihilation and minimality of the stored 8_11
 operator, and the proposed AJ conclusion, remain unproved by this work.
+
+## 7. Continued formalization after the one-hour report
+
+The primary multiplicity and resultant obligations listed in the historical
+report above are now discharged. Four new modules compile with the repository
+options under Lean 4.32.2 and use only `propext`, `Classical.choice` and
+`Quot.sound`; the source hashes are recorded in
+[`lean/validation/multiplicity-2026-10-08.json`](lean/validation/multiplicity-2026-10-08.json).
+
+- `CharacteristicFiltration.lean`: characteristic polynomials multiply along
+  invariant subspaces and short exact sequences of finite vector spaces.
+- `QuotientMultiplicity.lean`: constructs the exact sequence for `f*g`
+  without assuming coprimality, then proves the complete exponent `e*f`.
+- `QuotientResultant.lean`: proves compatibility with scalar extension and
+  identifies the characteristic polynomial with the actual Sylvester
+  resultant. It proves the displayed product of resultants as well.
+- `CyclicMultiplicity.lean`: an algebra-generation hypothesis implies
+  equality of characteristic and minimal polynomials; recovering the
+  original parameter as a polynomial in the multiplier suffices.
+
+These theorems work over any field. They do not construct a peripheral map
+or identify a specialized Jones module. Those obligations, the general ORS
+theorem and the external topology remain open.
