@@ -36,6 +36,8 @@ import JonesRec.Character.BranchedSmith.K821
 import JonesRec.Character.ORSExamples
 import JonesRec.Character.TorusCharacterCurve
 import JonesRec.Character.TorusMultiplicity
+import JonesRec.Character.SplitTraceAlgebra
+import JonesRec.Character.PeripheralDegree
 
 /-!
 Algebraic implementation of the repaired PLAN.md. The census concerns

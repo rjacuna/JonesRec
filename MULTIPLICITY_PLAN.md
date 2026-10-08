@@ -238,7 +238,8 @@ function is lambda, the relevant exponent is
     [E:K(lambda^d)]
       = [E:K(lambda)] * [K(lambda):K(lambda^d)].
 
-It is not automatically d. Other source components may have the same
+`PeripheralDegree.lean` proves this field-tower identity and the divisibility
+of the resulting degrees for nonnegative d. It is not automatically d. Other source components may have the same
 boundary image and contribute additional summands to its total exponent.
 The field-extension degrees in §2 are therefore essential, even after the
 ORS group map and its peripheral behavior are completely proved.
@@ -336,6 +337,52 @@ rank-one block in the norm appends `L-1` once to the characteristic polynomial.
 No statement here identifies either polynomial with the minimum recurrence
 of a colored Jones sequence.
 
+### The same formal argument for every T(2,2n+1)
+
+The implementation now extends the special case to every n>0. In
+`TorusTraceGeneral.lean`, the recurrence above is proved monic of degree n,
+and consecutive terms are coprime. The derivative identity
+
+    (z^2-4) F_n'(z) = (n*z+1) F_n(z) - (2n+1) F_(n-1)(z)
+
+proves separability in characteristic zero. Hence F_n has exactly n distinct
+complex roots. The same file proves
+
+    C^(2n+1)+I = F_n(tr(C))*C^n*(C+I)
+
+for every determinant-one two-by-two matrix over a commutative ring.
+`TorusWords.lean` identifies the actual Schubert word for `(2n+1,1)` with
+`(AB)^n` and its peripheral word with `(BA)^n(AB)^n A^(-4n)`.
+`TorusFamilyCharacters.lean` proves the exact full trace set
+
+    {(x,z) : F_n(z)=0 or z=x^2-2},
+
+constructs representations at every point, and proves irreducibility of
+the normalized witnesses off `x^2=z+2`. Since F_n(2)=1, the same line/density
+argument gives n nonabelian complex character components.
+
+`TorusFamilyPeripheral.lean` proves the actual longitude matrix identity
+`lambda=-A^(-4n-2)`. In `TorusFamilyMultiplicity.lean`, this is evaluated in
+the universal representation over
+
+    B_n=K[z]/F_n(z),  lambda=-M^(-4n-2),  dim_K(B_n)=n.
+
+That algebra is reduced in characteristic zero. For n>0 the proved results are
+
+    charpoly(mu_lambda)=Res_z(F_n,L+M^(-4n-2))=(L+M^(-4n-2))^n,
+    minpoly(mu_lambda)=L+M^(-4n-2).
+
+The same file proves that the longitude generates only the scalar
+subalgebra, so it does not generate B_n when n>1. Thus the missing cyclicity
+in the old argument fails on an entire family, not only on an abstract
+linear-algebra example.
+
+`SplitTraceAlgebra.lean` constructs the evaluation isomorphism from a split,
+separable polynomial algebra to the product of its root fields. Applied
+over any field containing C, including C(M), it identifies B_n with n
+copies of K and proves that the longitude is the same scalar in each copy.
+This is the direct-summand interpretation of the repeated norm factor.
+
 ## 6. Repair and formalization sequence
 
 | Obligation | Status and next acceptance criterion |
@@ -344,8 +391,8 @@ of a colored Jones sequence.
 | Epimorphisms and character pullback | Proved algebra surjection, kernel quotient and point injection for every group epimorphism. |
 | ORS examples and peripheral words | Three continued-fraction witnesses and three full longitude certificates; infinite odd torus family proved. |
 | General ORS construction | Still external: formalize the rational-tangle/Farey action or a general free-group normal-closure identity, then prove the peripheral exponent. A numerical orbit test alone is insufficient. |
-| T(2,9) full character set | Proved point-set equality, realization, irreducible witnesses and four distinct roots; affine component/density packaging remains to formalize. |
-| Knot-specific peripheral norm | T(2,9) proved for the actual word in the degree-four quotient algebra, with characteristic/minimal polynomials distinguished. |
+| Odd torus full character sets | Proved for every T(2,2n+1): point-set equality, realization, irreducible witnesses and n distinct roots; affine component/density packaging remains to formalize. |
+| Knot-specific peripheral norm | Proved for every T(2,2n+1), n>0, using the actual word in its rank-n quotient algebra; reducedness, product decomposition and failure of longitude generation are proved. |
 | Other two-bridge character curves | Derive the full eigenvalue-family equation, descend to trace coordinates, prove coverage, then test absolute factorization and map degrees. Do not reuse parabolic factor counts as component counts. |
 | Other ORS boundary contributions | Construct the image character locus and compute K(lambda^d), component coincidences and ramification separately. |
 | Quantum specialization | General regular-localization and companion criteria proved; construct the actual Jones/skein module and compatible regular basis. |
