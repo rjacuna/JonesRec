@@ -1,7 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.3a0ab587-f5ee-4f46-8a6a-4af89169e747.status.json
-'JonesRec.Skein.K811Color2MovingPoleSecondFinite811.actual_old_sum' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Skein.K811Color2MovingPoleSecondFinite811.actual_finite_relation' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

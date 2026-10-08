@@ -1,9 +1,0 @@
-{
-  "module": "JonesRec.Holonomic.TargetClosureBornDense811.R17Assembly",
-  "source_sha256": "58b228641aea1c320f2606b9d1cc3406378a841f6430eb2530a05c81d4191d01",
-  "exit_code": 0,
-  "actual_source_binding": true,
-  "all_natural_indices": true,
-  "both_faces": true,
-  "proof_premises": "frame, future, n only; no source-zero or Ann premise"
-}

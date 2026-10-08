@@ -1,9 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.0441c073-e3f3-481f-be7b-de75906b225c.status.json
-'JonesRec.Recon.CommonDenominatorCertificate.fraction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JonesRec.Recon.CommonDenominatorCertificate.denominator_ne_zero' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Recon.CommonDenominatorCertificate.sum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JonesRec.Recon.CommonDenominatorCertificate.products_eq_zero' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

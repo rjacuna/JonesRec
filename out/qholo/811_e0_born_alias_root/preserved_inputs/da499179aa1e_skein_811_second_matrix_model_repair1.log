@@ -1,7 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.95e7a6e9-9626-4823-90d7-6ffa77005dd7.status.json
-'JonesRec.Skein.K811PhysicalSecondMatrixModel.actual_source_matrix' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Skein.K811PhysicalSecondMatrixModel.actual_serialized_matrix' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

@@ -1,5 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.2e56a2e8-7fc4-4a45-a4c3-9f42688aec78.status.json
-'JonesRec.Ore.Check.K811.RawOperatorBridge.Row04.exact_terms' depends on axioms: [propext]
-'JonesRec.Ore.Check.K811.RawOperatorBridge.Row04.coefficient_identity' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

@@ -1,7 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.2f7e34c0-4b0a-4a1f-a748-88b7b61bf35f.status.json
-'JonesRec.Ore.Check.K811.RawOperatorBridge.formalQ_transcendental' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Ore.Check.K811.RawOperatorBridge.formalQ_laurent_injective' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

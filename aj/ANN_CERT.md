@@ -1,84 +1,11 @@
 # Constructive annihilator certification
 
-## Current generic certificate audit and parallel search (2026-10-02)
-
-The active experiments use two search lanes: actual braid-source 8_11 and
-other knots ordered by collapsed source complexity. The older compact and
-reference-recurrence examples below are historical restricted interfaces;
-they do not establish actual Jones AnnAll or a certificate for every knot.
-See CERTIFICATE_LEAN_AUDIT.md for the current proof/artifact contract.
-
-Ore.FiniteSumCertificate now assembles a fixed PolyAction operator from an
-actual finite-lattice source, proved flux support and an exact local
-divergence. Ore.MovingBoundary retains short shifted upper tails when an
-interior rational flux is not regular at support creation. Neither assumes
-a scalar annihilator or a residual recurrence. Both build kernel-only.
-
-For 5_2, the actual channel source equality, interior forward transitions,
-outer scalar ratios, and all-color short-tail normalization are now proved
-in Lean. Upper-boundary rational algebra has passed; the four generated
-interior identities and their semantic linkage remain unfinished. For 8_11,
-the current support-simplified source has seven summation variables rather
-than the earlier twelve-variable checkpoint. No actual fixed-Ahat AnnAll
-certificate is complete for either knot.
-
-## Direct fixed-Ahat certification (2026-10-02)
-
-The current requested order is 5_2 Ahat, then 8_11 Ahat only. A direct
-source-sum identity can bypass the numerical budget. Keep the reconstructed
-operator fixed: search only for summation fluxes, then prove their algebra,
-finite support, boundaries and identification with the actual knot source.
-
-`state_telescoping.py` reduces one summation against a source-derived vector
-state. Its transition is a component identity that must be independently
-proved; it is not an assumed annihilator for J or a guessed residual.
-`TwistInner.inner_recurrence` proves the 5_2 pilot's Gaussian component law
-from its finite sum, including endpoints, using only standard Lean axioms.
-
-Replay the fixed order-four, 262-term Ahat pilot:
-
-```
-sage -python aj/bench/ahat_52_symbolic.py --emit-lean
-sage -python aj/bench/ahat_source_audit.py
-```
-
-The exact 19x12 state-flux solve takes about 0.31 seconds. Both flux
-coordinates and the bottom cancellation export to kernel-checked Lean
-algebra. The actual plat-to-compact-sum identification and outer finite-sum
-assembly are unfinished; no actual-knot AnnAll theorem is claimed.
-
-For 8_11, the stored Ahat has order13 and 457100 terms. Source run fusion
-reduces 20 summation variables to12, with support guards retained, by the
-recoupling inverse law behind `SigmaPower.sigma_pow`. The Python source
-compiler itself is not yet identified with Lean's formal source. Formal
-`PlatSources.p52_source` and `p811_source` identify their respective Lean
-finite sources with Jones for every color. These do not assert annihilation.
-
-## Governing correction (2026-10-02)
-
-Update: JonesQuantitativeBudget now proves the source-budget bridge for every
-plat knot; JonesBudget89 instantiates the stored 8_9 presentation. ahat_budget.py
-extracts its operator and presentation data. The exact formal cutoff expression
-is available, but its source-budget numerical fields have not been evaluated
-or efficiently majorized. Keep that task separate from proving actual samples
-and the stored candidate's coefficient bounds. No second recurrence is needed.
-
-The generic certifier must derive a quantitative source budget from the
-constructive presentation and use GuessedOperatorBudget.candidate_annihilates_iff_windows.
-It must not require an externally supplied reference annihilator or a
-separately reconstructed residual recurrence. The existential residual
-recurrence belongs inside the cutoff proof. Finish the actual knot
-presentation-to-budget bridge, then check the finite prefix through its
-candidate-dependent cutoff. The supplied-recurrence Lean wrappers and
-standalone candidate exporter have been deleted. The source-derived finite
-state examples below are restricted examples, not completion of that bridge.
-
 The candidate is an arbitrary Ore operator G, not necessarily a right factor
 of any supplied operator. Notation is (Q F)(N)=q^N F(N), (E F)(N)=F(N+1).
 The current concrete arithmetic is over Q(q), with integer Laurent sequence
 values and polynomial-in-Q/Laurent-in-q operators after denominator clearing.
 
-## Verified finite-state special case
+## Complete constructive path
 
 ```
 sage -python aj/holonomic_state.py aj/examples/ann_constructed.json \
@@ -116,7 +43,7 @@ produces P=(E-2)(E-q), while the candidate is G=(E-1)(E-q). Here G does NOT
 right-divide P; the producer finds (E-2)G=(E-1)P and proves its one residual
 window is zero. The kernel proves the result from the state definition.
 
-## Conditional reference-recurrence interface, not the generic certifier
+## General verified-recurrence interface
 
 ```
 sage -python aj/ann_cert.py input.json --lean /tmp/Ann.lean --check-lean

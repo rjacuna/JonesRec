@@ -1,4 +1,0 @@
-  File "/Users/drakezhard/Projects/JonesRec/aj/bench/skein_811_color2_first_axis_c3_batch.py", line 9
-    assert n=='Sum'or n=='Assembly'or(n.startswith('Cross')and len(n)==7 and n[5:].isdigit()and0<=int(n[5:])<19)
-                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-SyntaxError: invalid syntax. Perhaps you forgot a comma?

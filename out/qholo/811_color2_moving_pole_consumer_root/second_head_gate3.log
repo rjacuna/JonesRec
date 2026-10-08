@@ -1,7 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1a8b07b7-1059-4dba-bc07-2e2f4948bc60.status.json
-'JonesRec.Skein.K811Color2MovingPoleSecondHead811.actual_head_row' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Skein.K811Color2MovingPoleSecondHead811.actual_pole_guard' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

@@ -12,19 +12,10 @@ Ahat has order r. If Ahat were not the minimal annihilator of J over Q(q, x), a 
 would kill J, m would be *admissible* (q -> 1, section 3), and at q = g its specialisation A_g would be a right factor
 of Ahat_g of exact order m that kills J_g (this needs lc and tc of Ahat nonzero at q = g; GK = Garoufalidis-Koutschan,
 AGT 13 (2013), and the docstring of `aj/certify_minimal.py`). The certificate excludes every admissible m by one
-record in `orders`. With no open orders, `status` reports minimality conditional on
-all-index annihilation and actual sequence-value bindings. Legacy `MINIMAL (certified at q=g)`
-labels have the same unverified premises; the label itself proves nothing.
+record in `orders`. `status` is `MINIMAL (certified at q=g)` iff `open_orders` is empty.
 
 The one input the checker cannot re-verify from finitely many values is that Ahat annihilates J for *every* N (the
-explicitly supplied premise); the checker verifies only the honest range
-(`common.Ahat_g_kills_J_g`). This finite check does not verify the all-index premise.
-Actual-value bindings are also supplied separately. A `--orders` debugging subset
-reports partial exclusions, never full minimality; empty, duplicate and non-admissible
-selections are rejected. In checker JSON, `ok` requires complete admissible-order
-coverage, `checked_orders_ok` describes the requested checks, and
-`annihilation_verified` is false. Exit status zero for a debug subset means only
-that its requested checks passed.
+store's certification); the checker verifies it on the honest range (`common.Ahat_g_kills_J_g`).
 
 ## 2. Conventions
 

@@ -1,5 +1,6 @@
 import JonesRec.Holonomic.RacahSource811
-import JonesRec.Holonomic.TwistedSource52
+import JonesRec.Engine.RacahNewtonExpansion
+import JonesRec.QSeries.RacahNewtonFactorialTerm
 
 /-! Each of 8_11's three actual Racah edges in the finite Newton kernel.
 This transformation is uniform in the outer color and both channel labels. -/

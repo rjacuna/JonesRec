@@ -1,7 +1,0 @@
-'JonesRec.Ore.Check.K811.LeadingA0Source03Column06.PowerBinding.power_list' depends on axioms: [propext]
-'JonesRec.Ore.Check.K811.LeadingA0Source03Column06.PowerBinding.power_binding' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Ore.Check.K811.LeadingA0Source03Column06.PowerBinding.mapped_power' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

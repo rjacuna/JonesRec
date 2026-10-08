@@ -1,7 +1,5 @@
 import JonesRec.Holonomic.DoubleCrossingSource
-/-! Standard cup scalars and the fully normalized actual 5_2 recoupling
-source. All-color source identities are derived from the checked plat
-presentation. No compact-sum identity or annihilation theorem is assumed. -/
+/-! Standard cup scalars for the explicit 8_11 recoupling formula. -/
 namespace JonesRec.Engine
 variable {K : Type*} [Field K]
 set_option maxHeartbeats 1000000
@@ -77,55 +75,6 @@ theorem metric_standard (n : ℕ) : metric (RatFunc.X : RatFunc ℚ) n 4 [0,n,0,
   rw [theta_outer_zero,theta_standard,loop_zero]
   field_simp [loop_ne n]
   <;> ring
-/-- The actual 5_2 closure, with the standard cup coefficient removed. -/
-theorem p52_closure_normalized (n : ℕ) :
-    Ore.PlatSource.terminalClosure [2,2,-1,-1] n =
-      (loop (RatFunc.X : RatFunc ℚ) n)^2 *
-      ((chY n n n).map fun y =>
-        DoubleCrossing.squareBlock RatFunc.X n n n true 0 y *
-        (twist RatFunc.X n n y false)^2 *
-        (recouple RatFunc.X n n y n n 0 / twist RatFunc.X n n y true)).sum := by
-  rw [DoubleCrossing.p52_terminalClosure,cupVec_standard,metric_standard]
-  simp only [one_mul]
-/-- The remaining 5_2 source has one inverse cube of the y-channel twist. -/
-theorem p52_closure_power (n : ℕ) :
-    Ore.PlatSource.terminalClosure [2,2,-1,-1] n =
-      (loop (RatFunc.X : RatFunc ℚ) n)^2 *
-      ((chY n n n).map fun y =>
-        DoubleCrossing.squareBlock RatFunc.X n n n true 0 y *
-        recouple RatFunc.X n n y n n 0 / (twist RatFunc.X n n y true)^3).sum := by
-  rw [p52_closure_normalized]
-  congr 1
-  apply congrArg List.sum
-  apply List.map_congr_left
-  intro y hy
-  rw [twist_reverse]
-  have ht : twist (RatFunc.X : RatFunc ℚ) n n y true ≠ 0 := by
-    unfold twist
-    exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero))
-      (zpow_ne_zero _ RatFunc.X_ne_zero)
-  field_simp
-  <;> ring
-/-- The actual 5_2 Jones sequence as the explicit finite recoupling source,
-with cup, framing, and crossing-sign normalization discharged. -/
-theorem p52_jones_recoupling (n : ℕ) :
-    PlatSymbolic.jones Ore.Check.PlatSources.p52 n =
-      ((loop (RatFunc.X : RatFunc ℚ) n)^2 *
-        ((chY n n n).map fun y =>
-          DoubleCrossing.squareBlock RatFunc.X n n n true 0 y *
-          recouple RatFunc.X n n y n n 0 / (twist RatFunc.X n n y true)^3).sum) *
-        RatFunc.X^(-((5 : ℤ)*n*(n+2))) / qint RatFunc.X (n+1) := by
-  rw [Ore.PlatSource.p52_terminalJones]
-  unfold Ore.PlatSource.terminalJones
-  have hw : platWrithe (Ore.PlatSource.standardFourPlat
-      (([2,2,-1,-1] : List ℤ)++[2])) = 5 := by decide
-  rw [hw,p52_closure_power]
-  have hp : ((n : ℤ)*(5+1))%2=0 := by omega
-  dsimp only
-  rw [if_pos hp]
-#print axioms p52_jones_recoupling
-#print axioms p52_closure_power
-#print axioms p52_closure_normalized
 #print axioms cupAmp_standard
 #print axioms cupVec_standard
 #print axioms metric_standard

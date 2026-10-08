@@ -1,17 +1,25 @@
-import JonesRec.Holonomic.ChannelWeights811
+import JonesRec.Holonomic.TwistedSource811
+import JonesRec.Holonomic.EvenChannelSource
 import JonesRec.Holonomic.FiniteChannelNetwork
 
 /-!
 The actual all-color 8_11 Jones sequence in its three-edge channel network.
-This identifies the finite source used by the certificate producer; it does
-not assume or assert that the reconstructed operator annihilates the source.
+The representation index n corresponds to color n+1. Vertex factors are
+finite quantum-factorial sums with reciprocal factorials enforcing support.
 -/
 namespace JonesRec.Holonomic.ChannelNetwork811
 open Engine QSeries
-open TwistedSource811 ChannelWeights811
+open TwistedSource811
 open scoped Classical
 variable {K : Type*} [Field K]
 set_option maxHeartbeats 2000000
+
+noncomputable def vertexOne (v : K) (alpha : ℤ) (n k : ℕ) : K :=
+  ∑ j ∈ Finset.range (n+1), TwistedSource811.vertexWeight v alpha j*
+    qn v (2*(j : ℤ)+1)*NewtonSource811.labelFactor v j k
+noncomputable def vertexTwo (v : K) (alpha : ℤ) (n k l : ℕ) : K :=
+  ∑ j ∈ Finset.range (n+1), TwistedSource811.vertexWeight v alpha j*
+    qn v (2*(j : ℤ)+1)*NewtonSource811.labelFactor v j k*NewtonSource811.labelFactor v j l
 
 noncomputable def vertexSource (v : K) (n : ℕ) : K :=
   scale v n *
@@ -21,15 +29,6 @@ noncomputable def vertexSource (v : K) (n : ℕ) : K :=
         NewtonSource811.edgeWeight v n k3 *
         vertexOne v 2 n k1 * vertexTwo v (-1) n k1 k2 *
         vertexTwo v 2 n k2 k3 * vertexOne v (-3) n k3
-
-noncomputable def channelSource (v : K) (n : ℕ) : K :=
-  scale v n *
-    ∑ k1 ∈ Finset.range (n+1), ∑ k2 ∈ Finset.range (n+1),
-      ∑ k3 ∈ Finset.range (n+1),
-        NewtonSource811.edgeWeight v n k1 * NewtonSource811.edgeWeight v n k2 *
-        NewtonSource811.edgeWeight v n k3 *
-        TwistedChannel.source true v n k1 * TwoIndexChannel.source false v n k1 k2 *
-        TwoIndexChannel.source true v n k2 k3 * TwistedChannel.source false v n k3
 
 /-- Pure finite contraction; valid for arbitrary field parameters. -/
 theorem kernel_to_vertex (v : K) (n : ℕ) :
@@ -76,26 +75,12 @@ theorem kernel_to_vertex (v : K) (n : ℕ) :
   intro k3 hk3
   ring
 
-theorem vertex_to_channel (v : K) (n : ℕ) : vertexSource v n = channelSource v n := by
-  unfold vertexSource channelSource
-  congr 1
-  apply Finset.sum_congr rfl
-  intro k1 hk1
-  apply Finset.sum_congr rfl
-  intro k2 hk2
-  apply Finset.sum_congr rfl
-  intro k3 hk3
-  rw [← vertexOne_eq true v n k1,← vertexTwo_eq false v n k1 k2,
-    ← vertexTwo_eq true v n k2 k3,← vertexOne_eq false v n k3]
-  simp only [Bool.false_eq_true,↓reduceIte]
-
-/-- Every natural color of the actual braid-defined sequence equals the
-source used by the three-edge certificate search. No AnnAll premise occurs. -/
-theorem jones_channel_source (n : ℕ) :
-    PlatSymbolic.jones Ore.Check.PlatSources.p811 n = channelSource (RatFunc.X^2) n := by
-  rw [jones_kernel_source,kernel_to_vertex,vertex_to_channel]
+/-- The explicit finite formula for J_8_11(n+1), with q = v^(-2).
+The Python implementation is aj/jones_811.py, using color n+1. -/
+theorem jones_vertex_source (n : ℕ) :
+    PlatSymbolic.jones Ore.Check.PlatSources.p811 n = vertexSource (RatFunc.X^2) n := by
+  rw [jones_kernel_source,kernel_to_vertex]
 
 #print axioms kernel_to_vertex
-#print axioms vertex_to_channel
-#print axioms jones_channel_source
+#print axioms jones_vertex_source
 end JonesRec.Holonomic.ChannelNetwork811

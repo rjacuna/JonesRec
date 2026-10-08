@@ -1,9 +1,0 @@
-{
-  "pid": 30730,
-  "session_id": 44598,
-  "observed_command": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python aj/bench/skein_811_color2_moving_pole_consumer_gate.py --manifest out/qholo/811_color2_moving_pole_consumer_root/gate1.json",
-  "guarded_consumer_started": false,
-  "reason": "Require successful watchdog exit/status as well as axiom reports before admitting consumer phases",
-  "action": "SIGTERM to unstarted lightweight coordinator only",
-  "kernel_checked": false
-}

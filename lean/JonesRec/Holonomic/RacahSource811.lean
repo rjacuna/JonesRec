@@ -1,4 +1,4 @@
-import JonesRec.Holonomic.RacahSource52
+import JonesRec.Holonomic.StandardCupSource
 
 /-! The actual 8_11 braid as a four-channel recoupling source.
 All powered crossings and the terminal closing path come from the engine;
@@ -41,7 +41,7 @@ theorem prefix_source (n y : ℕ) (hy : y ∈ chY n n n) :
     (([2,2] : List ℤ).foldl (Ore.PlatSource.step RatFunc.X n)
       (cupVec RatFunc.X n [0,0]))
   simp only [Bool.false_eq_true,ite_false,List.foldl_cons,List.foldl_nil] at hf
-  have hi := DoubleCrossing.p52_prefix n c hc
+  have hi := DoubleCrossing.initial_double_crossing n c hc
   simp only [List.foldl_cons,List.foldl_nil] at hi
   rw [hf,hi,StandardCup.cupVec_standard,one_mul]
 

@@ -147,52 +147,6 @@ class Problem:
                     'status':'algebraic_certificate','boundaries_certified':False}
         return None
 
-    def search_fixed(self,coefficients,degree,denominators=None,numerator_support=None):
-        """Prove a supplied operator's interior identity, solving only for fluxes.
-
-        Coefficients must lie in K, independent of summation variables. A
-        failed bounded ansatz says nothing about global annihilation. The
-        result requires source/support/boundary checking before AnnAll.
-        """
-        if degree<0: raise ValueError('nonnegative degree required')
-        try: coefficients=list(map(self.K,coefficients))
-        except (TypeError,ValueError) as exc:
-            raise ValueError('operator coefficients must be summation-independent') from exc
-        if not coefficients or not any(coefficients):
-            raise ValueError('nonzero supplied operator required')
-        rel,rho=self.relative(len(coefficients)-1)
-        target=sum(a*t for a,t in zip(coefficients,rel))
-        if not target:
-            certificates=[self.L(0)]*len(rho)
-            return dict(coefficients=coefficients,certificates=certificates,
-                        matrix_shape=(0,0),status='fixed_operator_interior_identity',
-                        pointwise_interior_zero=True,boundaries_certified=False)
-        ds=denominators or [lcm([x.denominator() for x in rel])]*len(rho)
-        if len(ds)!=len(rho) or any(not d for d in ds):
-            raise ValueError('invalid denominators')
-        monomials=[prod(x**e for x,e in zip(self.R.gens(),es))
-                   for es in product(range(degree+1),repeat=self.R.ngens())
-                   if sum(es)<=degree and (numerator_support is None or tuple(es) in numerator_support)]
-        bases=[[self.L(m)/d for m in monomials] for d in ds]
-        differences=[r*shift(b)-b for r,shift,basis in zip(rho,self.sk,bases) for b in basis]
-        common=lcm([x.denominator() for x in [target]+differences])
-        rhs=self.R(target*common);polys=[self.R(x*common) for x in differences]
-        support=sorted(set(rhs.dict()).union(*(set(p.dict()) for p in polys)))
-        M=matrix(self.K,[[p.dict().get(e,0) for p in polys] for e in support])
-        rhs=vector(self.K,[rhs.dict().get(e,0) for e in support])
-        try: solution=M.solve_right(rhs)
-        except ValueError: return None
-        if M*solution!=rhs: raise ArithmeticError('fixed operator linear check failed')
-        certificates=[];offset=0
-        for basis in bases:
-            certificates.append(sum(c*b for c,b in zip(solution[offset:offset+len(basis)],basis)))
-            offset+=len(basis)
-        if not self.verify(coefficients,certificates):
-            raise ArithmeticError('fixed operator exact rational identity failed')
-        return dict(coefficients=coefficients,certificates=certificates,
-                    matrix_shape=M.dimensions(),status='fixed_operator_interior_identity',
-                    pointwise_interior_zero=False,boundaries_certified=False)
-
     def probe(self,order,degree,parameters,prime,denominators=None):
         """Measure a fixed certificate ansatz after exact modular specialization.
 

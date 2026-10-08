@@ -46,7 +46,7 @@ def residual(op, values, n):
     return clean(out)
 
 
-def prepare_reduction(P, T, B, values, valid_from=0, scale=None, *, multiplier=None, pointwise=False):
+def prepare_reduction(P, T, B, values, valid_from=0, scale=None, *, multiplier=None):
     """Check scale*P=T*B and the sufficient zero window for B F.
 
     scale is a nonzero order-zero polynomial, used to clear denominators.
@@ -58,8 +58,6 @@ def prepare_reduction(P, T, B, values, valid_from=0, scale=None, *, multiplier=N
     valid_from. Supports order-zero T (an empty residual window).
     """
     P, T, B = map(operator, (P, T, B))
-    if pointwise and valid_from != 0:
-        raise ValueError("pointwise certification requires initial validity from index zero")
     if not isinstance(valid_from, Integral) or valid_from < 0:
         raise ValueError('valid_from must be a nonnegative integer')
     if not P or not T or not B:
@@ -77,34 +75,32 @@ def prepare_reduction(P, T, B, values, valid_from=0, scale=None, *, multiplier=N
     powers = [e for _, e in lc]
     span = max(powers) - min(powers)
     start = max(valid_from, span + 1 if len({j for j, _ in lc}) > 1 else 0)
-    test_indices = range(0 if pointwise else start, start + d)
-    needed = sorted({n + b for n in test_indices for b, _, _ in B})
+    needed = sorted({n + b for n in range(start, start + d) for b, _, _ in B})
     missing = [n for n in needed if n not in values]
     if missing:
         raise ValueError('missing exact F values: ' + str(missing))
-    checks = [(n, residual(B, values, n)) for n in test_indices]
+    checks = [(n, residual(B, values, n)) for n in range(start, start + d)]
     zero = all(not v for _, v in checks)
-    return dict(status=('conditional_pointwise_zero' if pointwise else 'conditional_zero_tail') if zero else 'window_failed',
-                pointwise=pointwise,
+    return dict(status='conditional_zero_tail' if zero else 'window_failed',
                 proper_reduction=k < max(b for b, _, _ in P),
                 valid_from=int(valid_from), window_start=int(start), window_length=int(d),
                 candidate_order=int(k), leading_q_span=int(span), required_indices=needed,
                 residuals=[{'index': n, 'terms': sorted(v.items())} for n, v in checks],
                 left_scale=[[*key, c] for key, c in sorted(scale.items())],
                 premise='P F = 0 pointwise for N >= valid_from; supplied values equal F(N)',
-                conclusion=(('B F = 0 for all N' if pointwise else 'B F = 0 for N >= window_start') if zero else None))
+                conclusion=('B F = 0 for N >= window_start' if zero else None))
 
 
-def lean_reduction(P, T, B, values, valid_from=0, namespace='ReductionCertificate', scale=None, *, multiplier=None, pointwise=False):
+def lean_reduction(P, T, B, values, valid_from=0, namespace='ReductionCertificate', scale=None, *, multiplier=None):
     """Export a conditional annihilator theorem. Lean checks the Ore identity,
     the leading bound, and all residual identities independently of Python.
     """
     import re
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', namespace):
         raise ValueError('namespace must be a simple Lean identifier')
-    record = prepare_reduction(P, T, B, values, valid_from, scale, multiplier=multiplier, pointwise=pointwise)
+    record = prepare_reduction(P, T, B, values, valid_from, scale, multiplier=multiplier)
     scale = operator(multiplier if multiplier is not None else ({(0, 0, 0): 1} if scale is None else scale))
-    if record['status'] not in ('conditional_zero_tail', 'conditional_pointwise_zero'):
+    if record['status'] != 'conditional_zero_tail':
         raise ValueError('cannot export a failed zero window')
     P, T, B = map(operator, (P, T, B))
     d, start = record['window_length'], record['window_start']
@@ -143,24 +139,6 @@ def lean_reduction(P, T, B, values, valid_from=0, namespace='ReductionCertificat
     window = ('  omega' if d == 0 else
               hv + f'\n  interval_cases j <;> simp [PolyAction.act, termAct, B, values' +
               (', ' + hvs if hvs else '') + '] at * <;> field_simp [q_ne_zero, RatFunc.X_ne_zero] <;> ring')
-    pointwise_proof = ''
-    if pointwise:
-        prefix = ('    omega' if start == 0 else
-                  '\n'.join('    ' + line.strip() for line in hv.splitlines()) +
-                  '\n    interval_cases N <;> simp [PolyAction.act, termAct, B, values' +
-                  (', ' + hvs if hvs else '') + '] at * <;> field_simp [q_ne_zero, RatFunc.X_ne_zero] <;> ring')
-        pointwise_proof = f'''
-theorem pointwise_annihilates (f : ℕ → RatFunc ℚ)
-    (hP : ∀ N, act q P f N = 0)
-    (hvalues : ∀ N ∈ ({{{', '.join(map(str, indices))}}} : Finset ℕ), f N = values N) :
-    ∀ N, act q B f N = 0 := by
-  intro N
-  by_cases hN : {start} ≤ N
-  · exact zero_tail f (fun n _ => hP n) hvalues N hN
-  · have hn : N < {start} := by omega
-{prefix}
-#print axioms pointwise_annihilates
-'''
     return f'''-- Generated by aj.reduce_window.lean_reduction. No native_decide.
 import JonesRec.Ore.PolyAction
 import JonesRec.Ore.SingularWindow
@@ -216,7 +194,6 @@ theorem annihilates (f : ℕ → RatFunc ℚ)
   exact ⟨{start}, zero_tail f hP hvalues⟩
 
 #print axioms annihilates
-{pointwise_proof}
 end {namespace}
 '''
 

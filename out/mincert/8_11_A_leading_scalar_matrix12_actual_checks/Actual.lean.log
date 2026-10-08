@@ -1,9 +1,0 @@
-'JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Actual.actual_matrix' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Actual.final_division' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Ore.Check.K811.LeadingA0ScalarMatrices.Stage12.Actual.actual_orbit_window_division' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

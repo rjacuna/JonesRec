@@ -1,7 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.49bfb86a-2c77-44e6-9b55-1dcac8f8e26b.status.json
-'JonesRec.Skein.K811ActualBornReadout811.actual_bank_coefficient' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Skein.K811ActualBornReadout811.actual_born55_readout' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

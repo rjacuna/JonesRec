@@ -1,5 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.9d56ccaa-209e-4a48-bba0-0bf04858a372.status.json
-'JonesRec.Skein.K811PhysicalTerminalQuotient10.packedNumerator_zero' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Skein.K811PhysicalTerminalQuotient10.numerator_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

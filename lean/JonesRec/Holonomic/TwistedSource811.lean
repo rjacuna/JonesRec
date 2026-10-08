@@ -1,4 +1,5 @@
 import JonesRec.Holonomic.NewtonSource811
+import JonesRec.Holonomic.EvenChannelSource
 
 /-! Framing and twist normalization of 8_11's actual three-edge source. -/
 namespace JonesRec.Holonomic.TwistedSource811
@@ -53,12 +54,12 @@ theorem factorial_summand (n c y e f : ℕ)
   rw [NewtonSource811.normalized_kernel n c e hc he,
     NewtonSource811.normalized_kernel n c f hc hf,
     NewtonSource811.normalized_kernel n y f hy hf,
-    TwistedSource52.twist_weight RatFunc.X RatFunc.X_ne_zero n e he,
-    TwistedSource52.twist_weight RatFunc.X RatFunc.X_ne_zero n f hf,
-    TwistedSource52.twist_weight RatFunc.X RatFunc.X_ne_zero n c hc,
-    TwistedSource52.twist_weight RatFunc.X RatFunc.X_ne_zero n y hy,
-    TwistedSource52.loop_even,TwistedSource52.loop_even,
-    TwistedSource52.loop_even,TwistedSource52.loop_even,Table.engine_qint_eq']
+    EvenChannelSource.twist_weight RatFunc.X RatFunc.X_ne_zero n e he,
+    EvenChannelSource.twist_weight RatFunc.X RatFunc.X_ne_zero n f hf,
+    EvenChannelSource.twist_weight RatFunc.X RatFunc.X_ne_zero n c hc,
+    EvenChannelSource.twist_weight RatFunc.X RatFunc.X_ne_zero n y hy,
+    EvenChannelSource.loop_even,EvenChannelSource.loop_even,
+    EvenChannelSource.loop_even,EvenChannelSource.loop_even,Table.engine_qint_eq']
   change (-1)^n*(((-1)^n*NewtonSource811.kernel v n c e)*
     ((-1)^n*NewtonSource811.kernel v n c f)*
     ((-1)^n*NewtonSource811.kernel v n y f)*
@@ -87,8 +88,8 @@ theorem jones_kernel_source (n : ℕ) :
         ∑ y ∈ Finset.range (n+1), ∑ c ∈ Finset.range (n+1),
           ∑ e ∈ Finset.range (n+1), ∑ f ∈ Finset.range (n+1),
             kernelSummand (RatFunc.X^2) n c y e f := by
-  rw [RacahSource811.jones_source,TwistedSource52.chY_standard,
-    TwistedSource52.chE_standard]
+  rw [RacahSource811.jones_source,EvenChannelSource.chY_standard,
+    EvenChannelSource.chE_standard]
   simp only [List.map_map,Function.comp_def]
   rw [range_sum]
   simp_rw [range_sum]

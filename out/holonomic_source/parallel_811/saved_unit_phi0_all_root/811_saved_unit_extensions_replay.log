@@ -1,5 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.171e24ad-5312-4269-82bd-44cd8e314144.status.json
-48 denominator proofs cover 84 occurrences
-28 actual-domain bindings
-[{'module': 'JonesRec.Holonomic.SavedUnitPhi0RecipeAliases811.Unit17Recipe811', 'source': 'lean/JonesRec/Holonomic/SavedUnitPhi0RecipeAliases811/Unit17Recipe811.lean', 'source_sha256': '4d7615bea49f8849e62aa8d38c75e089056d538df2ed738a1f87028cbbb5d517', 'alias_count': 27}, {'module': 'JonesRec.Holonomic.SavedUnitPhi0RecipeAliases811.Unit18Recipe811', 'source': 'lean/JonesRec/Holonomic/SavedUnitPhi0RecipeAliases811/Unit18Recipe811.lean', 'source_sha256': 'a7219b70e850e5890f846d7b9ba54faa0723b7eea73d8cf001eb987c116cc08e', 'alias_count': 27}, {'module': 'JonesRec.Holonomic.SavedUnitPhi0RecipeAliases811.Residue1Recipe811', 'source': 'lean/JonesRec/Holonomic/SavedUnitPhi0RecipeAliases811/Residue1Recipe811.lean', 'source_sha256': 'bdd46afe96968d5cc9bfb2adb4a1649919d2efa3be1aa329f4edc8600a8843de', 'alias_count': 27}]
-{'modules': 79, 'differences': []}

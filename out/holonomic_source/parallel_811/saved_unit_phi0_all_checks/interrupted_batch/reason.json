@@ -1,8 +1,0 @@
-{
-  "reason": "intentional interruption to release shared lane; subsequent batches limited to12",
-  "unreceipted_logs": [
-    "127.log"
-  ],
-  "completed_receipts": 127,
-  "memory_limit_exceeded": false
-}

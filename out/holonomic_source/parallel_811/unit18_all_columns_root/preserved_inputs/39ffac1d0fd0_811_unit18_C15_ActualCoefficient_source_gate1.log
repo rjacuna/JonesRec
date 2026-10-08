@@ -1,7 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.f7906c3a-0e2f-49d8-9b2a-44e91227642b.status.json
-JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR18C15/ActualCoefficient.lean:10:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (3000000) has been reached
-
-Note: Use `set_option maxHeartbeats <num>` to set the limit.
-
-Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
-'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR18C15.ActualCoefficient.actual_coefficient' does not depend on any axioms

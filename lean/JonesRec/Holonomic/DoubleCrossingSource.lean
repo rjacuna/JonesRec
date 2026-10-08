@@ -1,9 +1,8 @@
 import JonesRec.TL.RecouplingPower
 import JonesRec.Holonomic.FirstStrandSource
 /-! Powered crossing blocks in the actual direct-sum source. Genericity
-and the concrete diagram model are discharged at RatFunc.X. The fixed
-5_2 prefix and terminal closure are reduced to finite recoupling sums;
-this does not assert their equality to a compact Gaussian source. -/
+and the concrete diagram model are discharged at RatFunc.X. The initial
+pair of crossings is reduced to a finite recoupling sum. -/
 namespace JonesRec.Holonomic.DoubleCrossing
 open Engine Engine.Plat TLC
 open scoped Classical
@@ -68,8 +67,8 @@ theorem second_step_pair (n y : ℕ) (pos : Bool) (hy : y ∈ chY n n n)
       intro h hh
       ring
     _ = _ := by rw [hs]
-/-- The two initial crossings in the actual 5_2 source. -/
-theorem p52_prefix (n y : ℕ) (hy : y ∈ chY n n n) :
+/-- Two initial crossings applied to the standard cup state. -/
+theorem initial_double_crossing (n y : ℕ) (hy : y ∈ chY n n n) :
     ([2,2] : List ℤ).foldl (Ore.PlatSource.step RatFunc.X n)
       (cupVec RatFunc.X n [0,0]) [0,n,y,n,0] =
     cupVec RatFunc.X n [0,0] [0,n,0,n,0] * squareBlock RatFunc.X n n n true 0 y := by
@@ -87,24 +86,7 @@ theorem p52_prefix (n y : ℕ) (hy : y ∈ chY n n n) :
     apply mem_chY.mpr
     constructor <;> constructor <;> omega
 
-/-- The remaining finite sum in the actual terminal-reduced 5_2 source. -/
-theorem p52_terminalClosure (n : ℕ) :
-    Ore.PlatSource.terminalClosure [2,2,-1,-1] n =
-      cupVec RatFunc.X n [0,0] [0,n,0,n,0] * metric RatFunc.X n 4 [0,n,0,n,0] *
-      ((chY n n n).map fun y =>
-        (cupVec RatFunc.X n [0,0] [0,n,0,n,0] * squareBlock RatFunc.X n n n true 0 y) *
-        (twist RatFunc.X n n y false)^2 *
-        (recouple RatFunc.X n n y n n 0 / twist RatFunc.X n n y true)).sum := by
-  have h := FirstStrand.terminalClosure_pair [2,2] n
-  change Ore.PlatSource.terminalClosure [2,2,-1,-1] n = _ at h
-  rw [h]
-  congr 1
-  apply congrArg List.sum
-  apply List.map_congr_left
-  intro y hy
-  rw [p52_prefix n y hy]
-#print axioms p52_prefix
-#print axioms p52_terminalClosure
+#print axioms initial_double_crossing
 #print axioms second_step
 #print axioms second_step_pair
 #print axioms blk_square

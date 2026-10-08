@@ -1,8 +1,0 @@
-/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Holonomic/ThirdSourceCanonicalCoefficient811/CommonDenominatorR17C19/DirectGuard.lean:11:102: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C19.DirectGuard.scaled' depends on axioms: [propext,
- Quot.sound]
-'JonesRec.Holonomic.ThirdSourceCanonicalCoefficient811.CommonDenominatorR17C19.DirectGuard.nonzero_at' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

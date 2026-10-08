@@ -120,12 +120,6 @@ theorem terminalJones_source (w : List ℤ) (n : ℕ) :
   rw [standard_terminal_closure]
   rfl
 
-/-- Exact reduced source for the actual 5_2 Jones polynomial at every color. -/
-theorem p52_terminalJones (n : ℕ) :
-    Holonomic.PlatSymbolic.jones Check.PlatSources.p52 n = terminalJones [2,2,-1,-1] n := by
-  rw [← Holonomic.PlatSymbolic.source_eq _ Check.PlatSources.p52_knot n]
-  exact terminalJones_source [2,2,-1,-1] n
-
 /-- Exact reduced source for the actual 8_11 Jones polynomial at every color. -/
 theorem p811_terminalJones (n : ℕ) :
     Holonomic.PlatSymbolic.jones Check.PlatSources.p811 n = terminalJones [2,2,-1,2,2,-1,-1] n := by
@@ -133,7 +127,6 @@ theorem p811_terminalJones (n : ℕ) :
   exact terminalJones_source [2,2,-1,2,2,-1,-1] n
 
 #print axioms terminalJones_source
-#print axioms p52_terminalJones
 #print axioms p811_terminalJones
 #print axioms standard_terminal_closure
 #print axioms four_path_mem

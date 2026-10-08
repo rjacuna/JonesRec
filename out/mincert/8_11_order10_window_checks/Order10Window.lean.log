@@ -1,7 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.264b18eb-296e-4e7a-bd98-3791a1fa77cd.status.json
-'JonesRec.Ore.Check.K811.Hs10_of_Rop_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JonesRec.Ore.Check.K811.frequently_ne_zero_of_Rop_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JonesRec.Ore.Check.K811.ann_eq_span_of_remaining_window' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JonesRec.Ore.Check.K811.conditional_actual_ann_eq_span_of_remaining' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

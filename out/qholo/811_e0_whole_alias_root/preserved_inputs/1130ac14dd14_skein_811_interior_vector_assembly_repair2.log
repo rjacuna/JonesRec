@@ -1,7 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.1400a052-f17a-4caf-b3da-84a74e57eeaa.status.json
-'JonesRec.Skein.K811PhysicalInteriorVectorAssembly.residual_classes' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Skein.K811PhysicalInteriorVectorAssembly.actual_residual_zero' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

@@ -1,6 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.211e30a5-ae44-4c9b-b121-31defde580f4.status.json
-'JonesRec.Ore.DCurv.LeadingResidue.cleared_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JonesRec.Ore.DCurv.LeadingResidue.cleared_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JonesRec.Ore.DCurv.LeadingResidue.holds_of_cleared_identities' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

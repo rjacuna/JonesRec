@@ -1,7 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.09487812-a31e-4d1b-8bed-57f2ca8eee18.status.json
-'JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision.actual_two_step_division' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'JonesRec.Ore.Check.K811.TwoStepPackedA.LargeOrbitDivision.actual_orbit_window_division' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]

@@ -1,4 +1,0 @@
-{
-  "reason": "rewrite did not normalize iterated Fin.succ indices; include the two zero coefficient equations directly in the ring-normalized linear combination",
-  "memory_stop": false
-}

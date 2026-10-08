@@ -1,4 +1,0 @@
-memory guard: one job; 6 GiB family cap; status /Users/drakezhard/Projects/JonesRec/out/memory_guard.jsonl.6c92bdd4-ef0f-453a-9f56-cbbf585e8e0c.status.json
-'JonesRec.Ore.Native.phi0L_eq_checkpoints' depends on axioms: [propext, Quot.sound]
-'JonesRec.Ore.Native.c0Step_eq_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
-'JonesRec.Ore.Native.dvd_Phi0_of_checkpoint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
