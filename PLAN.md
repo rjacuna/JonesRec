@@ -5,6 +5,15 @@ component-count and minimality assertions in the previous version. Exact
 computations are recorded in `aj/data/riley_census.json`; their scope is
 **parabolic Riley polynomials over Q**, not complex character components.
 
+
+The broader character-variety and ORS repair is developed in
+`MULTIPLICITY_PLAN.md`, §§4–6. It includes full two-generator trace coordinates,
+character-algebra pullback, exact ORS continued-fraction witnesses and
+longitude maps for `9_1`, `9_6`, `9_23`, an infinite torus epimorphism family,
+and a full-character `T(2,9)` multiplicity theorem for its actual longitude.
+The latter has characteristic polynomial `(L+M^-18)^4` and minimal polynomial
+`L+M^-18`; it does not establish an AJ identity.
+
 ## 1. Definitions and logical boundaries
 
 ### Plats and branched covers

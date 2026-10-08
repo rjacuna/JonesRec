@@ -5,6 +5,13 @@ Repaired 2026-10-08 on branch `newplan`. The previous document's
 minimality of a recurrence nor factorization of a Riley polynomial implies
 that theorem. See `PLAN.md` for the corrected census and checked algebra.
 
+The broader character-variety and ORS argument is now developed in §§4–6.
+The concrete test case is `T(2,9)`: its **actual longitude** has characteristic
+polynomial `(L+M^-18)^4` and minimal polynomial `L+M^-18` on the full degree-four
+nonabelian trace algebra. This is a proved special case of the finite-algebra
+formula, and a counterexample to identifying that norm with a minimal
+polynomial without an additional cyclicity theorem.
+
 ## 1. Distinguish the objects and the conjectures
 
 A recurrence polynomial belongs to an Ore algebra. A peripheral ideal comes
@@ -149,29 +156,208 @@ quotient, a polynomial g satisfying `g(psi)=y` in the quotient discharges
 this condition. This retains the nilpotents; recovering y only in the
 reduced quotient would not suffice.
 
-## 4. Corrected implementation order
+## 4. The character-variety and ORS argument
 
-1. Use `Character/RileyFamily.lean` and `RileySymmetry.lean` for the eigenvalue
-   family and its full relator. Use `RepresentationIdeal.lean` when a full
-   matrix-coordinate presentation is needed. Character quotients and
-   peripheral eigenvalue maps remain additional constructions.
-2. Check exact factorizations and separability. The 43 two-bridge parabolic
-   polynomials in the census are squarefree. In particular, `7_4` has degrees
-   3+4, and `8_11` has degrees 3+10 with no trefoil linear factor; the previous
-   quartic and `(y-1)*psi_4` examples were wrong.
-3. The finite-algebra multiplicity and resultant formulas above are now
-   kernel-checked, with e_j and f_j both present. Their short exact sequence,
-   scalar extension and generation criteria are also proved. Applying them
-   to a knot still requires the specified algebra and peripheral function.
-4. For a chosen knot, construct the peripheral map and determine its generic
-   degrees. Separately prove a regular specialized model and a compatible
-   cyclic-module identification, if one is available.
-5. Prove that the specified operator annihilates the independently defined
-   Jones sequence, then discharge the actual minimality obligations in
-   `Ore/Minimal.lean`. Neither this document nor the Riley census closes
-   those obligations for the stored `8_11` operator.
+Work with reduced complex character varieties, and retain peripheral
+orientations. For a group epimorphism `f:G_source → G_target`, precomposition
+sends representations of the target to representations of the source.
+Every target trace function `tr(h)` is the restriction of `tr(g)` for any
+preimage `g` of `h`. Consequently the induced map of trace algebras is
+surjective. Its spectrum is a closed immersion. The image of a representation
+does not change under this pullback, so irreducibility is preserved.
 
-Acceptance requires actual data and kernel-checked theorems, with all
-remaining hypotheses visible. No axiom named “multiplicity matching” and no
-conditional statement with the desired identity as an assumption counts as
-an implementation of the missing knot-theoretic bridge.
+`CharacterPullback.lean` constructs this algebra map, proves surjectivity,
+identifies its kernel quotient with the target trace algebra, and proves
+injectivity on characters and equality of representation images. Its algebra
+is the subalgebra of functions on all field-valued representations generated
+by traces. Over C this is the reduced trace algebra; it is not an assertion
+about invariant rings of nonreduced representation schemes.
+
+For a two-generator group, the three functions `tr(A),tr(B),tr(AB)` generate
+all word traces. `TwoGeneratorCharacters.lean` proves this constructively:
+every word matrix is a linear combination of `I,A,B,AB`, with polynomial
+coefficients in those three traces. It proves the polynomial evaluation
+identity and character classification for any surjective map from the free
+group on two generators. When the two meridians are conjugate, only
+`x=tr(A)=tr(B)` and `z=tr(AB)` are needed. Neither this reduction nor the
+closed immersion comes from counting factors in a parabolic fiber.
+
+### The precise ORS input
+
+Write `r=[a1,...,ak]=1/(a1+1/(...))`. Let `a` denote this integer block and
+`a^rev` its reversal. The ORS construction permits
+
+    r_tilde = 2c + [eps1*a, 2c1, eps2*a^rev, 2c2, eps3*a, ...],
+
+with alternating reversal, signs `eps_i=±1`, and integer separators. It gives
+an epimorphism preserving the upper meridian pair. In the knot case the
+longitude maps to the target longitude to the power `d=sum eps_i`, with the
+paper's orientation conventions. These are the existence and peripheral
+statements of [ORS, Theorem 1.1, Proposition 5.1, Proposition 6.2 and
+Remark 6.3](https://arxiv.org/pdf/0904.1856). The general topological theorem
+is an external input, not a Lean axiom or a completed formalization here.
+
+The repaired examples have exact positive-block witnesses:
+
+| Source | Reciprocal continued fraction | Homogeneous (q,p) | d |
+|---|---|---|---:|
+| `9_1=b(9,1)` | `[3,0,3,0,3]` | `(1,9)` | 3 |
+| `9_6=b(27,5)` | `[3,0,3,-2,3]` | `(-5,-27)` | 3 |
+| `9_23=b(45,19)` | `[3,-2,3,-2,3]` | `(19,45)` | 3 |
+
+`ORSExamples.lean` checks these continued fractions in integer homogeneous
+coordinates, including the common sign in the middle row. The existing
+`Quotients/K91`, `K96`, and `K923` files independently construct the group
+surjections. The new `Peripheral/` files prove the image of the actual
+longitude word in each case, using 1901, 2823, and 4598 verified rewrite
+steps. Thus the three examples do not depend on importing the ORS theorem.
+Changing the certified longitude exponent from 3 to 1 is rejected by Lean.
+
+There is also a proved infinite family. Put `m=2n+1`, `r=2k+1` and
+`N=(mr-1)/2=n+mk`. In the presentations
+
+    G_n=<a,b | a^2=b^(2n+1)>,
+    mu_n=b^(-n)*a,
+    lambda_n=a^2*mu_n^(-2(2n+1)),
+
+send `a_N → a_n^r` and `b_N → b_n`. The relation is preserved,
+`a_n=(b_n^(mk))^-1*a_n^r`, so the map is onto, and direct word calculation
+gives `mu_N → mu_n`, `lambda_N → lambda_n^r`.
+`TorusEpimorphism.lean` proves all of these identities for every `n,k≥0`,
+and the induced character-algebra surjection. The usual identification of
+these presentations and peripheral words with oriented torus knot groups
+is stated as the topological input, rather than inferred from determinants.
+
+### How peripheral degrees enter the multiplicity plan
+
+A peripheral-preserving epimorphism with longitude exponent d gives the
+boundary-eigenvalue map `(M,L) → (M,L^d)` on the pulled-back character locus.
+If its generic function field is E over `K=C(M)`, and the target longitude
+function is lambda, the relevant exponent is
+
+    [E:K(lambda^d)]
+      = [E:K(lambda)] * [K(lambda):K(lambda^d)].
+
+It is not automatically d. Other source components may have the same
+boundary image and contribute additional summands to its total exponent.
+The field-extension degrees in §2 are therefore essential, even after the
+ORS group map and its peripheral behavior are completely proved.
+
+## 5. A rigorous full-character special case: T(2,9)
+
+Use the Schubert presentation
+
+    G=<A,B | (AB)^4 A = B(AB)^4>,
+    x=tr(A)=tr(B),  z=tr(AB),
+    F(z)=z^4-z^3-3z^2+2z+1=(z-1)(z^3-3z-1).
+
+Here A and B also denote determinant-one representing matrices when taking
+traces. The proof does not specialize x to 2.
+
+**Trace equation.** For any determinant-one pair of equal trace, define
+`F_0=1`, `F_1=z-1`, `F_(n+2)=z F_(n+1)-F_n`. The two-by-two
+Cayley–Hamilton identity gives
+
+    (AB)^n A - B(AB)^n = F_n(tr(AB))*(A-B).
+
+`TorusTrace.word_difference` proves this over every commutative ring.
+Over a field, the relation for n=4 is equivalent to `F(z)=0` or `A=B`.
+In the latter case `z=x^2-2`. Conversely, every point with `F(z)=0`
+has an actual representation, for every x: choose a nonzero root s of
+`s^2-xs+1`, put `u=s^2+s^-2-z`, and take
+
+    A=[[s,1],[0,s^-1]], B=[[s,0],[-u,s^-1]].
+
+The same construction with A=B realizes the abelian parabola. The theorem
+`TorusCharacterCurve.full_character_trace_set` proves the resulting exact
+point-set description
+
+    X(G) = {(x,z) : (z-x^2+2)*F(z)=0}
+
+in these trace coordinates over an algebraically closed field. Together
+with the polynomial trace formulas, this identifies the reduced complex
+character variety with that plane curve.
+
+**Nonabelian components.** The normalized pair has a common eigenvector
+exactly when `u=0` or `u=(s-s^-1)^2`; this is proved in
+`RileyFamilyCharacters.lean`. On F=0 the second possibility would force
+`z=2`, but `F(2)=1`. Away from `x^2=z+2` the displayed representation is
+therefore irreducible (`curve_witness_irreducible`). Each root of F supplies
+an affine line of characters with at most two excluded reducible points.
+The explicit Bezout identity
+
+    (-8z^2+2z+7)*F + (2z^3-z^2-5z+1)*F' = 9
+
+shows separability, and Lean proves that F has exactly four distinct complex
+roots. Thus the closure of irreducible characters is precisely the four
+lines `F(z)=0`. The topological assertion that these are four irreducible
+components is the ordinary affine-line/density argument; a separate Lean
+scheme-level irreducible-component API has not been supplied.
+
+**The actual longitude.** In the chosen Schubert convention, with
+`w=(AB)^4`, the preferred longitude is `reverse(w)*w*A^-16`. The relation
+gives the group-word identity
+
+    lambda = A^-1*(AB)^9*A^-17.
+
+For every determinant-one matrix C, another Cayley–Hamilton calculation is
+
+    C^9+I = F(tr(C))*C^4*(C+I).
+
+Hence on F=0, `(AB)^9=-I`, and `lambda=-A^-18`. On the eigenvalue cover
+where A has the chosen eigenvalue M, the longitude eigenvalue is therefore
+`-M^-18`. `TorusPeripheral.lean` proves the word and matrix identities over
+arbitrary commutative rings, not merely on a finite list of points.
+
+**The finite algebra and multiplicity.** The nonabelian coordinate algebra
+is `C[x,z]/F(z)`. Pull back along `x=M+M^-1` and pass to `K=C(M)`:
+
+    B=K[z]/F(z), dim_K B=4, lambda=-M^-18 in B.
+
+The universal Riley matrices are defined over this actual quotient algebra.
+`TorusMultiplicity.actualLongitude_eq` evaluates their longitude word and
+proves that its upper-left entry is the stated scalar. The theorem
+`actualLongitude_multiplicity` then proves
+
+    charpoly(mu_lambda) = Res_z(F(z),L+M^-18) = (L+M^-18)^4,
+    minpoly(mu_lambda) = L+M^-18.
+
+The result is formalized over any field and any meridian unit; taking
+`K=C(M)` is the generic geometric application. This is exactly §2 with all
+primary lengths e_j=1. Over C(M) there are four degree-one components with
+the same image; over Q(M) the factors have degrees 1 and 3, and their image
+field degrees are 1 and 3 because lambda already belongs to the base field.
+The factorization into rational degrees 1+3 is therefore compatible with
+**four**, not two, complex components.
+
+The reduced nonabelian boundary equation is `L+M^-18`. Including the abelian
+component appends `L-1` once to the reduced boundary equation; including its
+rank-one block in the norm appends `L-1` once to the characteristic polynomial.
+No statement here identifies either polynomial with the minimum recurrence
+of a colored Jones sequence.
+
+## 6. Repair and formalization sequence
+
+| Obligation | Status and next acceptance criterion |
+|---|---|
+| Full two-generator trace coordinates | Proved word normal form, polynomial formulas and character classification; retain the chosen base field. |
+| Epimorphisms and character pullback | Proved algebra surjection, kernel quotient and point injection for every group epimorphism. |
+| ORS examples and peripheral words | Three continued-fraction witnesses and three full longitude certificates; infinite odd torus family proved. |
+| General ORS construction | Still external: formalize the rational-tangle/Farey action or a general free-group normal-closure identity, then prove the peripheral exponent. A numerical orbit test alone is insufficient. |
+| T(2,9) full character set | Proved point-set equality, realization, irreducible witnesses and four distinct roots; affine component/density packaging remains to formalize. |
+| Knot-specific peripheral norm | T(2,9) proved for the actual word in the degree-four quotient algebra, with characteristic/minimal polynomials distinguished. |
+| Other two-bridge character curves | Derive the full eigenvalue-family equation, descend to trace coordinates, prove coverage, then test absolute factorization and map degrees. Do not reuse parabolic factor counts as component counts. |
+| Other ORS boundary contributions | Construct the image character locus and compute K(lambda^d), component coincidences and ramification separately. |
+| Quantum specialization | General regular-localization and companion criteria proved; construct the actual Jones/skein module and compatible regular basis. |
+| AJ or minimum-order recurrence | Still open here: prove annihilation of the independently defined sequence, minimum order, and the required module comparison. |
+
+For general two-bridge trace normalization and its defining equation, see
+[Macasieb–Petersen–van Luijk, §2.2, Propositions 2.1–2.2](https://www.math.fsu.edu/~aluffi/archive/paper372.pdf).
+Their second coordinate is `tr(AB^-1)`; with the convention here it is
+`x^2-z=u+2`. This coordinate change must be made before comparing formulas.
+The T(2,9) proof above derives its equation and coverage directly.
+
+Acceptance requires actual data and kernel-checked theorems, with remaining
+geometric identifications explicitly stated. No axiom named “multiplicity
+matching,” or conditional theorem assuming the desired identification,
+implements the missing Jones-theoretic bridge.

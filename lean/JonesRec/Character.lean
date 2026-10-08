@@ -33,9 +33,14 @@ import JonesRec.Character.BranchedSmith.K819
 import JonesRec.Character.BranchedSmith.K820
 import JonesRec.Character.BranchedSmith.K821
 
+import JonesRec.Character.ORSExamples
+import JonesRec.Character.TorusCharacterCurve
+import JonesRec.Character.TorusMultiplicity
+
 /-!
 Algebraic implementation of the repaired PLAN.md. The census concerns
 parabolic polynomials, and group maps concern explicit presentations.
-No topological identification, complex character-component count, or
-Jones annihilation/minimality claim is inferred from the factor counts.
+The T(2,9) development separately proves the full trace set, four distinct
+complex roots and the actual longitude norm. No topological identification
+or Jones annihilation/minimality claim is inferred from parabolic factors.
 -/
