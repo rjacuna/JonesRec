@@ -1,0 +1,49 @@
+{
+  "N_equals_S": true,
+  "ambient_module": "S=R*1 + R*y",
+  "basis_and_inverse_regular_at_t_minus_1": true,
+  "boundary_image": "N=R-span of longitude iterates of the empty link",
+  "classical_reduced_A": "L^2 + ((-M^6 + 1)/M^6)*L - 1/M^6",
+  "cokernel_S_over_N": "0",
+  "cyclic_basis_columns": [
+    [
+      "1",
+      "((M^2 + 2)/(M^6 - M^4))*t^6 + ((-M^4 - M^2 - 1)/(M^4 - M^2))*t^2"
+    ],
+    [
+      "0",
+      "(1/(M^6 - M^4))*t^8 + (-1/(M^2 - 1))*t^4"
+    ]
+  ],
+  "cyclic_basis_inverse": [
+    [
+      "1",
+      "((-M^2 - 2)*t^4 + M^6 + M^4 + M^2)/(t^6 - M^4*t^2)"
+    ],
+    [
+      "0",
+      "(M^6 - M^4)/(t^8 - M^4*t^4)"
+    ]
+  ],
+  "cyclic_determinant": "(1/(M^6 - M^4))*t^8 + (-1/(M^2 - 1))*t^4",
+  "exceptional_meridian_warning": "The determinant is not a unit before meridian localization; its residue vanishes when M^2=-1.",
+  "extra_factor_g_over_A": "1",
+  "longitude": "D*sigma, sigma(M)=t^-2*M",
+  "minimum_colored_Jones_order_claimed": false,
+  "minimum_peripheral_order_over_fraction_field": 2,
+  "obstruction_Tor1_R_k_cokernel": "0",
+  "obstruction_cokernel_h_torsion": "0",
+  "parameter": "h=t+1",
+  "reduced_forward_generic_monic_relation": {
+    "E": "(1/M^6*t^28 + ((-M^2 - 1)/M^4)*t^24 + M^2*t^16 + M^4*t^8 - M^6*t^4)/(t^12 - M^4*t^8 - M^2*t^4 + M^6)",
+    "E_squared": "1",
+    "constant": "(((M^2 - 1)/M^6)*t^24 + ((-M^2 + 1)/M^2)*t^12)/(t^12 - M^4*t^8 - M^2*t^4 + M^6)"
+  },
+  "ring": "R=Q(M)[t]_(t+1)",
+  "schema": "trefoil-localized-specialization-obstruction-v1",
+  "source_matrix_sha256": "ef9e234ec0244e8c8a9ed5bd5bff5f90be513b9febf80999a4a373f38981224c",
+  "specialization_kernel_quotient": "ker(epsilon(theta))/image(epsilon(ker(theta))) = 0",
+  "specialized_determinant": "(-M^2 - 1)/M^4",
+  "specialized_relation_g": "L^2 + ((-M^6 + 1)/M^6)*L - 1/M^6",
+  "unlocalized_obstruction_vanishing_claimed": false
+}

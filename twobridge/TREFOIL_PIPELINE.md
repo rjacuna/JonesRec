@@ -99,3 +99,32 @@ that the same backend will handle the rank-fourteen 8_11 problem.
 No full quantum 8_11 matrix, universal Jones annihilation statement, or Jones
 minimality theorem follows from this test. The existing first-order 8_11
 calculation is unchanged.
+
+## Localized obstruction calculation
+
+Run `sage -python twobridge/trefoil_obstruction.py`. Work over the regular
+local coefficient ring R=Q(M)[t]_(t+1), with h=t+1. For the empty-link
+vector v=(1,0), the two-column matrix C=[v,D*sigma(v)] has determinant
+
+```text
+t^4*(t^4-M^4)/(M^4*(M^2-1)).
+```
+
+Its specialization is -(M^2+1)/M^4, a nonzero element of the residue
+field Q(M). Thus the determinant is a unit in R. The script checks both
+inverse identities for C and that C and C^-1 have no pole at t=-1.
+Consequently v and its longitude image form an R-basis of S. Both lie
+in the regular boundary image N, so N=S. In particular S/N=0 and
+(S/N)[h]=Tor_1^R(R/(h),S/N)=0. The obstruction theorem then gives equality
+between the specialized kernel and the image of the original kernel.
+
+For the reduced forward action E the script also computes its second
+semilinear iterate, expresses it in v,E*v, and specializes the resulting
+monic relation. This gives g=(L-1)*(L+M^-6), equal to the classical reduced
+A-polynomial in these conventions. Hence the extra factor g/A is 1.
+This is a minimum-order peripheral-module relation, not a claimed proof
+of minimum colored-Jones order.
+
+The conclusion is meridian-localized. The specialized determinant vanishes
+at M^2=-1, so this argument does not establish vanishing of the unlocalized
+obstruction at every exceptional meridian value.
