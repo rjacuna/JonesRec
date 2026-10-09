@@ -1,4 +1,4 @@
-"""
+r"""
 Kauffman bracket in the thickened two-punctured disk F x I, F = W \ {U, U'}, W = [0,6]x[0,2],
 U = (1,1), U' = (5,1).  A closed curve on the boundary of the two-bridge ball, or any framed
 link in F x I drawn with layers (0 = bottom, 1 = middle, 2 = top; higher layer is over), is a
@@ -159,12 +159,12 @@ def bracket(curves, verbose=False):
     # state: tuple of arcs, each arc = (piece_lo, piece_hi, wU, wUP) meaning the strands piece_lo (lower x2) and piece_hi are connected west
     states = {(): Poly.const(1)}
     active = []          # active piece ids
-    for ev in events:
+    for event_index, ev in enumerate(events):
         kind, x1 = ev[0], ev[1]
         if kind == 'cup':
             _, _, x2, pa, pb = ev
             # after the cup the two pieces exist; order them by x2 slightly east
-            xe = x1 + Fr(1, 10**9)
+            xe = (x1 + events[event_index + 1][1]) / 2
             lo, hi = (pa, pb) if x2_at(pieces[pa], xe) < x2_at(pieces[pb], xe) else (pb, pa)
             active += [lo, hi]
             states = {s + ((lo, hi, 0, 0),): c for s, c in states.items()}
@@ -184,24 +184,28 @@ def bracket(curves, verbose=False):
             states = new
         elif kind == 'cross':
             _, _, x2c, pa, pb, over = ev
-            xw = x1 - Fr(1, 10**9)
+            xw = (events[event_index - 1][1] + x1) / 2
             pos_w = {pid: x2_at(pieces[pid], xw) for pid in active}
             lower, upper = (pa, pb) if pos_w[pa] < pos_w[pb] else (pb, pa)
             rising = (over == lower)            # over strand goes from the lower to the upper position
             s_id = CROSSING_SIGN if rising else -CROSSING_SIGN
             new = {}
             for s, c in states.items():
-                # identity smoothing: nothing changes
-                key = s
+                # The through smoothing follows positions, not the crossing
+                # strand IDs. Those IDs exchange their vertical order here.
+                exchange = lambda p: pb if p == pa else pa if p == pb else p
+                key = tuple((exchange(lo), exchange(hi), wu, wp)
+                            for lo, hi, wu, wp in s)
                 new[key] = new.get(key, Poly()) + c * Poly.const(1, s_id)
-                # cup-cap smoothing: join the arcs at lower and upper, then a new arc (lower, upper)
+                # Cup-cap smoothing closes the west ends and joins the east ends,
+                # whose strand IDs have exchanged their vertical order.
                 s2, factor = join_ends(s, lower, upper)
-                s2 = s2 + ((lower, upper, 0, 0),)
+                s2 = s2 + ((upper, lower, 0, 0),)
                 new[s2] = new.get(s2, Poly()) + c * factor * Poly.const(1, -s_id)
             states = {k: v for k, v in new.items() if not v.is_zero()}
         elif kind == 'cap':
             _, _, x2, pa, pb = ev
-            xw = x1 - Fr(1, 10**9)
+            xw = (events[event_index - 1][1] + x1) / 2
             lo, hi = (pa, pb) if x2_at(pieces[pa], xw) < x2_at(pieces[pb], xw) else (pb, pa)
             new = {}
             for s, c in states.items():
@@ -256,23 +260,19 @@ def selftest():
     print("loop around U:", bracket([c]))
     c = Curve([(Fr(1, 2), Fr(1)), (Fr(3), Fr(1, 4)), (Fr(11, 2), Fr(1)), (Fr(3), Fr(7, 4))], [2, 2, 2, 2])
     print("loop around both:", bracket([c]))
-    # 3. a trefoil as the closure of sigma_1^3 on two strands, away from the punctures:
-    #    two strands from x1=2 to x1=4 crossing three times (alternating layers), closed by caps.
-    pts_top = []; pts_bot = []
-    verts = []; layers = []
-    # strand A: starts low at x1=2, crosses up/down three times
-    xs = [Fr(2), Fr(5, 2), Fr(3), Fr(7, 2), Fr(4)]
-    A = [(xs[0], Fr(1, 2)), (xs[1], Fr(3, 2)), (xs[2], Fr(1, 2)), (xs[3], Fr(3, 2)), (xs[4], Fr(1, 2))]
-    B = [(xs[0], Fr(3, 2)), (xs[1], Fr(1, 2)), (xs[2], Fr(3, 2)), (xs[3], Fr(1, 2)), (xs[4], Fr(3, 2))]
-    # closed curve: A forward, cap at right, B backward, cap at left
-    verts = A + [(Fr(9, 2), Fr(1))] + B[::-1] + [(Fr(3, 2), Fr(1))]
-    # layers: A segments: over at crossing 1 (layer 2), under at 2 (0), over at 3 (2); B the opposite
-    layA = [2, 0, 2, 0]; layB = [0, 2, 0, 2]
-    layers = layA + [2] + layB[::-1] + [2]
-    # segment (A[4] -> cap) layer irrelevant; (cap -> B[4]) irrelevant; B reversed segments: B[4]->B[3] has layer layB[3] ...
-    layers = layA + [1] + [layB[3], layB[2], layB[1], layB[0]] + [1]
-    c = Curve(verts, layers)
-    print("closure of a 3-crossing 2-braid (trefoil):", bracket([c]))
+    # 3. A Markov closure with three actual crossings and separate return arcs.
+    print("closure of a 3-crossing 2-braid (trefoil):", bracket([trefoil_curve()]))
+
+
+def trefoil_curve():
+    """A blackboard-framed three-crossing two-strand closure, away from the punctures."""
+    xs = [Fr(2), Fr(5, 2), Fr(3), Fr(7, 2)]
+    a = [(x, Fr(1, 2) if i % 2 == 0 else Fr(3, 2)) for i, x in enumerate(xs)]
+    b = [(x, Fr(3, 2) if i % 2 == 0 else Fr(1, 2)) for i, x in enumerate(xs)]
+    vertices = a + [(Fr(4), Fr(9, 5)), (Fr(8, 5), Fr(9, 5))] + b + [
+        (Fr(41, 10), Fr(1, 5)), (Fr(7, 5), Fr(1, 5))]
+    layers = [2, 0, 2] + [1, 1, 1] + [0, 2, 0] + [1, 1, 1]
+    return Curve(vertices, layers)
 
 if __name__ == '__main__':
     selftest()

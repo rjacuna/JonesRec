@@ -1,0 +1,147 @@
+"""Exact reduction backend for a two-bridge regular longitude action.
+
+This consumes *quantum diagram evaluations*, not a quantization guessed from
+classical equations. Lê's slide rows are independent input rows; multiplying
+a single relation by y is not a valid replacement. The caller must provide
+the actual framed handle-slide and peripheral diagrams for the knot.
+
+Run tests with: sage -python twobridge/test_quantum_longitude.py
+"""
+from sage.all import QQ, PolynomialRing, matrix
+
+TX = PolynomialRing(QQ, names=('t', 'x'))
+t, x = TX.gens()
+K = TX.fraction_field()
+Y = PolynomialRing(K, 'y')
+y = Y.gen()
+Mpoly = PolynomialRing(QQ, 'M')
+KM = Mpoly.fraction_field()
+M = KM.gen()
+TM = PolynomialRing(KM, 't')
+FM = TM.fraction_field()
+tm = FM.gen()
+
+
+def from_bracket(poly):
+    """Transport the exact two-punctured-disk evaluator to x'=x."""
+    return Y(sum(c*K(t)**a*K(x)**(b+bp)*y**d
+                 for (a, b, bp, d), c in poly.d.items()))
+
+
+def residue(coefficient):
+    """Specialize t=-1 in Q(t,x), rejecting a pole instead of hiding it."""
+    c = K(coefficient)
+    num = c.numerator()(t=-1)
+    den = c.denominator()(t=-1)
+    if den == 0:
+        raise ValueError('coefficient has a pole at t=-1')
+    return K(num/den)
+
+
+class SlideReducer:
+    """Triangular module reduction from separately evaluated slide rows.
+
+    rows[d] must be a relation with leading y-degree d and leading coefficient
+    a nonzero rational multiple of t^a. These are units in the regular ring.
+    No claim that the supplied rows are topological relations is inferred.
+    """
+    def __init__(self, rank, rows):
+        self.rank = int(rank)
+        if self.rank < 1:
+            raise ValueError('positive rank required')
+        self.rows = {}
+        for degree, row in rows.items():
+            degree, row = int(degree), Y(row)
+            if degree < self.rank or row.degree() != degree:
+                raise ValueError('slide row has the wrong leading degree')
+            lc = row.leading_coefficient()
+            if not all(len(p.monomials()) == 1 and p.degree(x) == 0
+                       for p in (lc.numerator(), lc.denominator())):
+                raise ValueError('leading coefficient is not a t-monomial unit')
+            for c in row:
+                residue(c)
+            self.rows[degree] = row/lc
+
+    def reduce(self, value):
+        value = Y(value)
+        while value.degree() >= self.rank:
+            degree = value.degree()
+            if degree not in self.rows:
+                raise ValueError('missing separately evaluated slide row of degree %s' % degree)
+            value -= value.leading_coefficient()*self.rows[degree]
+        for c in value:
+            residue(c)
+        return value
+
+    def columns(self, diagrams):
+        """Reduce exactly one independently evaluated peripheral insertion per basis vector."""
+        if len(diagrams) != self.rank:
+            raise ValueError('one insertion is required for each skein basis vector')
+        columns = [self.reduce(p) for p in diagrams]
+        return matrix(K, [[p[i] for p in columns] for i in range(self.rank)])
+
+
+def eigenvalue_extension(coefficient, trace_sign):
+    """Use skein meridian x=-(M+M^-1) in the t=-1 trace convention.
+
+    Set trace_sign=+1 only for an explicitly transported trace convention.
+    This does not transport the y-basis automatically.
+    """
+    if trace_sign not in (-1, 1):
+        raise ValueError("the meridian eigenvalue convention must have sign +1 or -1")
+    c = K(coefficient)
+    xm = trace_sign*(M+1/M)
+    def substitute(poly):
+        return sum(FM(a)*tm**i*FM(xm)**j
+                   for (i, j), a in poly.dict().items())
+    return substitute(c.numerator())/substitute(c.denominator())
+
+
+def oriented_longitude(trace10, trace11, trace_sign):
+    """Recover L from two peripheral slopes, not just the unoriented trace.
+
+    Convention Phi(a,b)=t^(-ab)(L^a mu^b+L^(-a) mu^(-b)), L mu=t^2 mu L.
+    Here mu=trace_sign*M, x=mu+mu^-1. Consequently T10=L+L^-1 and
+    T11=t*(mu L+mu^-1 L^-1). The returned L is in this quantum-torus
+    convention; no spin/sign or longitude-orientation conversion is inferred.
+    Each input matrix records action on basis vectors; coefficients of a
+    general vector must then be acted on semilinearly by sigma(M)=t^2 M.
+    """
+    if trace10.dimensions() != trace11.dimensions():
+        raise ValueError('slope matrices must have the same dimensions')
+    u = trace10.apply_map(lambda c: eigenvalue_extension(c, trace_sign))
+    v = trace11.apply_map(lambda c: eigenvalue_extension(c, trace_sign))
+    mu = FM(trace_sign*M)
+    result = (v/tm-u/mu)/(mu-1/mu)
+    for c in result.list():
+        if c.denominator()(-1) == 0:
+            raise ValueError('oriented longitude matrix has a pole at t=-1')
+    return result
+
+
+def semilinear_apply(longitude, vector):
+    """Apply D*sigma, retaining M as a variable."""
+    def shift(c):
+        c = FM(c)
+        def sub(poly):
+            return sum(FM(a)(M=tm**2*M)*tm**i
+                       for i, a in enumerate(poly.list()))
+        return sub(c.numerator())/sub(c.denominator())
+    return longitude*vector.apply_map(shift)
+
+
+def evaluate_slide(left_curves, right_curves, basis_curves):
+    """Evaluate the two framed slide closures with the basis link retained.
+
+    These diagrams must be supplied in the two-punctured disk geometry.
+    In particular this does not replace a slide action by polynomial multiplication.
+    """
+    from skein2disk import bracket
+    return (from_bracket(bracket(list(left_curves)+list(basis_curves)))
+            - from_bracket(bracket(list(right_curves)+list(basis_curves))))
+
+
+def evaluate_insertion(peripheral_curves, basis_curves):
+    """Evaluate a framed peripheral insertion before any quotient reduction."""
+    from skein2disk import bracket
+    return from_bracket(bracket(list(peripheral_curves)+list(basis_curves)))

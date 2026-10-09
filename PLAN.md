@@ -628,3 +628,17 @@ the empty link and the character restriction map. See
 needs no generic free Ore module for the obstruction. The localized
 minimum-order bound still uses the generic Ore presentation, as appropriate
 for a statement about Ore order. Neither stored Jones obligation is changed.
+
+
+### Quantum longitude computation backend (2026-10-09)
+
+`twobridge/quantum_longitude.py` implements exact triangular handle-slide
+module reduction, framed-diagram evaluation hooks, and extraction of an
+oriented semilinear longitude action from two peripheral slope matrices.
+The punctured-disk matching evaluator was repaired and compared exactly
+with the independent six-j trefoil evaluation. The actual b(27,17) framed
+slide/peripheral diagrams have not been encoded, so the quantum rank-14
+longitude matrix and obstruction remain uncomputed. See
+[`twobridge/QUANTUM_LONGITUDE_STATUS.md`](twobridge/QUANTUM_LONGITUDE_STATUS.md)
+for the exact remaining input. No quantum lift is inferred just from the
+classical matrix or the local TL category isomorphism.
