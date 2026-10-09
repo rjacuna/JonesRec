@@ -17,6 +17,8 @@ import JonesRec.Character.SpecializationExamples
 import JonesRec.Character.RegularSpecialization
 import JonesRec.Character.LocalCyclicBasis
 import JonesRec.Character.BoundaryOrder
+import JonesRec.Character.SpecializationObstruction
+import JonesRec.Character.SkeinBoundaryApplication
 import JonesRec.Character.Quotients.K91
 import JonesRec.Character.Quotients.K96
 import JonesRec.Character.Quotients.K923

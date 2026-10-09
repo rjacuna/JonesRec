@@ -614,3 +614,17 @@ an axiom. The earlier remaining-scope statements about the minimal Jones
 recurrence still apply: knot-specific module comparison, stored 8_11
 all-index annihilation, and stored minimality are not established by this
 boundary theorem. The stored-operator obligations are explicitly deferred.
+
+
+### Specialization obstruction and skein applications (2026-10-09)
+
+The concrete cokernel-torsion obstruction is now proved, including the
+exact sequence, quotient equivalence, saturation criterion, and natural
+comparison between tensor and quotient specialization. Literature-based
+skein application theorems use the actual form of the boundary action on
+the empty link and the character restriction map. See
+[`lean/SKEIN_OBSTRUCTION_PROOF.md`](lean/SKEIN_OBSTRUCTION_PROOF.md) and
+`MULTIPLICITY_PLAN.md`, §10, for the explicit external inputs. The argument
+needs no generic free Ore module for the obstruction. The localized
+minimum-order bound still uses the generic Ore presentation, as appropriate
+for a statement about Ore order. Neither stored Jones obligation is changed.

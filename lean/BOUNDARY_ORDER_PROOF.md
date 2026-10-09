@@ -140,3 +140,14 @@ Jones recurrence, or prove all-index annihilation/minimality of the stored
 8_11 operator. Those are separate obligations. In particular the numerical
 12≤13≤14 example remains a comparison with the stored candidate until the
 last two obligations are completed, as requested.
+
+
+## Follow-up: obstruction and literature-based skein application
+
+`Character/SpecializationObstruction.lean` now proves the explicit torsion
+obstruction sequence. `Character/SkeinBoundaryApplication.lean` applies it
+and the degree/order bounds to the boundary action on an empty-link vector,
+with the external localization and skein/character identifications stated
+as parameters. See [`SKEIN_OBSTRUCTION_PROOF.md`](SKEIN_OBSTRUCTION_PROOF.md)
+for the exact application scope and the distinction between a polynomial
+Ore model and the full boundary skein algebra.

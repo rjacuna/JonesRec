@@ -695,3 +695,36 @@ boundary kernel with a minimal Jones annihilator requires its own comparison.
 As requested, verification that stored operator 401 annihilates every
 colored Jones term and is minimal is deferred. Boden–Curtis supplies the
 classical degree-weighted B, without a Jones or skein-module argument.
+
+
+## 10. Verified specialization obstruction and skein application (2026-10-09)
+
+`Character/SpecializationObstruction.lean` now constructs the exact sequence
+and quotient equivalence
+
+    ker(εΘ) / image(ε ker Θ) ≃ (coker Θ)[h],
+
+where εV=V/hV and multiplication by h on the ambient module is injective.
+The source is an arbitrary coefficient module; no commutative source ring,
+finite rank, generic free module, or Jones sequence is needed. The formal
+map from ε ker Θ has its actual quotient domain. Commutation is equivalent
+to vanishing of the torsion obstruction, or saturation of the boundary
+image. Tensor specialization by R/(h) is formally identified with quotient
+specialization, naturally in the module map.
+
+`Character/SkeinBoundaryApplication.lean` applies this to boundary action
+on the empty link and transports the kernel through the classical
+skein/character identification to character restriction. It also constructs
+the image and comparison maps for the localized degree/order theorem.
+The exact external inputs and their scope are recorded in
+[`lean/SKEIN_OBSTRUCTION_PROOF.md`](lean/SKEIN_OBSTRUCTION_PROOF.md).
+
+The application is parameterized by the literature module/action and
+localization identifications. Finite freeness, reducedness and the regular
+polynomial Ore presentation are explicit inputs where needed; they are not
+claimed for all knots from an unrestricted Lê–Tran freeness theorem. The
+abstract Tor interpretation is supplied by Stacks; the concrete torsion
+obstruction is proved directly in Lean without new axioms. Linearity over
+an additional longitude polynomial ring, and the resulting cyclic torsion
+presentation by g/A, are not yet formalized. Stored Jones annihilation and
+minimality remain deferred.
