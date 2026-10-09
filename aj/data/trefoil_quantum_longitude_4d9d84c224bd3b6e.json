@@ -1,0 +1,82 @@
+{
+  "U": [
+    [
+      "-2*t^6*x^4 + 5*t^6*x^2 - t^6 + t^2*x^2 - t^2",
+      "2*t^8*x^6 - 9*t^8*x^4 + 9*t^8*x^2 - t^8 + t^4*x^4 - 3*t^4*x^2 + 1"
+    ],
+    [
+      "-t^8*x^4 + 3*t^8*x^2 - t^8 + t^4",
+      "t^10*x^6 - 5*t^10*x^4 + 6*t^10*x^2 - t^10 + t^6*x^4 - 4*t^6*x^2 + 2*t^6 + t^2*x^2 - 3*t^2"
+    ]
+  ],
+  "V": [
+    [
+      "-2*t^5*x^3 + 3*t^5*x",
+      "(2*t^8*x^5 - 7*t^8*x^3 + 4*t^8*x + t^4*x^3 - 2*t^4*x + 2*x)/t"
+    ],
+    [
+      "-t^7*x^3 + 2*t^7*x",
+      "t^9*x^5 - 4*t^9*x^3 + 3*t^9*x + t^5*x^3 - 3*t^5*x + t*x"
+    ]
+  ],
+  "checks": [
+    "both full quantum semilinear inverse identities",
+    "CRT uniqueness from independent coefficient bound",
+    "all eight diagrams match independent exact bracket"
+  ],
+  "design": {
+    "basis": [
+      "S_0(y)",
+      "S_1(y)"
+    ],
+    "boundary_sign": -1,
+    "framing": "peripheral (1,s) evaluator surface framing -s",
+    "general_high_color_compression_implemented": false,
+    "knot": "3_1",
+    "longitude_orientation": "determined by b(3,1) peripheral geometry; not inferred from knot name",
+    "meridian": "x=-(M+M^-1)",
+    "presentation": [
+      3,
+      1
+    ],
+    "q": "t^-4",
+    "rank": 2,
+    "schema": "trefoil-relative-skein-v3"
+  },
+  "exact_relative_peripheral_columns_verified": true,
+  "full_oriented_action_verified": true,
+  "reduced_E": [
+    [
+      "(((M^2 + 2)/M^4)*t^8 + ((-M^4 - M^2 - 1)/M^2)*t^4)/(t^4 - M^2)",
+      "(((-M^2 - 2)/M^6)*t^10 + ((M^4 - 1)/M^4)*t^6 + (2*M^2 + 1)*t^2)/(t^4 - M^2)"
+    ],
+    [
+      "(1/M^4*t^10 - t^6)/(t^4 - M^2)",
+      "(-1/M^6*t^12 + ((M^2 - 1)/M^4)*t^8 + ((2*M^2 - 1)/M^2)*t^4)/(t^4 - M^2)"
+    ]
+  ],
+  "skein_D": [
+    [
+      "((M^2 + 2)/(M^6 - M^4))*t^6 + ((-M^4 - M^2 - 1)/(M^4 - M^2))*t^2",
+      "((-M^2 - 2)/(M^8 - M^6))*t^8 + ((M^2 + 1)/M^4)*t^4 + (2*M^2 + 1)/(M^2 - 1)"
+    ],
+    [
+      "(1/(M^6 - M^4))*t^8 + (-1/(M^2 - 1))*t^4",
+      "(-1/(M^8 - M^6))*t^10 + 1/M^4*t^6 + ((2*M^2 - 1)/(M^4 - M^2))*t^2"
+    ]
+  ],
+  "skein_T": [
+    [
+      "((-2*M^6 - M^4)/(M^2 - 1))*t^6 + ((M^4 + M^2 + 1)/(M^2 - 1))*t^2",
+      "((2*M^8 + M^6)/(M^2 - 1))*t^8 + (M^4 + M^2)*t^4 + (-M^2 - 2)/(M^2 - 1)"
+    ],
+    [
+      "(-M^6/(M^2 - 1))*t^8 + (M^2/(M^2 - 1))*t^4",
+      "(M^8/(M^2 - 1))*t^10 + M^4*t^6 + ((M^4 - 2*M^2)/(M^2 - 1))*t^2"
+    ]
+  ],
+  "slide_rows": {
+    "2": "-t^7*y^2 + (-t^5*x^2 - t)*y + t^7 - 2*t^3*x^2 + t^3",
+    "3": "-t^11*y^3 + (-t^9*x^2 - t^5)*y^2 + ((2*t^12 - 2*t^8*x^2 + t^8 - t^4*x^2 - t^4 + x^2)/t)*y + (t^16*x^2 - 2*t^12*x^2 + t^12 - t^8*x^2 + t^8 + 2*t^4*x^2 - t^4 - 1)/t^7"
+  }
+}

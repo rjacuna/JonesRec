@@ -173,3 +173,12 @@ still necessary. A Schubert word for the classical holonomy matrix does
 not encode the crossing and framing information for these quantum skeins.
 The remaining step is to contract those diagrams beyond first order and
 reduce their full polynomials. The first jet above does not finish that step.
+
+## Trefoil prototype
+
+`trefoil_pipeline.py` now computes the full rank-two quantum longitude action
+for b(3,1), using retained handlebody coordinates, certified modular/CRT
+reconstruction, and an append-only resumable store. Both full semilinear
+inverse identities and all eight exact diagram references pass. Details and
+the limitation of its current local-fusion/connectivity backend are in
+`TREFOIL_PIPELINE.md`. This does not compute the full 8_11 action.
