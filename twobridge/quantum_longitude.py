@@ -97,34 +97,40 @@ def eigenvalue_extension(coefficient, trace_sign):
     return substitute(c.numerator())/substitute(c.denominator())
 
 
-def oriented_longitude(trace10, trace11, trace_sign):
+def oriented_longitude(trace10, trace11, trace_sign, boundary_sign=1):
     """Recover L from two peripheral slopes, not just the unoriented trace.
 
     Convention Phi(a,b)=t^(-ab)(L^a mu^b+L^(-a) mu^(-b)), L mu=t^2 mu L.
     Here mu=trace_sign*M, x=mu+mu^-1. Consequently T10=L+L^-1 and
     T11=t*(mu L+mu^-1 L^-1). The returned L is in this quantum-torus
     convention; no spin/sign or longitude-orientation conversion is inferred.
+    Set boundary_sign=-1 for the outward convention used by le_geometry:
+    then L mu=t^-2 mu L and T11=t^-1(mu L+mu^-1 L^-1).
     Each input matrix records action on basis vectors; coefficients of a
     general vector must then be acted on semilinearly by sigma(M)=t^2 M.
     """
+    if boundary_sign not in (-1,1):
+        raise ValueError('boundary orientation sign must be +1 or -1')
     if trace10.dimensions() != trace11.dimensions():
         raise ValueError('slope matrices must have the same dimensions')
     u = trace10.apply_map(lambda c: eigenvalue_extension(c, trace_sign))
     v = trace11.apply_map(lambda c: eigenvalue_extension(c, trace_sign))
     mu = FM(trace_sign*M)
-    result = (v/tm-u/mu)/(mu-1/mu)
+    result = (v/tm**boundary_sign-u/mu)/(mu-1/mu)
     for c in result.list():
         if c.denominator()(-1) == 0:
             raise ValueError('oriented longitude matrix has a pole at t=-1')
     return result
 
 
-def semilinear_apply(longitude, vector):
-    """Apply D*sigma, retaining M as a variable."""
+def semilinear_apply(longitude, vector, boundary_sign=1):
+    """Apply D*sigma with sigma(M)=t^(2*boundary_sign)*M."""
+    if boundary_sign not in (-1,1):
+        raise ValueError('boundary orientation sign must be +1 or -1')
     def shift(c):
         c = FM(c)
         def sub(poly):
-            return sum(FM(a)(M=tm**2*M)*tm**i
+            return sum(FM(a)(M=tm**(2*boundary_sign)*M)*tm**i
                        for i, a in enumerate(poly.list()))
         return sub(c.numerator())/sub(c.denominator())
     return longitude*vector.apply_map(shift)

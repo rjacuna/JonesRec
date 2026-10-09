@@ -735,3 +735,21 @@ obstruction is proved directly in Lean without new axioms. Linearity over
 an additional longitude polynomial ring, and the resulting cyclic torsion
 presentation by g/A, are not yet formalized. Stored Jones annihilation and
 minimality remain deferred.
+
+
+## 11. Actual quantum first-order longitude computation (2026-10-09)
+
+The matrix in `aj/data/k811_longitude_first_jet.json` is an exact quantum
+first jet, modulo (q-1)^2, on 1,y,...,y^13. It is computed from the framed
+polygons, with the generic semilinear inverse checked algebraically. Its
+classical vacuum Krylov rank is 12, and the first-order kernel-to-cokernel
+map has rank one at M=2. Thus a thirteenth boundary cyclic direction occurs
+generically; a fourteenth direction at higher order is not ruled out.
+The missing classical directions lie in the trefoil longitude fiber.
+
+Stored order-13 operator 401 annihilates this boundary vacuum generically
+modulo (q-1)^2, after the database shift x_store=q^-1*Q. This is a truncated
+operator check, not all-q colored Jones annihilation or minimality. The
+untruncated quantum matrix is still uncomputed. The fully expanded first
+slide row, its framing check and character specialization are recorded in
+`aj/data/k811_quantum_slide.json`.

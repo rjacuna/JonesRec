@@ -636,9 +636,9 @@ for a statement about Ore order. Neither stored Jones obligation is changed.
 module reduction, framed-diagram evaluation hooks, and extraction of an
 oriented semilinear longitude action from two peripheral slope matrices.
 The punctured-disk matching evaluator was repaired and compared exactly
-with the independent six-j trefoil evaluation. The actual b(27,17) framed
-slide/peripheral diagrams have not been encoded, so the quantum rank-14
-longitude matrix and obstruction remain uncomputed. See
+with the independent six-j trefoil evaluation. The actual b(27,17) framed polygons and their first quantum Taylor jet
+are now encoded, as detailed in the follow-up below. The untruncated
+rank-14 longitude matrix remains uncomputed. See
 [`twobridge/QUANTUM_LONGITUDE_STATUS.md`](twobridge/QUANTUM_LONGITUDE_STATUS.md)
 for the exact remaining input. No quantum lift is inferred just from the
 classical matrix or the local TL category isomorphism.
@@ -646,8 +646,27 @@ classical matrix or the local TL category isomorphism.
 Follow-up: `twobridge/le_geometry.py` now compiles rational 3D knot and
 peripheral push-off diagrams in this presentation. SnapPy identifies the
 complement as 8_11; peripheral linking numbers are checked to be 0 and 1.
-Handle-slide rows, framing conversion and the evaluated quantum matrix
-remain unfinished. `aj/k811_longitude_matrix.py` exports the exact classical
+The first full slide row and first-order framing/reduction are now
+computed. Higher full slide rows and the untruncated matrix remain unfinished. `aj/k811_longitude_matrix.py` exports the exact classical
 14-by-14 matrices in both orientations, with an independent SnapPy rational
 fiber audit. The raw stored/Lean forward convention has trefoil factor
 `L+M^6`; the earlier `M^6*L+1` comparison reverses the L powers.
+
+
+## Quantum longitude follow-up: first jet computed (2026-10-09)
+
+`twobridge/k811_longitude_first_jet.py` now computes and checks the actual
+rank-14 longitude matrix modulo (q-1)^2, using q=t^-4 and the outward
+boundary orientation L*M=t^-2*M*L. Both peripheral framings and the reduced
+Jones normalization are calibrated. The generic semilinear inverse identity
+and generic annihilation by stored operator 401 hold through first order.
+The database coefficients use x_store=q^(N-1), so their Q=q^N conversion
+is e -> e-j. The first-order Krylov defect has rank one at M=2, proving
+generic boundary cyclic rank at least 13 and at most 14; exact rank 13
+and all-q Jones annihilation/minimality remain unproved.
+
+The full quantum slide row r_0 has 6471 terms, leading term -t^143*y^14,
+and the expected full degree-14 character specialization. The untruncated
+longitude matrix and higher full slide rows remain unfinished. See
+`twobridge/QUANTUM_LONGITUDE_STATUS.md` for artifacts, exact checks, and
+the contraction limits encountered.

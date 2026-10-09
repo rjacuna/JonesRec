@@ -42,3 +42,20 @@ assert semilinear_apply(matrix(FM, [[1]]), matrix(FM, [[M]])) == matrix(FM, [[tm
 f = FM((M+tm)/(M-1))
 assert semilinear_apply(matrix(FM, [[1]]), matrix(FM, [[f]])) == matrix(FM, [[(tm**2*M+tm)/(tm**2*M-1)]])
 print('PASS extraction from two peripheral slopes and semilinear coefficient shift')
+
+# The actual rectangular geometry uses the opposite boundary orientation.
+vout = matrix(K, [[K(t)**(-1)*(K.gen(1)**2-2)]])
+assert oriented_longitude(u,vout,trace_sign=1,boundary_sign=-1)==matrix(FM,[[M]])
+assert semilinear_apply(matrix(FM,[[1]]),matrix(FM,[[M]]),boundary_sign=-1)==matrix(FM,[[tm**(-2)*M]])
+print('PASS outward boundary orientation and engine forward shift')
+
+# Unknot calibration: a meridian-longitude slope is the meridian with one
+# negative evaluator framing twist. Dividing by Delta_(N-1)'s shift ratio
+# gives the reduced colored Jones forward action E(1)=1, for all t and M.
+uc = matrix(K,[[-K(t)**2-K(t)**(-2)]])
+vc = matrix(K,[[-K(t)**(-3)*K.gen(1)]])
+Dunknot=oriented_longitude(uc,vc,trace_sign=-1,boundary_sign=-1)[0,0]
+ratio=-(tm**(-2)*M-tm**2/M)/(M-1/M)
+assert Dunknot==ratio
+assert Dunknot/ratio==1
+print('PASS exact unknot framing and reduced Jones normalization')

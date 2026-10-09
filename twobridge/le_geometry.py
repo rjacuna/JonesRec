@@ -163,6 +163,23 @@ def peripheral_from_knot(k,slope):
     return sh,lk
 
 
+def as_curve(points, offset=0, perturbation=F(1,10**11)):
+    """Encode a rational 3D polygon with affine height on each segment.
+
+    The supplied horizontal perturbation must be small enough to preserve
+    the input embedding; this routine does not certify that geometric bound.
+    The graph evaluator, rather than the constant-layer sweep, accepts the
+    resulting affine-height curve.
+    """
+    from skein2disk import Curve
+    e=perturbation;vs=[]
+    for i,(x,y,z) in enumerate(points):
+        vs.append((x+((i*17+3+offset*19)%101)*e,
+                   y+((i*i*13+7+offset*23)%103)*e,z))
+    return Curve([v[:2] for v in vs],
+                 [(vs[i][2],vs[(i+1)%len(vs)][2]) for i in range(len(vs))])
+
+
 def peripheral(p,m,slope):
     return peripheral_from_knot(knot(p,m)[0],slope)
 
