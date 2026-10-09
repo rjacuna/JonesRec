@@ -553,8 +553,8 @@ trace factors, without assuming a Jones/skein module comparison.
 
 `aj/skein_specialization.py` independently checks explicit orthogonal CRT
 idempotents summing to 1 and evaluates the actual group relator and longitude
-word on each summand over Q(M). The longitude is inverted from the Schubert
-convention to match the stored Jones operator. Its action is respectively
+word on each summand over Q(M). This audit inverts the Schubert longitude
+and reverses the stored operator's L powers for comparison. Its action is respectively
 1, -M^-6, and a nonconstant element of the rank-ten algebra. The rank-ten
 longitude is cyclic, with a nonzero exact Krylov determinant at M=2; its
 characteristic polynomial H10 is squarefree and has neither 1 nor -M^-6 as
@@ -571,6 +571,13 @@ source components. Exact comparison with stored operator 401 yields
 
     N_full = monic(epsilon(Ahat_stored)) (L+M^-6),
     monic(epsilon(Ahat_stored)) = (L-1)(L+M^-6)^2 H10.
+
+Here epsilon uses the reciprocal-longitude comparison, with exponent
+`13-b` for the stored row `b`. In the raw forward-shift convention of the
+Lean rows, `Q=M^2, E=L`, the corresponding factor is `(L+M^6)^2`.
+`aj/k811_longitude_matrix.py` exports both exact classical 14-by-14
+longitude matrices and verifies the raw-forward identity
+`charpoly = monic(epsilon_forward(Ahat_stored))*(L+M^6)`.
 
 This verifies the intermediate exponent 2 for the stored candidate. It does
 not prove all-index annihilation or minimum order of that candidate. The

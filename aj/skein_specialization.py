@@ -106,7 +106,8 @@ def audit(compare_store=False):
         longitude = word(list(reversed(w)))*W*A**exponent
         assert longitude.det() == 1
         assert longitude*A == A*longitude and longitude[1,0] == 0
-        # Invert the Schubert longitude to match the stored Jones orientation.
+        # This audit uses reciprocal longitude. The raw stored forward-shift
+        # operator uses Schubert longitude; its L powers are reversed below.
         lam = inverse(longitude)[0,0]
         rank = int(f.degree())
         columns = [[(lam*t**j).lift()[k] for k in range(rank)] for j in range(rank)]
@@ -150,6 +151,7 @@ def audit(compare_store=False):
         monic_epsilon = epsilon.monic()
         assert norm == monic_epsilon*(L+M**(-6))
         comparison = dict(operator_id=row[0],epsilon_degree=13,norm_degree=14,
+                          epsilon_orientation="reciprocal: L exponent order-b, not raw forward b",
                           epsilon_trefoil_exponent=2,norm_trefoil_exponent=3,
                           reduced_boundary_degree=12,
                           candidate_degree_bounds=[12,14],
@@ -166,6 +168,7 @@ def audit(compare_store=False):
                 factors=[encode_polynomial(f) for f in fs],bezout=pairs,
                 idempotents=[encode_polynomial(e) for e in idempotents],
                 longitude_orientation="inverse of Schubert peripheralWord(27,17)",
+                raw_forward_orientation="Schubert peripheralWord(27,17); trefoil factor L+M^6",
                 summands=records,comparison=comparison,
                 seconds=round(time.monotonic()-started,3))
 

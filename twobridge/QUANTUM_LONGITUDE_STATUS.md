@@ -3,6 +3,24 @@
 Status 2026-10-09: **the 8_11 quantum action matrix has not been computed**.
 The classical rank-14 matrix is not being treated as its quantum lift.
 
+Follow-up computation: `aj/k811_longitude_matrix.py` now exports both exact
+classical matrices in `aj/data/k811_longitude_matrix.json`. In the CRT basis
+the raw-forward matrix is `diag(1,-M^6 I_3,T_10)`. The raw stored coefficient
+row b has L exponent b, as in Lean; its epsilon has factor `(L+M^6)^2`.
+The previous specialization audit instead used exponent 13-b and hence
+the reciprocal longitude with factor `(M^6 L+1)^2`. These are explicitly
+different coordinate conventions. The new audit independently evaluates
+SnapPy's meridian `Ba` and its longitude at M=2 and checks the resulting
+rank-13 characteristic polynomial, after adding the abelian factor,
+against the forward rank-14 matrix. This is a classical fiber check.
+
+`le_geometry.py` constructs the b(27,17) knot and peripheral push-offs as
+rational 3D polygons. The companion arc is routed through the gaps between
+the attaching arc's strands. SnapPy identifies its complement as 8_11;
+the peripheral linking numbers 0 and 1 are checked directly. The resulting
+inputs are saved in `aj/data/k811_peripheral_diagrams.json`. These inputs
+still require framing conversion and handle-slide evaluation/reduction.
+
 The local tools are present: `skein/recoupling.py` computes exact six-j
 moves, while `TL/Faithful.lean` proves the tensor/matching TL isomorphism.
 `TL/NOTES.md` explicitly distinguishes this from a basis theorem for an
@@ -71,13 +89,12 @@ These finite checks do not add new all-color formal theorems.
 
 ## Remaining input to obtain the actual matrix
 
-The repo does not yet contain a framed geometric compiler for these
-objects in the b(27,17) handlebody presentation:
+The following data are still required in the b(27,17) handlebody presentation:
 
 - the two closures a_1 omega_left and a_1 omega_right used for the slide;
 - their placement relative to each basis link y^k;
-- the preferred longitude and mixed meridian-longitude peripheral curves,
-  with their surface framings and coordinate/sign conversion recorded.
+- conversion of the compiled peripheral push-offs' boundary torus framing
+  to evaluator framing, and the oriented quantum coordinate conversion.
 
 Lê's [math/0407521, §§5.3–5.7](https://arxiv.org/pdf/math/0407521) specifies
 the rectangular presentation and slide quotient; §1.4 specifies the

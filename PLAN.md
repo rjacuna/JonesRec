@@ -642,3 +642,12 @@ longitude matrix and obstruction remain uncomputed. See
 [`twobridge/QUANTUM_LONGITUDE_STATUS.md`](twobridge/QUANTUM_LONGITUDE_STATUS.md)
 for the exact remaining input. No quantum lift is inferred just from the
 classical matrix or the local TL category isomorphism.
+
+Follow-up: `twobridge/le_geometry.py` now compiles rational 3D knot and
+peripheral push-off diagrams in this presentation. SnapPy identifies the
+complement as 8_11; peripheral linking numbers are checked to be 0 and 1.
+Handle-slide rows, framing conversion and the evaluated quantum matrix
+remain unfinished. `aj/k811_longitude_matrix.py` exports the exact classical
+14-by-14 matrices in both orientations, with an independent SnapPy rational
+fiber audit. The raw stored/Lean forward convention has trefoil factor
+`L+M^6`; the earlier `M^6*L+1` comparison reverses the L powers.

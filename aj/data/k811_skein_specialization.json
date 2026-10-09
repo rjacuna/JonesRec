@@ -1918,6 +1918,7 @@
     ]
   ],
   "longitude_orientation": "inverse of Schubert peripheralWord(27,17)",
+  "raw_forward_orientation": "Schubert peripheralWord(27,17); trefoil factor L+M^6",
   "summands": [
     {
       "rank": 1,
@@ -3341,6 +3342,7 @@
     "operator_id": 401,
     "epsilon_degree": 13,
     "norm_degree": 14,
+    "epsilon_orientation": "reciprocal: L exponent order-b, not raw forward b",
     "epsilon_trefoil_exponent": 2,
     "norm_trefoil_exponent": 3,
     "reduced_boundary_degree": 12,
@@ -3352,5 +3354,5 @@
     "all_index_annihilation_proved": false,
     "minimality_proved": false
   },
-  "seconds": 2.28
+  "seconds": 2.16
 }
