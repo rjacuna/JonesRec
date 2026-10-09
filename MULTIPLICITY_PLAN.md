@@ -506,3 +506,155 @@ Acceptance requires actual data and kernel-checked theorems, with remaining
 geometric identifications explicitly stated. No axiom named “multiplicity
 matching,” or conditional theorem assuming the desired identification,
 implements the missing Jones-theoretic bridge.
+
+
+## 7. The 8_11 classical skein calculation and localized CRT
+
+Computed 2026-10-09 on `newplan`. Use a chosen spin structure to transport
+A=1 to A=-1; Barrett's sign isomorphism must also be applied to peripheral
+coordinates. For a two-bridge knot, the specialized universal character
+algebra is reduced. These are external topological inputs, rather than
+conclusions of the polynomial certificates:
+[Barrett, Theorem 1](https://arxiv.org/pdf/gr-qc/9512041),
+[Lê, §5.7 and Corollary 5.8](https://arxiv.org/pdf/math/0407521), and
+[Lê–Tran, §3.2](https://arxiv.org/pdf/1111.5258).
+For arbitrary knots, identifying the specialization with the *reduced*
+coordinate ring requires a reducedness theorem; the general statement uses
+the universal character algebra before quotienting its nilradical.
+
+In the transported trace coordinates x=tr(a), z=tr(ab), the 8_11 classical
+algebra has presentation
+
+    C[x,z]/((z-x^2+2) f3(x,z) f10(x,z)),
+    f3(x,z)=(z-2)(x^2-z-1)^2+1.
+
+Here f10 is the explicit monic degree-ten factor in
+`aj/data/character_curves.json`, already identified with the full Schubert
+trace equation in `Curves/K811.lean`. The abelian factor f0=z-x^2+2 and the
+nonabelian factors have degrees 1,3,10 in z. The generic rank is 14, consistent
+with the two-bridge skein basis for p=27. The full polynomial is squarefree
+over Q(x). Its pairwise resultants are
+
+    Res_z(f0,f3) = x^2-3,
+    Res_z(f0,f10) = 9-2x^2,
+    Res_z(f3,f10) = 4x^6-36x^4+108x^2-81.
+
+After inverting these polynomials, CRT gives the three summands. In particular,
+for F=Q(M), x=M+M^-1,
+
+    F[z]/(f0 f3 f10) ≅ F[z]/f0 × F[z]/f3 × F[z]/f10.
+
+This is a generic decomposition. It does not extend to all meridian fibers:
+f0 and f3 intersect at x^2=3,z=1, so their ideals in Q[x,z] are not comaximal.
+`PolynomialCRT.lean` proves the algebra equivalence and compatibility with
+multiplication. `Curves/K811CRT.lean` checks integral Bezout identities,
+nonvanishing at the generic eigenvalue, and ranks 1,3,10. It uses the existing
+trace factors, without assuming a Jones/skein module comparison.
+
+`aj/skein_specialization.py` independently checks explicit orthogonal CRT
+idempotents summing to 1 and evaluates the actual group relator and longitude
+word on each summand over Q(M). The longitude is inverted from the Schubert
+convention to match the stored Jones operator. Its action is respectively
+1, -M^-6, and a nonconstant element of the rank-ten algebra. The rank-ten
+longitude is cyclic, with a nonzero exact Krylov determinant at M=2; its
+characteristic polynomial H10 is squarefree and has neither 1 nor -M^-6 as
+a root. Thus
+
+    N_full(L) = (L-1)(L+M^-6)^3 H10(M,L),
+    A_red(L)  = (L-1)(L+M^-6) H10(M,L),
+    deg_L N_full = 14,   deg_L A_red = 12.
+
+The reduced rank-three algebra has *scalar* longitude. Its norm has exponent
+3, and its longitude minimal polynomial has exponent 1. Exponent 3 records
+the degree of its map to the boundary, without requiring nilpotents or three
+source components. Exact comparison with stored operator 401 yields
+
+    N_full = monic(epsilon(Ahat_stored)) (L+M^-6),
+    monic(epsilon(Ahat_stored)) = (L-1)(L+M^-6)^2 H10.
+
+This verifies the intermediate exponent 2 for the stored candidate. It does
+not prove all-index annihilation or minimum order of that candidate. The
+reproducible result, including Bezout witnesses and all three longitude
+actions, is `aj/data/k811_skein_specialization.json`.
+
+## 8. Proposed AJ multiplicity bounds: precise scope and definitions
+
+The proposed refinement is a conjecture. Define the upper polynomial using
+the *degree-weighted boundary pushforward*, rather than simply multiplying
+one equation per source component. Suppose that after adjoining a meridian
+eigenvalue and localizing in M, the relevant reduced character algebra E is
+finite over F=Q(M). Write E as a product of finite separable fields E_j and
+let lambda_j be the actual longitude eigenvalue. Define
+
+    p_j(L) = minpoly_F(lambda_j),
+    d_j = [E_j : F(lambda_j)],
+    B_full(L) = det_F(L-mu_lambda on E) = product_j p_j(L)^d_j,
+    A_red(L) = rad(B_full(L)).
+
+When several p_j coincide, add their exponents. This description applies to
+the meridian-eigenvalue pullback; rational components can split under that
+base change. The hypothesis that E is finite is explicit: arbitrary knot
+character varieties can have higher-dimensional components, so a finite
+longitude norm on the entire character algebra is not automatic.
+
+The earlier definition product_i B_i, with B_i a generator of the reduced
+image ideal of a rational source component, would count each component once.
+It omits d_j. For the 8_11 cubic it contributes one copy of M^6 L+1, whereas
+the norm contributes three. Consequently these two definitions of B cannot
+be identified. Riley factorization can help compute the source algebra in
+the two-bridge setting, but a factor's degree is not automatically its
+boundary-map degree; that degree must be computed using the longitude.
+Parabolic Riley factors alone do not define this B for arbitrary knots.
+
+Normalize the minimal recurrence by clearing denominators and removing its
+common coefficient factor before specializing q=1, Q=M^2, E=L. Its nonzero
+specialization P is considered up to F-units. After clearing powers of L,
+use the representative with nonzero constant term. Define mix(P) to retain
+exactly the rational irreducible factors depending on both M and L, with
+their multiplicities; factors solely in M are already units over F, and
+factors solely in L are deliberately excluded by this projection.
+
+The user's factor-multiplicity proposal, including equality of mixed-factor
+support, is precisely
+
+    mix(A_red) | mix(P) | mix(B_full).
+
+Equivalently, for every mixed irreducible boundary equation f with exponent
+m_f in B_full, its exponent e_f in P satisfies 1 ≤ e_f ≤ m_f, and P has no
+additional mixed factors. The support condition is part of the conjecture;
+placing bounds on known factors alone would not exclude extra factors.
+
+Write C0=C/(L-1)^v_(L-1)(C), removing *all* copies of L-1. The separate order
+proposal has its lower and upper endpoints in the order
+
+    deg_L(A_red,0)+1 ≤ ord_L(Ahat_min) ≤ deg_L(B_full,0)+1.
+
+It is an additional conjecture under the stated finiteness and normalization
+conventions. It does not follow just from the mixed-factor inequality:
+that inequality leaves L-only factors unrestricted. Even the stronger
+A_red,0 | P0 | B_full,0 would bound deg_L(P0), not automatically the
+unspecialized recurrence order. To deduce the displayed order inequality
+from those divisibilities, one also needs v_(L-1)(P)=1 and preservation of
+L-degree under specialization. Vanishing endpoint coefficients can lower
+the specialized degree. These obligations must be checked rather than
+absorbed into the phrase "specialization is lossy."
+
+For the stored 8_11 candidate, degree is preserved, the L-1 factor occurs
+once, and the computed data give
+
+    12 ≤ 13 ≤ 14,       1 ≤ 2 ≤ 3
+
+for order and the M^6 L+1 exponent, respectively. This is evidence for the
+proposal, conditional on the candidate being the minimal recurrence.
+
+Finally, specialization can lose cyclicity even for a free family whose
+rank is constant. Over Q[h], the matrix [[a,h],[0,a]] has minimal polynomial
+(L-a)^2 over Q(h) and (L-a) at h=0, while its characteristic polynomial is
+(L-a)^2 throughout. Thus the classical skein/character-ring isomorphism
+alone does not determine the specialization of a minimal Jones recurrence.
+For 8_11, the computed classical skein algebra retains the full rank 14 and
+norm exponent 3. Explaining the intermediate recurrence exponent requires
+the actual quantum Jones cyclic module, its specialization, and the maps to
+the skein module. The localized boundary-map hypotheses in
+[Lê–Tran, §3.3–3.7](https://arxiv.org/pdf/1111.5258) address precisely the kind of
+comparison that must still be supplied. No such comparison is claimed here.

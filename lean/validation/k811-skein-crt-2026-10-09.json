@@ -1,0 +1,32 @@
+[
+  {
+    "source": "JonesRec/Character/PolynomialCRT.lean",
+    "sha256": "cf253a450b1ce75d381bbd24d1d077b94a989868fee0ec2f9b4298bc462d591b",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.36,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-PolynomialCRT.log"
+  },
+  {
+    "source": "JonesRec/Character/Curves/K811CRT.lean",
+    "sha256": "0e59a8d04df401bf5c5895d7f09750b3e9243c1f4db6d8603f7d80b4f17037b4",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 7.01,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-Curves-K811CRT.log"
+  },
+  {
+    "source": "JonesRec/Character.lean",
+    "sha256": "74d72e17ddd1ca8bd15f1ef04d43b4980377cae6c2a8fe96f0a07b9b55053faa",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.13,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character.log"
+  }
+]

@@ -1,6 +1,6 @@
 # Verification and formalization plan: repaired mathematical statements
 
-Revised 2026-10-08 on branch `newplan`. This replaces the incorrect polynomial,
+Revised 2026-10-09 on branch `newplan`. This replaces the incorrect polynomial,
 component-count and minimality assertions in the previous version. Exact
 computations are recorded in `aj/data/riley_census.json`; their scope is
 **parabolic Riley polynomials over Q**, not complex character components.
@@ -585,3 +585,17 @@ umbrella import. The separate 9_23 group epimorphism, continued-fraction and
 longitude-cubing results are verified. The full 9_6 and 8_11 trace-curve files
 are included in the successful audit. Absolute irreducibility of their
 bivariate factors is not claimed.
+
+
+### Classical 8_11 CRT and proposed bounds (2026-10-09)
+
+`MULTIPLICITY_PLAN.md`, §§7–8, records the rank-14 classical specialization,
+the localized 1+3+10 CRT, and the actual longitude norm. The norm has trefoil
+exponent 3, the reduced image exponent 1, and stored operator 401 specializes
+with exponent 2 and degree 13. The proposed multiplicity bounds use a
+degree-weighted norm B; the earlier unweighted product of source-component
+image equations defines a different polynomial. The proposed order bounds
+are 12 ≤ 13 ≤ 14 in this example. They remain conjectural for the minimal
+Jones recurrence: all-index annihilation, minimality, and the quantum module
+comparison remain open here. Generic CRT does not assert splitting at
+intersections of character components.

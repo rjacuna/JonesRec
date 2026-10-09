@@ -45,6 +45,8 @@ import JonesRec.Character.SchubertIrreducible
 import JonesRec.Character.SchubertAffineQuotient
 import JonesRec.Character.Curves.K96
 import JonesRec.Character.Curves.K811
+import JonesRec.Character.PolynomialCRT
+import JonesRec.Character.Curves.K811CRT
 
 /-!
 Algebraic implementation of the repaired PLAN.md. The census concerns
