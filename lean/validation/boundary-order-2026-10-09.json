@@ -1,0 +1,52 @@
+[
+  {
+    "source": "JonesRec/Ore/CyclicOrder.lean",
+    "sha256": "851dcfae49fb232a931aba9bf011c33549b127d3f818da6cbd1d4807a4143523",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.4,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Ore-CyclicOrder.log"
+  },
+  {
+    "source": "JonesRec/Ore/ClassicalSpecialization.lean",
+    "sha256": "6a3acb747b33b7cc979d06956afd1c13b14cb7d54e3e6b5641e2f939f0ecbbd7",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.24,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Ore-ClassicalSpecialization.log"
+  },
+  {
+    "source": "JonesRec/Character/LocalCyclicBasis.lean",
+    "sha256": "5edf6ed991cae584a84f144663efc8271ae55f8e04c74a78a5f9b5eb205edfa8",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.08,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-LocalCyclicBasis.log"
+  },
+  {
+    "source": "JonesRec/Character/BoundaryOrder.lean",
+    "sha256": "e50ca966a9a1e3169dc0ed3799c59d04912912a0b623b11ba4dd820c406bd071",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.69,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character-BoundaryOrder.log"
+  },
+  {
+    "source": "JonesRec/Character.lean",
+    "sha256": "cf786dbd2f8347a3a0d2031d142a631c1316f352a03fa15d101488034ac03cc1",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.18,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Character.log"
+  }
+]

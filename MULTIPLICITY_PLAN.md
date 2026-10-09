@@ -629,8 +629,10 @@ proposal has its lower and upper endpoints in the order
 
     deg_L(A_red,0)+1 ≤ ord_L(Ahat_min) ≤ deg_L(B_full,0)+1.
 
-It is an additional conjecture under the stated finiteness and normalization
-conventions. It does not follow just from the mixed-factor inequality:
+For a minimal Jones recurrence it is an additional conjecture under the
+stated finiteness and normalization conventions. Section 9 proves the
+corresponding general boundary-image order theorem. It does not follow just
+from the mixed-factor inequality:
 that inequality leaves L-only factors unrestricted. Even the stronger
 A_red,0 | P0 | B_full,0 would bound deg_L(P0), not automatically the
 unspecialized recurrence order. To deduce the displayed order inequality
@@ -658,3 +660,38 @@ the actual quantum Jones cyclic module, its specialization, and the maps to
 the skein module. The localized boundary-map hypotheses in
 [Lê–Tran, §3.3–3.7](https://arxiv.org/pdf/1111.5258) address precisely the kind of
 comparison that must still be supplied. No such comparison is claimed here.
+
+
+## 9. Verified boundary-image degree and order theorem (2026-10-09)
+
+The general algebraic theorem is now proved in Lean, with the source ledger
+and exact structural hypotheses in
+[`lean/BOUNDARY_ORDER_PROOF.md`](lean/BOUNDARY_ORDER_PROOF.md). Let R be the
+regular DVR, S a finite free ambient module, N the boundary image, and
+E=k⊗S the classical algebra. Let g generate the specialized cyclic image
+kernel, A=minpoly(λ), and B=charpoly(multiplication by λ). Then
+
+    deg_L A ≤ deg_L g = rank_R N ≤ dim_k E = deg_L B.
+
+The minimum generic Ore kernel order also equals rank_R N. The proof uses
+Ore division, tensor right exactness, PID submodule freeness, base change,
+and the minimal/characteristic polynomial degree statements. The finite
+free Nakayama basis lift is proved by the local determinant criterion.
+A regular monic relation retains degree at q=1; if it specializes into the
+image kernel and has the established minimum order, its specialization is
+g itself. No degree/order conclusion is assumed as an axiom.
+
+`Ore/CyclicOrder.lean`, `Ore/ClassicalSpecialization.lean`,
+`Character/LocalCyclicBasis.lean`, and `Character/BoundaryOrder.lean`
+contain these results. The proof distinguishes specialization of N from
+its map into specialization of S. Right exactness applies to the map onto
+N by definition; no injection of k⊗N into k⊗S is assumed.
+
+This establishes the algebraic boundary theorem. The literature-based
+skein/character interpretation and canonical boundary action are explicit
+external inputs, not yet instantiated in Lean for 8_11. The factorwise
+upper divisibility is not part of this verification. Identifying the
+boundary kernel with a minimal Jones annihilator requires its own comparison.
+As requested, verification that stored operator 401 annihilates every
+colored Jones term and is minimal is deferred. Boden–Curtis supplies the
+classical degree-weighted B, without a Jones or skein-module argument.

@@ -599,3 +599,18 @@ are 12 ≤ 13 ≤ 14 in this example. They remain conjectural for the minimal
 Jones recurrence: all-index annihilation, minimality, and the quantum module
 comparison remain open here. Generic CRT does not assert splitting at
 intersections of character components.
+
+
+### Boundary-image order theorem formalized (2026-10-09)
+
+The algebraic boundary-image degree/rank chain and generic minimum Ore
+order equality are now proved in Lean. The separate finite free Nakayama
+basis lift and preservation of the degree of a regular monic relation at
+q=1 are proved too. See `MULTIPLICITY_PLAN.md`, §9, and
+[`lean/BOUNDARY_ORDER_PROOF.md`](lean/BOUNDARY_ORDER_PROOF.md) for the exact
+statement and a literature ledger distinguishing proved algebra from
+external skein/character identifications. No target bound is postulated as
+an axiom. The earlier remaining-scope statements about the minimal Jones
+recurrence still apply: knot-specific module comparison, stored 8_11
+all-index annihilation, and stored minimality are not established by this
+boundary theorem. The stored-operator obligations are explicitly deferred.
