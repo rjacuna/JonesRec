@@ -1,0 +1,50 @@
+{
+  "matches_peripheral_generator_up_to_coefficient_unit": true,
+  "matrix_sha256": "9b113af04bc7824399fa4e71005f3c1f4dd44025cb0d08dd29bb8be267b3bfd5",
+  "operator_coefficients_sha256": "d4008cf606c4702c766c9d6fcbae8ef5a5222b42bdc1a301972d173ffee65946",
+  "operator_revision": {
+    "created": 1789989156.379622,
+    "deg": 8,
+    "id": 336,
+    "info": {
+      "cells": 28,
+      "certificates": {
+        "annihilates_windows": 77
+      },
+      "info": {
+        "band": [
+          -38,
+          38
+        ],
+        "band_predicted": true,
+        "denominator_cleared": false,
+        "points_per_prime": 85,
+        "primes": [
+          2130706433,
+          2113929217
+        ],
+        "ref": [
+          1,
+          0
+        ],
+        "ref_mode": "measured",
+        "terms": 64
+      },
+      "n_values": 80,
+      "orientation": "plain"
+    },
+    "ord": 3,
+    "source": "qholo",
+    "terms": 64,
+    "valid": 1
+  },
+  "stored_all_index_annihilation_from_matrix": true,
+  "stored_leading_coefficient": "(M^4*t^20 + (-M^8 + M^6)*t^16 - M^10*t^12 - M^6*t^8 + (M^10 - M^8)*t^4 + M^12)/t^32",
+  "stored_monic_coefficients": [
+    "((M^2 - 1)*t^28 + (M^4 - M^2)*t^20 + (-M^6 + M^4)*t^8 - M^8 + M^6)/(t^24 + (-M^4 + M^2)*t^20 - M^6*t^16 - M^2*t^12 + (M^6 - M^4)*t^8 + M^8*t^4)",
+    "(1/M^4*t^40 + ((-M^2 - 3)/M^2)*t^36 + ((2*M^4 + 3*M^2 + 1)/M^2)*t^32 + (-M^4 - 3*M^2 - 2)*t^28 + (3*M^4 + M^2)*t^24 + (-M^6 - 1)*t^20 + (M^4 + 3*M^2)*t^16 + (-2*M^6 - 3*M^4 - M^2)*t^12 + (M^8 + 3*M^6 + 2*M^4)*t^8 + (-3*M^8 - M^6)*t^4 + M^10)/(t^28 - M^4*t^24 - M^2*t^16 + M^6*t^12)",
+    "(-1/M^4*t^48 - 1/M^2*t^44 + 2/M^2*t^40 + t^36 + (M^2 + 1)*t^28 + (-M^4 - M^2)*t^20 - M^4*t^12 - 2*M^6*t^8 + M^6*t^4 + M^8)/(t^32 + M^2*t^28 - M^2*t^20 - M^4*t^16)",
+    "1"
+  ],
+  "substitution": "q=t^-4, stored x=q^-1*M^2, E=reduced forward longitude"
+}
