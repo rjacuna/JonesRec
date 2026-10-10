@@ -21,7 +21,7 @@ DESIGN={'schema':'six-three-U-only-v2-exact','knot':'6_3','presentation':[13,5],
 RUN=digest(DESIGN)
 
 
-def compute(max_terms=80000000):
+def compute(max_terms=500000000,max_memory_gib=18):
     started=time.time();store=Store(DEFAULT_DB);store.put(RUN,'input',0,DESIGN)
     import snappy
     link=snappy.Link(project_pd(knot(13,5)[0]));link.simplify('global')
@@ -44,7 +44,7 @@ def compute(max_terms=80000000):
         store.put(key,'diagram',0,spec);store.put(RUN,'diagram',slot,{'hash':key})
         print('compiled',slot,'crossings',len(spec['order']),
               'seconds',round(time.time()-started,2),flush=True)
-        raw,task,reused=contract_exact(spec,store,max_terms=max_terms)
+        raw,task,reused=contract_exact(spec,store,max_terms=max_terms,max_memory_gib=max_memory_gib)
         store.put(RUN,'reconstruction',slot,{'task':task})
         dependencies[slot]={'task':task,'sha256':digest(raw)}
         print('completed',slot,'terms',len(raw),'seconds',round(time.time()-started,2),flush=True)
@@ -70,5 +70,7 @@ def compute(max_terms=80000000):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--max-terms',type=int,default=80000000)
-    compute(parser.parse_args().max_terms)
+    parser.add_argument('--max-terms',type=int,default=500000000)
+    parser.add_argument('--max-memory-gib',type=float,default=18)
+    args=parser.parse_args()
+    compute(args.max_terms,args.max_memory_gib)

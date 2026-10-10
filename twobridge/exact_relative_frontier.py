@@ -8,6 +8,8 @@ restores the bracket. It avoids thousands of separate interpolation points.
 import base64
 import hashlib
 import json
+import resource
+import sys
 import time
 import zlib
 from sage.all import ZZ,PolynomialRing
@@ -36,7 +38,7 @@ def compile_exact(curves,store,r3_iterations=20000):
     return spec
 
 
-def contract_exact(spec,store,max_terms=2000000):
+def contract_exact(spec,store,max_terms=2000000,max_memory_gib=18):
     task=digest(spec);old=store.get(task,'result',0)
     if old is not None:return old,task,True
     R=PolynomialRing(ZZ,names=('t','x','y'));t,x,y=R.gens()
@@ -99,9 +101,13 @@ def contract_exact(spec,store,max_terms=2000000):
                 new[kk]=new.get(kk,R(0))+p*loop_factors[sig]
         states={key:p for key,p in new.items() if p};done.add(v)
         terms=sum(p.number_of_terms() for p in states.values())
-        if (idx+1)%10==0 or idx+1==len(order) or terms>max_terms:
+        rss=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        if sys.platform!='darwin':rss*=1024
+        memory_stop=max_memory_gib is not None and rss>max_memory_gib*2**30
+        if (idx+1)%10==0 or idx+1==len(order) or terms>max_terms or memory_stop:
             checkpoint(idx+1)
             print('exact frontier',idx+1,'/',len(order),'states',len(states),'terms',terms,'seconds',round(time.time()-started,2),flush=True)
+        if memory_stop:raise InterruptedError('durable frontier exceeds configured host memory budget')
         if terms>max_terms:raise InterruptedError('durable frontier exceeds configured term budget')
     assert set(states)=={()}
     # Convert back to the established integer Laurent-polynomial encoding.

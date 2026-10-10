@@ -51,6 +51,12 @@ def check():
                     assert legacy.get(task,'exact_frontier',1) is not None
                     assert legacy.get(task,'exact_frontier_sharded',1) is not None
                     print('PASS legacy checkpoint migration preserves original history',flush=True)
+                    memory_store=Store(Path(directory)/'memory.sqlite')
+                    try:contract_exact(spec,memory_store,max_memory_gib=0)
+                    except InterruptedError as error:assert 'host memory budget' in str(error)
+                    else:raise AssertionError('memory gate failed to checkpoint and stop')
+                    assert contract_exact(spec,memory_store)[0]==raw
+                    print('PASS host memory gate saves a resumable complete frontier',flush=True)
                 print('PASS independent bracket, R3 moves, interrupted resume, corruption rejection, immutable replay',p,m,j,flush=True)
 
 if __name__=='__main__':check()
