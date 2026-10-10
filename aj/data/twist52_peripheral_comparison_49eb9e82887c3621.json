@@ -1,0 +1,58 @@
+{
+  "direct_stored_polynomial_kills_empty_skein": true,
+  "direct_stored_polynomial_residual": [
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "matches_peripheral_generator_up_to_coefficient_unit": true,
+  "matrix_sha256": "071db4f22c9015cbea4c3694107ecec37ecc9c13a787149de923a8d4ed421a16",
+  "operator_coefficients_sha256": "099cc3c4c810c2e36d709e0e688d5a59116c536eab88f28d146e5f3c30e625d1",
+  "operator_revision": {
+    "created": 1789989166.5950952,
+    "deg": 13,
+    "id": 342,
+    "info": {
+      "cells": 52,
+      "certificates": {
+        "annihilates_windows": 90
+      },
+      "info": {
+        "band": [
+          -20,
+          72
+        ],
+        "band_predicted": true,
+        "denominator_cleared": false,
+        "points_per_prime": 101,
+        "primes": [
+          2130706433,
+          2113929217
+        ],
+        "ref": [
+          4,
+          0
+        ],
+        "ref_mode": "measured",
+        "terms": 262
+      },
+      "n_values": 94,
+      "orientation": "plain"
+    },
+    "ord": 4,
+    "source": "qholo",
+    "terms": 262,
+    "valid": 1
+  },
+  "stored_all_index_annihilation_from_matrix": true,
+  "stored_leading_coefficient": "(t^36 + (-M^4 + M^2)*t^32 - M^6*t^28 - M^4*t^24 + (M^8 - M^6 - M^2)*t^20 + (M^10 + M^6 - M^4)*t^16 + M^8*t^12 + M^6*t^8 + (-M^10 + M^8)*t^4 - M^12)/t^36",
+  "stored_monic_coefficients": [
+    "((M^16 - M^14)*t^60 + (M^18 - M^16)*t^48 + (-M^20 + M^18)*t^40 + (-M^20 + M^18)*t^32 + (-M^22 + M^20)*t^28 + (-M^22 + M^20)*t^20 + (M^24 - M^22)*t^12 + M^26 - M^24)/(t^104 + (-M^4 + M^2)*t^100 - M^6*t^96 - M^4*t^92 + (M^8 - M^6 - M^2)*t^88 + (M^10 + M^6 - M^4)*t^84 + M^8*t^80 + M^6*t^76 + (-M^10 + M^8)*t^72 - M^12*t^68)",
+    "(-M^4*t^80 + (M^8 + 3*M^6)*t^76 + (-3*M^10 - 4*M^8)*t^72 + (3*M^12 + 3*M^10 - M^8 - M^6)*t^68 + (-M^14 - M^12 + 3*M^10 + 3*M^8)*t^64 + (-5*M^12 - 4*M^10 + M^8)*t^60 + (5*M^14 + M^12 - 4*M^10)*t^56 + (-2*M^16 + 4*M^14 + 5*M^12 + M^8)*t^52 + (-4*M^16 - 3*M^14 - 2*M^10)*t^48 + (M^18 + M^16 + M^12)*t^44 + (2*M^16 + M^12 + M^10)*t^40 + (-3*M^18 - 2*M^14 - 3*M^12)*t^36 + (M^20 - M^18 + 4*M^16 + 4*M^14 - M^12)*t^32 + (M^20 - 5*M^18 - M^16 + 4*M^14)*t^28 + (2*M^20 - 4*M^18 - 5*M^16)*t^24 + (4*M^20 + 3*M^18 - M^16 - M^14)*t^20 + (-M^22 - M^20 + 3*M^18 + 3*M^16)*t^16 + (-5*M^20 - 3*M^18)*t^12 + (4*M^22 + M^20 - M^18)*t^8 + (-M^24 + M^22 + M^20)*t^4 - M^24)/(t^108 - M^4*t^104 - M^4*t^96 + (M^8 - M^2)*t^92 + M^6*t^88 + M^6*t^80 - M^10*t^76)",
+    "(t^100 + (-M^4 - 3*M^2)*t^92 + M^2*t^88 + (2*M^6 + 3*M^4)*t^84 + (-M^6 - 4*M^4)*t^80 + (-M^8 - 3*M^6)*t^76 + (M^8 + 4*M^6 - M^4)*t^72 + (-M^10 + 2*M^8 - M^6)*t^68 + (M^10 + 3*M^6)*t^64 + (2*M^12 + 2*M^10 + M^8 - M^6)*t^60 + (-M^12 - 3*M^10 - 3*M^8)*t^56 + (-M^14 - 3*M^12 + 2*M^10 + 4*M^8)*t^52 + (5*M^12 + 3*M^10)*t^48 + (3*M^14 - 2*M^12 - 4*M^10)*t^44 + (-3*M^14 - 2*M^12 + M^10)*t^40 + (-3*M^16 - M^14 + M^12)*t^36 + (-M^16 - 2*M^14 - M^12)*t^32 + (M^18 + M^16 + M^14)*t^28 + (M^18 + 3*M^16 - M^14)*t^24 - 4*M^16*t^20 + (-3*M^18 + M^16)*t^16 + 4*M^18*t^12 + 3*M^20*t^8 - M^20*t^4 - M^22)/(t^112 + M^2*t^108 - M^4*t^100 + (-M^6 - M^2)*t^96 - M^4*t^92 + M^6*t^84 + M^8*t^80)",
+    "(-t^88 - t^84 + M^2*t^80 + (M^4 + 3*M^2)*t^76 - M^4*t^68 + (-2*M^6 - M^4)*t^64 + (M^6 + 2*M^4)*t^60 + M^4*t^56 - 3*M^6*t^52 + (-2*M^8 - 2*M^6)*t^48 + (2*M^10 + 2*M^8)*t^40 + M^10*t^36 + (-M^10 - M^8)*t^32 - M^12*t^28 + (M^12 + 2*M^10)*t^24 + M^12*t^20 + (-2*M^14 - M^12)*t^12 + M^16)/(t^92 - M^4*t^80 - M^2*t^76 + M^6*t^64)",
+    "1"
+  ],
+  "substitution": "q=t^-4, stored x=q^-1*M^2, E=reduced forward longitude"
+}

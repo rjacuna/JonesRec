@@ -43,9 +43,10 @@ def immutable_export(kind, record):
 
 def cyclic_relation(E):
     """First exact dependence, with coefficient twist at every iterate."""
-    v = vector(FM, [1, 0, 0])
+    rank = E.nrows()
+    v = vector(FM, [1]+[0]*(rank-1))
     columns = [v]
-    for d in range(1, 4):
+    for d in range(1, rank+1):
         w = semilinear_apply(E, columns[-1], -1)
         C = matrix(FM, columns).transpose()
         if matrix(FM, columns+[w]).transpose().rank() == d:
@@ -53,17 +54,17 @@ def cyclic_relation(E):
             assert C*a == w
             coefficients = list(-a)+[FM(1)]
             assert sum((coefficients[j]*columns[j] for j in range(d)),
-                       vector(FM, [0]*3))+w == 0
+                       vector(FM, [0]*rank))+w == 0
             return coefficients, C
         columns.append(w)
-    raise ArithmeticError('rank-three orbit has no relation')
+    raise ArithmeticError('finite-rank orbit has no relation')
 
 
-def stored_comparison(coefficients):
+def stored_comparison(coefficients, knot='4_1', stored_operator=None):
     import sys
     sys.path.insert(0, str(ROOT/'aj'))
     from opstore import OpStore
-    u, meta = OpStore().best('4_1', 'A')
+    u, meta = stored_operator if stored_operator is not None else OpStore().best(knot, 'A')
     if u is None:
         raise ValueError('no stored figure-eight Jones operator')
     # Store coordinate x=q^(N-1); the skein meridian is M^2=q^N.

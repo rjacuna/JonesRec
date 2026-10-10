@@ -43,13 +43,16 @@ def run():
     assert sum((a[j]*wrong_orbit[j] for j in range(4)), zero) != zero
     bad = list(a); bad[0] += 1
     assert sum((bad[j]*orbit[j] for j in range(4)), zero) != zero
-    # A second identical run adds no mathematical bindings.
+    # A second identical run adds no bindings for this calculation. Other
+    # knots may be computing concurrently in the shared append-only store.
     store = Store(DEFAULT_DB)
     with store.connect() as connection:
-        before = connection.execute('SELECT COUNT(*) FROM skein_bindings').fetchone()[0]
+        before = connection.execute('SELECT COUNT(*) FROM skein_bindings WHERE task=?',
+                                    (RUN,)).fetchone()[0]
     compute(DEFAULT_DB)
     with store.connect() as connection:
-        after = connection.execute('SELECT COUNT(*) FROM skein_bindings').fetchone()[0]
+        after = connection.execute('SELECT COUNT(*) FROM skein_bindings WHERE task=?',
+                                   (RUN,)).fetchone()[0]
     assert before == after
     print('PASS exact stored polynomial on quantum orbit; cyclic rank three; '
           'classical cyclic rank three; wrong index, twist and coefficient rejected; '
