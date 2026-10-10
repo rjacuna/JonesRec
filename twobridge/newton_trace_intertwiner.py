@@ -98,4 +98,31 @@ def check_twist52():
     assert system.residual(bad)!=0
     print('PASS generic Ore-power builder reproduces exact 5_2 intertwiner; nonconstant test and corruption rejected',flush=True)
 
-if __name__=='__main__':check_twist52()
+def check_uniform_Newton_identity():
+    """One rational identity proves the trace action for every Newton index.
+
+    Set x=M^2, q=v^2, u=q^j. Product reindexing gives
+      B_j(qx)/B_j(x) = u (x-1)(x-1/(qu))/((x-u)(x-1/q)),
+      B_j(x/q)/B_j(x) = u^-1 (x-qu)(x-1)/((x-q)(x-1/u)).
+    These follow by cancelling the two endpoint factors in
+      B_j(x)=x^-j prod_(l=1)^j (x-q^l)(x-q^-l).
+    Multiplication by the normalized quantum-dimension ratios cancels
+    x-1 and x-q^+-1. The identity below is precisely
+      L B_j = lambda_j B_j + beta_j B_(j-1).
+    Thus the formalization can use product reindexing and one rational
+    algebra identity, rather than a separate calculation for each j.
+    """
+    from sage.all import QQ,PolynomialRing
+    R=PolynomialRing(QQ,names=('v','u','x'));K=R.fraction_field()
+    v,u,x=map(K,R.gens());q=v**2
+    lhs=-v*u*(x-1/(q*u))/(x-u)-(x-q*u)/(v*u*(x-1/u))
+    lam=-(v*u+1/(v*u))
+    beta=-(u-1/u)*(v*u-1/(v*u))
+    assert lhs==lam+beta/(x+1/x-u-1/u)
+    assert lhs(u=1)==-(v+1/v)
+    print('PASS uniform rational Newton trace identity, including j=0',flush=True)
+
+
+if __name__=='__main__':
+    check_uniform_Newton_identity()
+    check_twist52()
