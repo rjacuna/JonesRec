@@ -5,7 +5,34 @@ finding an intertwiner is not itself an all-index proof: boundary equations,
 regularity, and the independently computed initial vector must also be checked.
 A bounded search failure makes no nonexistence claim.
 """
-from sage.all import matrix,identity_matrix,lcm,vector
+from sage.all import ZZ,matrix,identity_matrix,lcm,vector
+
+
+def orbit_nonzero(f,q_power=-4):
+    """Certify f(t,t^(q_power*k)) != 0 for every integer k >= 0.
+
+    f is a polynomial in s over Q(t). Clear coefficient denominators.
+    Fix one supported monomial t^a s^b. Unless its exponent collides with
+    another supported monomial, its coefficient cannot cancel. Thus only
+    finitely many nonnegative integral collision slopes need exact checks.
+    This is a support argument, not a sampled-prefix argument.
+    """
+    if not f:raise ValueError('zero polynomial on the orbit')
+    T=f.base_ring();t=T.gen()
+    denominator=lcm([c.denominator() for c in f.list()])
+    terms=[(int(a),int(b),c) for b,coefficient in enumerate(f.list())
+           for a,c in (coefficient*denominator).numerator().dict().items()]
+    a,b,_=terms[0];collisions=set()
+    for aa,bb,_ in terms[1:]:
+        if bb==b:continue
+        slope=ZZ(a-aa)/(ZZ(q_power)*(bb-b))
+        if slope in ZZ and slope>=0:collisions.add(int(slope))
+    for k in sorted(collisions):
+        if sum(T(c)*t**(aa+q_power*k*bb) for aa,bb,c in terms)==0:
+            raise ValueError('polynomial vanishes at orbit index %s'%k)
+    return {'fixed_monomial':[a,b],
+            'collision_indices_checked':sorted(collisions),
+            'cleared_coefficient_denominator':str(denominator)}
 
 
 class NewtonTraceSystem:
@@ -44,6 +71,60 @@ class NewtonTraceSystem:
         out=self.lam*F+self.beta*self.shift(F,1)*self.companion
         for r,V in enumerate(self.V):out-=V*self.shift(F,-r)*self.back[r]
         return out
+
+    def certify(self,F,initial,q_power=-4):
+        """Check an all-index solution of this trace system, with zero extension.
+
+        The first coordinate is the scalar recurrence solution. A caller
+        must independently bind U and initial to the actual skein pairing.
+        This checker does not assert those geometric bindings or minimality.
+        """
+        K=self.K;base=self.base;q=self.q;s=self.s;d=self.order
+        t=base.gen()
+        if q!=t**q_power:raise ValueError('unsupported orbit parameter')
+        if self.v not in base or any(c not in base for U in self.Uj for c in U.list()):
+            raise ValueError('trace coefficients and v must be independent of s')
+        if F.dimensions()!=(self.rank,d) or list(F.row(0))!=[K(1)]+[K(0)]*(d-1):
+            raise ValueError('embedding does not retain scalar first coordinate')
+        if self.residual(F)!=0:raise ValueError('generic intertwiner identity failed')
+        regularity={}
+        for name,f in [('H0',self.H[0]),('Hd',self.H[d]),('beta',self.beta)]:
+            regularity[name+' numerator']=orbit_nonzero(f.numerator(),q_power)
+            regularity[name+' denominator']=orbit_nonzero(f.denominator(),q_power)
+        for i,c in enumerate(F.list()):
+            regularity['F denominator '+str(i)]=orbit_nonzero(c.denominator(),q_power)
+        for i,c in enumerate(self.H):
+            regularity['H denominator '+str(i)]=orbit_nonzero(c.denominator(),q_power)
+        initial=vector(base,initial)
+        seed_matrix=matrix(base,F(s=1))
+        if seed_matrix.rank()!=d:raise ValueError('initial vector does not determine scalar seed')
+        seed=seed_matrix.solve_right(initial)
+        if seed_matrix*seed!=initial:raise ValueError('ambient initial vector mismatch')
+        values=list(seed);m=len(self.Uj)-1
+        for k in range(m):
+            values.append(-sum(self.H[j](s=q**k)*values[k+j] for j in range(d))/self.H[d](s=q**k))
+        zero=vector(base,self.rank)
+        def at(k):
+            return matrix(base,F(s=q**k))*vector(base,values[k:k+d]) if k>=0 else zero
+        cache={}
+        def zpower(j,k):
+            if k<0:return zero
+            key=j,k
+            if key not in cache:
+                cache[key]=at(k) if j==0 else self.a(s=q**k)*zpower(j-1,k)+zpower(j-1,k-1)
+            return cache[key]
+        boundaries=[]
+        for k in range(m):
+            lhs=self.lam(s=q**k)*at(k)+self.beta(s=q**k)*at(k+1)
+            rhs=sum((matrix(base,U)*zpower(j,k) for j,U in enumerate(self.Uj)),zero)
+            if lhs!=rhs:raise ValueError('zero-extension boundary failed at k=%s'%k)
+            boundaries.append(k)
+        return {'exact_generic_identity':True,'boundary_indices_checked':boundaries,
+                'scalar_initial':list(map(str,seed)),'ambient_initial':list(map(str,initial)),
+                'orbit_regularity':regularity,
+                'all_index_trace_system_solution':True,
+                'geometric_binding_claimed':False,'minimality_claimed':False,
+                'proof':'For k>=deg_z(U), the generic identity and regular backwards companion propagation prove the trace equation. The listed boundary equations cover the remaining indices, with negative vectors zero. Nonvanishing beta proves forward uniqueness from the ambient initial vector.'}
 
     def find(self,max_degree=6,denominator=None):
         """Search A(s) with first row (1,0,...), other rows s^-d..1 / D(s)."""
@@ -96,7 +177,21 @@ def check_twist52():
     assert system.residual(F)==system.lam*F+system.beta*system.shift(F,1)*system.companion-rhs
     bad=matrix(K,result);bad[1,0]+=1
     assert system.residual(bad)!=0
+    delta=-t**2-t**-2
+    certificate=system.certify(result,[delta**i for i in range(4)])
+    assert certificate['scalar_initial']==['1',str(-t**-8-t**-16)]
+    assert certificate['boundary_indices_checked']==list(range(5))
+    for corrupted,initial in [(bad,[delta**i for i in range(4)]),
+                               (result,[1,delta+1,delta**2,delta**3])]:
+        try:system.certify(corrupted,initial)
+        except ValueError:pass
+        else:raise AssertionError('corrupt certificate accepted')
+    orbit_nonzero(P(1-s/t**4),-4)  # root would require k=-1
+    try:orbit_nonzero(P(1-s*t**12),-4)  # root k=3, outside a short prefix
+    except ValueError:pass
+    else:raise AssertionError('singular orbit accepted')
     print('PASS generic Ore-power builder reproduces exact 5_2 intertwiner; nonconstant test and corruption rejected',flush=True)
+    print('PASS all-index trace certificate, finite boundaries and exact orbit support proof; singular orbit rejected',flush=True)
 
 def check_uniform_Newton_identity():
     """One rational identity proves the trace action for every Newton index.

@@ -1,0 +1,17 @@
+{
+  "all_k_C_annihilation_claimed": false,
+  "ambient_normalized_U0_over_delta": "(-t^24 + 2*t^20 - 2*t^16 + 3*t^12 - 2*t^8 + 2*t^4 - 1)/t^12",
+  "framing": -9,
+  "independent_minimal_braid": [
+    1,
+    -2,
+    1,
+    -2,
+    -2,
+    1
+  ],
+  "input_sha256": "3ea8be1c59e6e31add28506ab8778d4991131eac77bdfabd8ef97680a55d119f",
+  "matches_Sage_J2": true,
+  "schema": "six-three-U0-ordinary-Jones-check-v1",
+  "task": "4b4bd9b2e99ee50bbf770da5c5e515114e0bb96fb52451dc2b6e294bffb7ac2b"
+}
