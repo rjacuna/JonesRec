@@ -10,6 +10,7 @@ from k811_longitude_first_jet import basis
 from exact_relative_frontier import compile_exact,contract_exact
 from skein_store import Store,digest
 from graph_bracket import bracket
+from sage.all import ZZ
 
 
 def check():
@@ -38,6 +39,8 @@ def check():
                     expected[a,b+c,d]=expected.get((a,b+c,d),0)+coefficient
                 assert raw==[[*key,value] for key,value in sorted(expected.items()) if value]
                 assert contract_exact(spec,store)==(raw,task,True)
+                integer_store=Store(Path(directory)/f'integer-{p}-{j}.sqlite')
+                assert contract_exact(spec,integer_store,coefficient_ring=ZZ)[0]==raw
                 if (p,j)==(3,0):
                     manifest=store.get(task,'exact_frontier_sharded',1)
                     rows=[]

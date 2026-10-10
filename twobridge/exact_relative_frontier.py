@@ -12,7 +12,7 @@ import resource
 import sys
 import time
 import zlib
-from sage.all import ZZ,PolynomialRing
+from sage.all import QQ,ZZ,PolynomialRing
 import graph_bracket as G
 from skein_store import digest,canonical
 
@@ -38,10 +38,14 @@ def compile_exact(curves,store,r3_iterations=20000):
     return spec
 
 
-def contract_exact(spec,store,max_terms=2000000,max_memory_gib=18):
+def contract_exact(spec,store,max_terms=2000000,max_memory_gib=18,coefficient_ring=QQ):
+    # QQ's native coefficient storage is faster on small integers. Every
+    # operation still has integer coefficients; final ZZ coercion rejects
+    # fractions. Both backends use exactly the same immutable checkpoints.
+    if coefficient_ring not in (QQ,ZZ):raise ValueError('exact characteristic-zero backend required')
     task=digest(spec);old=store.get(task,'result',0)
     if old is not None:return old,task,True
-    R=PolynomialRing(ZZ,names=('t','x','y'));t,x,y=R.gens()
+    R=PolynomialRing(coefficient_ring,names=('t','x','y'));t,x,y=R.gens()
     e=G.decode(tuple(tuple(row) for row in spec['edges']));order=spec['order']
     states={():R(1)};start=0;started=time.time()
     raw_slots=list(map(int,store.slots(task,'exact_frontier')))
@@ -111,7 +115,7 @@ def contract_exact(spec,store,max_terms=2000000,max_memory_gib=18):
         if terms>max_terms:raise InterruptedError('durable frontier exceeds configured term budget')
     assert set(states)=={()}
     # Convert back to the established integer Laurent-polynomial encoding.
-    out=G.Poly({(int(m[0])-5*len(order),int(m[1]),0,int(m[2])):int(c) for m,c in states[()].dict().items()})
+    out=G.Poly({(int(m[0])-5*len(order),int(m[1]),0,int(m[2])):int(ZZ(c)) for m,c in states[()].dict().items()})
     f=G.Poly({tuple(row[:-1]):row[-1] for row in spec['factor']})
     out=out*f*G.factor_loops(spec['loops'])
     merged={}
