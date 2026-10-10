@@ -1,0 +1,244 @@
+{
+  "Jones_scalar_recurrence_used": false,
+  "U_polynomial_in_z": [
+    [
+      "((-2*t^4 + 2)/t^10)*z^2 + ((t^8 - 4*t^4 + 3)/t^10)*z + (-t^4 - 1)/t^10",
+      "((t^8 + t^4 - 2)/t^12)*z^3 + ((3*t^8 + 2*t^4 - 3)/t^12)*z^2 + ((-t^12 + 3)/t^12)*z + (-2*t^12 - 5*t^8 + 3)/t^12",
+      "((-t^8 - t^4 + 2)/t^14)*z^4 + ((-t^12 - 2*t^8 - 2*t^4 + 3)/t^14)*z^3 + ((-3*t^12 + t^8 + 3*t^4 - 5)/t^14)*z^2 + ((t^16 + t^12 + 3*t^8 + 5*t^4 - 6)/t^14)*z + (4*t^16 + 5*t^12 - t^8 - t^4 + 1)/t^14",
+      "((t^8 + t^4 - 2)/t^16)*z^5 + ((t^12 + 2*t^8 + 2*t^4 - 3)/t^16)*z^4 + ((5*t^12 - 2*t^8 - 6*t^4 + 7)/t^16)*z^3 + ((t^16 + 3*t^12 - 5*t^8 - 10*t^4 + 9)/t^16)*z^2 + ((-2*t^16 - 10*t^12 + 2*t^8 + 6*t^4 - 4)/t^16)*z + (-7*t^16 - 10*t^12 + 6*t^8 + 6*t^4 - 3)/t^16"
+    ],
+    [
+      "((-2*t^4 + 2)/t^12)*z^2 + ((-4*t^4 + 2)/t^12)*z + (-2*t^4 - 2)/t^12",
+      "((2*t^8 + 2*t^4 - 2)/t^14)*z^3 + ((3*t^8 + 2*t^4 - 2)/t^14)*z^2 + ((-t^12 - 4*t^8 - 2*t^4 + 4)/t^14)*z + (-2*t^12 - 4*t^8 + 2)/t^14",
+      "((-2*t^8 - 2*t^4 + 2)/t^16)*z^4 + ((-2*t^12 - 3*t^8 - 2*t^4 + 2)/t^16)*z^3 + ((-2*t^12 + 6*t^8 + 6*t^4 - 6)/t^16)*z^2 + ((2*t^16 + 5*t^12 + 5*t^8 + 4*t^4 - 4)/t^16)*z + (4*t^16 + 2*t^12 - 6*t^8 - 2*t^4 + 2)/t^16",
+      "((2*t^8 + 2*t^4 - 2)/t^18)*z^5 + ((2*t^12 + 3*t^8 + 2*t^4 - 2)/t^18)*z^4 + ((6*t^12 - 6*t^8 - 10*t^4 + 8)/t^18)*z^3 + ((-3*t^12 - 8*t^8 - 8*t^4 + 6)/t^18)*z^2 + ((-4*t^16 - 14*t^12 + 6*t^8 + 10*t^4 - 6)/t^18)*z + (-2*t^16 - 2*t^12 + 6*t^8 + 4*t^4 - 2)/t^18"
+    ],
+    [
+      "-2/t^10*z^2 - 3/t^10*z + (t^4 + 1)/t^10",
+      "((t^4 + 2)/t^12)*z^3 + ((2*t^4 + 3)/t^12)*z^2 + ((-t^8 - 2*t^4 - 3)/t^12)*z + (-t^8 - 4*t^4 - 3)/t^12",
+      "((-t^4 - 2)/t^14)*z^4 + ((-t^8 - 2*t^4 - 3)/t^14)*z^3 + ((-t^8 + t^4 + 5)/t^14)*z^2 + ((2*t^12 + 2*t^8 + 3*t^4 + 6)/t^14)*z + (t^12 + 3*t^8 + t^4 - 1)/t^14",
+      "((t^4 + 2)/t^16)*z^5 + ((t^8 + 2*t^4 + 3)/t^16)*z^4 + ((3*t^8 - 7)/t^16)*z^3 + ((t^8 - 2*t^4 - 9)/t^16)*z^2 + ((-t^12 - 7*t^8 - 4*t^4 + 4)/t^16)*z + (t^16 - 2*t^12 - 8*t^8 - 2*t^4 + 3)/t^16"
+    ],
+    [
+      "-1/t^12*z^2 - 1/t^12*z + (t^4 + 1)/t^12",
+      "1/t^14*z^3 + ((t^4 + 1)/t^14)*z^2 - 2/t^14*z + (-t^8 - 2*t^4 - 1)/t^14",
+      "-1/t^16*z^4 + ((-t^4 - 1)/t^16)*z^3 + ((-t^8 - t^4 + 3)/t^16)*z^2 + ((2*t^4 + 2)/t^16)*z + (t^12 + 3*t^8 + t^4 - 1)/t^16",
+      "1/t^18*z^5 + ((t^4 + 1)/t^18)*z^4 + ((t^8 + 2*t^4 - 4)/t^18)*z^3 + ((t^12 + 2*t^8 - 2*t^4 - 3)/t^18)*z^2 + ((t^16 - 3*t^8 - 4*t^4 + 3)/t^18)*z + (-t^16 - 4*t^12 - 4*t^8 + 1)/t^18"
+    ]
+  ],
+  "V_used": false,
+  "a": "(1/t^4*s^2 + t^4)/s",
+  "all_k_identity_over_Q_t": true,
+  "beta_next": "(-1/t^10*s^4 + ((t^4 + 1)/t^2)*s^2 - t^10)/s^2",
+  "candidate_origin": "stored rec_C(5_2) revision 339, proposed before this calculation; its prior finite-window flag is not used as proof",
+  "checks": {
+    "ambient_basis_brackets": [
+      "1",
+      "(-t^4 - 1)/t^2",
+      "(t^8 + 2*t^4 + 1)/t^4",
+      "(-t^12 - 3*t^8 - 3*t^4 - 1)/t^6"
+    ],
+    "corrupt_initial_data_rejected": true,
+    "corrupt_operator_rejected": true,
+    "exact_generic_identity": true,
+    "initial_embedding_matches": true,
+    "zero_extension_boundaries": [
+      {
+        "k": 0,
+        "residual": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "k": 1,
+        "residual": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "k": 2,
+        "residual": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "k": 3,
+        "residual": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "k": 4,
+        "residual": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      }
+    ]
+  },
+  "companion": [
+    [
+      "0",
+      "1"
+    ],
+    [
+      "1/t^28*s^3 - 1/t^24*s^2",
+      "-1/t^28*s^3 + 1/t^20*s^2 + ((-t^4 - 1)/t^16)*s"
+    ]
+  ],
+  "degree_U": 5,
+  "dependencies": {
+    "U:0": {
+      "sha256": "eba866e2400de495d48c5fac634d04b9c5a1b39aa4e5599ff76c492e36add83a",
+      "task": "0068fb0c237a7b07191d2e3d8bf3e84cb7e4befdd60fdee4e4a9fb80bc2afb6b"
+    },
+    "U:1": {
+      "sha256": "26482f66f210b2e6e40e7297da0fd3bf4a2e884c945f5dfb78f0171929d1f58f",
+      "task": "c38a9877832e8b08767d62d49f03e3d2ea6c7f940f65144c23006dcf2179ab9c"
+    },
+    "U:2": {
+      "sha256": "10385ec3183575de7ccf8767b39ddbf8dc62d17854e75d865fe5afd772764c3d",
+      "task": "b0d3b443cd0cf676ae6c037734d089875422c62f569b9601f544fc9b4aafa8a5"
+    },
+    "U:3": {
+      "sha256": "b0d30592aee2fc9123e96756b2150dde9ab707dfd92ae42d48eebdcb31b9d413",
+      "task": "0f6a874f1321b0274db3e5b9580d09b22270704aae64df27a5f0029c7a92d7e5"
+    },
+    "left:0": {
+      "sha256": "75f925629bec9a8eb23cab386aafe4b9df7305691169218dff80bf69331a03cb",
+      "task": "959f8b009e05ab998196d34ec3f3bb8aca89bcf579eb9a3be5cd6557edbd113c"
+    },
+    "left:1": {
+      "sha256": "c5d7956b8f2902ec0b7885c34024925835d8f36a09e7d905eb5162ffa57d6e62",
+      "task": "c98e42c7116c2761ad90968e5a5323d6e2eedc7c0aaa26e69b111a2820ab5abf"
+    },
+    "left:2": {
+      "sha256": "e8335b38234c8b5cc51d6d22350f8861c0f6396f19a9501ff00ecd91cc545b54",
+      "task": "8a3794f62f390f55ceedb8d3abe03fa8aa74978ea5aead3273eb4248a6e421b5"
+    },
+    "left:3": {
+      "sha256": "4de31dda4f5dd7ed97c07885dadee7d3c89dabc8140c7ab1741831002f734992",
+      "task": "8ac57c7c032624ad088a775891d8851fa94449c777132a4c8a6f8a6735e07d50"
+    },
+    "left:4": {
+      "sha256": "9187560b60d4240deba79771f15ef948191040bebd5e568c83f66ce603807a0e",
+      "task": "49919441797898ae97efdf33e10decfb4bf929758aacd9447251c6d88dbbe03c"
+    },
+    "left:5": {
+      "sha256": "4d03eb24de9cec4dc3aef91adcebc0a83dc677e99a95126049ee3c0d7e83cdfc",
+      "task": "72c219bb7fc6b64b49634c2bf4b8a0b19775763c20c9e005df61e8c149a7c416"
+    },
+    "right:0": {
+      "sha256": "3efeb8d1789c9679a91e91f7daae319b622403cb1e7ca78b32e43436b7161263",
+      "task": "7fa0a9df56d8c1c16f932ba0a209d8c74d6a572b573125b42dcc467083649a03"
+    },
+    "right:1": {
+      "sha256": "411c9bbd35ce58a5aebcf021bfae555caffb05cf637bb2098eacfab363e5d6aa",
+      "task": "a513e83e08805c4ceb77b14b2f7d38305855df76b3789c03748070ff3159b19d"
+    },
+    "right:2": {
+      "sha256": "d85b353b5ca3ad55117173101389b600bf77b817b816f9d7f1fd5130f44ac9a7",
+      "task": "51d6603fb8136e1c08664777b3923c565ae1455349e346f45b62f3f31d3b4aa6"
+    },
+    "right:3": {
+      "sha256": "5ad354e2b81a5207aa88c940466a2bf909f53d8fe2f8118d5826948ffaab78dc",
+      "task": "f2372acebb2dff7d7568c465d546783847a25ce9eacde9d2b26e0ab6768752f6"
+    },
+    "right:4": {
+      "sha256": "a19f19ca7d0a7bc06859308971314d91d18e673591c7e485f733faffb59b0cd8",
+      "task": "c7cb7eedf2250e006c887278788c11d10b59571db824f90d6f4ea87dff5a019c"
+    },
+    "right:5": {
+      "sha256": "b9c4938396e66a30c6c7110d4573c4e602ae7dc4661e6495e09238b3b3aa6ab9",
+      "task": "5c63762b64ab8e2601e772c79ab36040a7d7dd9e6fdf9b4e8b13404b49ad07a1"
+    }
+  },
+  "embedding_A": [
+    [
+      "1",
+      "0"
+    ],
+    [
+      "(-t^2*s + t^6)/s",
+      "t^14/s^2"
+    ],
+    [
+      "(s - t^8)/s",
+      "(-t^12*s - t^16)/s^2"
+    ],
+    [
+      "(-2*t^2*s + 2*t^6)/s",
+      "(t^10*s^2 + t^14*s + 2*t^14)/s^2"
+    ]
+  ],
+  "generic_identity": "lambda A(s)+beta_next A(qs)T(s) = sum_j U_j^T Z^j[A(s)w(k)] / w(k)",
+  "global_proof": "Define c by the displayed monic recurrence and the two initial values. Put Cvec_candidate(k)=A(q^k)(c(k),c(k+1)), with zero extension for k<0. The exact generic identity proves the trace system at k>=5: A has only monomial s denominators; backward state propagation through at most five steps divides by H0(q^(k-r)), whose factors 1-q^(k-r+1) have positive exponents for 1<=r<=5 and k>=5. The five explicitly checked boundary equations cover k=0,...,4. Ambient brackets prove Cvec_candidate(0) is the actual initial vector. Since beta_(k+1) is nonzero for every k>=0 over Q(t), induction in the trace system identifies the candidate with the actual inverse-Habiro coefficient vector. The first row of A is (1,0), so the first coordinate is c and the displayed operator annihilates the actual C_5_2 at every k>=0.",
+  "initial_scalar": [
+    "1",
+    "(-t^8 - 1)/t^16"
+  ],
+  "input_geometric_U": [
+    [
+      "2*t^10*x^4 - 5*t^10*x^2 + t^10 - 2*t^6*x^4 + 4*t^6*x^2 - t^6 + t^2*x^2 - 2*t^2",
+      "-2*t^12*x^6 + 9*t^12*x^4 - 9*t^12*x^2 + t^8*x^6 + t^12 - 4*t^8*x^4 + 4*t^8*x^2 + t^4*x^6 - 3*t^4*x^4 - t^4 - x^2",
+      "(-2*t^16*x^8 + 13*t^16*x^6 - 25*t^16*x^4 + t^12*x^8 + 14*t^16*x^2 - 6*t^12*x^6 - t^16 + 9*t^12*x^4 + t^8*x^8 - t^12*x^2 - 6*t^8*x^6 - t^12 + 11*t^8*x^4 - 7*t^8*x^2 + t^4*x^6 + 3*t^8 - 3*t^4*x^4 - t^4*x^2 + t^4 - x^2 - 2)/(-t^2)",
+      "-2*t^16*x^10 + 17*t^16*x^8 - 49*t^16*x^6 + t^12*x^10 + 55*t^16*x^4 - 8*t^12*x^8 - 20*t^16*x^2 + 18*t^12*x^6 + t^8*x^10 + t^16 - 6*t^12*x^4 - 8*t^8*x^8 - 10*t^12*x^2 + 22*t^8*x^6 + 2*t^12 - 25*t^8*x^4 + t^4*x^8 + 14*t^8*x^2 - 3*t^4*x^6 - 2*t^8 - 3*t^4*x^4 + 6*t^4*x^2 - 2*t^4 + x^4 - 6*x^2 + 1"
+    ],
+    [
+      "2*t^12*x^4 - 6*t^12*x^2 + 2*t^12 - 2*t^8*x^4 + 4*t^8*x^2 - 2*t^8",
+      "-2*t^14*x^6 + 10*t^14*x^4 - 12*t^14*x^2 + 2*t^10*x^6 + 2*t^14 - 10*t^10*x^4 + 14*t^10*x^2 + 2*t^6*x^6 - 4*t^10 - 9*t^6*x^4 + 8*t^6*x^2 - t^2*x^2",
+      "2*t^16*x^8 - 14*t^16*x^6 + 30*t^16*x^4 - 2*t^12*x^8 - 20*t^16*x^2 + 14*t^12*x^6 + 2*t^16 - 30*t^12*x^4 - 2*t^8*x^8 + 20*t^12*x^2 + 13*t^8*x^6 - 2*t^12 - 24*t^8*x^4 + 9*t^8*x^2 - 2*t^4*x^6 + 10*t^4*x^4 - 11*t^4*x^2 + 2*x^2",
+      "-2*t^18*x^10 + 18*t^18*x^8 - 56*t^18*x^6 + 2*t^14*x^10 + 70*t^18*x^4 - 18*t^14*x^8 - 30*t^18*x^2 + 54*t^14*x^6 + 2*t^10*x^10 + 2*t^18 - 60*t^14*x^4 - 17*t^10*x^8 + 18*t^14*x^2 + 50*t^10*x^6 - 60*t^10*x^4 + 2*t^6*x^8 + 30*t^10*x^2 - 10*t^6*x^6 - 6*t^10 + 9*t^6*x^4 + 6*t^6*x^2 - 2*t^6 - 4*t^2*x^2 + 6*t^2"
+    ],
+    [
+      "-2*t^10*x^4 + 5*t^10*x^2 - t^10 + t^6",
+      "2*t^12*x^6 - 9*t^12*x^4 + 9*t^12*x^2 + t^8*x^6 - t^12 - 4*t^8*x^4 + 2*t^8*x^2 - t^4*x^2 + t^4",
+      "-2*t^14*x^8 + 13*t^14*x^6 - 25*t^14*x^4 - t^10*x^8 + 14*t^14*x^2 + 6*t^10*x^6 - t^14 - 11*t^10*x^4 + 7*t^10*x^2 - t^6*x^6 - t^10 + 5*t^6*x^4 - 6*t^6*x^2 + 3*t^6 + 2*t^2*x^2 - 3*t^2",
+      "2*t^16*x^10 - 17*t^16*x^8 + 49*t^16*x^6 + t^12*x^10 - 55*t^16*x^4 - 8*t^12*x^8 + 20*t^16*x^2 + 24*t^12*x^6 - t^16 - 34*t^12*x^4 + t^8*x^8 + 20*t^12*x^2 - 5*t^8*x^6 - 2*t^12 + 7*t^8*x^4 - 7*t^8*x^2 + 2*t^8 - t^4*x^2 + 1"
+    ],
+    [
+      "-t^12*x^4 + 3*t^12*x^2 - t^12 + t^8",
+      "t^14*x^6 - 5*t^14*x^4 + 6*t^14*x^2 - t^14 + t^10*x^4 - 4*t^10*x^2 + 2*t^10 - t^6",
+      "-t^16*x^8 + 7*t^16*x^6 - 15*t^16*x^4 + 10*t^16*x^2 - t^12*x^6 - t^16 + 5*t^12*x^4 - 6*t^12*x^2 + t^12 - t^8*x^4 + 4*t^8*x^2 - t^8 + t^4",
+      "t^18*x^10 - 9*t^18*x^8 + 28*t^18*x^6 - 35*t^18*x^4 + t^14*x^8 + 15*t^18*x^2 - 6*t^14*x^6 - t^18 + 10*t^14*x^4 - 4*t^14*x^2 + t^10*x^6 - 4*t^10*x^4 + t^10*x^2 + 2*t^10 + t^6*x^4 - 4*t^6*x^2 + t^2*x^2 - 3*t^2"
+    ]
+  ],
+  "lambda": "(-1/t^2*s^2 - t^2)/s",
+  "lean_certified": false,
+  "matrix_bindings_read": false,
+  "minimality_claimed": false,
+  "mirror_transport": "t -> t^-1; x unchanged; handedness independently fixed in twist52_pipeline",
+  "operator": "E^2 + q^3 Q (1+q-q^2 Q+q^4 Q^2) E + q^6 Q^2 (1-q Q)",
+  "operator_coefficients": [
+    "-1/t^28*s^3 + 1/t^24*s^2",
+    "1/t^28*s^3 - 1/t^20*s^2 + ((t^4 + 1)/t^16)*s",
+    "1"
+  ],
+  "operator_order": 2,
+  "oriented_longitude_used": false,
+  "q": "t^-4",
+  "s": "q^k",
+  "schema": "twist52-C-trace-Newton-intertwiner-v1",
+  "source_sha256": "06397fa9977b13b154586b273c7a2d23d30f98ecd9669bbfaccf6f3b40e19a6b",
+  "state": "w(k)=(c(k),c(k+1)); w(k+1)=T(s)w(k)",
+  "stored_C_operator_used_as_candidate": true,
+  "stored_C_valid_flag_used_as_proof": false,
+  "transformed_system": "(lambda+beta_next E) Cvec = sum_j U_j^T Z^j Cvec; Z=a+E^-1; negative-index Cvec=0",
+  "uniform_Newton_identity_proof": "For B_j=prod_(l=1)^j(z-q^l-q^-l), the normalized trace action L B_j has degree at most j and roots z_1,...,z_(j-1). Its leading coefficient is lambda_j=-(v q^j+v^-1 q^-j); evaluation at z_j gives beta_j=-(q^j-q^-j)(v q^j-v^-1 q^-j). For j=0 the identity is direct. Hence L B_j=lambda_j B_j+beta_j B_(j-1). Newton coefficient comparison gives the displayed matrix system.",
+  "v": "t^-2",
+  "z": "M^2+M^-2=x_skein^2-2"
+}
