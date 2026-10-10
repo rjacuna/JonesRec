@@ -1,0 +1,126 @@
+{
+  "Jones_scalar_recurrence_used": false,
+  "U_polynomial_in_z": [
+    [
+      "-2/t^2*z^2 + ((t^4 - 3)/t^2)*z + t^6 + t^2",
+      "2/t^4*z^2 + ((-t^12 + 2*t^8 + 2*t^4 + 3)/t^4)*z - t^8 + 2*t^4 + 3",
+      "((t^12 - 2*t^8 - t^4 - 2)/t^2)*z^2 + ((t^16 - 3*t^12 - t^8 - 7*t^4 - 2)/t^6)*z + (-t^16 + t^12 + t^8 - 5*t^4 - 4)/t^6"
+    ],
+    [
+      "-z^2 - 3*z - t^4 - 1",
+      "1/t^2*z^2 + ((2*t^8 + 2*t^4 + 3)/t^2)*z + (3*t^8 + 4*t^4 + 1)/t^2",
+      "(-2*t^8 - t^4 - 1)*z^2 + ((-3*t^12 - 2*t^8 - 6*t^4 - 1)/t^4)*z + (t^12 - t^8 - 5*t^4 - 3)/t^4"
+    ],
+    [
+      "-t^2*z - t^6 - t^2",
+      "(t^8 + 1)*z + t^8 + 2*t^4 + 1",
+      "-t^10*z^2 + (-t^10 - t^6 - t^2)*z + (t^12 - t^8 - 3*t^4 - 1)/t^2"
+    ]
+  ],
+  "V_used": false,
+  "all_k_identity_over_Q_t": true,
+  "beta_next": "(-1/t^10*s^4 + ((t^4 + 1)/t^2)*s^2 - t^10)/s^2",
+  "checks": {
+    "Newton_identity_symbolic_instances": 7,
+    "changed_first_coordinate_by_s_cubed_rejected": true,
+    "generic_vector_identity": true,
+    "initial_from_independent_ambient_basis_brackets": [
+      "1",
+      "(-t^4 - 1)/t^2",
+      "(t^8 + 2*t^4 + 1)/t^4"
+    ],
+    "k_0_boundary": true,
+    "k_1_boundary": true
+  },
+  "dependencies": {
+    "U:0": {
+      "sha256": "e8ab3f8ac51715beb3a3d876f46f1b41f3574dc648a4fa1e27e2efecccc8c5ce",
+      "task": "7f8772bc61d03d4cbef12fad283986b2374c8cbc8373f9d96079f9a2748c23a7"
+    },
+    "U:1": {
+      "sha256": "9d60abd123801f13e43414448097cbdd063abfb1971d64b54949f48f8c53a893",
+      "task": "7c71db4fe4d8264d976229096ee136f356043e9b7db254ab3238546e96900b82"
+    },
+    "U:2": {
+      "sha256": "1cf78eaa1eac68c9426c71cc4ef3147437b7d153adf32746b732a5c7cb504f2c",
+      "task": "cacd3f78ed40387223971276fdff7a46c6b1e7e00b0ace8033dff6a4e2c08ca3"
+    },
+    "left:0": {
+      "sha256": "f893b9ac06a807baf792c0d01138bf46058249cfad224b24b0b2d28b11dadf83",
+      "task": "4fbfad42015e96f97361969bcd06e2ef2c047c624ad8bbbe57ff01ea0cd81813"
+    },
+    "left:1": {
+      "sha256": "6d80d103f61468da5d05f4081329846311bd6dcd642bcc5b1645ffb75f6a6078",
+      "task": "c1a5c553c311d67d591b8266248cccd138b14cc75369789ca46ff0525e19eeb1"
+    },
+    "left:2": {
+      "sha256": "d8c9f4d4a983766e2e2c8fd2380110d1481dd138288f53118964bdcca172b6f9",
+      "task": "c93168f0dbf3717b5cd7071639c5725ea66de19fab74918d05b92cbe3e531ec0"
+    },
+    "left:3": {
+      "sha256": "8a9339feeb0ed3296a39ccddc0aaf1ba58d89cd763996b0cf3ebfcf532d6b1ef",
+      "task": "264a0781c981321583d5080eba57b7ce004b94cb1016ccf311b35bffcfaf10f9"
+    },
+    "right:0": {
+      "sha256": "1ed9d4b21f4e0ae311a3925daa9113ff0c4240019c7af953dee389ee2e231c8f",
+      "task": "edfb88fe3717758995d62908b5681791ae2d45eb0493957d54730e0a7026b390"
+    },
+    "right:1": {
+      "sha256": "5bc4674ba38e266f2b54aa46eaf3d4c5f97c862b4edfe14e964db6289e4cb539",
+      "task": "62fcabd3df24e7d0b80efecbc01083c9a8c7e187bb181d77edc56b555f7e7cc0"
+    },
+    "right:2": {
+      "sha256": "25ade1d0a970629fa57eec1db382d44532ebad3826848e9ed62785ab101eb946",
+      "task": "68c3b2512264fca9f511146d2fac59e3a135484f5e698085f779224de6a23931"
+    },
+    "right:3": {
+      "sha256": "4f735a290c3d0d395de134b1f7838adc595e2f194da13eb080b861524deff9c4",
+      "task": "c8a96e61d2c5800cc58493fd1985a2d916291b301598cb9118b8feaff8f5a9e6"
+    }
+  },
+  "first_coordinate_identically_one": true,
+  "global_uniqueness_proof": "beta_(k+1) is nonzero for every k>=0 over Q(t), since its factors are nonzero quantum integers of positive indices. The transformed system determines Cvec(k+1) from Cvec(k),Cvec(k-1),Cvec(k-2). The displayed solution satisfies the generic identity, the k=0,1 boundary equations, and the initial ambient bracket vector. Induction identifies it with the inverse Habiro transform of the actual skein evaluations.",
+  "input_U": [
+    [
+      "(t^8 + t^4*x^2 - t^4 - 2*x^4 + 5*x^2 - 2)/t^2",
+      "(t^12*x^2 - t^12 - 2*t^8*x^2 + 2*t^8 - 2*t^4*x^2 + t^4 - 2*x^4 + 5*x^2 - 2)/(-t^4)",
+      "(-t^16*x^4 + 3*t^16*x^2 - t^16 + 2*t^12*x^4 - 5*t^12*x^2 + t^12 + t^8*x^4 - 3*t^8*x^2 + t^8 + 2*t^4*x^4 - t^4*x^2 - t^4 + 2*x^2)/(-t^6)"
+    ],
+    [
+      "-t^4 - x^4 + x^2 + 1",
+      "(-2*t^8*x^2 + t^8 - 2*t^4*x^2 - x^4 + x^2 + 1)/(-t^2)",
+      "(2*t^12*x^4 - 5*t^12*x^2 + t^12 + t^8*x^4 - 2*t^8*x^2 + t^8 + t^4*x^4 + 2*t^4*x^2 - 3*t^4 + x^2 + 1)/(-t^4)"
+    ],
+    [
+      "-t^6 - t^2*x^2 + t^2",
+      "t^8*x^2 - t^8 + 2*t^4 + x^2 - 1",
+      "(t^12*x^4 - 3*t^12*x^2 + t^12 + t^8*x^2 - t^8 + t^4*x^2 + t^4 + 1)/(-t^2)"
+    ]
+  ],
+  "lambda": "(-1/t^2*s^2 - t^2)/s",
+  "lean_certified": false,
+  "matrix_bindings_read": false,
+  "multiplication_by_z": "Z=a_k+E_k^-1; a_k=q^(k+1)+q^(-k-1); negative-index coefficients are zero",
+  "operator": "E_k - 1",
+  "operator_coefficients": [
+    -1,
+    1
+  ],
+  "operator_order": 1,
+  "oriented_longitude_used": false,
+  "q": "t^-4",
+  "s": "q^k",
+  "schema": "figure-eight-C-trace-Newton-solution-v1",
+  "source_sha256": "e194941ecfdb350b7ea3208c917366f1422bbe87ec86dfde0e35f5ae751b83ff",
+  "stored_C_operator_used": false,
+  "trace_intertwiner": "L_Newton=lambda_k+beta_(k+1) E_k",
+  "transformed_system": "(lambda+beta_next E) Cvec = (U0^T+U1^T Z+U2^T Z^2) Cvec",
+  "uniform_Newton_identity_proof": "L B_j has degree <=j and vanishes at z_1,...,z_(j-1); its leading coefficient is lambda_j; evaluation at z_j gives beta_j=-delta^2[2j][2j+1]. At j=0, L1=lambda_0. Newton uniqueness then gives the all-k intertwiner.",
+  "v": "t^-2",
+  "vector_Newton_coefficients": [
+    "1",
+    "(-1/t^2*s - t^2)/s",
+    "(s^2 + ((t^4 + 1)/t^4)*s + t^4)/s^2"
+  ],
+  "z": "M^2+M^-2=x_skein^2-2"
+}
