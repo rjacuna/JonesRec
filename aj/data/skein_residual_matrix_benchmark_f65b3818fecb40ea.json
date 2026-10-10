@@ -1,0 +1,357 @@
+{
+  "attempt": "b31f144e6efe41b7ae7ed13248b61846",
+  "conditions": {
+    "coefficient_field": "Q(t,M)",
+    "colored_kernel_origin": "triangular conversion of existing exact cable evaluations; no new fusion evaluation",
+    "diagram_evaluation_timed": false,
+    "direct": "combined colored-basis skew Horner, exact residual",
+    "execution": "sequential alternating method order",
+    "inverse_identity_checks_timed": false,
+    "matrix": "all longitude action columns, first cyclic relation, stored operator comparison",
+    "previous_matrix_used_by_algorithms": false,
+    "repeats": 3,
+    "sage_startup_timed": false,
+    "shared_inputs": "exact evaluated unreduced peripheral diagrams and independent slide rows"
+  },
+  "knots": {
+    "4_1": {
+      "constant_coefficient_plus_one_residual": [
+        "1",
+        "0",
+        "0"
+      ],
+      "dependencies": {
+        "U:0": {
+          "sha256": "e8ab3f8ac51715beb3a3d876f46f1b41f3574dc648a4fa1e27e2efecccc8c5ce",
+          "task": "7f8772bc61d03d4cbef12fad283986b2374c8cbc8373f9d96079f9a2748c23a7"
+        },
+        "U:1": {
+          "sha256": "9d60abd123801f13e43414448097cbdd063abfb1971d64b54949f48f8c53a893",
+          "task": "7c71db4fe4d8264d976229096ee136f356043e9b7db254ab3238546e96900b82"
+        },
+        "U:2": {
+          "sha256": "1cf78eaa1eac68c9426c71cc4ef3147437b7d153adf32746b732a5c7cb504f2c",
+          "task": "cacd3f78ed40387223971276fdff7a46c6b1e7e00b0ace8033dff6a4e2c08ca3"
+        },
+        "V:0": {
+          "sha256": "0f90e374c68bd13739f7d6843bbba524ffc7719a3de4a92fb81c7482b6868db9",
+          "task": "ada8247cc8375147fbf8d3888007e35f854b994998a8c081bf09d71c11b8b72e"
+        },
+        "V:1": {
+          "sha256": "8a8af144f3a799f4c64aa3a920f2d1a2ea35477c361792af6eda067754ad8786",
+          "task": "ca8ea9a8161ea13b8f69dda0c187220a5bf36ee404971cb6460311becd401151"
+        },
+        "V:2": {
+          "sha256": "9e9c5442c81144b46106f4d3eb308d19761d5ad3f9292aa669a3e9d39a3b4a61",
+          "task": "32797ce9216112fae311ca0c1c5674c3924552e2b682dece2bfba461f6fd403e"
+        },
+        "left:0": {
+          "sha256": "f893b9ac06a807baf792c0d01138bf46058249cfad224b24b0b2d28b11dadf83",
+          "task": "4fbfad42015e96f97361969bcd06e2ef2c047c624ad8bbbe57ff01ea0cd81813"
+        },
+        "left:1": {
+          "sha256": "6d80d103f61468da5d05f4081329846311bd6dcd642bcc5b1645ffb75f6a6078",
+          "task": "c1a5c553c311d67d591b8266248cccd138b14cc75369789ca46ff0525e19eeb1"
+        },
+        "left:2": {
+          "sha256": "d8c9f4d4a983766e2e2c8fd2380110d1481dd138288f53118964bdcca172b6f9",
+          "task": "c93168f0dbf3717b5cd7071639c5725ea66de19fab74918d05b92cbe3e531ec0"
+        },
+        "left:3": {
+          "sha256": "8a9339feeb0ed3296a39ccddc0aaf1ba58d89cd763996b0cf3ebfcf532d6b1ef",
+          "task": "264a0781c981321583d5080eba57b7ce004b94cb1016ccf311b35bffcfaf10f9"
+        },
+        "right:0": {
+          "sha256": "1ed9d4b21f4e0ae311a3925daa9113ff0c4240019c7af953dee389ee2e231c8f",
+          "task": "edfb88fe3717758995d62908b5681791ae2d45eb0493957d54730e0a7026b390"
+        },
+        "right:1": {
+          "sha256": "5bc4674ba38e266f2b54aa46eaf3d4c5f97c862b4edfe14e964db6289e4cb539",
+          "task": "62fcabd3df24e7d0b80efecbc01083c9a8c7e187bb181d77edc56b555f7e7cc0"
+        },
+        "right:2": {
+          "sha256": "25ade1d0a970629fa57eec1db382d44532ebad3826848e9ed62785ab101eb946",
+          "task": "68c3b2512264fca9f511146d2fac59e3a135484f5e698085f779224de6a23931"
+        },
+        "right:3": {
+          "sha256": "4f735a290c3d0d395de134b1f7838adc595e2f194da13eb080b861524deff9c4",
+          "task": "c8a96e61d2c5800cc58493fd1985a2d916291b301598cb9118b8feaff8f5a9e6"
+        }
+      },
+      "direct_result": {
+        "horner_steps": [
+          [
+            "M^10*t^24 + (-M^14 - M^12 - 3*M^10 + M^6)*t^20 + (M^16 + 3*M^14 - 2*M^10 - 2*M^8 - 2*M^6 + M^4)*t^16 + (M^14 + 2*M^12 + 2*M^10 - M^8 - M^6)*t^12 + (M^10 + M^8 + 3*M^6 - M^2)*t^8 + (-M^12 - 3*M^10 + 2*M^6 + 2*M^4 + 2*M^2 - 1)*t^4 - M^10 - 2*M^8 - 2*M^6 + M^4",
+            "(-M^12 - 2*M^10)*t^22 + (M^16 + 2*M^14 - M^10 - 2*M^8)*t^18 + (M^14 + 2*M^12)*t^14 + (M^8 + 2*M^6)*t^10 + (-M^12 - 2*M^10 + M^6 + 2*M^4)*t^6 + (-M^10 - 2*M^8)*t^2",
+            "-M^10*t^24 + (M^14 - M^8)*t^20 + M^12*t^16 + M^6*t^12 + (-M^10 + M^4)*t^8 - M^8*t^4"
+          ],
+          [
+            "(M^6*t^24 + (M^8 - 2*M^6 - 2*M^4 - M^2)*t^20 + (-2*M^8 - 2*M^6 + M^2 + 2)*t^16 + (-M^10 + M^6 + M^4 + 2*M^2)*t^12 + (-M^12 + 2*M^10 + 2*M^8 + M^6)*t^8 + (2*M^12 + 2*M^10 - M^6 - 2*M^4)*t^4 - M^10 - M^8 - 2*M^6)/t^16",
+            "((-2*M^6 - M^4)*t^20 + (-2*M^8 - M^6 + 2*M^2 + 1)*t^16 + (2*M^4 + M^2)*t^12 + (2*M^10 + M^8)*t^8 + (2*M^12 + M^10 - 2*M^6 - M^4)*t^4 - 2*M^8 - M^6)/t^14",
+            "(-M^6*t^20 + (-M^8 + M^2)*t^16 + M^4*t^12 + M^10*t^8 + (M^12 - M^6)*t^4 - M^8)/t^12"
+          ],
+          [
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "residual": [
+          "0",
+          "0",
+          "0"
+        ],
+        "zero": true
+      },
+      "matches_independent_matrix": true,
+      "matrix_over_direct_median_ratio": 0.5637410696144275,
+      "median_seconds": {
+        "direct": 0.3750544999493286,
+        "matrix": 0.21143362496513873
+      },
+      "operator_revision": {
+        "created": 1789989156.379622,
+        "deg": 8,
+        "id": 336,
+        "info": {
+          "cells": 28,
+          "certificates": {
+            "annihilates_windows": 77
+          },
+          "info": {
+            "band": [
+              -38,
+              38
+            ],
+            "band_predicted": true,
+            "denominator_cleared": false,
+            "points_per_prime": 85,
+            "primes": [
+              2130706433,
+              2113929217
+            ],
+            "ref": [
+              1,
+              0
+            ],
+            "ref_mode": "measured",
+            "terms": 64
+          },
+          "n_values": 80,
+          "orientation": "plain"
+        },
+        "ord": 3,
+        "source": "qholo",
+        "terms": 64,
+        "valid": 1
+      },
+      "operator_sha256": "d4008cf606c4702c766c9d6fcbae8ef5a5222b42bdc1a301972d173ffee65946",
+      "rank": 3,
+      "seconds": {
+        "direct": [
+          0.3715301250340417,
+          0.3792155000846833,
+          0.3750544999493286
+        ],
+        "matrix": [
+          0.27240070805419236,
+          0.21143362496513873,
+          0.2093313749646768
+        ]
+      },
+      "shared_input_preparation_seconds": 0.19406116707250476
+    },
+    "5_2": {
+      "constant_coefficient_plus_one_residual": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "dependencies": {
+        "U:0": {
+          "sha256": "eba866e2400de495d48c5fac634d04b9c5a1b39aa4e5599ff76c492e36add83a",
+          "task": "0068fb0c237a7b07191d2e3d8bf3e84cb7e4befdd60fdee4e4a9fb80bc2afb6b"
+        },
+        "U:1": {
+          "sha256": "26482f66f210b2e6e40e7297da0fd3bf4a2e884c945f5dfb78f0171929d1f58f",
+          "task": "c38a9877832e8b08767d62d49f03e3d2ea6c7f940f65144c23006dcf2179ab9c"
+        },
+        "U:2": {
+          "sha256": "10385ec3183575de7ccf8767b39ddbf8dc62d17854e75d865fe5afd772764c3d",
+          "task": "b0d3b443cd0cf676ae6c037734d089875422c62f569b9601f544fc9b4aafa8a5"
+        },
+        "U:3": {
+          "sha256": "b0d30592aee2fc9123e96756b2150dde9ab707dfd92ae42d48eebdcb31b9d413",
+          "task": "0f6a874f1321b0274db3e5b9580d09b22270704aae64df27a5f0029c7a92d7e5"
+        },
+        "V:0": {
+          "sha256": "1d509772f5ec41c790994aea985b6d88b640ab014d2412437e0e670185a96efe",
+          "task": "9739fc88436b1c4831384d1b216fe4854376e7e3069b24ff2f5989f2f813efeb"
+        },
+        "V:1": {
+          "sha256": "8a8ffd1fdaf5f7382103a9ece4fc2935e9544e2ca220f50cf33f52a6ad7ac9f3",
+          "task": "83570347c43b6d29b23fcdbcae3a84184ff357bcd6281e7ea634cf03d2cf0bea"
+        },
+        "V:2": {
+          "sha256": "f5b14603f1399fda345f9f327397c363643c5489c78bcadf0362f928572e4000",
+          "task": "03ef8cf83ea6a1e1053bfbd4d749c06c123306b6f5ef98c3d88a6d48be39e5d2"
+        },
+        "V:3": {
+          "sha256": "b27c4106d73d74da258fad831cf3d8957a9ce05d49c9fe3110166eb8f47a487a",
+          "task": "136f6ad6525d2c58a29c912ee8bbd468d2ad51c926f78e8032d3fd2693c109f0"
+        },
+        "left:0": {
+          "sha256": "75f925629bec9a8eb23cab386aafe4b9df7305691169218dff80bf69331a03cb",
+          "task": "959f8b009e05ab998196d34ec3f3bb8aca89bcf579eb9a3be5cd6557edbd113c"
+        },
+        "left:1": {
+          "sha256": "c5d7956b8f2902ec0b7885c34024925835d8f36a09e7d905eb5162ffa57d6e62",
+          "task": "c98e42c7116c2761ad90968e5a5323d6e2eedc7c0aaa26e69b111a2820ab5abf"
+        },
+        "left:2": {
+          "sha256": "e8335b38234c8b5cc51d6d22350f8861c0f6396f19a9501ff00ecd91cc545b54",
+          "task": "8a3794f62f390f55ceedb8d3abe03fa8aa74978ea5aead3273eb4248a6e421b5"
+        },
+        "left:3": {
+          "sha256": "4de31dda4f5dd7ed97c07885dadee7d3c89dabc8140c7ab1741831002f734992",
+          "task": "8ac57c7c032624ad088a775891d8851fa94449c777132a4c8a6f8a6735e07d50"
+        },
+        "left:4": {
+          "sha256": "9187560b60d4240deba79771f15ef948191040bebd5e568c83f66ce603807a0e",
+          "task": "49919441797898ae97efdf33e10decfb4bf929758aacd9447251c6d88dbbe03c"
+        },
+        "left:5": {
+          "sha256": "4d03eb24de9cec4dc3aef91adcebc0a83dc677e99a95126049ee3c0d7e83cdfc",
+          "task": "72c219bb7fc6b64b49634c2bf4b8a0b19775763c20c9e005df61e8c149a7c416"
+        },
+        "right:0": {
+          "sha256": "3efeb8d1789c9679a91e91f7daae319b622403cb1e7ca78b32e43436b7161263",
+          "task": "7fa0a9df56d8c1c16f932ba0a209d8c74d6a572b573125b42dcc467083649a03"
+        },
+        "right:1": {
+          "sha256": "411c9bbd35ce58a5aebcf021bfae555caffb05cf637bb2098eacfab363e5d6aa",
+          "task": "a513e83e08805c4ceb77b14b2f7d38305855df76b3789c03748070ff3159b19d"
+        },
+        "right:2": {
+          "sha256": "d85b353b5ca3ad55117173101389b600bf77b817b816f9d7f1fd5130f44ac9a7",
+          "task": "51d6603fb8136e1c08664777b3923c565ae1455349e346f45b62f3f31d3b4aa6"
+        },
+        "right:3": {
+          "sha256": "5ad354e2b81a5207aa88c940466a2bf909f53d8fe2f8118d5826948ffaab78dc",
+          "task": "f2372acebb2dff7d7568c465d546783847a25ce9eacde9d2b26e0ab6768752f6"
+        },
+        "right:4": {
+          "sha256": "a19f19ca7d0a7bc06859308971314d91d18e673591c7e485f733faffb59b0cd8",
+          "task": "c7cb7eedf2250e006c887278788c11d10b59571db824f90d6f4ea87dff5a019c"
+        },
+        "right:5": {
+          "sha256": "b9c4938396e66a30c6c7110d4573c4e602ae7dc4661e6495e09238b3b3aa6ab9",
+          "task": "5c63762b64ab8e2601e772c79ab36040a7d7dd9e6fdf9b4e8b13404b49ad07a1"
+        }
+      },
+      "direct_result": {
+        "horner_steps": [
+          [
+            "((M^18 - 2*M^16 + M^14 + 3*M^12 + M^10)*t^48 + (-M^22 + 2*M^20 - M^18 - 3*M^16 - 3*M^12 - M^10)*t^44 + (-M^18 + 4*M^16 - M^14 + M^12 + 4*M^10)*t^40 + (-M^20 + 2*M^18 - M^16 - 5*M^14 + 3*M^12 - 3*M^10 - 5*M^8 - M^6)*t^36 + (M^18 - 3*M^16 + 3*M^14 + 5*M^12 + 3*M^8 + M^6)*t^32 + (-2*M^12 - 3*M^8 - 5*M^6 - M^4)*t^28 + (M^18 - M^16 - M^14 + 3*M^12 + 4*M^10 + 3*M^8 + 3*M^6 + 2*M^4)*t^24 + (M^14 - 3*M^12 - M^10 - 3*M^8 - 4*M^6)*t^20 + (M^16 - 2*M^14 + M^12 + 5*M^10 - 3*M^8 + 3*M^6 + 5*M^4 + M^2)*t^16 + (-M^14 + 3*M^12 - 3*M^10 - 5*M^8 - 3*M^4 - M^2)*t^12 + (-M^10 + 4*M^8 - M^6 + 4*M^2 + 1)*t^8 + (-M^12 + 2*M^10 - 4*M^6 - 2*M^2 - 2)*t^4 - M^8 + 2*M^6 + 2*M^4)/t^12",
+            "((2*M^12 + 2*M^10)*t^48 + (-2*M^16 - 2*M^14 - 2*M^12)*t^44 + (2*M^16 + 2*M^10 + 2*M^8)*t^40 + (-2*M^14 - 2*M^12 - 2*M^10 - 2*M^8 - 2*M^6)*t^36 + (2*M^14 + 2*M^12 + 2*M^10 + 2*M^8)*t^32 + (-2*M^12 - 2*M^8 - 4*M^6 - 2*M^4)*t^28 + (2*M^12 + 4*M^10 + 4*M^8 + 2*M^6)*t^24 + (-2*M^12 - 2*M^10 - 2*M^6 - 2*M^4)*t^20 + (2*M^10 + 2*M^8 + 2*M^6 + 2*M^4 + 2*M^2)*t^16 + (-2*M^10 - 2*M^8 - 2*M^6 - 2*M^4)*t^12 + (2*M^8 + 2*M^2 + 2)*t^8 + (-2*M^6 - 2*M^4 - 2*M^2)*t^4 + 2*M^6)/t^14",
+            "((2*M^12 + M^10)*t^44 + (-2*M^16 - M^14)*t^40 + (2*M^10 + M^8)*t^36 + (-2*M^14 - M^12 - 2*M^8 - M^6)*t^32 + (2*M^12 + M^10)*t^28 + (-2*M^8 - 3*M^6 - M^4)*t^24 + (2*M^12 + 3*M^10 + M^8)*t^20 + (-2*M^6 - M^4)*t^16 + (2*M^10 + M^8 + 2*M^4 + M^2)*t^12 + (-2*M^8 - M^6)*t^8 + (2*M^2 + 1)*t^4 - 2*M^6 - M^4)/t^12",
+            "(M^12*t^44 - M^16*t^40 + M^10*t^36 + (-M^14 - M^8)*t^32 + M^12*t^28 + (-M^8 - M^6)*t^24 + (M^12 + M^10)*t^20 - M^6*t^16 + (M^10 + M^4)*t^12 - M^8*t^8 + M^2*t^4 - M^6)/t^14"
+          ],
+          [
+            "((2*M^18 + M^16 + 2*M^14 - M^12 - 3*M^10 - M^8)*t^44 + (M^16 + 3*M^14 - 4*M^12)*t^40 + (-2*M^22 - 2*M^18 + 4*M^16 - 2*M^14 - M^10 - M^8 + 3*M^6 + M^4)*t^36 + (-M^22 - 2*M^20 - M^18 + 2*M^12 - 5*M^10 + 4*M^8 + 3*M^6)*t^32 + (-3*M^18 + 4*M^16 + 2*M^14 - 4*M^12 - 2*M^10 + 4*M^8 - M^6)*t^28 + (2*M^26 + 2*M^22 - 4*M^20 + 4*M^18 - M^16 + 2*M^14 - 2*M^12 - M^8 + M^6 + M^4 - 3*M^2 - 1)*t^24 + (-M^26 + M^24 - M^22 + M^20 + 2*M^18 + 4*M^14 - 3*M^12 - 2*M^10 - 2*M^8 + 3*M^6 - 3*M^4 + 1)*t^20 + (-M^24 - 2*M^18 + 3*M^16 + 2*M^14 - 4*M^12 - M^10 + 3*M^8 - M^6 + M^2)*t^16 + (-2*M^22 + M^20 - M^18 + 3*M^16 - 3*M^14 + M^12 - 2*M^8 + 2*M^6 + M^4)*t^12 + (M^22 - M^20 + M^18 - M^16 - M^14 + 2*M^12 - 3*M^10 + 3*M^8 - M^4)*t^8 + (M^20 + 2*M^14 - 3*M^12 + M^10 - M^6)*t^4 - M^16 - M^14 + M^12 + M^10)/t^36",
+            "((2*M^18 + 2*M^16 + M^14 - M^12 - 2*M^10 - 2*M^8)*t^44 + (M^18 + 2*M^16 + M^14 - M^12 - 2*M^10 - M^8)*t^40 + (-2*M^22 - M^20 + M^18 + M^16 + M^14 - M^12 - M^10 - M^8 + M^6 + 2*M^4)*t^36 + (-2*M^22 - 2*M^20 - 2*M^18 + 3*M^16 - 3*M^14 + 3*M^12 - 3*M^10 + 2*M^8 + 2*M^6 + 2*M^4)*t^32 + (-M^22 - 2*M^20 + M^18 - M^16 + 4*M^14 - 4*M^12 + M^10 - M^8 + 2*M^6 + M^4)*t^28 + (2*M^26 + M^24 - M^22 - M^20 + M^18 + 2*M^16 - 2*M^14 + 2*M^12 - 2*M^10 - M^8 + M^6 + M^4 - M^2 - 2)*t^24 + (M^22 - 2*M^20 + 5*M^18 - M^16 + 4*M^14 - 4*M^12 + M^10 - 5*M^8 + 2*M^6 - M^4)*t^20 + (-2*M^22 + 2*M^20 - 2*M^18 + 5*M^16 - 3*M^14 + 3*M^12 - 5*M^10 + 2*M^8 - 2*M^6 + 2*M^4)*t^16 + (-2*M^22 - M^20 + 3*M^18 - M^16 + M^14 - M^12 + M^10 - 3*M^8 + M^6 + 2*M^4)*t^12 + (-M^18 + 2*M^16 - 3*M^14 + 3*M^12 - 2*M^10 + M^8)*t^8 + (2*M^18 - 2*M^16 + 3*M^14 - 3*M^12 + 2*M^10 - 2*M^8)*t^4 - 2*M^14 + 2*M^12)/t^38",
+            "((M^18 + 2*M^16 - 2*M^10 - M^8)*t^40 + (M^18 + 2*M^16 + 2*M^14 - 2*M^12 - 2*M^10 - M^8)*t^36 + (-M^22 - M^20 + M^18 + 2*M^16 + 2*M^14 - 2*M^12 - 2*M^10 - M^8 + M^6 + M^4)*t^32 + (-M^22 - 3*M^20 + 2*M^16 + M^14 - M^12 - 2*M^10 + 3*M^6 + M^4)*t^28 + (-M^22 - 2*M^20 - 2*M^18 + 3*M^16 + 2*M^14 - 2*M^12 - 3*M^10 + 2*M^8 + 2*M^6 + M^4)*t^24 + (M^26 + M^24 - M^22 - 2*M^20 - M^18 + 3*M^16 + M^14 - M^12 - 3*M^10 + M^8 + 2*M^6 + M^4 - M^2 - 1)*t^20 + (M^24 - 2*M^20 + M^18 + 3*M^16 + 2*M^14 - 2*M^12 - 3*M^10 - M^8 + 2*M^6 - M^2)*t^16 + (-M^20 + 3*M^16 + 3*M^14 - 3*M^12 - 3*M^10 + M^6)*t^12 + (-M^22 - M^20 + M^18 + 2*M^16 + 2*M^14 - 2*M^12 - 2*M^10 - M^8 + M^6 + M^4)*t^8 + (-M^20 + 2*M^16 - 2*M^10 + M^6)*t^4 + M^16 + M^14 - M^12 - M^10)/t^36",
+            "((M^16 - M^10)*t^40 + (M^16 + M^14 - M^12 - M^10)*t^36 + (-M^20 + M^18 + 2*M^14 - 2*M^12 - M^8 + M^6)*t^32 + (-M^20 - M^18 + 2*M^16 - 2*M^10 + M^8 + M^6)*t^28 + (-M^20 - M^18 + M^16 + 2*M^14 - 2*M^12 - M^10 + M^8 + M^6)*t^24 + (M^24 - M^22 - 2*M^18 + 3*M^16 - M^14 + M^12 - 3*M^10 + 2*M^8 + M^4 - M^2)*t^20 + (M^22 - 2*M^20 + M^18 + 3*M^14 - 3*M^12 - M^8 + 2*M^6 - M^4)*t^16 + (-M^18 + 2*M^16 + M^14 - M^12 - 2*M^10 + M^8)*t^12 + (-M^20 + M^18 + 2*M^14 - 2*M^12 - M^8 + M^6)*t^8 + (-M^18 + 2*M^16 - M^14 + M^12 - 2*M^10 + M^8)*t^4 + M^14 - M^12)/t^38"
+          ],
+          [
+            "((-2*M^16 - M^14 - M^12)*t^48 + (M^16 + 2*M^14 + 2*M^12 + 2*M^10)*t^44 + (-2*M^18 - M^16 - M^14 - M^12 - 2*M^10)*t^40 + (2*M^20 + 2*M^18 + 3*M^16 + 2*M^14 + 2*M^12)*t^36 + (-M^20 - 2*M^18 - 2*M^16 - 3*M^14 - 2*M^12)*t^32 + (2*M^22 + 3*M^20 + 2*M^18 + 2*M^16 + 2*M^14)*t^28 + (-M^22 - 3*M^20 - 4*M^18 - 4*M^16 - 2*M^14)*t^24 + (2*M^22 + M^20 + 2*M^18 + 3*M^16 + 2*M^14)*t^20 + (-2*M^24 - 2*M^22 - 3*M^20 - 2*M^18 - 2*M^16)*t^16 + (M^24 + 2*M^22 + 2*M^20 + 3*M^18 + 2*M^16)*t^12 + (-2*M^26 - M^24 - M^22 - M^20 - 2*M^18)*t^8 + (M^26 + 2*M^24 + 2*M^22 + 2*M^20)*t^4 - M^22 - 2*M^20)/t^64",
+            "((-2*M^16 - 2*M^14)*t^48 + (2*M^14 + 2*M^12 + 2*M^10)*t^44 + (-2*M^18 - 2*M^16 - 2*M^10)*t^40 + (2*M^20 + 2*M^18 + 2*M^16 + 2*M^14 + 2*M^12)*t^36 + (-2*M^18 - 2*M^16 - 2*M^14 - 2*M^12)*t^32 + (2*M^22 + 4*M^20 + 2*M^18 + 2*M^14)*t^28 + (-2*M^20 - 4*M^18 - 4*M^16 - 2*M^14)*t^24 + (2*M^22 + 2*M^20 + 2*M^16 + 2*M^14)*t^20 + (-2*M^24 - 2*M^22 - 2*M^20 - 2*M^18 - 2*M^16)*t^16 + (2*M^22 + 2*M^20 + 2*M^18 + 2*M^16)*t^12 + (-2*M^26 - 2*M^24 - 2*M^18)*t^8 + (2*M^24 + 2*M^22 + 2*M^20)*t^4 - 2*M^20)/t^66",
+            "((-M^16 - 2*M^14)*t^44 + (M^12 + 2*M^10)*t^40 + (-M^18 - 2*M^16)*t^36 + (M^20 + 2*M^18 + M^14 + 2*M^12)*t^32 + (-M^16 - 2*M^14)*t^28 + (M^22 + 3*M^20 + 2*M^18)*t^24 + (-M^18 - 3*M^16 - 2*M^14)*t^20 + (M^22 + 2*M^20)*t^16 + (-M^24 - 2*M^22 - M^18 - 2*M^16)*t^12 + (M^20 + 2*M^18)*t^8 + (-M^26 - 2*M^24)*t^4 + M^22 + 2*M^20)/t^64",
+            "(-M^14*t^44 + M^10*t^40 - M^16*t^36 + (M^18 + M^12)*t^32 - M^14*t^28 + (M^20 + M^18)*t^24 + (-M^16 - M^14)*t^20 + M^20*t^16 + (-M^22 - M^16)*t^12 + M^18*t^8 - M^24*t^4 + M^20)/t^66"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "residual": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "zero": true
+      },
+      "matches_independent_matrix": true,
+      "matrix_over_direct_median_ratio": 0.7829408480995839,
+      "median_seconds": {
+        "direct": 2.18915729096625,
+        "matrix": 1.7139806660125032
+      },
+      "operator_revision": {
+        "created": 1789989166.5950952,
+        "deg": 13,
+        "id": 342,
+        "info": {
+          "cells": 52,
+          "certificates": {
+            "annihilates_windows": 90
+          },
+          "info": {
+            "band": [
+              -20,
+              72
+            ],
+            "band_predicted": true,
+            "denominator_cleared": false,
+            "points_per_prime": 101,
+            "primes": [
+              2130706433,
+              2113929217
+            ],
+            "ref": [
+              4,
+              0
+            ],
+            "ref_mode": "measured",
+            "terms": 262
+          },
+          "n_values": 94,
+          "orientation": "plain"
+        },
+        "ord": 4,
+        "source": "qholo",
+        "terms": 262,
+        "valid": 1
+      },
+      "operator_sha256": "099cc3c4c810c2e36d709e0e688d5a59116c536eab88f28d146e5f3c30e625d1",
+      "rank": 4,
+      "seconds": {
+        "direct": [
+          2.18915729096625,
+          2.176077750045806,
+          2.215817749965936
+        ],
+        "matrix": [
+          1.7161801249021664,
+          1.711487542022951,
+          1.7139806660125032
+        ]
+      },
+      "shared_input_preparation_seconds": 1.3888012079987675
+    }
+  },
+  "platform": "macOS-26.4.1-arm64-arm-64bit-Mach-O",
+  "sage": "10.9.beta7",
+  "schema": "matched-skein-residual-matrix-benchmark-v1",
+  "sources": {
+    "benchmark_residual_vs_matrix.py": "32f8c5c9c793203cd0a41a967799a614ffa5425ddf4ed05550ad30279315c84e",
+    "figure_eight_formal_residual.py": "95a256b6c487ba8a1187fe0c0ca7f40860c8935806b943d0f20a4618b522a25d",
+    "figure_eight_pipeline.py": "5c881760ba8299c8ff5872e461a590fa3366be1a2ecb5ef47ddd92813d79617c",
+    "quantum_longitude.py": "3b18006cd624de02d20a74a6beae54cf31cdd03d3c232b4e7eca96fad6a66ffc",
+    "twist52_pipeline.py": "7779910c26bec172418f500056e731caaa4b5b4111672ee5e2a9272af1b8663c"
+  }
+}
