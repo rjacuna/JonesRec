@@ -1,0 +1,95 @@
+{
+  "all_index_C_annihilation_proved_by_reverse_lift": true,
+  "checks": {
+    "empty_skein_residual": [
+      "0",
+      "0",
+      "0"
+    ],
+    "independent_J_initial": [
+      "1",
+      "(q^4 - q^3 + q^2 - q + 1)/q^2",
+      "(q^12 - q^11 - q^10 + 2*q^9 - q^8 - q^7 + 3*q^6 - q^5 - q^4 + 2*q^3 - q^2 - q + 1)/q^6"
+    ],
+    "matches_stored_A_up_to_coefficient_unit": true,
+    "matrix_sha256": "9b113af04bc7824399fa4e71005f3c1f4dd44025cb0d08dd29bb8be267b3bfd5",
+    "orbit_regularity": {
+      "0": {
+        "cleared_coefficient_denominator": "q^9",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "1": {
+        "cleared_coefficient_denominator": "q^7",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          2
+        ]
+      },
+      "2": {
+        "cleared_coefficient_denominator": "q^6",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          2
+        ]
+      },
+      "3": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      }
+    },
+    "stored_A_revision": 336
+  },
+  "construction_reads_skein_data": false,
+  "construction_reads_stored_A": false,
+  "inhomogeneous_coefficients_a_b_c": [
+    "(q*x^3 - x^2)/(q*x^5 - q*x^4 - q*x^3 + q*x^2 - x^3 + x^2 + x - 1)",
+    "(q*x^4 - q^2*x^2 - q*x^3 - q*x - x^2 + q)/(-q*x^4 + q^2*x^2 + x^2 - q)",
+    "(-q*x^2 + x^3)/(x^5 - q*x^3 - x^4 + q*x^2 - x^3 + q*x + x^2 - q)"
+  ],
+  "inhomogeneous_forcing": "x/(x^2 - 2*x + 1)",
+  "input_C_candidate": {
+    "coefficients": [
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        -1
+      ]
+    ],
+    "order": 1,
+    "revision": 333
+  },
+  "lean_certified": false,
+  "linear_system_determinant": "(-q*x^8 + q^2*x^6 + 2*q*x^7 - 2*q^2*x^5 - 2*q*x^5 + x^6 + 2*q^2*x^3 - 2*x^5 - q^2*x^2 + 2*q*x^3 + 2*x^3 - 2*q*x - x^2 + q)/(q^2*x^4 - q*x^5 - q*x^3 + x^4)",
+  "minimality_claimed": false,
+  "monic_H": "E_k-1",
+  "new_longitude_matrix_computed": false,
+  "proof": "The generic kernel-ratio identity, proved by product reindexing, gives a B_k(qx)+b B_k(x)+c B_k(x/q)=B_(k-1)(x)-B_k(x) for every k>=1. The separately checked k=0 term is r(x)-1. Summing k=0,...,N telescopes; B_N(q^N)=0, giving a Jstar(N+1)+b Jstar(N)+c Jstar(N-1)=r(q^N) for every N>=2, where Jstar is the forward Habiro transform of c(k)=1. Shifting once and homogenizing proves the recovered monic order-three operator annihilates Jstar for every N>=1. Independent empty-skein reduction proves it annihilates actual J. The orbit certificate proves all its coefficients are regular for N>=1. The three independent initial values and forward uniqueness imply actual J=Jstar at all positive colors. The triangular Habiro kernel has nonzero diagonal B_(N-1)(q^N); hence its coefficient sequence is unique and actual C(k)=1 for every k>=0. Therefore the stored H annihilates actual C, without assuming candidate annihilation.",
+  "recovered_monic_coefficients": [
+    "(-q^7*x^4 + q^7*x^3 - q^5*x^3 + q^5*x^2 + q^2*x^2 - q^2*x + x - 1)/(q^6*x^4 + q^5*x^3 - q^5*x^2 - q^3*x^3 - q^4*x - q^2*x^2 + q^2*x + q)",
+    "(-q^10*x^7 + 3*q^9*x^6 + q^9*x^5 - q^8*x^6 - 3*q^8*x^5 - 2*q^8*x^4 + 2*q^7*x^5 + 3*q^7*x^4 + q^7*x^3 - q^6*x^4 + q^5*x^5 - 3*q^6*x^3 - 3*q^4*x^4 + q^5*x^2 - q^4*x^3 + q^3*x^4 + 3*q^3*x^3 + 2*q^3*x^2 - 2*q^2*x^3 - 3*q^2*x^2 - q^2*x + q*x^2 + 3*q*x - 1)/(-q^7*x^5 + q^6*x^3 + q^4*x^4 - q^3*x^2)",
+    "(q^12*x^6 + q^11*x^5 - 2*q^10*x^5 - q^9*x^4 - q^7*x^4 - q^7*x^3 + q^5*x^3 + q^5*x^2 + q^3*x^2 + 2*q^2*x - q*x - 1)/(-q^8*x^4 - q^7*x^3 + q^5*x^3 + q^4*x^2)",
+    "1"
+  ],
+  "recovered_order": 3,
+  "schema": "figure-eight-unboil-H-v1",
+  "source_sha256": "5d6337ae1f79c9ba0f4bd498040613edf1a1768e467553aa6afba2168a8bbb34",
+  "variables": "q indeterminate, x=q^N",
+  "verification_uses_existing_matrix": true
+}
