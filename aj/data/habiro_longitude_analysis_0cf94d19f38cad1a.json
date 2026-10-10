@@ -1,0 +1,83 @@
+{
+  "C_recurrence_constructed": false,
+  "U_only_actions_needed": "matrix product U_N S(k,N)^T, equivalently sum_j S_j(k,N) (U b_j) with coefficients outside the peripheral insertion; V and oriented D are unnecessary",
+  "U_only_certificate": "[2N] sum_r a_r alpha_r e0^T = kappa_minus S(k,N-1) + kappa_plus S(k,N+1) - S(k,N) U_N^T",
+  "U_only_system": "f_unreduced(N+1)+f_unreduced(N-1)=U_N^T f_unreduced(N); f_unreduced(0)=0",
+  "cancelled_rho_over_normalization": "((((-1/(M^6 - M^2))*t^8 + M^2/(M^4 - 1))/t^2)*s + (1/(M^4 - 1))*t^10 + (-M^4/(M^4 - 1))*t^2)/(s - 1/M^2*t^8)",
+  "coefficient_order_warning": "U is a sum of two semilinear actions; the displayed matrix product is not boundary action on the meridian-weighted input sum_j S_j b_j",
+  "exact_cleared_kernel_checks": 98,
+  "exact_symmetric_integer_kernel_checks": 216,
+  "factorial_kernel": "g(k,N)=(-1)^k / ((v-v^-1)^(2k) [k+1-N]! [k+N+1]!), v=t^-2, upper zero extension",
+  "factorial_kernel_backward_ratio": "(M^2*t^2*s - t^6)/(s - M^2*t^8)",
+  "factorial_kernel_color_ratio_kappa": "(1/M^2*t^2*s - t^6)/(s - 1/M^2*t^8)",
+  "gauge_boundaries": "ratio equations are interior/common-support equations; lower boundary and shifted upper-support strips require cleared identities and separate checks",
+  "gauge_identity": "W(k,N)/dim_N = [2N] g(k,N), dim_N=(-1)^(N-1)[N]",
+  "gauged_matrix_free_certificate": "[2N] sum_r a_r alpha_r e0^T = kappa S(k,N+1) D_N^T - S(k,N)",
+  "global_U_only_certificate": "[2N] sum_r a_r g(k+r,N) e0^T = G(k,N-1)+G(k,N+1)-G(k,N) U_N^T, G(k,N)=g(k,N)S(k,N)",
+  "global_boundary_certificate_constructed": false,
+  "global_boundary_rule": "verify the undivided identity for all integer N and require G finite support and no undefined values; then reindexing finite sums has no boundary terms",
+  "integer_transform": "C(k) = (1/2) sum_N_in_Z [2N] g(k,N) f_unreduced(N); extend f(-N)=-f(N), f(0)=0",
+  "inverse_kernel_color_ratio": "(q^4*s*u^3 - q^3*u^4 - q^3*s*u^2 + q^2*u^3 - q^2*s*u + q*u^2 + q*s - u)/(-q^3*s*u^4 + q^3*s*u^3 + q^3*s*u^2 - q^3*s*u + q*u^3 - q*u^2 - q*u + q)",
+  "kernel_boundaries_checked": "N=0 through k+3 for k=0 through 6; universal identities derived from the product denominator and q-factorials",
+  "lean_certified": false,
+  "matrix_audits": {
+    "4_1": {
+      "U_equals_oriented_plus_inverse": true,
+      "U_meridian_inversion_invariant": true,
+      "dimension": 3,
+      "empty_longitude_nonzero_coordinates": 3,
+      "interpretation": "no proper longitude-stable coefficient-field subspace containing empty; this does not exclude kernel-dependent telescoping cancellations",
+      "matrix_sha256": "9b113af04bc7824399fa4e71005f3c1f4dd44025cb0d08dd29bb8be267b3bfd5",
+      "semilinear_empty_cyclic_rank": 3,
+      "unreduced_peripheral_degrees": {
+        "U": [
+          4,
+          5,
+          6
+        ],
+        "V": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    "5_2": {
+      "U_equals_oriented_plus_inverse": true,
+      "U_meridian_inversion_invariant": true,
+      "dimension": 4,
+      "empty_longitude_nonzero_coordinates": 4,
+      "interpretation": "no proper longitude-stable coefficient-field subspace containing empty; this does not exclude kernel-dependent telescoping cancellations",
+      "matrix_sha256": "071db4f22c9015cbea4c3694107ecec37ecc9c13a787149de923a8d4ed421a16",
+      "semilinear_empty_cyclic_rank": 4,
+      "unreduced_peripheral_degrees": {
+        "U": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "V": [
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  },
+  "matrix_free_certificate": "sum_r a_r alpha_r e0^T = lambda R(k,N+1) D_N^T - R(k,N)",
+  "needed_longitude_actions": "D_N applied to the column R(k,N+1)^T; entries outside the span of these vectors are unnecessary for this certificate",
+  "normalization_ratio": "((1/(M^2 - 1))*t^4 - M^2/(M^2 - 1))/t^2",
+  "outer_ratio": "W(k+r,N)/W(k,N) = product(j=0..r-1, 1/(z_N-z_(k+j+2))) on common support",
+  "parity": "g(k,-N)=g(k,N), unreduced f(-N)=-f(N); choose S odd under M -> M^-1 by antisymmetrizing an interior certificate, with boundary regularity checked separately",
+  "quantum_integer_2N": "(((-M^4 + 1)/M^2)*t^2)/(t^4 - 1)",
+  "schema": "inverse-habiro-longitude-analysis-v1",
+  "source_sha256": "adeeda267bd336feff652296a607d4832c61291e411e2c0fd4f780a181b10079",
+  "variables": {
+    "q": "t^-4",
+    "s": "q^k",
+    "u": "q^N",
+    "u_skein": "M^2"
+  }
+}
