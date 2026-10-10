@@ -1260,3 +1260,218 @@ Versioning follows the recovered Git convention: checkpoint 344c427 records
 the compiled ingredients; v1.34.0 records the completed Lean capability in the
 shared tag sequence. The separate solver maturity stays at v1.33.0. Unrelated
 experimental certificates and concurrent solver artifacts are excluded.
+
+## 13. Conversation record: specialization, peripheral certificates, and reversing Habiro (2026-10-11)
+
+This section records the mathematical milestones of the conversation through
+commit `0cd4c7c2`, including corrections. Previously the recent reverse-Habiro
+results were recorded in scripts, immutable JSON certificates and Git commits,
+but not assembled here. Earlier sections are historical; incompatible claims
+are superseded by the distinctions below. This is a status record, not a claim
+that every proposed knot-theoretic identification has been proved.
+
+### 13.1 Objects and multiplicities that must remain distinct
+
+We discussed three different kinds of polynomial:
+
+1. The reduced boundary equation A: after specifying the eigenvalue cover and
+   localizing in the meridian, it records the reduced classical boundary image.
+2. A component-counted product: multiply the boundary equation of each source
+   character component, retaining repetitions when different components have
+   the same image. Counting each distinct image only once, or taking the radical
+   of the product ideal, discards these repetitions and recovers the reduced
+   image under the specified principal-ideal hypotheses.
+3. A scheme-theoretic norm/characteristic polynomial: it additionally records
+   lengths and degrees of maps to the boundary. These multiplicities need not
+   equal a count of source components, or the multiplicities of Riley factors.
+
+The original proposed B-polynomial and its later norm interpretation are not
+interchangeable definitions. The coefficient field matters: components over Q
+and over C can differ. The proposed two-variable factor-multiplicity bounds for
+minimal Jones recurrences remain a research target, not an unconditional theorem
+established by the present code. A claim that boundary ideals are principal must
+specify the ring; it is not automatic in the invariant coordinate ring of the
+torus character quotient. Excluding a z-1 factor also requires the specified
+character quotient and convention, rather than deleting a factor by name.
+
+For 8_11 our working two-bridge convention is b(27,8); the independently checked
+Riley factor degrees are 3+10. The longitude factor discussed is M^6 L+1.
+Its occurrence alone does not prove a trefoil quotient, identify three source
+components, or establish an AJ counterexample. See Section 11 and PLAN.md for
+the corrections to earlier inferences. The stored order-13 operator is still
+not identified with the minimal Jones annihilator by these computations.
+
+### 13.2 Specialization obstruction: the actual exact sequence
+
+Let R be a regular coefficient ring at the specialization parameter h (q-1,
+or the chosen corresponding skein parameter), theta:D -> S the boundary action
+on the empty skein, N=im(theta), and P=ker(theta). Assume multiplication by h
+is injective on S. Reduction is denoted by a bar. Then
+
+    ker(bar(theta)) / image(P/hP -> D/hD)  ~=  (S/N)[h].
+
+Equivalently, tensoring 0 -> N -> S -> S/N -> 0 identifies the failure of
+N/hN -> S/hS to be injective with Tor_1^R(R/(h), S/N)=(S/N)[h]. The torsion is
+in the cokernel S/N; freeness of the ambient skein module S does not remove it.
+The source D may be noncommutative: the proof uses its underlying R-module and
+the central parameter h, not commutativity of D. In the Ore algebra the twist
+means the coefficient automorphism in E f = sigma(f) E; for the standard q-shift,
+sigma(Q)=qQ and sigma(q)=q, so the specialization parameter is preserved.
+
+Specialization can create new relations: the image of the old kernel is
+contained in the new kernel. Calling this merely "inclusion reversing" is
+misleading. The reversal occurs when passing from ideals to zero loci, or from
+principal ideal containment to divisibility. Tensoring the map onto its image
+N is right exact; the failure occurs in the inclusion of that image into S.
+
+After meridian localization, suppose N/hN ~= k[L]/(g) and its actual classical
+image ~= k[L]/(A), with monic A dividing g. Their comparison kernel is then
+(A)/(g) ~= k[L]/(g/A). In this particular cyclic presentation g/A is both the
+minimal and characteristic polynomial of longitude on that obstruction.
+Without those presentations, torsion alone does not identify a polynomial
+factor or its multiplicity.
+
+Implemented algebra: Character/SpecializationObstruction.lean proves the
+quotient/tensor comparison and obstruction equivalence; SkeinBoundaryApplication.lean
+applies it to an abstract boundary action under explicit hypotheses. The files
+are proofs about supplied algebraic objects, not a construction of every knot
+exterior or a blanket freeness theorem for all knots.
+
+### 13.3 Bounds, and the Jones/peripheral comparison gap
+
+For a finite free ambient regular lattice S, its actual image lattice N, a
+specialized cyclic presentation with monic relation g, and a compatible
+classical longitude lambda in E, the implemented algebra gives
+
+    deg(minpoly(lambda)) <= deg(g) = rank_R(N) <= dim_k(E).
+
+The upper endpoint can be written as the degree of the longitude norm/charpoly.
+Identifying it with a proposed B requires the correct scheme and map degrees.
+The corresponding generic peripheral Ore generator has order rank_R(N) under
+the supplied generic presentation hypotheses. See Character/BoundaryOrder.lean,
+SkeinBoundaryApplication.lean, and Ore/CyclicOrder.lean.
+
+This is a peripheral-image theorem. The peripheral ideal P is contained in the
+Jones annihilator through the skein pairing. Therefore a peripheral generator
+Phat is a LEFT multiple R*Ahat of a minimal Jones annihilator after localization.
+This inclusion gives a Jones upper bound, not the missing Jones lower bound.
+It does not imply that Ahat belongs to P or that the two ideals are equal.
+A Jones cyclic lattice comparison, or separation by Jones evaluations, is an
+additional obligation. Vanishing of the peripheral specialization obstruction
+alone does not discharge it. The trefoil obstruction computation was after
+meridian localization; that is the relevant scope, not every exceptional
+meridian fiber before localization.
+
+The skeletal classical identification and the algebraic base-change theorem
+must also not be confused with a proof of a new knot-wide AJ bound. The
+conversation's claims of unconditional generality/novelty were proposals;
+the repository does not establish them by naming them so. Boden-Curtis's
+component-weighted Ahat is a different object from the quantum Jones recurrence.
+
+### 13.4 Computational route: finite skein certificates rather than color probes
+
+For a two-bridge exterior use a finite basis 1,y,...,y^(r-1), where y is the
+handlebody core around both bridges and t is the Kauffman bracket parameter.
+Here q=t^-4. Rank 14 for b(27,8) comes from the two-bridge skein basis theorem,
+not from subtracting one from an experimentally reconstructed recurrence order.
+A preferred longitude acts semilinearly after meridian eigenvalue localization.
+Checking Astored*empty=0 is a finite skein identity and implies Astored*J=0
+through the pairing. It does not require probing arbitrarily many colors.
+
+The proposed acceleration changes powers y^j to the annular basis S_j(y), with
+S_0=1, S_1=y, S_(j+1)=y*S_j-S_(j-1), then uses fusion/6j transitions while
+retaining handlebody coordinates. Local TL/fusion rules and small-knot exact
+computations exist; full colored-core compression for arbitrary high cablings
+has not been implemented. The relative frontier backend still expands parallel
+strands. This distinction explains why the 6_3 diagram computation grew large.
+A finite smoothing algorithm terminates mathematically without being practical.
+
+Completed work is persisted through skein_store.py: content-addressed immutable
+objects and bindings, append-only attempt events, and durable contraction
+checkpoints. No overwritten latest pointer, destructive migration, or loss of
+completed work is an acceptable optimization. Reconstruction and verification
+are separate, and repeated computation must replay idempotently.
+
+### 13.5 Direct inverse-Habiro / Newton certificates
+
+Set x=q^N, s=q^k, and
+
+    B_k(x)=product_(j=1)^k (x+x^-1-q^j-q^-j),
+    J(N)=sum_(k=0)^(N-1) B_k(q^N) C(k).
+
+Inverse Habiro can be applied to the U-only trace equations before extracting
+an oriented scalar Jones operator. The Newton identities give a finite vector
+system. A proposed order-d H supplies a companion T_H(s), and a rational matrix
+F(s), whose first row is (1,0,...,0), embeds its scalar state
+(C(k),...,C(k+d-1)) into the vector system. An exact rational intertwiner identity,
+zero-extension boundary equations, regularity on s=q^k, and an independently
+computed ambient initial vector establish all-index annihilation. A finite
+color prefix alone does not.
+
+* 4_1: figure_eight_c_trace_solution.py independently obtains C(k)=1 and
+  PChat=E_k-1. Stored H (revision 333) is 1-E_k, so equality is up to the unit -1.
+* 5_2: twist52_c_trace_solution.py certifies stored H (revision 339), order two,
+  by a U-only rational embedding, five boundary equations and ambient initial
+  brackets. It does not assume the candidate's store-valid flag as proof.
+* 6_3: H revision 382 has order four. The rank-seven U-only inputs are incomplete;
+  there is no certified rational intertwiner or all-index H-annihilation proof.
+  The user stopped this expensive run. U0 was subsequently completed and agrees
+  with independent ordinary Jones; this does not complete U or prove H*C=0.
+  Saved frontiers are retained. Do not silently restart that contraction job.
+
+The generic checker is newton_trace_intertwiner.py. Its orbit certificate uses
+finite support collisions to prove nonvanishing at ALL indices. Failure of a
+bounded Laurent ansatz is not nonexistence. The reverse-Habiro procedure below
+is a different task and can run without those unfinished geometric inputs.
+
+### 13.6 "Unboiling": reconstruct certificates from a proposed stored H
+
+This means reversing a computational recipe by solving for a certificate, not
+uniquely inverting an operator map. Initial values are required. Creative
+telescoping and q-holonomic summation closure are established literature:
+Garoufalidis-Le, https://arxiv.org/abs/1601.07487; Koutschan,
+https://arxiv.org/abs/1307.4554. Those results do not assert a canonical minimal
+operator correspondence or a peripheral lift of every sequence annihilator.
+
+For 4_1, figure_eight_unboil.py reads only H in construction. Universal kernel
+ratios and a 3x3 solve give an inhomogeneous order-two relation. Shifting to the
+correct positive-color domain and homogenizing gives order three. Only afterward,
+the existing independent longitude matrix verifies the empty-skein identity and
+the stored A comparison (revision 336). Regular coefficients and three independent
+initial values identify actual J with the candidate transform. Triangular Habiro
+inversion then identifies actual C=1. No new longitude matrix is computed.
+Certificate: aj/data/figure_eight_unboil_b3a8844c0c058938.json; commit ae887000.
+
+For 5_2, twist52_unboil.py starts with H and C0=1, C1=-q^2-q^4. Set
+r(s)=1/(s^2*(s-x)); an adjoint kernel identity is solved by a 6x6 system over
+Q(q,x). It gives an inhomogeneous relation with shifts -2,...,3; shifting and
+homogenizing yields an order-SIX operator, not directly stored order-four A:
+
+    P6 = R2 * Astored.
+
+Exact Ore division verifies this factorization. Independently both P6*empty=0
+and Astored*empty=0 in the existing geometric matrix. Consequently stored A
+(revision 342) annihilates actual J_5_2; its annihilation is NOT inferred by
+cancelling R2. This run does not prove Jones minimality. Reconstruction plus
+verification takes about 15 seconds with cached geometry, not including the
+original matrix computation or development. Guarded-input, corrupt-certificate,
+corrupt-boundary, corrupt-seed and immutable-replay tests pass.
+Certificate: aj/data/twist52_unboil_45b787c20f572552.json; commit 0cd4c7c2.
+
+For arbitrary knots, separate four issues: (i) small rational ansatz completeness;
+(ii) poles, endpoints and actual initial conditions; (iii) extra factors and
+minimality; (iv) geometric lift versus sequence annihilation. For a specified
+finite skein trace system let L_H(F) be its rational intertwiner residual, F0
+have first row (1,0,...,0), and V consist of matrices with first row zero.
+The class [-L_H(F0)] in coker(L_H|_V), over the constant field, is the exact
+obstruction to a rational embedding of this form. Zero only solves the generic
+identity: orbit regularity, boundaries and initial data are additional checks.
+This cokernel criterion has been phrased mathematically in the conversation;
+it has not been formalized or computed as a general knot invariant.
+
+All new small-knot exact certificates in this subsection are Sage calculations
+with written all-index arguments, not new Lean proofs. The existing Lean
+q-holonomicity theorem proves existence for actual J and C; it does not certify
+that the particular stored H or A is that operator. For 6_3 the next task is
+H-only reverse reconstruction, maintaining that distinction until an independent
+geometric or source certificate closes it.
