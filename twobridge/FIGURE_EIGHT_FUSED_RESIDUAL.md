@@ -85,3 +85,10 @@ or prove the identity for all q and M. That next step requires either a
 symbolic probe evaluator or enough modular evaluations with independently
 proved support and coefficient-height bounds. Stabilization or additional
 random zero residuals alone would not supply that proof.
+
+## Subsequent exact calculation
+
+The numerical limitation above applies to this probe experiment. The separate
+`figure_eight_formal_residual.py` now computes the generic zero residual using
+formal relative fusion, with no probes or longitude matrix. See
+`FIGURE_EIGHT_FORMAL_RESIDUAL.md` for its method, exact checks and scope.
