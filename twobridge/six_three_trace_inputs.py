@@ -30,6 +30,13 @@ def compute(max_terms=500000000,max_memory_gib=18):
     store.put(RUN,'geometry','identification',{'identified':identification,'crossings':6})
     left,right=slide(13,5)
     curves={'U':peripheral(13,5,0)[0],'left':left,'right':right}
+    from geometry_certificate import certify_polygon
+    for name,curve in curves.items():
+        certificate=store.get(RUN,'geometry','perturbation:'+name)
+        if certificate is None:
+            certificate=certify_polygon(curve)
+            store.put(RUN,'geometry','perturbation:'+name,certificate)
+        assert certificate['certified']
     dependencies={}
     def evaluate(name,j):
         slot=f'{name}:{j}'
@@ -61,7 +68,7 @@ def compute(max_terms=500000000,max_memory_gib=18):
     record={'design':DESIGN,'dependencies':dependencies,'surface_framing':int(framing),
             'U':[[str(c) for c in row] for row in U.rows()],
             'slide_rows':{str(d):str(p) for d,p in rows.items()},
-            'checks':['SnapPy complement identification','independent slide per reduction degree',
+            'checks':['SnapPy complement identification','exact embedding-isotopy certificates for projection perturbations','independent slide per reduction degree',
                       'exact integer-polynomial contraction; full durable frontiers; no interpolation or floating arithmetic'],
             'scalar_Jones_recurrence_used':False,'V_used':False}
     store.put(RUN,'trace',0,record)
