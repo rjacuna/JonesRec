@@ -1475,3 +1475,68 @@ q-holonomicity theorem proves existence for actual J and C; it does not certify
 that the particular stored H or A is that operator. For 6_3 the next task is
 H-only reverse reconstruction, maintaining that distinction until an independent
 geometric or source certificate closes it.
+
+### 13.7 Completed algebraic unboiling for 6_3 (2026-10-11)
+
+six_three_unboil.py now reverses H revision 382 without reading a geometric
+matrix or restarting the stopped contraction. Construction reads H and four
+independent colored Jones initial values from the braid [1,-2,1,-2,-2,1], then
+uses triangular Habiro inversion to determine
+
+    C0 = 1,
+    C1 = (-q^2+q-1)/q,
+    C2 = (q^6-q^5-q^4+2q^3-q^2-q+1)/q^3,
+    C3 = (-q^12+q^11+q^10-2q^8+3q^6-2q^4+q^2+q-1)/q^6.
+
+The rational adjoint certificate is
+
+    r(s) = 1 / [s^3 (s-x) (s-qx) (s-q^2 x)].
+
+A 12x12 solve over Q(q,x) yields an inhomogeneous Jones relation with shifts
+-4,...,7. Four lower-endpoint defects are checked exactly. Summation at generic
+x through T=N+7 cancels H*c in the interior. The remaining upper terms have
+indices at least N+4, so their B_j(q^N) vanish away from all three poles of r.
+Internal removable poles are cancelled before specializing. Shift by four and
+homogenize: the resulting P12 annihilates the forward Habiro transform Jstar
+of the uniquely seeded H-solution cstar at every positive color.
+
+Only AFTER this construction do we read stored A revision 383. Exact Ore
+division proves
+
+    P12 = R5 * Astored,    ord(Astored)=7.
+
+There is a stronger factor-removal method than the geometric check used in the
+previous examples. Set z=Astored*Jstar. We have an independently PROVED recurrence
+R5*z=0, because P12*Jstar=0. All coefficients of monic R5 are regular on x=q^N,
+N>=1, certified by finite-support orbit arguments. Exact calculation of the
+first five z values gives zero. Forward uniqueness then proves z=0 at ALL
+positive indices. This is a valid residual-propagation argument: it does not
+assume Astored annihilation and does not apply Astored again to its residual.
+
+Seven independently computed actual Jones initial values match Jstar. Since
+Astored is monic order seven with coefficients regular at every positive index,
+and H has nonzero leading coefficient at every nonnegative index, we obtain
+an exact equivalence for these PARTICULAR stored operators:
+
+    Astored * J_actual = 0 at all positive indices
+       iff
+    Hstored * C_actual = 0 at all nonnegative indices.
+
+Proof: either actual annihilation assertion identifies its sequence with the
+uniquely seeded candidate; the exact forward/inverse triangular Habiro transform
+then identifies the other sequence. Astored*Jstar=0 was proved independently
+above. Seven initial values by themselves do NOT identify actual J with Jstar.
+
+Consequently algebraic unboiling is complete, including removal of the extra
+order-five factor on the seeded transform. Actual 6_3 Jones/cyclotomic
+annihilation remains open: we still need an independent source or geometric
+certificate identifying actual C=cstar or actual J=Jstar. No complete U, new
+longitude matrix, all-color knot annihilation, minimality, or Lean proof is
+claimed. The stopped frontier database remains untouched by the computation
+except for appending the new result objects.
+
+Certificate: aj/data/six_three_unboil_8e74e05bc0437ba5.json. Construction and
+verification take about 14 seconds, including seven independent initial Jones
+evaluations. test_six_three_unboil.py guards the H-only construction, forbids
+geometric reads, rejects adjoint/endpoint/operator/stored-A corruption, checks
+immutable replay, and requires the actual-annihilation flags to remain false.
