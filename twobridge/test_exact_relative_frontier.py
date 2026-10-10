@@ -42,6 +42,24 @@ def check():
                 integer_store=Store(Path(directory)/f'integer-{p}-{j}.sqlite')
                 assert contract_exact(spec,integer_store,coefficient_ring=ZZ)[0]==raw
                 if (p,j)==(3,0):
+                    from six_three_trace_inputs import RUN,choose_order
+                    reordered=dict(spec,order=list(reversed(spec['order'])))
+                    order_store=Store(Path(directory)/'order.sqlite')
+                    order_store.put('test-order','result',0,{'spec':reordered})
+                    order_store.put(RUN,'order_candidate','U:0:test',
+                                    {'search':'test-order','diagram':digest(reordered)})
+                    selected=choose_order(spec,order_store,'U:0')
+                    assert contract_exact(selected,order_store)[0]==raw
+                    assert choose_order(spec,order_store,'U:0')==selected
+                    invalid=dict(spec,factor=[])
+                    bad_order_store=Store(Path(directory)/'bad-order.sqlite')
+                    bad_order_store.put('bad-order','result',0,{'spec':invalid})
+                    bad_order_store.put(RUN,'order_candidate','U:1:bad',
+                                    {'search':'bad-order','diagram':digest(invalid)})
+                    try:choose_order(spec,bad_order_store,'U:1')
+                    except AssertionError:pass
+                    else:raise AssertionError('changed skein factor accepted as a reordering')
+                    print('PASS exact reordered bracket, durable selection and invalid factor rejection',flush=True)
                     manifest=store.get(task,'exact_frontier_sharded',1)
                     rows=[]
                     for ref in manifest['chunks']:
