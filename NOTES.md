@@ -2211,3 +2211,10 @@ The earlier idle consumers tied to the incomplete trace are allowed to
 exit with its missing-row error; the original 8_11 jobs and exact 6_3
 frontier continue unchanged. No generic identity follows from this single
 finite-field parameter.
+
+`verify_modular_green.py` independently replays the literal left multiple
+of stored H, the full rational current equation, and its support zeros.
+Its test uses the independent 4_1 quantum geometry and rejects changes to
+each of the operator, left multiplier, and current coefficient lists.
+This verifier does not call the search engine. It does not upgrade a
+finite-field parameter identity to a generic proof.
