@@ -1,0 +1,11 @@
+{
+  "entire_unreduced_polynomial_matches": true,
+  "exact_source_sha256": "3ea8be1c59e6e31add28506ab8778d4991131eac77bdfabd8ef97680a55d119f",
+  "exact_source_task": "4b4bd9b2e99ee50bbf770da5c5e515114e0bb96fb52451dc2b6e294bffb7ac2b",
+  "generic_quantum_peripheral_membership_proved": false,
+  "node_count": 91,
+  "parameter": 2,
+  "prime": 1000003,
+  "schema": "six-three-modular-whole-empty-column-check-v1",
+  "trace_task": "ccb8d10e4ec92b7f47be1016e38b6c4384b2651abc603d7524f5393f0f1f0dcc"
+}

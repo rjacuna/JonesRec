@@ -2177,3 +2177,37 @@ states. After checking the checkpoint and host memory, it was resumed from
 the PINNED original source under the SAME task with a 600000-state guard.
 The guard change and reason are recorded as an append-only event. New log:
 `out/six_three_fused_U1_guard600k.log`. No old stopped TL task was resumed.
+
+### Complete quantum slide reduction for the modular unboiling route
+
+The genuine quantum U insertion has total degree 12 before adding its
+annular core color. The seven colors therefore reach degree 18. The six
+previous generic slide rows only cover y-degrees 7 through 12; reducing
+all seven columns requires slide insertions 0 through 11. The original
+modular trace driver had omitted these higher rows. Its geometric node
+work remains valid and is reused by the corrected completion driver.
+
+`six_three_modular_slides.py` evaluates the two-object annular slide core
+by one F move, its channel eigenvalue, and the inverse F move. Both
+slide diagrams have peak width 12. At A=2 in GF(1000003), all twelve
+insertions on both sides were reconstructed from their cut bounds. The
+first six on each side agree as WHOLE polynomials with the independently
+computed generic exact slide data. All twelve difference rows have the
+required scalar unit pivot in degrees 7 through 18. The constant-loop
+F/inverse-F identity also passes exhaustive small-channel checks.
+
+Receipt: `aj/data/six_three_modular_slides_053f257fd90c57dd.json`.
+Test: `twobridge/test_modular_slides.py`.
+
+`six_three_modular_complete_trace.py` binds this full slide certificate,
+reuses the 190 immutable U moment tasks, and performs the complete
+reduction. A waiting completion process starts after the original grid
+worker exits, avoiding duplicate node contractions. A separate dispatcher
+then starts both H-guided certificate searches on the completed trace.
+Logs: `out/six_three_modular_complete_trace.log`,
+`out/six_three_modular_certificate_dispatch.log`, and
+`out/six_three_modular_{green,newton}_complete.log`.
+The earlier idle consumers tied to the incomplete trace are allowed to
+exit with its missing-row error; the original 8_11 jobs and exact 6_3
+frontier continue unchanged. No generic identity follows from this single
+finite-field parameter.
