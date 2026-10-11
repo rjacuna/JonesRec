@@ -2237,3 +2237,12 @@ extends left order to 16 and the current basis to degree 31, log
 as well as the current; it does not retry the obstructed fixed candidate
 by merely increasing Laurent support. The rational Newton embedding
 search continues separately.
+
+The modular Newton embedding search also completed without an embedding
+in its six selected denominator families and Laurent s supports [-12,0].
+Receipt: `aj/data/six_three_modular_Newton_b423465a4f4a7ec4.json`.
+This does not exclude other rational denominator/support families.
+At this reporting point the extended full-quantum Green search remains
+active, together with all five original 8_11 jobs and the resumed exact
+6_3 U*y job. The order-12 square remains a certified first-jet seed only;
+generic peripheral membership remains unproved.

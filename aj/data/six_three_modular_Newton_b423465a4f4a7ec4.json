@@ -1,0 +1,17 @@
+{
+  "actual_C_annihilation_proved": false,
+  "design": {
+    "Newton_source": "a67fe2b014f1ce8590a20a92f38bae51f727406b5eca82da0957b1c1bc3fdc8c",
+    "max_degree": 12,
+    "schema": "six-three-modular-rational-Newton-v1",
+    "seed_sha256": "8e74e05bc0437ba5d8dc4bbfc70f3cd59133b2a0fb249f2d848ff0d733b54d6c",
+    "source_sha256": "bbcc47a1ed6bab650e5de825d57fdd17262dd5104b263aad7f92bbf5b1b645d0",
+    "trace_sha256": "ec7fb0c89dcc7b2dd3b1fe48e5ce66997a4fa9073fd5ad976ebf4175fc96dbdf",
+    "trace_task": "788559283baf37a21fe419ad3f7108ef5bd8f0d8087529646df02f4af93b64b4"
+  },
+  "elapsed_seconds": 119.97439694404602,
+  "embedding_found": false,
+  "finite_field_q_has_finite_order": true,
+  "generic_quantum_peripheral_membership_proved": false,
+  "task": "1710e9261bd4b6502b7178cbc9ad157a9f89bbd12ff4a9372c6d57532d99b187"
+}
