@@ -1963,3 +1963,61 @@ The coordinator now includes all three tasks; active log:
 out/eight_eleven_crt_race_three_primes.log. The generic run still has not
 stored its homogenized operator, and neither race participant has yet
 completed generic factorization.
+
+The larger moment comparison at (4,3) has now passed BOTH independent exact
+pairing checks. Computing ALL SEVEN insertions together took 1238.33s
+(20.64min), peak 157654 states. The old COLOR-ONE calculation alone took
+840.90s (14.02min), peak 445833 states. Thus the larger moment run is not
+faster in wall time than one old column; it computes seven columns' pairing
+values in that time. A timing of all seven old colors was not performed.
+Receipt: six_three_core_moments_38cdf5752548132a.json.
+
+### A concrete H-guided order-six quantum candidate for 6_3
+
+The classical Green search was changed to enforce the RIGHT factor H while
+allowing a monic LEFT multiplier, rather than insisting that H itself have
+a Laurent-polynomial current. With u=M^2, Z=u+u^-1-s-s^-1 and
+lambda=(1-su)/(u-s)+(u-s)/(1-su), it checks
+
+    (lambda I-U) * (Z R_vector)
+      = (u-u^-1) [sum_i r_i Z^(ell-i)] [sum_j H_j Z^(4-j)] e0.
+
+A support-eight odd Laurent current was found and verified EXACTLY over
+Q(s,u), with left order ell=2 and monic left multiplier
+
+    E^2 + 2s(s^2+1)/(s^2-1)^2 E + s^2/(s^2-1)^2.
+
+This took 20.10s with finite-field rank filters followed by exact solving.
+The filters exclude a support only when an augmented (n+1)-minor is nonzero
+after a defined specialization; no existence claim is inferred from an
+image. Receipt: six_three_classical_green_73c52db962847de5.json.
+The earlier fixed-H/no-left-multiplier Laurent-current ansatz failed through
+support 12; this is not a nonexistence theorem for unrestricted currents.
+
+The multiplier has a UNIVERSAL quantum lift derived from the Newton kernel,
+not obtained by replacing classical coefficients with guesses. Define
+
+    a(s)=q*s+q^-1*s^-1,  Zop=a(s)+E^-1,  E*s=q*s*E.
+    Rraw = E^2*(Zop^2-4)
+         = 1 + [a(q*s)+a(q^2*s)] E + [a(q^2*s)^2-4] E^2.
+
+Its monic q=1 specialization is exactly the classical multiplier above.
+The quantum identity is checked with Ore multiplication. The kernel check
+uses g(k)/g(k+2)=(z-a(q*s))(z-a(q^2*s)) and
+g(k+1)/g(k+2)=z-a(q^2*s); the Rraw-weighted sum is exactly z^2-4.
+Thus this multiplier implements clearing the meridian discriminant through
+the inverse Newton transform. At q=1 its reversed polynomial is
+(u-u^-1)^2/(s-s^-1)^2.
+
+six_three_unboiling_candidate.py now stores the explicit order-six operator
+
+    PChat_candidate = Rraw * Hstored
+
+with the correct Ore shifts and H revision 382. Receipt:
+six_three_PChat_unboiling_candidate_fcea76fa3538d7ba.json.
+This is a CONCRETE TARGET for quantum peripheral unboiling, not an assertion
+that it already belongs to the peripheral ideal. The quantum Green current
+and its boundary verification remain unconstructed. The order-six candidate,
+its exact universal multiplier, the classical support-eight current, and
+the diagonal-core evaluator now provide specific inputs for that search.
+Neither actual C nor actual Jones annihilation is claimed yet.
