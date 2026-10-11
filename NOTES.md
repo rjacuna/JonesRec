@@ -1698,3 +1698,83 @@ saved over Q(q,x). The complete rational adjoint identity is being checked.
 The generic homogenization and division by stored A are still pending;
 the finite-field factorization from Section 13.10 is the only completed
 8_11 factorization at this milestone.
+
+### 13.12 Modular quotient reconstruction can replace generic Ore division
+
+Wang reconstruction is already implemented in aj/qhsolve.py (ratrec), with
+the mirror and soundness/completeness statements in
+lean/JonesRec/Recon/Wang.lean. These existing declarations were inspected;
+no new Lean build or new factorization proof is claimed here. For rational
+coefficients of numerator/denominator height at most H, a good CRT modulus
+M>2*H^2 suffices for the symmetric Wang algorithm. Its returning a small
+fraction does not by itself certify that the unknown true coefficient has
+that height. See Michael Monagan, "Maximal Quotient Rational Reconstruction",
+https://www.cecm.sfu.ca/~mmonagan/teaching/TopicsinCA21/MQIRR.pdf.
+
+The correct Ore target is the UNIQUE right-division pair (R,S):
+
+    P41 = R28 * Astored13 + S,  ord(S)<13.
+
+For good coefficient-field specializations, right division commutes with
+specialization, since its finite arithmetic operations and the nonzero
+shifted leading coefficients remain defined. Thus modular division computes
+images of this fixed pair; there is no arbitrary factor-choice ambiguity.
+Reducing only the prime preserves q,x as indeterminates and Ex=q*xE.
+Specializing q=alpha instead gives Ex=alpha*xE. The current program uses
+the latter field F_p(x), so lifting its quotients to Q(q,x) additionally
+requires rational-function interpolation in q. CRT at q=2 alone recovers
+only a q=2 fiber. Evaluating x to a scalar is not an Ore-algebra homomorphism;
+if scalar x probes are used, the coefficient shifts must be applied BEFORE
+evaluating the product identities.
+
+Normalize polynomial representatives consistently, reject exceptional
+images, reconstruct their rational coefficients using CRT/Wang, and then
+verify P=R*A+S by multiplication with the correct shifts. Clearing
+coefficient denominators turns this last check into polynomial identities,
+with no generic Ore division. A zero reconstructed S with an exact identity
+proves the requested generic factorization. The final identity check also
+allows adaptive reconstruction without first computing a coefficient-height
+bound; stabilization or a Wang success alone is not the final certificate.
+Alternatively, polynomial degree and integer-height bounds can certify the
+cleared identities from enough modular evaluations and CRT. Neither that
+deterministic bounded verifier nor the multivariate quotient lifting has
+yet been implemented for these particular 8_11 data.
+
+A second full modular run, at p=1000033 and q=3, independently gives
+P41=R28*Astored13, with exact zero remainder and a checked product. Receipt:
+eight_eleven_unboil_05b186cc500bc00e.json. The first run was p=1000003,q=2.
+These are two exact specialized identities, not a generic factorization.
+The normalized quotient x-degree profiles differ in all 28 nonconstant
+coefficients: maximum numerator/denominator degrees are (200,194) in the
+first image and (202,197) in the second. The complete profiles are saved in
+eight_eleven_modular_quotient_profile_18759f69d853f197.json. This is concrete
+evidence that one cannot just align the reduced numerator/denominator arrays
+from these two images and CRT them. Both the prime and q changed, so these
+data alone do not identify which parameter caused the degree drop. A third
+run keeps p=1000033 and sets q=2 to distinguish those effects.
+That third run also passed exact division and product verification:
+eight_eleven_unboil_3a5ff9c6fc274e0f.json. Its full quotient degree profile
+matches the FIRST q=2 image, including maxima (200,194), while q=3 at the
+SAME prime has maxima (202,197). Thus the observed drop is reproduced on
+the q=2 fiber across two primes; it is not explained just by changing the
+prime. The three-image audit is
+eight_eleven_modular_quotient_profile_f0200648eab608b3.json. In particular,
+monic-in-x numerator/denominator coefficient interpolation must not assume
+that this lower-degree q=2 representation has the generic support. Such
+normalization can itself be singular at a degree-dropping q value.
+
+The independent generic run has now checked every adjoint residue and the
+regular value over Q(q,x), and stored its completed adjoint check. It is
+computing the lower endpoint forcing; generic Ore division remains pending.
+
+For peripheral PChat unboiling, the current geometric objective is an
+explicit left Ore row combination of actual transformed skein relations
+whose result is (R*Hstored,0,...,0). Stored H guides that certificate search;
+it is not supplied as an additional geometric relation. The completed
+trace-on-empty column still has a nonzero y^6 coefficient,
+-t^54*x^2+t^54-t^50. Its single reduced equation therefore does not isolate
+the empty coordinate. Additional geometric equations are needed; this does
+not require assuming that the whole longitude matrix must first be computed.
+The H-guided row multipliers themselves remain unconstructed. If they give
+R*H*C_actual=0, cancellation on the actual residual still needs its own
+regularity/initial-data argument.
