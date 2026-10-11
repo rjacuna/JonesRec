@@ -1579,3 +1579,82 @@ The audit is reproducible in six_three_partial_geometry.py. H is retained as a
 candidate, not installed as a new geometric relation. Missing insertions or an
 alternative geometric presentation must supply new relations. The audit does
 not resume the stopped full frontier contraction and does not compute PChat.
+
+### 13.9 Fusion closure and finite coordinate reconstruction (October 11)
+
+The old relative_fusion evaluator retains local 6j coefficients but immediately
+expands colored vertices into TL matchings. It therefore does not supply the
+global fusion compression requested for 6_3. The bottleneck is that expansion
+and relative closure, not an unavailable numerical 6j formula.
+
+mixed_fusion_tree.py now implements mixed-color F R F^-1 crossings, cups and
+caps directly on fusion labels. Its crossings agree with 34 independent
+explicit TL morphisms, including inverse and braid checks. Cup normalization
+was checked against JW-projected colored objects (identity on individual
+cable strands would be the wrong reference). punctured_fusion.py gives an
+exact Morse sweep with two fixed open puncture strands, closing only moving
+components. It retains fusion channels throughout. Simultaneous perturbations
+are certified in three dimensions against both puncture strands and all other
+components. Essential color-j loops give S_j(lambda_d), where
+lambda_d=-(A^(2d+2)+A^(-2d-2)). Here A is the bracket parameter, not Ahat.
+
+This permits genuine finite coordinate extraction. The relative skein polynomial
+P(A,x,xprime,y), specialized to xprime=x, has even x parity in the present
+diagrams. Set u=x^2. If two disjoint cuts from the punctures to the outside
+meet the fundamental curve n_left,n_right times, the colored core of color j
+adds at most j intersections to each. Every smoothing monomial therefore
+satisfies deg_x+2*deg_y <= n_left+n_right+2*j. Consequently
+P belongs to Q(A)[u,y] of total degree <= D=(n_left+n_right)/2+j.
+This is an upper bound from the diagram, not a fitted observed support.
+
+An exact dual pairing with puncture colors a,a and channel 2*b evaluates
+P at (u_a,y_b), where u_a=lambda_a^2 and y_b=lambda_(2*b).
+The triangular grid 0<=b<=a<=D is unisolvent over Q(A). To prove this,
+interpolate P(u,y_0) at a=0,...,D and subtract it; the difference is divisible
+by y-y_0. Repeat at y_1 using a=1,...,D, and continue. At stage b the
+remaining univariate degree is at most D-b. All u_a and all y_b are distinct
+Laurent functions of the indeterminate A. Thus (D+1)(D+2)/2 exact pairings
+determine the WHOLE bounded skein polynomial. These are skein-coordinate
+dual pairings, not checks of a finite prefix of colored Jones values. No
+specialization of A is made in this reconstruction.
+
+The 6_3 U-on-empty Morse diagram has 278 events and at most 20 open objects.
+Three exact pairings (a,a,2*b)=(0,0,0),(1,1,0),(1,1,2) agree with the old
+independently computed full relative polynomial, after the framing change
+from -9 in the old projection to -8 in the new one. The corresponding peak
+fusion-state counts are 3554,13707,35510. These validate the implementation
+at those pairings; they alone do not reconstruct U or prove PChat.
+
+six_three_fused_slide.py is running full coordinate reconstruction for the
+missing left and right fifth slide insertions. The cut counts are (6,6) and
+(7,7), respectively. With color five this requires 78 and 91 pairings.
+The ordinary basis row is recovered from S5=y^5-4*y^3+3*y. The annulus
+between the colored core and the specified parallel basis copies is checked
+to be disjoint from the slide curve. Every pairing and its entire fusion
+frontier is immutable and idempotent; no old stopped frontier is resumed.
+At this entry's creation these rows, the full trace system, and PChat for
+6_3 remain unfinished. Successful coordinate reconstruction must additionally
+cancel all projector/interpolation denominators to integer Laurent coefficients.
+
+### 13.10 Stored 8_11 H to a left multiple of stored A: ongoing exact run
+
+The best stored inputs are H revision 397 (order 16, 548943 terms) and A
+revision 401 (order 13, 457100 terms). kernel_pole_unboil.py replaces the
+dense adjoint solve by triangular simple-pole elimination. For these inputs
+r(s)=s^-9 / product_(b=0)^7(s-q^b*x), with x=q^N, yields shifts -16,...,24.
+The adjoint is regular at zero and bounded at infinity by the input support.
+Matching all its simple residues and one regular value proves the rational
+identity. Each coefficient is durably saved before the next is computed.
+Tests independently compare this method with the direct generic 6_3 adjoint,
+check immutable replay, and reject changes to both a pole and the constant.
+
+eight_eleven_unboil.py constructs the order-40 inhomogeneous operator from H,
+computes every lower endpoint using 16 cached Jones initials and the inverse
+Habiro transform, and homogenizes to P41. Only then does it read stored A.
+Over F_1000003(x), with q=2, exact Ore division gives P41=R28*Astored with
+zero remainder; the product is checked. Receipt:
+aj/data/eight_eleven_unboil_fa619380277464d8.json.
+The independent Q(q,x) run is still computing its coefficients. The finite-field
+identity does not establish the generic identity. Neither this calculation nor
+the cached initial values independently establish actual knot annihilation,
+minimality, a peripheral certificate, or a Lean proof.

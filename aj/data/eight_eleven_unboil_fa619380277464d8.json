@@ -1,0 +1,30 @@
+{
+  "A_order": 13,
+  "A_revision": 401,
+  "P_equals_R_A": true,
+  "P_order": 41,
+  "R_order": 28,
+  "actual_C_annihilation_proved": false,
+  "actual_J_annihilation_proved": false,
+  "cached_initial_sha256": "7323b4befbd67a70c1f2bb5ff6df28be42f1bfd31ed0802ab0075a5f19612bbf",
+  "cached_initial_source": "/Users/drakezhard/Projects/JonesRec/out/ladder/8_11_cjones.json",
+  "certificate": {
+    "finite_poles": 8,
+    "s_power": 9
+  },
+  "coefficients_saved_in_store": true,
+  "design": {
+    "H_revision": 397,
+    "H_sha256": "ae1701f05eea6aeb1cbc05808941ed538b019e9922791f57ce4903ba6eb839e1",
+    "pole_source_sha256": "12808e9a709e7f253639fc5e39d7db6ea6572aed01b928606ad8e81a96112f17",
+    "prime": 1000003,
+    "q_value": 2,
+    "schema": "eight-eleven-pole-unboil-v1",
+    "source_sha256": "8e78ea6d7f2a0fd7877cc30d7afb45ed2d8aaa49628ce6f88d51853db6352f7b"
+  },
+  "generic_q_identity": false,
+  "geometric_peripheral_certificate": false,
+  "initial_values_independently_certified_here": false,
+  "right_division_remainder": [],
+  "task": "7591ddcb63672f20779a36c8722edbc948e2d721b31310ed0f94dcf3d96ef985"
+}
