@@ -14,7 +14,7 @@ from trefoil_pipeline import DEFAULT_DB
 from figure_eight_pipeline import immutable_export
 
 
-def run():
+def run(max_terms=500000000,max_memory_gib=4):
     started=time.time();store=Store(DEFAULT_DB)
     design={'schema':'six-three-independent-exact-V0-v1','presentation':[13,5],
             'sources':{name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
@@ -23,7 +23,7 @@ def run():
     ref=store.get(RUN,'reconstruction','V:0')
     if ref is None:
         spec=compile_exact([as_curve(peripheral(13,5,1)[0])],store)
-        raw,key,reused=contract_exact(spec,store,max_terms=10000000,max_memory_gib=4)
+        raw,key,reused=contract_exact(spec,store,max_terms=max_terms,max_memory_gib=max_memory_gib)
         ref={'task':key};store.put(RUN,'reconstruction','V:0',ref)
     else:raw=store.get(ref['task'],'result',0)
     result={'task':task,'design':design,'reference':ref,'raw_sha256':digest(raw),

@@ -2298,3 +2298,26 @@ Logs: `out/six_three_direct_unboiled.log`,
 `out/test_six_three_direct_horner.log`, `out/test_relative_fusion_guard.log`.
 No generic 6_3 empty-skein identity or actual-J annihilation has yet been
 claimed. The original six long-running jobs remain untouched.
+
+For V0 the integer engine saved its complete frontier at layer 97 with
+369020 states and 18910296 terms, and at layer 99 with 592246 states and
+30101398 terms. Resumes preserve the native task and its immutable chunks.
+The production term allowance is now 500000000 with an independent 4 GiB
+memory guard, after checking host memory; this avoids treating a term cap
+as a mathematical obstruction. Log: `out/six_three_exact_V0_guard4g.log`.
+A waiting exact-Horner consumer resumes automatically when V0 is published.
+A connected-complement order search reproduced the existing native order
+exactly (task b7faf859...), so its duplicate consumer was stopped with an
+append-only event; it did not restart or replace the native calculation.
+
+The optional two-sided fusion optimization has also been implemented:
+`fusion_bilinear.py` uses the exact pivotal Gram factor
+prod theta(previous,color,total)/Delta(total). Scalar forward and backward
+contractions meet at the annular core; only there is the core polynomial
+inserted and paired. Local mixed-color cup/cap and braid transpose equations
+pass, and all seven V insertions at punctures (4,4,6) agree exactly with the
+independent one-direction finite-field contraction. Benchmark 9.15 seconds
+versus 10.64 seconds: a modest gain, so the main run remains unchanged.
+Receipt: `aj/data/six_three_bilinear_moments_edee08423980ff76.json`.
+A separate fresh contraction also verifies that the reused U layer-40
+checkpoint gives all seven V outputs exactly, not just a scalar closure.
