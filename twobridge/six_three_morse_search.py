@@ -20,9 +20,21 @@ REFERENCE='5a3f927418137b6a84074b33d1da640c0310fde8e8ca6d694aaf55b6d9b492bb'
 def run():
     started=time.time();store=Store(DEFAULT_DB)
     curves=[peripheral(13,5,0)[0],[(*v,F(1,2)) for v in basis(1)[0].v]]
+    import sys
+    moves=[]
+    if '--simplify' in sys.argv:
+        from polygon_simplify import simplify_polygon
+        obstacles=[((F(x),F(1),F(0)),(F(x),F(1),F(1))) for x in (1,5)]
+        for core in basis(7):
+            p=[(*v,F(1,2)) for v in core.v]
+            obstacles.extend((v,p[(i+1)%len(p)]) for i,v in enumerate(p))
+        original=curves[0]
+        curves[0],moves=simplify_polygon(original,obstacles)
+        print('certified polygon removal',len(original),'to',len(curves[0]),'vertices',flush=True)
     source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     design={'schema':'six-three-peripheral-Morse-search-v1','source':source,
-            'curves':[[list(map(str,v)) for v in p] for p in curves]}
+            'curves':[[list(map(str,v)) for v in p] for p in curves],
+            'triangle_isotopies':moves}
     task=digest(design);store.put(task,'input',0,design)
     candidates=[]
     for a in [F(0),F(1,100),F(-1,100),F(1,4),F(-1,4),F(1),F(-1)]:

@@ -67,8 +67,17 @@ def decode(record,field):
 
 
 def shift(c,j):
-    q,x=c.parent().ring().gens()
-    return c(q=q,x=q**j*x)
+    """Apply sigma^j by reindexing monomials, avoiding Singular substitution.
+
+    (i,b) maps to (i+j*b,b). A common q-power clears negative exponents;
+    the input fraction is reduced and this Laurent automorphism preserves
+    coprimality up to that q-power, so no new polynomial gcd is needed.
+    """
+    if not c or not j:return c
+    ring=c.parent().ring();parts=[c.numerator().dict(),c.denominator().dict()]
+    lower=min(i+j*b for part in parts for i,b in part)
+    polys=[ring({(i+j*b-lower,b):v for (i,b),v in part.items()}) for part in parts]
+    return type(c)(c.parent(),polys[0],polys[1],coerce=False,reduce=False)
 
 
 def product(a,b):

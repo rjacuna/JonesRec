@@ -7,6 +7,10 @@ from ore_crt_division import (parse_integer_fraction,product,divide,pack,unpack,
 def run():
     field=PolynomialRing(QQ,names=('q','x')).fraction_field();q,x=map(field,field.ring().gens())
     value=(17*q**3*x**2-q*x+3)/(q**2+x+1)
+    for j in [-7,-1,0,1,16]:
+        for f in [value,(q+x)/(q**2+x**2+1),q/x,x/q,field(0)]:
+            assert shift(f,j)==f(q=q,x=q**j*x)
+            assert shift(shift(f,j),-j)==f
     assert parse_integer_fraction(str(value),field)==value
     for bad in ('__import__("os")','q^(-1)','q**2','1/(q-q)'):
         try:parse_integer_fraction(bad,field)

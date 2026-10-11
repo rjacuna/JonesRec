@@ -1778,3 +1778,67 @@ not require assuming that the whole longitude matrix must first be computed.
 The H-guided row multipliers themselves remain unconstructed. If they give
 R*H*C_actual=0, cancellation on the actual residual still needs its own
 regularity/initial-data argument.
+
+### 2026-10-11: symbolic-q CRT race and fixed-H peripheral unboiling
+
+The generic 8_11 task 597a24279642dbfc29ddf7eb905dd99e864b8c9c47215e6605703d618451d20d
+has finished all 41 adjoint coefficients, its generic adjoint check, and
+the endpoint forcing. It remains running; generic homogenization/division
+had not finished when this entry was written. Log: out/eight_eleven_unboil_exact.log.
+
+twobridge/eight_eleven_symbolic_crt.py now performs division over F_p(q,x),
+with q genuinely symbolic, and stores each complete division layer. The
+new bulk parser avoids Sage's expression parser on expanded multi-megabyte
+fractions. The two initial primes are 2147483647 and 2147483629. Their
+homogenize-first tasks are 9a16553ea8942197e52724e65d7878b922efea4c91c4b5ddb2becd00d149d564
+and 8e17c033f8caebf003bee2691a3d1919165a2e4198580b86aebbfb8dbabf07c7.
+These workers were launched after the generic run had already been going
+for about ninety minutes, so report both elapsed runtime and the actual
+finish order when comparing them. Neither symbolic worker had yet finished
+division at this checkpoint. The earlier q=2 and q=3 results remain fibers.
+
+An alternative avoids first forming all 42 homogenized coefficients. Write
+D=R0*A+S with A monic, ord(D)=40, ord(A)=13, ord(S)<13, and h=sigma(f)/f
+for the forward-shifted endpoint forcing f. Then
+
+    (E-h)D = ((E-h)R0+c)A  if and only if  (E-h)S=c*A,
+
+where c=sigma(S_12), with missing remainder coefficients interpreted as zero.
+The last check has just fourteen coefficients. Divide the resulting quotient
+by sigma(D_40) to obtain the quotient for the MONIC homogenized operator.
+This identity was tested over Q(q,x) with a nonzero remainder. New workers
+reuse the immutable coefficient images but have independent division tasks:
+6e142e9c3f029fde0f84d32d98b89cd9d397a5826f4bcc976634056050093f39
+and e506b909ca8eecd5262002d2765fa4c3c91d083ba18f6ae143a2d0fba2d2628c.
+
+twobridge/eight_eleven_crt_race.py watches these tasks, selects one image
+per prime, reconstructs new quotient milestones, adds primes if necessary,
+and performs the final exact generic Ore product check. It need not wait
+for the generic run to store its expanded P: the check can use the adjoint
+coefficients and forcing directly. Log: out/eight_eleven_crt_race.log.
+Wang reconstruction is only a candidate until that final exact identity
+passes. The tests cover noncommutative shifts, full checkpoint replay,
+nonzero remainder, the inhomogeneous-first identity, coefficient CRT/Wang,
+denominator-profile rejection, and rejection of unsafe parser syntax.
+
+For 6_3, twobridge/six_three_classical_intertwiner.py fixes H revision 382
+and solves for a classical embedding instead of rediscovering the scalar
+operator. The independently evaluated trace-on-empty column and classical
+slide relation determine the classical U action by multiplication in the
+character ring. All five further specialized slide rows reduce to zero
+modulo the degree-seven classical relation. This use of multiplication is
+restricted to t=-1; it is not a quantum multiplication rule.
+
+The resulting 28-by-24 fixed-H linear system over Q(s) has rank 20 and
+augmented rank 20. An exact rational embedding exists and its generic-in-s
+classical intertwining identity was checked. Receipt:
+six_three_classical_intertwiner_e73f723f3cb3a27b.json. Bounded searches for
+Laurent embeddings with exponents [-4,0], then [-4,4], both failed; see
+receipts 2e2da2a8f16004d6 and 5296180f283b8d95. This rules out only those
+ansatz spaces, not quantum unboiling. No quantum lift, zero-extension
+boundary certificate, or actual C annihilation follows from this result.
+
+The new fused U*y computation (task 5a3f927418137b6a84074b33d1da640c0310fde8e8ca6d694aaf55b6d9b492bb)
+continues with immutable frontier checkpoints. It has completed pairings
+through node 4:1 (peak 445833 fusion states). It is not a completed PChat.
+The old stopped TL computation was not restarted.
