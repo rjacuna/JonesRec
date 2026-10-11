@@ -29,7 +29,9 @@ def verify(receipt):
                   for h in range(len(H)) if j+h==i) for i in range(d+1)]
     if P!=expected or not P[-1]:raise ValueError('literal Ore right factor check failed')
     a=q**(d+1)*s;Z=u+1/u-a-1/a
-    current=vector(F,[Z*(u-1/u)*ZP(p)(u+1/u) for p in cert['current_reciprocal_polynomials']])
+    reciprocal=list(map(ZP,cert['current_reciprocal_polynomials']))
+    if any(c.denominator()!=1 for p in reciprocal for c in p):raise ValueError('uncleared current scalar denominator')
+    current=vector(F,[Z*(u-1/u)*p(u+1/u) for p in reciprocal])
     shift=lambda c,i:c.numerator()(q**i*u)/c.denominator()(q**i*u)
     actual=v*(u-a)/(1-q*a*u)*current.apply_map(lambda c:shift(c,1))
     actual+=v*(1-a*u)/(u-q*a)*current.apply_map(lambda c:shift(c,-1))-U*current
