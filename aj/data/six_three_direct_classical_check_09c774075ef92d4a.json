@@ -1,0 +1,55 @@
+{
+  "classical_E": "((M^2 + 1)/M^2)*y^6 + ((4*M^6 + 12*M^4 + 11*M^2 + 3)/M^4)*y^5 + ((6*M^10 + 35*M^8 + 64*M^6 + 57*M^4 + 25*M^2 + 3)/M^6)*y^4 + ((4*M^14 + 43*M^12 + 129*M^10 + 191*M^8 + 170*M^6 + 89*M^4 + 21*M^2 + 1)/M^8)*y^3 + ((M^16 + 24*M^14 + 116*M^12 + 250*M^10 + 333*M^8 + 296*M^6 + 170*M^4 + 56*M^2 + 6)/M^8)*y^2 + ((5*M^16 + 46*M^14 + 141*M^12 + 254*M^10 + 318*M^8 + 281*M^6 + 173*M^4 + 68*M^2 + 12)/M^8)*y + (6*M^16 + 28*M^14 + 66*M^12 + 108*M^10 + 129*M^8 + 114*M^6 + 74*M^4 + 32*M^2 + 8)/M^8",
+  "classical_V": "((-2*M^2 - 2)/M)*y^6 + ((-7*M^6 - 23*M^4 - 23*M^2 - 7)/M^3)*y^5 + ((-9*M^10 - 60*M^8 - 121*M^6 - 121*M^4 - 60*M^2 - 9)/M^5)*y^4 + ((-5*M^14 - 64*M^12 - 218*M^10 - 361*M^8 - 361*M^6 - 218*M^4 - 64*M^2 - 5)/M^7)*y^3 + ((-M^18 - 30*M^16 - 172*M^14 - 420*M^12 - 629*M^10 - 629*M^8 - 420*M^6 - 172*M^4 - 30*M^2 - 1)/M^9)*y^2 + ((-5*M^18 - 58*M^16 - 209*M^14 - 427*M^12 - 599*M^10 - 599*M^8 - 427*M^6 - 209*M^4 - 58*M^2 - 5)/M^9)*y + (-6*M^18 - 36*M^16 - 98*M^14 - 182*M^12 - 243*M^10 - 243*M^8 - 182*M^6 - 98*M^4 - 36*M^2 - 6)/M^9",
+  "dependencies": {
+    "U": {
+      "sha256": "3ea8be1c59e6e31add28506ab8778d4991131eac77bdfabd8ef97680a55d119f",
+      "task": "4b4bd9b2e99ee50bbf770da5c5e515114e0bb96fb52451dc2b6e294bffb7ac2b"
+    },
+    "left": {
+      "sha256": "eedb4a27f3427bc60f308060807b0feb3b721ef2d27502eb5a62399563351c0e",
+      "task": "ea9b54625ec873c292df50f15eaf274033b48ac1ea9915de83029fd605f5bc3b"
+    },
+    "right": {
+      "sha256": "34cf34d98ba0c4f8aa1a5aee7930bfa34015fc2e8b4f15c593fcce4f41c21844",
+      "task": "63fabfdfff2a8747ec07e2d5a174f1cb3978e833bd79ada08d61c62d7570d8ac"
+    }
+  },
+  "design": {
+    "operator_sha256": "8e74e05bc0437ba5d8dc4bbfc70f3cd59133b2a0fb249f2d848ff0d733b54d6c",
+    "references": {
+      "U": {
+        "task": "4b4bd9b2e99ee50bbf770da5c5e515114e0bb96fb52451dc2b6e294bffb7ac2b"
+      },
+      "left": {
+        "task": "ea9b54625ec873c292df50f15eaf274033b48ac1ea9915de83029fd605f5bc3b"
+      },
+      "right": {
+        "task": "63fabfdfff2a8747ec07e2d5a174f1cb3978e833bd79ada08d61c62d7570d8ac"
+      }
+    },
+    "schema": "six-three-fixed-P12-exact-classical-check-v2",
+    "sources": {
+      "bracket_first_jet.py": "535d99e94fb3ccac41716447c866c89c88e0e5ab31b72df02a90a20828fa51c7",
+      "k811_longitude_first_jet.py": "d9e75d8ceb982c81d1ed65020b930693bf230dd45b8eea5e505311b97882c0f6",
+      "le_geometry.py": "742b7e9daab1419b2d7d9ffae19442b39e4d043d7a2d54ebe98fcb8ba69ed149",
+      "six_three_direct_classical_check.py": "bd01138db1b184027f7ff047f57a82f44bbc476ad90e378d779be4bd4c7fe9ed"
+    }
+  },
+  "elapsed_seconds": 2.734605073928833,
+  "generic_quantum_identity_proved": false,
+  "operator_sha256": "8e74e05bc0437ba5d8dc4bbfc70f3cd59133b2a0fb249f2d848ff0d733b54d6c",
+  "residual": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "schema": "six-three-unboiled-P12-classical-empty-check-v1",
+  "source_sha256": "bd01138db1b184027f7ff047f57a82f44bbc476ad90e378d779be4bd4c7fe9ed",
+  "task": "d2210e7526d039ea467c1f60c2f606ad1cbd2ee2bafbf93ac8cc2f169b380a27",
+  "zero": true
+}

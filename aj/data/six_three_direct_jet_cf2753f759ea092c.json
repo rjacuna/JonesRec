@@ -1,0 +1,47 @@
+{
+  "actual_J_annihilation_proved": false,
+  "design": {
+    "operator_sha256": "8e74e05bc0437ba5d8dc4bbfc70f3cd59133b2a0fb249f2d848ff0d733b54d6c",
+    "presentation": [
+      13,
+      5
+    ],
+    "schema": "six-three-fixed-P12-actual-empty-first-jet-v1",
+    "sources": {
+      "bracket_first_jet.py": "535d99e94fb3ccac41716447c866c89c88e0e5ab31b72df02a90a20828fa51c7",
+      "k811_longitude_first_jet.py": "d9e75d8ceb982c81d1ed65020b930693bf230dd45b8eea5e505311b97882c0f6",
+      "le_geometry.py": "742b7e9daab1419b2d7d9ffae19442b39e4d043d7a2d54ebe98fcb8ba69ed149",
+      "six_three_direct_jet.py": "dbd37b517dbfb9d4ef963d5f7e1a9d451679411bfecb3448fc50c44132d3902e",
+      "slide_geometry.py": "a7671b2083a3df012278d384eb6e052ae00e1d1d3e9a008189464c267cd1bc0a"
+    }
+  },
+  "elapsed_seconds": 4.404815912246704,
+  "framing": {
+    "U": -9,
+    "V": -8,
+    "left": -3,
+    "right": -3
+  },
+  "generic_quantum_identity_proved": false,
+  "identity_modulo_t_plus_one_squared": true,
+  "residual_first": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "residual_zero": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "task": "ef585b03d3ea01f56fa22828e7d2ffbade84fc50099f9aa2253475ddcaf7f58d",
+  "zero": true
+}

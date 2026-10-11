@@ -2343,3 +2343,53 @@ the producer's reverse Horner result and the independently computed early
 first step. It constructs no matrix and binds its own source and prepared
 geometric inputs. Its waiting consumer starts when the full modular
 receipt appears. Scope remains one finite-field parameter, not all q.
+
+
+### 2026-10-11: retain symbolic t for prime CRT; completed direct diagnostics
+
+The user corrected the reconstruction strategy: the t=2 calculation is a
+fiber diagnostic and cannot supply a symbolic-t certificate by prime CRT
+alone. The certificate target is stored H acting on the inverse-Habiro
+cyclic object, with t symbolic. H must not be applied to the ordinary Jones
+longitude action as though these were the same action.
+
+New symbolic_prime_fusion.py base-changes the EXISTING local 6j/JW relative
+fusion evaluator to GF(p)(A)[x,xprime,y], with A indeterminate. It separates
+immutable tasks by prime, geometry and source hashes; guards save complete
+frontiers. A single-threaded coefficient-parent context restores QQ parents
+and clears affected caches on success or error. The test compares the WHOLE
+mixed-color (1,2) trefoil relative polynomial against exact QQ(A) base change,
+checks guarded resumption and idempotence, and checks A^p != A. This is a
+working symbolic-parameter geometric kernel backend, NOT yet the transformed
+H-empty reduction or its certificate. No symbolic-prime H worker is claimed.
+
+Our existing Recon/Wang.lean proves bounded rational reconstruction and
+uniqueness: for numerator height N and denominator height D, 2*N*D < modulus
+suffices. For the final identity, use a justified support/height bound after
+clearing denominators, or reconstruct a certificate and verify it exactly.
+A small Wang reconstruction or stabilized zero residue by itself is not a
+proof that an unbounded characteristic-zero residual vanishes. Preserve the
+Ore twist q=t^-4 in every image; do not evaluate t or the meridian variable.
+
+The prior fixed P12 direct calculation did complete over GF(1000003)(M)
+at t=2: all seven residual coordinates are zero, receipt
+six_three_direct_unboiled_8c5db0485250204f.json. Independent forward-orbit
+replay agrees with skew Horner and the literal source operator, receipt
+six_three_direct_replay_e62f3d54482c10d5.json. The exact QQ(M) classical
+identity also vanishes, receipt
+six_three_direct_classical_check_09c774075ef92d4a.json. Its first quantum
+jet vanishes modulo (t+1)^2 over QQ(M), receipt
+six_three_direct_jet_cf2753f759ea092c.json. None proves all-q membership.
+The first auxiliary classical attempt accidentally used Python negative
+powers of -1, producing floats; it was interrupted and replaced by exact
+QQ(-1) powers and grouped substitution before the successful exact check.
+
+The exact V0 worker saved layer 120/174 with 2639185 states and 187868692
+terms, then stopped at its 6 GiB memory guard. Its complete frontier remains
+in the append-only store. No further memory increase was made. At this turn's
+process audit the six earlier long-running workers were absent; all six
+were relaunched detached from their original checkpoints with the same
+source identities (including the pinned U1 worker), and the three original
+symbolic-q prime task source hashes were checked before resumption. Their
+launch PIDs/logs are recorded in out/symbolic_prime_resume_*.json. Do not
+misreport the guarded V0 worker as currently running.

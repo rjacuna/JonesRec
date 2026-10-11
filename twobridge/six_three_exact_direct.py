@@ -55,6 +55,12 @@ def run(max_states=100000):
     def decode_raw(raw):return sum((FM(c)*tm**e*xm**a*y**b for e,a,b,c in raw),Y(0))
     def colored_kernel(name,j):
         if (name,j) in kernels:return kernels[name,j]
+        cached=store.get(task,'kernel',f'{name}:{j}')
+        if cached is not None:
+            out=Y(list(map(FM,cached['coefficients'])))
+            dependencies.update(cached['dependencies']);kernels[name,j]=out
+            return out
+        local_dependencies={}
         annulus_certificate(curves[name],j)
         # Previously computed ordinary kernels give exact colored insertions.
         rawrefs=[store.get(RUN,'reconstruction',f'{name}:{j-2*k}') for k in range(j//2+1)]
@@ -63,25 +69,25 @@ def run(max_states=100000):
             for k,ref in enumerate(rawrefs):
                 raw=store.get(ref['task'],'result',0)
                 out+=(-1)**k*binomial(j-k,k)*decode_raw(raw)
-                dependencies[f'existing:{name}:{j-2*k}']={'task':ref['task'],'sha256':digest(raw)}
+                local_dependencies[f'existing:{name}:{j-2*k}']={'task':ref['task'],'sha256':digest(raw)}
         else:
             links=[as_curve(curves[name])]+(basis(1) if j else [])
             colors=[1]+([j] if j else [])
             spec={'schema':'six-three-formal-colored-kernel-v1','name':name,'color':j,
-                  'geometry':diagram_record(links),'colors':colors,'sources':sources}
+                  'geometry':diagram_record(links),'colors':colors,'sources':{k:v for k,v in sources.items() if k in ('relative_fusion.py','fusion_tangle.py','le_geometry.py','recoupling.py')}}
             key=digest(spec);store.put(key,'input',0,spec)
             result=store.get(key,'result',0)
             if result is None:
                 print('EXACT KERNEL START',name,j,key,flush=True)
                 value,stats=evaluate(links,colors,progress=True,store=store,task=key,max_states=max_states)
                 result={'polynomial':encode_poly(value),'stats':stats};store.put(key,'result',0,result)
-            dependencies[f'fused:{name}:{j}']={'task':key,'sha256':digest(result)}
+            local_dependencies[f'fused:{name}:{j}']={'task':key,'sha256':digest(result)}
             formal=decode_poly(result['polynomial']);out=Y(0)
             for (a,b,d),co in formal.dict().items():
                 c=FM(co.numerator()(tm))/FM(co.denominator()(tm));out+=c*xm**(a+b)*y**d
         if name in ('U','V'):out*=(-tm**3)**(-framings[name])
-        kernels[name,j]=out
-        store.put(task,'kernel',f'{name}:{j}',{'coefficients':list(map(str,out.list())),'dependencies':dict(dependencies)})
+        kernels[name,j]=out;dependencies.update(local_dependencies)
+        store.put(task,'kernel',f'{name}:{j}',{'coefficients':list(map(str,out.list())),'dependencies':local_dependencies})
         print('EXACT KERNEL READY',name,j,'degree',out.degree(),'seconds',round(time.time()-started,2),flush=True)
         return out
     def ordinary_slide(name,j):
@@ -127,7 +133,7 @@ def run(max_states=100000):
         store.put(task,'horner_step',step,result);steps.append(result)
         print('EXACT HORNER',step+1,'/',d,'zero coordinates',[not w[j] for j in range(rank)],flush=True)
     result={'task':task,'design':design,'zero':not w,'residual':[str(w[j]) for j in range(rank)],
-            'horner_steps':steps,'dependencies':dependencies,'longitude_matrix_constructed':False,
+            'horner_steps':steps,'dependencies':dependencies,'kernel_dependencies':{slot:digest(store.get(task,'kernel',slot)) for slot in store.slots(task,'kernel')},'longitude_matrix_constructed':False,
             'generic_empty_skein_identity':not w,'lean_certified':False,
             'actual_J_annihilation_proved':False,'scope':'exact algebraic skein identity; conventions/geometric correspondence require independent replay'}
     store.put(task,'result',0,result);print('SAVED',immutable_export('six_three_exact_direct',result),flush=True)

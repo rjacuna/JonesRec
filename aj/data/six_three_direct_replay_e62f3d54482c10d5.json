@@ -1,0 +1,13 @@
+{
+  "actual_J_annihilation_proved": false,
+  "generic_identity_proved": false,
+  "independent_first_step_matches": true,
+  "independent_forward_orbit_matches_Horner": true,
+  "literal_H_unboiled_operator_matches": true,
+  "prepared_sha256": "94867ded48df3361e332cdf9e4fa06da752c98b7e60f534c8a99ff0a756838ad",
+  "source_sha256": "8c5db0485250204f7605de8a8db3d2c5bc08c55238eca1e04dcf8e2a7b2d0bd9",
+  "source_task": "a326098a6464fac480c9947ab24d153e9835a056c88749cce46fd7151f34c80a",
+  "task": "b87c474b31548e447b04738c8567ce1c948e0e7732b38b19c2f7bbaa93652b18",
+  "verifier_sha256": "5d088fb861029bdbe90fbcce3c77093788a8d95611ef0ae0ffe864ae59e22833",
+  "zero": true
+}
