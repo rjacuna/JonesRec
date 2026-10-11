@@ -54,7 +54,7 @@ def longitude_jet():
     return U0,U1,int(framing)
 
 
-def run(max_degree=12):
+def run(max_degree=12, adjust_factor=False):
     started=time.time(); store=Store(DEFAULT_DB)
     source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     classical_path=ROOT/'aj/data/six_three_classical_green_73c52db962847de5.json'
@@ -63,7 +63,7 @@ def run(max_degree=12):
     candidate=json.loads(candidate_path.read_text())
     task=digest({'schema':'six-three-fixed-Green-first-jet-v1','source':source,
                  'classical':digest(classical),'candidate':digest(candidate),
-                 'max_degree':max_degree})
+                 'max_degree':max_degree, 'adjust_factor':adjust_factor})
     old=store.get(task,'result',0)
     if old is not None:
         print('REUSED',task,flush=True); return old
@@ -75,6 +75,9 @@ def run(max_degree=12):
         def sub(p):return sum(F(v)*(u+2+1/u)**(j//2) for j,v in p.dict().items())
         return sub(c.numerator())/sub(c.denominator())
     saved=store.get(task,'longitude_jet',0)
+    if saved is None:
+        previous=ROOT/'aj/data/six_three_Green_first_jet_12648925fc019a03.json'
+        if previous.exists():saved=json.loads(previous.read_text())['diagram_jet']
     if saved is None:
         U0,U1,framing=longitude_jet()
         saved={'U0':[[str(c) for c in row] for row in U0.rows()],
@@ -116,10 +119,14 @@ def run(max_degree=12):
     assert operator*current0==target0*e0
     known=operator*(Z1*R0)+(kp1+km1)*current0+4*u*(kp-km)*current0.apply_map(lambda c:c.derivative(u))-U1*current0
     rhs=target1*e0-known
+    H=read_operator('C')
+    hrev=sum(F(c)*s**j*Z**(4-i) for i,j,e,c in H['coefficients'])
+    corrections=[-(u-1/u)*Z**(2-i)*hrev*e0 for i in range(2)] if adjust_factor else []
     solution=None
     for degree in range(classical['degree'],max_degree+1):
         specs=[(j,h) for h in range(1,degree+1) for j in range(7)]
         columns=[Z*(u**h-u**-h)*operator.column(j) for j,h in specs]
+        columns+=corrections
         denominator=lcm([c.denominator() for col in columns+[rhs] for c in col])
         polys=[[P(c*denominator) for c in col] for col in columns+[rhs]]
         height=1+max(c.degree() for col in polys for c in col)
@@ -132,12 +139,14 @@ def run(max_degree=12):
             continue
         R1=vector(F,7)
         for c,(j,h) in zip(solution,specs):R1[j]+=c*(u**h-u**-h)
-        assert operator*(Z*R1)==rhs
+        adjustment=sum((c*col for c,col in zip(solution[len(specs):],corrections)),vector(F,7))
+        assert operator*(Z*R1)+adjustment==rhs
         break
     result={'schema':'six-three-fixed-Green-first-jet-v1','task':task,
             'candidate_sha256':digest(candidate),'classical_sha256':digest(classical),
             'source_sha256':source,'modulus':'(t+1)^2','diagram_jet':saved,
             'first_jet_current_found':solution is not None,
+            'left_factor_first_derivative_adjustment_allowed':adjust_factor,
             'searched_support':[classical['degree'],degree],
             'generic_quantum_peripheral_membership_proved':False,
             'actual_C_annihilation_proved':False,'elapsed_seconds':time.time()-started}
@@ -146,9 +155,17 @@ def run(max_degree=12):
                        'scaled_current':'S=(z-q^(d+1)s-q^(-d-1)/s)*(R0+(t+1)R1)',
                        'exact_interior_identity_mod_t_plus_one_squared':True,
                        'finite_support_boundary_certificate_checked':False})
+        if adjust_factor:
+            result['left_factor_first_derivative_adjustment']=list(map(str,solution[len(specs):]))
     store.put(task,'result',0,result)
     print('SAVED',immutable_export('six_three_Green_first_jet',result),flush=True)
     return result
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--adjust-factor',action='store_true')
+    parser.add_argument('--max-degree',type=int,default=12)
+    args=parser.parse_args()
+    run(args.max_degree,args.adjust_factor)
