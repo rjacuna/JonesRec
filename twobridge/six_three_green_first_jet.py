@@ -54,7 +54,37 @@ def longitude_jet():
     return U0,U1,int(framing)
 
 
-def run(max_degree=12, adjust_factor=False):
+def rational_specialization_certificate(operator, rhs, Z):
+    """Prove a Laurent obstruction by exact rational solving at s=2.
+
+    Invertibility over Q(u) implies the generic unique solution is regular
+    in s at 2 (over Q(u)). If that solution were Laurent in u over Q(s),
+    all its finitely many coefficients would consequently be regular at
+    s=2, so its specialization would be Laurent as well.
+    """
+    P=PolynomialRing(QQ,'u'); u=P.gen(); F=P.fraction_field()
+    def specialize(c):
+        def poly(p):return sum(F(a(s=2))*u**j for j,a in p.dict().items())
+        return poly(c.numerator())/poly(c.denominator())
+    A=(Z*operator).apply_map(specialize); b=rhs.apply_map(specialize)
+    print('solving exact rational first-jet current at s=2',flush=True)
+    determinant=A.det()
+    assert determinant
+    r=A.solve_right(b)
+    assert A*r==b
+    poles=[{'coordinate':i,'denominator':str(c.denominator())}
+           for i,c in enumerate(r) if len(c.denominator().dict())>1]
+    print('exact rational diagnosis; non-Laurent coordinates',len(poles),flush=True)
+    return {'s':2,'determinant':str(determinant),'R1':list(map(str,r)),
+            'specialized_matrix':[[str(c) for c in row] for row in A.rows()],
+            'specialized_target':list(map(str,b)),
+            'exact_linear_identity':True,'unique_rational_solution':True,
+            'nonmonomial_denominators':poles,
+            'no_Laurent_current_first_derivative_at_any_support':bool(poles),
+            'scope':'currents S=Z_d R with R Laurent in u, regular at t=-1, and the fixed classical current; this is not nonmembership in an unrestricted peripheral ideal'}
+
+
+def run(max_degree=12, adjust_factor=False, diagnose=False):
     started=time.time(); store=Store(DEFAULT_DB)
     source=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     classical_path=ROOT/'aj/data/six_three_classical_green_73c52db962847de5.json'
@@ -63,7 +93,8 @@ def run(max_degree=12, adjust_factor=False):
     candidate=json.loads(candidate_path.read_text())
     task=digest({'schema':'six-three-fixed-Green-first-jet-v1','source':source,
                  'classical':digest(classical),'candidate':digest(candidate),
-                 'max_degree':max_degree, 'adjust_factor':adjust_factor})
+                 'max_degree':max_degree, 'adjust_factor':adjust_factor,
+                 'rational_diagnosis':diagnose})
     old=store.get(task,'result',0)
     if old is not None:
         print('REUSED',task,flush=True); return old
@@ -157,6 +188,8 @@ def run(max_degree=12, adjust_factor=False):
                        'finite_support_boundary_certificate_checked':False})
         if adjust_factor:
             result['left_factor_first_derivative_adjustment']=list(map(str,solution[len(specs):]))
+    elif diagnose and not adjust_factor:
+        result['rational_specialization_certificate']=rational_specialization_certificate(operator,rhs,Z)
     store.put(task,'result',0,result)
     print('SAVED',immutable_export('six_three_Green_first_jet',result),flush=True)
     return result
@@ -167,5 +200,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--adjust-factor',action='store_true')
     parser.add_argument('--max-degree',type=int,default=12)
+    parser.add_argument('--rational-diagnosis',action='store_true')
     args=parser.parse_args()
-    run(args.max_degree,args.adjust_factor)
+    run(args.max_degree,args.adjust_factor,args.rational_diagnosis)

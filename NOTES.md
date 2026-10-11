@@ -2021,3 +2021,84 @@ and its boundary verification remain unconstructed. The order-six candidate,
 its exact universal multiplier, the classical support-eight current, and
 the diagonal-core evaluator now provide specific inputs for that search.
 Neither actual C nor actual Jones annihilation is claimed yet.
+
+### 6_3: the proposed quantum multiplier fails the Laurent Green lift test
+
+The request to prove peripheral membership of the explicit order-six
+candidate was tested against the actual quantum diagrams. All six existing
+long-running jobs were left running. No old stopped frontier was restarted.
+
+`six_three_green_first_jet.py` computes the longitude matrix modulo
+`(t+1)^2` from the nonabelian trace-word diagram evaluator, including the
+surface framing and independently computed slide jets. Parallel-core
+first-derivative identities produce the other columns at this order only;
+this is not a replacement for their untruncated quantum evaluations.
+The classical matrix agrees with the previously independently reconstructed
+classical U. The first quantum derivative of the empty column agrees with
+the independently reconstructed GENERIC quantum empty column. Direct
+two-core longitude and slide evaluations also check the parallel-core
+formula. Generic kernel-ratio differentiation independently checks the
+forward/backward ratios and the meridian shift term.
+
+For h=t+1, q=1+4h and v=1+2h, multiply the Green identity by v-v^-1.
+Write its scaled current as S=Z_d R, with
+Z_d=u+u^-1-q^(d+1)s-q^(-d-1)/s and d=6. The classical current R0 is the
+stored classical monic-factor current multiplied by (s-s^-1)^2, matching
+the RAW multiplier Rraw rather than its monic normalization. The verified
+zeroth-order identity fixes R0. Let
+
+    D = (kappa_minus_0+kappa_plus_0) I - U0,
+    Z0 = u+u^-1-s-s^-1,
+    Z1 = -4(d+1)(s-s^-1).
+
+The unknown first derivative R1 must satisfy the explicit linear equation
+
+    Z0 D R1 = T1 e0 - D Z1 R0
+              - (kappa_minus_1+kappa_plus_1) Z0 R0
+              - 4u(kappa_plus_0-kappa_minus_0) d_u(Z0 R0)
+              + U1 Z0 R0.
+
+Here T1 is the exact derivative of
+(u-u^-1) sum_i P_i prod_(j=i+1)^d
+(u+u^-1-q^(j+1)s-q^(-j-1)/s), with P=Rraw*Hstored. No annihilation flag,
+Jones residual propagation, or sampled Jones values enter this equation.
+
+The odd Laurent ansatz for R1 fails EXACTLY over Q(s) at supports 8 through
+12. Receipt: `six_three_Green_first_jet_12648925fc019a03.json`.
+Allowing arbitrary first-order corrections over Q(s) to the constant and
+E coefficients of the LEFT order-two multiplier, fixing its leading
+coefficient, also fails at supports 8 through 12. That second search is
+bounded, not an unrestricted nonexistence result. Receipt:
+`six_three_Green_first_jet_474601a158f33404.json`.
+
+For the FIXED candidate, a stronger exact diagnostic avoids any support
+cutoff. Specialize s=2 in the displayed linear equation and solve its 7x7
+system over Q(u). The matrix has nonzero determinant and the unique
+solution has nonmonomial reduced denominators in ALL SEVEN coordinates.
+They contain u-1, u+1 and the reciprocal degree-eight factor
+
+    u^8-10u^7+(167/4)u^6-(375/4)u^5+(985/8)u^4
+       -(375/4)u^3+(167/4)u^2-10u+1.
+
+Since the matrix is invertible at s=2 over Q(u), the generic unique
+rational solution is regular in s there. If it were a finite Laurent
+polynomial in u over Q(s), each of its coefficients would be regular at
+s=2 and its specialization would be Laurent too. Thus NO increase of
+Laurent support can repair this first derivative for the fixed candidate.
+The self-contained receipt stores the specialized matrix, target, unique
+solution and determinant:
+`six_three_Green_first_jet_1d76b100efe2163f.json`. Its predecessor
+`six_three_Green_first_jet_e52bc7d696683bd7.json` is retained unchanged.
+Exact replay verifies the linear identity, invertibility, all seven
+denominators, and rejection of a corrupted current. Command:
+
+    sage -python twobridge/test_six_three_green_first_jet.py \
+      aj/data/six_three_Green_first_jet_1d76b100efe2163f.json
+
+This is an obstruction to a REGULAR LAURENT GREEN CURRENT of the proposed
+form. It does NOT prove nonmembership in an unrestricted peripheral ideal,
+does not exclude rational-meridian currents or other certificates, and
+does not disprove annihilation of actual C. It does show that the earlier
+universal Newton multiplier identity and classical Green certificate do
+not supply the missing quantum Laurent current for this fixed candidate.
+Peripheral membership and actual all-index C/J annihilation remain unproved.
