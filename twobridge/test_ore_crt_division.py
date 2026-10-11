@@ -1,0 +1,43 @@
+"""Meaningful checks of symbolic-q division, resumability and CRT lifting."""
+from sage.all import QQ,GF,PolynomialRing
+from ore_crt_division import (parse_integer_fraction,product,divide,pack,unpack,
+                              encode,lift_fraction,decode_qq,ratrec)
+
+
+def run():
+    field=PolynomialRing(QQ,names=('q','x')).fraction_field();q,x=map(field,field.ring().gens())
+    value=(17*q**3*x**2-q*x+3)/(q**2+x+1)
+    assert parse_integer_fraction(str(value),field)==value
+    for bad in ('__import__("os")','q^(-1)','q**2','1/(q-q)'):
+        try:parse_integer_fraction(bad,field)
+        except (ValueError,TypeError):pass
+        else:raise AssertionError('unsafe or unsupported syntax accepted')
+    A=[x+1,field(1)];R=[q*x,1/(x+q),field(1)];P=product(R,A)
+    assert product(R,A)!=product(A,R)
+    expected,rem=divide(P,A);assert expected==R and not any(rem)
+    interrupted=[]
+    def save(i,state):
+        interrupted.append(unpack(pack(state)))
+        raise InterruptedError('complete layer saved')
+    try:divide(P,A,save=save)
+    except InterruptedError:pass
+    else:raise AssertionError('interruption missing')
+    resumed,rem=divide(P,A,load=lambda:interrupted[-1]);assert resumed==R and not any(rem)
+    corrupted=list(P);corrupted[0]+=1
+    recovered,remainder=divide(corrupted,A);assert recovered==R and remainder==[field(1)]
+    primes=[101,103,107];images=[]
+    for p in primes:
+        k=PolynomialRing(GF(p),names=('q','x')).fraction_field()
+        images.append(encode(parse_integer_fraction(str(value),k)))
+    candidate=lift_fraction(images,primes);assert candidate['candidate_only']
+    assert decode_qq(candidate,field)==value
+    assert ratrec(36,105) is None
+    for image in images:assert unpack(pack(image))==image
+    bad=list(images);bad[1]=[bad[1][0],[[0,3,1]]]
+    try:lift_fraction(bad,primes)
+    except ValueError:pass
+    else:raise AssertionError('incompatible denominator profile accepted')
+    print('PASS symbolic-q Ore shifts; complete checkpoint replay; nonzero remainder; CRT/Wang; unsafe parser inputs; exceptional profiles')
+
+
+if __name__=='__main__':run()
