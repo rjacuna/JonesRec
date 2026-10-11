@@ -1883,3 +1883,83 @@ Three independently completed Q(A) dual pairings agree exactly before and
 after the isotopies. Receipts: six_three_morse_search_13fb64878ac01c43.json
 and six_three_morse_search_b10ea598830b2354.json. This modest simplification
 does not solve the fusion-width bottleneck or supply PChat unboiling.
+
+### Four-object diagonal-core compression (same session)
+
+There is a stronger replacement for carrying a j-colored y-core through
+the entire peripheral tangle. At physical height z=1/2, the 6_3 longitude
+meets the interior of the core in just two fundamental strands, together
+with the two puncture objects. Every other slice point lies near y=0 or
+y=2, outside the core's strip 1/4<y<7/4. The horizontal shear
+x'=x+10(y-1) fixes the punctures and puts the four enclosed objects in one
+consecutive block. Linear straightening of the sheared rectangular core
+avoids every slice point; compile_morse records the exact rational checks.
+
+Recouple that four-object block to its total channel d by three F moves.
+The j-colored annular core then acts by
+
+    S_j(lambda_d),  lambda_d=-(A^(2d+2)+A^(-2d-2)).
+
+Undo the F moves. Inserting w^d instead of that eigenvalue during ONE
+contraction produces a moment polynomial sum_d W_d*w^d. Consequently
+
+    pairing(U S_j(y)) = sum_d W_d S_j(lambda_d)
+
+for all j. For a prospective peripheral certificate, the needed weighted
+COLUMN COMBINATION is evaluated as
+
+    sum_j c_j pairing(U S_j(y))
+      = sum_d W_d (sum_j c_j S_j(lambda_d)).
+
+The meridian-dependent coefficients c_j are outside the peripheral action;
+this formula does NOT identify U(sum_j c_j S_j(y)) with that column
+combination. If stored-H unboiling finds weights annihilating some channels,
+they can be discarded before undoing the F moves. The fixed-H quantum
+certificate weights have not yet been found.
+
+Implementation: fusion_block_loop.py and six_three_core_moments.py.
+All mixed-color basis vectors in four test families pass exact forward /
+inverse F checks. Polynomial moments agree with direct weighted F action.
+An independently evaluated explicit COLOR-TWO core at punctures (0,0,0)
+agrees with the diagonal-core answer. At points (a,b)=(0,0),(1,0),(1,1),(2,1),
+the resulting color-zero answer agrees with the independently computed
+generic U-on-empty polynomial, and color one agrees with the old explicit
+colored-core contraction. These are exact Q(A) identities at dual pairing
+points, not finite-color tests of a Jones recurrence.
+
+Measured times for ALL SEVEN colored insertions in one contraction:
+(0,0):4.26s; (1,0):25.26s; (1,1):71.68s; (2,1):212.75s.
+The previous explicit COLOR-ONE contraction alone took approximately
+53.10s at (1,0) and 118.69s at (1,1), from consecutive immutable pairing
+completion timestamps. Different concurrent load is a timing limitation.
+The new moment diagram has 236 events and peak 20 objects, versus 320
+events / 22 objects previously. A larger exact comparison at (4,3) remains
+running. Its completed reference color-one calculation took 840.90s.
+Receipts: six_three_core_moments_b351cee37afe7ce7.json,
+b9696d3518e5bfc5.json, 12b0159f1d183616.json, 2177891868b458bd.json.
+
+The same certified four-object construction compiles for the stored 8_11
+presentation b(27,17): 486 events, peak 24 objects, enclosed indices
+[10,11,12,13]. No 8_11 quantum moment contraction or peripheral certificate
+is claimed from that compilation alone. The construction provides a
+concrete compressed evaluator for the H-guided weighted insertion; it has
+not yet constructed PChat or established actual C/J annihilation.
+
+The original running 6_3 fusion job is preserved. Its three exact source
+files were recovered from Git by their recorded SHA256 values and pinned
+under out/skein_sources/5a3f927418137b6a84074b33d1da640c0310fde8e8ca6d694aaf55b6d9b492bb.
+This prevents the new optional loop marker from invalidating checkpoint
+resumption. To resume that original task, run its pinned
+six_three_fused_slide.py with PYTHONPATH pointing to the repo's twobridge
+directory and the same side/color options; do not recompile its input with
+the newer source hashes.
+
+The supported-prime division workers have completed descending steps 27
+and 26 (first prime also step 25). Streaming two primes reconstructs the
+unit leading quotient coefficient, but the next coefficient reports MORE
+PRIMES. A third supported-prime worker, p=536870869, is running under task
+804295ecadf5f73b2d6d9580d11822e8b85ba7bd921982e778f1a34815fa5baa.
+The coordinator now includes all three tasks; active log:
+out/eight_eleven_crt_race_three_primes.log. The generic run still has not
+stored its homogenized operator, and neither race participant has yet
+completed generic factorization.
