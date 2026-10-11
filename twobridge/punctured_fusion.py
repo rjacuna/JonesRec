@@ -45,7 +45,7 @@ def certify_perturbation(original,perturbed,height_shear,horizontal_shear=F(0),h
     return {'displacement_L1_bound':str(bound),'close_pairs_checked':tested,'certified':True}
 
 
-def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),height_y_shear=F(0)):
+def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),height_y_shear=F(0),loop_slice=None):
     """Exact rational Morse diagram in projection (x,z), with y as height."""
     eps=F(1,10**17);points=[];segments={};events=[];writhes=[];serial=0
     for component,curve in enumerate(curves):
@@ -84,12 +84,35 @@ def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),he
             z=cross[1];xe,ye=coordinates(e,z);xf,yf=coordinates(f,z)
             if ye==yf:raise ValueError('non-generic overcrossing')
             events.append((z,'crossing',e,f,e if ye>yf else f))
+    if loop_slice is not None:
+        if height_shear or height_y_shear:raise ValueError('loop slice requires unchanged physical height')
+        events.append((F(loop_slice),'block_loop',None,None,None))
     events.sort(key=lambda event:event[0])
     if len({event[0] for event in events})!=len(events):raise ValueError('coincident Morse events')
-    active=[(-1,0),(-2,0)];instructions=[];writhes=[0]*len(points);peak=2
+    active=[(-1,0),(-2,0)];instructions=[];writhes=[0]*len(points);peak=2;loop_certificate=None
     for n,event in enumerate(events):
         z,kind,e,f,data=event
-        if kind=='cup':
+        if kind=='block_loop':
+            coords=[coordinates(edge,z) for edge in active]
+            selected=[i for i,(xx,yy) in enumerate(coords)
+                      if F(1,4)<yy<F(7,4) and
+                      F(1,4)<xx-horizontal_shear*(yy-1)<F(23,4)]
+            straight=[i for i,(xx,yy) in enumerate(coords)
+                      if F(1,4)<yy<F(7,4) and F(1,4)<xx<F(23,4)]
+            if selected!=straight or selected!=list(range(min(selected),max(selected)+1)):
+                raise ValueError('core loop is not a certified contiguous block')
+            # Each point remains strictly on the same side of both moving
+            # vertical edges during linear straightening of the sheared core.
+            for i,(xx,yy) in enumerate(coords):
+                if not F(1,4)<yy<F(7,4):continue
+                before=xx-horizontal_shear*(yy-1)
+                if i not in selected and not (max(xx,before)<F(1,4) or min(xx,before)>F(23,4)):
+                    raise ValueError('straightening would cross a strand')
+            instructions.append(['block_loop',min(selected),len(selected)])
+            loop_certificate={'slice':str(z),'contiguous_indices':selected,
+                              'slice_points':[[str(xx),str(yy)] for xx,yy in coords],
+                              'linear_straightening_avoids_every_strand':True}
+        elif kind=='cup':
             p=sum(coordinates(edge,z)[0]<data for edge in active)
             above=(z+events[n+1][0])/2 if n+1<len(events) else z+1
             pair=sorted((e,f),key=lambda edge:coordinates(edge,above)[0])
@@ -112,10 +135,12 @@ def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),he
                 writhes[e[0]]+=sign*direction(e)*direction(f)
         peak=max(peak,len(active))
     if active!=[(-1,0),(-2,0)]:raise ValueError('puncture endpoints permuted')
-    return {'instructions':instructions,'writhes':writhes,'peak_objects':peak,
+    result={'instructions':instructions,'writhes':writhes,'peak_objects':peak,
             'perturbation':str(eps),'height_shear':str(height_shear),
             'horizontal_shear':str(horizontal_shear),'height_y_shear':str(height_y_shear),'perturbation_certificate':certificate,
             'geometric_perturbation_certified':certificate['certified']}
+    if loop_certificate is not None:result['block_loop_certificate']=loop_certificate
+    return result
 
 
 def evaluate(diagram,colors,a,b,c,store=None,task=None,max_states=100000):
