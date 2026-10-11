@@ -243,7 +243,7 @@ def decode_poly(record):
     return P({tuple(row[:3]):R(row[3]) for row in record})
 
 
-def evaluate(curves,colors,progress=False,store=None,task=None):
+def evaluate(curves,colors,progress=False,store=None,task=None,max_states=None):
     """Return the full formal relative polynomial in Q(A)[x,xprime,y]."""
     edges,loops=G.from_curves(curves)
     metadata,loopcolors=component_metadata(curves,colors)
@@ -287,9 +287,11 @@ def evaluate(curves,colors,progress=False,store=None,task=None):
                     scalar*=mon[abs(u),abs(w)]
                 new[target]=new.get(target,P(0))+value*scalar
         states={k:v for k,v in new.items() if v};done.add(v);peak=max(peak,len(states))
-        if store is not None and ((index+1)%5==0 or index+1==len(order)):
+        if store is not None and ((index+1)%5==0 or index+1==len(order) or (max_states is not None and len(states)>max_states)):
             store.put(task,'frontier',index+1,{'layer':index+1,'peak':peak,
                       'states':[[key,encode_poly(value)] for key,value in sorted(states.items())]})
+        if max_states is not None and len(states)>max_states:
+            raise RuntimeError('formal fusion state guard; complete frontier saved')
         if progress and (index%5==0 or index+1==len(order)):
             print('formal fusion layer',index+1,'/',len(order),'states',len(states),flush=True)
     answer=states.get((),P(0))
