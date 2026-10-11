@@ -55,6 +55,9 @@ def unpack(value):
 
 
 def encode(c):
+    # Canonical polynomial representatives are essential for coefficient CRT.
+    # Fail loudly if the backend cannot reduce, rather than serializing a/a.
+    c.reduce()
     numerator,denominator=c.numerator(),c.denominator()
     scale=denominator.leading_coefficient();numerator/=scale;denominator/=scale
     return [[[int(i),int(j),int(v)] for (i,j),v in sorted(p.dict().items())]

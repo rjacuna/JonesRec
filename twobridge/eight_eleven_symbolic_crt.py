@@ -20,6 +20,8 @@ PARENT='597a24279642dbfc29ddf7eb905dd99e864b8c9c47215e6605703d618451d20d'
 
 def worker(prime,inhomogeneous_first=False,reuse=None):
     if not is_prime(prime):raise ValueError('modulus is not prime')
+    if prime>2**29:
+        raise ValueError('Sage multivariate polynomial GCD requires prime <= 2^29; larger primes silently leave fraction arithmetic unreduced')
     started=time.time();store=Store(DEFAULT_DB);stored=read('A')
     check=store.get(PARENT,'check','adjoint')
     if not check or not check['generic_q']:raise ValueError('generic adjoint is not certified')

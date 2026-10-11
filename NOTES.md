@@ -1842,3 +1842,44 @@ The new fused U*y computation (task 5a3f927418137b6a84074b33d1da640c0310fde8e8ca
 continues with immutable frontier checkpoints. It has completed pairings
 through node 4:1 (peak 445833 fusion states). It is not a completed PChat.
 The old stopped TL computation was not restarted.
+
+The first symbolic-q prime choices exposed a backend limitation: Sage's
+multivariate polynomial GCD over GF(p) is not implemented for p>2^29.
+Ordinary fraction arithmetic catches this and can silently retain a/a
+instead of 1. Consequently those 31-bit tasks are retained as historical
+attempts, not canonical CRT images. They were stopped without touching the
+generic job. The worker now rejects unsupported primes before doing work,
+and serialization explicitly reduces fractions or fails. This restriction
+is specific to this multivariate backend; it does not invalidate the earlier
+univariate F_p(x) computations at q=2 or q=3.
+
+A separate profiling improvement transports Ore shifts by the monomial map
+(i,b)->(i+j*b,b), clearing a common q-power, instead of using Singular's
+general polynomial-substitution routine. Replaying and shifting all 41
+previously stored images took about nine seconds instead of about twelve
+minutes. Positive and negative shifts and inverse transport were checked.
+
+The supported-prime symbolic workers are now:
+536870909: 67c5d5c72f838a15326cb99ce8ab69f49d8cd521ab50af8965a5c86ce4031bf5;
+536870879: fb1fc2e3167d25e0bc167790fcdb129fd4b38007ff813d3bb7d7dee23e041b9b.
+Logs: out/eight_eleven_symbolic_q_536870909.log and
+out/eight_eleven_symbolic_q_536870879.log. The active coordinator log is
+out/eight_eleven_crt_race_supported.log. It can stream final quotient
+coefficients R_j, j>0, from completed inhomogeneous division steps:
+
+    R_j=(sigma(R0_(j-1))-h*R0_j)/sigma(D_40).
+
+R_0 waits for the final remainder. A separate streaming task records those
+images and does not claim a verified result until its source worker has
+checked the whole identity. A synthetic order-13/nonzero-remainder example
+checks every descending suffix against the complete quotient, immutable
+replay, and the final certificate requirement.
+
+For the peripheral tangle, twenty-one certified projection candidates did
+not reduce the peak number of open objects below 22. Exact triangle-removal
+isotopies respecting the punctures and seven basis collars reduced the
+selected diagram from 320 to 305 Morse events, but still left peak width 22.
+Three independently completed Q(A) dual pairings agree exactly before and
+after the isotopies. Receipts: six_three_morse_search_13fb64878ac01c43.json
+and six_three_morse_search_b10ea598830b2354.json. This modest simplification
+does not solve the fusion-width bottleneck or supply PChat unboiling.

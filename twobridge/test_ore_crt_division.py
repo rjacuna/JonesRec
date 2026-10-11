@@ -47,6 +47,10 @@ def run():
     candidate=lift_fraction(images,primes);assert candidate['candidate_only']
     assert decode_qq(candidate,field)==value
     assert ratrec(36,105) is None
+    from eight_eleven_symbolic_crt import worker
+    try:worker(2147483647)
+    except ValueError as error:assert '2^29' in str(error)
+    else:raise AssertionError('unsupported modular GCD characteristic accepted')
     for image in images:assert unpack(pack(image))==image
     bad=list(images);bad[1]=[bad[1][0],[[0,3,1]]]
     try:lift_fraction(bad,primes)
