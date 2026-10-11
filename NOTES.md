@@ -1540,3 +1540,42 @@ verification take about 14 seconds, including seven independent initial Jones
 evaluations. test_six_three_unboil.py guards the H-only construction, forbids
 geometric reads, rejects adjoint/endpoint/operator/stored-A corruption, checks
 immutable replay, and requires the actual-annihilation flags to remain false.
+
+### 13.8 User clarification: unboiling must recover the peripheral witness
+
+The user clarified the intended target after Section 13.7: use stored H to guide
+construction of the actual peripheral-derived cyclotomic certificate PChat,
+not only transport H through the abstract Habiro kernel. The descriptions
+"unboiling is complete" above refer only to the operator/kernel calculation and
+DO NOT mean the requested geometric reconstruction is complete. That task is
+still open for 6_3. The equivalence of the two stored annihilation assertions
+remains valid, but is not a peripheral certificate for either assertion.
+
+The required witness must come from the actual skein presentation. One route is
+an H-guided rational intertwiner in the full geometric trace system, with the
+zero-extension, regularity and independent initial-vector checks. If the result
+is an explicit peripheral-derived PChat=R*H, the peripheral argument gives
+R*(H*C_actual)=0. We must additionally certify cancellation on that actual
+residual (e.g. regular monic R and sufficiently many zero initial residuals).
+There is no implication H*C_actual=0 from divisibility alone.
+
+A fresh audit of the available 6_3 geometric data found U:0 of y-degree 12 and
+five independently completed slide rows, with leading degrees 7,...,11. Their
+leading coefficients are -t^59,-t^75,-t^91,-t^107,-t^123. The coefficient of y^12
+in raw U:0 is -t^167+t^163. These are all units over the generic field Q(t),
+although the last is not a unit in a regular ring at t=-1.
+
+After replacing meridian-polynomial coefficients by Newton operators, the five
+slide rows have unit pivots at auxiliary coordinates 7,...,11. The U-on-empty
+trace equation has a sixth unit pivot at coordinate 12; the framing correction
+is a nonzero t-only scalar and preserves this conclusion. Thus THESE SIX
+GENERIC RELATIONS present a free left Ore module on coordinates 0,...,6.
+Consequently no nonzero scalar Ore operator on coordinate zero can lie in their
+left row span. This is an exact limitation of the currently cached subset,
+not a nonexistence theorem for the full peripheral certificate and not an
+exhaustive search over diagrams. Boundaries also remain separate.
+
+The audit is reproducible in six_three_partial_geometry.py. H is retained as a
+candidate, not installed as a new geometric relation. Missing insertions or an
+alternative geometric presentation must supply new relations. The audit does
+not resume the stopped full frontier contraction and does not compute PChat.
