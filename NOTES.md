@@ -2246,3 +2246,55 @@ At this reporting point the extended full-quantum Green search remains
 active, together with all five original 8_11 jobs and the resumed exact
 6_3 U*y job. The order-12 square remains a certified first-jet seed only;
 generic peripheral membership remains unproved.
+
+### Directly certify the H-unboiled Jones operator on empty for 6_3
+
+The target is the fixed order-12 operator in
+`aj/data/six_three_unboil_8e74e05bc0437ba5.json`, constructed from stored H.
+It must annihilate the actual empty skein under the normalized oriented
+longitude action. A recurrence-defined Jstar is not used as geometric input.
+No equality PChat=H or minimality claim is needed for this membership target.
+
+New `six_three_direct_unboiled.py` performs skew Horner on combined weighted
+S_j(y) insertions and independently computed slide rows. It does not read
+or assemble a longitude matrix. The previous modular U receipt supplies
+ONLY hashes of its geometric moment tasks, never its matrix entries.
+Missing second-slope V moments are computed by `six_three_V_moments.py`.
+The U and V diagrams share their first 60 instructions; the saved layer-40
+U frontier is reused after verifying literal instruction prefix, field,
+puncture labels and all contraction-rule source hashes. This is reuse of
+geometric fusion work, not reuse of a Jones recurrence or color prefix.
+The V curve has odd meridian parity, so divide pairings by the meridian
+trace before reconstructing a polynomial in x^2,y, then restore that trace.
+Normalizations are q=t^-4 and the unboiled operator variable x=M^2 (no
+extra q^-1, which applies only to the stored-A database convention).
+
+`six_three_exact_direct.py` separately runs the same prescribed-expression
+reduction over Q(t,M), evaluating only requested colored kernels with local
+6j/JW fusion and formal relative outputs. Existing exact U0 and slide rows
+are reused. Missing slide insertions are computed independently as colored
+kernels and converted by the triangular annular basis; they are not formed
+by multiplying a quotient relation by y. Every Horner step and kernel is
+stored append-only. The first generic V0 frontier reached its state guard
+and saved its complete frontier. `six_three_exact_V0.py` supplies the same
+uncolored kernel with the existing integer-polynomial contraction engine,
+including Reidemeister simplification. This avoids rational coefficient
+normalization overhead for the uncolored kernel.
+
+The initial generic operator transport was replaced by whole-polynomial
+substitution, reducing all thirteen coefficient transports to 5.02 seconds.
+The old unproductive transport attempt is preserved as task 57724e... with
+an append-only optimization event and source commit 4944976a. The continuing
+exact task is f60061ed983d36beb0b5d0b06367e04f949ebea17419eb33d6c004efef41e8ed.
+The guard change to `relative_fusion.evaluate` preserves a complete frontier
+before stopping and is optional; existing callers retain their behavior.
+
+Tests passed: direct Horner reproduces the independent 4_1 fusion receipt
+and detects coefficient corruption; a guarded generic fusion contraction
+resumes to exactly the unguarded polynomial and statistics. Rational
+substitution tests cover inverse q/x powers and all actual P12 coefficients.
+Logs: `out/six_three_direct_unboiled.log`,
+`out/six_three_exact_direct_bulk.log`, `out/six_three_exact_V0.log`,
+`out/test_six_three_direct_horner.log`, `out/test_relative_fusion_guard.log`.
+No generic 6_3 empty-skein identity or actual-J annihilation has yet been
+claimed. The original six long-running jobs remain untouched.

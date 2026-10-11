@@ -16,15 +16,20 @@ from six_three_fused_slide import annulus_certificate
 from k811_longitude_first_jet import basis,product_jet
 from le_geometry import peripheral,as_curve
 from slide_geometry import slide
-from quantum_longitude import FM,tm,M
+from quantum_longitude import FM,tm,M,TM,KM,Mpoly
 from skein_store import Store,digest
 from trefoil_pipeline import ROOT,DEFAULT_DB
 from figure_eight_pipeline import immutable_export
 
 
 def transport(text):
+    """Substitute whole polynomial dictionaries; normalize only once."""
     f=QX(text)
-    def sub(poly):return sum(FM(c)*tm**(-4*i)*M**(2*j) for (i,j),c in poly.dict().items())
+    def sub(poly):
+        if not poly:return FM(0)
+        maximum=max(i for i,j in poly.dict());by_t={}
+        for (i,j),c in poly.dict().items():by_t.setdefault(4*(maximum-i),{})[2*j]=c
+        return FM(TM({i:KM(Mpoly(row)) for i,row in by_t.items()}))/tm**(4*maximum)
     return sub(f.numerator())/sub(f.denominator())
 
 

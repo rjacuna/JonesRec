@@ -31,9 +31,9 @@ def rational_transport(text,F,A,M):
     return ev(f.numerator())/denominator
 
 
-def direct_horner(coefficients,kernels,rows,A,F,M,store=None,task=None):
+def direct_horner(coefficients,kernels,rows,A,F,M,store=None,task=None,rank=7):
     """Combine weighted colored kernels before reduction; never assemble E."""
-    Y=PolynomialRing(F,'y');y=Y.gen();rank=7;d=len(coefficients)-1
+    Y=PolynomialRing(F,'y');y=Y.gen();d=len(coefficients)-1
     S=[Y(1),y]
     for j in range(2,rank):S.append(y*S[-1]-S[-2])
     def shift(c,power=1):
