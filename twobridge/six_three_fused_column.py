@@ -5,7 +5,7 @@ longitude matrix or a peripheral-derived cyclotomic annihilator.
 """
 import hashlib
 from pathlib import Path
-from sage.all import ZZ
+from sage.all import ZZ,matrix
 from skein_store import Store,digest
 from trefoil_pipeline import DEFAULT_DB,polynomial
 from six_three_trace_inputs import RUN
@@ -29,7 +29,8 @@ def run():
         if row.degree()!=degree:raise ValueError('unexpected slide degree')
         if row.leading_coefficient()!=-t**(59+16*(degree-7)):
             raise ValueError('unexpected slide pivot')
-    raw=read('U',0);reduced=SlideReducer(7,rows).columns([raw])
+    raw=read('U',0);value=SlideReducer(7,rows).reduce(raw)
+    reduced=matrix(K,7,1,[value[i] for i in range(7)])
     framing=product_jet(peripheral(13,5,0)[0],0)[1](x=-2,y=-2)/6
     if framing not in ZZ:raise ValueError('nonintegral framing')
     reduced*=(-K(t)**3)**(-int(framing))

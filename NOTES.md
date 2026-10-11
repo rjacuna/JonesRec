@@ -1625,15 +1625,16 @@ from -9 in the old projection to -8 in the new one. The corresponding peak
 fusion-state counts are 3554,13707,35510. These validate the implementation
 at those pairings; they alone do not reconstruct U or prove PChat.
 
-six_three_fused_slide.py is running full coordinate reconstruction for the
-missing left and right fifth slide insertions. The cut counts are (6,6) and
+six_three_fused_slide.py runs full coordinate reconstruction for the
+missing right fifth slide insertion and an independent recalculation of the
+already completed left fifth slide. The cut counts are (6,6) and
 (7,7), respectively. With color five this requires 78 and 91 pairings.
 The ordinary basis row is recovered from S5=y^5-4*y^3+3*y. The annulus
 between the colored core and the specified parallel basis copies is checked
 to be disjoint from the slide curve. Every pairing and its entire fusion
 frontier is immutable and idempotent; no old stopped frontier is resumed.
-At this entry's creation these rows, the full trace system, and PChat for
-6_3 remain unfinished. Successful coordinate reconstruction must additionally
+At this entry's creation the new fused rows, the full trace system, and PChat
+for 6_3 remain unfinished. Successful coordinate reconstruction must additionally
 cancel all projector/interpolation denominators to integer Laurent coefficients.
 
 ### 13.10 Stored 8_11 H to a left multiple of stored A: ongoing exact run
@@ -1658,3 +1659,42 @@ The independent Q(q,x) run is still computing its coefficients. The finite-field
 identity does not establish the generic identity. Neither this calculation nor
 the cached initial values independently establish actual knot annihilation,
 minimality, a peripheral certificate, or a Lean proof.
+
+### 13.11 Complete fused fifth slides and the 6_3 trace-on-empty column
+
+The exact, indeterminate-A coordinate calculations finished: left fifth
+insertion used 78 pairings in about 1292 seconds; right fifth used 91 pairings
+in about 1851 seconds. All projector and interpolation denominators canceled
+to integer Laurent coefficients. The colored S5 rows have 1091 and 1320 terms;
+conversion to ordinary y^5 gives 1099 and 1329 terms. The left ordinary row
+equals the independently completed TL result in every coefficient. Its old
+immutable binding was preserved. An attempted publication to that occupied
+binding was rejected by the store; the equality check and fused certificate
+were subsequently appended under the new task. The right fifth row fills the
+previously missing binding without resuming its stopped TL frontier.
+
+Receipts: six_three_fused_slide_fbe0a51e80b34c88.json (left),
+six_three_fused_slide_26a307250f422e16.json (right). Their difference has
+y-degree 12 and leading coefficient -t^139, the expected next unit pivot.
+Together with the five earlier independent slide rows it reduces the full
+raw U-on-empty polynomial to seven exact coordinates over Q(t,x), normalized
+for surface framing -9. six_three_fused_column_094b07c713fe4deb.json stores
+this longitude TRACE column. It is not an oriented-longitude matrix, the full
+seven-column trace action, or a cyclotomic peripheral certificate.
+
+The next U*y insertion is being reconstructed from 105 exact dual pairings.
+Its new global-fusion frontier reached 212669 states at node (2,1), layer 68,
+and the 200000-state guard saved the entire frontier before stopping. Resuming
+that NEW task with a 500000-state guard completed the node with peak 251790;
+the old stopped TL frontier remains untouched. The task is
+5a3f927418137b6a84074b33d1da640c0310fde8e8ca6d694aaf55b6d9b492bb.
+A certified triangle-removal simplification relative to both punctures and
+the core reduced 108 polygon vertices to 81, but the maximum Morse boundary
+remained 22 objects; this did not remove the remaining width bottleneck.
+The requested peripheral PChat unboiling for 6_3 remains unproved.
+
+For 8_11, all 41 Laurent-shift coefficients (shifts -16 through 24) are now
+saved over Q(q,x). The complete rational adjoint identity is being checked.
+The generic homogenization and division by stored A are still pending;
+the finite-field factorization from Section 13.10 is the only completed
+8_11 factorization at this milestone.
