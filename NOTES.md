@@ -2321,3 +2321,25 @@ versus 10.64 seconds: a modest gain, so the main run remains unchanged.
 Receipt: `aj/data/six_three_bilinear_moments_edee08423980ff76.json`.
 A separate fresh contraction also verifies that the reused U layer-40
 checkpoint gives all seven V outputs exactly, not just a scalar closure.
+
+The first actual prescribed Horner step is now computed from the 91 completed
+color-zero coordinate nodes and independent slides:
+`aj/data/six_three_direct_first_step_65c0962ab2434ea3.json`.
+It has all seven output coordinates nonzero. Thus the next step genuinely
+requires all seven core colors; direct Horner avoids matrix assembly, but
+for this operator does not avoid those geometric inputs. The fused moment
+contraction computes all seven colors together. No conclusion about the
+final twelve-step residual follows from this intermediate nonzero vector.
+
+The exact V0 frontier progressed to layer 115, 1409912 states and 90570892
+terms, where its 4 GiB guard saved the complete checkpoint and stopped.
+After checking roughly 12.15 GiB baseline process RSS and 9 GiB free plus
+inactive memory, it resumed under a bounded 6 GiB guard. The append-only
+native-task event records the change. Log: `out/six_three_exact_V0_guard6g.log`.
+
+`verify_six_three_direct.py` will independently compute the forward orbit
+E^i empty and sum the literal prescribed coefficients, then compare with
+the producer's reverse Horner result and the independently computed early
+first step. It constructs no matrix and binds its own source and prepared
+geometric inputs. Its waiting consumer starts when the full modular
+receipt appears. Scope remains one finite-field parameter, not all q.
