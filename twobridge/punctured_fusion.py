@@ -12,9 +12,11 @@ from skein2disk import seg_intersection
 from geometry_certificate import d2,sub,dot
 
 
-def certify_perturbation(original,perturbed,height_shear):
+def certify_perturbation(original,perturbed,height_shear,horizontal_shear=F(0),height_y_shear=F(0)):
     """Separation bound for the simultaneous three-dimensional perturbation."""
-    physical=[[(x,y,z-height_shear*x) for x,y,z in p] for p in perturbed]
+    physical=[[(x-horizontal_shear*(y-1),y,
+                z-height_shear*(x-horizontal_shear*(y-1))-height_y_shear*(y-1))
+               for x,y,z in p] for p in perturbed]
     bound=max(sum(abs(F(a)-F(b)) for a,b in zip(v,w))
               for p,pp in zip(original,physical) for v,w in zip(p,pp))
     threshold=4*bound*bound
@@ -43,17 +45,18 @@ def certify_perturbation(original,perturbed,height_shear):
     return {'displacement_L1_bound':str(bound),'close_pairs_checked':tested,'certified':True}
 
 
-def compile_morse(curves,height_shear=F(0),certify=True):
+def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),height_y_shear=F(0)):
     """Exact rational Morse diagram in projection (x,z), with y as height."""
     eps=F(1,10**17);points=[];segments={};events=[];writhes=[];serial=0
     for component,curve in enumerate(curves):
         p=[]
         for i,(x,y,z) in enumerate(curve):
             serial+=1
-            p.append((F(x)+eps*(17*serial+3),F(y),F(z)+height_shear*F(x)+eps*serial**2))
+            p.append((F(x)+horizontal_shear*(F(y)-1)+eps*(17*serial+3),F(y),
+                      F(z)+height_shear*F(x)+height_y_shear*(F(y)-1)+eps*serial**2))
         points.append(p)
         for i,a in enumerate(p):segments[component,i]=(a,p[(i+1)%len(p)])
-    certificate=certify_perturbation(curves,points,height_shear) if certify else {'certified':False}
+    certificate=certify_perturbation(curves,points,height_shear,horizontal_shear,height_y_shear) if certify else {'certified':False}
     # Fixed colors are assigned by evaluate; these are the two removed arcs.
     low=min(v[2] for p in points for v in p)-1;high=max(v[2] for p in points for v in p)+1
     segments[-1,0]=((F(1),F(1),low),(F(1),F(1),high))
@@ -110,7 +113,8 @@ def compile_morse(curves,height_shear=F(0),certify=True):
         peak=max(peak,len(active))
     if active!=[(-1,0),(-2,0)]:raise ValueError('puncture endpoints permuted')
     return {'instructions':instructions,'writhes':writhes,'peak_objects':peak,
-            'perturbation':str(eps),'height_shear':str(height_shear),'perturbation_certificate':certificate,
+            'perturbation':str(eps),'height_shear':str(height_shear),
+            'horizontal_shear':str(horizontal_shear),'height_y_shear':str(height_y_shear),'perturbation_certificate':certificate,
             'geometric_perturbation_certified':certificate['certified']}
 
 

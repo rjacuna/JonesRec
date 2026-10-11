@@ -8,7 +8,7 @@ Every dual pairing and its fusion frontier is immutable and resumable.
 import argparse,hashlib,time
 from fractions import Fraction as F
 from pathlib import Path
-from sage.all import PolynomialRing,ZZ
+from sage.all import PolynomialRing,ZZ,binomial
 from punctured_fusion import compile_morse,evaluate,KL
 from slide_geometry import slide
 from k811_longitude_first_jet import basis,product_jet
@@ -18,6 +18,7 @@ from skein_store import Store,digest
 from trefoil_pipeline import DEFAULT_DB
 from six_three_trace_inputs import RUN
 from figure_eight_pipeline import immutable_export
+from le_geometry import peripheral
 
 
 def cut_bound(p):
@@ -64,7 +65,14 @@ def reconstruct(values,D):
 
 
 def run(name='right',color=5,max_states=200000):
-    started=time.time();store=Store(DEFAULT_DB);p=slide(13,5)[0 if name=='left' else 1]
+    started=time.time();store=Store(DEFAULT_DB)
+    old=store.get(RUN,'reconstruction',f'{name}:{color}')
+    if old is not None:
+        certificate=store.get(old['task'],'certificate',0)
+        if certificate and certificate.get('full_coordinate_reconstruction'):
+            print('REUSED certified coordinates',name,color,old['task'],flush=True)
+            return certificate
+    p=peripheral(13,5,0)[0] if name=='U' else slide(13,5)[0 if name=='left' else 1]
     core=[(*v,F(1,2)) for v in basis(1)[0].v]
     diagram=compile_morse([p,core]);counts=cut_bound(p);D=sum(counts)//2+color
     collar=annulus_certificate(p,color);w=product_jet(p,0)[1](x=-2,y=-2)/6
@@ -107,17 +115,23 @@ def run(name='right',color=5,max_states=200000):
                 v=ZZ(v/constant)
                 if v:raw.append([int(e-exponent),2*i,j,int(v)])
     raw.sort();store.put(task,'colored_result',0,raw)
-    # S5(y)=y^5-4*y^3+3*y, so the cached lower ordinary rows recover y^5.
+    # S_n(y)=sum_k (-1)^k binom(n-k,k)y^(n-2k). Lower
+    # ordinary insertions therefore recover the requested monomial row.
     ordinary=None;dependencies={}
-    if color==5:
+    if color>0:
         terms={tuple(row[:3]):row[3] for row in raw}
-        for j,mult in ((3,4),(1,-3)):
+        for k in range(1,color//2+1):
+            j=color-2*k;mult=int(-(-1)**k*binomial(color-k,k))
             ref=store.get(RUN,'reconstruction',f'{name}:{j}')
             source=store.get(ref['task'],'result',0);dependencies[str(j)]={'task':ref['task'],'sha256':digest(source)}
             for e,i,k,c in source:terms[e,i,k]=terms.get((e,i,k),0)+mult*c
         ordinary=[[*m,c] for m,c in sorted(terms.items()) if c]
         store.put(task,'result',0,ordinary)
-        store.put(RUN,'reconstruction',f'{name}:5',{'task':task})
+        previous=store.get(RUN,'reconstruction',f'{name}:{color}')
+        if previous is not None:
+            if store.get(previous['task'],'result',0)!=ordinary:raise ValueError('independent ordinary row disagrees')
+            store.put(task,'independent_check',0,{'exact_whole_polynomial_equality':True,'reference':previous})
+        else:store.put(RUN,'reconstruction',f'{name}:{color}',{'task':task})
     receipt={'design':design,'task':task,'colored_terms':len(raw),'ordinary_terms':None if ordinary is None else len(ordinary),
              'lower_ordinary_dependencies':dependencies,'full_coordinate_reconstruction':True,
              'actual_C_annihilation_proved':False,'peripheral_PChat_computed':False}
@@ -127,6 +141,6 @@ def run(name='right',color=5,max_states=200000):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--side',choices=['left','right'],default='right')
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--side',choices=['left','right','U'],default='right')
     parser.add_argument('--color',type=int,default=5);parser.add_argument('--max-states',type=int,default=200000)
     args=parser.parse_args();run(args.side,args.color,args.max_states)
