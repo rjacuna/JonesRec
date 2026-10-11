@@ -33,7 +33,7 @@ def run():
         store.put(worker,'inhomogeneous_division',i,pack(state))
         target=stream.refresh(worker)
         assert store.get(target,'result',0) is None
-        for j in range(i+1,29):
+        for j in range(max(1,i),29):
             assert decode(unpack(store.get(target,'quotient',j)),F)==expected[j]
     for j,c in enumerate(expected):store.put(worker,'quotient',j,pack(encode(c)))
     store.put(worker,'result',0,{'remainder_zero':True,'product_verified':True})

@@ -37,7 +37,9 @@ class StreamingQuotients:
             return task
         slots=store.slots(worker_task,'inhomogeneous_division')
         if not slots:return task
-        last=min(map(int,slots));missing=[j for j in range(last+1,29)
+        # With monic A, the leading remainder already gives the NEXT R0
+        # coefficient before the next layer's fourteen subtractions finish.
+        last=min(map(int,slots));missing=[j for j in range(max(1,last),29)
                                         if store.get(task,'quotient',j) is None]
         if not missing:return task
         if worker_task not in self.cache:
@@ -49,7 +51,7 @@ class StreamingQuotients:
         field,h,leading=self.cache[worker_task]
         state=unpack(store.get(worker_task,'inhomogeneous_division',last))
         for j in missing:
-            previous=decode(state['quotient'][j-1],field)
+            previous=decode(state['remainder'][-1] if j==last else state['quotient'][j-1],field)
             current=decode(state['quotient'][j],field) if j<28 else field(0)
             value=(shift(previous,1)-h*current)/leading
             store.put(task,'quotient',j,pack(encode(value)))
