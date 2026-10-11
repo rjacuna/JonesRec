@@ -2102,3 +2102,78 @@ does not disprove annihilation of actual C. It does show that the earlier
 universal Newton multiplier identity and classical Green certificate do
 not supply the missing quantum Laurent current for this fixed candidate.
 Peripheral membership and actual all-index C/J annihilation remain unproved.
+
+### Continuing unboiling: pole clearing and genuine quantum finite-field data
+
+The fixed order-six obstruction does not stop H-guided unboiling. Construct
+P0=Rraw*Hstored and take its ORE square P0^2, of order twelve. Its right
+factor is still the same immutable stored H (revision 382), since
+P0^2=(P0*Rraw)*H. The reciprocal classical multiplier of P0 contains both
+the meridian discriminant and the degree-eight factor found in the rational
+first-derivative denominator. Thus left multiplication, rather than a
+larger Laurent ansatz for the fixed P0, is the appropriate next test.
+
+`six_three_green_pole_clear.py` constructs the Ore square and solves its
+current over Q(s). Dividing odd expressions by u-u^-1 and descending the
+remaining reciprocal Laurent polynomials to z=u+u^-1 reduces the system
+to 182 equations in 105 unknowns. It FOUND and verified an exact first
+quantum derivative of the current, of reciprocal degree 13, for ALL s,u.
+Runtime was 152.75 seconds. Receipt:
+`six_three_Green_pole_clear_6b5957243b2e14de.json`.
+`test_six_three_green_pole_clear.py` replays the complete rational identity,
+rejects a corrupted current, and checks the literal Ore coefficient identity
+P0^2=(P0 Rraw)H against the stored H and immutable candidate inputs.
+This repairs the FIRST-ORDER obstruction; it is not an untruncated proof.
+
+For untruncated quantum data, `six_three_modular_moments.py` specializes the
+KL recoupling rules in its OWN process to GF(1000003), A=2. It uses the same
+certified four-object core diagram and computes all seven insertions together.
+The (a,b)=(4,3) benchmark took 10.68 seconds and agreed with ALL SEVEN
+independent Q(A) pairing values after specialization. The corresponding
+exact run had taken 1238.33 seconds. This is a timing at one parameter,
+not a claim of a generic identity. Each field/parameter/node/source design,
+full frontier, and completion is a distinct immutable task; exact-worker
+globals and checkpoints are unaffected. Projector denominator guards are
+checked explicitly before each contraction.
+
+`six_three_modular_trace.py` is computing the full 190-node triangular grid
+for total degree at most 18, with the smaller certified bound 12+j for
+colored column j. It then converts colored insertions to ordinary ones,
+reduces using the twelve independent left/right slide inputs, and restores
+the longitude surface framing. Task:
+`ccb8d10e4ec92b7f47be1016e38b6c4384b2651abc603d7524f5393f0f1f0dcc`.
+Log: `out/six_three_modular_trace.log`. Whole degree-18 coordinate
+interpolation and the colored/ordinary change of basis pass independent
+synthetic polynomial checks with input corruption rejection. A separate
+whole-empty-column check compares the first 91 geometric nodes with the
+independently computed GENERIC unreduced U-on-empty polynomial.
+
+Two H-guided consumers wait for the complete geometric trace:
+
+* `six_three_modular_green.py` fixes H and solves simultaneously for a LEFT
+  multiplier and a finite-support Green current, using q=A^-4 genuinely
+  different from 1. The whole rational identity is checked over GF(p)(s,u),
+  all scalar denominators are cleared, and both upper support edge zeros
+  are checked. Its coefficient equations descend to z=u+u^-1; defined
+  finite-field rank filters reject only via nonzero augmented minors.
+  The engine recovers and independently replays the known figure-eight
+  quantum Green certificate and rejects a changed operator.
+  Log: `out/six_three_modular_green.log`.
+* `six_three_modular_newton.py` instead seeks a rational embedding into the
+  U-only Newton system with stored H fixed, checks the complete rational s
+  equation, and verifies zero-extension boundaries against independent
+  scalar and ambient initial data. Its boundary checker reproduces the
+  previously certified 5_2 example and rejects corrupted initial data.
+  Log: `out/six_three_modular_newton.log`.
+
+Neither one field value, a Taylor jet, nor a stabilized reconstruction is
+being treated as a generic quantum peripheral certificate. A successful
+modular certificate will still need exact generic reconstruction and
+geometric identity verification before an all-q or actual-C claim.
+
+The five 8_11 jobs were left running. The original 6_3 exact U*y job stopped
+itself at its 500000-state guard, saving node 6:1, layer 70, with 504035
+states. After checking the checkpoint and host memory, it was resumed from
+the PINNED original source under the SAME task with a 600000-state guard.
+The guard change and reason are recorded as an append-only event. New log:
+`out/six_three_fused_U1_guard600k.log`. No old stopped TL task was resumed.
