@@ -2218,3 +2218,22 @@ Its test uses the independent 4_1 quantum geometry and rejects changes to
 each of the operator, left multiplier, and current coefficient lists.
 This verifier does not call the search engine. It does not upgrade a
 finite-field parameter identity to a generic proof.
+
+The full modular geometric U trace completed successfully with all 190
+coordinate nodes, seven columns, and the twelve independent slide rows:
+`aj/data/six_three_modular_complete_trace_ec7fb0c89dcc7b2d.json`, task
+`788559283baf37a21fe419ad3f7108ef5bd8f0d8087529646df02f4af93b64b4`.
+Its entries have maximum z-degree 10. All geometric moments are reused
+without rerunning contractions by the corrected trace reduction.
+
+The first full-quantum Green search found no certificate for left
+multiplier orders 0..8 and reciprocal current basis degrees 0..15
+(search parameter max_degree=16). Receipt:
+`aj/data/six_three_modular_Green_1ce142f9d34b52ce.json`. Each tested family
+was excluded by the defined-specialization augmented-minor criterion;
+this is not an unrestricted nonexistence result. A new immutable search
+extends left order to 16 and the current basis to degree 31, log
+`out/six_three_modular_green_extended.log`. This varies the left multiple
+as well as the current; it does not retry the obstructed fixed candidate
+by merely increasing Laurent support. The rational Newton embedding
+search continues separately.

@@ -1,0 +1,16 @@
+{
+  "actual_C_annihilation_proved": false,
+  "certificate": null,
+  "certificate_found": false,
+  "design": {
+    "max_degree": 16,
+    "max_left_order": 8,
+    "schema": "six-three-modular-fixed-H-Green-v1",
+    "source_sha256": "b79c626f3ec894cfd994fd97a1a457f64cbb72b005f7396320e99bc734abb7b3",
+    "trace_sha256": "ec7fb0c89dcc7b2dd3b1fe48e5ce66997a4fa9073fd5ad976ebf4175fc96dbdf",
+    "trace_task": "788559283baf37a21fe419ad3f7108ef5bd8f0d8087529646df02f4af93b64b4"
+  },
+  "elapsed_seconds": 71.79706001281738,
+  "generic_quantum_peripheral_membership_proved": false,
+  "task": "8e970fe17cc8bfaeece9935b7686e211bada3e094be7d7f05f9241b78bf5553d"
+}
