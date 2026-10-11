@@ -18,7 +18,7 @@ from figure_eight_pipeline import immutable_export
 PARENT='597a24279642dbfc29ddf7eb905dd99e864b8c9c47215e6605703d618451d20d'
 
 
-def worker(prime):
+def worker(prime,inhomogeneous_first=False,reuse=None):
     if not is_prime(prime):raise ValueError('modulus is not prime')
     started=time.time();store=Store(DEFAULT_DB);stored=read('A')
     check=store.get(PARENT,'check','adjoint')
@@ -26,6 +26,7 @@ def worker(prime):
     forcing=store.get(PARENT,'forcing',0)
     if forcing is None:raise ValueError('generic endpoint forcing is not ready')
     design={'schema':'eight-eleven-symbolic-q-division-v1','parent':PARENT,'prime':prime,
+            'strategy':'inhomogeneous-first' if inhomogeneous_first else 'homogenize-first',
             'A_revision':stored['revision'],'A_sha256':digest(stored),'forcing_sha256':digest(forcing),
             'sources':{name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
                        for name in ('eight_eleven_symbolic_crt.py','ore_crt_division.py')}}
@@ -33,6 +34,11 @@ def worker(prime):
     print('TASK',task,'prime',prime,'q and x symbolic',flush=True)
     if store.get(task,'result',0):print('REUSED complete modular division',flush=True);return task
     ring=PolynomialRing(GF(prime),names=('q','x'));field=ring.fraction_field();q,x=map(field,ring.gens())
+    if reuse:
+        previous=store.get(reuse,'input',0)
+        if previous is None or any(previous[k]!=design[k] for k in
+                ('parent','prime','A_sha256','forcing_sha256')):
+            raise ValueError('incompatible cached modular coefficients')
     operator=[]
     saved=store.slots(task,'operator')
     if len(saved)==42:
@@ -41,6 +47,7 @@ def worker(prime):
         coefficients=[]
         for j in range(-16,25):
             old=store.get(task,'inhomogeneous',j)
+            if old is None and reuse:old=store.get(reuse,'inhomogeneous',j)
             if old is not None:c=decode(unpack(old),field)
             else:
                 raw=store.get(PARENT,'coefficient',j)
@@ -50,6 +57,8 @@ def worker(prime):
             print('loaded coefficient',j,'seconds',round(time.time()-started,2),flush=True)
         f=shift(parse_integer_fraction(forcing,field),16)
         if not f:raise ValueError('exceptional prime: forcing vanished')
+        if inhomogeneous_first:
+            return divide_before_homogenizing(store,task,design,coefficients,f,stored,field,started)
         operator=product([-shift(f,1)/f,field(1)],coefficients)
         if not operator[-1]:raise ValueError('exceptional prime: leading P coefficient vanished')
         operator=[c/operator[-1] for c in operator]
@@ -83,6 +92,41 @@ def worker(prime):
     return task
 
 
+def divide_before_homogenizing(store,task,design,D,f,stored,field,started):
+    """D=R0*A+S implies (E-h)D=((E-h)R0+c)A if (E-h)S=c*A.
+
+    ord S<13, so the second check has only fourteen coefficients. Avoid
+    expanding forty-two forcing-weighted coefficients before division.
+    """
+    q,x=map(field,field.ring().gens());A=[]
+    for i in range(stored['order']+1):
+        terms=[(j,e-j,c) for k,j,e,c in stored['coefficients'] if k==i]
+        lo=min(e for j,e,c in terms)
+        A.append(field(field.ring()({(e-lo,j):c for j,e,c in terms}))*q**lo)
+    A=[c/A[-1] for c in A]
+    def load():
+        slots=store.slots(task,'inhomogeneous_division')
+        return None if not slots else unpack(store.get(task,'inhomogeneous_division',min(map(int,slots))))
+    def save(i,state):store.put(task,'inhomogeneous_division',i,pack(state))
+    R0,S=divide(D,A,load,save,lambda i,c:print('inhomogeneous division',i,
+        'seconds',round(time.time()-started,2),flush=True))
+    h=shift(f,1)/f;T=product([-h,field(1)],S);c=T[-1]
+    if T!=[c*a for a in A]:raise ValueError('inhomogeneous remainder did not homogenize to a multiple of A')
+    quotient=product([-h,field(1)],R0);quotient[0]+=c
+    leading=shift(D[-1],1);quotient=[a/leading for a in quotient]
+    for i,a in enumerate(quotient):store.put(task,'quotient',i,pack(encode(a)))
+    check=product(R0,A)
+    for i,a in enumerate(S):check[i]+=a
+    if check!=D:raise ValueError('independent inhomogeneous division product check failed')
+    result={'design':design,'task':task,'P_order':41,'R_order':28,
+            'remainder_zero':True,'product_verified':True,'q_symbolic':True,
+            'inhomogeneous_product_verified':True,'homogenized_remainder_verified':True,
+            'elapsed_seconds':time.time()-started,'generic_factorization_proved':False}
+    store.put(task,'result',0,result)
+    print('SAVED',immutable_export('eight_eleven_symbolic_q_division',result),flush=True)
+    return task
+
+
 def reconstruct(tasks,verify=False):
     store=Store(DEFAULT_DB);designs=[store.get(t,'input',0) for t in tasks]
     if any(d is None or d['schema']!='eight-eleven-symbolic-q-division-v1' for d in designs):
@@ -106,9 +150,6 @@ def reconstruct(tasks,verify=False):
         if any(store.get(t,'result',0) is None for t in tasks):raise ValueError('modular workers incomplete')
         if any(not store.get(t,'result',0)['remainder_zero'] for t in tasks):
             raise ValueError('nonzero modular remainder; reconstruct S as well')
-        generic=store.get(PARENT,'operator',0)
-        if generic is None:raise ValueError('generic P not yet ready for exact product check')
-        P=[parse_integer_fraction(c,EXACT) for c in generic]
         R=[decode_qq(unpack(store.get(task,'candidate',i)),EXACT) for i in range(29)]
         stored=read('A');q,x=map(EXACT,EXACT.ring().gens());A=[]
         if digest(stored)!=designs[0]['A_sha256']:raise ValueError('stored A changed')
@@ -116,7 +157,22 @@ def reconstruct(tasks,verify=False):
             terms=[(j,e-j,c) for k,j,e,c in stored['coefficients'] if k==i];lo=min(e for j,e,c in terms)
             A.append(EXACT(EXACT.ring()({(e-lo,j):c for j,e,c in terms}))*q**lo)
         A=[c/A[-1] for c in A]
-        if product(R,A)!=P:raise ValueError('candidate exact product failed; add primes or reject exceptional images')
+        computed=product(R,A)
+        generic=store.get(PARENT,'operator',0)
+        if generic is not None:
+            P=[parse_integer_fraction(c,EXACT) for c in generic]
+            if computed!=P:raise ValueError('candidate exact product failed; add primes or reject exceptional images')
+        else:
+            # Verify directly from the adjoint coefficients; the CRT route
+            # must not wait for generic P construction to win the race.
+            D=[shift(parse_integer_fraction(store.get(PARENT,'coefficient',j),EXACT),16)
+               for j in range(-16,25)]
+            f=shift(parse_integer_fraction(store.get(PARENT,'forcing',0),EXACT),16)
+            h=shift(f,1)/f;leading=shift(D[-1],1)
+            for i,a in enumerate(computed):
+                target=(shift(D[i-1],1) if i else 0)-(h*D[i] if i<len(D) else 0)
+                if leading*a!=target:raise ValueError('candidate exact adjoint product failed at coefficient %s'%i)
+                print('EXACT product coefficient',i,flush=True)
         result={'task':task,'modular_tasks':tasks,'exact_P_equals_R_A':True,
                 'generic_Ore_division_used':False,'actual_J_annihilation_proved':False,
                 'actual_C_annihilation_proved':False,'geometric_peripheral_certificate':False}
@@ -128,7 +184,8 @@ def reconstruct(tasks,verify=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
     w=sub.add_parser('worker');w.add_argument('--prime',type=int,required=True)
+    w.add_argument('--inhomogeneous-first',action='store_true');w.add_argument('--reuse')
     r=sub.add_parser('reconstruct');r.add_argument('--tasks',nargs='+',required=True);r.add_argument('--verify',action='store_true')
     args=parser.parse_args()
-    if args.command=='worker':worker(args.prime)
+    if args.command=='worker':worker(args.prime,args.inhomogeneous_first,args.reuse)
     else:reconstruct(args.tasks,args.verify)
