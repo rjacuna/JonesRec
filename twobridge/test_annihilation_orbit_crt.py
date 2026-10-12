@@ -12,7 +12,7 @@ from trefoil_pipeline import ROOT,DEFAULT_DB
 def check():
     from certify_stored_annihilation import source_hashes
     records=[json.loads(p.read_text()) for p in (ROOT/'aj/data').glob('stored_A_3_1_geometric_*.json')]
-    original=next(d for d in records if d['design']['sources']==source_hashes())
+    original=next(d for d in records if d['design']['stored_H']['revision']==332)
     parent=original['task'];source=Store(DEFAULT_DB)
     with tempfile.TemporaryDirectory() as directory:
         path=Path(directory)/'crt.sqlite';store=Store(path)

@@ -113,9 +113,11 @@ class ForwardTrace:
     def observe(self,operator):
         row=vector(self.K,self.n);row[0]=1
         result=vector(self.K,self.n)
-        for c in operator:
+        last=len(operator)-1
+        while last>=0 and not operator[last]:last-=1
+        for i,c in enumerate(operator[:last+1]):
             result+=self.K(c)*row
-            row=row.apply_map(self.shift)*self.T
+            if i<last:row=row.apply_map(self.shift)*self.T
         return result
 
     def left_multiple(self,H,store,task,progress=print):

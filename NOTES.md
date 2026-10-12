@@ -2567,3 +2567,66 @@ the algorithm, exact mathematical obligations, input interface, supported
 geometric generation, and current limitations. All source versions are
 committed; saved tasks are content-addressed and append-only. No stopped
 6_3 worker was restarted and the original 8_11 jobs remain running.
+
+### 2026-10-12: reconstruct residual multipliers from saved orbits by CRT
+
+The user pointed out that the saved H-empty orbit allows CRT recovery of R.
+The generic 5_2 field kernel was killed during its dependence solve; all
+rows 0..14 remain immutable. Alternative exact Bareiss workers reuse them.
+An exact basis gauge c_i=t^(2i)c'_i descends every detected orbit monomial
+to u=t^4, with explicit row scale corrections. This is checked from the
+monomials, not presumed.
+
+annihilation_orbit_crt.py solves the dependence over GF(p)(u,s), with both
+variables symbolic, normalizes the last kernel coefficient to 1, verifies
+all coordinates, and persists coefficient images. It uses the existing
+ore_crt_division.py CRT/Wang routines, including reduced monic denominator
+normalization and invertible-denominator checks. Characteristic-zero
+candidates must satisfy the exact descended polynomial identity and the
+original QQ(t,s) orbit identity. A height bound is not needed to ACCEPT
+a candidate that passes those exact identities.
+
+The trefoil CRT regression passed using two primes, including immutable
+reuse, duplicate-prime rejection, and rejection of consistently corrupted
+modular candidates by exact replay. For 5_2 the symbolic field solves
+finished at primes 536870909, 536870879 and 536870849. All fifteen
+coefficient candidates have reconstructed; the exact final replay is
+currently running. No generic 5_2 success is claimed at this entry.
+
+### 2026-10-12: exact 5_2 reconstruction and independent software audit
+
+The three symbolic prime images yielded an exact order-14 residual multiplier
+for 5_2. The original final producer completed and emitted
+stored_A_5_2_geometric_e3e2eee9c59c6654.json, with Jones quotient order 2.
+The user requested an independent computer-science audit against git history,
+CRT development standards, immutable persistence and performance. The audit
+found: exceptional-first-prime poisoning of CRT normalization, ignored built-in
+presentation overrides, pre-verification singleton witness bindings, replay
+using the current preferred operator instead of pinned historical revisions,
+redundant rational-orbit rebuilding, generic known-divisor division despite
+existing symbolic CRT/Wang machinery, an unused terminal observation shift,
+incomplete stage resumption, and incomplete provenance/source bindings.
+
+The fixes introduce polynomial orbit-chain verification (initial observation,
+every semilinear transition, and exact dependence), symbolic CRT/Wang Ore
+division with exact quotient-plus-remainder identity, compatible modular-image
+cohorts, witness-specific task identities and checked bindings, pinned operator
+revision replay, and a conservative full local-source/backend manifest with
+preserved source bytes. Existing historical work is reused only as untrusted
+witness input and checked again. Completed verification stages and modular
+division steps are immutable resumable milestones.
+
+Geometric scope is now explicit: cached diagram kernel identification remains
+an input assumption, while slide reduction and downstream algebra are replayed.
+The upper-endpoint lemma now checks the Newton factorization and center root
+and every required index/pole-separation inequality. These are Sage algebraic
+certificates; no Lean minimality claim is added.
+
+A fresh complete trefoil automatic run passed without stubbing the final
+certifier, including independent replay, an invalid witness followed by a
+separate valid witness, another valid scalar multiple, pinned-revision replay,
+and idempotent restarts. Targeted tests reject corrupted orbit initial rows,
+links and dependence, conflicting presentations, and incorrect endpoint bounds;
+they cover exceptional-first-prime cohorts, nonzero CRT remainders, checkpoints,
+and pinned historical operator loading. The four-knot v2 regression and a
+follow-up independent audit are running at this entry.

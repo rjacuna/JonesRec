@@ -18,11 +18,15 @@ SMALL = {'3_1':([3,1],[1,1,1]), '4_1':([5,3],[1,-2,1,-2]),
          '5_1':([5,1],[1]*5), '5_2':([7,5],[1,1,1,2,-1,2])}
 
 
-def stored_operator(knot,kind,path=None):
+def stored_operator(knot,kind,path=None,revision=None):
     path=Path(path or ROOT/'out/jonesrec_ops.sqlite')
     with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True) as db:
-        row=db.execute('SELECT id,ord,coeffs FROM ops WHERE knot=? AND kind=? '
-                       'ORDER BY valid DESC,ord,terms,id DESC LIMIT 1',(knot,kind)).fetchone()
+        if revision is None:
+            row=db.execute('SELECT id,ord,coeffs FROM ops WHERE knot=? AND kind=? '
+                           'ORDER BY valid DESC,ord,terms,id DESC LIMIT 1',(knot,kind)).fetchone()
+        else:
+            row=db.execute('SELECT id,ord,coeffs FROM ops WHERE knot=? AND kind=? AND id=?',
+                           (knot,kind,int(revision))).fetchone()
     if row is None:raise ValueError('missing stored %s operator for %s'%(kind,knot))
     return {'revision':row[0],'order':row[1],'coefficients':json.loads(row[2])}
 
@@ -99,7 +103,13 @@ def load(knot,presentation=None,braid=None,manifest=None,max_states=100000):
         # Supplied geometry is an input assumption, never a producer proof flag.
         data['geometric_provenance_scope']='supplied trace identification; algebraic certificate relative to this input'
         return data
-    if presentation is None and knot in SMALL:presentation,default_braid=SMALL[knot];braid=braid or default_braid
+    if knot in SMALL:
+        default_presentation,default_braid=SMALL[knot]
+        if presentation is not None and list(presentation)!=default_presentation:
+            raise ValueError('built-in presentation override conflicts with cached geometry')
+        if braid is not None and list(braid)!=default_braid:
+            raise ValueError('built-in braid override conflicts with cached geometry')
+        presentation=list(default_presentation);braid=list(default_braid)
     if presentation is None or braid is None:
         raise ValueError('supply --trace, or --presentation p b and --braid for geometric generation')
     p,b=map(int,presentation)
@@ -140,4 +150,4 @@ def load(knot,presentation=None,braid=None,manifest=None,max_states=100000):
             'presentation':[p,b],'independent_braid':list(braid),'mirror':mirror,
             'U_polynomial_in_z':U,'initial':list(map(str,[delta**i for i in range(len(U))])),
             'q':'t^-4','dependencies':dependencies,
-            'geometric_provenance_scope':'replayed relative skein diagram inputs and independent handedness calibration'}
+            'geometric_provenance_scope':'algebraic certificate relative to cached geometric kernel outputs; slide reduction and handedness replayed, diagram evaluation not independently certified'}

@@ -7,14 +7,15 @@ from verify_stored_annihilation import run as replay
 from skein_store import Store,digest
 from trefoil_pipeline import ROOT,DEFAULT_DB
 from figure_eight_pipeline import immutable_export
+from annihilation_checks import implementation_manifest
 
 
 def regress():
     store=Store(DEFAULT_DB);results=[]
-    verifier=hashlib.sha256(Path(__file__).with_name('verify_stored_annihilation.py').read_bytes()).hexdigest()
+    verifier=digest(implementation_manifest())
     for knot in ('3_1','4_1','5_1','5_2'):
         certificate=run(knot)
-        task=digest({'schema':'stored-A-geometric-independent-replay-v1',
+        task=digest({'schema':'stored-A-geometric-independent-replay-v2',
                      'certificate':digest(certificate),'source':verifier})
         checked=store.get(task,'result',0)
         if checked is None:
@@ -24,7 +25,7 @@ def regress():
             raise ValueError('independent replay did not certify '+knot)
         results.append({'knot':knot,'certificate_sha256':digest(certificate),
                         'replay_sha256':digest(checked),'checks':checked['checks']})
-    result={'schema':'four-knot-stored-A-regression-v1','results':results,
+    result={'schema':'four-knot-stored-A-regression-v2','results':results,
             'all_stored_A_in_Ann_J':True,'all_independent_replays_passed':True,
             'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     task=digest(result);store.put(task,'result',0,result)

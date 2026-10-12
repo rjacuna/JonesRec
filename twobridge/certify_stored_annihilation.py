@@ -21,12 +21,12 @@ from newton_trace_intertwiner import check_uniform_Newton_identity, orbit_nonzer
 from skein_store import Store,digest
 from trefoil_pipeline import ROOT,DEFAULT_DB
 from figure_eight_pipeline import immutable_export
+from annihilation_checks import implementation_manifest,preserve_sources,milestone,orbit_rows,upper_endpoint_certificate
+from annihilation_division_crt import reconstruct_division,exact_product_with_remainder
 
 
 def source_hashes():
-    names=('certify_stored_annihilation.py','annihilation_trace.py','annihilation_inputs.py',
-           'kernel_pole_unboil.py','newton_trace_intertwiner.py')
-    return {n:hashlib.sha256(Path(__file__).with_name(n).read_bytes()).hexdigest() for n in names}
+    return implementation_manifest()
 
 
 def certify_h(trace,stored,store,task,witness=None):
@@ -34,21 +34,32 @@ def certify_h(trace,stored,store,task,witness=None):
     S.verify_transition();check_uniform_Newton_identity()
     H=[sum(S.K(c)*S.q**e*S.s**j for i,j,e,c in stored['coefficients'] if i==b)
        for b in range(stored['order']+1)]
+    old=store.get(task,'H_certificate',0)
+    if old is not None:return S,H,old
     print('TRACE',trace['knot'],'rank',S.r,'degree',S.m,'forward dimension',S.n,flush=True)
+    saved=None
     if witness:
         candidate=json.loads(Path(witness).read_text())
         if candidate['stored_H']!=stored:raise ValueError('left-multiple witness binds a different stored H')
+        store.put(task,'candidate_witness',digest(candidate),candidate)
         R=list(map(S.K,candidate['left_multiplier']))
-        store.put(task,'left_multiple',0,list(map(str,R)))
+        saved=candidate.get('orbit_witness')
+        if saved is None and candidate.get('parent'):
+            saved=[store.get(candidate['parent'],'orbit',j) for j in range(len(R))]
+            if any(r is None for r in saved):saved=None
     else:R=S.left_multiple(H,store,task,lambda s:print(s,flush=True))
     if not R or not R[-1]:raise ValueError('zero multiplier')
+    saved=orbit_rows(S,H,R,store,task,saved)
     P=ore_product(R,H,S.shift,S.K(0))
-    if S.observe(P)!=0:raise ValueError('R H does not kill the trace observation')
-    regularity={'R_leading':S.regular(R[-1],nonzero=True),
-                'H_leading':S.regular(H[-1],nonzero=True),
-                'trace_beta':S.regular(S.beta,nonzero=True)}
-    den={str(c.denominator()):c for c in S.T.list()+R+H}
-    regularity['coefficient_denominators']={name:S.regular(c) for name,c in den.items()}
+    print('PASS polynomial orbit chain and dependence',flush=True)
+    def check_regularity():
+        out={'R_leading':S.regular(R[-1],nonzero=True),
+             'H_leading':S.regular(H[-1],nonzero=True),
+             'trace_beta':S.regular(S.beta,nonzero=True)}
+        den={str(c.denominator()):c for c in S.T.list()+R+H}
+        out['coefficient_denominators']={name:S.regular(c) for name,c in den.items()}
+        return out
+    regularity=milestone(store,task,'H_regularity',{'R':list(map(str,R)),'H':list(map(str,H))},check_regularity)
     d=len(R)-1
     prefix=S.prefix(max(stored['order'],d+stored['order']),store,task)
     residuals=[]
@@ -58,10 +69,11 @@ def certify_h(trace,stored,store,task,witness=None):
         residuals.append(str(residual))
     # Even order-zero R requires its checked nowhere-zero coefficient.
     result={'R':list(map(str,R)),'R_order':d,'R_H':list(map(str,P)),
-            'R_H_observation_zero':True,'regularity':regularity,
+            'R_H_observation_zero':True,'orbit_witness':saved,'regularity':regularity,
             'actual_C_initial_residuals':residuals,'actual_C_initial_residual_range':[0,d-1],
             'stored_H_annihilates_actual_C':True,
             'proof':'The original trace equation implies the verified forward transition. R H kills its observation for every state. Its coefficients are regular and R leading is nowhere zero on k>=0. The required initial residuals were computed from the original trace equation with zero extension, without using H. Forward induction proves H C=0.'}
+    store.put(task,'checked_left_multiple',digest(list(map(str,R))),list(map(str,R)))
     store.put(task,'H_certificate',0,result)
     return S,H,result
 
@@ -125,19 +137,22 @@ def unboil(stored,seeds,store,task):
                 'upper_sum_cutoff':'T=center+positive','smallest_upper_index':'T-d+1=center+m+1',
                 'pole_indices':'center,...,center+m-1','upper_terms_vanish_after_cancellation':True},
             'P_annihilates_actual_J_by_Habiro_transport':True}
+    result['upper_endpoint_checked_lemma']=upper_endpoint_certificate(u.d,u.m,u.positive,u.negative)
     store.put(task,'transport',0,result)
     return K,q,x,operator,result
 
 
-def certify_a(S,stored,K,q,x,P,store,task):
+def certify_a(S,stored,K,q,x,P,store,task,quotient=None):
     shift=lambda c,j=1:K(c)(x=q**j*x)
     # Database A acts on F(n)=J(n+1); x=q^N=q^(n+1).
     A=[sum(K(c)*q**(e-j)*x**j for i,j,e,c in stored['coefficients'] if i==b)
        for b in range(stored['order']+1)]
     unit=A[-1];A=[c/unit for c in A]
-    R,remainder=ore_divide(P,A,shift,K(0))
-    if remainder:raise ValueError('transported P is not a left multiple of stored A')
-    if ore_product(R,A,shift,K(0))!=P:raise ValueError('Ore product replay failed')
+    if quotient is None:R,remainder=reconstruct_division(P,A,store,task)
+    else:R,remainder=list(map(K,quotient)),[]
+    if not R or not R[-1]:raise ValueError('invalid Jones quotient')
+    if any(remainder):raise ValueError('transported P is not a left multiple of stored A')
+    if not exact_product_with_remainder(P,A,R,[]):raise ValueError('Ore product replay failed')
     # Substitute x=q*s to represent all positive colors N=k+1.
     Q=PolynomialRing(QQ,'q').fraction_field();qq=Q.gen();PS=PolynomialRing(Q,'s');ss=PS.gen();F=PS.fraction_field()
     def orbit(c,nonzero=False):
@@ -181,9 +196,11 @@ def certify_a(S,stored,K,q,x,P,store,task):
 def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=100000):
     store=Store(DEFAULT_DB);trace=load(knot,presentation,braid,manifest,max_states)
     H=stored_operator(knot,'C');A=stored_operator(knot,'A')
-    design={'schema':'stored-A-geometric-residual-certificate-v1','knot':knot,
+    design={'schema':'stored-A-geometric-residual-certificate-v2','knot':knot,
             'trace':trace,'stored_H':H,'stored_A':A,'sources':source_hashes()}
+    if witness:design['witness_sha256']=digest(json.loads(Path(witness).read_text()))
     task=digest(design);store.put(task,'input',0,design)
+    preserve_sources(store,task,design['sources'])
     print('CERTIFICATE TASK',knot,task,flush=True)
     old=store.get(task,'result',0)
     if old is not None:
@@ -192,14 +209,20 @@ def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=
     S,HH,hcert=certify_h(trace,H,store,task,witness)
     Q=PolynomialRing(QQ,'q').fraction_field()
     seeds=[to_q(v[0],S,Q) for v in S.prefix(H['order'],store,task)]
-    K,q,x,P,transport=unboil(H,seeds,store,task)
-    acert=certify_a(S,A,K,q,x,P,store,task)
+    transport=store.get(task,'transport',0)
+    if transport is None:K,q,x,P,transport=unboil(H,seeds,store,task)
+    else:
+        B=PolynomialRing(QQ,names=('q','x'));K=B.fraction_field();q,x=map(K,B.gens())
+        P=list(map(K,transport['operator']))
+    acert=store.get(task,'A_certificate',0)
+    if acert is None:acert=certify_a(S,A,K,q,x,P,store,task)
     result={'schema':design['schema'],'task':task,'design':design,
             'H_certificate':hcert,'Habiro_transport':transport,'A_certificate':acert,
             'stored_A_in_Ann_J':True,'symbolic_t_and_q':True,'lean_certified':False,
             'geometric_provenance_scope':trace['geometric_provenance_scope'],
             'indexing':'stored A acts on F(n)=J(n+1), n>=0; x=q^(n+1)',
-            'no_left_factor_cancelled':True,'initials_computed_without_stored_recurrences':True}
+            'no_left_factor_cancelled':True,'initials_computed_without_stored_recurrences':True,
+            'geometric_kernel_evaluation_is_input_assumption':True}
     store.put(task,'result',0,result)
     print('SAVED',immutable_export('stored_A_'+knot+'_geometric',result),flush=True)
     print('PASS',knot,'stored A in Ann J; H multiplier order',hcert['R_order'],

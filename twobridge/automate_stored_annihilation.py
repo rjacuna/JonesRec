@@ -9,20 +9,34 @@ from sage.all import GF,matrix,vector,lcm,gcd,previous_prime
 from annihilation_trace import ForwardTrace
 from annihilation_inputs import load,stored_operator
 from annihilation_orbit_crt import worker,reconstruct
+from annihilation_division_crt import compatible_cohorts
+from ore_crt_division import unpack
+from annihilation_witness_history import historical_witnesses
 from certify_stored_annihilation import run as certify,source_hashes
 from skein_store import Store,digest
 from trefoil_pipeline import DEFAULT_DB
+from figure_eight_pipeline import immutable_export
 
 
 def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=100000):
     if witness:return certify(knot,presentation,braid,manifest,witness,max_states)
     store=Store(DEFAULT_DB);trace=load(knot,presentation,braid,manifest,max_states)
     Hstored=stored_operator(knot,'C');Astored=stored_operator(knot,'A')
-    design={'schema':'stored-A-geometric-residual-certificate-v1','knot':knot,
+    design={'schema':'stored-A-geometric-residual-certificate-v2','knot':knot,
             'trace':trace,'stored_H':Hstored,'stored_A':Astored,'sources':source_hashes()}
     task=digest(design);store.put(task,'input',0,design)
+    checked=store.slots(task,'checked_result')
+    if checked:return store.get(task,'checked_result',checked[0])
     if store.get(task,'result',0) is not None or store.get(task,'left_multiple',0) is not None:
         return certify(knot,presentation,braid,manifest,None,max_states)
+    for previous in historical_witnesses(store,trace,Hstored):
+        path=immutable_export('historical_orbit_witness',previous)
+        try:result=certify(knot,presentation,braid,manifest,path,max_states)
+        except ValueError as error:
+            store.event(task,'historical_witness_rejected',witness=digest(previous),reason=str(error))
+        else:
+            store.put(task,'checked_result',digest(previous),result)
+            return result
     S=ForwardTrace(trace['U_polynomial_in_z'],trace['initial'])
     H=[sum(S.K(c)*S.q**e*S.s**j for b,j,e,c in Hstored['coefficients'] if b==i)
        for i in range(Hstored['order']+1)]
@@ -57,13 +71,15 @@ def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=
                     store.event(task,'modular_solver_rejection',order=j,prime=prime,reason=str(error))
                     if str(error)=='modular orbit is independent':break
                     prime=int(previous_prime(prime));continue
-                try:candidate=reconstruct(tasks)
-                except ValueError as error:
-                    store.event(task,'CRT_profile_rejection',order=j,prime=prime,reason=str(error))
-                    tasks.pop();prime=int(previous_prime(prime));continue
-                if candidate is not None:
-                    store.put(task,'left_multiple',0,candidate['left_multiplier'])
-                    return certify(knot,presentation,braid,manifest,None,max_states)
+                items=[(t,[unpack(store.get(t,'coefficient',i)) for i in range(j+1)]) for t in tasks]
+                for cohort in compatible_cohorts(items):
+                    candidate=reconstruct(cohort)
+                    if candidate is not None:
+                        # Candidate binding is separate from verified mathematical output.
+                        candidate_path=immutable_export('automatic_orbit_witness',candidate)
+                        result=certify(knot,presentation,braid,manifest,candidate_path,max_states)
+                        store.put(task,'checked_result',digest(candidate),result)
+                        return result
                 prime=int(previous_prime(prime))
         next_saved=store.get(task,'orbit',j+1)
         if next_saved is None:

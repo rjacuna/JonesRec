@@ -478,3 +478,31 @@ with target R*H while solving for R, or independently construct P_C and
 compute a common left multiple. Failed finite Laurent support or an initial
 mismatch of one embedding is not a nonexistence theorem for this task.
 Keep t symbolic in prime computations; fixed-t fibers are diagnostic only.
+
+## 8. Append-only correction: 2026-10-12 — normalization, witnesses and replay
+
+A first modular prime is not a privileged normalization authority. An extra
+modular gcd or leading-support drop can make its denominator profile exceptional.
+Discarding each later conflicting image keeps the exceptional baseline forever.
+Retain all prime images immutably and reconstruct compatible profile cohorts;
+accept only an exact original-coordinate or quotient-plus-remainder identity.
+
+Candidate witnesses must not occupy a singleton verified-result binding before
+verification. Bind each attempt to its content, retain rejected attempts, and
+publish checked results separately. Different valid left multiples are allowed.
+Historical operator replay must load the revision named by the receipt, not the
+current preferred database revision. Cached verification must bind the transitive
+implementation and backend versions; preserving a verifier-file hash alone is
+insufficient.
+
+A dependence among saved orbit rows does not prove those rows came from the
+geometric transition. To avoid expensive rational-orbit rebuilding safely, check
+the initial observation, every semilinear orbit link after denominator clearing,
+and the final exact dependence. Primitive polynomial rows with one rational
+scale avoid distributing huge denominators through the whole state vector.
+Known-divisor Ore division should use symbolic CRT/Wang reconstruction and an
+exact product check, rather than rediscovering an already supplied quotient.
+
+Rebuilding slide reduction from cached diagram kernel outputs is independent
+algebraic replay, not independent verification of diagram evaluation. Preserve
+that geometric input assumption explicitly in both receipts and reports.

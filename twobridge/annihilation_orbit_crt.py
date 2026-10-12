@@ -94,18 +94,26 @@ def reconstruct(tasks):
     data=store.get(designs[0]['input_task'],'prepared',0);order=data['order']
     design={'schema':'symbolic-orbit-kernel-CRT-v1','tasks':tasks,'primes':primes}
     task=digest(design);store.put(task,'input',0,design)
+    old=store.get(task,'result',0)
+    if old is not None:return old
+    if store.get(task,'needs_more_primes',0) is not None:return None
     C=PolynomialRing(QQ,names=('u','s'));F=C.fraction_field();w=[]
     for i in range(order+1):
         images=[store.get(t,'coefficient',i) for t in tasks]
         if any(c is None for c in images):print('WAIT coefficient',i,flush=True);return None
-        candidate=lift_fraction([unpack(c) for c in images],primes)
-        if candidate is None:print('MORE PRIMES coefficient',i,flush=True);return None
+        candidate=store.get(task,'candidate',i)
+        if candidate is not None:candidate=unpack(candidate)
+        else:candidate=lift_fraction([unpack(c) for c in images],primes)
+        if candidate is None:
+            store.put(task,'needs_more_primes',0,{'coefficient':i})
+            print('MORE PRIMES coefficient',i,flush=True);return None
         store.put(task,'candidate',i,pack(candidate));w.append(decode_qq(candidate,F))
     if any(store.get(t,'result',0) is None for t in tasks):raise ValueError('modular identity checks incomplete')
     # Clear denominators once, then verify polynomial identities exactly.
     common=lcm([c.denominator() for c in w]);p=[C(common*c) for c in w]
     rows=[vector(C,row) for row in data['rows']]
     if sum((c*row for c,row in zip(p,rows)),vector(C,len(rows[0])))!=0:
+        store.put(task,'needs_more_primes',0,{'exact_dependence_failed':True})
         print('MORE PRIMES: exact characteristic-zero dependence failed',flush=True);return None
     B=PolynomialRing(QQ,names=('t','s'));K=B.fraction_field();t,s=map(K,B.gens())
     def lift(c):
@@ -125,7 +133,7 @@ def reconstruct(tasks):
     result={'schema':'CRT-exact-orbit-left-multiple-witness-v1','parent':data['parent'],
             'stored_H':data['stored_H'],'left_multiplier':list(map(str,R)),
             'left_multiplier_order':order,'modular_tasks':tasks,'primes':primes,
-            'exact_original_coordinate_dependence':True,'t_and_s_symbolic':True,
+            'exact_original_coordinate_dependence':True,'t_and_s_symbolic':True,'orbit_witness':saved,
             'CRT_candidates_accepted_only_after_exact_identity':True}
     store.put(task,'result',0,result)
     print('SAVED',immutable_export('orbit_CRT_exact_left_multiple',result),flush=True)
