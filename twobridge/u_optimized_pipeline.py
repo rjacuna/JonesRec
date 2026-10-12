@@ -1,0 +1,127 @@
+"""Versioned U input algorithms, independent of stored H and A.
+
+The moments adapter reconstructs unreduced coordinates from certified cuts,
+then computes independent slides and uses the existing exact SlideReducer.
+The Laurent adapter is useful for low core powers; it does not claim global
+fusion compression. Every returned polynomial is symbolic in the parameter.
+"""
+from sage.all import binomial
+from le_geometry import peripheral, as_curve
+from slide_geometry import slide
+from k811_longitude_first_jet import basis
+from skein_store import digest
+from u_laurent_engine import compile_diagram, evaluate, to_legacy
+from u_laurent_crt import reconstruct as crt
+from u_moment_engine import compile_curve, evaluate as moments, colors
+from u_support import support_witness, bounds, nodes, interpolate, writhe
+
+VERSION = 'u-inputs-v2.0.0-rc1'
+
+
+def curve_for(p, b, name):
+    if name == 'U':
+        return peripheral(p, b, 0)[0]
+    if name not in ('left', 'right'):
+        raise ValueError('unknown diagram')
+    return slide(p, b)[('left', 'right').index(name)]
+
+
+def laurent_columns(points, maximum, store=None, max_states=100000,
+                    r3=0, beam=1000, modular=False, progress=False):
+    """Ordinary powers first; exact triangular conversion to annular colors."""
+    powers = []; dependencies = []
+    for j in range(maximum+1):
+        curves = [as_curve(points)]+basis(j)
+        spec, compilation = compile_diagram(curves, store, r3=r3, beam=beam)
+        task = digest({'schema': VERSION+'-Laurent', 'compilation': compilation,
+                       'modular': modular})
+        if store:
+            store.put(task, 'input', 0, {'compilation': compilation, 'modular': modular})
+        if modular:
+            value, receipt = crt(spec, store, compilation, max_states, progress)
+        else:
+            old = store.get(task, 'result', 0) if store else None
+            if old is not None:
+                from u_laurent_engine import decode
+                value = decode(old['polynomial'])
+            else:
+                value, stats = evaluate(spec, store, task, max_states=max_states, progress=progress)
+        powers.append(to_legacy(value)); dependencies.append(task)
+    colored = []
+    for j in range(maximum+1):
+        colored.append(sum((-1)**k*binomial(j-k, k)*powers[j-2*k] for k in range(j//2+1)))
+    return colored, dependencies
+
+
+def moment_columns(points, maximum, store=None, max_states=100000,
+                   method='bilinear', progress=False):
+    curve = as_curve(points); witness = support_witness(curve, search=True)
+    bound = bounds(witness, maximum); diagram, compilation = compile_curve(points, store)
+    design = {'schema': VERSION+'-moment-reconstruction', 'compilation': compilation,
+              'maximum_color': maximum, 'support_witness': witness,
+              'bound': bound, 'method': method}
+    task = digest(design)
+    if store:
+        store.put(task, 'input', 0, design)
+        old = store.get(task, 'result', 0)
+        if old is not None:
+            from sage.all import PolynomialRing
+            from fusion_tangle import KL
+            P = PolynomialRing(KL.R, names=('X', 'y'))
+            return [P(v) for v in old['polynomials']], old['dependencies'], bound
+    values = [dict() for _ in range(maximum+1)]; dependencies = []
+    for index, (a, b) in enumerate(nodes(bound)):
+        child = digest({'compilation': compilation, 'punctures': [a, a, 2*b], 'method': method})
+        if progress:
+            print('MOMENT NODE', index+1, '/', len(nodes(bound)), a, b, child, flush=True)
+        value, stats = moments(diagram, a, b, store, child, max_states, method, progress)
+        dependencies.append(child)
+        for j, scalar in enumerate(colors(value, maximum)):
+            values[j][a, b] = scalar
+    polynomials = [interpolate(v, bound) for v in values]
+    if store:
+        store.put(task, 'result', 0, {'polynomials': list(map(str, polynomials)),
+                  'dependencies': dependencies, 'bound': bound,
+                  'proved_support_interpolation': True})
+    return polynomials, dependencies, bound
+
+
+def fused_trace(p, b, store, max_states=100000, backend='moments', method='bilinear'):
+    from quantum_longitude import K, t, x, Y, y, SlideReducer
+    from fusion_tangle import KL
+    from u_laurent_engine import F
+    rank = (p+1)//2; dependencies = {}
+    def columns(name, maximum):
+        points = curve_for(p, b, name)
+        if backend == 'moments':
+            polynomials, tasks, bound = moment_columns(points, maximum, store, max_states, method, True)
+            def convert(value):
+                answer = Y(0)
+                for (i, j), c in value.dict().items():
+                    c = KL.R(c)
+                    answer += K(c.numerator()(t))/K(c.denominator()(t))*x**(2*i)*y**j
+                return answer
+        else:
+            polynomials, tasks = laurent_columns(points, maximum, store, max_states,
+                                                 modular=backend == 'laurent-crt', progress=True)
+            def convert(value):
+                answer = Y(0)
+                for (a, bb, j), c in F.P(value).dict().items():
+                    answer += K(c.numerator()(t))/K(c.denominator()(t))*x**(a+bb)*y**j
+                return answer
+        dependencies[name] = tasks
+        colored = list(map(convert, polynomials)); powers = []
+        for j, value in enumerate(colored):
+            powers.append(value-sum((-1)**k*binomial(j-k, k)*powers[j-2*k]
+                                    for k in range(1, j//2+1)))
+        return powers
+    U = columns('U', rank-1)
+    maximum = max(c.degree() for c in U)
+    count = max(0, int(maximum)-rank+1)
+    rows = {}
+    if count:
+        left = columns('left', count-1); right = columns('right', count-1)
+        rows = {rank+j: right[j]-left[j] for j in range(count)}
+    matrix = SlideReducer(rank, rows).columns(U)
+    matrix *= (-K(t)**3)**(-writhe(as_curve(curve_for(p, b, 'U'))))
+    return [[str(c) for c in row] for row in matrix.rows()], dependencies
