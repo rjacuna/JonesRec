@@ -2693,3 +2693,97 @@ The original 8_11 generic and CRT workers were left running throughout.
 An immediate repeated four-knot run reused checked results and emitted the
 identical aggregate receipt 2f379dcf97d33387, confirming idempotent resumption
 without repeating modular reconstruction or certificate replay.
+
+
+### 2026-10-12: stop 6_3; launch audited 8_11 pipeline
+
+At the user's instruction, all 6_3 work is stopped. Process and scheduler
+inspection found no active 6_3 worker or matching scheduled run; none was
+restarted. Existing 8_11 generic and symbolic CRT workers remain running.
+
+Launched the audited automatic stored-annihilation pipeline for 8_11 using
+verified geometric presentation b(27,17), at 2026-10-12 07:08:32 UTC.
+The mirror of the standard SnapPy braid matches the independently cached
+ordinary Jones polynomial J_2 exactly; the standard braid does not. This
+fixes handedness without consulting stored H or A. Stored operator inputs
+are H revision 397 (order 16) and A revision 401 (order 13).
+
+Launch receipt: out/stored_annihilation_811_launch_20261012T070832Z.json.
+Log: out/stored_annihilation_811_audited_20261012T070832Z.log.
+Wrapper PID 25394, initial worker PID 25396. The worker has begun U-only
+relative fusion at U_0, task
+759fb42ee1495ee5516b9f582ec1345fb383f8d286065a9234c7c0f477646976.
+No complete generic trace input was cached. Geometry must finish before
+residual-orbit CRT, Habiro transport and stored-A division/certification.
+This launch is not a completed certificate. Immutable kernel/frontier
+checkpoints use the existing append-only skein database.
+
+
+### 2026-10-12: soundness review — residual singularities and clarified assumptions
+
+The independent mathematical soundness reviewer confirmed that the current
+algebraic certificate chain is sound given correct geometric U inputs. In
+particular, it does not cancel left factors. The reviewer accepted the following
+correction to review item 6: nonvanishing of the leading coefficient of stored
+H is unnecessary. The current extra check is an algorithmic rejection condition,
+not a false-acceptance flaw. The extension below is mathematically justified;
+it has NOT yet been implemented by this notes update.
+
+Let D(k) = (H C)(k), and let the certified residual-orbit identity give R D = 0,
+where R = sum_{i=0}^r a_i(t,s) E^i, a_r != 0, E s = q s E,
+q = t^(-4), and s acts at index k by t^(-4k). Work over Q(t,s), with t
+transcendental. Assume nonnegative shifts and that D is defined for all k >= 0
+(as for stored Laurent-polynomial H). It is the leading coefficient of R,
+not that of H, that is needed for forward uniqueness.
+
+For each reduced coefficient of R, find the nonnegative indices where its
+denominator vanishes, and find the indices where the numerator of a_r vanishes.
+These exceptional sets are finite and constructively computable. For a nonzero
+Laurent polynomial P(t,s) = sum c_ab t^a s^b, choose a supported monomial
+(a0,b0). If P(t,t^(-4k)) = 0, its exponent a0-4k*b0 must collide with that of
+another supported monomial. Solve the finite equations
+  a0 - 4k*b0 = a - 4k*b
+for nonnegative integral k, then group all specialized exponents and check exact
+coefficient cancellation at each candidate. Distinct supported monomials with
+the same b cannot collide unless their a also agrees, so every nontrivial
+candidate equation has b != b0. A singleton support has no exceptional index.
+Use this test on every relevant nonzero numerator and denominator.
+
+Let N be the largest exceptional index, or N = -1 if there are none.
+Independently check D(0), ..., D(N+r) are zero. The recurrence at k = N+1
+then proves D(N+r+1) = 0, and induction proves every later value is zero.
+When N = -1 this is exactly r initial residuals, with an empty initial window
+for r = 0. For order zero with exceptions, checking through N covers them.
+An identically zero leading coefficient must first be removed to determine
+the actual order. Negative shifts require rebasing and boundary bookkeeping.
+Any additional specialization of t requires rechecking order and exceptions.
+
+Thus constructing H from sufficiently many actual C values supplies the
+necessary zero residuals only when the verified window reaches this separately
+certified order/cutoff bound. Finite fitting alone does not supply the bound,
+and does not imply nonvanishing of H's leading coefficient. Coefficient
+specialization is distinct from the full action H C or action on the empty
+skein. A valid annihilator such as (s-1)(E-1) of the constant sequence can
+have a leading zero at k = 0; that does not invalidate annihilation.
+
+Clarifications accepted by the reviewer and user:
+
+- SnapPy is an accepted trusted geometric foundation. Separate conversion
+  obligations concern whether implemented polygons, slide closures,
+  perturbations and framings represent that trusted input faithfully.
+- Handedness calibration is required to match the specific Jones sequence
+  underlying stored A. Here ordinary Jones comparison selects handedness;
+  it is not a general proof that arbitrary presentations represent one knot.
+- There is no mathematical hierarchy in which algebraic source provenance
+  is stronger than geometric source provenance. The concrete reproducibility
+  issue is that omitted evaluator dependencies can allow old geometric
+  checkpoints to be reused after relevant source changes. Source hashes
+  identify bytes; identification of the represented mathematical objects
+  is a separate premise.
+
+Implementation follow-up: remove the unnecessary H-leading nonvanishing
+requirement and replace blanket rejection of R's finitely many singular
+indices with the exact exceptional-index computation and longer independent
+residual-prefix check above. Preserve immutable task/checkpoint history and
+source binding when making that change. This entry authorizes no restart of
+6_3 work; all 6_3 computations remain stopped at the user's instruction.
