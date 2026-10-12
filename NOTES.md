@@ -3271,3 +3271,38 @@ therefore do not imply sixteen occupied cores. No stopped larger-knot run
 was restarted and the default worker count was not changed.
 Immutable observations and source identities:
 `aj/data/longitude_16_worker_benchmark_2e7f73a69efcfa1d.json`.
+
+## 2026-10-13 — launch 8_11 full longitude with 16 workers for the week
+
+User requested the full longitude route for 8_11 with 16 workers, leaving it
+running this week and considering AWS continuation if unfinished. Launched
+the merged backend under the external supervisor, detached from the terminal,
+with caffeinate preventing idle sleep. No timeout, finite state cap or automatic
+stop was added. This is full U,V construction, not the earlier CRT run.
+
+Pinned stored A revision 401 (order 13,457100 coefficient rows); independent
+honest J(2) and SnapPy geometry passed preflight. SnapPy supplied the odd
+two-bridge convention [27,19]. Full skein rank is 14:28 U/V columns plus
+subsequently required slide insertions. Default parallel stages are columns
+and slides, with 16 workers and checkpoints every five crossing layers.
+
+Launch receipt: `aj/data/longitude_811_week_launch_225d0bd3bae93c54.json`.
+Supervisor PID 19953, Sage coordinator PID 19960; verified all16 pool workers
+were present and initial frontier checkpoints were committed. Progress run
+`certification-run-4272eb16c6d1449c89863c053c398186` uses
+`out/longitude_811_week/0/facts.sqlite`. Supervisor log is
+`out/longitude_811_week/0/supervisor.log`; its launch item names the full
+worker log and frozen entry source in `out/longitude_launches`.
+
+For progress, use `twobridge/certification_progress.py --db
+out/longitude_811_week/0/facts.sqlite --run
+certification-run-4272eb16c6d1449c89863c053c398186`. It includes live shard
+events, which may not yet be imported into the coordinator's database.
+
+Potential AWS handoff must preserve the master and ALL worker shard databases
+beside it, logs/frozen source, pinned inputs and source snapshots. Use consistent
+SQLite backups or stop writers before copying; do not copy just the master or
+omit WAL data. Match recorded Sage/Python/source identities for direct reuse,
+or explicitly validate a migration. No AWS resources were provisioned. Keep
+the producer's Python sources unchanged during this run; publication checks
+bind their hashes. The earlier 6_2 and 6_3 runs remain stopped.

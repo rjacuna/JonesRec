@@ -1,0 +1,52 @@
+{
+  "automatic_timeout": null,
+  "branch": "newplan",
+  "command": [
+    "/usr/bin/nohup",
+    "/usr/bin/caffeinate",
+    "-i",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-u",
+    "/Users/drakezhard/Projects/JonesRec/twobridge/supervise_longitude.py",
+    "--route",
+    "longitude",
+    "--knot",
+    "8_11",
+    "--workers",
+    "16",
+    "--backend",
+    "merged",
+    "--rebuild-longitude",
+    "--operator-revision",
+    "401",
+    "--checkpoint-every",
+    "5",
+    "--db",
+    "/Users/drakezhard/Projects/JonesRec/out/longitude_811_week/0/facts.sqlite",
+    "--verbose"
+  ],
+  "commit": "87106851769ae39771e4dc4e9b9dbaf2d4445aa0",
+  "database": "/Users/drakezhard/Projects/JonesRec/out/longitude_811_week/0/facts.sqlite",
+  "future_transfer": [
+    "master SQLite database using a consistent SQLite backup",
+    "ALL parallel-shards subdirectories beside the master database, including partial workers",
+    "supervisor launch directories and frozen entry source",
+    "source snapshots and pinned inputs in the stores",
+    "exact Sage/Python dependency versions or explicitly verified checkpoint migration"
+  ],
+  "idle_sleep_inhibited": true,
+  "launcher_pid": 19953,
+  "policy": "Leave running for the user-requested week; no automatic stopping or AWS provisioning.",
+  "run_id": "certification-run-4272eb16c6d1449c89863c053c398186",
+  "schema": "longitude-811-week-launch-v1",
+  "state_guard": null,
+  "stored_A_revision": 401,
+  "supervisor_launch": {
+    "attempt": 0,
+    "child_pid": 19958,
+    "log": "/Users/drakezhard/Projects/JonesRec/out/longitude_launches/99ccb0c03ad6fb718dd36b79be022bd8788c7bd9a9a3a4a7aca5f36422155e65/0/worker.log",
+    "supervisor_pid": 19953
+  },
+  "supervisor_log": "/Users/drakezhard/Projects/JonesRec/out/longitude_811_week/0/supervisor.log",
+  "workers": 16
+}
