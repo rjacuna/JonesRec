@@ -1,0 +1,233 @@
+{
+  "R_H_empty_zero_inverse_Habiro": true,
+  "all_index_orbit_regularity": {
+    "-t^116 + t^60*s^2 + t^56*s^2 - s^4": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        116,
+        0
+      ]
+    },
+    "-t^128 + t^72*s^2 + t^68*s^2 - t^12*s^4": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        128,
+        0
+      ]
+    },
+    "-t^130 + t^74*s^2 + t^70*s^2 - t^14*s^4": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        130,
+        0
+      ]
+    },
+    "-t^132 + t^76*s^2 + t^72*s^2 - t^16*s^4": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        132,
+        0
+      ]
+    },
+    "-t^134 + t^78*s^2 + t^74*s^2 - t^18*s^4": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        134,
+        0
+      ]
+    },
+    "-t^136 + t^80*s^2 + t^76*s^2 - t^20*s^4": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        136,
+        0
+      ]
+    },
+    "-t^156*s + t^100*s^3 + t^96*s^3 - t^40*s^5": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        156,
+        1
+      ]
+    },
+    "-t^158*s + t^102*s^3 + t^98*s^3 - t^42*s^5": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        158,
+        1
+      ]
+    },
+    "-t^160*s + t^104*s^3 + t^100*s^3 - t^44*s^5": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        160,
+        1
+      ]
+    },
+    "-t^162*s + t^106*s^3 + t^102*s^3 - t^46*s^5": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        162,
+        1
+      ]
+    },
+    "-t^164*s + t^108*s^3 + t^104*s^3 - t^48*s^5": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        164,
+        1
+      ]
+    },
+    "-t^184*s^2 + t^128*s^4 + t^124*s^4 - t^68*s^6": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        184,
+        2
+      ]
+    },
+    "-t^186*s^2 + t^130*s^4 + t^126*s^4 - t^70*s^6": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        186,
+        2
+      ]
+    },
+    "-t^188*s^2 + t^132*s^4 + t^128*s^4 - t^72*s^6": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        188,
+        2
+      ]
+    },
+    "-t^190*s^2 + t^134*s^4 + t^130*s^4 - t^74*s^6": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        190,
+        2
+      ]
+    },
+    "-t^192*s^2 + t^136*s^4 + t^132*s^4 - t^76*s^6": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        192,
+        2
+      ]
+    },
+    "-t^214*s^3 + t^158*s^5 + t^154*s^5 - t^98*s^7": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        214,
+        3
+      ]
+    },
+    "-t^216*s^3 + t^160*s^5 + t^156*s^5 - t^100*s^7": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        216,
+        3
+      ]
+    },
+    "-t^218*s^3 + t^162*s^5 + t^158*s^5 - t^102*s^7": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        218,
+        3
+      ]
+    },
+    "-t^220*s^3 + t^164*s^5 + t^160*s^5 - t^104*s^7": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        220,
+        3
+      ]
+    },
+    "-t^244*s^4 + t^188*s^6 + t^184*s^6 - t^128*s^8": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        244,
+        4
+      ]
+    },
+    "-t^246*s^4 + t^190*s^6 + t^186*s^6 - t^130*s^8": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        246,
+        4
+      ]
+    },
+    "1": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        0,
+        0
+      ]
+    },
+    "t^144": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        144,
+        0
+      ]
+    },
+    "t^212": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        212,
+        0
+      ]
+    },
+    "t^76": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        76,
+        0
+      ]
+    },
+    "t^8": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        0
+      ]
+    }
+  },
+  "certificate_sha256": "d4eb593f5516afddeb42169c10d400dd427aef98bbcec473935ef2a7c1c5f049",
+  "corrupt_operator_rejected": true,
+  "exact_Ore_product_R_H": true,
+  "final_operator_row_zero": true,
+  "geometric_inputs_rebuilt": true,
+  "lean_certified": false,
+  "left_multiplier_order": 15,
+  "operator_order": 17,
+  "original_Newton_equation_matches_transition": true,
+  "schema": "cinquefoil-H-cyclic-independent-verification-v1",
+  "source_sha256": "9d45c7b503e633a9d366447f2d5124f3ff4632709181bff31d2b1443cdcd7e3d",
+  "symbolic_t": true
+}

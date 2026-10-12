@@ -2456,3 +2456,62 @@ exists and not a disproof of stored H. Its fusion kernels are complete and
 saved. No 5_1 H-annihilation certificate is claimed at this stage. Automating
 initial-state compatibility guarantees acceptance is checked; it cannot force
 an admissible embedding to exist in an insufficient search family.
+
+
+### 2026-10-12: exact left-multiple certificate for stored H of 5_1
+
+The user requested recording the stronger-embedding mistake in MISTAKES.md
+and checking H*empty=0 OR R*H*empty=0. The correction is recorded in section 7
+of MISTAKES.md. The direct geometric Green search was preserved, including
+its bounded exclusions for left orders 0..8 and current degrees 1..14. It
+was not treated as a nonexistence theorem. The correct finite-state route
+now constructs R directly, without first constructing a scalar P_C.
+
+From the independently fused trace U(z), write the exact inverse-Habiro
+system beta(s) Cvec(k+1)+lambda(s) Cvec(k)=sum_j U_j^T Z^j Cvec(k), where
+Z=a(s)+E^-1 and a=q*s+q^-1/s. Let m=deg_z(U). Use this equation at k+m to
+express Cvec(k+m+1) in terms of Cvec(k),...,Cvec(k+m). This gives a FORWARD
+state W(k+1)=T(q^k)W(k) of dimension r*(m+1); no negative index or initial
+embedding appears. For 5_1, r=3, m=6, so the state rank is 21.
+
+Let e observe the first coordinate of Cvec(k). Form h=sum_i H_i E^i e.
+Then h W(k)=(H C)(k). The d+1 rows h,E h,...,E^d h must be dependent for
+d<=21, because E acts on rows by row -> sigma(row)*T. This directly
+produces a nonzero R with R H e=0. It is valid for ALL solutions of the
+geometric trace system, hence the actual empty-skein vector, irrespective
+of whether H alone has a compatible rational embedding.
+
+cinquefoil_H_cyclic.py completed the characteristic-zero calculation and
+verified an order-15 multiplier R, giving the order-17 operator R*Hstored
+(revision 331). Receipt: cinquefoil_H_cyclic_d4eb593f5516afdd.json. Both t
+and s remain indeterminate over QQ(t,s), q=t^-4. All scalar coefficients
+of R were cleared of denominators. The final operator was independently
+applied to the observation row and its exact residual is zero. The raw H
+row is nonzero in this larger forward-state module; that does NOT disprove
+H annihilation on the particular actual empty-skein solution.
+
+The normalized Krylov rows and scales are saved immutably at task
+6609c35f19214df958dac55cbcf810b0ac247dee64fda8727d5232d1acf7acfa.
+Defined finite-field images were used only to prove independence of earlier
+rows. The dependence and final identity were checked over QQ(t,s).
+The exact generic solve won the auxiliary symbolic-prime/Bareiss race;
+those two NEW redundant workers were interrupted after preserving sources
+and saved input/orbit work. Original 8_11 workers were not stopped; the
+user-stopped exact 6_3 worker remains stopped.
+
+verify_cinquefoil_H_cyclic.py is replaying the certificate: rebuild U from
+its saved independent geometric inputs, expand the ORIGINAL Newton equation
+at k+m directly on free vector coordinates to check T, verify the Ore
+product R*H and final row identity, and prove every coefficient denominator
+is nonzero on s=t^(-4k), k>=0, using finite support collision certificates.
+The producer's exact identity has completed; this independent replay is
+still running at the time of this entry. No minimality or Lean proof is
+claimed, and no cancellation of R is used.
+
+Independent replay completed successfully on 2026-10-12. Receipt:
+cinquefoil_H_cyclic_verified_d94fbbb618c5322f.json. It rebuilt the geometric
+inputs, matched the transition against the original Newton equation, checked
+the exact Ore product and zero observation row, proved all-index orbit
+regularity, and rejected a deliberately corrupted operator. Thus the
+order-15 left multiplier gives R Hstored empty=0 (product order 17) over
+QQ(t,s), with t symbolic. Hstored empty=0 alone remains unproved.
