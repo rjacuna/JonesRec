@@ -1,0 +1,96 @@
+{
+  "all_independent_replays_passed": true,
+  "all_stored_A_in_Ann_J": true,
+  "results": [
+    {
+      "certificate_sha256": "e11dcf6dc57c3bf6854efce9fab32c2f1d8df71f5fbfb61415aa2ee395ba8111",
+      "checks": {
+        "H_left_multiplier_order": 7,
+        "Habiro_transport_reconstructed": true,
+        "Jones_left_multiplier_order": 1,
+        "Ore_factorization_reconstructed": true,
+        "actual_C_prefix_independently_recomputed": true,
+        "actual_J_residual_prefix_independently_recomputed": true,
+        "all_index_leading_regularity_replayed": true,
+        "exact_quotient_product_independently_checked": true,
+        "geometric_kernel_evaluation_is_input_assumption": true,
+        "knot": "3_1",
+        "lean_certified": false,
+        "original_trace_transition_replayed": true,
+        "stored_A_in_Ann_J": true,
+        "stored_A_revision": 335,
+        "stored_H_revision": 332
+      },
+      "knot": "3_1",
+      "replay_sha256": "973e1e1da34f396731d4aaeb7a72d6c38a001db8f6b8e15df8ae7558f19f6e82"
+    },
+    {
+      "certificate_sha256": "7f8d62509d8f16f83c3439fb11fbc34716bb515a3584e41c53c66dd0b4bf7306",
+      "checks": {
+        "H_left_multiplier_order": 8,
+        "Habiro_transport_reconstructed": true,
+        "Jones_left_multiplier_order": 0,
+        "Ore_factorization_reconstructed": true,
+        "actual_C_prefix_independently_recomputed": true,
+        "actual_J_residual_prefix_independently_recomputed": true,
+        "all_index_leading_regularity_replayed": true,
+        "exact_quotient_product_independently_checked": true,
+        "geometric_kernel_evaluation_is_input_assumption": true,
+        "knot": "4_1",
+        "lean_certified": false,
+        "original_trace_transition_replayed": true,
+        "stored_A_in_Ann_J": true,
+        "stored_A_revision": 336,
+        "stored_H_revision": 333
+      },
+      "knot": "4_1",
+      "replay_sha256": "fb983220aefe3ec67fff04a3799fe07650fe44935a862ec745a3a4ad2ef685e1"
+    },
+    {
+      "certificate_sha256": "b56bb03fac9f66a67ae50427ec6d796254a598c4a6cccf020a4b9907e5c9df0c",
+      "checks": {
+        "H_left_multiplier_order": 15,
+        "Habiro_transport_reconstructed": true,
+        "Jones_left_multiplier_order": 3,
+        "Ore_factorization_reconstructed": true,
+        "actual_C_prefix_independently_recomputed": true,
+        "actual_J_residual_prefix_independently_recomputed": true,
+        "all_index_leading_regularity_replayed": true,
+        "exact_quotient_product_independently_checked": true,
+        "geometric_kernel_evaluation_is_input_assumption": true,
+        "knot": "5_1",
+        "lean_certified": false,
+        "original_trace_transition_replayed": true,
+        "stored_A_in_Ann_J": true,
+        "stored_A_revision": 334,
+        "stored_H_revision": 331
+      },
+      "knot": "5_1",
+      "replay_sha256": "ef7cba7d388ae86dc3c00aea5700d29893b4c1511a5a9e8725a11dce340db99e"
+    },
+    {
+      "certificate_sha256": "393be1ba07d61936977529f09be10575d9474bfe5b83824c26e907e24ad51fce",
+      "checks": {
+        "H_left_multiplier_order": 14,
+        "Habiro_transport_reconstructed": true,
+        "Jones_left_multiplier_order": 2,
+        "Ore_factorization_reconstructed": true,
+        "actual_C_prefix_independently_recomputed": true,
+        "actual_J_residual_prefix_independently_recomputed": true,
+        "all_index_leading_regularity_replayed": true,
+        "exact_quotient_product_independently_checked": true,
+        "geometric_kernel_evaluation_is_input_assumption": true,
+        "knot": "5_2",
+        "lean_certified": false,
+        "original_trace_transition_replayed": true,
+        "stored_A_in_Ann_J": true,
+        "stored_A_revision": 342,
+        "stored_H_revision": 339
+      },
+      "knot": "5_2",
+      "replay_sha256": "66f922e270e1eac796871ca8713c61c978e1c1ab673dab2f294320e9c8a15bd6"
+    }
+  ],
+  "schema": "four-knot-stored-A-regression-v2",
+  "source_sha256": "af58870dfdb6a4becba19f3ef3e68403d80eebf269607822162233e7401a0dfb"
+}

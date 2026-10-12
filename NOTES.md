@@ -2664,3 +2664,32 @@ rejected as bad primes and undefined diagnostic probes certify nothing.
 Tests passed with all fixed probes singular, order-zero independence,
 underestimated sampled rank and non-t^4 descent. These discovery-stage changes
 require one final source-bound replay; earlier receipts remain preserved.
+
+### 2026-10-12: audited fixes completed and all four final regressions passed
+
+Final-source aggregate receipt:
+aj/data/four_knot_stored_A_regression_2f379dcf97d33387.json.
+All four producers and independent algebraic replays passed:
+
+- 3_1: stored A revision 335, H multiplier order 7, Jones quotient order 1.
+- 4_1: stored A revision 336, H multiplier order 8, Jones quotient order 0.
+- 5_1: stored A revision 334, H multiplier order 15, Jones quotient order 3.
+- 5_2: stored A revision 342, H multiplier order 14, Jones quotient order 2.
+
+The independent audit reviewed the primary fixes, resumption refinements,
+sparse regularity proof and modular rank-termination repair, and found no
+additional correctness concern. Audit findings and corrective lessons are
+recorded above and in MISTAKES.md. The final tests cover complete fresh
+automatic CRT certification without a final-checker stub, independent replay,
+mutation rejection, alternate valid and invalid witness isolation, exceptional
+normalization cohorts, undefined primes, singular probes, non-t^4 fallback,
+interrupted orbit/division resumption, historical revisions and source binding.
+
+The conclusion remains an exact all-index algebraic certificate relative to
+the identified cached geometric kernel inputs; independent diagram evaluation
+and Lean formalization are not newly established by this software repair.
+The original 8_11 generic and CRT workers were left running throughout.
+
+An immediate repeated four-knot run reused checked results and emitted the
+identical aggregate receipt 2f379dcf97d33387, confirming idempotent resumption
+without repeating modular reconstruction or certificate replay.
