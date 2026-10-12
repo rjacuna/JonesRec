@@ -132,6 +132,16 @@ on separate launches; such provenance differences retain separate identities.
 
 Benchmark receipt: `longitude_review_upgrade_benchmark_66d13d811acdcade.json`.
 
+The requested 16-worker check used the same merged backend and default
+column/slide stages on three fresh 5_2 databases. Times were 7.48,7.28,7.32 s,
+median 7.32 s: about 13% faster than two workers and 27% faster than the old
+baseline. A separate memory run took 7.34 s and peaked at 1796 MiB summed
+process RSS (shared pages counted multiple times). All four runs matched
+the two-worker U,V, slide rows, framings, dependencies, forward action and
+certificate arithmetic exactly; independent export verification passed.
+5_2 has eight U/V column tasks, so that stage cannot occupy all 16 slots.
+Receipt: `longitude_16_worker_benchmark_2e7f73a69efcfa1d.json`.
+
 An initial replay test caught integer-keyed J(2) metadata: JSON sorts integer
 keys numerically on write but string keys lexically after reading. Exponent
 and coefficient pairs are now stored as arrays. The old noncanonical bindings

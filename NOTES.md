@@ -3256,3 +3256,18 @@ multiple times. These results establish neither large-knot feasibility nor
 an ETA. Full observations, pinned source manifests, certificate references,
 regression comparisons and measurement limitations are in
 `aj/data/longitude_review_upgrade_benchmark_66d13d811acdcade.json`.
+
+### Requested 16-worker follow-up
+
+Cold 5_2 certification with `--workers 16 --backend merged
+--rebuild-longitude` and default column/slide stages passed three fresh-DB
+runs in 7.48,7.28,7.32 s (median 7.32 s), approximately 13% faster than two
+workers and 27% faster than the pre-review baseline. A separate RSS-sampled
+run passed in 7.34 s and measured 1796 MiB aggregate RSS, counting shared
+pages more than once. All four outputs match the previously tested full
+algebraic data and certificate exactly. Independent export verification
+passed. The U/V stage has only eight tasks on 5_2; sixteen available workers
+therefore do not imply sixteen occupied cores. No stopped larger-knot run
+was restarted and the default worker count was not changed.
+Immutable observations and source identities:
+`aj/data/longitude_16_worker_benchmark_2e7f73a69efcfa1d.json`.
