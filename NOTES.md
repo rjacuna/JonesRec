@@ -2393,3 +2393,32 @@ source identities (including the pinned U1 worker), and the three original
 symbolic-q prime task source hashes were checked before resumption. Their
 launch PIDs/logs are recorded in out/symbolic_prime_resume_*.json. Do not
 misreport the guarded V0 worker as currently running.
+
+
+### 2026-10-12: stored H certificates for the small knots, symbolic t
+
+The user explicitly stopped the exact 6_3 U1 fusion worker. PID 32114
+received SIGINT, exited, and an append-only user_stop event records the
+67 saved pairings. It must remain stopped without a new user instruction.
+
+For the new request (4_1, 5_1, 5_2), the existing exact U-only Newton
+certificates for 4_1 and 5_2 were replayed with guarded inputs. Both pass.
+New check_small_stored_H.py also reads the actual stored operators (revisions
+333 and 339), checks coefficient equality up to the leading unit, rebuilds
+U from the independent diagram inputs, and applies NewtonTraceSystem.certify
+with the exact rational embedding, orbit regularity and zero-extension
+boundaries. Corrupting the stored constant coefficient fails the identity.
+Receipts: stored_H_4_1_symbolic_854f512a4fb57b81.json and
+stored_H_5_2_symbolic_6b4869dd587b2900.json. These are exact over QQ(t,s),
+with q=t^-4; no t=2 specialization or numerical color prefix is used.
+They establish H in Ann(actual C) by the unique inverse-Habiro trace-system
+solution, NOT literal H membership in the ordinary boundary quantum torus.
+
+New cinquefoil_c_trace_solution.py computes 5_1's independent geometric U
+inputs with colored JW/6j relative fusion, independent slide insertions,
+and surface framing. Its planned final verification fixes handedness by
+an independently computed torus Jones polynomial, then checks stored H
+revision 331 with a rational Newton embedding, support regularity, finite
+boundary equations and ambient initial vector. This worker is currently
+running; its result is not yet claimed. Its source is committed before any
+subsequent change so the immutable computation can be replayed faithfully.

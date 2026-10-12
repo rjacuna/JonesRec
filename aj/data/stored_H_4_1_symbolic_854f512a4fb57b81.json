@@ -1,0 +1,193 @@
+{
+  "checks": {
+    "all_index_trace_system_solution": true,
+    "ambient_initial": [
+      "1",
+      "(-t^4 - 1)/t^2",
+      "(t^8 + 2*t^4 + 1)/t^4"
+    ],
+    "boundary_indices_checked": [
+      0,
+      1
+    ],
+    "exact_generic_identity": true,
+    "geometric_binding_claimed": false,
+    "minimality_claimed": false,
+    "orbit_regularity": {
+      "F denominator 0": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "F denominator 1": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          1
+        ]
+      },
+      "F denominator 2": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          2
+        ]
+      },
+      "H denominator 0": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "H denominator 1": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "H0 denominator": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "H0 numerator": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "Hd denominator": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "Hd numerator": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "beta denominator": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          2
+        ]
+      },
+      "beta numerator": {
+        "cleared_coefficient_denominator": "t^10",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          20,
+          0
+        ]
+      }
+    },
+    "proof": "For k>=deg_z(U), the generic identity and regular backwards companion propagation prove the trace equation. The listed boundary equations cover the remaining indices, with negative vectors zero. Nonvanishing beta proves forward uniqueness from the ambient initial vector.",
+    "scalar_initial": [
+      "1"
+    ]
+  },
+  "corrupt_stored_operator_rejected": true,
+  "design": {
+    "certificate_sha256": "0bb6d19ec10a2a6ca0e1129c33826a7c02d8ad41f0923575ff4db8c3104a5ee4",
+    "dependencies": {
+      "U:0": {
+        "sha256": "e8ab3f8ac51715beb3a3d876f46f1b41f3574dc648a4fa1e27e2efecccc8c5ce",
+        "task": "7f8772bc61d03d4cbef12fad283986b2374c8cbc8373f9d96079f9a2748c23a7"
+      },
+      "U:1": {
+        "sha256": "9d60abd123801f13e43414448097cbdd063abfb1971d64b54949f48f8c53a893",
+        "task": "7c71db4fe4d8264d976229096ee136f356043e9b7db254ab3238546e96900b82"
+      },
+      "U:2": {
+        "sha256": "1cf78eaa1eac68c9426c71cc4ef3147437b7d153adf32746b732a5c7cb504f2c",
+        "task": "cacd3f78ed40387223971276fdff7a46c6b1e7e00b0ace8033dff6a4e2c08ca3"
+      },
+      "left:0": {
+        "sha256": "f893b9ac06a807baf792c0d01138bf46058249cfad224b24b0b2d28b11dadf83",
+        "task": "4fbfad42015e96f97361969bcd06e2ef2c047c624ad8bbbe57ff01ea0cd81813"
+      },
+      "left:1": {
+        "sha256": "6d80d103f61468da5d05f4081329846311bd6dcd642bcc5b1645ffb75f6a6078",
+        "task": "c1a5c553c311d67d591b8266248cccd138b14cc75369789ca46ff0525e19eeb1"
+      },
+      "left:2": {
+        "sha256": "d8c9f4d4a983766e2e2c8fd2380110d1481dd138288f53118964bdcca172b6f9",
+        "task": "c93168f0dbf3717b5cd7071639c5725ea66de19fab74918d05b92cbe3e531ec0"
+      },
+      "left:3": {
+        "sha256": "8a9339feeb0ed3296a39ccddc0aaf1ba58d89cd763996b0cf3ebfcf532d6b1ef",
+        "task": "264a0781c981321583d5080eba57b7ce004b94cb1016ccf311b35bffcfaf10f9"
+      },
+      "right:0": {
+        "sha256": "1ed9d4b21f4e0ae311a3925daa9113ff0c4240019c7af953dee389ee2e231c8f",
+        "task": "edfb88fe3717758995d62908b5681791ae2d45eb0493957d54730e0a7026b390"
+      },
+      "right:1": {
+        "sha256": "5bc4674ba38e266f2b54aa46eaf3d4c5f97c862b4edfe14e964db6289e4cb539",
+        "task": "62fcabd3df24e7d0b80efecbc01083c9a8c7e187bb181d77edc56b555f7e7cc0"
+      },
+      "right:2": {
+        "sha256": "25ade1d0a970629fa57eec1db382d44532ebad3826848e9ed62785ab101eb946",
+        "task": "68c3b2512264fca9f511146d2fac59e3a135484f5e698085f779224de6a23931"
+      },
+      "right:3": {
+        "sha256": "4f735a290c3d0d395de134b1f7838adc595e2f194da13eb080b861524deff9c4",
+        "task": "c8a96e61d2c5800cc58493fd1985a2d916291b301598cb9118b8feaff8f5a9e6"
+      }
+    },
+    "knot": "4_1",
+    "schema": "small-knot-stored-H-symbolic-replay-v1",
+    "sources": {
+      "check_small_stored_H.py": "dfcbcc0101035483ee9538fa1f9a50d596493516f8469ffcb2b34af5f989e41d",
+      "figure_eight_c_trace_solution.py": "e194941ecfdb350b7ea3208c917366f1422bbe87ec86dfde0e35f5ae751b83ff",
+      "newton_trace_intertwiner.py": "a67fe2b014f1ce8590a20a92f38bae51f727406b5eca82da0957b1c1bc3fdc8c",
+      "twist52_c_trace_solution.py": "06397fa9977b13b154586b273c7a2d23d30f98ecd9669bbfaccf6f3b40e19a6b"
+    },
+    "stored_H": {
+      "coefficients": [
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          -1
+        ]
+      ],
+      "order": 1,
+      "revision": 333
+    }
+  },
+  "lean_certified": false,
+  "scope": "inverse-Habiro trace system with geometric input and ambient initial vector; no ordinary-boundary H membership asserted",
+  "stored_H_annihilates_actual_C": true,
+  "stored_operator_matches": true,
+  "symbolic_t": true,
+  "task": "9cc7217e9fc122ffa4e85d65212d20df0882b964fc6552f82d8c55dc3c072400"
+}

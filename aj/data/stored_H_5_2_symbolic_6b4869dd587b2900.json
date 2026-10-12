@@ -1,0 +1,296 @@
+{
+  "checks": {
+    "all_index_trace_system_solution": true,
+    "ambient_initial": [
+      "1",
+      "(-t^4 - 1)/t^2",
+      "(t^8 + 2*t^4 + 1)/t^4",
+      "(-t^12 - 3*t^8 - 3*t^4 - 1)/t^6"
+    ],
+    "boundary_indices_checked": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "exact_generic_identity": true,
+    "geometric_binding_claimed": false,
+    "minimality_claimed": false,
+    "orbit_regularity": {
+      "F denominator 0": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "F denominator 1": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "F denominator 2": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          1
+        ]
+      },
+      "F denominator 3": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          2
+        ]
+      },
+      "F denominator 4": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          1
+        ]
+      },
+      "F denominator 5": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          2
+        ]
+      },
+      "F denominator 6": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          1
+        ]
+      },
+      "F denominator 7": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          2
+        ]
+      },
+      "H denominator 0": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "H denominator 1": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "H denominator 2": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "H0 denominator": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "H0 numerator": {
+        "cleared_coefficient_denominator": "t^28",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          4,
+          2
+        ]
+      },
+      "Hd denominator": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "Hd numerator": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          0
+        ]
+      },
+      "beta denominator": {
+        "cleared_coefficient_denominator": "1",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          0,
+          2
+        ]
+      },
+      "beta numerator": {
+        "cleared_coefficient_denominator": "t^10",
+        "collision_indices_checked": [],
+        "fixed_monomial": [
+          20,
+          0
+        ]
+      }
+    },
+    "proof": "For k>=deg_z(U), the generic identity and regular backwards companion propagation prove the trace equation. The listed boundary equations cover the remaining indices, with negative vectors zero. Nonvanishing beta proves forward uniqueness from the ambient initial vector.",
+    "scalar_initial": [
+      "1",
+      "(-t^8 - 1)/t^16"
+    ]
+  },
+  "corrupt_stored_operator_rejected": true,
+  "design": {
+    "certificate_sha256": "1533e619eb16967f4620c2a1c5b1f0a2ded3ea277012048443d3d3903f13dd21",
+    "dependencies": {
+      "U:0": {
+        "sha256": "eba866e2400de495d48c5fac634d04b9c5a1b39aa4e5599ff76c492e36add83a",
+        "task": "0068fb0c237a7b07191d2e3d8bf3e84cb7e4befdd60fdee4e4a9fb80bc2afb6b"
+      },
+      "U:1": {
+        "sha256": "26482f66f210b2e6e40e7297da0fd3bf4a2e884c945f5dfb78f0171929d1f58f",
+        "task": "c38a9877832e8b08767d62d49f03e3d2ea6c7f940f65144c23006dcf2179ab9c"
+      },
+      "U:2": {
+        "sha256": "10385ec3183575de7ccf8767b39ddbf8dc62d17854e75d865fe5afd772764c3d",
+        "task": "b0d3b443cd0cf676ae6c037734d089875422c62f569b9601f544fc9b4aafa8a5"
+      },
+      "U:3": {
+        "sha256": "b0d30592aee2fc9123e96756b2150dde9ab707dfd92ae42d48eebdcb31b9d413",
+        "task": "0f6a874f1321b0274db3e5b9580d09b22270704aae64df27a5f0029c7a92d7e5"
+      },
+      "left:0": {
+        "sha256": "75f925629bec9a8eb23cab386aafe4b9df7305691169218dff80bf69331a03cb",
+        "task": "959f8b009e05ab998196d34ec3f3bb8aca89bcf579eb9a3be5cd6557edbd113c"
+      },
+      "left:1": {
+        "sha256": "c5d7956b8f2902ec0b7885c34024925835d8f36a09e7d905eb5162ffa57d6e62",
+        "task": "c98e42c7116c2761ad90968e5a5323d6e2eedc7c0aaa26e69b111a2820ab5abf"
+      },
+      "left:2": {
+        "sha256": "e8335b38234c8b5cc51d6d22350f8861c0f6396f19a9501ff00ecd91cc545b54",
+        "task": "8a3794f62f390f55ceedb8d3abe03fa8aa74978ea5aead3273eb4248a6e421b5"
+      },
+      "left:3": {
+        "sha256": "4de31dda4f5dd7ed97c07885dadee7d3c89dabc8140c7ab1741831002f734992",
+        "task": "8ac57c7c032624ad088a775891d8851fa94449c777132a4c8a6f8a6735e07d50"
+      },
+      "left:4": {
+        "sha256": "9187560b60d4240deba79771f15ef948191040bebd5e568c83f66ce603807a0e",
+        "task": "49919441797898ae97efdf33e10decfb4bf929758aacd9447251c6d88dbbe03c"
+      },
+      "left:5": {
+        "sha256": "4d03eb24de9cec4dc3aef91adcebc0a83dc677e99a95126049ee3c0d7e83cdfc",
+        "task": "72c219bb7fc6b64b49634c2bf4b8a0b19775763c20c9e005df61e8c149a7c416"
+      },
+      "right:0": {
+        "sha256": "3efeb8d1789c9679a91e91f7daae319b622403cb1e7ca78b32e43436b7161263",
+        "task": "7fa0a9df56d8c1c16f932ba0a209d8c74d6a572b573125b42dcc467083649a03"
+      },
+      "right:1": {
+        "sha256": "411c9bbd35ce58a5aebcf021bfae555caffb05cf637bb2098eacfab363e5d6aa",
+        "task": "a513e83e08805c4ceb77b14b2f7d38305855df76b3789c03748070ff3159b19d"
+      },
+      "right:2": {
+        "sha256": "d85b353b5ca3ad55117173101389b600bf77b817b816f9d7f1fd5130f44ac9a7",
+        "task": "51d6603fb8136e1c08664777b3923c565ae1455349e346f45b62f3f31d3b4aa6"
+      },
+      "right:3": {
+        "sha256": "5ad354e2b81a5207aa88c940466a2bf909f53d8fe2f8118d5826948ffaab78dc",
+        "task": "f2372acebb2dff7d7568c465d546783847a25ce9eacde9d2b26e0ab6768752f6"
+      },
+      "right:4": {
+        "sha256": "a19f19ca7d0a7bc06859308971314d91d18e673591c7e485f733faffb59b0cd8",
+        "task": "c7cb7eedf2250e006c887278788c11d10b59571db824f90d6f4ea87dff5a019c"
+      },
+      "right:5": {
+        "sha256": "b9c4938396e66a30c6c7110d4573c4e602ae7dc4661e6495e09238b3b3aa6ab9",
+        "task": "5c63762b64ab8e2601e772c79ab36040a7d7dd9e6fdf9b4e8b13404b49ad07a1"
+      }
+    },
+    "knot": "5_2",
+    "schema": "small-knot-stored-H-symbolic-replay-v1",
+    "sources": {
+      "check_small_stored_H.py": "dfcbcc0101035483ee9538fa1f9a50d596493516f8469ffcb2b34af5f989e41d",
+      "figure_eight_c_trace_solution.py": "e194941ecfdb350b7ea3208c917366f1422bbe87ec86dfde0e35f5ae751b83ff",
+      "newton_trace_intertwiner.py": "a67fe2b014f1ce8590a20a92f38bae51f727406b5eca82da0957b1c1bc3fdc8c",
+      "twist52_c_trace_solution.py": "06397fa9977b13b154586b273c7a2d23d30f98ecd9669bbfaccf6f3b40e19a6b"
+    },
+    "stored_H": {
+      "coefficients": [
+        [
+          0,
+          2,
+          6,
+          1
+        ],
+        [
+          0,
+          3,
+          7,
+          -1
+        ],
+        [
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          2,
+          5,
+          -1
+        ],
+        [
+          1,
+          3,
+          7,
+          1
+        ],
+        [
+          2,
+          0,
+          0,
+          1
+        ]
+      ],
+      "order": 2,
+      "revision": 339
+    }
+  },
+  "lean_certified": false,
+  "scope": "inverse-Habiro trace system with geometric input and ambient initial vector; no ordinary-boundary H membership asserted",
+  "stored_H_annihilates_actual_C": true,
+  "stored_operator_matches": true,
+  "symbolic_t": true,
+  "task": "1bb414c181cc53758bbbbf83b228a61fe382870ca9bc8bae7b225f6de2e95554"
+}
