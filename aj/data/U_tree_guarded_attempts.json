@@ -1,0 +1,68 @@
+{
+  "schema": "U-tree-negative-evidence-v1",
+  "attempts": [
+    {
+      "path": "out/U_tree_second.log",
+      "sha256": "2c7cf10e5181187b5f5a1ea569f3e90f0137b537fa57f7af5c9846d98c2c4e21",
+      "last_lines": [
+        "BENCH {\"knot\": \"5_1\", \"diagram\": \"U\", \"power\": 1, \"method\": \"sweep\", \"seconds\": 0.22070662502665073, \"compile_seconds\": 0.3051976669812575, \"stats\": {\"peak_states\": 894, \"final_terms\": 600, \"layers\": 70, \"symbolic_A\": true, \"prime\": null, \"version\": \"u-laurent-v2.0.0\"}, \"exact_match\": true, \"output_sha256\": \"7ea5e920ec5fd091611780d7f44e06217ab8a928845e17a742e6a389c03598de\"}",
+        "Traceback (most recent call last):",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/benchmark_u_tree.py\", line 70, in <module>",
+        "    a=ap.parse_args();run(a.knots,a.methods)",
+        "                      ~~~^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/benchmark_u_tree.py\", line 51, in run",
+        "    columns('U',rank-1)",
+        "    ~~~~~~~^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/benchmark_u_tree.py\", line 38, in columns",
+        "    else tree(spec,method=method,max_states=100000,max_pairs=2000000))",
+        "         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/u_tree_engine.py\", line 131, in evaluate",
+        "    raise RuntimeError('tree pair guard; child nodes retained')",
+        "RuntimeError: tree pair guard; child nodes retained"
+      ],
+      "fully_passed": false
+    },
+    {
+      "path": "out/U_tree_state_second.log",
+      "sha256": "68ca0d8bcc7da6698119af8d16fc1af3deb46ee9ac50ab0db608d4b7efc16595",
+      "last_lines": [
+        "    a=ap.parse_args();run(a.knots,a.methods)",
+        "                      ~~~^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/benchmark_u_tree.py\", line 56, in run",
+        "    columns('U',rank-1)",
+        "    ~~~~~~~^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/benchmark_u_tree.py\", line 39, in columns",
+        "    else tree(spec,method=method,max_states=100000,max_pairs=2000000))",
+        "         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/u_tree_engine.py\", line 122, in evaluate",
+        "    steps,root=plan(spec,method); n=len(spec['order']); edges=diagram_edges(spec)",
+        "               ~~~~^^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/u_tree_engine.py\", line 79, in plan",
+        "    raise RuntimeError('state planner pair guard')",
+        "RuntimeError: state planner pair guard"
+      ],
+      "fully_passed": false
+    },
+    {
+      "path": "out/U_tree_cost_second.log",
+      "sha256": "06746cd9e8b8cb48cfffb6f4d15d4865b840047d3067ab2cb369822a8c6b044d",
+      "last_lines": [
+        "    a=ap.parse_args();run(a.knots,a.methods)",
+        "                      ~~~^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/benchmark_u_tree.py\", line 56, in run",
+        "    columns('U',rank-1)",
+        "    ~~~~~~~^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/benchmark_u_tree.py\", line 39, in columns",
+        "    else tree(spec,method=method,max_states=100000,max_pairs=2000000))",
+        "         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/u_tree_engine.py\", line 123, in evaluate",
+        "    steps,root=plan(spec,method); n=len(spec['order']); edges=diagram_edges(spec)",
+        "               ~~~~^^^^^^^^^^^^^",
+        "  File \"/Users/drakezhard/Projects/JonesRec/twobridge/u_tree_engine.py\", line 80, in plan",
+        "    raise RuntimeError('state planner pair guard')",
+        "RuntimeError: state planner pair guard"
+      ],
+      "fully_passed": false
+    }
+  ]
+}

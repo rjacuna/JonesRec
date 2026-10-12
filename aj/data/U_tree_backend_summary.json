@@ -1,0 +1,107 @@
+{
+  "backend": "u-tree-v0.4.0",
+  "default_method": "window",
+  "production_default_changed": false,
+  "measurements": [
+    {
+      "knot": "3_1",
+      "sweep": {
+        "peak_table_states": 51,
+        "seconds": 0.002582125016488135,
+        "compile_seconds": 0.1218755419831723,
+        "peak_python_bytes_largest_power": 39856
+      },
+      "window": {
+        "peak_table_states": 33,
+        "seconds": 0.030526332091540098,
+        "compile_seconds": 0.1218755419831723,
+        "peak_python_bytes_largest_power": 39001
+      },
+      "window12": {
+        "peak_table_states": 33,
+        "seconds": 0.07419445808045566,
+        "compile_seconds": 0.1218755419831723
+      }
+    },
+    {
+      "knot": "4_1",
+      "sweep": {
+        "peak_table_states": 262,
+        "seconds": 0.023211582913063467,
+        "compile_seconds": 0.24268754001241177,
+        "peak_python_bytes_largest_power": 543888
+      },
+      "window": {
+        "peak_table_states": 76,
+        "seconds": 0.14721116703003645,
+        "compile_seconds": 0.24268754001241177,
+        "peak_python_bytes_largest_power": 193641
+      },
+      "window12": {
+        "peak_table_states": 76,
+        "seconds": 0.4484669170342386,
+        "compile_seconds": 0.24268754001241177
+      }
+    },
+    {
+      "knot": "5_1",
+      "sweep": {
+        "peak_table_states": 3058,
+        "seconds": 1.8959357918938622,
+        "compile_seconds": 0.9450068750884384,
+        "peak_python_bytes_largest_power": 39001512
+      },
+      "window": {
+        "peak_table_states": 2860,
+        "seconds": 4.967497457866557,
+        "compile_seconds": 0.9450068750884384,
+        "peak_python_bytes_largest_power": 34498401
+      },
+      "window12": {
+        "peak_table_states": 2860,
+        "seconds": 10.932946416083723,
+        "compile_seconds": 0.9450068750884384
+      }
+    },
+    {
+      "knot": "5_2",
+      "sweep": {
+        "peak_table_states": 1351,
+        "seconds": 0.5179259991273284,
+        "compile_seconds": 0.6181720829335973,
+        "peak_python_bytes_largest_power": 13067104
+      },
+      "window": {
+        "peak_table_states": 342,
+        "seconds": 4.433488457114436,
+        "compile_seconds": 0.6181720829335973,
+        "peak_python_bytes_largest_power": 4824169
+      },
+      "window12": {
+        "peak_table_states": 342,
+        "seconds": 6.943450124235824,
+        "compile_seconds": 0.6181720829335973
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "path": "aj/data/U_tree_benchmark_51cd852b164e6729.json",
+      "sha256": "bdd68d08cb33fb6254bebc199ca411970bbf3dab7d2867738af3d7cf3a44e716"
+    },
+    {
+      "path": "aj/data/U_tree_python_memory_731580e54ba9834b.json",
+      "sha256": "0ca67c55fc3cafc0dc41353c7e0dccfda80e1bf2054b8079460863345b28648b"
+    },
+    {
+      "path": "aj/data/U_tree_driver_regression_33bc1673255f8acb.json",
+      "sha256": "b544d2a6ce68d8843ae0f44dcfd2c15c301c4868538c52764a3aa1256e934110"
+    }
+  ],
+  "limitations": [
+    "slower than v2 on tested small knots",
+    "memory profile excludes native allocations",
+    "state planner currently capped at 100000 coefficient-free states",
+    "no 8_11 contraction or certification claim"
+  ]
+}

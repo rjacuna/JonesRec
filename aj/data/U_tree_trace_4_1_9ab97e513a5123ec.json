@@ -1,0 +1,63 @@
+{
+  "U_polynomial_in_z": [
+    [
+      "-2/t^2*z^2 + ((t^4 - 3)/t^2)*z + t^6 + t^2",
+      "2/t^4*z^2 + ((-t^12 + 2*t^8 + 2*t^4 + 3)/t^4)*z - t^8 + 2*t^4 + 3",
+      "((t^12 - 2*t^8 - t^4 - 2)/t^2)*z^2 + ((t^16 - 3*t^12 - t^8 - 7*t^4 - 2)/t^6)*z + (-t^16 + t^12 + t^8 - 5*t^4 - 4)/t^6"
+    ],
+    [
+      "-z^2 - 3*z - t^4 - 1",
+      "1/t^2*z^2 + ((2*t^8 + 2*t^4 + 3)/t^2)*z + (3*t^8 + 4*t^4 + 1)/t^2",
+      "(-2*t^8 - t^4 - 1)*z^2 + ((-3*t^12 - 2*t^8 - 6*t^4 - 1)/t^4)*z + (t^12 - t^8 - 5*t^4 - 3)/t^4"
+    ],
+    [
+      "-t^2*z - t^6 - t^2",
+      "(t^8 + 1)*z + t^8 + 2*t^4 + 1",
+      "-t^10*z^2 + (-t^10 - t^6 - t^2)*z + (t^12 - t^8 - 3*t^4 - 1)/t^2"
+    ]
+  ],
+  "actual_J_annihilation_proved": false,
+  "backend": "u-tree-v0.4.0",
+  "dependencies": {
+    "U": [
+      "55c7757f0070ff072fba09b848963775f8d1fa94346299b131ba90fd709687f8",
+      "19f68d5b601b601775732455d1874884a980cd1fba1fddb29688207859976629",
+      "bf1c950517f154fafb2158c9f99f3594ff00ce7a005993ead67823f79eaadbbb"
+    ],
+    "left": [
+      "0d9e0e78a55c3d52e451335d792ed0015c346d5cfbfcfebad831396f9c79c5cd",
+      "00ce386ac63c9748721070b8d85708731c4fb2f60da9bbd8f5e9061b754276eb",
+      "c92effe69a74b576f08ab8bb05785d3584e178f1653f386a71f79964db46bb8c",
+      "6fa8dde7e78c41dde4fd280e8c719d58482b7236bbbf792634665e7c70730810"
+    ],
+    "right": [
+      "96c1b0d42d43ac0653ad26fd9b03152f282e0b8e9aff754e6c6962f882b8dee9",
+      "255d66de31411596ee429cd600159efa02286e38a1c2c1881be045dee3278cf9",
+      "98349d19c5747dfce49974c09b37b5885d2af7cfc308d6ce248ead17a8701926",
+      "a62de9f923bd7caa2d05df9fd0e384e66b4bca1b0aa45874b8bc59ab6d6e0e94"
+    ]
+  },
+  "geometric_provenance_scope": "algebraic computation relative to existing framed geometric inputs; not an independent geometric proof",
+  "handedness_ambiguous_at_J2": true,
+  "independent_braid": [
+    1,
+    -2,
+    1,
+    -2
+  ],
+  "initial": [
+    "1",
+    "(-t^4 - 1)/t^2",
+    "(t^8 + 2*t^4 + 1)/t^4"
+  ],
+  "knot": "4_1",
+  "method": "window",
+  "mirror": false,
+  "presentation": [
+    5,
+    3
+  ],
+  "producer": "9b2cb014ee95901d4133b15c32b4088096495a98ec2355e3a6db3ef134ee25df",
+  "q": "t^-4",
+  "schema": "geometric-inverse-Habiro-trace-input-v2"
+}

@@ -2976,3 +2976,29 @@ state guard. This raises the prior100,000 guard; it is not a newly established
 speedup or a guarantee to finish. Source manifests bind new instrumentation,
 so new tasks are created and historical frontiers remain intact. Launch and
 live-progress receipts are under out/U_verbose_811_*. No6_3 work is resumed.
+
+
+### 2026-10-12: new branching U backend, small-knot iterations complete
+
+Implemented u-tree-v0.4.0 in twobridge/u_tree_engine.py with isolated
+run_u_tree.py, immutable chunked node checkpoints, durable progress, guards
+and exact signed-winding gluing. Detailed correctness argument, failed
+iterations, usage and limitations: aj/data/U_tree_backend_report.md.
+Concise numbers and evidence hashes: aj/data/U_tree_backend_summary.json.
+
+Default window planner (eight-crossing adaptive blocks) passes full symbolic
+U/core/independent-slide comparisons and full reduced trace/handedness driver
+regressions for3_1,4_1,5_1,5_2. Peak U table states v2->window:
+51->33,262->76,3058->2860,1351->342. Python allocation profiles of the largest
+required U powers also decrease, but exclude native allocations. Runtime is
+worse on every tested knot; production v2 stays unchanged. Larger planning
+windows did not further lower peaks. Unrestricted trees suffer expensive
+Cartesian-product joins and hit guards on larger5_1 core powers.
+
+The current adaptive planner enumerates coefficient-free sweep states with
+a100000-state guard; do not call it ready for8_11. No8_11/6_3 run was started.
+A calibrated U input is not by itself an Ann J certificate. Standard-library
+source provenance and geometric input assumptions are retained. Tests pass
+signed gluing, all small planners, exact compiled multiplication, chunked
+guard/resume/idempotence and altered-input rejection. Preserve this negative
+runtime evidence before proposing tree contraction as a speedup.
