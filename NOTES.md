@@ -2524,3 +2524,46 @@ d(k)=(Hstored C)(k), the certified relation R d=0 and the exact initial
 checks d(0)=...=d(14)=0 establish Hstored in Ann C by forward induction.
 The user reports that the existing exact checks extend well beyond this
 prefix; this follow-up did not independently replay those checks.
+
+### 2026-10-12: automate geometric residual certification through stored A
+
+The user requested one reusable procedure and regressions on 3_1, 4_1,
+5_1, and 5_2, ending with stored A in Ann J. New annihilation_trace.py
+implements the knot-independent finite forward trace system and exact
+residual orbit dependence. annihilation_inputs.py replays small-knot
+geometric U data and provides generic symbolic relative-fusion input
+generation for supplied two-bridge presentations. General knots can supply
+a finite trace manifest; identification of external geometry remains an
+explicit input assumption, not an automatically proved all-knot theorem.
+
+certify_stored_annihilation.py checks R H on the full forward module,
+proves all-index regularity, and computes the actual required H C initials
+from the original zero-extended trace equation without using H. It then
+constructs and independently checks a generic Habiro adjoint, keeps lower
+endpoints and justifies upper endpoint cancellation, and transports to P
+in Ann(actual J). Exact Ore division by the stored A is followed by a
+second residual recurrence and independently computed finite initial
+residuals. Database A uses F(n)=J(n+1), so its Q is x/q.
+
+The 3_1 and 4_1 regressions and independent replays have completed.
+Their H multipliers have orders 7 and 8, and Jones left quotients have
+orders 1 and 0. The 5_1 producer also completed: H multiplier order 15,
+Jones left quotient order 3, and the actual initials of both residuals
+are exactly zero. Its independent replay is in progress. The 5_2 run
+saved all orbits through a candidate dependence at order 14. Its generic
+field kernel is expensive, so annihilation_saved_orbits.py also tries a
+polynomial Bareiss solve on coordinate rows selected by a defined image;
+the answer must satisfy every original exact coordinate.
+
+The initial mutation test accidentally replaced an already-zero multiplier
+coefficient by zero, making no mutation. Corrected tests add 1 instead.
+The corrected independent replay rejects altered multiplier coefficients,
+initial residuals, Habiro endpoint data, and Jones quotient coefficients.
+No production certificate depended on that test setup mistake.
+
+regress_stored_annihilation.py runs all producers and independent replays
+and exports a combined immutable regression receipt. ANNIHILATION.md records
+the algorithm, exact mathematical obligations, input interface, supported
+geometric generation, and current limitations. All source versions are
+committed; saved tasks are content-addressed and append-only. No stopped
+6_3 worker was restarted and the original 8_11 jobs remain running.

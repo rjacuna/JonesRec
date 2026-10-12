@@ -1,0 +1,20 @@
+{
+  "certificate_sha256": "d2e3ebbfa609bf89c3eed02c3885f5073818505081247fb243e0df844729e755",
+  "checks": {
+    "H_left_multiplier_order": 7,
+    "Habiro_transport_reconstructed": true,
+    "Jones_left_multiplier_order": 1,
+    "Ore_factorization_reconstructed": true,
+    "actual_C_prefix_independently_recomputed": true,
+    "actual_J_residual_prefix_independently_recomputed": true,
+    "all_index_leading_regularity_replayed": true,
+    "knot": "3_1",
+    "lean_certified": false,
+    "original_trace_transition_replayed": true,
+    "stored_A_in_Ann_J": true,
+    "stored_A_revision": 335,
+    "stored_H_revision": 332
+  },
+  "schema": "stored-A-geometric-independent-replay-v1",
+  "verifier_sha256": "6d95a049eaeebb8208c9ab32b2c6301131725185b3c61f8ed2525651ca20722f"
+}
