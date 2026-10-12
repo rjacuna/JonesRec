@@ -3154,3 +3154,29 @@ See `aj/data/benchmark_52_U_longitude.md`, the reusable .sage driver, and
 summary `aj/data/benchmark_52_U_longitude_92dbeed4998c5795.json`. Full source,
 dependency manifests, and case receipts are archived; timings remain separate
 append-only observations. Existing producer source manifests were unchanged.
+
+## Certification after loading U or the longitude matrix (4_1 and 5_2)
+
+Fresh one-worker processes and certificate databases, with no matrix
+recalculation or historical orbit witnesses, gave the following wall times:
+4_1 U -> stored A: 3.445 s; longitude -> stored A: 0.410 s (8.40 times).
+5_2 U -> stored A: 391.393 s; longitude -> stored A: 1.847 s (211.91 times).
+All four actual stored-A annihilation certificates passed their exact checks.
+The supplied matrices' geometric identification remains an input assumption.
+
+The U path discovers R for the H residual by symbolic CRT/Wang, checks
+all-index regularity and actual initials, transports through Habiro with
+endpoints, and checks P=R_A A plus the final residual induction. H multiplier
+orders are 8/14, Jones multiplier orders 0/2; 5_2 needs three prime images.
+The longitude path checks stored A directly on the normalized semilinear
+empty-skein orbit, including regularity at every positive color. Thus the
+U-only saving in geometric construction does not imply cheaper subsequent
+certification with the current algorithms. These timings do not rule out
+a better U-based procedure and do not extrapolate to 8_11.
+
+All post-loaded-matrix exact checks are timed; imports/source archival are
+excluded. Matrix-generation entry points raise if called (zero calls), and
+the existing 6_3/8_11 jobs remain untouched. These are single observations
+under concurrent load. See `aj/data/benchmark_matrix_to_A.md`, the .sage
+driver, and full summary `benchmark_matrix_to_A_3eafc7219f929849.json` for
+complete immutable receipts, pinned inputs, source snapshots, and timings.
