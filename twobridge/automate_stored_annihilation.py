@@ -60,14 +60,15 @@ def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=
             return certify(knot,presentation,braid,manifest,None,max_states)
         rows.append(current);F=GF(1000003);independent=False
         for tv,sv in ((2,3),(3,2)):
-            probe=matrix(F,[[c(tv,sv) for c in row] for row in rows]).transpose()
+            try:probe=matrix(F,[[c(tv,sv) for c in row] for row in rows]).transpose()
+            except (ZeroDivisionError,ValueError):continue
             if probe.rank()==len(rows):independent=True;break
         print('AUTO ORBIT',knot,j,'independent',independent,flush=True)
         if not independent:
             prime=536870909;tasks=[]
             while True:
                 try:tasks.append(worker(task,j,prime))
-                except ValueError as error:
+                except (ValueError,ZeroDivisionError) as error:
                     store.event(task,'modular_solver_rejection',order=j,prime=prime,reason=str(error))
                     if str(error)=='modular orbit is independent':break
                     prime=int(previous_prime(prime));continue

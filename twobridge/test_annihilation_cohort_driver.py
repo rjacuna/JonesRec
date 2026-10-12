@@ -21,7 +21,7 @@ def check():
     patches=[]
     def patch(module,name,value):patches.append((module,name,getattr(module,name)));setattr(module,name,value)
     with tempfile.TemporaryDirectory() as directory:
-        path=Path(directory)/'cohorts.sqlite';store=Store(path);calls=[]
+        path=Path(directory)/'cohorts.sqlite';store=Store(path);calls=[];undefined=[]
         def export(name,data):
             p=Path(directory)/(name+'_'+digest(data)+'.json');p.write_text(json.dumps(data));return str(p)
         real=auto.worker
@@ -29,6 +29,8 @@ def check():
         patch(auto,'load',lambda *args:trace)
         patch(auto,'stored_operator',lambda knot,kind:H if kind=='C' else A)
         def worker(parent,order,prime):
+            if not undefined:
+                undefined.append(prime);raise ZeroDivisionError('injected undefined modular coefficient')
             task=real(parent,order,prime);calls.append(task)
             if len(calls)!=1:return task
             design=dict(store.get(task,'input',0),method='injected-exceptional-profile')
@@ -47,7 +49,7 @@ def check():
             witness=json.loads(Path(args[4]).read_text());S=ForwardTrace(trace['U_polynomial_in_z'],trace['initial'])
             operator=[sum(S.K(c)*S.q**e*S.s**j for b,j,e,c in H['coefficients'] if b==i) for i in range(H['order']+1)]
             orbit_rows(S,operator,list(map(S.K,witness['left_multiplier'])),saved=witness['orbit_witness'])
-            assert len(calls)>1 and witness['modular_tasks'] and calls[0] not in witness['modular_tasks']
+            assert undefined and len(calls)>1 and witness['modular_tasks'] and calls[0] not in witness['modular_tasks']
             return witness
         patch(auto,'certify',certify)
         try:

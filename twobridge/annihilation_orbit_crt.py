@@ -64,6 +64,11 @@ def worker(parent,order,prime,method='field'):
         probe=matrix(GF(prime),[[c(uv,sv) for c in row] for row in rows]).transpose()
         found=probe.transpose().pivots()
         if len(found)>len(pivots):pivots=found
+    if len(pivots)<order or (order==0 and not pivots):
+        # Fixed probes can ALL lie on rank-drop loci for every prime.
+        # Select rows symbolically in this finite field rather than retrying
+        # the same unlucky parameter values indefinitely.
+        pivots=A.transpose().pivots()
     if len(pivots)>order:raise ValueError('modular orbit is independent')
     if len(pivots)!=order:raise ValueError('exceptional rank image; choose another prime or probe')
     small=A.matrix_from_rows(pivots)
@@ -76,7 +81,10 @@ def worker(parent,order,prime,method='field'):
     w=next((w for w in candidates if w[-1]),None)
     if w is None:raise ValueError('no relation of required order')
     w=vector(K,[c/w[-1] for c in w])
-    if A*w!=0:raise ValueError('modular candidate fails full original-coordinate system')
+    if A*w!=0:
+        # Selected rows have rank=order and a one-dimensional kernel.
+        # A nonzero full residual proves full column rank=order+1.
+        raise ValueError('modular orbit is independent')
     for i,c in enumerate(w):store.put(task,'coefficient',i,pack(encode(c)))
     result={'task':task,'design':design,'order':order,'full_symbolic_modular_identity':True,
             'normalization':'last coefficient = 1','characteristic_zero_claimed':False}

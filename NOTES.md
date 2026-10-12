@@ -2647,3 +2647,20 @@ reference test passed for positive/negative shifts, negative exponents, rational
 coefficients, known zeros and a 500-monomial collision. Full source bindings
 correctly rejected replay of a producer from an earlier intermediate source
 version; those receipts and completed rows remain preserved for reuse as hints.
+
+All four producers and independent replays completed on the sparse-regularity
+version (aggregate ecc6ef0f1641d9f9); the 5_2 producer took about 34 seconds
+from task creation, with regularity completed about two seconds after orbit
+dependence. The old intermediate-source regression was interrupted after its
+checkpoints were saved; the two original 8_11 workers remain untouched.
+
+A final termination review found that changing primes cannot fix fixed
+parameter probes lying identically on rank-drop loci. The modular worker now
+selects pivots symbolically in GF(p)(u,s) when probes have insufficient rank.
+If a rank-order selected subsystem's one-dimensional kernel has a nonzero
+full residual, the full columns are independent and the driver advances the
+orbit instead of retrying primes forever. Undefined modular coefficients are
+rejected as bad primes and undefined diagnostic probes certify nothing.
+Tests passed with all fixed probes singular, order-zero independence,
+underestimated sampled rank and non-t^4 descent. These discovery-stage changes
+require one final source-bound replay; earlier receipts remain preserved.

@@ -89,6 +89,32 @@ def check():
         resumed=orbit_rows(S,H,R,store,'interrupted-orbit')
         assert orbit_rows(S,H,R,saved=resumed)==resumed
         store.put=original_put
+        # All fixed parameter probes may vanish identically for every prime.
+        # Symbolic pivot selection must still finish, with the u=t fallback.
+        import annihilation_orbit_crt as crt
+        old_db,old_export=crt.DEFAULT_DB,crt.immutable_export
+        crt.DEFAULT_DB=store.path;crt.immutable_export=lambda name,data:name
+        try:
+            parent='all-rank-probes-singular'
+            store.put(parent,'input',0,{'trace':{'initial':['1','1']},'stored_H':{'order':0}})
+            factor='(t-16)*(t-3)*(t-5)'
+            for i,row in enumerate(([factor,'0'],['0',factor],[factor,factor])):
+                store.put(parent,'orbit',i,{'row':row,'scale':'1'})
+            image=crt.worker(parent,2,536870909)
+            spec=store.get(image,'input',0);prepared=store.get(spec['input_task'],'prepared',0)
+            assert prepared['descent_power']==1
+            assert store.get(image,'result',0)['full_symbolic_modular_identity']
+            try:crt.worker(parent,0,536870909)
+            except ValueError as error:assert str(error)=='modular orbit is independent'
+            else:raise AssertionError('missed symbolic order-zero independence')
+            second=parent+'-underestimated'
+            store.put(second,'input',0,{'trace':{'initial':['1','1']},'stored_H':{'order':0}})
+            store.put(second,'orbit',0,{'row':['1','0'],'scale':'1'})
+            store.put(second,'orbit',1,{'row':['0',factor],'scale':'1'})
+            try:crt.worker(second,1,536870909)
+            except ValueError as error:assert str(error)=='modular orbit is independent'
+            else:raise AssertionError('missed independence beyond sampled rank')
+        finally:crt.DEFAULT_DB,crt.immutable_export=old_db,old_export
         counter=[]
         assert milestone(store,'test','stage',{'a':1},lambda:counter.append(1) or {'ok':1})=={'ok':1}
         assert milestone(store,'test','stage',{'a':1},lambda:(_ for _ in ()).throw(AssertionError()))=={'ok':1}
