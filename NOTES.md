@@ -2862,3 +2862,5 @@ The original 8_11 U0 frontier remains at layer54/124350states. The promoted
 R3/order attempt uses a new task because a changed diagram or order cannot
 reuse that intermediate connectivity frontier. Exact conversion into a
 Laurent task with unchanged diagram/order is separately implemented/tested.
+
+Promoted 8_11 full-trace attempt launched 20261012T082254Z UTC, wrapper PID 34010. Log: out/U_v2_811_20261012T082254Z.log. It resumes all versioned Laurent columns/slides and invokes the existing certificate pipeline only after a complete calibrated trace is available. Original algebraic workers and v1 checkpoints are preserved.
