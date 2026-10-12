@@ -28,7 +28,14 @@ def orbit_nonzero(f,q_power=-4):
         slope=ZZ(a-aa)/(ZZ(q_power)*(bb-b))
         if slope in ZZ and slope>=0:collisions.add(int(slope))
     for k in sorted(collisions):
-        if sum(T(c)*t**(aa+q_power*k*bb) for aa,bb,c in terms)==0:
+        # t is transcendental: combine equal Laurent exponents directly.
+        # Repeated fraction-field additions trigger unnecessary polynomial
+        # gcds and denominator normalization for large leading coefficients.
+        coefficients={}
+        for aa,bb,c in terms:
+            exponent=aa+q_power*k*bb
+            coefficients[exponent]=coefficients.get(exponent,0)+c
+        if not any(coefficients.values()):
             raise ValueError('polynomial vanishes at orbit index %s'%k)
     return {'fixed_monomial':[a,b],
             'collision_indices_checked':sorted(collisions),

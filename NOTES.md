@@ -2630,3 +2630,20 @@ links and dependence, conflicting presentations, and incorrect endpoint bounds;
 they cover exceptional-first-prime cohorts, nonzero CRT remainders, checkpoints,
 and pinned historical operator loading. The four-knot v2 regression and a
 follow-up independent audit are running at this entry.
+
+The follow-up audit found no new certificate-acceptance bug. Its remaining
+restart-efficiency findings were also repaired: fallback orbit rows resume
+from their own namespace, source preservation skips existing snapshots, and
+historical witnesses are iterated after rejection. Integration tests now force
+an exceptional first normalization through the complete automatic driver and
+simulate interruption within orbit construction and modular division.
+
+The 5_2 polynomial orbit binding, all fourteen links, and dependence checked
+in approximately 38 seconds. Its subsequent leading-coefficient regularity
+check exposed expensive rational-function additions at collision indices.
+orbit_nonzero now accumulates coefficients by Laurent exponent instead; this
+is the same exact support proof, avoiding repeated gcds. A direct-arithmetic
+reference test passed for positive/negative shifts, negative exponents, rational
+coefficients, known zeros and a 500-monomial collision. Full source bindings
+correctly rejected replay of a producer from an earlier intermediate source
+version; those receipts and completed rows remain preserved for reuse as hints.
