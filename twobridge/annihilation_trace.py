@@ -4,6 +4,7 @@ The input is a geometric trace matrix U(z), acting on column coordinates.
 The inverse-Newton equation uses U_j^T and Z=a(s)+E^-1. Negative-index
 vectors are zero. No candidate recurrence is used to compute initial data.
 """
+from parallel_backend import ordered_map
 from sage.all import QQ, GF, PolynomialRing, matrix, vector, lcm, gcd
 from newton_trace_intertwiner import orbit_nonzero
 
@@ -110,6 +111,13 @@ class ForwardTrace:
             if store:store.put(task,'actual_trace_vector',k,list(map(str,value)))
         return values
 
+    def advance(self,row,matrix=None):
+        """One dependent orbit step, independent coordinate dot products."""
+        T=self.T if matrix is None else matrix
+        shifted=[self.shift(c) for c in row]
+        def coordinate(j):return str(sum((c*T[i,j] for i,c in enumerate(shifted) if c and T[i,j]),self.K(0)))
+        return vector(self.K,ordered_map('ore-updates',coordinate,range(T.ncols())))
+
     def observe(self,operator):
         row=vector(self.K,self.n);row[0]=1
         result=vector(self.K,self.n)
@@ -117,7 +125,7 @@ class ForwardTrace:
         while last>=0 and not operator[last]:last-=1
         for i,c in enumerate(operator[:last+1]):
             result+=self.K(c)*row
-            if i<last:row=row.apply_map(self.shift)*self.T
+            if i<last:row=self.advance(row)
         return result
 
     def left_multiple(self,H,store,task,progress=print):
@@ -161,7 +169,7 @@ class ForwardTrace:
                         break
                 next_saved=store.get(task,'orbit',j+1)
                 if next_saved is None:
-                    current,g=normalize(vector(self.K,vector(self.K,[self.shift(c) for c in current])*Tp))
+                    current,g=normalize(self.advance(current,Tp))
                     scale=self.shift(scale)*g/denominator
             else:raise ArithmeticError('finite-dimensional dependence not found')
         store.put(task,'left_multiple',0,list(map(str,relation)))
@@ -169,10 +177,10 @@ class ForwardTrace:
 
 
 def ore_product(a,b,shift,zero):
-    out=[zero]*(len(a)+len(b)-1)
-    for i,c in enumerate(a):
-        for j,d in enumerate(b):out[i+j]+=c*shift(d,i)
-    return out
+    K=zero.parent()
+    def coefficient(k):
+        return str(sum((a[i]*shift(b[k-i],i) for i in range(len(a)) if 0<=k-i<len(b)),zero))
+    return list(map(K,ordered_map('ore-products',coefficient,range(len(a)+len(b)-1))))
 
 
 def ore_divide(a,b,shift,zero):
@@ -181,6 +189,8 @@ def ore_divide(a,b,shift,zero):
     while rem and not rem[-1]:rem.pop()
     while len(rem)>=len(b):
         i=len(rem)-len(b);c=rem[-1]/shift(b[-1],i);quot[i]+=c
-        for j,d in enumerate(b):rem[i+j]-=c*shift(d,i)
+        K=zero.parent()
+        updated=ordered_map('ore-updates',lambda j:str(rem[i+j]-c*shift(b[j],i)),range(len(b)))
+        rem[i:i+len(b)]=list(map(K,updated))
         while rem and not rem[-1]:rem.pop()
     return quot,rem

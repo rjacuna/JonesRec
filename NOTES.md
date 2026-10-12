@@ -3038,3 +3038,50 @@ and shard merge. This tests the failure mechanism without allocating a1GiB
 fixture. Existing four-knot arithmetic/framing/migration/CRT checks also run.
 Report: aj/data/large_frontier_checkpoint_storage.md. No old data is deleted
 or rewritten, and the frontier arithmetic/contraction order is unchanged.
+
+### Exact process backend: all planned independent stages and 5_2 validation
+
+Implemented `twobridge/parallel_backend.py`, a bounded Sage fork-process backend
+with private per-job SQLite shards and read-only fallback to parent data. It
+covers U core columns, independent slide families, Laurent state batches within
+a layer, moment nodes and pivotal halves, interpolation, CRT primes,
+reconstruction coefficients, Ore product/subtraction coefficients, semilinear
+orbit coordinates, and exact verification coefficients. Dependent layer/orbit/
+division steps retain barriers. Nested maps use the existing process budget.
+`run_u_versioned.py` and `automate_stored_annihilation.py` expose `--workers`,
+`--parallel-stages`, and consistent `--db` overrides.
+
+The timestamp-free Datomic-inspired persistence model is an immutable fact set:
+`Store.transact` hashes sorted assertion addresses/content hashes. Equal replay
+is idempotent; conflicting transactions/imports fail atomically. Worker shard
+objects, bindings, source records, and completion manifests publish together.
+New legacy `created` fields are zero placeholders; append-only local event
+sequences preserve attempt history. Timings are separate observations. Existing
+history is preserved. Source snapshots already present in a read-only parent
+need not be copied into every shard. Progress includes live/imported shard
+events, deduplicated by origin/sequence and filtered to the selected database.
+
+Testing found and repaired two genuine reusable-worker bugs: nested local maps
+cleared the outer worker function, and reused inherited stores could keep the
+previous job's shard and omit it from the returned import list. Dedicated tests
+cover both, plus worker death, conflicting transaction rollback, atomic shard
+union, retries, DB override, progress deduplication, and unrelated-DB filtering.
+A historical orbit test depended on missing local cache rows; it now uses the
+archived full orbit witness and independently checks its exact dependence.
+
+Fresh-process 5_2 cold timings (1 -> 4 workers): full U/slides including
+compilation 2.037 -> 1.304 s; including fresh checkpoint writes 2.849 -> 2.103 s;
+symbolic CRT 2.838 -> 1.097 s; moment reconstruction 17.426 -> 8.013 s. Exact
+hashes match. Frontier batching is implemented but slower here, 0.458 -> 0.560 s;
+tiny Ore tasks are likewise dominated by process startup. Warm timings and
+per-process memory high-water marks are in the receipts; do not claim aggregate
+RAM or universal speedup. Numerical source hashes are bound to each receipt.
+
+The parallel end-to-end 5_2 certificate completed with H residual multiplier
+order 14 and Jones residual multiplier order 2. Independent replay recomputes
+initials, Habiro transport, regularity, and exact quotient identities; no left
+factor is canceled. The geometric identification remains an input assumption,
+and no Lean certification is claimed. See `aj/data/parallel_backend.md` and
+`aj/data/parallel_backend_validation.json` for the final artifacts and tests.
+This is a local backend, not a distributed lease scheduler or automatic memory
+admission controller. No 6_3 work was launched; existing 8_11 work was preserved.

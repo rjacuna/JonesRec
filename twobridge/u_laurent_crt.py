@@ -5,6 +5,7 @@ Thus coefficient l1 mass <= 2^(3c+l0)*||framing_factor||_1. This deliberately
 coarse cancellation-free bound avoids a second connectivity contraction.
 """
 from sage.all import previous_prime
+from parallel_backend import ordered_map
 from skein_store import digest
 from u_laurent_engine import evaluate, decode, encode, VERSION
 
@@ -28,7 +29,11 @@ def reconstruct(spec, store=None, compilation=None, max_states=100000, progress=
         if old is not None:
             return decode(old['polynomial']), old
     modulus = 1; residue = {}; prime = 536870909; fibers = []
-    while modulus <= 2*bound:
+    planned=[]; planned_modulus=1
+    while planned_modulus <= 2*bound:
+        planned.append(int(prime)); planned_modulus*=int(prime)
+        prime=int(previous_prime(prime))
+    def fiber(prime):
         field_task = digest({'CRT': task, 'prime': int(prime)})
         if store:
             store.put(field_task, 'input', 0, {'CRT': task, 'prime': int(prime)})
@@ -38,6 +43,10 @@ def reconstruct(spec, store=None, compilation=None, max_states=100000, progress=
                                      max_states=max_states, progress=progress)
         else:
             values = decode(old['polynomial'])
+        return field_task,encode(values)
+    records = ordered_map('primes',fiber,planned,key=task)
+    for prime,(field_task,encoded) in zip(planned,records):
+        values = decode(encoded)
         inverse = pow(modulus % int(prime), -1, int(prime))
         residue = {m: residue.get(m, 0)+modulus*((values.get(m, 0)-residue.get(m, 0))*inverse % int(prime))
                    for m in residue.keys() | values.keys()}
@@ -45,7 +54,6 @@ def reconstruct(spec, store=None, compilation=None, max_states=100000, progress=
         if store:
             store.put(task, 'CRT_prefix', len(fibers),
                       {'modulus': str(modulus), 'fibers': list(fibers), 'polynomial': encode(residue)})
-        prime = int(previous_prime(prime))
     answer = {m: (c if c <= modulus//2 else c-modulus) for m, c in residue.items()}
     answer = {m: c for m, c in answer.items() if c}
     if any(abs(c) > bound for c in answer.values()):

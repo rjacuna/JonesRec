@@ -6,6 +6,7 @@ identity (including the remainder) passes. Serialized fractions are monic
 in the denominator's leading coefficient and retain both indeterminates.
 """
 import base64,json,zlib
+from parallel_backend import ordered_map
 from math import gcd,isqrt
 from sage.all import QQ,PolynomialRing
 
@@ -84,12 +85,11 @@ def shift(c,j):
 
 
 def product(a,b):
-    field=a[0].parent();out=[field(0)]*(len(a)+len(b)-1)
-    for i,c in enumerate(a):
-        if not c:continue
-        for j,d in enumerate(b):
-            if d:out[i+j]+=c*shift(d,i)
-    return out
+    field=a[0].parent()
+    def coefficient(k):
+        return str(sum((a[i]*shift(b[k-i],i) for i in range(len(a))
+                       if 0 <= k-i < len(b) and a[i] and b[k-i]),field(0)))
+    return list(map(field,ordered_map('ore-products',coefficient,range(len(a)+len(b)-1))))
 
 
 def divide(a,b,load=None,save=None,progress=None):
@@ -102,7 +102,9 @@ def divide(a,b,load=None,save=None,progress=None):
             quotient=[decode(c,field) for c in old['quotient']]
     for i in range(start,-1,-1):
         coefficient=remainder[i+len(b)-1]/shift(b[-1],i);quotient[i]=coefficient
-        for j,c in enumerate(b):remainder[i+j]-=coefficient*shift(c,i)
+        def update(j): return str(remainder[i+j]-coefficient*shift(b[j],i))
+        updated = ordered_map('ore-updates',update,range(len(b)))
+        remainder[i:i+len(b)] = list(map(field,updated))
         if remainder[i+len(b)-1]:raise ValueError('Ore leading term failed to cancel')
         remainder.pop()
         if save:save(i,{'next':i-1,'quotient':list(map(encode,quotient)),

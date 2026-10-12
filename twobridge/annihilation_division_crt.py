@@ -3,6 +3,7 @@
 The exact polynomial product (INCLUDING the reconstructed remainder) is
 mandatory. A modular zero remainder is never accepted as divisibility.
 """
+from parallel_backend import ordered_map, width
 from sage.all import GF,PolynomialRing,previous_prime,lcm
 from skein_store import digest
 from ore_crt_division import encode,decode,pack,unpack,lift_fraction,decode_qq,divide,shift
@@ -30,24 +31,25 @@ def map_fraction(c,F):
 def exact_product_with_remainder(P,A,R,remainder):
     """Clear denominators coefficientwise; avoid rational running sums."""
     B=P[0].parent().ring()
-    for k in range(max(len(P),len(R)+len(A)-1,len(remainder))):
+    def check(k):
         terms=[R[i]*shift(A[k-i],i) for i in range(len(R)) if 0<=k-i<len(A) and R[i] and A[k-i]]
         if k<len(remainder):terms.append(remainder[k])
         if k<len(P):terms.append(-P[k])
-        if not terms:continue
+        if not terms:return True
         den=lcm([c.denominator() for c in terms])
         if sum((B(c*den) for c in terms),B(0)):return False
-    return True
+        return True
+    return all(ordered_map('exact-checks',check,range(max(len(P),len(R)+len(A)-1,len(remainder)))))
 
 
 def reconstruct_division(P,A,store,task):
     if not P or not A or not A[-1]:raise ValueError('invalid Ore dividend or divisor')
-    spec={'schema':'known-divisor-symbolic-CRT-v2','P':list(map(str,P)),'A':list(map(str,A))}
+    spec={'schema':'known-divisor-symbolic-CRT-v3','P':list(map(str,P)),'A':list(map(str,A))}
     division_task=digest({'parent':task,'input':spec});store.put(division_task,'input',0,spec)
     old=store.get(division_task,'checked_result',0)
     if old is not None:return list(map(P[0].parent(),old['quotient'])),list(map(P[0].parent(),old['remainder']))
     prime=536870909;items=[];K=P[0].parent()
-    while True:
+    def image_worker(prime):
         image_task=digest({'division':division_task,'prime':int(prime)})
         store.put(image_task,'input',0,{'division':division_task,'prime':int(prime)})
         data=store.get(image_task,'result',0)
@@ -66,27 +68,36 @@ def reconstruct_division(P,A,store,task):
                 store.put(image_task,'result',0,data)
             except (ValueError,ZeroDivisionError) as error:
                 store.put(image_task,'rejected',0,{'reason':str(error)})
-                prime=int(previous_prime(prime));continue
-        items.append((image_task,data['images']))
+                return None
+        return image_task,data
+    while True:
+        batch=[]
+        for _ in range(width('primes')):
+            batch.append(prime);prime=int(previous_prime(prime))
+        for image in ordered_map('primes',image_worker,batch,key=division_task):
+            if image is not None:
+                image_task,data=image
+                items.append((image_task,data['images']))
         for cohort in compatible_cohorts(items):
             inputs=[store.get(t,'result',0) for t in cohort];primes=[c['prime'] for c in inputs]
             attempt=digest({'division':division_task,'cohort':cohort})
             if store.get(attempt,'failed_exact',0) is not None:continue
-            values=[]
-            for i in range(len(inputs[0]['images'])):
+            def lift(i):
                 candidate=store.get(attempt,'candidate',i)
                 if candidate is None:
                     candidate=lift_fraction([c['images'][i] for c in inputs],primes)
-                    if candidate is None:break
-                    store.put(attempt,'candidate',i,candidate)
-                values.append(decode_qq(candidate,K))
-            if len(values)!=len(inputs[0]['images']):continue
+                    if candidate is not None:store.put(attempt,'candidate',i,candidate)
+                return candidate
+            candidates=ordered_map('reconstruction',lift,range(len(inputs[0]['images'])),key=attempt)
+            if any(c is None for c in candidates):continue
+            values=[decode_qq(c,K) for c in candidates]
             cut=inputs[0]['quotient_length'];Q,rem=values[:cut],values[cut:]
             if not exact_product_with_remainder(P,A,Q,rem):
                 store.put(attempt,'failed_exact',0,{'exact_identity':False});continue
             result={'quotient':list(map(str,Q)),'remainder':list(map(str,rem)),
-                    'prime_tasks':cohort,'exact_polynomial_identity':True}
+                    'exact_polynomial_identity':True}
+            evidence={'prime_tasks':cohort,'attempt':attempt,'result_sha256':digest(result)}
+            store.put(division_task,'division_evidence',digest(evidence),evidence)
             store.put(division_task,'checked_result',0,result)
             print('CRT DIVISION verified',len(Q)-1,'quotient order,',len(cohort),'prime images',flush=True)
             return Q,rem
-        prime=int(previous_prime(prime))

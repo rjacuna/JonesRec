@@ -3,6 +3,7 @@
 python3 twobridge/certification_progress.py --db out/skein_longitude.sqlite --run RUN_ID
 """
 import argparse
+import hashlib
 from contextlib import contextmanager
 from contextvars import ContextVar
 import json
@@ -66,12 +67,31 @@ def status(path, run_id=None):
     # Read-only: checking progress must not create a DB or alter computation.
     from pathlib import Path
     uri = Path(path).resolve().as_uri()+'?mode=ro'
-    with sqlite3.connect(uri, uri=True, timeout=10) as db:
-        if run_id is None:
-            rows = db.execute("SELECT task,payload,created FROM skein_events WHERE kind='certification_progress' ORDER BY id DESC LIMIT 20").fetchall()
-        else:
-            rows = db.execute("SELECT task,payload,created FROM skein_events WHERE kind='certification_progress' AND task=? ORDER BY id", (run_id,)).fetchall()
-    return [dict(json.loads(payload), recorded_at=created) for task, payload, created in rows]
+    records = {}
+    def read(candidate):
+        origin = str(candidate.resolve())
+        try:
+            with sqlite3.connect(candidate.resolve().as_uri()+'?mode=ro',uri=True,timeout=10) as db:
+                rows=db.execute("SELECT id,task,payload,created FROM skein_events WHERE kind='certification_progress'"+
+                                (" AND task=?" if run_id else ''), (run_id,) if run_id else ()).fetchall()
+                for ident,task,payload,created in rows:
+                    records[origin,ident]=dict(json.loads(payload),recorded_at=created,origin_store=origin,origin_sequence=ident)
+                imported=db.execute("SELECT o.payload FROM skein_bindings b JOIN skein_objects o ON b.object_hash=o.hash "
+                                    "WHERE b.task='imported-events' AND b.kind='event'").fetchall()
+                for (text,) in imported:
+                    event=json.loads(text)
+                    if event['kind']=='certification_progress' and (run_id is None or event['task']==run_id):
+                        records[event['origin_store'],event['origin_id']]=dict(event['payload'],origin_store=event['origin_store'],
+                            origin_sequence=event['origin_id'])
+        except sqlite3.OperationalError as error:
+            if 'no such table' not in str(error): raise
+    root=Path(path).resolve();read(root)
+    # Shards expose progress during computation, before their atomic import.
+    shard_name=hashlib.sha256(str(root).encode()).hexdigest()[:24]+'.sqlite'
+    for shard in sorted((root.parent/'parallel-shards').glob('*/'+shard_name)): read(shard)
+    values=sorted(records.values(),key=lambda v:(v.get('elapsed_seconds',0),v['origin_store'],v['origin_sequence']))
+    return values if run_id else values[-20:]
+
 
 
 if __name__ == '__main__':

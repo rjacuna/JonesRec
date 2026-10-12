@@ -40,6 +40,10 @@ def run():
     target=stream.refresh(worker)
     assert len(store.slots(target,'quotient'))==29
     assert store.get(target,'result',0)['product_verified']
+    cohort_store=MemoryStore()
+    for task,den in [('good-a',[[0,0,1]]),('bad',[[0,1,1]]),('good-b',[[0,0,1]])]:
+        cohort_store.put(task,'quotient',0,pack([[[0,0,1]],den]))
+    assert race.reconstruction_cohorts(cohort_store,['bad','good-b','good-a'])[0]==['good-a','good-b']
     print('PASS streamed quotient suffixes equal full Ore quotient; immutable replay; result waits for complete certificate')
 
 

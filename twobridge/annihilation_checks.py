@@ -21,8 +21,9 @@ def implementation_manifest():
 
 def preserve_sources(store,task,manifest):
     if store.get(task,'implementation',0)==manifest:return
-    with store.connect() as db:
-        existing={r[0] for r in db.execute("SELECT slot FROM skein_bindings WHERE task='annihilation-source-snapshots' AND kind='source'")}
+    # Include the read-only parent when running in a private worker shard.
+    # Existing source facts need not be copied into every diagram job.
+    existing=set(store.slots('annihilation-source-snapshots','source'))
     for name,sha in manifest['files'].items():
         if sha in existing:continue
         p=ROOT/name;raw=p.read_bytes()

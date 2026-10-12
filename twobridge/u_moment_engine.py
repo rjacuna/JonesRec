@@ -4,6 +4,7 @@ Every contraction supplies all annular colors at one dual pairing. Coordinates
 are recovered separately from proved cut bounds. No Jones colors are probed.
 """
 import time
+from parallel_backend import ordered_map, width
 from fractions import Fraction
 from sage.all import PolynomialRing, QQ, lcm
 from mixed_fusion_tree import KL, cup, cap, act
@@ -160,8 +161,14 @@ def evaluate(diagram, a, b, store=None, task=None, max_states=100000,
                       for s, value in values.items()}
         return colors, values
     if method == 'bilinear':
-        colors, left = contract(events[:core], 'forward')
-        other, right = contract(list(reversed(events[core+1:])), 'backward')
+        def half(direction):
+            sequence = events[:core] if direction=='forward' else list(reversed(events[core+1:]))
+            boundary,values=contract(sequence,direction)
+            return list(boundary),[[list(s),str(v)] for s,v in values.items()],peak
+        halves=ordered_map('bilinear',half,['forward','backward'],key=task)
+        colors,other = [tuple(h[0]) for h in halves]
+        left,right = [{tuple(s):W(v) for s,v in h[1]} for h in halves]
+        peak=max([peak]+[h[2] for h in halves])
         if colors != other:
             raise ValueError('pivotal boundary mismatch')
         left = loop(colors, left, *events[core][1:], weight=lambda d: w**d)

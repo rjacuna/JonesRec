@@ -6,6 +6,7 @@ generic calculation is never stopped. This is a foreground CLI suitable for
 launching as a persistent local computation, not a scheduler automation.
 """
 import argparse,time,hashlib
+from parallel_backend import ordered_map,width,parallel
 from pathlib import Path
 from sage.all import previous_prime,GF,PolynomialRing
 from skein_store import Store,digest
@@ -59,9 +60,27 @@ class StreamingQuotients:
         return task
 
 
-def run(tasks,poll=30):
-    store=Store(DEFAULT_DB);started=time.time();seen=None;all_tasks=list(tasks)
+def reconstruction_cohorts(store,tasks):
+    """Partition on all currently common denominator profiles.
+
+    A bad leading-support image stays in its own cohort and cannot poison
+    every future CRT attempt. Task order is canonical, not arrival order.
+    """
+    from annihilation_division_crt import compatible_cohorts
+    tasks=sorted(tasks)
+    common=set.intersection(*(set(store.slots(t,'quotient')) for t in tasks)) if tasks else set()
+    if not common:return [tasks] if tasks else []
+    slots=sorted(common,key=int)
+    return compatible_cohorts([(t,[unpack(store.get(t,'quotient',i)) for i in slots]) for t in tasks])
+
+
+def run(tasks,poll=30,store=None):
+    store=store or Store(DEFAULT_DB);started=time.time();seen=None;all_tasks=list(tasks)
     streaming=StreamingQuotients(store)
+    from eight_eleven_unboil import read
+    pinned_A=read('A')
+    if any(store.get(t,'input',0)['A_sha256']!=digest(pinned_A) for t in tasks):
+        raise ValueError('supplied tasks bind a different stored A')
     while True:
         # Two strategies may race at the same prime. Prefer a completed
         # one, then the one with more final quotient coefficients saved.
@@ -73,26 +92,31 @@ def run(tasks,poll=30):
             score=(store.get(task,'result',0) is not None,len(store.slots(task,'quotient')))
             p=spec['prime']
             if p not in by_prime or score>by_prime[p][0]:by_prime[p]=(score,task)
-        selected=[by_prime[p][1] for p in sorted(by_prime)]
+        available=[by_prime[p][1] for p in sorted(by_prime)]
+        selected=reconstruction_cohorts(store,available)[0]
         signature=tuple((t,tuple(store.slots(t,'quotient')),store.get(t,'result',0) is not None)
                         for t in selected)
         if signature!=seen:
             print('milestones',[(t[:12],len(slots),done) for t,slots,done in signature],
                   'seconds',round(time.time()-started,2),flush=True)
-            crt=reconstruct(selected)
+            crt=reconstruct(selected,store=store)
             seen=signature
             if all(done for t,slots,done in signature):
                 ready=len(store.slots(crt,'candidate'))==29
                 if ready:
                     try:
-                        reconstruct(selected,verify=True)
+                        reconstruct(selected,verify=True,store=store)
                         print('WINNER CRT exact generic product; seconds',round(time.time()-started,2),flush=True)
                         return crt
                     except ValueError as error:
                         print('candidate rejected by exact check',str(error),flush=True)
                 prime=int(previous_prime(min(by_prime)))
                 print('adding prime',prime,flush=True)
-                all_tasks.append(worker(prime,inhomogeneous_first=True))
+                batch=[]
+                for _ in range(width('primes')):
+                    batch.append(prime);prime=int(previous_prime(prime))
+                def image(p):return worker(p,inhomogeneous_first=True,store=store,stored=pinned_A)
+                all_tasks.extend(ordered_map('primes',image,batch,key={'parent':PARENT,'A':digest(pinned_A)}))
                 seen=None
                 continue
         time.sleep(poll)
@@ -101,4 +125,7 @@ def run(tasks,poll=30):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tasks',nargs='+',required=True)
-    args=parser.parse_args();run(args.tasks)
+    parser.add_argument('--workers',type=int,default=1)
+    parser.add_argument('--parallel-stages',nargs='+')
+    args=parser.parse_args()
+    with parallel(args.workers,args.parallel_stages):run(args.tasks)

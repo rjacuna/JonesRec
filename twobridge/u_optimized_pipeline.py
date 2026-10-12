@@ -6,6 +6,7 @@ The Laurent adapter is useful for low core powers; it does not claim global
 fusion compression. Every returned polynomial is symbolic in the parameter.
 """
 from sage.all import binomial
+from parallel_backend import ordered_map
 from le_geometry import peripheral, as_curve
 from slide_geometry import slide
 from k811_longitude_first_jet import basis
@@ -32,7 +33,7 @@ def laurent_columns(points, maximum, store=None, max_states=100000,
                     r3=0, beam=1000, modular=False, progress=False):
     """Ordinary powers first; exact triangular conversion to annular colors."""
     powers = []; dependencies = []
-    for j in range(maximum+1):
+    def column(j):
         report('column_started', core_power=j, maximum_core_power=maximum)
         curves = [as_curve(points)]+basis(j)
         spec, compilation = compile_diagram(curves, store, r3=r3, beam=beam)
@@ -49,8 +50,12 @@ def laurent_columns(points, maximum, store=None, max_states=100000,
                 value = decode(old['polynomial'])
             else:
                 value, stats = evaluate(spec, store, task, max_states=max_states, progress=progress)
-        powers.append(to_legacy(value)); dependencies.append(task)
         report('column_completed', task=task, core_power=j, maximum_core_power=maximum)
+        return str(to_legacy(value)), task
+    from relative_fusion import P
+    records = ordered_map('columns',column,range(maximum+1),key={'points':str(points),'maximum':maximum})
+    powers = [P(value) for value,task in records]
+    dependencies = [task for value,task in records]
     colored = []
     for j in range(maximum+1):
         colored.append(sum((-1)**k*binomial(j-k, k)*powers[j-2*k] for k in range(j//2+1)))
@@ -74,15 +79,20 @@ def moment_columns(points, maximum, store=None, max_states=100000,
             P = PolynomialRing(KL.R, names=('X', 'y'))
             return [P(v) for v in old['polynomials']], old['dependencies'], bound
     values = [dict() for _ in range(maximum+1)]; dependencies = []
-    for index, (a, b) in enumerate(nodes(bound)):
+    def node(work):
+        index,(a,b) = work
         child = digest({'compilation': compilation, 'punctures': [a, a, 2*b], 'method': method})
-        if progress:
-            print('MOMENT NODE', index+1, '/', len(nodes(bound)), a, b, child, flush=True)
-        value, stats = moments(diagram, a, b, store, child, max_states, method, progress)
+        if progress: print('MOMENT NODE',index+1,'/',len(nodes(bound)),a,b,child,flush=True)
+        value,stats = moments(diagram,a,b,store,child,max_states,method,progress)
+        return child,[str(v) for v in colors(value,maximum)]
+    from fusion_tangle import KL
+    records = ordered_map('moments',node,enumerate(nodes(bound)),key=task)
+    for (a,b),(child,scalars) in zip(nodes(bound),records):
         dependencies.append(child)
-        for j, scalar in enumerate(colors(value, maximum)):
-            values[j][a, b] = scalar
-    polynomials = [interpolate(v, bound) for v in values]
+        for j,scalar in enumerate(scalars): values[j][a,b] = KL.R(scalar)
+    encoded = ordered_map('interpolation',lambda v:str(interpolate(v,bound)),values,key=task)
+    from sage.all import PolynomialRing
+    polynomials = list(map(PolynomialRing(KL.R,names=('X','y')),encoded))
     if store:
         store.put(task, 'result', 0, {'polynomials': list(map(str, polynomials)),
                   'dependencies': dependencies, 'bound': bound,
@@ -127,10 +137,12 @@ def fused_trace(p, b, store, max_states=100000, backend='moments', method='bilin
     count = max(0, int(maximum)-rank+1)
     rows = {}
     if count:
-        with stage('left_slide_columns', count=int(count)):
-            left = columns('left', count-1)
-        with stage('right_slide_columns', count=int(count)):
-            right = columns('right', count-1)
+        def slide_columns(name):
+            with stage(name+'_slide_columns',count=int(count)):
+                return list(map(str,columns(name,count-1))),dependencies[name]
+        outputs = ordered_map('slides',slide_columns,['left','right'],key={'p':p,'b':b,'count':int(count)})
+        left,right = [list(map(Y,polys)) for polys,tasks in outputs]
+        for name,(_,tasks) in zip(('left','right'),outputs): dependencies[name] = tasks
         rows = {rank+j: right[j]-left[j] for j in range(count)}
     with stage('slide_reduction'):
         matrix = SlideReducer(rank, rows).columns(U)

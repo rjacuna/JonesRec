@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import sys
 from pathlib import Path
+from parallel_backend import ordered_map
 from sage.all import QQ,GF,PolynomialRing,matrix,vector,lcm,gcd,is_prime
 from skein_store import Store,digest
 from trefoil_pipeline import ROOT,DEFAULT_DB
@@ -14,8 +15,8 @@ from figure_eight_pipeline import immutable_export
 from ore_crt_division import encode,decode,pack,unpack,lift_fraction,decode_qq
 
 
-def prepare(parent,order):
-    store=Store(DEFAULT_DB);original=store.get(parent,'input',0)
+def prepare(parent,order,store=None):
+    store=store or Store(DEFAULT_DB);original=store.get(parent,'input',0)
     if original is None:raise ValueError('missing parent task')
     sources={n:hashlib.sha256(Path(__file__).with_name(n).read_bytes()).hexdigest()
              for n in ('annihilation_orbit_crt.py','ore_crt_division.py')}
@@ -49,9 +50,9 @@ def prepare(parent,order):
     return task,prepared
 
 
-def worker(parent,order,prime,method='field'):
+def worker(parent,order,prime,method='field',store=None):
     if not is_prime(prime) or prime>2**29:raise ValueError('prime <=2^29 required by multivariate GCD backend')
-    store=Store(DEFAULT_DB);input_task,data=prepare(parent,order)
+    store=store or Store(DEFAULT_DB);input_task,data=prepare(parent,order,store)
     design={'schema':'symbolic-orbit-kernel-image-v1','input_task':input_task,
             'prepared_sha256':digest(data),'prime':prime,'method':method}
     task=digest(design);store.put(task,'input',0,design)
@@ -93,8 +94,9 @@ def worker(parent,order,prime,method='field'):
     return task
 
 
-def reconstruct(tasks):
-    store=Store(DEFAULT_DB);designs=[store.get(t,'input',0) for t in tasks]
+def reconstruct(tasks,store=None):
+    tasks=sorted(tasks)
+    store=store or Store(DEFAULT_DB);designs=[store.get(t,'input',0) for t in tasks]
     if any(d is None or d['schema']!='symbolic-orbit-kernel-image-v1' for d in designs):raise ValueError('not modular orbit tasks')
     if len({d['input_task'] for d in designs})!=1:raise ValueError('incompatible orbit input versions')
     primes=[d['prime'] for d in designs]
@@ -120,7 +122,7 @@ def reconstruct(tasks):
     # Clear denominators once, then verify polynomial identities exactly.
     common=lcm([c.denominator() for c in w]);p=[C(common*c) for c in w]
     rows=[vector(C,row) for row in data['rows']]
-    if sum((c*row for c,row in zip(p,rows)),vector(C,len(rows[0])))!=0:
+    if not all(ordered_map('exact-checks',lambda j:not sum((c*row[j] for c,row in zip(p,rows)),C(0)),range(len(rows[0])),key=task)):
         store.put(task,'needs_more_primes',0,{'exact_dependence_failed':True})
         print('MORE PRIMES: exact characteristic-zero dependence failed',flush=True);return None
     B=PolynomialRing(QQ,names=('t','s'));K=B.fraction_field();t,s=map(K,B.gens())
@@ -136,7 +138,8 @@ def reconstruct(tasks):
     # Replay original coordinates after clearing all orbit-scale denominators.
     scaled=[c*K(row['scale']) for c,row in zip(R,saved)]
     den=lcm([c.denominator() for c in scaled]);poly=[B(c*den) for c in scaled]
-    if sum((c*vector(B,row['row']) for c,row in zip(poly,saved)),vector(B,len(saved[0]['row'])))!=0:
+    original_rows=[vector(B,row['row']) for row in saved]
+    if not all(ordered_map('exact-checks',lambda j:not sum((c*row[j] for c,row in zip(poly,original_rows)),B(0)),range(len(saved[0]['row'])),key=task)):
         raise ValueError('candidate fails original t,s identity')
     result={'schema':'CRT-exact-orbit-left-multiple-witness-v1','parent':data['parent'],
             'stored_H':data['stored_H'],'left_multiplier':list(map(str,R)),

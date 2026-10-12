@@ -4,6 +4,7 @@ The baseline benchmark receipt is required. No successful benchmark alone
 asserts geometric identification or actual Jones annihilation.
 """
 import argparse
+from parallel_backend import parallel, database
 import json
 from pathlib import Path
 from sage.all import PolynomialRing, QQ, BraidGroup, Knot
@@ -121,4 +122,8 @@ if __name__ == '__main__':
     ap.add_argument('--max-states', type=int, default=100000); ap.add_argument('--migration')
     ap.add_argument('--certify', action='store_true')
     ap.add_argument('--verbose', action='store_true', help='print durable stage and checkpoint events')
-    run(**vars(ap.parse_args()))
+    ap.add_argument('--db',default=str(DEFAULT_DB))
+    ap.add_argument('--workers',type=int,default=1)
+    ap.add_argument('--parallel-stages',nargs='+')
+    args=vars(ap.parse_args());workers=args.pop('workers');stages=args.pop('parallel_stages');db=args.pop('db')
+    with database(db), parallel(workers,stages): run(**args)

@@ -6,6 +6,7 @@ Modular fibers keep A symbolic; no parameter evaluation is used.
 """
 import argparse
 import time
+from parallel_backend import ProcessMap, width
 from pathlib import Path
 from sage.all import ZZ, is_prime
 import graph_bracket as G
@@ -158,17 +159,29 @@ def evaluate(spec, store=None, task=None, prime=None, max_states=100000,
     def save(layer):
         if store:
             save_frontier(store, task, layer, peak, states)
-    for index in range(start, len(order)):
-        v = order[index]; new = {}
-        for key, value in states.items():
-            for exponent, pair in PAIRS:
-                target, loops = G.step_match(key, v, pair, edges, done)
+    def batch_step(work):
+        v, completed, chunk = work
+        new = {}
+        for key,value in chunk:
+            for exponent,pair in PAIRS:
+                target,loops = G.step_match(key,v,pair,edges,completed)
                 factor = G.factor_loops(loops).d
-                dst = new.setdefault(target, {})
-                for (e, a, b, d), c in value.items():
-                    for (ee, aa, bb, dd), cc in factor.items():
-                        mon = (e+ee+exponent, a+aa, b+bb, d+dd)
-                        dst[mon] = dst.get(mon, 0)+c*cc
+                dst = new.setdefault(target,{})
+                for (e,a,b,d),c in value.items():
+                    for (ee,aa,bb,dd),cc in factor.items():
+                        mon = (e+ee+exponent,a+aa,b+bb,d+dd)
+                        dst[mon] = dst.get(mon,0)+c*cc
+        return new
+    with ProcessMap('frontier',batch_step,key=digest(spec)) as mapper:
+      for index in range(start, len(order)):
+        v = order[index]; new = {}
+        items = list(states.items())
+        size = max(1,(len(items)+width('frontier')*4-1)//(width('frontier')*4))
+        work = ((v,done,items[j:j+size]) for j in range(0,len(items),size))
+        for _,part in mapper.results(work):
+            for key,poly in part.items():
+                dst = new.setdefault(key,{})
+                for mon,c in poly.items(): dst[mon] = dst.get(mon,0)+c
         if prime:
             states = {k: {m: c % prime for m, c in p.items() if c % prime} for k, p in new.items()}
         else:

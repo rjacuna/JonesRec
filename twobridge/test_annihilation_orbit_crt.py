@@ -13,11 +13,13 @@ def check():
     from certify_stored_annihilation import source_hashes
     records=[json.loads(p.read_text()) for p in (ROOT/'aj/data').glob('stored_A_3_1_geometric_*.json')]
     original=next(d for d in records if d['design']['stored_H']['revision']==332)
-    parent=original['task'];source=Store(DEFAULT_DB)
+    parent=original['task']
     with tempfile.TemporaryDirectory() as directory:
         path=Path(directory)/'crt.sqlite';store=Store(path)
-        store.put(parent,'input',0,source.get(parent,'input',0))
-        for j in range(8):store.put(parent,'orbit',j,source.get(parent,'orbit',j))
+        store.put(parent,'input',0,original['design'])
+        archived=original['H_certificate']['orbit_witness']
+        if len(archived)!=8:raise ValueError('archived trefoil orbit has wrong order')
+        for j,row in enumerate(archived):store.put(parent,'orbit',j,row)
         old_db,old_export=crt.DEFAULT_DB,crt.immutable_export
         crt.DEFAULT_DB=path;crt.immutable_export=lambda name,data:name+'_'+digest(data)[:16]
         try:

@@ -4,6 +4,7 @@ The final proof is always the independent exact checker in
 certify_stored_annihilation.py. This driver supplies a witness, not a flag.
 """
 import argparse
+from parallel_backend import ordered_map, width, parallel, database
 from pathlib import Path
 from sage.all import GF,matrix,vector,lcm,gcd,previous_prime
 from annihilation_trace import ForwardTrace
@@ -71,26 +72,34 @@ def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states
         if not independent:
             prime=536870909;tasks=[]
             while True:
-                report('residual_CRT_prime_started', task=task, order=j, prime=prime)
-                try:tasks.append(worker(task,j,prime))
-                except (ValueError,ZeroDivisionError) as error:
-                    store.event(task,'modular_solver_rejection',order=j,prime=prime,reason=str(error))
-                    if str(error)=='modular orbit is independent':break
-                    prime=int(previous_prime(prime));continue
-                report('residual_CRT_prime_completed', task=task, order=j, prime=prime)
+                batch=[]
+                for _ in range(width('primes')):
+                    batch.append(prime);prime=int(previous_prime(prime))
+                def image(p):
+                    report('residual_CRT_prime_started',task=task,order=j,prime=p)
+                    try: result=worker(task,j,p,store=store)
+                    except (ValueError,ZeroDivisionError) as error: return None,str(error)
+                    report('residual_CRT_prime_completed',task=task,order=j,prime=p)
+                    return result,None
+                independent_image=False
+                for p,(result,error) in zip(batch,ordered_map('primes',image,batch,key={'task':task,'order':j})):
+                    if error:
+                        store.event(task,'modular_solver_rejection',order=j,prime=p,reason=error)
+                        independent_image |= error=='modular orbit is independent'
+                    else: tasks.append(result)
+                if independent_image: break
                 items=[(t,[unpack(store.get(t,'coefficient',i)) for i in range(j+1)]) for t in tasks]
                 for cohort in compatible_cohorts(items):
-                    candidate=reconstruct(cohort)
+                    candidate=reconstruct(cohort,store)
                     if candidate is not None:
                         # Candidate binding is separate from verified mathematical output.
                         candidate_path=immutable_export('automatic_orbit_witness',candidate)
                         result=certify(knot,presentation,braid,manifest,candidate_path,max_states)
                         store.put(task,'checked_result',digest(candidate),result)
                         return result
-                prime=int(previous_prime(prime))
         next_saved=store.get(task,'orbit',j+1)
         if next_saved is None:
-            current,g=normalize(vector(S.K,vector(S.K,[S.shift(c) for c in current])*Tp))
+            current,g=normalize(S.advance(current,Tp))
             scale=S.shift(scale)*g/denominator
     raise ArithmeticError('finite-state dependence was not found')
 
@@ -107,4 +116,8 @@ if __name__=='__main__':
     ap.add_argument('--braid',type=int,nargs='+');ap.add_argument('--witness')
     ap.add_argument('--max-states',type=int,default=100000)
     ap.add_argument('--verbose',action='store_true')
-    run(**vars(ap.parse_args()))
+    ap.add_argument('--db',default=str(DEFAULT_DB))
+    ap.add_argument('--workers',type=int,default=1)
+    ap.add_argument('--parallel-stages',nargs='+')
+    args=vars(ap.parse_args());workers=args.pop('workers');stages=args.pop('parallel_stages');db=args.pop('db')
+    with database(db), parallel(workers,stages): run(**args)
