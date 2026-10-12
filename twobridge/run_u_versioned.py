@@ -17,6 +17,8 @@ from annihilation_inputs import convert_trace
 from annihilation_trace import ForwardTrace
 from figure_eight_pipeline import immutable_export
 
+from certification_progress import attempt, stage as progress_stage, report
+
 RELEASE = 'u-evaluator-v2.0.0'
 
 
@@ -37,7 +39,7 @@ def benchmark_gate(path):
     return receipt, improvements
 
 
-def run(knot, presentation, braid, benchmark, stage='U0', backend='laurent',
+def _run(knot, presentation, braid, benchmark, stage='U0', backend='laurent',
         max_states=100000, migration=None, certify=False):
     receipt, improvements = benchmark_gate(benchmark)
     store = Store(DEFAULT_DB); manifest = implementation_manifest()
@@ -67,20 +69,22 @@ def run(knot, presentation, braid, benchmark, stage='U0', backend='laurent',
                   'stage': 'U0', 'stats': stats, 'benchmark_improvements': improvements,
                   'full_U_computed': False, 'actual_J_annihilation_proved': False}
     else:
-        raw, dependencies = fused_trace(p, b, store, max_states, backend)
+        with progress_stage('geometric_trace', backend=backend):
+            raw, dependencies = fused_trace(p, b, store, max_states, backend)
         T = PolynomialRing(QQ, 't').fraction_field(); t = T.gen(); delta = -t**2-t**-2
         initial = list(map(str, [delta**i for i in range(len(raw))]))
-        word = list(braid); ordinary = Knot(BraidGroup(max(map(abs, word))+1)(word)).colored_jones_polynomial(2)
-        expected = sum(T(c)*t**(-4*int(e)) for e, c in ordinary.dict().items())
-        matches = []
-        for mirror in (False, True):
-            candidate = convert_trace(raw, mirror); system = ForwardTrace(candidate, initial)
-            C = system.prefix(2); q = t**-4
-            if C[0][0]+(q**2+q**-2-q-q**-1)*C[1][0] == expected:
-                matches.append((mirror, candidate))
-        if not matches:
-            raise ValueError('independent handedness calibration failed')
-        mirror, U = matches[0]
+        with progress_stage('handedness_calibration'):
+            word = list(braid); ordinary = Knot(BraidGroup(max(map(abs, word))+1)(word)).colored_jones_polynomial(2)
+            expected = sum(T(c)*t**(-4*int(e)) for e, c in ordinary.dict().items())
+            matches = []
+            for mirror in (False, True):
+                candidate = convert_trace(raw, mirror); system = ForwardTrace(candidate, initial)
+                C = system.prefix(2); q = t**-4
+                if C[0][0]+(q**2+q**-2-q-q**-1)*C[1][0] == expected:
+                    matches.append((mirror, candidate))
+            if not matches:
+                raise ValueError('independent handedness calibration failed')
+            mirror, U = matches[0]
         trace = {'schema': 'geometric-inverse-Habiro-trace-input-v2', 'knot': knot,
                  'presentation': list(presentation), 'independent_braid': word, 'mirror': mirror,
                  'handedness_ambiguous_at_J2': len(matches) > 1,
@@ -92,10 +96,20 @@ def run(knot, presentation, braid, benchmark, stage='U0', backend='laurent',
                   'full_U_computed': True, 'actual_J_annihilation_proved': False}
         if certify:
             from automate_stored_annihilation import run as certify_run
-            result['annihilation_result'] = certify_run(knot, manifest=str(path))
+            with progress_stage('stored_annihilation_certificate'):
+                result['annihilation_result'] = certify_run(knot, manifest=str(path))
     store.put(task, 'result', 0, result)
+    report('result_saved', task=task)
     print('COMPLETE', immutable_export('U_v2_run_'+knot, result), flush=True)
     return result
+
+
+def run(knot, presentation, braid, benchmark, stage='U0', backend='laurent',
+        max_states=100000, migration=None, certify=False, verbose=False):
+    with attempt(Store(DEFAULT_DB), verbose, knot=knot, backend=backend):
+        with progress_stage('versioned_U_run'):
+            return _run(knot, presentation, braid, benchmark, stage, backend,
+                        max_states, migration, certify)
 
 
 if __name__ == '__main__':
@@ -106,4 +120,5 @@ if __name__ == '__main__':
     ap.add_argument('--backend', choices=['laurent', 'moments', 'laurent-crt'], default='laurent')
     ap.add_argument('--max-states', type=int, default=100000); ap.add_argument('--migration')
     ap.add_argument('--certify', action='store_true')
+    ap.add_argument('--verbose', action='store_true', help='print durable stage and checkpoint events')
     run(**vars(ap.parse_args()))

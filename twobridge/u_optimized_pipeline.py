@@ -15,6 +15,8 @@ from u_laurent_crt import reconstruct as crt
 from u_moment_engine import compile_curve, evaluate as moments, colors
 from u_support import support_witness, bounds, nodes, interpolate, writhe
 
+from certification_progress import report, stage
+
 VERSION = 'u-inputs-v2.0.0'
 
 
@@ -31,6 +33,7 @@ def laurent_columns(points, maximum, store=None, max_states=100000,
     """Ordinary powers first; exact triangular conversion to annular colors."""
     powers = []; dependencies = []
     for j in range(maximum+1):
+        report('column_started', core_power=j, maximum_core_power=maximum)
         curves = [as_curve(points)]+basis(j)
         spec, compilation = compile_diagram(curves, store, r3=r3, beam=beam)
         task = digest({'schema': VERSION+'-Laurent', 'compilation': compilation,
@@ -47,6 +50,7 @@ def laurent_columns(points, maximum, store=None, max_states=100000,
             else:
                 value, stats = evaluate(spec, store, task, max_states=max_states, progress=progress)
         powers.append(to_legacy(value)); dependencies.append(task)
+        report('column_completed', task=task, core_power=j, maximum_core_power=maximum)
     colored = []
     for j in range(maximum+1):
         colored.append(sum((-1)**k*binomial(j-k, k)*powers[j-2*k] for k in range(j//2+1)))
@@ -117,13 +121,18 @@ def fused_trace(p, b, store, max_states=100000, backend='moments', method='bilin
             powers.append(value-sum((-1)**k*binomial(j-k, k)*powers[j-2*k]
                                     for k in range(1, j//2+1)))
         return powers
-    U = columns('U', rank-1)
+    with stage('U_columns', rank=int(rank)):
+        U = columns('U', rank-1)
     maximum = max(c.degree() for c in U)
     count = max(0, int(maximum)-rank+1)
     rows = {}
     if count:
-        left = columns('left', count-1); right = columns('right', count-1)
+        with stage('left_slide_columns', count=int(count)):
+            left = columns('left', count-1)
+        with stage('right_slide_columns', count=int(count)):
+            right = columns('right', count-1)
         rows = {rank+j: right[j]-left[j] for j in range(count)}
-    matrix = SlideReducer(rank, rows).columns(U)
+    with stage('slide_reduction'):
+        matrix = SlideReducer(rank, rows).columns(U)
     matrix *= (-K(t)**3)**(-writhe(as_curve(curve_for(p, b, 'U'))))
     return [[str(c) for c in row] for row in matrix.rows()], dependencies

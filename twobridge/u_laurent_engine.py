@@ -150,6 +150,8 @@ def evaluate(spec, store=None, task=None, prime=None, max_states=100000,
                 raise ValueError('invalid Laurent checkpoint')
             states = {tuple(tuple(e) for e in key): decode(value) for key, value in old['states']}
             peak = old['peak']
+    from certification_progress import report
+    report('kernel_started', task=task, resumed_layer=start, total_layers=len(order), states=len(states))
     done = set(order[:start]); terms = sum(map(len, states.values()))
     def save(layer):
         if store:
@@ -176,6 +178,8 @@ def evaluate(spec, store=None, task=None, prime=None, max_states=100000,
         guarded = max_states is not None and len(states) > max_states
         if (index+1) % checkpoint_every == 0 or index+1 == len(order) or guarded:
             save(index+1)
+            report('kernel_checkpoint', task=task, layer=index+1, total_layers=len(order),
+                   states=len(states), terms=terms, guarded=guarded)
         if progress and ((index+1) % 5 == 0 or guarded or index+1 == len(order)):
             print('LAURENT', index+1, '/', len(order), 'states', len(states),
                   'terms', terms, 'seconds', round(time.monotonic()-started, 3), flush=True)
@@ -189,6 +193,7 @@ def evaluate(spec, store=None, task=None, prime=None, max_states=100000,
              'symbolic_A': True, 'prime': prime, 'version': VERSION}
     if store:
         store.put(task, 'result', 0, {'polynomial': encode(answer), 'stats': stats})
+    report('kernel_completed', task=task, **stats)
     return answer, stats
 
 

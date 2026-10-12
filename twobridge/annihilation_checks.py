@@ -34,9 +34,13 @@ def preserve_sources(store,task,manifest):
 def milestone(store,task,name,inputs,compute):
     key=digest(inputs)
     old=store.get(task,'checked_'+name,key) if store else None
-    if old is not None:return old
-    value=compute()
-    if store:store.put(task,'checked_'+name,key,value)
+    from certification_progress import stage, report
+    if old is not None:
+        report('milestone_reused', task=task, milestone=name)
+        return old
+    with stage(name, task=task):
+        value=compute()
+        if store:store.put(task,'checked_'+name,key,value)
     return value
 
 

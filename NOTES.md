@@ -2940,3 +2940,39 @@ left untouched (their later status must be checked rather than inferred).
 Retain negative benchmark results: do not retry these proposals as presumed
 speedups without a concrete change addressing width, support-node cost,
 proved height bounds, or independently specified H-guided observations.
+
+
+### 2026-10-12: durable certification stage reporting and 8_11 restart
+
+`run_u_versioned.py --verbose` and `automate_stored_annihilation.py --verbose`
+print structured progress; stage/checkpoint events are also appended to
+skein_events, separately from mathematical result bindings. Each attempt has
+its own certification-run UUID. Stages include U columns, independent slides,
+slide reduction, handedness calibration, automatic residual certification,
+H verification/initials, Habiro transport/endpoints, and A division/residual
+initials. Exact verifier milestones, orbit rows and CRT primes are reported.
+Laurent events give kernel task, resumed layer, total layers, state/term counts
+and saved guard status. A completed stage is distinct from a completed proof;
+exceptions produce failed-stage/failed-run records. Reused checks are explicit.
+
+Read partial progress without writing the database:
+`python3 twobridge/certification_progress.py --db out/skein_longitude.sqlite --run RUN_ID`
+Omit --run for the latest20 events. Abrupt process termination can leave the
+last durable event as started/in-progress; inspect the recorded PID to check
+liveness rather than treating silence as success. No estimated percentage
+for the entire proof is claimed.
+
+Verification: standard-library live-read/nesting/failure/read-only tests pass;
+a fresh 3_1 complete geometric trace and stored-A certificate run passes with
+verbose stage reporting (out/test_certification_progress_31_final.log).
+An initial reporting argument-name collision was exposed and repaired before
+the final check; failed diagnostic attempts are retained.
+
+User requested stopping the slower 8_11 method: verified generic worker32110
+received SIGINT and exited; CRT worker32115 was retained. Saved data was not
+erased. Stop receipt: out/eight_eleven_generic_stop_20261012T110710Z.json.
+The optimized Laurent full trace is relaunched with --verbose and a1,000,000
+state guard. This raises the prior100,000 guard; it is not a newly established
+speedup or a guarantee to finish. Source manifests bind new instrumentation,
+so new tasks are created and historical frontiers remain intact. Launch and
+live-progress receipts are under out/U_verbose_811_*. No6_3 work is resumed.

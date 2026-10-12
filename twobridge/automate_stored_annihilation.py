@@ -18,7 +18,10 @@ from trefoil_pipeline import DEFAULT_DB
 from figure_eight_pipeline import immutable_export
 
 
-def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=100000):
+from certification_progress import attempt, report, stage
+
+
+def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=100000):
     if witness:return certify(knot,presentation,braid,manifest,witness,max_states)
     store=Store(DEFAULT_DB);trace=load(knot,presentation,braid,manifest,max_states)
     Hstored=stored_operator(knot,'C');Astored=stored_operator(knot,'A')
@@ -63,15 +66,18 @@ def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=
             try:probe=matrix(F,[[c(tv,sv) for c in row] for row in rows]).transpose()
             except (ZeroDivisionError,ValueError):continue
             if probe.rank()==len(rows):independent=True;break
+        report('residual_orbit_row', task=task, row=j, independent=independent)
         print('AUTO ORBIT',knot,j,'independent',independent,flush=True)
         if not independent:
             prime=536870909;tasks=[]
             while True:
+                report('residual_CRT_prime_started', task=task, order=j, prime=prime)
                 try:tasks.append(worker(task,j,prime))
                 except (ValueError,ZeroDivisionError) as error:
                     store.event(task,'modular_solver_rejection',order=j,prime=prime,reason=str(error))
                     if str(error)=='modular orbit is independent':break
                     prime=int(previous_prime(prime));continue
+                report('residual_CRT_prime_completed', task=task, order=j, prime=prime)
                 items=[(t,[unpack(store.get(t,'coefficient',i)) for i in range(j+1)]) for t in tasks]
                 for cohort in compatible_cohorts(items):
                     candidate=reconstruct(cohort)
@@ -89,9 +95,16 @@ def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=
     raise ArithmeticError('finite-state dependence was not found')
 
 
+def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=100000,verbose=False):
+    with attempt(Store(DEFAULT_DB), verbose, knot=knot):
+        with stage('automatic_residual_certificate'):
+            return _run(knot,presentation,braid,manifest,witness,max_states)
+
+
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--knot',required=True)
     ap.add_argument('--trace',dest='manifest');ap.add_argument('--presentation',type=int,nargs=2)
     ap.add_argument('--braid',type=int,nargs='+');ap.add_argument('--witness')
     ap.add_argument('--max-states',type=int,default=100000)
+    ap.add_argument('--verbose',action='store_true')
     run(**vars(ap.parse_args()))

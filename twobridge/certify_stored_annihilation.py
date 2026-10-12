@@ -25,6 +25,9 @@ from annihilation_checks import implementation_manifest,preserve_sources,milesto
 from annihilation_division_crt import reconstruct_division,exact_product_with_remainder
 
 
+from certification_progress import stage
+
+
 def source_hashes():
     return implementation_manifest()
 
@@ -206,16 +209,21 @@ def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=
     if old is not None:
         print('REUSED completed certificate',knot,flush=True)
         return old
-    S,HH,hcert=certify_h(trace,H,store,task,witness)
+    with stage('H_annihilation_and_initial_values'):
+        S,HH,hcert=certify_h(trace,H,store,task,witness)
     Q=PolynomialRing(QQ,'q').fraction_field()
     seeds=[to_q(v[0],S,Q) for v in S.prefix(H['order'],store,task)]
     transport=store.get(task,'transport',0)
-    if transport is None:K,q,x,P,transport=unboil(H,seeds,store,task)
+    if transport is None:
+        with stage('Habiro_transport_and_endpoints'):
+            K,q,x,P,transport=unboil(H,seeds,store,task)
     else:
         B=PolynomialRing(QQ,names=('q','x'));K=B.fraction_field();q,x=map(K,B.gens())
         P=list(map(K,transport['operator']))
     acert=store.get(task,'A_certificate',0)
-    if acert is None:acert=certify_a(S,A,K,q,x,P,store,task)
+    if acert is None:
+        with stage('A_division_residual_and_initial_values'):
+            acert=certify_a(S,A,K,q,x,P,store,task)
     result={'schema':design['schema'],'task':task,'design':design,
             'H_certificate':hcert,'Habiro_transport':transport,'A_certificate':acert,
             'stored_A_in_Ann_J':True,'symbolic_t_and_q':True,'lean_certified':False,
