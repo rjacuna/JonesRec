@@ -3108,3 +3108,28 @@ exact diagram/order/domain comparison, retains both provenance records, and
 continues through trace construction and stored-A certification. Its DB is
 `out/parallel_63/unbounded.sqlite`; log `out/six_three_unbounded.log`.
 The original 8_11 CRT race is preserved. No finished 6_3 certificate is claimed.
+
+## 2026-10-13: exact 4_1 U versus full longitude comparison
+
+The user requested a direct small-knot test of the cost saved by retaining only
+U. A fresh-process, fresh-DB benchmark of b(5,3) uses the same optimized Laurent
+backend for both variants. Both matrices are 3 x 3. U alone requires three
+peripheral diagrams and eight slide diagrams; full oriented longitude requires
+six peripheral diagrams and the same eight slide diagrams. Both have maximum
+unreduced y-degree six, requiring four independent slide rows per side.
+
+Two runs each, reversed ordering: construction wall means 1.054 s (U) and
+1.511 s (full), a factor 1.43. CPU means are 0.929/1.446 s. All reduced matrices
+match the archived exact figure-eight receipt, and the full matrix passes both
+quantum semilinear inverse identities. Verification is separately timed and
+excluded from these construction totals. Existing 6_3/8_11 jobs stayed active;
+the machine was under memory pressure, so this is not a quiet-machine timing
+or an extrapolation to 8_11. No stored A/H is used and no new all-index Jones
+annihilation theorem is claimed.
+
+See `aj/data/benchmark_41_U_longitude.md`, summary receipt
+`aj/data/benchmark_41_U_longitude_45363f849378cce6.json`, and the reusable driver
+`aj/bench/benchmark_41_U_longitude.sage`. Timings are observation events, while
+mathematical result bindings contain no timing data. The benchmark's full
+source is separately hashed and archived without changing the transitive
+Python source manifests of the unrelated running producers.
