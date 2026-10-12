@@ -1,0 +1,54 @@
+{
+  "results": [
+    {
+      "altered_operator_rejected": true,
+      "archived_U_V_match": true,
+      "certificate_task": "aada9ab64c36b551c2a20be2b193465a632f849cb541cbec8d27221ae6bb29dc",
+      "idempotent_replay": true,
+      "knot": "3_1",
+      "order": 2,
+      "rank": 2,
+      "stored_A_in_Ann_J": true
+    },
+    {
+      "altered_operator_rejected": true,
+      "archived_U_V_match": true,
+      "certificate_task": "f9e5d3444c28b7e9bf8e6f361ffdc53dd7c169d0d4c218e203a8f3c8bc64a917",
+      "idempotent_replay": true,
+      "knot": "4_1",
+      "order": 3,
+      "rank": 3,
+      "stored_A_in_Ann_J": true
+    },
+    {
+      "altered_operator_rejected": true,
+      "archived_U_V_match": false,
+      "certificate_task": "5cccbecb662abf72ec6ea61befb00539e14fb3757704baad4fdf35bf46666903",
+      "idempotent_replay": true,
+      "knot": "5_1",
+      "order": 2,
+      "rank": 3,
+      "stored_A_in_Ann_J": true
+    },
+    {
+      "altered_operator_rejected": true,
+      "archived_U_V_match": true,
+      "certificate_task": "5392b83632f2b3622810f4465028a952c0f067e41f5f62ea6974a44b145311b5",
+      "idempotent_replay": true,
+      "knot": "5_2",
+      "order": 4,
+      "rank": 4,
+      "stored_A_in_Ann_J": true
+    },
+    {
+      "altered_operator_rejected": true,
+      "archived_U_V_match": false,
+      "certificate_task": "13367419d303dfb9e1eb8b5a3cffb92f146fb54ce629bfce81def15319533e90",
+      "idempotent_replay": true,
+      "knot": "6_1",
+      "order": 5,
+      "rank": 5,
+      "stored_A_in_Ann_J": true
+    }
+  ]
+}

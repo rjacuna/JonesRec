@@ -3180,3 +3180,36 @@ the existing 6_3/8_11 jobs remain untouched. These are single observations
 under concurrent load. See `aj/data/benchmark_matrix_to_A.md`, the .sage
 driver, and full summary `benchmark_matrix_to_A_3eafc7219f929849.json` for
 complete immutable receipts, pinned inputs, source snapshots, and timings.
+
+## 2026-10-13 — automatic full-longitude certification
+
+`twobridge/certify_knot.sage --route longitude --knot NAME` now obtains
+two-bridge parameters, diagrams, braids and peripheral words from SnapPy.
+For nonhyperbolic two-strand torus diagrams it recognizes the torus braid.
+Le's rectangular construction supplies both peripheral slopes U and V;
+the optimized symbolic Laurent evaluator computes their full actions and
+all independently needed slide insertions. Surface framing, independent
+honest J(2) handedness calibration, both semilinear inverse identities,
+exact stored A(empty)=0 and all-positive-color coefficient regularity are
+checked. No H operator or cancellation of a left multiple is needed.
+
+The regression rebuilt matrices for 3_1, 4_1, 5_1, 5_2 and 6_1, verified
+every stored A certificate, rejected A+1 on each knot and replayed the
+same immutable certificates. The rebuilt U,V matrices for 3_1, 4_1 and
+5_2 equal their archived references exactly. Ranks are 2,3,3,4,5 and stored
+operator orders are 2,3,2,4,5. See the full regression receipt
+`aj/data/automatic_longitude_regression_418c1d28c07e37ad.json` and
+`aj/data/automatic_longitude_certification.md`. Each exported certificate
+includes the complete matrix source and the normalized forward action.
+
+Automatic geometry currently covers two-bridge knots and the recognized
+two-strand torus diagrams, not arbitrary knot complements. Unsupported
+inputs fail explicitly. SnapPy and the diagram-to-skein interpretation are
+trusted geometric inputs; the result is exact algebraic certification,
+not Lean certification or a minimality proof. The .sage sources are bound
+separately, leaving the live 6_3/8_11 Python manifests unchanged.
+
+Replay caught an integer-keyed metadata serialization problem: numeric
+key sorting before JSON differs from lexical sorting after JSON reload.
+Honest J(2) metadata now uses sorted exponent/coefficient pairs. Failed
+bindings were retained with rejection events, not overwritten.

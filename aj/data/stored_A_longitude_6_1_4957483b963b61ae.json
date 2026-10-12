@@ -1,0 +1,5388 @@
+{
+  "design": {
+    "calibration": {
+      "honest_J2": [
+        [
+          -4,
+          1
+        ],
+        [
+          -3,
+          -1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "matching_mirrors": [
+        false
+      ],
+      "mirror": false
+    },
+    "geometry": {
+      "PD": [
+        [
+          6,
+          11,
+          7,
+          0
+        ],
+        [
+          0,
+          5,
+          1,
+          6
+        ],
+        [
+          10,
+          2,
+          11,
+          1
+        ],
+        [
+          2,
+          10,
+          3,
+          9
+        ],
+        [
+          8,
+          4,
+          9,
+          3
+        ],
+        [
+          4,
+          8,
+          5,
+          7
+        ]
+      ],
+      "braid": [
+        -1,
+        2,
+        -3,
+        4,
+        -3,
+        2,
+        1,
+        -3,
+        2,
+        -4,
+        3,
+        2
+      ],
+      "generators": [
+        "a",
+        "b"
+      ],
+      "geometry_scope": "trusted SnapPy identification and Le rectangular peripheral construction",
+      "knot": "6_1",
+      "method": "SnapPy is_two_bridge",
+      "peripheral_curves": [
+        [
+          "BaBB",
+          "BabbABBAbbaBB"
+        ]
+      ],
+      "presentation": [
+        9,
+        7
+      ],
+      "relators": [
+        "aaBBAbbbbbABB"
+      ],
+      "snappy_version": "3.3.2"
+    },
+    "implementation": {
+      "backend": {
+        "python": "3.14.3",
+        "sage": "10.9.beta7"
+      },
+      "files": {
+        "aj/analyse_rec.py": "3fdd9dc549ca7d27ebf9921a7fe9817ba12eb59387a42c2dbbaf81cbb7ca0fe9",
+        "aj/ann_cert.py": "44511b4aaf8ccb991776598f6094ff534698e7c39c600d0a8c83101454bf5882",
+        "aj/basis_test.py": "39e3bc071999566ffbb7c79158047f628d5a98182f5e293831789ed4d2b2f4b5",
+        "aj/bench/hhat_local_certificate.py": "fd1e1972ce786839edc79b60888a56efa7d42b82a85ffa90c2bde3bcc21c71f6",
+        "aj/bench/probe_local_telescoping.py": "9befd5bb2250ceb820ee01744078c50ab77002e43bf84e31495a4ff7c30ceab8",
+        "aj/bench/profile_52.py": "3a89163f3e90097bf97d7beaa6fd1dc628e9c71c459fe44ea66c5e9f9835b9e4",
+        "aj/bj_normalise.py": "9432be482042c8a227e9e9e9bb03aba9d3560cfdd4ddb64c8f6765164b73d94a",
+        "aj/box_elim.py": "85dba5b2a0b892186b55be69a6414c42cbca853b3963632b20e1ac70f751af8d",
+        "aj/calibrate.py": "b1cc9973ccf820b9bafddc835866efc234445e20bd8b3b153d197b356b8db07c",
+        "aj/certify_minimal.py": "66a366ef6b0dd8e9a8abc891feff07a5ad2a286a10a96f2f06b27301ff239aed",
+        "aj/check_aj.py": "e26e1df678b5739050d877a93f76508028dab9a8700ce338ecc6c844fa22b2b1",
+        "aj/classical_check.py": "b7dbc7ef2eefb414d95ab7be8235bed8448731d05ddc046597e243508587da3c",
+        "aj/close_knots.py": "f55e92db4bd455f4ec21c90783c07943174ac828739f6f5d228effc24df99839",
+        "aj/compare_int.py": "152c339679dac021f6a8d82841e5f6d92885cad2010d509140fec73316efeaa7",
+        "aj/compare_modp.py": "0048649b3a56bea036ff86edcc45ed9395a0014ab486bf1df300a9e5fdd0948a",
+        "aj/compare_stored.py": "cf3fbb5ad26e62bc78e8d01e3d9d82ed53bdc2e1eac7781124bd840c88524ed5",
+        "aj/crt_pm.py": "df5251af3d785641120f6b5bb65a0092cf9ab3df59b5ba47adc86c531fd956af",
+        "aj/fastinterp.py": "26091c9e9a6b8e8101dcdc2c496beb4b19dd906ecefe7f0c50ad8cdf8491c4f5",
+        "aj/habiro_source.py": "ab8bdb599877089cf7d34e544236a7c63a4ebc4dae90424f04a997678e815260",
+        "aj/holonomic_state.py": "c9b7cb4fc531fab9960901ce02a81687bd4cdc6f5c699760418c456ef374b90b",
+        "aj/inhom_fit.py": "0741c298785c44dcd4e2cf69140566db2357cd5d63ccb2cd3145411e17574d74",
+        "aj/jcoords.py": "b0d237d824ba6d75f45af71e15ebbdb7260e720f87ce0767ae0e5daceb9d6191",
+        "aj/jdb.py": "47f3684b8aff80efde039c4e493d9612e238613a3e9babe4a7d8caaf72cbf5ae",
+        "aj/jdb_hdf5.py": "95a842cece63696586601ca22621a6ab144db220119aa585a8f124714d92f5b7",
+        "aj/jdb_migrate.py": "e4d8c87f7f5ae5ac061321049792da28fb1548239d8b2204ddc6abdabea4f099",
+        "aj/jdb_migrate_sqlite.py": "e372d77ab42f7b02bd5a3b4498d6369dcbbb0c916dfe640e5b6e287e78fca762",
+        "aj/jones_811.py": "9a2b516d6600c13761bdec5648931376a0cdee6760d968ab3684af0d3b27ab63",
+        "aj/jtest.py": "fb187c7743f401df0b4914d9a9b1a4c55959ecfd15c3ed25d8cd59e1385bbf3a",
+        "aj/k811_longitude_matrix.py": "dddbfdd88af497b9d8e0d06041b5510b4c498e6b5956eff32ea4493fdc54d936",
+        "aj/knot_hypergeom.py": "d10a54b8d1d73b03ed7bd05bd144ca36e472d1d65f0545df9d9ce90fd21ce8f9",
+        "aj/knot_sum.py": "090a3e26c1c86163f2ad8b28588e49e148d9777940266349e7a2dfc689815f20",
+        "aj/knotcells.py": "ff0216306207aa89f0424ca454cf5c67aea37770865382d1e83152f8f958bc42",
+        "aj/knottable.py": "d1c54275196f564a3dc94e9ddec28b3e98570c1b180d5eb7bd4a5fb4f47a80ea",
+        "aj/ladder.py": "22eb045ccbcbfd01ef5f8ef82bbae0859d7e6246e6be5d1d027dbcde53ec36eb",
+        "aj/lens.py": "843ad0b2f185f06ce5f732fc59d5e19d8e757616f34424f599caf2c0d095d694",
+        "aj/mincert.py": "237f6c62e794b38872226fa68b0ae5d66d36c6adc8ca0caf327e7d5568b42226",
+        "aj/mincert_check.py": "ff3325210af57725e93bda4707b6957f30da1428e592388f7c8dc4e4ca7dff9c",
+        "aj/minimality_status.py": "e83085a68d2a2e1d1acb85982bfa42695ac92760d8b8c34715823d094b3deafa",
+        "aj/multitelescoping.py": "54a2085659732132c325d434e533ab00ea291d2bff81164f0b128e9b2dc6b1d7",
+        "aj/opstore.py": "e7f114bb9d60bab710c6e67a6dabdf7cc753634b1d776015df5a2c665929dc6f",
+        "aj/ordered_torus.py": "22daf931a47ea79a137563927326c5c3b60eaf1847fc86d3c2c24899c18e5248",
+        "aj/ore_patch.py": "5cf1f94cb9cbc2e7c448b3ef2133108b63fae0d73c9322bf04e3debb64d7c645",
+        "aj/pipeline.py": "074b8d517fbb68633d8b0b43d1b60c14659fb33bc36066317ceecec8f28c19b5",
+        "aj/plan_cost.py": "589a5580c0f12f258fdc582cb61b9b29f1519dfa754008ff45739600fc0acfd1",
+        "aj/pmbasis.py": "f1f83a88849a8d91bea2fc79487aaa0027543152deddf62283f6ae0b923ffb3d",
+        "aj/polygon85.py": "4c792c9993a2161d87baa3efaba93094223fa8754c8120c4b30676f8e680b483",
+        "aj/precompute_all.py": "4086191e59ca5ab54762144cdead1d047f014c1933fb08c7dba10c09cfa3fd16",
+        "aj/pretty.py": "bd1b2acf3ca8cfb3f5c4648896dbba25dd4b9f48d028dc592f7c5514d4eb0557",
+        "aj/qholo.py": "2c131097c6247e0911d24dcd2e46ae4e061eb48771b8e99535bfb042e589be92",
+        "aj/qhsolve.py": "3d8d687c3895afec857fc5241e8900e61370789a53d3ff8059030be69a9e6933",
+        "aj/qtorus_check.py": "8cc96ba09ea263b77fbf6165afd289e097a2bcd096dc698667302d754b6ac167",
+        "aj/rational_identity.py": "c87edeef86187b00696b6ae267208bad9cc87bcaca6e0f2de7d8ab99ea07d2ba",
+        "aj/rec_a.py": "1dc5f1ecfb6e6c3296b7a2e42221ad75f1a137490141745ea4d01420c088471d",
+        "aj/reduce_sage.py": "ceb0af66f0d99a53a6d9457ae3596a823140da65b9944027bc9a9c177a1dbb3d",
+        "aj/reduce_search.py": "5ddd9eab14f2c5bda5ea4430a7aa9549be97c19b817dd9a008007af380574c54",
+        "aj/reduce_window.py": "50dec4913ce4469fd0e6294b0a0dfb40fcaf27f512f7c892ce12333e3afcc8f5",
+        "aj/regress_all.py": "7f7fb9bd3720e1f5a4f5599664e944422e9fc4b6f927d77ff97df57948626db8",
+        "aj/right_factor_test.py": "ac7f371b3fe9d93267dba9c843693f8a36e38f6554bcfad38c34f0db75cb2e46",
+        "aj/riley.py": "94eab60a59a6adb7641fc0d62f36d9f4be4d31ffa5dd55901a5e242495be8a6b",
+        "aj/skein_specialization.py": "f61c696feca3995371a4976c4552a458f92f6ac901d8c515b8d124f9de96696c",
+        "aj/stored_to_json.py": "a28dbe4aca12ee52ec59dba927b472d7e52af6517c9ee7d070ff54fd92921c96",
+        "aj/support3d.py": "c9c45ae45205c739e970d853401728bb65935f59f5bf2bdd96fec759bf6c0904",
+        "aj/telescoping.py": "d8f320dd4ce503ad887b60319f7cd768b1ab7cdbfb2be556127eeac3aa01b13d",
+        "aj/test_ann_cert.py": "66cde5231c648a18cea61c4e7eaede8d9021231d52fc5ed81b6194fb81c42df9",
+        "aj/test_ann_cert_lean.py": "4e6c0fc28003b3ec3f50607a0577fb76a630e172c5c376f1b215d32839b709f9",
+        "aj/test_certification_scope.py": "e1db106723c9f3c2cc527daabc1e74a8457e5d7721ac83fce7b3e1683091950c",
+        "aj/test_certify_minimal_status.py": "8e8b9ef0ceea3944084d72a6e4f8906368a39eb7fc5040b93fcd8a55e6f56823",
+        "aj/test_certify_window.py": "9f51d96010ab35dbd4a227ae4e2b3ad4ebcf0e3a0ce2ffa6e2fed0c8792c60c2",
+        "aj/test_habiro_source.py": "e256e7cbe3f6dae47f558ca42cb31b1815aa1009780b3245c9228eee5bfacfab",
+        "aj/test_knot_hypergeom.py": "31dde087efde700b182e56a4c7eeca513eae92fa6b5ad8ac6cce478f6135a39d",
+        "aj/test_knot_sum.py": "e5919b77836a167b3e8913882d59535415e35b0d89464e30463417e9d4a751f7",
+        "aj/test_minimality_status.py": "14975f009fdc64e3dce4134b62dde8d214a704292aa41b37a836a4fbbeb5b97a",
+        "aj/test_multitelescoping.py": "37817b402f4c92593ad5a2161e0e75c2c9d8aaf387297161af467543b7165860",
+        "aj/test_ore_patch.py": "91e98d8702c8008097af4e8b2c19cb26ad2b70ef4686d625ccfe9a48a253aa0b",
+        "aj/test_packed_lean.py": "6d867bf672af5a4cd701847d6f1a161dc19ef82f9564f2b9eef0c9afaa0c426a",
+        "aj/test_pipeline.py": "71484092b5af5e4b0e6e8d39dfb4cf87dddcbcef4ee7b2df1080215fef5f9ce9",
+        "aj/test_pmbasis.py": "bd9bc95a59309f8799fb03af0cc64e498ffd0080c416411aa9c4dfb6bdd27ba1",
+        "aj/test_pretty.py": "907e5b2c5ebc2ccf7a3c8ef707654f863a0b92e5bcf80a85028fa50138834cd0",
+        "aj/test_qhsolve.py": "64436a82052a15c23710b0216b64a2606d17f237e24523466aa487f5fa074aec",
+        "aj/test_rational_identity.py": "8063221221e21f832a06945bb4df68e2e9af91ca533d7bd084b6cb53650e500f",
+        "aj/test_reduce_sage.py": "bb60211953edc53332de3b63a243f4eeb50735528831cbc733933c1c6855a027",
+        "aj/test_reduce_search.py": "35cea39d15d35451350ca253c563b4f9c72fb7f88e228825d0652faa32133b08",
+        "aj/test_reduce_window.py": "2298831a55321dc598b0551146031f07d0d3f949dceeab22b309a056f0bc38f8",
+        "aj/test_reduce_window_lean.py": "4b0d62ba17847bbc0859fd47eac37914336fee2dfaa64a0b7aa8e5b6f9695514",
+        "aj/test_riley.py": "96e05f7f5513704fc99e5785e0bb0defd19a499be1d4e5c3017405907cdb78dd",
+        "aj/test_riley_quotient_lean.py": "5af0118aa599b9aabcbf466f3c9c2a08654a559cb3b5847a2b06472a0a6f646e",
+        "aj/test_telescoping.py": "324f51cd2fbd1e137b6e7634db91108ee33a6859f79d3883f5872f989b4bb996",
+        "aj/test_telescoping_lean.py": "8695236d6f4a43dbd7cb52f012a5ba867f2faa9e9ab0095a3b8e0c31727c408b",
+        "aj/test_trefoil_quotients.py": "6bf59defa5f4d839641385324936573dc0be8994440e9ddaddc8f4f90d89be7a",
+        "aj/thread_scan.py": "826af5c6f3f2c1042271d3e6e2da0d15401d4ca5f52b4882f39a4d6c6e8aca99",
+        "skein/bridgepres.py": "63c80a7362da78397739b5c66366b8c52c83f174f02572b501f0224d752d20fa",
+        "skein/cjones.py": "c40a498ea58747af4aa2b95a90a2c3f3a7c08edd42b5502c17d08ccbfbdf8086",
+        "skein/compare_cache.py": "1e4ecf81ecc9fb77b7a5c19325eb67b1fc0c7e73cfb6436898e42ffdb18beeec",
+        "skein/import_cache.py": "9b58b8b72f10e51e4300741ba3db18ed0b132fd6f2dcdf383f34e822b681459e",
+        "skein/modjones.py": "f0a1664168edb4c65d20f8ffd2347110d69b99893dccf4f0412142e0a1f088db",
+        "skein/recoupling.py": "b64a07a3c2d327e92924fdbd633f882dd54b63ab210c288082d2546a5abf0c8b",
+        "skein/test6j.py": "ee49170bc7b4771a1b48f5683dbacfe0dccdecc0be35efbdede74c365fb429fc",
+        "skein/test_braid.py": "3b90d6a2d9b3f4c433116d6822957abad675ec8070c87cb40fc4fe386fa630ff",
+        "skein/test_external.py": "3a2ca61cda7965ce7816b77240af17892748f46a83b21c84646b4744c9dd6933",
+        "skein/test_identities.py": "6ab83d43bb85813a7235efef3594e0494b1979c9bae31563cdc5d7104ec586e3",
+        "skein/test_identities_exact.py": "6c50924566b320af605e8b876b8304bd291f563a2b5f986e4950aa26f9ea4ebd",
+        "skein/test_lean_engine.py": "a4d6edf38a9af5a2f0fc0bddeea0eaf2e20c76a2bfab20cf8dfd657bbcbe6a14",
+        "skein/test_mstrand.py": "15da9b5e99b0ffe4b0a88a42effa6f9644c1f82a0f6b3d46b054255a2cf7688f",
+        "skein/test_plat.py": "257e3f1833a47d0b096064cc63762c31e27358515401ec5abaaf6a07b56dfed8",
+        "skein/test_plat2.py": "247a9975eeee1fcb7925e0a2303c55cae24d476d17b12a3898cce77fd4379535",
+        "skein/test_plat_cert.py": "78ac617c2b06798bf5081868bf16fb12bd978d034820ffa754eee256138d8087",
+        "skein/test_sage.py": "cad78a25b6fed30400cf5ee406dab52b13bc0516a0474e0e11a2a7aa69703f0a",
+        "skein/test_sharp.py": "53412fd1c1af1402ec64d580efae71eebbd7eaec665fb653de5ed0734fd81de6",
+        "skein/test_time.py": "eaaee83a02a1ab750980315e54c1bce6810e3ca11b0e8223a85553449193526b",
+        "skein/test_tl_rank.py": "135fd27eb9dc41ffeafc6f78ee9226c44e49b053338ea49d056ef79c517faef1",
+        "skein/time85.py": "6cc1a8fedf5e063253058ad8fd75870b21c6f702879eca5421c98932ebde08f5",
+        "twobridge/analyze_habiro_longitude.py": "adeeda267bd336feff652296a607d4832c61291e411e2c0fd4f780a181b10079",
+        "twobridge/annihilation_checks.py": "8e94d7c8516586c9aad5c0d7f4fdddd6e630c9705a5da5f375b1501eff0efc56",
+        "twobridge/annihilation_division_crt.py": "f49292c995d376b64622a3a1e3367828442afff330c321afc4da96eab8655938",
+        "twobridge/annihilation_inputs.py": "30b651f228d989bbcec1d00cb9a44b6345508ae834e93d4d926e98d5647a47f4",
+        "twobridge/annihilation_orbit_crt.py": "d1a64e309e1e56a7d352c9539fae642dab943496eedd72cbd6f8cb7830091534",
+        "twobridge/annihilation_orbit_descent.py": "ca19f4b6d0df98f5e8ed3dc4d98da8f299fd9afbf68d05df9abb2a7a27b5c64d",
+        "twobridge/annihilation_saved_orbits.py": "820a34277efdae6b358f0ae5732f7ec2bb011e59234c5b4298a8dc6bf2172bc0",
+        "twobridge/annihilation_trace.py": "96ae140eb266bb97072bc061a7fd24eca17fd67ad3a9e8126afbe67dd8b8290b",
+        "twobridge/annihilation_witness_history.py": "ee12ef92da1b3e7bffc41fdf04df94cac30f834c2b918a48ba95178f38ffe9f9",
+        "twobridge/automate_stored_annihilation.py": "d3da04bbc7842b0c6985295c176bcc06f168a40e9a2bfd2ddc65e0f2dbdc19f7",
+        "twobridge/benchmark_parallel_52.py": "9ed9ec6265d362986504ffe2f503e4bf406fc8123783438c501ca0d3c7e29a90",
+        "twobridge/benchmark_parallel_52_cold.py": "f959be83305095c4789096dc804024ffa9ebe8864e43c745f13245d188b25f80",
+        "twobridge/benchmark_residual_vs_matrix.py": "32f8c5c9c793203cd0a41a967799a614ffa5425ddf4ed05550ad30279315c84e",
+        "twobridge/benchmark_u_tree.py": "2037a146ed1cc78f6cb91025cc05608d0f6fffb7ce5b97097e73588788087dd6",
+        "twobridge/benchmark_u_versions.py": "7405945698d4b0a8b6db2306d21af28e364c19b7eb8ae1b4791de01e59e1bca8",
+        "twobridge/bracket_first_jet.py": "535d99e94fb3ccac41716447c866c89c88e0e5ab31b72df02a90a20828fa51c7",
+        "twobridge/certification_progress.py": "4ce67c817cc1d18a74271c262dafea2202511cd072e192b5419774ebdb208287",
+        "twobridge/certify_stored_annihilation.py": "16a0d9f5801b1331bc5942c9a7dbb1d2bea0d3da30154e94fa5fb1812ac70d5f",
+        "twobridge/check_small_stored_H.py": "dfcbcc0101035483ee9538fa1f9a50d596493516f8469ffcb2b34af5f989e41d",
+        "twobridge/cinquefoil_H_cyclic.py": "1432f5f50dfdad03d0a6fd431055043dd16e14de50b41a334a151d29fd119586",
+        "twobridge/cinquefoil_H_green.py": "d086a5bc757aa622f2ece65a3214f28340951a861dbf2c77e4479c50bf528872",
+        "twobridge/cinquefoil_c_trace_solution.py": "079205a9b520be5a81e94e3da94dd669f13b4baf15076512b850f8522d4e759c",
+        "twobridge/cinquefoil_cyclic_bareiss.py": "a34b6085db796d49d57603458f6aa77464dd521f7197c4decdccca4293f32af1",
+        "twobridge/colored_relative.py": "c17f45dfd76096f7cb5e15168b5ea9627d3b95a93e53a9bb3b681a124b36f3c3",
+        "twobridge/connected_frontier_order.py": "4c0676a6e317a8aad45f48bedcf75a57c87033d9dcdc3c3a84ee6273aa3c7e6f",
+        "twobridge/eight_eleven_crt_race.py": "e9e4f94c34fdaa68b59f99925d2936398556fb975fa179fd51909d2aba3f7afc",
+        "twobridge/eight_eleven_symbolic_crt.py": "d8226afac7ae5097e972c461ce1a9f57256c997f11dea6b3eeed54b37f592640",
+        "twobridge/eight_eleven_unboil.py": "8e78ea6d7f2a0fd7877cc30d7afb45ed2d8aaa49628ce6f88d51853db6352f7b",
+        "twobridge/exact_relative_frontier.py": "598c24b0678008f43285db942e8424fcfae70ee7f73e91eed4500305ebbc5d6c",
+        "twobridge/figure_eight_c_certificate.py": "f9734b661c5dc9994012433c0689a5fd1ac3fb90284b4c6c15723e3b3fc48fa4",
+        "twobridge/figure_eight_c_trace_solution.py": "e194941ecfdb350b7ea3208c917366f1422bbe87ec86dfde0e35f5ae751b83ff",
+        "twobridge/figure_eight_formal_residual.py": "95a256b6c487ba8a1187fe0c0ca7f40860c8935806b943d0f20a4618b522a25d",
+        "twobridge/figure_eight_fused_residual.py": "59e6c7e8dd7bb9e95145492f77001998865da79339ae69946057c8cd44cdacef",
+        "twobridge/figure_eight_pipeline.py": "5c881760ba8299c8ff5872e461a590fa3366be1a2ecb5ef47ddd92813d79617c",
+        "twobridge/figure_eight_unboil.py": "5d6337ae1f79c9ba0f4bd498040613edf1a1768e467553aa6afba2168a8bbb34",
+        "twobridge/fusion_bilinear.py": "2feda465c4264a89277643cf55dbfa5a05d3952531124d5c31427fd66d2520c0",
+        "twobridge/fusion_block_loop.py": "3dcb7c2e58ee42d16b5cd39695eb8aa1f78e6612b1d36dad57f11e0b716e8826",
+        "twobridge/fusion_tangle.py": "00e684ddf08e6ca77f825da0939efb074958dbaa86a428781b1a45f155aaa53c",
+        "twobridge/geometry_certificate.py": "350f9dcd59e9431fc7afa7c8b666c015369ee2e257a4fe3c7bac666fa4badac4",
+        "twobridge/graph_bracket.py": "d5bcca62bcaedd06bacc07b036dbbe4061eb8a1acf322322ee11f1d71ac9fc35",
+        "twobridge/k811_longitude_first_jet.py": "d9e75d8ceb982c81d1ed65020b930693bf230dd45b8eea5e505311b97882c0f6",
+        "twobridge/k811_quantum_slide.py": "6e9adff72392b878c78450a0f8ee031db4ac5112597cf6852a8670047d7c2a0f",
+        "twobridge/kernel_pole_unboil.py": "12808e9a709e7f253639fc5e39d7db6ea6572aed01b928606ad8e81a96112f17",
+        "twobridge/le_geometry.py": "742b7e9daab1419b2d7d9ffae19442b39e4d043d7a2d54ebe98fcb8ba69ed149",
+        "twobridge/mixed_fusion_tree.py": "939ff602f9ac37b6db557dc34973715554fc618069749eaaf259853b14e2ddcb",
+        "twobridge/newton_trace_intertwiner.py": "f82770038c638d442fc59fff727d5a3afed06becd898f7fa8b3b6834edfca162",
+        "twobridge/ore_crt_division.py": "4958c0ff3196f6473bf1aff403287cf61d1be2f7a1b24eea6ae59e72ee67c078",
+        "twobridge/parallel_backend.py": "b3c07d06269acd2e73aca1b571cac892ae5f853ef0a97cbdc6da3faeaed3ffa9",
+        "twobridge/polygon_simplify.py": "b0a23667e9eb7ed10150ddbdc3590126ea9726ed1f18b76567bdc26372321909",
+        "twobridge/profile_u_tree.py": "d2d221f92b5d0f11cb7215cf84e4f2d5f7240567b8c2b4c9d9f30e2c2cd9d8b4",
+        "twobridge/punctured_fusion.py": "6a40cec6892f83270523d3fc5b967b59861312526c74633dd5b1595d49fae15c",
+        "twobridge/quantum_longitude.py": "3b18006cd624de02d20a74a6beae54cf31cdd03d3c232b4e7eca96fad6a66ffc",
+        "twobridge/regress_stored_annihilation.py": "af58870dfdb6a4becba19f3ef3e68403d80eebf269607822162233e7401a0dfb",
+        "twobridge/relative_fusion.py": "866534574436154d5c21dcf8b639aeedf89ff290a37ed16753afb8e925261e21",
+        "twobridge/run_six_three_parallel.py": "fb76fc7c13a81ad5e8ff7db84a4600503f7bd2f13c1f2b6ae71659b84405ea30",
+        "twobridge/run_u_tree.py": "e35e28703d396c99fd85e8b205c541dad9d8015cc2428df2bf07255aecda9b2e",
+        "twobridge/run_u_versioned.py": "c5d9100e62f69c226e727d38e6dcda5d7b5f37a4a61652362376a0d3986a9b32",
+        "twobridge/six_three_V0_order.py": "46ee8b82d948fde2ba48f8ad7324f26554e6b99514800248c27f4ff04ec448ac",
+        "twobridge/six_three_V_moments.py": "327cf75988629e62281009bf5716ba84c55781b113655346aef8385dee6ae3fc",
+        "twobridge/six_three_bilinear_moments.py": "bbebecd3d0fa0a6148574673b34d97b98fcc8415af4d8b6125534eadd58e20f1",
+        "twobridge/six_three_classical_green.py": "c88f5c1d17a6d70770e7a0d94ed515f166c9635c5fdd3dbf37639cd5def443c5",
+        "twobridge/six_three_classical_intertwiner.py": "793cf0b8aeabf3bb31be43477752e03704dbb0849667e8a9a72d6630f91243e5",
+        "twobridge/six_three_core_moments.py": "59f17332c843b4966335396151527ee34922cc52591f4fab2c5dce4636c2f22c",
+        "twobridge/six_three_direct_classical_check.py": "bd01138db1b184027f7ff047f57a82f44bbc476ad90e378d779be4bd4c7fe9ed",
+        "twobridge/six_three_direct_first_step.py": "aeefcaa844aac614a9c4c0fa1984738c0bba276290be10aea52f83eb06b0ce7e",
+        "twobridge/six_three_direct_jet.py": "dbd37b517dbfb9d4ef963d5f7e1a9d451679411bfecb3448fc50c44132d3902e",
+        "twobridge/six_three_direct_unboiled.py": "5e1c40128a08bc77d6161c8c54536278c15e38ce4a69ec29880213e652d47927",
+        "twobridge/six_three_exact_V0.py": "44d9c3f247f7a642e5116e89a7eff01926725b9444f1313f0c40b2b6e35017d7",
+        "twobridge/six_three_exact_direct.py": "759af403420df1f1455c764decf44c830e88a675bc1178b47531081ada1bb38e",
+        "twobridge/six_three_fused_column.py": "b9c6d8754f8d074b50adfd594d9c106a292c7fe1071c71e4f33e98398762ee7d",
+        "twobridge/six_three_fused_slide.py": "4178b41aa86e41aac177829ff39662f3b82d902c6ccd889b51e346310dbcdea2",
+        "twobridge/six_three_green_first_jet.py": "95f3da03028cc811de6ccb8e0515b03029b8e6fc9b59e801a851d3e42d0720bd",
+        "twobridge/six_three_green_pole_clear.py": "a41c5a679301e32aae13b9cab4a18fad70c6ca2a5d06e2164be22ba3215f4bd7",
+        "twobridge/six_three_modular_complete_trace.py": "27ab8869021106a0215dcd720f14959dd86ec3628bf1f4e6224d598d59979706",
+        "twobridge/six_three_modular_green.py": "b79c626f3ec894cfd994fd97a1a457f64cbb72b005f7396320e99bc734abb7b3",
+        "twobridge/six_three_modular_moments.py": "7e4f0ac5f0a00a0640195cc0d8dbc0d0b54ab7bff1afe5aa98ec0f5361608ee7",
+        "twobridge/six_three_modular_newton.py": "bbcc47a1ed6bab650e5de825d57fdd17262dd5104b263aad7f92bbf5b1b645d0",
+        "twobridge/six_three_modular_prefix_check.py": "29fe567fe3aa6974ac29d3eaced4aa3a3ef34537142439204cc90fdc9815bdfc",
+        "twobridge/six_three_modular_slides.py": "461abedd5b0ce29183f423b99b6a0a82c43377d167a3a793ae8326119532edb3",
+        "twobridge/six_three_modular_trace.py": "e134097cd2ffe0a9114c75ec703cfe856627c835e624f1ad6942dc8f55358127",
+        "twobridge/six_three_morse_search.py": "c429c461be72f559312f9bdc4357a4903615d5c533e93a4c4872edb3a50cd403",
+        "twobridge/six_three_partial_geometry.py": "015793035be4bd7dec9a6dc6346e07eb01cbd0e097f5aed15bfab0b2a0d5b441",
+        "twobridge/six_three_simplify.py": "d8031899316f497f04140274410fc7b1bbae5400c62e7c50817c5b1faba51203",
+        "twobridge/six_three_trace_inputs.py": "12cbb70de4b1194f12f220a74582d9b9f6d68af7c863b78e083a070fb6ba7315",
+        "twobridge/six_three_unboil.py": "a3bce96487bf924d38ad8aad5cb131f1937dc532bdc9375d6d071dc8b45831ae",
+        "twobridge/six_three_unboiling_candidate.py": "84ac1b82eb7352c60cdba000835f7b98c503275f22249d1ee30e5b88ad667816",
+        "twobridge/skein2disk.py": "34b548f35c25aa915af28a228bf02454deece49852b6ef652c16dabf2b1f4c3f",
+        "twobridge/skein_checkpoints.py": "8c87762377a7d3da1e6da09b7edc610ea7eef4c2b00a379c893c494bf4533ecd",
+        "twobridge/skein_store.py": "960fd512b7d29bca1e8bb3fb4f6cd335f0a3fa7b3298de70547466f8a14a9c21",
+        "twobridge/slide_geometry.py": "a7671b2083a3df012278d384eb6e052ae00e1d1d3e9a008189464c267cd1bc0a",
+        "twobridge/symbolic_prime_fusion.py": "613a1ff3bf1bf7cdb9b7578b73b6c4dbf16265f674e40dc3f45bb08cbc9630f5",
+        "twobridge/test_annihilation_audit_fixes.py": "313985206e348761d836c4065a287f01bbf7e83c051f5682a7b46f560da8fa13",
+        "twobridge/test_annihilation_cohort_driver.py": "e1b06ce2cdf39380d89ecd868e0ec2013d696410afc337b7e402d5352c2ef96e",
+        "twobridge/test_annihilation_orbit_crt.py": "752b793b82d5e3d2214696c824927623ed3a14aa55322957fb88e3b7ce99c685",
+        "twobridge/test_annihilation_trace.py": "93d0b64cf76cf65216fddb3be05e4460f52a1b9c298e238ca4f770898e9de271",
+        "twobridge/test_automatic_annihilation_crt.py": "64b9bde63ec9555573a11c1b9416e474071b95fcf5ca38c226c3deb8f5df73e8",
+        "twobridge/test_bracket_first_jet.py": "cec7b28946249ca36bbf44928894d1f96974b78534355f0a206e532002a23117",
+        "twobridge/test_certification_progress.py": "4105b19f5d20f0df794d316127a231446286e75c283c79836492f2936606062a",
+        "twobridge/test_colored_relative.py": "24a448d6e5d3b8261487e376a418a32972a917260ddcaa36ea1c2cc247e2d27d",
+        "twobridge/test_eight_eleven_crt_stream.py": "22996adf7a411724c7f3ab3f30c3885e56ec32ad87a2538b0ee1da65e8772586",
+        "twobridge/test_exact_relative_frontier.py": "56bf7ac7d01825f6ddd98e1644331dcd8e6cd2ace0daed5f794b8bd72fdd0b1c",
+        "twobridge/test_figure_eight_c_trace_solution.py": "f2810b1bd95f4f058d19767d0b40917a8c58bbf904f0db7f5b7e42b5ab4892c4",
+        "twobridge/test_figure_eight_pipeline.py": "fa4f88eb6328ed40609de7cc979327edfa0eb4b8f909f33bdb1f2339591b66bb",
+        "twobridge/test_figure_eight_unboil.py": "9054df044cce20f1d146471a54f46c8961861b10f5584fd02cc43b1f52fc558a",
+        "twobridge/test_fusion_bilinear.py": "ec05df2f66d247a4f65c2722abd1bec4a6a23512c54712155ef04345f98d2f07",
+        "twobridge/test_fusion_block_loop.py": "a901be60e268a1c7c8fd682c471ea4b5b653491817ec56a552d2bad944f7927a",
+        "twobridge/test_graph_bracket.py": "193b749796d3fd543ad60d4bdacf78577529de5b821e2a5e25a9337136eaa6d9",
+        "twobridge/test_kernel_pole_unboil.py": "2d1fd8aa257d11cfa8835ace092450eeb07af0dda8c8d55ec265448adae07249",
+        "twobridge/test_mixed_fusion_tree.py": "81cb40024e3906db4bb88390241b17683078f197b10a91dbb947ca34c533875b",
+        "twobridge/test_modular_green.py": "503768b3ffb3698e8c1644ce70e06ada2aead2af0b208e828174648b9a7bfc39",
+        "twobridge/test_modular_green_fixed_h.py": "9a9964e0e61b973b4305c2626f30d1c981bf70b793ba077150fb90806644e80a",
+        "twobridge/test_modular_newton_boundaries.py": "88e8f6af78ac4ac924b375c3902283fde882995767906273403179c967522770",
+        "twobridge/test_modular_slides.py": "9863987de8e922057971ff9a8948562aad8d0747375855f405870e3aa25a16d8",
+        "twobridge/test_modular_trace_coordinates.py": "c6abe293400cd342abb623dfe8c622fcbf55ab63a838be18f48df583f36d9878",
+        "twobridge/test_newton_initial_constraints.py": "e758ea2bc4be433ad0b762ff53a1ebb657bfe033e3c16a5ddd002c62a0c0fa1e",
+        "twobridge/test_orbit_nonzero_sparse.py": "26c5bc7e1226a8ece0d10aa45bb7f564427faa288ee61905a32a1e8191003aa0",
+        "twobridge/test_ore_crt_division.py": "c19d102cbead52765adaa49ff15c50325ca0136946dbb08537ac69e83785c73b",
+        "twobridge/test_parallel_63.py": "d6c946c9a72903e16df46991078c828ddc3345231764c5041baed0e3000b5024",
+        "twobridge/test_parallel_backend.py": "d732b5f8f143ffb8d80b62f36c9f8d20e1244f2f1d1b0599ce67d68504db8bb1",
+        "twobridge/test_parallel_exact.py": "051dc130c2ad1a10b4923965a95196caa468d6de29f0334df5eff46442d82556",
+        "twobridge/test_punctured_fusion.py": "3e59f634c7fea54e52db818e36a9a8b8faefbc4c48b621de3aee40f50f4a4701",
+        "twobridge/test_quantum_longitude.py": "1ac6cb9e7b814b3a178dbab8e1b867d8f99c3f79fd3008bad3e1792a957af982",
+        "twobridge/test_relative_fusion.py": "1f2cd1f84f05dbdd6513e347c87968517b90b1cf1290f80633481cddd65239fd",
+        "twobridge/test_relative_fusion_guard.py": "1e30ee813d69c065fca7b3a00f6fba6c6e623d834ca884098e1592b52bfd3194",
+        "twobridge/test_six_three_V_prefix.py": "9d190556ca3ee5050c47e7dfc2e9a355897ad124727dada210e1c35e6c42c2cf",
+        "twobridge/test_six_three_direct_horner.py": "60fa094babc665b6437fc2cc8ae3191f36409f0af1c17c704c51535add3a1278",
+        "twobridge/test_six_three_green_first_jet.py": "11ba8aea4d6cde18f1ff656aa67aa7efe83522138f7ab9f75dd43327e3e6a128",
+        "twobridge/test_six_three_green_pole_clear.py": "a2f9d2578b57cd16c7504c16017530b8977dbe10c50d72f8e58f67fd8716cfff",
+        "twobridge/test_six_three_unboil.py": "0856b2ab8ac378e5492172182d1714fbb04e20e0aadc236c915874387b2924dc",
+        "twobridge/test_skein_checkpoints.py": "1899b8ca7139fcb81a67db36bf5b0b3773a3d5f539cb2c2baa0d0c7444c944be",
+        "twobridge/test_skein_store.py": "66fd02ab6b0b2f2d83db8d98c7d4cbb055df96ccafa092a5759e0e13408626ce",
+        "twobridge/test_stored_annihilation_fresh.py": "8d5bf4fe44926c9180c59de943efd8b112e01a09b69d2b09dafe426c7763e7b3",
+        "twobridge/test_stored_annihilation_replay.py": "7583f7b3c478b1c89ace3b869d5306de125f74f2b82be25795d7833f6f822765",
+        "twobridge/test_symbolic_prime_fusion.py": "75278f5ff757731fab006828c9e28612f7827f11d38adedb5d94d769b5318e00",
+        "twobridge/test_trefoil_pipeline.py": "325a3d844be0478d698636aeca186664047eca2ec3b13774cf5097ff42a7d026",
+        "twobridge/test_twist52_c_trace_solution.py": "606ae4dafb9a51e09b749ea48bb4a84e315d8f201b949e5a45f08b651ff4e4a3",
+        "twobridge/test_twist52_pipeline.py": "e322d8617eea471f5d3222339891c996d5cfbab7ee88cc9d3fd266d17ad7045e",
+        "twobridge/test_twist52_unboil.py": "31e57e06cb95e56152cbf5f83dc6b284d12bf0dfc7ab05dbf91c5ffbc96f360f",
+        "twobridge/test_u_checkpoint_sqlite_limit.py": "1a75114f219863294ff89962a2d3b735f8809a9bf8787aa4e3b62be7892a34e0",
+        "twobridge/test_u_optimization.py": "b92ac8f95fa66d71087761f27d636d931c8f2026c1bdd32ea15a7ef3417a1dbd",
+        "twobridge/test_u_trace_adapter.py": "f73ad72d19aab172d3c9e95d7b40d02dfa0cf23c34e738a0077e51b07a878d41",
+        "twobridge/test_u_tree.py": "642f17634b6c428e5eaec9ef707237a300b4e62a66845697bc8922cf38733202",
+        "twobridge/test_unbounded_resume.py": "25ec5cc777893b01b409efacd21b8b7ae1a3363c8f0e1f9d2128522838b99c00",
+        "twobridge/test_verify_modular_green.py": "f6a44a498076b6cdd4defa520c5f86de90d37aef48f2a83e215fadecc62f7348",
+        "twobridge/trefoil_obstruction.py": "7e29b042a82d40b8626bd64d4cd720bc79e0c3e8d770d4ef1ca8d99814d0b9bd",
+        "twobridge/trefoil_pipeline.py": "ad980424a4eff2728e785c566464c6c5bd8c0054568eb9dd49d08d61f859cac6",
+        "twobridge/twist52_c_trace_solution.py": "06397fa9977b13b154586b273c7a2d23d30f98ecd9669bbfaccf6f3b40e19a6b",
+        "twobridge/twist52_pipeline.py": "7779910c26bec172418f500056e731caaa4b5b4111672ee5e2a9272af1b8663c",
+        "twobridge/twist52_unboil.py": "07e6958a75ae994d1f53d93091dd7c03dc4f80feac4e04e1e9ecdc135c3f45ff",
+        "twobridge/u_dual_cuts.py": "684b14cc0606c15fea3e4e1c910c7d2984401400adcdf9ac2f484c8441b79ec5",
+        "twobridge/u_laurent_crt.py": "61796b0a4c33c01b54b8a374b52803f555b87494abaca1acf8012ad2e1dea7db",
+        "twobridge/u_laurent_engine.py": "468500a4d40aefff36f3d440f92931257e57aa6351c8cc7ad7586af3001251a5",
+        "twobridge/u_moment_engine.py": "7f35edb8c52298274ba601a19969ef21ba2c02d4d572e4a90b51af8f53daf893",
+        "twobridge/u_optimized_pipeline.py": "62e541c7670bcfa0c5a0de17fcaeb1a0369d2a4a025b6767cddf5872c7b44f0a",
+        "twobridge/u_resume.py": "6b730aecdfbac0315301fe5db35b27233f372f0cdf2a60eb51663132feefdd04",
+        "twobridge/u_support.py": "1a3b106d6eaab1de79ad98dec33eb68e684e700c635e8259634a7c3dc735ca4b",
+        "twobridge/u_tree_engine.py": "b9d597cd8d7e708566465459ef43e5d2d4ea42194168192411e8b61b94b3c23f",
+        "twobridge/verify_cinquefoil_H_cyclic.py": "9d45c7b503e633a9d366447f2d5124f3ff4632709181bff31d2b1443cdcd7e3d",
+        "twobridge/verify_modular_green.py": "c286f6b3a74c2546f115fc778b2554b6979e2651f3e044a0903a783c28e40b9f",
+        "twobridge/verify_six_three_direct.py": "5d088fb861029bdbe90fbcce3c77093788a8d95611ef0ae0ffe864ae59e22833",
+        "twobridge/verify_stored_annihilation.py": "8643f337d29bad925448831c9924d9c592b180060093d48d0608a46b79dee468"
+      }
+    },
+    "matrix_sha256": "9eb4cf52f7871ba95ac201da7fce5b2f0c0112db72e3440f3f95783e941c0314",
+    "schema": "automatic-stored-A-longitude-certificate-v1",
+    "source_sha256": "adda115ede66227904059372924d9436f3c641f09ea5eaec4e9c896379e61563",
+    "stored_A": {
+      "coefficients": [
+        [
+          0,
+          4,
+          14,
+          1
+        ],
+        [
+          0,
+          5,
+          15,
+          -1
+        ],
+        [
+          0,
+          5,
+          19,
+          1
+        ],
+        [
+          0,
+          6,
+          20,
+          -1
+        ],
+        [
+          0,
+          6,
+          22,
+          -1
+        ],
+        [
+          0,
+          6,
+          23,
+          -1
+        ],
+        [
+          0,
+          6,
+          25,
+          -1
+        ],
+        [
+          0,
+          7,
+          23,
+          1
+        ],
+        [
+          0,
+          7,
+          24,
+          1
+        ],
+        [
+          0,
+          7,
+          26,
+          1
+        ],
+        [
+          0,
+          7,
+          27,
+          -1
+        ],
+        [
+          0,
+          7,
+          28,
+          -1
+        ],
+        [
+          0,
+          7,
+          30,
+          -1
+        ],
+        [
+          0,
+          8,
+          28,
+          1
+        ],
+        [
+          0,
+          8,
+          29,
+          1
+        ],
+        [
+          0,
+          8,
+          31,
+          2
+        ],
+        [
+          0,
+          8,
+          33,
+          1
+        ],
+        [
+          0,
+          8,
+          34,
+          1
+        ],
+        [
+          0,
+          9,
+          32,
+          -1
+        ],
+        [
+          0,
+          9,
+          34,
+          -1
+        ],
+        [
+          0,
+          9,
+          35,
+          -1
+        ],
+        [
+          0,
+          9,
+          36,
+          1
+        ],
+        [
+          0,
+          9,
+          38,
+          1
+        ],
+        [
+          0,
+          9,
+          39,
+          1
+        ],
+        [
+          0,
+          10,
+          37,
+          -1
+        ],
+        [
+          0,
+          10,
+          39,
+          -1
+        ],
+        [
+          0,
+          10,
+          40,
+          -1
+        ],
+        [
+          0,
+          10,
+          42,
+          -1
+        ],
+        [
+          0,
+          11,
+          43,
+          1
+        ],
+        [
+          0,
+          11,
+          47,
+          -1
+        ],
+        [
+          0,
+          12,
+          48,
+          1
+        ],
+        [
+          1,
+          2,
+          9,
+          -1
+        ],
+        [
+          1,
+          2,
+          10,
+          -1
+        ],
+        [
+          1,
+          3,
+          11,
+          1
+        ],
+        [
+          1,
+          3,
+          12,
+          3
+        ],
+        [
+          1,
+          3,
+          13,
+          1
+        ],
+        [
+          1,
+          3,
+          14,
+          -1
+        ],
+        [
+          1,
+          3,
+          15,
+          -1
+        ],
+        [
+          1,
+          4,
+          12,
+          1
+        ],
+        [
+          1,
+          4,
+          13,
+          2
+        ],
+        [
+          1,
+          4,
+          14,
+          -2
+        ],
+        [
+          1,
+          4,
+          15,
+          -1
+        ],
+        [
+          1,
+          4,
+          17,
+          4
+        ],
+        [
+          1,
+          4,
+          18,
+          3
+        ],
+        [
+          1,
+          4,
+          19,
+          1
+        ],
+        [
+          1,
+          4,
+          20,
+          1
+        ],
+        [
+          1,
+          4,
+          21,
+          1
+        ],
+        [
+          1,
+          5,
+          14,
+          -1
+        ],
+        [
+          1,
+          5,
+          15,
+          -3
+        ],
+        [
+          1,
+          5,
+          16,
+          -2
+        ],
+        [
+          1,
+          5,
+          17,
+          1
+        ],
+        [
+          1,
+          5,
+          18,
+          3
+        ],
+        [
+          1,
+          5,
+          19,
+          -2
+        ],
+        [
+          1,
+          5,
+          20,
+          -4
+        ],
+        [
+          1,
+          5,
+          21,
+          -4
+        ],
+        [
+          1,
+          5,
+          22,
+          -1
+        ],
+        [
+          1,
+          5,
+          23,
+          -1
+        ],
+        [
+          1,
+          5,
+          25,
+          1
+        ],
+        [
+          1,
+          5,
+          26,
+          1
+        ],
+        [
+          1,
+          6,
+          16,
+          -1
+        ],
+        [
+          1,
+          6,
+          17,
+          1
+        ],
+        [
+          1,
+          6,
+          18,
+          3
+        ],
+        [
+          1,
+          6,
+          20,
+          -4
+        ],
+        [
+          1,
+          6,
+          21,
+          -6
+        ],
+        [
+          1,
+          6,
+          22,
+          -1
+        ],
+        [
+          1,
+          6,
+          23,
+          2
+        ],
+        [
+          1,
+          6,
+          24,
+          -1
+        ],
+        [
+          1,
+          6,
+          26,
+          -3
+        ],
+        [
+          1,
+          6,
+          27,
+          -2
+        ],
+        [
+          1,
+          6,
+          28,
+          -4
+        ],
+        [
+          1,
+          6,
+          29,
+          -3
+        ],
+        [
+          1,
+          6,
+          30,
+          -1
+        ],
+        [
+          1,
+          7,
+          18,
+          1
+        ],
+        [
+          1,
+          7,
+          19,
+          1
+        ],
+        [
+          1,
+          7,
+          20,
+          -1
+        ],
+        [
+          1,
+          7,
+          21,
+          -2
+        ],
+        [
+          1,
+          7,
+          22,
+          1
+        ],
+        [
+          1,
+          7,
+          23,
+          6
+        ],
+        [
+          1,
+          7,
+          24,
+          5
+        ],
+        [
+          1,
+          7,
+          25,
+          2
+        ],
+        [
+          1,
+          7,
+          26,
+          -1
+        ],
+        [
+          1,
+          7,
+          28,
+          1
+        ],
+        [
+          1,
+          7,
+          30,
+          3
+        ],
+        [
+          1,
+          7,
+          31,
+          3
+        ],
+        [
+          1,
+          7,
+          32,
+          3
+        ],
+        [
+          1,
+          7,
+          34,
+          -2
+        ],
+        [
+          1,
+          7,
+          35,
+          -1
+        ],
+        [
+          1,
+          8,
+          21,
+          -2
+        ],
+        [
+          1,
+          8,
+          23,
+          1
+        ],
+        [
+          1,
+          8,
+          24,
+          3
+        ],
+        [
+          1,
+          8,
+          26,
+          -4
+        ],
+        [
+          1,
+          8,
+          27,
+          -2
+        ],
+        [
+          1,
+          8,
+          28,
+          1
+        ],
+        [
+          1,
+          8,
+          29,
+          2
+        ],
+        [
+          1,
+          8,
+          30,
+          5
+        ],
+        [
+          1,
+          8,
+          31,
+          3
+        ],
+        [
+          1,
+          8,
+          32,
+          5
+        ],
+        [
+          1,
+          8,
+          33,
+          1
+        ],
+        [
+          1,
+          8,
+          34,
+          -1
+        ],
+        [
+          1,
+          8,
+          35,
+          -1
+        ],
+        [
+          1,
+          8,
+          36,
+          2
+        ],
+        [
+          1,
+          8,
+          37,
+          4
+        ],
+        [
+          1,
+          8,
+          38,
+          2
+        ],
+        [
+          1,
+          9,
+          23,
+          1
+        ],
+        [
+          1,
+          9,
+          26,
+          -3
+        ],
+        [
+          1,
+          9,
+          27,
+          -2
+        ],
+        [
+          1,
+          9,
+          29,
+          2
+        ],
+        [
+          1,
+          9,
+          30,
+          1
+        ],
+        [
+          1,
+          9,
+          31,
+          -2
+        ],
+        [
+          1,
+          9,
+          32,
+          -3
+        ],
+        [
+          1,
+          9,
+          33,
+          -3
+        ],
+        [
+          1,
+          9,
+          34,
+          -5
+        ],
+        [
+          1,
+          9,
+          35,
+          -2
+        ],
+        [
+          1,
+          9,
+          36,
+          -2
+        ],
+        [
+          1,
+          9,
+          37,
+          4
+        ],
+        [
+          1,
+          9,
+          38,
+          2
+        ],
+        [
+          1,
+          9,
+          39,
+          -2
+        ],
+        [
+          1,
+          9,
+          40,
+          -3
+        ],
+        [
+          1,
+          9,
+          41,
+          -1
+        ],
+        [
+          1,
+          9,
+          42,
+          1
+        ],
+        [
+          1,
+          9,
+          43,
+          1
+        ],
+        [
+          1,
+          10,
+          28,
+          1
+        ],
+        [
+          1,
+          10,
+          29,
+          2
+        ],
+        [
+          1,
+          10,
+          30,
+          2
+        ],
+        [
+          1,
+          10,
+          31,
+          -1
+        ],
+        [
+          1,
+          10,
+          33,
+          -2
+        ],
+        [
+          1,
+          10,
+          37,
+          2
+        ],
+        [
+          1,
+          10,
+          38,
+          2
+        ],
+        [
+          1,
+          10,
+          39,
+          -2
+        ],
+        [
+          1,
+          10,
+          40,
+          -5
+        ],
+        [
+          1,
+          10,
+          41,
+          -5
+        ],
+        [
+          1,
+          10,
+          42,
+          1
+        ],
+        [
+          1,
+          10,
+          43,
+          1
+        ],
+        [
+          1,
+          10,
+          45,
+          -2
+        ],
+        [
+          1,
+          11,
+          31,
+          -1
+        ],
+        [
+          1,
+          11,
+          32,
+          -1
+        ],
+        [
+          1,
+          11,
+          34,
+          1
+        ],
+        [
+          1,
+          11,
+          35,
+          3
+        ],
+        [
+          1,
+          11,
+          36,
+          1
+        ],
+        [
+          1,
+          11,
+          37,
+          2
+        ],
+        [
+          1,
+          11,
+          40,
+          -1
+        ],
+        [
+          1,
+          11,
+          41,
+          -2
+        ],
+        [
+          1,
+          11,
+          42,
+          3
+        ],
+        [
+          1,
+          11,
+          43,
+          5
+        ],
+        [
+          1,
+          11,
+          44,
+          2
+        ],
+        [
+          1,
+          11,
+          45,
+          -1
+        ],
+        [
+          1,
+          11,
+          46,
+          -3
+        ],
+        [
+          1,
+          11,
+          47,
+          1
+        ],
+        [
+          1,
+          12,
+          36,
+          -1
+        ],
+        [
+          1,
+          12,
+          37,
+          -1
+        ],
+        [
+          1,
+          12,
+          38,
+          -2
+        ],
+        [
+          1,
+          12,
+          39,
+          -1
+        ],
+        [
+          1,
+          12,
+          40,
+          -1
+        ],
+        [
+          1,
+          12,
+          41,
+          -1
+        ],
+        [
+          1,
+          12,
+          43,
+          2
+        ],
+        [
+          1,
+          12,
+          44,
+          2
+        ],
+        [
+          1,
+          12,
+          45,
+          -1
+        ],
+        [
+          1,
+          12,
+          46,
+          -3
+        ],
+        [
+          1,
+          12,
+          48,
+          2
+        ],
+        [
+          1,
+          12,
+          49,
+          1
+        ],
+        [
+          1,
+          13,
+          40,
+          1
+        ],
+        [
+          1,
+          13,
+          42,
+          1
+        ],
+        [
+          1,
+          13,
+          43,
+          -1
+        ],
+        [
+          1,
+          13,
+          45,
+          -2
+        ],
+        [
+          1,
+          13,
+          46,
+          -3
+        ],
+        [
+          1,
+          13,
+          47,
+          -1
+        ],
+        [
+          1,
+          13,
+          48,
+          1
+        ],
+        [
+          1,
+          13,
+          49,
+          2
+        ],
+        [
+          1,
+          13,
+          51,
+          -2
+        ],
+        [
+          1,
+          14,
+          45,
+          1
+        ],
+        [
+          1,
+          14,
+          47,
+          1
+        ],
+        [
+          1,
+          14,
+          48,
+          1
+        ],
+        [
+          1,
+          14,
+          49,
+          2
+        ],
+        [
+          1,
+          14,
+          51,
+          -1
+        ],
+        [
+          1,
+          14,
+          52,
+          -1
+        ],
+        [
+          1,
+          14,
+          53,
+          1
+        ],
+        [
+          1,
+          15,
+          51,
+          -1
+        ],
+        [
+          1,
+          15,
+          54,
+          2
+        ],
+        [
+          1,
+          16,
+          56,
+          -1
+        ],
+        [
+          2,
+          0,
+          3,
+          1
+        ],
+        [
+          2,
+          1,
+          6,
+          -3
+        ],
+        [
+          2,
+          1,
+          7,
+          -1
+        ],
+        [
+          2,
+          1,
+          8,
+          1
+        ],
+        [
+          2,
+          2,
+          6,
+          -1
+        ],
+        [
+          2,
+          2,
+          7,
+          -1
+        ],
+        [
+          2,
+          2,
+          8,
+          -1
+        ],
+        [
+          2,
+          2,
+          9,
+          3
+        ],
+        [
+          2,
+          2,
+          10,
+          4
+        ],
+        [
+          2,
+          2,
+          11,
+          -4
+        ],
+        [
+          2,
+          2,
+          12,
+          -2
+        ],
+        [
+          2,
+          2,
+          14,
+          -1
+        ],
+        [
+          2,
+          3,
+          9,
+          3
+        ],
+        [
+          2,
+          3,
+          10,
+          4
+        ],
+        [
+          2,
+          3,
+          11,
+          2
+        ],
+        [
+          2,
+          3,
+          12,
+          -1
+        ],
+        [
+          2,
+          3,
+          13,
+          -8
+        ],
+        [
+          2,
+          3,
+          14,
+          3
+        ],
+        [
+          2,
+          3,
+          15,
+          7
+        ],
+        [
+          2,
+          3,
+          17,
+          2
+        ],
+        [
+          2,
+          3,
+          18,
+          1
+        ],
+        [
+          2,
+          3,
+          19,
+          -1
+        ],
+        [
+          2,
+          4,
+          10,
+          1
+        ],
+        [
+          2,
+          4,
+          11,
+          1
+        ],
+        [
+          2,
+          4,
+          12,
+          -2
+        ],
+        [
+          2,
+          4,
+          13,
+          -6
+        ],
+        [
+          2,
+          4,
+          14,
+          1
+        ],
+        [
+          2,
+          4,
+          15,
+          1
+        ],
+        [
+          2,
+          4,
+          16,
+          9
+        ],
+        [
+          2,
+          4,
+          17,
+          6
+        ],
+        [
+          2,
+          4,
+          18,
+          -8
+        ],
+        [
+          2,
+          4,
+          19,
+          -2
+        ],
+        [
+          2,
+          4,
+          20,
+          1
+        ],
+        [
+          2,
+          4,
+          21,
+          -3
+        ],
+        [
+          2,
+          4,
+          22,
+          4
+        ],
+        [
+          2,
+          4,
+          23,
+          2
+        ],
+        [
+          2,
+          5,
+          13,
+          -3
+        ],
+        [
+          2,
+          5,
+          14,
+          -3
+        ],
+        [
+          2,
+          5,
+          16,
+          7
+        ],
+        [
+          2,
+          5,
+          17,
+          -1
+        ],
+        [
+          2,
+          5,
+          18,
+          -3
+        ],
+        [
+          2,
+          5,
+          19,
+          -3
+        ],
+        [
+          2,
+          5,
+          20,
+          -12
+        ],
+        [
+          2,
+          5,
+          22,
+          8
+        ],
+        [
+          2,
+          5,
+          23,
+          -2
+        ],
+        [
+          2,
+          5,
+          24,
+          5
+        ],
+        [
+          2,
+          5,
+          25,
+          -2
+        ],
+        [
+          2,
+          5,
+          26,
+          -7
+        ],
+        [
+          2,
+          5,
+          28,
+          1
+        ],
+        [
+          2,
+          6,
+          15,
+          -1
+        ],
+        [
+          2,
+          6,
+          16,
+          2
+        ],
+        [
+          2,
+          6,
+          17,
+          3
+        ],
+        [
+          2,
+          6,
+          19,
+          -7
+        ],
+        [
+          2,
+          6,
+          20,
+          -5
+        ],
+        [
+          2,
+          6,
+          21,
+          3
+        ],
+        [
+          2,
+          6,
+          22,
+          -3
+        ],
+        [
+          2,
+          6,
+          23,
+          5
+        ],
+        [
+          2,
+          6,
+          24,
+          10
+        ],
+        [
+          2,
+          6,
+          25,
+          -11
+        ],
+        [
+          2,
+          6,
+          26,
+          -4
+        ],
+        [
+          2,
+          6,
+          27,
+          -4
+        ],
+        [
+          2,
+          6,
+          28,
+          -6
+        ],
+        [
+          2,
+          6,
+          29,
+          9
+        ],
+        [
+          2,
+          6,
+          30,
+          3
+        ],
+        [
+          2,
+          6,
+          31,
+          -4
+        ],
+        [
+          2,
+          6,
+          32,
+          -1
+        ],
+        [
+          2,
+          7,
+          18,
+          1
+        ],
+        [
+          2,
+          7,
+          19,
+          1
+        ],
+        [
+          2,
+          7,
+          20,
+          -2
+        ],
+        [
+          2,
+          7,
+          21,
+          -3
+        ],
+        [
+          2,
+          7,
+          22,
+          1
+        ],
+        [
+          2,
+          7,
+          23,
+          6
+        ],
+        [
+          2,
+          7,
+          26,
+          1
+        ],
+        [
+          2,
+          7,
+          27,
+          -15
+        ],
+        [
+          2,
+          7,
+          28,
+          -1
+        ],
+        [
+          2,
+          7,
+          29,
+          9
+        ],
+        [
+          2,
+          7,
+          30,
+          -1
+        ],
+        [
+          2,
+          7,
+          31,
+          8
+        ],
+        [
+          2,
+          7,
+          32,
+          -4
+        ],
+        [
+          2,
+          7,
+          33,
+          -10
+        ],
+        [
+          2,
+          7,
+          34,
+          3
+        ],
+        [
+          2,
+          7,
+          35,
+          3
+        ],
+        [
+          2,
+          7,
+          36,
+          -1
+        ],
+        [
+          2,
+          8,
+          21,
+          1
+        ],
+        [
+          2,
+          8,
+          22,
+          -2
+        ],
+        [
+          2,
+          8,
+          24,
+          5
+        ],
+        [
+          2,
+          8,
+          25,
+          6
+        ],
+        [
+          2,
+          8,
+          26,
+          -2
+        ],
+        [
+          2,
+          8,
+          27,
+          -5
+        ],
+        [
+          2,
+          8,
+          28,
+          1
+        ],
+        [
+          2,
+          8,
+          30,
+          9
+        ],
+        [
+          2,
+          8,
+          31,
+          14
+        ],
+        [
+          2,
+          8,
+          32,
+          -9
+        ],
+        [
+          2,
+          8,
+          34,
+          -2
+        ],
+        [
+          2,
+          8,
+          35,
+          -4
+        ],
+        [
+          2,
+          8,
+          36,
+          10
+        ],
+        [
+          2,
+          8,
+          37,
+          3
+        ],
+        [
+          2,
+          8,
+          38,
+          -5
+        ],
+        [
+          2,
+          8,
+          39,
+          1
+        ],
+        [
+          2,
+          9,
+          24,
+          -1
+        ],
+        [
+          2,
+          9,
+          25,
+          2
+        ],
+        [
+          2,
+          9,
+          26,
+          4
+        ],
+        [
+          2,
+          9,
+          27,
+          -1
+        ],
+        [
+          2,
+          9,
+          28,
+          -7
+        ],
+        [
+          2,
+          9,
+          30,
+          9
+        ],
+        [
+          2,
+          9,
+          31,
+          8
+        ],
+        [
+          2,
+          9,
+          32,
+          4
+        ],
+        [
+          2,
+          9,
+          33,
+          3
+        ],
+        [
+          2,
+          9,
+          34,
+          -11
+        ],
+        [
+          2,
+          9,
+          35,
+          4
+        ],
+        [
+          2,
+          9,
+          36,
+          9
+        ],
+        [
+          2,
+          9,
+          37,
+          -1
+        ],
+        [
+          2,
+          9,
+          38,
+          8
+        ],
+        [
+          2,
+          9,
+          39,
+          2
+        ],
+        [
+          2,
+          9,
+          40,
+          -6
+        ],
+        [
+          2,
+          9,
+          41,
+          4
+        ],
+        [
+          2,
+          9,
+          42,
+          1
+        ],
+        [
+          2,
+          10,
+          28,
+          -1
+        ],
+        [
+          2,
+          10,
+          29,
+          -4
+        ],
+        [
+          2,
+          10,
+          30,
+          -2
+        ],
+        [
+          2,
+          10,
+          31,
+          6
+        ],
+        [
+          2,
+          10,
+          32,
+          2
+        ],
+        [
+          2,
+          10,
+          33,
+          -5
+        ],
+        [
+          2,
+          10,
+          34,
+          -10
+        ],
+        [
+          2,
+          10,
+          35,
+          -5
+        ],
+        [
+          2,
+          10,
+          36,
+          -5
+        ],
+        [
+          2,
+          10,
+          37,
+          6
+        ],
+        [
+          2,
+          10,
+          38,
+          6
+        ],
+        [
+          2,
+          10,
+          39,
+          -8
+        ],
+        [
+          2,
+          10,
+          41,
+          -2
+        ],
+        [
+          2,
+          10,
+          42,
+          -9
+        ],
+        [
+          2,
+          10,
+          43,
+          5
+        ],
+        [
+          2,
+          10,
+          44,
+          2
+        ],
+        [
+          2,
+          10,
+          45,
+          -1
+        ],
+        [
+          2,
+          11,
+          32,
+          1
+        ],
+        [
+          2,
+          11,
+          33,
+          1
+        ],
+        [
+          2,
+          11,
+          34,
+          -5
+        ],
+        [
+          2,
+          11,
+          35,
+          -6
+        ],
+        [
+          2,
+          11,
+          36,
+          -2
+        ],
+        [
+          2,
+          11,
+          37,
+          2
+        ],
+        [
+          2,
+          11,
+          38,
+          1
+        ],
+        [
+          2,
+          11,
+          39,
+          1
+        ],
+        [
+          2,
+          11,
+          40,
+          -4
+        ],
+        [
+          2,
+          11,
+          41,
+          -13
+        ],
+        [
+          2,
+          11,
+          42,
+          -5
+        ],
+        [
+          2,
+          11,
+          43,
+          -1
+        ],
+        [
+          2,
+          11,
+          44,
+          -4
+        ],
+        [
+          2,
+          11,
+          45,
+          5
+        ],
+        [
+          2,
+          11,
+          46,
+          -1
+        ],
+        [
+          2,
+          11,
+          47,
+          -6
+        ],
+        [
+          2,
+          12,
+          37,
+          2
+        ],
+        [
+          2,
+          12,
+          38,
+          5
+        ],
+        [
+          2,
+          12,
+          39,
+          2
+        ],
+        [
+          2,
+          12,
+          41,
+          -1
+        ],
+        [
+          2,
+          12,
+          42,
+          -2
+        ],
+        [
+          2,
+          12,
+          43,
+          -2
+        ],
+        [
+          2,
+          12,
+          44,
+          8
+        ],
+        [
+          2,
+          12,
+          45,
+          10
+        ],
+        [
+          2,
+          12,
+          47,
+          -1
+        ],
+        [
+          2,
+          12,
+          48,
+          -3
+        ],
+        [
+          2,
+          12,
+          49,
+          -3
+        ],
+        [
+          2,
+          12,
+          50,
+          4
+        ],
+        [
+          2,
+          13,
+          41,
+          -1
+        ],
+        [
+          2,
+          13,
+          43,
+          2
+        ],
+        [
+          2,
+          13,
+          44,
+          2
+        ],
+        [
+          2,
+          13,
+          45,
+          4
+        ],
+        [
+          2,
+          13,
+          46,
+          7
+        ],
+        [
+          2,
+          13,
+          48,
+          -6
+        ],
+        [
+          2,
+          13,
+          50,
+          6
+        ],
+        [
+          2,
+          13,
+          51,
+          3
+        ],
+        [
+          2,
+          13,
+          52,
+          3
+        ],
+        [
+          2,
+          13,
+          53,
+          -1
+        ],
+        [
+          2,
+          14,
+          46,
+          -1
+        ],
+        [
+          2,
+          14,
+          47,
+          -1
+        ],
+        [
+          2,
+          14,
+          48,
+          -2
+        ],
+        [
+          2,
+          14,
+          49,
+          -5
+        ],
+        [
+          2,
+          14,
+          50,
+          -1
+        ],
+        [
+          2,
+          14,
+          51,
+          4
+        ],
+        [
+          2,
+          14,
+          52,
+          3
+        ],
+        [
+          2,
+          14,
+          53,
+          -4
+        ],
+        [
+          2,
+          14,
+          54,
+          -1
+        ],
+        [
+          2,
+          14,
+          55,
+          -1
+        ],
+        [
+          2,
+          15,
+          52,
+          1
+        ],
+        [
+          2,
+          15,
+          54,
+          -3
+        ],
+        [
+          2,
+          15,
+          55,
+          -3
+        ],
+        [
+          2,
+          15,
+          56,
+          1
+        ],
+        [
+          2,
+          16,
+          57,
+          1
+        ],
+        [
+          2,
+          16,
+          58,
+          1
+        ],
+        [
+          3,
+          0,
+          1,
+          -1
+        ],
+        [
+          3,
+          0,
+          2,
+          -1
+        ],
+        [
+          3,
+          1,
+          3,
+          -1
+        ],
+        [
+          3,
+          1,
+          5,
+          3
+        ],
+        [
+          3,
+          1,
+          6,
+          3
+        ],
+        [
+          3,
+          1,
+          7,
+          -1
+        ],
+        [
+          3,
+          2,
+          4,
+          1
+        ],
+        [
+          3,
+          2,
+          5,
+          1
+        ],
+        [
+          3,
+          2,
+          6,
+          2
+        ],
+        [
+          3,
+          2,
+          7,
+          5
+        ],
+        [
+          3,
+          2,
+          8,
+          1
+        ],
+        [
+          3,
+          2,
+          9,
+          -4
+        ],
+        [
+          3,
+          2,
+          10,
+          -3
+        ],
+        [
+          3,
+          2,
+          11,
+          4
+        ],
+        [
+          3,
+          2,
+          12,
+          1
+        ],
+        [
+          3,
+          2,
+          13,
+          1
+        ],
+        [
+          3,
+          3,
+          6,
+          1
+        ],
+        [
+          3,
+          3,
+          8,
+          -2
+        ],
+        [
+          3,
+          3,
+          9,
+          -2
+        ],
+        [
+          3,
+          3,
+          10,
+          -4
+        ],
+        [
+          3,
+          3,
+          11,
+          -7
+        ],
+        [
+          3,
+          3,
+          13,
+          6
+        ],
+        [
+          3,
+          3,
+          15,
+          -6
+        ],
+        [
+          3,
+          3,
+          16,
+          -3
+        ],
+        [
+          3,
+          3,
+          17,
+          -3
+        ],
+        [
+          3,
+          3,
+          18,
+          1
+        ],
+        [
+          3,
+          4,
+          9,
+          -2
+        ],
+        [
+          3,
+          4,
+          10,
+          -5
+        ],
+        [
+          3,
+          4,
+          11,
+          -2
+        ],
+        [
+          3,
+          4,
+          13,
+          1
+        ],
+        [
+          3,
+          4,
+          14,
+          2
+        ],
+        [
+          3,
+          4,
+          15,
+          2
+        ],
+        [
+          3,
+          4,
+          16,
+          -8
+        ],
+        [
+          3,
+          4,
+          17,
+          -10
+        ],
+        [
+          3,
+          4,
+          19,
+          1
+        ],
+        [
+          3,
+          4,
+          20,
+          3
+        ],
+        [
+          3,
+          4,
+          21,
+          3
+        ],
+        [
+          3,
+          4,
+          22,
+          -4
+        ],
+        [
+          3,
+          5,
+          11,
+          -1
+        ],
+        [
+          3,
+          5,
+          12,
+          -1
+        ],
+        [
+          3,
+          5,
+          13,
+          5
+        ],
+        [
+          3,
+          5,
+          14,
+          6
+        ],
+        [
+          3,
+          5,
+          15,
+          2
+        ],
+        [
+          3,
+          5,
+          16,
+          -2
+        ],
+        [
+          3,
+          5,
+          17,
+          -1
+        ],
+        [
+          3,
+          5,
+          18,
+          -1
+        ],
+        [
+          3,
+          5,
+          19,
+          4
+        ],
+        [
+          3,
+          5,
+          20,
+          13
+        ],
+        [
+          3,
+          5,
+          21,
+          5
+        ],
+        [
+          3,
+          5,
+          22,
+          1
+        ],
+        [
+          3,
+          5,
+          23,
+          4
+        ],
+        [
+          3,
+          5,
+          24,
+          -5
+        ],
+        [
+          3,
+          5,
+          25,
+          1
+        ],
+        [
+          3,
+          5,
+          26,
+          6
+        ],
+        [
+          3,
+          6,
+          14,
+          1
+        ],
+        [
+          3,
+          6,
+          15,
+          4
+        ],
+        [
+          3,
+          6,
+          16,
+          2
+        ],
+        [
+          3,
+          6,
+          17,
+          -6
+        ],
+        [
+          3,
+          6,
+          18,
+          -2
+        ],
+        [
+          3,
+          6,
+          19,
+          5
+        ],
+        [
+          3,
+          6,
+          20,
+          10
+        ],
+        [
+          3,
+          6,
+          21,
+          5
+        ],
+        [
+          3,
+          6,
+          22,
+          5
+        ],
+        [
+          3,
+          6,
+          23,
+          -6
+        ],
+        [
+          3,
+          6,
+          24,
+          -6
+        ],
+        [
+          3,
+          6,
+          25,
+          8
+        ],
+        [
+          3,
+          6,
+          27,
+          2
+        ],
+        [
+          3,
+          6,
+          28,
+          9
+        ],
+        [
+          3,
+          6,
+          29,
+          -5
+        ],
+        [
+          3,
+          6,
+          30,
+          -2
+        ],
+        [
+          3,
+          6,
+          31,
+          1
+        ],
+        [
+          3,
+          7,
+          17,
+          1
+        ],
+        [
+          3,
+          7,
+          18,
+          -2
+        ],
+        [
+          3,
+          7,
+          19,
+          -4
+        ],
+        [
+          3,
+          7,
+          20,
+          1
+        ],
+        [
+          3,
+          7,
+          21,
+          7
+        ],
+        [
+          3,
+          7,
+          23,
+          -9
+        ],
+        [
+          3,
+          7,
+          24,
+          -8
+        ],
+        [
+          3,
+          7,
+          25,
+          -4
+        ],
+        [
+          3,
+          7,
+          26,
+          -3
+        ],
+        [
+          3,
+          7,
+          27,
+          11
+        ],
+        [
+          3,
+          7,
+          28,
+          -4
+        ],
+        [
+          3,
+          7,
+          29,
+          -9
+        ],
+        [
+          3,
+          7,
+          30,
+          1
+        ],
+        [
+          3,
+          7,
+          31,
+          -8
+        ],
+        [
+          3,
+          7,
+          32,
+          -2
+        ],
+        [
+          3,
+          7,
+          33,
+          6
+        ],
+        [
+          3,
+          7,
+          34,
+          -4
+        ],
+        [
+          3,
+          7,
+          35,
+          -1
+        ],
+        [
+          3,
+          8,
+          21,
+          -1
+        ],
+        [
+          3,
+          8,
+          22,
+          2
+        ],
+        [
+          3,
+          8,
+          24,
+          -5
+        ],
+        [
+          3,
+          8,
+          25,
+          -6
+        ],
+        [
+          3,
+          8,
+          26,
+          2
+        ],
+        [
+          3,
+          8,
+          27,
+          5
+        ],
+        [
+          3,
+          8,
+          28,
+          -1
+        ],
+        [
+          3,
+          8,
+          30,
+          -9
+        ],
+        [
+          3,
+          8,
+          31,
+          -14
+        ],
+        [
+          3,
+          8,
+          32,
+          9
+        ],
+        [
+          3,
+          8,
+          34,
+          2
+        ],
+        [
+          3,
+          8,
+          35,
+          4
+        ],
+        [
+          3,
+          8,
+          36,
+          -10
+        ],
+        [
+          3,
+          8,
+          37,
+          -3
+        ],
+        [
+          3,
+          8,
+          38,
+          5
+        ],
+        [
+          3,
+          8,
+          39,
+          -1
+        ],
+        [
+          3,
+          9,
+          25,
+          -1
+        ],
+        [
+          3,
+          9,
+          26,
+          -1
+        ],
+        [
+          3,
+          9,
+          27,
+          2
+        ],
+        [
+          3,
+          9,
+          28,
+          3
+        ],
+        [
+          3,
+          9,
+          29,
+          -1
+        ],
+        [
+          3,
+          9,
+          30,
+          -6
+        ],
+        [
+          3,
+          9,
+          33,
+          -1
+        ],
+        [
+          3,
+          9,
+          34,
+          15
+        ],
+        [
+          3,
+          9,
+          35,
+          1
+        ],
+        [
+          3,
+          9,
+          36,
+          -9
+        ],
+        [
+          3,
+          9,
+          37,
+          1
+        ],
+        [
+          3,
+          9,
+          38,
+          -8
+        ],
+        [
+          3,
+          9,
+          39,
+          4
+        ],
+        [
+          3,
+          9,
+          40,
+          10
+        ],
+        [
+          3,
+          9,
+          41,
+          -3
+        ],
+        [
+          3,
+          9,
+          42,
+          -3
+        ],
+        [
+          3,
+          9,
+          43,
+          1
+        ],
+        [
+          3,
+          10,
+          29,
+          1
+        ],
+        [
+          3,
+          10,
+          30,
+          -2
+        ],
+        [
+          3,
+          10,
+          31,
+          -3
+        ],
+        [
+          3,
+          10,
+          33,
+          7
+        ],
+        [
+          3,
+          10,
+          34,
+          5
+        ],
+        [
+          3,
+          10,
+          35,
+          -3
+        ],
+        [
+          3,
+          10,
+          36,
+          3
+        ],
+        [
+          3,
+          10,
+          37,
+          -5
+        ],
+        [
+          3,
+          10,
+          38,
+          -10
+        ],
+        [
+          3,
+          10,
+          39,
+          11
+        ],
+        [
+          3,
+          10,
+          40,
+          4
+        ],
+        [
+          3,
+          10,
+          41,
+          4
+        ],
+        [
+          3,
+          10,
+          42,
+          6
+        ],
+        [
+          3,
+          10,
+          43,
+          -9
+        ],
+        [
+          3,
+          10,
+          44,
+          -3
+        ],
+        [
+          3,
+          10,
+          45,
+          4
+        ],
+        [
+          3,
+          10,
+          46,
+          1
+        ],
+        [
+          3,
+          11,
+          34,
+          3
+        ],
+        [
+          3,
+          11,
+          35,
+          3
+        ],
+        [
+          3,
+          11,
+          37,
+          -7
+        ],
+        [
+          3,
+          11,
+          38,
+          1
+        ],
+        [
+          3,
+          11,
+          39,
+          3
+        ],
+        [
+          3,
+          11,
+          40,
+          3
+        ],
+        [
+          3,
+          11,
+          41,
+          12
+        ],
+        [
+          3,
+          11,
+          43,
+          -8
+        ],
+        [
+          3,
+          11,
+          44,
+          2
+        ],
+        [
+          3,
+          11,
+          45,
+          -5
+        ],
+        [
+          3,
+          11,
+          46,
+          2
+        ],
+        [
+          3,
+          11,
+          47,
+          7
+        ],
+        [
+          3,
+          11,
+          49,
+          -1
+        ],
+        [
+          3,
+          12,
+          38,
+          -1
+        ],
+        [
+          3,
+          12,
+          39,
+          -1
+        ],
+        [
+          3,
+          12,
+          40,
+          2
+        ],
+        [
+          3,
+          12,
+          41,
+          6
+        ],
+        [
+          3,
+          12,
+          42,
+          -1
+        ],
+        [
+          3,
+          12,
+          43,
+          -1
+        ],
+        [
+          3,
+          12,
+          44,
+          -9
+        ],
+        [
+          3,
+          12,
+          45,
+          -6
+        ],
+        [
+          3,
+          12,
+          46,
+          8
+        ],
+        [
+          3,
+          12,
+          47,
+          2
+        ],
+        [
+          3,
+          12,
+          48,
+          -1
+        ],
+        [
+          3,
+          12,
+          49,
+          3
+        ],
+        [
+          3,
+          12,
+          50,
+          -4
+        ],
+        [
+          3,
+          12,
+          51,
+          -2
+        ],
+        [
+          3,
+          13,
+          44,
+          -3
+        ],
+        [
+          3,
+          13,
+          45,
+          -4
+        ],
+        [
+          3,
+          13,
+          46,
+          -2
+        ],
+        [
+          3,
+          13,
+          47,
+          1
+        ],
+        [
+          3,
+          13,
+          48,
+          8
+        ],
+        [
+          3,
+          13,
+          49,
+          -3
+        ],
+        [
+          3,
+          13,
+          50,
+          -7
+        ],
+        [
+          3,
+          13,
+          52,
+          -2
+        ],
+        [
+          3,
+          13,
+          53,
+          -1
+        ],
+        [
+          3,
+          13,
+          54,
+          1
+        ],
+        [
+          3,
+          14,
+          48,
+          1
+        ],
+        [
+          3,
+          14,
+          49,
+          1
+        ],
+        [
+          3,
+          14,
+          50,
+          1
+        ],
+        [
+          3,
+          14,
+          51,
+          -3
+        ],
+        [
+          3,
+          14,
+          52,
+          -4
+        ],
+        [
+          3,
+          14,
+          53,
+          4
+        ],
+        [
+          3,
+          14,
+          54,
+          2
+        ],
+        [
+          3,
+          14,
+          56,
+          1
+        ],
+        [
+          3,
+          15,
+          55,
+          3
+        ],
+        [
+          3,
+          15,
+          56,
+          1
+        ],
+        [
+          3,
+          15,
+          57,
+          -1
+        ],
+        [
+          3,
+          16,
+          59,
+          -1
+        ],
+        [
+          4,
+          0,
+          0,
+          1
+        ],
+        [
+          4,
+          1,
+          2,
+          1
+        ],
+        [
+          4,
+          1,
+          5,
+          -2
+        ],
+        [
+          4,
+          2,
+          3,
+          -1
+        ],
+        [
+          4,
+          2,
+          5,
+          -1
+        ],
+        [
+          4,
+          2,
+          6,
+          -1
+        ],
+        [
+          4,
+          2,
+          7,
+          -2
+        ],
+        [
+          4,
+          2,
+          9,
+          1
+        ],
+        [
+          4,
+          2,
+          10,
+          1
+        ],
+        [
+          4,
+          2,
+          11,
+          -1
+        ],
+        [
+          4,
+          3,
+          5,
+          -1
+        ],
+        [
+          4,
+          3,
+          7,
+          -1
+        ],
+        [
+          4,
+          3,
+          8,
+          1
+        ],
+        [
+          4,
+          3,
+          10,
+          2
+        ],
+        [
+          4,
+          3,
+          11,
+          3
+        ],
+        [
+          4,
+          3,
+          12,
+          1
+        ],
+        [
+          4,
+          3,
+          13,
+          -1
+        ],
+        [
+          4,
+          3,
+          14,
+          -2
+        ],
+        [
+          4,
+          3,
+          16,
+          2
+        ],
+        [
+          4,
+          4,
+          8,
+          1
+        ],
+        [
+          4,
+          4,
+          9,
+          1
+        ],
+        [
+          4,
+          4,
+          10,
+          2
+        ],
+        [
+          4,
+          4,
+          11,
+          1
+        ],
+        [
+          4,
+          4,
+          12,
+          1
+        ],
+        [
+          4,
+          4,
+          13,
+          1
+        ],
+        [
+          4,
+          4,
+          15,
+          -2
+        ],
+        [
+          4,
+          4,
+          16,
+          -2
+        ],
+        [
+          4,
+          4,
+          17,
+          1
+        ],
+        [
+          4,
+          4,
+          18,
+          3
+        ],
+        [
+          4,
+          4,
+          20,
+          -2
+        ],
+        [
+          4,
+          4,
+          21,
+          -1
+        ],
+        [
+          4,
+          5,
+          10,
+          1
+        ],
+        [
+          4,
+          5,
+          11,
+          1
+        ],
+        [
+          4,
+          5,
+          13,
+          -1
+        ],
+        [
+          4,
+          5,
+          14,
+          -3
+        ],
+        [
+          4,
+          5,
+          15,
+          -1
+        ],
+        [
+          4,
+          5,
+          16,
+          -2
+        ],
+        [
+          4,
+          5,
+          19,
+          1
+        ],
+        [
+          4,
+          5,
+          20,
+          2
+        ],
+        [
+          4,
+          5,
+          21,
+          -3
+        ],
+        [
+          4,
+          5,
+          22,
+          -5
+        ],
+        [
+          4,
+          5,
+          23,
+          -2
+        ],
+        [
+          4,
+          5,
+          24,
+          1
+        ],
+        [
+          4,
+          5,
+          25,
+          3
+        ],
+        [
+          4,
+          5,
+          26,
+          -1
+        ],
+        [
+          4,
+          6,
+          14,
+          -1
+        ],
+        [
+          4,
+          6,
+          15,
+          -2
+        ],
+        [
+          4,
+          6,
+          16,
+          -2
+        ],
+        [
+          4,
+          6,
+          17,
+          1
+        ],
+        [
+          4,
+          6,
+          19,
+          2
+        ],
+        [
+          4,
+          6,
+          23,
+          -2
+        ],
+        [
+          4,
+          6,
+          24,
+          -2
+        ],
+        [
+          4,
+          6,
+          25,
+          2
+        ],
+        [
+          4,
+          6,
+          26,
+          5
+        ],
+        [
+          4,
+          6,
+          27,
+          5
+        ],
+        [
+          4,
+          6,
+          28,
+          -1
+        ],
+        [
+          4,
+          6,
+          29,
+          -1
+        ],
+        [
+          4,
+          6,
+          31,
+          2
+        ],
+        [
+          4,
+          7,
+          16,
+          -1
+        ],
+        [
+          4,
+          7,
+          19,
+          3
+        ],
+        [
+          4,
+          7,
+          20,
+          2
+        ],
+        [
+          4,
+          7,
+          22,
+          -2
+        ],
+        [
+          4,
+          7,
+          23,
+          -1
+        ],
+        [
+          4,
+          7,
+          24,
+          2
+        ],
+        [
+          4,
+          7,
+          25,
+          3
+        ],
+        [
+          4,
+          7,
+          26,
+          3
+        ],
+        [
+          4,
+          7,
+          27,
+          5
+        ],
+        [
+          4,
+          7,
+          28,
+          2
+        ],
+        [
+          4,
+          7,
+          29,
+          2
+        ],
+        [
+          4,
+          7,
+          30,
+          -4
+        ],
+        [
+          4,
+          7,
+          31,
+          -2
+        ],
+        [
+          4,
+          7,
+          32,
+          2
+        ],
+        [
+          4,
+          7,
+          33,
+          3
+        ],
+        [
+          4,
+          7,
+          34,
+          1
+        ],
+        [
+          4,
+          7,
+          35,
+          -1
+        ],
+        [
+          4,
+          7,
+          36,
+          -1
+        ],
+        [
+          4,
+          8,
+          21,
+          2
+        ],
+        [
+          4,
+          8,
+          23,
+          -1
+        ],
+        [
+          4,
+          8,
+          24,
+          -3
+        ],
+        [
+          4,
+          8,
+          26,
+          4
+        ],
+        [
+          4,
+          8,
+          27,
+          2
+        ],
+        [
+          4,
+          8,
+          28,
+          -1
+        ],
+        [
+          4,
+          8,
+          29,
+          -2
+        ],
+        [
+          4,
+          8,
+          30,
+          -5
+        ],
+        [
+          4,
+          8,
+          31,
+          -3
+        ],
+        [
+          4,
+          8,
+          32,
+          -5
+        ],
+        [
+          4,
+          8,
+          33,
+          -1
+        ],
+        [
+          4,
+          8,
+          34,
+          1
+        ],
+        [
+          4,
+          8,
+          35,
+          1
+        ],
+        [
+          4,
+          8,
+          36,
+          -2
+        ],
+        [
+          4,
+          8,
+          37,
+          -4
+        ],
+        [
+          4,
+          8,
+          38,
+          -2
+        ],
+        [
+          4,
+          9,
+          25,
+          -1
+        ],
+        [
+          4,
+          9,
+          26,
+          -1
+        ],
+        [
+          4,
+          9,
+          27,
+          1
+        ],
+        [
+          4,
+          9,
+          28,
+          2
+        ],
+        [
+          4,
+          9,
+          29,
+          -1
+        ],
+        [
+          4,
+          9,
+          30,
+          -6
+        ],
+        [
+          4,
+          9,
+          31,
+          -5
+        ],
+        [
+          4,
+          9,
+          32,
+          -2
+        ],
+        [
+          4,
+          9,
+          33,
+          1
+        ],
+        [
+          4,
+          9,
+          35,
+          -1
+        ],
+        [
+          4,
+          9,
+          37,
+          -3
+        ],
+        [
+          4,
+          9,
+          38,
+          -3
+        ],
+        [
+          4,
+          9,
+          39,
+          -3
+        ],
+        [
+          4,
+          9,
+          41,
+          2
+        ],
+        [
+          4,
+          9,
+          42,
+          1
+        ],
+        [
+          4,
+          10,
+          30,
+          1
+        ],
+        [
+          4,
+          10,
+          31,
+          -1
+        ],
+        [
+          4,
+          10,
+          32,
+          -3
+        ],
+        [
+          4,
+          10,
+          34,
+          4
+        ],
+        [
+          4,
+          10,
+          35,
+          6
+        ],
+        [
+          4,
+          10,
+          36,
+          1
+        ],
+        [
+          4,
+          10,
+          37,
+          -2
+        ],
+        [
+          4,
+          10,
+          38,
+          1
+        ],
+        [
+          4,
+          10,
+          40,
+          3
+        ],
+        [
+          4,
+          10,
+          41,
+          2
+        ],
+        [
+          4,
+          10,
+          42,
+          4
+        ],
+        [
+          4,
+          10,
+          43,
+          3
+        ],
+        [
+          4,
+          10,
+          44,
+          1
+        ],
+        [
+          4,
+          11,
+          35,
+          1
+        ],
+        [
+          4,
+          11,
+          36,
+          3
+        ],
+        [
+          4,
+          11,
+          37,
+          2
+        ],
+        [
+          4,
+          11,
+          38,
+          -1
+        ],
+        [
+          4,
+          11,
+          39,
+          -3
+        ],
+        [
+          4,
+          11,
+          40,
+          2
+        ],
+        [
+          4,
+          11,
+          41,
+          4
+        ],
+        [
+          4,
+          11,
+          42,
+          4
+        ],
+        [
+          4,
+          11,
+          43,
+          1
+        ],
+        [
+          4,
+          11,
+          44,
+          1
+        ],
+        [
+          4,
+          11,
+          46,
+          -1
+        ],
+        [
+          4,
+          11,
+          47,
+          -1
+        ],
+        [
+          4,
+          12,
+          40,
+          -1
+        ],
+        [
+          4,
+          12,
+          41,
+          -2
+        ],
+        [
+          4,
+          12,
+          42,
+          2
+        ],
+        [
+          4,
+          12,
+          43,
+          1
+        ],
+        [
+          4,
+          12,
+          45,
+          -4
+        ],
+        [
+          4,
+          12,
+          46,
+          -3
+        ],
+        [
+          4,
+          12,
+          47,
+          -1
+        ],
+        [
+          4,
+          12,
+          48,
+          -1
+        ],
+        [
+          4,
+          12,
+          49,
+          -1
+        ],
+        [
+          4,
+          13,
+          46,
+          -1
+        ],
+        [
+          4,
+          13,
+          47,
+          -3
+        ],
+        [
+          4,
+          13,
+          48,
+          -1
+        ],
+        [
+          4,
+          13,
+          49,
+          1
+        ],
+        [
+          4,
+          13,
+          50,
+          1
+        ],
+        [
+          4,
+          14,
+          51,
+          1
+        ],
+        [
+          4,
+          14,
+          52,
+          1
+        ],
+        [
+          5,
+          4,
+          20,
+          -1
+        ],
+        [
+          5,
+          5,
+          22,
+          -1
+        ],
+        [
+          5,
+          5,
+          26,
+          1
+        ],
+        [
+          5,
+          6,
+          23,
+          1
+        ],
+        [
+          5,
+          6,
+          25,
+          1
+        ],
+        [
+          5,
+          6,
+          26,
+          1
+        ],
+        [
+          5,
+          6,
+          28,
+          1
+        ],
+        [
+          5,
+          7,
+          25,
+          1
+        ],
+        [
+          5,
+          7,
+          27,
+          1
+        ],
+        [
+          5,
+          7,
+          28,
+          1
+        ],
+        [
+          5,
+          7,
+          29,
+          -1
+        ],
+        [
+          5,
+          7,
+          31,
+          -1
+        ],
+        [
+          5,
+          7,
+          32,
+          -1
+        ],
+        [
+          5,
+          8,
+          28,
+          -1
+        ],
+        [
+          5,
+          8,
+          29,
+          -1
+        ],
+        [
+          5,
+          8,
+          31,
+          -2
+        ],
+        [
+          5,
+          8,
+          33,
+          -1
+        ],
+        [
+          5,
+          8,
+          34,
+          -1
+        ],
+        [
+          5,
+          9,
+          30,
+          -1
+        ],
+        [
+          5,
+          9,
+          31,
+          -1
+        ],
+        [
+          5,
+          9,
+          33,
+          -1
+        ],
+        [
+          5,
+          9,
+          34,
+          1
+        ],
+        [
+          5,
+          9,
+          35,
+          1
+        ],
+        [
+          5,
+          9,
+          37,
+          1
+        ],
+        [
+          5,
+          10,
+          34,
+          1
+        ],
+        [
+          5,
+          10,
+          36,
+          1
+        ],
+        [
+          5,
+          10,
+          37,
+          1
+        ],
+        [
+          5,
+          10,
+          39,
+          1
+        ],
+        [
+          5,
+          11,
+          36,
+          1
+        ],
+        [
+          5,
+          11,
+          40,
+          -1
+        ],
+        [
+          5,
+          12,
+          42,
+          -1
+        ]
+      ],
+      "order": 5,
+      "revision": 340
+    }
+  },
+  "forward_action": [
+    [
+      "(t^12 + (-M^4 - 2*M^2 - 2)*t^8 + (2*M^6 + 2*M^4 + 2*M^2 + 2)*t^4 - 2*M^6 - M^4 - M^2)/(t^4 - M^2)",
+      "(-1/M^2*t^16 + ((M^4 + M^2 + 2)/M^2)*t^12 + (-M^4 - M^2 - 1)*t^8 + ((-M^8 + M^6 - M^4 - 2*M^2 - 1)/M^2)*t^4 + M^6 + 2*M^4 + M^2)/(t^6 - M^2*t^2)",
+      "(1/M^4*t^20 + ((-M^2 - 2)/M^4)*t^16 + ((-M^6 - M^4 + 1)/M^2)*t^12 + ((2*M^10 + 2*M^8 + M^4 + M^2 + 1)/M^4)*t^8 + ((-M^8 - M^6 + M^2 + 1)/M^2)*t^4 - M^6 - 2*M^4 - M^2)/(t^8 - M^2*t^4)",
+      "(-1/M^6*t^24 + ((-M^4 + M^2 + 2)/M^6)*t^20 + ((2*M^6 + M^4 + 2*M^2 - 1)/M^4)*t^16 + ((-2*M^10 - 2*M^8 - M^6 + M^4 - M^2 - 1)/M^6)*t^12 + ((-2*M^10 + 2*M^8 - M^6 - 2*M^4 - 3*M^2 - 1)/M^4)*t^8 + ((3*M^6 + 2*M^4 - 1)/M^2)*t^4 + 2*M^6 + M^4 + M^2)/(t^10 - M^2*t^6)",
+      "(1/M^8*t^28 + ((2*M^4 - M^2 - 2)/M^8)*t^24 + ((-M^6 - 2*M^4 - 4*M^2 + 1)/M^6)*t^20 + ((-2*M^12 - M^10 + 2*M^8 + 2*M^6 - M^4 + M^2 + 1)/M^8)*t^16 + ((4*M^12 + 4*M^10 - 2*M^8 + M^6 + M^4 + 4*M^2 + 1)/M^6)*t^12 + ((-M^10 + M^6 + M^4 + M^2 + 1)/M^4)*t^8 + ((-3*M^8 - 6*M^6 - 2*M^4 + M^2 + 2)/M^2)*t^4 - 2*M^4 - 2*M^2)/(t^12 - M^2*t^8)"
+    ],
+    [
+      "((-2*M^2 - 4)*t^10 + (2*M^6 + 4*M^4 + 2*M^2 + 2)*t^6 + (-2*M^6 - 2*M^4)*t^2)/(t^4 - M^2)",
+      "(((2*M^2 + 4)/M^2)*t^12 + (-2*M^4 - 2*M^2)*t^8 + ((-2*M^8 - 2*M^2 - 2)/M^2)*t^4 + 3*M^4 + M^2)/(t^4 - M^2)",
+      "(((-2*M^2 - 4)/M^4)*t^16 - 2*t^12 + ((2*M^10 + 6*M^8 + 2)/M^4)*t^8 + ((M^2 + 1)/M^2)*t^4 - 3*M^4 - M^2)/(t^6 - M^2*t^2)",
+      "(((2*M^2 + 4)/M^6)*t^20 + ((2*M^2 + 6)/M^2)*t^16 + ((-4*M^10 - 6*M^8 + 2*M^6 + 2*M^4 - 2)/M^6)*t^12 + ((-4*M^10 - 2*M^8 - 2*M^4 - 3*M^2 - 1)/M^4)*t^8 + (-2*M^6 + 2*M^4 + 3*M^2 - 1)*t^4 + 2*M^6 + 2*M^4)/(t^8 - M^2*t^4)",
+      "(((-2*M^2 - 4)/M^8)*t^24 + ((-4*M^2 - 10)/M^4)*t^20 + ((2*M^10 - 2*M^6 - 2*M^4 + 2)/M^8)*t^16 + ((4*M^12 + 14*M^10 - 2*M^6 - 2*M^4 + 5*M^2 + 1)/M^6)*t^12 + (2*M^6 + 4*M^4 + 2*M^2 + 2)*t^8 + ((-9*M^6 - M^4 + 2*M^2 + 2)/M^2)*t^4 - 2*M^4 - 2*M^2)/(t^10 - M^2*t^6)"
+    ],
+    [
+      "(-3*t^12 + (3*M^4 + 2*M^2 + 2)*t^8 + (-2*M^6 - 2*M^4)*t^4)/(t^4 - M^2)",
+      "(3/M^2*t^14 + ((-3*M^4 + M^2 - 2)/M^2)*t^10 + ((-M^6 + M^4 - M^2 - 2)/M^2)*t^6 + (M^6 + M^4 + 2*M^2)*t^2)/(t^4 - M^2)",
+      "(-3/M^4*t^16 + ((-M^2 + 2)/M^4)*t^12 + ((3*M^8 + 3*M^6 - 2*M^4 + M^2 + 2)/M^4)*t^8 + ((-2*M^8 + 1)/M^2)*t^4 - M^6 - M^4 - 2*M^2)/(t^4 - M^2)",
+      "(3/M^6*t^20 + ((3*M^4 + M^2 - 2)/M^6)*t^16 + ((-6*M^8 + M^6 - M^2 - 2)/M^6)*t^12 + ((-2*M^8 + M^4 - 4*M^2 - 1)/M^4)*t^8 + (2*M^6 + 4*M^2 - 1)*t^4 + 2*M^6 + 2*M^4)/(t^6 - M^2*t^2)",
+      "(-3/M^8*t^24 + ((-6*M^4 - M^2 + 2)/M^8)*t^20 + ((3*M^8 - 2*M^6 + 2*M^4 + M^2 + 2)/M^8)*t^16 + ((6*M^10 + 7*M^8 - 6*M^6 + 6*M^2 + 1)/M^6)*t^12 + ((-4*M^8 + 2*M^6 + 2*M^4 - 3*M^2 + 4)/M^2)*t^8 + ((-3*M^8 - 5*M^6 - 5*M^4 + 2*M^2 + 2)/M^2)*t^4 - 2*M^4 - 2*M^2)/(t^8 - M^2*t^4)"
+    ],
+    [
+      "((M^2 + 2)*t^10 + (-M^6 - 2*M^4)*t^6)/(t^4 - M^2)",
+      "(((-M^2 - 2)/M^2)*t^12 + ((M^6 + M^4 - M^2 - 1)/M^2)*t^8 + (M^6 + M^4 + M^2)*t^4)/(t^4 - M^2)",
+      "(((M^2 + 2)/M^4)*t^14 + ((M^4 + M^2 + 1)/M^4)*t^10 + ((-M^8 - 3*M^6 + 1)/M^2)*t^6 + (-M^6 - M^4 - M^2)*t^2)/(t^4 - M^2)",
+      "(((-M^2 - 2)/M^6)*t^16 + ((-M^6 - 3*M^4 - M^2 - 1)/M^6)*t^12 + ((2*M^8 + 3*M^6 - 2*M^4 - 2*M^2 - 1)/M^4)*t^8 + ((2*M^8 + 3*M^6 + 2*M^4 - 1)/M^2)*t^4 + M^6 + 2*M^4)/(t^4 - M^2)",
+      "(((M^2 + 2)/M^8)*t^20 + ((2*M^6 + 5*M^4 + M^2 + 1)/M^8)*t^16 + ((-M^8 + 3*M^4 + 3*M^2 + 1)/M^6)*t^12 + ((-2*M^10 - 7*M^8 - M^6 + 3*M^2 + 1)/M^4)*t^8 + ((-3*M^8 - 4*M^6 - 4*M^4 + 2)/M^2)*t^4 - M^4 - 2*M^2)/(t^6 - M^2*t^2)"
+    ],
+    [
+      "(t^12 - M^4*t^8)/(t^4 - M^2)",
+      "(-1/M^2*t^14 + (M^2 - 1)*t^10 + M^4*t^6)/(t^4 - M^2)",
+      "(1/M^4*t^16 + 1/M^2*t^12 + (-M^4 - M^2 + 1)*t^8 - M^4*t^4)/(t^4 - M^2)",
+      "(-1/M^6*t^18 + ((-M^2 - 1)/M^4)*t^14 + ((2*M^4 - M^2 - 1)/M^2)*t^10 + (2*M^4 + M^2 - 1)*t^6 + M^4*t^2)/(t^4 - M^2)",
+      "(1/M^8*t^20 + ((2*M^2 + 1)/M^6)*t^16 + ((-M^4 + 2*M^2 + 1)/M^4)*t^12 + ((-2*M^6 - 3*M^4 + 2*M^2 + 1)/M^2)*t^8 + (-3*M^4 - M^2 + 1)*t^4 - M^2)/(t^4 - M^2)"
+    ]
+  ],
+  "geometric_kernel_evaluation_is_input_assumption": true,
+  "lean_certified": false,
+  "matrix_source": {
+    "U": [
+      [
+        "(-t^12 - t^8*x^2 + t^8 + 2*t^4*x^4 - 4*t^4*x^2 - 2*x^4 + 5*x^2 - 2)/t^2",
+        "(-t^16*x^2 + t^16 + 2*t^12*x^2 - 2*t^12 + t^8*x^2 - t^8 + t^4*x^4 - 5*t^4*x^2 + 2*t^4 - x^4 + x^2)/(-t^4)",
+        "(-t^20*x^4 + 3*t^20*x^2 - t^20 + 2*t^16*x^4 - 5*t^16*x^2 + t^16 - 2*t^12*x^2 + t^12 + t^8*x^4 - 2*t^8*x^2 - t^8 - t^4*x^4 + t^4*x^2 - x^4 + x^2)/t^6",
+        "(-t^24*x^6 + 5*t^24*x^4 - 6*t^24*x^2 + 2*t^20*x^6 + t^24 - 9*t^20*x^4 + 8*t^20*x^2 - t^16*x^4 + 5*t^16*x^2 - t^12*x^6 - 4*t^16 + 4*t^12*x^4 - 2*t^12 + t^8*x^4 - 8*t^8*x^2 + 5*t^8 - 4*t^4*x^2 + 2*t^4 - 2*x^4 + 5*x^2 - 2)/(-t^8)",
+        "(t^28*x^8 - 7*t^28*x^6 + 15*t^28*x^4 - 2*t^24*x^8 - 10*t^28*x^2 + 13*t^24*x^6 + t^28 - 23*t^24*x^4 + 8*t^24*x^2 + t^20*x^6 + t^24 - 9*t^20*x^4 + t^16*x^8 + 16*t^20*x^2 - 6*t^16*x^6 - 4*t^20 + 9*t^16*x^4 + 3*t^16*x^2 + t^12*x^6 - 2*t^16 - 5*t^12*x^4 + 3*t^12*x^2 + 5*t^12 + 2*t^8*x^4 - 5*t^8*x^2 + t^8 + 3*t^4*x^4 - t^4*x^2 - 2*t^4 + 2*x^2)/(-t^10)"
+      ],
+      [
+        "2*t^8 + 2*t^4*x^4 - 2*t^4*x^2 - 2*t^4 - 2*x^4 + 4*x^2",
+        "(4*t^12*x^2 - 2*t^12 + 2*t^8*x^2 + 2*t^4*x^4 - 8*t^4*x^2 + 2*t^4 - 3*x^2 + 2)/(-t^2)",
+        "(4*t^16*x^4 - 10*t^16*x^2 + 2*t^16 + 2*t^12 + 6*t^8*x^2 - 6*t^8 - t^4*x^2 - 3*x^2 + 2)/t^4",
+        "(4*t^20*x^6 - 18*t^20*x^4 + 18*t^20*x^2 - 2*t^20 + 6*t^16*x^2 - 2*t^12*x^6 - 4*t^16 + 10*t^12*x^4 - 6*t^12*x^2 + 4*t^12 + 3*t^8*x^4 - 10*t^8*x^2 + 2*t^8 + 2*t^4*x^4 - 8*t^4*x^2 - 2*x^4 + 4*x^2)/(-t^6)",
+        "(-4*t^24*x^8 + 26*t^24*x^6 - 50*t^24*x^4 + 28*t^24*x^2 - 2*t^24 - 10*t^20*x^4 + 2*t^16*x^8 + 26*t^20*x^2 - 14*t^16*x^6 - 6*t^20 + 28*t^16*x^4 - 16*t^16*x^2 + t^12*x^6 - 4*t^12*x^4 - 13*t^12*x^2 + 14*t^12 - 2*t^8*x^4 + 2*t^8*x^2 + 2*t^8 + 11*t^4*x^2 - 8*t^4 + 2*x^2)/(-t^8)"
+      ],
+      [
+        "3*t^10 + 3*t^6*x^2 - 3*t^6 - 2*t^2*x^4 + 4*t^2*x^2",
+        "-3*t^12*x^2 + 3*t^12 + 2*t^8*x^2 - 6*t^8 + t^4*x^2 + t^4 + x^4 - 2*x^2 + 2",
+        "(3*t^16*x^4 - 9*t^16*x^2 + 3*t^16 - 2*t^12*x^4 + 7*t^12*x^2 - 3*t^12 - 2*t^8*x^4 + 8*t^8*x^2 + t^8 - 2*t^4*x^4 + 5*t^4*x^2 - t^4 - x^4 + 2*x^2 - 2)/t^2",
+        "(-3*t^20*x^6 + 15*t^20*x^4 - 18*t^20*x^2 + 2*t^16*x^6 + 3*t^20 - 11*t^16*x^4 + 12*t^16*x^2 + 2*t^12*x^6 - 9*t^12*x^4 + 9*t^12*x^2 - 8*t^12 + t^8*x^4 - t^8*x^2 - 2*t^8 + 2*t^4*x^4 - 6*t^4*x^2 + 7*t^4 + 2*x^4 - 4*x^2)/t^4",
+        "(-3*t^24*x^8 + 21*t^24*x^6 - 45*t^24*x^4 + 2*t^20*x^8 + 30*t^24*x^2 - 15*t^20*x^6 - 3*t^24 + 29*t^20*x^4 + 2*t^16*x^8 - 8*t^20*x^2 - 13*t^16*x^6 - 3*t^20 + 27*t^16*x^4 - 22*t^16*x^2 + t^12*x^6 + 8*t^16 + t^12*x^4 - 18*t^12*x^2 - 2*t^12 + 4*t^8*x^4 - 10*t^8*x^2 - 3*t^8 + 3*t^4*x^4 - 2*t^4*x^2 + 3*t^4 + 2*x^2)/(-t^6)"
+      ],
+      [
+        "-t^8 - t^4*x^4 + t^4*x^2 + t^4",
+        "2*t^10*x^2 - t^10 + 2*t^6*x^2 + t^2*x^4 - 2*t^2*x^2 + t^2",
+        "-2*t^12*x^4 + 5*t^12*x^2 - t^12 - t^8*x^4 + 2*t^8*x^2 - t^8 - t^4*x^4 - t^4*x^2 + 3*t^4 - x^4 + 2*x^2 - 1",
+        "(-2*t^16*x^6 + 9*t^16*x^4 - 9*t^16*x^2 - t^12*x^6 + t^16 + 4*t^12*x^4 - 6*t^12*x^2 + 2*t^12 - t^8*x^4 - t^8*x^2 - 2*t^8 - 2*t^4*x^4 + 2*t^4*x^2 - x^4 + x^2 + 1)/(-t^2)",
+        "(-2*t^20*x^8 + 13*t^20*x^6 - 25*t^20*x^4 - t^16*x^8 + 14*t^20*x^2 + 6*t^16*x^6 - t^20 - 15*t^16*x^4 + 17*t^16*x^2 - t^12*x^6 - 3*t^16 + 2*t^12*x^4 - 3*t^8*x^4 - t^8*x^2 + 6*t^8 - 3*t^4*x^4 + 3*t^4*x^2 - t^4 - x^2 - 1)/t^4"
+      ],
+      [
+        "-t^10 - t^6*x^2 + t^6",
+        "t^12*x^2 - t^12 + 2*t^8 + t^4*x^2 - t^4",
+        "-t^14*x^4 + 3*t^14*x^2 - t^14 - t^10*x^2 + t^10 - t^6*x^2 - t^6 - t^2*x^2 + t^2",
+        "t^16*x^6 - 5*t^16*x^4 + 6*t^16*x^2 - t^16 + t^12*x^4 - 2*t^12*x^2 + t^8*x^2 + 2*t^8 + 2*t^4*x^2 + x^2 - 1",
+        "(-t^20*x^8 + 7*t^20*x^6 - 15*t^20*x^4 + 10*t^20*x^2 - t^16*x^6 - t^20 + 3*t^16*x^4 - t^16 - t^12*x^4 + t^12*x^2 + 2*t^12 - 3*t^8*x^2 - 2*t^8 - 3*t^4*x^2 + t^4 - 1)/t^2"
+      ]
+    ],
+    "V": [
+      [
+        "(-t^8*x^3 + 2*t^4*x^5 - 6*t^4*x^3 + 4*t^4*x - 2*x^5 + 7*x^3 - 5*x)/t^3",
+        "(-t^16*x + t^12*x + t^8*x^3 - t^8*x + t^4*x^5 - 5*t^4*x^3 + 5*t^4*x - x^5 + 2*x^3)/(-t^5)",
+        "(-t^20*x^3 + 2*t^20*x + 2*t^16*x^3 - 3*t^16*x - t^12*x^3 + 2*t^8*x^5 - 7*t^8*x^3 + 3*t^8*x - t^4*x^5 + 3*t^4*x^3 - 2*t^4*x - x^5 + 2*x^3)/t^7",
+        "(-t^24*x^5 + 4*t^24*x^3 - 3*t^24*x + 2*t^20*x^5 - 7*t^20*x^3 + 3*t^20*x - t^16*x^3 + 2*t^16*x - t^12*x^5 + 5*t^12*x^3 - 2*t^12*x + 2*t^8*x^5 - 11*t^8*x^3 + 10*t^8*x - 3*t^4*x^3 + 3*t^4*x - 2*x^5 + 7*x^3 - 5*x)/(-t^9)",
+        "(-t^28*x^7 + 6*t^28*x^5 - 10*t^28*x^3 + 2*t^24*x^7 + 4*t^28*x - 11*t^24*x^5 + 14*t^24*x^3 - t^24*x - t^20*x^5 + 8*t^20*x^3 - t^16*x^7 - 9*t^20*x + 5*t^16*x^5 - 7*t^16*x^3 + 3*t^12*x^5 - 12*t^12*x^3 + 6*t^12*x - t^8*x^5 + 3*t^8*x^3 - t^8*x - 3*t^4*x^5 + 6*t^4*x^3 - t^4*x - 2*x^3 + 2*x)/t^11"
+      ],
+      [
+        "(-2*t^8*x + 2*t^4*x^5 - 4*t^4*x^3 - 2*x^5 + 6*x^3 - 2*x)/t",
+        "(4*t^12*x + 2*t^8*x^3 - 2*t^8*x + 2*t^4*x^5 - 8*t^4*x^3 + 4*t^4*x - 3*x^3 + 5*x)/(-t^3)",
+        "(-4*t^16*x^3 + 6*t^16*x - 2*t^8*x^5 + 4*t^8*x^3 + 2*t^8*x + t^4*x + 3*x^3 - 5*x)/(-t^5)",
+        "(4*t^20*x^5 - 14*t^20*x^3 + 8*t^20*x + 6*t^16*x - 2*t^12*x^5 + 12*t^12*x^3 - 6*t^12*x + 4*t^8*x^5 - 15*t^8*x^3 + 7*t^8*x + 2*t^4*x^5 - 10*t^4*x^3 + 7*t^4*x - 2*x^5 + 6*x^3 - 2*x)/(-t^7)",
+        "(-4*t^24*x^7 + 22*t^24*x^5 - 32*t^24*x^3 + 10*t^24*x - 10*t^20*x^3 + 2*t^16*x^7 + 16*t^20*x - 12*t^16*x^5 + 18*t^16*x^3 - 8*t^16*x - 3*t^12*x^5 + 3*t^12*x^3 + 7*t^12*x - 2*t^8*x^5 + 4*t^8*x^3 + 9*t^4*x^3 - 15*t^4*x + 2*x^3 - 2*x)/(-t^9)"
+      ],
+      [
+        "3*t^5*x^3 - 4*t^5*x - 2*t*x^5 + 6*t*x^3 - 2*t*x",
+        "(3*t^12*x + t^8*x + t^4*x^3 - 5*t^4*x - x^5 + 3*x^3 - 3*x)/(-t)",
+        "(3*t^16*x^3 - 6*t^16*x - 2*t^12*x^3 + 5*t^12*x + t^8*x^3 - 2*t^4*x^5 + 8*t^4*x^3 - 7*t^4*x - x^5 + 3*x^3 - 3*x)/t^3",
+        "(-3*t^20*x^5 + 12*t^20*x^3 - 9*t^20*x + 2*t^16*x^5 - 9*t^16*x^3 + 5*t^16*x + 2*t^12*x^5 - 7*t^12*x^3 - 2*t^12*x - t^8*x^3 + 6*t^8*x + 2*t^4*x^5 - 8*t^4*x^3 + 10*t^4*x + 2*x^5 - 6*x^3 + 2*x)/t^5",
+        "(3*t^24*x^7 - 18*t^24*x^5 + 30*t^24*x^3 - 2*t^20*x^7 - 12*t^24*x + 13*t^20*x^5 - 18*t^20*x^3 - 2*t^16*x^7 - t^20*x + 11*t^16*x^5 - 18*t^16*x^3 + 11*t^16*x - t^12*x^5 + 4*t^12*x^3 + 4*t^12*x - 4*t^8*x^5 + 18*t^8*x^3 - 18*t^8*x - 3*t^4*x^5 + 7*t^4*x^3 - 6*t^4*x - 2*x^3 + 2*x)/t^7"
+      ],
+      [
+        "t^7*x - t^3*x^5 + 2*t^3*x^3 + t^3*x",
+        "2*t^9*x + t^5*x^3 + t*x^5 - 3*t*x^3 + 2*t*x",
+        "(-2*t^12*x^3 + 3*t^12*x - t^8*x^3 + t^8*x - t^4*x^5 + t^4*x^3 + 2*t^4*x - x^5 + 3*x^3 - 2*x)/t",
+        "(-2*t^16*x^5 + 7*t^16*x^3 - 4*t^16*x - t^12*x^5 + 3*t^12*x^3 - 4*t^12*x - 3*t^8*x^3 + t^8*x - 2*t^4*x^5 + 5*t^4*x^3 - 3*t^4*x - x^5 + 2*x^3 + x)/(-t^3)",
+        "(2*t^20*x^7 - 11*t^20*x^5 + 16*t^20*x^3 + t^16*x^7 - 5*t^20*x - 5*t^16*x^5 + 11*t^16*x^3 - 9*t^16*x + t^12*x^5 - t^12*x^3 + t^12*x + 2*t^8*x^5 - 6*t^8*x + 3*t^4*x^5 - 8*t^4*x^3 + 7*t^4*x + x^3)/(-t^5)"
+      ],
+      [
+        "-t^5*x^3 + 2*t^5*x",
+        "t^11*x + t^7*x + t^3*x^3 - 2*t^3*x",
+        "-t^13*x^3 + 2*t^13*x - t^9*x - t^5*x^3 + t^5*x - t*x^3 + 2*t*x",
+        "(-t^16*x^5 + 4*t^16*x^3 - 3*t^16*x - t^12*x^3 + t^12*x - 3*t^8*x - 2*t^4*x^3 + 3*t^4*x - x^3 + 2*x)/(-t)",
+        "(t^20*x^7 - 6*t^20*x^5 + 10*t^20*x^3 - 4*t^20*x + t^16*x^5 - 2*t^16*x^3 - t^16*x + t^12*x^3 + 2*t^8*x^3 + 3*t^4*x^3 - 5*t^4*x + x)/(-t^3)"
+      ]
+    ],
+    "dependencies": {
+      "U:0": {
+        "sha256": "3c240f3b8933785160c5f4b2999dd2efda0dfdd3fed8018407e3feb1e69ca2d2",
+        "task": "47fd56f78ec1e706b189d7dd36f6fa35a4d59d8638a1f4e399e07d12882abf4c"
+      },
+      "U:1": {
+        "sha256": "5fa9562ccc1cbed0f47e6677e5ee2273e761e78ee759c4d940bfd735f6619327",
+        "task": "9411ab561c3efe758fceae43a61e62e3cbf49cff353220c2807f12a6efb2f4ea"
+      },
+      "U:2": {
+        "sha256": "fb32f4a6638f816ecedbbaa56c5b16833eaeed62186030ee40535f1a18deb4ed",
+        "task": "6255f8d0cea304186ce218e31d9d06dacaa282ac7c47e001edcfc42825c294c0"
+      },
+      "U:3": {
+        "sha256": "dbe135e2eb111db76551423de1e150fd3d7a162658fc91bce6f4a2cb6b12c997",
+        "task": "2a050a52f3137aa17c78896bc27ea7309f4a18edae17fddaee9ea22e889fd709"
+      },
+      "U:4": {
+        "sha256": "8f385e5130010edfcac3dc36b80b2595f4b5819178ff5c205f7dce62f8d4c8d2",
+        "task": "d4765a60656659feddbd50a3ce8e8f4033eda7a73e179d512d6919cebe80af5f"
+      },
+      "V:0": {
+        "sha256": "8f3816c0834b3be300f9bdfd2a6dc92fd333eb1c06be1fc5fd48c894b8746bed",
+        "task": "6e9142541a95a252f34ce788e05cabf8c8c122c294f729f8ec5c783060eb81e4"
+      },
+      "V:1": {
+        "sha256": "2a038c4f07ba75b31decffba4d7e04dd91b1a3296650e34242f473ad3134ccbc",
+        "task": "427698063569eab1f05ef2c345d68fdce1e18b5a425322304ab6477e844419c7"
+      },
+      "V:2": {
+        "sha256": "384ac70f4bb1088421c473d89677c0d740e68a89c0d21ddc529c997bacd42d64",
+        "task": "ff7f420adb886907ebd7e4ea8c2dc24bc8e686d7d8d9752bba4b05d81bd2742f"
+      },
+      "V:3": {
+        "sha256": "cb98abe0fe63e2bcf655b848cb699ae0ab71f052178f976457110df6da4b101f",
+        "task": "233b9d0357ff1c0e5fded4268d645f19623fb255f189278a19d0193172b61742"
+      },
+      "V:4": {
+        "sha256": "40181b047d562a6406172045574bbc0d1fce3afaf3734296968dc55f038ae355",
+        "task": "80b6c43954afbecc21a2a4787672b79dba9382f94590ef649cb7a30702a03998"
+      },
+      "left:0": {
+        "sha256": "176650bc190649c0a7e79d76335aa044b0c47ad461ced09eeba37457fdd1295b",
+        "task": "9358585de93f0c2235501c359c47cb90ed61bcb4b3056486f9062af50478db37"
+      },
+      "left:1": {
+        "sha256": "31901649d6723a2e48f8e1232abf675bd7a2bb31ec10396e4c42b2a6361fde9a",
+        "task": "c76422a4492531f2e79586c12899025eeeaf048f7c9f2787005d2236cb8c4b10"
+      },
+      "left:2": {
+        "sha256": "f223864438439cae1c7a1a2669153d7eb285c1bba7e03952efab4f9d3766f410",
+        "task": "5e0edcf243f261562940ae7f0212553c22f52a87449e47b1c08970adc23cea5e"
+      },
+      "left:3": {
+        "sha256": "56ca985871ca75557c2044a2bcfaaf2e92177f02b18e84b0d87fa5416a2142a4",
+        "task": "f4d42f310315c0d1cde6ec374d3a6064707fd9a069fdd807b02339d83e159dea"
+      },
+      "left:4": {
+        "sha256": "60eacd98fed3442f49877c674db0184fc3c6226792da342450714c86321ea4e1",
+        "task": "361300ab29d120544a9bb3a1eb5480ba7bd337e677f4102d9572a02a83528a6e"
+      },
+      "left:5": {
+        "sha256": "05fd3eac8d6734cb2412e25b2f1c7bf92a8025988d31db8545170e4367312cb8",
+        "task": "cc0f7b7ce8eec9745f0f0a42685bc086cf3632704fbd0f1b250bd20d9284cb3e"
+      },
+      "left:6": {
+        "sha256": "c76609d6e006e94f9d4db1208c57cdfb23b99aaed4887103886b45e4e21a3090",
+        "task": "73b6176c1ee27db0d8225e7d00673dbe5f0fb65ac0aa95822530218a195e3a2f"
+      },
+      "left:7": {
+        "sha256": "be2c274b14f38e8a0054a46b5f63d7e9bc9a390f62e9f8d353f1571632e7ce76",
+        "task": "29ceb5a0b0911bdcd800791a90f125bbe5b473f851c8b66d69260c996dee9507"
+      },
+      "right:0": {
+        "sha256": "5e26d738ca85a4787c7b4d881b45d0de28ae31ad62891be076c67f42ba749e11",
+        "task": "cb1089a909b7225622fc4e6a2d52546a15bc436e50199b41eff961ddc388f930"
+      },
+      "right:1": {
+        "sha256": "575f72943e065d9960999a443dbc8432d5908c71b96985128c323845b37c67fe",
+        "task": "f1e7bee38ee085341b92c4875f6aaf46eb5a424854607c16a2a119dfe6c44c6f"
+      },
+      "right:2": {
+        "sha256": "7ce591bb6a259af4ab43fc4d604b4710c678961c7067b2fa2f5a8555e92e278b",
+        "task": "972c8bc582ca69d9cf916bf6ae3f4eb392b0eed6ac9e48f2492673603b817363"
+      },
+      "right:3": {
+        "sha256": "dc8fc1e5a0bb361bbee420603d8217c8c8817a1054fa51a3d877082cfe4cfe19",
+        "task": "9b76bf115c339269b79560696657e232788a07841989bf98561ba72a6c6993b3"
+      },
+      "right:4": {
+        "sha256": "9a3cd2eca1059f70ad1c3051de97e0be4fa53e73d2e1c3e576494264d7739361",
+        "task": "60cf7c15e95e78133056877e9f16c46a9008b055b0631651f9d01660492bfa28"
+      },
+      "right:5": {
+        "sha256": "f6d4a90104d2443a37ab2f8338668689f32cff8bd06057d47ef6581272c5ada4",
+        "task": "99d7ead0a618f07edb2a5c2de5a16d6c9e5d3d97550b2d413b5483b401a07b0f"
+      },
+      "right:6": {
+        "sha256": "3a9285c8082c2e31121f0ea380ca2081a48bfcd068fe2a0461a47a874c2fb542",
+        "task": "16e46bb31807afad777d3e6da7946930ebfbf88054100ed366562508b3092d13"
+      },
+      "right:7": {
+        "sha256": "8d68e65e5aee651e94c3df8cb09b3025a9f901cb43684f164cc0dddd04775b79",
+        "task": "1fbdc17c56bf8b75769922ea53f271b74bac57c91375fb9ee9e75b68bb3f0dcd"
+      }
+    },
+    "design_sha256": "b950987c30c56d2933c455510e255e2d00213fbdadceb3bd5d4d510fe7d00a58",
+    "framings": {
+      "U": -2,
+      "V": -1
+    },
+    "geometry": {
+      "PD": [
+        [
+          6,
+          11,
+          7,
+          0
+        ],
+        [
+          0,
+          5,
+          1,
+          6
+        ],
+        [
+          10,
+          2,
+          11,
+          1
+        ],
+        [
+          2,
+          10,
+          3,
+          9
+        ],
+        [
+          8,
+          4,
+          9,
+          3
+        ],
+        [
+          4,
+          8,
+          5,
+          7
+        ]
+      ],
+      "braid": [
+        -1,
+        2,
+        -3,
+        4,
+        -3,
+        2,
+        1,
+        -3,
+        2,
+        -4,
+        3,
+        2
+      ],
+      "generators": [
+        "a",
+        "b"
+      ],
+      "geometry_scope": "trusted SnapPy identification and Le rectangular peripheral construction",
+      "knot": "6_1",
+      "method": "SnapPy is_two_bridge",
+      "peripheral_curves": [
+        [
+          "BaBB",
+          "BabbABBAbbaBB"
+        ]
+      ],
+      "presentation": [
+        9,
+        7
+      ],
+      "relators": [
+        "aaBBAbbbbbABB"
+      ],
+      "snappy_version": "3.3.2"
+    },
+    "slide_rows": {
+      "10": "-t^33*y^10 + (-t^31*x^2 - t^27)*y^9 + (9*t^33 - 2*t^29*x^2 + t^29 - t^25*x^2 - 5*t^25)*y^8 + (8*t^31*x^2 - 2*t^27*x^2 + 8*t^27 - 7*t^23*x^2 + t^23 - 5*t^19)*y^7 + (-28*t^33 + 14*t^29*x^2 - 7*t^29 + 5*t^25*x^2 + 35*t^25 - 12*t^21*x^2 + 5*t^21 - 5*t^17*x^2 - 10*t^17)*y^6 + ((-21*t^32*x^2 + 12*t^28*x^2 - 21*t^28 + 40*t^24*x^2 - 6*t^24 - 12*t^20*x^2 + 30*t^20 - 20*t^16*x^2 + 5*t^16 - 10*t^12 + x^2)/t)*y^5 + ((35*t^36 - 30*t^32*x^2 + 15*t^32 - 5*t^28*x^2 - 75*t^28 + 58*t^24*x^2 - 25*t^24 + 13*t^20*x^2 + 50*t^20 - 30*t^16*x^2 + 10*t^16 - 10*t^12*x^2 - 10*t^12 + 2*t^4*x^2 + 2*x^2)/t^3)*y^4 + ((20*t^36*x^2 - 20*t^32*x^2 + 20*t^32 - 62*t^28*x^2 + 10*t^28 + 46*t^24*x^2 - 50*t^24 + 68*t^20*x^2 - 20*t^20 - 30*t^16*x^2 + 40*t^16 - 30*t^12*x^2 + 10*t^12 + 2*t^8*x^2 - 10*t^8 + 4*t^4*x^2 + 2*x^2)/t^5)*y^3 + ((-15*t^40 + 20*t^36*x^2 - 10*t^36 - 2*t^32*x^2 + 50*t^32 - 66*t^28*x^2 + 30*t^28 + 4*t^24*x^2 - 60*t^24 + 78*t^20*x^2 - 30*t^20 + 30*t^16 - 38*t^12*x^2 + 10*t^12 - 4*t^8*x^2 - 5*t^8 + 6*t^4*x^2 + 2*x^2)/t^7)*y^2 + ((-5*t^48*x^2 + 8*t^44*x^2 - 5*t^44 + 22*t^40*x^2 - 4*t^40 - 32*t^36*x^2 + 20*t^36 - 38*t^32*x^2 + 15*t^32 + 48*t^28*x^2 - 30*t^28 + 32*t^24*x^2 - 20*t^24 - 32*t^20*x^2 + 20*t^20 - 13*t^16*x^2 + 10*t^16 + 8*t^12*x^2 - 5*t^12 + 2*t^8*x^2 - 1)/t^17)*y + (t^48 - 2*t^44*x^2 + t^44 + t^40*x^2 - 5*t^40 + 10*t^36*x^2 - 5*t^36 - 5*t^32*x^2 + 10*t^32 - 20*t^28*x^2 + 10*t^28 + 10*t^24*x^2 - 10*t^24 + 20*t^20*x^2 - 10*t^20 - 10*t^16*x^2 + 5*t^16 - 10*t^12*x^2 + 5*t^12 + 5*t^8*x^2 - t^8 + 2*t^4*x^2 - t^4 - x^2)/t^15",
+      "11": "-t^37*y^11 + (-t^35*x^2 - t^31)*y^10 + (10*t^37 - 2*t^33*x^2 + t^33 - t^29*x^2 - 6*t^29)*y^9 + (9*t^35*x^2 - 2*t^31*x^2 + 9*t^31 - 8*t^27*x^2 + t^27 - 6*t^23)*y^8 + (-36*t^37 + 16*t^33*x^2 - 8*t^33 + 6*t^29*x^2 + 48*t^29 - 14*t^25*x^2 + 6*t^25 - 6*t^21*x^2 - 15*t^21)*y^7 + ((-28*t^36*x^2 + 14*t^32*x^2 - 28*t^32 + 54*t^28*x^2 - 7*t^28 - 14*t^24*x^2 + 42*t^24 - 27*t^20*x^2 + 6*t^20 - 15*t^16 + x^2)/t)*y^6 + ((56*t^40 - 42*t^36*x^2 + 21*t^36 - 9*t^32*x^2 - 126*t^32 + 82*t^28*x^2 - 36*t^28 + 22*t^24*x^2 + 90*t^24 - 42*t^20*x^2 + 15*t^20 - 15*t^16*x^2 - 20*t^16 + 2*t^4*x^2 + 2*x^2)/t^3)*y^5 + ((35*t^40*x^2 - 30*t^36*x^2 + 35*t^36 - 110*t^32*x^2 + 15*t^32 + 68*t^28*x^2 - 90*t^28 + 121*t^24*x^2 - 30*t^24 - 42*t^20*x^2 + 75*t^20 - 50*t^16*x^2 + 15*t^16 - 20*t^12 + 2*t^8*x^2 + 4*t^4*x^2 + 2*x^2)/t^5)*y^4 + ((-35*t^44 + 40*t^40*x^2 - 20*t^40 + 120*t^36 - 132*t^32*x^2 + 60*t^32 - 6*t^28*x^2 - 150*t^28 + 154*t^24*x^2 - 60*t^24 + 18*t^20*x^2 + 80*t^20 - 70*t^16*x^2 + 20*t^16 - 18*t^12*x^2 - 15*t^12 + 6*t^8*x^2 + 6*t^4*x^2 + 2*x^2)/t^7)*y^3 + ((-15*t^56*x^2 + 20*t^52*x^2 - 15*t^52 + 68*t^48*x^2 - 10*t^48 - 78*t^44*x^2 + 60*t^44 - 122*t^40*x^2 + 36*t^40 + 112*t^36*x^2 - 90*t^36 + 108*t^32*x^2 - 45*t^32 - 68*t^28*x^2 + 60*t^28 - 47*t^24*x^2 + 20*t^24 + 12*t^20*x^2 - 15*t^20 + 8*t^16*x^2 + 2*t^12*x^2 - 1)/t^21)*y^2 + ((6*t^56 - 10*t^52*x^2 + 5*t^52 + 3*t^48*x^2 - 30*t^48 + 50*t^44*x^2 - 24*t^44 - 14*t^40*x^2 + 60*t^40 - 100*t^36*x^2 + 45*t^36 + 25*t^32*x^2 - 60*t^32 + 100*t^28*x^2 - 40*t^28 - 20*t^24*x^2 + 30*t^24 - 50*t^20*x^2 + 15*t^20 + 5*t^16*x^2 - 6*t^16 + 10*t^12*x^2 + 2*t^8*x^2 - t^4 - x^2)/t^19)*y + (t^56*x^2 - 2*t^52*x^2 + t^52 - 6*t^48*x^2 + t^48 + 12*t^44*x^2 - 6*t^44 + 15*t^40*x^2 - 6*t^40 - 30*t^36*x^2 + 15*t^36 - 20*t^32*x^2 + 15*t^32 + 40*t^28*x^2 - 20*t^28 + 15*t^24*x^2 - 20*t^24 - 30*t^20*x^2 + 15*t^20 - 6*t^16*x^2 + 15*t^16 + 12*t^12*x^2 - 6*t^12 + t^8*x^2 - 6*t^8 - 2*t^4*x^2 + t^4 + 1)/t^21",
+      "12": "-t^41*y^12 + (-t^39*x^2 - t^35)*y^11 + (11*t^41 - 2*t^37*x^2 + t^37 - t^33*x^2 - 7*t^33)*y^10 + (10*t^39*x^2 - 2*t^35*x^2 + 10*t^35 - 9*t^31*x^2 + t^31 - 7*t^27)*y^9 + (-45*t^41 + 18*t^37*x^2 - 9*t^37 + 7*t^33*x^2 + 63*t^33 - 16*t^29*x^2 + 7*t^29 - 7*t^25*x^2 - 21*t^25)*y^8 + ((-36*t^40*x^2 + 16*t^36*x^2 - 36*t^36 + 70*t^32*x^2 - 8*t^32 - 16*t^28*x^2 + 56*t^28 - 35*t^24*x^2 + 7*t^24 - 21*t^20 + x^2)/t)*y^7 + ((84*t^44 - 56*t^40*x^2 + 28*t^40 - 14*t^36*x^2 - 196*t^36 + 110*t^32*x^2 - 49*t^32 + 33*t^28*x^2 + 147*t^28 - 56*t^24*x^2 + 21*t^24 - 21*t^20*x^2 - 35*t^20 + 2*t^4*x^2 + 2*x^2)/t^3)*y^6 + ((56*t^44*x^2 - 42*t^40*x^2 + 56*t^40 - 177*t^36*x^2 + 21*t^36 + 94*t^32*x^2 - 147*t^32 + 194*t^28*x^2 - 42*t^28 - 56*t^24*x^2 + 126*t^24 - 77*t^20*x^2 + 21*t^20 - 35*t^16 + 2*t^8*x^2 + 4*t^4*x^2 + 2*x^2)/t^5)*y^5 + ((-70*t^48 + 70*t^44*x^2 - 35*t^44 + 5*t^40*x^2 + 245*t^40 - 230*t^36*x^2 + 105*t^36 - 27*t^32*x^2 - 315*t^32 + 264*t^28*x^2 - 105*t^28 + 49*t^24*x^2 + 175*t^24 - 112*t^20*x^2 + 35*t^20 - 35*t^16*x^2 - 35*t^16 + 2*t^12*x^2 + 6*t^8*x^2 + 6*t^4*x^2 + 2*x^2)/t^7)*y^4 + ((-35*t^64*x^2 + 40*t^60*x^2 - 35*t^60 + 160*t^56*x^2 - 20*t^56 - 152*t^52*x^2 + 140*t^52 - 288*t^48*x^2 + 70*t^48 + 208*t^44*x^2 - 210*t^44 + 252*t^40*x^2 - 84*t^40 - 112*t^36*x^2 + 140*t^36 - 103*t^32*x^2 + 35*t^32 + 8*t^28*x^2 - 35*t^28 + 12*t^24*x^2 + 8*t^20*x^2 + 2*t^16*x^2 - 1)/t^25)*y^3 + ((21*t^64 - 30*t^60*x^2 + 15*t^60 + 5*t^56*x^2 - 105*t^56 + 148*t^52*x^2 - 70*t^52 - 20*t^48*x^2 + 210*t^48 - 290*t^44*x^2 + 126*t^44 + 26*t^40*x^2 - 210*t^40 + 280*t^36*x^2 - 105*t^36 - 5*t^32*x^2 + 105*t^32 - 130*t^28*x^2 + 35*t^28 - 15*t^24*x^2 - 21*t^24 + 20*t^20*x^2 + 10*t^16*x^2 + 2*t^12*x^2 - t^4 - x^2)/t^23)*y^2 + ((6*t^64*x^2 - 10*t^60*x^2 + 6*t^60 - 37*t^56*x^2 + 5*t^56 + 58*t^52*x^2 - 35*t^52 + 96*t^48*x^2 - 28*t^48 - 138*t^44*x^2 + 84*t^44 - 135*t^40*x^2 + 63*t^40 + 170*t^36*x^2 - 105*t^36 + 110*t^32*x^2 - 70*t^32 - 110*t^28*x^2 + 70*t^28 - 51*t^24*x^2 + 35*t^24 + 30*t^20*x^2 - 21*t^20 + 12*t^16*x^2 + 2*t^12*x^2 - t^8*x^2 - 7*t^8 - 2*t^4*x^2 + t^4 + 2)/t^25)*y + (-t^64 + 2*t^60*x^2 - t^60 - t^56*x^2 + 7*t^56 - 14*t^52*x^2 + 7*t^52 + 7*t^48*x^2 - 21*t^48 + 42*t^44*x^2 - 21*t^44 - 21*t^40*x^2 + 35*t^40 - 70*t^36*x^2 + 35*t^36 + 35*t^32*x^2 - 35*t^32 + 70*t^28*x^2 - 35*t^28 - 35*t^24*x^2 + 21*t^24 - 42*t^20*x^2 + 21*t^20 + 21*t^16*x^2 - 7*t^16 + 14*t^12*x^2 - 7*t^12 - 7*t^8*x^2 + t^8 - 2*t^4*x^2 + t^4 + x^2)/t^23",
+      "5": "-t^13*y^5 + (-t^11*x^2 - t^7)*y^4 + (4*t^13 - 2*t^9*x^2 + t^9 - t^5*x^2)*y^3 + (3*t^11*x^2 - 2*t^7*x^2 + 3*t^7 - 2*t^3*x^2 + t^3)*y^2 + (-3*t^13 + 4*t^9*x^2 - 2*t^9 - 2*t*x^2)*y + (-t^12*x^2 + 2*t^8*x^2 - t^8 - t^4 - x^2)/t",
+      "6": "-t^17*y^6 + (-t^15*x^2 - t^11)*y^5 + (5*t^17 - 2*t^13*x^2 + t^13 - t^9*x^2 - t^9)*y^4 + (4*t^15*x^2 - 2*t^11*x^2 + 4*t^11 - 3*t^7*x^2 + t^7 - t^3)*y^3 + (-6*t^17 + 6*t^13*x^2 - 3*t^13 + t^9*x^2 + 3*t^9 - 4*t^5*x^2 + t^5 - t*x^2)*y^2 + ((-3*t^16*x^2 + 4*t^12*x^2 - 3*t^12 + 4*t^8*x^2 - 2*t^8 - 4*t^4*x^2 + 2*t^4 - x^2 + 1)/t)*y + t^17 - 2*t^13*x^2 + t^13 + t^9*x^2 - t^9 + 2*t^5*x^2 - t^5 - t*x^2",
+      "7": "-t^21*y^7 + (-t^19*x^2 - t^15)*y^6 + (6*t^21 - 2*t^17*x^2 + t^17 - t^13*x^2 - 2*t^13)*y^5 + (5*t^19*x^2 - 2*t^15*x^2 + 5*t^15 - 4*t^11*x^2 + t^11 - 2*t^7)*y^4 + (-10*t^21 + 8*t^17*x^2 - 4*t^17 + 2*t^13*x^2 + 8*t^13 - 6*t^9*x^2 + 2*t^9 - 2*t^5*x^2 - t^5)*y^3 + ((-6*t^20*x^2 + 6*t^16*x^2 - 6*t^16 + 10*t^12*x^2 - 3*t^12 - 6*t^8*x^2 + 6*t^8 - 5*t^4*x^2 + 2*t^4 + x^2 - 1)/t)*y^2 + ((4*t^24 - 6*t^20*x^2 + 3*t^20 + t^16*x^2 - 6*t^16 + 10*t^12*x^2 - 4*t^12 - 2*t^8*x^2 + 2*t^8 - 4*t^4*x^2 + t^4 + x^2)/t^3)*y + (t^24*x^2 - 2*t^20*x^2 + t^20 - 2*t^16*x^2 + t^16 + 4*t^12*x^2 - 2*t^12 + t^8*x^2 - 2*t^8 - 2*t^4*x^2 + t^4 + 1)/t^5",
+      "8": "-t^25*y^8 + (-t^23*x^2 - t^19)*y^7 + (7*t^25 - 2*t^21*x^2 + t^21 - t^17*x^2 - 3*t^17)*y^6 + (6*t^23*x^2 - 2*t^19*x^2 + 6*t^19 - 5*t^15*x^2 + t^15 - 3*t^11)*y^5 + (-15*t^25 + 10*t^21*x^2 - 5*t^21 + 3*t^17*x^2 + 15*t^17 - 8*t^13*x^2 + 3*t^13 - 3*t^9*x^2 - 3*t^9)*y^4 + ((-10*t^24*x^2 + 8*t^20*x^2 - 10*t^20 + 18*t^16*x^2 - 4*t^16 - 8*t^12*x^2 + 12*t^12 - 9*t^8*x^2 + 3*t^8 - 3*t^4 + x^2)/t)*y^3 + ((10*t^28 - 12*t^24*x^2 + 6*t^24 - 18*t^20 + 22*t^16*x^2 - 9*t^16 + t^12*x^2 + 9*t^12 - 12*t^8*x^2 + 3*t^8 - t^4*x^2 - t^4 + 2*x^2)/t^3)*y^2 + ((4*t^28*x^2 - 6*t^24*x^2 + 4*t^24 - 11*t^20*x^2 + 3*t^20 + 14*t^16*x^2 - 9*t^16 + 10*t^12*x^2 - 6*t^12 - 10*t^8*x^2 + 6*t^8 - 3*t^4*x^2 + 3*t^4 + 2*x^2 - 1)/t^5)*y + (-t^32 + 2*t^28*x^2 - t^28 - t^24*x^2 + 3*t^24 - 6*t^20*x^2 + 3*t^20 + 3*t^16*x^2 - 3*t^16 + 6*t^12*x^2 - 3*t^12 - 3*t^8*x^2 + t^8 - 2*t^4*x^2 + t^4 + x^2)/t^7",
+      "9": "-t^29*y^9 + (-t^27*x^2 - t^23)*y^8 + (8*t^29 - 2*t^25*x^2 + t^25 - t^21*x^2 - 4*t^21)*y^7 + (7*t^27*x^2 - 2*t^23*x^2 + 7*t^23 - 6*t^19*x^2 + t^19 - 4*t^15)*y^6 + (-21*t^29 + 12*t^25*x^2 - 6*t^25 + 4*t^21*x^2 + 24*t^21 - 10*t^17*x^2 + 4*t^17 - 4*t^13*x^2 - 6*t^13)*y^5 + ((-15*t^28*x^2 + 10*t^24*x^2 - 15*t^24 + 28*t^20*x^2 - 5*t^20 - 10*t^16*x^2 + 20*t^16 - 14*t^12*x^2 + 4*t^12 - 6*t^8 + x^2)/t)*y^4 + ((20*t^32 - 20*t^28*x^2 + 10*t^28 - 2*t^24*x^2 - 40*t^24 + 38*t^20*x^2 - 16*t^20 + 6*t^16*x^2 + 24*t^16 - 20*t^12*x^2 + 6*t^12 - 6*t^8*x^2 - 4*t^8 + 2*t^4*x^2 + 2*x^2)/t^3)*y^3 + ((10*t^32*x^2 - 12*t^28*x^2 + 10*t^28 - 30*t^24*x^2 + 6*t^24 + 28*t^20*x^2 - 24*t^20 + 32*t^16*x^2 - 12*t^16 - 20*t^12*x^2 + 18*t^12 - 14*t^8*x^2 + 6*t^8 + 4*t^4*x^2 - 4*t^4 + 2*x^2)/t^5)*y^2 + ((-5*t^36 + 8*t^32*x^2 - 4*t^32 - 2*t^28*x^2 + 16*t^28 - 26*t^24*x^2 + 12*t^24 + 6*t^20*x^2 - 18*t^20 + 30*t^16*x^2 - 12*t^16 - 6*t^12*x^2 + 8*t^12 - 14*t^8*x^2 + 4*t^8 + 2*t^4*x^2 - t^4 + 2*x^2)/t^7)*y + (-t^40*x^2 + 2*t^36*x^2 - t^36 + 4*t^32*x^2 - t^32 - 8*t^28*x^2 + 4*t^28 - 6*t^24*x^2 + 4*t^24 + 12*t^20*x^2 - 6*t^20 + 4*t^16*x^2 - 6*t^16 - 8*t^12*x^2 + 4*t^12 - t^8*x^2 + 4*t^8 + 2*t^4*x^2 - t^4 - 1)/t^13"
+    }
+  },
+  "minimality_claimed": false,
+  "no_left_factor_cancelled": true,
+  "operator_coefficients": [
+    "((-M^10 + M^8)*t^104 + (-M^12 + M^10)*t^88 + (M^14 - M^12)*t^80 + (M^14 - M^12)*t^76 + (M^14 - M^12)*t^68 + (M^16 - M^14)*t^64 + (M^16 - M^14)*t^60 + (-M^18 + 2*M^16 - M^14)*t^52 + (-M^18 + M^16)*t^44 + (-M^18 + M^16)*t^40 + (-M^20 + M^18)*t^36 + (-M^20 + M^18)*t^28 + (-M^20 + M^18)*t^24 + (M^22 - M^20)*t^16 + M^24 - M^22)/t^144",
+    "(-M^4*t^132 + (M^8 + M^6 - M^4)*t^128 + (-M^10 + 2*M^8 + 3*M^6)*t^124 + (-M^12 - 3*M^10 - 2*M^8 + M^6)*t^120 + (M^14 + M^12 - 2*M^10 - M^8 - M^6)*t^116 + (M^14 + 3*M^12 + M^10 - M^6)*t^112 + (-2*M^16 - M^14 + 3*M^10 + 4*M^8)*t^108 + (M^18 - 2*M^14 - 4*M^12 - 2*M^10 + 3*M^8)*t^104 + (M^16 + M^14 - 6*M^12 - 4*M^10 + M^8)*t^100 + (3*M^16 + 6*M^14 - M^12 - 4*M^10 + M^8)*t^96 + (-3*M^18 + 5*M^14 + 2*M^12 - M^10 + M^8)*t^92 + (M^20 - 2*M^18 - 4*M^16 + 2*M^14 - M^12 - M^10)*t^88 + (2*M^20 - 2*M^16 - M^14)*t^84 + (-M^22 + 2*M^20 + 2*M^18 + M^16 - 3*M^12 + M^10)*t^80 + (-M^22 - M^20 + M^18 + 2*M^16 + M^14 - 2*M^12 + M^10)*t^76 + (-2*M^18 + 5*M^16 - 4*M^12)*t^72 + (M^22 - 2*M^20 - 3*M^18 + 3*M^16 + 3*M^14 - 3*M^12)*t^68 + (-M^24 + 3*M^22 - 3*M^18 + 5*M^16 + 3*M^14 - M^12)*t^64 + (-M^24 + M^22 - 5*M^18 + M^16 + 3*M^14)*t^60 + (-2*M^24 + 2*M^22 - 2*M^18 - M^16)*t^56 + (M^26 - M^24 + 2*M^20 - 2*M^18 - M^16 - 2*M^14)*t^52 + (-M^24 + 2*M^20 + 4*M^18 + 2*M^16 - M^14)*t^48 + (M^26 - M^24 - M^22 - 2*M^20 + 2*M^18 + 4*M^16)*t^44 + (-M^26 - 2*M^22 - 5*M^20 - 2*M^18 + 2*M^16)*t^40 + (M^28 + 2*M^24 + 3*M^22 - 5*M^20 - 3*M^18)*t^36 + (-2*M^26 + 2*M^24 + 5*M^22 + M^20 - M^18)*t^32 + (M^28 - 3*M^26 - M^24 + 2*M^22 + M^20 + M^18)*t^28 + (M^28 - M^26 - 3*M^24 - M^22 + M^18)*t^24 + (2*M^28 + M^26 - 3*M^22 - 2*M^20)*t^20 + (-M^30 + 2*M^26 + 2*M^24 + M^22)*t^16 + (-M^28 + M^24)*t^12 + (-M^28 - 2*M^26)*t^8 + (2*M^30 + M^28)*t^4 - M^32)/t^160",
+    "(t^156 - M^4*t^152 + (-M^4 - 3*M^2)*t^148 + (M^8 + 3*M^6 - M^4 - M^2)*t^144 + (M^8 + 4*M^6 + 3*M^4 + M^2)*t^140 + (-3*M^10 - 2*M^8 + 2*M^6 + 4*M^4)*t^136 + (-M^12 - 3*M^10 - 6*M^8 - M^6 - 4*M^4)*t^132 + (2*M^12 + M^8 - 8*M^6 - 2*M^4)*t^128 + (M^14 + 3*M^12 + 7*M^10 + M^8 + 3*M^6)*t^124 + (M^14 - M^10 + 9*M^8 + 7*M^6 - M^4)*t^120 + (M^16 - 2*M^14 - 7*M^12 - 3*M^10 + 6*M^8)*t^116 + (-2*M^16 - 3*M^14 - 5*M^12 - 3*M^10 - 8*M^8 + 2*M^6)*t^112 + (-M^18 + M^14 + 3*M^12 - 12*M^10 - 2*M^8 + M^6)*t^108 + (2*M^18 + 5*M^16 + 6*M^14 - 3*M^12 + M^8 - M^6)*t^104 + (4*M^18 + 6*M^16 + 5*M^12 + 8*M^10 - 3*M^8)*t^100 + (-M^20 - M^18 - 2*M^16 + 10*M^12 - 2*M^10 + 4*M^8)*t^96 + (-4*M^20 - 7*M^18 - 5*M^16 + M^14 - 11*M^12 + 5*M^10 + 2*M^8)*t^92 + (-2*M^20 + M^16 - 15*M^14 - 4*M^12 - 2*M^10)*t^88 + (M^22 + 6*M^20 + 9*M^18 - M^14 - 4*M^12 - 7*M^10)*t^84 + (M^22 + 2*M^20 + 8*M^18 + 9*M^16 + 9*M^14 - 6*M^12)*t^80 + (-5*M^22 - 5*M^20 + 4*M^18 + 14*M^16 - M^14 + 9*M^12 + M^10)*t^76 + (-6*M^22 - 10*M^20 + 3*M^18 - 9*M^16 + 8*M^14 + 3*M^12)*t^72 + (2*M^24 - 2*M^22 - 5*M^20 - 11*M^18 - 4*M^14 - 4*M^12)*t^68 + (5*M^24 + 2*M^22 - 5*M^20 + 4*M^18 - 2*M^16 - 10*M^14 - M^12)*t^64 + (2*M^24 + M^22 + 6*M^20 + 9*M^18 - 4*M^16 + 3*M^14)*t^60 + (-M^26 + M^22 + 6*M^20 - M^18 + 10*M^16 + 3*M^14)*t^56 + (-M^24 - 4*M^22 - 8*M^20 + 8*M^18 + 3*M^16 - M^14)*t^52 + (2*M^26 - 2*M^24 - 13*M^22 + 2*M^18 - 5*M^16)*t^48 + (2*M^26 - 2*M^24 - 5*M^22 - 2*M^20 - 6*M^18 + M^16)*t^44 + (-M^28 + 4*M^26 + 8*M^24 - M^22 - 9*M^20 + 4*M^18)*t^40 + (-M^28 + 7*M^26 + 10*M^24 - 4*M^22 + 5*M^20 + M^18)*t^36 + (-2*M^28 + 5*M^22 + 2*M^20)*t^32 + (-5*M^28 - 6*M^26 - M^24 - M^22 - M^20)*t^28 + (-M^28 - 3*M^24 - 6*M^22)*t^24 + (M^30 + 4*M^28 + 6*M^26 - 3*M^24)*t^20 + (3*M^28 + 3*M^26 + 4*M^24)*t^16 + (-3*M^30 - 4*M^28 + 3*M^26)*t^12 + (-3*M^30 - M^28 - M^26)*t^8 + (M^32 + M^30 - M^28)*t^4 + M^32)/t^168",
+    "(-t^168 + (M^4 - M^2 - 1)*t^164 + (M^6 + M^4)*t^160 + (2*M^4 + 3*M^2)*t^156 + (-2*M^8 - 2*M^6 + 5*M^4 + 3*M^2)*t^152 + (-M^10 - 5*M^8 - 2*M^6 + M^4 - M^2)*t^148 + (-M^10 - 2*M^8 - 4*M^6 - 4*M^4)*t^144 + (M^12 + 5*M^10 - 7*M^6 - 3*M^4)*t^140 + (4*M^12 + 6*M^10 + M^8 + 4*M^4)*t^136 + (M^14 + 2*M^12 + 2*M^10 + 2*M^8 + 6*M^6 + M^4)*t^132 + (-2*M^14 - 6*M^12 - 2*M^10 + 2*M^8 + M^4)*t^128 + (-4*M^14 - 2*M^12 - M^10 - 8*M^8 - 6*M^6)*t^124 + (-M^16 + M^14 + 5*M^12 - M^10 - 10*M^8 - 3*M^6)*t^120 + (2*M^16 + 7*M^14 + 10*M^12 + 4*M^10 - 3*M^6)*t^116 + (5*M^12 + 13*M^10 + M^8 + M^6)*t^112 + (-M^18 - 5*M^16 - 9*M^14 + 5*M^12 + 5*M^10 + 3*M^8)*t^108 + (-M^18 - 6*M^16 - 8*M^14 - 6*M^12 + M^10 + 3*M^8)*t^104 + (2*M^18 + 2*M^16 - 4*M^14 - 6*M^12 + 4*M^10 - 4*M^8)*t^100 + (M^20 + 3*M^18 + 5*M^16 - 3*M^14 + 8*M^12 - 5*M^10)*t^96 + (-2*M^20 - M^18 - M^16 + 11*M^14 + M^10)*t^92 + (-3*M^20 - 6*M^18 - 4*M^14 + 2*M^12 + 6*M^10)*t^88 + (-9*M^16 - 9*M^14 + 9*M^12)*t^84 + (3*M^22 + 7*M^20 - 14*M^16 + M^14 - 5*M^12)*t^80 + (3*M^22 + 5*M^20 - M^18 + 9*M^16 - 8*M^14 - 2*M^12)*t^76 + (-3*M^20 + 15*M^18 - 2*M^14 + M^12)*t^72 + (-M^24 - 7*M^22 + 3*M^20 + M^18 + 2*M^16 + 6*M^14)*t^68 + (-M^24 + M^22 - 5*M^20 - 9*M^18 + 4*M^16 - 4*M^14)*t^64 + (2*M^24 + 3*M^22 - 10*M^20 + M^18 - 10*M^16 - M^14)*t^60 + (6*M^24 + 3*M^22 + 11*M^20 - 8*M^18 - 3*M^16)*t^56 + (-M^24 + 12*M^22 + 4*M^20 + 4*M^18 + 5*M^16)*t^52 + (-3*M^26 - M^24 + 4*M^20 + 10*M^18 - M^16)*t^48 + (-4*M^26 - 9*M^24 - 8*M^22 + 6*M^20 - 3*M^18)*t^44 + (-2*M^26 - 6*M^24 + 2*M^22 - 9*M^20 - 3*M^18)*t^40 + (M^28 + M^26 + 8*M^24 - 5*M^22 - 3*M^20 + M^18)*t^36 + (M^28 + 8*M^26 + 2*M^24 + 2*M^22 + 4*M^20)*t^32 + (M^28 - 3*M^26 - M^24 + 7*M^22 + M^20)*t^28 + (-3*M^28 - 7*M^26 + 3*M^24)*t^24 + (-4*M^28 - 4*M^24 - M^22)*t^20 + (4*M^28 - 2*M^26 - 2*M^24)*t^16 + (3*M^30 + 2*M^28 - M^26)*t^12 + (M^30 + M^26)*t^8 + (-M^30 + M^28)*t^4 - M^32)/t^172",
+    "(t^152 + (-M^4 + M^2)*t^148 - M^6*t^144 - M^4*t^140 + (M^8 - M^6 - M^4 - 2*M^2)*t^136 + (M^10 + M^8 + M^6 - 2*M^4)*t^132 + (M^10 + 2*M^8)*t^128 + (M^8 + 2*M^6 + M^4)*t^124 + (-M^12 - M^10 + M^8 + 3*M^6 + M^4)*t^120 + (-M^14 - 2*M^12 - 3*M^10 + M^8 + M^6 - M^4)*t^116 + (-2*M^12 - M^10 - M^6)*t^112 + (M^12 - 2*M^10 - 2*M^8 - 2*M^6)*t^108 + (3*M^14 - 2*M^8)*t^104 + (2*M^16 + 2*M^14 + 2*M^12 + M^8 + 2*M^6)*t^100 + (M^10 + 3*M^8)*t^96 + (-M^16 - 2*M^14 + 2*M^10)*t^92 + (-M^18 - 3*M^16 - M^14 - 3*M^10 - 2*M^8)*t^88 + (-M^18 + 2*M^14 - 2*M^12 - 5*M^10 - M^8)*t^84 + (M^18 + 4*M^16 + 3*M^14 - 2*M^12 - 2*M^10)*t^80 + (2*M^18 + 2*M^16 + 3*M^14 + 2*M^12 + M^10)*t^76 + (M^20 - M^18 - M^16 + 5*M^14 + 5*M^12 + 3*M^10)*t^72 + (-M^20 - 6*M^18 - 2*M^16 + 2*M^14 + 5*M^12 - M^10)*t^68 + (-3*M^20 - 5*M^18 - 5*M^16 + 2*M^14 - M^12)*t^64 + (-2*M^18 - 3*M^16 - 4*M^14 - M^12)*t^60 + (M^22 + 4*M^20 + M^18 - 5*M^16 - 2*M^14)*t^56 + (3*M^22 + 6*M^20 - M^16 + 2*M^14 + 2*M^12)*t^52 + (2*M^22 + M^20 - M^18 + M^16 + 3*M^14)*t^48 + (-M^22 - 2*M^20 + M^16 + M^14)*t^44 + (-M^24 - 3*M^22 + M^20 - 3*M^18 - 2*M^16 - M^14)*t^40 + (-2*M^24 + 2*M^22 - 3*M^18 - 4*M^16 - M^14)*t^36 + (2*M^24 + 4*M^22 + 3*M^20 - 3*M^18 - 2*M^16)*t^32 + (M^24 + 4*M^22 + 2*M^20)*t^28 + (M^22 + 4*M^20 + 2*M^18)*t^24 + (-M^26 - 4*M^24 + M^22 + 3*M^20 + M^18)*t^20 + (-3*M^26 - 3*M^24 + M^20)*t^16 + (-M^26 - M^24 - M^22)*t^12 + (M^26 - M^24 - M^22)*t^8 + (M^28 + M^26 - M^24)*t^4 + M^28)/t^152",
+    "(-M^8*t^56 + (M^12 - M^10)*t^52 + M^14*t^48 + M^12*t^44 + (-M^16 + M^14 + M^12)*t^40 + (-M^18 - M^16 + M^14 + M^10)*t^36 + (-M^18 - M^14 + M^12)*t^32 - 2*M^16*t^28 + (M^20 - M^18 - M^14)*t^24 + (M^22 + M^18 - M^16 - M^14)*t^20 + (M^20 + M^18 - M^16)*t^16 + M^20*t^12 + M^18*t^8 + (-M^22 + M^20)*t^4 - M^24)/t^120"
+  ],
+  "rank": 5,
+  "regularity": {
+    "(((-2*M^2 - 4)/M^4)*t^16 - 2*t^12 + ((2*M^10 + 6*M^8 + 2)/M^4)*t^8 + ((M^2 + 1)/M^2)*t^4 - 3*M^4 - M^2)/(t^6 - M^2*t^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        4
+      ]
+    },
+    "(((-2*M^2 - 4)/M^8)*t^24 + ((-4*M^2 - 10)/M^4)*t^20 + ((2*M^10 - 2*M^6 - 2*M^4 + 2)/M^8)*t^16 + ((4*M^12 + 14*M^10 - 2*M^6 - 2*M^4 + 5*M^2 + 1)/M^6)*t^12 + (2*M^6 + 4*M^4 + 2*M^2 + 2)*t^8 + ((-9*M^6 - M^4 + 2*M^2 + 2)/M^2)*t^4 - 2*M^4 - 2*M^2)/(t^10 - M^2*t^6)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        8
+      ]
+    },
+    "(((-M^2 - 2)/M^2)*t^12 + ((M^6 + M^4 - M^2 - 1)/M^2)*t^8 + (M^6 + M^4 + M^2)*t^4)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        2
+      ]
+    },
+    "(((-M^2 - 2)/M^6)*t^16 + ((-M^6 - 3*M^4 - M^2 - 1)/M^6)*t^12 + ((2*M^8 + 3*M^6 - 2*M^4 - 2*M^2 - 1)/M^4)*t^8 + ((2*M^8 + 3*M^6 + 2*M^4 - 1)/M^2)*t^4 + M^6 + 2*M^4)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        6
+      ]
+    },
+    "(((2*M^2 + 4)/M^2)*t^12 + (-2*M^4 - 2*M^2)*t^8 + ((-2*M^8 - 2*M^2 - 2)/M^2)*t^4 + 3*M^4 + M^2)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        2
+      ]
+    },
+    "(((2*M^2 + 4)/M^6)*t^20 + ((2*M^2 + 6)/M^2)*t^16 + ((-4*M^10 - 6*M^8 + 2*M^6 + 2*M^4 - 2)/M^6)*t^12 + ((-4*M^10 - 2*M^8 - 2*M^4 - 3*M^2 - 1)/M^4)*t^8 + (-2*M^6 + 2*M^4 + 3*M^2 - 1)*t^4 + 2*M^6 + 2*M^4)/(t^8 - M^2*t^4)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        6
+      ]
+    },
+    "(((M^2 + 2)/M^4)*t^14 + ((M^4 + M^2 + 1)/M^4)*t^10 + ((-M^8 - 3*M^6 + 1)/M^2)*t^6 + (-M^6 - M^4 - M^2)*t^2)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        4
+      ]
+    },
+    "(((M^2 + 2)/M^8)*t^20 + ((2*M^6 + 5*M^4 + M^2 + 1)/M^8)*t^16 + ((-M^8 + 3*M^4 + 3*M^2 + 1)/M^6)*t^12 + ((-2*M^10 - 7*M^8 - M^6 + 3*M^2 + 1)/M^4)*t^8 + ((-3*M^8 - 4*M^6 - 4*M^4 + 2)/M^2)*t^4 - M^4 - 2*M^2)/(t^6 - M^2*t^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        8
+      ]
+    },
+    "((-2*M^2 - 4)*t^10 + (2*M^6 + 4*M^4 + 2*M^2 + 2)*t^6 + (-2*M^6 - 2*M^4)*t^2)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        0
+      ]
+    },
+    "((-M^10 + M^8)*t^104 + (-M^12 + M^10)*t^88 + (M^14 - M^12)*t^80 + (M^14 - M^12)*t^76 + (M^14 - M^12)*t^68 + (M^16 - M^14)*t^64 + (M^16 - M^14)*t^60 + (-M^18 + 2*M^16 - M^14)*t^52 + (-M^18 + M^16)*t^44 + (-M^18 + M^16)*t^40 + (-M^20 + M^18)*t^36 + (-M^20 + M^18)*t^28 + (-M^20 + M^18)*t^24 + (M^22 - M^20)*t^16 + M^24 - M^22)/t^144": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        0,
+        0
+      ]
+    },
+    "((M^2 + 2)*t^10 + (-M^6 - 2*M^4)*t^6)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        0
+      ]
+    },
+    "(-1/M^2*t^14 + (M^2 - 1)*t^10 + M^4*t^6)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        2
+      ]
+    },
+    "(-1/M^2*t^16 + ((M^4 + M^2 + 2)/M^2)*t^12 + (-M^4 - M^2 - 1)*t^8 + ((-M^8 + M^6 - M^4 - 2*M^2 - 1)/M^2)*t^4 + M^6 + 2*M^4 + M^2)/(t^6 - M^2*t^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        2
+      ]
+    },
+    "(-1/M^6*t^18 + ((-M^2 - 1)/M^4)*t^14 + ((2*M^4 - M^2 - 1)/M^2)*t^10 + (2*M^4 + M^2 - 1)*t^6 + M^4*t^2)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        6
+      ]
+    },
+    "(-1/M^6*t^24 + ((-M^4 + M^2 + 2)/M^6)*t^20 + ((2*M^6 + M^4 + 2*M^2 - 1)/M^4)*t^16 + ((-2*M^10 - 2*M^8 - M^6 + M^4 - M^2 - 1)/M^6)*t^12 + ((-2*M^10 + 2*M^8 - M^6 - 2*M^4 - 3*M^2 - 1)/M^4)*t^8 + ((3*M^6 + 2*M^4 - 1)/M^2)*t^4 + 2*M^6 + M^4 + M^2)/(t^10 - M^2*t^6)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        6
+      ]
+    },
+    "(-3*t^12 + (3*M^4 + 2*M^2 + 2)*t^8 + (-2*M^6 - 2*M^4)*t^4)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        0
+      ]
+    },
+    "(-3/M^4*t^16 + ((-M^2 + 2)/M^4)*t^12 + ((3*M^8 + 3*M^6 - 2*M^4 + M^2 + 2)/M^4)*t^8 + ((-2*M^8 + 1)/M^2)*t^4 - M^6 - M^4 - 2*M^2)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        4
+      ]
+    },
+    "(-3/M^8*t^24 + ((-6*M^4 - M^2 + 2)/M^8)*t^20 + ((3*M^8 - 2*M^6 + 2*M^4 + M^2 + 2)/M^8)*t^16 + ((6*M^10 + 7*M^8 - 6*M^6 + 6*M^2 + 1)/M^6)*t^12 + ((-4*M^8 + 2*M^6 + 2*M^4 - 3*M^2 + 4)/M^2)*t^8 + ((-3*M^8 - 5*M^6 - 5*M^4 + 2*M^2 + 2)/M^2)*t^4 - 2*M^4 - 2*M^2)/(t^8 - M^2*t^4)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        8
+      ]
+    },
+    "(-M^4*t^132 + (M^8 + M^6 - M^4)*t^128 + (-M^10 + 2*M^8 + 3*M^6)*t^124 + (-M^12 - 3*M^10 - 2*M^8 + M^6)*t^120 + (M^14 + M^12 - 2*M^10 - M^8 - M^6)*t^116 + (M^14 + 3*M^12 + M^10 - M^6)*t^112 + (-2*M^16 - M^14 + 3*M^10 + 4*M^8)*t^108 + (M^18 - 2*M^14 - 4*M^12 - 2*M^10 + 3*M^8)*t^104 + (M^16 + M^14 - 6*M^12 - 4*M^10 + M^8)*t^100 + (3*M^16 + 6*M^14 - M^12 - 4*M^10 + M^8)*t^96 + (-3*M^18 + 5*M^14 + 2*M^12 - M^10 + M^8)*t^92 + (M^20 - 2*M^18 - 4*M^16 + 2*M^14 - M^12 - M^10)*t^88 + (2*M^20 - 2*M^16 - M^14)*t^84 + (-M^22 + 2*M^20 + 2*M^18 + M^16 - 3*M^12 + M^10)*t^80 + (-M^22 - M^20 + M^18 + 2*M^16 + M^14 - 2*M^12 + M^10)*t^76 + (-2*M^18 + 5*M^16 - 4*M^12)*t^72 + (M^22 - 2*M^20 - 3*M^18 + 3*M^16 + 3*M^14 - 3*M^12)*t^68 + (-M^24 + 3*M^22 - 3*M^18 + 5*M^16 + 3*M^14 - M^12)*t^64 + (-M^24 + M^22 - 5*M^18 + M^16 + 3*M^14)*t^60 + (-2*M^24 + 2*M^22 - 2*M^18 - M^16)*t^56 + (M^26 - M^24 + 2*M^20 - 2*M^18 - M^16 - 2*M^14)*t^52 + (-M^24 + 2*M^20 + 4*M^18 + 2*M^16 - M^14)*t^48 + (M^26 - M^24 - M^22 - 2*M^20 + 2*M^18 + 4*M^16)*t^44 + (-M^26 - 2*M^22 - 5*M^20 - 2*M^18 + 2*M^16)*t^40 + (M^28 + 2*M^24 + 3*M^22 - 5*M^20 - 3*M^18)*t^36 + (-2*M^26 + 2*M^24 + 5*M^22 + M^20 - M^18)*t^32 + (M^28 - 3*M^26 - M^24 + 2*M^22 + M^20 + M^18)*t^28 + (M^28 - M^26 - 3*M^24 - M^22 + M^18)*t^24 + (2*M^28 + M^26 - 3*M^22 - 2*M^20)*t^20 + (-M^30 + 2*M^26 + 2*M^24 + M^22)*t^16 + (-M^28 + M^24)*t^12 + (-M^28 - 2*M^26)*t^8 + (2*M^30 + M^28)*t^4 - M^32)/t^160": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        0,
+        0
+      ]
+    },
+    "(-M^8*t^56 + (M^12 - M^10)*t^52 + M^14*t^48 + M^12*t^44 + (-M^16 + M^14 + M^12)*t^40 + (-M^18 - M^16 + M^14 + M^10)*t^36 + (-M^18 - M^14 + M^12)*t^32 - 2*M^16*t^28 + (M^20 - M^18 - M^14)*t^24 + (M^22 + M^18 - M^16 - M^14)*t^20 + (M^20 + M^18 - M^16)*t^16 + M^20*t^12 + M^18*t^8 + (-M^22 + M^20)*t^4 - M^24)/t^120": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        0,
+        0
+      ]
+    },
+    "(-t^168 + (M^4 - M^2 - 1)*t^164 + (M^6 + M^4)*t^160 + (2*M^4 + 3*M^2)*t^156 + (-2*M^8 - 2*M^6 + 5*M^4 + 3*M^2)*t^152 + (-M^10 - 5*M^8 - 2*M^6 + M^4 - M^2)*t^148 + (-M^10 - 2*M^8 - 4*M^6 - 4*M^4)*t^144 + (M^12 + 5*M^10 - 7*M^6 - 3*M^4)*t^140 + (4*M^12 + 6*M^10 + M^8 + 4*M^4)*t^136 + (M^14 + 2*M^12 + 2*M^10 + 2*M^8 + 6*M^6 + M^4)*t^132 + (-2*M^14 - 6*M^12 - 2*M^10 + 2*M^8 + M^4)*t^128 + (-4*M^14 - 2*M^12 - M^10 - 8*M^8 - 6*M^6)*t^124 + (-M^16 + M^14 + 5*M^12 - M^10 - 10*M^8 - 3*M^6)*t^120 + (2*M^16 + 7*M^14 + 10*M^12 + 4*M^10 - 3*M^6)*t^116 + (5*M^12 + 13*M^10 + M^8 + M^6)*t^112 + (-M^18 - 5*M^16 - 9*M^14 + 5*M^12 + 5*M^10 + 3*M^8)*t^108 + (-M^18 - 6*M^16 - 8*M^14 - 6*M^12 + M^10 + 3*M^8)*t^104 + (2*M^18 + 2*M^16 - 4*M^14 - 6*M^12 + 4*M^10 - 4*M^8)*t^100 + (M^20 + 3*M^18 + 5*M^16 - 3*M^14 + 8*M^12 - 5*M^10)*t^96 + (-2*M^20 - M^18 - M^16 + 11*M^14 + M^10)*t^92 + (-3*M^20 - 6*M^18 - 4*M^14 + 2*M^12 + 6*M^10)*t^88 + (-9*M^16 - 9*M^14 + 9*M^12)*t^84 + (3*M^22 + 7*M^20 - 14*M^16 + M^14 - 5*M^12)*t^80 + (3*M^22 + 5*M^20 - M^18 + 9*M^16 - 8*M^14 - 2*M^12)*t^76 + (-3*M^20 + 15*M^18 - 2*M^14 + M^12)*t^72 + (-M^24 - 7*M^22 + 3*M^20 + M^18 + 2*M^16 + 6*M^14)*t^68 + (-M^24 + M^22 - 5*M^20 - 9*M^18 + 4*M^16 - 4*M^14)*t^64 + (2*M^24 + 3*M^22 - 10*M^20 + M^18 - 10*M^16 - M^14)*t^60 + (6*M^24 + 3*M^22 + 11*M^20 - 8*M^18 - 3*M^16)*t^56 + (-M^24 + 12*M^22 + 4*M^20 + 4*M^18 + 5*M^16)*t^52 + (-3*M^26 - M^24 + 4*M^20 + 10*M^18 - M^16)*t^48 + (-4*M^26 - 9*M^24 - 8*M^22 + 6*M^20 - 3*M^18)*t^44 + (-2*M^26 - 6*M^24 + 2*M^22 - 9*M^20 - 3*M^18)*t^40 + (M^28 + M^26 + 8*M^24 - 5*M^22 - 3*M^20 + M^18)*t^36 + (M^28 + 8*M^26 + 2*M^24 + 2*M^22 + 4*M^20)*t^32 + (M^28 - 3*M^26 - M^24 + 7*M^22 + M^20)*t^28 + (-3*M^28 - 7*M^26 + 3*M^24)*t^24 + (-4*M^28 - 4*M^24 - M^22)*t^20 + (4*M^28 - 2*M^26 - 2*M^24)*t^16 + (3*M^30 + 2*M^28 - M^26)*t^12 + (M^30 + M^26)*t^8 + (-M^30 + M^28)*t^4 - M^32)/t^172": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        0,
+        0
+      ]
+    },
+    "(1/M^4*t^16 + 1/M^2*t^12 + (-M^4 - M^2 + 1)*t^8 - M^4*t^4)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        4
+      ]
+    },
+    "(1/M^4*t^20 + ((-M^2 - 2)/M^4)*t^16 + ((-M^6 - M^4 + 1)/M^2)*t^12 + ((2*M^10 + 2*M^8 + M^4 + M^2 + 1)/M^4)*t^8 + ((-M^8 - M^6 + M^2 + 1)/M^2)*t^4 - M^6 - 2*M^4 - M^2)/(t^8 - M^2*t^4)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        4
+      ]
+    },
+    "(1/M^8*t^20 + ((2*M^2 + 1)/M^6)*t^16 + ((-M^4 + 2*M^2 + 1)/M^4)*t^12 + ((-2*M^6 - 3*M^4 + 2*M^2 + 1)/M^2)*t^8 + (-3*M^4 - M^2 + 1)*t^4 - M^2)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        8
+      ]
+    },
+    "(1/M^8*t^28 + ((2*M^4 - M^2 - 2)/M^8)*t^24 + ((-M^6 - 2*M^4 - 4*M^2 + 1)/M^6)*t^20 + ((-2*M^12 - M^10 + 2*M^8 + 2*M^6 - M^4 + M^2 + 1)/M^8)*t^16 + ((4*M^12 + 4*M^10 - 2*M^8 + M^6 + M^4 + 4*M^2 + 1)/M^6)*t^12 + ((-M^10 + M^6 + M^4 + M^2 + 1)/M^4)*t^8 + ((-3*M^8 - 6*M^6 - 2*M^4 + M^2 + 2)/M^2)*t^4 - 2*M^4 - 2*M^2)/(t^12 - M^2*t^8)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        8
+      ]
+    },
+    "(3/M^2*t^14 + ((-3*M^4 + M^2 - 2)/M^2)*t^10 + ((-M^6 + M^4 - M^2 - 2)/M^2)*t^6 + (M^6 + M^4 + 2*M^2)*t^2)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        2
+      ]
+    },
+    "(3/M^6*t^20 + ((3*M^4 + M^2 - 2)/M^6)*t^16 + ((-6*M^8 + M^6 - M^2 - 2)/M^6)*t^12 + ((-2*M^8 + M^4 - 4*M^2 - 1)/M^4)*t^8 + (2*M^6 + 4*M^2 - 1)*t^4 + 2*M^6 + 2*M^4)/(t^6 - M^2*t^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        6
+      ]
+    },
+    "(t^12 + (-M^4 - 2*M^2 - 2)*t^8 + (2*M^6 + 2*M^4 + 2*M^2 + 2)*t^4 - 2*M^6 - M^4 - M^2)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        0
+      ]
+    },
+    "(t^12 - M^4*t^8)/(t^4 - M^2)": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        8,
+        0
+      ]
+    },
+    "(t^152 + (-M^4 + M^2)*t^148 - M^6*t^144 - M^4*t^140 + (M^8 - M^6 - M^4 - 2*M^2)*t^136 + (M^10 + M^8 + M^6 - 2*M^4)*t^132 + (M^10 + 2*M^8)*t^128 + (M^8 + 2*M^6 + M^4)*t^124 + (-M^12 - M^10 + M^8 + 3*M^6 + M^4)*t^120 + (-M^14 - 2*M^12 - 3*M^10 + M^8 + M^6 - M^4)*t^116 + (-2*M^12 - M^10 - M^6)*t^112 + (M^12 - 2*M^10 - 2*M^8 - 2*M^6)*t^108 + (3*M^14 - 2*M^8)*t^104 + (2*M^16 + 2*M^14 + 2*M^12 + M^8 + 2*M^6)*t^100 + (M^10 + 3*M^8)*t^96 + (-M^16 - 2*M^14 + 2*M^10)*t^92 + (-M^18 - 3*M^16 - M^14 - 3*M^10 - 2*M^8)*t^88 + (-M^18 + 2*M^14 - 2*M^12 - 5*M^10 - M^8)*t^84 + (M^18 + 4*M^16 + 3*M^14 - 2*M^12 - 2*M^10)*t^80 + (2*M^18 + 2*M^16 + 3*M^14 + 2*M^12 + M^10)*t^76 + (M^20 - M^18 - M^16 + 5*M^14 + 5*M^12 + 3*M^10)*t^72 + (-M^20 - 6*M^18 - 2*M^16 + 2*M^14 + 5*M^12 - M^10)*t^68 + (-3*M^20 - 5*M^18 - 5*M^16 + 2*M^14 - M^12)*t^64 + (-2*M^18 - 3*M^16 - 4*M^14 - M^12)*t^60 + (M^22 + 4*M^20 + M^18 - 5*M^16 - 2*M^14)*t^56 + (3*M^22 + 6*M^20 - M^16 + 2*M^14 + 2*M^12)*t^52 + (2*M^22 + M^20 - M^18 + M^16 + 3*M^14)*t^48 + (-M^22 - 2*M^20 + M^16 + M^14)*t^44 + (-M^24 - 3*M^22 + M^20 - 3*M^18 - 2*M^16 - M^14)*t^40 + (-2*M^24 + 2*M^22 - 3*M^18 - 4*M^16 - M^14)*t^36 + (2*M^24 + 4*M^22 + 3*M^20 - 3*M^18 - 2*M^16)*t^32 + (M^24 + 4*M^22 + 2*M^20)*t^28 + (M^22 + 4*M^20 + 2*M^18)*t^24 + (-M^26 - 4*M^24 + M^22 + 3*M^20 + M^18)*t^20 + (-3*M^26 - 3*M^24 + M^20)*t^16 + (-M^26 - M^24 - M^22)*t^12 + (M^26 - M^24 - M^22)*t^8 + (M^28 + M^26 - M^24)*t^4 + M^28)/t^152": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        0,
+        0
+      ]
+    },
+    "(t^156 - M^4*t^152 + (-M^4 - 3*M^2)*t^148 + (M^8 + 3*M^6 - M^4 - M^2)*t^144 + (M^8 + 4*M^6 + 3*M^4 + M^2)*t^140 + (-3*M^10 - 2*M^8 + 2*M^6 + 4*M^4)*t^136 + (-M^12 - 3*M^10 - 6*M^8 - M^6 - 4*M^4)*t^132 + (2*M^12 + M^8 - 8*M^6 - 2*M^4)*t^128 + (M^14 + 3*M^12 + 7*M^10 + M^8 + 3*M^6)*t^124 + (M^14 - M^10 + 9*M^8 + 7*M^6 - M^4)*t^120 + (M^16 - 2*M^14 - 7*M^12 - 3*M^10 + 6*M^8)*t^116 + (-2*M^16 - 3*M^14 - 5*M^12 - 3*M^10 - 8*M^8 + 2*M^6)*t^112 + (-M^18 + M^14 + 3*M^12 - 12*M^10 - 2*M^8 + M^6)*t^108 + (2*M^18 + 5*M^16 + 6*M^14 - 3*M^12 + M^8 - M^6)*t^104 + (4*M^18 + 6*M^16 + 5*M^12 + 8*M^10 - 3*M^8)*t^100 + (-M^20 - M^18 - 2*M^16 + 10*M^12 - 2*M^10 + 4*M^8)*t^96 + (-4*M^20 - 7*M^18 - 5*M^16 + M^14 - 11*M^12 + 5*M^10 + 2*M^8)*t^92 + (-2*M^20 + M^16 - 15*M^14 - 4*M^12 - 2*M^10)*t^88 + (M^22 + 6*M^20 + 9*M^18 - M^14 - 4*M^12 - 7*M^10)*t^84 + (M^22 + 2*M^20 + 8*M^18 + 9*M^16 + 9*M^14 - 6*M^12)*t^80 + (-5*M^22 - 5*M^20 + 4*M^18 + 14*M^16 - M^14 + 9*M^12 + M^10)*t^76 + (-6*M^22 - 10*M^20 + 3*M^18 - 9*M^16 + 8*M^14 + 3*M^12)*t^72 + (2*M^24 - 2*M^22 - 5*M^20 - 11*M^18 - 4*M^14 - 4*M^12)*t^68 + (5*M^24 + 2*M^22 - 5*M^20 + 4*M^18 - 2*M^16 - 10*M^14 - M^12)*t^64 + (2*M^24 + M^22 + 6*M^20 + 9*M^18 - 4*M^16 + 3*M^14)*t^60 + (-M^26 + M^22 + 6*M^20 - M^18 + 10*M^16 + 3*M^14)*t^56 + (-M^24 - 4*M^22 - 8*M^20 + 8*M^18 + 3*M^16 - M^14)*t^52 + (2*M^26 - 2*M^24 - 13*M^22 + 2*M^18 - 5*M^16)*t^48 + (2*M^26 - 2*M^24 - 5*M^22 - 2*M^20 - 6*M^18 + M^16)*t^44 + (-M^28 + 4*M^26 + 8*M^24 - M^22 - 9*M^20 + 4*M^18)*t^40 + (-M^28 + 7*M^26 + 10*M^24 - 4*M^22 + 5*M^20 + M^18)*t^36 + (-2*M^28 + 5*M^22 + 2*M^20)*t^32 + (-5*M^28 - 6*M^26 - M^24 - M^22 - M^20)*t^28 + (-M^28 - 3*M^24 - 6*M^22)*t^24 + (M^30 + 4*M^28 + 6*M^26 - 3*M^24)*t^20 + (3*M^28 + 3*M^26 + 4*M^24)*t^16 + (-3*M^30 - 4*M^28 + 3*M^26)*t^12 + (-3*M^30 - M^28 - M^26)*t^8 + (M^32 + M^30 - M^28)*t^4 + M^32)/t^168": {
+      "cleared_coefficient_denominator": "1",
+      "collision_indices_checked": [],
+      "fixed_monomial": [
+        0,
+        0
+      ]
+    }
+  },
+  "residual": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "stored_A_in_Ann_J": true
+}
