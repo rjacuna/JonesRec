@@ -3133,3 +3133,24 @@ See `aj/data/benchmark_41_U_longitude.md`, summary receipt
 mathematical result bindings contain no timing data. The benchmark's full
 source is separately hashed and archived without changing the transitive
 Python source manifests of the unrelated running producers.
+
+## 2026-10-13: exact 5_2 U versus full longitude comparison
+
+Repeated the fresh-process U/full comparison on b(7,5), rank four. Both produce
+4 x 4 matrices. U needs four peripheral and twelve slide diagrams (16 total);
+full longitude needs eight peripheral and the same twelve slide diagrams
+(20 total). Both reach unreduced degree nine, requiring six independent slide
+rows per side. Two runs each in reversed order give construction wall means
+2.866/4.526 seconds, factor 1.58, and CPU means 2.776/4.391 seconds.
+
+All U,V and longitude matrices match the archived exact 5_2 receipt; both
+semilinear inverse identities pass. Compare the geometric pre-mirror D and
+inverse keys, not the receipt's separate mirror-transported Jones conventions.
+Exact verification is outside construction timings (means 0.0122/2.1969 s).
+No stored H/A is read. These tests add no actual-J annihilation assertion.
+Concurrent 6_3/8_11 jobs and memory pressure limit timing generalization.
+
+See `aj/data/benchmark_52_U_longitude.md`, the reusable .sage driver, and
+summary `aj/data/benchmark_52_U_longitude_92dbeed4998c5795.json`. Full source,
+dependency manifests, and case receipts are archived; timings remain separate
+append-only observations. Existing producer source manifests were unchanged.
