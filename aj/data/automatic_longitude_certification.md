@@ -9,7 +9,10 @@ PYTHONPATH=twobridge sage -python twobridge/certify_knot.sage \
 
 `--operator-db PATH` and `--operator-revision ID` select another stored A
 operator. No stored H operator is required. `--db PATH` selects the immutable
-skein store; `--workers N` enables the existing parallel evaluator.
+skein store; `--workers N` schedules independent columns and slides by default.
+`--parallel-stages columns slides frontier` also enables frontier batches;
+nested pools are disabled to respect the worker budget. One worker remains
+the default because concurrent large frontiers multiply memory requirements.
 `--rebuild-longitude` rebuilds the matrix instead of using an archived small
 knot matrix. Existing diagram results and checkpoints remain reusable.
 The existing residual-orbit procedure is available through `--route U`.
@@ -57,9 +60,77 @@ and checks idempotent certificate replay. New 5_1 and 6_1 matrices and their
 geometric dependencies are retained in the append-only store. The immutable
 regression receipt records the source-bound certificate tasks.
 
-The entry point and regression use `.sage` source files, separately archived
-and hashed, so this addition does not change the broad Python manifests of
-the independently running 6_3 and 8_11 producers.
+The entry point is snapshotted and hashed once. Both its bytes and the Python
+implementation manifest are checked before publishing new matrices and
+certificates. The actual stored A revision, validated coefficient rows and
+honest J(2) are pinned before geometric work. Relative operator DB paths work.
+
+An ambiguous J(2) match requires independent convention information. For a
+two-bridge presentation b(p,q), Schubert's q²=-1 mod p criterion establishes
+amphichirality independently of the operator; see Rasmussen,
+[Proposition 2.1, Remark 2](https://arxiv.org/pdf/math/0204056).
+Otherwise `--handedness plain|mirror` supplies trusted convention information,
+and must still agree with honest J(2).
+
+## Reviewed backend and unattended operation
+
+`longitude-certification-v2.0.0` defaults to `longitude-laurent-v3.0.0`.
+`--backend merged` identifies xprime=x during coefficient arithmetic. This
+exact ring map commutes with all additions and products. Connectivity and
+winding labels are unchanged. `--backend unmerged` disables that quotient
+for comparisons; `--backend v2` retains the historical evaluator.
+
+The serial contraction avoids copying the old frontier into an item list;
+normalization is in place and references are released before persistence.
+Checkpoint fragments are encoded once and written in bounded transaction
+batches. The completion manifest is still published last. Old formats remain
+readable, and explicit v2-to-v3 migration retains the original checkpoints
+and a content-bound migration receipt. `--checkpoint-every N` selects cadence.
+This remains a resident-frontier algorithm, not out-of-core contraction.
+
+For an external exit/signal record and a frozen entry script, use:
+
+```sh
+python3 twobridge/supervise_longitude.py --knot 5_2 --workers 2 \
+  --rebuild-longitude --db out/my_longitude.sqlite --verbose
+```
+
+The supervisor preserves logs, PID/attempt identity, exit code or signal,
+user-stop status and latest completed checkpoints, including worker shards.
+SIGINT/SIGTERM propagates to the process group. Pool exception cleanup
+terminates running workers. There is no automatic timeout or state cap.
+
+Independent verification re-executes the inverse identities, handedness,
+stored operator orbit and positive-color regularity checks rather than
+returning a cached successful flag:
+
+```sh
+PYTHONPATH=twobridge sage -python twobridge/certify_knot.sage \
+  --verify-certificate aj/data/stored_A_longitude_5_2_a01902832dd50585.json
+```
+
+Run `test_certify_knot.sage --workers 2` for parallel regressions and
+`test_longitude_upgrade.sage` for schema, ambiguity, source changes,
+quotient equality, resume/migration, tampering and interruption tests.
+
+Cold 5_2 benchmarks (three fresh databases per variant, startup through exact
+certificate/export) measured medians of 10.06 s before the changes, 9.97 s
+with the revised infrastructure and historical evaluator, 9.77 s with v3
+unmerged coefficients, 9.71 s with v3 merged coefficients, and 8.44 s with
+two column/slide workers. Thus the complete two-worker route improved about
+16%; early merging alone gave only a small, noise-scale improvement here.
+These timings do not demonstrate large-knot feasibility. The 6_2 run was
+stopped at the user's request; its history and checkpoints are retained.
+
+Separate RSS sampling measured approximately 368 MiB for the revised v2
+serial route, 362 MiB for merged serial, and 777 MiB for merged with two
+workers. These are sums over coordinator and descendants; shared pages are
+counted more than once. Parallel execution trades additional memory for speed.
+Serial/parallel regression compares U,V, slides, framings, dependencies and
+certificate arithmetic. SnapPy can return different peripheral group words
+on separate launches; such provenance differences retain separate identities.
+
+Benchmark receipt: `longitude_review_upgrade_benchmark_66d13d811acdcade.json`.
 
 An initial replay test caught integer-keyed J(2) metadata: JSON sorts integer
 keys numerically on write but string keys lexically after reading. Exponent

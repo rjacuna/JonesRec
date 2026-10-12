@@ -3213,3 +3213,46 @@ Replay caught an integer-keyed metadata serialization problem: numeric
 key sorting before JSON differs from lexical sorting after JSON reload.
 Honest J(2) metadata now uses sorted exponent/coefficient pairs. Failed
 bindings were retained with rejection events, not overwritten.
+
+## 2026-10-13 — implement the longitude reviews; stop 6_2
+
+Stopped the 6_2 launcher/worker (1541/1543) at the user's request and appended
+a stop event to its run. Its committed checkpoints and history remain intact.
+No 6_3 or 8_11 job was restarted.
+
+Implemented the concrete fixes from both reviews: validate actual stored
+operator shifts/order, resolve relative DB paths, pin A and honest J(2) before
+geometry, snapshot the entry source and check publication barriers, require
+independent justification for ambiguous mirror matches, expose column/slide
+parallel scheduling, terminate busy pool workers on interruption, retain
+external exit/signal/checkpoint receipts, and independently re-execute exported
+certificates. The supervisor executes a frozen entry script without any
+automatic timeout or state cap.
+
+New `longitude-laurent-v3.0.0` retains connectivity/winding while applying the
+exact coefficient quotient xprime=x earlier. Historical v2 remains selectable.
+The serial fast path avoids the old-frontier item list and copied coefficient
+polynomials. Bounded checkpoint batches encode fragments once and publish
+completion last. Resume remains immutable; explicit v2-to-v3 migration records
+both source and target identities. The frontier still resides in memory.
+
+All five knots 3_1,4_1,5_1,5_2,6_1 passed fresh serial and two-worker full
+regressions, negative A+1 controls, independent replay and cached idempotence.
+U,V, slides, framings, dependencies and certificate arithmetic match exactly
+between serial and parallel runs. SnapPy returned different peripheral group
+words for 6_1; these metadata differences are retained, not normalized away.
+Regression receipts are `automatic_longitude_regression_18c4d9a96634c4b8.json`
+and `automatic_longitude_regression_9d3469992538adde.json`. Twelve storage/pool
+tests and six upgrade/failure-path tests pass, including a busy-pool interrupt.
+A supervised cold 5_2 run succeeded and retained all 20 kernel checkpoints.
+
+Three cold 5_2 runs per variant, including startup through exact certification,
+gave median times: old baseline 10.06 s; revised infrastructure/v2 9.97 s;
+v3 unmerged 9.77 s; v3 merged 9.71 s; merged with two workers 8.44 s (about
+16% faster overall). Early merging alone is only a noise-scale improvement
+here. Separate aggregate RSS samples were about 368,362,777 MiB for revised
+v2 serial, merged serial, merged two-worker respectively; shared pages count
+multiple times. These results establish neither large-knot feasibility nor
+an ETA. Full observations, pinned source manifests, certificate references,
+regression comparisons and measurement limitations are in
+`aj/data/longitude_review_upgrade_benchmark_66d13d811acdcade.json`.

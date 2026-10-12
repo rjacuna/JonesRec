@@ -40,18 +40,18 @@ class Checkpoints(unittest.TestCase):
     def test_interruption_keeps_last_completed_checkpoint(self):
         previous={():{(0,0,0,0):1}}
         save_frontier(self.store,'run',1,1,previous,max_chunk_bytes=2048)
-        original=self.store.put;calls=0
-        def fail(task,kind,slot,value):
+        original=self.store.transact;calls=0
+        def fail(assertions,_encoded=None):
             nonlocal calls
-            if kind=='laurent_frontier_piece':
+            if _encoded and any(kind=='laurent_frontier_piece' for task,kind,slot,payload in _encoded):
                 calls+=1
                 if calls==3:raise OSError('simulated disk failure')
-            return original(task,kind,slot,value)
-        self.store.put=fail
+            return original(assertions,_encoded=_encoded)
+        self.store.transact=fail
         with self.assertRaises(OSError):save_frontier(self.store,'run',2,2,self.states,max_chunk_bytes=2048,terms_per_fragment=100)
         self.assertEqual(self.store.slots('run','laurent_frontier'),['1'])
         self.assertGreater(len(self.store.slots('run','laurent_frontier_piece')),1)
-        self.store.put=original
+        self.store.transact=original
         manifest=save_frontier(self.store,'run',2,2,self.states,max_chunk_bytes=2048,terms_per_fragment=100)
         self.assertEqual(load_frontier(self.store,'run',manifest),self.states)
         # Chunk corruption, missing chunks and inconsistent manifests fail closed.

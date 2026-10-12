@@ -19,7 +19,7 @@ SMALL = {'3_1':([3,1],[1,1,1]), '4_1':([5,3],[1,-2,1,-2]),
 
 
 def stored_operator(knot,kind,path=None,revision=None):
-    path=Path(path or ROOT/'out/jonesrec_ops.sqlite')
+    path=Path(path or ROOT/'out/jonesrec_ops.sqlite').expanduser().resolve()
     with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True) as db:
         if revision is None:
             row=db.execute('SELECT id,ord,coeffs FROM ops WHERE knot=? AND kind=? '
@@ -28,7 +28,26 @@ def stored_operator(knot,kind,path=None,revision=None):
             row=db.execute('SELECT id,ord,coeffs FROM ops WHERE knot=? AND kind=? AND id=?',
                            (knot,kind,int(revision))).fetchone()
     if row is None:raise ValueError('missing stored %s operator for %s'%(kind,knot))
-    return {'revision':row[0],'order':row[1],'coefficients':json.loads(row[2])}
+    result={'revision':row[0],'order':row[1],'coefficients':json.loads(row[2])}
+    validate_operator(result)
+    return result
+
+
+def validate_operator(record):
+    """Never certify a silently truncated or malformed stored operator."""
+    order=record.get('order');rows=record.get('coefficients')
+    if type(order) is not int or order<0 or not isinstance(rows,list) or not rows:
+        raise ValueError('invalid operator order/coefficients')
+    collected={}
+    for row in rows:
+        if not isinstance(row,(list,tuple)) or len(row)!=4 or any(type(v) is not int for v in row):
+            raise ValueError('operator rows must be four integers')
+        b,j,e,c=row
+        if not 0<=b<=order:raise ValueError('operator shift outside declared order')
+        key=(b,j,e);collected[key]=collected.get(key,0)+c
+    if not any(c and b==order for (b,j,e),c in collected.items()):
+        raise ValueError('operator actual order differs from declared order')
+    return record
 
 
 def convert_trace(raw,mirror):

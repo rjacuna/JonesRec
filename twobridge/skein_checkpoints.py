@@ -4,6 +4,7 @@ Fragments may split a single state's polynomial. Only the final manifest
 publishes a completed checkpoint; unfinished chunks are harmless history.
 Legacy monolithic checkpoints remain readable without migration or deletion.
 """
+import hashlib
 from skein_store import canonical,digest
 
 SCHEMA = 'laurent-frontier-chunks-v1'
@@ -11,24 +12,29 @@ DEFAULT_CHUNK_BYTES = 4*1024*1024
 
 
 def save_frontier(store,task,layer,peak,states,max_chunk_bytes=DEFAULT_CHUNK_BYTES,
-                  terms_per_fragment=4096,before_publish=None):
-    if max_chunk_bytes < 1024 or terms_per_fragment < 1:
+                  terms_per_fragment=4096,before_publish=None,transaction_chunks=4):
+    if max_chunk_bytes < 1024 or terms_per_fragment < 1 or transaction_chunks<1:
         raise ValueError('invalid frontier chunk limits')
     from certification_progress import report
     report('frontier_save_started',task=task,layer=layer,states=len(states))
-    chunks=[];pending=[];pending_bytes=2;term_count=0
+    chunks=[];pending=[];pending_bytes=2;term_count=0;writes=[]
+    def commit():
+        if writes:
+            store.transact([],_encoded=writes)
+            writes.clear()
     def flush():
         nonlocal pending,pending_bytes
         if not pending:return
-        key=digest(pending)
-        actual=store.put(task,'laurent_frontier_piece',key,pending)
-        if actual!=key:raise ValueError('frontier chunk hash mismatch')
+        payload='['+','.join(pending)+']'
+        key=hashlib.sha256(payload.encode()).hexdigest()
+        writes.append((task,'laurent_frontier_piece',key,payload))
+        if len(writes)>=transaction_chunks:commit()
         chunks.append(key);pending=[];pending_bytes=2
         if len(chunks)%16==0:
             report('frontier_chunks_saved',task=task,layer=layer,chunks=len(chunks))
     def append(key,terms):
         nonlocal pending_bytes
-        record=[key,terms];size=len(canonical(record).encode('utf-8'))
+        record=canonical([key,terms]);size=len(record.encode('utf-8'))
         if size+2>max_chunk_bytes:
             if len(terms)<=1:raise ValueError('one frontier term exceeds chunk byte limit')
             middle=len(terms)//2;append(key,terms[:middle]);append(key,terms[middle:]);return
@@ -37,7 +43,8 @@ def save_frontier(store,task,layer,peak,states,max_chunk_bytes=DEFAULT_CHUNK_BYT
             flush();added=size
         pending.append(record);pending_bytes+=added
     # Sorted keys/monomials make partial-write retries deterministic.
-    for key,poly in sorted(states.items()):
+    for key in sorted(states):
+        poly=states[key]
         if not poly:raise ValueError('empty polynomial in frontier')
         terms=[]
         for monomial,c in sorted(poly.items()):
@@ -47,6 +54,7 @@ def save_frontier(store,task,layer,peak,states,max_chunk_bytes=DEFAULT_CHUNK_BYT
                 append(key,terms);terms=[]
         if terms:append(key,terms)
     flush()
+    commit()
     # Keep the completion metadata bounded too: many small pieces must not
     # recreate a giant SQLite row through their list of hashes.
     links=[{'kind':'piece','hash':h} for h in chunks]

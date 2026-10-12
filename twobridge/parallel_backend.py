@@ -13,6 +13,7 @@ import multiprocessing as mp
 import os
 import pickle
 import traceback
+import signal
 from pathlib import Path
 
 _CONFIG = contextvars.ContextVar('parallel_config', default=(1, frozenset()))
@@ -114,8 +115,18 @@ class ProcessMap:
     def __exit__(self, typ, value, trace):
         global _FUNCTION
         if self.pool is not None:
-            self.pool.shutdown(wait=True,cancel_futures=bool(typ))
-            _FUNCTION = self.previous_function
+            try:
+                if typ is not None:
+                    # Python 3.14 owns process termination/reaping. This is
+                    # only explicit cancellation/error cleanup, never a guard.
+                    if hasattr(self.pool,'terminate_workers'):
+                        self.pool.terminate_workers()
+                    else:
+                        for process in list(self.pool._processes.values()):
+                            if process.is_alive():process.terminate()
+                        self.pool.shutdown(wait=True,cancel_futures=True)
+                else:self.pool.shutdown(wait=True)
+            finally:_FUNCTION = self.previous_function
 
 def ordered_map(stage, function, items, key=None):
     """Execute independently, import atomically, reduce in input order."""
