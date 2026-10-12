@@ -63,7 +63,7 @@ def exact_to_field(text,field,parameter):
     return ev(value.numerator())/denominator
 
 
-def run(a=4,b=3,prime=1000003,parameter=2,max_states=1000000,diagram=None,side="left"):
+def run(a=4,b=3,prime=1000003,parameter=2,max_states=None,diagram=None,side="left"):
     started=time.time();store=Store(DEFAULT_DB)
     if not 0<=b<=a:raise ValueError('inadmissible puncture point')
     field,A=specialize_rules(prime,parameter)
@@ -97,7 +97,7 @@ def run(a=4,b=3,prime=1000003,parameter=2,max_states=1000000,diagram=None,side="
         elif kind=='crossing':boundary,values=act(boundary,values,*args)
         else:values=apply_loop(boundary,values,*args,weight=lambda d:w**d)
         peak=max(peak,len(values))
-        if len(values)>max_states:
+        if max_states is not None and len(values)>max_states:
             save(n+1);raise RuntimeError('modular moment state guard; complete checkpoint saved')
         if (n+1)%40==0:save(n+1)
     if boundary!=(a,a) or set(values)-{(2*b,)}:raise ValueError('relative closure mismatch')

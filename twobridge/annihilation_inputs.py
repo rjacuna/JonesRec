@@ -44,7 +44,7 @@ def convert_trace(raw,mirror):
     return [[str(convert(c)) for c in row] for row in raw]
 
 
-def fused_trace(p,b,store,max_states=100000):
+def fused_trace(p,b,store,max_states=None):
     """Generate U only; all kernels and full frontiers are immutable/resumable."""
     from relative_fusion import evaluate,encode_poly,decode_poly
     from figure_eight_fused_residual import diagram_record
@@ -93,7 +93,7 @@ def fused_trace(p,b,store,max_states=100000):
     return [[str(c) for c in row] for row in U.rows()],dependencies
 
 
-def load(knot,presentation=None,braid=None,manifest=None,max_states=100000):
+def load(knot,presentation=None,braid=None,manifest=None,max_states=None):
     store=Store(DEFAULT_DB)
     if manifest:
         data=json.loads(Path(manifest).read_text())

@@ -67,7 +67,7 @@ def run():
     checked=[]
     for a,b in [(0,0),(1,0),(1,1)]:
         pointtask=digest({'parent':task,'diagram':digest(d),'punctures':[a,a,2*b]})
-        value,stats=evaluate(d,[1,1],a,a,2*b,store,pointtask,max_states=200000)
+        value,stats=evaluate(d,[1,1],a,a,2*b,store,pointtask,max_states=None)
         original=store.get(REFERENCE,'pairing',f'{a}:{b}')
         if original is None:raise ValueError('reference pairing missing')
         # Reference stores the surface framing (w=-9), independent of projection.

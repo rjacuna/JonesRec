@@ -21,7 +21,7 @@ from quantum_longitude import K,t,x,Y,y,SlideReducer
 from u_support import writhe
 
 
-def run(knot,method='window',max_states=100000,max_pairs=2000000,verbose=False):
+def run(knot,method='window',max_states=None,max_pairs=2000000,verbose=False):
     presentation,braid=SMALL[knot];p,b=presentation;rank=(p+1)//2
     store=Store(ROOT/'out/u_tree.sqlite')
     source=implementation_manifest()
@@ -76,5 +76,5 @@ def run(knot,method='window',max_states=100000,max_pairs=2000000,verbose=False):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--knot',choices=list(SMALL),required=True)
     ap.add_argument('--method',choices=['window','window12','block4','block8','greedy','balanced','product','state','statecost','sweep'],default='window')
-    ap.add_argument('--max-states',type=int,default=100000);ap.add_argument('--max-pairs',type=int,default=2000000)
+    ap.add_argument('--max-states',type=int,default=None);ap.add_argument('--max-pairs',type=int,default=2000000)
     ap.add_argument('--verbose',action='store_true');run(**vars(ap.parse_args()))

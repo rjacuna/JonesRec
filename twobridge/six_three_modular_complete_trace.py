@@ -24,7 +24,7 @@ from trefoil_pipeline import ROOT,DEFAULT_DB
 from figure_eight_pipeline import immutable_export
 
 
-def run(prime=1000003,parameter=2,max_states=1000000,slides_path=None):
+def run(prime=1000003,parameter=2,max_states=None,slides_path=None):
     import json
     if slides_path is None:raise ValueError("independent full slide certificate required")
     slide_certificate=json.loads(Path(slides_path).read_text())
@@ -94,6 +94,6 @@ def run(prime=1000003,parameter=2,max_states=1000000,slides_path=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prime',type=int,default=1000003);parser.add_argument('--parameter',type=int,default=2)
-    parser.add_argument('--max-states',type=int,default=1000000)
+    parser.add_argument('--max-states',type=int,default=None)
     parser.add_argument('--slides-path',required=True)
     args=parser.parse_args();run(**vars(args))

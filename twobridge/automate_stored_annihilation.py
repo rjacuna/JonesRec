@@ -22,7 +22,7 @@ from figure_eight_pipeline import immutable_export
 from certification_progress import attempt, report, stage
 
 
-def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=100000):
+def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=None):
     if witness:return certify(knot,presentation,braid,manifest,witness,max_states)
     store=Store(DEFAULT_DB);trace=load(knot,presentation,braid,manifest,max_states)
     Hstored=stored_operator(knot,'C');Astored=stored_operator(knot,'A')
@@ -104,7 +104,7 @@ def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states
     raise ArithmeticError('finite-state dependence was not found')
 
 
-def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=100000,verbose=False):
+def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=None,verbose=False):
     with attempt(Store(DEFAULT_DB), verbose, knot=knot):
         with stage('automatic_residual_certificate'):
             return _run(knot,presentation,braid,manifest,witness,max_states)
@@ -114,7 +114,7 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--knot',required=True)
     ap.add_argument('--trace',dest='manifest');ap.add_argument('--presentation',type=int,nargs=2)
     ap.add_argument('--braid',type=int,nargs='+');ap.add_argument('--witness')
-    ap.add_argument('--max-states',type=int,default=100000)
+    ap.add_argument('--max-states',type=int,default=None)
     ap.add_argument('--verbose',action='store_true')
     ap.add_argument('--db',default=str(DEFAULT_DB))
     ap.add_argument('--workers',type=int,default=1)

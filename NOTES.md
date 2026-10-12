@@ -3085,3 +3085,26 @@ and no Lean certification is claimed. See `aj/data/parallel_backend.md` and
 `aj/data/parallel_backend_validation.json` for the final artifacts and tests.
 This is a local backend, not a distributed lease scheduler or automatic memory
 admission controller. No 6_3 work was launched; existing 8_11 work was preserved.
+
+
+## 2026-10-13: 6_3 parallel regression and unlimited continuation
+
+For b(13,5), all seven saved U column frontiers agree coefficient by
+coefficient with independent sequential evaluation. U0 reached crossing
+34/199 with 20,818 states and 118,816 terms. Symbolic-prime frontiers agree
+with the exact integer reductions. Four symbolic moment pairings agree for
+1/2/4 workers (225.126/161.473/127.250 seconds); parallel pivotal halves and
+stored-A known-quotient/nonzero-remainder Wang arithmetic tests also pass.
+These are prefix/node/arithmetic regressions, not a completed 6_3 U matrix or
+an annihilation proof. See `aj/data/parallel_63_backend.md` and its receipts.
+
+The user explicitly instructed: "Just always set the state guard to infinity,
+the user decides if the process should be stopped instead. Finish 6_3."
+Production state-limit defaults are therefore `None`, including downstream
+certificate routines. Do not stop a job merely because its state count is
+large. Finite limits are reserved for explicitly requested bounded tests.
+The new unlimited 6_3 driver reuses all seven verified checkpoints only after
+exact diagram/order/domain comparison, retains both provenance records, and
+continues through trace construction and stored-A certification. Its DB is
+`out/parallel_63/unbounded.sqlite`; log `out/six_three_unbounded.log`.
+The original 8_11 CRT race is preserved. No finished 6_3 certificate is claimed.

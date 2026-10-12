@@ -64,7 +64,7 @@ def reconstruct(values,D):
     return out
 
 
-def run(name='right',color=5,max_states=200000):
+def run(name='right',color=5,max_states=None):
     started=time.time();store=Store(DEFAULT_DB)
     old=store.get(RUN,'reconstruction',f'{name}:{color}')
     if old is not None:
@@ -142,5 +142,5 @@ def run(name='right',color=5,max_states=200000):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--side',choices=['left','right','U'],default='right')
-    parser.add_argument('--color',type=int,default=5);parser.add_argument('--max-states',type=int,default=200000)
+    parser.add_argument('--color',type=int,default=5);parser.add_argument('--max-states',type=int,default=None)
     args=parser.parse_args();run(args.side,args.color,args.max_states)

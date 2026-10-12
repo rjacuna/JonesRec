@@ -196,7 +196,7 @@ def certify_a(S,stored,K,q,x,P,store,task,quotient=None):
     return result
 
 
-def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=100000):
+def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=None):
     store=Store(DEFAULT_DB);trace=load(knot,presentation,braid,manifest,max_states)
     H=stored_operator(knot,'C');A=stored_operator(knot,'A')
     design={'schema':'stored-A-geometric-residual-certificate-v2','knot':knot,
@@ -243,7 +243,7 @@ def main():
     ap.add_argument('--regress',action='store_true');ap.add_argument('--knot')
     ap.add_argument('--trace',dest='manifest');ap.add_argument('--presentation',type=int,nargs=2)
     ap.add_argument('--braid',type=int,nargs='+');ap.add_argument('--witness')
-    ap.add_argument('--max-states',type=int,default=100000)
+    ap.add_argument('--max-states',type=int,default=None)
     a=vars(ap.parse_args());regress=a.pop('regress')
     if regress:
         if a['knot'] or a['manifest']:ap.error('--regress cannot be combined with --knot or --trace')

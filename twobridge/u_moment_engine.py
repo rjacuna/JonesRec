@@ -104,7 +104,7 @@ def fraction_free_step(colors, values, event, scale):
     return boundary or colors, {s: v for s, v in out.items() if v}, scale/KL.R(denominator)
 
 
-def evaluate(diagram, a, b, store=None, task=None, max_states=100000,
+def evaluate(diagram, a, b, store=None, task=None, max_states=None,
              method='forward', progress=False, checkpoint_every=20):
     if not 0 <= b <= a:
         raise ValueError('inadmissible puncture labels')

@@ -29,7 +29,7 @@ def curve_for(p, b, name):
     return slide(p, b)[('left', 'right').index(name)]
 
 
-def laurent_columns(points, maximum, store=None, max_states=100000,
+def laurent_columns(points, maximum, store=None, max_states=None,
                     r3=0, beam=1000, modular=False, progress=False):
     """Ordinary powers first; exact triangular conversion to annular colors."""
     powers = []; dependencies = []
@@ -62,7 +62,7 @@ def laurent_columns(points, maximum, store=None, max_states=100000,
     return colored, dependencies
 
 
-def moment_columns(points, maximum, store=None, max_states=100000,
+def moment_columns(points, maximum, store=None, max_states=None,
                    method='bilinear', progress=False):
     curve = as_curve(points); witness = support_witness(curve, search=True)
     bound = bounds(witness, maximum); diagram, compilation = compile_curve(points, store)
@@ -100,7 +100,7 @@ def moment_columns(points, maximum, store=None, max_states=100000,
     return polynomials, dependencies, bound
 
 
-def fused_trace(p, b, store, max_states=100000, backend='moments', method='bilinear',
+def fused_trace(p, b, store, max_states=None, backend='moments', method='bilinear',
                 r3=200, beam=50):
     from quantum_longitude import K, t, x, Y, y, SlideReducer
     from fusion_tangle import KL

@@ -17,7 +17,7 @@ def coefficient_bound(spec):
     return (1 << (3*c+l0))*mass
 
 
-def reconstruct(spec, store=None, compilation=None, max_states=100000, progress=False):
+def reconstruct(spec, store=None, compilation=None, max_states=None, progress=False):
     bound = coefficient_bound(spec)
     design = {'schema': VERSION+'-integer-CRT', 'diagram': digest(spec),
               'compilation': compilation, 'coefficient_bound': str(bound),

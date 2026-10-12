@@ -174,7 +174,7 @@ def _load(store,task,node):
     return result
 
 
-def evaluate(spec, store=None, task=None, method='greedy', max_states=100000,
+def evaluate(spec, store=None, task=None, method='greedy', max_states=None,
              max_pairs=10000000, chunk_size=1000, progress=False):
     if store is not None and task is None: raise ValueError('task identity required')
     steps,root=plan(spec,method); n=len(spec['order']); edges=diagram_edges(spec)

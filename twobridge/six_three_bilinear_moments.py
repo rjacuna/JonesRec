@@ -19,7 +19,7 @@ from trefoil_pipeline import ROOT,DEFAULT_DB
 from figure_eight_pipeline import immutable_export
 
 
-def run(a=4,b=3,slope=1,prime=1000003,parameter=2,max_states=1000000):
+def run(a=4,b=3,slope=1,prime=1000003,parameter=2,max_states=None):
     started=time.time();store=Store(DEFAULT_DB);field,A=specialize_rules(prime,parameter);norm.cache_clear()
     diagram=compile_morse([peripheral(13,5,slope)[0]],horizontal_shear=Fraction(10),loop_slice=Fraction(1,2))
     for n in range(1,2*a+2*diagram['peak_objects']+4):
@@ -47,7 +47,7 @@ def run(a=4,b=3,slope=1,prime=1000003,parameter=2,max_states=1000000):
             store.put(task,side,n,{'count':n,'boundary':list(boundary),'vector':[[list(s),int(c)] for s,c in sorted(values.items())],'peak':peak})
         for n,event in enumerate(events[start:],start):
             boundary,values=step(boundary,values,event,reverse=reverse);peak=max(peak,len(values))
-            if len(values)>max_states:save(n+1);raise RuntimeError('bilinear fusion guard; full frontier saved')
+            if max_states is not None and len(values)>max_states:save(n+1);raise RuntimeError('bilinear fusion guard; full frontier saved')
             if (n+1)%40==0:save(n+1)
         save(len(events));return boundary,values
     left,forward=contract(diagram['instructions'][:cut],'forward',False)

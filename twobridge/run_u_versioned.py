@@ -41,7 +41,7 @@ def benchmark_gate(path):
 
 
 def _run(knot, presentation, braid, benchmark, stage='U0', backend='laurent',
-        max_states=100000, migration=None, certify=False):
+        max_states=None, migration=None, certify=False):
     receipt, improvements = benchmark_gate(benchmark)
     store = Store(DEFAULT_DB); manifest = implementation_manifest()
     design = {'release': RELEASE, 'knot': knot, 'presentation': list(presentation),
@@ -106,7 +106,7 @@ def _run(knot, presentation, braid, benchmark, stage='U0', backend='laurent',
 
 
 def run(knot, presentation, braid, benchmark, stage='U0', backend='laurent',
-        max_states=100000, migration=None, certify=False, verbose=False):
+        max_states=None, migration=None, certify=False, verbose=False):
     with attempt(Store(DEFAULT_DB), verbose, knot=knot, backend=backend):
         with progress_stage('versioned_U_run'):
             return _run(knot, presentation, braid, benchmark, stage, backend,
@@ -119,7 +119,7 @@ if __name__ == '__main__':
     ap.add_argument('--braid', nargs='+', type=int, required=True)
     ap.add_argument('--benchmark', required=True); ap.add_argument('--stage', choices=['U0', 'trace'], default='U0')
     ap.add_argument('--backend', choices=['laurent', 'moments', 'laurent-crt'], default='laurent')
-    ap.add_argument('--max-states', type=int, default=100000); ap.add_argument('--migration')
+    ap.add_argument('--max-states', type=int, default=None); ap.add_argument('--migration')
     ap.add_argument('--certify', action='store_true')
     ap.add_argument('--verbose', action='store_true', help='print durable stage and checkpoint events')
     ap.add_argument('--db',default=str(DEFAULT_DB))

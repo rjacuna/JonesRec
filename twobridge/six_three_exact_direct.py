@@ -33,7 +33,7 @@ def transport(text):
     return sub(f.numerator())/sub(f.denominator())
 
 
-def run(max_states=100000):
+def run(max_states=None):
     store=Store(DEFAULT_DB);started=time.time()
     operator=json.loads((ROOT/'aj/data/six_three_unboil_8e74e05bc0437ba5.json').read_text())
     sources={name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()

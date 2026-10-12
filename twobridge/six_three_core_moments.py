@@ -21,7 +21,7 @@ from figure_eight_pipeline import immutable_export
 REFERENCE='5a3f927418137b6a84074b33d1da640c0310fde8e8ca6d694aaf55b6d9b492bb'
 
 
-def run(a=0,b=0,max_states=500000):
+def run(a=0,b=0,max_states=None):
     started=time.time();store=Store(DEFAULT_DB)
     if not 0<=b<=a:raise ValueError('inadmissible test point')
     diagram=compile_morse([peripheral(13,5,0)[0]],horizontal_shear=F(10),loop_slice=F(1,2))
@@ -54,7 +54,7 @@ def run(a=0,b=0,max_states=500000):
             values=apply_loop(boundary,values,*args,weight=lambda d:w**d)
             print('inserted diagonal core at',n,'states',len(values),flush=True)
         peak=max(peak,len(values))
-        if len(values)>max_states:
+        if max_states is not None and len(values)>max_states:
             save(n+1);raise RuntimeError('moment frontier guard reached; full checkpoint saved')
         if (n+1)%20==0:save(n+1)
     if boundary!=(a,a) or set(values)-{(2*b,)}:raise ValueError('invalid relative closure')
@@ -89,5 +89,5 @@ def run(a=0,b=0,max_states=500000):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--a',type=int,default=0);parser.add_argument('--b',type=int,default=0)
-    parser.add_argument('--max-states',type=int,default=500000)
+    parser.add_argument('--max-states',type=int,default=None)
     args=parser.parse_args();run(args.a,args.b,args.max_states)

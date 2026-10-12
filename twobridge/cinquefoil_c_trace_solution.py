@@ -56,7 +56,7 @@ def run(max_degree=6,prepare_only=False):
         if result is None:
             print('KERNEL', name, j, key, flush=True)
             value, stats = evaluate(links, colors, store=store, task=key,
-                                    max_states=100000, progress=True)
+                                    max_states=None, progress=True)
             result = {'polynomial':encode_poly(value), 'stats':stats}
             store.put(key, 'result', 0, result)
         formal = decode_poly(result['polynomial']); out = Y(0)

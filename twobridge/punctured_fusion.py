@@ -143,7 +143,7 @@ def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),he
     return result
 
 
-def evaluate(diagram,colors,a,b,c,store=None,task=None,max_states=100000):
+def evaluate(diagram,colors,a,b,c,store=None,task=None,max_states=None):
     if not KL.admissible(a,b,c):raise ValueError('inadmissible puncture channel')
     boundary=(a,b);vector={(c,):KL.R(1)};start=0;peak=1
     if store is not None:
@@ -160,7 +160,7 @@ def evaluate(diagram,colors,a,b,c,store=None,task=None,max_states=100000):
         elif kind=='cap':boundary,vector=cap(boundary,vector,args[0])
         else:boundary,vector=act(boundary,vector,*args)
         peak=max(peak,len(vector))
-        if len(vector)>max_states:
+        if max_states is not None and len(vector)>max_states:
             checkpoint(n+1)
             raise RuntimeError('fusion state guard reached'+('; full frontier saved' if store is not None else '; no checkpoint store supplied'))
         if (n+1)%20==0:checkpoint(n+1)

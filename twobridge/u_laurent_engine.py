@@ -135,7 +135,7 @@ def migrate(store, source_task, curves, spec, target_task, layer=None):
     return layer
 
 
-def evaluate(spec, store=None, task=None, prime=None, max_states=100000,
+def evaluate(spec, store=None, task=None, prime=None, max_states=None,
              checkpoint_every=5, progress=False):
     if prime is not None and (not is_prime(prime) or prime == 2):
         raise ValueError('odd prime required')
@@ -219,7 +219,7 @@ if __name__ == '__main__':
     from trefoil_pipeline import DEFAULT_DB
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--presentation', nargs=2, type=int, required=True)
-    ap.add_argument('--migrate'); ap.add_argument('--max-states', type=int, default=100000)
+    ap.add_argument('--migrate'); ap.add_argument('--max-states', type=int, default=None)
     ap.add_argument('--r3', type=int, default=0); ap.add_argument('--beam', type=int, default=1000)
     args = ap.parse_args(); store = Store(DEFAULT_DB)
     curves = [as_curve(peripheral(*args.presentation, 0)[0])]

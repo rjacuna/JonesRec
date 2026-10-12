@@ -1,0 +1,77 @@
+{
+  "columns": [
+    {
+      "core_power": 0,
+      "exact_match": true,
+      "layer": 34,
+      "peak_states": 20818,
+      "sha256": "18eab7e02b86653ce037c8e4ae915f47de17672c8f4de05bba149172279b134f",
+      "states": 20818,
+      "terms": 118816,
+      "total_layers": 199
+    },
+    {
+      "core_power": 1,
+      "exact_match": true,
+      "layer": 32,
+      "peak_states": 20778,
+      "sha256": "8fadcb6b4349963fec8783b3a173c1f39a50aac783e5a8af14ea1b57fb986828",
+      "states": 20778,
+      "terms": 121668,
+      "total_layers": 233
+    },
+    {
+      "core_power": 2,
+      "exact_match": true,
+      "layer": 54,
+      "peak_states": 33592,
+      "sha256": "735ffb96eb419bf7487ee67848832a39cd495f1bba31b15b00637734226b18b3",
+      "states": 33592,
+      "terms": 292940,
+      "total_layers": 263
+    },
+    {
+      "core_power": 3,
+      "exact_match": true,
+      "layer": 32,
+      "peak_states": 20778,
+      "sha256": "3e9aadbb9aa945682a69e845784ae704cb044fd4ec61690acefff0ddee221d8c",
+      "states": 20778,
+      "terms": 121668,
+      "total_layers": 297
+    },
+    {
+      "core_power": 4,
+      "exact_match": true,
+      "layer": 59,
+      "peak_states": 33590,
+      "sha256": "361ddea98659438aa0d59d4ed8ba4b153bc388e71be37820c6a16c875199ad58",
+      "states": 33590,
+      "terms": 347110,
+      "total_layers": 327
+    },
+    {
+      "core_power": 5,
+      "exact_match": true,
+      "layer": 32,
+      "peak_states": 20778,
+      "sha256": "172df87b4f881fec8089ddfaf28b0ed7aeec3a9611022466071f58e31b770257",
+      "states": 20778,
+      "terms": 121668,
+      "total_layers": 359
+    },
+    {
+      "core_power": 6,
+      "exact_match": true,
+      "layer": 32,
+      "peak_states": 20778,
+      "sha256": "c5fa16b1cc39f943354e544601b751e5162a4c4c8af7543c3c32a569b25a5c65",
+      "states": 20778,
+      "terms": 121668,
+      "total_layers": 391
+    }
+  ],
+  "full_U_completed": false,
+  "schema": "parallel-63-seven-prefix-comparison-v1",
+  "sequential_seconds": 55.73808354209177
+}

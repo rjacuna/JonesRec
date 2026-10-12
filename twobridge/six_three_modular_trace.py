@@ -24,7 +24,7 @@ from trefoil_pipeline import ROOT,DEFAULT_DB
 from figure_eight_pipeline import immutable_export
 
 
-def run(prime=1000003,parameter=2,max_states=1000000):
+def run(prime=1000003,parameter=2,max_states=None):
     started=time.time();store=Store(DEFAULT_DB);field=GF(prime);A=field(parameter)
     curve=peripheral(13,5,0)[0]
     diagram=compile_morse([curve],horizontal_shear=Fraction(10),loop_slice=Fraction(1,2))
@@ -97,5 +97,5 @@ def run(prime=1000003,parameter=2,max_states=1000000):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prime',type=int,default=1000003);parser.add_argument('--parameter',type=int,default=2)
-    parser.add_argument('--max-states',type=int,default=1000000)
+    parser.add_argument('--max-states',type=int,default=None)
     args=parser.parse_args();run(**vars(args))
