@@ -1,0 +1,745 @@
+{
+  "all_exact_comparisons_passed": true,
+  "design": {
+    "benchmark_attempt_ns": 1791792496058009000,
+    "full_moments": true,
+    "implementation": "385825ef2a9d6ed4ce0e2ea4da939b5f09801290ebb6ecd8e48f2e99d0ca431e",
+    "knots": [
+      "3_1",
+      "4_1",
+      "5_1",
+      "5_2"
+    ],
+    "maximum_color": null,
+    "schema": "U-v1-v2-fresh-benchmark-v1",
+    "timing": "fresh exact computation; same process; shared warm local-rule caches"
+  },
+  "full_moment_reconstruction_tested": true,
+  "measurements": [
+    {
+      "knot": "3_1",
+      "seconds": 0.4003842920064926,
+      "variant": "v1-native-color-0"
+    },
+    {
+      "knot": "3_1",
+      "seconds": 0.6753777500707656,
+      "variant": "v1-native-color-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 20,
+      "seconds": 0.4164992499863729,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 56,
+      "seconds": 0.6939245840767398,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 12,
+      "seconds": 0.05234187503810972,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 51,
+      "seconds": 0.14270358404610306,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 95,
+      "seconds": 0.061704874970018864,
+      "variant": "v2-Laurent-r3-0-beam-50-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 101,
+      "seconds": 0.08089641598053277,
+      "variant": "v2-Laurent-r3-0-beam-50-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 12,
+      "seconds": 0.051776958047412336,
+      "variant": "v2-Laurent-r3-200-beam-50-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 51,
+      "seconds": 0.06838837498798966,
+      "variant": "v2-Laurent-r3-200-beam-50-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "primes": 4,
+      "seconds": 0.008849957957863808,
+      "variant": "v2-symbolic-A-CRT-U0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 5,
+      "seconds": 0.006942834006622434,
+      "variant": "v2-moments-forward-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 5,
+      "seconds": 0.0015040830476209521,
+      "variant": "v2-moments-bilinear-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 5,
+      "seconds": 0.005601958022452891,
+      "variant": "v2-moments-fraction-free-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 14,
+      "seconds": 0.012292415951378644,
+      "variant": "v2-moments-forward-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 14,
+      "seconds": 0.005680082947947085,
+      "variant": "v2-moments-bilinear-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 14,
+      "seconds": 0.036666665924713016,
+      "variant": "v2-moments-fraction-free-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 28,
+      "seconds": 0.018038999987766147,
+      "variant": "v2-moments-forward-1:1"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 28,
+      "seconds": 0.011685625067912042,
+      "variant": "v2-moments-bilinear-1:1"
+    },
+    {
+      "exact_match": true,
+      "knot": "3_1",
+      "peak_states": 28,
+      "seconds": 0.09378079092130065,
+      "variant": "v2-moments-fraction-free-1:1"
+    },
+    {
+      "bound": {
+        "X": 4,
+        "total": 5,
+        "y": 3
+      },
+      "exact_match": true,
+      "knot": "3_1",
+      "nodes": 17,
+      "seconds": 0.9180265839677304,
+      "variant": "v2-full-moment-coordinate-reconstruction"
+    },
+    {
+      "knot": "4_1",
+      "seconds": 0.08292762492783368,
+      "variant": "v1-native-color-0"
+    },
+    {
+      "knot": "4_1",
+      "seconds": 0.26996320800390095,
+      "variant": "v1-native-color-1"
+    },
+    {
+      "knot": "4_1",
+      "seconds": 0.5268034159671515,
+      "variant": "v1-native-color-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 61,
+      "seconds": 0.10016133298631757,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 422,
+      "seconds": 0.26660450000781566,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 912,
+      "seconds": 0.5516470840666443,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 30,
+      "seconds": 0.07348808296956122,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 163,
+      "seconds": 0.23113191698212177,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 262,
+      "seconds": 0.467469249968417,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 61,
+      "seconds": 0.03969550004694611,
+      "variant": "v2-Laurent-r3-0-beam-50-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 422,
+      "seconds": 0.06436529196798801,
+      "variant": "v2-Laurent-r3-0-beam-50-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 912,
+      "seconds": 0.12712504202499986,
+      "variant": "v2-Laurent-r3-0-beam-50-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 30,
+      "seconds": 0.05322787503246218,
+      "variant": "v2-Laurent-r3-200-beam-50-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 163,
+      "seconds": 0.07419724995270371,
+      "variant": "v2-Laurent-r3-200-beam-50-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 262,
+      "seconds": 0.11446591699495912,
+      "variant": "v2-Laurent-r3-200-beam-50-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "primes": 2,
+      "seconds": 0.006588625023141503,
+      "variant": "v2-symbolic-A-CRT-U0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 5,
+      "seconds": 0.0018234159797430038,
+      "variant": "v2-moments-forward-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 5,
+      "seconds": 0.00133966701105237,
+      "variant": "v2-moments-bilinear-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 5,
+      "seconds": 0.004685333929955959,
+      "variant": "v2-moments-fraction-free-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 14,
+      "seconds": 0.007774083991535008,
+      "variant": "v2-moments-forward-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 14,
+      "seconds": 0.005354625056497753,
+      "variant": "v2-moments-bilinear-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 14,
+      "seconds": 0.03745233395602554,
+      "variant": "v2-moments-fraction-free-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 28,
+      "seconds": 0.016288875020109117,
+      "variant": "v2-moments-forward-1:1"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 28,
+      "seconds": 0.010556499939411879,
+      "variant": "v2-moments-bilinear-1:1"
+    },
+    {
+      "exact_match": true,
+      "knot": "4_1",
+      "peak_states": 28,
+      "seconds": 0.1022462499095127,
+      "variant": "v2-moments-fraction-free-1:1"
+    },
+    {
+      "bound": {
+        "X": 2,
+        "total": 6,
+        "y": 6
+      },
+      "exact_match": true,
+      "knot": "4_1",
+      "nodes": 18,
+      "seconds": 1.1690157080302015,
+      "variant": "v2-full-moment-coordinate-reconstruction"
+    },
+    {
+      "knot": "5_1",
+      "seconds": 11.260675249970518,
+      "variant": "v1-native-color-0"
+    },
+    {
+      "knot": "5_1",
+      "seconds": 15.699505250086077,
+      "variant": "v1-native-color-1"
+    },
+    {
+      "knot": "5_1",
+      "seconds": 19.387170291971415,
+      "variant": "v1-native-color-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 18585,
+      "seconds": 11.51068129192572,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 18585,
+      "seconds": 17.825342583935708,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 18585,
+      "seconds": 27.266589917009696,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 871,
+      "seconds": 1.6195155839668587,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 886,
+      "seconds": 2.789490290917456,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 3019,
+      "seconds": 5.85660666693002,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 22579,
+      "seconds": 5.579827916924842,
+      "variant": "v2-Laurent-r3-0-beam-50-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 22579,
+      "seconds": 10.17188745806925,
+      "variant": "v2-Laurent-r3-0-beam-50-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 22579,
+      "seconds": 18.881050916970707,
+      "variant": "v2-Laurent-r3-0-beam-50-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 871,
+      "seconds": 0.33862216596025974,
+      "variant": "v2-Laurent-r3-200-beam-50-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 894,
+      "seconds": 0.5284283329965547,
+      "variant": "v2-Laurent-r3-200-beam-50-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 3058,
+      "seconds": 2.0735510839149356,
+      "variant": "v2-Laurent-r3-200-beam-50-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "primes": 13,
+      "seconds": 55.847101084073074,
+      "variant": "v2-symbolic-A-CRT-U0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 42,
+      "seconds": 0.0221470840042457,
+      "variant": "v2-moments-forward-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 40,
+      "seconds": 0.01397816592361778,
+      "variant": "v2-moments-bilinear-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 42,
+      "seconds": 0.08074125007260591,
+      "variant": "v2-moments-fraction-free-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 131,
+      "seconds": 0.15613812499213964,
+      "variant": "v2-moments-forward-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 122,
+      "seconds": 0.07423045893665403,
+      "variant": "v2-moments-bilinear-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 131,
+      "seconds": 3.122601749957539,
+      "variant": "v2-moments-fraction-free-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 294,
+      "seconds": 0.3897852080408484,
+      "variant": "v2-moments-forward-1:1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 276,
+      "seconds": 0.22568404104094952,
+      "variant": "v2-moments-bilinear-1:1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_1",
+      "peak_states": 294,
+      "seconds": 10.682802750030532,
+      "variant": "v2-moments-fraction-free-1:1"
+    },
+    {
+      "bound": {
+        "X": 8,
+        "total": 10,
+        "y": 6
+      },
+      "exact_match": true,
+      "knot": "5_1",
+      "nodes": 53,
+      "seconds": 124.8859030000167,
+      "variant": "v2-full-moment-coordinate-reconstruction"
+    },
+    {
+      "knot": "5_2",
+      "seconds": 0.6384797909995541,
+      "variant": "v1-native-color-0"
+    },
+    {
+      "knot": "5_2",
+      "seconds": 0.990260082995519,
+      "variant": "v1-native-color-1"
+    },
+    {
+      "knot": "5_2",
+      "seconds": 1.036001457949169,
+      "variant": "v1-native-color-2"
+    },
+    {
+      "knot": "5_2",
+      "seconds": 1.6601366669638082,
+      "variant": "v1-native-color-3"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 70,
+      "seconds": 0.6431739579420537,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 70,
+      "seconds": 1.0181977080646902,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 1249,
+      "seconds": 1.6195265419082716,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 1362,
+      "seconds": 2.293543834006414,
+      "variant": "v2-Laurent-r3-0-beam-1000-power-3"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 72,
+      "seconds": 0.31581091706175357,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 140,
+      "seconds": 0.5691931669134647,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 285,
+      "seconds": 0.9511776668950915,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 250,
+      "seconds": 1.4632212499855086,
+      "variant": "v2-Laurent-r3-200-beam-1000-power-3"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 295,
+      "seconds": 0.11458758299704641,
+      "variant": "v2-Laurent-r3-0-beam-50-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 812,
+      "seconds": 0.18384358403272927,
+      "variant": "v2-Laurent-r3-0-beam-50-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 1249,
+      "seconds": 0.3795787080889568,
+      "variant": "v2-Laurent-r3-0-beam-50-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 1362,
+      "seconds": 0.6203142500016838,
+      "variant": "v2-Laurent-r3-0-beam-50-power-3"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 72,
+      "seconds": 0.10455099993851036,
+      "variant": "v2-Laurent-r3-200-beam-50-power-0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 586,
+      "seconds": 0.17175770900212228,
+      "variant": "v2-Laurent-r3-200-beam-50-power-1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 848,
+      "seconds": 0.24650208302773535,
+      "variant": "v2-Laurent-r3-200-beam-50-power-2"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 1351,
+      "seconds": 0.5808833749033511,
+      "variant": "v2-Laurent-r3-200-beam-50-power-3"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "primes": 4,
+      "seconds": 0.04682450008112937,
+      "variant": "v2-symbolic-A-CRT-U0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 5,
+      "seconds": 0.0023871249286457896,
+      "variant": "v2-moments-forward-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 5,
+      "seconds": 0.0017634580144658685,
+      "variant": "v2-moments-bilinear-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 5,
+      "seconds": 0.006873875041492283,
+      "variant": "v2-moments-fraction-free-0:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 14,
+      "seconds": 0.01273975009098649,
+      "variant": "v2-moments-forward-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 14,
+      "seconds": 0.0076702500227838755,
+      "variant": "v2-moments-bilinear-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 14,
+      "seconds": 0.0776889999397099,
+      "variant": "v2-moments-fraction-free-1:0"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 28,
+      "seconds": 0.02762416598852724,
+      "variant": "v2-moments-forward-1:1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 28,
+      "seconds": 0.015678249998018146,
+      "variant": "v2-moments-bilinear-1:1"
+    },
+    {
+      "exact_match": true,
+      "knot": "5_2",
+      "peak_states": 28,
+      "seconds": 0.24242408305872232,
+      "variant": "v2-moments-fraction-free-1:1"
+    },
+    {
+      "bound": {
+        "X": 4,
+        "total": 11,
+        "y": 9
+      },
+      "exact_match": true,
+      "knot": "5_2",
+      "nodes": 47,
+      "seconds": 8.445541916997172,
+      "variant": "v2-full-moment-coordinate-reconstruction"
+    }
+  ],
+  "task": "35676acdfca283144f1d36391f047bba185712033cbc9aebffeb612e92a1e038"
+}

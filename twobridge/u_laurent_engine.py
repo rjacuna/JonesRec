@@ -14,7 +14,7 @@ from skein_store import Store, digest
 from annihilation_checks import implementation_manifest, preserve_sources
 from figure_eight_fused_residual import diagram_record
 
-VERSION = 'u-laurent-v2.0.0-rc1'
+VERSION = 'u-laurent-v2.0.0'
 PAIRS = ((-1, ((0, 1), (2, 3))), (1, ((0, 3), (1, 2))))
 
 

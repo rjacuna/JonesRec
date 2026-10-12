@@ -2787,3 +2787,78 @@ indices with the exact exceptional-index computation and longer independent
 residual-prefix check above. Preserve immutable task/checkpoint history and
 source binding when making that change. This entry authorizes no restart of
 6_3 work; all 6_3 computations remain stopped at the user's instruction.
+
+
+### 2026-10-12: U optimization baseline and release candidate
+
+Frozen the original evaluator as Git tag u-evaluator-v1.0.0, commit dc7541b2,
+with a complete 243-file local Python snapshot under
+out/skein_sources/u-evaluator-v1.0.0 and tracked manifest
+aj/data/u_evaluator_baseline_v1.json. All original checkpoints remain intact.
+The 8_11 U0 attempt is stopped at its state guard, layer 54, 124350 states.
+No 6_3 work was resumed. The earlier 8_11 algebraic workers remain active.
+
+Candidate commit 41c2cdae, tag u-evaluator-v2.0.0-rc1, adds separate modules:
+u_laurent_engine (durable exact Laurent arithmetic and checked legacy frontier
+migration), u_laurent_crt (symbolic-A modular contraction with a cancellation-free
+integer height bound), u_moment_engine (shared two/four-object moments,
+pivotal two-sided contraction, optional fraction-free layer arithmetic),
+u_support (exact cut witnesses and triangular admissible interpolation),
+u_optimized_pipeline (coordinate reconstruction and independent slide adapter),
+and benchmark_u_versions. The original evaluator is unchanged.
+
+The sign of the original xy writhe was checked against the existing first-jet
+derivative/6 for all four small knots; it is opposite det(over,under) in our
+bracket convention. Moment framing transports the actual diagram's writhe;
+no knot-specific -9 constant is copied. Exact tests pass for 3_1,4_1,5_1,5_2:
+full U0 equality, peripheral/slide pairings at three admissible symbolic nodes,
+all three moment methods, two-object F inverses, support bounds, triangular
+interpolation, rejected non-Laurent migration, interruption/resumption, and
+deterministic CRT reconstruction. Log: out/test_u_optimization_v2.log.
+
+Fresh full-column benchmarks and full moment-coordinate reconstruction are
+running in out/benchmark_u_versions_v2.log. Early development attempts were
+interrupted while sources were being finalized; their logs and immutable
+measurements are retained and are not release evidence. Only the final frozen
+candidate benchmark receipt is to authorize promotion. Arithmetic-only and
+fraction-free methods must not be promoted solely on theoretical appeal;
+compare exact outputs and total timings against v1. Cut search is currently
+an exact-witness search over simple rational cuts, not globally shortest
+planar-dual paths. H-guided invariant-space compression remains research.
+
+
+### 2026-10-12: promote U evaluator v2 after exact four-knot benchmarks
+
+Promotion receipt: aj/data/u_evaluator_release_v2.json; full fresh benchmark
+receipt: aj/data/U_versions_benchmark_33a9abfb3aa64e0b.json. Both all-column
+Laurent comparisons and full shared-moment coordinate reconstructions pass
+for 3_1,4_1,5_1,5_2. The final release also passes full independent slide
+reduction against the four existing trace inputs (not merely selected
+pairings); release check outputs and hashes are retained in the receipt.
+
+Total times for all required colored U columns, original -> promoted:
+3_1: 1.076 -> 0.120 seconds (8.95x).
+4_1: 0.880 -> 0.242 seconds (3.64x).
+5_1: 46.347 -> 2.941 seconds (15.76x).
+5_2: 4.325 -> 1.104 seconds (3.92x).
+These are fresh single-process measurements under concurrent workstation
+load, not universal runtime predictions. The promoted combination is exact
+integer Laurent arithmetic + 200 R3 search steps + beam width 50. Arithmetic
+alone was not generally faster once geometry/order construction was counted.
+
+Shared moment reconstruction is correct but takes 0.918,1.169,124.886,8.446
+seconds respectively for these four knots; keep it optional rather than
+claiming a uniform speedup. Fraction-free moment arithmetic also remains
+optional because it is slower at measured labels. Symbolic-A CRT is tested
+with an explicit coefficient bound, not acceptance by Wang guessing alone.
+The new exact planar-arrangement dual cut implementation finds the same
+bounds as the cheaper rational-cut witnesses on these inputs, so it is not
+selected by default. H-guided quotients and a compact rational-tangle
+peripheral presentation remain unproved research proposals, not implemented
+optimizations. The existing 6_3 runner was never started.
+
+Frozen full v2 Python sources are under out/skein_sources/u-evaluator-v2.0.0.
+The original 8_11 U0 frontier remains at layer54/124350states. The promoted
+R3/order attempt uses a new task because a changed diagram or order cannot
+reuse that intermediate connectivity frontier. Exact conversion into a
+Laurent task with unchanged diagram/order is separately implemented/tested.

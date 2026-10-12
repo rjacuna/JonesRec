@@ -15,7 +15,7 @@ from u_laurent_crt import reconstruct as crt
 from u_moment_engine import compile_curve, evaluate as moments, colors
 from u_support import support_witness, bounds, nodes, interpolate, writhe
 
-VERSION = 'u-inputs-v2.0.0-rc1'
+VERSION = 'u-inputs-v2.0.0'
 
 
 def curve_for(p, b, name):
@@ -86,7 +86,8 @@ def moment_columns(points, maximum, store=None, max_states=100000,
     return polynomials, dependencies, bound
 
 
-def fused_trace(p, b, store, max_states=100000, backend='moments', method='bilinear'):
+def fused_trace(p, b, store, max_states=100000, backend='moments', method='bilinear',
+                r3=200, beam=50):
     from quantum_longitude import K, t, x, Y, y, SlideReducer
     from fusion_tangle import KL
     from u_laurent_engine import F
@@ -103,6 +104,7 @@ def fused_trace(p, b, store, max_states=100000, backend='moments', method='bilin
                 return answer
         else:
             polynomials, tasks = laurent_columns(points, maximum, store, max_states,
+                                                 r3=r3, beam=beam,
                                                  modular=backend == 'laurent-crt', progress=True)
             def convert(value):
                 answer = Y(0)

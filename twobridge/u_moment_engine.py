@@ -15,7 +15,7 @@ from annihilation_checks import implementation_manifest, preserve_sources
 from le_geometry import as_curve
 from u_support import writhe
 
-VERSION = 'u-moments-v2.0.0-rc1'
+VERSION = 'u-moments-v2.0.0'
 
 
 def loop(colors, vector, p, length, weight):
