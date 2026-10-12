@@ -86,7 +86,7 @@ def run(path,prime=None):
                     common=lcm([c.denominator() for c in relation]);relation=[K(c*common) for c in relation]
                     assert sum((c*g*vector(K,p) for c,g,p in zip(relation,scales,rows)),vector(K,n))==0
                     break
-            new=current.apply_map(lambda c:B(shift(c)))*Tp
+            new=vector(K,[shift(c) for c in current])*Tp
             current,g=normalize(vector(K,new));scale=shift(scale)*g/denominator
         else:raise ArithmeticError('finite state rank dependence was not found')
     P=[K(0)]*(len(relation)+len(H)-1)
