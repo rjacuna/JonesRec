@@ -1,0 +1,118 @@
+{
+  "schema": "true-colored-order-test-v1",
+  "checks": [
+    {
+      "kind": "channel counts versus existing fusion basis",
+      "passed": true
+    },
+    {
+      "knot": "3_1",
+      "colors": [
+        1,
+        2
+      ],
+      "winding_weight": 0,
+      "exact_match_v2": true,
+      "v2_seconds": 0.15155266702640802,
+      "candidate_seconds": 0.1214216670487076,
+      "v2_stats": {
+        "original_crossings": 42,
+        "fusion_vertices": 40,
+        "maximum_color": 2,
+        "peak_states": 388,
+        "global_fusion_tree": false,
+        "cable_crossings_generated": false
+      },
+      "candidate_stats": {
+        "original_crossings": 42,
+        "fusion_vertices": 40,
+        "maximum_color": 2,
+        "peak_states": 176,
+        "global_fusion_tree": false,
+        "cable_crossings_generated": false
+      }
+    },
+    {
+      "knot": "3_1",
+      "colors": [
+        1,
+        2
+      ],
+      "winding_weight": 1,
+      "exact_match_v2": true,
+      "v2_seconds": 0.15155266702640802,
+      "candidate_seconds": 0.1610862499801442,
+      "v2_stats": {
+        "original_crossings": 42,
+        "fusion_vertices": 40,
+        "maximum_color": 2,
+        "peak_states": 388,
+        "global_fusion_tree": false,
+        "cable_crossings_generated": false
+      },
+      "candidate_stats": {
+        "original_crossings": 42,
+        "fusion_vertices": 40,
+        "maximum_color": 2,
+        "peak_states": 442,
+        "global_fusion_tree": false,
+        "cable_crossings_generated": false
+      }
+    },
+    {
+      "knot": "4_1",
+      "colors": [
+        1,
+        2
+      ],
+      "winding_weight": 0,
+      "exact_match_v2": true,
+      "v2_seconds": 0.34315808303654194,
+      "candidate_seconds": 0.34389983292203397,
+      "v2_stats": {
+        "original_crossings": 26,
+        "fusion_vertices": 25,
+        "maximum_color": 2,
+        "peak_states": 1214,
+        "global_fusion_tree": false,
+        "cable_crossings_generated": false
+      },
+      "candidate_stats": {
+        "original_crossings": 26,
+        "fusion_vertices": 25,
+        "maximum_color": 2,
+        "peak_states": 1355,
+        "global_fusion_tree": false,
+        "cable_crossings_generated": false
+      }
+    },
+    {
+      "knot": "4_1",
+      "colors": [
+        1,
+        2
+      ],
+      "winding_weight": 1,
+      "exact_match_v2": true,
+      "v2_seconds": 0.34315808303654194,
+      "candidate_seconds": 0.442698041908443,
+      "v2_stats": {
+        "original_crossings": 26,
+        "fusion_vertices": 25,
+        "maximum_color": 2,
+        "peak_states": 1214,
+        "global_fusion_tree": false,
+        "cable_crossings_generated": false
+      },
+      "candidate_stats": {
+        "original_crossings": 26,
+        "fusion_vertices": 25,
+        "maximum_color": 2,
+        "peak_states": 1548,
+        "global_fusion_tree": false,
+        "cable_crossings_generated": false
+      }
+    }
+  ],
+  "source_sha256": "188f3a83655ce2641ec79637eb46fe5c6651caa68d7268d61cd9601cd400549d"
+}

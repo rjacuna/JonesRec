@@ -1,0 +1,81 @@
+{
+  "artifacts": [
+    {
+      "original_path": "out/u_research/weighted_ordering/REPORT.md",
+      "path": "aj/data/u_research_20261012/weighted_ordering/REPORT.md",
+      "sha256": "5446c1239abf14b70eab6adf484d48538a77ddf7393547d8fbd5ea24e985732f"
+    },
+    {
+      "original_path": "out/u_research/weighted_ordering/benchmark_8b313ebec7fe3cbe.json",
+      "path": "aj/data/u_research_20261012/weighted_ordering/benchmark_8b313ebec7fe3cbe.json",
+      "sha256": "6a2367880459746d64f6101960aa93a9ddd31d0f444edacbc582b8c981af4425"
+    },
+    {
+      "original_path": "out/u_research/weighted_ordering/colored_4daf3c2facbbe919.json",
+      "path": "aj/data/u_research_20261012/weighted_ordering/colored_4daf3c2facbbe919.json",
+      "sha256": "f64fdac09eed55aabfffe947198d78572aade41fdfbf32e561e9d3a3fcefbf12"
+    },
+    {
+      "original_path": "out/u_research/symbolic_moment_crt/README.md",
+      "path": "aj/data/u_research_20261012/symbolic_moment_crt/README.md",
+      "sha256": "8a3197ea3051a6d2c319c24216c858aa86e9ffc5a259176e038e6101b8453890"
+    },
+    {
+      "original_path": "out/u_research/symbolic_moment_crt/summary_95a32bac62fdcb70.json",
+      "path": "aj/data/u_research_20261012/symbolic_moment_crt/summary_95a32bac62fdcb70.json",
+      "sha256": "95a32bac62fdcb7095e19f8f7dd69cdb6f002aa14d99db2f3c2cf1f5ba6ff2a8"
+    },
+    {
+      "original_path": "out/u_research/symbolic_moment_crt/receipt_da775e0ac23a07a1.json",
+      "path": "aj/data/u_research_20261012/symbolic_moment_crt/receipt_da775e0ac23a07a1.json",
+      "sha256": "da775e0ac23a07a1990687acfcbc477fe7bf3b9dce392c9b9f86110975860dd6"
+    },
+    {
+      "original_path": "out/u_research/symbolic_moment_crt/integral_receipt_762f36e2198e4700.json",
+      "path": "aj/data/u_research_20261012/symbolic_moment_crt/integral_receipt_762f36e2198e4700.json",
+      "sha256": "762f36e2198e470055833dcf95d641b6d83f631005b656145a72465b32ef0445"
+    },
+    {
+      "original_path": "out/u_research/compact_tangle/RESULTS.md",
+      "path": "aj/data/u_research_20261012/compact_tangle/RESULTS.md",
+      "sha256": "e24e110f23545555f4938b9b1716d7f37632b7ea00d22d38b43cf13e6e5e1520"
+    },
+    {
+      "original_path": "out/u_research/compact_tangle/PROOF_AND_LIMITS.md",
+      "path": "aj/data/u_research_20261012/compact_tangle/PROOF_AND_LIMITS.md",
+      "sha256": "61dc96e1be7b3ba23dce3d51216c0dca36c3626fc5d4284a6153e4b7bb609fe6"
+    },
+    {
+      "original_path": "out/u_research/compact_tangle/regression_receipt.json",
+      "path": "aj/data/u_research_20261012/compact_tangle/regression_receipt.json",
+      "sha256": "2abe86ca65278d4ccc9463e1789e48d03b7c11d600e3618c85470a8378463d7d"
+    },
+    {
+      "original_path": "out/u_research/compact_tangle/triangle_regression_receipt.json",
+      "path": "aj/data/u_research_20261012/compact_tangle/triangle_regression_receipt.json",
+      "sha256": "177ea6c0d7602a4adbee5eb47d29fedd61f59478d268e1a1256b867e97d574fe"
+    },
+    {
+      "original_path": "out/u_research/compact_tangle/geometry_811_receipt.json",
+      "path": "aj/data/u_research_20261012/compact_tangle/geometry_811_receipt.json",
+      "sha256": "4316c0b7483e6a6e0a4735e0cb2e7ce141c84759ce65e31cd30442b4f66d511e"
+    },
+    {
+      "original_path": "out/u_research/compact_tangle/source_binding.json",
+      "path": "aj/data/u_research_20261012/compact_tangle/source_binding.json",
+      "sha256": "2598f94b566730ace5ffcf98b91e78e987334d3eadf4808397e1c6f7de79d75c"
+    },
+    {
+      "original_path": "out/u_research/h_guided/ARGUMENT.md",
+      "path": "aj/data/u_research_20261012/h_guided/ARGUMENT.md",
+      "sha256": "dc570b089e2e100bd497c12cc7d68d5127a56e80f12ab97736f4e65eeb283333"
+    },
+    {
+      "original_path": "out/u_research/h_guided/observer_7ded11e5e3144ecb.json",
+      "path": "aj/data/u_research_20261012/h_guided/observer_7ded11e5e3144ecb.json",
+      "sha256": "7ded11e5e3144ecb0edff393528948438377c5d9394588c35ab13e974c5d761e"
+    }
+  ],
+  "baseline": "u-evaluator-v2.0.0",
+  "production_promotion": false
+}

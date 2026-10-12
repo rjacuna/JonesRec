@@ -2864,3 +2864,79 @@ reuse that intermediate connectivity frontier. Exact conversion into a
 Laurent task with unchanged diagram/order is separately implemented/tested.
 
 Promoted 8_11 full-trace attempt launched 20261012T082254Z UTC, wrapper PID 34010. Log: out/U_v2_811_20261012T082254Z.log. It resumes all versioned Laurent columns/slides and invokes the existing certificate pipeline only after a complete calibrated trace is available. Original algebraic workers and v1 checkpoints are preserved.
+
+
+### 2026-10-12: four isolated U optimization investigations completed
+
+Decision: retain u-evaluator-v2.0.0 (Laurent, R3=200, beam=50). None of
+these experiments justifies a default change or resolves the 8_11 state
+explosion. Three specialist agents plus root investigated four topics in
+parallel, with separate files/stores and no production-source changes.
+Reports and exact receipts are now preserved in Git under
+aj/data/u_research_20261012/; manifest.json records original locations and
+SHA-256 hashes. Original prototypes and append-only stores remain under
+out/u_research/. The archived reports retain their original path references;
+use manifest.json to locate the corresponding archived receipts.
+
+1. Weighted fusion ordering: full U and complete core/slide comparisons
+   pass for 3_1,4_1,5_1,5_2; checkpoint guard/resume/idempotence also pass.
+   Fresh total U seconds (v2 -> incremental candidate): 0.124->0.125,
+   0.259->0.286, 3.149->3.203, 1.167->1.200. Plain channel weighting raises
+   the 4_1 peak from 262 to 958 states; winding weighting raises 5_1 from
+   3058 to 10229 and 5_2 from 1351 to 3877. One mixed-color trefoil case
+   improves but figure-eight regresses. Finite contraction reassociation is
+   valid; arbitrary Morse-event permutation is not. No default promotion.
+
+2. Symbolic-A CRT moments: both routes work on the tested exact outputs.
+   Rational coefficient CRT/Wang generates candidates, accepted only after
+   exact QQ(A) moment replay; full U and actual required left/right slides
+   match all four knots. A second route reconstructs final integral Laurent
+   coordinates with smoothing/Chebyshev height H and modulus M>2H, without
+   QQ moment replay. It matches every required U column. Complete wall
+   seconds (v2 -> deterministic modular): 3_1 0.113443->2.924531 (2 primes),
+   4_1 0.224637->8.445770 (4), 5_1 2.941967->1352.190891 (10),
+   5_2 1.138125->103.838449 (6). Conservative bounds and support-node
+   contractions dominate. CRT does not reduce connectivity growth. Prime
+   validation, cache/parent restoration on exceptions, durable idempotent
+   fibers and exceptional-prime recording were tested. Generic validity
+   still rests on the geometric identification, support and height lemmas;
+   finite regressions alone do not prove those lemmas.
+
+3. Compact peripheral geometry: certified projection selection and
+   replayable relative PL triangle deletions preserve punctures, explicit
+   cores and transported framing. Full U/core/independent-slide comparisons
+   pass all four knots. Triangle tests keep x,xp independent; moment
+   reconstruction uses xp=x. All 12 movies replay and mutated vertices are
+   rejected. Selected projections reduce moment times, but even excluding
+   search overhead Laurent v2 is faster. Triangle search plus evaluation
+   also loses to v2. Bounded geometry-only 8_11 trial: vertices 215->190;
+   changing original shear 10 to -5 reduces events 486->251, width stays24.
+   Triangle simplification at shear -5 gives269 events, also width24. No
+   contraction was restarted. A compact four-plat replacement is still
+   missing a relative marked ribbon isotopy carrying both punctures,
+   longitude, core and slide closures; ordinary knot/Jones equivalence
+   does not provide it.
+
+4. H-guided compression: exact lazy column closure is a valid sufficient
+   restriction criterion for the specified dual Newton equations. Start
+   at coordinate0, query each required U column, and add its nonzero target
+   coordinates. A closed subset restricts every coefficient of U^T and
+   retains the projected actual initial state; forward uniqueness gives
+   all-index agreement. On all four cached diagnostic matrices this closure
+   is the FULL basis (ranks2,3,3,4), so this criterion saves no U columns.
+   Defined modular probes give residual-orbit rank lower bounds7,8,15,14,
+   matching the orders of existing exact residual relations. The probes
+   alone are not exact recurrence certificates. Prefix comparisons pass.
+   These measurements use already computed matrices and do not constitute
+   pre-U compression. A weighted-moment oracle can combine core weights
+   before contraction, but a sufficient H-specific family closed under
+   semilinear update and respecting actual initial state is not yet known.
+   Deriving it from the unavailable full U would be circular.
+
+All research workers finished. No 6_3 computation was restarted. The promoted
+8_11 v2 U attempt had stopped at its Laurent state guard with frontier saved;
+these investigations did not restart it. Original algebraic workers were
+left untouched (their later status must be checked rather than inferred).
+Retain negative benchmark results: do not retry these proposals as presumed
+speedups without a concrete change addressing width, support-node cost,
+proved height bounds, or independently specified H-guided observations.

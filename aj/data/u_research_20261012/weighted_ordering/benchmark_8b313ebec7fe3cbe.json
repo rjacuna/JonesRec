@@ -1,0 +1,1891 @@
+{
+  "design": {
+    "schema": "weighted-order-benchmark-fast-v2",
+    "source": {
+      "/Users/drakezhard/Projects/JonesRec/out/u_research/weighted_ordering/benchmark.py": "7c060994b7dac3e5bc75b5e76e5a29a012ed0cd084e1a9d8e4243ec3c3eb4afa",
+      "/Users/drakezhard/Projects/JonesRec/out/u_research/weighted_ordering/weighted_order.py": "b24ca01c94dc917c1c88b992e0d28e556c5de606bb50b765fa79e9c8a8a14b69",
+      "/Users/drakezhard/Projects/JonesRec/out/u_research/weighted_ordering/weighted_order_fast.py": "188f3a83655ce2641ec79637eb46fe5c6651caa68d7268d61cd9601cd400549d",
+      "/Users/drakezhard/Projects/JonesRec/out/u_research/weighted_ordering/benchmark_fast.py": "6b998b6684f86111931a785aac290b2f9f59d0a4c23f282b2ff24eb590549750"
+    },
+    "baseline": "u-evaluator-v2.0.0",
+    "fresh": true,
+    "r3": 200,
+    "beam": 50,
+    "max_states": 30000,
+    "attempt_ns": 1791795263047897000,
+    "cache": "same process warm local-rule/module caches; no result/frontier reuse in timings",
+    "load": [
+      5.63330078125,
+      4.490234375,
+      3.83251953125
+    ]
+  },
+  "task": "5eafb866375a9666c46cf3a29f1a5fe6781664d62a8deda5d44e97593372385b",
+  "rows": [
+    {
+      "knot": "3_1",
+      "variant": "v2",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.053925582906231284,
+      "compile_seconds": 0.05350870790425688,
+      "stats": {
+        "peak_states": 12,
+        "final_terms": 26,
+        "layers": 10,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "d18a3d0ffa58d4063eca00dc381c977253cf61cd62a614fd7dfd972c8b80baf3",
+      "order_sha256": "eb626270ed7e797cc2f4df26c5073ecdc4ef3ec1183b5ed1b1e7551c1657cf1d",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "3_1",
+      "variant": "v2",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.07012608298100531,
+      "compile_seconds": 0.06740933295805007,
+      "stats": {
+        "peak_states": 51,
+        "final_terms": 62,
+        "layers": 18,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "47ca1fbff8b5d638519e6f20ce9fc3aef7b07197ae90c81707992b7f751721c7",
+      "order_sha256": "a4f38b8a7ed673720bce755561fea81b1be3b887c4462d3da79ee6a6a1edc6fb",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "3_1",
+      "variant": "fusion-fast",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.05503520800266415,
+      "compile_seconds": 0.05467850004788488,
+      "stats": {
+        "peak_states": 12,
+        "final_terms": 26,
+        "layers": 10,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "d18a3d0ffa58d4063eca00dc381c977253cf61cd62a614fd7dfd972c8b80baf3",
+      "order_sha256": "eb626270ed7e797cc2f4df26c5073ecdc4ef3ec1183b5ed1b1e7551c1657cf1d",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "3_1",
+      "variant": "fusion-fast",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.07038245897274464,
+      "compile_seconds": 0.06811754195950925,
+      "stats": {
+        "peak_states": 51,
+        "final_terms": 62,
+        "layers": 18,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "47ca1fbff8b5d638519e6f20ce9fc3aef7b07197ae90c81707992b7f751721c7",
+      "order_sha256": "a4f38b8a7ed673720bce755561fea81b1be3b887c4462d3da79ee6a6a1edc6fb",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "3_1",
+      "variant": "fusion-winding-fast",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.05210266599897295,
+      "compile_seconds": 0.051810915931127965,
+      "stats": {
+        "peak_states": 6,
+        "final_terms": 26,
+        "layers": 10,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "d18a3d0ffa58d4063eca00dc381c977253cf61cd62a614fd7dfd972c8b80baf3",
+      "order_sha256": "190f771c1191364147f1a77e1d514d822e7deb8ee6334f999b543f29108e5fd2",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "3_1",
+      "variant": "fusion-winding-fast",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.07027762499637902,
+      "compile_seconds": 0.06759670900646597,
+      "stats": {
+        "peak_states": 64,
+        "final_terms": 62,
+        "layers": 18,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "47ca1fbff8b5d638519e6f20ce9fc3aef7b07197ae90c81707992b7f751721c7",
+      "order_sha256": "165e4ab094f9ed7cba1ec54223c8e5585bc350fef691c38b7c65295d837d5564",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "4_1",
+      "variant": "v2",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.057016124948859215,
+      "compile_seconds": 0.0559359589824453,
+      "stats": {
+        "peak_states": 30,
+        "final_terms": 43,
+        "layers": 13,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "5e1b6476fdf645770f2d68791a14d97cca0b30e0d4827e94990a645c6b04a54c",
+      "order_sha256": "b430fb35595ceb16cd62b5a622ded759b958e0ee617aae914a88bf3596d6f1ff",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "4_1",
+      "variant": "v2",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.07954429206438363,
+      "compile_seconds": 0.07227833301294595,
+      "stats": {
+        "peak_states": 163,
+        "final_terms": 63,
+        "layers": 23,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "0732aa666831c44796f4e3d003ecccb5ff418137dda8627ca1a74eab25b72aad",
+      "order_sha256": "30629e1e2fda344396d569b1046c606975a81420d31f8a9e13f49d26fdcdabf5",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "4_1",
+      "variant": "v2",
+      "power": 2,
+      "scope": "full U columns",
+      "seconds": 0.12260112504009157,
+      "compile_seconds": 0.10468370805028826,
+      "stats": {
+        "peak_states": 262,
+        "final_terms": 125,
+        "layers": 31,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "5ed799860b0a8c296bb5d17d67ef585ad9020401e3a4ac17564ca90fc211572b",
+      "order_sha256": "44f1c1aec1d30d846db98faae7716fc55b570f0962f3699dffa4931592acf42d",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "4_1",
+      "variant": "fusion-fast",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.056223749998025596,
+      "compile_seconds": 0.05510312505066395,
+      "stats": {
+        "peak_states": 30,
+        "final_terms": 43,
+        "layers": 13,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "5e1b6476fdf645770f2d68791a14d97cca0b30e0d4827e94990a645c6b04a54c",
+      "order_sha256": "b430fb35595ceb16cd62b5a622ded759b958e0ee617aae914a88bf3596d6f1ff",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "4_1",
+      "variant": "fusion-fast",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.07777437497861683,
+      "compile_seconds": 0.07058195897843689,
+      "stats": {
+        "peak_states": 163,
+        "final_terms": 63,
+        "layers": 23,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "0732aa666831c44796f4e3d003ecccb5ff418137dda8627ca1a74eab25b72aad",
+      "order_sha256": "30629e1e2fda344396d569b1046c606975a81420d31f8a9e13f49d26fdcdabf5",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "4_1",
+      "variant": "fusion-fast",
+      "power": 2,
+      "scope": "full U columns",
+      "seconds": 0.15239029203075916,
+      "compile_seconds": 0.09236683300696313,
+      "stats": {
+        "peak_states": 958,
+        "final_terms": 125,
+        "layers": 31,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "5ed799860b0a8c296bb5d17d67ef585ad9020401e3a4ac17564ca90fc211572b",
+      "order_sha256": "7af7f82ca08d56720fdb4e7e86685a356ab92d52b2a0c23008a7ec3281d4be7f",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "4_1",
+      "variant": "fusion-winding-fast",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.05541645805351436,
+      "compile_seconds": 0.05439883307553828,
+      "stats": {
+        "peak_states": 36,
+        "final_terms": 43,
+        "layers": 13,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "5e1b6476fdf645770f2d68791a14d97cca0b30e0d4827e94990a645c6b04a54c",
+      "order_sha256": "194d2322cc2e4cfce30cde91d403e4c55206031a3b45f2e47a6d68708d4524bc",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "4_1",
+      "variant": "fusion-winding-fast",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.08074999996460974,
+      "compile_seconds": 0.07057724997866899,
+      "stats": {
+        "peak_states": 191,
+        "final_terms": 63,
+        "layers": 23,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "0732aa666831c44796f4e3d003ecccb5ff418137dda8627ca1a74eab25b72aad",
+      "order_sha256": "f8fc8333b0120ce1dccb6cc1fed17d81d178ecdd4eb3504616b1943a47be9be9",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "4_1",
+      "variant": "fusion-winding-fast",
+      "power": 2,
+      "scope": "full U columns",
+      "seconds": 0.11240679200273007,
+      "compile_seconds": 0.09326366696041077,
+      "stats": {
+        "peak_states": 262,
+        "final_terms": 125,
+        "layers": 31,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "5ed799860b0a8c296bb5d17d67ef585ad9020401e3a4ac17564ca90fc211572b",
+      "order_sha256": "94abcc6f6095e912662cb57633dc5efb4636e6654635915bc4d4bfefd6b816c4",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_1",
+      "variant": "v2",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.35777350002899766,
+      "compile_seconds": 0.2383619169704616,
+      "stats": {
+        "peak_states": 871,
+        "final_terms": 295,
+        "layers": 56,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "7e09c0fd5fdf9ee5149284c34ed30c4e5ee9f8e419563a405ac69c8a5f8096b9",
+      "order_sha256": "5a7c69c1a05ce1b7848f6a0e3dcc66c58cc162aabfaf8dc090a863e03654e9ad",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_1",
+      "variant": "v2",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.5617284580366686,
+      "compile_seconds": 0.3118398750666529,
+      "stats": {
+        "peak_states": 894,
+        "final_terms": 600,
+        "layers": 70,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "7ea5e920ec5fd091611780d7f44e06217ab8a928845e17a742e6a389c03598de",
+      "order_sha256": "d2883ba5820b30764fb99cbf19d99a58f130cd2cacaea113302eb52e7c936db5",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_1",
+      "variant": "v2",
+      "power": 2,
+      "scope": "full U columns",
+      "seconds": 2.2296420000493526,
+      "compile_seconds": 0.4380674579879269,
+      "stats": {
+        "peak_states": 3058,
+        "final_terms": 1169,
+        "layers": 92,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "47f36ea27e6422495eb1a0480d406a39ba606c50db942dfe54d8cf8093c9eb48",
+      "order_sha256": "849567ede60fc38baff7ad64140e1003a2f6f258da0badd653fcfb20491d50e8",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_1",
+      "variant": "fusion-fast",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.37843691604211926,
+      "compile_seconds": 0.25002487504389137,
+      "stats": {
+        "peak_states": 871,
+        "final_terms": 295,
+        "layers": 56,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "7e09c0fd5fdf9ee5149284c34ed30c4e5ee9f8e419563a405ac69c8a5f8096b9",
+      "order_sha256": "5a7c69c1a05ce1b7848f6a0e3dcc66c58cc162aabfaf8dc090a863e03654e9ad",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_1",
+      "variant": "fusion-fast",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.5977940000593662,
+      "compile_seconds": 0.32614404102787375,
+      "stats": {
+        "peak_states": 894,
+        "final_terms": 600,
+        "layers": 70,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "7ea5e920ec5fd091611780d7f44e06217ab8a928845e17a742e6a389c03598de",
+      "order_sha256": "8de0e784acfda507281b7f70e6e0707fb2723b2899f8c6073e4346ef211009c4",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_1",
+      "variant": "fusion-fast",
+      "power": 2,
+      "scope": "full U columns",
+      "seconds": 2.226411542040296,
+      "compile_seconds": 0.4614307919982821,
+      "stats": {
+        "peak_states": 3058,
+        "final_terms": 1169,
+        "layers": 92,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "47f36ea27e6422495eb1a0480d406a39ba606c50db942dfe54d8cf8093c9eb48",
+      "order_sha256": "849567ede60fc38baff7ad64140e1003a2f6f258da0badd653fcfb20491d50e8",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_1",
+      "variant": "fusion-winding-fast",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.30577666696626693,
+      "compile_seconds": 0.25209529197309166,
+      "stats": {
+        "peak_states": 244,
+        "final_terms": 295,
+        "layers": 56,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "7e09c0fd5fdf9ee5149284c34ed30c4e5ee9f8e419563a405ac69c8a5f8096b9",
+      "order_sha256": "62bf372fc3461ecc25d9965347f1b918b5078ff49cb940ab1979d6f3f12e048a",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_1",
+      "variant": "fusion-winding-fast",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.5797149589052424,
+      "compile_seconds": 0.31926170899532735,
+      "stats": {
+        "peak_states": 884,
+        "final_terms": 600,
+        "layers": 70,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "7ea5e920ec5fd091611780d7f44e06217ab8a928845e17a742e6a389c03598de",
+      "order_sha256": "774307f0545dbc80c14395622d1ada448188e3fcdd5122881a9ebc00fa33c42a",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_1",
+      "variant": "fusion-winding-fast",
+      "power": 2,
+      "scope": "full U columns",
+      "seconds": 2.6754822079092264,
+      "compile_seconds": 0.46586087497416884,
+      "stats": {
+        "peak_states": 10229,
+        "final_terms": 1169,
+        "layers": 92,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "47f36ea27e6422495eb1a0480d406a39ba606c50db942dfe54d8cf8093c9eb48",
+      "order_sha256": "1013b66a94143ea57bca79381b600a01eade5c736b1d77559f51df0f5037db1c",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "v2",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.1088592919986695,
+      "compile_seconds": 0.10371266701258719,
+      "stats": {
+        "peak_states": 72,
+        "final_terms": 166,
+        "layers": 26,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "acfa12f5dae9fe4b1ce3e6f0382476a8cd111f1904ece402ed7cf00701d16114",
+      "order_sha256": "745e1b328cde53335bd04900676fda8684bb2281380d1074a60ab0eb84558be2",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "v2",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.19324420799966902,
+      "compile_seconds": 0.1349941249936819,
+      "stats": {
+        "peak_states": 586,
+        "final_terms": 230,
+        "layers": 34,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "16c397db52267c170b5997d44a2b7f3d7346c3c1892b1295246f04fed822d04c",
+      "order_sha256": "e3fe3da49190d431ab16855bc96a19a0d0b499143482dad1e74f6c46ee249b63",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "v2",
+      "power": 2,
+      "scope": "full U columns",
+      "seconds": 0.2551683329511434,
+      "compile_seconds": 0.15029054100159556,
+      "stats": {
+        "peak_states": 848,
+        "final_terms": 383,
+        "layers": 42,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "e643d5b6e8db0912f34fd7c029e6ae3890f5fcfa6efae24160dbfb05b05a7647",
+      "order_sha256": "831b6a1a31ff06791fb22eee6e654405a95b89d90d0625f03b4e8ab55e7dbcf0",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "v2",
+      "power": 3,
+      "scope": "full U columns",
+      "seconds": 0.6093962920131162,
+      "compile_seconds": 0.19773420901037753,
+      "stats": {
+        "peak_states": 1351,
+        "final_terms": 512,
+        "layers": 52,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "2650fce4e9892054f79481b83c2e66d6e7378dd127a1f3ac97ce157b17181d0a",
+      "order_sha256": "8e3bab31d2eed86d1ce92041631573f78e33f0f8a6fecb7fb4ea039870c0240f",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-fast",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.10858108301181346,
+      "compile_seconds": 0.10387312504462898,
+      "stats": {
+        "peak_states": 72,
+        "final_terms": 166,
+        "layers": 26,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "acfa12f5dae9fe4b1ce3e6f0382476a8cd111f1904ece402ed7cf00701d16114",
+      "order_sha256": "745e1b328cde53335bd04900676fda8684bb2281380d1074a60ab0eb84558be2",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-fast",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.1942370419856161,
+      "compile_seconds": 0.13829662499483675,
+      "stats": {
+        "peak_states": 586,
+        "final_terms": 230,
+        "layers": 34,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "16c397db52267c170b5997d44a2b7f3d7346c3c1892b1295246f04fed822d04c",
+      "order_sha256": "e3fe3da49190d431ab16855bc96a19a0d0b499143482dad1e74f6c46ee249b63",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-fast",
+      "power": 2,
+      "scope": "full U columns",
+      "seconds": 0.29202016699127853,
+      "compile_seconds": 0.15345204202458262,
+      "stats": {
+        "peak_states": 899,
+        "final_terms": 383,
+        "layers": 42,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "e643d5b6e8db0912f34fd7c029e6ae3890f5fcfa6efae24160dbfb05b05a7647",
+      "order_sha256": "5dabecd27859bf95f8b6af04800d308114bf0160e1e7e2d6aa5879d0a8d18211",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-fast",
+      "power": 3,
+      "scope": "full U columns",
+      "seconds": 0.605109249940142,
+      "compile_seconds": 0.19888566702138633,
+      "stats": {
+        "peak_states": 1351,
+        "final_terms": 512,
+        "layers": 52,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "2650fce4e9892054f79481b83c2e66d6e7378dd127a1f3ac97ce157b17181d0a",
+      "order_sha256": "b40b39bcdd7003a9293184aff52caaadf47b0b6d1e05e725864e16c77cecdf73",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-winding-fast",
+      "power": 0,
+      "scope": "full U columns",
+      "seconds": 0.1154802090022713,
+      "compile_seconds": 0.10668262501712888,
+      "stats": {
+        "peak_states": 160,
+        "final_terms": 166,
+        "layers": 26,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "acfa12f5dae9fe4b1ce3e6f0382476a8cd111f1904ece402ed7cf00701d16114",
+      "order_sha256": "9407aa3c80880b740bff7b1b53032875d2c588e4b4aecc12212e06c860616a10",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-winding-fast",
+      "power": 1,
+      "scope": "full U columns",
+      "seconds": 0.21869875001721084,
+      "compile_seconds": 0.14149187493603677,
+      "stats": {
+        "peak_states": 602,
+        "final_terms": 230,
+        "layers": 34,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "16c397db52267c170b5997d44a2b7f3d7346c3c1892b1295246f04fed822d04c",
+      "order_sha256": "304c51619b698bf077e6e9c4e6b812d5cdc0e6aa3dfd2bb821cc6ec112b12a4e",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-winding-fast",
+      "power": 2,
+      "scope": "full U columns",
+      "seconds": 0.26592091703787446,
+      "compile_seconds": 0.1584013330284506,
+      "stats": {
+        "peak_states": 870,
+        "final_terms": 383,
+        "layers": 42,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "e643d5b6e8db0912f34fd7c029e6ae3890f5fcfa6efae24160dbfb05b05a7647",
+      "order_sha256": "9349729d1425500fc959864d675d343f3590df8f80fd7f3a09162597c1f06c91",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-winding-fast",
+      "power": 3,
+      "scope": "full U columns",
+      "seconds": 0.8225740839261562,
+      "compile_seconds": 0.20176008401904255,
+      "stats": {
+        "peak_states": 3877,
+        "final_terms": 512,
+        "layers": 52,
+        "symbolic_A": true,
+        "prime": null,
+        "version": "u-laurent-v2.0.0"
+      },
+      "output_sha256": "2650fce4e9892054f79481b83c2e66d6e7378dd127a1f3ac97ce157b17181d0a",
+      "order_sha256": "60ad1ffc2c4fb86949e60d33489b2b3af060206ffd44a5a964f80636d663e812",
+      "exact_match_v2": true
+    },
+    {
+      "knot": "3_1",
+      "variant": "v2",
+      "scope": "full core/slide reduction",
+      "seconds": 0.3023871249752119,
+      "output_sha256": "22b8ce7f4692eb4408612a34cb539b504dc1bf9ecfd9785db7b1501113c0c77f",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 12,
+          "final_terms": 26,
+          "layers": 10,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 51,
+          "final_terms": 62,
+          "layers": 18,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 1,
+          "final_terms": 2,
+          "layers": 1,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 5,
+          "final_terms": 10,
+          "layers": 5,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 4,
+          "final_terms": 7,
+          "layers": 4,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 10,
+          "final_terms": 11,
+          "layers": 8,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "3_1",
+      "variant": "fusion-fast",
+      "scope": "full core/slide reduction",
+      "seconds": 0.2816705829463899,
+      "output_sha256": "22b8ce7f4692eb4408612a34cb539b504dc1bf9ecfd9785db7b1501113c0c77f",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 12,
+          "final_terms": 26,
+          "layers": 10,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 51,
+          "final_terms": 62,
+          "layers": 18,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 1,
+          "final_terms": 2,
+          "layers": 1,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 5,
+          "final_terms": 10,
+          "layers": 5,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 4,
+          "final_terms": 7,
+          "layers": 4,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 10,
+          "final_terms": 11,
+          "layers": 8,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "3_1",
+      "variant": "fusion-winding-fast",
+      "scope": "full core/slide reduction",
+      "seconds": 0.28167583397589624,
+      "output_sha256": "22b8ce7f4692eb4408612a34cb539b504dc1bf9ecfd9785db7b1501113c0c77f",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 6,
+          "final_terms": 26,
+          "layers": 10,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 64,
+          "final_terms": 62,
+          "layers": 18,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 1,
+          "final_terms": 2,
+          "layers": 1,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 5,
+          "final_terms": 10,
+          "layers": 5,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 5,
+          "final_terms": 7,
+          "layers": 4,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 10,
+          "final_terms": 11,
+          "layers": 8,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "4_1",
+      "variant": "v2",
+      "scope": "full core/slide reduction",
+      "seconds": 0.6834250419633463,
+      "output_sha256": "f484a168e971f4f0cb25fa7c56e4fd273ae94fa16c6a56107c64a4c914fb6528",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 30,
+          "final_terms": 43,
+          "layers": 13,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 163,
+          "final_terms": 63,
+          "layers": 23,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 262,
+          "final_terms": 125,
+          "layers": 31,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 4,
+          "final_terms": 6,
+          "layers": 3,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 14,
+          "final_terms": 10,
+          "layers": 7,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 25,
+          "layers": 11,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 42,
+          "final_terms": 34,
+          "layers": 15,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 9,
+          "final_terms": 9,
+          "layers": 6,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 16,
+          "final_terms": 19,
+          "layers": 10,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 28,
+          "layers": 14,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 50,
+          "layers": 18,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "4_1",
+      "variant": "fusion-fast",
+      "scope": "full core/slide reduction",
+      "seconds": 0.718285333015956,
+      "output_sha256": "f484a168e971f4f0cb25fa7c56e4fd273ae94fa16c6a56107c64a4c914fb6528",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 30,
+          "final_terms": 43,
+          "layers": 13,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 163,
+          "final_terms": 63,
+          "layers": 23,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 958,
+          "final_terms": 125,
+          "layers": 31,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 4,
+          "final_terms": 6,
+          "layers": 3,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 14,
+          "final_terms": 10,
+          "layers": 7,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 25,
+          "layers": 11,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 42,
+          "final_terms": 34,
+          "layers": 15,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 9,
+          "final_terms": 9,
+          "layers": 6,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 16,
+          "final_terms": 19,
+          "layers": 10,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 28,
+          "layers": 14,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 50,
+          "layers": 18,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "4_1",
+      "variant": "fusion-winding-fast",
+      "scope": "full core/slide reduction",
+      "seconds": 0.6791528330650181,
+      "output_sha256": "f484a168e971f4f0cb25fa7c56e4fd273ae94fa16c6a56107c64a4c914fb6528",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 36,
+          "final_terms": 43,
+          "layers": 13,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 191,
+          "final_terms": 63,
+          "layers": 23,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 262,
+          "final_terms": 125,
+          "layers": 31,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 4,
+          "final_terms": 6,
+          "layers": 3,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 14,
+          "final_terms": 10,
+          "layers": 7,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 16,
+          "final_terms": 25,
+          "layers": 11,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 34,
+          "layers": 15,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 12,
+          "final_terms": 9,
+          "layers": 6,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 16,
+          "final_terms": 19,
+          "layers": 10,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 28,
+          "layers": 14,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 52,
+          "final_terms": 50,
+          "layers": 18,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "5_1",
+      "variant": "v2",
+      "scope": "full core/slide reduction",
+      "seconds": 4.024988583056256,
+      "output_sha256": "615491f2d3a9a8afdfd17c0d7f9068b80c6e8d9e67ea6ece999eb868d206bcb3",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 871,
+          "final_terms": 295,
+          "layers": 56,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 894,
+          "final_terms": 600,
+          "layers": 70,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 3058,
+          "final_terms": 1169,
+          "layers": 92,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 5,
+          "final_terms": 10,
+          "layers": 5,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 19,
+          "final_terms": 23,
+          "layers": 13,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 112,
+          "final_terms": 68,
+          "layers": 21,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 290,
+          "final_terms": 112,
+          "layers": 29,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 14,
+          "final_terms": 19,
+          "layers": 12,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 96,
+          "final_terms": 60,
+          "layers": 20,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 294,
+          "final_terms": 89,
+          "layers": 28,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 1205,
+          "final_terms": 167,
+          "layers": 36,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "5_1",
+      "variant": "fusion-fast",
+      "scope": "full core/slide reduction",
+      "seconds": 4.015224542003125,
+      "output_sha256": "615491f2d3a9a8afdfd17c0d7f9068b80c6e8d9e67ea6ece999eb868d206bcb3",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 871,
+          "final_terms": 295,
+          "layers": 56,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 894,
+          "final_terms": 600,
+          "layers": 70,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 3058,
+          "final_terms": 1169,
+          "layers": 92,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 5,
+          "final_terms": 10,
+          "layers": 5,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 19,
+          "final_terms": 23,
+          "layers": 13,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 112,
+          "final_terms": 68,
+          "layers": 21,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 290,
+          "final_terms": 112,
+          "layers": 29,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 14,
+          "final_terms": 19,
+          "layers": 12,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 66,
+          "final_terms": 60,
+          "layers": 20,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 122,
+          "final_terms": 89,
+          "layers": 28,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 1205,
+          "final_terms": 167,
+          "layers": 36,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "5_1",
+      "variant": "fusion-winding-fast",
+      "scope": "full core/slide reduction",
+      "seconds": 4.46528433309868,
+      "output_sha256": "615491f2d3a9a8afdfd17c0d7f9068b80c6e8d9e67ea6ece999eb868d206bcb3",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 244,
+          "final_terms": 295,
+          "layers": 56,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 884,
+          "final_terms": 600,
+          "layers": 70,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 10229,
+          "final_terms": 1169,
+          "layers": 92,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 8,
+          "final_terms": 10,
+          "layers": 5,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 19,
+          "final_terms": 23,
+          "layers": 13,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 122,
+          "final_terms": 68,
+          "layers": 21,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 827,
+          "final_terms": 112,
+          "layers": 29,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 16,
+          "final_terms": 19,
+          "layers": 12,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 148,
+          "final_terms": 60,
+          "layers": 20,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 546,
+          "final_terms": 89,
+          "layers": 28,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 1205,
+          "final_terms": 167,
+          "layers": 36,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "5_2",
+      "variant": "v2",
+      "scope": "full core/slide reduction",
+      "seconds": 2.080147417029366,
+      "output_sha256": "6c1109dc00cf4a6ff582677a18364ae14fd10abf6b922912837a2beca6d4d16e",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 72,
+          "final_terms": 166,
+          "layers": 26,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 586,
+          "final_terms": 230,
+          "layers": 34,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 848,
+          "final_terms": 383,
+          "layers": 42,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 1351,
+          "final_terms": 512,
+          "layers": 52,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 10,
+          "final_terms": 8,
+          "layers": 5,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 13,
+          "final_terms": 18,
+          "layers": 9,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 15,
+          "final_terms": 27,
+          "layers": 13,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 50,
+          "final_terms": 49,
+          "layers": 17,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 60,
+          "layers": 21,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 96,
+          "layers": 25,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 10,
+          "final_terms": 15,
+          "layers": 8,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 16,
+          "final_terms": 24,
+          "layers": 12,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 50,
+          "final_terms": 41,
+          "layers": 16,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 54,
+          "layers": 20,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 52,
+          "final_terms": 82,
+          "layers": 24,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 52,
+          "final_terms": 97,
+          "layers": 28,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-fast",
+      "scope": "full core/slide reduction",
+      "seconds": 2.115128624951467,
+      "output_sha256": "6c1109dc00cf4a6ff582677a18364ae14fd10abf6b922912837a2beca6d4d16e",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 72,
+          "final_terms": 166,
+          "layers": 26,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 586,
+          "final_terms": 230,
+          "layers": 34,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 899,
+          "final_terms": 383,
+          "layers": 42,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 1351,
+          "final_terms": 512,
+          "layers": 52,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 10,
+          "final_terms": 8,
+          "layers": 5,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 13,
+          "final_terms": 18,
+          "layers": 9,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 15,
+          "final_terms": 27,
+          "layers": 13,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 50,
+          "final_terms": 49,
+          "layers": 17,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 60,
+          "layers": 21,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 96,
+          "layers": 25,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 10,
+          "final_terms": 15,
+          "layers": 8,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 16,
+          "final_terms": 24,
+          "layers": 12,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 50,
+          "final_terms": 41,
+          "layers": 16,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 54,
+          "layers": 20,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 52,
+          "final_terms": 82,
+          "layers": 24,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 52,
+          "final_terms": 97,
+          "layers": 28,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "knot": "5_2",
+      "variant": "fusion-winding-fast",
+      "scope": "full core/slide reduction",
+      "seconds": 2.3596705839736387,
+      "output_sha256": "6c1109dc00cf4a6ff582677a18364ae14fd10abf6b922912837a2beca6d4d16e",
+      "exact_match_v2": true,
+      "stats": [
+        {
+          "peak_states": 160,
+          "final_terms": 166,
+          "layers": 26,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 602,
+          "final_terms": 230,
+          "layers": 34,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 870,
+          "final_terms": 383,
+          "layers": 42,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 3877,
+          "final_terms": 512,
+          "layers": 52,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 9,
+          "final_terms": 8,
+          "layers": 5,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 13,
+          "final_terms": 18,
+          "layers": 9,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 15,
+          "final_terms": 27,
+          "layers": 13,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 49,
+          "layers": 17,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 18,
+          "final_terms": 60,
+          "layers": 21,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 24,
+          "final_terms": 96,
+          "layers": 25,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 6,
+          "final_terms": 15,
+          "layers": 8,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 38,
+          "final_terms": 24,
+          "layers": 12,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 50,
+          "final_terms": 41,
+          "layers": 16,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 52,
+          "final_terms": 54,
+          "layers": 20,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 64,
+          "final_terms": 82,
+          "layers": 24,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        },
+        {
+          "peak_states": 88,
+          "final_terms": 97,
+          "layers": 28,
+          "symbolic_A": true,
+          "prime": null,
+          "version": "u-laurent-v2.0.0"
+        }
+      ]
+    },
+    {
+      "scope": "guard/resume/idempotence",
+      "passed": true,
+      "task": "240c44a9f9c1f465ce6cab1e98c2f9086c413b085fc4719cc9f5d8fc2a00324e"
+    }
+  ]
+}

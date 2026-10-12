@@ -1,0 +1,118 @@
+{
+  "assertions": {
+    "all_full_U_exact_match": true,
+    "all_moduli_exceed_twice_height": true,
+    "all_required_slides_exact_replay_route_match": true,
+    "all_timed_fibers_fresh": true
+  },
+  "complete_deterministic_benchmark": "integral_receipt_762f36e2198e4700.json",
+  "complete_exact_regression": "receipt_da775e0ac23a07a1.json",
+  "deterministic_measurements": [
+    {
+      "bound": {
+        "X": 4,
+        "total": 5,
+        "y": 3
+      },
+      "certification": "M>2H integer coefficient uniqueness after symbolic modular interpolation",
+      "crt_seconds": 3.916607238352299e-05,
+      "exact_match": true,
+      "field_persistence_and_other_seconds": 0.1812619580887258,
+      "integer_heights": [
+        "1073741824",
+        "18014398509481984"
+      ],
+      "interpolation_seconds": 0.09474020800553262,
+      "knot": "3_1",
+      "maximum_color": 1,
+      "modular_seconds": 2.436169334803708,
+      "modulus": "288230356824359011",
+      "preparation_seconds": 0.2123200410278514,
+      "prime_count": 2,
+      "proof_premise": "v2 geometric smoothing diagram equals shared-moment coordinate output",
+      "total_seconds": 2.9245307079982013,
+      "v2_laurent_seconds": 0.1134428340010345
+    },
+    {
+      "bound": {
+        "X": 2,
+        "total": 6,
+        "y": 6
+      },
+      "certification": "M>2H integer coefficient uniqueness after symbolic modular interpolation",
+      "crt_seconds": 0.00018054002430289984,
+      "exact_match": true,
+      "field_persistence_and_other_seconds": 0.4158573760651052,
+      "integer_heights": [
+        "549755813888",
+        "590295810358705651712",
+        "9903520314283042748948807680"
+      ],
+      "interpolation_seconds": 0.28351341711822897,
+      "knot": "4_1",
+      "maximum_color": 2,
+      "modular_seconds": 7.4398842917289585,
+      "modulus": "83076727763123453978941699024754591",
+      "preparation_seconds": 0.30633404199033976,
+      "prime_count": 4,
+      "proof_premise": "v2 geometric smoothing diagram equals shared-moment coordinate output",
+      "total_seconds": 8.445769666926935,
+      "v2_laurent_seconds": 0.22463737498037517
+    },
+    {
+      "bound": {
+        "X": 8,
+        "total": 10,
+        "y": 6
+      },
+      "certification": "M>2H integer coefficient uniqueness after symbolic modular interpolation",
+      "crt_seconds": 0.002750669023953378,
+      "exact_match": true,
+      "field_persistence_and_other_seconds": 10.039528419147246,
+      "integer_heights": [
+        "374144419156711147060143317175368453031918731001856",
+        "1645504557321206042154969182557350504982735865633579863348609024",
+        "121416805764108066932466369176470305809569584151905780221555450977134549744056532992"
+      ],
+      "interpolation_seconds": 13.376488875132054,
+      "knot": "5_1",
+      "maximum_color": 2,
+      "modular_seconds": 1327.6170918287244,
+      "modulus": "1989290218505493272541905822379026010293891892929520772234785073115419136729650110652879",
+      "preparation_seconds": 1.1550313329789788,
+      "prime_count": 10,
+      "proof_premise": "v2 geometric smoothing diagram equals shared-moment coordinate output",
+      "total_seconds": 1352.1908911250066,
+      "v2_laurent_seconds": 2.9419673329684883
+    },
+    {
+      "bound": {
+        "X": 4,
+        "total": 11,
+        "y": 9
+      },
+      "certification": "M>2H integer coefficient uniqueness after symbolic modular interpolation",
+      "crt_seconds": 0.0011202910682186484,
+      "exact_match": true,
+      "field_persistence_and_other_seconds": 2.984947668388486,
+      "integer_heights": [
+        "302231454903657293676544",
+        "5070602400912917605986812821504",
+        "85070591730234918097298555515235729408",
+        "91343852333181442528935103870602900702121426944"
+      ],
+      "interpolation_seconds": 5.4065974578261375,
+      "knot": "5_2",
+      "maximum_color": 3,
+      "modular_seconds": 94.69111770763993,
+      "modulus": "23945229891600049350366554656203473173899833443167613",
+      "preparation_seconds": 0.7546655830228701,
+      "prime_count": 6,
+      "proof_premise": "v2 geometric smoothing diagram equals shared-moment coordinate output",
+      "total_seconds": 103.83844870794564,
+      "v2_laurent_seconds": 1.138125165947713
+    }
+  ],
+  "recommendation": "Keep optimized v2 integer Laurent default; both modular shared-moment prototypes remain research.",
+  "schema": "symbolic-moment-crt-final-summary-1"
+}

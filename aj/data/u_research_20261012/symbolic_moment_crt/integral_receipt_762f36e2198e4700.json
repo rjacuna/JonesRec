@@ -1,0 +1,4822 @@
+{
+  "integral_source_sha256": "a8c6eaec014fdc17e1585f870b7735fb77763499d0bb78faa75c1848f387a97e",
+  "laurent_sha256": "a171bf9a388a40506f8784663382d79896db2f7431f45a7b668484a18cce67b1",
+  "prototype_sources": {
+    "/Users/drakezhard/Projects/JonesRec/out/u_research/symbolic_moment_crt/prototype.py": "226eca65d6b3fde3bab07430a89314942a1ad36c7e9c5ddba706dc4692d1a15d",
+    "/Users/drakezhard/Projects/JonesRec/skein/recoupling.py": "b64a07a3c2d327e92924fdbd633f882dd54b63ab210c288082d2546a5abf0c8b",
+    "/Users/drakezhard/Projects/JonesRec/twobridge/fusion_bilinear.py": "2feda465c4264a89277643cf55dbfa5a05d3952531124d5c31427fd66d2520c0",
+    "/Users/drakezhard/Projects/JonesRec/twobridge/fusion_block_loop.py": "3dcb7c2e58ee42d16b5cd39695eb8aa1f78e6612b1d36dad57f11e0b716e8826",
+    "/Users/drakezhard/Projects/JonesRec/twobridge/fusion_tangle.py": "00e684ddf08e6ca77f825da0939efb074958dbaa86a428781b1a45f155aaa53c",
+    "/Users/drakezhard/Projects/JonesRec/twobridge/mixed_fusion_tree.py": "939ff602f9ac37b6db557dc34973715554fc618069749eaaf259853b14e2ddcb",
+    "/Users/drakezhard/Projects/JonesRec/twobridge/relative_fusion.py": "866534574436154d5c21dcf8b639aeedf89ff290a37ed16753afb8e925261e21",
+    "/Users/drakezhard/Projects/JonesRec/twobridge/u_moment_engine.py": "47b6cbb900f8c667e286b811d6b9aef635063216ce4f8d62708e846644c7f76d"
+  },
+  "records": [
+    {
+      "passed": true,
+      "test": "exceptional-fiber-is-durable-idempotent-and-restores-parent"
+    },
+    {
+      "bound": {
+        "X": 4,
+        "total": 5,
+        "y": 3
+      },
+      "certification": "M>2H integer coefficient uniqueness after symbolic modular interpolation",
+      "crt_seconds": 3.916607238352299e-05,
+      "exact_match": true,
+      "fibers": [
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.015646791085600853,
+              "task": "0a45d771b098cf41d379205e4aad0b13a1f6deb529edad98f7bc226a563db839"
+            },
+            {
+              "cached": false,
+              "seconds": 0.017811124911531806,
+              "task": "ca3087fa4f9949a8803792d61f9233ec4dcfc1b6759562184ffa18124680cea6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.038313291035592556,
+              "task": "00dee82fe6dd8e4bce61e4913faecd113fe79413f06cbdbf22596bccbb2ea795"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03841187490615994,
+              "task": "260a35ff96f15cd5ecd5040baeb5830408dc29e6f48681da66b6d1c6a7a1d4fd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.045880042016506195,
+              "task": "4728db4a753ff271a94e1f9eab32ffb26f5edd1a334b95c8334e2f9361572b8f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.026217041071504354,
+              "task": "d73b0b0e8b3fa630022e3f9929f470bf55eb0756d400f20e63c5f85df533c2b7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05317362502682954,
+              "task": "b43f8b997a77132ce0cc5e9539dfa2ea3b56efa412e96078109bcf60aad8490b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06867808301467448,
+              "task": "53ba22600017a8772e176b15a47b635d59df2d60afe8441a4f8a3a98c43d53ca"
+            },
+            {
+              "cached": false,
+              "seconds": 0.083308249944821,
+              "task": "363e4e6bab121b7e96c9e82359cf253c34b99dfa41668981e68773d0996269a5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09795450000092387,
+              "task": "dff3f1fe2ef2820afbf54ddafd0fae8b23cdbd11a3fe3079ea9e243e06e9aa38"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05638933298178017,
+              "task": "6974a0ba2cc67483c908301654b47003c6d6382f1cda29caf34f7cab4faa0443"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08471679198555648,
+              "task": "31167729b4d022e43c36fe44ea4217bcb3eedaba6212b6845b6c14fd1d74bbfc"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11198675003834069,
+              "task": "caddbb72148626d1d2ba87d20c9b4eb519961bcedf21ef823f016234c39e4011"
+            },
+            {
+              "cached": false,
+              "seconds": 0.13260374998208135,
+              "task": "7cc2d8eeff4de0afaf2269f0c600132553bc84a8c527fc0c3469a9c1be367613"
+            },
+            {
+              "cached": false,
+              "seconds": 0.07775862491689622,
+              "task": "d028ee9b9d22285e01f115338250a87f27b3f6f6601c1a37ec2a879ff3ea69d0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11796441697515547,
+              "task": "d3b20aeebd27e36545a4d172c45494f0980cf1a6f448bb680a6411b5cee33898"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15318958298303187,
+              "task": "741e576d44bb23d0caf09d309116521d2fbde28c47d2fa8a4e59204c2d018f04"
+            }
+          ],
+          "prime": 536870909
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.013296584016643465,
+              "task": "d7f43a5614cea818a9eb1c4e242a5fa5ab744aadd6a593add32bbc8ae09ae69e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.018687583971768618,
+              "task": "6c9c04ed015572bf729bacda7e0be820bdd40931b3762145ca5e476252a3a1a4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.032190750003792346,
+              "task": "e524f0406dace791affe1c9d7de8426288ed8f9d5d1f5de7740856cd9f43a3e7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03911595907993615,
+              "task": "96c39639d1bc39a8d45075f1d6097660f32b67722adf04212e7929616f6ddd16"
+            },
+            {
+              "cached": false,
+              "seconds": 0.04678237496409565,
+              "task": "6f63db0fe4cb234d65f2b01da5697d071d5b48b94a84b0c55be4db21bbdcbd37"
+            },
+            {
+              "cached": false,
+              "seconds": 0.02627591695636511,
+              "task": "6fcd48739b9bc4af32f36c4660e89d1741aa04c95717a1292454b29f2ed3df41"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05317604192532599,
+              "task": "bf286df237cb8a7aee643ecd7413ad24fc109830fe3ce7aea7e3ebf4a0d66035"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06857970799319446,
+              "task": "77a19d85ce6f243b418fab9853dbf71baa0e902c6aee3eb40484c77b4266546d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08310533303301781,
+              "task": "0147e1971be02bc52220a731af139b8626415267e077bd215bf96e793d26222a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.0980644590454176,
+              "task": "45e1090d798936cb779ae63090eb3573de72294d5591a344c691060397d07382"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05720187502447516,
+              "task": "7cf950a67e989c53be138a3b2661ef7bd9574c541cf77c1263940f55988a1c00"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08429233299102634,
+              "task": "a990d2f89e6c7655c28704deb600cc3939083724d4757cc2c68f5fcf884429e6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11132391705177724,
+              "task": "0d1bb71ecb5dc2666ae240d695a75100e96d3ab6bcc582122f53ce169d86a883"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1321798339486122,
+              "task": "9ba614a648d62d88203b9a5263a153f33774bfa34b4b9ac661fbb0be31510909"
+            },
+            {
+              "cached": false,
+              "seconds": 0.07879020797554404,
+              "task": "a4ddb3815d2a45e9ec7bff6666061c7d8fd19da9121dbf789d22d21405eb59f2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1188980839215219,
+              "task": "91c91639da2a5def7a31a278c8d99851cb4cb1ff7a6cd8d70778702b51f93a9e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15420450002420694,
+              "task": "939d97fad1da5536d43a2a593ff3f3e3650feee58b5b14ba3f2027e5f15075c7"
+            }
+          ],
+          "prime": 536870879
+        }
+      ],
+      "integer_heights": [
+        "1073741824",
+        "18014398509481984"
+      ],
+      "interpolation_seconds": 0.09474020800553262,
+      "knot": "3_1",
+      "maximum_color": 1,
+      "modulus": "288230356824359011",
+      "preparation_seconds": 0.2123200410278514,
+      "proof_premise": "v2 geometric smoothing diagram equals shared-moment coordinate output",
+      "total_seconds": 2.9245307079982013,
+      "v2_laurent_seconds": 0.1134428340010345
+    },
+    {
+      "bound": {
+        "X": 2,
+        "total": 6,
+        "y": 6
+      },
+      "certification": "M>2H integer coefficient uniqueness after symbolic modular interpolation",
+      "crt_seconds": 0.00018054002430289984,
+      "exact_match": true,
+      "fibers": [
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.013295540935359895,
+              "task": "6a8c8f55c224e50dc5f616ccf040460c0b9d068e4ef24309bb0d3303bdc26e7f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.018992790952324867,
+              "task": "c8b98a98df13a00d3d643aaff19a36943ef7f81a9235f7a356fb0e7e0d1d8561"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03178750001825392,
+              "task": "7a8f9f4557b077e60175f75cb23e62ebd09a8a81e53193d9c4a05115d6ee254d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.026886750012636185,
+              "task": "c63634535cb60768f72053b8c0a90aab3a018405b67930b045743f042aadd5e6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.053919667028822005,
+              "task": "dc623274c32504c8df64a681d88e72752e902361f834b8b94b2d8ba8540fb283"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06845070794224739,
+              "task": "bf390a1522d368615480daafd5b5b7bc0511bf40c1190586403b4f8c831dd608"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05680195800960064,
+              "task": "afc8817d3384aba703bd74a704a097cb6c45fdfe2bd32af0e9fb982220cd339f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08558920898940414,
+              "task": "71a7637401cf9a5023df21b8ed48a4648b223962c819b83fd1458bdc9b372bb8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11310750001575798,
+              "task": "40d8aabdebbb6a82f50654176a39ed94386c97985e16a16ffc58ce6eb784fff9"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08155991707462817,
+              "task": "97409cae97e19f9b5b33aaf4c815c367ad59da3598578d56b02df2fbe17a8b02"
+            },
+            {
+              "cached": false,
+              "seconds": 0.12092412495985627,
+              "task": "88eaf9d4dbc00e37bfd5435b31e552da3729ff7b67bcb6b7a7b3ae3cc9a92299"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15658779093064368,
+              "task": "bcf0404e5da02ac3217dfe4f856e932efd7e2b49c6e8f6e80a48cab0db58c787"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1064133329782635,
+              "task": "46c5d93da862702a9e31dbe733a6bd7904ba63d86cc17c0bfdade0f0ea637d18"
+            },
+            {
+              "cached": false,
+              "seconds": 0.16354791703633964,
+              "task": "aeb12f16bf66f8e5750200d10355dae92a56d3c9818fd673450cd165a960ad16"
+            },
+            {
+              "cached": false,
+              "seconds": 0.21088274999056011,
+              "task": "8881aa62a6a06a026722c03dc2d12ea984186a01a32a4644a1b6fb76ac5221e7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1405425420962274,
+              "task": "81ab91af0332c7102887daf52ebef28f34c8a0058ebdc68f3594173e773c9cab"
+            },
+            {
+              "cached": false,
+              "seconds": 0.22036033298354596,
+              "task": "13c4373dbdf6bc17b9bd5828572252074b667c1635b7228f475d0c3c1dd66fb6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.183576041017659,
+              "task": "30202b958635ed25bdf91fd9eac3d556a1f8716f7ba5cec3fd0b3a737e3fb73e"
+            }
+          ],
+          "prime": 536870909
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.012948999996297061,
+              "task": "e1866bd135720f261303c492a2bfdb5a20ac9ca5f9fa1c945020dcc02239d84a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.01859770796727389,
+              "task": "b4e5000dbdcd24be1e166386ddf26e628f3606e9b60c717acf25cdc9a34ce257"
+            },
+            {
+              "cached": false,
+              "seconds": 0.031084250076673925,
+              "task": "5d214dd8590b065ff4cd0ce984a343d66346fc318d77e460797dd4e8aa9d8264"
+            },
+            {
+              "cached": false,
+              "seconds": 0.02681145805399865,
+              "task": "bdc42607a5c24c255d6be581142bdecbaa2791bae4823ae04d1a13902298b3e2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05370258295442909,
+              "task": "86f937d37d8af6c582c69d668df30969280cd2b693b750eab9f2a8774fbc83e5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06974808394443244,
+              "task": "7e1f839d12bd361e5b1fd0182c5cdcb1a785b332ad058966f9f3d766d0ce3210"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05750100000295788,
+              "task": "c7da901760b593cc499c787bd982365cac3f43762dddcdf288514fb27626e328"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08572604204528034,
+              "task": "19633625a452e325e3fd687b1b67b8aae0533f0d59495e63eba75b67db3c3dd9"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11253579205367714,
+              "task": "297323480259b2085431ba0bd60502a5ee96682edfcc28a5d3c046a413dfa53e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08099441707599908,
+              "task": "c52d89a2e663922f87e3326e4448b691659808260b278b0d54ef725bf08b4352"
+            },
+            {
+              "cached": false,
+              "seconds": 0.12031733395997435,
+              "task": "4d6f081dec6deba8b2da0185be69f37a4cc41875be66038caf480307938f2c60"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15531162498518825,
+              "task": "80bb414a2c1db790e97353671a37dc8e0769d9af1b680b57d676182bee34d1ed"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10600120900198817,
+              "task": "9be012554b24e2fae1376a275928878577c4e24a2e0fe38056052e167336be09"
+            },
+            {
+              "cached": false,
+              "seconds": 0.16304854105692357,
+              "task": "c5ea41e32a4eb355af162823d0d8d59e7af1bfdabb67b26813ab3d7a4e4e857e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.21032591594848782,
+              "task": "51bdcdd2fe33203a5edcd071062d68eb387e519c7f6de6013023a351a4b39643"
+            },
+            {
+              "cached": false,
+              "seconds": 0.14082141604740173,
+              "task": "f926316befadd4957a79d5a7fa3ad2107d09c53c5a21dcef98cdba993678466c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.21941024996340275,
+              "task": "e5e78d90ec988127f4558c41b38165e744a647b0a3c698b68bbb7725f7a6c20a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.18356612499337643,
+              "task": "ce193228485818d903069ceb31d5bfb0943ddc25fcfcb4d51524daf0d427aaa0"
+            }
+          ],
+          "prime": 536870879
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.013542667031288147,
+              "task": "611f18af85c12a2a6535994f83f64f7dda1394c1a9da0bc6522a2736f7344e94"
+            },
+            {
+              "cached": false,
+              "seconds": 0.019412791938520968,
+              "task": "ab43abd8e597f3f79075482c9cf6285ad30beeee66870e6f903db5b1a698a77b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03201966697815806,
+              "task": "b42c4e9ece80d873ecdac53b7da69df27256449fc6510329217812c5252ff5b4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.026830124901607633,
+              "task": "b106bd0093a08d70369eb6befd3d3c45357ef663cfa1bc5b42b2f8c54dd2636a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05355695798061788,
+              "task": "7490768cc0c3c2587060ed5103f6011ae869f1db8cf3ad42a2a0874f6b995030"
+            },
+            {
+              "cached": false,
+              "seconds": 0.0689573329873383,
+              "task": "3170260b964246d0880737129660fdc2bcf9a5c3e3103f320648a9782ace00eb"
+            },
+            {
+              "cached": false,
+              "seconds": 0.057379125035367906,
+              "task": "9f7d31de1e55ac2dafddf6e8df8bdabaac866cae17a4a854dc54d4c643cb3dc0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08784012508112937,
+              "task": "49dbc1326b09863b4d075906f68bbfa344bd2feebf55f8262123265854ada2ac"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11442970798816532,
+              "task": "d06cacae925745d984bd74dc6bfc3d973c8e17e3c4f6f250a04deb13c61973a4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08326450001914054,
+              "task": "b91f0cbdf979ef6002859770de47eb8736f514a20606756c1e8e79c033bbcb14"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1267274160636589,
+              "task": "3ee53a1e3c096eeb58ae59a509583a893cf0f1b9272e617c3ae813b2d648439b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15580050006974488,
+              "task": "c2659d5e95c206800856ecb392ceabfc6e7070dd894edb1828deb8418dedab9b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10706045804545283,
+              "task": "d6b918c7baacc76343742df27faeb14536d53c4b6a20ffe7fb36cad6bb3ae8d4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1622827920364216,
+              "task": "63c896caf99853754a0c2c7e06c476aa3db2259d93af8410ee2cad425e920087"
+            },
+            {
+              "cached": false,
+              "seconds": 0.21008116705343127,
+              "task": "ee82f0f9a22850ff9b2874130b65d666c492dedf2c72b4a3c8b008566b190262"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1411429160507396,
+              "task": "8abada9f1c9155961d372b1c7b007919802d1d832a8511cf7c1bf8caefda7432"
+            },
+            {
+              "cached": false,
+              "seconds": 0.22120454197283834,
+              "task": "51895b99a83b6b607d432db3f9dd3d86edce34f6ccb04f65ed777b5be69b08f2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.191196458064951,
+              "task": "55c42eff71fa45476f6022d782a0c0f311d1f52c9c01583cf60607ec33328661"
+            }
+          ],
+          "prime": 536870869
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.014326958917081356,
+              "task": "dbe7c531a6aeb790f1160417a10e95cf59d0fa11fea766eb31318b8b1436778a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.019998125033453107,
+              "task": "24ef187c88586a1fd543fee4d0eeb73f8d2a1a76572918c3c71a12e3cd3f23b5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03159891604445875,
+              "task": "a33acdd3f3baac97ef32dfa9d8d9672892936744a5fbfa47ad375886f31827c7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.027732582995668054,
+              "task": "9df287d04e6c130ad4e2ede2cfd9101f8e7b1d89749af4bf9e2b27fd1ba88827"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05422795901540667,
+              "task": "0a2023c33aa24eca8480633533f8bafc1450f65079faa8351db7774b0acf7219"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06870458403136581,
+              "task": "4b1e34947683062d3b9194f5d62756398a1e401a5e9de4569ea56984d66e82a3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05758100003004074,
+              "task": "1675cfa943f9ddc83ec58d3d19c0a1f91e359a2fda50745541a7deb76f078818"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08804029098246247,
+              "task": "661e269c0d83c72acf8b490edab5bfa7d4f5495b0d13e21e9fc3aa3b46a05b0d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11412758391816169,
+              "task": "3ae304b49e829c1df5d63e50c6f3104fc59a805c628f16c77632aa5151a670bc"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08204291597940028,
+              "task": "b3f13331eec5ed15206fd5ceb1e7ef31a120f4faf3e718c957e40ffe30ec31e3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.12020341691095382,
+              "task": "1fdc5fe00e8c054a25eb3baa1ccce9a5f724cb08177d7913d93d983ab536bfc0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15599895908962935,
+              "task": "740ff41fc7cfcd93bcc37eee60e59591cdd3124179362f7bd092efacd95c1979"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10662712506018579,
+              "task": "fafbf1b9ad0b9d3abe09b94be11e1f25e8e27e0d830d380ccfcd1b18fa0ed3c2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.16370354208629578,
+              "task": "9247970f2113f338956a0dc69d8d92b17d9f1fe3a05974b8ec4c2e9d5ff02bf4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.21425975009333342,
+              "task": "e637cdd0d92830b98cc3d2136d302e14367c54b90bcb49eb9b8355d651ec370f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.14323491707909852,
+              "task": "28d66629976df3122a19141a7e06fb335f55a0f469be916ddd58fef2f77e03dd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2188116250326857,
+              "task": "900ba75a55fc8b46d3c2c3d7a77deb3c938ffc5cfe6d461916c58232ad2e30ec"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1842556670308113,
+              "task": "8e0c114e0fb24c6e4cdbce8ef7a21463f6e1e8fff651d535853e2770b69cb757"
+            }
+          ],
+          "prime": 536870849
+        }
+      ],
+      "integer_heights": [
+        "549755813888",
+        "590295810358705651712",
+        "9903520314283042748948807680"
+      ],
+      "interpolation_seconds": 0.28351341711822897,
+      "knot": "4_1",
+      "maximum_color": 2,
+      "modulus": "83076727763123453978941699024754591",
+      "preparation_seconds": 0.30633404199033976,
+      "proof_premise": "v2 geometric smoothing diagram equals shared-moment coordinate output",
+      "total_seconds": 8.445769666926935,
+      "v2_laurent_seconds": 0.22463737498037517
+    },
+    {
+      "bound": {
+        "X": 8,
+        "total": 10,
+        "y": 6
+      },
+      "certification": "M>2H integer coefficient uniqueness after symbolic modular interpolation",
+      "crt_seconds": 0.002750669023953378,
+      "exact_match": true,
+      "fibers": [
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.03504083293955773,
+              "task": "d867ef9582f11eed86b3f2bbd984ec615e7bedc6c7d8ba1466985fb014b2d8ba"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09510658297222108,
+              "task": "a00d74ea3a235e4cac0180da01921d7a66ccfb63a17736f67cd224e0a5bc91ec"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1816762499511242,
+              "task": "f4f49510d2113722cc0a30ba68aa9c929ead12374b677de4b9b268778681b14d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.25106812501326203,
+              "task": "4a6ee194f3d02de5b46987acb789089760eda528a79f8a5eeb597a48fe8ece80"
+            },
+            {
+              "cached": false,
+              "seconds": 0.31541237491182983,
+              "task": "32533213e5236fde388a99958d843bcdffd0190bf6d041d70f9f3fb44fed56f4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3642439579125494,
+              "task": "9d54f5a4e31858cd87b50d215de1f86107c16f2122fea38c4fa56f6c5a7d8c98"
+            },
+            {
+              "cached": false,
+              "seconds": 0.43255499994847924,
+              "task": "caeb2b239957214bd14ee788026a345869880b193e8ff05abd860ba867559a57"
+            },
+            {
+              "cached": false,
+              "seconds": 0.49969483306631446,
+              "task": "4d61290c3de434be8b6b5f512851681f1cc74960af9e77c3b6cd8bae5847c24f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6064563750987872,
+              "task": "8b35a2ec1786f778b7e8e10caedc3d24230513259cff05cb914c3e6a81213fb3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.24100662500131875,
+              "task": "4937a1c7fd883722f644b79d264ce506ff55c997e142d4331be4bf5bbb5a49db"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5401592080015689,
+              "task": "2cc01c70a7844e189447813714b76f5eb8d55290193b7dbf8098f510afcfc88a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8069864169228822,
+              "task": "e7ca0d3c86c5371da174f919bd911afc009ab24e1b82fd81b072fb4c1a9e8425"
+            },
+            {
+              "cached": false,
+              "seconds": 1.000433792010881,
+              "task": "b3d9e61ea0b0c3be6af8687cbfae248ea7c8cd1d3e2f6310f5d70481920ec96e"
+            },
+            {
+              "cached": false,
+              "seconds": 1.1977332080714405,
+              "task": "3a26979e2eccb45a8a7f6b3a4fd407e0e77db34800cfde502958f47006b1858b"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3388342499965802,
+              "task": "35d80bab0c7eaddedee7d8d1358675f9d9023e58079cbf8f28099c03c9e7cc3c"
+            },
+            {
+              "cached": false,
+              "seconds": 1.572727833990939,
+              "task": "13369387b220411e4a33ecc2de920722ac7f61da9d1cb85e8a80d3de7d2928c0"
+            },
+            {
+              "cached": false,
+              "seconds": 1.8405524999834597,
+              "task": "711f6f688dad7c1c01bfe2e753a2be17f6c5f2a90578896b4ed5ae4b4cc7579b"
+            },
+            {
+              "cached": false,
+              "seconds": 2.1552175000542775,
+              "task": "1ab2e34f7e67bc1792162dc8ac44bd3bc1ad422204b50cae3a4d9b18d4850605"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5949746249243617,
+              "task": "c7378afa62ae3ea3f83ec471f60a3f2630df1c840153b5670db8063fc1f8a63a"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0874070829013363,
+              "task": "28f6773e6b871da799a04593427ee4b15b1125415b05ea15c30bfc1ad7b21703"
+            },
+            {
+              "cached": false,
+              "seconds": 1.549701749929227,
+              "task": "a8a53f47e573a935f37be999d1943e1d3051d822fa4949ac3f66e09dc1bca601"
+            },
+            {
+              "cached": false,
+              "seconds": 1.9272642500000075,
+              "task": "10e85fbe996d43def6abcf56f9159d6a3c05f1dd4207bb6283ef8e1f5eeb6e4f"
+            },
+            {
+              "cached": false,
+              "seconds": 2.227483917027712,
+              "task": "6a121ddc42a584ebcf00356192898590be35165977e32c52a39cf9fa0e4e40c9"
+            },
+            {
+              "cached": false,
+              "seconds": 2.6159997079521418,
+              "task": "aee91d05c1bbd7d18d9ab3b1614ed11f982b0cfc61375dd0f355dafd124e60f1"
+            },
+            {
+              "cached": false,
+              "seconds": 2.986667040968314,
+              "task": "69ae422e31b0932f99796ccde3e787e3ea5944f2effe07ab1e4b7044152898cf"
+            },
+            {
+              "cached": false,
+              "seconds": 3.3208152499282733,
+              "task": "dda14fee392c7f38b2654a82e1dcc06310a7e1e6a1888eaa212d2f7770a300a9"
+            },
+            {
+              "cached": false,
+              "seconds": 3.7951334160752594,
+              "task": "e40493bbc6941ed54caf97861e29826c5634b5a8699d8101c8e1085034cfe6a5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9476518339943141,
+              "task": "b10d2f4d7a35e15691a69547a58dbbd13c7e002952c5053077eb37ee22654b34"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5932461670599878,
+              "task": "60844d9763d8f3009a9c8627897035a54823247936356ea9bc9bd7e38fc12a58"
+            },
+            {
+              "cached": false,
+              "seconds": 2.338355208048597,
+              "task": "20e55bcc219261c4fdff767407eca63adf6c085867554e3ccdf1e41ccb71b2a3"
+            },
+            {
+              "cached": false,
+              "seconds": 2.7604894579853863,
+              "task": "22e5e2a5eb2bf923e5f701fd24ff0f4cdc41732ca6252f7776fe59766fbacb76"
+            },
+            {
+              "cached": false,
+              "seconds": 3.3653355840360746,
+              "task": "a744dfac2942623e0a7cbdd340c43ec1c5dbe0c454a5e59411d66853a84b8e92"
+            },
+            {
+              "cached": false,
+              "seconds": 3.7473142920061946,
+              "task": "dbb8492228f205048ed8fb19ac336bdd27825859714a36db2fec1c8be117ec9d"
+            },
+            {
+              "cached": false,
+              "seconds": 4.380550916073844,
+              "task": "66729e34381c66c43fac64ed2d83fa15d47d361f7b32ad03cce6707725ba15a0"
+            },
+            {
+              "cached": false,
+              "seconds": 4.789629083010368,
+              "task": "c05e85311a5ff8bd574350219d77dcffaea5cd6dd398c7a6bd430f4164faec11"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2759288749657571,
+              "task": "004120b9fec3df11cedd0eeb6eb688b4560f889c66c6d7cd2e11b2248837f2ed"
+            },
+            {
+              "cached": false,
+              "seconds": 2.238278125063516,
+              "task": "fd8074afb8dbc58509c718aa351929fca24dd445233174f21b3dc7d75f072c51"
+            },
+            {
+              "cached": false,
+              "seconds": 3.162603333941661,
+              "task": "66cb32b804f2533d198faf2769abc529e95ecf99109c40f55f26d5dbdda222d0"
+            },
+            {
+              "cached": false,
+              "seconds": 3.8179854579502717,
+              "task": "69ee75a1b7c6c2019f05cfa709e0e1a13285d2821d875ea552e5e1a9268bb2f5"
+            },
+            {
+              "cached": false,
+              "seconds": 4.434967124951072,
+              "task": "7a86f085fb01d2ff2c6055475a6cb877323f2064f7fd110b961c66f38afae132"
+            },
+            {
+              "cached": false,
+              "seconds": 4.980160582927056,
+              "task": "40002fb3289c999483f980330b617009b50bc6a3d618f536ba40db946bf8e5f4"
+            },
+            {
+              "cached": false,
+              "seconds": 5.520013374974951,
+              "task": "84159d0c38feaf1681ddc425bb9830e965e5ab9dcef20adb470d5daa5204733f"
+            },
+            {
+              "cached": false,
+              "seconds": 1.7133861249312758,
+              "task": "cf7e23942268c77f9e4e5d5a7d79a7734419bee83a0872cfc32200f3a406584f"
+            },
+            {
+              "cached": false,
+              "seconds": 2.7998404999962077,
+              "task": "c2fad304afea4482578168c96bd43ad5848f63f6fede932ecf779d6bfe32f672"
+            },
+            {
+              "cached": false,
+              "seconds": 4.040983707993291,
+              "task": "d384c5819a7c69d28b3ac2cca9428b5aabb7cd9f033c462298811e6e983e093c"
+            },
+            {
+              "cached": false,
+              "seconds": 4.812050958047621,
+              "task": "1dd24be23aff377994595d698acdda8245a3879c6b9cd28715ea811db90bddcc"
+            },
+            {
+              "cached": false,
+              "seconds": 5.752315124962479,
+              "task": "d3e69b3c1cba243985dc5d81e75dc13a1bc810f327a1fe9255fb3133cb1a31eb"
+            },
+            {
+              "cached": false,
+              "seconds": 6.4611144590890035,
+              "task": "ee64f33a2d071157de019aa574f5ad03840b88c20e3e6dd591b88d63ba6464d7"
+            },
+            {
+              "cached": false,
+              "seconds": 2.124248957959935,
+              "task": "39af568b312ab52b377555d7ad93dc866be02a8ba63e4b8e0046d8ec107c7216"
+            },
+            {
+              "cached": false,
+              "seconds": 3.553424832993187,
+              "task": "19dd1767aab714ce1cb6b23bd2a72b55017a633cf0bfc1f1acd9abf7b3459955"
+            },
+            {
+              "cached": false,
+              "seconds": 4.965982833062299,
+              "task": "b8c80c5455516866271b21c214ca3a9de29ba9a22808166ca0301306b0467048"
+            },
+            {
+              "cached": false,
+              "seconds": 6.0705623750109226,
+              "task": "7662511f38a49cece2018c1424c5cb6babb32baafd072434e0ec9d323d65c37d"
+            },
+            {
+              "cached": false,
+              "seconds": 7.155337624950334,
+              "task": "76d11287cf42bc2202cae28e4b5534cd8c4e15f083e1189de907038e5ee7980e"
+            }
+          ],
+          "prime": 536870909
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.0342368750134483,
+              "task": "6a91d6e296edeaa496d5e28bd51489b1457622c5dd28b7e668e7ba81d2424b26"
+            },
+            {
+              "cached": false,
+              "seconds": 0.098471499979496,
+              "task": "04296397b2079439104232fd632b163848447aa6c8edc3f5d07c52a230c78806"
+            },
+            {
+              "cached": false,
+              "seconds": 0.18238670891150832,
+              "task": "993a5661377748ceb439c2309308f2989b5827f5ee68fdb0c0366a3cf96922dd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.26110804197378457,
+              "task": "e972a84ab58779c338669e6f747406452a0e82e3f81f2da76c99c724f65fa00d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3027349580079317,
+              "task": "0d89bdd8c6e8205576255d3eb3ddd31d3502f9214219d214b85503a5ab931a39"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3695830419892445,
+              "task": "d5ea597fd3e4c21574e932762ffbc849972722691881082269ef7fab0072cc54"
+            },
+            {
+              "cached": false,
+              "seconds": 0.42342870798893273,
+              "task": "6288085d629a90490f773e78d1483197983de758e4d50e0fc89402f64e08d861"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5024254999589175,
+              "task": "d9a4e5e1eeb368cd1e11efc5affc7aed760c68cfb8b27a4f3603b44ca59c39f8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5661984579637647,
+              "task": "74eca42feccbf9e769b966c322e90f30514ca6f4af12279c86573b1a6451209d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.24446770804934204,
+              "task": "4fdb2ce82f61ed05cc79735ec3115334c2ca2f27d5d8a8932defa493ce49fba8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5347518750932068,
+              "task": "822de249d9a75619771bdb3bc8d7273d935c046d55118709cb69095f57968e75"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8086666249437258,
+              "task": "20e8d9f0bea4e478980b7e981220f1960c3dea96438c38f5dc47f7657ca909bf"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0055303749395534,
+              "task": "15c124e8f1ffffc1b8e410d43a2c961d6b36f54995a76c2002300087f66cf44f"
+            },
+            {
+              "cached": false,
+              "seconds": 1.204298667027615,
+              "task": "44ed0cf88a6fc4f1e64fa265d6a23bc0f4918cf7031cd4b9c8ac0931af89fa47"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3611592090455815,
+              "task": "af82d889f6cca3bff02a0db9e0206e32c6fa5870f56e962fdfd806c29e6f32e3"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5908510410226882,
+              "task": "d27317ba795486f2190477353362b249471db0e40fe9b4c4f3bea3dd7e36bf00"
+            },
+            {
+              "cached": false,
+              "seconds": 1.8693738330621272,
+              "task": "c7b96a3fd6740e729c480ff9fe22979528bb02e4b13732e36e8f605ff1d31c7b"
+            },
+            {
+              "cached": false,
+              "seconds": 2.0974843750009313,
+              "task": "3e53aa0e92d35d8b7618b2ebafa1b503b09b6bfd6839fb3470e6d7c6b348899e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6096836250508204,
+              "task": "75a625ec9ea5c09b705ce0b7be8a8392839ec0fd2ceb22d0306f7da96482697a"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0955235000001267,
+              "task": "6c7d0d3457c63883330a6f8b6a23cdcb8a6ed7ff44469430ecabdb810a9be69f"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5378838749602437,
+              "task": "6570d136ca467ed114a44b080b0cd46b01b2fe264e250349fdb2e672c9fc760d"
+            },
+            {
+              "cached": false,
+              "seconds": 1.9151233329903334,
+              "task": "669912219ec1bb58fda0bb7f1f8f8e205fac84c9dedbb7de0430f53806e8cd01"
+            },
+            {
+              "cached": false,
+              "seconds": 2.2248294999590144,
+              "task": "3c967f412da290d094778a3289ab4e57926c3158eb7ae6c07a57c603330cdd09"
+            },
+            {
+              "cached": false,
+              "seconds": 2.6105620419839397,
+              "task": "74d722ff017c1379a495def704ea3334066ade866b38b65cc349f1292d6fae5e"
+            },
+            {
+              "cached": false,
+              "seconds": 3.018773333984427,
+              "task": "fcc9c139385a54aae2c3bcc2786d77cfab59e6b43d55cf6af451c044c08473bc"
+            },
+            {
+              "cached": false,
+              "seconds": 3.5903711249120533,
+              "task": "fa037ca104262b2d81ebc829f0d283f54e2f963acf20fcb7b6dd748c99e5332e"
+            },
+            {
+              "cached": false,
+              "seconds": 3.9563821249175817,
+              "task": "38e1a12d7243d6c5a93e03b2010d7ae74d1eb121a486abfd9878822df83203be"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9866041250061244,
+              "task": "3f0569acd9a3de271013629cf31c6e4807d22a35a120f7d6d6659c7bebb1e848"
+            },
+            {
+              "cached": false,
+              "seconds": 1.658847790909931,
+              "task": "0f56e81e185f85881b9b62633b8f56bb96305f42ba41885ae9f2e23aad69edbf"
+            },
+            {
+              "cached": false,
+              "seconds": 2.440907125012018,
+              "task": "0d49539d3eaa89e09b68688c0bb040b3881d1bc53fec7fde12aff6915aab1881"
+            },
+            {
+              "cached": false,
+              "seconds": 2.92829808301758,
+              "task": "e5f7f7f3f1d04005721b12209ea956ddc8dd79ed49a1f3e9c4ddb8ee64751f11"
+            },
+            {
+              "cached": false,
+              "seconds": 3.5478167079854757,
+              "task": "fa000781f2618be0376013bd7b742e3463a3f6cc87587f4c0436fe64af6a637f"
+            },
+            {
+              "cached": false,
+              "seconds": 3.890394499991089,
+              "task": "4e71be69f93e4e0c5faf70f915f16347b2c0c0d252433050a6fdd3b86e14233c"
+            },
+            {
+              "cached": false,
+              "seconds": 4.616100708954036,
+              "task": "2a6e51e288ee4f925febb2fefb51506d208120968ed9f46ea472ae49b1dc7777"
+            },
+            {
+              "cached": false,
+              "seconds": 5.027194041060284,
+              "task": "2c09e2dae0417fcb046b2a99d5c6e97f7ba13943403bed373bbd670c25d6536b"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3719954579137266,
+              "task": "a490ed4c61237e1b44f0e39de5eea230bf7845aa76d9a6027c66885bab8347af"
+            },
+            {
+              "cached": false,
+              "seconds": 2.3141961250221357,
+              "task": "ac92f06553bbf92640a3d7d8b7af16887ee157fd8b8ee33cd5dd747a237e5196"
+            },
+            {
+              "cached": false,
+              "seconds": 3.253708209027536,
+              "task": "101c5c0af4e7fa007e711f8816007bb6c713998cc0019abf136efe5e66562b7a"
+            },
+            {
+              "cached": false,
+              "seconds": 3.853212167043239,
+              "task": "720819cf3e7d616ad6a40e80e21550b00d79c7ee2df7c4fed4c64a1e53fb5e64"
+            },
+            {
+              "cached": false,
+              "seconds": 4.572556875064038,
+              "task": "cfda2ae5cbd3e7e7e37594cf379096147751c222977c4f1319db5f0566e601b5"
+            },
+            {
+              "cached": false,
+              "seconds": 5.060206291032955,
+              "task": "45895b0bdf26b4eb0e97eaf35bd9507058a1fa43b8f74481ce93f15db7bd16e0"
+            },
+            {
+              "cached": false,
+              "seconds": 5.5917721670120955,
+              "task": "d0003734bbf30565b63b1766414704c21fe24e8bfc04f31972e95ebe7604e954"
+            },
+            {
+              "cached": false,
+              "seconds": 1.7453233749838546,
+              "task": "28fc4f3759e8a568595b34c63dc0b6f139e393b0cf14d122820f71d44708b265"
+            },
+            {
+              "cached": false,
+              "seconds": 2.854881540988572,
+              "task": "edde49109c279507692a7b28253e6cc45b1f61a8401762c3dd48857cc67978b0"
+            },
+            {
+              "cached": false,
+              "seconds": 4.090432959026657,
+              "task": "ae613642161a62efccd0ae06665abe63e496476eb3b40e58de5fb45662227b02"
+            },
+            {
+              "cached": false,
+              "seconds": 4.83026733295992,
+              "task": "9dcedc7ab3bf29969eaba83520667401b02f3711581b18dc028cdf589595528d"
+            },
+            {
+              "cached": false,
+              "seconds": 5.6367550829891115,
+              "task": "cc698b5c34d8b5d9e54678b6b0dd6611dbc54c0ed2f84e6d07731fe0f5059296"
+            },
+            {
+              "cached": false,
+              "seconds": 6.335856833960861,
+              "task": "897beeac75536fb1b99b8930a3a0f2e7f841737d532916cb5f4d341c4fd0947d"
+            },
+            {
+              "cached": false,
+              "seconds": 2.1233879580395296,
+              "task": "fcdfff119dfe9b0d9b8c52e2343bb241482bd69e7a812c3abd0cb4666575f3f4"
+            },
+            {
+              "cached": false,
+              "seconds": 3.5929493330186233,
+              "task": "6e4081110017ab52258b6a2600da56e5ac849f2a8871178506595457f5c48531"
+            },
+            {
+              "cached": false,
+              "seconds": 5.014424083055928,
+              "task": "1984876ae9630c36f445ee0ea963760964bca90f38fb72a201cc1e6faa3f2b73"
+            },
+            {
+              "cached": false,
+              "seconds": 6.12057970801834,
+              "task": "0e1dac4f91053c7296867665fb1b9c5e4d3e2bf1f4647976584e64fffda0900a"
+            },
+            {
+              "cached": false,
+              "seconds": 7.1982567079830915,
+              "task": "608fca3adc32b256cb34c3b633ec5485cddf7697aa4f0d6514e371e5f8e62272"
+            }
+          ],
+          "prime": 536870879
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.03567220794502646,
+              "task": "965c385f26f3d64404bc7c1d5def3cab14e009a0ce5423884a3fa85f7cca23e0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09583991696126759,
+              "task": "b5745a2bd3ce054224234fec452ad3aa5cc3947506b686999783e2fad1b6b2b2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.18498224997892976,
+              "task": "8f860dbaeb145f754461f505ed647abbf2a684e412eaef20fa512c29751e7ea3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.25603245908860117,
+              "task": "632726738ab3722b5d2d66404d82df0f3ac10d75a181d877ff93b311c33f8e0b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3082876249682158,
+              "task": "e23edd2593813f06648fb8b73a13c3a995fdc3d3e37bda67de06d3c79b9ab379"
+            },
+            {
+              "cached": false,
+              "seconds": 0.38520550006069243,
+              "task": "e3614f39e2e3096605cbe20726d5cb4b73e3afc7598b49293a4aedebbff46e3d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.42693675006739795,
+              "task": "082e0fd30d01303aad7fd27ddba5007a3f37bde0cedbd71e11acb4c6c4b21506"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5091178750153631,
+              "task": "e67be16a995ad777cfc82c8c4e15ee5afeb3e62b4e1e1053a4aedc707047f6c6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5660817910684273,
+              "task": "83b05e561118082516b94b6a9fa2ac04f94ae7d6ef272c65f3b8f4d2ced68c56"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2462715000147,
+              "task": "befae72daa35278ecf874d8c75e0d8a2a2e39b663db3193eebaf12dbc5d9d9a1"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5399730000644922,
+              "task": "b889f0d2c964c03edbc1d7c10b27798f1e7e1c11dc738581bd2f51e93b1b4913"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8245043749921024,
+              "task": "56f2ae8346cbb439339c76a9ef03a9898bdfb664c2957186cb8f5f9d3ca47a1c"
+            },
+            {
+              "cached": false,
+              "seconds": 1.007879792014137,
+              "task": "60a10485964d0a041d26bb2cede3989520babd7e5aa77d06ddf7497dac9a4d56"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2319027909543365,
+              "task": "dea214c272ddf136e39ef3db04262aefb5a9754b674dd36753b60cb4bfba15e8"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3716040420113131,
+              "task": "7c8e2399f3621c2ca4d5e06ad3babeab980535b44ab463f453c5c45ae043c1f3"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5991182089783251,
+              "task": "b4cf502bce5b57400d19d466979b83bb17e2e2e9bd1f95d91023bdfc8b041ea9"
+            },
+            {
+              "cached": false,
+              "seconds": 1.8373116250149906,
+              "task": "64b577009e33387eee2d1cf051e2fb1a724bca02ea33f750d534c86ef2c3f0de"
+            },
+            {
+              "cached": false,
+              "seconds": 2.1071619590511546,
+              "task": "a6ea9b76832640e1362855602d333319399c21425a013af4b1b5f7e89eb8dfd7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6147183330031112,
+              "task": "16d80992f25240ea5e784a2f7e302611a5ed22151aeb25bff850945cc13eb867"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0898909580428153,
+              "task": "bb417b11d91e309e51e6d0d81dab4a1e8865f8da612f32be496f8c903b452377"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5533060829620808,
+              "task": "7a91ecf75211a62eb1ceeea6b926630403c30cca4af8813f0a7fac81f9e3cc21"
+            },
+            {
+              "cached": false,
+              "seconds": 1.9406018750742078,
+              "task": "a13a36f0387d08f50f2c3acffeca69eb0d7e6514025490a10744705ed76d62eb"
+            },
+            {
+              "cached": false,
+              "seconds": 2.232583084027283,
+              "task": "cc0cdbc0bc141fda6f7846724ed555cfcbee5a9fcac320d0acea7e29715529d5"
+            },
+            {
+              "cached": false,
+              "seconds": 2.714174250024371,
+              "task": "d1d04c9efee3d842b6bfa1630bcf984ab16fe611d152f335fa762f0e39ba451f"
+            },
+            {
+              "cached": false,
+              "seconds": 3.2843907080823556,
+              "task": "82907f2a03b2b75b4a8054e981f6dda490146f06f0c0ca3792e650f74f14d932"
+            },
+            {
+              "cached": false,
+              "seconds": 3.4896217500790954,
+              "task": "e1bd16f2f11bcc91f83b22129657c4df730f47269975ae96092651479086b396"
+            },
+            {
+              "cached": false,
+              "seconds": 3.9831499999854714,
+              "task": "6689fbbe26cd5fbf6369500e3858a4c5fa6782a38bbf3539dc53dad7973ccab3"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0069779170444235,
+              "task": "13cfc63f645d9229e18467b66326b6186ff3d55d5a0519b81cc1f0614d4edf07"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6837523750727996,
+              "task": "d762998fad55ce1e12a886b97465b90cfd09e77338e43a64e3b3556fc81c29f0"
+            },
+            {
+              "cached": false,
+              "seconds": 2.4286145420046523,
+              "task": "fe12137055d0076e3f94ce519e86dd7c3a044fbd35b27a5318031511b7338d09"
+            },
+            {
+              "cached": false,
+              "seconds": 2.822817375068553,
+              "task": "fee22dbf48605e93a8d3205a11deeba275dde389a4a03d0b9af7c0f5a112d02a"
+            },
+            {
+              "cached": false,
+              "seconds": 3.444548040977679,
+              "task": "d4bf2e69cdfbdfdf97bff43820e5e257aac4f2fba311c4c02573bcced7a59652"
+            },
+            {
+              "cached": false,
+              "seconds": 3.799428875092417,
+              "task": "427f88e1fe37ddaf5ce0da962b06630cf74386d3ca0e5475a926dc6cb7e675df"
+            },
+            {
+              "cached": false,
+              "seconds": 4.445082957972772,
+              "task": "373a24c0ed45aa5b3d0922a8ef786943bd22d2d415be815c17163659d6577251"
+            },
+            {
+              "cached": false,
+              "seconds": 4.820855041965842,
+              "task": "1f363eb367ef878c707d366b9e5d1b38006634b4ffa474c56e53127ec695fcfe"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2866909579606727,
+              "task": "63521435fd19c4a7f2ada8c74ab60e49a1e730e8795653466d2d6217f886a79e"
+            },
+            {
+              "cached": false,
+              "seconds": 2.259196541039273,
+              "task": "e72f13967367d9a3f83613498afc4fb19b2b43f52dfa00cd394d7be66bf180d8"
+            },
+            {
+              "cached": false,
+              "seconds": 3.1287352920044214,
+              "task": "073b559d645eaf2f16c403c63d5a84eab9a108f5628be8bb6a8e5e3500f0fb22"
+            },
+            {
+              "cached": false,
+              "seconds": 3.832161791040562,
+              "task": "fc11718332dd28b1433203598f899a4e995c68879cd68aa9d6f8f7d806d13ddd"
+            },
+            {
+              "cached": false,
+              "seconds": 4.480972041958012,
+              "task": "b91190b1df8e93eac45e792b510976fadf2b44162372d8c7135f5167e4011d4a"
+            },
+            {
+              "cached": false,
+              "seconds": 5.019028499955311,
+              "task": "6d98553a271d5d5a63b8fbd475de2fd93045054941dbf8fcaf9d24af2d44047a"
+            },
+            {
+              "cached": false,
+              "seconds": 5.543054000008851,
+              "task": "be47672cc1959c60b547aed2d66fd3eb5c5e5de74e0a5f677c4af5ec04532af6"
+            },
+            {
+              "cached": false,
+              "seconds": 1.7218648329144344,
+              "task": "68ee72948e95dd21ead7215a03a832c42df3bf31f093ad1004eb81bf9c050bcb"
+            },
+            {
+              "cached": false,
+              "seconds": 2.819189165951684,
+              "task": "eb7edade691c8fff0056d2dd643dd0eb121df95dfc7c2891f424c1b51d5b5133"
+            },
+            {
+              "cached": false,
+              "seconds": 4.056035290937871,
+              "task": "809b680514583a54720fe46084b8e25fa2a532d88e2351804f3216403b7931fb"
+            },
+            {
+              "cached": false,
+              "seconds": 4.808071707957424,
+              "task": "2d313239f030e846d08e7a4badf2c2b57673ed6a8a8f6b3e4140a626a752801f"
+            },
+            {
+              "cached": false,
+              "seconds": 5.610257375054061,
+              "task": "eaf56eb317afaa13cf204de4f50df8c82a54ee0c6713a9b53190e49139798579"
+            },
+            {
+              "cached": false,
+              "seconds": 6.310667457990348,
+              "task": "db63addd59cbbb65d35f9f91e21e8900ddf9146bde03b95e87cf2ce2f621106e"
+            },
+            {
+              "cached": false,
+              "seconds": 2.12067041604314,
+              "task": "473e181f7c399afc581a6ed6ecbec5c733c878fa165b9ae50a941308ce078ef3"
+            },
+            {
+              "cached": false,
+              "seconds": 3.587327167042531,
+              "task": "d2551297c9fe59bd2097915802234c9d9aac1f782daaf0580d5f6ba40d8067f0"
+            },
+            {
+              "cached": false,
+              "seconds": 4.990980790928006,
+              "task": "c45c5aa2b6db615cdb2e91e986b3a9a3b50202d60940c948e9ee06151e5d8d0b"
+            },
+            {
+              "cached": false,
+              "seconds": 6.098163667018525,
+              "task": "afaf7a5f34f540e2171917ae782ec113524ef50bef8dd5816c7fe3c979b5c008"
+            },
+            {
+              "cached": false,
+              "seconds": 7.175094665959477,
+              "task": "1918b7766cc916abcb014682abcfa1522c8a77f1bbfb80591af10b250f526eb8"
+            }
+          ],
+          "prime": 536870869
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.03558962501119822,
+              "task": "370b6bbb9bf1e50c9c226a132899d3bafa170ac14af4340c2b2ecee7e125a9a2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09878550004214048,
+              "task": "7b6775881d806bba2cd9013f6dff391e782ef65fcf8ac33b0fc67a5e78d68668"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1858367919921875,
+              "task": "1c5cf86045769a994c64199e1cecfb535d50c82fb943ac0aff291aaea64856b9"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2604336249642074,
+              "task": "2dca17127948334219de2c7a0b32f8965effc2e8a0e29cae03a6936c66c1d98b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3036865829490125,
+              "task": "52715881506edcc42334f4c4d5ab5219e29991a69c425af2819355383aff24f2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3734507500194013,
+              "task": "bd6711fc41114d6d1498667b831cfbd49d1101f1a6e69111d413b2f783e91db4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.42071066703647375,
+              "task": "ddefdda84b84ae57476b20cd3b3f39f671928e215b863441e0cbc63934333cf6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5004057090263814,
+              "task": "6cce22a184c089b57eecac7ce8a43d3169c8bdf37589bae8c6f8625fc231095d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5634835000382736,
+              "task": "435cfb17533acfe5b910f84c431c94e069c9c73d608ad67883f611f106387838"
+            },
+            {
+              "cached": false,
+              "seconds": 0.24976233392953873,
+              "task": "8edb0d17c35a517fd82263c63416e738fa79dd3b0e6d9f3ffe645068099a3a8b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5286580419633538,
+              "task": "ae9365e601b75562c804e64a59b8b9acd7a8634002a60ad37971d475ba117a95"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8060164169874042,
+              "task": "ef3b4bf9b931f699f924643d566b8e97a89f374efb64fef88608d999e92f679a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9957435830729082,
+              "task": "a856e520cbc1930803ef17bc77792baf20f264aa503c058ffbd4486cbd3cd680"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2098033749498427,
+              "task": "ec8ea100c2b4981d2df973444899e6bff3b43a099137f7e03bb70be306b5e972"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3706859170924872,
+              "task": "9398a8ac179fe17c6ea2df200397d3de8be4e490465e5accc25b65cecf87052a"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5922111250692979,
+              "task": "4825c4b84ffebbcd06ed42ea97f385a7686cba3b722f67f1dadea0eac16434dd"
+            },
+            {
+              "cached": false,
+              "seconds": 1.83247104100883,
+              "task": "d27f44d16a8eb7199d75696ba301659a5305a48382a81e5e2b677722669fd4da"
+            },
+            {
+              "cached": false,
+              "seconds": 2.1009213749784976,
+              "task": "7289947c631c4e41aaa48d0469be884e2bd3c4c71169531882d3f4a650b5b595"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6033723329892382,
+              "task": "ee3d1f5dc5e5a661c93fb99338278db9d9cbf075af854309c7b4bda9c55fbb6d"
+            },
+            {
+              "cached": false,
+              "seconds": 1.092998709063977,
+              "task": "b341102b2e6550d6531b0241185f2ff89d7b346f6230f0e2aef434ab6a8c0998"
+            },
+            {
+              "cached": false,
+              "seconds": 1.531301916926168,
+              "task": "5b31c15ad867f7caa1be66d880b1861a1d0f8a53ec74077c340071d83dd9b8a2"
+            },
+            {
+              "cached": false,
+              "seconds": 1.9244265409652144,
+              "task": "23287cb1801b0a04430abd7fa229b988bf093413fe81bbe2775b3334aaf7a774"
+            },
+            {
+              "cached": false,
+              "seconds": 2.228700333973393,
+              "task": "c0e8578bde0eaa0c2e5a3b64458562b1bcd6f52b9bda03876c875e4430187910"
+            },
+            {
+              "cached": false,
+              "seconds": 2.5887292090337723,
+              "task": "d95636cd97b924cf00ef743bf7a2b712b0382c00f424dad41ed0bea9a6970c48"
+            },
+            {
+              "cached": false,
+              "seconds": 3.0272768340073526,
+              "task": "41da7489438d77820d89c28074f4bc9b8459cf8dea0a4e13b5a9ef7dd88556e5"
+            },
+            {
+              "cached": false,
+              "seconds": 3.3473493750207126,
+              "task": "ec02fa3ed78e14ec2d5e8c0499aef551f2e167687fc629e9a9e782a0072c7c0e"
+            },
+            {
+              "cached": false,
+              "seconds": 3.810898083029315,
+              "task": "dff10e58b3c03764be39c2686cf9904873baac5bf2c0b118361d970ea9809cc0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9608144590165466,
+              "task": "2cef938aa296d14af9ecf5855ff270aa0f9b6d2f40ee5f439ea6950a0469d1cf"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6148351669544354,
+              "task": "c803a253f690be1b97cf7e8cf99da5d91f253b3fb055fbe4a32ddf8871d3a0aa"
+            },
+            {
+              "cached": false,
+              "seconds": 2.3535161659820005,
+              "task": "eb661a7c6dab5b77fd5f00f9809eb92e62cf76273541673553d32c7a7a6f05fd"
+            },
+            {
+              "cached": false,
+              "seconds": 2.799692416097969,
+              "task": "2f4b304791efdddf533d4f8a5d713a8b5297dd18cb57ae236f48f1e568afa8a1"
+            },
+            {
+              "cached": false,
+              "seconds": 3.398799665970728,
+              "task": "d9f7277e11021e323e531a672f00ff90e867d9adadd78e3b3ca89698cc5ac487"
+            },
+            {
+              "cached": false,
+              "seconds": 3.7887964580440894,
+              "task": "7eb54bae9a5b82711dd7090483191fb59161c2b85573272941eb454a0dcb9411"
+            },
+            {
+              "cached": false,
+              "seconds": 4.382202667067759,
+              "task": "9622c3a67f2558d4a6dea8ef88858aa3b31c990b958818ba364c5c5032a75ae5"
+            },
+            {
+              "cached": false,
+              "seconds": 4.776395124965347,
+              "task": "7a51db646de3493fda62510427a00d6470ed563dfd565693c15bb73c53dd2fb4"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2726537919370458,
+              "task": "2ea9a767a562830cfdcff205d3eab5d80790958755c70f6c31e3d19c3123ea2c"
+            },
+            {
+              "cached": false,
+              "seconds": 2.2118313750252128,
+              "task": "2a9c0a890a938713c7beea807ca837c918adecdb181283225cb71b326bb68897"
+            },
+            {
+              "cached": false,
+              "seconds": 3.100679541938007,
+              "task": "5d4d589a5c4e376efd9b4fb2bd342cf579a48e67335c69a351f7aee9f2dd3168"
+            },
+            {
+              "cached": false,
+              "seconds": 3.7859847500221804,
+              "task": "ac3e0ec2c551de9f17fe8393f59c8cda27cd256ff8629da6b3f9044c9b9d74ab"
+            },
+            {
+              "cached": false,
+              "seconds": 4.448336874949746,
+              "task": "7fb15950b820f6aa6beca7022f3b0ee596f73f0f221ef6206138d94d268fcc38"
+            },
+            {
+              "cached": false,
+              "seconds": 4.957071582903154,
+              "task": "74e9ee11cf405ebbe040656303d5ca7879e9932cbc4c7bef14e9489f09f9be0d"
+            },
+            {
+              "cached": false,
+              "seconds": 5.504485417040996,
+              "task": "b583889477f67144309beff39acc358bdbdfd5dbf679be5f617e90b3539c4a4b"
+            },
+            {
+              "cached": false,
+              "seconds": 1.7041495419107378,
+              "task": "9a2f2836387448d4168566f4d7edccaefe2cfb52813964456b1c0bd00815aa1c"
+            },
+            {
+              "cached": false,
+              "seconds": 2.799339958000928,
+              "task": "33ab2f5dbfceb56832fe59c6c8d81c87a9d8b37525b2bc649eefdcda26959dfb"
+            },
+            {
+              "cached": false,
+              "seconds": 4.027781125041656,
+              "task": "9ad30e932e0be227abfa24aca79c9bb8db4c9db1761867281b4db5d95b9936ab"
+            },
+            {
+              "cached": false,
+              "seconds": 4.778080124990083,
+              "task": "84a5ee55ca3a05b5bf4b25aad87824be0694ff023ff39525d2e2cc6dc3cd950c"
+            },
+            {
+              "cached": false,
+              "seconds": 5.584630874916911,
+              "task": "1650b7761b9d4b5dc3a34c31517411e2537a1de6feebabfb37c486b37c3a808d"
+            },
+            {
+              "cached": false,
+              "seconds": 6.302419250016101,
+              "task": "c244e94f8b72e3d32823bcb392fe822b1269f6d7da3f4c015607e8286abffa59"
+            },
+            {
+              "cached": false,
+              "seconds": 2.08726583304815,
+              "task": "f074803e63b5d9b8e67ac137c1ae682f549666de60e29ccf6e078a959aed084b"
+            },
+            {
+              "cached": false,
+              "seconds": 3.5473670409992337,
+              "task": "bc573c2a58f8ce36d7fc16e7ac7b6dbf01d70d4f5e7d635bdb00a1bac927b6e2"
+            },
+            {
+              "cached": false,
+              "seconds": 4.959477124968544,
+              "task": "8c8eeea98e14bc6bf0c49c16107d59ca36e3d53658c4d07365b3f669fc638ac0"
+            },
+            {
+              "cached": false,
+              "seconds": 6.074653167044744,
+              "task": "5087c36589448427058bfac4b98d5d4972b791e81b0c4f26eb22a85c285e430f"
+            },
+            {
+              "cached": false,
+              "seconds": 7.142847124952823,
+              "task": "f517b41154df0562d6ff82b5747f8f522f9bf4f434786e4e5230406f150fba51"
+            }
+          ],
+          "prime": 536870849
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.0360482920659706,
+              "task": "46eba79e30a96213dde6cda4386bd8fa21ce47e07d5e2f2fca6bd0023d663682"
+            },
+            {
+              "cached": false,
+              "seconds": 0.096378416987136,
+              "task": "96dce36a16826ef6e861b0032ee44b16d7bb83c8b59fc13acd69b7b3c6af2a8b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.18170900002587587,
+              "task": "6088ce570452b5c606c6d20931348e09f34b9581d04e002a1c21ed625486523e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.25459558400325477,
+              "task": "526a17a7d74b2aee6ba6a3fcb977fa87c64a3ae7eb89aee6b81178465cb9d7de"
+            },
+            {
+              "cached": false,
+              "seconds": 0.30314858292695135,
+              "task": "dda9584944947b8b750e9f07d231a4b342668786329af395acd9cf5d257ec91b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.369208374992013,
+              "task": "dfcf47a8ccb6f0c2114079ae947f72eaa2c9b5513c2badba4905467543161f55"
+            },
+            {
+              "cached": false,
+              "seconds": 0.41899337503127754,
+              "task": "172932bc6501bd21bdad03a94bc401d832d6e3ff7848064d47dbc821b448ecb1"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5006980000762269,
+              "task": "7e86bcdf911100083a2b4c8705d91654e63205ea384975d5b2d4015cebb594e9"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5638515420723706,
+              "task": "ab182af7a7dd83d30cf4ca00477e3530a3239e990d08fcc452c77d88d5cea549"
+            },
+            {
+              "cached": false,
+              "seconds": 0.24205258302390575,
+              "task": "89fdde51cf7efc5b232b445b303e940b64530042c00f1664d7313892686da495"
+            },
+            {
+              "cached": false,
+              "seconds": 0.534863792010583,
+              "task": "a87ae638fc064ab7ecfcde8ff7d9ba0ec1a217fbbb3354787abdea2192e2087b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8095638329396024,
+              "task": "e74914481eea011f05f6a99c5cb57d01f97961968ec4579dc76270cd80d41877"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9989025420509279,
+              "task": "c15a7302df6b93e5c46ddb9f251d8b0ac28f2b0899bce346184e9b87ede67716"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2145670830504969,
+              "task": "c08a30d541ab20fad1bd3f0d3dff5595c1fd4c88a58418f39754bf02931b9e16"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3618354590144008,
+              "task": "6d95266a0e519af125326fa339852a7b4a39b113f8231d7b82f9a4e96309b6b2"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5790839169640094,
+              "task": "344cd33097f67eadfda5bb94c53783c6658a80b743d4e61fa53afc7e0a442b9c"
+            },
+            {
+              "cached": false,
+              "seconds": 1.8316704169847071,
+              "task": "152d83ee38097f0c0adcd181fb4dfbc4784936d30ae54e0efb3186d180d2af69"
+            },
+            {
+              "cached": false,
+              "seconds": 2.097735207993537,
+              "task": "e722a2883a7cb76fc66254e29646fc64bad5eee24d34c6135731cfc5dd675abb"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6060825840104371,
+              "task": "708b8f616cf9fdd6ec7cf70303ba7208dec1d10b9f0e27a0e9c372ad45a5e429"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0884347090031952,
+              "task": "61927ca44020638d2dbd40f638f55b35087cfa5678b6c495a7c9b44ea21603d4"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5354090000037104,
+              "task": "7985646e1815f8bf4ae48b5e56c69dbc7546957108057f356650815f44ed1090"
+            },
+            {
+              "cached": false,
+              "seconds": 1.9237187500111759,
+              "task": "07b1adca4005318282f7f625970158c2f25019fc7a35bc008244268258c3f09d"
+            },
+            {
+              "cached": false,
+              "seconds": 2.1954579160083085,
+              "task": "b0042368cd15bd8ab33c96d4de2154f5e43a2cc05f7217c371ba5e0a01d3aa4b"
+            },
+            {
+              "cached": false,
+              "seconds": 2.5847012500744313,
+              "task": "f65650afc5c5d426ccf16a7fd0e7551919893592bebcbf62b5788502eca8b053"
+            },
+            {
+              "cached": false,
+              "seconds": 2.9933857079595327,
+              "task": "de6e1de145d7c3e6f37265954273d30a8e4195433fb29ab68387693fef8915c8"
+            },
+            {
+              "cached": false,
+              "seconds": 3.356630792026408,
+              "task": "e33ee1f033f4eb1eaa0dac71593b1d35d666a819f07fa589e90b0df75eb10d9c"
+            },
+            {
+              "cached": false,
+              "seconds": 3.7901235000463203,
+              "task": "540cce6f2dde217c8d7fee371eddafe906a1897526126b6f64db653074a51b95"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9623114160494879,
+              "task": "3c6dd0e9c1d68347c45655c30ca8a925d82941c3d35fdb0349781179675c8060"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6069242079975083,
+              "task": "adf29e5be1c7345e72b17e2f87d78cd1f1aff1545300314e378831078f1b1496"
+            },
+            {
+              "cached": false,
+              "seconds": 2.352178667089902,
+              "task": "4b357a70a00d67cb77597faa971784ccdca04b3f4694d7e051e8cae7f8ffea53"
+            },
+            {
+              "cached": false,
+              "seconds": 2.7924702500458807,
+              "task": "406c81a268740e7bbefc3d3dc2bf91dc728582782b26497e3b3b2df9956e2d95"
+            },
+            {
+              "cached": false,
+              "seconds": 3.401102500036359,
+              "task": "a2eaa2e7dd22b56f5a420ab956df5dad2fa5f872a72924d67c79ddb3eeef6518"
+            },
+            {
+              "cached": false,
+              "seconds": 3.7630538339726627,
+              "task": "96fec7bc2f2d93be81cb4507f597e93ba34beccb3fe28f1e0414d340a9d463b8"
+            },
+            {
+              "cached": false,
+              "seconds": 4.406763250008225,
+              "task": "1d4bb1bbcb3aaadeaac2016ed7f3bb2b6757f28336843377827475c55c7ea3c5"
+            },
+            {
+              "cached": false,
+              "seconds": 4.792324167094193,
+              "task": "634922afb33685f2ed0067c7f816e62cefa33bb95ee3cc55b5973181eeeae2ed"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2802885830169544,
+              "task": "3f9deb642abe2b580a245425ea6655e1f96925fb5c17ad27e67c4e2b1308b137"
+            },
+            {
+              "cached": false,
+              "seconds": 2.233975375071168,
+              "task": "7868af96c3845d4f7682c5f6deb560e22e9aa6cfe13e7abd7c252683703c9e90"
+            },
+            {
+              "cached": false,
+              "seconds": 3.0995821659453213,
+              "task": "968c26c9efd4ee4a6af9daf91cec6a18b3a6b08db5008b7d15f0c109c774ba8c"
+            },
+            {
+              "cached": false,
+              "seconds": 3.7924554590135813,
+              "task": "8df031358503a260a98042ffa4387d12aebdb6ba55b5cd5968cb3960cbd410f3"
+            },
+            {
+              "cached": false,
+              "seconds": 4.45783745800145,
+              "task": "29fdb1b209af7f1d366b7eac46665396796c7765025cb3a1f04704e761f066c9"
+            },
+            {
+              "cached": false,
+              "seconds": 4.997058458044194,
+              "task": "5d2dcc109f3d12823b1c0c54c004bb1a9e9ec97b7dda9ccc4bfa5b815f127587"
+            },
+            {
+              "cached": false,
+              "seconds": 5.516446042107418,
+              "task": "5d1b613190a4412641fc5578826a91271a3877b3318d4079a5a9a0cca3f6963f"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6961334999650717,
+              "task": "ed26855815af9500f7846476852deef53fab371c09f45cebc4aeaa30b9357c84"
+            },
+            {
+              "cached": false,
+              "seconds": 2.81463762500789,
+              "task": "127742e774ffde0634e764a9094f3a6bcfdee57002ad00a94975f0b53c9e4eed"
+            },
+            {
+              "cached": false,
+              "seconds": 4.044152041897178,
+              "task": "2a106269356a3fd3c741980706f929558183bddd382f0f1416a11ccf0dba3676"
+            },
+            {
+              "cached": false,
+              "seconds": 4.776006249943748,
+              "task": "2094c92bcad924656973199ae259f3eab52be4c8fc01eee2b012b4b8d1475361"
+            },
+            {
+              "cached": false,
+              "seconds": 5.579131166916341,
+              "task": "c9d120c55afe3608c8e9b190dff127a8edb7c050842aec0eec51c72d5de17da2"
+            },
+            {
+              "cached": false,
+              "seconds": 6.2750492909690365,
+              "task": "0479a0bbdacdba85c1077f4670d3417ea20f52cf02a8de6ef876fde9bf2df62f"
+            },
+            {
+              "cached": false,
+              "seconds": 2.113973292056471,
+              "task": "cf0637d27e84010c01a7713c69b69b8c9218e210cc1c8efd1027eaa662045bbf"
+            },
+            {
+              "cached": false,
+              "seconds": 3.5546743749873713,
+              "task": "e4813aed71f44fc08f50232f08d48df3ca034ef3876cf083bab82aa54bf60606"
+            },
+            {
+              "cached": false,
+              "seconds": 4.980649000033736,
+              "task": "33b3878a62c4c72888c8771ce059ed98cf1a141b4e393d0d73cf48f6ba011999"
+            },
+            {
+              "cached": false,
+              "seconds": 6.08347779198084,
+              "task": "72b3cce4230312f0812d3204602d59fa12456fade86c2cd40bd34195c1f66651"
+            },
+            {
+              "cached": false,
+              "seconds": 7.169583791983314,
+              "task": "ca40219ffdccbaf48e39be6c28435016bfb253cd5820abd02cab3c172b7434f2"
+            }
+          ],
+          "prime": 536870839
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.0365074590081349,
+              "task": "92e8431e2a27c1269eb854357fef5d55694fbca2cd546f8a486b5875e5fd1bca"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09737175004556775,
+              "task": "91cf9006d8f7eaf0babe8d057bc4660a514c912bcb9e4e52a0f2d6c52ae94b41"
+            },
+            {
+              "cached": false,
+              "seconds": 0.18565837503410876,
+              "task": "dc6ca69586832f8295ef235002d0a05e12b70d3b98f7b0ef01c258796a3b9bd3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2549310000613332,
+              "task": "70e0df9edfec12496b193dfb8a1df5619bfda2430125a8ad83f31beab9459da2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3054081660229713,
+              "task": "7cd1be740a0fbb4b03a6e4d0a50d727f0780bc6bc1330e212a5d90200501c967"
+            },
+            {
+              "cached": false,
+              "seconds": 0.37068408296909183,
+              "task": "49d807a680e421902d97e741bb100f5486ef8352e16fa403ed2db5c6ab45c8a5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4234667910495773,
+              "task": "6c66887c10841bcbe9343044698671b61a308a4f53f7df08f61b1c8569f76988"
+            },
+            {
+              "cached": false,
+              "seconds": 0.49061962496489286,
+              "task": "b390750eeaa5a33d62286e3522465264d5a615f330cc2d5760759e7ba38f6e45"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5643069589277729,
+              "task": "d575f84fc4ba80f6f75d86b97a8c69dd04d90c6ca1645c9de4ae250999f780bb"
+            },
+            {
+              "cached": false,
+              "seconds": 0.24217854090966284,
+              "task": "af7c0b70a9298fd5a72aed4d2843a3d57922c3bdf76842fcd3398043e01d5367"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5391398329520598,
+              "task": "97ddffb25f7c8da4fa3e341fab3892f148ed215395a0f92703c682b7dac10fca"
+            },
+            {
+              "cached": false,
+              "seconds": 0.7967454589670524,
+              "task": "1f0596302a6f582786213e9f87b2e2dacb719c0733757da45e3e57321c597a1b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9824457919457927,
+              "task": "5f072d5e31b8de788ba6b362bd6ccfd96ead91f46644f58d540e19fae4a6482c"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2077992500271648,
+              "task": "505dca52a504cd8d603109ad3b560cad99f1f4bba3857b4dc972fcf6e8b675f1"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3347694160183892,
+              "task": "dc4e84ec893708df868250442ec4311a61f6f82f894641426d3c3e54db2ffa93"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5778095410205424,
+              "task": "5280b430d563d9a7ab30db7f00c273ba2f0a4acfefda0375e437e815fc1d1aef"
+            },
+            {
+              "cached": false,
+              "seconds": 1.815495790913701,
+              "task": "bda88dce0cc151f36489ebcf54e47b992d35255c91ffd8791530ab5b0d70e44d"
+            },
+            {
+              "cached": false,
+              "seconds": 2.0809697080403566,
+              "task": "8815739bc92592efbeb54290d0fec2b57cc9e80fdcc8473397b84116f0be1d2b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.620430542039685,
+              "task": "f7c621aef4c9beba3c2cc2b4a8ada69ddc886a7d2a9c71274dbb8d06024cdcb3"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0728482080157846,
+              "task": "313d91f9d7c047d84ac5f29532d240f653dfe2ca0a53cd69576d88b3c35c89ed"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5239970419788733,
+              "task": "5b7ec626b66563baceea4334c5cd1eb3f84eb249341b90eedbda89d2e476f792"
+            },
+            {
+              "cached": false,
+              "seconds": 1.92480841698125,
+              "task": "f4acbb9ca6e871e26549b95ce1464a156bda7bfe96c07c95f17a677aed1e26a8"
+            },
+            {
+              "cached": false,
+              "seconds": 2.217352959094569,
+              "task": "f463331003234b62556fb8ebec8a288a225f6ba440781ef5cb5adad975759f04"
+            },
+            {
+              "cached": false,
+              "seconds": 2.5880172909237444,
+              "task": "c408ba343374d6879838fb0ce474f5c702bf3cbd2e59d613e6a235e8c9667016"
+            },
+            {
+              "cached": false,
+              "seconds": 2.97101133398246,
+              "task": "0658e300fd23a2a96fdad3216f3a4a4ec21e91fb0af080e0ed70cac84954cba4"
+            },
+            {
+              "cached": false,
+              "seconds": 3.340251791989431,
+              "task": "9109c82ea6bad018cc55ee46110deb2b7f0ca4c23144b34ad4a86e468e970350"
+            },
+            {
+              "cached": false,
+              "seconds": 3.8062578750541434,
+              "task": "87b78665c401321fc181466c155812ada4eb399f662aa6d598ea7938d875bbfe"
+            },
+            {
+              "cached": false,
+              "seconds": 0.954923375044018,
+              "task": "4336877684f2bec3d79df62cc7997ee0251ab09bce6248ffeeab67017864b32c"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6055984999984503,
+              "task": "356720a744a01ce13bb602de9a93349c82bc38fc073766c214e7b0ea85155d84"
+            },
+            {
+              "cached": false,
+              "seconds": 2.363413832965307,
+              "task": "0f91468a46cb1126f717412ed1f3c0314f8d7dbfe81718df8c90bbbdbefd1bb9"
+            },
+            {
+              "cached": false,
+              "seconds": 2.7948360420996323,
+              "task": "def1d3590479bf1cf21f54a68939b570c93e444aae2c107e468b3dff76744b2b"
+            },
+            {
+              "cached": false,
+              "seconds": 3.40906624996569,
+              "task": "1064e4472e3e432f8c668cb7ca431c3850d745da783ecadaf856c288dc38d28f"
+            },
+            {
+              "cached": false,
+              "seconds": 3.760869959020056,
+              "task": "66b907c16247b6e4d4da29772164e0e985ef138e5471d334492eb684142babd1"
+            },
+            {
+              "cached": false,
+              "seconds": 4.4226756249554455,
+              "task": "80d6caddf5e4b787a81f9af2e6ac0eda23ee867791254e476db838bf1c0ef12d"
+            },
+            {
+              "cached": false,
+              "seconds": 4.834557999973185,
+              "task": "1b18635a032d8f5853f70af913f78ebe0e66b0aa7f5c6b27bc1370aeb0fcd529"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2940495839575306,
+              "task": "7ca1f0652ad92ddf4d1a8429adaff372bed220fc60ca625e5009cf458e60279a"
+            },
+            {
+              "cached": false,
+              "seconds": 2.2335406249621883,
+              "task": "f3a5dd8878a1d36735cff024923a8da58bc2e87ad6fcb44bf8cc206a57b3c8de"
+            },
+            {
+              "cached": false,
+              "seconds": 3.1075219999765977,
+              "task": "cbd26d12e90e6c1e63253373b7e2cd7e9bc1a5ab9103e80a39972e7e93399c81"
+            },
+            {
+              "cached": false,
+              "seconds": 3.8116737919626758,
+              "task": "9f5336a7c4fa824df87fdd3bede94972d37130fee31c3a64d2754ed60db182a2"
+            },
+            {
+              "cached": false,
+              "seconds": 4.46638549992349,
+              "task": "ec5378098189eab504b31eb763f2b6044f228962235dee73c3685794bf64d898"
+            },
+            {
+              "cached": false,
+              "seconds": 5.018747291062027,
+              "task": "9ffa86908b032d835b95cb39ada1b977233f9b33b6452168f9b323468a129879"
+            },
+            {
+              "cached": false,
+              "seconds": 5.522413750062697,
+              "task": "2928bb4b073e872ace949c988b8f1c9d85869cfa0150aecb6ce25aa3613e8a66"
+            },
+            {
+              "cached": false,
+              "seconds": 1.7231721670832485,
+              "task": "9aaa7f114e745d6b052f4bc97ffbc72ece0d438e94f4d70a821c24a74efc2561"
+            },
+            {
+              "cached": false,
+              "seconds": 2.8126188329188153,
+              "task": "53e7254612b88d86d81c04536c7b6a412e224d2b1a2bd5480df76a621d56ced0"
+            },
+            {
+              "cached": false,
+              "seconds": 4.042611917015165,
+              "task": "601563c8f908eeeba3984dbddcf0b91d537de0540e282fccfb04cb2db1d1e6e4"
+            },
+            {
+              "cached": false,
+              "seconds": 4.787131750024855,
+              "task": "6a038398df4d690db17b3cc2f15ac2c42ca571e443643acf2493c553c10fc4a2"
+            },
+            {
+              "cached": false,
+              "seconds": 5.606156874913722,
+              "task": "a5236cf9fb158cfa761c9d95b016a1452d932c054933e79108c6f985a433e0ae"
+            },
+            {
+              "cached": false,
+              "seconds": 6.299019166035578,
+              "task": "df5b5d2bf7335d9665bef486603f3f1c6544485f00261e5758c6593be2f9691b"
+            },
+            {
+              "cached": false,
+              "seconds": 2.1917907500173897,
+              "task": "f50db98e832db0d3a99ffd189bb8be8d51bdcb5d0d2580e8e6108c5329c379e7"
+            },
+            {
+              "cached": false,
+              "seconds": 3.659662708058022,
+              "task": "8917007c3acb11a46f8b2438b1cd1a872d725e44c85a2c241932df2aca2a9f16"
+            },
+            {
+              "cached": false,
+              "seconds": 4.9764170839916915,
+              "task": "b6b76a11b04a28cc28d4b226fcba2084c4a1ea85afdb882528b6dc03224f28a6"
+            },
+            {
+              "cached": false,
+              "seconds": 6.128254625014961,
+              "task": "40431295b3cfaa43a647640c8816790ac3eaff9f71397ef54be8d7becda373ef"
+            },
+            {
+              "cached": false,
+              "seconds": 7.168714625062421,
+              "task": "647b8cdc0bc46f96f0d52d9c0e588bdb0d62d4e0aa4e5b74adae981367ae40c9"
+            }
+          ],
+          "prime": 536870837
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.03555704094469547,
+              "task": "8d58977d001e3c2a5935bf0bed5d0f1120d9f984aef692ca13292824292abc2a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09721708297729492,
+              "task": "767691b5a0a995d6ac3654690e86176e892cd128a45361a04211a4f2803fe861"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1839184999698773,
+              "task": "cb113b3a683f3721fba22f7d90f8dd6e9534ca23025fe631247dbc81cfc704c8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.26245795795693994,
+              "task": "d8dd2a8e64a48724d24a5cfb5c50105ee6c9f9c8a2fdcf626d63b0dfb10ff3af"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3065329579403624,
+              "task": "7cfbd5a720cc31bd7cf0b8fdd6b74128898a326df3c0d8ab47f84eef31ab184e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3758322090143338,
+              "task": "49548aba49fa14b91512085873d0e906110fe1b11e6a3a6aca6eb46fc18ca80c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.43245791702065617,
+              "task": "b0e0e857644acf435e9517eb4891ec907cb06b0e7ebbee18624f0b85b1a0f0ed"
+            },
+            {
+              "cached": false,
+              "seconds": 0.49385529197752476,
+              "task": "5cb608652e5b4afa79cb586152b230631eb57dc8375e001f3ffef104c7b68d79"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5744057089323178,
+              "task": "5bdcfb0a55c661c8d838592d56298453ba46e69a81e464c58963b011c18fb218"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2488824169849977,
+              "task": "a05519a5b4f8e14bd03637ee31d28be04484ae7151d7788d22dd45db960c0535"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5379979169229046,
+              "task": "fb22cb8caa869bb4d5c3b597b50b2c96a9c2e01e26728d050ac2e9982decbc9b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8236468749819323,
+              "task": "79629b93b49d68d84d491470890df1c97703bee994a352a2740ac4d0a3207e38"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9875795829575509,
+              "task": "dcd007a44e149de6357c3bea9867927fd5878b78cd8ac48e1ad2111722ea79dd"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2172374170040712,
+              "task": "46de4e91bc1c8bbe33f19dcbcbf8417bce6a9bde2a01e75f3e1548073371fbb1"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3863029159838334,
+              "task": "6008bdf1bed0eeb7c715f2b3e2f79ae01bc83f6804f383dbc9d71fc479d190ea"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5977541250176728,
+              "task": "4e597854d653ab5e2be877b1597c46ab3fe486d47023300c907309cd4b915104"
+            },
+            {
+              "cached": false,
+              "seconds": 1.834370290976949,
+              "task": "b5ea25effd237f2cb96359085d0d214b3fa2b737846ae51222e472e8aedafe9f"
+            },
+            {
+              "cached": false,
+              "seconds": 2.113278500037268,
+              "task": "5c438a04c9ddb621e6d90e6aa69ea1cea3fd508ae0cb5997c0c8d4d124b0f31a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.614641624968499,
+              "task": "92e7f60127b50ef53983ba8387178fdb738c6812848c6ee2adefadb94e423acd"
+            },
+            {
+              "cached": false,
+              "seconds": 1.1040861250367016,
+              "task": "c20ec4d491ca9517d96e4f0a091ee194a87f375404110b19d1ddc33744ab79eb"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5571800830075517,
+              "task": "604c2d204c3da8bece94e6b2166632335c9fdd5b7cf71f6819898de0b3a35314"
+            },
+            {
+              "cached": false,
+              "seconds": 1.9562454579863697,
+              "task": "888bc9d8624d32c01e7ff361c115231335dbe69662943652c98c0fc891a65f9d"
+            },
+            {
+              "cached": false,
+              "seconds": 2.2130256249802187,
+              "task": "d04da5d59f16a5e55f87422401c96cbe67c63b01be0b5f9797d326f4622e6138"
+            },
+            {
+              "cached": false,
+              "seconds": 2.611154332989827,
+              "task": "66d1880917b2ef552df4149fad3a1559adcff346671db9bc260c3dcba4788fbd"
+            },
+            {
+              "cached": false,
+              "seconds": 3.020596291986294,
+              "task": "59f1e4a0fb8c4ef35a03207752a291a02cffdab17c69698775cd3a847a8a7960"
+            },
+            {
+              "cached": false,
+              "seconds": 3.349463582970202,
+              "task": "1e10150d807d2317f8440686cf976465157f18544715b7110ba1777c3eb39780"
+            },
+            {
+              "cached": false,
+              "seconds": 3.8188900409732014,
+              "task": "f290ca579b1265e1190fa2995963b2bf0c06a060ee605bec0958dfd4e4832cce"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9609995830105618,
+              "task": "cc1b5952548e3c95b1888920f896e66f69ffe6be10f7226490be43942815cabf"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6294966670684516,
+              "task": "90b2b7ffdf0b0b29b9a95375bdc9c91aee53afdefb499cae4188995a00f2ca9d"
+            },
+            {
+              "cached": false,
+              "seconds": 2.3785497079370543,
+              "task": "b577f8d0aca670a36c2a2b30e3a7640062c64974ce1c988bfec5a372f7c47caa"
+            },
+            {
+              "cached": false,
+              "seconds": 2.802559790899977,
+              "task": "1896f7016244c28a64ec9c5e1aa17381c9e29febafc2b333474922896dc466a7"
+            },
+            {
+              "cached": false,
+              "seconds": 3.4051156661007553,
+              "task": "c5174571dd4d065f67beed545784af9fe65c0444639567d5e8e99a57e5ae4b8c"
+            },
+            {
+              "cached": false,
+              "seconds": 3.79339679190889,
+              "task": "af4805fc72ea494620a59f62c4d0e50c8e7f40631b83faa56f2ebaab12c60abe"
+            },
+            {
+              "cached": false,
+              "seconds": 4.4227858340600505,
+              "task": "54e7b2adf96bf3ecc0401276c54ed4069934b754db467f57b3cb62adaaaa8872"
+            },
+            {
+              "cached": false,
+              "seconds": 4.795968375052325,
+              "task": "6b1e4ef7f44098fc72c82c957bea1ee8f2efdd00d878e1c75638932c3f363677"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2896752500673756,
+              "task": "dd81c42a9297094850fcc3108c3a4012b7093e8f318127a57fc20b93e81ba73b"
+            },
+            {
+              "cached": false,
+              "seconds": 2.2450500829145312,
+              "task": "13001b3d944bd4db577f0c39ce6901f62b2d7b2403e91d5192a812f8ccac678d"
+            },
+            {
+              "cached": false,
+              "seconds": 3.122220459044911,
+              "task": "35e8177b323c2c2d72e6138069ab178d0bbf99b05711c11e8f14c69f06b469b7"
+            },
+            {
+              "cached": false,
+              "seconds": 3.8176670409739017,
+              "task": "ffb99a8395704e0cbef69d3a4aab49c59f8e05942d70b065bff5423b14a55217"
+            },
+            {
+              "cached": false,
+              "seconds": 4.463138207909651,
+              "task": "64a1d8b1731396f8e5b188912d81a8e8e4d24405c7c6c2eb4e95a8ccb1ea7bb9"
+            },
+            {
+              "cached": false,
+              "seconds": 5.001493750023656,
+              "task": "0fdeec61f7e97404126cc449940d833d803ecd13668ef4b707ff4aab626d7c70"
+            },
+            {
+              "cached": false,
+              "seconds": 5.541627750033513,
+              "task": "f6c8d24caf2d3e0bc77da82ed0a75ca61c38804965a37651ba9d983fcdacfc09"
+            },
+            {
+              "cached": false,
+              "seconds": 1.7039914580527693,
+              "task": "ca9e36f690bcfb3324c2e39f3b6b1a52f174c4c811fcf9a31343f118146a22e9"
+            },
+            {
+              "cached": false,
+              "seconds": 2.832765959086828,
+              "task": "a03be33d912e8da1940c8d5536d4c3c080214112993048d80435a48d04ffd37d"
+            },
+            {
+              "cached": false,
+              "seconds": 4.091690082917921,
+              "task": "45c8e6711d7dc2823d97519c053885939be4a97c14be0b570ab14c162bf64ef0"
+            },
+            {
+              "cached": false,
+              "seconds": 4.793119708891027,
+              "task": "35a3d9475b1d0d21c6ca07e32e3891d5488c22bc35247cdbb639cc36343d2209"
+            },
+            {
+              "cached": false,
+              "seconds": 5.601345041068271,
+              "task": "804c5cb15ddeac7e6e509dfd07ffa15c3e2bcbd64df2a41c5b793cc93efd54ff"
+            },
+            {
+              "cached": false,
+              "seconds": 6.28904820792377,
+              "task": "991b90fae359a6dc3c6bfa3d473f65483f03fc551702e3e512493d79295bbcc3"
+            },
+            {
+              "cached": false,
+              "seconds": 2.1282285840716213,
+              "task": "4ed75c0b978fc48fadf6e2c9953def173b06c0c5db06342f28291d6e1bc43044"
+            },
+            {
+              "cached": false,
+              "seconds": 3.569919625064358,
+              "task": "65ba3ef835807ba36c6b69bf94c2b22602c9db83036cd0f790872f504998ef79"
+            },
+            {
+              "cached": false,
+              "seconds": 4.973932415945455,
+              "task": "7de1eaceaabc1eb11a850ee2e04f187806612c333e5895518e3772066798dc84"
+            },
+            {
+              "cached": false,
+              "seconds": 6.110874374979176,
+              "task": "c109e71691862f71a55106b7d39d7d6500cc8c0d306f04502d8d7f134b5d91dc"
+            },
+            {
+              "cached": false,
+              "seconds": 7.160029625054449,
+              "task": "0a02ad208ff84da928367ad5295205faf2bac964b6ef2ca6fa81d060c7eda243"
+            }
+          ],
+          "prime": 536870819
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.03582229104358703,
+              "task": "71e7a111855fafe259eb9c3d79fcb97b70152f2b7ed63c33c8d27d5afd54170f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09746741701383144,
+              "task": "fddff289b116c61c2d4b268b16b215d322eea4ac23d940891ed8194e6521009b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.18333108304068446,
+              "task": "226ed3feed4c80bc35b69aeec71026064c4680b45071356b70454b605bf1ae36"
+            },
+            {
+              "cached": false,
+              "seconds": 0.25429170799907297,
+              "task": "766645774eb24789c2e26dc5c770c611f9186c1e2566eaefdf3a5ad4aee392f5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3096289170207456,
+              "task": "00f22251a42c893bc9c19031493d0d96b2e39831b1b2beb872e0fc9be797ec86"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3704834170639515,
+              "task": "36d004b0d808cffb9b698a0c69221f43f982e5e297b9b9324de3eebbd277bc88"
+            },
+            {
+              "cached": false,
+              "seconds": 0.42757933400571346,
+              "task": "538b78a4bba4d83b87ba9a20b0ee3529d042ca6689d16402394d689c38cf12a2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.49667625001166016,
+              "task": "2b2e58849babcd10797f85af22007f9801ada06bb919c526d147585eea8678f4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5710816669743508,
+              "task": "21e2ae5208bcc1d2402d845a87f1e00a250b8892de0a25f83a43ae5f30ed7132"
+            },
+            {
+              "cached": false,
+              "seconds": 0.24549624999053776,
+              "task": "c5ee5a5c53892279b4d3cd5459e0da148b1c12a46babd55347e5a4e2b5c6e8f3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5490131670376286,
+              "task": "2a4bff8f11753e8a64f40bea0d1e878c56cc78007cfe8c91df1fdc471557db85"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8096416660118848,
+              "task": "479853a0d32d2f9058d4857aa1886b3d56e9dcd216be4d300d15c01752eeb605"
+            },
+            {
+              "cached": false,
+              "seconds": 1.003322958946228,
+              "task": "dd9d86e12070461ab915250f57e64ed24766c89299049ddb00c76c9c10c8ac43"
+            },
+            {
+              "cached": false,
+              "seconds": 1.233122625038959,
+              "task": "7b7b2e5b457116c223ff81060f8e1f505fef5c91fc52586a5847233eff7e9bd3"
+            },
+            {
+              "cached": false,
+              "seconds": 1.363725124974735,
+              "task": "b9763a0de13186d4c18d07bc384dbda9ae5ac61edc4daed262a9ce4afe88f28a"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6220273750368506,
+              "task": "55a4f3704715edadebfd9cf0a61eda9a40eb1b568ee0bc997785ad6305e819c6"
+            },
+            {
+              "cached": false,
+              "seconds": 1.8167597920401022,
+              "task": "93085455f20e889a939b5afca236c39b2abd90d9b3e8a28eaf3bcad47cc4b0b8"
+            },
+            {
+              "cached": false,
+              "seconds": 2.110463291988708,
+              "task": "9f8624ad4436eb3782c9e210c27428b2ff8b67e017593d60dbaab61419f0de85"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6178297909209505,
+              "task": "73f6000f390db9c0dc26fced7f50ef524f10abec9edeff250a7ccfb8849ff72b"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0876445409376174,
+              "task": "f3867162f69a1ff65b76eddc7ef65d459afa2d2602b75ec014cdcf0a5f5dbe30"
+            },
+            {
+              "cached": false,
+              "seconds": 1.543743957998231,
+              "task": "621e7a16b2457c8d79125c100576a178839aeafb477ed19dbf2ed8f34dc81a3e"
+            },
+            {
+              "cached": false,
+              "seconds": 1.9466677920427173,
+              "task": "52996fa9cc668ba7326f719ce6fb664c4e2086492b98c680ed2a3a9e9ac1f440"
+            },
+            {
+              "cached": false,
+              "seconds": 2.244533499935642,
+              "task": "aea9cc03576c6ec5a9af8aef48444ef2bc1254ede845a66d52f8c2ebad6611ef"
+            },
+            {
+              "cached": false,
+              "seconds": 2.599887582939118,
+              "task": "1e1e77b2d4ad4bdb7de319694d8ed447eb5ea42e1c0a6cdd0e9dc43e70a8c195"
+            },
+            {
+              "cached": false,
+              "seconds": 3.0034492920385674,
+              "task": "4df5bd2fad92ef6b1dfb30f7832ae21b55f7b48a8a714d03c30af6f69d9e1611"
+            },
+            {
+              "cached": false,
+              "seconds": 3.372381041990593,
+              "task": "fff4e6f1b83638cc56428a3ad227f663f88f00d3addc88cb720763195ccd5f40"
+            },
+            {
+              "cached": false,
+              "seconds": 3.8424386250553653,
+              "task": "38ecb1e0890fcd6d6c979cb8126dc9d5be8c651e28f53da7fc8c072afede5e3d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9595064170425758,
+              "task": "9893df1c35db671c6b7123eea6573c526eec25fec14b7bf3f30b44ae399c666f"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6220356249250472,
+              "task": "db6fbd4d072a69e6e860217dbbeea91fd23406df7b8e650c6dbe2ada589ad330"
+            },
+            {
+              "cached": false,
+              "seconds": 2.3676325830165297,
+              "task": "ab4f2ad9522ebe3b164d22a9c8c4ce7520bda6a056a553d0a93698cefd58b881"
+            },
+            {
+              "cached": false,
+              "seconds": 2.815022375085391,
+              "task": "bd6dc5eb81db62ddf95ca17d570f86ebef43d584c43fdc2a4dd080948907e782"
+            },
+            {
+              "cached": false,
+              "seconds": 3.4086743330117315,
+              "task": "e7a24bfbd85005374bc1fc8347b0b43f874dfab0ee47c98e1aa62e4779c16538"
+            },
+            {
+              "cached": false,
+              "seconds": 3.768893333966844,
+              "task": "eac529662ef080dd5c21907f4104c4f3654e289374611990171d1b4ee0719aea"
+            },
+            {
+              "cached": false,
+              "seconds": 4.43102799996268,
+              "task": "8b724992e2c6235c2bd5af2835d40d73abab8c760af9cccf6b3bdc48dcd00681"
+            },
+            {
+              "cached": false,
+              "seconds": 4.795819042017683,
+              "task": "9b6bce68743cdd6140d7ed2101a0939e6dc55bf72b81e390cca93d518a12e6f4"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2837004169123247,
+              "task": "66671ec605b2fa4ade6931294f33f2dcce45b10a82fd23b42d755d9f0144edf1"
+            },
+            {
+              "cached": false,
+              "seconds": 2.225138625013642,
+              "task": "5c41b7a3c5dee4c9b2fdc59be3088f4f7bd5cd3985291d2991b8aa78968d2539"
+            },
+            {
+              "cached": false,
+              "seconds": 3.1185958749847487,
+              "task": "9aab4494b8bc88a4c6bccc6a540f72a535e907a0ca6076b122d9fcc387a8dfc9"
+            },
+            {
+              "cached": false,
+              "seconds": 3.8404835410183296,
+              "task": "da83c323794ab13c02b32187e26b64cb3228aebd6305eddc75c842fa64dd5be1"
+            },
+            {
+              "cached": false,
+              "seconds": 4.484935750020668,
+              "task": "bd059c8daebfd78e564a8dfc79882a74ca1e756e40eca98bc1033e77e4d8df72"
+            },
+            {
+              "cached": false,
+              "seconds": 5.009999208967201,
+              "task": "8d404aaeb5e179dd41eca1c1e8c58bcf440b459cdb03d026509eaeea39ead458"
+            },
+            {
+              "cached": false,
+              "seconds": 5.57233866606839,
+              "task": "c1505f503b48fdb2d839d9c9a73b5ba2421ba61b9329b8416053dae3309365e4"
+            },
+            {
+              "cached": false,
+              "seconds": 1.7126206660177559,
+              "task": "82f177ac69d5027bc1d0de8771a8cdc62f33f2d7142431d80557aa00c6a71219"
+            },
+            {
+              "cached": false,
+              "seconds": 2.809139416087419,
+              "task": "1e873541650a9c53183a12e7eba906092534019cdae70a0111f6bd808650de07"
+            },
+            {
+              "cached": false,
+              "seconds": 4.034350874950178,
+              "task": "4f145d28ba14622c9e95da25ab0a0ea9113fc05561b261db3c3ebde05fa6e9d5"
+            },
+            {
+              "cached": false,
+              "seconds": 4.784025250002742,
+              "task": "c888c53e30c8e18311749288a3f4ae4472aefe729c23c503ed39466fa6aa9f9b"
+            },
+            {
+              "cached": false,
+              "seconds": 5.608520457986742,
+              "task": "d276c08acb4108ab8e3b198754c8814019aa628a007444b5041e3a9d23d397ef"
+            },
+            {
+              "cached": false,
+              "seconds": 6.313376583973877,
+              "task": "0fd0c35979c3ee5f8ea078c07707e2379aaf54be7cbceba50a26fd6027eb91dc"
+            },
+            {
+              "cached": false,
+              "seconds": 2.098395250039175,
+              "task": "a5e10a351b4755c2702519a860f50a2eb4fa8b0c1dc0f951a1dfaf6703184c59"
+            },
+            {
+              "cached": false,
+              "seconds": 3.5539501659804955,
+              "task": "a793ef9f68ee4ca5fff66216a31c17c40ea367a3ad05e348b444df5b6ae92ae0"
+            },
+            {
+              "cached": false,
+              "seconds": 4.970986542059109,
+              "task": "c7fc0dfe206b1e066a871f9f8d03016624bc1ffd898f001af09bc0c368a7de86"
+            },
+            {
+              "cached": false,
+              "seconds": 6.083175832987763,
+              "task": "4e0a872ba8d7e5e79d9cafa3dfcb7d2a35880d74ac63637c4f35155932c3040c"
+            },
+            {
+              "cached": false,
+              "seconds": 7.152415291988291,
+              "task": "9bf2b6ce649195210b86d802cdd903e53828c5bd8fb69d3721fae690608169ac"
+            }
+          ],
+          "prime": 536870813
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.03650595899671316,
+              "task": "f598ec4eb9732816b109ce9e1c312bce2b699ac11656a0b66bbcc2eb4d02514f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09499545802827924,
+              "task": "16057b2abdc08fc6e3f2638517f2d6d5a319efe5dd3145c222f7cea3e4a4746e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1824596660444513,
+              "task": "cc47b68e2847445eb829f58a004ad87f18ee96058431e880952c770458eea20a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2537383750313893,
+              "task": "aae692ae6a16cdcf76cc74d2a583e722dcb27bb81f8740fd24de4053b0ce7399"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3082541669718921,
+              "task": "ff2e94358da34e9b4786944a2ac6aa435216fd7471308b61ef2fead94f767026"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3816941250115633,
+              "task": "ecde40d62eef11c578f3d659cd56de274ad67c1b95a4d1440720d16bce61c4d4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.42095983296167105,
+              "task": "151c846c01e1e09ec49c3dae43d4a8398ee6b382b19eee78addec38f0722e947"
+            },
+            {
+              "cached": false,
+              "seconds": 0.49713841604534537,
+              "task": "b46be488703c3416fee01ed7f274a1a0c912b94a7e6745bd1db610480365205f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5695867500035092,
+              "task": "a8517dda99965408c3b13846d3c7abee1ae1fefeae2e5c116ada78d65f1be3ac"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2436124999076128,
+              "task": "d7054ce9bd249ca6137a47f118039c5d3715183648dff168f4dc574e3aaa32b5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5373596670106053,
+              "task": "24ee5f130b587dde1ed5438b3acad097b095ceeaab782dd368e1d43baa9634f3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.816239417064935,
+              "task": "76d9bf618b62351b8a7ba159d68ce25670facfa3231b50ef007a89075d735c72"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9865799159742892,
+              "task": "6b9a0990c1602345195b462225b863154074fbde160cec866eec347f8dde763e"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2159392919857055,
+              "task": "e36626ebd9d76c997bfa144965d1b636d241d9b6c3d14e6c32c5f510e772cb3a"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3616902920184657,
+              "task": "05e6779d59a652398ac26411429f136649babd3cabc34fb4b5bd7be9929f6d40"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5895118340849876,
+              "task": "dafd3ffd3ab42e9bda1bdfdf57044b2fab8c2bf486bd9795d51402144d8bcd73"
+            },
+            {
+              "cached": false,
+              "seconds": 1.8545014169067144,
+              "task": "b39716785b089a9ea871fc3b4c29ffb564fef22c21a395e956f3521dfc592313"
+            },
+            {
+              "cached": false,
+              "seconds": 2.086727457935922,
+              "task": "eda07025cf0430b079d28cef2e40460d3b52348e151700003ed6d2a546a27c0b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6142669169930741,
+              "task": "fd8248eb9f3ef9ed54da120f26100b8d6d2b6bd2eed157d1708b493634faf808"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0899867080152035,
+              "task": "1e43440560360f27c3d4a24b63affb8c7d9efa5217666010f87af55162de662b"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5380499160382897,
+              "task": "d94a36408b3835be4ebf1351ad6bd8fb9e94f3056ee9cb7103e01a83d3c57966"
+            },
+            {
+              "cached": false,
+              "seconds": 1.9269418329931796,
+              "task": "c2be527acdfac7c58d9aefed233a2918f5e841151b8f6f07722ed4319bad9167"
+            },
+            {
+              "cached": false,
+              "seconds": 2.221412125043571,
+              "task": "aba975514ee2fcf1df081a0d4305672729298eeb8a173622205efd392c324dcd"
+            },
+            {
+              "cached": false,
+              "seconds": 2.589380249963142,
+              "task": "6484d0ed670570b193bbbaf681c44fb236b197934c16cd375f7b26176e0644bb"
+            },
+            {
+              "cached": false,
+              "seconds": 2.999209792003967,
+              "task": "7f611f4b133b71228081e9bc3861fd244c0d5201f8c6ce28c36264f79389a12c"
+            },
+            {
+              "cached": false,
+              "seconds": 3.34244066698011,
+              "task": "f7cad14dc9db612301ae7149961d3b0fdff94c8938f5daa10b857793211b31be"
+            },
+            {
+              "cached": false,
+              "seconds": 3.8220713330665603,
+              "task": "55365b0433169a701c14f6d762a521eb9259205d76ed1c4db13057051758a4fd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9761451249942183,
+              "task": "61d4a285cb41ad404b5f565e7bbf5b3021bb6fae07e2f8dc4e239d05f6046c8c"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6197252080310136,
+              "task": "370a35dbc149dbdf3dd5a22c9654744d7c2f3c3d7d3989fd902b91a96372f2c3"
+            },
+            {
+              "cached": false,
+              "seconds": 2.3541784579865634,
+              "task": "d9d206f6dbcfc67c24eeaf86cae736412f632369d8b045c651bed49da004e87f"
+            },
+            {
+              "cached": false,
+              "seconds": 2.7939846250228584,
+              "task": "2ed180e6887b9f84b57eaf10f1887206225c60c35d2da227ba863dd447d8b853"
+            },
+            {
+              "cached": false,
+              "seconds": 3.433407999924384,
+              "task": "e2f766aa2abca534bd93a7d8f5fbdb6da6f61661e8bbb4682d92da9147e6402b"
+            },
+            {
+              "cached": false,
+              "seconds": 3.788792541017756,
+              "task": "1f381fbb82cc335031ab61bd13fbeac2c935fd3d87e7e50364ea7b8f8c5947bd"
+            },
+            {
+              "cached": false,
+              "seconds": 4.461776459007524,
+              "task": "bd259554a5f51e018295c679dd0d2fba976cadb8e4f88c27ee12ed15d40a3658"
+            },
+            {
+              "cached": false,
+              "seconds": 4.82405337493401,
+              "task": "6dc3e91e163576b5c64bda270fab66348dfc3ed42ccd7b916844e2bfdc6c3734"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2881599169922993,
+              "task": "719fa904515644a4179e98ed9a7724d71fe10c9a775a389f4a943779d35e971c"
+            },
+            {
+              "cached": false,
+              "seconds": 2.2330215419642627,
+              "task": "dcfd646cc4da7f9eace35c93a39eae9518f8dbc701333254ae99ba0d5f993554"
+            },
+            {
+              "cached": false,
+              "seconds": 3.0912229591049254,
+              "task": "845e123e67821a065e1c3f93adf0867ad4487ebdf9647d4c1a8ddff7016c0707"
+            },
+            {
+              "cached": false,
+              "seconds": 3.815513457986526,
+              "task": "548b102d66378401cd3d2ed6ddf0bd362a85567311163827654d07c5258c6efd"
+            },
+            {
+              "cached": false,
+              "seconds": 4.478375208913349,
+              "task": "f431824cc4e33a72423610ec30fb56d9ffdbac54a1c7af92f3c2b2bc0aa9497b"
+            },
+            {
+              "cached": false,
+              "seconds": 5.009798375074752,
+              "task": "496217fbe0a7d6facf3608298bd1bd4a27ede2416c802c73b5e253bf732a71f7"
+            },
+            {
+              "cached": false,
+              "seconds": 5.551982666947879,
+              "task": "7e621600e373e4ed61f6af40a57a651dacc77a71d5be31514c2ac44a5ecb7ec9"
+            },
+            {
+              "cached": false,
+              "seconds": 1.7036105409497395,
+              "task": "584a8d5d3a168731651c0eb66d4baa2879e285a9079632f15c08a233b289f2ac"
+            },
+            {
+              "cached": false,
+              "seconds": 2.8329693330451846,
+              "task": "59d52b660e8a264c990c371cb3f7197e7318227e125d9e89e60f7627d6fb0fae"
+            },
+            {
+              "cached": false,
+              "seconds": 4.053120875032619,
+              "task": "351b712adf735c0548b233705266dc987aa816cfdf0598ce31c46c50a97f919b"
+            },
+            {
+              "cached": false,
+              "seconds": 4.798015084001236,
+              "task": "c3233ab3b7450071f6376e85a9a385301e10f88b62df4c1a179b302578096e6b"
+            },
+            {
+              "cached": false,
+              "seconds": 5.62579141696915,
+              "task": "7c7f69f5335232fc3be564465c1c637b82c88fdcc11528e239df858dcdacc2ad"
+            },
+            {
+              "cached": false,
+              "seconds": 6.275629958952777,
+              "task": "dff51351f34fb316c6b503aa9391916b7fc5ef9f257cf478105d076de446dcdc"
+            },
+            {
+              "cached": false,
+              "seconds": 2.1213655410101637,
+              "task": "a3c11aea9230c5aa5b7eb64670413b75ba803590ef3356eecdc44d390e53a725"
+            },
+            {
+              "cached": false,
+              "seconds": 3.568343291990459,
+              "task": "d7b3face26ef82e49775d559365929b4c957c77d796a2ce378de843de6750876"
+            },
+            {
+              "cached": false,
+              "seconds": 4.995144667103887,
+              "task": "67415e2be867dc5577cc1226e7bfbe2db274d6c279346c518c51986402339217"
+            },
+            {
+              "cached": false,
+              "seconds": 6.108231500023976,
+              "task": "8416398706cc1fc91bfb3aeb7af6deffba7fcb4e7488d9aee5f29ef54b7f153d"
+            },
+            {
+              "cached": false,
+              "seconds": 7.176718375063501,
+              "task": "b6ee9efc0471fb487261ab788c5033c546f5ff8480fe5e4ab21c8f0bf63a5f70"
+            }
+          ],
+          "prime": 536870791
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.03695641690865159,
+              "task": "64e96501911044a3a9ee1439f64e2ba1d740a39a61864b92eb7095b0fd64db76"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09630591701716185,
+              "task": "fed3b4b3eacc6f3190e4884b00f8eddea08984d94167a22301f7afba736c8051"
+            },
+            {
+              "cached": false,
+              "seconds": 0.18224404205102473,
+              "task": "dd08bd6f3530a77f34d1fef0cddf083de942da2f5ba62aeb5d13164895503998"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2599362919572741,
+              "task": "dab50b04d1661e7ba660514045139884caca441167a73b0add11c1b8e4d570ef"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3040070829447359,
+              "task": "98c20e894f646d8bbcf6fd59413a687e0c4ae09e4fcbcfe5a9dc551c066b905f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3704928749939427,
+              "task": "f108105a7529734ed7f2239b90186f2897259d8e96addebb6b73425b62544bb5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.424409416038543,
+              "task": "d3bf79fa782448a1140f940c84cd48699acf913afb8e963877e62bfe7b6f5702"
+            },
+            {
+              "cached": false,
+              "seconds": 0.49691545800305903,
+              "task": "84608963cd3e530ed9d2cbff32be233c79c2b4b076ee4138e4c1110e8e2e4ea9"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5734253750415519,
+              "task": "cfad86734c185342ae702583d96a35f9323c41922945612f98b9921636927289"
+            },
+            {
+              "cached": false,
+              "seconds": 0.24888091592583805,
+              "task": "5a20c73816a42a7569f8d402802717025ec7e9d6c74e70fcc5240a3d31ab1e82"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5505331250606105,
+              "task": "07b178f7d2fd3042a05807453cebf8dcc46c0dffe16c68e3824f5e56f89db98c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8088684580288827,
+              "task": "791e12f1d642688413e6bf1efa3d6f9a8db5d324e0517b69decbf08e6228e670"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9936532079009339,
+              "task": "bcff0deac4773a8a4e9c44ac650d80a9876833d304853934017887bbbff34379"
+            },
+            {
+              "cached": false,
+              "seconds": 1.2269780000206083,
+              "task": "3a84b986098ec0f859e7d0453f4cf8dc8cab8bc360b863e66ecccf187ff30106"
+            },
+            {
+              "cached": false,
+              "seconds": 1.3522660000016913,
+              "task": "8fa5c147e981b6df246efe1b2d266d2dac83d82429805cce63bec3896ef03f85"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6171090829884633,
+              "task": "3f15d8fec52475364b5a3ca019d165918d3e28e505e0c8c58eeecc0d827b015d"
+            },
+            {
+              "cached": false,
+              "seconds": 1.839461624971591,
+              "task": "754a5d71d9089c87f298c6bd58682e50ee3141f88c619eef5220f7e23ce885d9"
+            },
+            {
+              "cached": false,
+              "seconds": 2.1253016659757122,
+              "task": "50733adaa568183d8b2c26ed57da6310426af6cc0cef9c0ed26796e71c0994ea"
+            },
+            {
+              "cached": false,
+              "seconds": 0.613177791936323,
+              "task": "a4f1da84029ba7b9625891a5d3fe6d8bd3dce2a0c05fb90c8b6177364f9c6d82"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0866055830847472,
+              "task": "6ae5102c687ff62d64b534445439805a9f84ba0db767dc50dc21377234b4c064"
+            },
+            {
+              "cached": false,
+              "seconds": 1.5500060840277001,
+              "task": "b0e002b22300863263b6bf024846c54e8fb2acf1b94ce6062a5cf45a00d9eb72"
+            },
+            {
+              "cached": false,
+              "seconds": 1.9387681250227615,
+              "task": "0575791adbadf144a2cd38c7d83189ab1f9cbdf42add7a6e0dc96078988b775f"
+            },
+            {
+              "cached": false,
+              "seconds": 2.2334635419538245,
+              "task": "2917755883249df75f70d635ffad4073d43f013b1f8772dab15e6bfb1f14b893"
+            },
+            {
+              "cached": false,
+              "seconds": 2.565179417026229,
+              "task": "e2c65fef8189965c569b1e21b5e8aa13abb802d3284fa7df7f977e3a33b60eeb"
+            },
+            {
+              "cached": false,
+              "seconds": 2.991518749971874,
+              "task": "9c555354b6a3ac0429c0be3900616c705672b89055e70fce2c5dfe835adfd548"
+            },
+            {
+              "cached": false,
+              "seconds": 3.324364542029798,
+              "task": "99d99e014732f0f123a93b1ca13ee93dc8c9a78a9bf45f1a26a81e1ac9ff1b1f"
+            },
+            {
+              "cached": false,
+              "seconds": 3.7965225420193747,
+              "task": "e6177fbf5dc1b771d46c40655c23b5c994f7a22f993ef3eb8ed04041226dc467"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9619009579764679,
+              "task": "cd00ff71c3f9898f3d53abeb10e78cc70564ce70a24874fbf34da110e68e503b"
+            },
+            {
+              "cached": false,
+              "seconds": 1.6079593340400606,
+              "task": "2a4dc0dfe0374e50c6c339324c9d507fa2b051dff229b9138277ada177986b81"
+            },
+            {
+              "cached": false,
+              "seconds": 2.3581742090173066,
+              "task": "85b42253f0834fddead598bfb676c69da513d2d9f181aba95a54549b9cb19a05"
+            },
+            {
+              "cached": false,
+              "seconds": 2.788827750016935,
+              "task": "6ce83117705cceeeb7c57d1585934e294d9fe0122fb5fcb96403c9a729a0c511"
+            },
+            {
+              "cached": false,
+              "seconds": 3.4137976249912754,
+              "task": "dfcae9d252a713ca1dadf8e11e6c45a40cc3b4f9bf9c20c9a929e01d72fc65bd"
+            },
+            {
+              "cached": false,
+              "seconds": 3.776226666988805,
+              "task": "d6efa33315a42f8775b663a513b228982b8d3ba9be9342e1c5718cc4066a525b"
+            },
+            {
+              "cached": false,
+              "seconds": 4.443188458913937,
+              "task": "c2e189793be2a71b45e97d907b76b7b8b3c7eb753ce8811ecad93cf1927b8ea4"
+            },
+            {
+              "cached": false,
+              "seconds": 4.840050750062801,
+              "task": "faf16d4b0cabc96a0bd7f574b08a8103ac53012597a86b2974628955f56026a1"
+            },
+            {
+              "cached": false,
+              "seconds": 1.310256791068241,
+              "task": "8c0f411b56952f189883da5ce88836f514b69b131dd3dbd175afc6d484ddd64f"
+            },
+            {
+              "cached": false,
+              "seconds": 2.2412173750344664,
+              "task": "e2da72bce4244b56b935bdef8c8c838f2d80c908becfb66b2d95ad5229d31206"
+            },
+            {
+              "cached": false,
+              "seconds": 3.13195008400362,
+              "task": "159b2db3b75c9033a2ab0ebf853a01f29e8242c3294fad2d259a514e0b2ff5e6"
+            },
+            {
+              "cached": false,
+              "seconds": 3.8305133330868557,
+              "task": "22bba30847ccd68e89af4c92df2365e0cf33bef88104fcf5c21f113f5f87b956"
+            },
+            {
+              "cached": false,
+              "seconds": 4.478235499933362,
+              "task": "6ad24aebd5c8af0aca9dc657b904913123ba8286f86fa4c6683046fb84ace668"
+            },
+            {
+              "cached": false,
+              "seconds": 5.009163042064756,
+              "task": "638534769baf66cf67da8afb98f63390b8f70d957c8e9a2cffd90e935284367d"
+            },
+            {
+              "cached": false,
+              "seconds": 5.514254707959481,
+              "task": "b01a1b8abc01b1a4729af8f936f8ed05cc4a0c5098c24e7d74ba952f70123958"
+            },
+            {
+              "cached": false,
+              "seconds": 1.7171444160630926,
+              "task": "b1a89ade7133f660dd7f8ef37d1675e62699dff88846e4e06b93f5b920a9bc80"
+            },
+            {
+              "cached": false,
+              "seconds": 2.823528083972633,
+              "task": "0b9daddb3e590012a6e1e10df716f2afbc500c591d3d20456aba517ebc710ca3"
+            },
+            {
+              "cached": false,
+              "seconds": 4.042106125038117,
+              "task": "0971f07022e10d36a88a325ee6adb8ddf2ae3070ef111da2b337cb5213fe332d"
+            },
+            {
+              "cached": false,
+              "seconds": 4.80893341707997,
+              "task": "32d72de92ca37fc8dd3b33a1ab14d9332011f0bafe94e6ddd6c7a78a81078e8f"
+            },
+            {
+              "cached": false,
+              "seconds": 5.617056125076488,
+              "task": "3b6cece669db32c08e2b625328cf1ab87562dd16fd650e0191d93e878c578d32"
+            },
+            {
+              "cached": false,
+              "seconds": 6.310260666068643,
+              "task": "14e2940cc0264df3fa4b60a42bf09a856868c076fb164f1ba08a15615b4bc721"
+            },
+            {
+              "cached": false,
+              "seconds": 2.115001791040413,
+              "task": "b9eeea4f49260b7a5f64fde27ad1308aa56ab39b1762a5a2b4efb824c2c31f87"
+            },
+            {
+              "cached": false,
+              "seconds": 3.5779505000682548,
+              "task": "cbd468dd3ca73adf325be8a8c08dbff292a66e17c4aa86664a9f40a2f1fa76b3"
+            },
+            {
+              "cached": false,
+              "seconds": 4.993966999929398,
+              "task": "02ae022d43248119250637f7b1929caeca53adadcce6c7bcaabdb197e79fee70"
+            },
+            {
+              "cached": false,
+              "seconds": 6.137139625032432,
+              "task": "47ebaa3c817e9a3729dac644da173479b44db1e761cb460030ab93095202c5b3"
+            },
+            {
+              "cached": false,
+              "seconds": 7.220177000039257,
+              "task": "06aeb60aa141772336e911f55e7d4e9f14e4b5cd8e2d6e23eb100ab24f937734"
+            }
+          ],
+          "prime": 536870779
+        }
+      ],
+      "integer_heights": [
+        "374144419156711147060143317175368453031918731001856",
+        "1645504557321206042154969182557350504982735865633579863348609024",
+        "121416805764108066932466369176470305809569584151905780221555450977134549744056532992"
+      ],
+      "interpolation_seconds": 13.376488875132054,
+      "knot": "5_1",
+      "maximum_color": 2,
+      "modulus": "1989290218505493272541905822379026010293891892929520772234785073115419136729650110652879",
+      "preparation_seconds": 1.1550313329789788,
+      "proof_premise": "v2 geometric smoothing diagram equals shared-moment coordinate output",
+      "total_seconds": 1352.1908911250066,
+      "v2_laurent_seconds": 2.9419673329684883
+    },
+    {
+      "bound": {
+        "X": 4,
+        "total": 11,
+        "y": 9
+      },
+      "certification": "M>2H integer coefficient uniqueness after symbolic modular interpolation",
+      "crt_seconds": 0.0011202910682186484,
+      "exact_match": true,
+      "fibers": [
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.01482108305208385,
+              "task": "263ee1d72cfc4fee008d7a39b2fa2c7c899b07f7612c5f6681f9f8a9ac16fdd3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.022773916949518025,
+              "task": "04077cd6653e5a41a2430b6ce79ebf43488582cb2bbb373e042df8289836f56b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.037693833000957966,
+              "task": "da0a0df3e850b35836bc0b496a27915b942fa9af58c65a17f30016fae2c196fa"
+            },
+            {
+              "cached": false,
+              "seconds": 0.04490904102567583,
+              "task": "d4634bac658189d552d3b8c05741a3463791daf8617a1b069107b57c20150d82"
+            },
+            {
+              "cached": false,
+              "seconds": 0.055335290962830186,
+              "task": "13af9fd33adf68b16f97728871af345c87401a6deb9f390e058f6122e671b3d7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.032860666047781706,
+              "task": "3945a75a7ad5468df1d3b544ee60fc4c4284e80406b60a1f5c09e1e8c1d5e5cf"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06551049998961389,
+              "task": "35b394a1f4ae80aa6aaaddb404c8cb89e8a2d00ae5bac03a8c909b6965858144"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08747562509961426,
+              "task": "684de8fbf6a43e7c9a2597569234e515ece7ae4dd8b3a1d8cb19074ea4664d51"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10138787503819913,
+              "task": "d834aa078325baf372430ccd9f5a514af4322ecd778e461cd239709f541fbdd3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1195400410797447,
+              "task": "f449642851cf3419355927c5c80ccecd978cf483471d59ded8451f2cfdd6d76c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.07173070893622935,
+              "task": "c8862defd5a25aef3588774457d51500e300eb49adb218e89c5eb54359d33c72"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1093397910008207,
+              "task": "ab77568c4286509fcb14e0ef9264e26d6f3349a11e0349721130503962b78b06"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1399752500001341,
+              "task": "602c7134fd002c3b86f6dc884561bc179ac694ae438ffbb1d8358475c186086c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.16691641707438976,
+              "task": "092dd637ebd236080bc2cd67d2b5aa9f32f85a07c3c7cf9f267217f6c919f55b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1934599169762805,
+              "task": "1437634223fb8b0e5a99e17432c1a0b4e785cf2091b558bbe678f2ae81f9c8bd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10013741604052484,
+              "task": "fc2ba102edaa0010db29f0c48a8fb18688a7e8b0ef15e67cea98c65d77f681a2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15287229197565466,
+              "task": "d21e9de174bc20117d3e37f194fc7b6b8cba7631b498970dddac282959a82932"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1963177080033347,
+              "task": "a9bb3d7e2683f857cfdfcd4daf8306a861c5c8a6aead4806de8bdb7032c52541"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2286321249557659,
+              "task": "2b7ee506406e0e5c1f2f27c1a64156bd45e99fe9ea4846d9f8214f80dcbb91b6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2666660420363769,
+              "task": "ec0fddfcb7f76d919afb38e1d595135abddc481c8f83035bae630c8d226019b0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.13326729205437005,
+              "task": "0c5893028ab251e7656343bc3c2b63c535dd5a9e554bc06cbebaf4c1ab041362"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2046537910355255,
+              "task": "dee52a6f47581e5c7c42ccbf1b6b8514d2505f19d45492ba86229f48def68aa4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.25831866706721485,
+              "task": "cadfe3d3b349acb3715a260c19408fc3c4dae677d42e33ff5ddaad925b86696c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.30843270802870393,
+              "task": "dd919f00b18171dfefb63802e13ffc9fc4b803f64c7960cafe5177c7d41356e1"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3555907499976456,
+              "task": "42e9972279389f8f6011d2ee779a8f662f2ff523f18196a4b4f5cd197a3af186"
+            },
+            {
+              "cached": false,
+              "seconds": 0.17542916699312627,
+              "task": "3e0b379fd66ca7fb467ec5f2a6500b5e6a213fca248d33d499d4c707bc2432fc"
+            },
+            {
+              "cached": false,
+              "seconds": 0.26886041602119803,
+              "task": "f8ad68644920cadc3ed2fac907fbf5033c414e38fffb2489aee0c81052335ca7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3586719169979915,
+              "task": "139326dcf7eff1d4965b4ffe87505b9fc3a4f27fdbfc56c6db4886c7a376ddd3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4038384590530768,
+              "task": "106f0bcd1f9131378a0a2cb22e45607ecc92539eb7eebddbdf04d1c81f86a139"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4669900839217007,
+              "task": "bd3aec26d28e8ed0e1bb87fa2276d0c087a3d39606174e8ad935ce86b9cf1719"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2312490000622347,
+              "task": "84f9f506f423212d3d62144af58e5ac2e80a670b66e09f84bbfc25bb897fdc57"
+            },
+            {
+              "cached": false,
+              "seconds": 0.352633791975677,
+              "task": "3dd2e538e4f79fd26f21c5f59d6cf0f18cc56c728c239fe385d60a3b0812eb2b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.46305958298034966,
+              "task": "d55acd62b9323e233d86af0893191b4ea296b2c44ae23c9f93220ef840b9f17f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5565500420052558,
+              "task": "b4b5a113b55aaed3548000848a74082419cd7e6f5213eb62fa180ca895ff5527"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6421717499615625,
+              "task": "b0abfb5f26bfb830950b0671900fa8a0cca8d99154f854c59db369f0e438876c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3095064169028774,
+              "task": "767bd26c23be73b3807703b6b7fa36d86b5e14ff128d3b3f8aceabf33e8cb7f4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4745392920449376,
+              "task": "8bffba19456115db3f0de5654d76f5864518106d52af3493352cf16d1312f60d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6401088749989867,
+              "task": "793390d92f98b0ec8c0fd008551e6e6d3abbf172eea41fe39f1e0d7fb72da4cc"
+            },
+            {
+              "cached": false,
+              "seconds": 0.7458286669570953,
+              "task": "641fc67f46226e11a999ed412daf1eff41cea7035f0a530d1cc83f19436e8bfe"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8648783749667928,
+              "task": "eb0307e2d9110702113d8a3ac7ee0f4c723c2bf091a0f5d4c57149d0465c2221"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4039417920866981,
+              "task": "088bbce5cd0a637389d21df39e5add2d16ab887449aff2b002b767e3f0b51151"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6397134999278933,
+              "task": "a4b8ecd8eccfbc8c20c27da04fb7a6cfbffab202139320a04c9a39663be0c3a2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8340592499589548,
+              "task": "62bc4875f63bdc02ca21e0267c8f04fcc3200ec0db0e1efa2a8e3e962d99d956"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9808274159440771,
+              "task": "36885b48acb17284db2e5010fee235378077ccd5ef969dac85e5693f1e7f41b0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5386034159455448,
+              "task": "945935b6c5660fc78da3dbb4d3c23751e82cbeb0896b6400b6d4189479d05505"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8373002500738949,
+              "task": "3fb5ca14b5f761a64a8c326c3385fbc2d46b76185d8c8a9532072cd78f258327"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0942859170027077,
+              "task": "1f5cd3d35ac7c95cbbe3072ec488f39efbb440f8633b11630e37cb97b25fbca5"
+            }
+          ],
+          "prime": 536870909
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.014243291923776269,
+              "task": "743bf053ebb8206793be0c4d5d4b1ab7db638e0f6ddeada3e9b8b051a2761c23"
+            },
+            {
+              "cached": false,
+              "seconds": 0.021899415994994342,
+              "task": "d1c6adde82e96ce99441f10bfe5d1dffc9c0452f122cdc4cf4d1f53d4a6c6d8f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.0391034169588238,
+              "task": "cea722e647e0d4c0602995bb700e4c5db7fe4b0a35065f242fc93324a83758d6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.0491737499833107,
+              "task": "cb08e7ae96f2158e49977638486fde8cb3242ba184b44cb0559117651eca8378"
+            },
+            {
+              "cached": false,
+              "seconds": 0.052500708028674126,
+              "task": "c56e2536ca9da20b38c1a6b66567df3e6c980827ea1167051b62b167a434157d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03327608294785023,
+              "task": "6eebe0011bfe181a39aa0635d31f74f285e44bae8348f932709025b1fae2341a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06542025005910546,
+              "task": "1375795a34d4a84117e12bd54ab8bdc4ab8fdcb24db9c7cf9abfaff850ce6af9"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08599045791197568,
+              "task": "350163cd22869b419b6b35774fcb6d1e4e2f6e3c0d9a2449aaf7f940179c2aa7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10084670898504555,
+              "task": "98109269ead6236c0306926a76315934c033c8b77fa77eb732c6e68f80b1cccc"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11943441699258983,
+              "task": "66043e48741f36f3de51a9daffb11ea654816e7503c917c805ce1920eeb4f6bd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.07282862509600818,
+              "task": "64f60f99d53c7bb992025a692fde4acb7270b8d5834030c72407708a42925630"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10938074998557568,
+              "task": "e7c82a4b13f928ffc06b115573b3113c093775a0a1e57de5efab78e9ee4a2189"
+            },
+            {
+              "cached": false,
+              "seconds": 0.13924437493551522,
+              "task": "70c972e7f8b9ca44502cc2f0956f4d813a9f05f8fc863d402b5b5d136f32d2bf"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1645854579983279,
+              "task": "5273b10932287bcb40917835ee7a6d99f71bbc3fde393628c8cf69e755eab636"
+            },
+            {
+              "cached": false,
+              "seconds": 0.19687758293002844,
+              "task": "ce1d71adf4a88927556b6b06b772f828edd282d419a0dde7ed8e8012da7cecbd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10336150007788092,
+              "task": "6d619b017b224eff244759621a6f94c0a360ff46bd24c1b94b2c967a4193ce4a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.14965645805932581,
+              "task": "b92341b09236675f9c12f9084ccfdb2db05317c5c705fcc2f39d10f070460757"
+            },
+            {
+              "cached": false,
+              "seconds": 0.19461229094304144,
+              "task": "24f8d11d4b987e36b3a0a8d538659b35093fe3b748443106d1a32c89244c0d50"
+            },
+            {
+              "cached": false,
+              "seconds": 0.22848229191731662,
+              "task": "2eae85c39f9e640be52fd30fed726f322f3656d4d10ea035f8879acc490e0d50"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2678123749792576,
+              "task": "9a430000ce6bc09ca4d3e438f6f28ee4149e0ae41c2aa1143e89e00d631d5c78"
+            },
+            {
+              "cached": false,
+              "seconds": 0.13356145797297359,
+              "task": "1ac74106525052ca82366a038f8456b525b74b7615e9b5ae42760350ddbdeea5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.20515404199250042,
+              "task": "1446cac9af60028848ef59081feae299f422328e95f959bf9475446c5e28855c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2590320409508422,
+              "task": "aef24ff11394acccafbe2f125d771b7e9d5fe0d33d2318a51f13f2c073c30da4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3054525840561837,
+              "task": "8d329fc749708d5e9b2de24eb9d5bed728d993d283c82af68ea289ddfcab86cc"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3498078330885619,
+              "task": "dc13eb830d212c2231b7fd71496ffb53adca15dcc02c74f37cc862eb61e45e05"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1828558340203017,
+              "task": "7bd5da79e7078811561428726ccc8ac5ef90291f54215599d47397821dfa5e24"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2692987920017913,
+              "task": "ed8fdcdf0d2852a9acda164d86febe8b6dd5a4e26613c904a6cf99819d2c9fb8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.35449320799671113,
+              "task": "3dc55b819fef9e8db06f6f639f889e14727220cfc794b7c3230c72b4ad56f9ab"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4068704160163179,
+              "task": "163be829ee4f9909df3447028d3223d0c4a2181997cca9fb0e908ad5f1b7e9bc"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4801567919785157,
+              "task": "18b9a5f58f6c8939dfee308a4e51a0238da1d08f3c0b0ff8147146d848b075cf"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2271415420109406,
+              "task": "6a9b1727c6d7ede23fa0afe6450b16827a6cd55753a36619bb4c41de9fe7cea5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3539243749110028,
+              "task": "9b4a182d8d25a85d83265aff9ad185200c9f7b2a73605f414169ebcb6744b5f0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4662296250462532,
+              "task": "f7c53cd0a5a394f253aa3fa35f08108ece2217da872c0a8f8d01fbe6e544d054"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5538841250818223,
+              "task": "3806d6df24ca154912adf7728bec024d9024047949765b70371a0a5ff54c188a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.633609207929112,
+              "task": "678d09c8b93c3093ad056ba2de49a04e33a3f657f28fd14701d65c7d8ece0473"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3009398750727996,
+              "task": "c98d35a53cbc2a16d3370928b3ff3c11024843e73d9e395e45605e42f71fae93"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4721857919357717,
+              "task": "36e9e70fe7a4c6b86037172887bf78568dc59ee83b05753dbe807199c5c57d34"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6316080000251532,
+              "task": "83965b71ab436145ac61643c3f8d10fd0f03e23b908df78f968b682037fe1a66"
+            },
+            {
+              "cached": false,
+              "seconds": 0.7427338749403134,
+              "task": "a023cb33c8fdecaee0955f5c229cba986edfdb7617c8954c4cdfee9fbc0ec04e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8587357919896021,
+              "task": "ed015454eaf9394092ab7feceed5378a72070e0339742430dfec8035e8de20ed"
+            },
+            {
+              "cached": false,
+              "seconds": 0.40562354191206396,
+              "task": "519974f2bd641c3b25de16e4569c1d85e62f8f8a92c64a28d64c7741dcfbd518"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6411966249579564,
+              "task": "8090a18c7a776b58548837e6f942f99caec5875ef76ad5d2facd9d67ca10ce91"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8353921249508858,
+              "task": "88b6b409f72d16a9b5a3a62b427f7f6934bdf860bf162144479d3e4bf329f933"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9916022500256076,
+              "task": "8eb31ff0d0cf36a8f70666161526096e98a97c5a3a61a993156c8a57eb8837ba"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5439086250262335,
+              "task": "b43c1e2819e15f5264571ae34a169d39db5c6f8d2204e27e0af72c42fc1b6833"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8306210829177871,
+              "task": "4ec48140a7df296c148abfc1ced8d5d85cb315281c26d8533613b66de5b928b1"
+            },
+            {
+              "cached": false,
+              "seconds": 1.088488791952841,
+              "task": "c9405dc12f15da19010f69219132a8e3e326a48df68cd37368dd15e2fb2a95a7"
+            }
+          ],
+          "prime": 536870879
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.014381500077433884,
+              "task": "4ad0874b5dcc3329ded99a2c164f340c1c5557f6250f06b53d87a248fe3d04c0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.022265832987613976,
+              "task": "966edaed005debbb613875c305d128c443a57ad0bbb741931a3c32a19479def5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03923254203982651,
+              "task": "cf730722b73da5c5d22d7ac311187a3049f06f68af26e058912e53d46dd26b98"
+            },
+            {
+              "cached": false,
+              "seconds": 0.046533624990843236,
+              "task": "14e46904c677916cf51024ffa678a0d26c60f3563ee8d14bc0ba2d7de10b39a7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.054086584015749395,
+              "task": "4c89c1ff95548c170e02ebb032a97b2feac76c141157ad7349aec47dfd4c05d5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03549637505784631,
+              "task": "9bef447a3ff698928d834f3cb75253d1742bed7f4070eef484d39e83f9ee7dce"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06812854099553078,
+              "task": "0e78437f8648d0a9d3de83293a160b13cfca099f82c868b78851dafa88c9ff71"
+            },
+            {
+              "cached": false,
+              "seconds": 0.08660233300179243,
+              "task": "f5d9c4f6e75d256b6d7891505a14d0c965bc432ce441607f1fe725beed3cd2ee"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10038058296777308,
+              "task": "cefd544b871154218446187dda54ab84131b864e2160a9361e35861c3b4f09b4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.12174987501930445,
+              "task": "5d6eefbc61b6e73a2d324c18296b2feaff5a0fa49cefc90c632043515eb652d2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.07352095795795321,
+              "task": "ed82558a95d16ae6a1f79632f9986c047ee08f73dd64dcb1dbb370aa3e9328cc"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11105733294971287,
+              "task": "2344b2a3081e83154a49d1ff22a5965100c05e7a7aa9cb879c9567c28316e32b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.13993679103441536,
+              "task": "069e2279ed959077f260273b7dd103f9c063f852e73c7a9331596f02e4ab89e2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.16747733403462917,
+              "task": "d7ec1b76cd9b0cdc102a5a20e7eb7e705173ae4b232011bfa68adf7cf2285fae"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2004077919991687,
+              "task": "66a459965ec4c8d8b889f2e4ff6c216c7dc9793c810a5341e302c2b243862a4c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10120074998121709,
+              "task": "1c435d73013629957d1131b0a07f2c8e6cfe33c47a75d89e22ab52105ec53ba6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15187775006052107,
+              "task": "68c101f548bed826651ff43bda828a33d0904b1b6f3289a306cc33c7096b8644"
+            },
+            {
+              "cached": false,
+              "seconds": 0.19801508402451873,
+              "task": "f8ec25b6bbe5ba25941b0cea248cb16b5d0cb4d00b7010dd16d70dc5fa77ffea"
+            },
+            {
+              "cached": false,
+              "seconds": 0.23361624998506159,
+              "task": "801e707ec0b0c982092c82c343bace98358227b9e2cb2c2f40e447317c46fe22"
+            },
+            {
+              "cached": false,
+              "seconds": 0.27064891706686467,
+              "task": "84acc26af51b3c0695c6ebdb287e1366a4ea2ad4fec4c82407f838fdf080151e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1326908339979127,
+              "task": "e78fbc47484da483ff14cc048dc30dce5200af7ef189dbbcc4d4dc970e235059"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2029151669703424,
+              "task": "edfcb68470dd7252a5705e20cec5d0de0f0ef37ab31d2cc54d40361538f83f44"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2607663329690695,
+              "task": "e6604303a688ec016d7a8201c30c967c0059147a09bef17503c031bc7941abf6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.33396416704636067,
+              "task": "241799caa9c7ac1d74127ec917efd58179ce0953bd6328a5960f6799c0f66cdb"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3536355420947075,
+              "task": "5a91ace52423fd11577ef52f453cb7f8ab562cb225ccee4db02cec29b0744769"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1763240840518847,
+              "task": "b9fe28733cd5159c8a88c31dc2213bb2c93f0c4009c46b920a336ec95630aff3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2714929999783635,
+              "task": "c69fa9bb56f6512ecda5ae6df7e776b04e6619a6233a330a43c002ebd095a7bf"
+            },
+            {
+              "cached": false,
+              "seconds": 0.35088666703086346,
+              "task": "c38ac7e3e7a655c6762b9a410c3698f3abe14a19314cf93da57817b47c0c6986"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4049184169853106,
+              "task": "89958475176d64362f57ea44afd9d4e0ba270b16ad5395d9ef21c36cc25096c7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.471017292002216,
+              "task": "0ee9f3fe5dcb4018f7557e1933aa2e28a89350b44650b091c1d907d7524ce82b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2332935829181224,
+              "task": "7ae0450bdb3e00494e744085fcbf61cc90a5898aa8befcbfbd98844afdf6a67b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3511153340805322,
+              "task": "9cadab9741123b32a687eabec9c4bf55b8060d1f6ce6050fe655eb980d9b6a56"
+            },
+            {
+              "cached": false,
+              "seconds": 0.464172541978769,
+              "task": "645fb7eabaf256a7c278b3be0cd3823dd52f82226d1f56df61c43a3cf5b3ae46"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5560600419994444,
+              "task": "59c750c9d33201990cc6a930c45ae7b9977c4e501ae7c83d4c2ab4e0964c5e5d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.638680582982488,
+              "task": "cdd464d6408c65ddbb735151b5ef72c67267e67923b03ae1382a1be4bc2aeb76"
+            },
+            {
+              "cached": false,
+              "seconds": 0.30078633304219693,
+              "task": "3051a0cf7ceac0eece68c5f83f1bbcd184bc462161af089f5a94a878c5256686"
+            },
+            {
+              "cached": false,
+              "seconds": 0.47399558301549405,
+              "task": "f52eda35815d996a66e6d27a9a313d9141d35adfe276775e2b0f04fd601751d1"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6367919589392841,
+              "task": "a70182e2c9239cc080514b36fa0220bc9ad15c44d2ed36d8e73220a2e8c22526"
+            },
+            {
+              "cached": false,
+              "seconds": 0.7453826250275597,
+              "task": "1b5e9ab610a7728a165ee38c074c11b3f03ce3e8c5640a7e4869f2dd8803ee33"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8616359169827774,
+              "task": "e2116f2e9ee84a120b3f302d3390b26b29736e4fc5383da322433269baa3e2ab"
+            },
+            {
+              "cached": false,
+              "seconds": 0.40356612496543676,
+              "task": "a969c1102a9f169caeb4089eeaa8b0dc293adaa569386ba14ccc5cfe2051ea1a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6367693749489263,
+              "task": "83f45e0deb683c45eca02d5200c4f460afaef548eaf3afc5905b3a8ca280ac32"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8444278750102967,
+              "task": "83e8273e7acc7761b6103f2b02051be63ba18214b97f13a856427e7f88cd47cd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9841729169711471,
+              "task": "461c7828dc5b106b79a0ba62a04bd7ef37f85b53c1b398a1a60113d7173a21de"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5472352500073612,
+              "task": "5499fa1aecc25a9a63a03a6e32a1d9e0d0c0763e4dfe2da07e3969ca6384fbdb"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8332316250307485,
+              "task": "b237b8f27e907d1d3521388fc1223cc8f3805361f38de0fce08124a630712a3f"
+            },
+            {
+              "cached": false,
+              "seconds": 1.0998746659606695,
+              "task": "e4b80e46d1b9a2c0549da14659999f50005e7507ec598d1eaa52814c980a669f"
+            }
+          ],
+          "prime": 536870869
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.014353874954394996,
+              "task": "5a395149e73be4bc5535fe73e2aab9936a098396b744bd8b767bdb5e88dcfc8c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.023108416935428977,
+              "task": "f0d97ffd62a393d6e3a2580c754b555f0ee1b3e0b5f777e4d4f526fc957c661b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.037676166044548154,
+              "task": "b267359e6cf473d8210ffdec326e48388bab165f03a10b2c19dd121212293256"
+            },
+            {
+              "cached": false,
+              "seconds": 0.04663349990732968,
+              "task": "15ae927aeb5050f4a1b35ab85fdc99b31e9ab36ce97377ed0488bdb8c1026fa4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05188775004353374,
+              "task": "5c04dc9106d368dc620cf84331b7d5788a2eacc1577a41b37c1dad62b39e6802"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03300150006543845,
+              "task": "3c4cd03a2d9b6c5fa5960bcd188b81746af1d5a931784da28b287eb7353cca5c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06478762498591095,
+              "task": "55b6df6f8967bf74e2defca2bc714f0da22c5464c960f3bca886f0280e2edaf4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.0886344580212608,
+              "task": "98aa1e4de29981606ebc7f10037ae137e803c7ad419840215c804abc974c8bec"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10110208299010992,
+              "task": "962825edcd2fb7767cff95bda5efaf7e3f01d5847ce3211b8b0e101644e3460f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.12053241697140038,
+              "task": "03968e02e75452357d0bef6944165f685a32844e9ed9bd888a4cefcb5f242da4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.07241708307992667,
+              "task": "55ca0e5231df41bd8add72e0575601483d5de274ff9ba5cc5f2b2e197282e3fb"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11117395805194974,
+              "task": "f14a9841e324c4cc309d0519977bbf77be329b3d9bd1867a9b849f9b2538a6d3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.14034833305049688,
+              "task": "f661b0d2a1c6b6e739460f0d0bf35634c7df484d95ee7e6f1d1bf56b714e7b07"
+            },
+            {
+              "cached": false,
+              "seconds": 0.16672866593580693,
+              "task": "eedfabf1bbe535ed08206d81be22a1d8e4fc29d288cb31211b53159fcfe56fe6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1951530830701813,
+              "task": "353e7d77828f0d23050d7994b00c1e565abed4ddff7d36678ff2f08e2a1d18bd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10216433298774064,
+              "task": "500aa881aa613714a0ea413e22051f095d231d5c08acafaa525e893c290a8f7c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15169616707134992,
+              "task": "2d66374fad6ba8ab1932b121007a3a1b13c49a5aa38c2d768a1e0ef1cb60dbb7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.19733287498820573,
+              "task": "d8d9d06a889ddfc60b803518d93c0e88bd48e9f13c8dac98747ed06feed8427d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.22781487496104091,
+              "task": "8492b4c07f664e3216dbf7d5a15db9a2407517a27596734c364b72981cccdaea"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2706706669414416,
+              "task": "4734404ff57a2a34e1410d3e96075869c7064e0093fd0b965d23c3aa3b176077"
+            },
+            {
+              "cached": false,
+              "seconds": 0.13586299994494766,
+              "task": "5bad05d48c7c2ef90874d6345d521bb8602e9cf28c6475d3650400376a4ff0d5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.20259779202751815,
+              "task": "e3814bb0ff710551ae9fa915930defd0d9d172e2c0c8b35af7e23992bc9c2fe0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2575772500131279,
+              "task": "515415ef34493275b49a9671d68a4164cedf35caec94ab6d71f0c2f9cb75f8f5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.30355725006666034,
+              "task": "fd4d18474a650cfe884ad331afb60ce893d62912f995ee1f530c3a4d483cc8b5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3528644999023527,
+              "task": "6d99a0582ec7a9730ea9f5a692f00ad88d9d7f9814a3b20371a543b71e5ef333"
+            },
+            {
+              "cached": false,
+              "seconds": 0.17287358408793807,
+              "task": "bd8ee2d50db21e5eb974ec61a7437438a1334ba2d9b8c7d1b2f3aaea5a9f8e81"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2691946669947356,
+              "task": "b518b1cf9c3fa603c38741f4cc46b6016894d5e2a0793dcac5ccc29aa20bf40a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.35646462498698384,
+              "task": "45abb3fe90d822f265e01ca22da2ad9fe144d2c8c8710c9e465e8793c9f3677d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.409425999969244,
+              "task": "95725f2160ffc2c89e4c19f6997e09540f6a4b19409046d597dc3d764c8ef25a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.46951516706030816,
+              "task": "be51547569e6d6b1d292121f52b42c4588f365dc36ef98ce66c9a377eb3d7c56"
+            },
+            {
+              "cached": false,
+              "seconds": 0.23500912496820092,
+              "task": "49635944244540df4884345096ac33ac4b8e1f4c75cc2cf90c6fcaabd0039d9d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3572284580441192,
+              "task": "18cdef118a2c2e69f60dce8a8a468ebe5d927108e050dec329fe4c9446a7b874"
+            },
+            {
+              "cached": false,
+              "seconds": 0.47113937488757074,
+              "task": "786d375eb5fd2a7234ca419eaf8ad404cbe671e6bf2ed632c3f1e5bcb9d6304b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5516199170378968,
+              "task": "92745f1254cc69c10728b43fa28d6ad173fbdfbf359c16e0c3f67965dd1b71e4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.639699041028507,
+              "task": "518452e545f383ee89927a591c1107ba9d62efa0d9b8dbab52505f0eda8ee3cb"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3058226250577718,
+              "task": "60623b70cb1731370abfa367dbfb87a63f7bc9622f7054c74ac064e42627763c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.48946212499868125,
+              "task": "ff22e4a5f2ebee2b0e8ef3ecdfcc9238ec6881ed2db49d6d86d654bf86d269a8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6354170419508591,
+              "task": "024cc49504c0eae3a01e4670dc680f6828a92c5d1d0f404102fbdafbdbe1a4fc"
+            },
+            {
+              "cached": false,
+              "seconds": 0.7452833750285208,
+              "task": "3469efb65a74de3d9c856a3b9f7f10cad9977b4c3c48890592a3131076f7c251"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8634505410445854,
+              "task": "347ec59bc65159b212f24a43b30dfd2c6c27871963481c0203cd6a8152dea3ea"
+            },
+            {
+              "cached": false,
+              "seconds": 0.40345120802521706,
+              "task": "f79f0d803b39f1b14a84c673414830f9fd7efb4bdab01f38e9373ca5a56421b7"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6408757499884814,
+              "task": "0533d0217823433ea8807a9c9741ead12a0b2717371f87fadac6615bf6d58e89"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8418951659696177,
+              "task": "1aec48c7f7115f0e94fd9e41a08c3df5e632ac70b9f9e93c866a7649ee8099a4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9854552909964696,
+              "task": "694cbc33da2ab74ed3211e2432dd230fae846b3687da17b80ffe60275fb7cc8b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5499965830240399,
+              "task": "1e213c1a189b67aade8e64ba7b89ed539c4e4b46782d361763c98dd7515f93e8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8336888749618083,
+              "task": "d7043aa320c0d545e329810e65572720262f8e296ad127abb62479699ccaf80e"
+            },
+            {
+              "cached": false,
+              "seconds": 1.1030075420858338,
+              "task": "b5d3e53bd54d34b01abcacabe14c2b989a0ce4e4910bd66a010041c24d78d9a0"
+            }
+          ],
+          "prime": 536870849
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.014581332914531231,
+              "task": "4d07070c9861e17677a19fd017966430787364d72930b67fc4231109dae3c127"
+            },
+            {
+              "cached": false,
+              "seconds": 0.021183834061957896,
+              "task": "731ecc53d0e4609583d3a49d9510a04ebb21f622e9374bec3ccd3bb459d4a0c5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03549212496727705,
+              "task": "27eca28c7277b04a4b89322c0bf6e7c835936ebae49ca0f8552857cdebdaec02"
+            },
+            {
+              "cached": false,
+              "seconds": 0.04393150005489588,
+              "task": "79c8907417aa15dbb23e50cdf228ae4d0b26cd06bd5960fe76b6b1a385f86edf"
+            },
+            {
+              "cached": false,
+              "seconds": 0.05174108291976154,
+              "task": "3572dc53c0dde568f3e1d3ec5eb5e88974d05264be1c5f31fe5fa45ed72dd5ce"
+            },
+            {
+              "cached": false,
+              "seconds": 0.033562707947567105,
+              "task": "64aca66f24c96ee3584515241f27cbe9fe93a7e2e07984acb5c02b122689bd1d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.06553187500685453,
+              "task": "416be9c390c9feb1ed79e107ab845b7ca0a054715151fcdeb32ec5cc9faf0caa"
+            },
+            {
+              "cached": false,
+              "seconds": 0.0855060419999063,
+              "task": "0666a2eca4fa382af3ea70085dbd3e2a9e11a05d327acbedf56d282d41c94dd5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10202266706619412,
+              "task": "5f7bdb7195e03164bd2c845dc946e8b82f58f4ae29a65adaaade3523fb0a3f20"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11809483403339982,
+              "task": "3a1c992f845fea346150e458cac33f18f5deb0a2d409d7966f4c175eeee85813"
+            },
+            {
+              "cached": false,
+              "seconds": 0.07320516696199775,
+              "task": "28ab83286c247b7db9d83e7bb058052464044bf046b97554f9f284579be8215e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10937020799610764,
+              "task": "bd9f28925521b300e46ac7b505b870cb38e28eb4c8b69070bbfb679cc4a80e74"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1444718330167234,
+              "task": "431d04d36feeb86a94dbe5ee265115f1ec08aaf105a44e862b8221bfd02d186c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.16488029202446342,
+              "task": "c5ee07a51c8c8aa960bb06da290a096b76bea1354d60466224146414b4358c86"
+            },
+            {
+              "cached": false,
+              "seconds": 0.19554245891049504,
+              "task": "e610c0225ffe9d361442d27ef72c38278f727bd510427a2c015adcf007c925ea"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10480437497608364,
+              "task": "14a020f1a039eb1f4711804e2ac0ff5ab3feab9ea1422dc47831ccfe8efb8494"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15518299990799278,
+              "task": "562b1c61c25d06939b57bab843c88517fca2554e847c64e3012f99e57f468312"
+            },
+            {
+              "cached": false,
+              "seconds": 0.19563474995084107,
+              "task": "a7241aa5ef192d938dd82314e024a15b3a38bb2f0c19a992840fc2c9febeaeda"
+            },
+            {
+              "cached": false,
+              "seconds": 0.22925733402371407,
+              "task": "3e213847b35e2e5a1b8e9ed43071b18005f42ae0deebb60a2964a928cf970023"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2681464160559699,
+              "task": "3fcfe2cc86494feb54371d30ca1e7eb639c4b64aa4ed82442f44d644d378f838"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1338204169878736,
+              "task": "8eff4cd90c6fc7f470fce5dc5357f1d44552ca0145f6e67c72c91045c0d43992"
+            },
+            {
+              "cached": false,
+              "seconds": 0.20372437499463558,
+              "task": "5be2205add0cf59a95db12c0c65088a303092266d25b50f84f1ea861cfaa8fc6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.26143029204104096,
+              "task": "8a2307ed1318a3b0a9397a03f57b1c5fda1d98b10ed726ce267fd7d9217ec4f5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3073736249934882,
+              "task": "487f1a5c5c5c3c0dd8fe3c214777a3ac96acee9294077e3fe554abc5e5e577c5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.35398716607596725,
+              "task": "9ab29f49312c40af31915b79a45cd9011109a01c9eb988175a7acb51b7a0e850"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1775088330032304,
+              "task": "ea115d676340f19d2cdf376859d8a64a5596f0be2ff8b026817ae20e8e37beb5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2770963329821825,
+              "task": "49fc9a93a2ade53b9af0d447324b1287185c1ed96cab55e883e9998ff9d2fc76"
+            },
+            {
+              "cached": false,
+              "seconds": 0.3559397079516202,
+              "task": "e341640324e5a3befb7c6663e9470777f528f0d69a2ef23efd9f796b83ed3660"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4085263329325244,
+              "task": "8eb874b079d3e4fc0cb5113e4f53c7212f2f568c1d115da2c197741ece12cfb8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4730853750370443,
+              "task": "b9c82ee6a4e4337dcd891c43d373bdc7a25080b4e8e632bb428e090dcff2c512"
+            },
+            {
+              "cached": false,
+              "seconds": 0.23133741691708565,
+              "task": "d7847a563300b5aca9de14db9916bfbf3bd54538d6decc246456e1b7ca0be8c6"
+            },
+            {
+              "cached": false,
+              "seconds": 0.35246545798145235,
+              "task": "51babb6906178d34b353b862461f8f1587ecaaf4284d97e9be7afdee4c1967e5"
+            },
+            {
+              "cached": false,
+              "seconds": 0.46755575004499406,
+              "task": "3957a38e7fbfd52e2f44409cc21a410911bc94efd6a1c9b6f0d4425e89e19976"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5486099579138681,
+              "task": "2a07e9e5ea04f9f510bcc3799c5f4ccb5968d91fc357706e85ad4c64cbf7088a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6329377910587937,
+              "task": "d050e89f343ecb60e2d14d56bbe28ce1cc72b48401c847301cf1d5c6c33324be"
+            },
+            {
+              "cached": false,
+              "seconds": 0.30237683292943984,
+              "task": "7515214b08d400bcfb470a78b2a1dfd346a31a2417cd8ea011ff4779419dbd2a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4791855829535052,
+              "task": "68b4183f4784bd7c970a7cc10df03417d813004168e0d7958711c55be5798edd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6337524589616805,
+              "task": "02d9e82f0f58ce3cde5eea34347bccbab0011e6f8c7a3c4fbf899bb0ba8e77e0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.7434500409290195,
+              "task": "86184452448efc4a30a989da187ea0a97a5751f673831b91e0098b6194ac0931"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8654244169592857,
+              "task": "c10f0551924b071c51fe45254af8c68e0e5fb4f9c387bd9283d90b63d4f5da18"
+            },
+            {
+              "cached": false,
+              "seconds": 0.40169899992179126,
+              "task": "e4603fb25aae66592afb5e4397f691b2f41a8c22ef8fb996a2d0acbbe1b8ceda"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6361817501019686,
+              "task": "7f224e950c755aae40c0ad6bccf838548810a41fe39a01cff9b663258a44875f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8410232500173151,
+              "task": "842c99c25a6b59fa87e35eb58e8c6da4038428bb9901e1f0e81fdfe329285d55"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9884891250403598,
+              "task": "49a521da66e563d4135048ac19c41621eb28e54c79367b50f8247ee2b82d516e"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5400887500727549,
+              "task": "6d85ccd25e202fa24d9258138318256018283bf03c9a99129c37fd040acb4cab"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8362387920496985,
+              "task": "0a1a536bdb689fcbb674b68eb1abcb543ad7484c6f73334a2fbb417e0af3194b"
+            },
+            {
+              "cached": false,
+              "seconds": 1.1002060419414192,
+              "task": "d28c3698a54f90a6a6368622426c2caa04b338a66e49fca4671a57539751efa8"
+            }
+          ],
+          "prime": 536870839
+        },
+        {
+          "nodes": [
+            {
+              "cached": false,
+              "seconds": 0.014525708043947816,
+              "task": "05b1d98f2784c8ea70018a4223888643109d5abcbd9449940ce5bae3f9cf386d"
+            },
+            {
+              "cached": false,
+              "seconds": 0.02223379199858755,
+              "task": "20e21421c90ab070569a03de072fe99e8122d0f59993e0284859360a9a669539"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03849041601642966,
+              "task": "37ddefa6dc79dd4ec59570636dc6ec5af9aa0b7a4b37a3924921282789ae7091"
+            },
+            {
+              "cached": false,
+              "seconds": 0.048442000057548285,
+              "task": "0587f207d517e90dff60377baef8a671424acb2e0fd7cf08b4d2ec37d7cc7379"
+            },
+            {
+              "cached": false,
+              "seconds": 0.053869209019467235,
+              "task": "162eefbbc2ffe05703e8bfa8fbba8b348b837589763558402f7e3fc8437ad30f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.03411162504926324,
+              "task": "87afcd786dbe2a36f1bc462c1cf21cfb23d07b8bf39db8a5f1b4a8a8caecf17a"
+            },
+            {
+              "cached": false,
+              "seconds": 0.0664428339805454,
+              "task": "da961b20e0bfb318ab9bfcf84a9c4ae1c879a204e515d17478719f14071ca917"
+            },
+            {
+              "cached": false,
+              "seconds": 0.09207916690502316,
+              "task": "0dd7763d5ba4f8931c8fb324c9e502ed6c6974936b573153efd044c9d2ebbd2f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10043395799584687,
+              "task": "ea9fdfa46e9ed3b61d20efe11fb4d549d5a6778ba8f396f0bd281eea7a134c85"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1217292919754982,
+              "task": "8e313a2dd05b89a016862a0327a8edef8f1a7e7b50204a2869ef1fd34263955b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.07366779097355902,
+              "task": "868fa6a067ca05dc64caeed9788979fd49271a4982e6b7c1768ef21caecc9e37"
+            },
+            {
+              "cached": false,
+              "seconds": 0.11324645904824138,
+              "task": "8460addd0c5d8e9227b297d1a2bce85d38d7066bbeab293d36f9062c3b58dfe3"
+            },
+            {
+              "cached": false,
+              "seconds": 0.14121833292301744,
+              "task": "af5aa972aa3d90c46e07bd619f88ad2f4c9b8972f2407b588065fe9af48bdf43"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1651672919979319,
+              "task": "6c77af0bfb4a46fe8598d3807619747cc1ff4c3c533a406075c070052a5f2b25"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2026809579692781,
+              "task": "a6cb819cb5971a529fe4e170d9d3a8faa7d24ee84820a04d1dde3fba1ae1f121"
+            },
+            {
+              "cached": false,
+              "seconds": 0.10267683304846287,
+              "task": "441c341e2411adb1dff04249fa8204a7230e04358eb7fd503f24e3f25c1f1552"
+            },
+            {
+              "cached": false,
+              "seconds": 0.15150470903608948,
+              "task": "152c969fd6a352ae10fd28d36b277620658734a1e7a6cfcec7e62b063ba80601"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1966808750294149,
+              "task": "697007dfaa7a23302fc3e9886873e67556f1fb0468763105124e6a119d9df39f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.22665175003930926,
+              "task": "3c0e36ee915393f94e267fba817bfbf0e3988856de36dd57be4112982b042dbf"
+            },
+            {
+              "cached": false,
+              "seconds": 0.2719360420014709,
+              "task": "f1bdad66cdd1804bd3a1dfc7edb7299029ddd50889a506a515aee3afdf0471de"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1356198750436306,
+              "task": "35d54b6b314248b45d820713e233f35525cfa084c244f62c7368a5656e0c11e0"
+            },
+            {
+              "cached": false,
+              "seconds": 0.20440404198598117,
+              "task": "390c0bad0960d8ea961ca9dc91dbf2d5e3fc6dcb4532ceaba773e94789da2444"
+            },
+            {
+              "cached": false,
+              "seconds": 0.26354170904960483,
+              "task": "2e1a1f1180a97601a0df1390d02a8f09acec5e9e8edd22d368facb1ead34fdbb"
+            },
+            {
+              "cached": false,
+              "seconds": 0.312066417071037,
+              "task": "5f26a8698b0b08cf23e3beb5da2242ce9c0e8bb7f7fae1cb80a0479e984b48f4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.35427454102318734,
+              "task": "8370c1dcb4f36027bb15891cbd298c98374b989c8aed58fc3300f0aefc43df81"
+            },
+            {
+              "cached": false,
+              "seconds": 0.1747864579083398,
+              "task": "cebacb846a0e28051ddd428770e30471ddd5ea77fc3567c0199f0bc184adea1c"
+            },
+            {
+              "cached": false,
+              "seconds": 0.27384954190347344,
+              "task": "15a43a23d10ad4cd74ffa44d4b77f21ef714bf558997f3e7b96bd59c3ef0638b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.35286012501455843,
+              "task": "bb9651be56392ecee50ddd56ce8a8af8b939d8c2d086e44506dee104b6b6341b"
+            },
+            {
+              "cached": false,
+              "seconds": 0.40745958301704377,
+              "task": "cbbbbb1a2d4d46536417f4ac6d66b175958987d06c7478c87f99e31980b345be"
+            },
+            {
+              "cached": false,
+              "seconds": 0.46663933293893933,
+              "task": "a93959646985c39a3b06cf95cc4f473bdef236ca8e65a3aa7c3066ec1ec014c4"
+            },
+            {
+              "cached": false,
+              "seconds": 0.22764849988743663,
+              "task": "2161be714724c76f43417963cebeb7d44f88e9a4874fbd5e67362437cf7b0d67"
+            },
+            {
+              "cached": false,
+              "seconds": 0.36245899996720254,
+              "task": "59cd38d14d1b750d06c2a1f77777f4b1d9279c04e6e479643ec08bf0a1aab46f"
+            },
+            {
+              "cached": false,
+              "seconds": 0.47465491702314466,
+              "task": "48437675fe5c2bdaf0a6266f3003c3786117e6e4e6ef9dcd199c50169e03bc20"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5524951670086011,
+              "task": "d550ed656979c71dbe3b930f9798b4360be39885555602f62b17843173808875"
+            },
+            {
+              "cached": false,
+              "seconds": 0.639272875036113,
+              "task": "35aa5399bb5c2b06a71b07d2df87e28e945c2e1b5fd17ce7fcbee82929321a36"
+            },
+            {
+              "cached": false,
+              "seconds": 0.30433312500827014,
+              "task": "61c2181ff8a5f9a27243cddbf7f844c40754029b5c3cc01b930975b623d97b62"
+            },
+            {
+              "cached": false,
+              "seconds": 0.4743232090258971,
+              "task": "0d599d7cbebf9a3755fdf49864f26ac83255b14c6ab7c8aaece8daabde814cf8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6379271659534425,
+              "task": "a35695a0d79f456fe9e37de15cbf288a38f2cab31f37cb8d7e1d2c68bfc85eba"
+            },
+            {
+              "cached": false,
+              "seconds": 0.7483703750185668,
+              "task": "34525423a025285d629f151bf7aa1fe6a5b59831a39ac5ce88ea2fc2844c78c8"
+            },
+            {
+              "cached": false,
+              "seconds": 0.865383250056766,
+              "task": "e5767b9bf36eb67d4bc4a6e9b5179595d44ff768995c7da8e089829749c6b380"
+            },
+            {
+              "cached": false,
+              "seconds": 0.407611666014418,
+              "task": "a5d409b2f464f1dfc6a805c9aa0f27e8e30a8a80bdf7fb9499cfe079bb1fb1ec"
+            },
+            {
+              "cached": false,
+              "seconds": 0.6464321669191122,
+              "task": "796254d52f2d29f27cddb5a127f2e44b9fabf4e087354ff7850c9a3f10b55a09"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8404377909610048,
+              "task": "bad55812a55139eb2f64ac677b02031c263571fb4fa6221e121830ff35977cbd"
+            },
+            {
+              "cached": false,
+              "seconds": 0.9860209999606013,
+              "task": "4816c7b37580ec900fe27564e1958d1f2d519755b70a1dd8728fa541edee0b56"
+            },
+            {
+              "cached": false,
+              "seconds": 0.5441548340022564,
+              "task": "b93918ff7c903d01661dedb8850308567576c066082e765c9f12ad8e58626ee2"
+            },
+            {
+              "cached": false,
+              "seconds": 0.8425097080180421,
+              "task": "747c436597c9faad8c4290485af996bcccf5994f1a2aa67db8cf57ab98419d7a"
+            },
+            {
+              "cached": false,
+              "seconds": 1.097154707997106,
+              "task": "a347c32a4bc67e56b6b34d9fab6f1b9dfbf3b5a338021378f99dec18ede9a19e"
+            }
+          ],
+          "prime": 536870837
+        }
+      ],
+      "integer_heights": [
+        "302231454903657293676544",
+        "5070602400912917605986812821504",
+        "85070591730234918097298555515235729408",
+        "91343852333181442528935103870602900702121426944"
+      ],
+      "interpolation_seconds": 5.4065974578261375,
+      "knot": "5_2",
+      "maximum_color": 3,
+      "modulus": "23945229891600049350366554656203473173899833443167613",
+      "preparation_seconds": 0.7546655830228701,
+      "proof_premise": "v2 geometric smoothing diagram equals shared-moment coordinate output",
+      "total_seconds": 103.83844870794564,
+      "v2_laurent_seconds": 1.138125165947713
+    }
+  ],
+  "smoothing_bound_sha256": "5dc1e5eac476a2e37879b3f841a007d1d7961632c5a39da8c09c57a18ced7ec5",
+  "support_sha256": "1a3b106d6eaab1de79ad98dec33eb68e684e700c635e8259634a7c3dc735ca4b"
+}
