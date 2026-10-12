@@ -126,18 +126,54 @@ class NewtonTraceSystem:
                 'geometric_binding_claimed':False,'minimality_claimed':False,
                 'proof':'For k>=deg_z(U), the generic identity and regular backwards companion propagation prove the trace equation. The listed boundary equations cover the remaining indices, with negative vectors zero. Nonvanishing beta proves forward uniqueness from the ambient initial vector.'}
 
-    def find(self,max_degree=6,denominator=None):
-        """Search A(s) with first row (1,0,...), other rows s^-d..1 / D(s)."""
+    def find(self,max_degree=6,denominator=None,initial=None,seed=None):
+        """Search A(s), optionally enforcing ambient and boundary constraints.
+
+        The supplied scalar seed is independent input, not a guessed solution
+        of H. With initial/seed, all constraints are linear in A's unknown
+        coefficients. Without them this returns only an algebraic candidate.
+        Use find_certified for a certificate-producing search.
+        """
         K=self.K;s=self.s;P=self.P;base=self.base
         D=K(1) if denominator is None else K(denominator)
         first=matrix(K,self.rank,self.order);first[0,0]=1
         target=-self.residual(first)
+        if (initial is None)!=(seed is None):
+            raise ValueError('supply both ambient initial vector and scalar seed')
+        if initial is not None:
+            initial=list(map(base,initial));seed=list(map(base,seed))
+            if len(initial)!=self.rank or len(seed)!=self.order:
+                raise ValueError('wrong ambient vector or scalar seed dimension')
+            if initial[0]!=seed[0]:
+                raise ValueError('scalar first seed differs from ambient first coordinate')
+        def constraints(F):
+            if initial is None:return []
+            values=list(map(base,seed));m=len(self.Uj)-1
+            if len(values)!=self.order:raise ValueError('wrong scalar seed length')
+            for k in range(m):
+                values.append(-sum(self.H[j](s=self.q**k)*values[k+j] for j in range(self.order))/self.H[-1](s=self.q**k))
+            zero=vector(base,self.rank)
+            def at(k):
+                return matrix(base,F(s=self.q**k))*vector(base,values[k:k+self.order]) if k>=0 else zero
+            def zpower(j,k):
+                if k<0:return zero
+                return at(k) if j==0 else self.a(s=self.q**k)*zpower(j-1,k)+zpower(j-1,k-1)
+            out=list(at(0))
+            for k in range(m):
+                lhs=self.lam(s=self.q**k)*at(k)+self.beta(s=self.q**k)*at(k+1)
+                rhs=sum((matrix(base,U)*zpower(j,k) for j,U in enumerate(self.Uj)),zero)
+                out+=list(lhs-rhs)
+            return out
+        first_constraints=constraints(first)
+        required=(list(map(base,initial))+[base(0)]*(len(first_constraints)-self.rank)
+                  if initial is not None else [])
         for degree in range(max_degree+1):
             specs=[(i,j,h) for i in range(1,self.rank) for j in range(self.order) for h in range(-degree,1)]
-            cols=[]
+            cols=[];constraint_columns=[]
             for i,j,h in specs:
                 trial=matrix(K,self.rank,self.order);trial[i,j]=s**h/D
                 cols.append(self.residual(trial).list())
+                constraint_columns.append(constraints(trial))
             cols.append(target.list())
             den=lcm([c.denominator() for col in cols for c in col])
             polys=[[P(c*den) for c in col] for col in cols]
@@ -145,14 +181,34 @@ class NewtonTraceSystem:
             rows=self.rank*self.order
             A=matrix(base,[[col[i][h] for col in polys[:-1]] for i in range(rows) for h in range(height)])
             b=vector(base,[polys[-1][i][h] for i in range(rows) for h in range(height)])
+            if initial is not None:
+                extra=matrix(base,len(required),len(specs),lambda i,j:constraint_columns[j][i])
+                A=A.stack(extra);b=vector(base,list(b)+[a-c for a,c in zip(required,first_constraints)])
             print('intertwiner support',[-degree,0],'linear system',A.dimensions(),flush=True)
             try:coefficients=A.solve_right(b)
             except ValueError:continue
             result=first
             for c,(i,j,h) in zip(coefficients,specs):result[i,j]+=c*s**h/D
             assert self.residual(result)==0
+            if initial is not None and constraints(result)!=required:
+                raise ValueError('solver returned an incompatible initial vector or boundary')
             return result
         return None
+
+    def find_certified(self,initial,seed,max_degree=6,denominator=None,q_power=-4):
+        """Return a checked embedding and proof checks, or no bounded solution.
+
+        Acceptance always includes the ambient vector, zero-extension
+        boundaries and all-index orbit regularity. Geometric provenance of
+        the supplied U and initial vector remains the caller's responsibility.
+        """
+        embedding=self.find(max_degree=max_degree,denominator=denominator,
+                            initial=initial,seed=seed)
+        if embedding is None:return None
+        checks=self.certify(embedding,initial,q_power=q_power)
+        if checks['scalar_initial']!=list(map(str,map(self.base,seed))):
+            raise ValueError('certified scalar seed differs from independent input')
+        return {'embedding':embedding,'checks':checks}
 
 
 def check_twist52():

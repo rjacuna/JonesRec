@@ -106,13 +106,15 @@ def run(max_degree=6):
        for i in range(order+1)]
     Uj=[matrix(K,3,3,lambda i,j:Uz[j,i][h]) for h in range(degree+1)]
     system=NewtonTraceSystem(Uj,H,q,t**-2,s)
-    embedding=system.find(max_degree=max_degree)
-    if embedding is None: raise RuntimeError('bounded embedding search exhausted; no nonexistence claim')
     delta=-t**2-t**-2
     # Ambient brackets are computed independently, rather than assuming seeds.
     initial=[sum(T(c)*t**e for e,c in ambient(bracket(basis(j))).items()) for j in range(3)]
     assert initial==[delta**j for j in range(3)]
-    certificate=system.certify(embedding,initial)
+    independent_J2=T(sum(T(c)*q**int(e) for e,c in expected_poly.dict().items()))
+    seed=[T(1),T((independent_J2-1)/(q**2+q**-2-q-q**-1))]
+    found=system.find_certified(initial,seed,max_degree=max_degree)
+    if found is None: raise RuntimeError('bounded embedding search exhausted; no nonexistence claim')
+    embedding=found['embedding'];certificate=found['checks']
     check_uniform_Newton_identity()
     bad=matrix(K,embedding);bad[1,0]+=1
     assert system.residual(bad)!=0
@@ -123,6 +125,7 @@ def run(max_degree=6):
             'geometric_J2':str(geometric),'independent_torus_J2':str(expected),
             'operator_coefficients':list(map(str,H)),
             'embedding':[[str(c) for c in row] for row in embedding.rows()],
+            'independent_scalar_seed':list(map(str,seed)),
             'certificate':certificate,'stored_H_annihilates_actual_C':True,
             'symbolic_t':True,'finite_parameter_probes_used':False,
             'corrupt_embedding_rejected':True,'minimality_claimed':False,'lean_certified':False,

@@ -2422,3 +2422,37 @@ revision 331 with a rational Newton embedding, support regularity, finite
 boundary equations and ambient initial vector. This worker is currently
 running; its result is not yet claimed. Its source is committed before any
 subsequent change so the immutable computation can be replayed faithfully.
+
+
+### 2026-10-12: enforce the actual initial vector during intertwiner search
+
+The first 5_1 algebraic intertwiner satisfied the generic rational equation
+but its specialization at s=1 could not carry the independently determined
+scalar seed to (1,delta,delta^2). It was rejected, not exported as a proof.
+The independent positive two-strand torus diagram gives
+C0=1 and C1=-q^5-q^3-q^2. Checking a few additional colored Jones values
+was a diagnostic only; it was NOT used as an all-index annihilation argument.
+
+NewtonTraceSystem.find now accepts an independently supplied ambient initial
+vector and scalar seed. It appends F(1)*seed=initial AND every required
+zero-extension boundary equation to the SAME exact linear system as the
+symbolic intertwining identity. It validates dimensions/first coordinates
+and independently checks the returned constraints. The new production
+find_certified entry point REQUIRES initial and seed, then additionally
+runs certify for orbit regularity, all boundaries and initial-state recovery.
+The old unconstrained find remains an explicitly documented algebraic
+candidate search. cinquefoil_c_trace_solution.py uses find_certified.
+
+The new constrained-search test reproduces the known exact 4_1 and 5_2
+embeddings, checks their initial vectors and all boundary indices, and rejects
+wrong ambient vectors despite the generic intertwiner equation being unchanged.
+Log: out/test_newton_initial_constraints.log. Existing generic Ore-power,
+5_2 intertwiner and orbit-singularity tests also passed after the extension.
+
+The 5_1 constrained Laurent search with supports [-d,0], d=0,...,6, found no
+compatible embedding (log out/cinquefoil_C_trace_solution_seeded.log).
+This is a bounded search failure, not a theorem that no rational certificate
+exists and not a disproof of stored H. Its fusion kernels are complete and
+saved. No 5_1 H-annihilation certificate is claimed at this stage. Automating
+initial-state compatibility guarantees acceptance is checked; it cannot force
+an admissible embedding to exist in an insufficient search family.
