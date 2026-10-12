@@ -2515,3 +2515,12 @@ the exact Ore product and zero observation row, proved all-index orbit
 regularity, and rejected a deliberately corrupted operator. Thus the
 order-15 left multiplier gives R Hstored empty=0 (product order 17) over
 QQ(t,s), with t symbolic. Hstored empty=0 alone remains unproved.
+
+2026-10-12 follow-up: the leading coefficient of the order-15 multiplier
+R is nonzero at every s=t^(-4k), k>=0. Applied orbit_nonzero to its numerator
+over QQ(t)[s]; fixed monomial [1552,6], candidate collision indices 0..32,
+all checked exactly and nonzero. Its denominator is 1. Thus if
+d(k)=(Hstored C)(k), the certified relation R d=0 and the exact initial
+checks d(0)=...=d(14)=0 establish Hstored in Ann C by forward induction.
+The user reports that the existing exact checks extend well beyond this
+prefix; this follow-up did not independently replay those checks.
