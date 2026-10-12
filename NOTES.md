@@ -3002,3 +3002,39 @@ source provenance and geometric input assumptions are retained. Tests pass
 signed gluing, all small planners, exact compiled multiplication, chunked
 guard/resume/idempotence and altered-input rejection. Preserve this negative
 runtime evidence before proposing tree contraction as a speedup.
+
+
+### 2026-10-12: retain faster v2; fix oversized frontier checkpoints
+
+User decision: keep v2's larger state frontier because it computes faster.
+The branching backend's lower state count is not sufficient grounds for
+promotion. For5_2, fresh U contraction totals were0.518s forv2 versus4.433s
+for adaptive blocks. Keep the branching work as experimental evidence;
+prioritize v2 throughput and repair its persistence rather than trading away
+speed solely to lower reported states or memory.
+
+The latest8_11 v2 attempt failed with SQLite "string or blob too big" while
+saving one monolithic frontier. Its last completed checkpoint was layer60:
+664086 states,23859118 coefficient terms. Existing rows/history are retained.
+This is a storage-format limit, distinct from mathematical state explosion.
+
+Fix: twobridge/skein_checkpoints.py writes frontier fragments in byte-bounded
+objects (4MiB default), splitting even one state's polynomial when necessary.
+An immutable hierarchical hash index prevents the piece list itself from
+becoming one oversized row. The completion manifest is published last;
+incomplete writes remain harmless history and never replace the last complete
+checkpoint. Retry order is deterministic, objects/bindings remain append-only,
+and every piece/index is hash-checked. Counts and duplicate terms are checked
+on load. Legacy monolithic and early flat-chunk formats remain readable.
+The Laurent evaluator and legacy migration now use this storage path.
+Store.put hashes the already serialized payload rather than serializing twice;
+its logical hashes and immutability rules do not change.
+
+Tests deliberately lower SQLite's row limit to8KiB, reproduce monolithic-save
+failure, then complete exact full5_1 Laurent evaluation with chunking and
+resume both legacy and new checkpoints. They also cover interrupted writes,
+idempotent retry, missing/duplicate chunks, count mismatch, rejected rewrites
+and shard merge. This tests the failure mechanism without allocating a1GiB
+fixture. Existing four-knot arithmetic/framing/migration/CRT checks also run.
+Report: aj/data/large_frontier_checkpoint_storage.md. No old data is deleted
+or rewritten, and the frontier arithmetic/contraction order is unchanged.

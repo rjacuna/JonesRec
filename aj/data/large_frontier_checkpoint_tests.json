@@ -1,0 +1,37 @@
+{
+  "all_passed": true,
+  "default_chunk_limit_bytes": 4194304,
+  "existing_database_history_modified": false,
+  "logs": [
+    {
+      "output": "test_immutability_including_chunks (test_skein_checkpoints.Checkpoints.test_immutability_including_chunks) ... ok\ntest_interruption_keeps_last_completed_checkpoint (test_skein_checkpoints.Checkpoints.test_interruption_keeps_last_completed_checkpoint) ... ok\ntest_sqlite_limit_and_exact_resume (test_skein_checkpoints.Checkpoints.test_sqlite_limit_and_exact_resume) ... ok\ntest_concurrent_duplicate_writers (test_skein_store.StoreTests.test_concurrent_duplicate_writers) ... ok\ntest_immutability_and_duplicate_conflict (test_skein_store.StoreTests.test_immutability_and_duplicate_conflict) ... ok\ntest_shard_union_and_event_history (test_skein_store.StoreTests.test_shard_union_and_event_history) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.250s\n\nOK\n",
+      "path": "out/test_skein_checkpoints_final.log",
+      "sha256": "2b4491cde62b950e62a85068fe1f4581b1698efaba21d46a33bf0c55e08b2171"
+    },
+    {
+      "output": "PASS actual 5_1 Laurent checkpoint/resume, SQLite 8KiB row limit, exact equality and old checkpoint compatibility\n",
+      "path": "out/test_u_checkpoint_sqlite_limit_final.log",
+      "sha256": "9a8d3a7a19a59228596a0c9f36544bf90fdfc127f95addc12af666d326e4d667"
+    },
+    {
+      "output": "PASS triangular interpolation, rejected poles, two-object F inverses\nPASS 3_1 Laurent U0, cut support, writhe, peripheral/slide moments (all three methods)\nPASS 4_1 Laurent U0, cut support, writhe, peripheral/slide moments (all three methods)\nPASS 5_1 Laurent U0, cut support, writhe, peripheral/slide moments (all three methods)\nPASS 5_2 Laurent U0, cut support, writhe, peripheral/slide moments (all three methods)\nPASS exact migration, guard/resumption, deterministic symbolic-A CRT and idempotence\n",
+      "path": "out/test_u_chunked_regression_final.log",
+      "sha256": "3c63acba01e14a71c5eca5a2f1f9cf802401cfdad9ec7d468a2b8ad3bc6dd166"
+    },
+    {
+      "output": "PASS bounded legacy migration, provenance before publication, exact resumed evaluator\n",
+      "path": "out/test_chunked_migration_final.log",
+      "sha256": "a1d8afddf1b9ba3544e78586dadeb4f33bc47ef255fee98a97371cac7635c1e5"
+    }
+  ],
+  "schema": "large-frontier-checkpoint-checks-v1",
+  "sources": {
+    "twobridge/skein_checkpoints.py": "8c87762377a7d3da1e6da09b7edc610ea7eef4c2b00a379c893c494bf4533ecd",
+    "twobridge/skein_store.py": "6434f6fe40aa777274482143b18d02a2a7da4c90f9ac371135e0f6e0a0a6785a",
+    "twobridge/test_skein_checkpoints.py": "1899b8ca7139fcb81a67db36bf5b0b3773a3d5f539cb2c2baa0d0c7444c944be",
+    "twobridge/test_u_checkpoint_sqlite_limit.py": "1a75114f219863294ff89962a2d3b735f8809a9bf8787aa4e3b62be7892a34e0",
+    "twobridge/u_laurent_engine.py": "2467d0b91aceacd86ccc3c9886bbb9994b849342ddf9d386fb053da2b2cea640"
+  },
+  "sqlite_reproduction_limit_bytes": 8192,
+  "v2_arithmetic_or_order_changed": false
+}

@@ -12,6 +12,7 @@ import graph_bracket as G
 import relative_fusion as F
 from skein_store import Store, digest
 from annihilation_checks import implementation_manifest, preserve_sources
+from skein_checkpoints import save_frontier, load_frontier
 from figure_eight_fused_residual import diagram_record
 
 VERSION = 'u-laurent-v2.0.0'
@@ -123,12 +124,13 @@ def migrate(store, source_task, curves, spec, target_task, layer=None):
     snapshot = store.get(source_task, 'frontier', layer)
     if snapshot['layer'] != layer or not 0 <= layer <= len(spec['order']):
         raise ValueError('invalid source layer')
-    states = [[key, encode(old_coefficient(value))] for key, value in snapshot['states']]
-    result = {'layer': layer, 'peak': snapshot['peak'], 'states': states}
-    store.put(target_task, 'migration', layer,
-              {'source_task': source_task, 'source_frontier_sha256': digest(snapshot),
-               'target_frontier_sha256': digest(result), 'exact_integral_Laurent_conversion': True})
-    store.put(target_task, 'laurent_frontier', layer, result)
+    decoded = {tuple(tuple(e) for e in key): old_coefficient(value)
+               for key, value in snapshot['states']}
+    def provenance(manifest):
+        store.put(target_task, 'migration', layer,
+                  {'source_task': source_task, 'source_frontier_sha256': digest(snapshot),
+                   'target_frontier_sha256': digest(manifest), 'exact_integral_Laurent_conversion': True})
+    save_frontier(store, target_task, layer, snapshot['peak'], decoded, before_publish=provenance)
     return layer
 
 
@@ -148,16 +150,14 @@ def evaluate(spec, store=None, task=None, prime=None, max_states=100000,
             start = max(map(int, slots)); old = store.get(task, 'laurent_frontier', start)
             if old['layer'] != start or start > len(order):
                 raise ValueError('invalid Laurent checkpoint')
-            states = {tuple(tuple(e) for e in key): decode(value) for key, value in old['states']}
+            states = load_frontier(store, task, old)
             peak = old['peak']
     from certification_progress import report
     report('kernel_started', task=task, resumed_layer=start, total_layers=len(order), states=len(states))
     done = set(order[:start]); terms = sum(map(len, states.values()))
     def save(layer):
         if store:
-            store.put(task, 'laurent_frontier', layer,
-                      {'layer': layer, 'peak': peak,
-                       'states': [[key, encode(value)] for key, value in sorted(states.items())]})
+            save_frontier(store, task, layer, peak, states)
     for index in range(start, len(order)):
         v = order[index]; new = {}
         for key, value in states.items():

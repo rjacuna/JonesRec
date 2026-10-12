@@ -77,7 +77,7 @@ class Store:
 
     def put(self, task, kind, slot, value):
         payload = canonical(value)
-        h = digest(value)
+        h = hashlib.sha256(payload.encode()).hexdigest()
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             old = db.execute('SELECT object_hash FROM skein_bindings '

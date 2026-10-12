@@ -1,0 +1,108 @@
+"""Byte-bounded, append-only Laurent frontier checkpoints.
+
+Fragments may split a single state's polynomial. Only the final manifest
+publishes a completed checkpoint; unfinished chunks are harmless history.
+Legacy monolithic checkpoints remain readable without migration or deletion.
+"""
+from skein_store import canonical,digest
+
+SCHEMA = 'laurent-frontier-chunks-v1'
+DEFAULT_CHUNK_BYTES = 4*1024*1024
+
+
+def save_frontier(store,task,layer,peak,states,max_chunk_bytes=DEFAULT_CHUNK_BYTES,
+                  terms_per_fragment=4096,before_publish=None):
+    if max_chunk_bytes < 1024 or terms_per_fragment < 1:
+        raise ValueError('invalid frontier chunk limits')
+    from certification_progress import report
+    report('frontier_save_started',task=task,layer=layer,states=len(states))
+    chunks=[];pending=[];pending_bytes=2;term_count=0
+    def flush():
+        nonlocal pending,pending_bytes
+        if not pending:return
+        key=digest(pending)
+        actual=store.put(task,'laurent_frontier_piece',key,pending)
+        if actual!=key:raise ValueError('frontier chunk hash mismatch')
+        chunks.append(key);pending=[];pending_bytes=2
+        if len(chunks)%16==0:
+            report('frontier_chunks_saved',task=task,layer=layer,chunks=len(chunks))
+    def append(key,terms):
+        nonlocal pending_bytes
+        record=[key,terms];size=len(canonical(record).encode('utf-8'))
+        if size+2>max_chunk_bytes:
+            if len(terms)<=1:raise ValueError('one frontier term exceeds chunk byte limit')
+            middle=len(terms)//2;append(key,terms[:middle]);append(key,terms[middle:]);return
+        added=size+(1 if pending else 0)
+        if pending_bytes+added>max_chunk_bytes:
+            flush();added=size
+        pending.append(record);pending_bytes+=added
+    # Sorted keys/monomials make partial-write retries deterministic.
+    for key,poly in sorted(states.items()):
+        if not poly:raise ValueError('empty polynomial in frontier')
+        terms=[]
+        for monomial,c in sorted(poly.items()):
+            if not c:raise ValueError('zero coefficient in frontier')
+            terms.append([*monomial,int(c)]);term_count+=1
+            if len(terms)==terms_per_fragment:
+                append(key,terms);terms=[]
+        if terms:append(key,terms)
+    flush()
+    # Keep the completion metadata bounded too: many small pieces must not
+    # recreate a giant SQLite row through their list of hashes.
+    links=[{'kind':'piece','hash':h} for h in chunks]
+    fanout=max(2,min(256,(max_chunk_bytes-256)//128))
+    while len(links)>1:
+        parents=[]
+        for start in range(0,len(links),fanout):
+            index={'children':links[start:start+fanout]}
+            if len(canonical(index).encode())>max_chunk_bytes:
+                raise ValueError('frontier index exceeds chunk byte limit')
+            h=digest(index);store.put(task,'laurent_frontier_index',h,index)
+            parents.append({'kind':'index','hash':h})
+        links=parents
+    manifest={'schema':SCHEMA,'layer':int(layer),'peak':int(peak),
+              'states_count':len(states),'term_count':term_count,
+              'root':links[0] if links else None,'chunk_count':len(chunks),
+              'max_chunk_bytes':int(max_chunk_bytes)}
+    if len(canonical(manifest).encode())>max_chunk_bytes:
+        raise ValueError('frontier manifest exceeds chunk byte limit')
+    if before_publish is not None:before_publish(manifest)
+    # Publish last. Store.put is transactional, so readers see all or no manifest.
+    store.put(task,'laurent_frontier',layer,manifest)
+    report('frontier_save_completed',task=task,layer=layer,chunks=len(chunks),terms=term_count)
+    return manifest
+
+
+def load_frontier(store,task,manifest):
+    if 'schema' not in manifest and 'states' in manifest:
+        return {tuple(tuple(e) for e in key):{tuple(row[:4]):int(row[4]) for row in poly}
+                for key,poly in manifest['states']}
+    if manifest.get('schema')!=SCHEMA:raise ValueError('unknown Laurent checkpoint schema')
+    result={};terms=0
+    loaded_chunks=0
+    for chunk in frontier_chunks(store,task,manifest):
+        loaded_chunks+=1
+        for key,poly in chunk:
+            key=tuple(tuple(e) for e in key);target=result.setdefault(key,{})
+            for row in poly:
+                mon=tuple(row[:4]);c=int(row[4])
+                if len(row)!=5 or not c or mon in target:
+                    raise ValueError('invalid or duplicate frontier term')
+                target[mon]=c;terms+=1
+    if loaded_chunks!=manifest.get('chunk_count',loaded_chunks):raise ValueError('frontier chunk count mismatch')
+    if len(result)!=manifest['states_count'] or terms!=manifest['term_count']:
+        raise ValueError('frontier manifest count mismatch')
+    return result
+
+
+def frontier_chunks(store,task,manifest):
+    # Also read early flat chunk manifests; no historical rows are rewritten.
+    pending=([{'kind':'piece','hash':h} for h in reversed(manifest['chunks'])]
+             if 'chunks' in manifest else ([manifest['root']] if manifest['root'] else []))
+    while pending:
+        link=pending.pop();kind=link['kind'];expected=link['hash']
+        if kind not in ('piece','index'):raise ValueError('unknown frontier link type')
+        value=store.get(task,'laurent_frontier_'+kind,expected)
+        if value is None or digest(value)!=expected:raise ValueError('missing or corrupt frontier chunk/index')
+        if kind=='piece':yield value
+        else:pending.extend(reversed(value['children']))
