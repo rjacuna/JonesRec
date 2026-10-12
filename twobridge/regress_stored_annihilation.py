@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-from certify_stored_annihilation import run
+from automate_stored_annihilation import run
 from verify_stored_annihilation import run as replay
 from skein_store import Store,digest
 from trefoil_pipeline import ROOT,DEFAULT_DB
@@ -13,8 +13,7 @@ def regress():
     store=Store(DEFAULT_DB);results=[]
     verifier=hashlib.sha256(Path(__file__).with_name('verify_stored_annihilation.py').read_bytes()).hexdigest()
     for knot in ('3_1','4_1','5_1','5_2'):
-        witness=ROOT/'aj/data/cinquefoil_H_cyclic_d4eb593f5516afdd.json' if knot=='5_1' else None
-        certificate=run(knot,witness=witness)
+        certificate=run(knot)
         task=digest({'schema':'stored-A-geometric-independent-replay-v1',
                      'certificate':digest(certificate),'source':verifier})
         checked=store.get(task,'result',0)

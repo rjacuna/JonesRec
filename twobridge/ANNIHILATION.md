@@ -9,14 +9,17 @@ sage -python twobridge/regress_stored_annihilation.py
 Run one knot, or replay the exported certificate:
 
 ```sh
-sage -python twobridge/certify_stored_annihilation.py --knot 5_1 \
-  --witness aj/data/cinquefoil_H_cyclic_d4eb593f5516afdd.json
+sage -python twobridge/automate_stored_annihilation.py --knot 5_1
 sage -python twobridge/verify_stored_annihilation.py aj/data/stored_A_5_1_geometric_*.json
 sage -python twobridge/test_annihilation_trace.py
 ```
 
 This runs producers and independent replays and exports one aggregate receipt.
-Use `certify_stored_annihilation.py --regress` to run producers alone.
+The automatic driver always uses symbolic CRT for a newly computed
+multiplier, irrespective of system size. Saved witnesses/results are reused
+idempotently and checked by the exact certificate stages. The lower-level
+`certify_stored_annihilation.py` retains the original direct solver for
+explicit diagnostics and checking supplied witnesses.
 
 The certificate ends with `stored_A_in_Ann_J`. It binds the exact stored H
 and A revisions and coefficient tables, geometric dependencies, parameter
@@ -90,7 +93,7 @@ The certificate engine has no knot-specific algebra. For other two-bridge
 knots, supply the presentation and an independent braid fixing handedness:
 
 ```sh
-sage -python twobridge/certify_stored_annihilation.py --knot 6_3 \
+sage -python twobridge/automate_stored_annihilation.py --knot 6_3 \
   --presentation 13 5 --braid 1 -2 1 -2 -2 1
 ```
 
@@ -129,3 +132,37 @@ The separate verifier reads exact coefficients, rebuilds geometric inputs,
 recomputes the actual trace prefix without its producer's cached values,
 reconstructs transport and Ore division, and checks initial residuals and
 regularity. Producer success flags are not accepted as proof inputs.
+
+## CRT reconstruction of a residual multiplier
+
+The automatic route always solves dependence by modular kernels on the
+saved orbit rows, including small systems:
+
+```sh
+sage -python twobridge/annihilation_orbit_crt.py worker PARENT_TASK ORDER 536870909
+sage -python twobridge/annihilation_orbit_crt.py worker PARENT_TASK ORDER 536870879
+sage -python twobridge/annihilation_orbit_crt.py reconstruct PRIME_TASK_1 PRIME_TASK_2
+```
+
+The current modular adapter detects the column gauge c_i=t^(2i)c'_i and
+descends the saved rows to u=t^4. Every monomial must satisfy the detected
+congruence. If the gauge does not apply, the modular solver keeps u=t
+instead. Both u and s remain symbolic in either case. The direct QQ(t,s)
+solver is an explicit diagnostic, not an automatic fallback.
+
+Each prime computes a whole rational-function kernel and verifies every
+coordinate in GF(p)(u,s). The last dependence coefficient is normalized
+to 1. Polynomial numerator/denominator representatives are reduced, and
+denominators have leading coefficient 1, before coefficient CRT and Wang
+rational reconstruction. Bad rank images, duplicate primes, inconsistent
+normalizations and vanished denominators are rejected. A mismatching
+leading profile needs replacement primes. Other failed reconstructions
+request more primes.
+
+All modular images and every reconstruction prefix are immutable. A
+candidate is accepted only after exact polynomial dependence in QQ(u,s)
+and replay in the ORIGINAL QQ(t,s) coordinates. Thus no unknown-height
+stabilization assumption is used to prove the identity. More primes can
+be added until reconstruction succeeds; Wang's theorem explains bounded
+uniqueness, while exact replay supplies the final acceptance criterion.
+The exported witness can be passed to the main pipeline with `--witness`.

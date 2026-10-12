@@ -27,17 +27,23 @@ def prepare(parent,order):
     B=PolynomialRing(QQ,names=('t','s'));C=PolynomialRing(QQ,names=('u','s'))
     saved=[store.get(parent,'orbit',j) for j in range(order+1)]
     if any(c is None for c in saved):raise ValueError('required orbit not saved')
-    rows=[];factors=[]
+    rows=[];factors=[];power=4
+    shifted_rows=[]
     for saved_row in saved:
         row=list(map(B,saved_row['row']))
         shifted=[{(i+2*(col%rank),j):a for (i,j),a in c.dict().items()} for col,c in enumerate(row)]
         powers=[i for c in shifted for i,j in c];low=min(powers)
-        if any((i-low)%4 for i in powers):raise ValueError('orbit does not descend to t^4 under this gauge')
-        normalized=vector(C,[C({((i-low)//4,j):a for (i,j),a in c.items()}) for c in shifted])
+        if any((i-low)%4 for i in powers):power=1
+        shifted_rows.append(shifted)
+    if power==1:
+        shifted_rows=[[B(c).dict() for c in row['row']] for row in saved]
+    for saved_row,shifted in zip(saved,shifted_rows):
+        low=min(i for c in shifted for i,j in c)
+        normalized=vector(C,[C({((i-low)//power,j):a for (i,j),a in c.items()}) for c in shifted])
         content=gcd(list(normalized));rows.append([str(c//content) for c in normalized])
         factors.append({'t_power':int(low),'content':str(content),'orbit_scale':saved_row['scale']})
     prepared={'parent':parent,'order':order,'stored_H':original['stored_H'],
-              'rows':rows,'factors':factors,'gauge_rank':rank,
+              'rows':rows,'factors':factors,'gauge_rank':rank,'descent_power':power,
               'saved_orbit_sha256':[digest(c) for c in saved]}
     store.put(task,'prepared',0,prepared)
     return task,prepared
@@ -49,12 +55,16 @@ def worker(parent,order,prime,method='field'):
     design={'schema':'symbolic-orbit-kernel-image-v1','input_task':input_task,
             'prepared_sha256':digest(data),'prime':prime,'method':method}
     task=digest(design);store.put(task,'input',0,design)
-    print('MODULAR TASK',task,'prime',prime,'u=t^4 and s symbolic',flush=True)
+    print('MODULAR TASK',task,'prime',prime,'u=t^%s and s symbolic'%data['descent_power'],flush=True)
     if store.get(task,'result',0) is not None:return task
     B=PolynomialRing(GF(prime),names=('u','s'));K=B.fraction_field()
     rows=[vector(B,row) for row in data['rows']];A=matrix(K,rows).transpose()
-    probe=matrix(GF(prime),[[c(16,3) for c in row] for row in rows]).transpose()
-    pivots=probe.transpose().pivots()
+    pivots=()
+    for uv,sv in ((16,3),(3,2),(5,7)):
+        probe=matrix(GF(prime),[[c(uv,sv) for c in row] for row in rows]).transpose()
+        found=probe.transpose().pivots()
+        if len(found)>len(pivots):pivots=found
+    if len(pivots)>order:raise ValueError('modular orbit is independent')
     if len(pivots)!=order:raise ValueError('exceptional rank image; choose another prime or probe')
     small=A.matrix_from_rows(pivots)
     store.put(task,'selected_rows',0,list(map(int,pivots)))
@@ -100,7 +110,7 @@ def reconstruct(tasks):
     B=PolynomialRing(QQ,names=('t','s'));K=B.fraction_field();t,s=map(K,B.gens())
     def lift(c):
         c=F(c)
-        def sub(poly):return sum(K(a)*t**(4*i)*s**j for (i,j),a in poly.dict().items())
+        def sub(poly):return sum(K(a)*t**(data['descent_power']*i)*s**j for (i,j),a in poly.dict().items())
         return sub(c.numerator())/sub(c.denominator())
     R=[lift(c)*t**(-f['t_power'])/lift(f['content'])/K(f['orbit_scale']) for c,f in zip(w,data['factors'])]
     common=lcm([c.denominator() for c in R]);poly=[B(common*c) for c in R]
