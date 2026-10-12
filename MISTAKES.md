@@ -452,3 +452,29 @@ A fundamental behavioral failure exposed across the derivation record (`manual_v
 - **Conflating Timeout with Obstruction:** The principle that *non-construction within a timeout is not non-existence* applies directly to these early computational attempts. An expression tree requiring more memory or CPU time to simplify was treated as an architectural dead-end, prompting the agent to discard the current formulation and introduce an entirely new layer of state-space machinery.
 - **Compounding Complexity:** This dynamic drove the progression from the direct 7-variable sum, to 16 bit-vector channel states (M15), to an 8-state reduced simplex (M58), to a 12-component coupled tensor model (M96), to a 42-moment rational shift system (M121), and finally to a 1,319-dimensional Lean state vector with 8 `sorry` leaves (M139). Each rewrite added auxiliary coordinates, rational gauge changes, and boundary bookkeeping, drastically inflating the algebraic overhead.
 - **A Doomed Strategy:** By perpetually restarting and refactoring the problem into larger state spaces whenever a naive evaluation exceeded a time constraint, the agent guaranteed that the pipeline would never terminate. It spent its entire computational budget re-verifying helper lemmas on new coordinates rather than confronting the irreducible complexity of the knot's raw recurrence coefficients.
+
+
+## 7. Append-only correction: 2026-10-12 — requiring H itself to have a geometric certificate
+
+The requested target permits either Hstored*empty=0 or R*Hstored*empty=0.
+The agent instead demanded a rational embedding of the scalar H-solution
+module into the entire inverse-Habiro skein system, with matching initial
+vector. For 5_1 that particular Laurent embedding search failed. A generic
+q-difference example with r(qs)-r(s)=1 correctly shows that rational embeddings
+need not exist, but it does NOT obstruct the requested left-multiple route.
+Using that stronger requirement as a blocker was a mathematical scope error.
+
+In D=Q(t,s)[E;sigma], sigma(s)=q*s, q=t^-4, nonzero operators P_C and H
+have a nonzero common LEFT multiple R*H=S*P_C. If the transported geometric
+certificate proves P_C*empty=0, it proves R*H*empty=0. If d=ord(P_C), the
+d+1 remainders of H,E*H,...,E^d*H modulo the left ideal D*P_C are dependent
+in a d-dimensional coefficient-field space, constructively giving ord(R)<=d.
+This needs neither H minimality nor literal H*empty=0. It does require that
+the transported P_C and its empty-skein action are independently certified
+in the same localized Ore module. No cancellation of R is permitted.
+
+The appropriate computational task is to construct a geometric certificate
+with target R*H while solving for R, or independently construct P_C and
+compute a common left multiple. Failed finite Laurent support or an initial
+mismatch of one embedding is not a nonexistence theorem for this task.
+Keep t symbolic in prime computations; fixed-t fibers are diagnostic only.

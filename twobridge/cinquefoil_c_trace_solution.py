@@ -22,7 +22,7 @@ from trefoil_pipeline import DEFAULT_DB, ROOT
 from newton_trace_intertwiner import NewtonTraceSystem, check_uniform_Newton_identity
 
 
-def run(max_degree=6):
+def run(max_degree=6,prepare_only=False):
     store = Store(DEFAULT_DB)
     names = ('cinquefoil_c_trace_solution.py', 'relative_fusion.py', 'fusion_tangle.py',
              'newton_trace_intertwiner.py', 'le_geometry.py', 'slide_geometry.py',
@@ -112,6 +112,16 @@ def run(max_degree=6):
     assert initial==[delta**j for j in range(3)]
     independent_J2=T(sum(T(c)*q**int(e) for e,c in expected_poly.dict().items()))
     seed=[T(1),T((independent_J2-1)/(q**2+q**-2-q-q**-1))]
+    prepared={'task':task,'design':design,'dependencies':dependencies,
+              'U_polynomial_in_z':[[str(c) for c in row] for row in Uz.rows()],
+              'geometric_U':[[str(c) for c in row] for row in U.rows()],
+              'framing':int(framing),'mirror':mirror,'operator_coefficients':list(map(str,H)),
+              'initial':list(map(str,initial)),'independent_scalar_seed':list(map(str,seed)),
+              'geometric_J2':str(geometric),'independent_torus_J2':str(expected),
+              'annihilation_proved':False}
+    store.put(task,'prepared',0,prepared)
+    print('PREPARED',immutable_export('cinquefoil_trace_inputs',prepared),flush=True)
+    if prepare_only:return prepared
     found=system.find_certified(initial,seed,max_degree=max_degree)
     if found is None: raise RuntimeError('bounded embedding search exhausted; no nonexistence claim')
     embedding=found['embedding'];certificate=found['checks']
