@@ -1,5 +1,10 @@
 # Large Laurent frontier checkpoint storage
 
+Update, 2026-10-13: optional disk-backed **live** contraction and a configurable
+process-tree memory guard are now available. See
+[configuration and measurements](configurable_frontier_memory.md). The original
+checkpoint-only change described below did not bound live frontier memory.
+
 The selected computation remains v2. Lower state counts in the experimental
 branching backend do not compensate for its slower tested runtime. For5_2,
 v2 took0.518s versus4.433s for adaptive-block U contraction.

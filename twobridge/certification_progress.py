@@ -4,7 +4,7 @@ python3 twobridge/certification_progress.py --db out/skein_longitude.sqlite --ru
 """
 import argparse
 import hashlib
-from contextlib import contextmanager
+from contextlib import contextmanager, closing
 from contextvars import ContextVar
 import json
 import os
@@ -71,7 +71,7 @@ def status(path, run_id=None):
     def read(candidate):
         origin = str(candidate.resolve())
         try:
-            with sqlite3.connect(candidate.resolve().as_uri()+'?mode=ro',uri=True,timeout=10) as db:
+            with closing(sqlite3.connect(candidate.resolve().as_uri()+'?mode=ro',uri=True,timeout=10)) as db:
                 rows=db.execute("SELECT id,task,payload,created FROM skein_events WHERE kind='certification_progress'"+
                                 (" AND task=?" if run_id else ''), (run_id,) if run_id else ()).fetchall()
                 for ident,task,payload,created in rows:

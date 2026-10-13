@@ -42,7 +42,8 @@ def verify_payload(data,rebuild_geometry=True):
     P=ore_product(R,H,S.shift,S.K(0))
     if P!=list(map(S.K,hcert['R_H'])):raise ValueError('invalid left-multiple product')
     orbit_rows(S,H,R,saved=hcert.get('orbit_witness'))
-    S.regular(R[-1],True);S.regular(H[-1],True);S.regular(S.beta,True)
+    # Induction solves for the residual using R; H is only evaluated.
+    S.regular(R[-1],True);S.regular(H[-1]);S.regular(S.beta,True)
     for c in {str(c.denominator()):c for c in S.T.list()+R+H}.values():S.regular(c)
     prefix=S.prefix(max(len(R)+Hstored['order']-1,Hstored['order']))
     residuals=[]

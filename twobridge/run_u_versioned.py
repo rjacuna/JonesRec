@@ -115,6 +115,8 @@ def run(knot, presentation, braid, benchmark, stage='U0', backend='laurent',
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
+    from computation_resources import add_resource_arguments, resources_from_args, resources, Resources
+    add_resource_arguments(ap)
     ap.add_argument('--knot', required=True); ap.add_argument('--presentation', nargs=2, type=int, required=True)
     ap.add_argument('--braid', nargs='+', type=int, required=True)
     ap.add_argument('--benchmark', required=True); ap.add_argument('--stage', choices=['U0', 'trace'], default='U0')
@@ -125,5 +127,7 @@ if __name__ == '__main__':
     ap.add_argument('--db',default=str(DEFAULT_DB))
     ap.add_argument('--workers',type=int,default=1)
     ap.add_argument('--parallel-stages',nargs='+')
-    args=vars(ap.parse_args());workers=args.pop('workers');stages=args.pop('parallel_stages');db=args.pop('db')
-    with database(db), parallel(workers,stages): run(**args)
+    parsed=ap.parse_args();limits=resources_from_args(parsed);args=vars(parsed)
+    for name in Resources.__dataclass_fields__:args.pop(name)
+    workers=args.pop('workers');stages=args.pop('parallel_stages');db=args.pop('db')
+    with resources(limits), database(db), parallel(workers,stages): run(**args)

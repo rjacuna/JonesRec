@@ -1,13 +1,79 @@
 """Timestamp-free fact transactions, shard isolation and process barriers."""
 import sqlite3
 import os
+import gc
 import tempfile
 import unittest
+import weakref
+from concurrent.futures import Future
 from pathlib import Path
-from parallel_backend import parallel, ordered_map
+from parallel_backend import parallel, ordered_map, ProcessMap, code_fingerprint
 from skein_store import Store
 
 class ParallelTests(unittest.TestCase):
+    def test_code_identity_ignores_only_snapshot_path(self):
+        def compiled(path, value):
+            scope = {}
+            exec(compile('def work(x):\n    return (lambda: x+'+str(value)+')()\n', path, 'exec'), scope)
+            return scope['work'].__code__
+        first = code_fingerprint(compiled('/attempt/0/entry.py', 1))
+        self.assertEqual(first, code_fingerprint(compiled('/attempt/1/entry.py', 1)))
+        self.assertNotEqual(first, code_fingerprint(compiled('/attempt/1/entry.py', 2)))
+
+    def test_snapshot_restart_reuses_unmerged_checkpoint(self):
+        # A hard worker exit leaves committed checkpoints only in its shard.
+        # The supervisor's next attempt compiles identical code at a new path.
+        source = '''
+def job(i):
+    increment = lambda v: v+1
+    checkpoint = store.get('interrupted', 'checkpoint', i)
+    if checkpoint is None:
+        store.put('interrupted', 'checkpoint', i, increment(i))
+    if crash and i == 0:
+        os._exit(19)
+    return checkpoint is not None
+'''
+        with tempfile.TemporaryDirectory() as d:
+            store = Store(Path(d)/'resume.sqlite')
+            def compile_job(attempt, crash):
+                scope = {'store': store, 'os': os, 'crash': crash}
+                exec(compile(source, str(Path(d)/str(attempt)/'entry.py'), 'exec'), scope)
+                return scope['job']
+            with parallel(2), self.assertRaises(RuntimeError):
+                ordered_map('columns', compile_job(0, True), [0, 1], key='restart')
+            self.assertIsNone(store.get('interrupted', 'checkpoint', 0))
+            self.assertTrue(any(Store(p).get('interrupted', 'checkpoint', 0) == 1
+                                for p in Path(d).glob('parallel-shards/*/*.sqlite')))
+            with parallel(2):
+                resumed = ordered_map('columns', compile_job(1, False), [0, 1], key='restart')
+            self.assertTrue(resumed[0], 'new snapshot lost the previous worker shard')
+            self.assertEqual(store.get('interrupted', 'checkpoint', 0), 1)
+
+    def test_consumed_results_released_before_refill(self):
+        class Payload(dict):
+            pass
+        references = []
+        class ImmediatePool:
+            def submit(pool, function, work):
+                if len(references) == 4:
+                    gc.collect()
+                    self.assertTrue(all(ref() is None for ref in references),
+                                    'consumed results retained while refilling the pool')
+                index, job, item = work
+                payload = Payload(value=item)
+                references.append(weakref.ref(payload))
+                future = Future()
+                future.set_result((index, True, payload, {}))
+                return future
+        mapper = ProcessMap('columns', lambda value: value)
+        mapper.pool = ImmediatePool()
+        seen = []
+        with parallel(2):
+            for index, payload in mapper.results(range(8)):
+                seen.append((index, payload['value']))
+                del payload
+        self.assertEqual(sorted(seen), [(i, i) for i in range(8)])
+
     def test_transactions(self):
         with tempfile.TemporaryDirectory() as d:
             s=Store(Path(d)/'a.sqlite')

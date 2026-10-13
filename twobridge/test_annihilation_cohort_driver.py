@@ -28,10 +28,10 @@ def check():
         for module in (auto,crt):patch(module,'DEFAULT_DB',path);patch(module,'immutable_export',export)
         patch(auto,'load',lambda *args:trace)
         patch(auto,'stored_operator',lambda knot,kind:H if kind=='C' else A)
-        def worker(parent,order,prime):
+        def worker(parent,order,prime,store=None):
             if not undefined:
                 undefined.append(prime);raise ZeroDivisionError('injected undefined modular coefficient')
-            task=real(parent,order,prime);calls.append(task)
+            task=real(parent,order,prime,store=store);calls.append(task)
             if len(calls)!=1:return task
             design=dict(store.get(task,'input',0),method='injected-exceptional-profile')
             fake=digest(design);store.put(fake,'input',0,design)
@@ -45,7 +45,8 @@ def check():
             store.put(fake,'result',0,{'synthetic_profile_injection':True})
             return fake
         patch(auto,'worker',worker)
-        def certify(*args):
+        def certify(*args, **kwargs):
+            assert kwargs == {'H_revision':H['revision'],'A_revision':A['revision']}
             witness=json.loads(Path(args[4]).read_text());S=ForwardTrace(trace['U_polynomial_in_z'],trace['initial'])
             operator=[sum(S.K(c)*S.q**e*S.s**j for b,j,e,c in H['coefficients'] if b==i) for i in range(H['order']+1)]
             orbit_rows(S,operator,list(map(S.K,witness['left_multiplier'])),saved=witness['orbit_witness'])

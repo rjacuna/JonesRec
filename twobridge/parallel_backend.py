@@ -15,6 +15,7 @@ import pickle
 import traceback
 import signal
 from pathlib import Path
+from types import CodeType
 
 _CONFIG = contextvars.ContextVar('parallel_config', default=(1, frozenset()))
 _DATABASE = contextvars.ContextVar('parallel_database', default=None)
@@ -25,6 +26,22 @@ _JOB = None
 _ROUTING = True
 STAGES = frozenset(('columns', 'slides', 'moments', 'frontier', 'primes',
                     'ore-products', 'ore-updates', 'exact-checks', 'interpolation', 'bilinear', 'reconstruction'))
+
+
+def code_fingerprint(code):
+    """Hash executable code without the supervisor's per-attempt file path.
+
+    Normalize nested functions/comprehensions too. Keep bytecode, constants,
+    names and line information so implementation changes remain distinct.
+    Callers still bind captured inputs/dependencies through their work key.
+    """
+    def normalize(value):
+        if isinstance(value, CodeType):
+            return value.replace(co_filename='<parallel-work>',
+                                 co_consts=tuple(normalize(c) for c in value.co_consts))
+        return value
+    return hashlib.sha256(marshal.dumps(normalize(code))).hexdigest()
+
 
 @contextlib.contextmanager
 def parallel(workers=1, stages=None):
@@ -85,28 +102,36 @@ class ProcessMap:
             for index,item in enumerate(items): yield index,self.function(item)
             return
         from skein_store import digest, Store
-        code = hashlib.sha256(marshal.dumps(self.function.__code__)).hexdigest()
+        code = code_fingerprint(self.function.__code__)
         pending={};iterator=iter(enumerate(items));exhausted=False;failures=[]
         while pending or not exhausted:
             while not exhausted and len(pending)<2*width(self.stage):
                 try:index,item=next(iterator)
                 except StopIteration:exhausted=True;break
                 identity=hashlib.sha256(pickle.dumps(item,protocol=4)).hexdigest()
-                job=digest({'schema':'parallel-item-v1','stage':self.stage,'code':code,'key':self.key,
+                job=digest({'schema':'parallel-item-v2','stage':self.stage,'code':code,'key':self.key,
                             'index':index,'input':identity})
                 pending[self.pool.submit(_execute,(index,job,item))]=index
             if not pending:break
             ready,_=futures.wait(pending,return_when=futures.FIRST_COMPLETED)
-            for future in ready:
+            while ready:
+                future=ready.pop()
                 pending.pop(future)
                 try:index,ok,result,shards=future.result()
                 except Exception as error:
                     failures.append(str(error));continue
-                for original,shard in sorted(shards.items()): Store(original).merge(shard)
-                if not ok:
-                    name,message,trace=result
-                    failures.append('item '+str(index)+' '+name+': '+message+'\n'+trace)
-                else:yield index,result
+                finally:
+                    # A completed Future owns its result tuple. Drop it before
+                    # yielding, and empty ready before submitting another batch.
+                    del future
+                try:
+                    for original,shard in sorted(shards.items()): Store(original).merge(shard)
+                    if not ok:
+                        name,message,trace=result
+                        failures.append('item '+str(index)+' '+name+': '+message+'\n'+trace)
+                    else:yield index,result
+                finally:
+                    del result,shards
         if failures:raise RuntimeError('parallel '+self.stage+' failed: '+'\n'.join(failures))
     def map(self,items):
         items=list(items);output=[None]*len(items)

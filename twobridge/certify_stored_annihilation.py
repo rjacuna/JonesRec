@@ -27,6 +27,8 @@ from annihilation_division_crt import reconstruct_division,exact_product_with_re
 
 from certification_progress import stage
 
+CERTIFICATE_SCHEMA = 'stored-A-geometric-residual-certificate-v3'
+
 
 def source_hashes():
     return implementation_manifest()
@@ -57,7 +59,9 @@ def certify_h(trace,stored,store,task,witness=None):
     print('PASS polynomial orbit chain and dependence',flush=True)
     def check_regularity():
         out={'R_leading':S.regular(R[-1],nonzero=True),
-             'H_leading':S.regular(H[-1],nonzero=True),
+             # We propagate D=H C using R, never solve H for C. H must be
+             # defined on the orbit, but its leading numerator may vanish.
+             'H_leading':S.regular(H[-1]),
              'trace_beta':S.regular(S.beta,nonzero=True)}
         den={str(c.denominator()):c for c in S.T.list()+R+H}
         out['coefficient_denominators']={name:S.regular(c) for name,c in den.items()}
@@ -196,10 +200,12 @@ def certify_a(S,stored,K,q,x,P,store,task,quotient=None):
     return result
 
 
-def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=None):
+def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=None,
+        *,H_revision=None,A_revision=None):
     store=Store(DEFAULT_DB);trace=load(knot,presentation,braid,manifest,max_states)
-    H=stored_operator(knot,'C');A=stored_operator(knot,'A')
-    design={'schema':'stored-A-geometric-residual-certificate-v2','knot':knot,
+    H=stored_operator(knot,'C',revision=H_revision)
+    A=stored_operator(knot,'A',revision=A_revision)
+    design={'schema':CERTIFICATE_SCHEMA,'knot':knot,
             'trace':trace,'stored_H':H,'stored_A':A,'sources':source_hashes()}
     if witness:design['witness_sha256']=digest(json.loads(Path(witness).read_text()))
     task=digest(design);store.put(task,'input',0,design)

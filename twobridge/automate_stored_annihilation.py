@@ -13,7 +13,7 @@ from annihilation_orbit_crt import worker,reconstruct
 from annihilation_division_crt import compatible_cohorts
 from ore_crt_division import unpack
 from annihilation_witness_history import historical_witnesses
-from certify_stored_annihilation import run as certify,source_hashes
+from certify_stored_annihilation import run as certify,source_hashes,CERTIFICATE_SCHEMA
 from skein_store import Store,digest
 from trefoil_pipeline import DEFAULT_DB
 from figure_eight_pipeline import immutable_export
@@ -26,16 +26,21 @@ def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states
     if witness:return certify(knot,presentation,braid,manifest,witness,max_states)
     store=Store(DEFAULT_DB);trace=load(knot,presentation,braid,manifest,max_states)
     Hstored=stored_operator(knot,'C');Astored=stored_operator(knot,'A')
-    design={'schema':'stored-A-geometric-residual-certificate-v2','knot':knot,
+    def certify_pinned(candidate=None):
+        # A long discovery must certify the operators that defined its task,
+        # even if another process publishes a new preferred revision meanwhile.
+        return certify(knot,presentation,braid,manifest,candidate,max_states,
+                       H_revision=Hstored['revision'],A_revision=Astored['revision'])
+    design={'schema':CERTIFICATE_SCHEMA,'knot':knot,
             'trace':trace,'stored_H':Hstored,'stored_A':Astored,'sources':source_hashes()}
     task=digest(design);store.put(task,'input',0,design)
     checked=store.slots(task,'checked_result')
     if checked:return store.get(task,'checked_result',checked[0])
     if store.get(task,'result',0) is not None or store.get(task,'left_multiple',0) is not None:
-        return certify(knot,presentation,braid,manifest,None,max_states)
+        return certify_pinned()
     for previous in historical_witnesses(store,trace,Hstored):
         path=immutable_export('historical_orbit_witness',previous)
-        try:result=certify(knot,presentation,braid,manifest,path,max_states)
+        try:result=certify_pinned(path)
         except ValueError as error:
             store.event(task,'historical_witness_rejected',witness=digest(previous),reason=str(error))
         else:
@@ -47,7 +52,7 @@ def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states
     target=S.observe(H)
     if not any(target):
         store.put(task,'left_multiple',0,['1'])
-        return certify(knot,presentation,braid,manifest,None,max_states)
+        return certify_pinned()
     denominator=lcm([c.denominator() for c in S.T.list()]);Tp=matrix(S.B,S.T*denominator)
     def normalize(row):
         den=lcm([c.denominator() for c in row]);p=vector(S.B,[S.B(c*den) for c in row])
@@ -61,7 +66,7 @@ def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states
         else:current=vector(S.B,old['row']);scale=S.K(old['scale'])
         if not any(current):
             store.put(task,'left_multiple',0,['0']*j+['1'])
-            return certify(knot,presentation,braid,manifest,None,max_states)
+            return certify_pinned()
         rows.append(current);F=GF(1000003);independent=False
         for tv,sv in ((2,3),(3,2)):
             try:probe=matrix(F,[[c(tv,sv) for c in row] for row in rows]).transpose()
@@ -94,7 +99,7 @@ def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states
                     if candidate is not None:
                         # Candidate binding is separate from verified mathematical output.
                         candidate_path=immutable_export('automatic_orbit_witness',candidate)
-                        result=certify(knot,presentation,braid,manifest,candidate_path,max_states)
+                        result=certify_pinned(candidate_path)
                         store.put(task,'checked_result',digest(candidate),result)
                         return result
         next_saved=store.get(task,'orbit',j+1)
@@ -112,6 +117,8 @@ def run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states=
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--knot',required=True)
+    from computation_resources import add_resource_arguments, resources_from_args, resources, Resources
+    add_resource_arguments(ap)
     ap.add_argument('--trace',dest='manifest');ap.add_argument('--presentation',type=int,nargs=2)
     ap.add_argument('--braid',type=int,nargs='+');ap.add_argument('--witness')
     ap.add_argument('--max-states',type=int,default=None)
@@ -119,5 +126,7 @@ if __name__=='__main__':
     ap.add_argument('--db',default=str(DEFAULT_DB))
     ap.add_argument('--workers',type=int,default=1)
     ap.add_argument('--parallel-stages',nargs='+')
-    args=vars(ap.parse_args());workers=args.pop('workers');stages=args.pop('parallel_stages');db=args.pop('db')
-    with database(db), parallel(workers,stages): run(**args)
+    parsed=ap.parse_args();limits=resources_from_args(parsed);args=vars(parsed)
+    for name in Resources.__dataclass_fields__:args.pop(name)
+    workers=args.pop('workers');stages=args.pop('parallel_stages');db=args.pop('db')
+    with resources(limits), database(db), parallel(workers,stages): run(**args)

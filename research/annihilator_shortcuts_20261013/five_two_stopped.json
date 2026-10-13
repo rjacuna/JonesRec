@@ -1,0 +1,14 @@
+{
+  "knot": "5_2",
+  "status": "stopped at user direction after decisive 4_1 loss",
+  "exit_code": 143,
+  "completed_reconstruction": false,
+  "final_equality_checked": false,
+  "completed_prime_timings_seconds": [
+    40.48939908400098,
+    40.58876662500006,
+    40.53484195800047,
+    40.96100545799891
+  ],
+  "not_a_full_benchmark_result": true
+}

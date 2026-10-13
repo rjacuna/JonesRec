@@ -1,0 +1,78 @@
+[
+  {
+    "cache_mib": 1,
+    "chunk_terms": 512,
+    "coefficient_sum": "10000000000000000000000000000000000000000000002499950000",
+    "input_terms": 50000,
+    "kind": "synthetic single polynomial",
+    "output_terms": 50001,
+    "peak_rss_bytes": 50724864,
+    "seconds": 0.017604999997274717,
+    "storage": "memory"
+  },
+  {
+    "cache_mib": 1,
+    "chunk_terms": 512,
+    "coefficient_sum": "10000000000000000000000000000000000000000000002499950000",
+    "input_terms": 50000,
+    "kind": "synthetic single polynomial",
+    "output_terms": 50001,
+    "peak_rss_bytes": 28442624,
+    "seconds": 0.3761385830002837,
+    "storage": "disk"
+  },
+  {
+    "cache_mib": 1,
+    "chunk_terms": 512,
+    "coefficient_sum": "40000000000000000000000000000000000000000000039999800000",
+    "input_terms": 200000,
+    "kind": "synthetic single polynomial",
+    "output_terms": 200001,
+    "peak_rss_bytes": 127303680,
+    "seconds": 0.07564729200021247,
+    "storage": "memory"
+  },
+  {
+    "cache_mib": 1,
+    "chunk_terms": 512,
+    "coefficient_sum": "40000000000000000000000000000000000000000000039999800000",
+    "input_terms": 200000,
+    "kind": "synthetic single polynomial",
+    "output_terms": 200001,
+    "peak_rss_bytes": 28360704,
+    "seconds": 1.492077208997216,
+    "storage": "disk"
+  },
+  {
+    "cache_mib": 1,
+    "chunk_terms": 512,
+    "final_terms": 49,
+    "kind": "4_1 U with one core",
+    "layers": 23,
+    "merge_meridians": true,
+    "output_sha256": "0c17500682f14c561a25014f3a8f8de34181314275b61dd180563f3b8258ceec",
+    "peak_rss_bytes": 254476288,
+    "peak_states": 163,
+    "prime": null,
+    "seconds": 0.016297417001624126,
+    "storage": "memory",
+    "symbolic_A": true,
+    "version": "longitude-laurent-v3.0.0"
+  },
+  {
+    "cache_mib": 1,
+    "chunk_terms": 512,
+    "final_terms": 49,
+    "kind": "4_1 U with one core",
+    "layers": 23,
+    "merge_meridians": true,
+    "output_sha256": "0c17500682f14c561a25014f3a8f8de34181314275b61dd180563f3b8258ceec",
+    "peak_rss_bytes": 253313024,
+    "peak_states": 163,
+    "prime": null,
+    "seconds": 0.0579070000021602,
+    "storage": "disk",
+    "symbolic_A": true,
+    "version": "longitude-laurent-v3.0.0"
+  }
+]

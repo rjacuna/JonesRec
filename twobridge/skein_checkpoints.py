@@ -11,6 +11,69 @@ SCHEMA = 'laurent-frontier-chunks-v1'
 DEFAULT_CHUNK_BYTES = 4*1024*1024
 
 
+def latest_frontier(store,task):
+    """Both storage modes can resume the other's complete checkpoints."""
+    candidates=[(int(slot),kind) for kind in ('laurent_frontier','laurent_disk_frontier')
+                for slot in store.slots(task,kind)]
+    if not candidates:return 0,None
+    layer,kind=max(candidates)
+    return layer,store.get(task,kind,layer)
+
+
+def save_frontier_stream(store,task,layer,peak,state_count,fragments,
+                         kind='laurent_disk_frontier',max_chunk_bytes=DEFAULT_CHUNK_BYTES):
+    """Write an already ordered fragment stream with bounded index memory.
+
+    Separate manifest bindings avoid conflating two valid serialization orders.
+    Pieces retain the established encoding and load_frontier reader.
+    """
+    if max_chunk_bytes<1024:raise ValueError('invalid frontier chunk limit')
+    pending=[];size=2;terms=chunks=0;levels=[]
+    fanout=max(2,min(256,(max_chunk_bytes-256)//128))
+    def push(link,level=0):
+        if level==len(levels):levels.append([])
+        levels[level].append(link)
+        if len(levels[level])==fanout:
+            value={'children':levels[level]};h=digest(value)
+            store.put(task,'laurent_frontier_index',h,value)
+            levels[level]=[];push({'kind':'index','hash':h},level+1)
+    def flush():
+        nonlocal pending,size,chunks
+        if not pending:return
+        payload='['+','.join(pending)+']';h=hashlib.sha256(payload.encode()).hexdigest()
+        store.transact([],_encoded=[(task,'laurent_frontier_piece',h,payload)])
+        push({'kind':'piece','hash':h});chunks+=1;pending=[];size=2
+    def append(key,rows):
+        nonlocal size,terms
+        record=canonical([key,rows]);length=len(record.encode())
+        if length+2>max_chunk_bytes:
+            if len(rows)<2:raise ValueError('one frontier term exceeds chunk byte limit')
+            mid=len(rows)//2;append(key,rows[:mid]);append(key,rows[mid:]);return
+        if size+length+bool(pending)>max_chunk_bytes:flush()
+        size+=length+bool(pending);pending.append(record);terms+=len(rows)
+    for key,rows in fragments:
+        if not rows or any(len(row)!=5 or not row[4] for row in rows):
+            raise ValueError('invalid frontier fragment')
+        append(key,rows)
+    flush()
+    # Older blocks live at higher levels; a bounded right fringe finishes the
+    # tree without retaining one Python reference per emitted chunk.
+    links=[link for level in reversed(levels) for link in level]
+    while len(links)>1:
+        parents=[]
+        for offset in range(0,len(links),fanout):
+            value={'children':links[offset:offset+fanout]};h=digest(value)
+            store.put(task,'laurent_frontier_index',h,value)
+            parents.append({'kind':'index','hash':h})
+        links=parents
+    manifest={'schema':SCHEMA,'layer':int(layer),'peak':int(peak),
+              'states_count':int(state_count),'term_count':terms,
+              'root':links[0] if links else None,'chunk_count':chunks,
+              'max_chunk_bytes':int(max_chunk_bytes)}
+    store.put(task,kind,layer,manifest)
+    return manifest
+
+
 def save_frontier(store,task,layer,peak,states,max_chunk_bytes=DEFAULT_CHUNK_BYTES,
                   terms_per_fragment=4096,before_publish=None,transaction_chunks=4):
     if max_chunk_bytes < 1024 or terms_per_fragment < 1 or transaction_chunks<1:

@@ -506,3 +506,50 @@ exact product check, rather than rediscovering an already supplied quotient.
 Rebuilding slide reduction from cached diagram kernel outputs is independent
 algebraic replay, not independent verification of diagram evaluation. Preserve
 that geometric input assumption explicitly in both receipts and reports.
+
+## 9. Append-only correction: 2026-10-13 — local benchmark knot limit
+
+The user explicitly limits benchmarks on this machine with the current code
+to knots 3_1 through 6_1: 3_1, 4_1, 5_1, 5_2 and 6_1. Never use 6_3 as a
+benchmark here. In particular, 6_2, 6_3, 8_11 and larger cases are outside
+this local benchmark scope, including trials of a supposedly cheaper new
+algorithm. A theoretical improvement is not evidence that this machine can
+handle those knots. Do not extrapolate a successful small-knot timing into a
+large-knot feasibility claim or launch a large-knot trial on that basis.
+
+For the finite-parameter contraction experiment, the requested next sequence
+is 4_1, then 5_2. Compare complete reconstruction work and exact output on
+those permitted knots, not just one cheap specialized fiber.
+
+## 10. Append-only correction: 2026-10-13 — stop after a decisive negative benchmark
+
+The complete 4_1 finite-parameter reconstruction took 25.19 seconds versus
+0.23 seconds for the existing Laurent evaluator (about 110 times slower).
+That already rejected this version as a practical optimization. Starting
+the next 5_2 benchmark merely because it appeared next in the requested
+sequence was a judgment error: the sequence was conditional on useful
+evidence, not an instruction to spend more compute after a decisive loss.
+
+After the first complete, comparable benchmark decisively fails the intended
+performance objective, stop escalation and report the result. Do not run a
+larger case just to repeat the negative finding. Further benchmarking needs
+a concrete material change addressing the measured bottleneck or an explicit
+user request to investigate that negative result. Distinguish a correct but
+slow reconstruction from a mathematical impossibility; this experiment
+rejects the tested implementation as an optimization, not every possible
+finite-field method. This stopping rule qualifies the sequence in section 9.
+
+## 11. Append-only correction: 2026-10-13 — relation construction is not elimination
+
+The user's objection to the Dimofte-style triangulation route is supported
+by the primary papers. Dimofte Section5.2 requires quantum left-ideal
+elimination and discusses noncommutative Gröbner bases. Brown–Jordan
+Remark1.7 and Section1.4 also use noncommutative elimination and identify
+it as the expensive step. Their minutes-for-11-tetrahedra observation is
+about constructing the input ideals, not completing that elimination.
+
+Do not suggest this route as a speedup based on a compact presentation or
+fast construction of its relations. A performance claim must include the
+expensive elimination and the missing bridge to the required Jones
+certificate. No speedup for this project was established, and no benchmark
+or implementation of this route is justified by the reviewed evidence.

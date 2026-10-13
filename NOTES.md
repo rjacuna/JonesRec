@@ -3376,3 +3376,166 @@ regressions, migration caveats and primary provider links are retained in
 No implementation changes, machine rental or job restart were made.
 The eight-worker6_2 run was user-stopped; its supervisor retained exit-15
 and checkpoint115/170. Its stop and all older checkpoints remain preserved.
+
+## 2026-10-13 — mathematical shortcut audit and rejected finite-parameter pilot
+
+Copied all19 PDFs from ~/Documents/AJ Conjecture into literature/ using the
+ClusterSchemes YEAR[-MONTH] Authors - Title convention; verified every copy
+byte for byte. Added three primary-source papers: Murakami–van der Veen's
+quantum fundamental group, Detcherry–Garoufalidis's diagrammatic AJ approach,
+and Brown–Jordan's parabolic skein modules. literature/MANIFEST.tsv records
+all22 hashes, source paths/URLs and date evidence; literature/README.md is
+the index. Originals remain untouched.
+
+The audit found no new proof of membership for stored Hhat/Ahat. Existing
+U-only H certification and checked Habiro transport remain valid routes
+without V. AJ specialization theorems, finite prefixes and finite jets do
+not identify a proposed quantum lift. Bottom-tangle word matrices with
+Laurent entries are a further research lead, but our framed peripheral map
+and relation certificates are unconstructed. The recent parabolic approach
+computes a localized boundary ideal and explicitly defers its connection
+to colored Jones recurrences; it supplies no present Jones certificate.
+
+An isolated pilot specialized A before finite-field moment contraction and
+reconstructed final integral coordinates using proved smoothing support and
+height bounds. All required U columns matched the independent Laurent route
+on3_1 and4_1. Full times were5.792s vs0.121s and25.194s vs0.229s respectively.
+The4_1 loss (110x) rejects this implementation as an optimization. Starting
+5_2 afterward was a judgment error; the user required stopping it, and it
+terminated with exit143 before completing reconstruction. Do not restart
+that trial. MISTAKES sections9–10 record the local3_1-through6_1 benchmark
+limit and stopping after a decisive negative comparison.
+
+Full arguments, literature distinctions, exact bounds, receipts and limits:
+research/annihilator_shortcuts_20261013/REPORT.md. No production evaluator
+source or existing checkpoint was changed; no new large-knot contraction
+or new stored-H/A annihilation certificate is claimed.
+
+## 2026-10-13 — implemented review fixes; triangulation speedup rejected
+
+At the user's request, fixed recursive snapshot-path normalization in worker
+code fingerprints (parallel-item-v2), released consumed Future/result
+references before queue refill, and passed pinned H/A revision IDs from
+automatic discovery to every subsequent certifier path. Also corrected
+producer and independent verifier to permit zeros of H-leading while
+retaining R-leading nonvanishing and all denominator/initial/orbit checks;
+the shared certificate schema is now version 3.
+
+All19 unit tests and five Sage regression scripts passed, including exact
+trefoil certification/replay after both preferred revisions change and
+for a valid H multiplied by(s-1). Existing checkpoints are untouched; new
+test facts/exports are temporary. Pre-edit sources are preserved under
+out/skein_sources/before-review-fixes-879bc1ca30f1db4c/. Old source-bound
+tasks/shards still require explicit compatible migration or original-source
+replay; no stopped job was restarted. Details:aj/data/review_fixes_20261013.md.
+
+Checked the user's Dimofte objection against primary sources: Dimofte§5.2
+requires noncommutative elimination; Brown–Jordan Remark1.7/§1.4 explicitly
+identify that elimination as expensive. Their11-tetrahedra timing covers
+input-ideal construction, not the completed elimination. No speedup for
+our task is established; the route was not implemented or benchmarked.
+
+## Configurable disk frontier and memory guard — 2026-10-13
+
+Added optional disk-backed live Laurent contraction for v2 and merged/unmerged
+v3, with bounded input-term batches, arbitrary-precision coefficient addition,
+atomic cursor/contribution commits, streaming checkpoints, and partial-layer
+resume. Resource limits are independent of mathematical identities. A separate
+watchdog monitors the complete process tree and interrupts/terminates it on a
+configurable RSS limit. The default in-memory route remains available.
+
+Synthetic 50k -> 200k term growth raised ordinary peak RSS from 48.4 to 121.4
+MiB while disk mode stayed about 27 MiB. The small 4_1 U-with-one-core case
+matched exactly but took 0.058s disk versus 0.016s memory. This is a memory/time
+tradeoff, not a speedup claim. Full trefoil longitude construction and stored-A
+certification passed with disk mode and a 2 GiB guard. No 6_2 or larger case
+was started. Final polynomial/matrix phases remain in RAM and the sampled
+watchdog is not a hard allocation ceiling.
+
+Details: `aj/data/configurable_frontier_memory.md`; measurements:
+`aj/data/disk_frontier_memory_20261013.json`. Historical source bytes and all
+existing checkpoints were preserved. Old task identities still need explicit,
+compatible migration across source changes.
+
+## Fast local default and external watchdog — 2026-10-13
+
+The user prefers speed on this machine: keep in-memory contraction as the
+default, retain disk mode only as an explicit option, and use an external
+watchdog to kill and resume on excessive system memory pressure. Implemented
+in `twobridge/supervise_longitude.py`, whose CLI now enables pressure watching
+by default. It uses native macOS pressure reads, waits for sustained recovery,
+and restarts the same checkpoint-aware command. It never changes storage mode,
+worker count or checkpoint cadence automatically. User stops are final.
+
+Automatic retries stop when no durable progress is made or a configured retry
+cap is reached. Restarting cannot make an intrinsically oversized frontier fit
+in RAM; it can only clear transient allocations or wait out external pressure.
+Unsaved work must be repeated. An actual 4_1 interruption/resume matched the
+complete baseline output, and full trefoil certification passed with the
+default supervised in-memory route. No 6_2 or larger run was launched.
+
+Details: `aj/data/external_memory_watchdog.md`. The pressure query alone cost
+about 1.8 microseconds per read in the local measurement; total restart cost
+is not zero. Existing large-knot checkpoints and pre-change sources remain
+preserved.
+
+## v1.35.0 integration into newplan — 2026-10-13
+
+The requested integration was already in the `newplan` working tree, with no
+separate feature branch or worktree to merge. This session's code, tests,
+literature and research receipts are consolidated on `newplan`, tagged
+`v1.35.0`. This is a minor capability release in the shared Git tag sequence;
+engine/domain identifiers retain their mathematical meaning. Existing source
+hashes still distinguish changed implementations. The earlier unreleased
+character-variety and Lean development retains its separate scope.
+
+The complete change inventory is:
+
+| Area | Changes and evidence |
+|---|---|
+| Worker execution | `parallel_backend.py` normalizes nested code paths for snapshot resume and drops consumed Future/result references before queue refill. Real worker-death/resume and payload-lifetime regressions are in `test_parallel_backend.py`. |
+| Certification | `automate_stored_annihilation.py` pins H/A revisions; producer and independent verifier permit H-leading zeros while preserving denominator and residual-leading checks. The shared residual schema is version 3. New regressions are `test_stored_annihilation_revision_pin.py` and `test_h_leading_regularity.py`; existing CRT/cohort stubs follow the new interface. See [review fixes](aj/data/review_fixes_20261013.md). |
+| Optional resource controls | `computation_resources.py` supplies common CLI/context settings and an optional process-tree RSS guard. `disk_frontier.py` provides exact SQLite term batches, atomic cursors, locks and partial-layer resume. `skein_checkpoints.py` streams immutable checkpoints and permits cross-mode resume; both Laurent engines and the certification/U drivers expose the settings. `skein_store.py` closes parent reads. See [configuration and measurements](aj/data/configurable_frontier_memory.md), [raw receipt](aj/data/disk_frontier_memory_20261013.json), `benchmark_disk_frontier.py`, `test_computation_resources.py`, `test_disk_frontier.py` and `test_disk_laurent.py`. |
+| External supervision | `external_memory_watchdog.py` and `supervise_longitude.py` monitor native macOS pressure (Linux available memory elsewhere), terminate owned workers, wait for recovery and restart the same command/database/settings. Durable progress includes committed manifests and worker shards even without a progress event. Retry budgets, stalled progress, source changes and user stops are handled explicitly. `certification_progress.py` closes read connections. See [watchdog guide](aj/data/external_memory_watchdog.md), [sensor receipt](aj/data/external_watchdog_sensor_20261013.json), `test_external_memory_watchdog.py` and `test_watchdog_laurent.py`. |
+| Literature and mathematical audit | [The literature index](literature/README.md) and manifest cover 19 byte-identical local copies plus three supplemental primary papers. [The audit](research/annihilator_shortcuts_20261013/REPORT.md) retains arguments, exact reconstruction bounds, pilot sources and hashed snapshots, 3_1/4_1 receipts and the stopped 5_2 record. No new proof bypasses the needed certificate computation; Dimofte/Brown–Jordan elimination provides no demonstrated speedup. |
+| Operating lessons | `MISTAKES.md` sections 9–11 record the local 3_1-through-6_1 limit, stopping after the decisive negative 4_1 comparison, and distinguishing relation construction from expensive noncommutative elimination. |
+
+For this machine, **in-memory contraction remains the default**. The supervisor
+CLI enables its external watchdog by default; `--no-watchdog` restores one-shot
+supervision. Direct evaluator commands do not acquire automatic restart, and
+programmatic supervisor callers opt in with `WatchdogPolicy`. Native pressure
+is sampled every second, recovery must last 15 seconds, termination grace is
+3 seconds, and the default budget is three restarts with one unchanged-progress
+retry. RSS monitoring is optional. Disk mode must be requested with
+`--frontier-storage disk`; it defaults to 4096 input terms per batch and a
+32 MiB SQLite cache. Nothing automatically reduces workers, enables disk mode
+or changes checkpoint frequency. Use the external supervisor instead of also
+enabling the older child RSS guard when automatic restart is wanted.
+
+Validation is recorded separately for each completed stage: review fixes passed
+19 unit tests and five Sage scripts; disk frontiers passed 27 standard-library,
+three Sage integration and two existing longitude tests; external supervision
+passed 24 standard-library, one real 4_1 kill/resume and two existing lifecycle
+tests. These totals overlap. Full trefoil certification passed in both disk
+mode and the default supervised in-memory mode. The disk certificate also
+passed independent algebraic replay. Their retained exports are
+[disk trefoil](aj/data/stored_A_longitude_3_1_7270ea1d5de303c0.json) and
+[supervised trefoil](aj/data/stored_A_longitude_3_1_9d09b17d097ba4f7.json).
+Logs remain under `out/memory_chunking_20261013/` and
+`out/external_watchdog_20261013/`; the reports give reproducible test commands.
+
+The measured disk tradeoff on 4_1 was 0.058 s versus 0.016 s in memory. The
+separate finite-parameter pilot lost by about 110 times on 4_1 and remains
+rejected. Native pressure queries measured about 1.8 microseconds each; this
+is not a total-overhead or zero-replay-cost claim. Sampled protection can miss
+a rapid allocation, and repeated restarts cannot shrink an inherently oversized
+frontier. Final algebra still needs RAM. No large-knot experiment or stopped
+production job was launched for this integration. Existing checkpoints, saved
+pre-change sources and unrelated local experiments are preserved.
+
+Release packaging rechecked all 22 PDF hashes and the 19 original local copies,
+both archived pilot source hashes, syntax of the 29 staged Python files, the
+nine staged JSON files and Git whitespace checks. The literature manifest's
+line endings were normalized to LF and its verification hash refreshed without
+changing any PDF. Only the 71 scoped release files are included; unrelated
+untracked experiments, databases and saved process logs remain local.

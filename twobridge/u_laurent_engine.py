@@ -13,7 +13,8 @@ import graph_bracket as G
 import relative_fusion as F
 from skein_store import Store, digest
 from annihilation_checks import implementation_manifest, preserve_sources
-from skein_checkpoints import save_frontier, load_frontier
+from skein_checkpoints import save_frontier, load_frontier, latest_frontier
+from computation_resources import current_resources
 from figure_eight_fused_residual import diagram_record
 
 VERSION = 'u-laurent-v2.0.0'
@@ -139,16 +140,21 @@ def evaluate(spec, store=None, task=None, prime=None, max_states=None,
              checkpoint_every=5, progress=False):
     if prime is not None and (not is_prime(prime) or prime == 2):
         raise ValueError('odd prime required')
+    if checkpoint_every < 1:
+        raise ValueError('positive checkpoint cadence required')
     if store is not None and task is None:
         raise ValueError('task identity required')
+    binding = {'diagram': digest(spec), 'prime': prime, 'engine': VERSION}
+    if current_resources().frontier_storage == 'disk':
+        from disk_frontier import evaluate_disk
+        if store: store.put(task, 'coefficient_domain', 0, binding)
+        return evaluate_disk(spec, store, task, binding, VERSION, prime, max_states, checkpoint_every)
     edges = edges_of(spec); order = spec['order']; start = 0; peak = 1
     states = {(): {(0, 0, 0, 0): 1}}; started = time.monotonic()
     if store:
-        binding = {'diagram': digest(spec), 'prime': prime, 'engine': VERSION}
         store.put(task, 'coefficient_domain', 0, binding)
-        slots = store.slots(task, 'laurent_frontier')
-        if slots:
-            start = max(map(int, slots)); old = store.get(task, 'laurent_frontier', start)
+        start, old = latest_frontier(store, task)
+        if old is not None:
             if old['layer'] != start or start > len(order):
                 raise ValueError('invalid Laurent checkpoint')
             states = load_frontier(store, task, old)
@@ -218,18 +224,22 @@ if __name__ == '__main__':
     from le_geometry import peripheral, as_curve
     from trefoil_pipeline import DEFAULT_DB
     ap = argparse.ArgumentParser(description=__doc__)
+    from computation_resources import add_resource_arguments, resources_from_args, resources
+    add_resource_arguments(ap)
     ap.add_argument('--presentation', nargs=2, type=int, required=True)
     ap.add_argument('--migrate'); ap.add_argument('--max-states', type=int, default=None)
     ap.add_argument('--r3', type=int, default=0); ap.add_argument('--beam', type=int, default=1000)
-    args = ap.parse_args(); store = Store(DEFAULT_DB)
-    curves = [as_curve(peripheral(*args.presentation, 0)[0])]
-    spec, compilation = compile_diagram(curves, store, r3=args.r3, beam=args.beam)
-    design = {'schema': VERSION+'-kernel', 'compilation': compilation, 'prime': None,
-              'migration_source': args.migrate}
-    task = digest(design); store.put(task, 'input', 0, design)
-    print('TASK', task, 'compilation', compilation, flush=True)
-    if args.migrate and not store.slots(task, 'laurent_frontier'):
-        print('MIGRATED layer', migrate(store, args.migrate, curves, spec, task), flush=True)
-    if store.get(task, 'result', 0) is None:
-        evaluate(spec, store, task, max_states=args.max_states, progress=True)
-    print('COMPLETE', task, flush=True)
+    args = ap.parse_args()
+    with resources(resources_from_args(args)):
+        store = Store(DEFAULT_DB)
+        curves = [as_curve(peripheral(*args.presentation, 0)[0])]
+        spec, compilation = compile_diagram(curves, store, r3=args.r3, beam=args.beam)
+        design = {'schema': VERSION+'-kernel', 'compilation': compilation, 'prime': None,
+                  'migration_source': args.migrate}
+        task = digest(design); store.put(task, 'input', 0, design)
+        print('TASK', task, 'compilation', compilation, flush=True)
+        if args.migrate and latest_frontier(store, task)[1] is None:
+            print('MIGRATED layer', migrate(store, args.migrate, curves, spec, task), flush=True)
+        if store.get(task, 'result', 0) is None:
+            evaluate(spec, store, task, max_states=args.max_states, progress=True)
+        print('COMPLETE', task, flush=True)

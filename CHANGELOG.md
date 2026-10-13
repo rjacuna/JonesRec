@@ -65,6 +65,50 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.35.0 — Solver: resumable memory supervision and certification fixes — 2026-10-13
+
+* Keep fast in-memory contraction as the default. The longitude supervisor CLI
+  now watches system memory pressure externally, terminates its own process
+  group, waits for recovery and resumes from durable checkpoints. Configurable
+  retry and progress limits prevent repeated failure at the same frontier;
+  cancellation, source changes and ordinary computation failures do not restart.
+* Add opt-in SQLite live frontiers for the v2 and v3 Laurent evaluators, with
+  bounded term batches, exact arbitrary-precision coefficients, atomic batch
+  resume and streaming checkpoints. Expose machine-specific cache, chunk and
+  process-tree RSS limits without changing mathematical result identities.
+* Normalize nested worker code fingerprints across source-snapshot paths,
+  release consumed Future results before refilling the queue, and close
+  parent/progress SQLite read connections explicitly.
+* Pin discovered H/A revisions through certification. Correct producer and
+  independent verifier to allow zeros of H's leading numerator while retaining
+  H denominator regularity, residual-leading nonvanishing and all other checks.
+  Share the version-3 residual certificate schema.
+* Add the 22-paper literature collection, provenance manifest and mathematical
+  shortcut audit. No new general membership shortcut was found. The complete
+  finite-parameter pilot was about 110 times slower on 4_1 and was rejected;
+  no completed 5_2 result is claimed. Record the local knot limit and benchmark
+  stopping rule in `MISTAKES.md`.
+
+Validation: the review fixes passed 19 unit tests and five Sage regression
+scripts, including pinned-revision and H-leading certification/replay. Disk
+frontiers passed 27 standard-library tests, three Sage integration tests and
+two existing longitude regressions, plus full trefoil certification and
+independent replay. External supervision passed 24 standard-library tests,
+the real 4_1 checkpoint kill/resume test, two existing lifecycle regressions
+and full trefoil certification with the default in-memory mode. These suites
+overlap; their counts are not a count of distinct tests. Detailed commands,
+measurements and scope are indexed in `NOTES.md`.
+
+Limits: disk mode trades runtime for bounded frontier buffering; final matrix
+and polynomial phases remain in RAM. The watchdog is sampled protection, not
+an allocation ceiling, and restarting cannot make an oversized frontier fit.
+Source-bound checkpoints keep their provenance and need explicit compatible
+migration or original-source replay. No 6_2 or larger run was launched for this
+release. The earlier unreleased character/Lean work remains separately scoped;
+this tag adds no new general annihilation or minimality theorem.
+
+---
+
 ## v1.34.0 — Lean: all-index Jones and cyclotomic q-holonomicity — 2026-10-01
 
 * `JonesHolonomicity.jones_hasRecurrence` proves existence of a nonzero

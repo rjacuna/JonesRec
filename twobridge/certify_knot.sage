@@ -11,6 +11,7 @@ from trefoil_pipeline import ROOT, DEFAULT_DB, encode_matrix
 from skein_store import Store, digest
 from certification_progress import attempt, stage, report
 from parallel_backend import database, parallel, ordered_map, width
+from computation_resources import add_resource_arguments, resources_from_args, resources
 from annihilation_checks import implementation_manifest, preserve_sources
 from annihilation_inputs import stored_operator, convert_trace, validate_operator
 from annihilation_trace import ForwardTrace
@@ -245,6 +246,7 @@ def verify_export(path,store):
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
+    add_resource_arguments(ap)
     ap.add_argument('--knot',nargs='+');ap.add_argument('--route',choices=('U','longitude'),default='longitude')
     ap.add_argument('--db',default=str(DEFAULT_DB));ap.add_argument('--workers',type=int,default=1)
     ap.add_argument('--verbose',action='store_true');ap.add_argument('--rebuild-longitude',action='store_true')
@@ -257,7 +259,7 @@ if __name__=='__main__':
     args=ap.parse_args()
     if args.checkpoint_every<1:ap.error('--checkpoint-every must be positive')
     if not args.knot and not args.verify_certificate:ap.error('provide --knot or --verify-certificate')
-    with database(args.db),parallel(args.workers,args.parallel_stages):
+    with resources(resources_from_args(args)),database(args.db),parallel(args.workers,args.parallel_stages):
         store=Store(DEFAULT_DB)
         if args.verify_certificate:verify_export(args.verify_certificate,store)
         for name in args.knot or []:

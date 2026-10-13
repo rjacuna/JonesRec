@@ -10,7 +10,8 @@ import graph_bracket as G
 from u_laurent_engine import edges_of,encode,decode,multiply
 from parallel_backend import ProcessMap,width
 from skein_store import digest
-from skein_checkpoints import save_frontier,load_frontier,frontier_chunks
+from skein_checkpoints import save_frontier,load_frontier,frontier_chunks,latest_frontier
+from computation_resources import current_resources
 from certification_progress import report
 
 VERSION='longitude-laurent-v3.0.0'
@@ -30,12 +31,16 @@ def evaluate(spec,store=None,task=None,prime=None,max_states=None,checkpoint_eve
     if checkpoint_every<1:raise ValueError('positive checkpoint cadence required')
     if store is not None and task is None:raise ValueError('task required')
     domain={'diagram':digest(spec),'prime':prime,'engine':VERSION,'merge_meridians':merge_meridians}
+    if current_resources().frontier_storage=='disk':
+        from disk_frontier import evaluate_disk
+        if store:store.put(task,'coefficient_domain',0,domain)
+        return evaluate_disk(spec,store,task,domain,VERSION,prime,max_states,checkpoint_every,
+                             merge_meridians,stats_meridians=True)
     start=0;peak=1;states={():{(0,0,0,0):1}};started=time.monotonic()
     if store:
         store.put(task,'coefficient_domain',0,domain)
-        slots=store.slots(task,'laurent_frontier')
-        if slots:
-            start=max(map(int,slots));saved=store.get(task,'laurent_frontier',start)
+        start,saved=latest_frontier(store,task)
+        if saved is not None:
             if saved['layer']!=start or not 0<=start<=len(spec['order']):raise ValueError('invalid checkpoint layer')
             states=load_frontier(store,task,saved);peak=saved['peak']
             if merge_meridians and any(m[2] for p in states.values() for m in p):raise ValueError('non-quotient checkpoint')

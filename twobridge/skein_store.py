@@ -7,7 +7,7 @@ import hashlib
 import json
 import sqlite3
 import os
-from contextlib import contextmanager
+from contextlib import contextmanager, closing
 from pathlib import Path
 
 
@@ -145,7 +145,7 @@ class Store:
 
     def _parent_get(self, task, kind, slot):
         if not self.parent_path or not Path(self.parent_path).exists(): return None
-        with sqlite3.connect(Path(self.parent_path).as_uri()+'?mode=ro', uri=True) as db:
+        with closing(sqlite3.connect(Path(self.parent_path).as_uri()+'?mode=ro', uri=True)) as db:
             row = db.execute('SELECT o.hash,o.payload FROM skein_bindings b JOIN skein_objects o '
                              'ON b.object_hash=o.hash WHERE task=? AND kind=? AND slot=?',
                              (task,kind,str(slot))).fetchone()
@@ -170,7 +170,7 @@ class Store:
         with self.connect() as db:
             slots = {r[0] for r in db.execute('SELECT slot FROM skein_bindings WHERE task=? AND kind=?', (task,kind))}
         if self.parent_path and Path(self.parent_path).exists():
-            with sqlite3.connect(Path(self.parent_path).as_uri()+'?mode=ro',uri=True) as db:
+            with closing(sqlite3.connect(Path(self.parent_path).as_uri()+'?mode=ro',uri=True)) as db:
                 slots.update(r[0] for r in db.execute('SELECT slot FROM skein_bindings WHERE task=? AND kind=?',(task,kind)))
         return sorted(slots)
 

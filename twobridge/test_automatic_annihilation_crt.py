@@ -27,7 +27,8 @@ def check():
         def export(name,data):
             p=Path(directory)/(name+'_'+digest(data)+'.json');p.write_text(json.dumps(data));return str(p)
         auto.immutable_export=export
-        def check_witness(*args):
+        def check_witness(*args, **kwargs):
+            assert kwargs == {'H_revision':Hstored['revision'],'A_revision':Astored['revision']}
             R=list(map(S.K,json.loads(Path(args[4]).read_text())['left_multiplier']))
             assert S.observe(ore_product(R,H,S.shift,S.K(0)))==0
             return list(map(str,R))
