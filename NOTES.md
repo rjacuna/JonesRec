@@ -3327,3 +3327,27 @@ establish that16 simultaneous large frontiers would fit this machine.
 
 Inventory: `aj/data/longitude_811_post_crash_progress_7343070763816a44.json`.
 No computation was restarted, and no checkpoint history was removed.
+
+## 2026-10-13 — resume 6_2 using eight frontier workers
+
+User requested 6_2 with eight cores. Launched full longitude certification
+with `--workers 8 --parallel-stages frontier --backend merged`, keeping
+column/slide construction sequential to limit simultaneous large frontiers.
+The old U0 checkpoint105/170 has 692487 states and32476180 coefficient terms;
+eight independent frontiers of this size would multiply memory requirements.
+No automatic timeout or state cap was introduced.
+
+Verified the old U0 diagram's edges, crossing order, loops and simplification
+factor against the current compilation. Explicit v2-to-v3 migration preserved
+the original checkpoint and recorded source/target provenance; this particular
+checkpoint retains the same state and term counts after xprime=x. The launched
+worker confirmed `resumed_layer:105` instead of restarting U0 from zero.
+
+Pinned A revision343, order6; honest J(2) and SnapPy [11,3] geometry passed
+preflight. Supervisor PID4348, Sage coordinator4353, progress run
+`certification-run-c494c54d643c4b58b12c340a86ed936b`. Existing immutable master
+`out/skein_longitude.sqlite` is reused; new worker shards remain alongside it.
+Launch log: `out/longitude_62_eight/0/supervisor.log`. Source/command/inputs:
+`aj/data/longitude_62_eight_worker_launch_9530136f37b500a0.json`.
+The detached supervisor retains exit diagnostics and caffeinate inhibits idle
+sleep. 8_11 and6_3 were not restarted. No producer Python source was edited.

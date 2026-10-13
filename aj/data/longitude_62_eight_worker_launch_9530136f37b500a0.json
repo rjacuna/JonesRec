@@ -1,0 +1,60 @@
+{
+  "automatic_timeout": null,
+  "columns_sequential": true,
+  "command": [
+    "/usr/bin/nohup",
+    "/usr/bin/caffeinate",
+    "-i",
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-u",
+    "/Users/drakezhard/Projects/JonesRec/twobridge/supervise_longitude.py",
+    "--route",
+    "longitude",
+    "--knot",
+    "6_2",
+    "--workers",
+    "8",
+    "--parallel-stages",
+    "frontier",
+    "--backend",
+    "merged",
+    "--rebuild-longitude",
+    "--operator-revision",
+    "343",
+    "--checkpoint-every",
+    "5",
+    "--db",
+    "/Users/drakezhard/Projects/JonesRec/out/skein_longitude.sqlite",
+    "--verbose"
+  ],
+  "commit": "60efb1ca967254a34749f163f4f0154bf598ea14",
+  "database": "/Users/drakezhard/Projects/JonesRec/out/skein_longitude.sqlite",
+  "idle_sleep_inhibited": true,
+  "launcher_pid": 4348,
+  "other_knots_not_restarted": [
+    "6_3",
+    "8_11"
+  ],
+  "parallel_stages": [
+    "frontier"
+  ],
+  "preparation": {
+    "compatible": true,
+    "compilation": "9d6c5eddbfa8caa972fa62120e5e79805ec0cc804009e57948e9b70360f76525",
+    "migrated_layer": 105,
+    "source_task": "ee462d0ba36ab73c456902f8aedc24fa6d11cbb44ff2bf20da06d0a2df58aad1",
+    "target_task": "cf50e76618d6615ca74e153e65b8eb08ceea32ade07b1fc100beac0111d00f60"
+  },
+  "run_id": "certification-run-c494c54d643c4b58b12c340a86ed936b",
+  "schema": "longitude-62-eight-worker-launch-v1",
+  "state_guard": null,
+  "stored_A_revision": 343,
+  "supervisor_launch": {
+    "attempt": 0,
+    "child_pid": 4351,
+    "log": "/Users/drakezhard/Projects/JonesRec/out/longitude_launches/d36d16afc7302b8e04792fbd98456715ae9700decf24fc7cd27fee6ab2e21276/0/worker.log",
+    "supervisor_pid": 4348
+  },
+  "supervisor_log": "/Users/drakezhard/Projects/JonesRec/out/longitude_62_eight/0/supervisor.log",
+  "workers": 8
+}
