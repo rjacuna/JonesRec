@@ -1,0 +1,415 @@
+{
+  "assessment": "Committed checkpoint metadata and all referenced chunk/index bindings checked; full coefficient-hash replay not performed.",
+  "completed_columns": [],
+  "latest_checkpoints": [
+    {
+      "chunk_count": 89,
+      "column": [
+        "V",
+        0
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/20ea2a519a4e4ecaa124da3df15f4a3d159a544100f3ce54858e444692e312a0/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 674217,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "8e202e88401d5ba460ab8657e65c77648da564001ab00b6a8fef97fe05eb625a",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 674217,
+      "task": "d01c25f987c5a6c4af55f76ba7f64d8acc26a4937d27961d8c0ee555db75c352",
+      "term_count": 18410611,
+      "total_layers": 425
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        7
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/27dafcc271478d45374d4c8fabee31b595592bab649f64445e88c97fb4bf7772/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "b62b28b8a76d8d792c499d8b3a756460615facb79daaa8592577b15716d81433",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "f30d19b91b101ad7e1ee50c809ab535b85b9d488637597835409ae0182661bdb",
+      "term_count": 21281877,
+      "total_layers": 654
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        2
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/3137610f5537d1fc2911bb147c3d8e4352dd172c5ac6a48541e3fe900e55631a/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "67e2816e56bfb52508cd030dc867a0a75b17d1419fb1ef30c9844c96a3e1f044",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "f6c2fdaa4fd44926b0ddeaf779b0395e6f7020713286ced05f285bcd11381205",
+      "term_count": 21281877,
+      "total_layers": 490
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        5
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/54646b60b79c15efe149625fcb6604b4c0a105b91f4d11fb085deef14ec07f77/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "9c630e34b6fb61682c4b8d4ac2eec16f965bed4350617d7c779a23820f74ec01",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "a764e481c0b826d44b48fb0df99ebdc036f814af48d04f2b45b46f31a1b4c240",
+      "term_count": 21281877,
+      "total_layers": 588
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        13
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/5d50aae7e268a1d96e9d57ad4ab1d0c69ae2c8d0bfb4d93e8aad77930952f64d/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "403c689de44bf0f52031f92b40d507a5779929c779ec811095cf82b8379aa4d0",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "b4feee735ad0f167a7e4fdcca46da1e81b90da800ca40bf92ddda25971d3fc28",
+      "term_count": 21281877,
+      "total_layers": 846
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        9
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/7716d0204c4e4255f367ddab6b346af34eb95ae9fa38075b943a656f387b4c38/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "29db79a91a6233adf38e57515cc49f2b2029a01f8abe3ff0f4fa7e289f0f543d",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "b0ee37b9ae1bfb3121a721411d53739bf33041048fd1da78a6937bd747b98de5",
+      "term_count": 21281877,
+      "total_layers": 718
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        6
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/782ec99d018b15d6237393b568cb8a12b4f8458948ef6a77b6892b145fa4b61c/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "0ecf79d752a52b3904f1da722cc1a5cb478f9729966313b17128a3d647308d3c",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "93fad7f8e9089ab0f6332612f3e15d4b51fcb58ca2b910a499303385a99bca60",
+      "term_count": 21281877,
+      "total_layers": 622
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        1
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/7ee77d18bf79c64a954ce1967a6bcd1c18e3bd4a5c76c1cb5bd69eb2eb1f29eb/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "4df34b6cebdbc97a693dc7798ccf8e8c36be22c236eaa50467587259480731a7",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "f36757d4c8a59c032c641b02960d9f255fd6f54cd69622228c1717c494eddb6a",
+      "term_count": 21281877,
+      "total_layers": 458
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        11
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/a115ea0163d4b2c7af7b35fd78971f15175479416ab5d609f2a932d92f270c68/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "ff113c2f803463432b83797e80508b78de1f3ccce6d05a4dcdf08743711fddc2",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "13a773bb67c25cd4b19769bc93c0522bba044c91917b142416f68e65d3bf18b9",
+      "term_count": 21281877,
+      "total_layers": 782
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        0
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/a25f66b82213f000b2cac0efbdebf28ddd1445dbfebc0e44de38d2b88ef2ab17/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "6c0513e255b6f3a7fb6fa1e27112986e291fd42197de2c22d4cdb464fe114b11",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "99031d51ee0f32090cdb4a78a988f9863852b5f45246205407ffcd46b7e09e3c",
+      "term_count": 21281877,
+      "total_layers": 430
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        3
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/a60e5596d2b9ce93403163cea343770a43be5ddcb14af4c2ef4fc50498cf58fe/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "d80d15f9a86b4061b58910a68f85f89f09c15d5b585eb25a3026a0ab2a294aeb",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "597fa0452a4e4aba3a8a77f14536e3977c8faeef051ac97733fe232a71dbbf50",
+      "term_count": 21281877,
+      "total_layers": 526
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        4
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/cefef2fe2eee45634fa7437803de1afb5f76bbfbf5571409425c006ea3d3c065/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "5fa39c33da796d2605e90b8153a9828b36399ff09eec18fe79e7d8ab225ecd84",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "dfec2a48b72ddbaf882bfbdf5077f32015133657c4eb507cd17ff075667673e7",
+      "term_count": 21281877,
+      "total_layers": 556
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        12
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/e3e727b3c5ae2e6c5ef689d9c540aed12a38f3d41c4d2aa95a0268a45e2726f7/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "68ee3c92139ff30caa84559b737b56957f9cc266f25f8af3b466eec716619e21",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "7b2b8b655892a2be085f5e40c2b7058dcc0d962a50b9b6e25a162456cbd35b53",
+      "term_count": 21281877,
+      "total_layers": 814
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        8
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/ebf9824b2fb75d5045614bc889c859198356c777c89d895f31787c6c0bcd8557/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "ee30dc33d6554105ee96e4fa16faf075d68cd19b3aa34bf03f54f3cdc6f7b88b",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "7c1d3da1275217bc523511676a90c0fb5caa5f37d4be54dee25dc66643ab52fe",
+      "term_count": 21281877,
+      "total_layers": 686
+    },
+    {
+      "chunk_count": 89,
+      "column": [
+        "V",
+        1
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/ed1654455e167bf4cad236864810934e4604a4b0db11df179bc1d107a3aa4ff4/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 674217,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "3b756e561503cf77bf7350afcdf4bea601150d65fadb5752c120264ef2681427",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 674217,
+      "task": "9eb1c590b7670693f5d9d684c90d6882ea1ad7f1bbae4a7b6244a11628fc15f0",
+      "term_count": 18410611,
+      "total_layers": 457
+    },
+    {
+      "chunk_count": 100,
+      "column": [
+        "U",
+        10
+      ],
+      "database": "out/longitude_811_week/0/parallel-shards/f75eb1afa622083798e710f38f7ab1d68ebec37a68c75de5b450fed6df545a0b/29d4ce857ac887bc05c15f16.sqlite",
+      "layer": 60,
+      "max_chunk_bytes": 4194304,
+      "peak": 670998,
+      "referenced_chunk_bindings_present": true,
+      "root": {
+        "hash": "542313698b0626da8024305b43823ca433f3e7ff47204ecc0c5501da9adbeb6d",
+        "kind": "index"
+      },
+      "schema": "laurent-frontier-chunks-v1",
+      "states_count": 670998,
+      "task": "a0e0e01d0480608b4fc59ec42a10679b2dcabab3ccd7339201869658132614d3",
+      "term_count": 21281877,
+      "total_layers": 750
+    }
+  ],
+  "live_processes": false,
+  "maximum_committed_elapsed_seconds": 16886.264,
+  "maximum_logged_elapsed_seconds": 16886.264,
+  "result_bindings": [],
+  "run_id": "certification-run-4272eb16c6d1449c89863c053c398186",
+  "schema": "longitude-811-post-crash-progress-v1",
+  "started_columns": [
+    [
+      "U",
+      0
+    ],
+    [
+      "U",
+      1
+    ],
+    [
+      "U",
+      2
+    ],
+    [
+      "U",
+      3
+    ],
+    [
+      "U",
+      4
+    ],
+    [
+      "U",
+      5
+    ],
+    [
+      "U",
+      6
+    ],
+    [
+      "U",
+      7
+    ],
+    [
+      "U",
+      8
+    ],
+    [
+      "U",
+      9
+    ],
+    [
+      "U",
+      10
+    ],
+    [
+      "U",
+      11
+    ],
+    [
+      "U",
+      12
+    ],
+    [
+      "U",
+      13
+    ],
+    [
+      "V",
+      0
+    ],
+    [
+      "V",
+      1
+    ]
+  ],
+  "supervisor_exit_receipt_present": false
+}

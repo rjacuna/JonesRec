@@ -3306,3 +3306,24 @@ omit WAL data. Match recorded Sage/Python/source identities for direct reuse,
 or explicitly validate a migration. No AWS resources were provisioned. Keep
 the producer's Python sources unchanged during this run; publication checks
 bind their hashes. The earlier 6_2 and 6_3 runs remain stopped.
+
+### 8_11 post-crash inventory
+
+User reported a machine OOM. The supervisor and workers are no longer alive;
+the supervisor itself did not retain an exit receipt. Last committed progress
+was 16886.264 seconds (4h41m) into the run. No complete column, full matrix or
+stored-A certificate was produced. All14 U columns and V columns0,1 have
+committed layer60 checkpoints; V2..13 had not started. Total crossing counts
+are U0..13:430,458,490,526,556,588,622,654,686,718,750,782,814,846;
+V0:425 and V1:457. Crossing counts are not a percentage of runtime.
+
+Each U checkpoint has 670998 connectivity states and 21281877 coefficient
+terms; each V checkpoint has 674217 states and 18410611 terms. The latest
+frontiers total 10742406 states and 334767500 terms. Master plus16 worker
+shards occupy approximately13 GiB including retained earlier checkpoints.
+All latest manifest chunk/index bindings were found; full coefficient hash
+replay was not performed. The small-knot16-worker memory benchmark did not
+establish that16 simultaneous large frontiers would fit this machine.
+
+Inventory: `aj/data/longitude_811_post_crash_progress_7343070763816a44.json`.
+No computation was restarted, and no checkpoint history was removed.
