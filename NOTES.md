@@ -3351,3 +3351,28 @@ Launch log: `out/longitude_62_eight/0/supervisor.log`. Source/command/inputs:
 `aj/data/longitude_62_eight_worker_launch_9530136f37b500a0.json`.
 The detached supervisor retains exit diagnostics and caffeinate inhibits idle
 sleep. 8_11 and6_3 were not restarted. No producer Python source was edited.
+
+## 2026-10-13 — independent U-first H and rented-hardware reviews
+
+At the user's request, reactivated the Mathematician/Computer Scientist and
+Software Architect reviewers. Both confirm that reduced/framed/calibrated U
+and its independent slides can support stored-H certification before V.
+The existing exact H checker uses RH residual recurrence, R regularity and
+independently calculated initial zeros; it does not cancel R. Integration
+needs an operator-independent U artifact and H-only discovery/checker entry
+point, because existing automation continues directly to Habiro/A work.
+
+Both recommend a serial high-memory pilot and benchmarking the same resumed
+checkpoint on X8aedz.3xlarge384GiB versus X8i.8xlarge512GiB. Primary Oregon
+Linux On-Demand compute prices checked today are respectively$3.4518/h
+($579.90/168h) and$3.50128/h ($588.22/168h), excluding storage/transfer/tax.
+X8i.16xlarge1TiB costs$7.00256/h ($1176.43/week) if later measurements justify
+more headroom. Unknown eventual frontier peak prevents a fit guarantee.
+
+Detailed separate reviewer conclusions, minimal integration/interfaces,
+regressions, migration caveats and primary provider links are retained in
+`aj/data/u_first_H_and_rental_reviews.md`; original filtered AWS rate rows in
+`aj/data/longitude_rental_primary_rates_22d96d6a21e27209.json`.
+No implementation changes, machine rental or job restart were made.
+The eight-worker6_2 run was user-stopped; its supervisor retained exit-15
+and checkpoint115/170. Its stop and all older checkpoints remain preserved.

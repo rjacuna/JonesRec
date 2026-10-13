@@ -1,0 +1,104 @@
+{
+  "capacity_and_account_quotas_verified": false,
+  "capacity_status": "Used",
+  "checked_date": "2026-10-13",
+  "excludes": [
+    "EBS",
+    "network transfer",
+    "taxes"
+  ],
+  "last_modified": "Mon, 12 Oct 2026 20:38:22 GMT",
+  "operating_system": "Linux",
+  "region": "us-west-2",
+  "rows": [
+    {
+      "Clock Speed": "3.9 GHz",
+      "Currency": "USD",
+      "EffectiveDate": "2026-10-01",
+      "Instance Type": "x8i.16xlarge",
+      "Memory": "1024 GiB",
+      "Physical Processor": "Intel Xeon Scalable (Granite Rapids)",
+      "PricePerUnit": "7.0025600000",
+      "SKU": "2TR2UU9FEU6BRV9V",
+      "Storage": "EBS only",
+      "vCPU": "64"
+    },
+    {
+      "Clock Speed": "Up to 5 GHz",
+      "Currency": "USD",
+      "EffectiveDate": "2026-10-01",
+      "Instance Type": "x8aedz.3xlarge",
+      "Memory": "384 GiB",
+      "Physical Processor": "AMD EPYC 9R05 Processor",
+      "PricePerUnit": "3.4518000000",
+      "SKU": "7HHP6WCEBEE9RKJE",
+      "Storage": "1 x 950 GB NVMe SSD",
+      "vCPU": "12"
+    },
+    {
+      "Clock Speed": "3.9 GHz",
+      "Currency": "USD",
+      "EffectiveDate": "2026-10-01",
+      "Instance Type": "r8i.8xlarge",
+      "Memory": "256 GiB",
+      "Physical Processor": "Intel Xeon Scalable (Granite Rapids)",
+      "PricePerUnit": "2.2227200000",
+      "SKU": "8GVCEREWEMXUZPWF",
+      "Storage": "EBS only",
+      "vCPU": "32"
+    },
+    {
+      "Clock Speed": "3.9 GHz",
+      "Currency": "USD",
+      "EffectiveDate": "2026-10-01",
+      "Instance Type": "r8i.16xlarge",
+      "Memory": "512 GiB",
+      "Physical Processor": "Intel Xeon Scalable (Granite Rapids)",
+      "PricePerUnit": "4.4454400000",
+      "SKU": "EQQYXKH6G8QCJZUN",
+      "Storage": "EBS only",
+      "vCPU": "64"
+    },
+    {
+      "Clock Speed": "Up to 5 GHz",
+      "Currency": "USD",
+      "EffectiveDate": "2026-10-01",
+      "Instance Type": "x8aedz.6xlarge",
+      "Memory": "768 GiB",
+      "Physical Processor": "AMD EPYC 9R05 Processor",
+      "PricePerUnit": "6.9036000000",
+      "SKU": "N9YQDXUXHSABETRA",
+      "Storage": "1 x 1900 GB NVMe SSD",
+      "vCPU": "24"
+    },
+    {
+      "Clock Speed": "3.9 GHz",
+      "Currency": "USD",
+      "EffectiveDate": "2026-10-01",
+      "Instance Type": "x8i.8xlarge",
+      "Memory": "512 GiB",
+      "Physical Processor": "Intel Xeon Scalable (Granite Rapids)",
+      "PricePerUnit": "3.5012800000",
+      "SKU": "QEQD9XM4JKF62RD6",
+      "Storage": "EBS only",
+      "vCPU": "32"
+    },
+    {
+      "Clock Speed": "4.5 GHz",
+      "Currency": "USD",
+      "EffectiveDate": "2026-10-01",
+      "Instance Type": "x2iezn.4xlarge",
+      "Memory": "512 GiB",
+      "Physical Processor": "Intel Xeon Platinum 8252",
+      "PricePerUnit": "3.3360000000",
+      "SKU": "Y955Q9CMNKEHTBAB",
+      "Storage": "EBS only",
+      "vCPU": "16"
+    }
+  ],
+  "schema": "rental-review-primary-aws-rates-v1",
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-west-2/index.csv",
+  "tenancy": "Shared",
+  "term": "OnDemand",
+  "unit": "USD/hour"
+}
