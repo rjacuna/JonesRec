@@ -1,0 +1,32 @@
+{
+  "decision": "stop tested gluing-ideal route after exceeding fresh geometric U,V construction cost",
+  "processes": [
+    {
+      "pid": 4432,
+      "elapsed": "04:41",
+      "cpu_time": "4:40.30",
+      "resident_kib_at_stop": 2049632,
+      "command": "python3 research/peripheral_strategy_20261014/triangulation_cost.py original --knot 5_2 --eliminate",
+      "full_elimination_completed": false
+    },
+    {
+      "pid": 4870,
+      "elapsed": "03:17",
+      "cpu_time": "3:15.99",
+      "resident_kib_at_stop": 3402784,
+      "command": "python3 -u research/peripheral_strategy_20261014/triangulation_cost.py canonical --knot 5_2 --eliminate",
+      "full_elimination_completed": false
+    }
+  ],
+  "geometric_baseline": {
+    "knot": "5_2",
+    "full_U_V_and_required_slides_seconds": 4.685288750013569,
+    "full_U_V_equal_archived_generic_actions": true,
+    "result_sha256": "3816b4f37047324fe6fa27208984b19cddd54a971496949381a785874cef03bc",
+    "peak_rss_bytes": 377470976,
+    "scope": "fresh production geometry construction; private empty store; no operator or certificate replay"
+  },
+  "relative_canonical_vs_original_elimination_timing": "inconclusive; both unfinished",
+  "overlap": "the two elimination runs overlapped; this is not an isolated throughput benchmark",
+  "scope": "cost rejection of this implementation as U,V replacement, not a universal statement about canonical triangulations"
+}

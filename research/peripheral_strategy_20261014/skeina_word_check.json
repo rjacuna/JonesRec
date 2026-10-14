@@ -1,0 +1,31 @@
+{
+  "actual_skeina_word_matches_python_transcription": true,
+  "skeina_word": [
+    -1,
+    3,
+    -1,
+    -3,
+    -1,
+    3,
+    1,
+    1,
+    1,
+    1
+  ],
+  "matrix_word": [
+    -1,
+    2,
+    -1,
+    -2,
+    -1,
+    2,
+    1,
+    1,
+    1,
+    1
+  ],
+  "conversion": "SkeinA top generators 1,3 become local ribbon generators 1,2",
+  "plat_sha256": "c398bef329ee40a99e93c8eb7017f29e23bc9c3f650f7d7ab41d81080499db86",
+  "word_sha256": "70c5a052514b13818d3c5746cc9394523ad412977607ac56969339749764e4ee",
+  "adapter": "inline the identical Letter type; no algorithm edits; original Plat.hs and Word.hs otherwise retained"
+}
