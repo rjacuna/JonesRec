@@ -151,7 +151,9 @@ def forward(source,name,honest=None,geo=None,handedness=None):
     inverse=raw[0].apply_map(lambda c:eigenvalue_extension(c,-1))-D
     rank=D.nrows()
     for A,B,sign in ((D,inverse,-1),(inverse,D,1)):
-        product=matrix(FM,rank,rank,lambda i,j:semilinear_apply(A,B.column(j),sign)[i])
+        # Each application computes a whole column. Reuse it for all rows.
+        product=matrix(FM,[semilinear_apply(A,B.column(j),sign)
+                           for j in range(rank)]).transpose()
         if product!=identity_matrix(FM,rank):raise ValueError('quantum longitude inverse identity failed')
     if mirror:
         from twist52_pipeline import mirror_coefficient

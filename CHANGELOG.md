@@ -65,6 +65,25 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.36.0 — Solver: pinned minimality searches and optional discovery replay — 2026-10-14
+
+* Add the revision-bound minimality driver, certified numeric-q specialization,
+  exact factor/residual checks, generic qHyper/Casoratian fallback and explicit
+  conditional results when all-index annihilation of J is assumed.
+* `python3 -m minimality serial` skips completed pinned results and performs
+  one complete search per successful case. Full discovery replay is opt-in
+  with `--replay-discovery`; the explicit `verify` command remains available.
+  Separate modular witness checking remains mandatory before acceptance.
+* Share optimized exact coefficient shifts/product checks with the pinned Ore
+  patch and compute each longitude inverse-check column once. Preserve source
+  manifests, immutable packets, and honest trusted-backend/geometric scopes.
+* Validation: 25 small targeted tests passed in 1.47 s; the only knot test for
+  this default-policy change was 5_2, minimal E-order 4 in 4.29 s with exact
+  checks and no repeated discovery. No new large-knot or stress run was used.
+* The user-requested stop terminated the serial runner and active 8_13 search.
+  Previously completed packets remain unchanged. Assuming annihilation remains
+  a conditional mathematical premise; no new Lean certification is claimed.
+
 ## v1.35.0 — Solver: resumable memory supervision and certification fixes — 2026-10-13
 
 * Keep fast in-memory contraction as the default. The longitude supervisor CLI

@@ -3539,3 +3539,273 @@ nine staged JSON files and Git whitespace checks. The literature manifest's
 line endings were normalized to LF and its verification hash refreshed without
 changing any PDF. Only the 71 scoped release files are included; unrelated
 untracked experiments, databases and saved process logs remain local.
+
+## Minimality certification routine — 2026-10-14
+
+The implementation is in the separate top-level `minimality/` package. Keeping
+it outside `aj/`, `skein/`, and `twobridge/` preserves existing production source
+manifests and computation checkpoints. It follows the append-only fact store,
+revision-pinned input, source barrier, independently replayed annihilation,
+and explicit unresolved-result standards used by the recent Git history.
+Operator notation is E for forward shift, Q for index q-power multiplication,
+and E Q = q Q E.
+
+Run `python3 -m minimality certify 3_1 4_1 5_1 5_2 6_1`; the launcher uses the
+installed Sage Python runtime and one persistent Mathematica kernel per
+invocation. `python3 -m minimality verify PATH` independently repeats the
+annihilation replay and qHyper searches, avoiding cached negative answers.
+Inputs pin the five existing full-longitude receipts. Results live in the
+separate `out/minimality/` store. Optional `--timeout` and `--max-degree` are
+bounded diagnostics; default production runs have no fixed guards.
+
+The routine first normalizes any initial E valuation, tracks the certified
+starting index, and checks the q=1 endpoint hypotheses before using classical
+irreducibility or factor-degree subset sums. qHyper searches right factors;
+left factors are recovered through the correctly shifted adjoint. Complete
+first-order solution classes are merged by rational coboundaries and tested
+as families against the actual sequence, with quotient recurrences and
+regularity bounds certifying residual germs. Universal Casoratian minors,
+independent modular q,Q grids, rational interpolation, adaptive CRT and
+rational reconstruction supply exterior operators. Only a final exact
+identity on every universal coordinate certifies reconstruction. Cyclic
+singleton classes admit exact lifting, all Plücker checks and right division;
+dual factors are translated back and tested on the original sequence.
+Noncyclic observations and unresolved exterior parameter families remain open.
+
+The apoly notebooks `AJ_3_1.nb`, `AJ_5_1.nb` and
+`Garoufalidis_CharDeform_Verification.nb` use RISC `ToqHyper` to convert
+recurrences to multiplicative coordinates. That conversion is distinct from
+the rational-solution finder. The adapter uses the author's public, unmodified
+qHyper distribution, with package/runtime-hook hashes recorded. It requests
+all solutions for negative certificates, treats incomplete-output warnings
+conservatively, and verifies returned ratios through exact Ore division.
+Negative completeness remains a trusted Mathematica step, not a Lean theorem.
+
+Independent mathematical review identified and corrected a false-positive in
+an early cofactor shortcut. Sequence-specific absence of first-order
+annihilators does not establish structural absence of first-order factors.
+The shortcut now requires a complete empty factor search or a valid classical
+cofactor exclusion. The counterexample regression prevents confusing these
+claims. See `research/minimality_literature_20261014/IMPLEMENTATION_REVIEW.md`
+for the audit, reviewed hashes, correction and remaining obligations.
+
+Validation passed 17 Sage tests, including noncommutative adjoints, delayed
+singularities, multidimensional first-order families, bivariate Casoratians,
+large coefficient heights, an exceptional first prime, dual translation,
+certified starting indices, immutable replay and the shortcut counterexample.
+The independent reviewer separately passed the two targeted regressions.
+Actual trefoil and 5_1 minimality certificates passed fresh verifier runs;
+a tampered trefoil status was rejected. Their final exports are
+`out/minimality/3_1_f7cf3a67a90f9f71.json` and
+`out/minimality/5_1_2c164f3b8c203c71.json`.
+
+All five annihilation inputs replayed successfully. Bounded 30-to-45-second-per-CAS
+search diagnostics on 4_1, 5_2 and 6_1 returned open, not minimal. An earlier
+unbounded figure-eight adjoint search spent several minutes in Mathematica
+before its owned process was stopped for implementation corrections. Thus
+this implementation does not yet demonstrate fast completion on all five
+knots. Higher Casoratian powers are unnecessary for their saved classical
+factor-degree schedules; the remaining bottleneck is first-order qHyper
+search. No larger-knot job or unrelated saved computation was restarted.
+
+The content-addressed validation receipt is
+`out/minimality/validation_ab5c54e7ad0c04cd.json`. It binds the five outcomes
+and byte-verified final source archive. Earlier diagnostic source snapshots
+are retained separately. The independently reviewed early q=1 shape filter
+pruned 273 of 2304 figure-eight direct candidate pairs before polynomial-system
+construction. Preliminary positive searches omit quadratic extensions; an
+actual warning-bearing first-order factor was accepted only after exact
+division, while its result remained open. Three live Mathematica family
+checks passed. Negative searches retain the complete configuration. No existing
+exports or immutable facts were overwritten, and no release/tag was created.
+
+## Independent minimality improvements review — 2026-10-14
+
+The requested mathematics/computer-science/architecture review and small
+benchmarks are under `research/minimality_improvements_20261014/`. Production
+implementation files were unchanged; the stopped 4_1 search and larger-knot
+jobs were not restarted. The reviewed production source hashes are retained.
+
+The audit confirmed a completion bug: `casoratian.build` starts just below
+2^29, then uses increasing primes. Its second prime exceeds Sage's
+multivariate-GCD characteristic limit. A nonconstant-denominator interpolation
+reproducer succeeds at 536870909 and raises NotImplementedError at 536870923.
+The certifier's descending-prime policy is the correct reuse target. Constant
+high-height tests missed this failure. Other completion issues are open
+order entries suppressing alternative proof routes, and a timed-out shared
+Mathematica worker disabling subsequent inputs.
+
+Matched synthetic known-divisor division benchmarks favor the annihilation
+certifier's monomial-shift/denominator-cleared exact arithmetic: medians
+0.26–0.62 ms versus current minimality arithmetic 15.61–16.17 ms, durable
+CRT 13.06–54.12 ms, and memory-only CRT 0.74–4.31 ms. Startup/input construction
+are excluded; exact candidate checks are included. Durable CRT also includes
+immutable SQLite work, isolated explicitly by the memory controls. This is
+known-divisor reconstruction, not unknown factor discovery or a knot timing.
+
+For a genuine q-dependent order-three, second-exterior example, evaluated
+square-box CRT took 2.33 s in one trial. The separate three-trial symbolic-prime
+comparison, keeping both q and Q symbolic, took 15.05 ms durable /13.15 ms
+in memory; optimized exact dependence took 12.94 ms and the current exact
+baseline 24.94 ms. All modular coordinates and the characteristic-zero
+universal identity were checked. These symbolic tests needed only one prime,
+so they do not establish a large-height CRT crossover. They do support reusing
+`annihilation_orbit_crt`-style symbolic kernels rather than assuming the current
+dense interpolation is the best modular approach.
+
+The review recommends checked numeric-q specialization at 2, 3, 5 using the
+version/source-bound Ore patch and current annihilation receipts; specialized
+minimality transfers under endpoint and sequence hypotheses, but specialized
+positive factors alone cannot establish a generic reduction. Further reusable
+ideas are primitive polynomial orbit rows/shared gauges, exact checked
+milestones/source snapshots, sparse/anisotropic support, cached observability,
+and the top-exterior determinant shortcut. Complete unknown-factor lifting
+would still require a modular oracle, consistent factor classes, and an
+exhaustive exclusion argument; quotient CRT supplies none automatically.
+
+Authoritative raw receipts are `benchmark_receipt_e45dc61ed746d82c.json` and
+`symbolic_crt_receipt_af556ffbc867e7b4.json` in the review directory. Detailed
+boundaries, inputs, hashes, reproduction scripts and implementation priorities
+are linked from its README. Earlier development receipts remain separate.
+
+## Patched arithmetic, 4_1 completion and bottleneck diagnosis — 2026-10-14
+
+Implemented shared monomial coefficient shifts and denominator-cleared exact
+product/remainder checks in `aj/ore_arithmetic.py`, used by minimality and the
+version-bound Ore patch. The patch accelerates multiplicative univariate sigma
+maps and preserves original handling for identity, translation, multivariate
+and unsupported actions. Factor-completeness fixes and the q=2,3,5 restriction
+remain intact. CRT primes now descend below Sage's multivariate-GCD limit;
+open boundary routes permit the alternative orientation and failed Mathematica
+workers restart for later attempts. Proof manifests bind the arithmetic sources.
+
+The certified driver now first tries numeric q=2 (`--backend ore-specialized`
+selects that route alone; `--backend qhyper` forces generic Mathematica).
+Numeric endpoint valuations, the actual specialized nonzero sequence germ,
+exact factors, and regular residual windows are checked. Only specialized
+minimality transfers to the generic operator; specialized killing factors
+produce an open result, not a generic reduction. The old conditional script
+is not used as a certificate. Current annihilation is independently replayed.
+
+Validation passed 22 targeted tests, the existing Ore regression/doctest and
+80-operator stress sample (no missed known factors, no returned nonfactors),
+and an actual Mathematica worker death/restart test. The unbounded 4_1 run
+completed and its final export `out/minimality/4_1_d17e3e0682af4175.json` passed
+fresh independent replay. Its proof excludes order one through complete empty
+numeric factor search and order two through a checked nonzero cofactor plus
+structural absence of first-order factors. No time or degree guard was used.
+This is exact algebra with a trusted complete patched factor finder, retaining
+the original geometric input scope; no Lean proof is claimed.
+
+A profiled fresh run took 3.09 s; its arithmetic/import profile is retained in
+`out/minimality/profile_41.pstats` and
+`out/minimality/profile_receipt_d966182a38e0998c.json`. A final unprofiled run
+took 2.47 s and final fresh replay 2.50 s. Profiled costs were roughly 1.36 s
+for initial Sage loading, 1.15 s for annihilation replay, 0.16 s for the complete
+numeric proof, including 0.11 s for factor searches. Cumulative timings nest
+and cProfile adds overhead. The earlier delay was in symbolic-q Mathematica
+search; Python-side arithmetic was not its dominant cost.
+
+The remaining arithmetic hotspot is longitude replay: 21 semilinear vector
+applications and 5633 univariate fraction-GCD calls. The inverse check's matrix
+entry callback redundantly recomputes a whole column once per row. A read-only
+matched three-trial comparison on the pinned rank-three matrices reduced the
+inverse-check median from 0.532 s to 0.178 s by computing each column once;
+both inverse identities passed. This checker optimization has been measured,
+not applied. Raw evidence: `out/minimality/longitude_profile_f518576d8b8f9f75.json`.
+
+## Longitude optimization and remaining minimality cases — 2026-10-14
+
+Applied the measured column reuse in `twobridge/certify_knot.sage`: each
+semilinear application computes a whole column once, rather than once per row.
+Both inverse identities remain checked. The minimality source manifest now
+also binds the replay checker, quantum longitude and annihilation arithmetic
+sources. All 23 targeted tests and the quantum-longitude regression suite pass;
+the new regression checks the pinned 4_1 matrix and 2*rank column applications.
+
+The remaining 5_2 and 6_1 operators are certified minimal of E-orders 4 and 5.
+Both use the checked q=2 specialization transfer, complete direct searches and
+exact adjoint/cofactor residual arguments. Their q=1 constraints leave only
+orders {1,3} and {1,4}, so no intermediate exterior-power search is needed.
+No time or degree guards were imposed. New immutable exports:
+`out/minimality/5_2_8d9fa187f6043c43.json` and
+`out/minimality/6_1_2ee96b986beaf133.json`. Both passed fresh independent replay
+in `out/minimality/remaining_knots_optimized_replay.sqlite`, 11.70 s for the pair
+including startup and annihilation replay, with no cached factor answers.
+The trust boundary remains exact Sage algebra plus the version/source-bound
+complete patched factor finder and the inherited geometric input scope.
+
+Previously checked 3_1, 4_1 and 5_1 certificates are retained. The five-input
+batch launched before the user's clarification had already finished (12.61 s);
+its duplicate exports are preserved as historical immutable facts. After the
+clarification, only 5_2 and 6_1 were independently replayed; no earlier checked
+case was run again.
+
+## Conditional serial continuation — 2026-10-14
+
+The user authorized assuming the later stored A operators annihilate J and
+continuing serially from 6_2. Added an explicit `--assume-annihilation` path:
+stored operators are pinned in immutable snapshots, `annihilation.verified`
+remains false, and a successful exclusion result is `conditional-minimal`,
+with `minimality_verified=false`. The verifier retains the same hypothesis.
+This assumes all-index annihilation from zero on f(n)=J(n+1); finite-window
+producer validation does not establish that hypothesis. All 24 tests pass.
+
+6_2 completed at q=2 and passed fresh independent replay:
+`out/minimality/6_2_0f89e8b69a6f06a1.json`, conditional minimal E-order 6.
+The q=1 constraints leave orders {1,5}; complete direct and adjoint searches
+exclude them under the hypothesis. Its generation took 4.85 s including
+startup. Continuing with 6_3; no earlier checked knot was rerun.
+
+6_3, 7_1, 7_2 and 7_3 subsequently passed generation and fresh replay under
+the same hypothesis, with minimal E-orders 7, 2, 6 and 7. 7_4 has admissible
+orders {1,2,3,4,5}; the boundary-only numeric route correctly stayed open at
+q=2,3,5. Its generic qHyper search was superseded after a complete independent
+modular certificate passed, not after a search limit. The existing
+`aj/mincert.py` generated curvature/degree-bound witnesses in about 16 s, and
+`aj/mincert_check.py` independently passed every order (about 0.1 s reported
+checker time). The operator was compared coefficient-for-coefficient with
+the pinned input and store revision 350. Its conditional minimal E-order is 6.
+Immutable copy: `out/minimality/7_4_modular_0a8a74563ddce23a.json`.
+
+The owned serial runner now continues from 7_5 through the available stored
+operators in numerical crossing order. It tries complete patched numeric
+factor searches, then independently checked modular witnesses for unresolved
+intermediate orders, then unbounded generic qHyper/Casoratian search if needed.
+Legacy finite witness-discovery limits never prove absence; only a complete
+positive proof checked independently advances as conditionally minimal.
+Missing legacy JSON inputs are snapshotted from read-only operator-store
+revisions. Each knot is completed and checked before the next starts.
+Progress is append-only in `out/minimality/serial_assumed_progress.jsonl`.
+Source archives are `serial_assumed_sources_93673ab5afc01677.zip` and the modular
+source manifest `serial_modular_sources_cc93879f2a18e94f.json` in that directory.
+
+7_5 subsequently passed fresh replay at q=2, conditional minimal E-order 9:
+`out/minimality/7_5_5e54a42effb9fcbc.json`. Generation plus fresh replay took
+113.72 s. The serial runner advanced to 7_6. The superseded owned 7_4 Wolfram
+kernel required SIGKILL after SIGTERM was ignored; it was cleaned up, so no
+orphaned symbolic search consumes resources alongside the serial continuation.
+
+## v1.36.0: one discovery pass by default; serial run stopped — 2026-10-14
+
+The user requested stopping the run and making full repeated discovery optional.
+The owned runner and active 8_13 worker were terminated. 8_12 had completed
+fresh replay before the stop (conditional minimal E-order 15, packet
+`out/minimality/8_12_58669d41a9fa6b5e.json`); no result is claimed for the stopped
+8_13 search. No batch has been restarted.
+
+The supported `python3 -m minimality serial` command now skips completed pinned
+results, retains exact factor/residual checks performed during discovery, and
+accepts one complete checked search. `--replay-discovery` opts into a second
+full run; the explicit `verify` command still repeats discovery. That repeated
+run uses the same backend and is a reproducibility check, not an independent
+completeness argument. Separate `aj/mincert_check.py` witness checking remains
+mandatory for modular certificates in either mode. Conditional annihilation
+status and source-bound immutable exports remain explicit.
+
+Validation was deliberately small: the targeted 25-test suite took 1.47 s,
+including the default/opt-in policy and mandatory checker dispatch test. On the
+user's instruction, the only integration knot test was 5_2: one complete q=2
+search with exact identities and residual checks, minimal E-order 4 in 4.29 s.
+Packet `out/minimality/5_2_726df061e3ca1cf1.json`; no repeated discovery or large
+knot test was run for this change. Repository release version is v1.36.0.

@@ -198,14 +198,53 @@ def _patched_right_factors(m):
     return right_factors
 
 
+
+def _arithmetic_patch():
+    """Pin and optimize only scalar multiplicative univariate sigma maps.
+
+    Translation, differential, multivariate and coefficient-changing maps
+    retain ore_algebra's original implementation.
+    """
+    from ore_algebra.ore_algebra import Sigma_class
+    try:
+        from .ore_arithmetic import scaled_polynomial_shift
+    except ImportError:
+        from ore_arithmetic import scaled_polynomial_shift
+    original=Sigma_class.__call__
+    if str(inspect.signature(original))!='(self, p, exp=1)' or _sha(original)!='01d3acb38a59f62e':
+        raise RuntimeError('ore_patch: sigma implementation differs from pinned ore_algebra 0.5')
+    def fast_call(self,p,exp=1):
+        if self.is_identity() or exp==0 or not isinstance(exp,(int,type(ZZ(0)))):
+            return original(self,p,exp)
+        if '_jonesrec_multiplicative_scale' not in self.__dict__:
+            R=self.ring()
+            if R.is_field() and not hasattr(R,'ring'):return original(self,p,exp)
+            ring=R.ring() if R.is_field() else R
+            scale=None
+            if hasattr(ring,'ngens') and ring.ngens()==1 and ring.base_ring().is_field():
+                x=ring.gen();image=self.dict().get(str(x))
+                if image is not None:
+                    try:
+                        image=ring(image)
+                        if image.degree()==1 and image[0]==0 and image[1]:scale=image[1]
+                    except (TypeError,ValueError):pass
+            self._jonesrec_multiplicative_scale=scale
+        scale=self._jonesrec_multiplicative_scale
+        if scale is None or self.is_identity() or exp==0:
+            return original(self,p,exp)
+        return scaled_polynomial_shift(self.ring()(p),scale,int(exp))
+    return Sigma_class,fast_call
+
 def install():
-    """Patch the q-recurrence operator class (only it: shift and differential operators are untouched).  Idempotent."""
+    """Patch q-factor completeness and scalar multiplicative sigma arithmetic. Idempotent."""
     global _installed
     if _installed: return
     m, QOp = _verify()
+    Sigma,fast_call=_arithmetic_patch()
+    Sigma.__call__=fast_call
     QOp._local_data_at_special_points = local_data_at_special_points
     QOp.right_factors = _patched_right_factors(m)
-    QOp._ore_patch = 'jonesrec ore_patch (twisted edge polynomials, q-class representatives at 0, gamma-aware merge, rank-based pruning)'
+    QOp._ore_patch = 'jonesrec ore_patch (twisted edge polynomials, q-class representatives at 0, gamma-aware merge, rank-based pruning; monomial sigma arithmetic)'
     _installed = True
 
 
