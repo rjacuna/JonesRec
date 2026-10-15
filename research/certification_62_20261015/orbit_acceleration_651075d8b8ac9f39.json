@@ -1,0 +1,52 @@
+{
+  "schema": "exact-polynomial-orbit-advance-v1",
+  "parent": "2cc10c902929fd5f7dcb1e739d97c6aa238dc14fe983a24083c28b20ab0faf6c",
+  "saved_orbits_checked": [
+    {
+      "orbit": 0,
+      "original_seconds": 0.004332875018008053,
+      "polynomial_seconds": 0.001650833000894636
+    },
+    {
+      "orbit": 1,
+      "original_seconds": 0.03860720800003037,
+      "polynomial_seconds": 0.008265375014161691
+    },
+    {
+      "orbit": 2,
+      "original_seconds": 0.1967151660064701,
+      "polynomial_seconds": 0.0331776249804534
+    },
+    {
+      "orbit": 3,
+      "original_seconds": 1.1357097089930903,
+      "polynomial_seconds": 0.07860033298493363
+    }
+  ],
+  "random_vectors_checked": 12,
+  "proof": "For each p, polynomial_shift writes p(t,t^-4*s)=t^e*p0(t,s). A common minimum e factors out of the entire row. Polynomial row-matrix multiplication followed by restoring t^e equals the original rational dot products coordinate by coordinate.",
+  "source": "\"\"\"Resume the unchanged 6_2 driver using an exactly equivalent polynomial update.\"\"\"\nimport argparse,hashlib,inspect,json,random,runpy,sys,time\nimport tempfile\nfrom pathlib import Path\nROOT=Path(__file__).resolve().parents[2];H=ROOT/'research/certification_62_20261015'\nsys.path.insert(0,str(ROOT/'twobridge'))\nsys.path.insert(0,str(ROOT/'research/preparation_811_20261015'))\nfrom sage.all import matrix,vector,lcm\nfrom annihilation_trace import ForwardTrace\nfrom annihilation_checks import polynomial_shift\nfrom skein_store import Store,digest\nfrom status import export_atomic\nfrom exact_division import exact_quotient,replacement,verify as verify_division\nfrom fast_parse import parse_polynomial,verify as verify_parse,orbit_replay_replacement\nimport annihilation_checks,certify_stored_annihilation\nORIGINAL=ForwardTrace.advance\n\ndef scaled_polynomial(self,p,power):\n    terms=p.dict()\n    if not terms:return self.K(0)\n    denominator_power=max(0,-min(i+power for i,j in terms))\n    numerator=self.B({(i+power+denominator_power,j):c for (i,j),c in terms.items()})\n    # If the denominator is nonconstant, at least one numerator term has\n    # t-exponent zero, so the numerator and monomial denominator are coprime.\n    return self.K(numerator,self.B.gen(0)**denominator_power)\n\ndef advance(self,row,matrix=None):\n    if matrix is None or matrix.base_ring()!=self.B:return ORIGINAL(self,row,matrix)\n    try:polys=[self.B(c) for c in row]\n    except (TypeError,ValueError):return ORIGINAL(self,row,matrix)\n    shifted=[polynomial_shift(self,c) for c in polys];low=min(e for c,e in shifted)\n    v=vector(self.B,[c*self.B.gen(0)**(e-low) for c,e in shifted])\n    return vector(self.K,[scaled_polynomial(self,c,low) for c in v*matrix])\n\ndef verify():\n    trace=json.loads((H/'trace.json').read_text());S=ForwardTrace(trace['U_polynomial_in_z'],trace['initial'])\n    store=Store(ROOT/'out/certification_62_20261015/family.sqlite')\n    with store.connect() as db:\n        tasks=[r[0] for r in db.execute(\"SELECT task FROM skein_bindings WHERE kind='H_certificate'\")]\n        inputs=[(task,json.loads(payload)) for task,payload in db.execute(\"SELECT b.task,o.payload FROM skein_bindings b JOIN skein_objects o ON o.hash=b.object_hash WHERE b.kind='input'\")]\n    task=next(task for task,value in inputs if value.get('schema')=='6_2-U-first-Hhat-v1' and value['trace']==trace)\n    den=lcm([c.denominator() for c in S.T.list()]);T=matrix(S.B,S.T*den);tests=[]\n    for i in range(4):\n        row=vector(S.B,store.get(task,'orbit',i)['row']);start=time.perf_counter();a=ORIGINAL(S,row,T);middle=time.perf_counter();b=advance(S,row,T);end=time.perf_counter()\n        if a!=b:raise ValueError('real orbit mismatch')\n        tests.append({'orbit':i,'original_seconds':middle-start,'polynomial_seconds':end-middle})\n    rng=random.Random(62015);tt,ss=S.B.gens()\n    for _ in range(12):\n        row=vector(S.B,[sum((rng.randrange(-2,3)*tt**rng.randrange(8)*ss**rng.randrange(5) for j in range(3)),S.B(0)) for i in range(S.n)])\n        if ORIGINAL(S,row,T)!=advance(S,row,T):raise ValueError('random polynomial mismatch')\n    division_tests=verify_division(S.B)\n    parse_tests=verify_parse(S.B)\n    method,method_proof=replacement(ForwardTrace.left_multiple)\n    with tempfile.TemporaryDirectory() as folder:\n        one=ForwardTrace([['z']],['1']);two=ForwardTrace([['z']],['1'])\n        old_store=Store(Path(folder)/'old.sqlite');new_store=Store(Path(folder)/'new.sqlite')\n        old=one.left_multiple([one.K(1)],old_store,'test',lambda s:None)\n        two.advance=advance.__get__(two,ForwardTrace)\n        new=method(two,[two.K(1)],new_store,'test',lambda s:None)\n        if old!=new:raise ValueError('whole left-multiple regression mismatch')\n        for slot in old_store.slots('test','orbit'):\n            if old_store.get('test','orbit',slot)!=new_store.get('test','orbit',slot):raise ValueError('normalized orbit changed')\n    receipt={'schema':'exact-polynomial-orbit-advance-v1','parent':task,'saved_orbits_checked':tests,'random_vectors_checked':12,\n             'proof':'For each p, polynomial_shift writes p(t,t^-4*s)=t^e*p0(t,s). A common minimum e factors out of the entire row. Polynomial row-matrix multiplication followed by restoring t^e equals the original rational dot products coordinate by coordinate.',\n             'source':Path(__file__).read_text(),'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),\n             'original_advance_sha256':hashlib.sha256(inspect.getsource(ORIGINAL).encode()).hexdigest()}\n    receipt['exact_division']={'tests':division_tests,'whole_left_multiple_regression':True,\n                               'replacement':method_proof,'source':inspect.getsource(exact_quotient)}\n    receipt['fast_parse']={'tests':parse_tests,'source':inspect.getsource(parse_polynomial),\n                           'replay_replacement':orbit_replay_replacement(annihilation_checks.orbit_rows)[1]}\n    store.put(task,'advance_equivalence',digest(receipt),receipt)\n    # Timings are observations; keep each verified run rather than overwrite it.\n    target=H/('orbit_acceleration_'+digest(receipt)[:16]+'.json')\n    export_atomic(target,(json.dumps(receipt,indent=2)+'\\n').encode());print('VERIFIED',target,flush=True)\n    return receipt\n\nif __name__=='__main__':\n    p=argparse.ArgumentParser();p.add_argument('--verify-only',action='store_true');args=p.parse_args()\n    verify()\n    if not args.verify_only:\n        ForwardTrace.advance=advance\n        ForwardTrace.left_multiple=replacement(ForwardTrace.left_multiple)[0]\n        replay=orbit_replay_replacement(annihilation_checks.orbit_rows)[0]\n        annihilation_checks.orbit_rows=replay\n        certify_stored_annihilation.orbit_rows=replay\n        print('EXACT_POLYNOMIAL_ADVANCE_ENABLED',flush=True)\n        sys.path.insert(0,str(H))\n        sys.argv=[str(H/'run.py')]\n        runpy.run_path(str(H/'run.py'),run_name='__main__')\n",
+  "source_sha256": "e80180e086892ce7d93c5ce78b969e2a6f5eecb460900ff1ecb56f89b7795402",
+  "original_advance_sha256": "c46101b68734cd08d8d1bf3c7ab12a7ce546b1496da5aa8d2d57903df66112ba",
+  "exact_division": {
+    "tests": 84,
+    "whole_left_multiple_regression": true,
+    "replacement": {
+      "original_sha256": "bbc30ef75faba84f79e5a8a1f2bd47e289a5d8a81363e261c4c506951e1619b1",
+      "old_expression": "[c//content for c in p]",
+      "new_expression": "[exact_quotient(c,content) for c in p]",
+      "old_load": "current=vector(self.B,old['row'])",
+      "new_load": "current=vector(self.B,[parse_polynomial(self.B,c) for c in old['row']])"
+    },
+    "source": "def exact_quotient(p,d):\n    B=p.parent();terms=d.dict()\n    if not terms:raise ZeroDivisionError\n    if len(terms)==1:\n        powers,coefficient=next(iter(terms.items()))\n        if tuple(powers)==(0,)*B.ngens() and coefficient==1:return p\n        result={}\n        for monomial,c in p.dict().items():\n            shifted=tuple(a-b for a,b in zip(monomial,powers))\n            if min(shifted)<0:raise ArithmeticError('nonexact monomial division')\n            result[shifted]=c/coefficient\n        return B(result)\n    q,r=p.quo_rem(d)\n    if r:raise ArithmeticError('nonexact polynomial division')\n    return q\n"
+  },
+  "fast_parse": {
+    "tests": 105,
+    "source": "def parse_polynomial(B,value):\n    if not isinstance(value,str):return B(value)\n    names=B.variable_names()\n    if names!=('t','s'):return B(value)\n    text=value.replace(' ','')\n    if not text or not re.fullmatch(r'[0-9ts^*/+\\-]+',text) or '^-' in text:return B(value)\n    terms=re.findall(r'[+-]?[^+-]+',text)\n    if ''.join(terms)!=text:return B(value)\n    data={}\n    for term in terms:\n        sign=-1 if term.startswith('-') else 1;term=term.lstrip('+-');powers=[0,0];coefficient=B.base_ring()(sign)\n        for factor in term.split('*'):\n            match=re.fullmatch(r'([ts])(?:\\^(\\d+))?',factor)\n            if match:powers[names.index(match[1])]+=int(match[2] or 1)\n            elif re.fullmatch(r'\\d+(?:/\\d+)?',factor):coefficient*=B.base_ring()(factor)\n            else:return B(value)\n        key=tuple(powers);data[key]=data.get(key,0)+coefficient\n    return B(data)\n",
+    "replay_replacement": {
+      "original_sha256": "9e19307bf56e75fc40af3acaf3dc3b6875ff2475e66c4f8613d735c604dd4d6f",
+      "old_expression": "vector(S.B,r['row'])",
+      "new_expression": "vector(S.B,[parse_polynomial(S.B,c) for c in r['row']])"
+    }
+  }
+}

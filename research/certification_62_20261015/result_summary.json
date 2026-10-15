@@ -1,0 +1,27 @@
+{
+  "complete_U_V_A_certification": true,
+  "knot": "6_2",
+  "slide_inputs": 20,
+  "slides_improved": 18,
+  "previous_packed_slide_updates": 836384,
+  "improved_packed_slide_updates": 832238,
+  "U_stored_before_V": true,
+  "A_revision": 343,
+  "A_exact_residual": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "A_independent_replay": true,
+  "altered_A_rejected": true,
+  "A_check_and_replay_seconds": 102.7,
+  "A_check_peak_RSS_bytes": 278167552,
+  "all_32_inputs_packed_updates": 64938922,
+  "all_32_inputs_template_updates": 41031817,
+  "all_32_inputs_final_scalar_updates": 50408,
+  "Hhat_status_at_A_completion": "separate U-only certificate still solving; no Hhat certificate claimed",
+  "minimum_claimed": false
+}

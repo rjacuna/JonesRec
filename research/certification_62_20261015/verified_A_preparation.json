@@ -1,0 +1,31 @@
+{
+  "A_certificate_sha256": "49d3e1a18df25702c83f67ca8ee6b3e3494f1574366b5565871486ab1443416d",
+  "H_certificate_claimed": false,
+  "U_columns": 6,
+  "U_stored_before_V": true,
+  "V_columns": 6,
+  "altered_A_rejected": true,
+  "binding_order": {
+    "U": 40,
+    "V": 393
+  },
+  "exact_A_residual": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "final_scalar_updates": 50408,
+  "independent_A_replay": true,
+  "knot": "6_2",
+  "matrices_reassembled_from_all_32_prepared_inputs": true,
+  "packed_updates": 64938922,
+  "rank": 6,
+  "scope": "complete U/V-based Ahat certification",
+  "slides": 20,
+  "stored_A_revision": 343,
+  "stored_H_revision": 338,
+  "template_updates": 41031817
+}
