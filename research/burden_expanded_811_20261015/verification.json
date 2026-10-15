@@ -1,0 +1,35 @@
+{
+  "records": [
+    {
+      "diagram": "left",
+      "core_power": 0,
+      "production_updates": 36994121,
+      "production_peak_slots": 1599739,
+      "coalesced_updates": 29726718,
+      "shared_updates": 29578346,
+      "production_source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+      "exact_outputs_equal": true,
+      "independent_template_counts_verified": true,
+      "global_or_local_minimum_proved": false
+    },
+    {
+      "diagram": "right",
+      "core_power": 0,
+      "production_updates": 50144602,
+      "production_peak_slots": 1381425,
+      "coalesced_updates": 39881652,
+      "shared_updates": 39691270,
+      "production_source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+      "exact_outputs_equal": true,
+      "independent_template_counts_verified": true,
+      "global_or_local_minimum_proved": false
+    }
+  ],
+  "complete": true,
+  "annihilation_started": false,
+  "global_minimum_proved": false,
+  "left_recorded_sweep_trials": 53,
+  "right_recorded_sweep_trials": 56,
+  "U_recorded_sweep_trials": 52,
+  "V_recorded_sweep_trials": 52
+}

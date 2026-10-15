@@ -1,0 +1,33 @@
+left trials 8 best None seconds 9.4
+left trials 16 best None seconds 23.1
+left trials 24 best None seconds 37.0
+left trials 32 best None seconds 47.0
+left trials 40 best None seconds 60.4
+left trials 48 best None seconds 75.1
+left escalated 37653790 seconds 95.2
+COMPLETE left best 37653790 seconds 95.3
+right trials 8 best None seconds 9.5
+right trials 16 best None seconds 23.0
+right trials 24 best None seconds 35.9
+right trials 32 best None seconds 46.3
+right trials 40 best None seconds 59.1
+right trials 48 best None seconds 73.6
+right escalated exact audit budget exceeded at layer 107: slots=97262, updates=50000194 seconds 97.5
+right escalated exact audit budget exceeded at layer 107: slots=97262, updates=50000012 seconds 115.7
+right escalated exact audit budget exceeded at layer 80: slots=2000003, updates=49388155 seconds 138.3
+right escalated exact audit budget exceeded at layer 80: slots=2000003, updates=49388155 seconds 160.8
+COMPLETE right best None seconds 160.8
+U trials 8 best None seconds 8.6
+U trials 16 best None seconds 18.0
+U trials 24 best None seconds 30.0
+U trials 32 best None seconds 37.7
+U trials 40 best None seconds 49.7
+U trials 48 best None seconds 59.8
+COMPLETE U best None seconds 65.7
+V trials 8 best None seconds 9.2
+V trials 16 best None seconds 20.1
+V trials 24 best None seconds 33.4
+V trials 32 best None seconds 42.4
+V trials 40 best None seconds 55.2
+V trials 48 best None seconds 67.4
+COMPLETE V best None seconds 72.7

@@ -1,0 +1,38 @@
+[
+  {
+    "diagram": "left",
+    "method": "greedy",
+    "plan_sha256": "acee09794bfb2c66da99a02404477e4ada438f3bdb4faaca351075b8be9c7162",
+    "slot_cap": 200000,
+    "work_cap": 36994121,
+    "excluded": "tree work budget exceeded: 36994142>36994121",
+    "seconds": 24.077360333001707
+  },
+  {
+    "diagram": "left",
+    "method": "balanced",
+    "plan_sha256": "d83a5f904bb383953d041bc9fbfa5bee0c63beff2aa2ff38c8f8c3c3eec6ce47",
+    "slot_cap": 200000,
+    "work_cap": 36994121,
+    "excluded": "tree work budget exceeded: 36994142>36994121",
+    "seconds": 24.09344104101183
+  },
+  {
+    "diagram": "right",
+    "method": "greedy",
+    "plan_sha256": "e144a82606a891a8ccdbeab3e33606c7c3d690609ec0d0ccd8ca1eda3806d9d3",
+    "slot_cap": 200000,
+    "work_cap": 50144602,
+    "excluded": "tree slot budget exceeded: 200003>200000",
+    "seconds": 15.802948459022446
+  },
+  {
+    "diagram": "right",
+    "method": "balanced",
+    "plan_sha256": "07fa50b7893f33b2639a64be34b4c22ebcd14b94b3bc5cf6fc58cddb0f1ca4fc",
+    "slot_cap": 200000,
+    "work_cap": 50144602,
+    "excluded": "tree slot budget exceeded: 200003>200000",
+    "seconds": 15.717294542002492
+  }
+]
