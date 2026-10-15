@@ -19,11 +19,11 @@ def normalize(offset,value,bits):
 
 
 def digits(offset,value,bits):
-    base=1<<bits;half=base>>1
+    base=1<<bits;half=base>>1;mask=base-1
     while value:
-        c=(value+half)%base-half
+        c=((value+half)&mask)-half
         if c:yield offset,c
-        value=(value-c)//base;offset+=2
+        value=(value-c)>>bits;offset+=2
 
 
 def unpack(poly,bits=None):

@@ -26,6 +26,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers',type=int,default=4)
     parser.add_argument('--directory',default=str(ROOT/'out/preparation_811_packed'))
+    parser.add_argument('--min-power',type=int,default=0)
+    parser.add_argument('--max-power',type=int,default=25)
+    parser.add_argument('--descending',action='store_true')
     args=parser.parse_args()
     if not 1<=args.workers<=4:raise ValueError('worker count must be between one and four')
     directory=Path(args.directory);directory.mkdir(parents=True,exist_ok=True)
@@ -43,7 +46,8 @@ def main():
     store.put(family,'family',0,{'inputs':rows,'sources':sources,'required_slides':52})
     print(json.dumps({'family':family,'directory':str(directory),'workers':args.workers}),flush=True)
     completed=set(store.slots(family,'slide'))
-    pending=[r for r in rows if f"{r['diagram']}:{r['core_power']}" not in completed]
+    pending=[r for r in rows if args.min_power<=r['core_power']<=args.max_power and f"{r['diagram']}:{r['core_power']}" not in completed]
+    if args.descending:pending.reverse()
     with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers,mp_context=multiprocessing.get_context('spawn')) as pool:
         futures=[pool.submit(worker,row,sources,str(directory)) for row in pending]
         for future in concurrent.futures.as_completed(futures):
@@ -55,8 +59,10 @@ def main():
             completed.add(label)
             print(json.dumps({'completed':label,'slides':len(completed),'packed_updates':result['packed_updates'],
                               'template_updates':result['template_updates'],'digit_capacity':result['peak_digit_capacity']}),flush=True)
-    if len(completed)!=52:raise ValueError('incomplete family')
-    store.put(family,'complete',0,{'slides':52,'annihilation_started':False})
-    print('COMPLETE 52 SLIDES',flush=True)
+    completed=set(store.slots(family,'slide'))
+    if len(completed)==52:
+        store.put(family,'complete',0,{'slides':52,'annihilation_started':False})
+        print('COMPLETE 52 SLIDES',flush=True)
+    else:print(json.dumps({'batch_complete':True,'family_completed':len(completed),'required':52}),flush=True)
 
 if __name__=='__main__':main()

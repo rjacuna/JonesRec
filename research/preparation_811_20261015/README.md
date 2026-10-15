@@ -50,4 +50,22 @@ Packing groups the A coefficients of each fixed pair of x and y exponents into a
 
 Packed checkpoints retain the digit widths and coefficient bounds. Pieces are content addressed and commits are published last. A fixed ordering of source states makes resumed and uninterrupted arithmetic traces agree. The tests include coefficients beyond 64 bits, negative coefficients, complete cancellation, automatic widening, corruption checks, and equality of resumed and uninterrupted results and traces.
 
-Packed updates count integer operations on whole bins. They must not be compared as if they were scalar coefficient updates. The slot telemetry is the capacity of the packed digits in the old and new frontiers, an upper bound on their expanded support; it is not a resident-memory measurement. Final scalar multiplications are reported separately. Runtime comparisons require like-for-like timing.
+Packed updates count integer operations on whole bins. They must not be compared as if they were scalar coefficient updates. The slot telemetry counts the base digits needed to store the packed integer magnitudes in the old and new frontiers. Signed borrowing means this is not an upper bound on expanded monomial support, and it is not a resident-memory measurement. Final scalar multiplications are reported separately. Runtime comparisons require like-for-like timing.
+
+## Reusing exact prefixes across core powers
+
+`reuse_prefixes.py` compares processed crossing graphs with one distinct stub for each boundary edge. It requires identical crossing order, port order, internal edges, and winding labels, and a strictly increasing relabelling of all involved half-edges. These conditions preserve every frontier transition, its sorted state order, polynomial sharing, digit bounds, and operation trace. An exact comparison with a separately computed frontier at another core power validates the implemented relabelling on each side before reuse begins.
+
+The coordinator imports a source checkpoint only into a slide that has not started, retaining an immutable proof with the source commit digest and port map. It publishes the target checkpoint through the same commit mechanism as ordinary evaluation. Final framing factors remain those of the target slide. Imported prefix costs remain in each slide's standalone cost trace; summing those traces therefore counts reused work repeatedly. The import proofs and resume events identify work that was actually shared between slides.
+
+```sh
+/usr/local/bin/sage -python research/preparation_811_20261015/reuse_prefixes.py
+```
+
+`matrix_inputs.py` loads a complete family, verifies all result and input hashes and marked move paths, and converts the prepared differences into the exact rows accepted by `SlideReducer`. It refuses an incomplete family. It does not construct U or V or invoke annihilation.
+
+## Source compatible decoder migration
+
+`migrate_bit_decoder.py` handles the specific change from division by powers of two to bit masks and shifts in `digits`. It rejects any other changed source file or any other changed function. The identities `z % 2**k == z & (2**k-1)` and `z // 2**k == z >> k`, including negative Python integers, preserve every iteration of the decoder. The migration also checks 16,000 signed examples and records the old and new source manifests.
+
+Completed results and frontier chunks are transported to new task identities with an explicit equivalence receipt. Existing chunk bytes are rebound through the immutable Store transaction API; coefficients are not expanded or recomputed. Historical results and checkpoints remain available under their original identities. A partial migration can be rerun without replacing existing facts.

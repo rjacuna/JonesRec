@@ -1,0 +1,19 @@
+{
+  "case": "8_11 left slide core power 2",
+  "repetitions": 3,
+  "background_family_workers_running": true,
+  "medians": {
+    "scalar": {
+      "seconds": 53.588652957987506,
+      "peak_rss_bytes": 1401323520
+    },
+    "packed": {
+      "seconds": 30.2539935829991,
+      "peak_rss_bytes": 553713664
+    }
+  },
+  "time_reduction_fraction": 0.4354403047466474,
+  "memory_reduction_fraction": 0.6048637904828715,
+  "all_polynomial_hashes_equal": true,
+  "packed_sources_sha256": "16c1e44eb89ccf009091bfa093e1840fb107f64414a083877ff5505bbe57e988"
+}
