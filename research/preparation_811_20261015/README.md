@@ -92,4 +92,6 @@ The completed powers 0 through 14 can be archived with `archive_completed.py`; t
 
 The family result cache remains live. The verification tools read archived histories through temporary, hash-checked views, and the runner restores an archived store automatically if it needs to open that case again. Archive and restore use per-store locks. Keep each `.sqlite.gz` together with its `.sqlite.archive.json` receipt; `checkpoint_archives.restore_store(path)` restores the original SQLite path without deleting its archive.
 
+`archive_completed.py --min-power 15 --max-power 20 --receipt archive_receipts_15_20.json` archives a further completed interval. Only select idle stores: stop or restrict any worker batch that could still evaluate those inputs before archiving them. Summary generation combines the immutable receipt files. Exports are also published atomically: a write or publication failure leaves no partial result bundle at the final path, and retrying accepts only identical bytes.
+
 `matrix_inputs.load` and `matrix_inputs.slide_rows` accept either the live family SQLite path or the exported `results.json.gz`. Both paths verify the same input, result, and source-manifest hashes and marked move paths. The final audit compares the portable bundle with the live cache. Use the rows with peripheral U/V inputs from the same recorded marked family.

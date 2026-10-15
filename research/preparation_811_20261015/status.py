@@ -3,8 +3,28 @@ import argparse
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import sqlite3
+import uuid
+
+
+def export_atomic(target, raw):
+    """Publish complete durable bytes without exposing an interrupted export."""
+    target=Path(target)
+    temp=target.with_name(target.name+'.'+uuid.uuid4().hex+'.tmp')
+    try:
+        with temp.open('xb') as out:
+            out.write(raw);out.flush();os.fsync(out.fileno())
+        try:os.link(temp,target)
+        except FileExistsError:
+            if target.read_bytes()!=raw:
+                raise ValueError('immutable export conflict; choose a new path')
+        fd=os.open(target.parent,os.O_RDONLY)
+        try:os.fsync(fd)
+        finally:os.close(fd)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def inspect(path):
@@ -41,10 +61,7 @@ def main():
         target=Path(args.export)
         # Explicit immutable export: rerunning may verify the same bytes, but
         # cannot silently replace a different report snapshot.
-        if target.exists():
-            if target.read_bytes()!=raw:raise ValueError('immutable export conflict; choose a new path')
-        else:
-            with target.open('xb') as f:f.write(raw)
+        export_atomic(target,raw)
     for report in reports:
         print(json.dumps({'family':report['family'],'completed':report['completed_slides'],
             'required':52,'records':[(r['diagram'],r['core_power'],

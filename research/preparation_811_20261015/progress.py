@@ -13,12 +13,18 @@ for row in definition['inputs']:
     if label in done:continue
     task='packed-shared-preparation-v1-'+digest({'spec':row['selected_spec'],'sources':definition['sources']})
     log=D/f'{name}_{power:02d}.log'
-    if not log.exists():continue
     events=[]
-    for line in log.read_text().splitlines():
+    for line in (log.read_text().splitlines() if log.exists() else []):
         try:e=json.loads(line)
         except json.JSONDecodeError:continue
         if e.get('work_task')==task:events.append(e)
     if events:
         last=events[-1];active.append({'slide':label,'layer':last['layer'],'crossings':len(row['selected_spec']['order']),'event':last['event']})
-print(json.dumps({'completed':len(done),'required':52,'active':active}))
+    else:
+        path=D/f'{name}_{power:02d}.sqlite'
+        if path.exists():
+            with sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True) as db:
+                saved=db.execute("SELECT MAX(CAST(slot AS INTEGER)) FROM skein_bindings WHERE task=? AND kind='packed_commit'",(task,)).fetchone()[0]
+            if saved is not None:
+                active.append({'slide':label,'layer':saved,'crossings':len(row['selected_spec']['order']),'event':'saved_prefix'})
+print(json.dumps({'completed':len(done),'required':52,'pending_with_progress':active}))

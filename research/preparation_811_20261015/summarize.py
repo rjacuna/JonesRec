@@ -10,7 +10,15 @@ family=rows['provenance']['family'];assert prefix['family']==migration['family']
 assert bundle['family']==family
 report=next(r for r in inspect(ROOT/'out/preparation_811_packed/family.sqlite') if r['family']==family)
 assert report['complete'] and report['completed_slides']==52
-benchmark=json.loads((H/'benchmark_summary_bytes.json').read_text());archives=json.loads((H/'archive_receipts.json').read_text())
+benchmark=json.loads((H/'benchmark_summary_bytes.json').read_text())
+archive_records={}
+for path in sorted(H.glob('archive_receipts*.json')):
+    receipt=json.loads(path.read_text());assert receipt['family']==family
+    for record in receipt['records']:
+        key=(record['diagram'],record['core_power'])
+        if key in archive_records:assert archive_records[key]==record
+        archive_records[key]=record
+archives={'records':list(archive_records.values())}
 summary={'complete':True,'knot':'8_11','family':family,'slides':52,'relations':26,'rank':14,'maximum_relation_degree':39,
          'kernel':'packed-polynomial-sharing','standalone_packed_updates':sum(r['result']['packed_updates'] for r in report['records']),
          'standalone_template_updates':sum(r['result']['template_updates'] for r in report['records']),
@@ -37,13 +45,13 @@ Results, source snapshots, checkpoint chunks, and migration proofs are immutable
 
 The scalar-sharing and packed kernels match the 20 saved 5_2 reference outputs. Signed coefficients, widening, cancellation, interruption before commit, resumption, and corrupt checkpoints were tested. All selected 8_11 marked move paths, result hashes, source migrations, used prefix frontiers, relation degrees, and leading units were checked.
 
-Thirty completed stores were archived losslessly with SHA-256 round-trip checks. The family result cache remains live; archived histories can be restored or read through verified temporary views.
+{len(archives['records'])} completed stores were archived losslessly with SHA-256 round-trip checks. The family result cache remains live; archived histories can be restored or read through verified temporary views.
 
 ## Use the prepared data
 
 `results.json.gz` contains the inputs, exact polynomials, operation traces, and source manifest. `matrix_inputs.py` loads the complete family and returns the prepared rows for `SlideReducer`. Use these rows with U/V data from the same recorded marked presentation family. The orders are best-found plans; no global minimum is claimed.
 
-See `README.md` for commands, metric definitions, and recovery details. `row_verification.json`, `prefix_verification.json`, and `migration_verification.json` contain the audit receipts.
+See `README.md` for commands, metric definitions, and recovery details. `row_verification.json`, `prefix_verification.json`, `migration_verification.json`, and `bundle_verification.json` contain the audit receipts.
 '''
 for name,value in [('summary.json',json.dumps(summary,indent=2)+'\n'),('RESULTS.md',text)]:
     p=H/name
