@@ -8,11 +8,14 @@ import prepare_shared as P
 import structural_burden as B
 from skein_store import Store,digest
 from run import inputs
+from checkpoint_archives import restore_store
 
 
 def worker(row,sources,directory):
     name=row['diagram'];power=row['core_power'];label=f'{name}_{power:02d}'
-    store=Store(Path(directory)/(label+'.sqlite'))
+    path=Path(directory)/(label+'.sqlite')
+    if not path.exists() and Path(str(path)+'.gz').exists():restore_store(path)
+    store=Store(path)
     B.replay_moves(row['source_spec'],row['selected_moves'],row['selected_spec'])
     with (Path(directory)/(label+'.log')).open('a',buffering=1) as log:
         def progress(event):log.write(json.dumps(event)+'\n')

@@ -40,13 +40,29 @@ def load(path=ROOT/'out/preparation_811_packed/family.sqlite',family=None):
         return polynomials,{'family':family,'dependencies':dependencies,'rank':14,'maximum_degree':39}
 
 
+def as_y_polynomial(poly):
+    """Build each rational coefficient once, clearing Laurent monomials."""
+    from quantum_longitude import K,t,x,Y,TX
+    grouped={}
+    for (a,b,bp,d),c in poly.items():
+        p=grouped.setdefault(d,{});m=(a,b+bp);p[m]=p.get(m,0)+c
+    coefficients={}
+    for d,p in grouped.items():
+        p={m:c for m,c in p.items() if c}
+        if not p:continue
+        a0=min(0,min(a for a,b in p));b0=min(0,min(b for a,b in p))
+        numerator=TX({(a-a0,b-b0):c for (a,b),c in p.items()})
+        coefficients[d]=K(numerator)*K(t)**a0*K(x)**b0
+    return Y(coefficients)
+
+
 def slide_rows(path=ROOT/'out/preparation_811_packed/family.sqlite',family=None):
     """Return exact rows accepted by quantum_longitude.SlideReducer(14, rows)."""
-    from quantum_longitude import K,t,x,Y
-    values,provenance=load(path,family)
-    def convert(poly):return Y(sum(K(c)*K(t)**a*K(x)**(b+bb)*Y.gen()**d
-                                  for (a,b,bb,d),c in poly.items()))
-    rows={14+j:convert(values['right',j])-convert(values['left',j]) for j in range(26)}
+    values,provenance=load(path,family);rows={}
+    for j in range(26):
+        left,right=values['left',j],values['right',j]
+        relation={m:right.get(m,0)-left.get(m,0) for m in left.keys()|right.keys()}
+        rows[14+j]=as_y_polynomial(relation)
     for degree,poly in rows.items():
         if poly.degree()!=degree:raise ValueError('unexpected slide leading degree')
     return rows,provenance

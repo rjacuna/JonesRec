@@ -19,5 +19,9 @@ assert len(reducer.rows)==26 and proof==provenance
 result={'complete':True,'slides':52,'relations':26,'all_degrees_and_leading_units_valid':True,
         'actual_SlideReducer_accepted':True,'U_V_matrices_computed':False,
         'annihilation_started':False,'provenance':provenance,'records':records}
-with (Path(__file__).resolve().parent/'row_verification.json').open('x') as out:json.dump(result,out,indent=2)
+target=Path(__file__).resolve().parent/'row_verification.json'
+if target.exists():
+    if json.loads(target.read_text())!=result:raise ValueError('verification artifact conflict')
+else:
+    with target.open('x') as out:json.dump(result,out,indent=2)
 print('VERIFIED 52 slides and 26 exact reducer rows',flush=True)

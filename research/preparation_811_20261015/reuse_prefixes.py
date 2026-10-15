@@ -62,6 +62,7 @@ def run(once=False):
                 verified.add(name);print(json.dumps({'validated':name,'layer':layer}),flush=True)
             frontiers={}
             for power in range(25):
+                if master.get(family,'slide',f'{name}:{power}') is not None:continue
                 target_row=rows[name,power];target_task=task(target_row)
                 possible=available & set(limits[name,power])
                 if not possible:continue

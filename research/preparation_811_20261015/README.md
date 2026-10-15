@@ -77,3 +77,17 @@ This replaces repeated operations on a shrinking large integer with one byte con
 The current decoder's paired evaluation benchmark is `benchmark_summary_bytes.json`. It measures the complete coefficient evaluation kernel for the selected left slide at power 2, with three runs per implementation and other family workers active. Checkpoint serialization and matrix construction are outside that timer. Peak RSS includes the interpreter. The earlier benchmark files record earlier decoder versions; their source transitions are retained in the equivalence receipts.
 
 A Cython compilation of the unchanged connectivity step was also tested separately (`native_step_benchmark.json`). It matched 2,000 transitions and reduced that small kernel's timing modestly; it is not part of the default preparation engine. The byte decoder requires only the standard library.
+
+To wait for full coverage, verify all relations and reused checkpoints, audit source migrations, and export one immutable result bundle:
+
+```sh
+/usr/local/bin/sage -python research/preparation_811_20261015/finalize.py --wait
+```
+
+The finalizer refuses incomplete coverage without `--wait`. It runs the real reducer's degree, leading-unit, and coefficient-domain checks, and verifies the source and prefix migration chains before writing `results.json.gz`. Verification artifacts are idempotent: rerunning must reproduce the same contents.
+
+## Checkpoint storage
+
+The completed powers 0 through 14 can be archived with `archive_completed.py`; these inputs were already complete when the current workers started. Each SQLite file is streamed into gzip, decompressed again to verify its SHA-256 and byte count, and replaced only after the archive and receipt are durable. Active WAL files and stores that change during compression are rejected. This preserves the database bytes and all immutable history while freeing disk space.
+
+The family result cache remains live. The verification tools read archived histories through temporary, hash-checked views, and the runner restores an archived store automatically if it needs to open that case again. Archive and restore use per-store locks. Keep each `.sqlite.gz` together with its `.sqlite.archive.json` receipt; `checkpoint_archives.restore_store(path)` restores the original SQLite path without deleting its archive.
