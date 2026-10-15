@@ -1,0 +1,38 @@
+{
+  "knot": "6_2",
+  "original_presentation": [
+    11,
+    3
+  ],
+  "candidate_presentation": [
+    11,
+    7
+  ],
+  "candidate_reflect_z": true,
+  "reflection_if_required": "(x,y,z) maps to (x,y,1-z), applied to peripheral AND both slide polygons",
+  "original_Les_polygon_signature": "gLLPQccdefffqffaacv_abBG",
+  "candidate_unmirrored_signature": "gLLPQccdefffhggaaof_abBg",
+  "candidate_mirrored_signature": "gLLPQccdefffqffaacv_abBG",
+  "selected_PLink_roundtrip_signature": "gLLPQccdefffqffaacv_abBG",
+  "orientation_and_peripheral_marking_checked": true,
+  "original_polygon_same_hand_as_snappy_name": true,
+  "source_PD_crossings_after_simplification": 6,
+  "candidate_PD_crossings_after_simplification": 6,
+  "new_generators": [
+    "a",
+    "b"
+  ],
+  "new_relators": [
+    "abbaabbbaabbaBAABBAAB"
+  ],
+  "new_peripheral_words": [
+    [
+      "BA",
+      "ABBAABaBAABBAbababababab"
+    ]
+  ],
+  "schubert_arithmetic": {
+    "3_times_7_mod_11": 10
+  },
+  "skein_contraction_performed": false
+}

@@ -1,0 +1,313 @@
+{
+  "knot": "6_2",
+  "rank": 6,
+  "metric": "peak crossing-graph edge cut",
+  "skein_contraction_performed": false,
+  "comparison": [
+    {
+      "diagram": "U",
+      "core_power": 0,
+      "old_peak_cut": 22,
+      "new_peak_cut": 16,
+      "old_crossings": 170,
+      "new_crossings": 87
+    },
+    {
+      "diagram": "U",
+      "core_power": 1,
+      "old_peak_cut": 24,
+      "new_peak_cut": 18,
+      "old_crossings": 202,
+      "new_crossings": 103
+    },
+    {
+      "diagram": "U",
+      "core_power": 2,
+      "old_peak_cut": 26,
+      "new_peak_cut": 18,
+      "old_crossings": 236,
+      "new_crossings": 119
+    },
+    {
+      "diagram": "U",
+      "core_power": 3,
+      "old_peak_cut": 28,
+      "new_peak_cut": 18,
+      "old_crossings": 266,
+      "new_crossings": 135
+    },
+    {
+      "diagram": "U",
+      "core_power": 4,
+      "old_peak_cut": 30,
+      "new_peak_cut": 18,
+      "old_crossings": 298,
+      "new_crossings": 151
+    },
+    {
+      "diagram": "U",
+      "core_power": 5,
+      "old_peak_cut": 34,
+      "new_peak_cut": 18,
+      "old_crossings": 330,
+      "new_crossings": 167
+    },
+    {
+      "diagram": "V",
+      "core_power": 0,
+      "old_peak_cut": 22,
+      "new_peak_cut": 16,
+      "old_crossings": 169,
+      "new_crossings": 84
+    },
+    {
+      "diagram": "V",
+      "core_power": 1,
+      "old_peak_cut": 24,
+      "new_peak_cut": 18,
+      "old_crossings": 201,
+      "new_crossings": 102
+    },
+    {
+      "diagram": "V",
+      "core_power": 2,
+      "old_peak_cut": 26,
+      "new_peak_cut": 18,
+      "old_crossings": 233,
+      "new_crossings": 118
+    },
+    {
+      "diagram": "V",
+      "core_power": 3,
+      "old_peak_cut": 28,
+      "new_peak_cut": 18,
+      "old_crossings": 265,
+      "new_crossings": 134
+    },
+    {
+      "diagram": "V",
+      "core_power": 4,
+      "old_peak_cut": 32,
+      "new_peak_cut": 18,
+      "old_crossings": 297,
+      "new_crossings": 150
+    },
+    {
+      "diagram": "V",
+      "core_power": 5,
+      "old_peak_cut": 34,
+      "new_peak_cut": 18,
+      "old_crossings": 329,
+      "new_crossings": 166
+    },
+    {
+      "diagram": "left",
+      "core_power": 0,
+      "old_peak_cut": 10,
+      "new_peak_cut": 6,
+      "old_crossings": 33,
+      "new_crossings": 17
+    },
+    {
+      "diagram": "left",
+      "core_power": 1,
+      "old_peak_cut": 12,
+      "new_peak_cut": 10,
+      "old_crossings": 49,
+      "new_crossings": 27
+    },
+    {
+      "diagram": "left",
+      "core_power": 2,
+      "old_peak_cut": 14,
+      "new_peak_cut": 10,
+      "old_crossings": 69,
+      "new_crossings": 33
+    },
+    {
+      "diagram": "left",
+      "core_power": 3,
+      "old_peak_cut": 16,
+      "new_peak_cut": 10,
+      "old_crossings": 87,
+      "new_crossings": 43
+    },
+    {
+      "diagram": "left",
+      "core_power": 4,
+      "old_peak_cut": 18,
+      "new_peak_cut": 10,
+      "old_crossings": 103,
+      "new_crossings": 51
+    },
+    {
+      "diagram": "left",
+      "core_power": 5,
+      "old_peak_cut": 22,
+      "new_peak_cut": 10,
+      "old_crossings": 119,
+      "new_crossings": 59
+    },
+    {
+      "diagram": "left",
+      "core_power": 6,
+      "old_peak_cut": 24,
+      "new_peak_cut": 10,
+      "old_crossings": 135,
+      "new_crossings": 67
+    },
+    {
+      "diagram": "left",
+      "core_power": 7,
+      "old_peak_cut": 24,
+      "new_peak_cut": 10,
+      "old_crossings": 151,
+      "new_crossings": 75
+    },
+    {
+      "diagram": "left",
+      "core_power": 8,
+      "old_peak_cut": 20,
+      "new_peak_cut": 10,
+      "old_crossings": 167,
+      "new_crossings": 83
+    },
+    {
+      "diagram": "left",
+      "core_power": 9,
+      "old_peak_cut": 18,
+      "new_peak_cut": 10,
+      "old_crossings": 183,
+      "new_crossings": 91
+    },
+    {
+      "diagram": "right",
+      "core_power": 0,
+      "old_peak_cut": 12,
+      "new_peak_cut": 8,
+      "old_crossings": 48,
+      "new_crossings": 24
+    },
+    {
+      "diagram": "right",
+      "core_power": 1,
+      "old_peak_cut": 14,
+      "new_peak_cut": 10,
+      "old_crossings": 64,
+      "new_crossings": 32
+    },
+    {
+      "diagram": "right",
+      "core_power": 2,
+      "old_peak_cut": 16,
+      "new_peak_cut": 10,
+      "old_crossings": 80,
+      "new_crossings": 40
+    },
+    {
+      "diagram": "right",
+      "core_power": 3,
+      "old_peak_cut": 18,
+      "new_peak_cut": 10,
+      "old_crossings": 96,
+      "new_crossings": 48
+    },
+    {
+      "diagram": "right",
+      "core_power": 4,
+      "old_peak_cut": 20,
+      "new_peak_cut": 10,
+      "old_crossings": 112,
+      "new_crossings": 56
+    },
+    {
+      "diagram": "right",
+      "core_power": 5,
+      "old_peak_cut": 20,
+      "new_peak_cut": 10,
+      "old_crossings": 128,
+      "new_crossings": 64
+    },
+    {
+      "diagram": "right",
+      "core_power": 6,
+      "old_peak_cut": 26,
+      "new_peak_cut": 10,
+      "old_crossings": 144,
+      "new_crossings": 72
+    },
+    {
+      "diagram": "right",
+      "core_power": 7,
+      "old_peak_cut": 20,
+      "new_peak_cut": 10,
+      "old_crossings": 160,
+      "new_crossings": 80
+    },
+    {
+      "diagram": "right",
+      "core_power": 8,
+      "old_peak_cut": 26,
+      "new_peak_cut": 10,
+      "old_crossings": 176,
+      "new_crossings": 88
+    },
+    {
+      "diagram": "right",
+      "core_power": 9,
+      "old_peak_cut": 26,
+      "new_peak_cut": 10,
+      "old_crossings": 192,
+      "new_crossings": 96
+    }
+  ],
+  "old_maximum_peak_cut": 34,
+  "new_maximum_peak_cut": 18,
+  "families": {
+    "3": {
+      "presentation": [
+        11,
+        3
+      ],
+      "reflected_z": false,
+      "V_input_slope": 1,
+      "final_linking_U_V": [
+        0,
+        1
+      ],
+      "unreduced_y_degree_bound": 15,
+      "slide_maximum_core_power": 9,
+      "maximum_width_by_diagram": {
+        "U": 34,
+        "V": 34,
+        "left": 24,
+        "right": 26
+      },
+      "compiled_diagrams": 32
+    },
+    "7": {
+      "presentation": [
+        11,
+        7
+      ],
+      "reflected_z": true,
+      "V_input_slope": -1,
+      "final_linking_U_V": [
+        0,
+        1
+      ],
+      "unreduced_y_degree_bound": 15,
+      "slide_maximum_core_power": 9,
+      "maximum_width_by_diagram": {
+        "U": 18,
+        "V": 18,
+        "left": 10,
+        "right": 10
+      },
+      "compiled_diagrams": 32
+    }
+  },
+  "uncompressed_receipt_sha256": "80ad7119ffaf7600d08f1e6aab9bc96412a3ce7c10ad8e544edef4264217e124",
+  "full_receipt": "presentation_family.json.gz",
+  "all_32_compared_input_widths_strictly_improve": true
+}
