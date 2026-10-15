@@ -11,6 +11,8 @@ from annihilation_checks import polynomial_shift
 from skein_store import Store,digest
 from status import export_atomic
 from exact_division import exact_quotient,replacement,verify as verify_division
+from fast_parse import parse_polynomial,verify as verify_parse,orbit_replay_replacement
+import annihilation_checks,certify_stored_annihilation
 ORIGINAL=ForwardTrace.advance
 
 def advance(self,row,matrix=None):
@@ -38,6 +40,7 @@ def verify():
         row=vector(S.B,[sum((rng.randrange(-2,3)*tt**rng.randrange(8)*ss**rng.randrange(5) for j in range(3)),S.B(0)) for i in range(S.n)])
         if ORIGINAL(S,row,T)!=advance(S,row,T):raise ValueError('random polynomial mismatch')
     division_tests=verify_division(S.B)
+    parse_tests=verify_parse(S.B)
     method,method_proof=replacement(ForwardTrace.left_multiple)
     with tempfile.TemporaryDirectory() as folder:
         one=ForwardTrace([['z']],['1']);two=ForwardTrace([['z']],['1'])
@@ -53,6 +56,8 @@ def verify():
              'original_advance_sha256':hashlib.sha256(inspect.getsource(ORIGINAL).encode()).hexdigest()}
     receipt['exact_division']={'tests':division_tests,'whole_left_multiple_regression':True,
                                'replacement':method_proof,'source':inspect.getsource(exact_quotient)}
+    receipt['fast_parse']={'tests':parse_tests,'source':inspect.getsource(parse_polynomial),
+                           'replay_replacement':orbit_replay_replacement(annihilation_checks.orbit_rows)[1]}
     store.put(task,'advance_equivalence',digest(receipt),receipt)
     # Timings are observations; keep each verified run rather than overwrite it.
     target=H/('orbit_acceleration_'+digest(receipt)[:16]+'.json')
@@ -65,6 +70,9 @@ if __name__=='__main__':
     if not args.verify_only:
         ForwardTrace.advance=advance
         ForwardTrace.left_multiple=replacement(ForwardTrace.left_multiple)[0]
+        replay=orbit_replay_replacement(annihilation_checks.orbit_rows)[0]
+        annihilation_checks.orbit_rows=replay
+        certify_stored_annihilation.orbit_rows=replay
         print('EXACT_POLYNOMIAL_ADVANCE_ENABLED',flush=True)
         sys.path.insert(0,str(H))
         sys.argv=[str(H/'run.py')]

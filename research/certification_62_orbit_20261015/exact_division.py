@@ -1,5 +1,6 @@
 """Exact polynomial quotients without Singular's quadratic monomial division path."""
 import inspect,textwrap,hashlib,random
+from fast_parse import parse_polynomial
 
 def exact_quotient(p,d):
     B=p.parent();terms=d.dict()
@@ -21,10 +22,12 @@ def replacement(original):
     source=textwrap.dedent(inspect.getsource(original))
     old='[c//content for c in p]';new='[exact_quotient(c,content) for c in p]'
     if source.count(old)!=1:raise ValueError('unexpected normalization source')
-    namespace=dict(original.__globals__,exact_quotient=exact_quotient)
-    exec(source.replace(old,new),namespace)
+    old_load="current=vector(self.B,old['row'])";new_load="current=vector(self.B,[parse_polynomial(self.B,c) for c in old['row']])"
+    if source.count(old_load)!=1:raise ValueError('unexpected orbit loading source')
+    namespace=dict(original.__globals__,exact_quotient=exact_quotient,parse_polynomial=parse_polynomial)
+    exec(source.replace(old,new).replace(old_load,new_load),namespace)
     return namespace[original.__name__],{'original_sha256':hashlib.sha256(source.encode()).hexdigest(),
-                                       'old_expression':old,'new_expression':new}
+                                       'old_expression':old,'new_expression':new,'old_load':old_load,'new_load':new_load}
 
 def verify(B):
     rng=random.Random(6262);t,s=B.gens()
