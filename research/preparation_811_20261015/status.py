@@ -1,0 +1,50 @@
+"""Read-only progress and portable result export for the 8_11 slide family."""
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+
+
+def inspect(path):
+    with sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True) as db:
+        families=db.execute("SELECT b.task,o.payload FROM skein_bindings b JOIN skein_objects o ON o.hash=b.object_hash WHERE b.kind='family'").fetchall()
+        reports=[]
+        for family,payload in families:
+            definition=json.loads(payload)
+            records=[]
+            for _,text in db.execute("SELECT b.slot,o.payload FROM skein_bindings b JOIN skein_objects o ON o.hash=b.object_hash WHERE b.task=? AND b.kind='slide'",(family,)):
+                binding=json.loads(text)
+                result_text=db.execute("SELECT o.payload FROM skein_bindings b JOIN skein_objects o ON o.hash=b.object_hash WHERE b.task=? AND b.kind='result' AND b.slot='0'",(binding['task'],)).fetchone()[0]
+                if hashlib.sha256(result_text.encode()).hexdigest()!=binding['result_sha256']:
+                    raise ValueError('result content hash mismatch')
+                result=json.loads(result_text)
+                records.append(dict(binding,result=result))
+            reports.append({'family':family,'required_slides':52,'completed_slides':len(records),
+                'complete':len(records)==52,'records':sorted(records,key=lambda r:(r['core_power'],r['diagram'])),
+                'sources':definition['sources'],'annihilation_started':False})
+        return reports
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--store',default='out/preparation_811_20261015.sqlite')
+    p.add_argument('--export')
+    args=p.parse_args();reports=inspect(args.store)
+    if args.export:
+        raw=gzip.compress(json.dumps(reports,sort_keys=True).encode(),mtime=0)
+        target=Path(args.export)
+        # Explicit immutable export: rerunning may verify the same bytes, but
+        # cannot silently replace a different report snapshot.
+        if target.exists():
+            if target.read_bytes()!=raw:raise ValueError('immutable export conflict; choose a new path')
+        else:
+            with target.open('xb') as f:f.write(raw)
+    for report in reports:
+        print(json.dumps({'family':report['family'],'completed':report['completed_slides'],
+            'required':52,'updates':sum(r['result']['total_updates_including_templates'] for r in report['records']),
+            'records':[(r['diagram'],r['core_power'],r['result']['total_updates_including_templates'],
+                        r['result']['peak_frontier_monomial_slots']) for r in report['records']]}))
+
+if __name__=='__main__':main()
