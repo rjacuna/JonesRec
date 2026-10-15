@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "knot": "8_11",
+  "family": "8_11-packed-slides-a646aa31fbc8e0cd9b6b01c5e997c5d30cc61cc165467ddd73d3cdecf0e050e1",
+  "slides": 52,
+  "relations": 26,
+  "rank": 14,
+  "maximum_relation_degree": 39,
+  "kernel": "packed-polynomial-sharing",
+  "standalone_packed_updates": 3738502862,
+  "standalone_template_updates": 966210984,
+  "final_scalar_updates": 886134,
+  "verified_reused_prefixes": 18,
+  "source_equivalence_proofs": 2,
+  "benchmark": {
+    "case": "8_11 left slide core power 2",
+    "repetitions": 3,
+    "background_family_workers_running": true,
+    "medians": {
+      "scalar": {
+        "seconds": 53.16329750002478,
+        "peak_rss_bytes": 1322549248
+      },
+      "packed": {
+        "seconds": 29.271858249994693,
+        "peak_rss_bytes": 458866688
+      }
+    },
+    "time_reduction_fraction": 0.4493972415841766,
+    "memory_reduction_fraction": 0.6530437798865241,
+    "all_polynomial_hashes_equal": true,
+    "packed_sources_sha256": "5b1f910c29e14859a1c1b862d3e12a6232a474db057066417a88ca5d20af3350"
+  },
+  "archived_stores": 42,
+  "archived_original_bytes": 65666076672,
+  "archive_bytes": 13939828315,
+  "U_V_matrices_computed": false,
+  "annihilation_started": false,
+  "global_minimum_proved": false
+}

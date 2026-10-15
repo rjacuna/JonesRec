@@ -1,0 +1,984 @@
+{
+  "family": "8_11-packed-slides-a646aa31fbc8e0cd9b6b01c5e997c5d30cc61cc165467ddd73d3cdecf0e050e1",
+  "files": {
+    "research/preparation_811_20261015/README.md": {
+      "bytes": 13887,
+      "sha256": "575879dcd46377889578307d096256e7dd5cc888c18c9b2750d649c62f56aac4"
+    },
+    "research/preparation_811_20261015/RESULTS.md": {
+      "bytes": 2645,
+      "sha256": "400ca506bc9319e0a1277151ce6b3e44fb924ee0c7c4ed16b0456ecba0fca0f7"
+    },
+    "research/preparation_811_20261015/archive_completed.py": {
+      "bytes": 1906,
+      "sha256": "350dc237ae3bf9d41c73c7c5565cce68dd6f717355d529b903a2caf9765ff957"
+    },
+    "research/preparation_811_20261015/archive_receipts.json": {
+      "bytes": 7835,
+      "sha256": "75b886d19320a377d7cf53d0b20b0e44fc350e6bac5dbb05cf36fb7cfa174158"
+    },
+    "research/preparation_811_20261015/archive_receipts_15_20.json": {
+      "bytes": 3239,
+      "sha256": "908c686a317ddb5d2e89a945b9709fef4ad7159f3ab4f099301a680261ec6c1e"
+    },
+    "research/preparation_811_20261015/archive_recovery_verification.json": {
+      "bytes": 503,
+      "sha256": "1f6aae0cf1eef154ac4a79e8ca49513f7eb2137cbfa2cd5c0308d977fd9188d4"
+    },
+    "research/preparation_811_20261015/benchmark.py": {
+      "bytes": 1798,
+      "sha256": "62117d2eb2633452a45d378bd2dc704ce5d2f30b003c490b7f91d6da144a6e29"
+    },
+    "research/preparation_811_20261015/benchmark_digits.py": {
+      "bytes": 1842,
+      "sha256": "d0e1bcdf2116f1b333f8a8e6c3e90ea3092090d3073bada3aa9202ee056ec39f"
+    },
+    "research/preparation_811_20261015/benchmark_left_2.json": {
+      "bytes": 1501,
+      "sha256": "ef0220b21efd8d5930ba9831fbe1f114c24c5160c451fb02763322543862bd36"
+    },
+    "research/preparation_811_20261015/benchmark_left_2_bitwise.json": {
+      "bytes": 1500,
+      "sha256": "af4ac61e174e8f2a7d3b1c9a76978da1b62b701855858e98caab6c949508a0f6"
+    },
+    "research/preparation_811_20261015/benchmark_left_2_bytes.json": {
+      "bytes": 1499,
+      "sha256": "5b5fcbb0b6fb7ef97da7882222e8327bbc85ee1d13a20f705e301f8c3505cbed"
+    },
+    "research/preparation_811_20261015/benchmark_native_step.py": {
+      "bytes": 1769,
+      "sha256": "dbb21e998b15a4f2a6b2c334484092b300c6172d93d9ffb6d1798ba7df7b9026"
+    },
+    "research/preparation_811_20261015/benchmark_summary.json": {
+      "bytes": 549,
+      "sha256": "35cb35e8517641549478feb7a34783d7b953b23c5150e6d1e36404bc35df6649"
+    },
+    "research/preparation_811_20261015/benchmark_summary_bytes.json": {
+      "bytes": 550,
+      "sha256": "f81f98ed21f08acc007d6b564ed12a793c37a77acb51b4d0ec8c8e9dbf0d7c61"
+    },
+    "research/preparation_811_20261015/bundle_verification.json": {
+      "bytes": 269,
+      "sha256": "478788bdbb06493fc93abf3ca9985dc6e4aa9d76f6c3f8ea396baab298fee256"
+    },
+    "research/preparation_811_20261015/byte_decoder_equivalence.json": {
+      "bytes": 38190,
+      "sha256": "274523892f641d144d425b554dcea22158f6e9f3d72fc11911d4180ecd647579"
+    },
+    "research/preparation_811_20261015/byte_decoder_migration.json": {
+      "bytes": 7618,
+      "sha256": "cba24a1cbdbb20334f2d3ab505dee10f1763bd12a3eab2be31c02621c5fa7e25"
+    },
+    "research/preparation_811_20261015/checkpoint_archives.py": {
+      "bytes": 4331,
+      "sha256": "97941c413e13d6248da41a4bed5598dcb2cb45131dbb344d745e1dd8b36bf0ce"
+    },
+    "research/preparation_811_20261015/compatible_migration_witness.log": {
+      "bytes": 61,
+      "sha256": "e177b3a0ec9214ced3d0266d9d9326b43979c8e546d341f7fc5a6267372036bd"
+    },
+    "research/preparation_811_20261015/conversion_verification.json": {
+      "bytes": 204,
+      "sha256": "682c06f881de8af3933959e7562146a8b9716fd59b2e8624bc334b6762a17ed5"
+    },
+    "research/preparation_811_20261015/conversion_verification_current.json": {
+      "bytes": 204,
+      "sha256": "0cfc60b8d52c8dfdb6a088a0f329857b027ea1d55915b2a1074e1c9cda5fc495"
+    },
+    "research/preparation_811_20261015/counter_verification.json": {
+      "bytes": 2980,
+      "sha256": "8b57ad78646d2ea71879ba68c79f7773d52ec457e063137a7726fe8dca221910"
+    },
+    "research/preparation_811_20261015/decoder_equivalence.json": {
+      "bytes": 38010,
+      "sha256": "39d21743a136199bd77cfc96241707ab95c4772e6fc9d3f6247381cb26935a8d"
+    },
+    "research/preparation_811_20261015/decoder_migration.json": {
+      "bytes": 7478,
+      "sha256": "9ae401399edb1494337f4aba392c3f75da1b2d4ed8676c45d9b561f235a25dd0"
+    },
+    "research/preparation_811_20261015/digits_benchmark_reference.json": {
+      "bytes": 181,
+      "sha256": "822d4db560fd4331988d66e70b1396e42ee9ea770a936ca70e6fe48d6fd84d38"
+    },
+    "research/preparation_811_20261015/expanded_counter.py": {
+      "bytes": 2061,
+      "sha256": "fef1a40da33cfb62019ac02ac90bc7fd3d42036e9e41225b2637fb8d9cb1329b"
+    },
+    "research/preparation_811_20261015/extend_migration_witness.py": {
+      "bytes": 2259,
+      "sha256": "84e848966caa247dcb9c93dbf0b2200a05029323774268dcbad870b920a5a3a9"
+    },
+    "research/preparation_811_20261015/finalize.py": {
+      "bytes": 1994,
+      "sha256": "80aed05c941f6ed9cb1f2edbb8d65fc763feaac2c0b6fdae7bd5a7052cbde6ba"
+    },
+    "research/preparation_811_20261015/matrix_inputs.py": {
+      "bytes": 4796,
+      "sha256": "b5af06c06d0c1cc4f6a3cb2a2ef3878c923c6d88ef148b8cae104e8909b37c88"
+    },
+    "research/preparation_811_20261015/migrate_bit_decoder.py": {
+      "bytes": 6311,
+      "sha256": "669d0ba60886a747a409b60700c29825802ef252467ee3dc3829fe864b1b3b41"
+    },
+    "research/preparation_811_20261015/migrate_byte_decoder.py": {
+      "bytes": 6540,
+      "sha256": "13945e76cf6ef132da9cdb22a31b885a4eb7342578a600c9cfbae6082d9c0335"
+    },
+    "research/preparation_811_20261015/migration_verification.json": {
+      "bytes": 42112,
+      "sha256": "ee85356ebba5f472c70bb7777c6bb91777b76ec1e039542e9021ff2c3c47db44"
+    },
+    "research/preparation_811_20261015/migration_witness.log": {
+      "bytes": 61,
+      "sha256": "e7f810c861f58d8842fba827a6943fe80f7d888226bd9a65beed31f4bf697272"
+    },
+    "research/preparation_811_20261015/native_step.pyx": {
+      "bytes": 620,
+      "sha256": "3ff1994529e4170a991ac9e0416a10987fc00a98d4e274e563d1ac148a7f0c57"
+    },
+    "research/preparation_811_20261015/native_step_benchmark.json": {
+      "bytes": 504,
+      "sha256": "d27cce0c82af4f3ade6285766ad8ad370a21fb8bdd22e84d53caa43da7b3105d"
+    },
+    "research/preparation_811_20261015/prefix_census.json": {
+      "bytes": 3606,
+      "sha256": "ae704cf2f94dfbb17418a26690e788c21ab3ca339405a4bca9454a36633b3bda"
+    },
+    "research/preparation_811_20261015/prefix_census.py": {
+      "bytes": 1627,
+      "sha256": "811587f7411c124e59aa840280130076be67de0f6b0101caca11b69d268daecf"
+    },
+    "research/preparation_811_20261015/prefix_verification.json": {
+      "bytes": 5815,
+      "sha256": "73b02c27e373c2a6c66328e0b8e2428fc8f3950d85cec81ff4f45e096f83cd31"
+    },
+    "research/preparation_811_20261015/progress.py": {
+      "bytes": 2280,
+      "sha256": "fa3c37e8f2a11fe2e877ee93b1aa2876e519f49142f80f3b72781ae1a5c055ff"
+    },
+    "research/preparation_811_20261015/recovery_verification.json": {
+      "bytes": 348,
+      "sha256": "51457af513242cfb0448845a98c7108fa9193a590c5c4578010620c5eb4a2252"
+    },
+    "research/preparation_811_20261015/results.json.gz": {
+      "bytes": 4138340,
+      "sha256": "e656440bcabb48c3f48b7a1b3639063f0244e964e179677c6a4116169661e8c5"
+    },
+    "research/preparation_811_20261015/reuse_prefixes.py": {
+      "bytes": 6708,
+      "sha256": "e4133341ec5ab72b608a65139fca733b6a291484a60f8b6dab5de247ab67261f"
+    },
+    "research/preparation_811_20261015/row_verification.json": {
+      "bytes": 17304,
+      "sha256": "53a847afaefdc75d3c263ed68e21011c2399a63bcc6150d16fd17039415f3338"
+    },
+    "research/preparation_811_20261015/run.py": {
+      "bytes": 3409,
+      "sha256": "cfec4b0e1c6f4930c01e5caf219af708ce457bb3a7f23f2dcace0bc48ebd7ab7"
+    },
+    "research/preparation_811_20261015/run_packed.py": {
+      "bytes": 4442,
+      "sha256": "36c949b21f48e6e9e1f3e16544b6c42cea09a46e032f23697c330ed039307d26"
+    },
+    "research/preparation_811_20261015/source_snapshot.json.gz": {
+      "bytes": 299003,
+      "sha256": "9e8a08202fb2619e7243654edbcb294a8f70cbe74f8f00ebad91ae7b354ab1a4"
+    },
+    "research/preparation_811_20261015/status.py": {
+      "bytes": 3501,
+      "sha256": "faef8fb96c8783db1ea5ebaa450a5fa8f3525227b9f0c9a9fedc0fef050ec8a3"
+    },
+    "research/preparation_811_20261015/summarize.py": {
+      "bytes": 5327,
+      "sha256": "f04a8d74678360d4abf8270ed53509857825b51a9ea4c14e7166c765f9e9c938"
+    },
+    "research/preparation_811_20261015/summary.json": {
+      "bytes": 1255,
+      "sha256": "b53171b1ad4a1ccb440b63411264f71da3da917de831dcd57840032e82b5c2c9"
+    },
+    "research/preparation_811_20261015/test_checkpoint_archives.py": {
+      "bytes": 2481,
+      "sha256": "038aa9c97f7f617d7b485f35c64ae1fc3f62c0010ea0759086e6665477106438"
+    },
+    "research/preparation_811_20261015/test_status_export.py": {
+      "bytes": 975,
+      "sha256": "37e8bff384bb5a69fd92f184949e79d55e8e2cbdd32910b53d54e0142acf38be"
+    },
+    "research/preparation_811_20261015/verify_bundle.py": {
+      "bytes": 664,
+      "sha256": "6e67aa2787a6252a4f27e7fccc4bbd6fef4fb90cfae37cfdae47a736fa76835e"
+    },
+    "research/preparation_811_20261015/verify_conversion.py": {
+      "bytes": 1215,
+      "sha256": "f0ff0fdd92d90fc1a5bdffe690ba13e141b5067f652592e9e8f822125f964aeb"
+    },
+    "research/preparation_811_20261015/verify_counter.py": {
+      "bytes": 1055,
+      "sha256": "0663c6dfaa458f0c856ff8bcf89fdf78e6b0e37afd569a8bd65a7ab8ad5c093b"
+    },
+    "research/preparation_811_20261015/verify_migration.py": {
+      "bytes": 3476,
+      "sha256": "4331498a7d3cd6f3e69bb32b3847b2c401c90bbd0c57fe80d683f68028ebd0e7"
+    },
+    "research/preparation_811_20261015/verify_recovery.py": {
+      "bytes": 1816,
+      "sha256": "9771989e8620789fbdfffc70c492783b5d976e0373373008c9f5cb56aa92f461"
+    },
+    "research/preparation_811_20261015/verify_reused_prefixes.py": {
+      "bytes": 2744,
+      "sha256": "528d23d05459d424a1e8e584bcdd5fa4e250f4263b3da2e8d4cfdd9875c10402"
+    },
+    "research/preparation_811_20261015/verify_rows.py": {
+      "bytes": 1525,
+      "sha256": "10ee94fd0fc30cae37979feb8bc666754e70f9314361e7828f72fc6f370fce0e"
+    },
+    "research/preparation_811_20261015/write_manifest.py": {
+      "bytes": 2326,
+      "sha256": "c4a8a8be5c8d05c7b37266d167de699e37ab5a2586f74fd79017655bdb318abc"
+    },
+    "twobridge/analyze_habiro_longitude.py": {
+      "bytes": 9234,
+      "sha256": "adeeda267bd336feff652296a607d4832c61291e411e2c0fd4f780a181b10079"
+    },
+    "twobridge/annihilation_checks.py": {
+      "bytes": 7565,
+      "sha256": "8e94d7c8516586c9aad5c0d7f4fdddd6e630c9705a5da5f375b1501eff0efc56"
+    },
+    "twobridge/annihilation_division_crt.py": {
+      "bytes": 5477,
+      "sha256": "f49292c995d376b64622a3a1e3367828442afff330c321afc4da96eab8655938"
+    },
+    "twobridge/annihilation_inputs.py": {
+      "bytes": 9270,
+      "sha256": "1b5d825390aeebadd4a7cec502cabcba5f27f6197269efa7fca0fb796f5696e5"
+    },
+    "twobridge/annihilation_orbit_crt.py": {
+      "bytes": 9628,
+      "sha256": "d1a64e309e1e56a7d352c9539fae642dab943496eedd72cbd6f8cb7830091534"
+    },
+    "twobridge/annihilation_orbit_descent.py": {
+      "bytes": 3958,
+      "sha256": "ca19f4b6d0df98f5e8ed3dc4d98da8f299fd9afbf68d05df9abb2a7a27b5c64d"
+    },
+    "twobridge/annihilation_saved_orbits.py": {
+      "bytes": 2476,
+      "sha256": "820a34277efdae6b358f0ae5732f7ec2bb011e59234c5b4298a8dc6bf2172bc0"
+    },
+    "twobridge/annihilation_trace.py": {
+      "bytes": 9445,
+      "sha256": "96ae140eb266bb97072bc061a7fd24eca17fd67ad3a9e8126afbe67dd8b8290b"
+    },
+    "twobridge/annihilation_witness_history.py": {
+      "bytes": 1191,
+      "sha256": "ee12ef92da1b3e7bffc41fdf04df94cac30f834c2b918a48ba95178f38ffe9f9"
+    },
+    "twobridge/automate_stored_annihilation.py": {
+      "bytes": 7278,
+      "sha256": "cbf5168a4bcfad9b4043cd5e3e95e93b593c01f7c5e09a0864b17c851c8ce557"
+    },
+    "twobridge/benchmark_disk_frontier.py": {
+      "bytes": 3473,
+      "sha256": "ed8cbbc3ef5c24401dec149dff21c662c3e71285a5d6ea26def1fd9731fbd1ec"
+    },
+    "twobridge/benchmark_parallel_52.py": {
+      "bytes": 3968,
+      "sha256": "9ed9ec6265d362986504ffe2f503e4bf406fc8123783438c501ca0d3c7e29a90"
+    },
+    "twobridge/benchmark_parallel_52_cold.py": {
+      "bytes": 4152,
+      "sha256": "f959be83305095c4789096dc804024ffa9ebe8864e43c745f13245d188b25f80"
+    },
+    "twobridge/benchmark_residual_vs_matrix.py": {
+      "bytes": 9535,
+      "sha256": "32f8c5c9c793203cd0a41a967799a614ffa5425ddf4ed05550ad30279315c84e"
+    },
+    "twobridge/benchmark_u_tree.py": {
+      "bytes": 4319,
+      "sha256": "2037a146ed1cc78f6cb91025cc05608d0f6fffb7ce5b97097e73588788087dd6"
+    },
+    "twobridge/benchmark_u_versions.py": {
+      "bytes": 5987,
+      "sha256": "7405945698d4b0a8b6db2306d21af28e364c19b7eb8ae1b4791de01e59e1bca8"
+    },
+    "twobridge/bracket_first_jet.py": {
+      "bytes": 2543,
+      "sha256": "535d99e94fb3ccac41716447c866c89c88e0e5ab31b72df02a90a20828fa51c7"
+    },
+    "twobridge/burden_block_search.py": {
+      "bytes": 3209,
+      "sha256": "6ef0a05c4a5e6b8343f5c8bec37ea2cda18b3476fd9070ae3710160719bdd9d4"
+    },
+    "twobridge/burden_minimize.py": {
+      "bytes": 10723,
+      "sha256": "c77cd4273fc7260969540613667becbc22a2515c469733573bbebd586a64b7a1"
+    },
+    "twobridge/burden_prefix.py": {
+      "bytes": 1905,
+      "sha256": "3bf73b441b7262d44dfe6ff93c3941ebd5319b66a4e9402dfa2b891bb37bd4dc"
+    },
+    "twobridge/certification_progress.py": {
+      "bytes": 4183,
+      "sha256": "ddd6452e730a71e4a1b906a1e9d51541865d26843f0b98bc2e997cbce1690368"
+    },
+    "twobridge/certify_stored_annihilation.py": {
+      "bytes": 14491,
+      "sha256": "8fd20fe77592915c5a014d2595b55d81a2f55d3e7bc2cb3fd355ef47fb5728df"
+    },
+    "twobridge/check_small_stored_H.py": {
+      "bytes": 3534,
+      "sha256": "dfcbcc0101035483ee9538fa1f9a50d596493516f8469ffcb2b34af5f989e41d"
+    },
+    "twobridge/cinquefoil_H_cyclic.py": {
+      "bytes": 6593,
+      "sha256": "1432f5f50dfdad03d0a6fd431055043dd16e14de50b41a334a151d29fd119586"
+    },
+    "twobridge/cinquefoil_H_green.py": {
+      "bytes": 9160,
+      "sha256": "d086a5bc757aa622f2ece65a3214f28340951a861dbf2c77e4479c50bf528872"
+    },
+    "twobridge/cinquefoil_c_trace_solution.py": {
+      "bytes": 8381,
+      "sha256": "079205a9b520be5a81e94e3da94dd669f13b4baf15076512b850f8522d4e759c"
+    },
+    "twobridge/cinquefoil_cyclic_bareiss.py": {
+      "bytes": 2778,
+      "sha256": "a34b6085db796d49d57603458f6aa77464dd521f7197c4decdccca4293f32af1"
+    },
+    "twobridge/coalesced_burden.py": {
+      "bytes": 2012,
+      "sha256": "93acbee739803f4d8b0fd9a292cbda8de6dcd8e1cba9bbc6e06daecc595575e2"
+    },
+    "twobridge/colored_relative.py": {
+      "bytes": 11662,
+      "sha256": "c17f45dfd76096f7cb5e15168b5ea9627d3b95a93e53a9bb3b681a124b36f3c3"
+    },
+    "twobridge/computation_resources.py": {
+      "bytes": 6521,
+      "sha256": "eee22cb796dbcf8780751129b6bae806e19a511be72a2d6e7df62d5816a93a35"
+    },
+    "twobridge/disk_frontier.py": {
+      "bytes": 13605,
+      "sha256": "aa824cfd8d52b95c2340bb42e43a9ea6f3c9e72a8c60c79fcf526aec32063437"
+    },
+    "twobridge/eight_eleven_crt_race.py": {
+      "bytes": 6850,
+      "sha256": "e9e4f94c34fdaa68b59f99925d2936398556fb975fa179fd51909d2aba3f7afc"
+    },
+    "twobridge/eight_eleven_symbolic_crt.py": {
+      "bytes": 12412,
+      "sha256": "d8226afac7ae5097e972c461ce1a9f57256c997f11dea6b3eeed54b37f592640"
+    },
+    "twobridge/eight_eleven_unboil.py": {
+      "bytes": 6967,
+      "sha256": "8e78ea6d7f2a0fd7877cc30d7afb45ed2d8aaa49628ce6f88d51853db6352f7b"
+    },
+    "twobridge/exact_relative_frontier.py": {
+      "bytes": 7259,
+      "sha256": "598c24b0678008f43285db942e8424fcfae70ee7f73e91eed4500305ebbc5d6c"
+    },
+    "twobridge/external_memory_watchdog.py": {
+      "bytes": 7848,
+      "sha256": "cad86cca4c65cc2bc44fdb513d22aca4f1014b4336d66d8da601829e3101a121"
+    },
+    "twobridge/figure_eight_c_certificate.py": {
+      "bytes": 7918,
+      "sha256": "f9734b661c5dc9994012433c0689a5fd1ac3fb90284b4c6c15723e3b3fc48fa4"
+    },
+    "twobridge/figure_eight_c_trace_solution.py": {
+      "bytes": 7930,
+      "sha256": "e194941ecfdb350b7ea3208c917366f1422bbe87ec86dfde0e35f5ae751b83ff"
+    },
+    "twobridge/figure_eight_formal_residual.py": {
+      "bytes": 7667,
+      "sha256": "95a256b6c487ba8a1187fe0c0ca7f40860c8935806b943d0f20a4618b522a25d"
+    },
+    "twobridge/figure_eight_fused_residual.py": {
+      "bytes": 8541,
+      "sha256": "59e6c7e8dd7bb9e95145492f77001998865da79339ae69946057c8cd44cdacef"
+    },
+    "twobridge/figure_eight_pipeline.py": {
+      "bytes": 8239,
+      "sha256": "5c881760ba8299c8ff5872e461a590fa3366be1a2ecb5ef47ddd92813d79617c"
+    },
+    "twobridge/figure_eight_unboil.py": {
+      "bytes": 8772,
+      "sha256": "5d6337ae1f79c9ba0f4bd498040613edf1a1768e467553aa6afba2168a8bbb34"
+    },
+    "twobridge/fusion_bilinear.py": {
+      "bytes": 752,
+      "sha256": "2feda465c4264a89277643cf55dbfa5a05d3952531124d5c31427fd66d2520c0"
+    },
+    "twobridge/fusion_block_loop.py": {
+      "bytes": 2705,
+      "sha256": "3dcb7c2e58ee42d16b5cd39695eb8aa1f78e6612b1d36dad57f11e0b716e8826"
+    },
+    "twobridge/fusion_tangle.py": {
+      "bytes": 7375,
+      "sha256": "00e684ddf08e6ca77f825da0939efb074958dbaa86a428781b1a45f155aaa53c"
+    },
+    "twobridge/geometry_certificate.py": {
+      "bytes": 2403,
+      "sha256": "350f9dcd59e9431fc7afa7c8b666c015369ee2e257a4fe3c7bac666fa4badac4"
+    },
+    "twobridge/graph_bracket.py": {
+      "bytes": 13516,
+      "sha256": "d5bcca62bcaedd06bacc07b036dbbe4061eb8a1acf322322ee11f1d71ac9fc35"
+    },
+    "twobridge/k811_longitude_first_jet.py": {
+      "bytes": 9368,
+      "sha256": "d9e75d8ceb982c81d1ed65020b930693bf230dd45b8eea5e505311b97882c0f6"
+    },
+    "twobridge/k811_quantum_slide.py": {
+      "bytes": 3759,
+      "sha256": "6e9adff72392b878c78450a0f8ee031db4ac5112597cf6852a8670047d7c2a0f"
+    },
+    "twobridge/kernel_pole_unboil.py": {
+      "bytes": 5112,
+      "sha256": "12808e9a709e7f253639fc5e39d7db6ea6572aed01b928606ad8e81a96112f17"
+    },
+    "twobridge/le_geometry.py": {
+      "bytes": 9860,
+      "sha256": "742b7e9daab1419b2d7d9ffae19442b39e4d043d7a2d54ebe98fcb8ba69ed149"
+    },
+    "twobridge/longitude_laurent_engine.py": {
+      "bytes": 7987,
+      "sha256": "559083ff60942e70cf71be2bb68d1333478333a0ca9a14a8822823ca7ebf6b62"
+    },
+    "twobridge/mixed_fusion_tree.py": {
+      "bytes": 3822,
+      "sha256": "939ff602f9ac37b6db557dc34973715554fc618069749eaaf259853b14e2ddcb"
+    },
+    "twobridge/newton_trace_intertwiner.py": {
+      "bytes": 15098,
+      "sha256": "f82770038c638d442fc59fff727d5a3afed06becd898f7fa8b3b6834edfca162"
+    },
+    "twobridge/ore_crt_division.py": {
+      "bytes": 6780,
+      "sha256": "4958c0ff3196f6473bf1aff403287cf61d1be2f7a1b24eea6ae59e72ee67c078"
+    },
+    "twobridge/packed_polynomial_burden.py": {
+      "bytes": 5302,
+      "sha256": "2e992af826e261fc26ce3b70e6f2c5baaf50110b852982d33eddb33f232f6507"
+    },
+    "twobridge/parallel_backend.py": {
+      "bytes": 7914,
+      "sha256": "8e5e988ccd6cef117d016c3b80a0331c16745cf466b60b1135b207b8b25029ab"
+    },
+    "twobridge/polygon_simplify.py": {
+      "bytes": 4178,
+      "sha256": "b0a23667e9eb7ed10150ddbdc3590126ea9726ed1f18b76567bdc26372321909"
+    },
+    "twobridge/prepare_packed.py": {
+      "bytes": 6320,
+      "sha256": "caaafe322a47db0feb065326594a21e91a2e54e38e161c8020b5075a692ec4bb"
+    },
+    "twobridge/prepare_shared.py": {
+      "bytes": 6063,
+      "sha256": "6e72f7e3adbd58fd234138b3ce5b97ad5db83614f5b466dce7795842e7fdf8f9"
+    },
+    "twobridge/profile_u_tree.py": {
+      "bytes": 1641,
+      "sha256": "d2d221f92b5d0f11cb7215cf84e4f2d5f7240567b8c2b4c9d9f30e2c2cd9d8b4"
+    },
+    "twobridge/punctured_fusion.py": {
+      "bytes": 10170,
+      "sha256": "6a40cec6892f83270523d3fc5b967b59861312526c74633dd5b1595d49fae15c"
+    },
+    "twobridge/quantum_longitude.py": {
+      "bytes": 6310,
+      "sha256": "3b18006cd624de02d20a74a6beae54cf31cdd03d3c232b4e7eca96fad6a66ffc"
+    },
+    "twobridge/regress_stored_annihilation.py": {
+      "bytes": 1986,
+      "sha256": "af58870dfdb6a4becba19f3ef3e68403d80eebf269607822162233e7401a0dfb"
+    },
+    "twobridge/relative_fusion.py": {
+      "bytes": 12779,
+      "sha256": "866534574436154d5c21dcf8b639aeedf89ff290a37ed16753afb8e925261e21"
+    },
+    "twobridge/run_six_three_parallel.py": {
+      "bytes": 3395,
+      "sha256": "fb76fc7c13a81ad5e8ff7db84a4600503f7bd2f13c1f2b6ae71659b84405ea30"
+    },
+    "twobridge/run_u_tree.py": {
+      "bytes": 4855,
+      "sha256": "e35e28703d396c99fd85e8b205c541dad9d8015cc2428df2bf07255aecda9b2e"
+    },
+    "twobridge/run_u_versioned.py": {
+      "bytes": 7802,
+      "sha256": "a9225bdf07574ae56191402924e1986bc4117d57b359dfea57010d18d9c40b84"
+    },
+    "twobridge/shared_polynomial_burden.py": {
+      "bytes": 2683,
+      "sha256": "7997fd337ff9ae53b7d593efbc1e3948f6d4abf1a81b409bd06adfae54c77d92"
+    },
+    "twobridge/six_three_V0_order.py": {
+      "bytes": 2664,
+      "sha256": "46ee8b82d948fde2ba48f8ad7324f26554e6b99514800248c27f4ff04ec448ac"
+    },
+    "twobridge/six_three_V_moments.py": {
+      "bytes": 6574,
+      "sha256": "327cf75988629e62281009bf5716ba84c55781b113655346aef8385dee6ae3fc"
+    },
+    "twobridge/six_three_bilinear_moments.py": {
+      "bytes": 4819,
+      "sha256": "bbebecd3d0fa0a6148574673b34d97b98fcc8415af4d8b6125534eadd58e20f1"
+    },
+    "twobridge/six_three_classical_green.py": {
+      "bytes": 4371,
+      "sha256": "c88f5c1d17a6d70770e7a0d94ed515f166c9635c5fdd3dbf37639cd5def443c5"
+    },
+    "twobridge/six_three_classical_intertwiner.py": {
+      "bytes": 4889,
+      "sha256": "793cf0b8aeabf3bb31be43477752e03704dbb0849667e8a9a72d6630f91243e5"
+    },
+    "twobridge/six_three_core_moments.py": {
+      "bytes": 5259,
+      "sha256": "59f17332c843b4966335396151527ee34922cc52591f4fab2c5dce4636c2f22c"
+    },
+    "twobridge/six_three_direct_classical_check.py": {
+      "bytes": 3263,
+      "sha256": "bd01138db1b184027f7ff047f57a82f44bbc476ad90e378d779be4bd4c7fe9ed"
+    },
+    "twobridge/six_three_direct_first_step.py": {
+      "bytes": 3189,
+      "sha256": "aeefcaa844aac614a9c4c0fa1984738c0bba276290be10aea52f83eb06b0ce7e"
+    },
+    "twobridge/six_three_direct_jet.py": {
+      "bytes": 5196,
+      "sha256": "dbd37b517dbfb9d4ef963d5f7e1a9d451679411bfecb3448fc50c44132d3902e"
+    },
+    "twobridge/six_three_direct_unboiled.py": {
+      "bytes": 7289,
+      "sha256": "5e1c40128a08bc77d6161c8c54536278c15e38ce4a69ec29880213e652d47927"
+    },
+    "twobridge/six_three_exact_V0.py": {
+      "bytes": 1755,
+      "sha256": "44d9c3f247f7a642e5116e89a7eff01926725b9444f1313f0c40b2b6e35017d7"
+    },
+    "twobridge/six_three_exact_direct.py": {
+      "bytes": 8458,
+      "sha256": "759af403420df1f1455c764decf44c830e88a675bc1178b47531081ada1bb38e"
+    },
+    "twobridge/six_three_fused_column.py": {
+      "bytes": 2517,
+      "sha256": "b9c6d8754f8d074b50adfd594d9c106a292c7fe1071c71e4f33e98398762ee7d"
+    },
+    "twobridge/six_three_fused_slide.py": {
+      "bytes": 7783,
+      "sha256": "4178b41aa86e41aac177829ff39662f3b82d902c6ccd889b51e346310dbcdea2"
+    },
+    "twobridge/six_three_green_first_jet.py": {
+      "bytes": 10400,
+      "sha256": "95f3da03028cc811de6ccb8e0515b03029b8e6fc9b59e801a851d3e42d0720bd"
+    },
+    "twobridge/six_three_green_pole_clear.py": {
+      "bytes": 6863,
+      "sha256": "a41c5a679301e32aae13b9cab4a18fad70c6ca2a5d06e2164be22ba3215f4bd7"
+    },
+    "twobridge/six_three_modular_complete_trace.py": {
+      "bytes": 5488,
+      "sha256": "27ab8869021106a0215dcd720f14959dd86ec3628bf1f4e6224d598d59979706"
+    },
+    "twobridge/six_three_modular_green.py": {
+      "bytes": 7684,
+      "sha256": "b79c626f3ec894cfd994fd97a1a457f64cbb72b005f7396320e99bc734abb7b3"
+    },
+    "twobridge/six_three_modular_moments.py": {
+      "bytes": 5763,
+      "sha256": "7e4f0ac5f0a00a0640195cc0d8dbc0d0b54ab7bff1afe5aa98ec0f5361608ee7"
+    },
+    "twobridge/six_three_modular_newton.py": {
+      "bytes": 6046,
+      "sha256": "bbcc47a1ed6bab650e5de825d57fdd17262dd5104b263aad7f92bbf5b1b645d0"
+    },
+    "twobridge/six_three_modular_prefix_check.py": {
+      "bytes": 1969,
+      "sha256": "29fe567fe3aa6974ac29d3eaced4aa3a3ef34537142439204cc90fdc9815bdfc"
+    },
+    "twobridge/six_three_modular_slides.py": {
+      "bytes": 8194,
+      "sha256": "461abedd5b0ce29183f423b99b6a0a82c43377d167a3a793ae8326119532edb3"
+    },
+    "twobridge/six_three_modular_trace.py": {
+      "bytes": 5338,
+      "sha256": "e134097cd2ffe0a9114c75ec703cfe856627c835e624f1ad6942dc8f55358127"
+    },
+    "twobridge/six_three_morse_search.py": {
+      "bytes": 4324,
+      "sha256": "c429c461be72f559312f9bdc4357a4903615d5c533e93a4c4872edb3a50cd403"
+    },
+    "twobridge/six_three_partial_geometry.py": {
+      "bytes": 3548,
+      "sha256": "015793035be4bd7dec9a6dc6346e07eb01cbd0e097f5aed15bfab0b2a0d5b441"
+    },
+    "twobridge/six_three_trace_inputs.py": {
+      "bytes": 6402,
+      "sha256": "12cbb70de4b1194f12f220a74582d9b9f6d68af7c863b78e083a070fb6ba7315"
+    },
+    "twobridge/six_three_unboil.py": {
+      "bytes": 12370,
+      "sha256": "a3bce96487bf924d38ad8aad5cb131f1937dc532bdc9375d6d071dc8b45831ae"
+    },
+    "twobridge/six_three_unboiling_candidate.py": {
+      "bytes": 3022,
+      "sha256": "84ac1b82eb7352c60cdba000835f7b98c503275f22249d1ee30e5b88ad667816"
+    },
+    "twobridge/skein2disk.py": {
+      "bytes": 14139,
+      "sha256": "34b548f35c25aa915af28a228bf02454deece49852b6ef652c16dabf2b1f4c3f"
+    },
+    "twobridge/skein_checkpoints.py": {
+      "bytes": 8870,
+      "sha256": "c77b77e734812890d403c967bbdf3e4ea2ec0965ac8393f0ee8cdf74b923df0a"
+    },
+    "twobridge/skein_store.py": {
+      "bytes": 12476,
+      "sha256": "8b54fde35716e76dcdcd88f99c87ab51a9f6cf59d058b078ccad1fb08aaec6ab"
+    },
+    "twobridge/slide_geometry.py": {
+      "bytes": 2896,
+      "sha256": "a7671b2083a3df012278d384eb6e052ae00e1d1d3e9a008189464c267cd1bc0a"
+    },
+    "twobridge/structural_burden.py": {
+      "bytes": 19945,
+      "sha256": "04960871a57f21dd303e8dd49e8247f2d0cb775ad486af6379f9235a426a10c1"
+    },
+    "twobridge/structural_envelope.py": {
+      "bytes": 5341,
+      "sha256": "c3889608d4a1c4443828913b84798f57fbace0c1b15580f8f92c7f226c2a7df2"
+    },
+    "twobridge/supervise_longitude.py": {
+      "bytes": 9993,
+      "sha256": "cd63a7d3fd947696044f583621e58678012379f4e02a3b99ffa10c8d34924251"
+    },
+    "twobridge/symbolic_prime_fusion.py": {
+      "bytes": 2952,
+      "sha256": "613a1ff3bf1bf7cdb9b7578b73b6c4dbf16265f674e40dc3f45bb08cbc9630f5"
+    },
+    "twobridge/test_annihilation_audit_fixes.py": {
+      "bytes": 7790,
+      "sha256": "313985206e348761d836c4065a287f01bbf7e83c051f5682a7b46f560da8fa13"
+    },
+    "twobridge/test_annihilation_cohort_driver.py": {
+      "bytes": 3454,
+      "sha256": "1d9cd1333c91599727c3c490acc27ccf525891f59fbc7ac5f3b6ce0d7a8ffb08"
+    },
+    "twobridge/test_annihilation_orbit_crt.py": {
+      "bytes": 3202,
+      "sha256": "752b793b82d5e3d2214696c824927623ed3a14aa55322957fb88e3b7ce99c685"
+    },
+    "twobridge/test_annihilation_trace.py": {
+      "bytes": 2204,
+      "sha256": "93d0b64cf76cf65216fddb3be05e4460f52a1b9c298e238ca4f770898e9de271"
+    },
+    "twobridge/test_automatic_annihilation_crt.py": {
+      "bytes": 2515,
+      "sha256": "0d989777c7a92c7dd6c371a6e08621339f69c45872ac2abddb9ff565649b9a0f"
+    },
+    "twobridge/test_bracket_first_jet.py": {
+      "bytes": 1014,
+      "sha256": "cec7b28946249ca36bbf44928894d1f96974b78534355f0a206e532002a23117"
+    },
+    "twobridge/test_certification_progress.py": {
+      "bytes": 1556,
+      "sha256": "4105b19f5d20f0df794d316127a231446286e75c283c79836492f2936606062a"
+    },
+    "twobridge/test_colored_relative.py": {
+      "bytes": 3859,
+      "sha256": "24a448d6e5d3b8261487e376a418a32972a917260ddcaa36ea1c2cc247e2d27d"
+    },
+    "twobridge/test_computation_resources.py": {
+      "bytes": 2756,
+      "sha256": "1fbdfc6a45f2c1969ad9cb5851329567e4317c5c2a44cc6581996da2dc113135"
+    },
+    "twobridge/test_disk_frontier.py": {
+      "bytes": 6110,
+      "sha256": "d788eae8754e032f03f0eae7dc5f7d3f7a4525ff6a0ba7dd30565ce0eee57f7b"
+    },
+    "twobridge/test_disk_laurent.py": {
+      "bytes": 4339,
+      "sha256": "158462ed8c912a7ab777cdc1f614460b07a932a5a97fc5891461c0ba2d9cdf30"
+    },
+    "twobridge/test_eight_eleven_crt_stream.py": {
+      "bytes": 2369,
+      "sha256": "22996adf7a411724c7f3ab3f30c3885e56ec32ad87a2538b0ee1da65e8772586"
+    },
+    "twobridge/test_exact_relative_frontier.py": {
+      "bytes": 4940,
+      "sha256": "56bf7ac7d01825f6ddd98e1644331dcd8e6cd2ace0daed5f794b8bd72fdd0b1c"
+    },
+    "twobridge/test_external_memory_watchdog.py": {
+      "bytes": 9719,
+      "sha256": "4a3f88841acb3526f65817159bd515e7f71ebffa61899a34d0fb07bcdf75fff9"
+    },
+    "twobridge/test_figure_eight_c_trace_solution.py": {
+      "bytes": 1128,
+      "sha256": "f2810b1bd95f4f058d19767d0b40917a8c58bbf904f0db7f5b7e42b5ab4892c4"
+    },
+    "twobridge/test_figure_eight_pipeline.py": {
+      "bytes": 2921,
+      "sha256": "fa4f88eb6328ed40609de7cc979327edfa0eb4b8f909f33bdb1f2339591b66bb"
+    },
+    "twobridge/test_figure_eight_unboil.py": {
+      "bytes": 1745,
+      "sha256": "9054df044cce20f1d146471a54f46c8961861b10f5584fd02cc43b1f52fc558a"
+    },
+    "twobridge/test_fusion_bilinear.py": {
+      "bytes": 1598,
+      "sha256": "ec05df2f66d247a4f65c2722abd1bec4a6a23512c54712155ef04345f98d2f07"
+    },
+    "twobridge/test_fusion_block_loop.py": {
+      "bytes": 1578,
+      "sha256": "a901be60e268a1c7c8fd682c471ea4b5b653491817ec56a552d2bad944f7927a"
+    },
+    "twobridge/test_graph_bracket.py": {
+      "bytes": 2046,
+      "sha256": "193b749796d3fd543ad60d4bdacf78577529de5b821e2a5e25a9337136eaa6d9"
+    },
+    "twobridge/test_h_leading_regularity.py": {
+      "bytes": 3271,
+      "sha256": "ae54f79f5f56cc77b08127860c2c0fdd87810a461a7940d367e9e1e70f5c00a9"
+    },
+    "twobridge/test_kernel_pole_unboil.py": {
+      "bytes": 1747,
+      "sha256": "2d1fd8aa257d11cfa8835ace092450eeb07af0dda8c8d55ec265448adae07249"
+    },
+    "twobridge/test_mixed_fusion_tree.py": {
+      "bytes": 2851,
+      "sha256": "81cb40024e3906db4bb88390241b17683078f197b10a91dbb947ca34c533875b"
+    },
+    "twobridge/test_modular_green.py": {
+      "bytes": 2026,
+      "sha256": "503768b3ffb3698e8c1644ce70e06ada2aead2af0b208e828174648b9a7bfc39"
+    },
+    "twobridge/test_modular_green_fixed_h.py": {
+      "bytes": 1049,
+      "sha256": "9a9964e0e61b973b4305c2626f30d1c981bf70b793ba077150fb90806644e80a"
+    },
+    "twobridge/test_modular_newton_boundaries.py": {
+      "bytes": 1738,
+      "sha256": "88e8f6af78ac4ac924b375c3902283fde882995767906273403179c967522770"
+    },
+    "twobridge/test_modular_slides.py": {
+      "bytes": 1586,
+      "sha256": "9863987de8e922057971ff9a8948562aad8d0747375855f405870e3aa25a16d8"
+    },
+    "twobridge/test_modular_trace_coordinates.py": {
+      "bytes": 1139,
+      "sha256": "c6abe293400cd342abb623dfe8c622fcbf55ab63a838be18f48df583f36d9878"
+    },
+    "twobridge/test_newton_initial_constraints.py": {
+      "bytes": 1974,
+      "sha256": "e758ea2bc4be433ad0b762ff53a1ebb657bfe033e3c16a5ddd002c62a0c0fa1e"
+    },
+    "twobridge/test_orbit_nonzero_sparse.py": {
+      "bytes": 1756,
+      "sha256": "26c5bc7e1226a8ece0d10aa45bb7f564427faa288ee61905a32a1e8191003aa0"
+    },
+    "twobridge/test_ore_crt_division.py": {
+      "bytes": 3093,
+      "sha256": "c19d102cbead52765adaa49ff15c50325ca0136946dbb08537ac69e83785c73b"
+    },
+    "twobridge/test_packed_preparation.py": {
+      "bytes": 3366,
+      "sha256": "5c2425d437508c630e4bc92ff61e516648a8a7d7263b594c1124b26cec5412cb"
+    },
+    "twobridge/test_parallel_63.py": {
+      "bytes": 10678,
+      "sha256": "d6c946c9a72903e16df46991078c828ddc3345231764c5041baed0e3000b5024"
+    },
+    "twobridge/test_parallel_backend.py": {
+      "bytes": 8640,
+      "sha256": "0e9f1b80b1e1eea8b9e00c73a8e9130f404b6b95a62babeca5f0c747244b69f3"
+    },
+    "twobridge/test_parallel_exact.py": {
+      "bytes": 2553,
+      "sha256": "051dc130c2ad1a10b4923965a95196caa468d6de29f0334df5eff46442d82556"
+    },
+    "twobridge/test_prepare_shared.py": {
+      "bytes": 2679,
+      "sha256": "7297ed02d1a5a9245f2ef7abf1346393bad6b78655e997f405b3306dd2fa621f"
+    },
+    "twobridge/test_punctured_fusion.py": {
+      "bytes": 2494,
+      "sha256": "3e59f634c7fea54e52db818e36a9a8b8faefbc4c48b621de3aee40f50f4a4701"
+    },
+    "twobridge/test_quantum_longitude.py": {
+      "bytes": 3035,
+      "sha256": "1ac6cb9e7b814b3a178dbab8e1b867d8f99c3f79fd3008bad3e1792a957af982"
+    },
+    "twobridge/test_relative_fusion.py": {
+      "bytes": 3923,
+      "sha256": "1f2cd1f84f05dbdd6513e347c87968517b90b1cf1290f80633481cddd65239fd"
+    },
+    "twobridge/test_relative_fusion_guard.py": {
+      "bytes": 898,
+      "sha256": "1e30ee813d69c065fca7b3a00f6fba6c6e623d834ca884098e1592b52bfd3194"
+    },
+    "twobridge/test_six_three_V_prefix.py": {
+      "bytes": 1392,
+      "sha256": "9d190556ca3ee5050c47e7dfc2e9a355897ad124727dada210e1c35e6c42c2cf"
+    },
+    "twobridge/test_six_three_direct_horner.py": {
+      "bytes": 1541,
+      "sha256": "60fa094babc665b6437fc2cc8ae3191f36409f0af1c17c704c51535add3a1278"
+    },
+    "twobridge/test_six_three_green_first_jet.py": {
+      "bytes": 2679,
+      "sha256": "11ba8aea4d6cde18f1ff656aa67aa7efe83522138f7ab9f75dd43327e3e6a128"
+    },
+    "twobridge/test_six_three_green_pole_clear.py": {
+      "bytes": 1877,
+      "sha256": "a2f9d2578b57cd16c7504c16017530b8977dbe10c50d72f8e58f67fd8716cfff"
+    },
+    "twobridge/test_six_three_unboil.py": {
+      "bytes": 2539,
+      "sha256": "0856b2ab8ac378e5492172182d1714fbb04e20e0aadc236c915874387b2924dc"
+    },
+    "twobridge/test_skein_checkpoints.py": {
+      "bytes": 4687,
+      "sha256": "147d81cae1d66eaee260af6521b05a639942c3798d9998b1b2c1436c030f7630"
+    },
+    "twobridge/test_skein_store.py": {
+      "bytes": 3210,
+      "sha256": "66fd02ab6b0b2f2d83db8d98c7d4cbb055df96ccafa092a5759e0e13408626ce"
+    },
+    "twobridge/test_stored_annihilation_fresh.py": {
+      "bytes": 3610,
+      "sha256": "8d5bf4fe44926c9180c59de943efd8b112e01a09b69d2b09dafe426c7763e7b3"
+    },
+    "twobridge/test_stored_annihilation_replay.py": {
+      "bytes": 1552,
+      "sha256": "7583f7b3c478b1c89ace3b869d5306de125f74f2b82be25795d7833f6f822765"
+    },
+    "twobridge/test_stored_annihilation_revision_pin.py": {
+      "bytes": 3765,
+      "sha256": "623cf3f635a857efee796b3e1d3be04a1c8ec5a8daf46d52043d15ce1e5aa6ad"
+    },
+    "twobridge/test_symbolic_prime_fusion.py": {
+      "bytes": 1954,
+      "sha256": "75278f5ff757731fab006828c9e28612f7827f11d38adedb5d94d769b5318e00"
+    },
+    "twobridge/test_trefoil_pipeline.py": {
+      "bytes": 3389,
+      "sha256": "325a3d844be0478d698636aeca186664047eca2ec3b13774cf5097ff42a7d026"
+    },
+    "twobridge/test_twist52_c_trace_solution.py": {
+      "bytes": 1898,
+      "sha256": "606ae4dafb9a51e09b749ea48bb4a84e315d8f201b949e5a45f08b651ff4e4a3"
+    },
+    "twobridge/test_twist52_pipeline.py": {
+      "bytes": 2711,
+      "sha256": "e322d8617eea471f5d3222339891c996d5cfbab7ee88cc9d3fd266d17ad7045e"
+    },
+    "twobridge/test_twist52_unboil.py": {
+      "bytes": 2177,
+      "sha256": "31e57e06cb95e56152cbf5f83dc6b284d12bf0dfc7ab05dbf91c5ffbc96f360f"
+    },
+    "twobridge/test_u_checkpoint_sqlite_limit.py": {
+      "bytes": 1935,
+      "sha256": "1a75114f219863294ff89962a2d3b735f8809a9bf8787aa4e3b62be7892a34e0"
+    },
+    "twobridge/test_u_optimization.py": {
+      "bytes": 4525,
+      "sha256": "b92ac8f95fa66d71087761f27d636d931c8f2026c1bdd32ea15a7ef3417a1dbd"
+    },
+    "twobridge/test_u_trace_adapter.py": {
+      "bytes": 1273,
+      "sha256": "f73ad72d19aab172d3c9e95d7b40d02dfa0cf23c34e738a0077e51b07a878d41"
+    },
+    "twobridge/test_u_tree.py": {
+      "bytes": 2122,
+      "sha256": "642f17634b6c428e5eaec9ef707237a300b4e62a66845697bc8922cf38733202"
+    },
+    "twobridge/test_unbounded_resume.py": {
+      "bytes": 2823,
+      "sha256": "25ec5cc777893b01b409efacd21b8b7ae1a3363c8f0e1f9d2128522838b99c00"
+    },
+    "twobridge/test_verify_modular_green.py": {
+      "bytes": 941,
+      "sha256": "f6a44a498076b6cdd4defa520c5f86de90d37aef48f2a83e215fadecc62f7348"
+    },
+    "twobridge/test_watchdog_laurent.py": {
+      "bytes": 3026,
+      "sha256": "c9a26a4dc54675edcb966a1ce4bf319dca02b4df76d34701bdd5361e6a145f89"
+    },
+    "twobridge/tree_burden.py": {
+      "bytes": 2571,
+      "sha256": "1075c7dfe82289f0a43e78a6103af6deca431156679d59cf24303085aade7bd4"
+    },
+    "twobridge/trefoil_obstruction.py": {
+      "bytes": 4304,
+      "sha256": "7e29b042a82d40b8626bd64d4cd720bc79e0c3e8d770d4ef1ca8d99814d0b9bd"
+    },
+    "twobridge/trefoil_pipeline.py": {
+      "bytes": 14306,
+      "sha256": "ad980424a4eff2728e785c566464c6c5bd8c0054568eb9dd49d08d61f859cac6"
+    },
+    "twobridge/twist52_c_trace_solution.py": {
+      "bytes": 9714,
+      "sha256": "06397fa9977b13b154586b273c7a2d23d30f98ecd9669bbfaccf6f3b40e19a6b"
+    },
+    "twobridge/twist52_pipeline.py": {
+      "bytes": 9279,
+      "sha256": "7779910c26bec172418f500056e731caaa4b5b4111672ee5e2a9272af1b8663c"
+    },
+    "twobridge/twist52_unboil.py": {
+      "bytes": 11424,
+      "sha256": "07e6958a75ae994d1f53d93091dd7c03dc4f80feac4e04e1e9ecdc135c3f45ff"
+    },
+    "twobridge/u_dual_cuts.py": {
+      "bytes": 6851,
+      "sha256": "684b14cc0606c15fea3e4e1c910c7d2984401400adcdf9ac2f484c8441b79ec5"
+    },
+    "twobridge/u_laurent_crt.py": {
+      "bytes": 3205,
+      "sha256": "61796b0a4c33c01b54b8a374b52803f555b87494abaca1acf8012ad2e1dea7db"
+    },
+    "twobridge/u_laurent_engine.py": {
+      "bytes": 11744,
+      "sha256": "f19cd70a9b657ccb4736a1d0504cab6fccb52e889936bff837976e675d4d4699"
+    },
+    "twobridge/u_moment_engine.py": {
+      "bytes": 9618,
+      "sha256": "7f35edb8c52298274ba601a19969ef21ba2c02d4d572e4a90b51af8f53daf893"
+    },
+    "twobridge/u_optimized_pipeline.py": {
+      "bytes": 7392,
+      "sha256": "62e541c7670bcfa0c5a0de17fcaeb1a0369d2a4a025b6767cddf5872c7b44f0a"
+    },
+    "twobridge/u_resume.py": {
+      "bytes": 2275,
+      "sha256": "6b730aecdfbac0315301fe5db35b27233f372f0cdf2a60eb51663132feefdd04"
+    },
+    "twobridge/u_support.py": {
+      "bytes": 7184,
+      "sha256": "1a3b106d6eaab1de79ad98dec33eb68e684e700c635e8259634a7c3dc735ca4b"
+    },
+    "twobridge/u_tree_engine.py": {
+      "bytes": 12681,
+      "sha256": "b9d597cd8d7e708566465459ef43e5d2d4ea42194168192411e8b61b94b3c23f"
+    },
+    "twobridge/verify_cinquefoil_H_cyclic.py": {
+      "bytes": 3847,
+      "sha256": "9d45c7b503e633a9d366447f2d5124f3ff4632709181bff31d2b1443cdcd7e3d"
+    },
+    "twobridge/verify_modular_green.py": {
+      "bytes": 3054,
+      "sha256": "c286f6b3a74c2546f115fc778b2554b6979e2651f3e044a0903a783c28e40b9f"
+    },
+    "twobridge/verify_six_three_direct.py": {
+      "bytes": 3836,
+      "sha256": "5d088fb861029bdbe90fbcce3c77093788a8d95611ef0ae0ffe864ae59e22833"
+    },
+    "twobridge/verify_stored_annihilation.py": {
+      "bytes": 5122,
+      "sha256": "1f8f050d6530ba5056f069d26e2079ce38ee9d6b826c682ecbf4e70a3f329af7"
+    }
+  },
+  "schema": "audited-preparation-manifest-v1",
+  "slides": 52,
+  "source_sha256": "5b1f910c29e14859a1c1b862d3e12a6232a474db057066417a88ca5d20af3350"
+}
