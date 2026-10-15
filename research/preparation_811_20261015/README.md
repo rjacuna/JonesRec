@@ -40,11 +40,13 @@ The tests compare all 20 previously certified 5_2 polynomials and shared operati
 The default `prepare_shared.evaluate` now selects packed polynomial sharing. Pass `kernel='scalar'` to retain the coefficient-by-coefficient shared evaluator. The original `run.py` explicitly uses that scalar kernel; the complete parallel run is:
 
 ```sh
-/usr/local/bin/sage -python research/preparation_811_20261015/run_packed.py --workers 4
+/usr/local/bin/sage -python research/preparation_811_20261015/run_packed.py --workers 2
 /usr/local/bin/sage -python research/preparation_811_20261015/status.py
 ```
 
 Each slide has its own immutable store under `out/preparation_811_packed`. The family store contains completed results and links to those checkpoint stores. Rerunning reuses completed slides and resumes unfinished ones. The input manifest always lists all 52 slides. Worker stores are independent, and the parent alone publishes family completion.
+
+The runner defaults to two workers because large frontiers require several GB per process. Increase `--workers` only when memory permits; operation caps are not memory limits. Do not launch overlapping batches for the same slides: immutable writes remain protected, but the duplicate evaluation wastes resources.
 
 Packing groups the A coefficients of each fixed pair of x and y exponents into a signed balanced-base integer. Every bin carries a rigorous upper bound on the absolute value of its coefficients. Before any addition or integer multiplication, the representation widens when the resulting bound would reach half the base. Exact digit extraction can tighten a conservative bound before widening. This prevents carry ambiguity; there is no numerical interpolation or probabilistic equality test. Crossing parity allows consecutive digits to represent powers of A squared. The polynomial and its connectivity are still separate, and sharing never merges different target connectivities.
 

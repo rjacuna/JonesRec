@@ -27,7 +27,8 @@ def worker(row,sources,directory):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--workers',type=int,default=4)
+    parser.add_argument('--workers',type=int,default=2,
+                        help='concurrent slides (default: 2; each large frontier needs several GB)')
     parser.add_argument('--directory',default=str(ROOT/'out/preparation_811_packed'))
     parser.add_argument('--min-power',type=int,default=0)
     parser.add_argument('--max-power',type=int,default=25)
