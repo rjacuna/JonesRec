@@ -12,6 +12,7 @@ import prepare_packed as R
 import prepare_shared as P
 from skein_store import Store,digest
 from prefix_census import mapping
+from checkpoint_archives import read_store
 
 
 def remap(states,ports):
@@ -46,17 +47,18 @@ def run(once=False):
             # computed frontier on a different core power before any reuse.
             if name not in verified:
                 witness_row=rows[name,18];witness_path=directory/f'{name}_18.sqlite'
-                if not witness_path.exists():continue
-                witness=Store(witness_path);witness_task=task(witness_row)
-                common=available & set(map(int,witness.slots(witness_task,'packed_commit'))) & set(limits[name,18])
-                if not common:continue
-                prior=master.get(family,'prefix_reuse_validation',name)
-                layer=prior['layer'] if prior is not None else max(common)
-                if layer not in common:raise ValueError('saved prefix witness is unavailable')
-                a=source_store.get(source_task,'packed_commit',layer);b=witness.get(witness_task,'packed_commit',layer)
-                ports=mapping(source_row['selected_spec'],witness_row['selected_spec'],layer)
-                assert remap(R.load(source_store,source_task,a),ports)==R.load(witness,witness_task,b)
-                for field in ['trace','peak_digit_capacity','packed_updates','template_updates','caps']:assert a[field]==b[field],field
+                if not witness_path.exists() and not Path(str(witness_path)+'.gz').exists():continue
+                witness_task=task(witness_row)
+                with read_store(witness_path) as witness:
+                    common=available & set(map(int,witness.slots(witness_task,'packed_commit'))) & set(limits[name,18])
+                    if not common:continue
+                    prior=master.get(family,'prefix_reuse_validation',name)
+                    layer=prior['layer'] if prior is not None else max(common)
+                    if layer not in common:raise ValueError('saved prefix witness is unavailable')
+                    a=source_store.get(source_task,'packed_commit',layer);b=witness.get(witness_task,'packed_commit',layer)
+                    ports=mapping(source_row['selected_spec'],witness_row['selected_spec'],layer)
+                    assert remap(R.load(source_store,source_task,a),ports)==R.load(witness,witness_task,b)
+                    for field in ['trace','peak_digit_capacity','packed_updates','template_updates','caps']:assert a[field]==b[field],field
                 master.put(family,'prefix_reuse_validation',name,{'layer':layer,'source_task':source_task,
                     'witness_task':witness_task,'frontier_and_trace_equal':True})
                 verified.add(name);print(json.dumps({'validated':name,'layer':layer}),flush=True)
