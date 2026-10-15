@@ -1,0 +1,2 @@
+{"seed": 0, "peak_cut": 32, "cut_area": 11530, "seconds": 202.00738220801577}
+/usr/local/bin/sage: line 39: 23101 Terminated: 15          /usr/bin/env PYTHONUSERBASE="$USERBASE" SSL_CERT_FILE="$SSL_CERT_FILE" "$SYMLINK"/venv/bin/sage "$@"

@@ -1,0 +1,20 @@
+SUPPORT 39 SLIDES 25
+{"diagram": "U", "core_power": 0, "seconds": 8.685683042014716, "peak_cut": 32, "cut_area": 11654, "crossings": 430, "original_crossings": 462}
+{"diagram": "U", "core_power": 1, "seconds": 10.472193875000812, "peak_cut": 34, "cut_area": 12652, "crossings": 458, "original_crossings": 534}
+{"diagram": "U", "core_power": 2, "seconds": 11.784847708011512, "peak_cut": 34, "cut_area": 13790, "crossings": 490, "original_crossings": 606}
+{"diagram": "U", "core_power": 3, "seconds": 14.169470624998212, "peak_cut": 34, "cut_area": 15158, "crossings": 526, "original_crossings": 678}
+{"diagram": "U", "core_power": 4, "seconds": 16.19295729100122, "peak_cut": 34, "cut_area": 15868, "crossings": 556, "original_crossings": 750}
+{"diagram": "U", "core_power": 5, "seconds": 18.636453833023552, "peak_cut": 34, "cut_area": 17222, "crossings": 588, "original_crossings": 822}
+{"diagram": "U", "core_power": 6, "seconds": 21.961130084004253, "peak_cut": 34, "cut_area": 18122, "crossings": 622, "original_crossings": 894}
+{"diagram": "U", "core_power": 7, "seconds": 25.379159417003393, "peak_cut": 34, "cut_area": 19370, "crossings": 654, "original_crossings": 966}
+{"diagram": "U", "core_power": 8, "seconds": 27.932995958981337, "peak_cut": 34, "cut_area": 20456, "crossings": 686, "original_crossings": 1038}
+{"diagram": "U", "core_power": 9, "seconds": 31.764951124991057, "peak_cut": 34, "cut_area": 21542, "crossings": 718, "original_crossings": 1110}
+{"diagram": "U", "core_power": 10, "seconds": 36.146364333020756, "peak_cut": 34, "cut_area": 22628, "crossings": 750, "original_crossings": 1182}
+{"diagram": "U", "core_power": 11, "seconds": 37.136413291998906, "peak_cut": 34, "cut_area": 23714, "crossings": 782, "original_crossings": 1254}
+{"diagram": "U", "core_power": 12, "seconds": 41.76939112500986, "peak_cut": 34, "cut_area": 24800, "crossings": 814, "original_crossings": 1326}
+{"diagram": "U", "core_power": 13, "seconds": 42.97617429200909, "peak_cut": 34, "cut_area": 25886, "crossings": 846, "original_crossings": 1398}
+{"diagram": "V", "core_power": 0, "seconds": 8.654604042007122, "peak_cut": 32, "cut_area": 11390, "crossings": 427, "original_crossings": 475}
+{"diagram": "V", "core_power": 1, "seconds": 11.892871832998935, "peak_cut": 34, "cut_area": 12716, "crossings": 461, "original_crossings": 547}
+{"diagram": "V", "core_power": 2, "seconds": 14.583324791979976, "peak_cut": 34, "cut_area": 13742, "crossings": 505, "original_crossings": 619}
+{"diagram": "V", "core_power": 3, "seconds": 16.203646500012837, "peak_cut": 34, "cut_area": 14974, "crossings": 527, "original_crossings": 691}
+/usr/local/bin/sage: line 39: 22766 Terminated: 15          /usr/bin/env PYTHONUSERBASE="$USERBASE" SSL_CERT_FILE="$SSL_CERT_FILE" "$SYMLINK"/venv/bin/sage "$@"
