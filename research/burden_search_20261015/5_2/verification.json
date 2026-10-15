@@ -1,0 +1,781 @@
+{
+  "knot": "5_2",
+  "receipt_sha256": "8e61d58f3e82fdae070c24a0e7fe3f32b11371e50d94dd65211e52d67773941c",
+  "all_production_outputs_equal": true,
+  "all_production_burden_counts_equal_auditor": true,
+  "unmerged_equality_recomputed_for_every_improvement": true,
+  "relative_move_replays_passed": true,
+  "baseline": {
+    "peak_live_monomial_slots": 60692,
+    "scalar_updates": 2447108,
+    "summed_layers": 504
+  },
+  "selected": {
+    "peak_live_monomial_slots": 47686,
+    "scalar_updates": 1888101,
+    "summed_layers": 504
+  },
+  "checks": [
+    {
+      "diagram": "U",
+      "core_power": 0,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 8253,
+          "peak_live_monomial_slots": 895,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 72,
+            "final_terms": 114,
+            "layers": 26,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 8025,
+          "peak_live_monomial_slots": 895,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 72,
+            "final_terms": 114,
+            "layers": 26,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "U",
+      "core_power": 1,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 122894,
+          "peak_live_monomial_slots": 10997,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 586,
+            "final_terms": 153,
+            "layers": 34,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 109514,
+          "peak_live_monomial_slots": 10000,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 538,
+            "final_terms": 153,
+            "layers": 34,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "U",
+      "core_power": 2,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 243073,
+          "peak_live_monomial_slots": 17934,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 848,
+            "final_terms": 242,
+            "layers": 42,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 193524,
+          "peak_live_monomial_slots": 13946,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 618,
+            "final_terms": 242,
+            "layers": 42,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "U",
+      "core_power": 3,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 997903,
+          "peak_live_monomial_slots": 60692,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 1351,
+            "final_terms": 310,
+            "layers": 52,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 712828,
+          "peak_live_monomial_slots": 47686,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 1349,
+            "final_terms": 310,
+            "layers": 52,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "V",
+      "core_power": 0,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 9768,
+          "peak_live_monomial_slots": 904,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 130,
+            "final_terms": 90,
+            "layers": 25,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 9768,
+          "peak_live_monomial_slots": 904,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 130,
+            "final_terms": 90,
+            "layers": 25,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": false
+    },
+    {
+      "diagram": "V",
+      "core_power": 1,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 67297,
+          "peak_live_monomial_slots": 7353,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 670,
+            "final_terms": 126,
+            "layers": 33,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 19860,
+          "peak_live_monomial_slots": 1284,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 181,
+            "final_terms": 126,
+            "layers": 33,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "V",
+      "core_power": 2,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 363031,
+          "peak_live_monomial_slots": 32931,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 1071,
+            "final_terms": 197,
+            "layers": 43,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 279752,
+          "peak_live_monomial_slots": 19171,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 879,
+            "final_terms": 197,
+            "layers": 43,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "V",
+      "core_power": 3,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 604600,
+          "peak_live_monomial_slots": 37161,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 1345,
+            "final_terms": 263,
+            "layers": 51,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 530391,
+          "peak_live_monomial_slots": 26534,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 1280,
+            "final_terms": 263,
+            "layers": 51,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "left",
+      "core_power": 0,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 85,
+          "peak_live_monomial_slots": 22,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 10,
+            "final_terms": 7,
+            "layers": 5,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 56,
+          "peak_live_monomial_slots": 14,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 5,
+            "final_terms": 7,
+            "layers": 5,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "left",
+      "core_power": 1,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 237,
+          "peak_live_monomial_slots": 33,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 13,
+            "final_terms": 15,
+            "layers": 9,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 199,
+          "peak_live_monomial_slots": 33,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 6,
+            "final_terms": 15,
+            "layers": 9,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "left",
+      "core_power": 2,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 632,
+          "peak_live_monomial_slots": 117,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 15,
+            "final_terms": 22,
+            "layers": 13,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 595,
+          "peak_live_monomial_slots": 109,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 15,
+            "final_terms": 22,
+            "layers": 13,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "left",
+      "core_power": 3,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 1828,
+          "peak_live_monomial_slots": 217,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 50,
+            "final_terms": 38,
+            "layers": 17,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 1773,
+          "peak_live_monomial_slots": 193,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 18,
+            "final_terms": 38,
+            "layers": 17,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "left",
+      "core_power": 4,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 2750,
+          "peak_live_monomial_slots": 345,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 18,
+            "final_terms": 48,
+            "layers": 21,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 2647,
+          "peak_live_monomial_slots": 333,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 18,
+            "final_terms": 48,
+            "layers": 21,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "left",
+      "core_power": 5,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 4494,
+          "peak_live_monomial_slots": 527,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 18,
+            "final_terms": 73,
+            "layers": 25,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 4494,
+          "peak_live_monomial_slots": 527,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 18,
+            "final_terms": 73,
+            "layers": 25,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": false
+    },
+    {
+      "diagram": "right",
+      "core_power": 0,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 193,
+          "peak_live_monomial_slots": 40,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 10,
+            "final_terms": 12,
+            "layers": 8,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 166,
+          "peak_live_monomial_slots": 32,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 6,
+            "final_terms": 12,
+            "layers": 8,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "right",
+      "core_power": 1,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 513,
+          "peak_live_monomial_slots": 79,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 16,
+            "final_terms": 20,
+            "layers": 12,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 511,
+          "peak_live_monomial_slots": 78,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 16,
+            "final_terms": 20,
+            "layers": 12,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "right",
+      "core_power": 2,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 1420,
+          "peak_live_monomial_slots": 142,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 50,
+            "final_terms": 33,
+            "layers": 16,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 1381,
+          "peak_live_monomial_slots": 142,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 42,
+            "final_terms": 33,
+            "layers": 16,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "right",
+      "core_power": 3,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 1909,
+          "peak_live_monomial_slots": 249,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 18,
+            "final_terms": 44,
+            "layers": 20,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 1849,
+          "peak_live_monomial_slots": 178,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 18,
+            "final_terms": 44,
+            "layers": 20,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "right",
+      "core_power": 4,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 5273,
+          "peak_live_monomial_slots": 466,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 52,
+            "final_terms": 63,
+            "layers": 24,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 5245,
+          "peak_live_monomial_slots": 466,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 52,
+            "final_terms": 63,
+            "layers": 24,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    },
+    {
+      "diagram": "right",
+      "core_power": 5,
+      "production_counts": {
+        "baseline": {
+          "scalar_updates": 10955,
+          "peak_live_monomial_slots": 1263,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 52,
+            "final_terms": 77,
+            "layers": 28,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        },
+        "selected": {
+          "scalar_updates": 5523,
+          "peak_live_monomial_slots": 593,
+          "engine_version": "longitude-laurent-v3.0.0",
+          "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4",
+          "engine_stats": {
+            "peak_states": 18,
+            "final_terms": 77,
+            "layers": 28,
+            "symbolic_A": true,
+            "prime": null,
+            "version": "longitude-laurent-v3.0.0",
+            "merge_meridians": true
+          }
+        }
+      },
+      "relative_move_replay": true,
+      "strictly_improved": true
+    }
+  ],
+  "strict_reduction": true
+}

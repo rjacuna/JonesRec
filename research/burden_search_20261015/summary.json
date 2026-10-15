@@ -1,0 +1,91 @@
+{
+  "5_2": {
+    "inputs": 20,
+    "improved_inputs": 18,
+    "rewired_graph_inputs": 16,
+    "baseline": {
+      "peak_live_monomial_slots": 60692,
+      "scalar_updates": 2447108,
+      "summed_layers": 504
+    },
+    "selected": {
+      "peak_live_monomial_slots": 47686,
+      "scalar_updates": 1888101,
+      "summed_layers": 504
+    },
+    "scalar_updates_reduction_percent": 22.843576989654725,
+    "peak_slots_reduction_percent": 21.429512950636,
+    "all_crossing_counts_unchanged": true,
+    "all_peak_widths_unchanged": true,
+    "fresh_process_family_seconds": {
+      "baseline": [
+        0.7482199580117594,
+        0.7641413339879364,
+        0.7473039999895263
+      ],
+      "selected": [
+        0.5996052080008667,
+        0.6130972499959171,
+        0.6011873749957886
+      ]
+    },
+    "median_family_seconds": {
+      "baseline": 0.7482199580117594,
+      "selected": 0.6011873749957886
+    },
+    "observed_median_speedup_percent": 19.65098383725017,
+    "search_and_audit_seconds": 18.100599083903944,
+    "fresh_exact_annihilation_residual": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "production_engine_counts_independently_verified": true
+  },
+  "6_1": {
+    "inputs": 26,
+    "improved_inputs": 23,
+    "rewired_graph_inputs": 17,
+    "baseline": {
+      "peak_live_monomial_slots": 86422,
+      "scalar_updates": 5218923,
+      "summed_layers": 841
+    },
+    "selected": {
+      "peak_live_monomial_slots": 86422,
+      "scalar_updates": 4682366,
+      "summed_layers": 841
+    },
+    "scalar_updates_reduction_percent": 10.280990924755928,
+    "peak_slots_reduction_percent": 0.0,
+    "all_crossing_counts_unchanged": true,
+    "all_peak_widths_unchanged": true,
+    "fresh_process_family_seconds": {
+      "baseline": [
+        1.4438268340018112,
+        1.4853264999983367,
+        1.4642934169969521
+      ],
+      "selected": [
+        1.292261291993782,
+        1.271339083003113,
+        1.2844226250017527
+      ]
+    },
+    "median_family_seconds": {
+      "baseline": 1.4642934169969521,
+      "selected": 1.2844226250017527
+    },
+    "observed_median_speedup_percent": 12.283794347999432,
+    "search_and_audit_seconds": 36.46754545700969,
+    "fresh_exact_annihilation_residual": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "production_engine_counts_independently_verified": true
+  }
+}
