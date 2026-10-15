@@ -59,3 +59,26 @@ quantum ideal is not. Second, `elim.sage` (plain Plural on their full algebra
 with inverse generators, one skeletal variable at a time) stalls on 5₂ exactly
 like their one-shot elimination; the torus engine is what makes the early
 stages free.
+
+## Direct U/V annihilation certification
+
+```sh
+PYTHONPATH=twobridge sage -python twobridge/certify_knot.sage --knot 6_3
+```
+
+The default longitude route saves and exports U before starting V, then checks
+annihilation using both matrices. It does not launch the Hhat-only route.
+An interruption during V retains the published U. Explicit `--route U` selects
+the separate legacy Hhat-based route.
+
+For enhanced marked-diagram planning, exact packed sharing, and separate
+recoverable input stores, use:
+
+```sh
+sage -python twobridge/enhanced_certification.py --knot 6_3 --directory out/enhanced-6_3
+```
+
+This also publishes U first and uses direct U/V certification by default.
+`--through U` stops after U publication. Geometric identification remains a
+trusted input; a successful exact certificate is required before claiming
+annihilation.

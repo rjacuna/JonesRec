@@ -22,7 +22,7 @@ from newton_trace_intertwiner import orbit_nonzero
 ENTRY_PATH=Path(__file__).resolve()
 ENTRY_SOURCE=ENTRY_PATH.read_text()
 ENTRY_HASH=hashlib.sha256(ENTRY_SOURCE.encode()).hexdigest()
-VERSION='longitude-certification-v2.0.0'
+VERSION='longitude-certification-v2.1.0'
 
 
 def source_barrier(manifest):
@@ -85,6 +85,17 @@ def calibrate(raw,name,honest=None,geo=None,handedness=None):
                        'matching_mirrors':matches,'justification':justification}
 
 
+def publish_u_matrix(store,task,geo,value,framing,dependencies):
+    record={'matrix':value,'framing':framing,'dependencies':dependencies,
+            'geometry':geo,'rank':len(value),'design_sha256':task}
+    store.put(task,'slope_matrix','U',record)
+    path=immutable_export('U_longitude_'+geo['knot'],record)
+    publication={'matrix_sha256':digest(record),'path':str(path)}
+    store.put(task,'U_publication',0,publication)
+    report('U_stored_and_exported',task=task,path=str(path),rank=len(value))
+    print('U_STORED_AND_EXPORTED',path,flush=True)
+
+
 def build(geo,store,manifest,backend='merged',checkpoint_every=5):
     from le_geometry import peripheral,as_curve
     from slide_geometry import slide
@@ -96,12 +107,17 @@ def build(geo,store,manifest,backend='merged',checkpoint_every=5):
         from longitude_laurent_engine import evaluate,VERSION as ENGINE
     from geometry_certificate import certify_polygon
     p,b=geo['presentation'];rank=(p+1)//2
-    design={'schema':'automatic-full-longitude-v2','geometry':geo,'implementation':manifest,
+    design={'schema':'automatic-full-longitude-v3-U-first','geometry':geo,'implementation':manifest,
             'source_sha256':ENTRY_HASH,'backend':backend,'engine':ENGINE}
     task=digest(design);store.put(task,'input',0,design)
     store.put(task,'source',0,ENTRY_SOURCE);preserve_sources(store,task,manifest)
     old=store.get(task,'matrix',0)
-    if old is not None:return old
+    def publish_u(value,framing,dependencies):
+        publish_u_matrix(store,task,geo,value,framing,dependencies)
+    if old is not None:
+        prior_u=store.get(task,'slope_matrix','U')
+        publish_u(old['U'],old['framings']['U'],prior_u['dependencies'] if prior_u else old['dependencies'])
+        return old
     curves={'U':peripheral(p,b,0)[0],'V':peripheral(p,b,1)[0]}
     curves.update(dict(zip(('left','right'),slide(p,b))))
     dependencies={}
@@ -127,18 +143,35 @@ def build(geo,store,manifest,backend='merged',checkpoint_every=5):
             result[name,j]=Y(out);dependencies[f'{name}:{j}']=dep
         return result
     for name,points in curves.items():store.put(task,'polygon',name,certify_polygon(points))
-    values=collect('columns',[(name,j) for name in ('U','V') for j in range(rank)])
-    columns={name:[values[name,j] for j in range(rank)] for name in ('U','V')}
-    maximum=max(c.degree() for cols in columns.values() for c in cols)
-    slides=collect('slides',[(name,j) for name in ('left','right') for j in range(maximum-rank+1)])
-    rows={rank+j:slides['right',j]-slides['left',j] for j in range(maximum-rank+1)}
-    reducer=SlideReducer(rank,rows);raw=[];framings={}
-    for slope,name in enumerate(('U','V')):
-        w=product_jet(curves[name],0)[1](x=-2,y=-2)/6
-        if w not in ZZ:raise ValueError('nonintegral framing')
-        framings[name]=int(w+slope)
-        raw.append(reducer.columns(columns[name])*(-K(t)**3)**(-int(w+slope)))
-    result={'U':encode_matrix(raw[0]),'V':encode_matrix(raw[1]),'geometry':geo,
+    # Complete and publish U before launching any V evaluation. Neither phase
+    # starts the Hhat route; direct longitude certification consumes both.
+    raw=[];framings={};rows={};slide_values={}
+    for name in ('U','V'):
+        if name=='V' and store.get(task,'U_publication',0) is None:
+            raise ValueError('V requires a durably published U matrix')
+        saved=store.get(task,'completed_slope',name)
+        if saved is None:
+            values=collect('columns',[(name,j) for j in range(rank)])
+            columns=[values[name,j] for j in range(rank)]
+            maximum=max(c.degree() for c in columns)
+            missing=[(side,j) for side in ('left','right') for j in range(maximum-rank+1)
+                     if (side,j) not in slide_values]
+            slide_values.update(collect('slides',missing))
+            rows.update({rank+j:slide_values['right',j]-slide_values['left',j]
+                         for j in range(maximum-rank+1)})
+            reducer=SlideReducer(rank,rows)
+            w=product_jet(curves[name],0)[1](x=-2,y=-2)/6
+            if w not in ZZ:raise ValueError('nonintegral framing')
+            framing=int(w+(name=='V'))
+            encoded=encode_matrix(reducer.columns(columns)*(-K(t)**3)**(-framing))
+            saved={'matrix':encoded,'framing':framing,'dependencies':dict(dependencies),
+                   'slide_rows':{str(d):str(v) for d,v in rows.items()}}
+            source_barrier(manifest);store.put(task,'completed_slope',name,saved)
+        dependencies.update(saved['dependencies'])
+        rows.update({int(d):Y(v) for d,v in saved['slide_rows'].items()})
+        framings[name]=saved['framing'];raw.append(saved['matrix'])
+        if name=='U':publish_u(saved['matrix'],saved['framing'],saved['dependencies'])
+    result={'U':raw[0],'V':raw[1],'geometry':geo,
             'slide_rows':{str(d):str(v) for d,v in rows.items()},'framings':framings,
             'dependencies':dependencies,'design_sha256':task}
     source_barrier(manifest);store.put(task,'matrix',0,result);return result
@@ -212,6 +245,7 @@ def longitude(name,store,rebuild=False,operator_db=None,operator_revision=None,
         if name in files:source=json.loads((ROOT/'aj/data'/files[name]).read_text())
     with stage('longitude_matrix_inputs',knot=name):
         if source is None:source=build(geo,store,manifest,backend,checkpoint_every)
+        else:publish_u_matrix(store,launch_task,geo,source['U'],source.get('framings',source.get('surface_framing_exponents',{})).get('U'),source.get('dependencies',{}))
         E,calibration=forward(source,name,honest,geo,handedness)
     design={'schema':'automatic-stored-A-longitude-certificate-v1','geometry':geo,
             'matrix_sha256':digest(source),'stored_A':A,'calibration':calibration,
