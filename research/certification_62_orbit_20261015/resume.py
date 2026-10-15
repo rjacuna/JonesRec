@@ -1,5 +1,6 @@
 """Resume the unchanged 6_2 driver using an exactly equivalent polynomial update."""
 import argparse,hashlib,inspect,json,random,runpy,sys,time
+import tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];H=ROOT/'research/certification_62_20261015'
 sys.path.insert(0,str(ROOT/'twobridge'))
@@ -9,6 +10,7 @@ from annihilation_trace import ForwardTrace
 from annihilation_checks import polynomial_shift
 from skein_store import Store,digest
 from status import export_atomic
+from exact_division import exact_quotient,replacement,verify as verify_division
 ORIGINAL=ForwardTrace.advance
 
 def advance(self,row,matrix=None):
@@ -35,10 +37,22 @@ def verify():
     for _ in range(12):
         row=vector(S.B,[sum((rng.randrange(-2,3)*tt**rng.randrange(8)*ss**rng.randrange(5) for j in range(3)),S.B(0)) for i in range(S.n)])
         if ORIGINAL(S,row,T)!=advance(S,row,T):raise ValueError('random polynomial mismatch')
+    division_tests=verify_division(S.B)
+    method,method_proof=replacement(ForwardTrace.left_multiple)
+    with tempfile.TemporaryDirectory() as folder:
+        one=ForwardTrace([['z']],['1']);two=ForwardTrace([['z']],['1'])
+        old_store=Store(Path(folder)/'old.sqlite');new_store=Store(Path(folder)/'new.sqlite')
+        old=one.left_multiple([one.K(1)],old_store,'test',lambda s:None)
+        new=method(two,[two.K(1)],new_store,'test',lambda s:None)
+        if old!=new:raise ValueError('whole left-multiple regression mismatch')
+        for slot in old_store.slots('test','orbit'):
+            if old_store.get('test','orbit',slot)!=new_store.get('test','orbit',slot):raise ValueError('normalized orbit changed')
     receipt={'schema':'exact-polynomial-orbit-advance-v1','parent':task,'saved_orbits_checked':tests,'random_vectors_checked':12,
              'proof':'For each p, polynomial_shift writes p(t,t^-4*s)=t^e*p0(t,s). A common minimum e factors out of the entire row. Polynomial row-matrix multiplication followed by restoring t^e equals the original rational dot products coordinate by coordinate.',
              'source':Path(__file__).read_text(),'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
              'original_advance_sha256':hashlib.sha256(inspect.getsource(ORIGINAL).encode()).hexdigest()}
+    receipt['exact_division']={'tests':division_tests,'whole_left_multiple_regression':True,
+                               'replacement':method_proof,'source':inspect.getsource(exact_quotient)}
     store.put(task,'advance_equivalence',digest(receipt),receipt)
     # Timings are observations; keep each verified run rather than overwrite it.
     target=H/('orbit_acceleration_'+digest(receipt)[:16]+'.json')
@@ -50,6 +64,7 @@ if __name__=='__main__':
     verify()
     if not args.verify_only:
         ForwardTrace.advance=advance
+        ForwardTrace.left_multiple=replacement(ForwardTrace.left_multiple)[0]
         print('EXACT_POLYNOMIAL_ADVANCE_ENABLED',flush=True)
         sys.path.insert(0,str(H))
         sys.argv=[str(H/'run.py')]
