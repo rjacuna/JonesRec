@@ -1,0 +1,55 @@
+"""Resume the unchanged 6_2 driver using an exactly equivalent polynomial update."""
+import argparse,hashlib,inspect,json,random,runpy,sys,time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2];H=ROOT/'research/certification_62_20261015'
+sys.path.insert(0,str(ROOT/'twobridge'))
+sys.path.insert(0,str(ROOT/'research/preparation_811_20261015'))
+from sage.all import matrix,vector,lcm
+from annihilation_trace import ForwardTrace
+from annihilation_checks import polynomial_shift
+from skein_store import Store,digest
+from status import export_atomic
+ORIGINAL=ForwardTrace.advance
+
+def advance(self,row,matrix=None):
+    if matrix is None or matrix.base_ring()!=self.B:return ORIGINAL(self,row,matrix)
+    try:polys=[self.B(c) for c in row]
+    except (TypeError,ValueError):return ORIGINAL(self,row,matrix)
+    shifted=[polynomial_shift(self,c) for c in polys];low=min(e for c,e in shifted)
+    v=vector(self.B,[c*self.B.gen(0)**(e-low) for c,e in shifted])
+    return vector(self.K,[self.K(c)*self.t**low for c in v*matrix])
+
+def verify():
+    trace=json.loads((H/'trace.json').read_text());S=ForwardTrace(trace['U_polynomial_in_z'],trace['initial'])
+    store=Store(ROOT/'out/certification_62_20261015/family.sqlite')
+    with store.connect() as db:
+        tasks=[r[0] for r in db.execute("SELECT task FROM skein_bindings WHERE kind='H_certificate'")]
+        inputs=[(task,json.loads(payload)) for task,payload in db.execute("SELECT b.task,o.payload FROM skein_bindings b JOIN skein_objects o ON o.hash=b.object_hash WHERE b.kind='input'")]
+    task=next(task for task,value in inputs if value.get('schema')=='6_2-U-first-Hhat-v1' and value['trace']==trace)
+    den=lcm([c.denominator() for c in S.T.list()]);T=matrix(S.B,S.T*den);tests=[]
+    for i in range(4):
+        row=vector(S.B,store.get(task,'orbit',i)['row']);start=time.perf_counter();a=ORIGINAL(S,row,T);middle=time.perf_counter();b=advance(S,row,T);end=time.perf_counter()
+        if a!=b:raise ValueError('real orbit mismatch')
+        tests.append({'orbit':i,'original_seconds':middle-start,'polynomial_seconds':end-middle})
+    rng=random.Random(62015);tt,ss=S.B.gens()
+    for _ in range(12):
+        row=vector(S.B,[sum((rng.randrange(-2,3)*tt**rng.randrange(8)*ss**rng.randrange(5) for j in range(3)),S.B(0)) for i in range(S.n)])
+        if ORIGINAL(S,row,T)!=advance(S,row,T):raise ValueError('random polynomial mismatch')
+    receipt={'schema':'exact-polynomial-orbit-advance-v1','parent':task,'saved_orbits_checked':tests,'random_vectors_checked':12,
+             'proof':'For each p, polynomial_shift writes p(t,t^-4*s)=t^e*p0(t,s). A common minimum e factors out of the entire row. Polynomial row-matrix multiplication followed by restoring t^e equals the original rational dot products coordinate by coordinate.',
+             'source':Path(__file__).read_text(),'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+             'original_advance_sha256':hashlib.sha256(inspect.getsource(ORIGINAL).encode()).hexdigest()}
+    store.put(task,'advance_equivalence',digest(receipt),receipt)
+    # Timings are observations; keep each verified run rather than overwrite it.
+    target=H/('orbit_acceleration_'+digest(receipt)[:16]+'.json')
+    export_atomic(target,(json.dumps(receipt,indent=2)+'\n').encode());print('VERIFIED',target,flush=True)
+    return receipt
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--verify-only',action='store_true');args=p.parse_args()
+    verify()
+    if not args.verify_only:
+        ForwardTrace.advance=advance
+        print('EXACT_POLYNOMIAL_ADVANCE_ENABLED',flush=True)
+        sys.argv=[str(H/'run.py')]
+        runpy.run_path(str(H/'run.py'),run_name='__main__')
