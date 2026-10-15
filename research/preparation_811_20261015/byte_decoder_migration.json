@@ -1,0 +1,439 @@
+{
+  "old_family": "8_11-packed-slides-68ea809ed2b6a81912b68cad3aa07e3880370b3b4cfda952cfa6405e4b510196",
+  "new_family": "8_11-packed-slides-a646aa31fbc8e0cd9b6b01c5e997c5d30cc61cc165467ddd73d3cdecf0e050e1",
+  "proof_sha256": "2a738d437444ffcda536c1ec7da40676114a3dc1eff6a01e6ac01f69580e77cd",
+  "copied": [
+    {
+      "diagram": "left",
+      "core_power": 0,
+      "completed": true,
+      "checkpoint_layers": [
+        99
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 0,
+      "completed": true,
+      "checkpoint_layers": [
+        112
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 1,
+      "completed": true,
+      "checkpoint_layers": [
+        119
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 1,
+      "completed": true,
+      "checkpoint_layers": [
+        128
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 2,
+      "completed": true,
+      "checkpoint_layers": [
+        135
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 2,
+      "completed": true,
+      "checkpoint_layers": [
+        144
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 3,
+      "completed": true,
+      "checkpoint_layers": [
+        151
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 3,
+      "completed": true,
+      "checkpoint_layers": [
+        160
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 4,
+      "completed": true,
+      "checkpoint_layers": [
+        167
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 4,
+      "completed": true,
+      "checkpoint_layers": [
+        176
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 5,
+      "completed": true,
+      "checkpoint_layers": [
+        183
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 5,
+      "completed": true,
+      "checkpoint_layers": [
+        192
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 6,
+      "completed": true,
+      "checkpoint_layers": [
+        199
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 6,
+      "completed": true,
+      "checkpoint_layers": [
+        208
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 7,
+      "completed": true,
+      "checkpoint_layers": [
+        215
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 7,
+      "completed": true,
+      "checkpoint_layers": [
+        224
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 8,
+      "completed": true,
+      "checkpoint_layers": [
+        231
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 8,
+      "completed": true,
+      "checkpoint_layers": [
+        80,
+        240
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 9,
+      "completed": true,
+      "checkpoint_layers": [
+        247
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 9,
+      "completed": true,
+      "checkpoint_layers": [
+        100,
+        256
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 10,
+      "completed": true,
+      "checkpoint_layers": [
+        263
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 10,
+      "completed": true,
+      "checkpoint_layers": [
+        120,
+        272
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 11,
+      "completed": true,
+      "checkpoint_layers": [
+        279
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 11,
+      "completed": true,
+      "checkpoint_layers": [
+        140,
+        288
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 12,
+      "completed": true,
+      "checkpoint_layers": [
+        120,
+        295
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 12,
+      "completed": true,
+      "checkpoint_layers": [
+        140,
+        304
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 13,
+      "completed": true,
+      "checkpoint_layers": [
+        140,
+        311
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 13,
+      "completed": true,
+      "checkpoint_layers": [
+        160,
+        320
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 14,
+      "completed": true,
+      "checkpoint_layers": [
+        160,
+        327
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 14,
+      "completed": true,
+      "checkpoint_layers": [
+        180,
+        336
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 15,
+      "completed": false,
+      "checkpoint_layers": [
+        180,
+        220
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 15,
+      "completed": false,
+      "checkpoint_layers": [
+        180,
+        200
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 16,
+      "completed": false,
+      "checkpoint_layers": [
+        180
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 16,
+      "completed": false,
+      "checkpoint_layers": [
+        180
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 17,
+      "completed": false,
+      "checkpoint_layers": [
+        180
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 17,
+      "completed": false,
+      "checkpoint_layers": [
+        180
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 18,
+      "completed": false,
+      "checkpoint_layers": [
+        240,
+        260
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 18,
+      "completed": false,
+      "checkpoint_layers": [
+        240,
+        260
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 19,
+      "completed": false,
+      "checkpoint_layers": [
+        180
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 19,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 20,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 20,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 21,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 21,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 22,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 22,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 23,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 23,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 24,
+      "completed": false,
+      "checkpoint_layers": [
+        260
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 24,
+      "completed": false,
+      "checkpoint_layers": [
+        240
+      ]
+    },
+    {
+      "diagram": "left",
+      "core_power": 25,
+      "completed": false,
+      "checkpoint_layers": [
+        280,
+        300
+      ]
+    },
+    {
+      "diagram": "right",
+      "core_power": 25,
+      "completed": false,
+      "checkpoint_layers": [
+        280,
+        300
+      ]
+    }
+  ]
+}

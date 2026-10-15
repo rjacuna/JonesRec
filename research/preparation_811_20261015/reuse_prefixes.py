@@ -41,6 +41,7 @@ def run(once=False):
             if not source_path.exists():continue
             source_store=Store(source_path);available=set(map(int,source_store.slots(source_task,'packed_commit')))
             if not available:continue
+            source_complete=source_store.get(source_task,'result',0) is not None
             # Validate the actual relocation against a fresh, independently
             # computed frontier on a different core power before any reuse.
             if name not in verified:
@@ -72,6 +73,11 @@ def run(once=False):
                 if any(json.loads(x[0])['event'] in ['started','resumed','completed'] for x in events):continue
                 existing=list(map(int,target.slots(target_task,'packed_commit')))
                 if existing and max(existing)>=layer:continue
+                # Keep intermediate imports sparse: copying every source
+                # checkpoint into every future slide duplicates large prefixes.
+                # Always copy the best available prefix once the source finishes.
+                terminal_prefix=layer==max(limits[name,power])
+                if existing and layer-max(existing)<80 and not source_complete and not terminal_prefix:continue
                 if layer not in frontiers:
                     commit=source_store.get(source_task,'packed_commit',layer)
                     frontiers[layer]=(commit,R.load(source_store,source_task,commit))

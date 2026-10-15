@@ -19,6 +19,19 @@ def normalize(offset,value,bits):
 
 
 def digits(offset,value,bits):
+    if bits in (32,64):
+        # Signed fixed-size lanes plus a one-bit carry recover the same
+        # balanced digits in linear time, including negative packed values.
+        import struct
+        size=bits//8;base=1<<bits;half=base>>1;carry=0
+        count=(value.bit_length()+bits-1)//bits+1
+        data=value.to_bytes(count*size,'little',signed=True)
+        for (raw,) in struct.iter_unpack('<I' if bits==32 else '<Q',data):
+            c=raw+carry;carry=int(c>=half)
+            if carry:c-=base
+            if c:yield offset,c
+            offset+=2
+        return
     base=1<<bits;half=base>>1;mask=base-1
     while value:
         c=((value+half)&mask)-half

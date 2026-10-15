@@ -23,15 +23,19 @@ def inspect(path):
                 records.append(dict(binding,result=result))
             reports.append({'family':family,'required_slides':52,'completed_slides':len(records),
                 'complete':len(records)==52,'records':sorted(records,key=lambda r:(r['core_power'],r['diagram'])),
-                'sources':definition['sources'],'annihilation_started':False})
+                'sources':definition['sources'],'inputs':definition['inputs'],'annihilation_started':False})
         return reports
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--store',default='out/preparation_811_packed/family.sqlite')
+    p.add_argument('--family')
     p.add_argument('--export')
     args=p.parse_args();reports=inspect(args.store)
+    if args.family:
+        reports=[r for r in reports if r['family']==args.family]
+        if not reports:raise ValueError('family not found')
     if args.export:
         raw=gzip.compress(json.dumps(reports,sort_keys=True).encode(),mtime=0)
         target=Path(args.export)

@@ -1,0 +1,53 @@
+{
+  "records": [
+    {
+      "method": "scalar",
+      "power": 2,
+      "seconds": 46.72421770897927,
+      "peak_rss_bytes": 1412382720,
+      "polynomial_sha256": "fd0eb101c84357a52f9ea65d339010eef2fad597b123bed1259f95488d740e3b",
+      "trial": 0
+    },
+    {
+      "method": "packed",
+      "power": 2,
+      "seconds": 29.271858249994693,
+      "peak_rss_bytes": 554369024,
+      "polynomial_sha256": "fd0eb101c84357a52f9ea65d339010eef2fad597b123bed1259f95488d740e3b",
+      "trial": 0
+    },
+    {
+      "method": "packed",
+      "power": 2,
+      "seconds": 29.24157629100955,
+      "peak_rss_bytes": 458866688,
+      "polynomial_sha256": "fd0eb101c84357a52f9ea65d339010eef2fad597b123bed1259f95488d740e3b",
+      "trial": 1
+    },
+    {
+      "method": "scalar",
+      "power": 2,
+      "seconds": 53.16329750002478,
+      "peak_rss_bytes": 1322549248,
+      "polynomial_sha256": "fd0eb101c84357a52f9ea65d339010eef2fad597b123bed1259f95488d740e3b",
+      "trial": 1
+    },
+    {
+      "method": "scalar",
+      "power": 2,
+      "seconds": 53.81191720900824,
+      "peak_rss_bytes": 1237516288,
+      "polynomial_sha256": "fd0eb101c84357a52f9ea65d339010eef2fad597b123bed1259f95488d740e3b",
+      "trial": 2
+    },
+    {
+      "method": "packed",
+      "power": 2,
+      "seconds": 30.20858729199972,
+      "peak_rss_bytes": 448036864,
+      "polynomial_sha256": "fd0eb101c84357a52f9ea65d339010eef2fad597b123bed1259f95488d740e3b",
+      "trial": 2
+    }
+  ],
+  "family_workers_running": true
+}
