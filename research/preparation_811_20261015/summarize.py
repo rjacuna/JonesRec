@@ -49,7 +49,7 @@ The scalar-sharing and packed kernels match the 20 saved 5_2 reference outputs. 
 
 ## Use the prepared data
 
-`results.json.gz` contains the inputs, exact polynomials, operation traces, and source manifest. `matrix_inputs.py` loads the complete family and returns the prepared rows for `SlideReducer`. Use these rows with U/V data from the same recorded marked presentation family. The orders are best-found plans; no global minimum is claimed.
+`results.json.gz` contains the inputs, exact polynomials, operation traces, and source manifest. `source_snapshot.json.gz` retains the exact source texts, and `MANIFEST.json` binds the code and artifacts by SHA-256. `matrix_inputs.py` loads the complete family and returns the prepared rows for `SlideReducer`. Use these rows with U/V data from the same recorded marked presentation family. The orders are best-found plans; no global minimum is claimed.
 
 See `README.md` for commands, metric definitions, and recovery details. `row_verification.json`, `prefix_verification.json`, `migration_verification.json`, and `bundle_verification.json` contain the audit receipts.
 '''
