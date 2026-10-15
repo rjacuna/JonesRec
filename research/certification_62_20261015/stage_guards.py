@@ -9,4 +9,3 @@ def require_u_and_h(store,launch,folder):
     for name,value in [('U.json',u),('H_certificate.json',h)]:
         if not (folder/name).exists() or digest(json.loads((folder/name).read_text()))!=digest(value):
             raise ValueError('V requires matching published '+name)
-

@@ -1,5 +1,6 @@
 """Recoverable 6_2 certification: slides, U publication, Hhat, V, then Ahat."""
 import argparse,gzip,hashlib,json,runpy,sys
+from fractions import Fraction
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'twobridge'))
@@ -75,7 +76,7 @@ def main():
             reduced=reducer.reduce(value);columns.append(reduced)
             store.put(launch_key,'column',f'{name}:{j}',list(map(str,[reduced[i] for i in range(6)])))
             print(name+'_COLUMN_STORED',j,flush=True)
-        points=[tuple(QQ(v) for v in point) for point in geometry['source_polygons'][name]]
+        points=[tuple(Fraction(v) for v in point) for point in geometry['source_polygons'][name]]
         w=product_jet(points,0)[1](x=-2,y=-2)/6
         if w not in QQ or w.denominator()!=1:raise ValueError('nonintegral framing')
         framing=int(w)+(name=='V');value=reducer.columns(columns)*(-K(t)**3)**(-framing)
