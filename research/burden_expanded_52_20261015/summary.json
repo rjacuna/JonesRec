@@ -1,0 +1,25 @@
+{
+  "knot": "5_2",
+  "inputs": 20,
+  "previous_updates": 888881,
+  "expanded_same_engine_updates": 384552,
+  "coalesced_updates_including_preparation": 330643,
+  "shared_updates_including_preparation": 326028,
+  "adaptive_kernel_updates": 325858,
+  "same_engine_reduction_percent": 56.7375160454549,
+  "shared_reduction_percent": 63.321524478529746,
+  "previous_peak_slots": 23444,
+  "selected_peak_slots": 7217,
+  "previous_maximum_width": 10,
+  "selected_maximum_width": 10,
+  "strict_same_engine_improvements": 16,
+  "median_seconds": {
+    "selected_coalesced": 0.13731508300406858,
+    "selected_shared": 0.15992558299330994,
+    "previous_native": 0.3040495000022929,
+    "selected_native": 0.14852912499918602
+  },
+  "production_audits_verified": 20,
+  "global_minimum_proved": false,
+  "annihilation_started": false
+}

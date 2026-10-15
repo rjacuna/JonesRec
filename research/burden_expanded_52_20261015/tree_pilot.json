@@ -1,0 +1,482 @@
+[
+  {
+    "diagram": "U",
+    "core_power": 0,
+    "method": "greedy",
+    "sweep_work": 7069,
+    "budget_exceeded": "tree work budget exceeded: 7070>7069",
+    "seconds": 0.014631041995016858
+  },
+  {
+    "diagram": "U",
+    "core_power": 0,
+    "method": "window",
+    "sweep_work": 7069,
+    "budget_exceeded": "tree work budget exceeded: 7072>7069",
+    "seconds": 0.03822258301079273
+  },
+  {
+    "diagram": "U",
+    "core_power": 0,
+    "method": "window12",
+    "sweep_work": 7069,
+    "budget_exceeded": "tree work budget exceeded: 7077>7069",
+    "seconds": 0.15947041599429213
+  },
+  {
+    "diagram": "U",
+    "core_power": 1,
+    "method": "greedy",
+    "sweep_work": 21027,
+    "budget_exceeded": "tree work budget exceeded: 21034>21027",
+    "seconds": 0.040606957976706326
+  },
+  {
+    "diagram": "U",
+    "core_power": 1,
+    "method": "window",
+    "sweep_work": 21027,
+    "budget_exceeded": "tree work budget exceeded: 21028>21027",
+    "seconds": 0.07235525001306087
+  },
+  {
+    "diagram": "U",
+    "core_power": 1,
+    "method": "window12",
+    "sweep_work": 21027,
+    "budget_exceeded": "tree work budget exceeded: 21028>21027",
+    "seconds": 0.38214358300319873
+  },
+  {
+    "diagram": "U",
+    "core_power": 2,
+    "method": "greedy",
+    "sweep_work": 59796,
+    "budget_exceeded": "tree work budget exceeded: 59802>59796",
+    "seconds": 0.11033075000159442
+  },
+  {
+    "diagram": "U",
+    "core_power": 2,
+    "method": "window",
+    "sweep_work": 59796,
+    "budget_exceeded": "tree work budget exceeded: 59805>59796",
+    "seconds": 0.11137183298706077
+  },
+  {
+    "diagram": "U",
+    "core_power": 2,
+    "method": "window12",
+    "sweep_work": 59796,
+    "budget_exceeded": "tree work budget exceeded: 59797>59796",
+    "seconds": 0.38954670800012536
+  },
+  {
+    "diagram": "U",
+    "core_power": 3,
+    "method": "greedy",
+    "sweep_work": 105920,
+    "budget_exceeded": "tree work budget exceeded: 105922>105920",
+    "seconds": 0.2621961660042871
+  },
+  {
+    "diagram": "U",
+    "core_power": 3,
+    "method": "window",
+    "sweep_work": 105920,
+    "budget_exceeded": "tree work budget exceeded: 105932>105920",
+    "seconds": 0.2319078340078704
+  },
+  {
+    "diagram": "U",
+    "core_power": 3,
+    "method": "window12",
+    "sweep_work": 105920,
+    "budget_exceeded": "tree work budget exceeded: 105932>105920",
+    "seconds": 0.8356340419850312
+  },
+  {
+    "diagram": "V",
+    "core_power": 0,
+    "method": "greedy",
+    "sweep_work": 7077,
+    "budget_exceeded": "tree work budget exceeded: 7079>7077",
+    "seconds": 0.011559000005945563
+  },
+  {
+    "diagram": "V",
+    "core_power": 0,
+    "method": "window",
+    "sweep_work": 7077,
+    "budget_exceeded": "tree work budget exceeded: 7087>7077",
+    "seconds": 0.03504470901680179
+  },
+  {
+    "diagram": "V",
+    "core_power": 0,
+    "method": "window12",
+    "sweep_work": 7077,
+    "budget_exceeded": "tree work budget exceeded: 7080>7077",
+    "seconds": 0.1388665420236066
+  },
+  {
+    "diagram": "V",
+    "core_power": 1,
+    "method": "greedy",
+    "sweep_work": 18300,
+    "budget_exceeded": "tree work budget exceeded: 18302>18300",
+    "seconds": 0.043696458014892414
+  },
+  {
+    "diagram": "V",
+    "core_power": 1,
+    "method": "window",
+    "sweep_work": 18300,
+    "budget_exceeded": "tree work budget exceeded: 18316>18300",
+    "seconds": 0.07054608297767118
+  },
+  {
+    "diagram": "V",
+    "core_power": 1,
+    "method": "window12",
+    "sweep_work": 18300,
+    "budget_exceeded": "tree work budget exceeded: 18306>18300",
+    "seconds": 0.3090914159838576
+  },
+  {
+    "diagram": "V",
+    "core_power": 2,
+    "method": "greedy",
+    "sweep_work": 218386,
+    "budget_exceeded": "tree work budget exceeded: 218394>218386",
+    "seconds": 0.3538382080150768
+  },
+  {
+    "diagram": "V",
+    "core_power": 2,
+    "method": "window",
+    "sweep_work": 218386,
+    "budget_exceeded": "tree work budget exceeded: 218388>218386",
+    "seconds": 0.33016266699996777
+  },
+  {
+    "diagram": "V",
+    "core_power": 2,
+    "method": "window12",
+    "sweep_work": 218386,
+    "budget_exceeded": "tree work budget exceeded: 218387>218386",
+    "seconds": 0.8671065829985309
+  },
+  {
+    "diagram": "V",
+    "core_power": 3,
+    "method": "greedy",
+    "sweep_work": 428037,
+    "budget_exceeded": "tree work budget exceeded: 428047>428037",
+    "seconds": 0.8022616669768468
+  },
+  {
+    "diagram": "V",
+    "core_power": 3,
+    "method": "window",
+    "sweep_work": 428037,
+    "budget_exceeded": "tree work budget exceeded: 428038>428037",
+    "seconds": 0.7692106250033248
+  },
+  {
+    "diagram": "V",
+    "core_power": 3,
+    "method": "window12",
+    "sweep_work": 428037,
+    "budget_exceeded": "tree work budget exceeded: 428039>428037",
+    "seconds": 1.7342839579796419
+  },
+  {
+    "diagram": "left",
+    "core_power": 0,
+    "method": "greedy",
+    "sweep_work": 56,
+    "budget_exceeded": "tree work budget exceeded: 57>56",
+    "seconds": 0.00015399997937493026
+  },
+  {
+    "diagram": "left",
+    "core_power": 0,
+    "method": "window",
+    "sweep_work": 56,
+    "budget_exceeded": "tree work budget exceeded: 57>56",
+    "seconds": 0.0004923750238958746
+  },
+  {
+    "diagram": "left",
+    "core_power": 0,
+    "method": "window12",
+    "sweep_work": 56,
+    "budget_exceeded": "tree work budget exceeded: 57>56",
+    "seconds": 0.0004740410076919943
+  },
+  {
+    "diagram": "left",
+    "core_power": 1,
+    "method": "greedy",
+    "sweep_work": 199,
+    "budget_exceeded": "tree work budget exceeded: 201>199",
+    "seconds": 0.0005050000036135316
+  },
+  {
+    "diagram": "left",
+    "core_power": 1,
+    "method": "window",
+    "sweep_work": 199,
+    "budget_exceeded": "tree work budget exceeded: 203>199",
+    "seconds": 0.0037252079928293824
+  },
+  {
+    "diagram": "left",
+    "core_power": 1,
+    "method": "window12",
+    "sweep_work": 199,
+    "budget_exceeded": "tree work budget exceeded: 203>199",
+    "seconds": 0.0038420830096583813
+  },
+  {
+    "diagram": "left",
+    "core_power": 2,
+    "method": "greedy",
+    "sweep_work": 595,
+    "budget_exceeded": "tree work budget exceeded: 596>595",
+    "seconds": 0.0014846250123810023
+  },
+  {
+    "diagram": "left",
+    "core_power": 2,
+    "method": "window",
+    "sweep_work": 595,
+    "budget_exceeded": "tree work budget exceeded: 602>595",
+    "seconds": 0.011173375009093434
+  },
+  {
+    "diagram": "left",
+    "core_power": 2,
+    "method": "window12",
+    "sweep_work": 595,
+    "budget_exceeded": "tree work budget exceeded: 602>595",
+    "seconds": 0.02749858400784433
+  },
+  {
+    "diagram": "left",
+    "core_power": 3,
+    "method": "greedy",
+    "sweep_work": 1658,
+    "budget_exceeded": "tree work budget exceeded: 1660>1658",
+    "seconds": 0.0037576670001726598
+  },
+  {
+    "diagram": "left",
+    "core_power": 3,
+    "method": "window",
+    "sweep_work": 1658,
+    "budget_exceeded": "tree work budget exceeded: 1669>1658",
+    "seconds": 0.01767941698199138
+  },
+  {
+    "diagram": "left",
+    "core_power": 3,
+    "method": "window12",
+    "sweep_work": 1658,
+    "budget_exceeded": "tree work budget exceeded: 1669>1658",
+    "seconds": 0.05251620901981369
+  },
+  {
+    "diagram": "left",
+    "core_power": 4,
+    "method": "greedy",
+    "sweep_work": 2551,
+    "budget_exceeded": "tree work budget exceeded: 2560>2551",
+    "seconds": 0.006167666986584663
+  },
+  {
+    "diagram": "left",
+    "core_power": 4,
+    "method": "window",
+    "sweep_work": 2551,
+    "budget_exceeded": "tree work budget exceeded: 2555>2551",
+    "seconds": 0.024656124995090067
+  },
+  {
+    "diagram": "left",
+    "core_power": 4,
+    "method": "window12",
+    "sweep_work": 2551,
+    "budget_exceeded": "tree work budget exceeded: 2555>2551",
+    "seconds": 0.0959876659908332
+  },
+  {
+    "diagram": "left",
+    "core_power": 5,
+    "method": "greedy",
+    "sweep_work": 4470,
+    "budget_exceeded": "tree work budget exceeded: 4488>4470",
+    "seconds": 0.012367042014375329
+  },
+  {
+    "diagram": "left",
+    "core_power": 5,
+    "method": "window",
+    "sweep_work": 4470,
+    "budget_exceeded": "tree work budget exceeded: 4480>4470",
+    "seconds": 0.034780540998326614
+  },
+  {
+    "diagram": "left",
+    "core_power": 5,
+    "method": "window12",
+    "sweep_work": 4470,
+    "budget_exceeded": "tree work budget exceeded: 4480>4470",
+    "seconds": 0.13915629201801494
+  },
+  {
+    "diagram": "right",
+    "core_power": 0,
+    "method": "greedy",
+    "sweep_work": 166,
+    "budget_exceeded": "tree work budget exceeded: 168>166",
+    "seconds": 0.0003761670086532831
+  },
+  {
+    "diagram": "right",
+    "core_power": 0,
+    "method": "window",
+    "sweep_work": 166,
+    "budget_exceeded": "tree work budget exceeded: 169>166",
+    "seconds": 0.002516625012503937
+  },
+  {
+    "diagram": "right",
+    "core_power": 0,
+    "method": "window12",
+    "sweep_work": 166,
+    "budget_exceeded": "tree work budget exceeded: 169>166",
+    "seconds": 0.0024999580055009574
+  },
+  {
+    "diagram": "right",
+    "core_power": 1,
+    "method": "greedy",
+    "sweep_work": 424,
+    "budget_exceeded": "tree work budget exceeded: 426>424",
+    "seconds": 0.0010187920124735683
+  },
+  {
+    "diagram": "right",
+    "core_power": 1,
+    "method": "window",
+    "sweep_work": 424,
+    "budget_exceeded": "tree work budget exceeded: 425>424",
+    "seconds": 0.0064319579978473485
+  },
+  {
+    "diagram": "right",
+    "core_power": 1,
+    "method": "window12",
+    "sweep_work": 424,
+    "budget_exceeded": "tree work budget exceeded: 425>424",
+    "seconds": 0.00979500001994893
+  },
+  {
+    "diagram": "right",
+    "core_power": 2,
+    "method": "greedy",
+    "sweep_work": 1097,
+    "budget_exceeded": "tree work budget exceeded: 1112>1097",
+    "seconds": 0.00234620799892582
+  },
+  {
+    "diagram": "right",
+    "core_power": 2,
+    "method": "window",
+    "sweep_work": 1097,
+    "budget_exceeded": "tree work budget exceeded: 1098>1097",
+    "seconds": 0.012161625025328249
+  },
+  {
+    "diagram": "right",
+    "core_power": 2,
+    "method": "window12",
+    "sweep_work": 1097,
+    "budget_exceeded": "tree work budget exceeded: 1098>1097",
+    "seconds": 0.032131292013218626
+  },
+  {
+    "diagram": "right",
+    "core_power": 3,
+    "method": "greedy",
+    "sweep_work": 1695,
+    "budget_exceeded": "tree work budget exceeded: 1700>1695",
+    "seconds": 0.004932540992740542
+  },
+  {
+    "diagram": "right",
+    "core_power": 3,
+    "method": "window",
+    "sweep_work": 1695,
+    "budget_exceeded": "tree work budget exceeded: 1700>1695",
+    "seconds": 0.025079832994379103
+  },
+  {
+    "diagram": "right",
+    "core_power": 3,
+    "method": "window12",
+    "sweep_work": 1695,
+    "budget_exceeded": "tree work budget exceeded: 1700>1695",
+    "seconds": 0.0940433329960797
+  },
+  {
+    "diagram": "right",
+    "core_power": 4,
+    "method": "greedy",
+    "sweep_work": 5136,
+    "budget_exceeded": "tree work budget exceeded: 5166>5136",
+    "seconds": 0.011391749983886257
+  },
+  {
+    "diagram": "right",
+    "core_power": 4,
+    "method": "window",
+    "sweep_work": 5136,
+    "budget_exceeded": "tree work budget exceeded: 5184>5136",
+    "seconds": 0.03361054201377556
+  },
+  {
+    "diagram": "right",
+    "core_power": 4,
+    "method": "window12",
+    "sweep_work": 5136,
+    "budget_exceeded": "tree work budget exceeded: 5184>5136",
+    "seconds": 0.12122829200234264
+  },
+  {
+    "diagram": "right",
+    "core_power": 5,
+    "method": "greedy",
+    "sweep_work": 5222,
+    "budget_exceeded": "tree work budget exceeded: 5227>5222",
+    "seconds": 0.01560908299870789
+  },
+  {
+    "diagram": "right",
+    "core_power": 5,
+    "method": "window",
+    "sweep_work": 5222,
+    "budget_exceeded": "tree work budget exceeded: 5236>5222",
+    "seconds": 0.04233679099706933
+  },
+  {
+    "diagram": "right",
+    "core_power": 5,
+    "method": "window12",
+    "sweep_work": 5222,
+    "budget_exceeded": "tree work budget exceeded: 5236>5222",
+    "seconds": 0.17925758298952132
+  }
+]

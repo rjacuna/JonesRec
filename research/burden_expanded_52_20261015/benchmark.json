@@ -1,0 +1,182 @@
+{
+  "trials": [
+    {
+      "trial": 0,
+      "mode": "previous_native",
+      "seconds": 0.3070936659933068,
+      "exact_equal": true
+    },
+    {
+      "trial": 0,
+      "mode": "selected_native",
+      "seconds": 0.14813616700121202,
+      "exact_equal": true
+    },
+    {
+      "trial": 0,
+      "mode": "selected_coalesced",
+      "seconds": 0.13826558299479075,
+      "exact_equal": true
+    },
+    {
+      "trial": 0,
+      "mode": "selected_shared",
+      "seconds": 0.15992558299330994,
+      "exact_equal": true
+    },
+    {
+      "trial": 1,
+      "mode": "selected_native",
+      "seconds": 0.1475585830048658,
+      "exact_equal": true
+    },
+    {
+      "trial": 1,
+      "mode": "selected_coalesced",
+      "seconds": 0.13668816699646413,
+      "exact_equal": true
+    },
+    {
+      "trial": 1,
+      "mode": "selected_shared",
+      "seconds": 0.15164483300759457,
+      "exact_equal": true
+    },
+    {
+      "trial": 1,
+      "mode": "previous_native",
+      "seconds": 0.2999957499851007,
+      "exact_equal": true
+    },
+    {
+      "trial": 2,
+      "mode": "selected_coalesced",
+      "seconds": 0.13661945800413378,
+      "exact_equal": true
+    },
+    {
+      "trial": 2,
+      "mode": "selected_shared",
+      "seconds": 0.1608522080059629,
+      "exact_equal": true
+    },
+    {
+      "trial": 2,
+      "mode": "previous_native",
+      "seconds": 0.30348312499700114,
+      "exact_equal": true
+    },
+    {
+      "trial": 2,
+      "mode": "selected_native",
+      "seconds": 0.14769833299214952,
+      "exact_equal": true
+    },
+    {
+      "trial": 3,
+      "mode": "selected_shared",
+      "seconds": 0.15194166600122117,
+      "exact_equal": true
+    },
+    {
+      "trial": 3,
+      "mode": "previous_native",
+      "seconds": 0.30405812500976026,
+      "exact_equal": true
+    },
+    {
+      "trial": 3,
+      "mode": "selected_native",
+      "seconds": 0.14852912499918602,
+      "exact_equal": true
+    },
+    {
+      "trial": 3,
+      "mode": "selected_coalesced",
+      "seconds": 0.13731508300406858,
+      "exact_equal": true
+    },
+    {
+      "trial": 4,
+      "mode": "previous_native",
+      "seconds": 0.3018465409986675,
+      "exact_equal": true
+    },
+    {
+      "trial": 4,
+      "mode": "selected_native",
+      "seconds": 0.148794665990863,
+      "exact_equal": true
+    },
+    {
+      "trial": 4,
+      "mode": "selected_coalesced",
+      "seconds": 0.13722099998267367,
+      "exact_equal": true
+    },
+    {
+      "trial": 4,
+      "mode": "selected_shared",
+      "seconds": 0.16011841699946672,
+      "exact_equal": true
+    },
+    {
+      "trial": 5,
+      "mode": "selected_native",
+      "seconds": 0.15017300000181422,
+      "exact_equal": true
+    },
+    {
+      "trial": 5,
+      "mode": "selected_coalesced",
+      "seconds": 0.13783900000271387,
+      "exact_equal": true
+    },
+    {
+      "trial": 5,
+      "mode": "selected_shared",
+      "seconds": 0.15243008299148642,
+      "exact_equal": true
+    },
+    {
+      "trial": 5,
+      "mode": "previous_native",
+      "seconds": 0.3040495000022929,
+      "exact_equal": true
+    },
+    {
+      "trial": 6,
+      "mode": "selected_coalesced",
+      "seconds": 0.13967129099182785,
+      "exact_equal": true
+    },
+    {
+      "trial": 6,
+      "mode": "selected_shared",
+      "seconds": 0.16187912502209656,
+      "exact_equal": true
+    },
+    {
+      "trial": 6,
+      "mode": "previous_native",
+      "seconds": 0.3040528329729568,
+      "exact_equal": true
+    },
+    {
+      "trial": 6,
+      "mode": "selected_native",
+      "seconds": 0.15018279102514498,
+      "exact_equal": true
+    }
+  ],
+  "median_seconds": {
+    "selected_coalesced": 0.13731508300406858,
+    "selected_shared": 0.15992558299330994,
+    "previous_native": 0.3040495000022929,
+    "selected_native": 0.14852912499918602
+  },
+  "same_process_warm_trials": true,
+  "prototype_counters_included": true,
+  "production_counter_instrumentation": false,
+  "annihilation_started": false
+}
