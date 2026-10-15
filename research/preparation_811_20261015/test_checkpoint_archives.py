@@ -23,6 +23,9 @@ class Archives(unittest.TestCase):
             manifest=Path(str(p)+'.archive.json');m=json.loads(manifest.read_text());m['sha256']='bad';manifest.write_text(json.dumps(m))
             with self.assertRaises(ValueError):
                 with read_store(p):pass
+            with self.assertRaises(ValueError):restore_store(p)
+            self.assertFalse(p.exists())
+            self.assertEqual(list(Path(folder).glob('*.tmp')),[])
     def test_interruption_after_archive_before_receipt(self):
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)/'case.sqlite';Store(p).put('t','result',0,{'x':7})

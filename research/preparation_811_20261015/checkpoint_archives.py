@@ -78,9 +78,11 @@ def restore_store(path):
     with Path(str(path)+'.restore.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         if path.exists():return path
-        temp=Path(str(path)+'.'+uuid.uuid4().hex+'.tmp');_unpack(path,temp)
-        try:os.link(temp,path)
-        finally:temp.unlink()
+        temp=Path(str(path)+'.'+uuid.uuid4().hex+'.tmp')
+        try:
+            _unpack(path,temp)
+            os.link(temp,path)
+        finally:temp.unlink(missing_ok=True)
         _sync_directory(path)
     return path
 
