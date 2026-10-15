@@ -1,4 +1,4 @@
-"""Recoverable 6_2 certification: slides, U publication, Hhat, V, then Ahat."""
+"""Recoverable 6_2 certification: slides, U publication, V, then Ahat; Hhat only on explicit request."""
 import argparse,gzip,hashlib,json,runpy,sys
 from fractions import Fraction
 from pathlib import Path
@@ -17,7 +17,7 @@ from annihilation_inputs import stored_operator,convert_trace
 from annihilation_checks import implementation_manifest,preserve_sources
 from certify_stored_annihilation import certify_h
 from trefoil_pipeline import encode_matrix
-from stage_guards import require_u_and_h
+from stage_guards import require_u_published
 
 D=ROOT/'out/certification_62_20261015'
 load=lambda p:json.loads(gzip.decompress(p.read_bytes()))
@@ -60,7 +60,7 @@ def main():
     engine=runpy.run_path(str(ROOT/'twobridge/certify_knot.sage'))
     matrices={};framings={}
     def build(name):
-        if name=='V':require_u_and_h(store,launch_key,HERE)
+        if name=='V':require_u_published(store,launch_key,HERE)
         saved=store.get(launch_key,'matrix',name)
         if saved is not None:
             deps.update(saved['dependencies']);publish(name+'.json',saved)
@@ -89,23 +89,24 @@ def main():
         return saved
     build('U')
     if args.through=='U':return
-    mirror,calibration=engine['calibrate'](matrices['U'],'6_2',geo={'presentation':[11,7]})
-    T=PolynomialRing(QQ,'t').fraction_field();tt=T.gen();delta=-tt**2-tt**-2
-    trace={'schema':'geometric-inverse-Habiro-trace-input-v1','knot':'6_2','presentation':[11,7],
-           'U_polynomial_in_z':convert_trace(matrices['U'],mirror),'initial':list(map(str,[delta**i for i in range(6)])),
-           'q':'t^-4','mirror':mirror,'calibration':calibration,'dependencies':dict(deps),
-           'geometric_provenance_scope':launch['scope']}
-    publish('trace.json',trace)
-    hdesign={'schema':'6_2-U-first-Hhat-v1','trace':trace,'stored_H':launch['stored_H'],'implementation':implementation_manifest()}
-    htask=digest(hdesign);store.put(htask,'input',0,hdesign);preserve_sources(store,htask,hdesign['implementation'])
-    print('H_CERTIFICATION_STARTED',htask,flush=True)
-    _,_,hcert=certify_h(trace,launch['stored_H'],store,htask)
-    witness={'stored_H':launch['stored_H'],'left_multiplier':hcert['R'],'orbit_witness':hcert['orbit_witness'],'parent':htask}
-    hrecord={'design':hdesign,'certificate':hcert}
-    store.put(launch_key,'H_certificate',0,hrecord)
-    publish('H_witness.json',witness);publish('H_certificate.json',hrecord)
-    print('H_CERTIFIED_AND_STORED',HERE/'H_certificate.json',flush=True)
-    if args.through=='H':return
+    if args.through=='H':
+        mirror,calibration=engine['calibrate'](matrices['U'],'6_2',geo={'presentation':[11,7]})
+        T=PolynomialRing(QQ,'t').fraction_field();tt=T.gen();delta=-tt**2-tt**-2
+        trace={'schema':'geometric-inverse-Habiro-trace-input-v1','knot':'6_2','presentation':[11,7],
+               'U_polynomial_in_z':convert_trace(matrices['U'],mirror),'initial':list(map(str,[delta**i for i in range(6)])),
+               'q':'t^-4','mirror':mirror,'calibration':calibration,'dependencies':dict(deps),
+               'geometric_provenance_scope':launch['scope']}
+        publish('trace.json',trace)
+        hdesign={'schema':'6_2-U-first-Hhat-v1','trace':trace,'stored_H':launch['stored_H'],'implementation':implementation_manifest()}
+        htask=digest(hdesign);store.put(htask,'input',0,hdesign);preserve_sources(store,htask,hdesign['implementation'])
+        print('H_CERTIFICATION_STARTED',htask,flush=True)
+        _,_,hcert=certify_h(trace,launch['stored_H'],store,htask)
+        witness={'stored_H':launch['stored_H'],'left_multiplier':hcert['R'],'orbit_witness':hcert['orbit_witness'],'parent':htask}
+        hrecord={'design':hdesign,'certificate':hcert}
+        store.put(launch_key,'H_certificate',0,hrecord)
+        publish('H_witness.json',witness);publish('H_certificate.json',hrecord)
+        print('H_CERTIFIED_AND_STORED',HERE/'H_certificate.json',flush=True)
+        if args.through=='H':return
     build('V')
     geo={'knot':'6_2','presentation':[11,7],'reflect_z':True,'geometry_scope':launch['scope']}
     combined={'U':matrices['U'],'V':matrices['V'],'framings':framings,'geometry':geo,'dependencies':dict(deps)}

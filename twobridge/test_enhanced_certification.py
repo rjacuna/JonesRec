@@ -1,0 +1,29 @@
+import gzip,json,tempfile,unittest
+from pathlib import Path
+from enhanced_certification import export,require_u,score,as_y
+from skein_store import Store
+from quantum_longitude import K,t,x,Y
+
+class EnhancedCertificationTests(unittest.TestCase):
+    def test_u_gate_requires_durable_matching_export_without_hhat(self):
+        with tempfile.TemporaryDirectory() as d:
+            store=Store(Path(d)/'store.sqlite');u={'matrix':[['1']]}
+            with self.assertRaises(ValueError):require_u(store,'task',d)
+            store.put('task','matrix','U',u)
+            with self.assertRaises(ValueError):require_u(store,'task',d)
+            export(Path(d)/'U.json.gz',u);require_u(store,'task',d)
+            self.assertEqual(store.slots('task','H_certificate'),[])
+    def test_immutable_export_is_idempotent_and_rejects_conflicts(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'a.json.gz';export(p,{'n':1});before=p.read_bytes();export(p,{'n':1})
+            self.assertEqual(p.read_bytes(),before)
+            with self.assertRaises(ValueError):export(p,{'n':2})
+            self.assertEqual(json.loads(gzip.decompress(p.read_bytes())),{'n':1})
+    def test_laurent_conversion_retains_negative_exponents_and_cancellation(self):
+        data={(-3,2,1,2):7,(-3,3,0,2):-7,(2,-2,0,1):3,(-1,0,0,0):-2}
+        self.assertEqual(as_y(data),3*K(t)**2/K(x)**2*Y.gen()-2/K(t))
+    def test_complete_probe_beats_unfinished_prefix(self):
+        self.assertLess(score({'complete':True,'updates':9999,'peak':99}),
+                        score({'complete':False,'layer':1000,'peak':1}))
+
+if __name__=='__main__':unittest.main()
