@@ -15,13 +15,22 @@ from fast_parse import parse_polynomial,verify as verify_parse,orbit_replay_repl
 import annihilation_checks,certify_stored_annihilation
 ORIGINAL=ForwardTrace.advance
 
+def scaled_polynomial(self,p,power):
+    terms=p.dict()
+    if not terms:return self.K(0)
+    denominator_power=max(0,-min(i+power for i,j in terms))
+    numerator=self.B({(i+power+denominator_power,j):c for (i,j),c in terms.items()})
+    # If the denominator is nonconstant, at least one numerator term has
+    # t-exponent zero, so the numerator and monomial denominator are coprime.
+    return self.K(numerator,self.B.gen(0)**denominator_power)
+
 def advance(self,row,matrix=None):
     if matrix is None or matrix.base_ring()!=self.B:return ORIGINAL(self,row,matrix)
     try:polys=[self.B(c) for c in row]
     except (TypeError,ValueError):return ORIGINAL(self,row,matrix)
     shifted=[polynomial_shift(self,c) for c in polys];low=min(e for c,e in shifted)
     v=vector(self.B,[c*self.B.gen(0)**(e-low) for c,e in shifted])
-    return vector(self.K,[self.K(c)*self.t**low for c in v*matrix])
+    return vector(self.K,[scaled_polynomial(self,c,low) for c in v*matrix])
 
 def verify():
     trace=json.loads((H/'trace.json').read_text());S=ForwardTrace(trace['U_polynomial_in_z'],trace['initial'])
@@ -46,6 +55,7 @@ def verify():
         one=ForwardTrace([['z']],['1']);two=ForwardTrace([['z']],['1'])
         old_store=Store(Path(folder)/'old.sqlite');new_store=Store(Path(folder)/'new.sqlite')
         old=one.left_multiple([one.K(1)],old_store,'test',lambda s:None)
+        two.advance=advance.__get__(two,ForwardTrace)
         new=method(two,[two.K(1)],new_store,'test',lambda s:None)
         if old!=new:raise ValueError('whole left-multiple regression mismatch')
         for slot in old_store.slots('test','orbit'):
