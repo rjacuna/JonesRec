@@ -1,11 +1,15 @@
 """Compact read-only progress for the current slide family."""
-import json,sqlite3,sys
+import hashlib,json,sqlite3,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'twobridge'))
 from skein_store import digest
-H=Path(__file__).resolve().parent;family=json.loads((H/'byte_decoder_migration.json').read_text())['new_family'];D=ROOT/'out/preparation_811_packed'
+H=Path(__file__).resolve().parent;D=ROOT/'out/preparation_811_packed'
+sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((ROOT/'twobridge').glob('*.py'))}
 with sqlite3.connect((D/'family.sqlite').resolve().as_uri()+'?mode=ro',uri=True) as db:
-    definition=json.loads(db.execute("SELECT o.payload FROM skein_bindings b JOIN skein_objects o ON o.hash=b.object_hash WHERE b.task=? AND b.kind='family'",(family,)).fetchone()[0])
+    families=[(task,json.loads(payload)) for task,payload in db.execute("SELECT b.task,o.payload FROM skein_bindings b JOIN skein_objects o ON o.hash=b.object_hash WHERE b.kind='family'")]
+    current=[(task,value) for task,value in families if value['sources']==sources]
+    if len(current)!=1:raise ValueError('no unique preparation family matches the current source; initialize the runner first')
+    family,definition=current[0]
     done={r[0] for r in db.execute("SELECT slot FROM skein_bindings WHERE task=? AND kind='slide'",(family,))}
 active=[]
 for row in definition['inputs']:
