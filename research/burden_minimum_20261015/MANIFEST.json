@@ -1,0 +1,158 @@
+{
+  "research/burden_minimum_20261015/5_2/annihilation.json": {
+    "bytes": 25640,
+    "sha256": "ec5835b7c84917fd2e7e4f68f14b1cfc280fe06c63f1e51a9a795257c47e887d"
+  },
+  "research/burden_minimum_20261015/5_2/polished.json.gz": {
+    "bytes": 107037,
+    "sha256": "6f5442e84f519565e24b322b32fe90a84abe734b16927bc9bc886e93ef77ce55"
+  },
+  "research/burden_minimum_20261015/5_2/receipt.json.gz": {
+    "bytes": 102582,
+    "sha256": "797f133204ea6f48eb09a9d4361f40fd18cee9008f41a3a5aecdc69992c7bc8d"
+  },
+  "research/burden_minimum_20261015/5_2/verification.json": {
+    "bytes": 14963,
+    "sha256": "208629904c1db613d354ce1295974966e7d573e88bcfe1f9eaa5eb01c8cf16e2"
+  },
+  "research/burden_minimum_20261015/5_2.log": {
+    "bytes": 1444,
+    "sha256": "3f676d18492526e0054cd27d9c67db649541f0a77e6c9d806012cb16621b869a"
+  },
+  "research/burden_minimum_20261015/5_2_resumed.log": {
+    "bytes": 1648,
+    "sha256": "2707b4dc294306034c27fe3c3be0357e28fed057099b93c55c8fbceeccde2991"
+  },
+  "research/burden_minimum_20261015/6_1/annihilation.json": {
+    "bytes": 47402,
+    "sha256": "0951d99b6aa1a411b17ae5f2fade3418923af8d3f1ab5b0c860b2190b6a6b662"
+  },
+  "research/burden_minimum_20261015/6_1/polished.json.gz": {
+    "bytes": 149353,
+    "sha256": "1af33d5ab15833eeb78d261568ce184debea5d7186d3de7c3581d47cbaa13469"
+  },
+  "research/burden_minimum_20261015/6_1/receipt.json.gz": {
+    "bytes": 142831,
+    "sha256": "4eb11716b26b48f405970b607ac33f40e927c2dafc4d0d1ef4a59c05a372fa37"
+  },
+  "research/burden_minimum_20261015/6_1/verification.json": {
+    "bytes": 19233,
+    "sha256": "d4e8696befb60bf8df6f8693f25eed3d54430ad5667f93857d66f532613470e5"
+  },
+  "research/burden_minimum_20261015/6_1.log": {
+    "bytes": 3767,
+    "sha256": "b98d9459bf8b3fd276440705bae5933397fb06bf9ebab6fc9e10c85d53296837"
+  },
+  "research/burden_minimum_20261015/RESULTS.md": {
+    "bytes": 8806,
+    "sha256": "a964d99ffbf240210ebe89d1ea3943ace7a2c0463b657e86ef0ef85b56d5f402"
+  },
+  "research/burden_minimum_20261015/certify_5_2.log": {
+    "bytes": 51,
+    "sha256": "5fd94ee4f269d36b9ff66090d90b489995b077882dc1e829e07c53dd8f220bb5"
+  },
+  "research/burden_minimum_20261015/certify_6_1.log": {
+    "bytes": 51,
+    "sha256": "e0dce2cab47fdcd2cac2b30dffdc01cffdaed77c726157d79b68cb8ae217faa6"
+  },
+  "research/burden_minimum_20261015/certify_results.py": {
+    "bytes": 3208,
+    "sha256": "aab89e5533b6b1ad0609d3dcff5ae464b0a16d3abad266ec7ee399789c756e2b"
+  },
+  "research/burden_minimum_20261015/orbit.py": {
+    "bytes": 2932,
+    "sha256": "6b9376f7522f9c9b91ffa7e241c1c968d9594f3c6aeffe57d9c84c28c8a60aa3"
+  },
+  "research/burden_minimum_20261015/orbit_5_2.log": {
+    "bytes": 40,
+    "sha256": "26d849eb607d841dcafbaa3cd4e1cee725e6233c3409eaedfa0fa0522cd78637"
+  },
+  "research/burden_minimum_20261015/orbit_5_2_left_0.json.gz": {
+    "bytes": 3619,
+    "sha256": "231533b91a9728700e01ea6374ff4c8bed118c4c182d245b71db1b8bde177a71"
+  },
+  "research/burden_minimum_20261015/orbit_6_1.log": {
+    "bytes": 43,
+    "sha256": "da34dce0b13ef305cfb26f0410a7e521dda11e0ea676dd96e9e92526e2e28482"
+  },
+  "research/burden_minimum_20261015/orbit_6_1_left_0.json.gz": {
+    "bytes": 17153,
+    "sha256": "2ab4c9b3e949e7f94326edb121226146c964feac83d7a40913611b28d3a6a03f"
+  },
+  "research/burden_minimum_20261015/polish.py": {
+    "bytes": 3679,
+    "sha256": "12ff9b8ffc92993ab774669d38295ca5732c802dc5a89e402de30322d058d96b"
+  },
+  "research/burden_minimum_20261015/polish_5_2.log": {
+    "bytes": 1043,
+    "sha256": "e024ca0ceba24106839bdf27e06ca3d39764fded023e8880bff625974d9f3eb5"
+  },
+  "research/burden_minimum_20261015/polish_6_1.log": {
+    "bytes": 1352,
+    "sha256": "eef4c44461a80097b91541c6d4be76e0246829195657fe0e3aaf5e87946bc864"
+  },
+  "research/burden_minimum_20261015/summarize.py": {
+    "bytes": 2402,
+    "sha256": "6580dbdabeefe052b68074a8ae36f774d3dc9ebbf34971aae4a66b9208359c8e"
+  },
+  "research/burden_minimum_20261015/summary.json": {
+    "bytes": 3277,
+    "sha256": "5b7ef3784b4ffcaf4c155a454dd88e7390d6c3297f8dbebbf6609ab625d2af11"
+  },
+  "research/burden_minimum_20261015/verify.py": {
+    "bytes": 6843,
+    "sha256": "f9089fb28f241bd83f1dd35f2ad3fe7e0d7b69f3e7bec6edf51e518e2e427bf2"
+  },
+  "research/burden_minimum_20261015/verify_5_2.log": {
+    "bytes": 474,
+    "sha256": "847d26b835e1cde2261ca5c1c98d9c8faa67ea2c1b9d4d65bd906bdc46730eb3"
+  },
+  "research/burden_minimum_20261015/verify_6_1.log": {
+    "bytes": 592,
+    "sha256": "a5c43cc610f1bf75508804e15515e2f52287e54d7550f4d607b51fc235ac682b"
+  },
+  "research/burden_search_20261015/5_2/receipt.json.gz": {
+    "bytes": 89419,
+    "sha256": "63fa9fac4bc0e908658ca2a112de83a652fae3eda011d69c2cb26d9a8f20f8fb"
+  },
+  "research/burden_search_20261015/6_1/receipt.json.gz": {
+    "bytes": 136532,
+    "sha256": "81815ae4b10dfb1b7ed018044a259b74335293ba1c131db64376b68d33f4c6f5"
+  },
+  "twobridge/burden_minimize.py": {
+    "bytes": 10723,
+    "sha256": "c77cd4273fc7260969540613667becbc22a2515c469733573bbebd586a64b7a1"
+  },
+  "twobridge/certify_knot.sage": {
+    "bytes": 16366,
+    "sha256": "ec650788b083bd2950dd5f2491ecd0c7e24b6389978a8cdca625f9927ef7fc52"
+  },
+  "twobridge/graph_bracket.py": {
+    "bytes": 13516,
+    "sha256": "d5bcca62bcaedd06bacc07b036dbbe4061eb8a1acf322322ee11f1d71ac9fc35"
+  },
+  "twobridge/le_geometry.py": {
+    "bytes": 9860,
+    "sha256": "742b7e9daab1419b2d7d9ffae19442b39e4d043d7a2d54ebe98fcb8ba69ed149"
+  },
+  "twobridge/longitude_laurent_engine.py": {
+    "bytes": 7987,
+    "sha256": "559083ff60942e70cf71be2bb68d1333478333a0ca9a14a8822823ca7ebf6b62"
+  },
+  "twobridge/quantum_longitude.py": {
+    "bytes": 6310,
+    "sha256": "3b18006cd624de02d20a74a6beae54cf31cdd03d3c232b4e7eca96fad6a66ffc"
+  },
+  "twobridge/slide_geometry.py": {
+    "bytes": 2896,
+    "sha256": "a7671b2083a3df012278d384eb6e052ae00e1d1d3e9a008189464c267cd1bc0a"
+  },
+  "twobridge/structural_burden.py": {
+    "bytes": 19945,
+    "sha256": "04960871a57f21dd303e8dd49e8247f2d0cb775ad486af6379f9235a426a10c1"
+  },
+  "twobridge/u_laurent_engine.py": {
+    "bytes": 11744,
+    "sha256": "f19cd70a9b657ccb4736a1d0504cab6fccb52e889936bff837976e675d4d4699"
+  }
+}

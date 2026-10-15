@@ -1,0 +1,11 @@
+START 5_2 cap 47686
+{"diagram": "U", "power": 0, "old": 8025, "new": 7069, "slots": 552, "local": true, "exact_orders": false, "seconds": 4.470966249995399}
+{"diagram": "U", "power": 1, "old": 109514, "new": 21027, "slots": 1338, "local": true, "exact_orders": false, "seconds": 10.293994624982588}
+{"diagram": "U", "power": 2, "old": 193524, "new": 59796, "slots": 4510, "local": true, "exact_orders": false, "seconds": 20.713391249999404}
+{"diagram": "U", "power": 3, "old": 712828, "new": 105920, "slots": 6522, "local": true, "exact_orders": false, "seconds": 69.70339825001429}
+{"diagram": "V", "power": 0, "old": 9768, "new": 7077, "slots": 552, "local": true, "exact_orders": false, "seconds": 4.440264625009149}
+{"diagram": "V", "power": 1, "old": 19860, "new": 18300, "slots": 1153, "local": true, "exact_orders": false, "seconds": 10.354726083023706}
+{"diagram": "V", "power": 2, "old": 279752, "new": 218386, "slots": 14916, "local": true, "exact_orders": false, "seconds": 41.62642933399184}
+{"diagram": "V", "power": 3, "old": 530391, "new": 428037, "slots": 23444, "local": true, "exact_orders": false, "seconds": 90.0906000410032}
+{"diagram": "left", "power": 0, "old": 56, "new": 56, "slots": 14, "local": true, "exact_orders": true, "seconds": 0.015871459007030353}
+/usr/local/bin/sage: line 39: 34100 Terminated: 15          /usr/bin/env PYTHONUSERBASE="$USERBASE" SSL_CERT_FILE="$SSL_CERT_FILE" "$SYMLINK"/venv/bin/sage "$@"

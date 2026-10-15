@@ -1,0 +1,13 @@
+START 5_2 cap 47686 resume 9
+{"diagram": "left", "power": 1, "old": 199, "new": 199, "slots": 33, "local": true, "exact_orders": true, "seconds": 0.30388729099649936}
+{"diagram": "left", "power": 2, "old": 595, "new": 595, "slots": 109, "local": true, "exact_orders": false, "seconds": 0.43680854098056443}
+{"diagram": "left", "power": 3, "old": 1773, "new": 1658, "slots": 186, "local": true, "exact_orders": false, "seconds": 0.4017903749772813}
+{"diagram": "left", "power": 4, "old": 2647, "new": 2551, "slots": 333, "local": true, "exact_orders": false, "seconds": 1.3923927499854472}
+{"diagram": "left", "power": 5, "old": 4494, "new": 4470, "slots": 527, "local": true, "exact_orders": false, "seconds": 3.240598583011888}
+{"diagram": "right", "power": 0, "old": 166, "new": 166, "slots": 32, "local": true, "exact_orders": true, "seconds": 0.2240924579964485}
+{"diagram": "right", "power": 1, "old": 511, "new": 424, "slots": 54, "local": true, "exact_orders": false, "seconds": 0.3581407500023488}
+{"diagram": "right", "power": 2, "old": 1381, "new": 1097, "slots": 171, "local": true, "exact_orders": false, "seconds": 1.2792414580180775}
+{"diagram": "right", "power": 3, "old": 1849, "new": 1695, "slots": 155, "local": true, "exact_orders": false, "seconds": 1.9349722499900963}
+{"diagram": "right", "power": 4, "old": 5245, "new": 5136, "slots": 480, "local": true, "exact_orders": false, "seconds": 3.5708956249873154}
+{"diagram": "right", "power": 5, "old": 5523, "new": 5222, "slots": 576, "local": true, "exact_orders": false, "seconds": 4.314764249982545}
+COMPLETE 5_2 {'peak_live_monomial_slots': 23444, 'scalar_updates': 888881}
