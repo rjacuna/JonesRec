@@ -29,7 +29,7 @@ def inspect(path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--store',default='out/preparation_811_20261015.sqlite')
+    p.add_argument('--store',default='out/preparation_811_packed/family.sqlite')
     p.add_argument('--export')
     args=p.parse_args();reports=inspect(args.store)
     if args.export:
@@ -43,8 +43,9 @@ def main():
             with target.open('xb') as f:f.write(raw)
     for report in reports:
         print(json.dumps({'family':report['family'],'completed':report['completed_slides'],
-            'required':52,'updates':sum(r['result']['total_updates_including_templates'] for r in report['records']),
-            'records':[(r['diagram'],r['core_power'],r['result']['total_updates_including_templates'],
-                        r['result']['peak_frontier_monomial_slots']) for r in report['records']]}))
+            'required':52,'records':[(r['diagram'],r['core_power'],
+                {k:r['result'][k] for k in ['kernel','packed_updates','template_updates',
+                    'final_scalar_updates','peak_digit_capacity','total_updates_including_templates',
+                    'peak_frontier_monomial_slots'] if k in r['result']}) for r in report['records']]}))
 
 if __name__=='__main__':main()

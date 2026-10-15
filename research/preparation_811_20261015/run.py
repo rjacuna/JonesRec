@@ -47,7 +47,7 @@ def main():
         if args.power is not None and power!=args.power:continue
         B.replay_moves(row['source_spec'],row['selected_moves'],row['selected_spec'])
         def progress(event):print(json.dumps(dict(event,diagram=name,core_power=power)),flush=True)
-        poly,result=P.evaluate(row['selected_spec'],store,sources=sources,
+        poly,result=P.evaluate(row['selected_spec'],store,kernel="scalar",sources=sources,
                                checkpoint_interval=args.checkpoint_interval,progress=progress)
         if row['known_polynomial'] is not None and B.U.encode(poly)!=row['known_polynomial']:
             raise ValueError('known exact output mismatch')

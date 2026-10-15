@@ -27,7 +27,16 @@ def task_identity(spec, sources):
     return SCHEMA+'-'+digest({'spec':spec,'sources':sources})
 
 
-def evaluate(spec, store, *, initial_slots=2_000_000,
+def evaluate(spec, store, *, kernel='packed', **options):
+    """Prepare with packed polynomial sharing by default; scalar is retained."""
+    if kernel=='packed':
+        from prepare_packed import evaluate as packed_evaluate
+        return packed_evaluate(spec,store,**options)
+    if kernel=='scalar':return evaluate_scalar(spec,store,**options)
+    raise ValueError('unknown preparation kernel')
+
+
+def evaluate_scalar(spec, store, *, initial_slots=2_000_000,
              initial_updates=75_000_000, checkpoint_interval=20,
              progress=None, sources=None):
     """Return (polynomial, receipt), resuming the last committed checkpoint.

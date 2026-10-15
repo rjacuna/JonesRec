@@ -34,3 +34,20 @@ The operation count includes both template additions and coefficient application
 ```
 
 The tests compare all 20 previously certified 5_2 polynomials and shared operation counts. They also simulate interruption, resume the exact frontier, exercise adaptive caps, reject conflicting immutable writes and corrupt checkpoints, and reject an inconsistent source identity. The 8_11 power-zero results are checked against their previously verified exact outputs on every run.
+
+## Packed default and the complete family runner
+
+The default `prepare_shared.evaluate` now selects packed polynomial sharing. Pass `kernel='scalar'` to retain the coefficient-by-coefficient shared evaluator. The original `run.py` explicitly uses that scalar kernel; the complete parallel run is:
+
+```sh
+/usr/local/bin/sage -python research/preparation_811_20261015/run_packed.py --workers 4
+/usr/local/bin/sage -python research/preparation_811_20261015/status.py
+```
+
+Each slide has its own immutable store under `out/preparation_811_packed`. The family store contains completed results and links to those checkpoint stores. Rerunning reuses completed slides and resumes unfinished ones. The input manifest always lists all 52 slides. Worker stores are independent, and the parent alone publishes family completion.
+
+Packing groups the A coefficients of each fixed pair of x and y exponents into a signed balanced-base integer. Every bin carries a rigorous upper bound on the absolute value of its coefficients. Before any addition or integer multiplication, the representation widens when the resulting bound would reach half the base. Exact digit extraction can tighten a conservative bound before widening. This prevents carry ambiguity; there is no numerical interpolation or probabilistic equality test. Crossing parity allows consecutive digits to represent powers of A squared. The polynomial and its connectivity are still separate, and sharing never merges different target connectivities.
+
+Packed checkpoints retain the digit widths and coefficient bounds. Pieces are content addressed and commits are published last. A fixed ordering of source states makes resumed and uninterrupted arithmetic traces agree. The tests include coefficients beyond 64 bits, negative coefficients, complete cancellation, automatic widening, corruption checks, and equality of resumed and uninterrupted results and traces.
+
+Packed updates count integer operations on whole bins. They must not be compared as if they were scalar coefficient updates. The slot telemetry is the capacity of the packed digits in the old and new frontiers, an upper bound on their expanded support; it is not a resident-memory measurement. Final scalar multiplications are reported separately. Runtime comparisons require like-for-like timing.

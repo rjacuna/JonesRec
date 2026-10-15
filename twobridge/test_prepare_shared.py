@@ -35,18 +35,18 @@ class Preparation(unittest.TestCase):
                 events.append(event)
                 if event['event']=='checkpoint':raise InterruptedError('simulated worker death')
             with self.assertRaises(InterruptedError):
-                P.evaluate(spec,store,initial_slots=1,initial_updates=1,
+                P.evaluate(spec,store,kernel="scalar",initial_slots=1,initial_updates=1,
                            checkpoint_interval=1,progress=interrupt,sources=sources)
             self.assertTrue(any(e['event']=='cap_increased' for e in events))
             layer=int(store.slots(task,'checkpoint_commit')[-1])
             self.assertEqual(layer,1)
-            poly,result=P.evaluate(spec,store,checkpoint_interval=1,sources=sources)
+            poly,result=P.evaluate(spec,store,kernel="scalar",checkpoint_interval=1,sources=sources)
             expected,stats=S.audit(spec)
             self.assertEqual(poly,expected)
             self.assertEqual(result['total_updates_including_templates'],stats['total_updates_including_templates'])
-            self.assertEqual(P.evaluate(spec,store,sources=sources),(poly,result))
+            self.assertEqual(P.evaluate(spec,store,kernel="scalar",sources=sources),(poly,result))
             with self.assertRaises(ValueError):store.put(task,'result',0,{})
-            with self.assertRaises(RuntimeError):P.evaluate(spec,store,sources={})
+            with self.assertRaises(RuntimeError):P.evaluate(spec,store,kernel="scalar",sources={})
             manifest=store.get(task,'laurent_frontier',layer)
             with self.assertRaises(ValueError):
                 from skein_checkpoints import load_frontier
