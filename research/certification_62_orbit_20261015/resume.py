@@ -51,5 +51,6 @@ if __name__=='__main__':
     if not args.verify_only:
         ForwardTrace.advance=advance
         print('EXACT_POLYNOMIAL_ADVANCE_ENABLED',flush=True)
+        sys.path.insert(0,str(H))
         sys.argv=[str(H/'run.py')]
         runpy.run_path(str(H/'run.py'),run_name='__main__')
