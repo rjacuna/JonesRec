@@ -31,9 +31,9 @@ with checkpoints preserved below 4 GiB free; it is not a bound on the storage
 or memory required inside a column. Arithmetic cap growth is also not a memory
 limit. This is an attempt, not a claim that matrices or certification succeeded.
 
-The supervisor uses the existing external memory-pressure sampler and an 18 GiB
-job RSS backstop on this 24 GiB machine. It stops the child process group on
-memory pressure or less than 4 GiB free disk, without deleting checkpoints or
+The supervisor uses the existing external memory-pressure sampler on this 24 GiB machine, without a fixed job RSS cap. Warning-level pressure
+is allowed; it stops the child process group only on critical macOS memory
+pressure or less than 4 GiB free disk, without deleting checkpoints or
 retrying a stalled frontier indefinitely. Events are appended to
 `supervisor.jsonl`. The bare `run.py` command remains available without this
 external guard.
