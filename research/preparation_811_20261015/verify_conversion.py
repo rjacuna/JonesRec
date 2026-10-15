@@ -1,6 +1,6 @@
 """Check grouped conversion against the original rational-function formula."""
 from pathlib import Path
-import gzip,hashlib,json,sys
+import argparse,gzip,hashlib,json,sys
 ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'twobridge'))
 from matrix_inputs import as_y_polynomial
 from quantum_longitude import K,t,x,Y
@@ -14,5 +14,7 @@ for p in polys:
 path=Path(__file__).with_name('matrix_inputs.py')
 result={'complete':True,'reference_cases':len(rows),'edge_cases':3,'grouped_conversion_equal_to_original':True,
         'converter_sha256':hashlib.sha256(path.read_bytes()).hexdigest()}
-with Path(__file__).with_name('conversion_verification.json').open('x') as out:json.dump(result,out,indent=2)
+parser=argparse.ArgumentParser();parser.add_argument('--output',default=str(Path(__file__).with_name('conversion_verification.json')))
+args=parser.parse_args()
+with Path(args.output).open('x') as out:json.dump(result,out,indent=2)
 print(json.dumps(result))

@@ -25,6 +25,7 @@ def main():
     for name in ['verify_rows.py','verify_reused_prefixes.py','verify_migration.py']:
         print('RUN',name,flush=True);subprocess.run([sys.executable,str(HERE/name)],check=True,cwd=ROOT)
     subprocess.run([sys.executable,str(HERE/'status.py'),'--family',family,'--export',str(HERE/'results.json.gz')],check=True,cwd=ROOT,stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable,str(HERE/'verify_bundle.py')],check=True,cwd=ROOT)
     print('AUDITED AND EXPORTED',family,flush=True)
 
 if __name__=='__main__':main()
