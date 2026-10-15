@@ -1,0 +1,56 @@
+[
+  {
+    "diagram": "U",
+    "core_power": 0,
+    "method": "greedy",
+    "slot_cap": 200000,
+    "work_cap": 20000000,
+    "excluded": "tree slot budget exceeded: 200023>200000",
+    "seconds": 6.331679832976079
+  },
+  {
+    "diagram": "U",
+    "core_power": 0,
+    "method": "window",
+    "slot_cap": 200000,
+    "work_cap": 20000000,
+    "excluded": "tree slot budget exceeded: 200002>200000",
+    "seconds": 15.312214040983235
+  },
+  {
+    "diagram": "U",
+    "core_power": 0,
+    "method": "window12",
+    "slot_cap": 200000,
+    "work_cap": 20000000,
+    "excluded": "tree slot budget exceeded: 200002>200000",
+    "seconds": 16.84433683298994
+  },
+  {
+    "diagram": "V",
+    "core_power": 0,
+    "method": "greedy",
+    "slot_cap": 200000,
+    "work_cap": 20000000,
+    "excluded": "tree slot budget exceeded: 200006>200000",
+    "seconds": 3.9450138749962207
+  },
+  {
+    "diagram": "V",
+    "core_power": 0,
+    "method": "window",
+    "slot_cap": 200000,
+    "work_cap": 20000000,
+    "excluded": "tree slot budget exceeded: 200019>200000",
+    "seconds": 11.665950957976747
+  },
+  {
+    "diagram": "V",
+    "core_power": 0,
+    "method": "window12",
+    "slot_cap": 200000,
+    "work_cap": 20000000,
+    "excluded": "tree slot budget exceeded: 200019>200000",
+    "seconds": 12.936123999999836
+  }
+]

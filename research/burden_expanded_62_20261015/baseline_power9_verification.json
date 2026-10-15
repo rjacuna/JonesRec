@@ -1,0 +1,21 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "diagram": "left",
+      "core_power": 9,
+      "production_updates": 5170202,
+      "production_peak_slots": 215905,
+      "exact_equal": true,
+      "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4"
+    },
+    {
+      "diagram": "right",
+      "core_power": 9,
+      "production_updates": 6130801,
+      "production_peak_slots": 238813,
+      "exact_equal": true,
+      "source_sha256": "690ee5005d03c759b4f04a5ba2d3141546dafaeeaeff8cffd82a377be067eab4"
+    }
+  ]
+}
