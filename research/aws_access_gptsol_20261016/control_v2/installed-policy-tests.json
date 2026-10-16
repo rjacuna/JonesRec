@@ -1,0 +1,642 @@
+{
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "tests": [
+      {
+        "name": "create-project-bucket",
+        "action": "s3:CreateBucket",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "create-other-bucket-denied",
+        "action": "s3:CreateBucket",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "create-wrong-region-denied",
+        "action": "s3:CreateBucket",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "delete-project-bucket",
+        "action": "s3:DeleteBucket",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "delete-other-bucket-denied",
+        "action": "s3:DeleteBucket",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "delete-other-account-denied",
+        "action": "s3:DeleteBucket",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "delete-project-object-version",
+        "action": "s3:DeleteObjectVersion",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "read-project-object-version",
+        "action": "s3:GetObjectVersion",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "public-bucket-policy-denied",
+        "action": "s3:PutBucketPolicy",
+        "expected_allowed": false,
+        "decisions": [
+          "explicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "disable-public-block-denied",
+        "action": "s3:PutBucketPublicAccessBlock",
+        "expected_allowed": false,
+        "decisions": [
+          "explicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "start-shell",
+        "action": "ssm:StartSession",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "start-other-shell-denied",
+        "action": "ssm:StartSession",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "fixed-shell-doc",
+        "action": "ssm:StartSession",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "other-shell-doc-denied",
+        "action": "ssm:StartSession",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "control-own-session",
+        "action": "ssm:TerminateSession",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "control-other-session-denied",
+        "action": "ssm:TerminateSession",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "resize-instance",
+        "action": "ec2:ModifyInstanceAttribute",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "unapproved-resize-denied",
+        "action": "ec2:ModifyInstanceAttribute",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "change-security-group-denied",
+        "action": "ec2:ModifyInstanceAttribute",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "iam-escalation-denied",
+        "action": "iam:AttachRolePolicy",
+        "expected_allowed": false,
+        "decisions": [
+          "explicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "cancel-command",
+        "action": "ssm:CancelCommand",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "cancel-command-wrong-region-denied",
+        "action": "ssm:CancelCommand",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "start",
+        "action": "ec2:StartInstances",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop",
+        "action": "ec2:StopInstances",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop-after-size-change",
+        "action": "ec2:StopInstances",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop-without-profile-condition",
+        "action": "ec2:StopInstances",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "reboot",
+        "action": "ec2:RebootInstances",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop-unrelated-denied",
+        "action": "ec2:StopInstances",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop-untagged-denied",
+        "action": "ec2:StopInstances",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "shell-document",
+        "action": "ssm:SendCommand",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "shell-on-project-instance",
+        "action": "ssm:SendCommand",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "shell-on-other-instance-denied",
+        "action": "ssm:SendCommand",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "read-command-status",
+        "action": "ssm:GetCommandInvocation",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "snapshot-volume",
+        "action": "ec2:CreateSnapshot",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "snapshot-output",
+        "action": "ec2:CreateSnapshot",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "delete-project-snapshot",
+        "action": "ec2:DeleteSnapshot",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "delete-other-snapshot-denied",
+        "action": "ec2:DeleteSnapshot",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "count": 37,
+    "live_execution_tested": false
+  },
+  "api_calls": [
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    }
+  ]
+}

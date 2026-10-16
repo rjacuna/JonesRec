@@ -1,0 +1,89 @@
+{
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "session_document": {
+      "DocumentDescription": {
+        "Hash": "5347416007dd338d9b243c07f48f6079319dff195b0b1412d7a608b47b440639",
+        "HashType": "Sha256",
+        "Name": "JonesRecShell",
+        "Owner": "037997917226",
+        "CreatedDate": "2026-10-16T11:54:47.321000+00:00",
+        "Status": "Creating",
+        "DocumentVersion": "1",
+        "PlatformTypes": [
+          "Windows",
+          "Linux",
+          "MacOS"
+        ],
+        "DocumentType": "Session",
+        "SchemaVersion": "1.0",
+        "LatestVersion": "1",
+        "DefaultVersion": "1",
+        "DocumentFormat": "JSON",
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "JonesRec"
+          }
+        ]
+      }
+    },
+    "control_policy": {
+      "Policy": {
+        "PolicyName": "JonesRecComputeControl",
+        "PolicyId": "ANPAQRWG2GQVLS7UFJVV2",
+        "Arn": "arn:aws:iam::037997917226:policy/JonesRecComputeControl",
+        "Path": "/",
+        "DefaultVersionId": "v1",
+        "AttachmentCount": 0,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "CreateDate": "2026-10-16T11:54:47+00:00",
+        "UpdateDate": "2026-10-16T11:54:47+00:00",
+        "Tags": [
+          {
+            "Key": "Project",
+            "Value": "JonesRec"
+          }
+        ]
+      }
+    },
+    "operator_base_updated": true,
+    "worker_project_buckets_updated": true,
+    "instances_launched": false,
+    "buckets_created_or_deleted": false
+  },
+  "api_calls": [
+    {
+      "service": "sts",
+      "operation": "GetCallerIdentity",
+      "status": "success"
+    },
+    {
+      "service": "ssm",
+      "operation": "CreateDocument",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "CreatePolicy",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "AttachRolePolicy",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "PutRolePolicy",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "PutRolePolicy",
+      "status": "success"
+    }
+  ]
+}

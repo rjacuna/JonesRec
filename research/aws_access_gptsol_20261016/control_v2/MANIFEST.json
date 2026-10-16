@@ -1,0 +1,17 @@
+{
+  "schema": "jonesrec-computation-control-v2",
+  "sha256": {
+    "README.md": "6455f9df038b65540ba56d93548f8e51aea19e0119141cf79d3c87b312d005b6",
+    "build.py": "ee4885cc78f4a2ccb0dd1bc50d0a734abfc14182da679694c9bc933ddf4f07fa",
+    "installation.json": "d5e1efa7afb319a668b63636e81c7135226531277bcffb79b949011c6a8e9231",
+    "installed-policy-tests.json": "a9864c0b60a0e1c13161893221bd90ea576f3292a1d9d5eba4a7b6668ce802f5",
+    "operator-base-v2.json": "4b1f6f94f3ffca6e7fc0b7e86df714de5c034fe9b6890a2c216645f306a96517",
+    "operator-control-v2.json": "36e5f94187894cf53dffc658242536f6ac1b0bb545ce553671360e3a431a0e3a",
+    "proposed-policy-tests.json": "94c3c30d35f0a7f37e5d04679aeeddbe4ed99cccfa26fe30b0c10112933a2fd3",
+    "readback.json": "98f8772d9be2aa8e9d295e42448ddd792626f00af3bd555538569a130e627d82",
+    "session-document.json": "7916af442ea57ec57220ce4d1fa726c6e60af6000b05995d59097d36f0fc6b04",
+    "validation.json": "c808f252f4bfece710f723d00d3e80825dcd1baebda548a79aed7aab8a024e4c",
+    "worker-data-v2.json": "5727ed7a8b3e3f159a2543f25d81496b2b17866f28c65ed336d51cbb2524bfd6"
+  },
+  "live_execution_tested": false
+}

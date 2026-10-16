@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0",
+  "description": "Fixed JonesRec interactive shell; sudo available through the SSM user",
+  "sessionType": "Standard_Stream",
+  "inputs": {
+    "runAsEnabled": false,
+    "idleSessionTimeout": "20",
+    "maxSessionDuration": "60"
+  }
+}

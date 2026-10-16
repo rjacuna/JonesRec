@@ -1,0 +1,224 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListBuckets",
+      "Effect": "Allow",
+      "Action": "s3:ListAllMyBuckets",
+      "Resource": "*"
+    },
+    {
+      "Sid": "CreateProjectBuckets",
+      "Effect": "Allow",
+      "Action": "s3:CreateBucket",
+      "Resource": "arn:aws:s3:::jonesrec-037997917226-*",
+      "Condition": {
+        "StringEquals": {
+          "s3:LocationConstraint": "us-west-2"
+        }
+      }
+    },
+    {
+      "Sid": "ManageProjectBuckets",
+      "Effect": "Allow",
+      "Action": [
+        "s3:DeleteBucket",
+        "s3:ListBucket",
+        "s3:ListBucketVersions",
+        "s3:ListBucketMultipartUploads",
+        "s3:GetBucketLocation",
+        "s3:GetBucketPublicAccessBlock",
+        "s3:GetBucketOwnershipControls",
+        "s3:GetBucketVersioning",
+        "s3:PutBucketVersioning",
+        "s3:GetBucketTagging",
+        "s3:PutBucketTagging",
+        "s3:GetEncryptionConfiguration",
+        "s3:PutEncryptionConfiguration"
+      ],
+      "Resource": "arn:aws:s3:::jonesrec-037997917226-*",
+      "Condition": {
+        "StringEquals": {
+          "s3:ResourceAccount": "037997917226"
+        }
+      }
+    },
+    {
+      "Sid": "ManageProjectObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:GetObjectVersion",
+        "s3:PutObject",
+        "s3:DeleteObject",
+        "s3:DeleteObjectVersion",
+        "s3:AbortMultipartUpload",
+        "s3:ListMultipartUploadParts"
+      ],
+      "Resource": "arn:aws:s3:::jonesrec-037997917226-*/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:ResourceAccount": "037997917226"
+        }
+      }
+    },
+    {
+      "Sid": "InteractiveProjectShell",
+      "Effect": "Allow",
+      "Action": "ssm:StartSession",
+      "Resource": "arn:aws:ec2:us-west-2:037997917226:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ssm:resourceTag/Project": "JonesRec"
+        },
+        "Bool": {
+          "ssm:SessionDocumentAccessCheck": "true"
+        }
+      }
+    },
+    {
+      "Sid": "FixedShellDocument",
+      "Effect": "Allow",
+      "Action": "ssm:StartSession",
+      "Resource": "arn:aws:ssm:us-west-2:037997917226:document/JonesRecShell"
+    },
+    {
+      "Sid": "ReadFixedDocuments",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetDocument",
+        "ssm:DescribeDocument"
+      ],
+      "Resource": [
+        "arn:aws:ssm:us-west-2:037997917226:document/JonesRecShell",
+        "arn:aws:ssm:us-west-2::document/AWS-RunShellScript"
+      ]
+    },
+    {
+      "Sid": "ControlOwnSessions",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:ResumeSession",
+        "ssm:TerminateSession",
+        "ssmmessages:OpenDataChannel"
+      ],
+      "Resource": "arn:aws:ssm:us-west-2:037997917226:session/${aws:userid}-*"
+    },
+    {
+      "Sid": "InspectAndCancelCommands",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:DescribeSessions",
+        "ssm:GetConnectionStatus",
+        "ssm:CancelCommand"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-west-2"
+        }
+      }
+    },
+    {
+      "Sid": "ResizeProjectInstances",
+      "Effect": "Allow",
+      "Action": "ec2:ModifyInstanceAttribute",
+      "Resource": "arn:aws:ec2:us-west-2:037997917226:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "JonesRec",
+          "ec2:Attribute": "instanceType",
+          "ec2:Attribute/instanceType": [
+            "r7i.4xlarge",
+            "r7i.8xlarge",
+            "r8i.4xlarge",
+            "r8i.8xlarge",
+            "x2iedn.4xlarge",
+            "x2iedn.8xlarge"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "ReadBootDiagnostics",
+      "Effect": "Allow",
+      "Action": "ec2:GetConsoleOutput",
+      "Resource": "arn:aws:ec2:us-west-2:037997917226:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "JonesRec"
+        }
+      }
+    },
+    {
+      "Sid": "SnapshotProjectVolumes",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSnapshot",
+      "Resource": "arn:aws:ec2:us-west-2:037997917226:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "JonesRec"
+        }
+      }
+    },
+    {
+      "Sid": "CreateTaggedSnapshot",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSnapshot",
+      "Resource": "arn:aws:ec2:us-west-2:037997917226:snapshot/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Project": "JonesRec"
+        }
+      }
+    },
+    {
+      "Sid": "DeleteProjectSnapshots",
+      "Effect": "Allow",
+      "Action": "ec2:DeleteSnapshot",
+      "Resource": "arn:aws:ec2:us-west-2:037997917226:snapshot/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "JonesRec"
+        }
+      }
+    },
+    {
+      "Sid": "ReadStorageStatus",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeSnapshots",
+        "ec2:DescribeVolumesModifications"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-west-2"
+        }
+      }
+    },
+    {
+      "Sid": "TagNewSnapshots",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": "arn:aws:ec2:us-west-2:037997917226:snapshot/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:CreateAction": "CreateSnapshot",
+          "aws:RequestTag/Project": "JonesRec"
+        }
+      }
+    },
+    {
+      "Sid": "RestoreProjectSnapshots",
+      "Effect": "Allow",
+      "Action": "ec2:CreateVolume",
+      "Resource": "arn:aws:ec2:us-west-2:037997917226:snapshot/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Project": "JonesRec"
+        }
+      }
+    }
+  ]
+}
