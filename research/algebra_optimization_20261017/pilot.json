@@ -1,0 +1,59 @@
+{
+  "records": [
+    {
+      "knot": "5_2",
+      "variant": "baseline",
+      "workers": 1,
+      "forward_seconds": 0.4283512080437504,
+      "check_seconds": 0.47661774995503947,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "5_2",
+      "variant": "candidate",
+      "workers": 1,
+      "forward_seconds": 0.27131674997508526,
+      "check_seconds": 0.7497423749882728,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "6_1",
+      "variant": "baseline",
+      "workers": 1,
+      "forward_seconds": 0.46260329196229577,
+      "check_seconds": 1.1781724999891594,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "6_1",
+      "variant": "candidate",
+      "workers": 1,
+      "forward_seconds": 0.3887425829889253,
+      "check_seconds": 1.356066332955379,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "exact_equal": true
+}

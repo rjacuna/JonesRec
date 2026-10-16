@@ -6,7 +6,7 @@ Geometry is a trusted input, not a Lean-certified topological identification.
 """
 import argparse, hashlib, json, sqlite3, sys, time
 from pathlib import Path
-from sage.all import QQ, ZZ, PolynomialRing, matrix, vector, identity_matrix
+from sage.all import QQ, ZZ, PolynomialRing, matrix, vector
 from trefoil_pipeline import ROOT, DEFAULT_DB, encode_matrix
 from skein_store import Store, digest
 from certification_progress import attempt, stage, report
@@ -15,14 +15,14 @@ from computation_resources import add_resource_arguments, resources_from_args, r
 from annihilation_checks import implementation_manifest, preserve_sources
 from annihilation_inputs import stored_operator, convert_trace, validate_operator
 from annihilation_trace import ForwardTrace
-from quantum_longitude import K,t,x,Y,FM,tm,M,SlideReducer,oriented_longitude,semilinear_apply,eigenvalue_extension,laurent_sum
+from quantum_longitude import K,t,x,Y,FM,tm,M,SlideReducer,oriented_longitude,semilinear_apply,eigenvalue_extension,laurent_sum,inverse_identity_column
 from figure_eight_pipeline import immutable_export
 from newton_trace_intertwiner import orbit_nonzero
 
 ENTRY_PATH=Path(__file__).resolve()
 ENTRY_SOURCE=ENTRY_PATH.read_text()
 ENTRY_HASH=hashlib.sha256(ENTRY_SOURCE.encode()).hexdigest()
-VERSION='longitude-certification-v2.1.1'
+VERSION='longitude-certification-v2.1.2'
 
 
 def source_barrier(manifest):
@@ -183,11 +183,16 @@ def forward(source,name,honest=None,geo=None,handedness=None):
     D=oriented_longitude(*raw,trace_sign=-1,boundary_sign=-1)
     inverse=raw[0].apply_map(lambda c:eigenvalue_extension(c,-1))-D
     rank=D.nrows()
-    for A,B,sign in ((D,inverse,-1),(inverse,D,1)):
-        # Each application computes a whole column. Reuse it for all rows.
-        product=matrix(FM,[semilinear_apply(A,B.column(j),sign)
-                           for j in range(rank)]).transpose()
-        if product!=identity_matrix(FM,rank):raise ValueError('quantum longitude inverse identity failed')
+    pairs=((D,inverse,-1),(inverse,D,1))
+    def check_column(item):
+        side,j=item
+        A,B,sign=pairs[side]
+        return inverse_identity_column(A,B,j,sign)
+    jobs=[(side,j) for side in range(2) for j in range(rank)]
+    # Tiny rank-two checks cost less than starting a process pool.
+    checks=map(check_column,jobs) if rank<=2 else ordered_map('exact-checks',check_column,jobs)
+    if not all(checks):
+        raise ValueError('quantum longitude inverse identity failed')
     if mirror:
         from twist52_pipeline import mirror_coefficient
         D=D.apply_map(mirror_coefficient)
@@ -211,14 +216,31 @@ def check(E,A,store,task):
     if residual:raise ValueError('stored A does not annihilate empty')
     T=PolynomialRing(QQ,'t').fraction_field();tt=T.gen();P=PolynomialRing(T,'s');F=P.fraction_field();s=F.gen()
     def convert(c):
-        def coeff(a):
-            def sub(p):return sum(F(v)*(tt**-2*s)**j for j,v in enumerate(p.list()))
-            return sub(a.numerator())/sub(a.denominator())
-        def sub(p):return sum(coeff(a)*tt**i for i,a in enumerate(p.list()))
-        return F(sub(c.numerator())/sub(c.denominator()))
-    guards={}
-    for c in E.list()+coefficients:
-        if str(c) not in guards:guards[str(c)]=orbit_nonzero(convert(c).denominator(),-2)
+        # Clear coefficient denominators once, then substitute M=t^-2*s
+        # by reindexing monomials. Normalize only the resulting fraction.
+        from sage.all import lcm
+        parts=(c.numerator(),c.denominator())
+        common=lcm([a.denominator() for part in parts for a in part.list()])
+        def sub(part):
+            rows={}
+            for i,a in enumerate(part.list()):
+                if not a:continue
+                for j,v in (a*common).numerator().dict().items():
+                    row=rows.setdefault(j,{})
+                    exponent=i-2*j
+                    row[exponent]=row.get(exponent,0)+v
+            coefficients={}
+            for j,row in rows.items():
+                low=min(row)
+                coefficients[j]=T(T.ring()({e-low:v for e,v in row.items()}))*tt**low
+            return P(coefficients)
+        return F(sub(parts[0]))/F(sub(parts[1]))
+    unique={str(c):c for c in E.list()+coefficients}
+    def regularity(item):
+        name,c=item
+        return name,orbit_nonzero(convert(c).denominator(),-2)
+    items=list(unique.items())
+    guards=dict(map(regularity,items) if rank<=2 else ordered_map('exact-checks',regularity,items))
     return {'stored_A_in_Ann_J':True,'residual':list(map(str,residual)),
             'regularity':guards,'operator_coefficients':list(map(str,coefficients)),
             'minimality_claimed':False,'lean_certified':False,'no_left_factor_cancelled':True,
@@ -292,7 +314,7 @@ if __name__=='__main__':
     ap.add_argument('--operator-db');ap.add_argument('--operator-revision',type=int)
     ap.add_argument('--backend',choices=('merged','unmerged','v2'),default='merged')
     ap.add_argument('--checkpoint-every',type=int,default=5)
-    ap.add_argument('--parallel-stages',nargs='+',default=['columns','slides'])
+    ap.add_argument('--parallel-stages',nargs='+',default=['columns','slides','exact-checks'])
     ap.add_argument('--handedness',choices=('plain','mirror'))
     ap.add_argument('--verify-certificate')
     args=ap.parse_args()

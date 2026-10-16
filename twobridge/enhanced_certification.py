@@ -21,6 +21,7 @@ from quantum_longitude import K,t,x,Y,SlideReducer
 from trefoil_pipeline import ROOT,encode_matrix
 from annihilation_inputs import stored_operator
 from annihilation_checks import implementation_manifest,preserve_sources
+from parallel_backend import parallel
 
 VERSION='enhanced-direct-certification-v1.1.0'
 SCHEMA='enhanced-direct-certification-v1'
@@ -213,6 +214,9 @@ def main(argv=None):
     ap.add_argument('--knot',required=True);ap.add_argument('--directory',required=True)
     ap.add_argument('--through',choices=['U','V','A'],default='A')
     ap.add_argument('--replay',action='store_true',help='recheck the exported certificate and run the altered-operator negative control')
-    a=ap.parse_args(argv);run(a.knot,a.directory,a.through,replay=a.replay)
+    ap.add_argument('--workers',type=int,default=1,help='maximum processes for independent algebra checks')
+    a=ap.parse_args(argv)
+    with parallel(a.workers,['exact-checks']):
+        run(a.knot,a.directory,a.through,replay=a.replay)
 
 if __name__=='__main__':main()

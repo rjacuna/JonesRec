@@ -99,13 +99,13 @@ def run_family(family,bundle_hash,directory,workers,replay=False):
     with ledger.stage('reference_matrix_validation'):
         for side in ('U','V'):
             if matrix(K,source[side])!=matrix(K,family['reference_matrices'][side]):raise ValueError('matrix differs from independent archive: '+side)
-    with ledger.stage('longitude_identities'):
+    with ledger.stage('longitude_identities'),parallel(workers,['exact-checks']):
         E,cal=module.forward(source,name,honest=dict(family['honest_J2']),geo=family['geometry'],handedness=family['handedness'])
     if module.encode_matrix(E)!=family['reference_forward']:raise ValueError('forward action differs from independent archive')
     design={'schema':'automatic-stored-A-longitude-certificate-v1','geometry':family['geometry'],
             'matrix_sha256':digest(source),'stored_A':family['operator'],'calibration':cal,'implementation':binding['implementation']}
     key=digest(design);checked=store.get(key,'checked_result',0)
-    with ledger.stage('annihilation',reused=checked is not None):
+    with ledger.stage('annihilation',reused=checked is not None),parallel(workers,['exact-checks']):
         if checked is None:
             checked=module.check(E,family['operator'],store,key)
             checked.update(design=design,rank=family['rank'],matrix_source=source,forward_action=module.encode_matrix(E))

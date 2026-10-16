@@ -169,6 +169,47 @@ def laurent_sum(terms):
     return FM(numerator)/(tm**(-t_floor)*FM(M)**(-m_floor))
 
 
+def rational_dot(left, right, *, equals=None):
+    """Clear denominators once for an exact dot product or equality test.
+
+    Inputs remain normalized field elements. Products stay polynomial until
+    the final division; equality-only callers never construct that fraction.
+    This is local denominator clearing, not a shared-denominator orbit.
+    """
+    left, right = list(left), list(right)
+    if len(left) != len(right):
+        raise ValueError('dot product dimensions differ')
+    parts = []
+    for a, b in zip(left, right):
+        a, b = FM(a), FM(b)
+        if a and b:
+            parts.append((a.numerator()*b.numerator(),
+                          a.denominator()*b.denominator()))
+    if equals is not None:
+        target = FM(equals)
+        if target:
+            parts.append((-target.numerator(), target.denominator()))
+    if not parts:
+        return True if equals is not None else FM(0)
+    common = lcm(list({d for _, d in parts}))
+    numerator = TM.zero()
+    for top, bottom in parts:
+        quotient, remainder = common.quo_rem(bottom)
+        if remainder:
+            raise ArithmeticError('dot product denominator did not divide lcm')
+        numerator += top*quotient
+    if equals is not None:
+        return not numerator
+    return FM(numerator)/FM(common)
+
+
+def inverse_identity_column(left, right, column, boundary_sign):
+    """Check one semilinear product column without normalizing its entries."""
+    shifted = [shift_meridian(c,boundary_sign) for c in right.column(column)]
+    return all(rational_dot(left.row(i),shifted,equals=int(i==column))
+               for i in range(left.nrows()))
+
+
 def semilinear_apply(longitude, vector, boundary_sign=1):
     """Apply D*sigma with sigma(M)=t^(2*boundary_sign)*M."""
     if boundary_sign not in (-1,1):

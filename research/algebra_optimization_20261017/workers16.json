@@ -1,0 +1,164 @@
+{
+  "records": [
+    {
+      "knot": "3_1",
+      "variant": "baseline",
+      "workers": 1,
+      "forward_seconds": 0.15331091597909108,
+      "check_seconds": 0.040835083986166865,
+      "residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "3_1",
+      "variant": "candidate",
+      "workers": 16,
+      "forward_seconds": 0.06047983298776671,
+      "check_seconds": 0.032075666007585824,
+      "residual": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "4_1",
+      "variant": "baseline",
+      "workers": 1,
+      "forward_seconds": 0.09434995899209753,
+      "check_seconds": 0.12307162495562807,
+      "residual": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "4_1",
+      "variant": "candidate",
+      "workers": 16,
+      "forward_seconds": 0.07616337499348447,
+      "check_seconds": 0.07382654101820663,
+      "residual": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "5_1",
+      "variant": "baseline",
+      "workers": 1,
+      "forward_seconds": 0.23882466700160876,
+      "check_seconds": 0.10246858396567404,
+      "residual": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "5_1",
+      "variant": "candidate",
+      "workers": 16,
+      "forward_seconds": 0.22343200002796948,
+      "check_seconds": 0.05212570901494473,
+      "residual": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "5_2",
+      "variant": "baseline",
+      "workers": 1,
+      "forward_seconds": 0.3075796660268679,
+      "check_seconds": 0.47043954097898677,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "5_2",
+      "variant": "candidate",
+      "workers": 16,
+      "forward_seconds": 0.2521199160255492,
+      "check_seconds": 0.25757329195039347,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "6_1",
+      "variant": "baseline",
+      "workers": 1,
+      "forward_seconds": 0.46826025005429983,
+      "check_seconds": 1.1593616669997573,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "6_1",
+      "variant": "candidate",
+      "workers": 16,
+      "forward_seconds": 0.33056249999208376,
+      "check_seconds": 0.6548133339965716,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "6_2",
+      "variant": "baseline",
+      "workers": 1,
+      "forward_seconds": 2.0532299170154147,
+      "check_seconds": 4.6952206249698065,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "knot": "6_2",
+      "variant": "candidate",
+      "workers": 16,
+      "forward_seconds": 1.5553802499780431,
+      "check_seconds": 2.5521186669939198,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "exact_equal": true,
+  "baseline_revision": "16b7d7c7",
+  "candidate_sources": {
+    "twobridge/quantum_longitude.py": "7e203820f8a180cde37b98a39e53500786b5ae3148a2bc2260ac48f0f0125ae8",
+    "twobridge/certify_knot.sage": "d7c6a3f1c4ce91153ebd9136dc95734cd7eb903c90ecc52888210264e5a201ea"
+  }
+}

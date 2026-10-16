@@ -1,7 +1,7 @@
 """Exact denominator-clearing substitution against the original field map."""
 import random,unittest
 from sage.all import vector,matrix
-from quantum_longitude import FM,TM,KM,M,tm,shift_meridian,semilinear_apply,laurent_sum
+from quantum_longitude import FM,TM,KM,M,tm,shift_meridian,semilinear_apply,laurent_sum,rational_dot,inverse_identity_column
 
 
 def previous(c,sign):
@@ -10,6 +10,28 @@ def previous(c,sign):
  return sub(c.numerator())/sub(c.denominator())
 
 class MeridianShiftTests(unittest.TestCase):
+ def test_cleared_dot_matches_field_and_rejects_false_identity(self):
+  rng=random.Random(891)
+  for _ in range(30):
+   def term():
+    return (rng.randrange(-3,4)*tm**2+M+rng.randrange(-3,4))/(tm+M**2+rng.randrange(1,5))
+   a=[term() for _ in range(4)];b=[term() for _ in range(4)]
+   expected=sum((x*y for x,y in zip(a,b)),FM(0))
+   self.assertEqual(rational_dot(a,b),expected)
+   self.assertTrue(rational_dot(a,b,equals=expected))
+   self.assertFalse(rational_dot(a,b,equals=expected+1))
+  self.assertEqual(rational_dot([],[]),0)
+  self.assertTrue(rational_dot([],[],equals=0))
+  self.assertFalse(rational_dot([],[],equals=1))
+  with self.assertRaises(ValueError):rational_dot([1],[])
+ def test_semilinear_inverse_columns(self):
+  A=matrix(FM,[[M,0],[0,tm/M]])
+  for sign in (-1,1):
+   B=A.inverse().apply_map(lambda c:shift_meridian(c,-sign))
+   for j in range(2):self.assertTrue(inverse_identity_column(A,B,j,sign))
+   B[0,0]+=1
+   self.assertFalse(inverse_identity_column(A,B,0,sign))
+
  def test_laurent_sum_matches_termwise_field_arithmetic(self):
   rng=random.Random(937)
   cases=[{}, {(0,0):0}, {(-7,3):2,(4,-9):-3,(0,0):5}]

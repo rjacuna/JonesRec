@@ -65,6 +65,23 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.36.2 — Solver: sparse exact algebra and coarse checks — 2026-10-17
+
+* Check semilinear inverse identities with denominator-cleared polynomial dot
+  products, without normalizing a full product matrix solely to test equality.
+* Build the meridian-to-index regularity substitution sparsely, clearing
+  coefficient denominators once and normalizing the resulting fraction once.
+* Schedule independent inverse columns and regularity checks through the
+  existing bounded process backend; retain serial orbit transitions and tiny
+  rank-two checks. Expose the worker budget in the enhanced runner.
+* Reject the measured regressions from cleared general matrix-vector products
+  and final residual accumulation; do not introduce whole-orbit fraction-free,
+  modular or native-kernel backends without evidence.
+* Validation: 24 targeted regression tests; exact old/new algebra comparisons
+  on all six knots through 6_2; fresh full U/V certifications through 6_1.
+  Five repeated algebra-only comparisons improve 6_2 from 6.83 s to 4.24 s.
+  Replay remains opt-in. No AWS run, no new large-knot feasibility claim.
+
 ## v1.36.1 — Solver: opt-in certificate replay — 2026-10-17
 
 * Make exported-certificate replay opt-in with `--replay` in the enhanced
