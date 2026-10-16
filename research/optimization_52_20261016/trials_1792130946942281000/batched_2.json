@@ -1,0 +1,28 @@
+{
+  "all_polynomials_equal": true,
+  "cold_family_seconds": 0.4383303749782499,
+  "dataset_sha256": "1c421c7fe7f61252cc03293e89c636c9cd27fca2a464d134e657fc059c5137d6",
+  "family_peak_tracemalloc_bytes": 1100420,
+  "inputs": 20,
+  "mode": "batched",
+  "operator_cache": null,
+  "packed_updates": 66851,
+  "preparation_seconds": 3.3300602808594704e-07,
+  "process_peak_rss_bytes": 253837312,
+  "sources": {
+    "compact.py": "9f160767525f35c31da5e970ecb4648a176716bd69539dc3ddb1abb78f85bc8a",
+    "engines.py": "1c3c8f9bf326cd720d7dfc2d7a0d4a3550c7692cac3cb282f8cf45599ab9b55c",
+    "measure.py": "1296dd4ac41b04294ade4671299a2aaeaa38a238f82a10271e2c34f9b4b2f4bd",
+    "run_all.py": "537077b47457a76a8e45e9dc5500bf7522144feacf50de27eb121f0344264cf0",
+    "test_compact.py": "9f8f7dcaf09f10a6de237a11d2ecb90b269d4afa4b2a9017fabb5860a3bba4d1"
+  },
+  "template_updates": 46094,
+  "warm_family_seconds": [
+    0.44243925000773743,
+    0.4435665000055451,
+    0.4394996670016553,
+    0.4446690419863444,
+    0.4421430829970632
+  ],
+  "warm_median_seconds": 0.44243925000773743
+}

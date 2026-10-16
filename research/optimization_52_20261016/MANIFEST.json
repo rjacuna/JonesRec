@@ -1,0 +1,146 @@
+{
+  "research/optimization_52_20261016/README.md": {
+    "bytes": 3243,
+    "sha256": "7a6ea0b8f830819b14659ae2f93639e6f09dc1cf8bd0cb1077ef3d8a1c5324a5"
+  },
+  "research/optimization_52_20261016/RESULTS.md": {
+    "bytes": 3964,
+    "sha256": "d648ca2ec0fed4f132bb21c032d5d10647a4f87e78e46dc6b7588c7ffed8e2e9"
+  },
+  "research/optimization_52_20261016/compact.py": {
+    "bytes": 3499,
+    "sha256": "9f160767525f35c31da5e970ecb4648a176716bd69539dc3ddb1abb78f85bc8a"
+  },
+  "research/optimization_52_20261016/engines.py": {
+    "bytes": 7787,
+    "sha256": "1c3c8f9bf326cd720d7dfc2d7a0d4a3550c7692cac3cb282f8cf45599ab9b55c"
+  },
+  "research/optimization_52_20261016/measure.py": {
+    "bytes": 3324,
+    "sha256": "1296dd4ac41b04294ade4671299a2aaeaa38a238f82a10271e2c34f9b4b2f4bd"
+  },
+  "research/optimization_52_20261016/run_all.py": {
+    "bytes": 2989,
+    "sha256": "537077b47457a76a8e45e9dc5500bf7522144feacf50de27eb121f0344264cf0"
+  },
+  "research/optimization_52_20261016/sources.json.gz": {
+    "bytes": 297227,
+    "sha256": "857c7bcc91ccc0b2b215ebada558b0fa67ee33ea63033931abdd1dac240953f7"
+  },
+  "research/optimization_52_20261016/test_compact.py": {
+    "bytes": 1666,
+    "sha256": "9f8f7dcaf09f10a6de237a11d2ecb90b269d4afa4b2a9017fabb5860a3bba4d1"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/baseline_0.json": {
+    "bytes": 1074,
+    "sha256": "d0101230d504ad5a340bec1842057a5457719614f9c0cce7e718d43a04fa63d9"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/baseline_1.json": {
+    "bytes": 1075,
+    "sha256": "57348e19d9b6e51ddebafbb615669a24d6067d3e3fda2a456c664575accf015b"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/baseline_2.json": {
+    "bytes": 1075,
+    "sha256": "73575ee30b9e5ec2d63675d407b3d8ba6458105eaef422ed1ee31f7cc8694954"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/batched_0.json": {
+    "bytes": 1072,
+    "sha256": "1ba2ae40fd73d6fe593024b35b8a09c98c5105a5ada011c253eac6e472992a4b"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/batched_1.json": {
+    "bytes": 1071,
+    "sha256": "2fb32fc925c1602da14bd430853f81bc1fb70dfe3fa3c545b601e7e0384a8a34"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/batched_2.json": {
+    "bytes": 1072,
+    "sha256": "a602446c80ff879981a5b2ee3749668987a9007168cb3b1eaa3015f4b6dad16f"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/compact_0.json": {
+    "bytes": 1073,
+    "sha256": "13cbe01c17c86eb7c5b1957972cf57c5053973e6b176c0cefe7c628c7988d131"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/compact_1.json": {
+    "bytes": 1070,
+    "sha256": "0e87b79966dbc17c5e7ae2adbfab73b6bd1a438fbb0fd632f35a20c593afd5b8"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/compact_2.json": {
+    "bytes": 1073,
+    "sha256": "1dd91fbfd07713a60f47440312b9dd7ad2ea195304d090edea94dfe806eb9562"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/monomial_0.json": {
+    "bytes": 1074,
+    "sha256": "a86888590fefdd4f6cbd1fdaf92b7cc06f6ab51bdc07f7e080c7a7a863fba765"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/monomial_1.json": {
+    "bytes": 1074,
+    "sha256": "5ef22a3f1cca8e04a7b0bc4c0984acd52d96e21921dc2a5282a7753140e3a821"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/monomial_2.json": {
+    "bytes": 1074,
+    "sha256": "81afe0bb59e50db4619b938eab74177e06bef1f332103e8aa46d20f3ac578b28"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/sliced_0.json": {
+    "bytes": 1066,
+    "sha256": "0882f927dfbcd61eb08395adb0492dae2d43375a805fd1cdc8821c906ebe2c94"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/sliced_1.json": {
+    "bytes": 1067,
+    "sha256": "2380118f1af615e3665d0c6f88340727dac05721849435565a9e59037eee7378"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/sliced_2.json": {
+    "bytes": 1066,
+    "sha256": "957a8004bb1c2d840f8ff79e6666886f204b71b0f457eff88a5c41824dac6e9a"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/sources.json": {
+    "bytes": 428,
+    "sha256": "f05455bd0fe27c0d967dab4488deab4ca0174803339efd198445d33035d33775"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/summary.json": {
+    "bytes": 4829,
+    "sha256": "d6248b9e5c78fb9b90308e01bdb6526cedd297aa9feb9181c8b3954ca0e8a9f8"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/tangle1_0.json": {
+    "bytes": 1158,
+    "sha256": "b56fac1c98dc725bb5f414ff3a82bf7a201520b8ecb9994a2f429e44f1d32e54"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/tangle1_1.json": {
+    "bytes": 1160,
+    "sha256": "4a7166d3e61099850192bfbac7bd29d2cc7d11954117a2d955957e889e9f3a98"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/tangle1_2.json": {
+    "bytes": 1159,
+    "sha256": "cb0a43bbc2818720f09625989f37606d483baa9a71b538baf16323d2796fffcf"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/tangle3_0.json": {
+    "bytes": 1156,
+    "sha256": "76af954e56aa9153e652badfce9ebcb7ade17bb6d4010a42750cbbf3e4694737"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/tangle3_1.json": {
+    "bytes": 1156,
+    "sha256": "9c21406accfcae9d47fc9664215224851fbb4832be27c2084e29b2444e1aa1f9"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/tangle3_2.json": {
+    "bytes": 1155,
+    "sha256": "d88f0198351648e36f53d72344e45ca9612057c34a10e93bca693b3c43ea69fa"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/tangle_0.json": {
+    "bytes": 1157,
+    "sha256": "87f7db409c51db5097ea2c304fddba592d5cd162cde8eded36c7e143a912992b"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/tangle_1.json": {
+    "bytes": 1155,
+    "sha256": "38e9d311446a23bb2b762e98c4a154b48d8b5e78b00d0bad9e452f7724926ec9"
+  },
+  "research/optimization_52_20261016/trials_1792130946942281000/tangle_2.json": {
+    "bytes": 1152,
+    "sha256": "37edd86b67032b52119b235694c8e7bef3e82f91f1951fdac9e333dbc6f619bc"
+  },
+  "research/optimization_52_20261016/verification.json": {
+    "bytes": 1928,
+    "sha256": "c116e3a100b5291da2c956d2223d5bc2a87d2c87a4748b57742bfd9ff8ea68c3"
+  },
+  "research/optimization_52_20261016/verify.py": {
+    "bytes": 2989,
+    "sha256": "c0f4181c07bb7e42e44b053af5022f82bb90a3fa82601dab8ab1b27a58cc6303"
+  }
+}
