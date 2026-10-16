@@ -1,5 +1,9 @@
 # Direct r8i optimization session, 2026-10-16
 
+Completed measurements and validation are in [RESULTS.md](RESULTS.md).
+The compact raw receipt is `results.json.gz`; the stopped-instance and archive
+receipt is `completion.json`.
+
 The one-hour session uses the existing r8i.8xlarge and its persistent EBS
 volume. Only the frozen knot families through 6_1 are allowed. A guest shutdown
 timer and an external watchdog share the absolute deadline. Work is saved in

@@ -42,8 +42,11 @@ for item in jobs:
   rates=[]
   for group in bygroup.values():
    for a,b in zip(group,group[1:]):rates.append((b['cpu']['usage_usec']-a['cpu']['usage_usec'])/1e6/(b['epoch']-a['epoch']))
+  def io_bytes(sample,key):
+   return sum(int(token.split('=')[1]) for token in sample['io'].split() if token.startswith(key+'='))
   item['sampled_resources']={'cpu_seconds_lower_bound':sum(max(s['cpu']['usage_usec'] for s in group)/1e6 for group in bygroup.values()),
-    'memory_peak_bytes_lower_bound':max(s['memory.peak'] for s in samples),'peak_sampled_cpu_equivalents':max(rates,default=0.)}
+    'memory_peak_bytes_lower_bound':max(s['memory.peak'] for s in samples),'peak_sampled_cpu_equivalents':max(rates,default=0.),
+    'written_bytes_lower_bound':sum(max(io_bytes(s,'wbytes') for s in group) for group in bygroup.values())}
 manifest={}
 for name in ('baseline2','batch1','session1','pool1','shift1','coeff1','reuse1'):
  source=root/'sources'/name

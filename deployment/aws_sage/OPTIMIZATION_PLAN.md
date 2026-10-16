@@ -194,5 +194,12 @@ deadline. Reject regressions and fail unpromising experiments quickly.
 5. Select stage-specific concurrency; only then consider within-input
    parallelism and larger-knot scaling.
 
-Current status: plan written; no optimization implementation or new AWS run
-has started on this branch.
+Current status: the first direct AWS optimization session is complete. See
+[measurements and validation](../../research/aws_optimization_20261016/RESULTS.md).
+Bounded transaction batching, scoped evaluation connections, immutable-parent
+source reuse, and job-count-aware pool sizing are implemented. Profiling also
+led to exact sparse meridian substitution and operator-coefficient construction.
+Three-repeat comparisons show about 5.5x lower certified wall time for 5_2 and
+6_1, with roughly 88% fewer sampled bytes written. A three-knot scheduler also
+improves throughput across the five distinct small knots. Within-input
+parallelism and larger-knot scaling remain unimplemented and unmeasured.
