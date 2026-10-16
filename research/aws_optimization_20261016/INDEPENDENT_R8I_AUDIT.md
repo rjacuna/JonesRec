@@ -2,6 +2,12 @@
 
 Date: 2026-10-17. Audited checkout: `16b7d7c7` on `awsoptimization`. Revised after a primary-literature and industry-documentation review. This is a plan, not a claim of global optimality or a measured new speedup. No AWS machine was started and no production code was changed for this audit. The user explicitly chose to reuse existing timings rather than rerun a no-replay baseline.
 
+## Cloud-specific correction to the original emphasis
+
+The first two versions prioritized portable algebra improvements and underdeveloped the cloud logistics question. [CLOUD_LOGISTICS.md](CLOUD_LOGISTICS.md) now separates timed computation from startup/export, derives fixed-overhead figures from saved receipts, and identifies the actual hardware advantage: the Mac has **24 GiB RAM**, while the r8i computation container permits **232 GiB**. Its larger memory can support heavier resident slides and avoid local memory pressure; its 16 physical cores are not more than the Mac's 18. The reported 1.68x arithmetic gap excludes boot/import/export overhead, so those overheads cannot fully explain that ratio.
+
+Prioritize two tracks: cloud preparation (safe warm batches, memory-aware admission, EBS commit batching and scalable final preservation) and portable algebra work. Judge the first by heavy-work throughput, memory fit and cost, not only a five-second certificate latency.
+
 ## Assessment
 
 The best immediate target is the serial exact-arithmetic path after diagram evaluation. A wider worker pool, more RAM, AVX-512, or faster S3 transfers is not by itself a demonstrated remedy. Preserve the optimized diagrams, compact boundary states, polynomial sharing and durable immutable store; change representation and scheduling only behind exact equivalence checks.
