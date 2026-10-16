@@ -11,6 +11,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository', type=Path, required=True)
     parser.add_argument('--receipt', type=Path, required=True)
+    parser.add_argument('--architecture', choices=('x86_64', 'arm64'), default='x86_64')
     args = parser.parse_args()
     root = args.repository.resolve()
     sys.path[:0] = [str(root/'twobridge'), str(root/'skein')]
@@ -19,7 +20,7 @@ def main():
     import modjones as mj
     import recoupling as exact
     from validate_environment import main as runtime_check
-    runtime_check()
+    runtime_check(args.architecture)
     results = []
     inputs = {}
     ring = LaurentPolynomialRing(ZZ, 'q')
@@ -88,6 +89,7 @@ def main():
                     'cached_recovery_matches': True})
     result = {'schema': 'jonesrec-local-container-smoke-v1', 'passed': True,
               'benchmarks_started': False, 'annihilation_started': False,
+              'architecture': args.architecture,
               'input_sha256': inputs,
               'source_sha256': {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
                                 for directory in ('twobridge', 'skein', 'deployment/aws_sage')

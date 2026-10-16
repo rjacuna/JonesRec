@@ -1,0 +1,112 @@
+[
+  {
+    "filename": "cypari-2.5.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "size": 15858077,
+    "digests": {
+      "blake2b_256": "827ed8bbca8606898bdf7cb6cec6b7b047fadfc77309c5d5af7a966590f84cc5",
+      "md5": "fffc6de6ba2669b47515400591ba8564",
+      "sha256": "2afeedcb596a8e46d77c8943647644fa5bb0875c1b88a20d45e6c9c4c9a13da9"
+    },
+    "url": "https://files.pythonhosted.org/packages/82/7e/d8bbca8606898bdf7cb6cec6b7b047fadfc77309c5d5af7a966590f84cc5/cypari-2.5.7-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+  },
+  {
+    "filename": "snappy-3.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 20030060,
+    "digests": {
+      "blake2b_256": "d76edeabbf20ed76e9daa18a366e846967c8d50c19fd528cbdf2a069fe5a3845",
+      "md5": "0f75361dd350cb37ecea14003c1e1f8c",
+      "sha256": "a0e724f8141314c936b1b4162aed029a95de0e46898a659427ae2bb1b68815d0"
+    },
+    "url": "https://files.pythonhosted.org/packages/d7/6e/deabbf20ed76e9daa18a366e846967c8d50c19fd528cbdf2a069fe5a3845/snappy-3.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "filename": "FXrays-1.3.6-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "size": 94473,
+    "digests": {
+      "blake2b_256": "455268c9a4764d5a646b7954dd5119b8a860d23d6b83bff1b6704978cfe0af36",
+      "md5": "5b8b7d6f736dfc5c1b0f5dd8485a2511",
+      "sha256": "db2bec26b4024c469f482f1465883f289fe12bfa0035620972731fa6ddf87c59"
+    },
+    "url": "https://files.pythonhosted.org/packages/45/52/68c9a4764d5a646b7954dd5119b8a860d23d6b83bff1b6704978cfe0af36/FXrays-1.3.6-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  {
+    "filename": "plink-2.4.9-py3-none-any.whl",
+    "size": 135311,
+    "digests": {
+      "blake2b_256": "3a1f078753157913dbd17a429b60a07c1cb7aae0f44705d42d74c3373dd2c324",
+      "md5": "865fc0f5211ac4f56089f916cec3c9e7",
+      "sha256": "a2086266b1ad0e30144118b282d556b4e6075aae61df6fe0b77a3daf26bc2ecd"
+    },
+    "url": "https://files.pythonhosted.org/packages/3a/1f/078753157913dbd17a429b60a07c1cb7aae0f44705d42d74c3373dd2c324/plink-2.4.9-py3-none-any.whl"
+  },
+  {
+    "filename": "spherogram-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 406238,
+    "digests": {
+      "blake2b_256": "caf5a8fea5145dbf3ecef6cae3fd5997f96e5a5814e3b8cca0685ea12280d28f",
+      "md5": "8626d914c205c3000ada16e87b3a2ccf",
+      "sha256": "95afc4bb8567edefd8242133ead28607960adabd0844a83d208377d206849067"
+    },
+    "url": "https://files.pythonhosted.org/packages/ca/f5/a8fea5145dbf3ecef6cae3fd5997f96e5a5814e3b8cca0685ea12280d28f/spherogram-2.4.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "filename": "snappy_manifolds-1.4-py3-none-any.whl",
+    "size": 63292930,
+    "digests": {
+      "blake2b_256": "54ae9086c758cd0432427b43a4838aeba72722ac1cb2856e4be46cbf2d80f5a7",
+      "md5": "17e7a0c22e3a1f344678403efa282297",
+      "sha256": "826a8911b0da6b960811e50b88c2ad9825e2d2d27c6e7ae571592ca3d146b860"
+    },
+    "url": "https://files.pythonhosted.org/packages/54/ae/9086c758cd0432427b43a4838aeba72722ac1cb2856e4be46cbf2d80f5a7/snappy_manifolds-1.4-py3-none-any.whl"
+  },
+  {
+    "filename": "low_index-1.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "size": 130605,
+    "digests": {
+      "blake2b_256": "c95449c90aa769bb1fc57fbcf730c0994b2de7e5c5466a365cc76652c7368999",
+      "md5": "7b9341a7afc74854c86f67a9c623e0d6",
+      "sha256": "aa6c832b812563310a76ed3e7dc1bb06848e73a629f36f740215fdd462ddfd03"
+    },
+    "url": "https://files.pythonhosted.org/packages/c9/54/49c90aa769bb1fc57fbcf730c0994b2de7e5c5466a365cc76652c7368999/low_index-1.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  {
+    "filename": "tkinter_gl-1.1-py3-none-any.whl",
+    "size": 164996,
+    "digests": {
+      "blake2b_256": "fecd8f06af2554fe8201b78087a04003a6498d7c040a65e30eee6c90fdffb1d8",
+      "md5": "12722cd59febcda7efd44ead9c388bff",
+      "sha256": "5dafe478131d219ba2d9f343c6cf5a0fd9725f7aa45b2ffce2485bd88059ced0"
+    },
+    "url": "https://files.pythonhosted.org/packages/fe/cd/8f06af2554fe8201b78087a04003a6498d7c040a65e30eee6c90fdffb1d8/tkinter_gl-1.1-py3-none-any.whl"
+  },
+  {
+    "filename": "pypng-0.20220715.0-py3-none-any.whl",
+    "size": 58057,
+    "digests": {
+      "blake2b_256": "3eb93766cc361d93edb2ce81e2e1f87dd98f314d7d513877a342d31b30741680",
+      "md5": "13cd4530ec1eaf02c361b334ee33e1e7",
+      "sha256": "4a43e969b8f5aaafb2a415536c1a8ec7e341cd6a3f957fd5b5f32a4cfeed902c"
+    },
+    "url": "https://files.pythonhosted.org/packages/3e/b9/3766cc361d93edb2ce81e2e1f87dd98f314d7d513877a342d31b30741680/pypng-0.20220715.0-py3-none-any.whl"
+  },
+  {
+    "filename": "pyx-0.17.tar.gz",
+    "size": 628935,
+    "digests": {
+      "blake2b_256": "dd4feeae2b1e5d7463b0110724e53e45d79bdfba88c614e1390fb1a9648f3f4a",
+      "md5": "0a60364d18ccfb101c475dde4081d999",
+      "sha256": "3bc8aa809131559f7a5c0e1f1129b42c71ade36df0332113f5c5779384a39af1"
+    },
+    "url": "https://files.pythonhosted.org/packages/dd/4f/eeae2b1e5d7463b0110724e53e45d79bdfba88c614e1390fb1a9648f3f4a/pyx-0.17.tar.gz"
+  },
+  {
+    "filename": "knot_floer_homology-1.2.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "size": 1128302,
+    "digests": {
+      "blake2b_256": "e6fdadbfab3de7e0fc3335b1138a5ba99e20be1eb3edb39e5c52c32e73cc3a14",
+      "md5": "fa55aa532d5ee0e86b4cf1a2fbdc286e",
+      "sha256": "f1a465239957944ddb402c499208450651a001ebd96bebdf91b942c2f8b9ce8f"
+    },
+    "url": "https://files.pythonhosted.org/packages/e6/fd/adbfab3de7e0fc3335b1138a5ba99e20be1eb3edb39e5c52c32e73cc3a14/knot_floer_homology-1.2.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  }
+]

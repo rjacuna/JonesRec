@@ -586,3 +586,17 @@ dependency artifact. Keep active source out of generated-output directories.
 Do not silently omit untracked files from a deployment or delete them as
 output while current tools still depend on them. Source tracking and syntax
 checks alone do not establish mathematical correctness or benchmark success.
+
+## 13. macOS release discovery (2026-10-16)
+
+I initially said SageMath 10.10 had no macOS installer after checking GitHub's
+`releases/latest` endpoint and the current Homebrew/conda package metadata.
+That endpoint excludes prereleases. Enumerating the releases revealed
+`3-manifolds/Sage_macOS` tag `v10.10.0`, with an Apple Silicon DMG, marked as a
+prerelease. The user correctly challenged the availability claim.
+
+Before declaring a requested installer unavailable, inspect all relevant
+release assets, including prereleases, and state their status. Record the
+runtime's actual version after installation; a package name is not evidence
+that its contents are a final release. This is an environment-discovery
+correction, not a mathematical certification result.

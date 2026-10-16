@@ -1,10 +1,12 @@
 """Stop the one recorded AMI builder at its original absolute deadline."""
-import json,time
+import argparse,json,time
 from pathlib import Path
 from awscli.botocore.session import Session
 
 def main():
-    p=Path(__file__).resolve().parents[2]/'out/aws_ami_build/cloud_state.json'
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--state',type=Path,default=Path(__file__).resolve().parents[2]/'out/aws_ami_build/cloud_state.json')
+    p=parser.parse_args().state
     state=json.loads(p.read_text());deadline=state['deadline'];instance=state['instance']
     client=Session(profile='jonesrec').create_client('ec2',region_name=state['region'])
     while time.time()<deadline:time.sleep(min(20,deadline-time.time()))

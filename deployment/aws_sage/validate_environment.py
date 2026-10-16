@@ -12,7 +12,7 @@ from ore_algebra import OreAlgebra
 import snappy
 import psutil
 
-def main():
+def main(expected_architecture="x86_64"):
     ring=PolynomialRing(QQ,names=('q','Q'))
     q,Q=ring.gens();field=ring.fraction_field()
     algebra=OreAlgebra(field,('E',{field(q):field(q),field(Q):field(q*Q)},{}))
@@ -21,7 +21,7 @@ def main():
     assert matrix(QQ,[[1,2],[3,5]]).det()==-1
     exterior=snappy.Link('4_1').exterior()
     assert exterior.num_cusps()==1
-    assert platform.machine()=='x86_64'
+    assert platform.machine()==expected_architecture
     result={'schema':'jonesrec-runtime-check-v1','architecture':platform.machine(),
             'sage':sage.version.version,'python':platform.python_version(),
             'ore_algebra':importlib.metadata.version('ore_algebra'),

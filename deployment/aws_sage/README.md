@@ -72,3 +72,50 @@ polynomial-sharing, compact-boundary engine. Repeated reads verify cached
 recovery. SnapPy's chosen chirality is recorded explicitly when it differs
 from the stored diagram. These are compatibility checks, not timing
 benchmarks, full U/V construction, or annihilation certification.
+
+For a slow connection, a third argument to `local_container.sh build` may point
+to a wheelhouse with a `manifest.json` of PyPI filenames, sizes and SHA-256
+hashes. The script verifies each file, then derives an offline build from the
+same Dockerfile with `--no-index --no-build-isolation`. The tested wheelhouse
+manifest is retained under `validation/linux_wheels.json`.
+
+The official SageMath 10.10 Docker base itself reports three `pip check`
+metadata conflicts (pythran/beniget, pythran/gast, sympy/mpmath). The unchanged
+base and the augmented image report the same conflicts. No Sage core
+libraries were downgraded to silence them. The exact computation checks pass;
+this is not a claim that every upstream optional package has been tested.
+
+## Native macOS installation verified 2026-10-16
+
+The GitHub `v10.10.0` release is marked prerelease, but its Apple Silicon DMG
+contains SageMath 10.10 final (release date 2026-09-28), Python 3.14.7. Its
+SHA-256 is recorded in `validation/native_environment.json`. The app signature
+and Gatekeeper notarization were verified before use. It is installed beside
+the previous app at `/Applications/SageMath-10-10.app`; the supplied launcher
+is `/opt/homebrew/bin/sage-10.10`, and `/opt/homebrew/bin/sage` selects it.
+The previous launcher remains `/usr/local/bin/sage`.
+
+The already installed SnapPy 3.3.2 and its binary dependencies were reused,
+not downloaded again. `reuse_native_snappy.py` checks the extension ABI and
+creates explicit links into the new Sage user package directory. Those links
+depend on the existing `~/Library/SageMath-10-9/lib/python3.14/site-packages`;
+retain that directory. No whole old user-package directory is added to the new
+Python path, so unrelated old packages do not shadow the new Sage libraries.
+
+The standard current-upstream ore_algebra build was attempted on macOS too.
+Its optional Cython extensions require absent `sage.libs.arb` headers. The
+unmodified Python module wheel was then built with `install_exact_ore.py` and
+installed in the new Sage user directory. Exact Ore operations and the same
+32 knot/diagram checks pass natively and under emulation. The three upstream
+Sage dependency-metadata conflicts also occur in the native distribution;
+see `validation/native_pip_check.txt`.
+
+## Private AMI lifecycle verification
+
+`validation/ami_lifecycle.json` records a real launch of the private AMI under
+JonesRecOperator, SSM start and stop of a parent/child process group, an EC2
+stop/start cycle, persistence of a saved marker, and Docker container startup
+after restart. The test instance and original builder were both verified
+stopped. No benchmark or annihilation computation ran. The older
+`ami_receipt.json` records the earlier image-creation/dry-run stage; this later
+lifecycle receipt supplies the actual boot and operation checks.
