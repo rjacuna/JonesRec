@@ -1,0 +1,218 @@
+{
+  "schema": "saved-benchmark-replay-subtraction-v1",
+  "method": "For each recorded trial subtract that trial independent_replay stage from total_attempt_seconds, then take medians. No benchmark rerun. Historical source predates v1.36.1; this removes timed replay only.",
+  "sources": {
+    "research/aws_optimization_20261016/results.json.gz": "35b35ef61370b522c93aa16b42646dc5db474fb7b7e51370b3b71424049d671e",
+    "out/native_comparison_1792167080431461000/summary.json": "8a9876d95d5d2c9ce1cebb32366cc41bb01a1c6d01fa1cf0194fd8a206682489"
+  },
+  "results": {
+    "r8i 5_2": {
+      "trials": [
+        {
+          "total": 5.342165871999896,
+          "replay": 1.5057678570001372,
+          "without_replay": 3.8363980149997587,
+          "diagram_evaluation": 1.5937510939997992,
+          "matrix_construction": 0.5520987579998291,
+          "matrix_publication": 0.046204483999872537,
+          "reference_matrix_validation": 0.022449595999887606,
+          "longitude_identities": 0.6398781380000855,
+          "annihilation": 0.9396789289999106,
+          "independent_replay": 1.5057678570001372
+        },
+        {
+          "total": 5.2938040139999885,
+          "replay": 1.5010065610001675,
+          "without_replay": 3.792797452999821,
+          "diagram_evaluation": 1.5635273510001753,
+          "matrix_construction": 0.5428798289999577,
+          "matrix_publication": 0.04514002500013703,
+          "reference_matrix_validation": 0.019755020999809858,
+          "longitude_identities": 0.6388989000001857,
+          "annihilation": 0.9419854589998522,
+          "independent_replay": 1.5010065610001675
+        },
+        {
+          "total": 5.33110534299999,
+          "replay": 1.5280228560000069,
+          "without_replay": 3.8030824869999833,
+          "diagram_evaluation": 1.5391639960000703,
+          "matrix_construction": 0.5611349550001705,
+          "matrix_publication": 0.048177646999874923,
+          "reference_matrix_validation": 0.019275285000048825,
+          "longitude_identities": 0.6435060240000894,
+          "annihilation": 0.9499692480001158,
+          "independent_replay": 1.5280228560000069
+        }
+      ],
+      "medians": {
+        "total": 5.33110534299999,
+        "replay": 1.5057678570001372,
+        "without_replay": 3.8030824869999833,
+        "diagram_evaluation": 1.5635273510001753,
+        "matrix_construction": 0.5520987579998291,
+        "matrix_publication": 0.046204483999872537,
+        "reference_matrix_validation": 0.019755020999809858,
+        "longitude_identities": 0.6398781380000855,
+        "annihilation": 0.9419854589998522,
+        "independent_replay": 1.5057678570001372
+      }
+    },
+    "r8i 6_1": {
+      "trials": [
+        {
+          "total": 9.021240085000045,
+          "replay": 3.1150838800001566,
+          "without_replay": 5.906156204999888,
+          "diagram_evaluation": 1.8145188119999602,
+          "matrix_construction": 0.7220825109998259,
+          "matrix_publication": 0.04433278400006202,
+          "reference_matrix_validation": 0.05658969299997807,
+          "longitude_identities": 0.9580809060000774,
+          "annihilation": 2.2679982110000765,
+          "independent_replay": 3.1150838800001566
+        },
+        {
+          "total": 8.914488334999987,
+          "replay": 3.0670134080000935,
+          "without_replay": 5.847474926999894,
+          "diagram_evaluation": 1.827315851000094,
+          "matrix_construction": 0.7108587150000858,
+          "matrix_publication": 0.04486570399990342,
+          "reference_matrix_validation": 0.055873283999972045,
+          "longitude_identities": 0.9498687909999717,
+          "annihilation": 2.21685001700007,
+          "independent_replay": 3.0670134080000935
+        },
+        {
+          "total": 8.961371804999999,
+          "replay": 3.070529224999973,
+          "without_replay": 5.890842580000026,
+          "diagram_evaluation": 1.870680357999845,
+          "matrix_construction": 0.7022320229998513,
+          "matrix_publication": 0.04777774900003351,
+          "reference_matrix_validation": 0.05642868199993245,
+          "longitude_identities": 0.9417546199999833,
+          "annihilation": 2.227477302999887,
+          "independent_replay": 3.070529224999973
+        }
+      ],
+      "medians": {
+        "total": 8.961371804999999,
+        "replay": 3.070529224999973,
+        "without_replay": 5.890842580000026,
+        "diagram_evaluation": 1.827315851000094,
+        "matrix_construction": 0.7108587150000858,
+        "matrix_publication": 0.04486570399990342,
+        "reference_matrix_validation": 0.05642868199993245,
+        "longitude_identities": 0.9498687909999717,
+        "annihilation": 2.227477302999887,
+        "independent_replay": 3.070529224999973
+      }
+    },
+    "Mac 5_2": {
+      "trials": [
+        {
+          "total": 3.1400464579928666,
+          "replay": 0.8020546669722535,
+          "without_replay": 2.337991791020613,
+          "diagram_evaluation": 0.8907470830017701,
+          "matrix_construction": 0.4381989990361035,
+          "matrix_publication": 0.004546832991763949,
+          "reference_matrix_validation": 0.011914749979041517,
+          "longitude_identities": 0.48825350002152845,
+          "annihilation": 0.4996526660397649,
+          "independent_replay": 0.8020546669722535
+        },
+        {
+          "total": 3.1064470420242287,
+          "replay": 0.790707583015319,
+          "without_replay": 2.3157394590089098,
+          "diagram_evaluation": 0.9011665840516798,
+          "matrix_construction": 0.4252163750352338,
+          "matrix_publication": 0.0047879579942673445,
+          "reference_matrix_validation": 0.011377250018995255,
+          "longitude_identities": 0.4618958330247551,
+          "annihilation": 0.5066487499861978,
+          "independent_replay": 0.790707583015319
+        },
+        {
+          "total": 3.0955540409777313,
+          "replay": 0.8006910840049386,
+          "without_replay": 2.2948629569727927,
+          "diagram_evaluation": 0.8982304580276832,
+          "matrix_construction": 0.4294835409964435,
+          "matrix_publication": 0.004956084012519568,
+          "reference_matrix_validation": 0.011202124995179474,
+          "longitude_identities": 0.449093958013691,
+          "annihilation": 0.49710145901190117,
+          "independent_replay": 0.8006910840049386
+        }
+      ],
+      "medians": {
+        "total": 3.1064470420242287,
+        "replay": 0.8006910840049386,
+        "without_replay": 2.3157394590089098,
+        "diagram_evaluation": 0.8982304580276832,
+        "matrix_construction": 0.4294835409964435,
+        "matrix_publication": 0.0047879579942673445,
+        "reference_matrix_validation": 0.011377250018995255,
+        "longitude_identities": 0.4618958330247551,
+        "annihilation": 0.4996526660397649,
+        "independent_replay": 0.8006910840049386
+      }
+    },
+    "Mac 6_1": {
+      "trials": [
+        {
+          "total": 5.187028208980337,
+          "replay": 1.686879416985903,
+          "without_replay": 3.500148791994434,
+          "diagram_evaluation": 1.0697042070096359,
+          "matrix_construction": 0.5419136679847725,
+          "matrix_publication": 0.005783582979347557,
+          "reference_matrix_validation": 0.03776908299187198,
+          "longitude_identities": 0.6237754590110853,
+          "annihilation": 1.2141712500015274,
+          "independent_replay": 1.686879416985903
+        },
+        {
+          "total": 5.29075849999208,
+          "replay": 1.7462509580072947,
+          "without_replay": 3.5445075419847853,
+          "diagram_evaluation": 1.0703100419486873,
+          "matrix_construction": 0.5399947089608759,
+          "matrix_publication": 0.00591133302077651,
+          "reference_matrix_validation": 0.036807917000260204,
+          "longitude_identities": 0.644146999984514,
+          "annihilation": 1.2400409170077182,
+          "independent_replay": 1.7462509580072947
+        },
+        {
+          "total": 5.232973749982193,
+          "replay": 1.7227840410196222,
+          "without_replay": 3.510189708962571,
+          "diagram_evaluation": 1.0535652919788845,
+          "matrix_construction": 0.545161249989178,
+          "matrix_publication": 0.005701416986994445,
+          "reference_matrix_validation": 0.0381703749881126,
+          "longitude_identities": 0.6265335840289481,
+          "annihilation": 1.2339010419673286,
+          "independent_replay": 1.7227840410196222
+        }
+      ],
+      "medians": {
+        "total": 5.232973749982193,
+        "replay": 1.7227840410196222,
+        "without_replay": 3.510189708962571,
+        "diagram_evaluation": 1.0697042070096359,
+        "matrix_construction": 0.5419136679847725,
+        "matrix_publication": 0.005783582979347557,
+        "reference_matrix_validation": 0.03776908299187198,
+        "longitude_identities": 0.6265335840289481,
+        "annihilation": 1.2339010419673286,
+        "independent_replay": 1.7227840410196222
+      }
+    }
+  }
+}
