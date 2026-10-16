@@ -62,6 +62,14 @@ def main():
     finally:
         save(output/'host_status.json',status)
         try:
+            # Keep stage timings retrievable without downloading every checkpoint.
+            summary_path=output/'computation'/'summary.json'
+            if summary_path.exists():
+                summary=json.loads(summary_path.read_text())
+                fields=('knot','U_V_complete','annihilation_certified','residual',
+                    'Hhat_route_started','resumed_attempt','total_attempt_seconds','stages')
+                status['benchmark_results']=[{k:r[k] for k in fields} for r in summary['results']]
+                save(output/'host_status.json',status)
             # No database writers remain. Checkpoint WAL before archiving.
             for path in output.rglob('*.sqlite'):
                 with sqlite3.connect(path) as db:db.execute('PRAGMA wal_checkpoint(TRUNCATE)')

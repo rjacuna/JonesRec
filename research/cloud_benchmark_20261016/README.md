@@ -1,5 +1,8 @@
 # Optimized full U/V → stored-A benchmark
 
+Completed results and the per-stage timing table are in [RESULTS.md](RESULTS.md).
+The compact machine-readable audit receipt is [completed.json](completed.json).
+
 Authorized workload: 3_1, 4_1, 5_1, 5_2, 6_1, in that order, on one
 r8i.8xlarge. No 6_2, 8_11, Hhat route, colored-Jones benchmark, new diagram
 search, or alternative-kernel sweep. Each knot gets one fresh production run.
