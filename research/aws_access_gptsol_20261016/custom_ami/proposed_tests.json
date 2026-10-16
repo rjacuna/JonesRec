@@ -1,0 +1,349 @@
+[
+  {
+    "evaluation": {
+      "EvalActionName": "ec2:RunInstances",
+      "EvalDecision": "allowed",
+      "EvalDecisionDetails": {},
+      "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+      "MatchedStatements": [
+        {
+          "EndPosition": {
+            "Column": 2707,
+            "Line": 1
+          },
+          "SourcePolicyId": "PolicyInputList.1",
+          "SourcePolicyType": "IAM Policy",
+          "StartPosition": {
+            "Column": 2434,
+            "Line": 1
+          }
+        }
+      ],
+      "MissingContextValues": [],
+      "ResourceSpecificResults": [
+        {
+          "EvalResourceDecision": "allowed",
+          "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+          "MatchedStatements": [
+            {
+              "EndPosition": {
+                "Column": 2707,
+                "Line": 1
+              },
+              "SourcePolicyId": "PolicyInputList.1",
+              "SourcePolicyType": "IAM Policy",
+              "StartPosition": {
+                "Column": 2434,
+                "Line": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "expected_allowed": true,
+    "test": "private_owned_tagged"
+  },
+  {
+    "evaluation": {
+      "EvalActionName": "ec2:RunInstances",
+      "EvalDecision": "implicitDeny",
+      "EvalDecisionDetails": {},
+      "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+      "MatchedStatements": [],
+      "MissingContextValues": [
+        "ec2:Vpc",
+        "ec2:VolumeThroughput",
+        "ec2:Encrypted",
+        "ec2:VolumeType",
+        "aws:RequestTag/Project",
+        "ec2:InstanceType",
+        "ec2:InstanceProfile",
+        "ec2:CreateAction",
+        "iam:PassedToService",
+        "aws:RequestedRegion",
+        "ec2:VolumeSize",
+        "ec2:MetadataHttpTokens",
+        "ec2:VolumeIops",
+        "ec2:Tenancy",
+        "ssm:resourceTag/Project"
+      ],
+      "ResourceSpecificResults": [
+        {
+          "EvalResourceDecision": "implicitDeny",
+          "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+          "MissingContextValues": [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "aws:RequestedRegion",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        }
+      ]
+    },
+    "expected_allowed": false,
+    "test": "other_owner"
+  },
+  {
+    "evaluation": {
+      "EvalActionName": "ec2:RunInstances",
+      "EvalDecision": "implicitDeny",
+      "EvalDecisionDetails": {},
+      "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+      "MatchedStatements": [],
+      "MissingContextValues": [
+        "ec2:Vpc",
+        "ec2:VolumeThroughput",
+        "ec2:Encrypted",
+        "ec2:VolumeType",
+        "aws:RequestTag/Project",
+        "ec2:InstanceType",
+        "ec2:InstanceProfile",
+        "ec2:CreateAction",
+        "iam:PassedToService",
+        "aws:RequestedRegion",
+        "ec2:VolumeSize",
+        "ec2:MetadataHttpTokens",
+        "ec2:VolumeIops",
+        "ec2:Tenancy",
+        "ssm:resourceTag/Project"
+      ],
+      "ResourceSpecificResults": [
+        {
+          "EvalResourceDecision": "implicitDeny",
+          "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+          "MissingContextValues": [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "aws:RequestedRegion",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        }
+      ]
+    },
+    "expected_allowed": false,
+    "test": "public_image"
+  },
+  {
+    "evaluation": {
+      "EvalActionName": "ec2:RunInstances",
+      "EvalDecision": "implicitDeny",
+      "EvalDecisionDetails": {},
+      "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+      "MatchedStatements": [],
+      "MissingContextValues": [
+        "ec2:Vpc",
+        "ec2:VolumeThroughput",
+        "ec2:ResourceTag/Project",
+        "ec2:Encrypted",
+        "ec2:VolumeType",
+        "aws:RequestTag/Project",
+        "ec2:InstanceType",
+        "ec2:InstanceProfile",
+        "ec2:CreateAction",
+        "iam:PassedToService",
+        "aws:RequestedRegion",
+        "ec2:VolumeSize",
+        "ec2:MetadataHttpTokens",
+        "ec2:VolumeIops",
+        "ec2:Tenancy",
+        "ssm:resourceTag/Project"
+      ],
+      "ResourceSpecificResults": [
+        {
+          "EvalResourceDecision": "implicitDeny",
+          "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+          "MissingContextValues": [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "aws:RequestedRegion",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        }
+      ]
+    },
+    "expected_allowed": false,
+    "test": "untagged_image"
+  },
+  {
+    "evaluation": {
+      "EvalActionName": "ec2:RunInstances",
+      "EvalDecision": "implicitDeny",
+      "EvalDecisionDetails": {},
+      "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+      "MatchedStatements": [],
+      "MissingContextValues": [
+        "ec2:Vpc",
+        "ec2:VolumeThroughput",
+        "ec2:Encrypted",
+        "ec2:VolumeType",
+        "aws:RequestTag/Project",
+        "ec2:InstanceType",
+        "ec2:InstanceProfile",
+        "ec2:CreateAction",
+        "iam:PassedToService",
+        "aws:RequestedRegion",
+        "ec2:VolumeSize",
+        "ec2:MetadataHttpTokens",
+        "ec2:VolumeIops",
+        "ec2:Tenancy",
+        "ssm:resourceTag/Project"
+      ],
+      "ResourceSpecificResults": [
+        {
+          "EvalResourceDecision": "implicitDeny",
+          "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-0123456789abcdef0",
+          "MissingContextValues": [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "aws:RequestedRegion",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        }
+      ]
+    },
+    "expected_allowed": false,
+    "test": "wrong_tag"
+  },
+  {
+    "evaluation": {
+      "EvalActionName": "ec2:RunInstances",
+      "EvalDecision": "implicitDeny",
+      "EvalDecisionDetails": {},
+      "EvalResourceName": "arn:aws:ec2:us-east-1::image/ami-0123456789abcdef0",
+      "MatchedStatements": [],
+      "MissingContextValues": [
+        "ec2:Vpc",
+        "ec2:VolumeThroughput",
+        "ec2:Encrypted",
+        "ec2:VolumeType",
+        "aws:RequestTag/Project",
+        "ec2:InstanceType",
+        "ec2:InstanceProfile",
+        "ec2:CreateAction",
+        "iam:PassedToService",
+        "aws:RequestedRegion",
+        "ec2:VolumeSize",
+        "ec2:MetadataHttpTokens",
+        "ec2:VolumeIops",
+        "ec2:Tenancy",
+        "ssm:resourceTag/Project"
+      ],
+      "ResourceSpecificResults": [
+        {
+          "EvalResourceDecision": "implicitDeny",
+          "EvalResourceName": "arn:aws:ec2:us-east-1::image/ami-0123456789abcdef0",
+          "MissingContextValues": [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "aws:RequestedRegion",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        }
+      ]
+    },
+    "expected_allowed": false,
+    "test": "wrong_region"
+  },
+  {
+    "evaluation": {
+      "EvalActionName": "ec2:RunInstances",
+      "EvalDecision": "allowed",
+      "EvalDecisionDetails": {},
+      "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-03d70b8354a16a8bc",
+      "MatchedStatements": [
+        {
+          "EndPosition": {
+            "Column": 2434,
+            "Line": 1
+          },
+          "SourcePolicyId": "PolicyInputList.1",
+          "SourcePolicyType": "IAM Policy",
+          "StartPosition": {
+            "Column": 2288,
+            "Line": 1
+          }
+        }
+      ],
+      "MissingContextValues": [],
+      "ResourceSpecificResults": [
+        {
+          "EvalResourceDecision": "allowed",
+          "EvalResourceName": "arn:aws:ec2:us-west-2::image/ami-03d70b8354a16a8bc",
+          "MatchedStatements": [
+            {
+              "EndPosition": {
+                "Column": 2434,
+                "Line": 1
+              },
+              "SourcePolicyId": "PolicyInputList.1",
+              "SourcePolicyType": "IAM Policy",
+              "StartPosition": {
+                "Column": 2288,
+                "Line": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "expected_allowed": true,
+    "test": "original_pinned_ubuntu"
+  }
+]
