@@ -1,0 +1,13 @@
+{
+  "schema": "jonesrec-scoped-session-activation-v1",
+  "identity": "arn:aws:sts::037997917226:assumed-role/JonesRecOperator/jonesrec-local",
+  "instance_count": 0,
+  "managed_instance_count": 0,
+  "bucket_list_authorized": true,
+  "iam_inventory_denied": true,
+  "launch_dry_run": "DryRunOperation",
+  "instance_type": "r8i.8xlarge",
+  "image_id": "ami-03d70b8354a16a8bc",
+  "instances_launched": false,
+  "objects_written": false
+}

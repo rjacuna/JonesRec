@@ -9,3 +9,4 @@ out/jonesrec_ops.sqlite*
 out/ladder/ck_*
 out/qholo/*.npz
 out/snapshots/
+/aws/*credentials*.csv

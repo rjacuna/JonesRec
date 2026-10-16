@@ -1,0 +1,9 @@
+{
+  "schema": "jonesrec-scoped-activation-manifest-v1",
+  "sha256": {
+    "README.md": "4081e0abdb96d691035817fb6ec0c8fbd9ec83976bcb4f69bbd721d7c7c55eac",
+    "operator-base-v3.json": "b560b259763f174069161c2356d6d05d1e7a2c3d3d988896c01ae84f5cf9b04c",
+    "verification.json": "cc6bcc8c6725fdaef7077f7778adf19e6438497c34c5b2b5c14882ef0b6f964f",
+    "verify.py": "88f1ffd67dcd7f2ac8d72a8a1cfb3fd7fa4344fc2412552ffc4e0c4eae24ee42"
+  }
+}
