@@ -1,5 +1,9 @@
 # SageMath container and private EC2 AMI
 
+The staged resource-utilization work is described in
+[OPTIMIZATION_PLAN.md](OPTIMIZATION_PLAN.md), based on the completed full U/V
+benchmarks through 6_1.
+
 This runtime prepares software only. It starts no knot benchmark, matrix
 construction, Hhat route, or annihilation calculation.
 
