@@ -208,7 +208,10 @@ def _evaluate(spec,store,*,initial_slots=2_000_000,initial_updates=75_000_000,
     task=task_identity(spec,sources,legacy_task)
     with store.batch() as writer:
         for name,sha in sources.items():
-            writer.put('preparation-sources','python',sha,{'source':(Path(__file__).resolve().parent/name).read_text()})
+            value={'source':(Path(__file__).resolve().parent/name).read_text()}
+            preserved=store.get('preparation-sources','python',sha)
+            if preserved is None: writer.put('preparation-sources','python',sha,value)
+            elif preserved != value: raise ValueError('preserved preparation source differs: '+name)
     store.put(task,'input',0,{'schema':SCHEMA,'spec':spec,'sources':sources,'kernel':'packed-polynomial-sharing',
                             'representation':REPRESENTATION,'legacy_parent':legacy_task})
     result=store.get(task,'result',0)

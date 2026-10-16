@@ -7,6 +7,17 @@ a=parser.parse_args()
 if not 1<=a.concurrent_knots<=5 or a.workers<1 or a.concurrent_knots*(a.workers+1)>16:raise ValueError('physical-core budget exceeded')
 output=Path('/results');processes=set();lock=threading.RLock();stopping=False
 
+def publish(path,data):
+ if path.exists():
+  if path.read_bytes()!=data:raise ValueError('conflicting immutable cohort artifact: '+str(path))
+  return
+ temporary=path.with_suffix(path.suffix+'.tmp')
+ with temporary.open('wb') as f:f.write(data);f.flush();os.fsync(f.fileno())
+ temporary.replace(path)
+ descriptor=os.open(path.parent,os.O_RDONLY)
+ try:os.fsync(descriptor)
+ finally:os.close(descriptor)
+
 def stop(*_):
  global stopping
  stopping=True
@@ -29,7 +40,7 @@ def run(knot):
    with lock:processes.discard(p)
  result=json.loads((folder/knot/'result.json').read_text())
  target=output/'computation'/knot;target.mkdir(parents=True,exist_ok=True)
- with (target/'result.json').open('x') as f:json.dump(result,f)
+ publish(target/'result.json',(folder/knot/'result.json').read_bytes())
  return result
 start=time.perf_counter()
 try:
@@ -43,5 +54,10 @@ finally:
    try:p.wait(timeout=5)
    except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait()
 summary={'concurrent_knots':a.concurrent_knots,'workers_per_knot':a.workers,'wall_seconds':time.perf_counter()-start,'results':results}
-with (output/'cohort_summary.json').open('x') as f:json.dump(summary,f,indent=2);f.flush();os.fsync(f.fileno())
+summary_path=output/'cohort_summary.json'
+if summary_path.exists():
+ previous=json.loads(summary_path.read_text())
+ if previous['results']!=results:raise ValueError('conflicting recovered cohort results')
+ summary=previous
+else:publish(summary_path,(json.dumps(summary,indent=2)+'\n').encode())
 print(json.dumps({k:v for k,v in summary.items() if k!='results'}),flush=True)

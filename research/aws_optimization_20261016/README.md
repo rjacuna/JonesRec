@@ -49,3 +49,35 @@ avoiding a fraction-field normalization for every summand. No approximation,
 specialization, pole cancellation assumption, or change of operator convention
 is introduced. Tests compare the old formula, its inverse, both signs, and
 matrix application before full certificate trials.
+
+The final `coeff1` candidate also groups the stored operator's integer terms
+by (t exponent, M exponent), constructs each Laurent coefficient once, and
+then proceeds with the unchanged orbit and regularity checks. Its exponent
+map is exactly the previous `(-4*(e-j), 2*j)` map. Duplicate terms are added
+as integers before construction; negative exponents are handled by common
+monomial denominators. `check_operator_coefficients.py` checks equality,
+including canonical printed coefficients, against the original termwise
+formula for all five frozen operators.
+
+Safety coverage includes immutable binding conflicts, atomic shard imports,
+thread/process ownership of scoped connections, recovery after a killed
+writer, every intermediate 5_2 frontier, interrupted checkpoint recovery,
+legacy import, both meridian-shift signs and inverses, and exact old/new
+coefficient construction. Existing source-bound caches are not relabeled or
+silently migrated to the changed implementation.
+
+The source snapshot names are experiment identifiers, not mutable checkout
+names. Every change gets a separate directory. Unstarted superseded jobs are
+retained separately instead of being mistaken for completed trials. Failed
+instrumentation attempts are recorded and excluded. In addition to the
+initial profiler entry-point issue, the replay profiler required a readable
+copy of its exported input, and the module-level quantum test had to be run
+as a script rather than through unittest discovery (which reported no test
+cases). Neither failure was an incorrect mathematical result.
+
+The `reuse1` candidate avoids copying preparation sources into a worker shard
+when the exact source text is already available in its immutable parent.
+Each reused object is read through Store's hash validation and compared with
+the expected text. This does not trust the presence of a source-hash key alone.
+Tests reject a poisoned source record and verify that actual worker shards
+contain no redundant source bindings after using the parent registry.

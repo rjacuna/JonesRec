@@ -8,6 +8,7 @@ for path in sorted((root/'results').glob('*/receipt.json')):
   assert record['knot'] in ('3_1','4_1','5_1','5_2','6_1')
   assert record['U_V_complete'] and record['annihilation_certified']
   assert not record['Hhat_route_started'] and not record.get('resumed_attempt',False)
+  assert all(not s.get('reused',False) for s in record['stages'] if s['stage']=='annihilation')
   assert all(x=='0' for x in record['residual'])
   logs=[p for p in path.parent.rglob('timings.jsonl') if p.parent.name==record['knot']]
   assert len(logs)==1
@@ -44,7 +45,7 @@ for item in jobs:
   item['sampled_resources']={'cpu_seconds_lower_bound':sum(max(s['cpu']['usage_usec'] for s in group)/1e6 for group in bygroup.values()),
     'memory_peak_bytes_lower_bound':max(s['memory.peak'] for s in samples),'peak_sampled_cpu_equivalents':max(rates,default=0.)}
 manifest={}
-for name in ('baseline2','batch1','session1','pool1','shift1','coeff1'):
+for name in ('baseline2','batch1','session1','pool1','shift1','coeff1','reuse1'):
  source=root/'sources'/name
  if source.exists():
   manifest[name]={str(p.relative_to(source)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((source/'twobridge').glob('*.py'))}

@@ -613,3 +613,16 @@ Discover the runtime UID/GID from the actual image before assigning ownership
 to bind-mounted output directories. The supervisor now does this explicitly.
 Resume on the same retained volume and retain the original shutdown deadline;
 do not count a failed pre-computation launch as a mathematical benchmark.
+
+## 15. Profiling must preserve worker entry points (2026-10-16)
+
+The first AWS optimization profiler used `runpy` with `run_name='__main__'`.
+That replaced the module containing its instrumented worker function and made
+the function unpicklable. Four parallel attempts failed before certification.
+The corrected profiler imports the benchmark under a separate module name.
+Failed attempts are retained and excluded from performance comparisons.
+
+A replay-profiling input also needed readable file permissions inside the
+container. A module-level assertion script was initially passed to unittest
+discovery, which found no test cases; rerunning it directly passed. Validate
+the profiling entry point and test invocation, as well as the mathematics.
