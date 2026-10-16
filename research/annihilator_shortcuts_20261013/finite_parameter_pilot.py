@@ -1,7 +1,7 @@
 """Isolated deterministic finite-parameter experiment, not a production backend.
 
 Run from the repository root:
-  PYTHONPATH=twobridge:out/u_research/symbolic_moment_crt sage -python \
+  PYTHONPATH=twobridge sage -python \
     research/annihilator_shortcuts_20261013/finite_parameter_pilot.py
 
 The imported context manager replaces and restores caches and coefficient
@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 from sage.all import GF, PolynomialRing, binomial, previous_prime
-import prototype as C
+from supporting_source import prototype as C
 import u_moment_engine as M
 import u_support as S
 import u_optimized_pipeline as P

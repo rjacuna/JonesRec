@@ -553,3 +553,36 @@ fast construction of its relations. A performance claim must include the
 expensive elimination and the missing bridge to the required Jones
 certificate. No speedup for this project was established, and no benchmark
 or implementation of this route is justified by the reviewed evidence.
+
+## 12. Append-only correction: 2026-10-16 — untracked runtime dependencies
+
+Working code was left outside Git while tracked tools depended on it. In
+particular, `twobridge/six_three_V0_order.py` imports
+`twobridge/connected_frontier_order.py`, which was untracked. Both that module
+and the untracked `twobridge/six_three_simplify.py` also enter the preparation
+engine's source identity: `prepare_shared.source_identity()` hashes every
+top-level `twobridge/*.py` file, whether or not a particular run imports it.
+A clean checkout therefore lacked a runtime dependency and produced a
+different source manifest from the local working directory. A Git commit
+alone was not a complete deployment or recovery specification.
+
+The retained optional native reconstruction backend, its C++/Wolfram sources,
+build script, benchmark entry point and documentation were also untracked.
+The retained minimality benchmark scripts referenced by tracked documentation
+had the same packaging gap. These sources are now added to Git. Tracking the
+native backend does not promote it to the default or make its Mac-specific
+build script portable to Linux.
+
+The tracked finite-parameter research driver additionally imported `prototype`
+through `out/u_research/symbolic_moment_crt`, even though an identical source
+copy was already tracked under its `supporting_source` directory. It now
+imports the tracked copy directly. This repairs packaging; it does not revive
+the rejected finite-parameter optimization or authorize a benchmark.
+
+Required practice: before declaring a source snapshot deployable, check that
+its runtime imports, subprocess scripts, explicitly loaded source files and
+source-manifest inputs are tracked or supplied by an explicit, verified
+dependency artifact. Keep active source out of generated-output directories.
+Do not silently omit untracked files from a deployment or delete them as
+output while current tools still depend on them. Source tracking and syntax
+checks alone do not establish mathematical correctness or benchmark success.
