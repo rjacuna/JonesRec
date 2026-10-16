@@ -600,3 +600,16 @@ release assets, including prereleases, and state their status. Record the
 runtime's actual version after installation; a package name is not evidence
 that its contents are a final release. This is an environment-discovery
 correction, not a mathematical certification result.
+
+## 14. Container output ownership (2026-10-16)
+
+The first cloud benchmark launch assigned its output directory to UID/GID
+1000 without checking the prepared Sage image, which runs as 1001/1001.
+The runner exited before creating any knot store. The supervisor preserved
+the error log to S3 and stopped the instance. Local preflights had writable
+bind mounts and therefore did not exercise this host ownership assumption.
+
+Discover the runtime UID/GID from the actual image before assigning ownership
+to bind-mounted output directories. The supervisor now does this explicitly.
+Resume on the same retained volume and retain the original shutdown deadline;
+do not count a failed pre-computation launch as a mathematical benchmark.

@@ -28,7 +28,10 @@ def main():
         manifest=json.loads((source/'bundle_manifest.json').read_text())
         for name,sha in manifest['files'].items():
             if hashlib.sha256((source/name).read_bytes()).hexdigest()!=sha:raise ValueError('source changed: '+name)
-        os.chown(output,1000,1000)
+        identity=subprocess.check_output(['docker','run','--rm','--network','none',
+            '--entrypoint','/bin/sh','jonesrec-sage:prepared','-c','id -u; id -g'],text=True).split()
+        uid,gid=map(int,identity)
+        os.chown(output,uid,gid)
         command=['docker','run','--name','jonesrec-benchmark','--cpus','32','--memory','232g','--memory-swap','232g','--pids-limit','4096','--network','none',
           '--mount',f'type=bind,src={source},dst=/work,readonly','--mount',f'type=bind,src={output},dst=/results','--workdir','/work',
           '-e','OPENBLAS_NUM_THREADS=1','-e','OMP_NUM_THREADS=1','-e','MKL_NUM_THREADS=1','-e','PYTHONDONTWRITEBYTECODE=1',
