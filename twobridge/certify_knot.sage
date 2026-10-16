@@ -10,7 +10,7 @@ from sage.all import QQ, ZZ, PolynomialRing, matrix, vector
 from trefoil_pipeline import ROOT, DEFAULT_DB, encode_matrix
 from skein_store import Store, digest
 from certification_progress import attempt, stage, report
-from parallel_backend import database, parallel, ordered_map, width, ProcessMap
+from parallel_backend import database, parallel, ordered_map, width, ProcessMap, diagram_schedule
 from computation_resources import add_resource_arguments, resources_from_args, resources
 from annihilation_checks import implementation_manifest, preserve_sources
 from annihilation_inputs import stored_operator, convert_trace, validate_operator
@@ -140,7 +140,7 @@ def build(geo,store,manifest,backend='merged',checkpoint_every=5,reuse_workers=F
     worker_pool=None
     def collect(stage_name,work):
         result={}
-        for name,j,out,dep in ordered_map(stage_name,value,work,key={'task':task,'phase':stage_name},pool=worker_pool):
+        for name,j,out,dep in ordered_map(stage_name,value,diagram_schedule(work),key={'task':task,'phase':stage_name},pool=worker_pool):
             result[name,j]=Y(out);dependencies[f'{name}:{j}']=dep
         return result
     # One fixed dispatcher captures all four immutable curves. Workers read

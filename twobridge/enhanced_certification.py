@@ -21,7 +21,7 @@ from quantum_longitude import K,t,x,Y,SlideReducer
 from trefoil_pipeline import ROOT,encode_matrix
 from annihilation_inputs import stored_operator
 from annihilation_checks import implementation_manifest,preserve_sources
-from parallel_backend import parallel
+from parallel_backend import parallel,diagram_schedule
 
 VERSION='enhanced-direct-certification-v1.1.0'
 SCHEMA='enhanced-direct-certification-v1'
@@ -156,7 +156,8 @@ def run(name,directory,through='A',replay=False):
         if n=='V':require_u(master,task,directory)
         saved=master.get(task,'matrix',n)
         if saved is None:
-            raw=[evaluate(n,j) for j in range(rank)]
+            values={j:evaluate(side,j) for side,j in diagram_schedule([(n,j) for j in range(rank)])}
+            raw=[values[j] for j in range(rank)]
             reducer=reducer_to(max(p.degree() for p in raw));cols=[]
             for j,value in enumerate(raw):
                 reduced=reducer.reduce(value);cols.append(reduced)

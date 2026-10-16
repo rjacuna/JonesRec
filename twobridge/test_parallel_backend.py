@@ -11,6 +11,13 @@ from parallel_backend import parallel, ordered_map, ProcessMap, code_fingerprint
 from skein_store import Store
 
 class ParallelTests(unittest.TestCase):
+    def test_diagram_schedule_uses_estimates_then_core_power(self):
+        from parallel_backend import diagram_schedule
+        jobs=[('U',0),('U',1),('U',2)]
+        self.assertEqual(diagram_schedule(jobs),jobs[::-1])
+        self.assertEqual(diagram_schedule(jobs,{('U',0):100,('U',1):30,('U',2):50}),[jobs[0],jobs[2],jobs[1]])
+        self.assertEqual(jobs,[('U',0),('U',1),('U',2)])
+
     def test_fixed_dispatcher_reuses_pool_across_phases(self):
         from unittest.mock import patch
         import parallel_backend

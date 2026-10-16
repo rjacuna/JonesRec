@@ -7,19 +7,21 @@ from sage.all import matrix
 from skein_store import Store,digest
 from enhanced_certification import export,as_y
 from quantum_longitude import K,t,SlideReducer
-from parallel_backend import parallel,ordered_map,ProcessMap
+from parallel_backend import parallel,ordered_map,ProcessMap,diagram_schedule
 import prepare_shared as P
 import u_laurent_engine as U
 
 
-def run(directory,warm,workers,longest_first=False):
-    directory=Path(directory);directory.mkdir(parents=True,exist_ok=False)
+def run(directory,warm,workers,longest_first=True,resume=False):
+    directory=Path(directory);directory.mkdir(parents=True,exist_ok=resume)
     path=ROOT/'research/certification_62_20261015/prepared_inputs.json.gz'
     prepared=json.loads(gzip.decompress(path.read_bytes()));inputs={r['label']:r for r in prepared}
     assert len(inputs)==32
     source_hash=hashlib.sha256(path.read_bytes()).hexdigest();sources=P.source_identity()
-    binding={'prepared_sha256':source_hash,'sources':sources,'warm':warm,'workers':workers,'longest_first':longest_first}
+    binding={'prepared_sha256':source_hash,'sources':sources,'warm':warm,'workers':workers,'longest_first':longest_first,
+             'runner_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     export(directory/'input.json',binding);store=Store(directory/'family.sqlite');task=digest(binding)
+    if (directory/'result.json').exists():return json.loads((directory/'result.json').read_text())
     refs={n:json.loads((ROOT/'research/certification_62_20261015'/f'{n}.json').read_text()) for n in ['U','V']}
     cert=json.loads((ROOT/'research/certification_62_20261015/A_certificate.json').read_text());engine=runpy.run_path(str(ROOT/'twobridge/certify_knot.sage'))
     def work(label):
@@ -33,9 +35,13 @@ def run(directory,warm,workers,longest_first=False):
         for phase,labels in [('slides',[f'{n}:{j}' for n in ['left','right'] for j in range(10)]),
                              ('U',[f'U:{j}' for j in range(6)]),('V',[f'V:{j}' for j in range(6)])]:
             if phase=='V' and not (directory/'U.json').exists():raise ValueError('U not durably published')
-            dispatch=sorted(labels,key=lambda label:-(inputs[label]['result']['packed_updates']+inputs[label]['result']['template_updates'])) if longest_first else labels
+            jobs=[(label.split(':')[0],int(label.split(':')[1])) for label in labels]
+            estimates={job:inputs[f'{job[0]}:{job[1]}']['result']['packed_updates']+inputs[f'{job[0]}:{job[1]}']['result']['template_updates'] for job in jobs}
+            dispatch=[f'{side}:{j}' for side,j in diagram_schedule(jobs,estimates)] if longest_first else labels
+            print(json.dumps({'event':'phase_started','phase':phase,'dispatch':dispatch}),flush=True)
             begin=time.perf_counter();values=ordered_map('slides' if phase=='slides' else 'columns',work,dispatch,key={'task':task,'phase':phase},pool=pool)
             stages.append({'phase':phase,'seconds':time.perf_counter()-begin,'worker_pids':sorted({r[2] for r in values})})
+            print(json.dumps({'event':'phase_evaluated',**stages[-1]}),flush=True)
             for label,value,pid,packed,templates in values:results[label]=value
             if phase=='slides':
                 from quantum_longitude import Y
@@ -47,6 +53,7 @@ def run(directory,warm,workers,longest_first=False):
                 record={'matrix':engine['encode_matrix'](M),'framing':refs[phase]['framing']}
                 matrices[phase]=record['matrix']
                 store.put(task,'matrix',phase,record);export(directory/(phase+'.json'),record)
+                print(phase+'_STORED_AND_EXPORTED',flush=True)
     evaluated=time.perf_counter()-started
     source=dict(matrices,geometry=cert['design']['geometry'])
     begin=time.perf_counter()
@@ -64,7 +71,7 @@ def run(directory,warm,workers,longest_first=False):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);p.add_argument('--workers',type=int,default=4);p.add_argument('--warm',action='store_true');p.add_argument('--longest-first',action='store_true');a=p.parse_args()
-    run(a.directory,a.warm,a.workers,a.longest_first)
+    p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True);p.add_argument('--workers',type=int,default=4);p.add_argument('--warm',action='store_true');p.add_argument('--longest-first',action='store_true',default=True);p.add_argument('--input-order',dest='longest_first',action='store_false');p.add_argument('--resume',action='store_true');a=p.parse_args()
+    run(a.directory,a.warm,a.workers,a.longest_first,a.resume)
 
 if __name__=='__main__':main()

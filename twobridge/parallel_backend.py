@@ -32,6 +32,16 @@ STAGES = frozenset(('columns', 'slides', 'moments', 'frontier', 'primes',
                     'ore-products', 'ore-updates', 'exact-checks', 'interpolation', 'bilinear', 'reconstruction'))
 
 
+def diagram_schedule(items, estimates=None):
+    """Largest estimated diagram first; core power is the deterministic fallback.
+
+    Scheduling never defines matrix column order. Callers retain their original
+    labels for reduction. Estimates are saved arithmetic counts, not timings.
+    """
+    estimates={} if estimates is None else estimates
+    return sorted(items,key=lambda item:-estimates.get(item,item[1]))
+
+
 def code_fingerprint(code):
     """Hash executable code without the supervisor's per-attempt file path.
 

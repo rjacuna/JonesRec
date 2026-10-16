@@ -65,6 +65,16 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.37.1 — Largest-first knot scheduling — 2026-10-17
+
+* Schedule diagram work largest first for every knot certification, retaining
+  original matrix column order. Saved arithmetic counts take precedence;
+  core power is the deterministic fallback when counts are unavailable.
+* Default the frozen 6_2 runner to this order and allow checkpoint recovery.
+  U remains durably exported before V; replay and Hhat remain off by default.
+* Local 6_2 comparison: 147.5 to 131.2 seconds with exact U/V and annihilation.
+  Destination-split kernels were slower and remain experimental.
+
 ## v1.37.0 — Bounded transport and recoverable cloud batches — 2026-10-17
 
 * Bound pending process input bytes and optional estimated working memory.
