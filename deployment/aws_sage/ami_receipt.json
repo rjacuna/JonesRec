@@ -1,0 +1,36 @@
+{
+  "architecture": "x86_64",
+  "benchmarks_started": false,
+  "builder_id": "i-08d04bcb779495b51",
+  "builder_state": "stopped",
+  "creation_date": "2026-10-16T13:52:39.000Z",
+  "fresh_instance_boot_test": false,
+  "image_id": "ami-09a39619b5fcd4cd1",
+  "launch_check": "DryRunOperation",
+  "private": true,
+  "recipe_sha256": {
+    "Dockerfile": "52c0e4cbf8f5a0150d591a7b9e3da365fa45db253ceb523eddcbba70192a75c9",
+    "inputs.json": "8a1ad63e56d4dc9d1e5fcb39a865085e5309e523237e754044df359c9ba0dbe2",
+    "install_exact_ore.py": "799fd9d7dfd8fe9fa02559fc0a9ace011f6bb0e16470ae7501538da7a9086a56",
+    "validate_environment.py": "dd409dff57afe80b924e109b320da49df47e561e93d115efd80b575cb882a90c"
+  },
+  "region": "us-west-2",
+  "root_encrypted": true,
+  "runtime_check": {
+    "EQ_equals_qQE": true,
+    "annihilation_started": false,
+    "architecture": "x86_64",
+    "exact_linear_algebra": true,
+    "optional_analytic_extensions": false,
+    "ore_algebra": "0.5",
+    "psutil": "7.2.2",
+    "python": "3.12.3",
+    "sage": "10.10",
+    "schema": "jonesrec-runtime-check-v1",
+    "snappy": "3.3.2",
+    "snappy_smoke": true
+  },
+  "runtime_container_image_id": "sha256:f7e4bb676363a730b83ae869f0c70fe7489b7c652cbd66452b80dfae02480165",
+  "schema": "jonesrec-ami-receipt-v1",
+  "state": "available"
+}
