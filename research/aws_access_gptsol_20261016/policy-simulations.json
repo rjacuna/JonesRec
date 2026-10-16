@@ -1,0 +1,599 @@
+{
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "cases": [
+      {
+        "name": "inventory",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "wrong-region",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "own-bucket",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "other-bucket",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "cannot-delete-results",
+        "expected_allowed": false,
+        "decisions": [
+          "explicitDeny"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-create-role",
+        "expected_allowed": false,
+        "decisions": [
+          "explicitDeny"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-create-user",
+        "expected_allowed": false,
+        "decisions": [
+          "explicitDeny"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-attach-admin",
+        "expected_allowed": false,
+        "decisions": [
+          "explicitDeny"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-create-access-key",
+        "expected_allowed": false,
+        "decisions": [
+          "explicitDeny"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-role-chaining",
+        "expected_allowed": false,
+        "decisions": [
+          "explicitDeny"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "pass-fixed-worker",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-pass-other-role",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-pass-to-lambda",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "approved-compute",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "unapproved-compute",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeSize",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "ssm:resourceTag/Project",
+            "ec2:CreateAction",
+            "iam:PassedToService"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "untagged-compute",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeSize",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "ssm:resourceTag/Project",
+            "ec2:CreateAction",
+            "iam:PassedToService"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-imdsv1",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeSize",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "ssm:resourceTag/Project",
+            "ec2:CreateAction",
+            "iam:PassedToService"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop-own",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-stop-other",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "command-own",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-command-other",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Tenancy"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "name": "shell-document",
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "missing_context": [
+          []
+        ],
+        "passed": true
+      },
+      {
+        "name": "no-other-document",
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "missing_context": [
+          [
+            "ec2:Vpc",
+            "ec2:VolumeThroughput",
+            "ec2:ResourceTag/Project",
+            "ec2:Encrypted",
+            "ec2:VolumeType",
+            "aws:RequestTag/Project",
+            "ec2:InstanceType",
+            "ec2:InstanceProfile",
+            "ec2:CreateAction",
+            "iam:PassedToService",
+            "ec2:VolumeSize",
+            "ec2:MetadataHttpTokens",
+            "ec2:Owner",
+            "ec2:VolumeIops",
+            "ec2:Tenancy",
+            "ssm:resourceTag/Project"
+          ]
+        ],
+        "passed": true
+      }
+    ],
+    "all_passed": true
+  },
+  "api_calls": [
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulateCustomPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    }
+  ]
+}

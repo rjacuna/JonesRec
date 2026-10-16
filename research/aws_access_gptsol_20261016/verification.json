@@ -1,0 +1,105 @@
+{
+  "status": "success",
+  "stdout": "",
+  "stderr": "Error calling function call_boto3 with arguments {'service_name': 'iam', 'operation_name': 'GetLoginProfile', 'params': {'UserName': 'gptsol'}}: An error occurred (NoSuchEntity) when calling the GetLoginProfile operation: Login Profile for User gptsol cannot be found.\n",
+  "return_value": {
+    "user": {
+      "Path": "/",
+      "UserName": "gptsol",
+      "UserId": "AIDAQRWG2GQVAPXOLHML5",
+      "Arn": "arn:aws:iam::037997917226:user/gptsol",
+      "CreateDate": "2026-10-16T11:42:31+00:00",
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "JonesRec"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "JonesRecBootstrap"
+        }
+      ]
+    },
+    "access_key_count": 0,
+    "mfa_devices": [],
+    "login_profile": "An error occurred (NoSuchEntity) when calling the GetLoginProfile operation: Login Profile for User gptsol cannot be found.",
+    "operator_and_human_policies_match": true,
+    "trust_only_gptsol_with_mfa": true,
+    "drakezhard_setup_permissions_removed": true,
+    "max_role_session_seconds": 3600,
+    "human_attached_policies": [
+      {
+        "PolicyName": "SignInLocalDevelopmentAccess",
+        "PolicyArn": "arn:aws:iam::aws:policy/SignInLocalDevelopmentAccess"
+      }
+    ]
+  },
+  "api_calls": [
+    {
+      "service": "iam",
+      "operation": "GetUser",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "ListAccessKeys",
+      "status": "success",
+      "n_items": {
+        "AccessKeyMetadata": 0
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "ListMFADevices",
+      "status": "success",
+      "n_items": {
+        "MFADevices": 0
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "GetLoginProfile",
+      "status": "error",
+      "error": "NoSuchEntityException: An error occurred (NoSuchEntity) when calling the GetLoginProfile operation: Login Profile for User gptsol cannot be found."
+    },
+    {
+      "service": "iam",
+      "operation": "GetUserPolicy",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "ListAttachedUserPolicies",
+      "status": "success",
+      "n_items": {
+        "AttachedPolicies": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "GetRole",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "GetRolePolicy",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "ListUserPolicies",
+      "status": "success",
+      "n_items": {
+        "PolicyNames": 0
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "ListAttachedUserPolicies",
+      "status": "success",
+      "n_items": {
+        "AttachedPolicies": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "user": {
+      "Path": "/",
+      "UserName": "gptsol",
+      "UserId": "AIDAQRWG2GQVAPXOLHML5",
+      "Arn": "arn:aws:iam::037997917226:user/gptsol",
+      "CreateDate": "2026-10-16T11:42:31+00:00",
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "JonesRec"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "JonesRecBootstrap"
+        }
+      ]
+    },
+    "old_setup_permissions_removed": true,
+    "operator_trust_updated": true
+  },
+  "api_calls": [
+    {
+      "service": "iam",
+      "operation": "GetUser",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "GetUserPolicy",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "DeleteUserPolicy",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "DetachUserPolicy",
+      "status": "success"
+    },
+    {
+      "service": "iam",
+      "operation": "UpdateAssumeRolePolicy",
+      "status": "success"
+    }
+  ]
+}

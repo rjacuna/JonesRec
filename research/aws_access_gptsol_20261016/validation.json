@@ -1,0 +1,41 @@
+{
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "operator": {
+      "findings": []
+    },
+    "human": {
+      "findings": []
+    },
+    "trust": {
+      "findings": []
+    }
+  },
+  "api_calls": [
+    {
+      "service": "accessanalyzer",
+      "operation": "ValidatePolicy",
+      "status": "success",
+      "n_items": {
+        "findings": 0
+      }
+    },
+    {
+      "service": "accessanalyzer",
+      "operation": "ValidatePolicy",
+      "status": "success",
+      "n_items": {
+        "findings": 0
+      }
+    },
+    {
+      "service": "accessanalyzer",
+      "operation": "ValidatePolicy",
+      "status": "success",
+      "n_items": {
+        "findings": 0
+      }
+    }
+  ]
+}
