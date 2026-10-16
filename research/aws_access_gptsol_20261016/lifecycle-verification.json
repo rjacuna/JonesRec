@@ -1,0 +1,255 @@
+{
+  "status": "success",
+  "stdout": "",
+  "return_value": {
+    "tests": [
+      {
+        "name": "start",
+        "action": "ec2:StartInstances",
+        "resource": "arn:aws:ec2:us-west-2:037997917226:instance/i-0123456789abcdef0",
+        "context": {
+          "aws:RequestedRegion": "us-west-2",
+          "ec2:ResourceTag/Project": "JonesRec",
+          "ec2:InstanceType": "r8i.8xlarge",
+          "ec2:InstanceProfile": "arn:aws:iam::037997917226:instance-profile/JonesRecCompute"
+        },
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop",
+        "action": "ec2:StopInstances",
+        "resource": "arn:aws:ec2:us-west-2:037997917226:instance/i-0123456789abcdef0",
+        "context": {
+          "aws:RequestedRegion": "us-west-2",
+          "ec2:ResourceTag/Project": "JonesRec"
+        },
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop-after-size-change",
+        "action": "ec2:StopInstances",
+        "resource": "arn:aws:ec2:us-west-2:037997917226:instance/i-0123456789abcdef0",
+        "context": {
+          "aws:RequestedRegion": "us-west-2",
+          "ec2:ResourceTag/Project": "JonesRec",
+          "ec2:InstanceType": "r8i.16xlarge"
+        },
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop-without-profile-condition",
+        "action": "ec2:StopInstances",
+        "resource": "arn:aws:ec2:us-west-2:037997917226:instance/i-0123456789abcdef0",
+        "context": {
+          "aws:RequestedRegion": "us-west-2",
+          "ec2:ResourceTag/Project": "JonesRec"
+        },
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "reboot",
+        "action": "ec2:RebootInstances",
+        "resource": "arn:aws:ec2:us-west-2:037997917226:instance/i-0123456789abcdef0",
+        "context": {
+          "aws:RequestedRegion": "us-west-2",
+          "ec2:ResourceTag/Project": "JonesRec"
+        },
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop-unrelated-denied",
+        "action": "ec2:StopInstances",
+        "resource": "arn:aws:ec2:us-west-2:037997917226:instance/i-0123456789abcdef0",
+        "context": {
+          "aws:RequestedRegion": "us-west-2",
+          "ec2:ResourceTag/Project": "Other"
+        },
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "stop-untagged-denied",
+        "action": "ec2:StopInstances",
+        "resource": "arn:aws:ec2:us-west-2:037997917226:instance/i-0123456789abcdef0",
+        "context": {
+          "aws:RequestedRegion": "us-west-2"
+        },
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "shell-document",
+        "action": "ssm:SendCommand",
+        "resource": "arn:aws:ssm:us-west-2::document/AWS-RunShellScript",
+        "context": {
+          "aws:RequestedRegion": "us-west-2"
+        },
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "shell-on-project-instance",
+        "action": "ssm:SendCommand",
+        "resource": "arn:aws:ec2:us-west-2:037997917226:instance/i-0123456789abcdef0",
+        "context": {
+          "aws:RequestedRegion": "us-west-2",
+          "ssm:resourceTag/Project": "JonesRec"
+        },
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      },
+      {
+        "name": "shell-on-other-instance-denied",
+        "action": "ssm:SendCommand",
+        "resource": "arn:aws:ec2:us-west-2:037997917226:instance/i-0123456789abcdef0",
+        "context": {
+          "aws:RequestedRegion": "us-west-2",
+          "ssm:resourceTag/Project": "Other"
+        },
+        "expected_allowed": false,
+        "decisions": [
+          "implicitDeny"
+        ],
+        "passed": true
+      },
+      {
+        "name": "read-command-status",
+        "action": "ssm:GetCommandInvocation",
+        "resource": "*",
+        "context": {
+          "aws:RequestedRegion": "us-west-2"
+        },
+        "expected_allowed": true,
+        "decisions": [
+          "allowed"
+        ],
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "live_instance_cycle_tested": false,
+    "live_job_cycle_tested": false
+  },
+  "api_calls": [
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    },
+    {
+      "service": "iam",
+      "operation": "SimulatePrincipalPolicy",
+      "status": "success",
+      "n_items": {
+        "EvaluationResults": 1
+      }
+    }
+  ]
+}
