@@ -1,0 +1,18 @@
+{
+  "input_bytes": 33554432,
+  "chunk_bytes": 1048576,
+  "python_tracked_peak_bytes": 3431051,
+  "seconds": 0.044744209037162364,
+  "objects_verified": 33,
+  "network_used": false,
+  "mock_protocol_receipt": {
+    "schema": "jonesrec-chunked-export-v1",
+    "manifest_key": "manifests/b143093a2daf87a99ee95c52d3a254ebf702a8f207035d79db14efada1bfb88e.json",
+    "manifest_sha256": "b143093a2daf87a99ee95c52d3a254ebf702a8f207035d79db14efada1bfb88e",
+    "file_count": 1,
+    "source_bytes": 33554432,
+    "local_durable": true,
+    "remote_verified": true
+  },
+  "backend": "local hash-verifying mock; no S3 call"
+}

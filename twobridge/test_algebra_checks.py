@@ -1,12 +1,20 @@
 """Production algebra gates stay exact under coarse parallel execution."""
 import copy,gzip,json,runpy,tempfile,unittest
 from pathlib import Path
-from parallel_backend import parallel
+from parallel_backend import parallel,ordered_map
 from skein_store import Store
 
 ROOT=Path(__file__).resolve().parents[1]
 
 class AlgebraChecks(unittest.TestCase):
+    def test_sage_matrix_survives_spilled_transport(self):
+        from quantum_longitude import FM,tm,M
+        from sage.all import matrix
+        values=[matrix(FM,[[tm**i/(M+1),M**i]]) for i in range(1,4)]
+        with parallel(2,inline_result_bytes=32):
+            actual=ordered_map('exact-checks',lambda i:values[i],range(3))
+        self.assertEqual(actual,values)
+
     def test_parallel_exact_check_and_altered_operator(self):
         engine=runpy.run_path(str(ROOT/'twobridge/certify_knot.sage'))
         data=json.loads(gzip.decompress((ROOT/'research/cloud_benchmark_20261016/frozen_inputs.json.gz').read_bytes()))

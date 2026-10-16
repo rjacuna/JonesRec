@@ -50,6 +50,15 @@ The AMI contains the runtime container, not the repository's data stores or
 credentials. Mount a separately prepared source/data directory for later
 benchmarking. Do not copy the whole developer home directory into an image.
 
+## Bounded cloud execution and export
+
+The resource controls, warm batch manifest, chunked export/restore protocol,
+local validation and remaining remote checks are documented in
+[the cloud logistics implementation](../../research/cloud_logistics_20261017/README.md).
+New host deployments need `checkpoint_export.py` beside `cloud_benchmark_job.py`.
+Final `output_key` now points to a checksum-verified chunk manifest; existing
+tar archives remain readable as before.
+
 ## Certification replay policy
 
 `run_frozen_benchmark.py` constructs U/V and checks exact annihilation by

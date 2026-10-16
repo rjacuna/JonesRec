@@ -65,6 +65,23 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.37.0 — Bounded transport and recoverable cloud batches — 2026-10-17
+
+* Bound pending process input bytes and optional estimated working memory.
+  Large results use private, hash-checked transient files; small results stay
+  inline. Count limits use the actual pool size. Mathematical stores and
+  certificate formats are unchanged.
+* Add a warm frozen-workload batch runner with explicit job descriptors,
+  disjoint stores, core/memory admission, resident-worker reservations, process
+  recycling and process-group cancellation. Completed batch inputs are pinned.
+* Replace whole-archive cloud export with resumable content-addressed chunks
+  and a checksum-verified manifest published last. Checkpoint quiescent SQLite
+  WAL before export; retain local EBS on failure. Bound final network work in a
+  separate process, and provide a checked restore command.
+* Add read-only topology/cgroup diagnostics for the next authorized cloud run.
+  Local correctness, corruption, interruption and deadline tests pass; live
+  r8i throughput and S3 integration are not yet claimed.
+
 ## v1.36.2 — Solver: sparse exact algebra and coarse checks — 2026-10-17
 
 * Check semilinear inverse identities with denominator-cleared polynomial dot
