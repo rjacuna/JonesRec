@@ -35,8 +35,8 @@ the freshly encoded matrices. The current script uses the fresh encodings.
 Reproduce into distinct new directories:
 
 ```sh
-sage -python research/warm_diagram_pool_20261017/benchmark.py --directory out/warm_diagram_pool_20261017/cold-new
-sage -python research/warm_diagram_pool_20261017/benchmark.py --directory out/warm_diagram_pool_20261017/warm-new --warm
+sage -python research/warm_diagram_pool_20261017/benchmark.py --directory out/warm_diagram_pool_20261017/cold-new --input-order
+sage -python research/warm_diagram_pool_20261017/benchmark.py --directory out/warm_diagram_pool_20261017/warm-new --warm --input-order
 ```
 
 `results.json` preserves the raw measurements and worker PIDs. Full committed
