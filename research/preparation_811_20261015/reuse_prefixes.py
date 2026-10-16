@@ -16,7 +16,7 @@ from checkpoint_archives import read_store
 
 
 def remap(states,ports):
-    return {tuple((ports[a],ports[b],u,w) for a,b,u,w in key):poly for key,poly in states.items()}
+    return R.remap(states,ports)
 
 
 def run(once=False):
@@ -26,7 +26,7 @@ def run(once=False):
         candidates=[(task,json.loads(text)) for task,text in db.execute("SELECT b.task,o.payload FROM skein_bindings b JOIN skein_objects o ON b.object_hash=o.hash WHERE b.kind='family'")]
     family,definition=next((f,d) for f,d in candidates if d['sources']==sources)
     rows={(r['diagram'],r['core_power']):r for r in definition['inputs']}
-    task=lambda r:R.SCHEMA+'-'+digest({'spec':r['selected_spec'],'sources':sources})
+    task=lambda r:R.task_identity(r['selected_spec'],sources)
     limits={}
     for name in ['left','right']:
         source=rows[name,25]['selected_spec']

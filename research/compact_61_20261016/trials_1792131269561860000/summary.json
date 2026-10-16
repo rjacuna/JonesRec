@@ -1,0 +1,20 @@
+{
+  "legacy": {
+    "median_seconds": 0.369521957996767,
+    "cold_including_setup_seconds": 0.37357666599564254,
+    "peak_python_bytes": 1554464,
+    "rss_bytes": 258523136,
+    "inputs": 26,
+    "exact_outputs_equal": true
+  },
+  "compact": {
+    "median_seconds": 0.3628595409973059,
+    "cold_including_setup_seconds": 0.36784970900043845,
+    "peak_python_bytes": 1107470,
+    "rss_bytes": 258637824,
+    "inputs": 26,
+    "exact_outputs_equal": true
+  },
+  "time_reduction_percent": 1.802982706516032,
+  "python_memory_reduction_percent": 28.755506721287848
+}

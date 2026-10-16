@@ -1,0 +1,10 @@
+{
+  "mode": "compact",
+  "seconds": 4.964343542000279,
+  "cache_hit_seconds": 3.774938499991549,
+  "database_bytes": 3452928,
+  "updates": 224580,
+  "checkpoint_logical_bins": 4253,
+  "checkpoint_stored_bins": 3285,
+  "all_26_exact_outputs_equal": true
+}

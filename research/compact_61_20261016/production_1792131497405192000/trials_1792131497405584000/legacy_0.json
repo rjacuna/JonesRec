@@ -1,0 +1,20 @@
+{
+  "mode": "legacy",
+  "inputs": 26,
+  "exact_outputs_equal": true,
+  "setup_seconds": 3.7500285543501377e-07,
+  "cold_seconds": 0.37510375000420026,
+  "times": [
+    0.3577997500251513,
+    0.3611956250097137,
+    0.35841812498983927,
+    0.3626287910155952,
+    0.3577321250049863
+  ],
+  "median_seconds": 0.35841812498983927,
+  "rss_bytes": 257589248,
+  "python_peak_bytes": 1554464,
+  "dataset_sha256": "1af33d5ab15833eeb78d261568ce184debea5d7186d3de7c3581d47cbaa13469",
+  "packed_updates": 138390,
+  "template_updates": 86190
+}
