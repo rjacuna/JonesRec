@@ -15,7 +15,7 @@ from computation_resources import add_resource_arguments, resources_from_args, r
 from annihilation_checks import implementation_manifest, preserve_sources
 from annihilation_inputs import stored_operator, convert_trace, validate_operator
 from annihilation_trace import ForwardTrace
-from quantum_longitude import K,t,x,Y,FM,tm,M,SlideReducer,oriented_longitude,semilinear_apply,eigenvalue_extension
+from quantum_longitude import K,t,x,Y,FM,tm,M,SlideReducer,oriented_longitude,semilinear_apply,eigenvalue_extension,laurent_sum
 from figure_eight_pipeline import immutable_export
 from newton_trace_intertwiner import orbit_nonzero
 
@@ -198,8 +198,11 @@ def forward(source,name,honest=None,geo=None,handedness=None):
 def check(E,A,store,task):
     validate_operator(A)
     rank=E.nrows()
-    coefficients=[sum((FM(c)*tm**(-4*(e-j))*M**(2*j)
-                       for b,j,e,c in A['coefficients'] if b==i),FM(0)) for i in range(A['order']+1)]
+    terms=[{} for _ in range(A['order']+1)]
+    for b,j,e,c in A['coefficients']:
+        power=(-4*(e-j),2*j)
+        terms[b][power]=terms[b].get(power,0)+c
+    coefficients=list(map(laurent_sum,terms))
     if not coefficients[-1]:raise ValueError('zero stored leading coefficient')
     state=vector(FM,[1]+[0]*(rank-1));residual=vector(FM,rank)
     for i,c in enumerate(coefficients):

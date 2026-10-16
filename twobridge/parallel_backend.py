@@ -81,13 +81,17 @@ def _execute(pair):
 
 class ProcessMap:
     """Reusable process pool for a sequence of exact layer barriers."""
-    def __init__(self, stage, function, key=None):
+    def __init__(self, stage, function, key=None, max_workers=None):
         self.stage, self.function, self.key = stage, function, key
+        if max_workers is not None and max_workers < 1:
+            raise ValueError('positive process limit required')
+        self.max_workers = max_workers
         self.pool = None
         self.previous_function = None
     def __enter__(self):
         global _FUNCTION
         count = width(self.stage)
+        if self.max_workers is not None: count = min(count,self.max_workers)
         if count > 1:
             if 'fork' not in mp.get_all_start_methods():
                 raise RuntimeError('Sage parallel backend requires fork-capable host')
@@ -157,7 +161,7 @@ def ordered_map(stage, function, items, key=None):
     """Execute independently, import atomically, reduce in input order."""
     items = list(items)
     if len(items) <= 1 or width(stage) <= 1: return [function(v) for v in items]
-    with ProcessMap(stage,function,key) as mapper: return mapper.map(items)
+    with ProcessMap(stage,function,key,max_workers=len(items)) as mapper: return mapper.map(items)
 
 @contextlib.contextmanager
 def StoreRouting():

@@ -7,7 +7,7 @@ the actual framed handle-slide and peripheral diagrams for the knot.
 
 Run tests with: sage -python twobridge/test_quantum_longitude.py
 """
-from sage.all import QQ, PolynomialRing, matrix
+from sage.all import QQ, PolynomialRing, matrix, lcm
 
 TX = PolynomialRing(QQ, names=('t', 'x'))
 t, x = TX.gens()
@@ -123,17 +123,57 @@ def oriented_longitude(trace10, trace11, trace_sign, boundary_sign=1):
     return result
 
 
+def shift_meridian(coefficient, boundary_sign=1):
+    """Exact M -> t^(2*sign) M without termwise fraction normalization.
+
+    Clear coefficient denominators with the same polynomial for numerator
+    and denominator. Its substituted factor cancels. Transport exponents,
+    remove Laurent t powers, and normalize the resulting fraction once.
+    """
+    if boundary_sign not in (-1,1):
+        raise ValueError('boundary orientation sign must be +1 or -1')
+    c = FM(coefficient)
+    if not c: return FM(0)
+    numerator,denominator = c.numerator(),c.denominator()
+    common = lcm([a.denominator() for p in (numerator,denominator) for a in p.list()])
+    step = 2*boundary_sign
+    def transport(poly):
+        terms = {}
+        for i,a in enumerate(poly.list()):
+            if not a: continue
+            multiplier,remainder = common.quo_rem(a.denominator())
+            if remainder: raise ArithmeticError('coefficient denominator did not divide lcm')
+            for j,value in (a.numerator()*multiplier).dict().items():
+                row = terms.setdefault(i+step*j,{})
+                row[j] = row.get(j,0)+value
+        low = min(terms)
+        return TM({exponent-low:KM(Mpoly(row)) for exponent,row in terms.items()}),low
+    top,top_power = transport(numerator)
+    bottom,bottom_power = transport(denominator)
+    power = top_power-bottom_power
+    if power >= 0: top *= TM.gen()**power
+    else: bottom *= TM.gen()**(-power)
+    return FM(top)/FM(bottom)
+
+
+def laurent_sum(terms):
+    """Construct sum(c*t^i*M^j) without normalizing every added monomial."""
+    from operator import index
+    terms = {(index(i),index(j)):QQ(c) for (i,j),c in terms.items() if c}
+    if not terms: return FM(0)
+    t_floor = min(0,min(i for i,j in terms))
+    m_floor = min(0,min(j for i,j in terms))
+    rows = {}
+    for (i,j),c in terms.items(): rows.setdefault(i-t_floor,{})[j-m_floor] = c
+    numerator = TM({i:KM(Mpoly(row)) for i,row in rows.items()})
+    return FM(numerator)/(tm**(-t_floor)*FM(M)**(-m_floor))
+
+
 def semilinear_apply(longitude, vector, boundary_sign=1):
     """Apply D*sigma with sigma(M)=t^(2*boundary_sign)*M."""
     if boundary_sign not in (-1,1):
         raise ValueError('boundary orientation sign must be +1 or -1')
-    def shift(c):
-        c = FM(c)
-        def sub(poly):
-            return sum(FM(a)(M=tm**(2*boundary_sign)*M)*tm**i
-                       for i, a in enumerate(poly.list()))
-        return sub(c.numerator())/sub(c.denominator())
-    return longitude*vector.apply_map(shift)
+    return longitude*vector.apply_map(lambda c:shift_meridian(c,boundary_sign))
 
 
 def evaluate_slide(left_curves, right_curves, basis_curves):

@@ -11,6 +11,16 @@ from parallel_backend import parallel, ordered_map, ProcessMap, code_fingerprint
 from skein_store import Store
 
 class ParallelTests(unittest.TestCase):
+    def test_pool_is_limited_to_available_work(self):
+        from unittest.mock import patch
+        original=__import__('concurrent.futures',fromlist=['ProcessPoolExecutor']).ProcessPoolExecutor
+        sizes=[]
+        def executor(*args,**kwargs):
+            sizes.append(kwargs['max_workers']);return original(*args,**kwargs)
+        with patch('parallel_backend.futures.ProcessPoolExecutor',executor):
+            with parallel(16):self.assertEqual(ordered_map('columns',lambda i:i*i,[2,3]),[4,9])
+        self.assertEqual(sizes,[2])
+
     def test_code_identity_ignores_only_snapshot_path(self):
         def compiled(path, value):
             scope = {}

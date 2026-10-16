@@ -7,6 +7,7 @@ import hashlib
 import json
 import sqlite3
 import os
+import threading
 from contextlib import contextmanager, closing
 from pathlib import Path
 
@@ -19,11 +20,36 @@ def digest(value):
     return hashlib.sha256(canonical(value).encode()).hexdigest()
 
 
+class _FactBatch:
+    """Bounded immutable transactions; a failed batch publishes no pending facts."""
+    def __init__(self, store, max_bytes):
+        if max_bytes < 1: raise ValueError('positive batch byte limit required')
+        self.store, self.max_bytes = store, max_bytes
+        self.pending, self.size = [], 0
+
+    def put(self, task, kind, slot, value):
+        payload = canonical(value)
+        size = len(payload.encode())
+        if self.pending and self.size + size > self.max_bytes: self.flush()
+        self.pending.append((task, kind, slot, payload)); self.size += size
+        if self.size >= self.max_bytes: self.flush()
+        return hashlib.sha256(payload.encode()).hexdigest()
+
+    def flush(self):
+        if self.pending:
+            self.store.transact([], _encoded=self.pending)
+            self.pending, self.size = [], 0
+
+
 class Store:
     def __init__(self, path):
         from parallel_backend import route, routing_identity
         self.path, self.parent_path = route(path)
         self._routed_identity = routing_identity()
+        self._session_owner = None
+        self._session_db = None
+        self._session_depth = 0
+        self._session_active = False
         Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as db:
             db.executescript('''
@@ -74,6 +100,8 @@ class Store:
 
     def _ensure_route(self):
         from parallel_backend import route, routing_identity
+        if self._session_owner is not None and self._session_owner != (os.getpid(),threading.get_ident()):
+            raise RuntimeError('store session cannot cross a thread or process boundary')
         if self._routed_identity != routing_identity():
             path,parent = route(self.parent_path or self.path)
             self.__init_routed(path,parent)
@@ -87,16 +115,55 @@ class Store:
     @contextmanager
     def connect(self):
         self._ensure_route()
-        db = sqlite3.connect(self.path, timeout=120)
+        persistent = self._session_owner is not None
+        if persistent and self._session_active:
+            raise RuntimeError('nested connection scopes are not supported in a store session')
+        db = self._session_db if persistent else None
+        if db is None:
+            db = sqlite3.connect(self.path, timeout=120)
+            try:
+                db.execute('PRAGMA journal_mode=WAL')
+                db.execute('PRAGMA synchronous=FULL')
+                db.execute('PRAGMA foreign_keys=ON')
+                db.execute('PRAGMA recursive_triggers=ON')
+            except BaseException:
+                db.close();raise
+            if persistent: self._session_db = db
+        if persistent: self._session_active = True
         try:
-            db.execute('PRAGMA journal_mode=WAL')
-            db.execute('PRAGMA synchronous=FULL')
-            db.execute('PRAGMA foreign_keys=ON')
-            db.execute('PRAGMA recursive_triggers=ON')
             with db:
                 yield db
         finally:
-            db.close()
+            if not persistent: db.close()
+            else:
+                # merge() previously detached by closing the connection.
+                try:
+                    for _, name, _ in db.execute('PRAGMA database_list').fetchall():
+                        if name not in ('main','temp'):
+                            db.execute('DETACH DATABASE "'+name.replace('"','""')+'"')
+                finally: self._session_active = False
+
+    @contextmanager
+    def session(self):
+        """Reuse one connection within an exclusive, non-forking work scope.
+
+        Each connect() still commits or rolls back independently with FULL
+        synchronization. Only connection setup and implicit close-time WAL
+        checkpoints are amortized. Exit closes the connection even on failure.
+        """
+        self._ensure_route()
+        if self._session_depth == 0:
+            self._session_owner = (os.getpid(),threading.get_ident())
+        self._session_depth += 1
+        try: yield self
+        finally:
+            self._session_depth -= 1
+            if self._session_depth == 0:
+                try:
+                    if self._session_db is not None: self._session_db.close()
+                finally:
+                    self._session_db = None
+                    self._session_owner = None
 
     def transact(self, assertions, _encoded=None):
         """Assert an unordered set of immutable facts in one logical transaction.
@@ -142,6 +209,18 @@ class Store:
         payload = canonical(value)
         self.transact([], _encoded=[(task,kind,slot,payload)])
         return hashlib.sha256(payload.encode()).hexdigest()
+
+    @contextmanager
+    def batch(self, max_bytes=8*1024*1024):
+        """Commit bounded groups; callers publish manifests after their pieces.
+
+        Earlier full groups may survive an exception. Pending facts do not.
+        A manifest added last is either in the final atomic transaction or is
+        written only after all its referenced groups have committed.
+        """
+        writer = _FactBatch(self, max_bytes)
+        yield writer
+        writer.flush()
 
     def _parent_get(self, task, kind, slot):
         if not self.parent_path or not Path(self.parent_path).exists(): return None
