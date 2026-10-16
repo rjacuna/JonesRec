@@ -11,6 +11,23 @@ from parallel_backend import parallel, ordered_map, ProcessMap, code_fingerprint
 from skein_store import Store
 
 class ParallelTests(unittest.TestCase):
+    def test_fixed_dispatcher_reuses_pool_across_phases(self):
+        from unittest.mock import patch
+        import parallel_backend
+        original=parallel_backend.futures.ProcessPoolExecutor;sizes=[]
+        def executor(*args,**kwargs):
+            sizes.append(kwargs['max_workers']);return original(*args,**kwargs)
+        def work(item):return item,os.getpid()
+        with patch('parallel_backend.futures.ProcessPoolExecutor',executor),parallel(2):
+            with ProcessMap('columns',work) as pool:
+                results=[]
+                for phase in ('columns','slides','columns'):
+                    values=ordered_map(phase,work,range(4),key=phase,pool=pool)
+                    self.assertEqual([v[0] for v in values],list(range(4)))
+                    results.extend(values)
+                with self.assertRaises(ValueError):ordered_map('columns',lambda x:x,[1],pool=pool)
+        self.assertEqual(sizes,[2]);self.assertLessEqual(len({p for _,p in results}),2)
+
     def test_spills_use_configured_data_volume(self):
         from unittest.mock import patch
         with tempfile.TemporaryDirectory() as root,patch.dict(os.environ,{'JONESREC_IPC_DIRECTORY':root}):

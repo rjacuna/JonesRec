@@ -35,9 +35,9 @@ class Ledger:
             self.rows.append(row);self.event(event='stage_completed',**row)
 
 
-def run_family(family,bundle_hash,directory,workers,replay=False):
+def run_family(family,bundle_hash,directory,workers,replay=False,reuse_workers=False):
     directory.mkdir(parents=True,exist_ok=True);name=family['knot'];ledger=Ledger(directory/'timings.jsonl')
-    binding={'bundle':bundle_hash,'runner':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'sources':P.source_identity(),'implementation':implementation_manifest(),'workers':workers,'replay_requested':replay,'benchmark_version':VERSION}
+    binding={'bundle':bundle_hash,'runner':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'sources':P.source_identity(),'implementation':implementation_manifest(),'workers':workers,'replay_requested':replay,'reuse_diagram_workers':reuse_workers,'benchmark_version':VERSION}
     export(directory/'input.json.gz',binding)
     result_path=directory/'result.json'
     if result_path.exists():return json.loads(result_path.read_text())
@@ -63,13 +63,14 @@ def run_family(family,bundle_hash,directory,workers,replay=False):
         store.put(task,'result',0,{'polynomial':stats['polynomial'],'prepared_task':stats['task'],
             'packed_updates':stats['packed_updates'],'template_updates':stats['template_updates']})
         return output,stats
-    def timed_map(stage,function,items,key=None):
+    def timed_map(stage,function,items,key=None,*,pool=None):
         nonlocal collect_seconds,phase_collect
         items=list(items)
         if not items:return []
+        if stage not in ('columns','slides'):return ordered_map(stage,function,items,key=key,pool=pool)
         start=time.perf_counter()
         with ledger.stage('diagram_evaluation',slope=phase,kind=stage,inputs=len(items)):
-            value=ordered_map(stage,function,items,key=key)
+            value=ordered_map(stage,function,items,key=key,pool=pool)
         elapsed=time.perf_counter()-start;collect_seconds+=elapsed;phase_collect+=elapsed
         return value
     def publish_u(store,task,geo,value,framing,dependencies):
@@ -87,7 +88,7 @@ def run_family(family,bundle_hash,directory,workers,replay=False):
     module.ordered_map=timed_map;module.publish_u_matrix=publish_u
     try:
         with parallel(workers,stages=['columns','slides']):
-            source=module.build(family['geometry'],store,binding['implementation'],backend='merged')
+            source=module.build(family['geometry'],store,binding['implementation'],backend='merged',reuse_workers=reuse_workers)
         elapsed=time.perf_counter()-phase_start-phase_collect
         ledger.rows.append({'stage':'matrix_construction','slope':'V','seconds':max(0.,elapsed)})
         ledger.event(event='stage_completed',stage='matrix_construction',slope='V',seconds=max(0.,elapsed))
@@ -126,6 +127,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--inputs',type=Path,required=True)
     parser.add_argument('--directory',type=Path,required=True);parser.add_argument('--workers',type=int,default=16)
     parser.add_argument('--only',choices=KNOTS)
+    parser.add_argument('--reuse-diagram-workers',action='store_true',help='reuse a fixed dispatcher across columns and slides')
     parser.add_argument('--replay',action='store_true',help='independently recheck the exported certificate after certification')
     args=parser.parse_args()
     if args.workers<1:raise ValueError('positive worker count required')
@@ -135,7 +137,7 @@ def main():
     args.directory.mkdir(parents=True,exist_ok=True);results=[]
     for family in bundle['families']:
         if args.only and family['knot']!=args.only:continue
-        results.append(run_family(family,digest(bundle),args.directory/family['knot'],args.workers,replay=args.replay))
+        results.append(run_family(family,digest(bundle),args.directory/family['knot'],args.workers,replay=args.replay,reuse_workers=args.reuse_diagram_workers))
     export(args.directory/'summary.json',{'knots':[r['knot'] for r in results],'results':results,'completed':True})
 
 if __name__=='__main__':main()

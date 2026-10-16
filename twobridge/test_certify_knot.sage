@@ -12,6 +12,13 @@ from certification_progress import attempt
 from quantum_longitude import K
 
 engine=runpy.run_path(str(ROOT/'twobridge/certify_knot.sage'))
+# Idempotence means repeating the same input. SnapPy may return equivalent
+# peripheral words on successive calls, changing the immutable geometry key.
+discover_geometry=engine['geometry'];pinned_geometry={}
+def geometry(name):
+    if name not in pinned_geometry:pinned_geometry[name]=discover_geometry(name)
+    return copy.deepcopy(pinned_geometry[name])
+engine['longitude'].__globals__['geometry']=geometry
 parser=argparse.ArgumentParser()
 parser.add_argument('--workers',type=int,default=1)
 args=parser.parse_args()

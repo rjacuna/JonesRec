@@ -4,13 +4,13 @@ The longitude route obtains a two-bridge presentation and peripheral words
 from SnapPy, evaluates both framed slopes, then checks A(empty)=0 exactly.
 Geometry is a trusted input, not a Lean-certified topological identification.
 """
-import argparse, hashlib, json, sqlite3, sys, time
+import argparse, contextlib, hashlib, json, sqlite3, sys, time
 from pathlib import Path
 from sage.all import QQ, ZZ, PolynomialRing, matrix, vector
 from trefoil_pipeline import ROOT, DEFAULT_DB, encode_matrix
 from skein_store import Store, digest
 from certification_progress import attempt, stage, report
-from parallel_backend import database, parallel, ordered_map, width
+from parallel_backend import database, parallel, ordered_map, width, ProcessMap
 from computation_resources import add_resource_arguments, resources_from_args, resources
 from annihilation_checks import implementation_manifest, preserve_sources
 from annihilation_inputs import stored_operator, convert_trace, validate_operator
@@ -96,7 +96,7 @@ def publish_u_matrix(store,task,geo,value,framing,dependencies):
     print('U_STORED_AND_EXPORTED',path,flush=True)
 
 
-def build(geo,store,manifest,backend='merged',checkpoint_every=5):
+def build(geo,store,manifest,backend='merged',checkpoint_every=5,reuse_workers=False):
     from le_geometry import peripheral,as_curve
     from slide_geometry import slide
     from k811_longitude_first_jet import basis,product_jet
@@ -137,44 +137,50 @@ def build(geo,store,manifest,backend='merged',checkpoint_every=5):
         report('longitude_column_completed',slope=name,core_power=j,reused=reused)
         out=Y(sum(K(c)*K(t)**e*K(x)**(a+bb)*Y.gen()**d for (e,a,bb,d),c in output.items()))
         return name,j,str(out),{'task':source,'sha256':digest(result)}
+    worker_pool=None
     def collect(stage_name,work):
         result={}
-        for name,j,out,dep in ordered_map(stage_name,value,work,key={'task':task,'phase':stage_name}):
+        for name,j,out,dep in ordered_map(stage_name,value,work,key={'task':task,'phase':stage_name},pool=worker_pool):
             result[name,j]=Y(out);dependencies[f'{name}:{j}']=dep
         return result
-    for name,points in curves.items():store.put(task,'polygon',name,certify_polygon(points))
-    # Complete and publish U before launching any V evaluation. Neither phase
-    # starts the Hhat route; direct longitude certification consumes both.
-    raw=[];framings={};rows={};slide_values={}
-    for name in ('U','V'):
-        if name=='V' and store.get(task,'U_publication',0) is None:
-            raise ValueError('V requires a durably published U matrix')
-        saved=store.get(task,'completed_slope',name)
-        if saved is None:
-            values=collect('columns',[(name,j) for j in range(rank)])
-            columns=[values[name,j] for j in range(rank)]
-            maximum=max(c.degree() for c in columns)
-            missing=[(side,j) for side in ('left','right') for j in range(maximum-rank+1)
-                     if (side,j) not in slide_values]
-            slide_values.update(collect('slides',missing))
-            rows.update({rank+j:slide_values['right',j]-slide_values['left',j]
-                         for j in range(maximum-rank+1)})
-            reducer=SlideReducer(rank,rows)
-            w=product_jet(curves[name],0)[1](x=-2,y=-2)/6
-            if w not in ZZ:raise ValueError('nonintegral framing')
-            framing=int(w+(name=='V'))
-            encoded=encode_matrix(reducer.columns(columns)*(-K(t)**3)**(-framing))
-            saved={'matrix':encoded,'framing':framing,'dependencies':dict(dependencies),
-                   'slide_rows':{str(d):str(v) for d,v in rows.items()}}
-            source_barrier(manifest);store.put(task,'completed_slope',name,saved)
-        dependencies.update(saved['dependencies'])
-        rows.update({int(d):Y(v) for d,v in saved['slide_rows'].items()})
-        framings[name]=saved['framing'];raw.append(saved['matrix'])
-        if name=='U':publish_u(saved['matrix'],saved['framing'],saved['dependencies'])
-    result={'U':raw[0],'V':raw[1],'geometry':geo,
-            'slide_rows':{str(d):str(v) for d,v in rows.items()},'framings':framings,
-            'dependencies':dependencies,'design_sha256':task}
-    source_barrier(manifest);store.put(task,'matrix',0,result);return result
+    # One fixed dispatcher captures all four immutable curves. Workers read
+    # newly committed parent facts per job; only the parent advances phases.
+    with contextlib.ExitStack() as stack:
+        if reuse_workers and width('columns')==width('slides') and width('columns')>1:
+            worker_pool=stack.enter_context(ProcessMap('columns',value))
+        for name,points in curves.items():store.put(task,'polygon',name,certify_polygon(points))
+        # Complete and publish U before launching any V evaluation. Neither phase
+        # starts the Hhat route; direct longitude certification consumes both.
+        raw=[];framings={};rows={};slide_values={}
+        for name in ('U','V'):
+            if name=='V' and store.get(task,'U_publication',0) is None:
+                raise ValueError('V requires a durably published U matrix')
+            saved=store.get(task,'completed_slope',name)
+            if saved is None:
+                values=collect('columns',[(name,j) for j in range(rank)])
+                columns=[values[name,j] for j in range(rank)]
+                maximum=max(c.degree() for c in columns)
+                missing=[(side,j) for side in ('left','right') for j in range(maximum-rank+1)
+                         if (side,j) not in slide_values]
+                slide_values.update(collect('slides',missing))
+                rows.update({rank+j:slide_values['right',j]-slide_values['left',j]
+                             for j in range(maximum-rank+1)})
+                reducer=SlideReducer(rank,rows)
+                w=product_jet(curves[name],0)[1](x=-2,y=-2)/6
+                if w not in ZZ:raise ValueError('nonintegral framing')
+                framing=int(w+(name=='V'))
+                encoded=encode_matrix(reducer.columns(columns)*(-K(t)**3)**(-framing))
+                saved={'matrix':encoded,'framing':framing,'dependencies':dict(dependencies),
+                       'slide_rows':{str(d):str(v) for d,v in rows.items()}}
+                source_barrier(manifest);store.put(task,'completed_slope',name,saved)
+            dependencies.update(saved['dependencies'])
+            rows.update({int(d):Y(v) for d,v in saved['slide_rows'].items()})
+            framings[name]=saved['framing'];raw.append(saved['matrix'])
+            if name=='U':publish_u(saved['matrix'],saved['framing'],saved['dependencies'])
+        result={'U':raw[0],'V':raw[1],'geometry':geo,
+                'slide_rows':{str(d):str(v) for d,v in rows.items()},'framings':framings,
+                'dependencies':dependencies,'design_sha256':task}
+        source_barrier(manifest);store.put(task,'matrix',0,result);return result
 
 
 def forward(source,name,honest=None,geo=None,handedness=None):
@@ -248,7 +254,7 @@ def check(E,A,store,task):
 
 
 def longitude(name,store,rebuild=False,operator_db=None,operator_revision=None,
-              backend='merged',checkpoint_every=5,handedness=None):
+              backend='merged',checkpoint_every=5,handedness=None,reuse_workers=False):
     # Fail early and pin exact records before any geometric contraction.
     manifest=implementation_manifest();A=stored_operator(name,'A',path=operator_db,revision=operator_revision)
     honest=honest_J2(name)
@@ -269,7 +275,7 @@ def longitude(name,store,rebuild=False,operator_db=None,operator_revision=None,
                '5_2':'twist52_quantum_longitude_071db4f22c9015cb.json'}
         if name in files:source=json.loads((ROOT/'aj/data'/files[name]).read_text())
     with stage('longitude_matrix_inputs',knot=name):
-        if source is None:source=build(geo,store,manifest,backend,checkpoint_every)
+        if source is None:source=build(geo,store,manifest,backend,checkpoint_every,reuse_workers=reuse_workers)
         else:publish_u_matrix(store,launch_task,geo,source['U'],source.get('framings',source.get('surface_framing_exponents',{})).get('U'),source.get('dependencies',{}))
         E,calibration=forward(source,name,honest,geo,handedness)
     design={'schema':'automatic-stored-A-longitude-certificate-v1','geometry':geo,
@@ -314,6 +320,7 @@ if __name__=='__main__':
     ap.add_argument('--operator-db');ap.add_argument('--operator-revision',type=int)
     ap.add_argument('--backend',choices=('merged','unmerged','v2'),default='merged')
     ap.add_argument('--checkpoint-every',type=int,default=5)
+    ap.add_argument('--reuse-diagram-workers',action='store_true',help='retain one worker pool across longitude columns and slides')
     ap.add_argument('--parallel-stages',nargs='+',default=['columns','slides','exact-checks'])
     ap.add_argument('--handedness',choices=('plain','mirror'))
     ap.add_argument('--verify-certificate')
@@ -326,7 +333,7 @@ if __name__=='__main__':
         for name in args.knot or []:
             with attempt(store,args.verbose,knot=name,route=args.route):
                 if args.route=='longitude':longitude(name,store,args.rebuild_longitude,args.operator_db,args.operator_revision,
-                                                     args.backend,args.checkpoint_every,args.handedness)
+                                                     args.backend,args.checkpoint_every,args.handedness,args.reuse_diagram_workers)
                 else:
                     if args.operator_db or args.operator_revision:raise ValueError('operator selection currently applies to the longitude route')
                     from automate_stored_annihilation import run

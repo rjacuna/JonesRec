@@ -125,7 +125,7 @@ class ProcessMap:
                 self.transport_directory.cleanup()
                 raise
         return self
-    def results(self, items):
+    def results(self, items, *, stage=None, key=None):
         """Stream completed batches; bounded pending submissions and no buffers
         of large result dictionaries beyond the caller's current reduction."""
         if self.pool is None:
@@ -135,6 +135,9 @@ class ProcessMap:
                     if estimate<0 or estimate>self.memory_budget_bytes:raise ValueError('item exceeds declared worker-memory budget')
                 yield index,self.function(item)
             return
+        active_stage=self.stage if stage is None else stage
+        active_key=self.key if key is None else key
+        if active_stage not in STAGES:raise ValueError('unknown parallel stage')
         from skein_store import digest, Store
         code = code_fingerprint(self.function.__code__)
         pending={};iterator=iter(enumerate(items));exhausted=False;failures=[]
@@ -157,7 +160,7 @@ class ProcessMap:
                     break
                 # One oversized input runs alone: the input itself already
                 # exists in the caller. This bound limits additional queuing.
-                job=digest({'schema':'parallel-item-v2','stage':self.stage,'code':code,'key':self.key,
+                job=digest({'schema':'parallel-item-v2','stage':active_stage,'code':code,'key':active_key,
                             'index':index,'input':identity})
                 pending[self.pool.submit(_execute,(index,job,item))]=(size,estimate)
                 pending_bytes+=size;reserved_memory+=estimate;held=None
@@ -188,9 +191,9 @@ class ProcessMap:
                 finally:
                     del result,shards
         if failures:raise RuntimeError('parallel '+self.stage+' failed: '+'\n'.join(failures))
-    def map(self,items):
+    def map(self,items, *, stage=None, key=None):
         items=list(items);output=[None]*len(items)
-        for index,result in self.results(items):output[index]=result
+        for index,result in self.results(items,stage=stage,key=key):output[index]=result
         return output
     def __exit__(self, typ, value, trace):
         global _FUNCTION, _TRANSPORT
@@ -210,9 +213,12 @@ class ProcessMap:
                 _FUNCTION = self.previous_function;_TRANSPORT=self.previous_transport
                 if self.transport_directory is not None:self.transport_directory.cleanup()
 
-def ordered_map(stage, function, items, key=None):
+def ordered_map(stage, function, items, key=None, *, pool=None):
     """Execute independently, import atomically, reduce in input order."""
     items = list(items)
+    if pool is not None and width(stage)>1:
+        if pool.function is not function:raise ValueError('warm pool dispatcher changed')
+        return pool.map(items,stage=stage,key=key)
     if len(items) <= 1 or width(stage) <= 1: return [function(v) for v in items]
     with ProcessMap(stage,function,key,max_workers=len(items)) as mapper: return mapper.map(items)
 
