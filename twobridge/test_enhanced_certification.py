@@ -1,10 +1,20 @@
 import gzip,json,tempfile,unittest
+from unittest.mock import patch
+import enhanced_certification
 from pathlib import Path
 from enhanced_certification import export,require_u,score,as_y
 from skein_store import Store
 from quantum_longitude import K,t,x,Y
 
 class EnhancedCertificationTests(unittest.TestCase):
+    def test_cli_replay_is_opt_in(self):
+        with patch.object(enhanced_certification,'run') as run:
+            enhanced_certification.main(['--knot','5_2','--directory','unused'])
+            run.assert_called_once_with('5_2','unused','A',replay=False)
+        with patch.object(enhanced_certification,'run') as run:
+            enhanced_certification.main(['--knot','5_2','--directory','unused','--replay'])
+            run.assert_called_once_with('5_2','unused','A',replay=True)
+
     def test_u_gate_requires_durable_matching_export_without_hhat(self):
         with tempfile.TemporaryDirectory() as d:
             store=Store(Path(d)/'store.sqlite');u={'matrix':[['1']]}

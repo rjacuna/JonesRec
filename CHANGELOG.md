@@ -65,6 +65,21 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.36.1 — Solver: opt-in certificate replay — 2026-10-17
+
+* Make exported-certificate replay opt-in with `--replay` in the enhanced
+  U/V certification and frozen benchmark runners. Default runs still construct
+  and store U before V, check longitude identities, and certify exact annihilation.
+* Keep the enhanced runner's altered-operator negative control with explicit
+  replay. Publish its successful verification separately in `replay_result.json`;
+  the construction result no longer claims replay happened unconditionally.
+* Version frozen benchmark results as v2, record whether replay was requested
+  and completed, and bind that choice to the immutable run inputs. Historical
+  v1 timings continue to include replay and are not rewritten.
+* Bump longitude certification to v2.1.1 and enhanced certification to v1.1.0.
+* Validation: fresh trefoil certifications with and without replay, immutable
+  resume/mode-conflict checks, and enhanced CLI/default regression tests.
+
 ## v1.36.0 — Solver: pinned minimality searches and optional discovery replay — 2026-10-14
 
 * Add the revision-bound minimality driver, certified numeric-q specialization,

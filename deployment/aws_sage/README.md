@@ -50,6 +50,17 @@ The AMI contains the runtime container, not the repository's data stores or
 credentials. Mount a separately prepared source/data directory for later
 benchmarking. Do not copy the whole developer home directory into an image.
 
+## Certification replay policy
+
+`run_frozen_benchmark.py` constructs U/V and checks exact annihilation by
+default, without repeating the checks on the exported certificate. Add
+`--replay` to time that additional verification phase. Results record
+`independent_replay`; timings from historical v1 results included replay.
+Use a new output directory when changing replay mode: inputs and results
+are immutable. `twobridge/enhanced_certification.py` also requires `--replay`
+for export verification and its altered-operator negative control; successful
+verification is recorded separately in `replay_result.json`.
+
 ## Local emulation and correctness checks
 
 On the ARM Mac, Docker CLI + Colima use Apple's Virtualization framework and

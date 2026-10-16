@@ -1,8 +1,9 @@
 """Recoverable enhanced-diagram U/V certification, with no implicit Hhat route.
 
 U is always stored and exported before V. The default completes the direct
-stored-A check; --through U stops after U publication. Geometry is trusted
-SnapPy/Le input, not a formally proved topological identification.
+stored-A check without replay; --replay additionally verifies the export and
+runs an altered-operator negative control. --through U stops after U publication.
+Geometry is trusted SnapPy/Le input, not a formally proved topological identification.
 """
 import argparse,copy,gzip,json,runpy
 from fractions import Fraction
@@ -21,6 +22,7 @@ from trefoil_pipeline import ROOT,encode_matrix
 from annihilation_inputs import stored_operator
 from annihilation_checks import implementation_manifest,preserve_sources
 
+VERSION='enhanced-direct-certification-v1.1.0'
 SCHEMA='enhanced-direct-certification-v1'
 
 
@@ -96,7 +98,7 @@ def as_y(poly):
     return Y(result)
 
 
-def run(name,directory,through='A'):
+def run(name,directory,through='A',replay=False):
     directory=Path(directory).resolve();directory.mkdir(parents=True,exist_ok=True)
     master=Store(directory/'family.sqlite');sources=P.source_identity()
     engine=runpy.run_path(str(ROOT/'twobridge/certify_knot.sage'))
@@ -183,21 +185,24 @@ def run(name,directory,through='A'):
         master.put(key,'checked_result',0,checked)
     # Existing independent checker consumes plain JSON.
     export(directory/'A_certificate.json',checked)
-    engine['verify_export'](str(directory/'A_certificate.json'),master)
-    changed=copy.deepcopy(checked)
-    coefficients=changed['design']['stored_A']['coefficients']
-    for coefficient in coefficients:
-        if coefficient[:3]==[0,0,0]:
-            coefficient[3]+=1
-            if not coefficient[3]:coefficients.remove(coefficient)
-            break
-    else:coefficients.append([0,0,0,1])
-    export(directory/'negative_control.json',changed)
-    try:engine['verify_export'](str(directory/'negative_control.json'),Store(directory/'negative_control.sqlite'))
-    except ValueError:pass
-    else:raise ValueError('altered operator was accepted')
-    result={'knot':name,'U_V_complete':True,'A_revision':design['stored_A']['revision'],
-            'exact_residual':checked['residual'],'independent_replay':True,'altered_operator_rejected':True,
+    if replay:
+        engine['verify_export'](str(directory/'A_certificate.json'),master)
+        changed=copy.deepcopy(checked)
+        coefficients=changed['design']['stored_A']['coefficients']
+        for coefficient in coefficients:
+            if coefficient[:3]==[0,0,0]:
+                coefficient[3]+=1
+                if not coefficient[3]:coefficients.remove(coefficient)
+                break
+        else:coefficients.append([0,0,0,1])
+        export(directory/'negative_control.json',changed)
+        try:engine['verify_export'](str(directory/'negative_control.json'),Store(directory/'negative_control.sqlite'))
+        except ValueError:pass
+        else:raise ValueError('altered operator was accepted')
+        export(directory/'replay_result.json',{'independent_replay':True,
+            'altered_operator_rejected':True,'certificate_sha256':digest(checked)})
+    result={'version':VERSION,'knot':name,'U_V_complete':True,'A_revision':design['stored_A']['revision'],
+            'exact_residual':checked['residual'],
             'Hhat_route_started':False,'task':task}
     export(directory/'result.json',result);print('ANNIHILATION_CERTIFIED',json.dumps(result),flush=True)
     return checked
@@ -207,6 +212,7 @@ def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--knot',required=True);ap.add_argument('--directory',required=True)
     ap.add_argument('--through',choices=['U','V','A'],default='A')
-    a=ap.parse_args(argv);run(a.knot,a.directory,a.through)
+    ap.add_argument('--replay',action='store_true',help='recheck the exported certificate and run the altered-operator negative control')
+    a=ap.parse_args(argv);run(a.knot,a.directory,a.through,replay=a.replay)
 
 if __name__=='__main__':main()

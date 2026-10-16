@@ -22,7 +22,7 @@ from newton_trace_intertwiner import orbit_nonzero
 ENTRY_PATH=Path(__file__).resolve()
 ENTRY_SOURCE=ENTRY_PATH.read_text()
 ENTRY_HASH=hashlib.sha256(ENTRY_SOURCE.encode()).hexdigest()
-VERSION='longitude-certification-v2.1.0'
+VERSION='longitude-certification-v2.1.1'
 
 
 def source_barrier(manifest):
