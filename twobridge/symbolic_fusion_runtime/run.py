@@ -13,6 +13,8 @@ from quantum_longitude import K,t,x,Y,SlideReducer
 from sage.all import matrix
 PEAK=0
 REUSE_PLAN={}
+BACKEND='central'
+RESIDENT=None
 
 def emit(**kw):
     print(json.dumps(dict(kw,elapsed=time.monotonic()-START,**memory_snapshot())),flush=True)
@@ -135,7 +137,7 @@ def completed_fused_half(side,half):
  emit(phase=key,status='completed_fused_half_reused',states=len(restored['states']))
  return unpack(restored)
 
-def compute(side,d):
+def compute_central(side,d):
  global PEAK
  existing=OUT/(side+'_columns.json')
  if existing.with_name(existing.name+'.receipt.json').exists():
@@ -213,6 +215,25 @@ def compute(side,d):
   if CP.STOP:raise SystemExit(75)
  save_result(side+'_columns.json',[[[*m,c] for m,c in sorted(raw.items())] for raw in columns]);return columns
 
+def compute(side,d):
+    """Worker-owned contractions feed the unchanged exact descent/reduction."""
+    global RESIDENT,PEAK
+    columns=OUT/(side+'_columns.json.receipt.json')
+    weights=STORE._head(side+'-weights')
+    if BACKEND=='resident' and not columns.exists() and not weights.exists():
+        from resident import Resident
+        if RESIDENT is None:
+            RESIDENT=Resident(RUN_ROOT/'resident',STORE.pin,POOL.workers,
+                              reserve=RESERVE,interval=INTERVAL)
+            for rank in range(POOL.workers):
+                freeze_sources(STORE.pin,RESIDENT.root/'actors'/str(rank)/'source')
+        values=RESIDENT.evaluate(side,d,REUSE_PLAN)
+        STORE.save(side+'-weights',{'weights':values,'index':1,'complete':True})
+        PEAK=max(PEAK,RESIDENT.peak_states)
+        RESIDENT.all(op='drop',prefix=side+'-')
+        emit(side=side,phase='resident_weights_saved',channels=len(values))
+    return compute_central(side,d)
+
 
 def freeze_sources(pin,directory):
     directory.mkdir(parents=True,exist_ok=True)
@@ -225,8 +246,11 @@ def freeze_sources(pin,directory):
     if target.exists() and json.loads(target.read_text())!=pin:raise ValueError('source archive conflict')
     if not target.exists():CP.atomic(target,CP.canonical(pin))
 
-def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=480,reserve=2*2**30,ceiling=None,half_first=False,legacy=None,partition='destination',half_workers=1,task_cache=True,transport='structural',parallel_stage='all',reuse_prefixes=False,through='V'):
-    global START,STORE,OUT,RESULTS,POOL,RESERVE,CEILING,INTERVAL,HALF_FIRST,design,PEAK,HALF_WORKERS,RUN_ROOT,REUSE_PLAN
+def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=480,reserve=2*2**30,ceiling=None,half_first=False,legacy=None,partition='destination',half_workers=1,task_cache=True,transport='structural',parallel_stage='all',reuse_prefixes=False,through='V',backend='resident'):
+    global START,STORE,OUT,RESULTS,POOL,RESERVE,CEILING,INTERVAL,HALF_FIRST,design,PEAK,HALF_WORKERS,RUN_ROOT,REUSE_PLAN,BACKEND,RESIDENT
+    if backend not in ('resident','central'):raise ValueError('unknown fusion backend')
+    if workers<1 or interval<0:raise ValueError('invalid worker/checkpoint setting')
+    BACKEND=backend;RESIDENT=None
     START=time.monotonic();PEAK=0;RUN_ROOT=Path(out);HALF_WORKERS=half_workers;CP.STOP=False;CP.REQUEST=False
     design_path=Path(design_path).resolve();design=json.loads(design_path.read_text())
     from prefixes import plan
@@ -234,6 +258,7 @@ def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=48
     REUSE_PLAN=plan(design) if reuse_prefixes else {}
     OUT=Path(out)/'results'
     pin=source_pin(__file__,[HERE,ROOT/'twobridge'],[design_path])
+    pin['execution']={'backend':backend,'resident_workers':workers if backend=='resident' else None}
     STORE=CP.Store(Path(out)/'checkpoints',pin);RESULTS=CP.Results(OUT,STORE.identity)
     POOL=EventPool(max(workers,half_workers),threshold,mode,reserve,partition,CP.Results(Path(out)/'tasks',STORE.identity) if task_cache else None,transport,parallel_stage);RESERVE=reserve;CEILING=ceiling;INTERVAL=interval;HALF_FIRST=half_first
     try:
@@ -263,10 +288,11 @@ def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=48
             save_result(side+'_matrix.json',[[str(c) for c in row] for row in result.rows()]);matrices[side]=result;publication.append(side)
             emit(side=side,phase='matrix_saved')
             if through=='U':return matrices,{'through':'U','publication_order':publication}
-        receipt={'complete':True,'current_attempt_seconds':time.monotonic()-START,'publication_order':publication,'peak_fusion_states':PEAK,**memory_snapshot(),'source_pin':pin,'execution':{'workers':workers,'half_workers':half_workers,'mode':mode,'transport':transport,'parallel_stage':parallel_stage,'task_cache':task_cache,'reuse_prefixes':reuse_prefixes,'threshold':threshold},'prefix_plan':REUSE_PLAN,'resumed_phases':STORE.resumed,'events':POOL.events,'AWS_used':False,'annihilation_test_started':False}
+        receipt={'complete':True,'current_attempt_seconds':time.monotonic()-START,'publication_order':publication,'peak_fusion_states':PEAK,**memory_snapshot(),'source_pin':pin,'execution':{'backend':backend,'workers':workers,'half_workers':half_workers,'mode':mode,'transport':transport,'parallel_stage':parallel_stage,'task_cache':task_cache,'reuse_prefixes':reuse_prefixes,'threshold':threshold},'prefix_plan':REUSE_PLAN,'resumed_phases':STORE.resumed,'events':POOL.events+(RESIDENT.events if RESIDENT else []),'AWS_used':False,'annihilation_test_started':False}
         save_result('result.json',receipt);emit(status='complete')
         return matrices,receipt
     finally:
+        if RESIDENT is not None:RESIDENT.close()
         POOL.close()
         attempt={'elapsed_seconds':time.monotonic()-START,'ended_unix':time.time(),'resumed_phases':STORE.resumed,**memory_snapshot()}
         attempts=Path(out)/'attempts';attempts.mkdir(exist_ok=True)
@@ -275,10 +301,11 @@ def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=48
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--design',required=True);p.add_argument('--out',required=True)
+    p.add_argument('--backend',choices=('resident','central'),default='resident')
     p.add_argument('--reuse-prefixes',action='store_true')
     p.add_argument('--parallel-stage',choices=['all','fuse','crossing'],default='all')
     p.add_argument('--transport',choices=['structural','native'],default='structural')
     p.add_argument('--no-task-cache',action='store_true')
     p.add_argument('--half-workers',type=int,choices=[1,2],default=1);p.add_argument('--partition',choices=['destination','source'],default='destination');p.add_argument('--workers',type=int,default=1);p.add_argument('--threshold',type=int,default=4096);p.add_argument('--mode',choices=['ordinary','cleared'],default='ordinary')
     p.add_argument('--checkpoint-seconds',type=float,default=480);p.add_argument('--reserve-gib',type=float,default=2);p.add_argument('--memory-gib',type=float);p.add_argument('--half-first',action='store_true');p.add_argument('--import-legacy')
-    a=p.parse_args();execute(a.design,a.out,a.workers,a.mode,a.threshold,a.checkpoint_seconds,int(a.reserve_gib*2**30),None if a.memory_gib is None else int(a.memory_gib*2**30),a.half_first,a.import_legacy,a.partition,a.half_workers,not a.no_task_cache,a.transport,a.parallel_stage,a.reuse_prefixes)
+    a=p.parse_args();execute(a.design,a.out,a.workers,a.mode,a.threshold,a.checkpoint_seconds,int(a.reserve_gib*2**30),None if a.memory_gib is None else int(a.memory_gib*2**30),a.half_first,a.import_legacy,a.partition,a.half_workers,not a.no_task_cache,a.transport,a.parallel_stage,a.reuse_prefixes,backend=a.backend)

@@ -20,6 +20,33 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.39.0 — worker-owned symbolic fusion default — 2026-10-18
+
+* Make worker-owned symbolic frontiers the default for public U/V construction.
+  Actors restore their own checkpoint shards and exchange exact contributions
+  through private local peer files; bulk frontiers do not pass through the
+  coordinator. Keep the previous central fusion evaluator selectable with
+  `--backend fusion-central` on certification commands, or `--backend central`
+  on runtime commands. No external Dask dependency is required.
+* Publish a global layer manifest only after every shard commits. Pin backend
+  and shard count, snapshot actor source, reject incompatible recovery, retain
+  the last committed generation, and checkpoint the first completed event plus
+  later elapsed-time boundaries. Avoid rewriting unchanged checkpoints and
+  release temporary map-output references before merging destination shards.
+* Keep U publication before V, exact prefix reuse, optional replay, and the
+  existing exact descent, matrix reduction and annihilation checks. Version
+  public adapters independently: fusion certification 1.1.0, enhanced 1.3.0,
+  longitude certification 2.3.0; resident runtime 1.0.0.
+* AWS evidence is stage-specific: direct U-left 324 restoration took76 seconds
+  versus 1010 seconds centrally, and event 325 completed in 300.45 seconds while
+  the central attempt did not complete it before being stopped. Later event 326 caused
+  heavy swapping; this is not a claim that 8_11 is certified or all stages fit.
+  The Mac 6_2 prototype was 5.9% slower than its saved four-worker baseline.
+* Validate public default dispatch, the central fallback, exact U/V matrices
+  and columns against saved 5_2, 6_1, and 6_2 results, cached publication recovery,
+  direct shard restoration and interrupted global publication. Saved baselines
+  are not rerun; current AWS computation keeps its frozen source unchanged.
+
 ## v1.38.0 — symbolic fusion U/V default — 2026-10-18
 
 * Promote the fully symbolic fusion evaluator to both direct U/V certification

@@ -1,0 +1,18 @@
+{
+  "knot": "6_1",
+  "exact_U_V_equal": true,
+  "all_columns_equal": true,
+  "default_backend": "resident",
+  "workers": 2,
+  "publication_order": [
+    "U",
+    "V"
+  ],
+  "construction_seconds": 4.2964210829813965,
+  "including_verification_and_cached_resume_seconds": 6.006320125015918,
+  "saved_baseline_rerun": false,
+  "AWS_used": false,
+  "cached_publication_resume_exact": true,
+  "directory": "/Users/drakezhard/Projects/JonesRec/research/resident_default_20261018/6_1_1792318689128949000",
+  "sampled_process_tree_rss_bytes": 783761408
+}
