@@ -1,0 +1,82 @@
+{
+  "network_or_aws_used": false,
+  "warm": {
+    "pids": [
+      11267,
+      11267,
+      11267
+    ],
+    "knots": [
+      "3_1",
+      "4_1",
+      "5_2"
+    ],
+    "all_certified": true,
+    "replay_requested": false,
+    "pool_size": 1,
+    "peak_reserved_memory_bytes": 1073741824
+  },
+  "saved_matrix_exact_comparison": true,
+  "compared_knots": [
+    "5_2",
+    "6_1",
+    "6_2"
+  ],
+  "fresh_runs": {
+    "5_2": {
+      "U_V_complete": true,
+      "annihilation_certified": true,
+      "independent_replay": false,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "resumed_attempt": false
+    },
+    "6_1": {
+      "U_V_complete": true,
+      "annihilation_certified": true,
+      "independent_replay": false,
+      "residual": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "resumed_attempt": false
+    }
+  },
+  "receipt_sha256": {
+    "out/cloud_logistics_20261017/pinned_result.json": "bac36a328797c60fa250768e13bdf61b47afa2b3eff434ceeb263dd7e4c39c9e",
+    "out/cloud_logistics_20261017/algebra_regression.json": "7bddc34b7a2091c633edf2517da9b89a1c9624c9519f40b72c1c209492bcf9b5",
+    "out/cloud_logistics_20261017/local_runtime.json": "4e3f78cd17e791e05c5c4809e6c2cb387c9356e6a3c4dac87a1de5c50b06151b"
+  },
+  "tests": {
+    "sage_regressions": 37,
+    "export_unit_tests": 5,
+    "warm_admission_tests": 1,
+    "frozen_replay_regression": 1,
+    "warm_failure_recovery": 1,
+    "total": 45
+  },
+  "concurrent_warm": {
+    "knots": [
+      "3_1",
+      "4_1",
+      "5_2"
+    ],
+    "worker_pids": [
+      12161,
+      12160,
+      12161
+    ],
+    "all_certified": true,
+    "workers_per_job": 2,
+    "pool_size": 2,
+    "peak_reserved_cores": 6,
+    "peak_reserved_memory_bytes": 2147483648
+  }
+}

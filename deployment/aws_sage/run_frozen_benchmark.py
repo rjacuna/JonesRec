@@ -1,4 +1,4 @@
-"""Full U/V and exact annihilation benchmark using frozen saved diagrams only."""
+"""Full U/V and exact annihilation benchmark; export replay is opt-in."""
 import argparse,contextlib,gzip,hashlib,importlib.machinery,importlib.util,json,os,resource,signal,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -13,6 +13,8 @@ from parallel_backend import parallel,ordered_map
 import u_laurent_engine as U
 import longitude_laurent_engine as L
 import prepare_shared as P
+
+VERSION='frozen-full-benchmark-v2'
 
 KNOTS=('3_1','4_1','5_1','5_2','6_1')
 
@@ -33,9 +35,9 @@ class Ledger:
             self.rows.append(row);self.event(event='stage_completed',**row)
 
 
-def run_family(family,bundle_hash,directory,workers):
+def run_family(family,bundle_hash,directory,workers,replay=False,reuse_workers=False):
     directory.mkdir(parents=True,exist_ok=True);name=family['knot'];ledger=Ledger(directory/'timings.jsonl')
-    binding={'bundle':bundle_hash,'runner':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'sources':P.source_identity(),'implementation':implementation_manifest(),'workers':workers}
+    binding={'bundle':bundle_hash,'runner':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'sources':P.source_identity(),'implementation':implementation_manifest(),'workers':workers,'replay_requested':replay,'reuse_diagram_workers':reuse_workers,'benchmark_version':VERSION}
     export(directory/'input.json.gz',binding)
     result_path=directory/'result.json'
     if result_path.exists():return json.loads(result_path.read_text())
@@ -61,13 +63,14 @@ def run_family(family,bundle_hash,directory,workers):
         store.put(task,'result',0,{'polynomial':stats['polynomial'],'prepared_task':stats['task'],
             'packed_updates':stats['packed_updates'],'template_updates':stats['template_updates']})
         return output,stats
-    def timed_map(stage,function,items,key=None):
+    def timed_map(stage,function,items,key=None,*,pool=None):
         nonlocal collect_seconds,phase_collect
         items=list(items)
         if not items:return []
+        if stage not in ('columns','slides'):return ordered_map(stage,function,items,key=key,pool=pool)
         start=time.perf_counter()
         with ledger.stage('diagram_evaluation',slope=phase,kind=stage,inputs=len(items)):
-            value=ordered_map(stage,function,items,key=key)
+            value=ordered_map(stage,function,items,key=key,pool=pool)
         elapsed=time.perf_counter()-start;collect_seconds+=elapsed;phase_collect+=elapsed
         return value
     def publish_u(store,task,geo,value,framing,dependencies):
@@ -85,7 +88,7 @@ def run_family(family,bundle_hash,directory,workers):
     module.ordered_map=timed_map;module.publish_u_matrix=publish_u
     try:
         with parallel(workers,stages=['columns','slides']):
-            source=module.build(family['geometry'],store,binding['implementation'],backend='merged')
+            source=module.build(family['geometry'],store,binding['implementation'],backend='merged',reuse_workers=reuse_workers)
         elapsed=time.perf_counter()-phase_start-phase_collect
         ledger.rows.append({'stage':'matrix_construction','slope':'V','seconds':max(0.,elapsed)})
         ledger.event(event='stage_completed',stage='matrix_construction',slope='V',seconds=max(0.,elapsed))
@@ -97,21 +100,22 @@ def run_family(family,bundle_hash,directory,workers):
     with ledger.stage('reference_matrix_validation'):
         for side in ('U','V'):
             if matrix(K,source[side])!=matrix(K,family['reference_matrices'][side]):raise ValueError('matrix differs from independent archive: '+side)
-    with ledger.stage('longitude_identities'):
+    with ledger.stage('longitude_identities'),parallel(workers,['exact-checks']):
         E,cal=module.forward(source,name,honest=dict(family['honest_J2']),geo=family['geometry'],handedness=family['handedness'])
     if module.encode_matrix(E)!=family['reference_forward']:raise ValueError('forward action differs from independent archive')
     design={'schema':'automatic-stored-A-longitude-certificate-v1','geometry':family['geometry'],
             'matrix_sha256':digest(source),'stored_A':family['operator'],'calibration':cal,'implementation':binding['implementation']}
     key=digest(design);checked=store.get(key,'checked_result',0)
-    with ledger.stage('annihilation',reused=checked is not None):
+    with ledger.stage('annihilation',reused=checked is not None),parallel(workers,['exact-checks']):
         if checked is None:
             checked=module.check(E,family['operator'],store,key)
             checked.update(design=design,rank=family['rank'],matrix_source=source,forward_action=module.encode_matrix(E))
             store.put(key,'checked_result',0,checked)
         export(directory/'A_certificate.json',checked)
-    with ledger.stage('independent_replay'):
-        module.verify_export(str(directory/'A_certificate.json'),Store(directory/'replay.sqlite'))
-    result={'schema':'frozen-full-benchmark-result-v1','knot':name,'workers':workers,'U_V_complete':True,
+    if replay:
+        with ledger.stage('independent_replay'):
+            module.verify_export(str(directory/'A_certificate.json'),Store(directory/'replay.sqlite'))
+    result={'schema':'frozen-full-benchmark-result-v2','independent_replay':replay,'knot':name,'workers':workers,'U_V_complete':True,
         'annihilation_certified':True,'residual':checked['residual'],'Hhat_route_started':False,'resumed_attempt':resumed,
         'total_attempt_seconds':time.perf_counter()-total_start,'peak_parent_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*(1 if sys.platform=='darwin' else 1024),
         'stages':ledger.rows,'input_binding':binding}
@@ -122,7 +126,10 @@ def run_family(family,bundle_hash,directory,workers):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--inputs',type=Path,required=True)
     parser.add_argument('--directory',type=Path,required=True);parser.add_argument('--workers',type=int,default=16)
-    parser.add_argument('--only',choices=KNOTS);args=parser.parse_args()
+    parser.add_argument('--only',choices=KNOTS)
+    parser.add_argument('--reuse-diagram-workers',action='store_true',help='reuse a fixed dispatcher across columns and slides')
+    parser.add_argument('--replay',action='store_true',help='independently recheck the exported certificate after certification')
+    args=parser.parse_args()
     if args.workers<1:raise ValueError('positive worker count required')
     bundle=json.loads(gzip.decompress(args.inputs.read_bytes()))
     if bundle['knots']!=list(KNOTS) or bundle['new_plan_search_allowed'] or bundle['Hhat_allowed']:raise ValueError('invalid frozen workload')
@@ -130,7 +137,7 @@ def main():
     args.directory.mkdir(parents=True,exist_ok=True);results=[]
     for family in bundle['families']:
         if args.only and family['knot']!=args.only:continue
-        results.append(run_family(family,digest(bundle),args.directory/family['knot'],args.workers))
+        results.append(run_family(family,digest(bundle),args.directory/family['knot'],args.workers,replay=args.replay,reuse_workers=args.reuse_diagram_workers))
     export(args.directory/'summary.json',{'knots':[r['knot'] for r in results],'results':results,'completed':True})
 
 if __name__=='__main__':main()

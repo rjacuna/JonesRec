@@ -1,0 +1,23 @@
+{
+  "status": {
+    "state": "finished",
+    "started": 1792165054.3861995,
+    "deadline": 1792168610,
+    "backup": "uploaded",
+    "archive_sha256": "27197063bdf4174fb413617eac6e70722c9bd3271fd43929fd370107809f134a",
+    "archive_bytes": 750094434
+  },
+  "instance": [
+    {
+      "Code": 80,
+      "Name": "stopped"
+    }
+  ],
+  "verified_stopped_at": 1792166761.375028,
+  "launch": {
+    "instance": "i-01951a86ccc5830e1",
+    "region": "us-west-2",
+    "started": 1792165010.113937,
+    "deadline": 1792168610
+  }
+}

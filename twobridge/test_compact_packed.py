@@ -32,6 +32,30 @@ class CompactPackedTests(unittest.TestCase):
         boundary=tuple(range(300));key=tuple((i,i+1,10**60,-10**70) for i in range(0,300,2))
         self.assertEqual(C.decode(C.encode(key,boundary),boundary),key)
 
+    def test_reused_source_records_are_validated(self):
+        sources=P.source_identity();name,sha=next(iter(sources.items()))
+        with tempfile.TemporaryDirectory() as folder:
+            store=Store(Path(folder)/'bad-source.sqlite')
+            store.put('preparation-sources','python',sha,{'source':'incorrect'})
+            with self.assertRaisesRegex(ValueError,'preserved preparation source differs'):
+                P.evaluate(self.rows[0]['selected_spec'],store,sources=sources)
+
+    def test_workers_reuse_parent_sources_without_copying_them(self):
+        from parallel_backend import parallel,ordered_map
+        import sqlite3
+        with tempfile.TemporaryDirectory() as folder:
+            store=Store(Path(folder)/'shared-sources.sqlite')
+            P.evaluate(self.rows[0]['selected_spec'],store)
+            def evaluate(index):return P.evaluate(self.rows[index]['selected_spec'],store)[1]['polynomial']
+            with parallel(2):values=ordered_map('columns',evaluate,[1,2])
+            self.assertEqual(values,[self.rows[i]['polynomial'] for i in [1,2]])
+            shards=list(Path(folder).glob('parallel-shards/*/*.sqlite'))
+            self.assertEqual(len(shards),2)
+            for path in shards:
+                db=sqlite3.connect(path)
+                try:self.assertEqual(db.execute("SELECT count(*) FROM skein_bindings WHERE task='preparation-sources' AND kind='python'").fetchone()[0],0)
+                finally:db.close()
+
     def test_interruptions_resume_identical_trace_and_result(self):
         spec=max((r['selected_spec'] for r in self.rows),key=lambda s:len(s['order']))
         with tempfile.TemporaryDirectory() as folder:

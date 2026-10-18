@@ -24,12 +24,13 @@ def preserve_sources(store,task,manifest):
     # Include the read-only parent when running in a private worker shard.
     # Existing source facts need not be copied into every diagram job.
     existing=set(store.slots('annihilation-source-snapshots','source'))
-    for name,sha in manifest['files'].items():
-        if sha in existing:continue
-        p=ROOT/name;raw=p.read_bytes()
-        if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError('source changed during task construction')
-        store.put('annihilation-source-snapshots','source',sha,raw.decode())
-    store.put(task,'implementation',0,manifest)
+    with store.batch() as batch:
+        for name,sha in manifest['files'].items():
+            if sha in existing:continue
+            p=ROOT/name;raw=p.read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=sha:raise ValueError('source changed during task construction')
+            batch.put('annihilation-source-snapshots','source',sha,raw.decode())
+        batch.put(task,'implementation',0,manifest)
 
 
 def milestone(store,task,name,inputs,compute):

@@ -20,6 +20,22 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.38.0 — symbolic fusion U/V default — 2026-10-18
+
+* Promote the fully symbolic fusion evaluator to both direct U/V certification
+  commands. Keep the previous evaluators available through explicit backend
+  options; the Hhat route and independent replay remain opt-in.
+* Reuse exact U event prefixes when extending V, retain verified immutable
+  checkpoints, and publish U before V. Bound parallel V-weight batches and adapt
+  admission to available memory with a maximum of two weight workers.
+* Include validated presentations for 5_2, 6_1, 6_2, and 6_3 and preserve the 6_3
+  rank-seven certificate: stored A revision 383 has exact zero residual and
+  57 passing regularity checks. Geometry remains trusted; minimality and a
+  formal Lean certificate are not claimed.
+* Validate public default dispatch, exact prefix continuation and checkpoint
+  retention, and full U/V plus annihilation checks on small knots. No AWS
+  computation is required by this release.
+
 ## Unreleased — character varieties, multiplicity and certification repair — 2026-10-08
 
 * Replace the incorrect Riley and character-component table in `PLAN.md` with
@@ -64,6 +80,65 @@ minimal and its stores could be corrupted by ordinary use.
   historical entries and `NOTES.md` §11.
 
 ---
+
+## v1.37.1 — Largest-first knot scheduling — 2026-10-17
+
+* Schedule diagram work largest first for every knot certification, retaining
+  original matrix column order. Saved arithmetic counts take precedence;
+  core power is the deterministic fallback when counts are unavailable.
+* Default the frozen 6_2 runner to this order and allow checkpoint recovery.
+  U remains durably exported before V; replay and Hhat remain off by default.
+* Local 6_2 comparison: 147.5 to 131.2 seconds with exact U/V and annihilation.
+  Destination-split kernels were slower and remain experimental.
+
+## v1.37.0 — Bounded transport and recoverable cloud batches — 2026-10-17
+
+* Bound pending process input bytes and optional estimated working memory.
+  Large results use private, hash-checked transient files; small results stay
+  inline. Count limits use the actual pool size. Mathematical stores and
+  certificate formats are unchanged.
+* Add a warm frozen-workload batch runner with explicit job descriptors,
+  disjoint stores, core/memory admission, resident-worker reservations, process
+  recycling and process-group cancellation. Completed batch inputs are pinned.
+* Replace whole-archive cloud export with resumable content-addressed chunks
+  and a checksum-verified manifest published last. Checkpoint quiescent SQLite
+  WAL before export; retain local EBS on failure. Bound final network work in a
+  separate process, and provide a checked restore command.
+* Add read-only topology/cgroup diagnostics for the next authorized cloud run.
+  Local correctness, corruption, interruption and deadline tests pass; live
+  r8i throughput and S3 integration are not yet claimed.
+
+## v1.36.2 — Solver: sparse exact algebra and coarse checks — 2026-10-17
+
+* Check semilinear inverse identities with denominator-cleared polynomial dot
+  products, without normalizing a full product matrix solely to test equality.
+* Build the meridian-to-index regularity substitution sparsely, clearing
+  coefficient denominators once and normalizing the resulting fraction once.
+* Schedule independent inverse columns and regularity checks through the
+  existing bounded process backend; retain serial orbit transitions and tiny
+  rank-two checks. Expose the worker budget in the enhanced runner.
+* Reject the measured regressions from cleared general matrix-vector products
+  and final residual accumulation; do not introduce whole-orbit fraction-free,
+  modular or native-kernel backends without evidence.
+* Validation: 24 targeted regression tests; exact old/new algebra comparisons
+  on all six knots through 6_2; fresh full U/V certifications through 6_1.
+  Five repeated algebra-only comparisons improve 6_2 from 6.83 s to 4.24 s.
+  Replay remains opt-in. No AWS run, no new large-knot feasibility claim.
+
+## v1.36.1 — Solver: opt-in certificate replay — 2026-10-17
+
+* Make exported-certificate replay opt-in with `--replay` in the enhanced
+  U/V certification and frozen benchmark runners. Default runs still construct
+  and store U before V, check longitude identities, and certify exact annihilation.
+* Keep the enhanced runner's altered-operator negative control with explicit
+  replay. Publish its successful verification separately in `replay_result.json`;
+  the construction result no longer claims replay happened unconditionally.
+* Version frozen benchmark results as v2, record whether replay was requested
+  and completed, and bind that choice to the immutable run inputs. Historical
+  v1 timings continue to include replay and are not rewritten.
+* Bump longitude certification to v2.1.1 and enhanced certification to v1.1.0.
+* Validation: fresh trefoil certifications with and without replay, immutable
+  resume/mode-conflict checks, and enhanced CLI/default regression tests.
 
 ## v1.36.0 — Solver: pinned minimality searches and optional discovery replay — 2026-10-14
 

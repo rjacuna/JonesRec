@@ -109,12 +109,13 @@ def save(store,task,layer,frontier,metadata):
                 rows.append([x,y,a,hex(z),bits,bound])
                 if len(rows)==256:yield [ident,rows];rows=[]
             if rows:yield [ident,rows]
-    polynomial_chunks=_chunks(store,task,'compact_polynomial_piece',polynomial_records())
-    state_chunks=_chunks(store,task,'compact_state_piece',([key.hex(),ident] for key,ident in sorted(frontier.states.items())))
-    commit=dict(metadata,representation=REPRESENTATION,layer=layer,boundary=list(frontier.boundary),
-                polynomial_chunks=polynomial_chunks,state_chunks=state_chunks,states=len(frontier.states),
-                polynomials=len(frontier.polynomials),bins=frontier.bins,pool_bins=frontier.pool_bins)
-    store.put(task,'packed_commit',layer,commit)
+    with store.batch() as writer:
+        polynomial_chunks=_chunks(writer,task,'compact_polynomial_piece',polynomial_records())
+        state_chunks=_chunks(writer,task,'compact_state_piece',([key.hex(),ident] for key,ident in sorted(frontier.states.items())))
+        commit=dict(metadata,representation=REPRESENTATION,layer=layer,boundary=list(frontier.boundary),
+                    polynomial_chunks=polynomial_chunks,state_chunks=state_chunks,states=len(frontier.states),
+                    polynomials=len(frontier.polynomials),bins=frontier.bins,pool_bins=frontier.pool_bins)
+        writer.put(task,'packed_commit',layer,commit)
     return commit
 
 
@@ -193,13 +194,24 @@ def _migrate(store,task,old_task,spec,sources):
 
 def evaluate(spec,store,*,initial_slots=2_000_000,initial_updates=75_000_000,
              checkpoint_interval=20,progress=None,sources=None,legacy_task=None):
+    with store.session():
+        return _evaluate(spec,store,initial_slots=initial_slots,initial_updates=initial_updates,
+            checkpoint_interval=checkpoint_interval,progress=progress,sources=sources,legacy_task=legacy_task)
+
+
+def _evaluate(spec,store,*,initial_slots=2_000_000,initial_updates=75_000_000,
+              checkpoint_interval=20,progress=None,sources=None,legacy_task=None):
     import prepare_shared as P
     if min(initial_slots,initial_updates,checkpoint_interval)<1:raise ValueError('positive budgets required')
     sources=P.source_identity() if sources is None else sources
     if P.source_identity()!=sources:raise RuntimeError('source tree changed before preparation')
     task=task_identity(spec,sources,legacy_task)
-    for name,sha in sources.items():
-        store.put('preparation-sources','python',sha,{'source':(Path(__file__).resolve().parent/name).read_text()})
+    with store.batch() as writer:
+        for name,sha in sources.items():
+            value={'source':(Path(__file__).resolve().parent/name).read_text()}
+            preserved=store.get('preparation-sources','python',sha)
+            if preserved is None: writer.put('preparation-sources','python',sha,value)
+            elif preserved != value: raise ValueError('preserved preparation source differs: '+name)
     store.put(task,'input',0,{'schema':SCHEMA,'spec':spec,'sources':sources,'kernel':'packed-polynomial-sharing',
                             'representation':REPRESENTATION,'legacy_parent':legacy_task})
     result=store.get(task,'result',0)

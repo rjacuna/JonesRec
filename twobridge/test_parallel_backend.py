@@ -11,6 +11,77 @@ from parallel_backend import parallel, ordered_map, ProcessMap, code_fingerprint
 from skein_store import Store
 
 class ParallelTests(unittest.TestCase):
+    def test_diagram_schedule_uses_estimates_then_core_power(self):
+        from parallel_backend import diagram_schedule
+        jobs=[('U',0),('U',1),('U',2)]
+        self.assertEqual(diagram_schedule(jobs),jobs[::-1])
+        self.assertEqual(diagram_schedule(jobs,{('U',0):100,('U',1):30,('U',2):50}),[jobs[0],jobs[2],jobs[1]])
+        self.assertEqual(jobs,[('U',0),('U',1),('U',2)])
+
+    def test_fixed_dispatcher_reuses_pool_across_phases(self):
+        from unittest.mock import patch
+        import parallel_backend
+        original=parallel_backend.futures.ProcessPoolExecutor;sizes=[]
+        def executor(*args,**kwargs):
+            sizes.append(kwargs['max_workers']);return original(*args,**kwargs)
+        def work(item):return item,os.getpid()
+        with patch('parallel_backend.futures.ProcessPoolExecutor',executor),parallel(2):
+            with ProcessMap('columns',work) as pool:
+                results=[]
+                for phase in ('columns','slides','columns'):
+                    values=ordered_map(phase,work,range(4),key=phase,pool=pool)
+                    self.assertEqual([v[0] for v in values],list(range(4)))
+                    results.extend(values)
+                with self.assertRaises(ValueError):ordered_map('columns',lambda x:x,[1],pool=pool)
+        self.assertEqual(sizes,[2]);self.assertLessEqual(len({p for _,p in results}),2)
+
+    def test_spills_use_configured_data_volume(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as root,patch.dict(os.environ,{'JONESREC_IPC_DIRECTORY':root}):
+            with parallel(2,inline_result_bytes=32),ProcessMap('columns',lambda _:b'x'*1000) as mapper:
+                self.assertEqual(Path(mapper.transport_directory.name).parent,Path(root))
+                self.assertEqual(mapper.map([1,2]),[b'x'*1000]*2)
+            self.assertEqual(list(Path(root).iterdir()),[])
+
+    def test_byte_admission_and_spilled_results(self):
+        with parallel(8,pending_bytes=250,inline_result_bytes=128):
+            with ProcessMap('columns',lambda item:item*100,max_workers=2) as mapper:
+                out=mapper.map([b'x'*200 for _ in range(4)])
+                directory=mapper.transport_directory.name
+                self.assertEqual(out,[b'x'*20000]*4)
+                self.assertLessEqual(mapper.peak_pending_bytes,250)
+                self.assertEqual(mapper.spilled_results,4)
+                self.assertEqual(list(Path(directory).iterdir()),[])
+            self.assertFalse(Path(directory).exists())
+
+    def test_memory_admission_and_oversize_rejection(self):
+        with parallel(4):
+            with ProcessMap('columns',lambda item:item,memory_budget_bytes=10,
+                            memory_estimate=lambda item:6) as mapper:
+                self.assertEqual(mapper.map(range(5)),list(range(5)))
+                self.assertLessEqual(mapper.peak_reserved_memory,10)
+            with ProcessMap('columns',lambda item:item,memory_budget_bytes=10,
+                            memory_estimate=lambda item:11) as mapper:
+                with self.assertRaises(ValueError):mapper.map([1])
+
+    def test_spill_corruption_rejected_before_unpickle(self):
+        from parallel_transport import spill,restore
+        with tempfile.TemporaryDirectory() as directory:
+            ref=spill({'x':'data'*1000},directory,32)
+            Path(ref.path).write_bytes(b'corrupt')
+            with self.assertRaises(ValueError):restore(ref,directory)
+            self.assertFalse(Path(ref.path).exists())
+
+    def test_pool_is_limited_to_available_work(self):
+        from unittest.mock import patch
+        original=__import__('concurrent.futures',fromlist=['ProcessPoolExecutor']).ProcessPoolExecutor
+        sizes=[]
+        def executor(*args,**kwargs):
+            sizes.append(kwargs['max_workers']);return original(*args,**kwargs)
+        with patch('parallel_backend.futures.ProcessPoolExecutor',executor):
+            with parallel(16):self.assertEqual(ordered_map('columns',lambda i:i*i,[2,3]),[4,9])
+        self.assertEqual(sizes,[2])
+
     def test_code_identity_ignores_only_snapshot_path(self):
         def compiled(path, value):
             scope = {}

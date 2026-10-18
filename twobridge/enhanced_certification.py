@@ -1,8 +1,9 @@
-"""Recoverable enhanced-diagram U/V certification, with no implicit Hhat route.
+"""Recoverable symbolic-fusion U/V certification; --backend packed keeps the earlier evaluator.
 
 U is always stored and exported before V. The default completes the direct
-stored-A check; --through U stops after U publication. Geometry is trusted
-SnapPy/Le input, not a formally proved topological identification.
+stored-A check without replay; --replay additionally verifies the export and
+runs an altered-operator negative control. --through U stops after U publication.
+Geometry is trusted SnapPy/Le input, not a formally proved topological identification.
 """
 import argparse,copy,gzip,json,runpy
 from fractions import Fraction
@@ -20,7 +21,9 @@ from quantum_longitude import K,t,x,Y,SlideReducer
 from trefoil_pipeline import ROOT,encode_matrix
 from annihilation_inputs import stored_operator
 from annihilation_checks import implementation_manifest,preserve_sources
+from parallel_backend import parallel,diagram_schedule
 
+VERSION='enhanced-direct-certification-v1.2.0'
 SCHEMA='enhanced-direct-certification-v1'
 
 
@@ -96,7 +99,7 @@ def as_y(poly):
     return Y(result)
 
 
-def run(name,directory,through='A'):
+def run_packed(name,directory,through='A',replay=False):
     directory=Path(directory).resolve();directory.mkdir(parents=True,exist_ok=True)
     master=Store(directory/'family.sqlite');sources=P.source_identity()
     engine=runpy.run_path(str(ROOT/'twobridge/certify_knot.sage'))
@@ -153,7 +156,8 @@ def run(name,directory,through='A'):
         if n=='V':require_u(master,task,directory)
         saved=master.get(task,'matrix',n)
         if saved is None:
-            raw=[evaluate(n,j) for j in range(rank)]
+            values={j:evaluate(side,j) for side,j in diagram_schedule([(n,j) for j in range(rank)])}
+            raw=[values[j] for j in range(rank)]
             reducer=reducer_to(max(p.degree() for p in raw));cols=[]
             for j,value in enumerate(raw):
                 reduced=reducer.reduce(value);cols.append(reduced)
@@ -183,30 +187,45 @@ def run(name,directory,through='A'):
         master.put(key,'checked_result',0,checked)
     # Existing independent checker consumes plain JSON.
     export(directory/'A_certificate.json',checked)
-    engine['verify_export'](str(directory/'A_certificate.json'),master)
-    changed=copy.deepcopy(checked)
-    coefficients=changed['design']['stored_A']['coefficients']
-    for coefficient in coefficients:
-        if coefficient[:3]==[0,0,0]:
-            coefficient[3]+=1
-            if not coefficient[3]:coefficients.remove(coefficient)
-            break
-    else:coefficients.append([0,0,0,1])
-    export(directory/'negative_control.json',changed)
-    try:engine['verify_export'](str(directory/'negative_control.json'),Store(directory/'negative_control.sqlite'))
-    except ValueError:pass
-    else:raise ValueError('altered operator was accepted')
-    result={'knot':name,'U_V_complete':True,'A_revision':design['stored_A']['revision'],
-            'exact_residual':checked['residual'],'independent_replay':True,'altered_operator_rejected':True,
+    if replay:
+        engine['verify_export'](str(directory/'A_certificate.json'),master)
+        changed=copy.deepcopy(checked)
+        coefficients=changed['design']['stored_A']['coefficients']
+        for coefficient in coefficients:
+            if coefficient[:3]==[0,0,0]:
+                coefficient[3]+=1
+                if not coefficient[3]:coefficients.remove(coefficient)
+                break
+        else:coefficients.append([0,0,0,1])
+        export(directory/'negative_control.json',changed)
+        try:engine['verify_export'](str(directory/'negative_control.json'),Store(directory/'negative_control.sqlite'))
+        except ValueError:pass
+        else:raise ValueError('altered operator was accepted')
+        export(directory/'replay_result.json',{'independent_replay':True,
+            'altered_operator_rejected':True,'certificate_sha256':digest(checked)})
+    result={'version':VERSION,'knot':name,'U_V_complete':True,'A_revision':design['stored_A']['revision'],
+            'exact_residual':checked['residual'],
             'Hhat_route_started':False,'task':task}
     export(directory/'result.json',result);print('ANNIHILATION_CERTIFIED',json.dumps(result),flush=True)
     return checked
+
+
+def run(name,directory,through='A',replay=False,backend='fusion',workers=2):
+    if backend=='packed':return run_packed(name,directory,through,replay)
+    if backend!='fusion':raise ValueError('unknown U/V backend')
+    from fusion_certification import run as fusion_run
+    return fusion_run(name,directory,through,replay,workers)
 
 
 def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--knot',required=True);ap.add_argument('--directory',required=True)
     ap.add_argument('--through',choices=['U','V','A'],default='A')
-    a=ap.parse_args(argv);run(a.knot,a.directory,a.through)
+    ap.add_argument('--replay',action='store_true',help='recheck the exported certificate and run the altered-operator negative control')
+    ap.add_argument('--backend',choices=('fusion','packed'),default='fusion')
+    ap.add_argument('--workers',type=int,default=2,help='maximum processes for fusion and independent algebra checks')
+    a=ap.parse_args(argv)
+    with parallel(a.workers,['exact-checks']):
+        run(a.knot,a.directory,a.through,replay=a.replay,backend=a.backend,workers=a.workers)
 
 if __name__=='__main__':main()

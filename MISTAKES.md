@@ -613,3 +613,29 @@ Discover the runtime UID/GID from the actual image before assigning ownership
 to bind-mounted output directories. The supervisor now does this explicitly.
 Resume on the same retained volume and retain the original shutdown deadline;
 do not count a failed pre-computation launch as a mathematical benchmark.
+
+## 15. Profiling must preserve worker entry points (2026-10-16)
+
+The first AWS optimization profiler used `runpy` with `run_name='__main__'`.
+That replaced the module containing its instrumented worker function and made
+the function unpicklable. Four parallel attempts failed before certification.
+The corrected profiler imports the benchmark under a separate module name.
+Failed attempts are retained and excluded from performance comparisons.
+
+A replay-profiling input also needed readable file permissions inside the
+container. A module-level assertion script was initially passed to unittest
+discovery, which found no test cases; rerunning it directly passed. Validate
+the profiling entry point and test invocation, as well as the mathematics.
+
+## 16. Replay default leaked into new runners (2026-10-17)
+
+The user had requested optional replay, but the enhanced certification and
+frozen cloud benchmark runners invoked export verification unconditionally.
+This repeated exact algebra and made reported default costs include replay.
+The regular longitude CLI already exposed verification as a separate action.
+
+Both new runners now require `--replay`. The enhanced negative-control check
+also belongs to that opt-in verification phase. Default certification still
+checks exact annihilation; result metadata must distinguish that check from
+export replay. Tests cover default and explicit replay, and historical timing
+receipts remain unchanged.

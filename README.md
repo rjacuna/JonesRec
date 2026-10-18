@@ -66,19 +66,31 @@ stages free.
 PYTHONPATH=twobridge sage -python twobridge/certify_knot.sage --knot 6_3
 ```
 
-The default longitude route saves and exports U before starting V, then checks
-annihilation using both matrices. It does not launch the Hhat-only route.
-An interruption during V retains the published U. Explicit `--route U` selects
-the separate legacy Hhat-based route.
+The default longitude route constructs U/V with the symbolic fusion evaluator,
+keeping the boundary variables symbolic and reusing identical raw event prefixes.
+It checkpoints verified frontiers, publishes U before V, and then checks the
+stored annihilator exactly. Two workers are the default; V weight accumulation
+uses bounded batches and adapts to available memory.
 
-For enhanced marked-diagram planning, exact packed sharing, and separate
-recoverable input stores, use:
+For an explicit run directory and worker limit:
+
+```sh
+PYTHONPATH=twobridge sage -python twobridge/certify_knot.sage --knot 6_3 --directory out/fusion-6_3 --workers 2
+```
+
+The previous Laurent evaluator remains available with `--backend merged`
+(or `unmerged`/`v2`). `--route U` explicitly selects the separate legacy Hhat
+route; ordinary U/V certification never starts it.
+
+The enhanced entry point uses the same fusion default:
 
 ```sh
 sage -python twobridge/enhanced_certification.py --knot 6_3 --directory out/enhanced-6_3
 ```
 
-This also publishes U first and uses direct U/V certification by default.
-`--through U` stops after U publication. Geometric identification remains a
-trusted input; a successful exact certificate is required before claiming
-annihilation.
+Use `--backend packed` here to select the previous enhanced marked-diagram
+and packed-sharing evaluator. `--through U` or `--through V` stops after the
+requested matrix publication. Independent certificate replay is opt-in with
+`--replay`. Reusing a directory requires matching pinned source and inputs;
+use a new directory for a changed implementation. Geometric identification is
+a trusted input, and the certificate does not claim minimality or a Lean proof.

@@ -1,5 +1,9 @@
 # SageMath container and private EC2 AMI
 
+The staged resource-utilization work is described in
+[OPTIMIZATION_PLAN.md](OPTIMIZATION_PLAN.md), based on the completed full U/V
+benchmarks through 6_1.
+
 This runtime prepares software only. It starts no knot benchmark, matrix
 construction, Hhat route, or annihilation calculation.
 
@@ -45,6 +49,26 @@ it. Retain the original absolute deadline on retries.
 The AMI contains the runtime container, not the repository's data stores or
 credentials. Mount a separately prepared source/data directory for later
 benchmarking. Do not copy the whole developer home directory into an image.
+
+## Bounded cloud execution and export
+
+The resource controls, warm batch manifest, chunked export/restore protocol,
+local validation and remaining remote checks are documented in
+[the cloud logistics implementation](../../research/cloud_logistics_20261017/README.md).
+New host deployments need `checkpoint_export.py` beside `cloud_benchmark_job.py`.
+Final `output_key` now points to a checksum-verified chunk manifest; existing
+tar archives remain readable as before.
+
+## Certification replay policy
+
+`run_frozen_benchmark.py` constructs U/V and checks exact annihilation by
+default, without repeating the checks on the exported certificate. Add
+`--replay` to time that additional verification phase. Results record
+`independent_replay`; timings from historical v1 results included replay.
+Use a new output directory when changing replay mode: inputs and results
+are immutable. `twobridge/enhanced_certification.py` also requires `--replay`
+for export verification and its altered-operator negative control; successful
+verification is recorded separately in `replay_result.json`.
 
 ## Local emulation and correctness checks
 
