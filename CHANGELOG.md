@@ -20,6 +20,22 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.38.0 — symbolic fusion U/V default — 2026-10-18
+
+* Promote the fully symbolic fusion evaluator to both direct U/V certification
+  commands. Keep the previous evaluators available through explicit backend
+  options; the Hhat route and independent replay remain opt-in.
+* Reuse exact U event prefixes when extending V, retain verified immutable
+  checkpoints, and publish U before V. Bound parallel V-weight batches and adapt
+  admission to available memory with a maximum of two weight workers.
+* Include validated presentations for 5_2, 6_1, 6_2, and 6_3 and preserve the 6_3
+  rank-seven certificate: stored A revision 383 has exact zero residual and
+  57 passing regularity checks. Geometry remains trusted; minimality and a
+  formal Lean certificate are not claimed.
+* Validate public default dispatch, exact prefix continuation and checkpoint
+  retention, and full U/V plus annihilation checks on small knots. No AWS
+  computation is required by this release.
+
 ## Unreleased — character varieties, multiplicity and certification repair — 2026-10-08
 
 * Replace the incorrect Riley and character-component table in `PLAN.md` with

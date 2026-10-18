@@ -1,0 +1,41 @@
+{
+  "5_2": {
+    "presentation": [
+      7,
+      5
+    ],
+    "sha256": "82dc7ca5790087d9b6a3a40304bb9a801ce146e277ef14039c1b4224a3b2cfde",
+    "validation": "exact U/V equality; 6_3 also has stored-A certificate"
+  },
+  "6_1": {
+    "presentation": [
+      9,
+      7
+    ],
+    "sha256": "4ec4d479c6f20f0e2de78b2c4c1d2cafb76d2be2580168b7451d7afe6c670fa2",
+    "validation": "exact U/V equality; 6_3 also has stored-A certificate"
+  },
+  "6_2": {
+    "construction_transform": "Use the previously validated mirror-corrected b(11,7) design; mirror_A and slope data are explicit in 6_2.json.",
+    "identified_presentations": [
+      [
+        11,
+        3
+      ]
+    ],
+    "presentation": [
+      11,
+      7
+    ],
+    "sha256": "71e62aee66cae8d2c5d6c01f8f54ad89d8ad3fee67d7300844df36f70cce7491",
+    "validation": "exact U/V equality; 6_3 also has stored-A certificate"
+  },
+  "6_3": {
+    "presentation": [
+      13,
+      5
+    ],
+    "sha256": "329fcabdbbc8d5091a7f2e60f125c6cb2a37ed1a0bb0002f107cba6b6f89c765",
+    "validation": "exact U/V equality; 6_3 also has stored-A certificate"
+  }
+}

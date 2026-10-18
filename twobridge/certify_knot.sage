@@ -22,7 +22,7 @@ from newton_trace_intertwiner import orbit_nonzero
 ENTRY_PATH=Path(__file__).resolve()
 ENTRY_SOURCE=ENTRY_PATH.read_text()
 ENTRY_HASH=hashlib.sha256(ENTRY_SOURCE.encode()).hexdigest()
-VERSION='longitude-certification-v2.1.2'
+VERSION='longitude-certification-v2.2.0'
 
 
 def source_barrier(manifest):
@@ -254,7 +254,7 @@ def check(E,A,store,task):
 
 
 def longitude(name,store,rebuild=False,operator_db=None,operator_revision=None,
-              backend='merged',checkpoint_every=5,handedness=None,reuse_workers=False):
+              backend='fusion',checkpoint_every=5,handedness=None,reuse_workers=False,fusion_directory=None):
     # Fail early and pin exact records before any geometric contraction.
     manifest=implementation_manifest();A=stored_operator(name,'A',path=operator_db,revision=operator_revision)
     honest=honest_J2(name)
@@ -267,7 +267,10 @@ def longitude(name,store,rebuild=False,operator_db=None,operator_revision=None,
     report('longitude_inputs_pinned',task=launch_task,operator_revision=A['revision'],backend=backend,
            column_workers=width('columns'),slide_workers=width('slides'),frontier_workers=width('frontier'),
            checkpoint_every=checkpoint_every)
-    geo=geometry(name)
+    location=Path(fusion_directory) if fusion_directory else ROOT/'out'/'fusion-longitude'/name
+    prior=location/'presentation.json'
+    geo=json.loads(prior.read_text())['geometry'] if backend=='fusion' and prior.exists() else geometry(name)
+    if geo['knot']!=name:raise ValueError('run directory knot mismatch')
     source=None
     if not rebuild:
         files={'3_1':'trefoil_quantum_longitude_4d9d84c224bd3b6e.json',
@@ -275,7 +278,11 @@ def longitude(name,store,rebuild=False,operator_db=None,operator_revision=None,
                '5_2':'twist52_quantum_longitude_071db4f22c9015cb.json'}
         if name in files:source=json.loads((ROOT/'aj/data'/files[name]).read_text())
     with stage('longitude_matrix_inputs',knot=name):
-        if source is None:source=build(geo,store,manifest,backend,checkpoint_every,reuse_workers=reuse_workers)
+        if backend=='fusion':
+            from fusion_certification import construct
+            location=Path(fusion_directory) if fusion_directory else ROOT/'out'/'fusion-longitude'/name
+            source=construct(name,location,geo,workers=max(1,width('exact-checks')))
+        elif source is None:source=build(geo,store,manifest,backend,checkpoint_every,reuse_workers=reuse_workers)
         else:publish_u_matrix(store,launch_task,geo,source['U'],source.get('framings',source.get('surface_framing_exponents',{})).get('U'),source.get('dependencies',{}))
         E,calibration=forward(source,name,honest,geo,handedness)
     design={'schema':'automatic-stored-A-longitude-certificate-v1','geometry':geo,
@@ -315,10 +322,11 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     add_resource_arguments(ap)
     ap.add_argument('--knot',nargs='+');ap.add_argument('--route',choices=('U','longitude'),default='longitude')
-    ap.add_argument('--db',default=str(DEFAULT_DB));ap.add_argument('--workers',type=int,default=1)
+    ap.add_argument('--db',default=str(DEFAULT_DB));ap.add_argument('--workers',type=int,default=2)
     ap.add_argument('--verbose',action='store_true');ap.add_argument('--rebuild-longitude',action='store_true')
     ap.add_argument('--operator-db');ap.add_argument('--operator-revision',type=int)
-    ap.add_argument('--backend',choices=('merged','unmerged','v2'),default='merged')
+    ap.add_argument('--backend',choices=('fusion','merged','unmerged','v2'),default='fusion')
+    ap.add_argument('--directory',help='symbolic fusion run directory (one knot per directory)')
     ap.add_argument('--checkpoint-every',type=int,default=5)
     ap.add_argument('--reuse-diagram-workers',action='store_true',help='retain one worker pool across longitude columns and slides')
     ap.add_argument('--parallel-stages',nargs='+',default=['columns','slides','exact-checks'])
@@ -327,13 +335,14 @@ if __name__=='__main__':
     args=ap.parse_args()
     if args.checkpoint_every<1:ap.error('--checkpoint-every must be positive')
     if not args.knot and not args.verify_certificate:ap.error('provide --knot or --verify-certificate')
+    if args.directory and len(args.knot or [])!=1:ap.error('--directory requires exactly one knot')
     with resources(resources_from_args(args)),database(args.db),parallel(args.workers,args.parallel_stages):
         store=Store(DEFAULT_DB)
         if args.verify_certificate:verify_export(args.verify_certificate,store)
         for name in args.knot or []:
             with attempt(store,args.verbose,knot=name,route=args.route):
                 if args.route=='longitude':longitude(name,store,args.rebuild_longitude,args.operator_db,args.operator_revision,
-                                                     args.backend,args.checkpoint_every,args.handedness,args.reuse_diagram_workers)
+                                                     args.backend,args.checkpoint_every,args.handedness,args.reuse_diagram_workers,args.directory)
                 else:
                     if args.operator_db or args.operator_revision:raise ValueError('operator selection currently applies to the longitude route')
                     from automate_stored_annihilation import run
