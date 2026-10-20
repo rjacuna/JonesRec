@@ -35,6 +35,22 @@ do not receive full copies of both frontiers. Memory checks between operations
 retain a host reserve; a single large event can still exceed it. The central
 option retains its previous bounded V-weight batching and admission policy.
 
+Active task concurrency now adapts without restarting partition owners. It uses
+the existing machine-scaled soft, forecast and single-worker thresholds from
+`deployment/aws_sage/column_policy.py`. Pressure drains already admitted tasks;
+subsequent growth is one slot at a time after new arithmetic completion, a
+15-second cooldown and sufficient headroom. Checkpoint or restoration activity
+does not unlock growth. The last limit and memory estimate survive recovery.
+
+Each event map streams at most 32 input rows per batch to local peer frames.
+After every source map finishes, old input heaps are released before destination
+reduction. Interrupted reduction falls back to the last committed global layer;
+it cannot publish empty or mixed-generation shards. Reducing active tasks bounds
+temporary memory, not the irreducible size of a completed frontier. Clean inactive
+file cache is reclaimable and is not counted as an actor heap. U runs before V,
+whose shared prefix is captured before extending it, so V does not compete with
+U for independent copies of the same contraction.
+
 The earlier evaluators remain in place: `certify_knot.sage --backend merged` and
 `enhanced_certification.py --backend packed`. No Hhat-only computation or optional
 independent replay is started by this runtime.

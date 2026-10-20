@@ -112,6 +112,12 @@ def evaluate(spec,store=None,task=None,prime=None,max_states=None,checkpoint_eve
 
 
 def migrate_frontier(store,source_task,target_task,spec,prime=None):
+    from checkpoint_retention import checkpoint_write
+    with checkpoint_write(store,source_task):
+        return _migrate_frontier(store,source_task,target_task,spec,prime)
+
+
+def _migrate_frontier(store,source_task,target_task,spec,prime=None):
     """Explicit exact v2->v3 quotient, preserving old records and topology."""
     domain=store.get(source_task,'coefficient_domain',0)
     if not domain or domain['engine']!='u-laurent-v2.0.0' or domain['prime']!=prime:
@@ -136,6 +142,8 @@ def migrate_frontier(store,source_task,target_task,spec,prime=None):
     for key in list(states):
         states[key]={m:(c%prime if prime else c) for m,c in states[key].items() if (c%prime if prime else c)}
         if not states[key]:del states[key]
+    from checkpoint_retention import pin_checkpoint
+    pin_checkpoint(store,source_task,'laurent_frontier',layer,'longitude coefficient quotient migration')
     store.put(target_task,'coefficient_domain',0,{'diagram':digest(spec),'prime':prime,'engine':VERSION,'merge_meridians':True})
     def provenance(manifest):
         store.put(target_task,'migration',layer,{'source_task':source_task,'source_frontier_sha256':digest(saved),

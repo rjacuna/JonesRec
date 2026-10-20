@@ -1,0 +1,16 @@
+..{"side": "U", "phase": "cache_metrics", "caches": {"qi": {"hits": 1, "misses": 2, "maxsize": null, "currsize": 2}, "recouple": {"hits": 4, "misses": 2, "maxsize": null, "currsize": 2}, "twist": {"hits": 0, "misses": 0, "maxsize": null, "currsize": 0}, "exchange": {"hits": 0, "misses": 0, "maxsize": null, "currsize": 0}}, "elapsed": 0.0008095409721136093, "process_tree_rss_bytes": 265961472, "peak_rss_bytes": 251576320, "available_bytes": 12006899712, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+{"side": "U", "phase": "weights_complete", "channels": 1, "elapsed": 0.001470249961130321, "process_tree_rss_bytes": 265977856, "peak_rss_bytes": 251576320, "available_bytes": 12006932480, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+{"side": "U", "phase": "moment_complete", "power": 0, "terms": 1, "elapsed": 0.0019296659738756716, "process_tree_rss_bytes": 265977856, "peak_rss_bytes": 251576320, "available_bytes": 12006965248, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+..........{"phase": "V-left", "checkpoint": 1, "reused_from": "U-left", "elapsed": 0.00102041702484712, "process_tree_rss_bytes": 267108352, "peak_rss_bytes": 251576320, "available_bytes": 11730976768, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+{"side": "U", "phase": "left", "event": 1, "total": 2, "states": 2, "elapsed": 0.0012581669725477695, "process_tree_rss_bytes": 267108352, "peak_rss_bytes": 251576320, "available_bytes": 11730976768, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+{"phase": "U-left", "checkpoint": 2, "states": 1, "complete": true, "elapsed": 0.0026066669961437583, "process_tree_rss_bytes": 267124736, "peak_rss_bytes": 251576320, "available_bytes": 11730976768, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+...{"phase": "U-left", "checkpoint": 1, "states": 2, "complete": false, "elapsed": 0.0009222079534083605, "process_tree_rss_bytes": 267206656, "peak_rss_bytes": 251576320, "available_bytes": 11730976768, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+{"status": "paused_with_checkpoint", "phase": "U-left", "index": 1, "elapsed": 0.0011790829594247043, "process_tree_rss_bytes": 267206656, "peak_rss_bytes": 251576320, "available_bytes": 11730976768, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+{"phase": "U-left", "status": "restoring_checkpoint", "elapsed": 0.0016073329607024789, "process_tree_rss_bytes": 267304960, "peak_rss_bytes": 251576320, "available_bytes": 11730976768, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+{"phase": "U-left", "status": "checkpoint_restored", "checkpoint": 1, "states": 2, "complete": false, "restore_seconds": 0.0002359579666517675, "elapsed": 0.0018327499856241047, "process_tree_rss_bytes": 267321344, "peak_rss_bytes": 251576320, "available_bytes": 11730976768, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+{"phase": "U-left", "checkpoint": 2, "states": 1, "complete": true, "elapsed": 0.003514499985612929, "process_tree_rss_bytes": 267501568, "peak_rss_bytes": 251576320, "available_bytes": 11730976768, "cgroup_limit_bytes": null, "cgroup_current_bytes": null}
+....
+----------------------------------------------------------------------
+Ran 19 tests in 19.900s
+
+OK

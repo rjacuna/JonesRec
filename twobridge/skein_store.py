@@ -1,7 +1,8 @@
 """Immutable, content-addressed skein work and checkpoints (standard library).
 
 Bindings name mathematical work. Attempts and verification are separate events.
-No REPLACE, UPDATE, DELETE, or mutable 'latest checkpoint' pointer is used.
+Retained facts are immutable; checkpoint_retention alone may atomically retire
+obsolete checkpoint generations. No mutable 'latest checkpoint' pointer is used.
 """
 import hashlib
 import json
@@ -122,6 +123,8 @@ class Store:
         if db is None:
             db = sqlite3.connect(self.path, timeout=120)
             try:
+                if Path(self.path).stat().st_size==0:
+                    db.execute('PRAGMA auto_vacuum=INCREMENTAL')
                 db.execute('PRAGMA journal_mode=WAL')
                 db.execute('PRAGMA synchronous=FULL')
                 db.execute('PRAGMA foreign_keys=ON')

@@ -1,0 +1,17 @@
+{
+  "direct_action_seconds": 0.05373658298049122,
+  "fresh_geometry_cut_check_seconds": 0.21785962500143796,
+  "cached_projection_load_convert_seconds": 1.2836741659557447,
+  "cached_execution_and_matrix_checks_seconds": 2.7420818749815226,
+  "additional_exact_new_power_checks_seconds": 0.8548243750119582,
+  "total_measured_in_process_seconds": 3.8147658749949187,
+  "main_external_process_seconds": 5.26,
+  "peak_main_process_bytes": 325713920,
+  "old_action_certificate_seconds": 634.9775254999986,
+  "old_projection_seconds": 217.47107987495838,
+  "old_full_staged_seconds": 887.7406177511066,
+  "cached_projection": true,
+  "cold_projection_solved": false,
+  "baseline_rerun": false,
+  "aws_used": false
+}

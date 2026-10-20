@@ -1,0 +1,83 @@
+{
+  "new_method": {
+    "AWS_started": false,
+    "action_order": 5,
+    "all_10_generic_polynomials_equal": true,
+    "all_50_matrix_entries_equal": true,
+    "baseline_rerun": false,
+    "boundary_strands": 16,
+    "complete": true,
+    "framings": {
+      "U": -2,
+      "V": -2
+    },
+    "gram": {
+      "gram_columns": 323,
+      "gram_pairs": 22610,
+      "gram_rows": 70
+    },
+    "peak_rss_bytes": 274284544,
+    "saved_slides_used": true,
+    "source_sha256": {
+      "capped_action.py": "f1b467bf13a258e0b93d1b6571a5977a7dc7272f3dd8587158a7d97228677f30",
+      "geometry.py": "44a3abad0989d1c5d2e6b67ff5055227c9a7cbe6fc693242aeb070d3a6c4ec59",
+      "run.py": "7df7671c75df92e434b442df02c0908c3ec469812e202e53a743d8480cd38328"
+    },
+    "stages": [
+      {
+        "seconds": 0.08324266702402383,
+        "stage": "U_geometry"
+      },
+      {
+        "seconds": 0.13317887502489612,
+        "stage": "U_fixed_tangles"
+      },
+      {
+        "seconds": 0.08631962502840906,
+        "stage": "V_geometry"
+      },
+      {
+        "seconds": 0.12557229195954278,
+        "stage": "V_fixed_tangles"
+      },
+      {
+        "seconds": 0.08671462500933558,
+        "stage": "compile_compress_and_certify_action"
+      },
+      {
+        "seconds": 0.2847608750453219,
+        "stage": "project_inner_tangles"
+      },
+      {
+        "seconds": 0.06029812496853992,
+        "stage": "generate_U_V_columns"
+      },
+      {
+        "seconds": 0.008671958988998085,
+        "stage": "verify_all_ten_generic_polynomials"
+      },
+      {
+        "seconds": 0.2200793749652803,
+        "stage": "reduce_and_verify_all_50_matrix_entries"
+      }
+    ],
+    "total_seconds_including_preparation_and_verification": 1.0890815000166185
+  },
+  "new_process_wall_seconds": 3.14,
+  "new_peak_RSS_MiB": 261.578125,
+  "saved_baseline_UV_seconds_including_slide_evaluation": 2.113968277175445,
+  "saved_baseline_slide_seconds": 0.6916129580349661,
+  "saved_baseline_UV_seconds_excluding_slide_evaluation": 1.422355319140479,
+  "saved_baseline_UV_process_seconds_excluding_later_stages_and_slide_evaluation": 3.0474042232963257,
+  "saved_baseline_full_certification_parent_peak_RSS_MiB": 281.203125,
+  "in_process_ratio_against_adjusted_baseline": 0.7656887736566023,
+  "process_ratio_against_adjusted_baseline": 1.030385131055412,
+  "limits": [
+    "Baseline prefix inferred from saved completion timestamps and total attempt time; no baseline rerun.",
+    "Slide evaluation subtracted because new method uses the same saved slide polynomials. Slide loading/reduction and all exact matrix checks are included.",
+    "Baseline runs also include durable Store and worker startup costs that this experimental local runner does not reproduce.",
+    "Baseline peak is parent-process RSS across full certification, not U/V-only nor total worker RAM; no like-for-like memory saving claimed.",
+    "One new trial vs median of three saved baseline trials."
+  ],
+  "recommendation": "Keep experimental; no end-to-end speedup demonstrated."
+}

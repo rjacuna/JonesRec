@@ -12,6 +12,7 @@ import hashlib,time
 import compact_boundary as C
 import packed_polynomial_burden as K
 from skein_store import digest,canonical
+from checkpoint_retention import checkpoint_writer,publish_checkpoint,pin_checkpoint
 
 SCHEMA='compact-packed-preparation-v1'
 REPRESENTATION='compact-boundary-v1'
@@ -101,6 +102,7 @@ def _chunks(store,task,kind,records):
     flush();return hashes
 
 
+@checkpoint_writer
 def save(store,task,layer,frontier,metadata):
     def polynomial_records():
         for ident,p in enumerate(frontier.polynomials):
@@ -115,7 +117,7 @@ def save(store,task,layer,frontier,metadata):
         commit=dict(metadata,representation=REPRESENTATION,layer=layer,boundary=list(frontier.boundary),
                     polynomial_chunks=polynomial_chunks,state_chunks=state_chunks,states=len(frontier.states),
                     polynomials=len(frontier.polynomials),bins=frontier.bins,pool_bins=frontier.pool_bins)
-        writer.put(task,'packed_commit',layer,commit)
+    publish_checkpoint(store,task,'packed_commit',layer,commit)
     return commit
 
 
@@ -160,6 +162,7 @@ def task_identity(spec,sources,legacy_task=None):
     return SCHEMA+'-'+digest(design)
 
 
+@checkpoint_writer
 def _migrate(store,task,old_task,spec,sources):
     """Import a legacy frontier without silently accepting changed algorithms."""
     import prepare_packed_legacy as L
@@ -189,6 +192,7 @@ def _migrate(store,task,old_task,spec,sources):
            'legacy_commit_sha256':digest(meta),'legacy_layer':layer,
            'preserved_legacy_source_sha256':legacy_hash,'exact_round_trip':True}
     store.put(task,'compact_migration',0,proof)
+    pin_checkpoint(store,old_task,'packed_commit',layer,'compact frontier migration')
     save(store,task,layer,frontier,{k:meta[k] for k in ['trace','peak_digit_capacity','packed_updates','template_updates','caps']})
 
 

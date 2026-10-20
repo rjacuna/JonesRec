@@ -26,6 +26,13 @@ def check_deadline(deadline):
         raise TimeoutError('export deadline reached; committed local work retained')
 
 
+def is_recomputable_path(path):
+    """Only known runtime scratch trees, never durable actor checkpoints."""
+    parts=Path(path).parts
+    return '.jonesrec-ipc' in parts or any(
+        a=='resident' and b=='shuffle' for a,b in zip(parts,parts[1:]))
+
+
 class S3Objects:
     """Single-part checksum-verified objects; client supplied by supervisor."""
     def __init__(self,client,bucket,prefix):
@@ -34,6 +41,27 @@ class S3Objects:
     def open(self,key):
         response=self.client.get_object(Bucket=self.bucket,Key=self.prefix+key)
         with contextlib.closing(response['Body']) as body:yield body
+    def _put_if_absent(self,stream,**params):
+        """Keep conditional writes atomic even with pre-2024 botocore models.
+
+        Older SDKs reject the IfNoneMatch keyword before making a request.
+        Their documented before-call hook can still add the HTTP header
+        before signing. Scope the hook to this exact body, so unrelated PUTs
+        on a shared client are unaffected, and always unregister it.
+        """
+        shape=self.client.meta.service_model.operation_model('PutObject').input_shape
+        if 'IfNoneMatch' in shape.members:
+            return self.client.put_object(Body=stream,IfNoneMatch='*',**params)
+        def add_condition(params,**kwargs):
+            if params.get('body') is stream:
+                params['headers']['If-None-Match']='*'
+        event='before-call.s3.PutObject'
+        events=self.client.meta.events
+        events.register(event,add_condition)
+        try:
+            return self.client.put_object(Body=stream,**params)
+        finally:
+            events.unregister(event,add_condition)
     def put(self,path,key,sha256,deadline=None):
         check_deadline(deadline);key=self.prefix+key
         try:
@@ -49,7 +77,7 @@ class S3Objects:
         # directly comparable; multipart checksums have different semantics.
         try:
             with path.open('rb') as stream:
-                self.client.put_object(Bucket=self.bucket,Key=key,Body=stream,IfNoneMatch='*',
+                self._put_if_absent(stream,Bucket=self.bucket,Key=key,
                     ContentLength=path.stat().st_size,ChecksumSHA256=checksum,ServerSideEncryption='AES256')
         except self.client.exceptions.ClientError as error:
             # Another exporter may have won the race after our HEAD. Never
@@ -61,7 +89,7 @@ class S3Objects:
             raise ValueError('remote checksum/size verification failed: '+key)
 
 
-def export_generation(roots,workspace,objects,*,deadline=None,chunk_bytes=8*2**20):
+def export_generation(roots,workspace,objects,*,deadline=None,chunk_bytes=8*2**20,progress=None):
     """Upload quiescent roots incrementally, at most one chunk in RAM/disk.
 
     SQLite WAL is checkpointed after writers stop; WAL/SHM sidecars are not
@@ -70,7 +98,7 @@ def export_generation(roots,workspace,objects,*,deadline=None,chunk_bytes=8*2**2
     """
     if chunk_bytes<1 or chunk_bytes>64*2**20:raise ValueError('chunk size must be 1 byte through 64 MiB')
     workspace=Path(workspace);workspace.mkdir(parents=True,exist_ok=True)
-    records=[]
+    records=[];processed=0
     with tempfile.TemporaryDirectory(prefix='export-',dir=workspace) as temp:
         temp=Path(temp)
         for alias,root in sorted(roots.items()):
@@ -78,7 +106,7 @@ def export_generation(roots,workspace,objects,*,deadline=None,chunk_bytes=8*2**2
             root=Path(root).resolve()
             if workspace.resolve().is_relative_to(root):raise ValueError('export workspace must be outside exported roots')
             for path in sorted(root.rglob('*')):
-                if path.relative_to(root).parts[0]=='.jonesrec-ipc':continue
+                if is_recomputable_path(path.relative_to(root)):continue
                 check_deadline(deadline)
                 if path.is_symlink():raise ValueError('symlinks are not supported in exports')
                 if not path.is_file():continue
@@ -97,6 +125,9 @@ def export_generation(roots,workspace,objects,*,deadline=None,chunk_bytes=8*2**2
                         with chunk.open('wb') as out:out.write(data)
                         key='chunks/'+sha
                         objects.put(chunk,key,sha,deadline)
+                        processed+=len(data)
+                        if progress:progress({'phase':'export','path':alias+'/'+str(path.relative_to(root)),
+                                              'bytes':processed,'files':len(records)})
                         chunks.append({'key':key,'bytes':len(data),'sha256':sha})
                         chunk.unlink()
                 after=source.stat()
@@ -117,10 +148,11 @@ def export_generation(roots,workspace,objects,*,deadline=None,chunk_bytes=8*2**2
             'local_durable':True,'remote_verified':True}
 
 
-def restore_files(manifest,destination,open_chunk):
+def restore_files(manifest,destination,open_chunk,*,progress=None):
     """Restore verified files atomically. open_chunk(key) returns a context manager."""
     if manifest.get('schema')!='jonesrec-chunked-export-v1':raise ValueError('unsupported export schema')
     destination=Path(destination).resolve();destination.mkdir(parents=True,exist_ok=True)
+    processed=0;completed=0
     for record in manifest['files']:
         relative=Path(record['path'])
         if relative.is_absolute() or '..' in relative.parts:raise ValueError('unsafe manifest path')
@@ -130,6 +162,8 @@ def restore_files(manifest,destination,open_chunk):
         if target.exists():
             if target.is_symlink() or target.stat().st_size!=record['bytes'] or file_sha256(target)!=record['sha256']:
                 raise ValueError('immutable restore conflict')
+            processed+=record['bytes'];completed+=1
+            if progress:progress({'phase':'restore','path':record['path'],'bytes':processed,'files':completed})
             continue
         fd,temp=tempfile.mkstemp(prefix='.restore-',dir=target.parent)
         try:
@@ -143,6 +177,9 @@ def restore_files(manifest,destination,open_chunk):
                             count+=len(data)
                             if count>chunk['bytes']:raise ValueError('chunk exceeds recorded size')
                             hashed.update(data);digest.update(data);out.write(data)
+                            processed+=len(data)
+                            if progress:progress({'phase':'restore','path':record['path'],
+                                                  'bytes':processed,'files':completed})
                     if count!=chunk['bytes'] or hashed.hexdigest()!=chunk['sha256']:
                         raise ValueError('chunk checksum mismatch')
                     size+=count
@@ -152,6 +189,7 @@ def restore_files(manifest,destination,open_chunk):
             descriptor=os.open(target.parent,os.O_RDONLY)
             try:os.fsync(descriptor)
             finally:os.close(descriptor)
+            completed+=1
         finally:Path(temp).unlink(missing_ok=True)
 
 

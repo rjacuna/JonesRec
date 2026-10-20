@@ -1,5 +1,9 @@
 # Lean formalisation
 
+Active U/V implementation-matching roadmap: [FORMALIZATION_PLAN.md](../FORMALIZATION_PLAN.md)
+(2026-10-20). Existing proof descriptions below are an inventory, not evidence
+that the symbolic relative-skein U/V pipeline is already formalized.
+
 ## Riley algebra and repaired plan (2026-10-08)
 
 `JonesRec/Character.lean` is the entry point for the algebraic development in

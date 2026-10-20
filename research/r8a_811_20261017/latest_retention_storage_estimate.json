@@ -1,0 +1,186 @@
+{
+  "policy": "latest-verified-only",
+  "rows": [
+    {
+      "column": "U:0",
+      "bytes": 1677889536,
+      "layer": 50,
+      "target": 428
+    },
+    {
+      "column": "U:1",
+      "bytes": 1641775104,
+      "layer": 57,
+      "target": 458
+    },
+    {
+      "column": "U:10",
+      "bytes": 1234051072,
+      "layer": 61,
+      "target": 750
+    },
+    {
+      "column": "U:11",
+      "bytes": 1234055168,
+      "layer": 61,
+      "target": 782
+    },
+    {
+      "column": "U:12",
+      "bytes": 1234055168,
+      "layer": 61,
+      "target": 814
+    },
+    {
+      "column": "U:13",
+      "bytes": 1234038784,
+      "layer": 61,
+      "target": 846
+    },
+    {
+      "column": "U:2",
+      "bytes": 2870792192,
+      "layer": 53,
+      "target": 490
+    },
+    {
+      "column": "U:3",
+      "bytes": 2079502336,
+      "layer": 58,
+      "target": 526
+    },
+    {
+      "column": "U:4",
+      "bytes": 2282213376,
+      "layer": 65,
+      "target": 556
+    },
+    {
+      "column": "U:5",
+      "bytes": 2284187648,
+      "layer": 59,
+      "target": 588
+    },
+    {
+      "column": "U:6",
+      "bytes": 2141769728,
+      "layer": 60,
+      "target": 622
+    },
+    {
+      "column": "U:7",
+      "bytes": 1448292352,
+      "layer": 62,
+      "target": 654
+    },
+    {
+      "column": "U:8",
+      "bytes": 1234051072,
+      "layer": 61,
+      "target": 686
+    },
+    {
+      "column": "U:9",
+      "bytes": 1448296448,
+      "layer": 62,
+      "target": 718
+    },
+    {
+      "column": "V:0",
+      "bytes": 314966016,
+      "layer": 62,
+      "target": 427
+    },
+    {
+      "column": "V:1",
+      "bytes": 1499136,
+      "layer": 0,
+      "target": 459
+    },
+    {
+      "column": "V:10",
+      "bytes": 806203392,
+      "layer": 49,
+      "target": 751
+    },
+    {
+      "column": "V:11",
+      "bytes": 393510912,
+      "layer": 47,
+      "target": 783
+    },
+    {
+      "column": "V:12",
+      "bytes": 393453568,
+      "layer": 47,
+      "target": 815
+    },
+    {
+      "column": "V:13",
+      "bytes": 634204160,
+      "layer": 47,
+      "target": 847
+    },
+    {
+      "column": "V:2",
+      "bytes": 1503232,
+      "layer": 0,
+      "target": 503
+    },
+    {
+      "column": "V:3",
+      "bytes": 812769280,
+      "layer": 52,
+      "target": 525
+    },
+    {
+      "column": "V:4",
+      "bytes": 712318976,
+      "layer": 56,
+      "target": 555
+    },
+    {
+      "column": "V:5",
+      "bytes": 349777920,
+      "layer": 53,
+      "target": 589
+    },
+    {
+      "column": "V:6",
+      "bytes": 992772096,
+      "layer": 62,
+      "target": 623
+    },
+    {
+      "column": "V:7",
+      "bytes": 634208256,
+      "layer": 47,
+      "target": 655
+    },
+    {
+      "column": "V:8",
+      "bytes": 727846912,
+      "layer": 48,
+      "target": 687
+    },
+    {
+      "column": "V:9",
+      "bytes": 634216448,
+      "layer": 47,
+      "target": 719
+    }
+  ],
+  "measured_latest_GiB": 29.294025421142578,
+  "linear_state_growth_GiB_known_columns": 321.64696186335726,
+  "imputed_missing_columns_GiB": 9.349556431482409,
+  "linear_state_growth_GiB": 330.9965182948397,
+  "working_headroom_2x_GiB": 661.9930365896794,
+  "working_headroom_3x_GiB": 992.9895548845191,
+  "limitations": "Scenario extrapolation, not a measured peak bound; state size need not grow linearly with layers. Two uncommitted columns imputed from neighboring V columns; checkpoint replacement and SQLite WAL require temporary headroom.",
+  "sources": [
+    "latest_compaction_receipt.json",
+    "storage_projection.json"
+  ],
+  "method": "For each committed column: compact database bytes * total layers / last saved layer. V:1 and V:2 use linearly interpolated bytes-per-layer between V:0 and V:3. Sum all 28 columns.",
+  "interpretation": "Planning scenario for retained frontiers near target layers, not final-result size or a peak bound. Actual completed frontiers may shrink. No computation restarted."
+}

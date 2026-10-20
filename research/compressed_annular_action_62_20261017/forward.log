@@ -1,0 +1,26 @@
+{"side": "U", "power": 1, "states": 7385, "compiled_images": 16}
+Traceback (most recent call last):
+  File "/Users/drakezhard/Projects/JonesRec/research/compressed_annular_action_62_20261017/forward_run.py", line 76, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/drakezhard/Projects/JonesRec/research/compressed_annular_action_62_20261017/forward_run.py", line 28, in main
+    row=action.apply(row);basis.append(row)
+  File "/Users/drakezhard/Projects/JonesRec/research/compressed_annular_action_62_20261017/directed_action.py", line 23, in apply
+    for target,c in self.image(key).items():A.accumulate(out.setdefault(target,{}),A.product(p,c))
+                    ~~~~~~~~~~^^^^^
+  File "/Users/drakezhard/Projects/JonesRec/research/compressed_annular_action_62_20261017/directed_action.py", line 17, in image
+    values,stats=evaluate_piece(edges)
+                 ~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/drakezhard/Projects/JonesRec/research/compressed_annular_action_62_20261017/packed_piece.py", line 15, in evaluate_piece
+    plan=B.make_plan(edges,done,v);f,stats=P.step(f,plan);done.add(v);peak=max(peak,len(f.states))
+                                           ~~~~~~^^^^^^^^
+  File "/Users/drakezhard/Projects/JonesRec/twobridge/compact_packed.py", line 65, in step
+    target,loops=C.transition(code,plan,which)
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/drakezhard/Projects/JonesRec/twobridge/compact_boundary.py", line 109, in transition
+    return pack(rows),tuple(loops)
+           ~~~~^^^^^^
+  File "/Users/drakezhard/Projects/JonesRec/twobridge/compact_boundary.py", line 54, in pack
+    return bytes([0,*[c for a,b,u,w in rows for c in (b,u+128,w+128)]])
+  File "cysignals/signals.pyx", line 357, in cysignals.signals.python_check_interrupt
+KeyboardInterrupt

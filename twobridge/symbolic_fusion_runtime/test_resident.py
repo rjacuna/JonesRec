@@ -4,6 +4,22 @@ from pathlib import Path
 from resident import Resident
 
 class ResidentTests(unittest.TestCase):
+ def test_partial_reduce_cannot_publish_released_inputs(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   r=Resident(tmp,{},2,reserve=1)
+   try:
+    r.contract('U-left',[['cup',1]],False,{})
+    expected=r.all(op='digest',key='U-left');directory=r.directory()
+    r.all(op='map',key='U-left',directory=str(directory),kind='event',event=['cup',1],reverse=False)
+    r.all(op='release_input',key='U-left');r.released.add('U-left')
+    r.connections[0].send({'op':'reduce','key':'U-left','directory':str(directory),'kind':'event'})
+    self.assertTrue(r.connections[0].recv()['ok'])
+    with self.assertRaisesRegex(ValueError,'incomplete reduced'):r.checkpoint('U-left',False)
+   finally:r.close()
+   resumed=Resident(tmp,{},2,reserve=1)
+   try:
+    resumed.restore('U-left');self.assertEqual(resumed.all(op='digest',key='U-left'),expected)
+   finally:resumed.close()
  def test_planned_stop_saves_retained_frontier_without_rewriting_it(self):
   import checkpoints as C
   with tempfile.TemporaryDirectory() as tmp:

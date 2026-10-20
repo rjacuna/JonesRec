@@ -1,0 +1,15 @@
+{
+  "instance": "i-006b0519877d52929",
+  "region": "us-west-2",
+  "type": "r8a.8xlarge",
+  "setup_deadline": 1792311926,
+  "computation_seconds": 7200,
+  "start": 1792304726.463924,
+  "prefix": "benchmarks/symbolic-811-r8a-20261018-1792303839",
+  "bucket": "jonesrec-037997917226-usw2",
+  "state": "pending",
+  "config": "/Users/drakezhard/Projects/JonesRec/research/r8a_symbolic_811_20261018/config.json",
+  "checkpoint": 324,
+  "budget": "7200 seconds from first restored checkpoint, setup and verified backup excluded",
+  "cleanup": "delete volumes and terminate only after verified S3 restoration"
+}

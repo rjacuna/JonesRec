@@ -12,6 +12,7 @@ import shared_polynomial_burden as shared
 import structural_burden as B
 from skein_store import digest
 from skein_checkpoints import save_frontier, load_frontier
+from checkpoint_retention import checkpoint_write,publish_checkpoint
 
 SCHEMA = 'shared-preparation-v1'
 
@@ -86,12 +87,13 @@ def evaluate_scalar(spec, store, *, initial_slots=2_000_000,
                 report('cap_increased',metric=metric,previous=old,cap=caps[metric],observed=value)
 
     def checkpoint():
-        manifest=save_frontier(store,task,layer,peak,states)
-        # Publish last; this binding is the commit point for resuming.
-        store.put(task,'checkpoint_commit',layer,{
-            'frontier_sha256':digest(manifest),'trace':trace,
-            'application_updates':work,'template_updates':prep,
-            'peak_slots':peak,'caps':caps})
+        with checkpoint_write(store,task):
+            manifest=save_frontier(store,task,layer,peak,states,retain=False)
+            # Publish last; this binding is the commit point for resuming.
+            publish_checkpoint(store,task,'checkpoint_commit',layer,{
+                'frontier_sha256':digest(manifest),'trace':trace,
+                'application_updates':work,'template_updates':prep,
+                'peak_slots':peak,'caps':caps})
         report('checkpoint',terms=sum(map(len,states.values())),updates=work+prep)
 
     report('resumed' if layer else 'started',crossings=len(spec['order']))

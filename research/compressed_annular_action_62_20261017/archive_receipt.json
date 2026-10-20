@@ -1,0 +1,7 @@
+{
+  "archive": "evidence.zip",
+  "bytes": 201515529,
+  "sha256": "77233ad802edc4b3e45ff5f00d39d84d8f595e7744c5870c682535e8e9a01af5",
+  "verified": "every entry CRC and every manifest SHA256 checked",
+  "git_tracking": "Large generated action tensors retained locally in ignored evidence.zip. Sources, inputs, matrices, certificates and receipts tracked in sources_inputs_receipts.zip."
+}

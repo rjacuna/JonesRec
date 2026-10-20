@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "knot": "6_2",
+  "workers": 4,
+  "cold_total_seconds_including_verification_and_worker_shutdown": 22.31793404201744,
+  "cold_seconds_including_import_preparation_verification_shutdown": 23.549380749987904,
+  "fresh_process_seconds_so_far": 25.216318459017202,
+  "stages": {
+    "U_resident_seconds": 13.113636708992999,
+    "V_resident_seconds": 4.339323082996998,
+    "construction_seconds": 22.014430417038966,
+    "exact_verification_seconds": 0.10151162499096245
+  },
+  "peak_summed_process_rss_bytes": 1807269888,
+  "parent_peak_rss_bytes": 328466432,
+  "peak_frontier_states": 1024,
+  "peer_shuffle_bytes_written": 300737701,
+  "bulk_frontier_bytes_through_coordinator": 0,
+  "exact_matrices_equal": true,
+  "exact_columns_equal": true,
+  "matrix_entries_verified": 72,
+  "resident_checkpoint_restore_including_startup_seconds": 1.4939752090140246,
+  "resident_checkpoint_roundtrip_exact": true,
+  "stored_baseline_rerun": false,
+  "AWS_used": false,
+  "resumed_computed_inputs": false,
+  "saved_best_presentation_reused": true,
+  "observed_cold_subprocess_wall_seconds_including_verification": 23.838809125008993,
+  "observed_full_wall_including_checkpoint_recovery_test": 25.60217141598696
+}

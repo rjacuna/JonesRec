@@ -20,6 +20,24 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## v1.39.1 — adaptive resident concurrency and bounded event memory — 2026-10-18
+
+* Reuse the existing scaled memory thresholds for worker-owned evaluation.
+  Keep partition owners fixed and warm while limiting concurrent tasks. Pressure
+  reduces admission; growth requires distinct completed arithmetic work, a
+  cooldown, and measured headroom. Checkpoints, restoration and duplicate notices
+  do not unlock growth. Preserve a safe concurrency limit across recovery.
+* Stream event output in bounded batches and read peer files incrementally.
+  Release old input heaps only after all maps finish, retaining the last durable
+  checkpoint. A partially reduced frontier cannot become a global checkpoint.
+  Clear transient caches and return freed Linux heap pages between these stages.
+* Count clean inactive peer-file cache as reclaimable capacity. Keep one-task
+  operation available inside the existing single-worker reserve policy, and stop
+  resumably instead of automatically retrying when even that task cannot fit.
+* Validate exact saved U/V matrices and columns for 5_2, 6_1 and 6_2, cooldown and
+  completion gating, single-worker thresholds, streamed-file truncation, and
+  recovery after input release and interrupted reduction. Baselines are reused.
+
 ## v1.39.0 — worker-owned symbolic fusion default — 2026-10-18
 
 * Make worker-owned symbolic frontiers the default for public U/V construction.

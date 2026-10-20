@@ -1,8 +1,8 @@
 """Recoverable packed sharing; compact boundary states are the default.
 
-The legacy implementation is retained byte-for-byte for explicit old-format
-runs and source-checked checkpoint migration. Existing stores are never
-rewritten. Select representation='legacy' to keep tuple boundary keys.
+The legacy representation supports explicit old-format runs and source-checked
+checkpoint migration. Both representations default to retaining the latest
+verified checkpoint. Select representation='legacy' to keep tuple boundary keys.
 """
 from prepare_packed_legacy import SCHEMA,save as _save_legacy,load as _load_legacy,capacity as _capacity_legacy,evaluate as evaluate_legacy
 

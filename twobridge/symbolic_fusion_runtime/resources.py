@@ -10,6 +10,11 @@ _process=psutil.Process()
 _children=[]
 _children_refreshed=0.0
 
+def cgroup_headroom(limit,current,inactive_file=0):
+    # Clean inactive file cache is reclaimable; count it as usable capacity,
+    # rather than mistaking peer-shuffle cache for unreclaimable actor heaps.
+    return min(limit,max(0,limit-current+max(0,inactive_file)))
+
 def memory_snapshot():
     global _children,_children_refreshed
     proc=_process;rss=proc.memory_info().rss
@@ -22,12 +27,16 @@ def memory_snapshot():
     for child in _children:
         try:rss+=child.memory_info().rss
         except psutil.Error:pass
-    available=psutil.virtual_memory().available;limit=None;current=None
+    available=psutil.virtual_memory().available;limit=None;current=None;reclaimable=0
     try:
         root=Path('/sys/fs/cgroup');value=(root/'memory.max').read_text().strip()
-        if value!='max':limit=int(value);current=int((root/'memory.current').read_text());available=min(available,max(0,limit-current))
+        if value!='max':
+            limit=int(value);current=int((root/'memory.current').read_text())
+            try:reclaimable=int(dict(line.split() for line in (root/'memory.stat').read_text().splitlines()).get('inactive_file','0'))
+            except (OSError,ValueError):pass
+            available=min(available,cgroup_headroom(limit,current,reclaimable))
     except (OSError,ValueError):pass
-    return dict(process_tree_rss_bytes=rss,peak_rss_bytes=peak_bytes(),available_bytes=available,cgroup_limit_bytes=limit,cgroup_current_bytes=current)
+    return dict(process_tree_rss_bytes=rss,peak_rss_bytes=peak_bytes(),available_bytes=available,host_total_bytes=psutil.virtual_memory().total,cgroup_limit_bytes=limit,cgroup_current_bytes=current,cgroup_reclaimable_bytes=reclaimable)
 def pressure(snapshot,reserve=2*2**30,ceiling=None):
     # Reserve covers next-step/serialization growth; not a guarantee against a
     # single arbitrarily large algebra allocation.

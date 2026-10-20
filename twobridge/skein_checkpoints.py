@@ -1,11 +1,13 @@
-"""Byte-bounded, append-only Laurent frontier checkpoints.
+"""Byte-bounded Laurent frontier checkpoints with verified latest-only retention.
 
 Fragments may split a single state's polynomial. Only the final manifest
-publishes a completed checkpoint; unfinished chunks are harmless history.
-Legacy monolithic checkpoints remain readable without migration or deletion.
+publishes a completed checkpoint after dependency verification. Superseded
+generations are then retired; interrupted writes preserve the previous frontier.
+Legacy monolithic checkpoints remain readable.
 """
 import hashlib
 from skein_store import canonical,digest
+from checkpoint_retention import checkpoint_writer,publish_checkpoint
 
 SCHEMA = 'laurent-frontier-chunks-v1'
 DEFAULT_CHUNK_BYTES = 4*1024*1024
@@ -20,6 +22,7 @@ def latest_frontier(store,task):
     return layer,store.get(task,kind,layer)
 
 
+@checkpoint_writer
 def save_frontier_stream(store,task,layer,peak,state_count,fragments,
                          kind='laurent_disk_frontier',max_chunk_bytes=DEFAULT_CHUNK_BYTES):
     """Write an already ordered fragment stream with bounded index memory.
@@ -70,12 +73,13 @@ def save_frontier_stream(store,task,layer,peak,state_count,fragments,
               'states_count':int(state_count),'term_count':terms,
               'root':links[0] if links else None,'chunk_count':chunks,
               'max_chunk_bytes':int(max_chunk_bytes)}
-    store.put(task,kind,layer,manifest)
+    publish_checkpoint(store,task,kind,layer,manifest)
     return manifest
 
 
+@checkpoint_writer
 def save_frontier(store,task,layer,peak,states,max_chunk_bytes=DEFAULT_CHUNK_BYTES,
-                  terms_per_fragment=4096,before_publish=None,transaction_chunks=4):
+                  terms_per_fragment=4096,before_publish=None,transaction_chunks=4,retain=True):
     if max_chunk_bytes < 1024 or terms_per_fragment < 1 or transaction_chunks<1:
         raise ValueError('invalid frontier chunk limits')
     from certification_progress import report
@@ -139,7 +143,7 @@ def save_frontier(store,task,layer,peak,states,max_chunk_bytes=DEFAULT_CHUNK_BYT
         raise ValueError('frontier manifest exceeds chunk byte limit')
     if before_publish is not None:before_publish(manifest)
     # Publish last. Store.put is transactional, so readers see all or no manifest.
-    store.put(task,'laurent_frontier',layer,manifest)
+    publish_checkpoint(store,task,'laurent_frontier',layer,manifest,retire=retain)
     report('frontier_save_completed',task=task,layer=layer,chunks=len(chunks),terms=term_count)
     return manifest
 

@@ -1,0 +1,15 @@
+{
+  "cold_work_seconds": 39.97946054203203,
+  "cold_process_seconds": 42.24,
+  "cold_peak_rss_bytes": 358531072,
+  "saved_parallel_UV_seconds": 125.31057049997617,
+  "saved_parallel_over_new_speedup": 3.134373720931829,
+  "work_time_reduction_percent": 68.09569984198609,
+  "saved_serial_seconds": 280.77873974997783,
+  "saved_serial_over_new_ratio": 7.023074747463982,
+  "parallel_peak_memory_unavailable": true,
+  "baseline_rerun": false,
+  "cold_coordinates_computed": 18,
+  "saved_slides_used_by_both": true,
+  "scope": "Single new cold process vs saved four-worker U/V interval excluding fresh slide evaluation. New run additionally computes three initial coordinates per side beyond the six columns needed by U/V."
+}

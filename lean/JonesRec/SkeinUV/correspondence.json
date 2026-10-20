@@ -1,0 +1,178 @@
+{
+  "schema": "JonesRec-implementation-correspondence-v1",
+  "date": "2026-10-20",
+  "repository_head": "15053254561c3b4a6eda3115f4d0f6579a4dfddc",
+  "source_policy": "Hashes bind current working files, including uncommitted changes; not the historical AWS snapshot.",
+  "lean_toolchain": "leanprover/lean4:v4.32.2",
+  "mathlib_requirement": "v4.32.2",
+  "build_status": "not compiled in this audit",
+  "notation": {
+    "E": "forward shift",
+    "Q": "multiplication by q^index",
+    "relation": "E Q = q Q E",
+    "H_internal_conversion": "q=t^-4, s=Q"
+  },
+  "assurance": "Initial M0 inventory only. Reuse candidates were read; no new theorem or end-to-end correctness is claimed.",
+  "entries": [
+    {
+      "source": "twobridge/symbolic_fusion_runtime/generic.py",
+      "sha256": "d0bc7f34d7ac3e4bf908ae5961790506c7f505f904fc3027414dff047eaed87d",
+      "functions": [
+        "qi",
+        "admissible",
+        "channels",
+        "theta",
+        "delta",
+        "recouple",
+        "twist",
+        "exchange",
+        "serial_step"
+      ],
+      "existing_Lean_ingredients": [
+        {
+          "path": "lean/JonesRec/QuantumInteger.lean",
+          "sha256": "8dcb476969f234f1e64fcf8e46855b1ba70208460cfd6cbd92b215c06a67f511"
+        },
+        {
+          "path": "lean/JonesRec/SixJFormula.lean",
+          "sha256": "f23ad6605d3b086feabfb7ace3272a16331794e991eb4ae9f6791af6be7a26c4"
+        },
+        {
+          "path": "lean/JonesRec/TL/Fusion.lean",
+          "sha256": "0ca8fafcb9503214b535ae3eb578cdaaec3d602e31623799a8576c4bd7838592"
+        }
+      ],
+      "milestone": "M1-M2",
+      "correspondence_status": "open",
+      "gap": "Generic affine-label specialization and relative event correspondence remain open."
+    },
+    {
+      "source": "twobridge/symbolic_fusion_runtime/kernels.py",
+      "sha256": "2faa6392d2d279eeae15b79f43826726ccad9d6a9d1c48c3895917c30a9a8ae6",
+      "functions": [
+        "transitions",
+        "next_colors",
+        "cleared_sum",
+        "ordinary_sum",
+        "EventPool.step",
+        "fuse_groups"
+      ],
+      "existing_Lean_ingredients": [],
+      "milestone": "M2-M3",
+      "correspondence_status": "open",
+      "gap": "Prove each optimized transition and denominator-cleared regrouping preserves serial semantics."
+    },
+    {
+      "source": "twobridge/symbolic_fusion_runtime/resident.py",
+      "sha256": "8d1a29893c02b1f2d083d75a82d06ac39e4ec9952ef102e1b1d2a12b832f5ec5",
+      "functions": [
+        "owner",
+        "fuse_local",
+        "Resident.fuse",
+        "Resident.evaluate"
+      ],
+      "existing_Lean_ingredients": [],
+      "milestone": "M3",
+      "correspondence_status": "open",
+      "gap": "Prove complete disjoint ownership and exact left/right matching sums; durability is an execution assumption."
+    },
+    {
+      "source": "twobridge/symbolic_fusion_runtime/run.py",
+      "sha256": "a0c03e97595dd1ff8a54ac9497eff4e9b056e48ca3be2a003d4f9f9e9bb43c27",
+      "functions": [
+        "fused_norm",
+        "compute_central",
+        "compute",
+        "execute"
+      ],
+      "existing_Lean_ingredients": [],
+      "milestone": "M3-M5",
+      "correspondence_status": "open",
+      "gap": "Prove weight, moment, descent, framing and column assembly correspondence."
+    },
+    {
+      "source": "twobridge/quantum_longitude.py",
+      "sha256": "d4a062df3d5c03ad927af1e5c2ef25b0d19712ecc8532fd22c57da805ac33528",
+      "functions": [
+        "SlideReducer.reduce",
+        "SlideReducer.columns",
+        "eigenvalue_extension",
+        "oriented_longitude",
+        "shift_meridian",
+        "semilinear_apply"
+      ],
+      "existing_Lean_ingredients": [],
+      "milestone": "M4-M5",
+      "correspondence_status": "open",
+      "gap": "Supply complete slide rows, basis and peripheral geometry; prove semilinear convention transport."
+    },
+    {
+      "source": "twobridge/annihilation_trace.py",
+      "sha256": "96ae140eb266bb97072bc061a7fd24eca17fd67ad3a9e8126afbe67dd8b8290b",
+      "functions": [
+        "ForwardTrace.verify_transition",
+        "ForwardTrace.prefix",
+        "ForwardTrace.advance",
+        "ForwardTrace.observe",
+        "ForwardTrace.left_multiple",
+        "ore_product"
+      ],
+      "existing_Lean_ingredients": [
+        {
+          "path": "lean/JonesRec/Ore/StateSequence.lean",
+          "sha256": "8d190df7e08bcbed1d9ec45cb27772a8c66ca066e92622837956ab929bf6c425"
+        },
+        {
+          "path": "lean/JonesRec/Ore/QShift.lean",
+          "sha256": "33052da0b9ce8247c312a97022f1ddec0f38528a63274e3d06c91824aaf5841e"
+        }
+      ],
+      "milestone": "H companion",
+      "correspondence_status": "open",
+      "gap": "Existing finite-state recurrence lemma is a reusable ingredient; inverse-Newton initialization, coefficient specialization and regularity bridges remain open."
+    },
+    {
+      "source": "twobridge/certify_stored_annihilation.py",
+      "sha256": "8fd20fe77592915c5a014d2595b55d81a2f55d3e7bc2cb3fd355ef47fb5728df",
+      "functions": [
+        "certify_h"
+      ],
+      "existing_Lean_ingredients": [
+        {
+          "path": "lean/JonesRec/Ore/ZeroWindow.lean",
+          "sha256": "0ecc76be2ece1d4f8e94809325207df3a66ffc81cfc10b5b88f1818290cd3d36"
+        }
+      ],
+      "milestone": "H companion",
+      "correspondence_status": "open",
+      "gap": "For D=H C, derive R D=0, prove leading nonvanishing and actual initial residual zeros, then propagate; never cancel R as an injective operator without proof."
+    },
+    {
+      "source": "twobridge/annihilation_checks.py",
+      "sha256": "a2e401bc60abea423b689e0da7233fd7b1d5051a61240d80cc57b3e66a3d30e3",
+      "functions": [
+        "orbit_rows",
+        "polynomial_shift",
+        "milestone"
+      ],
+      "existing_Lean_ingredients": [
+        {
+          "path": "lean/JonesRec/Ore/StateSequence.lean",
+          "sha256": "8d190df7e08bcbed1d9ec45cb27772a8c66ca066e92622837956ab929bf6c425"
+        }
+      ],
+      "milestone": "H companion",
+      "correspondence_status": "open",
+      "gap": "Match primitive-row scales and every orbit link; hashes alone do not establish identities."
+    }
+  ],
+  "existing_theorems_read": [
+    "JonesRec.Ore.StateSequence.row_represents",
+    "JonesRec.Ore.StateSequence.recurrence",
+    "JonesRec.Ore.zero_tail_of_window",
+    "JonesRec.Ore.zero_of_window_and_prefix",
+    "JonesRec.Ore.ann_eq_span",
+    "JonesRec.Ore.minimum_order_eq_finrank"
+  ],
+  "next_gate": "Audit coefficient/label hypotheses and choose the smallest missing relative-event bridge; compile and print axioms for reused dependencies under bounded resources."
+}

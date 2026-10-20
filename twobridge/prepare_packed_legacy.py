@@ -4,10 +4,12 @@ import time
 import packed_polynomial_burden as K
 import prepare_shared as P
 from skein_store import digest, canonical
+from checkpoint_retention import checkpoint_writer,publish_checkpoint
 
 SCHEMA='packed-shared-preparation-v1'
 
 
+@checkpoint_writer
 def save(store,task,layer,states,metadata):
     chunks=[];pending=[];size=2;bins=0
     def flush():
@@ -32,7 +34,7 @@ def save(store,task,layer,states,metadata):
             pending.append(record);size+=length
     flush()
     commit=dict(metadata,layer=layer,chunks=chunks,states=len(states),bins=bins)
-    store.put(task,'packed_commit',layer,commit)
+    publish_checkpoint(store,task,'packed_commit',layer,commit)
     return commit
 
 

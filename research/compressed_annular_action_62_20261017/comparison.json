@@ -1,0 +1,12 @@
+{
+  "new_seconds": 887.7406177511066,
+  "new_peak_rss_bytes": 4735844352,
+  "parallel_saved_seconds": 125.31057049997617,
+  "parallel_slowdown": 7.084323486910272,
+  "serial_saved_seconds": 280.77873974997783,
+  "serial_slowdown": 3.161708819341535,
+  "serial_saved_peak_rss_bytes": 525680640,
+  "serial_memory_ratio": 9.00897615708275,
+  "parallel_peak_rss_unavailable": true,
+  "comparison_scope": "New includes full action certificate, preparation, correction and matrix equality; serial baseline omits matrix reduction; saved parallel baseline excludes slide evaluation. Staged timing, not controlled same-process test."
+}

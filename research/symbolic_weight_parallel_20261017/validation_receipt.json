@@ -1,0 +1,46 @@
+{
+  "unit_tests_passed": 28,
+  "exact_workflow_checks": [
+    {
+      "entry_count": 32,
+      "exact_columns_equal": true,
+      "exact_matrices_equal": true,
+      "fresh_process_seconds": 3.6550516249844804,
+      "generic_polynomials_verified": 8,
+      "kernel_seconds": 2.1054589999839664,
+      "knot": "5_2",
+      "peak_rss_bytes": 261029888,
+      "preparation_seconds": 0.1805176250054501,
+      "publication_order": [
+        "U",
+        "V"
+      ],
+      "summed_process_rss_peak_bytes": 771293184,
+      "summed_unique_memory_peak_bytes": null,
+      "total_seconds": 3.855553000001237,
+      "variant": "weights2",
+      "verification_seconds": 0.019983750011306256
+    },
+    {
+      "entry_count": 50,
+      "exact_columns_equal": true,
+      "exact_matrices_equal": true,
+      "fresh_process_seconds": 3.905657000024803,
+      "generic_polynomials_verified": 10,
+      "kernel_seconds": 2.3525517089874484,
+      "knot": "6_1",
+      "peak_rss_bytes": 260947968,
+      "preparation_seconds": 0.23285162495449185,
+      "publication_order": [
+        "U",
+        "V"
+      ],
+      "summed_process_rss_peak_bytes": 770899968,
+      "summed_unique_memory_peak_bytes": null,
+      "total_seconds": 4.176731583953369,
+      "variant": "weights2",
+      "verification_seconds": 0.03822295897407457
+    }
+  ],
+  "AWS_used": false
+}

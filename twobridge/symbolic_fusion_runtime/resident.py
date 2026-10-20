@@ -11,7 +11,8 @@ import generic as G
 from generic import L,F,aa,bb
 import checkpoints as C
 from kernels import next_colors
-VERSION='worker-resident-v1.0.0'
+from resident_admission import ResidentAdmission
+VERSION='worker-resident-v1.1.0'
 
 
 def owner(state,workers):
@@ -32,10 +33,12 @@ def read_peers(directory,rank,workers,tag=''):
         path=directory/f'{tag}{src}-{rank}.bin'
         if not path.exists():continue
         read+=path.stat().st_size
-        with path.open('rb') as f:rows=pickle.load(f)
-        for state,co in rows:
-            state=tuple(L(*v) for v in state)
-            previous=out.get(state);out[state]=co if previous is None else previous+co
+        with path.open('rb') as f:
+            while f.peek(1):
+                rows=pickle.load(f)
+                for state,co in rows:
+                    state=tuple(L(*v) for v in state)
+                    previous=out.get(state);out[state]=co if previous is None else previous+co
     return {s:c for s,c in out.items() if c},read
 
 
@@ -88,14 +91,42 @@ def actor(conn,rank,workers,root,pin):
             elif op=='map':
                 directory=Path(command['directory']);kind=command['kind'];bins=[[] for _ in range(workers)]
                 if kind=='event':
-                    rc,values=G.serial_step(colors[key],frontiers[key],command['event'],command['reverse']);pending[key]=rc
-                else:values=frontiers[key]
-                for state,value in values.items():
-                    group=(state[:command['p']-1],state[command['p']+command['n']-2:]) if kind=='fusion' else state
-                    bins[owner(group,workers)].append((state,value))
-                size=sum(write_peer(directory/f"{command.get('tag','')}{rank}-{dst}.bin",rows) for dst,rows in enumerate(bins))
-                written_bytes+=size;result={'states':len(values),'bytes_written':size}
-                del values,bins
+                    import itertools
+                    handles={};iterator=iter(frontiers[key].items());count=0
+                    rc=next_colors(colors[key],command['event'],command['reverse'])
+                    try:
+                        while batch:=list(itertools.islice(iterator,int(os.environ.get('RESIDENT_BATCH_ROWS','32')))):
+                            actual,values=G.serial_step(colors[key],dict(batch),command['event'],command['reverse'])
+                            if actual!=rc:raise ValueError('streamed boundary mismatch')
+                            bins=[[] for _ in range(workers)]
+                            for state,value in values.items():bins[owner(state,workers)].append((tuple(tuple(v) for v in state),value))
+                            for dst,rows in enumerate(bins):
+                                if not rows:continue
+                                if dst not in handles:handles[dst]=(directory/f'{rank}-{dst}.tmp').open('wb')
+                                pickle.dump(rows,handles[dst],pickle.HIGHEST_PROTOCOL)
+                            count+=len(values);del values,bins,batch
+                        size=0
+                        for dst,f in handles.items():
+                            f.flush();os.fsync(f.fileno());f.close();path=directory/f'{rank}-{dst}.bin'
+                            os.replace(directory/f'{rank}-{dst}.tmp',path);size+=path.stat().st_size
+                    finally:
+                        for f in handles.values():f.close()
+                    pending[key]=rc;result={'states':count,'bytes_written':size};written_bytes+=size
+                else:
+                    values=frontiers[key]
+                    for state,value in values.items():
+                        group=(state[:command['p']-1],state[command['p']+command['n']-2:]) if kind=='fusion' else state
+                        bins[owner(group,workers)].append((state,value))
+                    size=sum(write_peer(directory/f"{command.get('tag','')}{rank}-{dst}.bin",rows) for dst,rows in enumerate(bins))
+                    written_bytes+=size;result={'states':len(values),'bytes_written':size};del values,bins
+            elif op=='release_input':
+                frontiers[key]={};G.clear_caches()
+                import gc,ctypes
+                gc.collect()
+                if os.name=='posix':
+                    try:ctypes.CDLL(None).malloc_trim(0)
+                    except AttributeError:pass
+                result={}
             elif op=='reduce':
                 values,size=read_peers(Path(command['directory']),rank,workers);read_bytes+=size
                 if command['kind']=='event':
@@ -142,6 +173,9 @@ def actor(conn,rank,workers,root,pin):
                     if name.startswith(command['prefix']):frontiers.pop(name);colors.pop(name);indices.pop(name)
                 result={}
             else:raise ValueError(op)
+            if op in ('map','reduce','weights','restore','import_external'):
+                from resources import memory_snapshot
+                snap=memory_snapshot();result.update(rss_bytes=snap['process_tree_rss_bytes'],peak_rss_bytes=snap['peak_rss_bytes'])
             conn.send({'ok':True,**result})
     except BaseException as error:
         try:conn.send({'error':repr(error),'traceback':traceback.format_exc()})
@@ -155,11 +189,16 @@ class Resident:
         self.root=Path(root);self.root.mkdir(parents=True,exist_ok=True);self.lock=C.Lock(self.root/'coordinator.lock');self.closed=False;self.workers=workers;self.reserve=reserve
         self.connections=[];self.processes=[];self.epoch=0;self.phases={};self.events=[];self.peak_states=0;self.interval=interval
         self.peer_bytes=0;self.frontier_bytes_through_coordinator=0;self.context=multiprocessing.get_context('spawn')
+        self.admission=ResidentAdmission(workers,reserve);self.command_sequence=0;self.released=set();self.last_admission_report=0
         try:
             configuration={'workers':workers,'pin_sha256':hashlib.sha256(C.canonical(pin)).hexdigest()}
             path=self.root/'configuration.json'
             if path.exists() and json.loads(path.read_text())!=configuration:raise ValueError('resident worker count/source changed; use a new run directory')
             if not path.exists():C.atomic(path,C.canonical(configuration))
+            telemetry=self.root/'admission.json'
+            if telemetry.exists():
+                prior=json.loads(telemetry.read_text())
+                self.admission=ResidentAdmission(workers,reserve,limit=min(workers,max(1,prior['active_limit'])),estimate=max(self.admission.estimate,prior.get('estimate_bytes',0)),last_growth=time.monotonic())
             for rank in range(workers):
                 parent,child=self.context.Pipe();p=self.context.Process(target=actor,args=(child,rank,workers,str(self.root),pin))
                 p.start();child.close();self.connections.append(parent);self.processes.append(p)
@@ -175,16 +214,31 @@ class Resident:
             key=command.get('key')
             # Between map/reduce commands the retained frontier is still the
             # last complete event. Save it before a planned stop if space permits.
-            if command['op'] in ('map','reduce') and command.get('kind')=='event' and key in self.phases and snapshot['available_bytes']>=2**30:
+            if command['op'] in ('map','reduce') and command.get('kind')=='event' and key in self.phases and key not in self.released and snapshot['available_bytes']>=2**30:
                 self.checkpoint(key,False)
             raise SystemExit(75)
-        for c in self.connections:c.send(command)
-        pending=set(self.connections);results=[None]*self.workers
-        while pending:
+        heavy=command['op'] in ('map','reduce','weights','restore','import_external')
+        queue=list(range(self.workers));pending=set();results=[None]*self.workers
+        self.command_sequence+=1;sequence=self.command_sequence
+        while pending or queue:
+            snap=memory_snapshot();now=time.monotonic()
+            if heavy:
+                old=self.admission.limit
+                self.admission=self.admission.update(snap['available_bytes'],snap.get('cgroup_limit_bytes') or snap.get('host_total_bytes',snap['available_bytes']+snap['process_tree_rss_bytes']),now)
+                if old!=self.admission.limit:print(json.dumps({'phase':'resident_admission','operation':command['op'],'key':command.get('key'),'active_limit':self.admission.limit,'previous_limit':old,'inflight':len(pending),'available_bytes':snap['available_bytes'],'completed_tasks':len(self.admission.completed)}),flush=True)
+                if old!=self.admission.limit or now-self.last_admission_report>=10:
+                    C.atomic(self.root/'admission.json',C.canonical({'unix':time.time(),'operation':command['op'],'key':command.get('key'),'active_limit':self.admission.limit,'maximum':self.workers,'inflight':len(pending),'queued':len(queue),'available_bytes':snap['available_bytes'],'completed_tasks':len(self.admission.completed),'estimate_bytes':self.admission.estimate}));self.last_admission_report=now
+            while queue and (not heavy or self.admission.may_dispatch(snap['available_bytes'],len(pending))):
+                rank=queue.pop(0);c=self.connections[rank];c.send(command);pending.add(c)
+            if not pending and queue:
+                key=command.get('key')
+                if key in self.phases and key not in self.released and snap['available_bytes']>=2**30:self.checkpoint(key,False)
+                raise MemoryError('insufficient headroom for one resident task; no automatic retry')
             for c in wait(pending,timeout=.2):
                 msg=c.recv()
                 if 'error' in msg:raise RuntimeError(msg)
-                results[self.connections.index(c)]=msg;pending.remove(c)
+                rank=self.connections.index(c);results[rank]=msg;pending.remove(c)
+                if heavy:self.admission=self.admission.finished((sequence,rank) if command['op'] in ('map','reduce','weights') else None,max(256*2**20,msg.get('peak_rss_bytes',0)-msg.get('rss_bytes',0)))
         self.peer_bytes+=sum(r.get('bytes_written',0) for r in results)
         return results
     def directory(self):
@@ -202,6 +256,7 @@ class Resident:
             return rows
         finally:store.close()
     def checkpoint(self,key,complete):
+        if key in self.released:raise ValueError('cannot publish an incomplete reduced frontier')
         path=self.root/(key+'.manifest.json')
         if path.exists():
             old=json.loads(path.read_text())
@@ -221,9 +276,12 @@ class Resident:
         rows=self.all(op='initial',key=key);index=rows[0]['index'];self.phases[key]={'index':index,'colors':rows[0]['colors']}
         saved=time.monotonic();first=not (self.root/(key+'.manifest.json')).exists()
         for i in range(index,len(events)):
+            if first:self.checkpoint(key,False)
             directory=self.directory();started=time.monotonic()
             self.all(op='map',key=key,directory=str(directory),kind='event',event=events[i],reverse=reverse)
+            self.all(op='release_input',key=key);self.released.add(key)
             reports=self.all(op='reduce',key=key,directory=str(directory),kind='event')
+            self.released.discard(key)
             shutil.rmtree(directory);count=sum(r['states'] for r in reports);self.peak_states=max(self.peak_states,count)
             self.phases[key]['index']=i+1
             for witness in reuse.get(key,{}).get(i+1,[]):

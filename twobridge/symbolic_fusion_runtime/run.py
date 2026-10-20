@@ -257,7 +257,7 @@ def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=48
     if reuse_prefixes and half_workers>1:raise ValueError('prefix reuse requires the single coordinator half schedule')
     REUSE_PLAN=plan(design) if reuse_prefixes else {}
     OUT=Path(out)/'results'
-    pin=source_pin(__file__,[HERE,ROOT/'twobridge'],[design_path])
+    pin=source_pin(__file__,[HERE,ROOT/'twobridge',ROOT/'deployment/aws_sage'],[design_path])
     pin['execution']={'backend':backend,'resident_workers':workers if backend=='resident' else None}
     STORE=CP.Store(Path(out)/'checkpoints',pin);RESULTS=CP.Results(OUT,STORE.identity)
     POOL=EventPool(max(workers,half_workers),threshold,mode,reserve,partition,CP.Results(Path(out)/'tasks',STORE.identity) if task_cache else None,transport,parallel_stage);RESERVE=reserve;CEILING=ceiling;INTERVAL=interval;HALF_FIRST=half_first

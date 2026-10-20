@@ -6,6 +6,7 @@ it does not independently recalculate that checkpoint.
 from skein_store import digest
 from skein_checkpoints import load_frontier,save_frontier
 from u_laurent_engine import VERSION
+from checkpoint_retention import pin_checkpoint,checkpoint_write
 
 
 def resume_frontier(source,source_task,target,target_task,new_spec):
@@ -20,11 +21,13 @@ def resume_frontier(source,source_task,target,target_task,new_spec):
         raise ValueError('diagram input conventions differ')
     if source.get(source_task,'coefficient_domain',0)!={'diagram':digest(old_spec),'prime':None,'engine':VERSION}:
         raise ValueError('checkpoint coefficient domain differs')
-    slots=source.slots(source_task,'laurent_frontier')
-    if not slots:raise ValueError('no completed source frontier')
-    layer=max(map(int,slots));old=source.get(source_task,'laurent_frontier',layer)
-    if old['layer']!=layer or not 0<=layer<=len(new_spec['order']):raise ValueError('invalid checkpoint layer')
-    states=load_frontier(source,source_task,old)
+    with checkpoint_write(source,source_task):
+        slots=source.slots(source_task,'laurent_frontier')
+        if not slots:raise ValueError('no completed source frontier')
+        layer=max(map(int,slots));old=source.get(source_task,'laurent_frontier',layer)
+        if old['layer']!=layer or not 0<=layer<=len(new_spec['order']):raise ValueError('invalid checkpoint layer')
+        states=load_frontier(source,source_task,old)
+        pin_checkpoint(source,source_task,'laurent_frontier',layer,'cross-store frontier reuse')
     target.put(target_task,'coefficient_domain',0,{'diagram':digest(new_spec),'prime':None,'engine':VERSION})
     def provenance(new):
         target.put(target_task,'checkpoint_reuse',layer,{

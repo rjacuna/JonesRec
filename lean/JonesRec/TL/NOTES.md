@@ -1,5 +1,9 @@
 # The Temperley–Lieb layers: conventions and the evaluation plan
 
+> Planning status (2026-10-20): the U/V workstream is now governed by
+> [FORMALIZATION_PLAN.md](../../../FORMALIZATION_PLAN.md). The conventions
+> and existing TL proof descriptions below remain reference material.
+
 `Cat.lean` is the interface `TLC.TLCat K` — a Temperley–Lieb category presented by positional generators — that
 layer 1 instantiates (two models) and layers 2–3 compute in. This file records the conventions and the
 derivations the layer-3 evaluations will follow, so that the work can be split.

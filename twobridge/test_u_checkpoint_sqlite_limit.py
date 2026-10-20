@@ -20,12 +20,13 @@ with TemporaryDirectory() as directory:
         else:raise AssertionError('guard did not fire')
         slots=store.slots('run','laurent_frontier');assert slots
         first=store.get('run','laurent_frontier',slots[0]);assert first['schema']=='laurent-frontier-chunks-v1'
+        # Snapshot the early frontier before latest-only retention retires it.
+        legacy={'layer':first['layer'],'peak':first['peak'],
+                'states':[[k,[[*m,c] for m,c in p.items()]] for k,p in load_frontier(store,'run',first).items()]}
         actual,stats=evaluate(spec,store,'run',max_states=100000)
         assert actual==expected
         assert evaluate(spec,store,'run')[0]==expected
         # The historical monolithic format at an intermediate layer resumes too.
-        legacy={'layer':first['layer'],'peak':first['peak'],
-                'states':[[k,[[*m,c] for m,c in p.items()]] for k,p in load_frontier(store,'run',first).items()]}
         store.put('legacy','laurent_frontier',legacy['layer'],legacy)
         assert evaluate(spec,store,'legacy')[0]==expected
     with store.connect() as db:
