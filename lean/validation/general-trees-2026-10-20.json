@@ -1,0 +1,233 @@
+{
+  "date": "2026-10-20",
+  "command": "python3 lean/gen/check_general_trees.py --resume",
+  "scope": "General finite binary fusion-tree norm and orthogonality induction; native TL recoupling sequence soundness; coefficient uniqueness and weighted gluing. Production serialization and affine scalar refinement are separate.",
+  "memory_cap_MiB": 2048,
+  "threads": 1,
+  "records": [
+    {
+      "path": "lean/JonesRec/Engine/RowRecurrence.lean",
+      "sha256": "3668c6fccaf4085c479b80a41b8737130452980c0e1e635bc80f88504834b943",
+      "seconds": 13.77,
+      "axiom_output": "'JonesRec.RowRecurrence.nextRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.RowRecurrence.cramer_sys' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.RowRecurrence.cramerCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.RowRecurrence.Da_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.RowRecurrence.rec_colscale' depends on axioms: [propext, Quot.sound]\n'JonesRec.RowRecurrence.rowsRec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/Engine/SigmaPower.lean",
+      "sha256": "0ff5c04d72118ed6f2a662cb1203acca16a4db0e4520af37e9597c51868ce28c",
+      "seconds": 1.63,
+      "axiom_output": "'JonesRec.SigmaPower.sigma_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SigmaPower.sigma_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/Engine/TraceWord.lean",
+      "sha256": "2dd5d902539b9c5b808ebf8b6c5d056560b2512faa9e4c1b5d45a3a58f1a58fb",
+      "seconds": 1.4,
+      "axiom_output": "'JonesRec.TraceWord.Factor.toMat_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TraceWord.Factor.finalTrace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TraceWord.traceWord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TraceWord.traceWord_runs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/Engine/Algorithm.lean",
+      "sha256": "5bc26d5c0c0bd9fa74f1f95f0e4309a37845ed0cc16aa0383cb5f7738b3ab437",
+      "seconds": 2.01,
+      "axiom_output": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Engine/Algorithm.lean:200:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Engine.ofTbl_toTbl`:\n  [Field K]\n  [DecidableEq K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Field K] [DecidableEq K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'JonesRec.Engine.sixjRec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.ofTbl_toTbl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.sixjRecTbl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.ofTbl_wordTbl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.sigma2Tbl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.closureEval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.jonesEval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/JonesWenzl.lean",
+      "sha256": "4ced9cbae4be7338524fab1331bf17bf9299b4b662748b039dfd5a3d7d7cf4d5",
+      "seconds": 2.85,
+      "axiom_output": "'JonesRec.JW.key' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.JW.main' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.JW.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.JW.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.JW.A_mul_f' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.JW.trace_f' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.JW.\u0394_eq_loop' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/JWExt.lean",
+      "sha256": "867ac7c89d9ac2f400c646d23113680643809872c7d96526f4e30a8b4a225bb2",
+      "seconds": 1.7,
+      "axiom_output": "'JonesRec.JW.f_rel' depends on axioms: [propext, Quot.sound]\n'JonesRec.JW.I_le_of_map' depends on axioms: [propext, Quot.sound]\n'JonesRec.JW.f_refl_eq_shift' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Cat.lean",
+      "sha256": "8fbde95cae1c9427fa3e213cf743e9c27d57baaeec0fc5e6c4e557dc9c831a29",
+      "seconds": 2.6,
+      "axiom_output": "",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Planar.lean",
+      "sha256": "d8252c1e19e1fbd23137bedcf916c58a0e73b183657ffc0a453ba751f0e52f95",
+      "seconds": 1.67,
+      "axiom_output": "'JonesRec.TLC.TLCat.cap_e_far_right' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.cap_eq_smul_cap_e' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.planar_e_both' depends on axioms: [propext, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Idempotents.lean",
+      "sha256": "5feb8e39cf6d1a5dc4efbf785a6ebfb3865df5643f3fdb1f8225df9eea015e4d",
+      "seconds": 1.99,
+      "axiom_output": "'JonesRec.TLC.TLCat.cap_f' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.fsh_mul_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.ff_mul_G' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Vertex.lean",
+      "sha256": "b4483897f6ae94f40e6815bdd9d5009bbc0bbf0834eb8d1bdad0c50fba014881",
+      "seconds": 2.0,
+      "axiom_output": "'JonesRec.TLC.TLCat.theta_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.V_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.e_V_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Closure.lean",
+      "sha256": "af842ef6cba76c65c2820c11e430918f959a81eae7c4cc1495c9a835741872a3",
+      "seconds": 2.42,
+      "axiom_output": "'JonesRec.TLC.TLCat.cap_word' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.cap_A_cup_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.capsN_A_cupsN_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.ff_mem_A' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Kappa.lean",
+      "sha256": "71091dec14f588e054473f43ba7f98d67bb8b38498e18be8983d9e84769d770c",
+      "seconds": 9.21,
+      "axiom_output": "'JonesRec.TLC.kappa_succ_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.kappa_engine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.theta_engine_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/FirstStrand.lean",
+      "sha256": "cd27a4d7b664d5bef132358f7f4e41edbf1d5d57fbecf809b1ca1ca20b6bd116",
+      "seconds": 1.44,
+      "axiom_output": "'JonesRec.TLC.TLCat.fsh_first' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.fsh_succ_rho' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Key.lean",
+      "sha256": "74a1c4fcb493b00bda966691f89af1390d07b0a835c330529cd128fddfc70d3a",
+      "seconds": 1.93,
+      "axiom_output": "'JonesRec.TLC.TLCat.sand_F' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Theta.lean",
+      "sha256": "5082f289c7b31b90e2c7e86588a5914dcee908ba25d3f2e755b6b055654455bf",
+      "seconds": 1.83,
+      "axiom_output": "'JonesRec.TLC.TLCat.cap_V' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.theta_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.theta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Bubble.lean",
+      "sha256": "81754be55d2fd8c12cb2519886c3a9a3a6e2d9158722d6b836817ea9f8045549",
+      "seconds": 1.44,
+      "axiom_output": "'JonesRec.TLC.TLCat.bubble_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.bubble' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.bubble_comp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.bubble_comp_f' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.bubble_engine' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Words.lean",
+      "sha256": "ed05fd528e3268891a2e0f27fe56f3523d40b3ea5ceedf6c7611638907fc7c0a",
+      "seconds": 1.75,
+      "axiom_output": "'JonesRec.TLC.TLCat.gen_comp' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.gen_wr' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.slide' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.gen_le_NFs' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.A_le_gen' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.V_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.Vs_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Schur.lean",
+      "sha256": "2e7dc865a01ea17ef24aaff462b3f37d7dcfb6dab53abbc1935ea1fe3a740f0e",
+      "seconds": 1.49,
+      "axiom_output": "'JonesRec.TLC.TLCat.sandwich_NF' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.schur_ne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.schur_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/OneDim.lean",
+      "sha256": "80490972da5db56d07966bac316d653676ccffb31e81956d63650dcc67811230",
+      "seconds": 2.8,
+      "axiom_output": "'JonesRec.TLC.TLCat.VgM_succ' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.sandwich_cupW' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.oneDim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.oneDim_s' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.VgM_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.VsgM_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Fusion.lean",
+      "sha256": "0ca8fafcb9503214b535ae3eb578cdaaec3d602e31623799a8576c4bd7838592",
+      "seconds": 2.04,
+      "axiom_output": "'JonesRec.TLC.TLCat.fusion_span' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.ff_mem_chan' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.bubbleM' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.Vsg_Vg_ne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.\u03b8g_eq_theta' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.fusion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.Vg_eq_zero' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.\u03b8g_engine' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/ShiftL.lean",
+      "sha256": "0a14010a03d838c39f06d64f68fc5fbb7ae2c7a859dbadf8d794c5dbc7c3333a",
+      "seconds": 1.59,
+      "axiom_output": "'JonesRec.TLC.TLCat.tr_one' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.shiftL' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.shiftL_tr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.shiftL_e' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.shiftL_f' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.shiftL_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Interchange.lean",
+      "sha256": "3906c1e67135fe096cbf0fb149be6c40bd3c80c04985f8ad35a133bff067e104",
+      "seconds": 1.87,
+      "axiom_output": "'JonesRec.TLC.TLCat.wrn_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.f_gen_shiftL' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.gen_shiftL' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.wrn_ff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.f_Vg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.fsh_Vg' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.eqH_conj3' depends on axioms: [propext, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Dagger.lean",
+      "sha256": "00fdd986e8bbe88080b526a4ed84bb656d01ce96e52e8137bf112f4b6da39bd2",
+      "seconds": 1.5,
+      "axiom_output": "'JonesRec.TLC.TLCat.Dagger.dag_cap' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_mul' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_one' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_e' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_JWf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_f' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_fsh' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_ff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_cupsN' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_V' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.dag_Vs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/Trees.lean",
+      "sha256": "b2caf272ca42ad49199ad007124da47f1fad4113ee4b75a7c0a9e207798071fa",
+      "seconds": 2.09,
+      "axiom_output": "'JonesRec.TLC.TLCat.Dagger.dag_VgM' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.Dagger.shiftL' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.pair_vY_vE' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.pair_vY_vY' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.pair_vE_vE' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.spanY_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.spanE_core' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.vY_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.vE_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/GeneralTrees.lean",
+      "sha256": "86f5b78d718f6bd20c7f3cd17ecb42f4a4f51b3d81b50fdcc66cf89dafa829d6",
+      "seconds": 1.76,
+      "axiom_output": "'JonesRec.TLC.TLCat.pair_treeLeft_treeRight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.pair_treeLeft' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.pair_treeRight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.treeRight_span' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.treeLeft_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/GeneralRecoupling.lean",
+      "sha256": "9242a838d54c04eb088d479444a227efc79ea0f9782e7e0f289bdf359e00ac45",
+      "seconds": 1.6,
+      "axiom_output": "'JonesRec.TLC.expansion_from_diagonal_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.recouple_general' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.recouple_general_in_context' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.recouple_general_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/FusionDerivation.lean",
+      "sha256": "9aae525693c7265805d9994af73b9ed12d8b2f0c6ba003c77efb1fc7a4d57b3b",
+      "seconds": 1.32,
+      "axiom_output": "'JonesRec.TLC.FusionDerivation.sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.FusionDerivation.resume' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/BinaryFusionTree.lean",
+      "sha256": "02ccfb828375b3154c669294ab4a1ea5b423d711e02df3734e33aa6718965441",
+      "seconds": 1.49,
+      "axiom_output": "'JonesRec.TLC.TLCat.joinTrees_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.BinaryFusionTree.eval_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.BinaryFusionTree.eval_closed_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/FusionTreeFamily.lean",
+      "sha256": "6af9ca7f956059f7bcfa6bd5979d0ca0ffe11d4ed9c8ea2712ff20685caf5750",
+      "seconds": 1.85,
+      "axiom_output": "'JonesRec.TLC.FusionShape.eval_gram' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.FusionShape.eval_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.FusionShape.rooted_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.FusionShape.norm_eq_vertex_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Gluing.lean",
+      "sha256": "c7881e6619135f2b7418a29c117a714726b7fa14f289822e96794ce566257435",
+      "seconds": 1.39,
+      "axiom_output": "'JonesRec.SkeinUV.Gluing.moment_is_closure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Gluing.framed_moment' depends on axioms: [propext, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/TreeGluing.lean",
+      "sha256": "10509cb6ec34998ab2f30ce303207a0a5ca8b99f13a9dd9ba2fcf8b4bbd18562",
+      "seconds": 1.49,
+      "axiom_output": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/SkeinUV/TreeGluing.lean:21:0: warning: automatically included section variable(s) unused in theorem `JonesRec.SkeinUV.tree_pairing_diagonal`:\n  [Fintype I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/drakezhard/Projects/JonesRec/lean/JonesRec/SkeinUV/TreeGluing.lean:48:0: warning: automatically included section variable(s) unused in theorem `JonesRec.SkeinUV.closedTreeNorm_product`:\n  [Fintype I]\n  [DecidableEq I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] [DecidableEq I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'JonesRec.SkeinUV.tree_pairing_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.tree_gluing_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.closedTreeNorm_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.fusion_and_gluing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.tree_expansion_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/TL/FusionTreeExamples.lean",
+      "sha256": "82e9465423390e1041f8faedb97acaaa7339d0d7a468691d327f000faa69fc74",
+      "seconds": 1.35,
+      "axiom_output": "'JonesRec.TLC.FusionShape.Examples.nested_channel_orthogonality' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.TLC.FusionShape.Examples.nested_channel_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.FusionShape.Examples.balanced_right_channels_orthogonal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.TLC.FusionShape.Examples.balanced_vertex_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    }
+  ]
+}

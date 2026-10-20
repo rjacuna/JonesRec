@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-20",
+  "time": 1792486706.79289,
+  "source": "twobridge/symbolic_fusion_runtime/generic.py",
+  "sha256": "d0bc7f34d7ac3e4bf908ae5961790506c7f505f904fc3027414dff047eaed87d",
+  "checks": [
+    "constant_factorial_0",
+    "constant_factorial_1",
+    "constant_factorial_2",
+    "constant_factorial_3",
+    "constant_factorial_4",
+    "constant_factorial_5",
+    "balanced_affine_group_(2, 0, -3)",
+    "balanced_affine_group_(0, 2, -3)",
+    "unbalanced_group_rejected"
+  ],
+  "status": "passed",
+  "assurance": "Exact finite Sage correspondence tests, not a proof of Python execution in general."
+}

@@ -1,0 +1,262 @@
+{
+  "date": "2026-10-20",
+  "command": "python3 lean/gen/check_skeinuv.py (resumed at corrected fixture after checking prefix source hashes)",
+  "lean_toolchain": "leanprover/lean4:v4.32.2",
+  "memory_cap_MiB": 2048,
+  "threads": 1,
+  "scope": "Targeted SkeinUV graph; partial construction proof, not full-library build or named-knot kernel certificate.",
+  "records": [
+    {
+      "path": "lean/JonesRec/SkeinUV/CharacterDescent.lean",
+      "sha256": "ce55acb7963a7cb937e28cf0c9317d6df37627f4224c52e6c31549619d4b0dbe",
+      "seconds": 1.5,
+      "axiom_output": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/SkeinUV/CharacterDescent.lean:30:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'JonesRec.SkeinUV.CharacterDescent.tracePair_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.CharacterDescent.orbitPolynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.CharacterDescent.orbit_product_eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.CharacterDescent.lattice_transport' depends on axioms: [propext, Quot.sound]\n'JonesRec.SkeinUV.CharacterDescent.finite_orbit_descent' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/Engine/RowRecurrence.lean",
+      "sha256": "3668c6fccaf4085c479b80a41b8737130452980c0e1e635bc80f88504834b943",
+      "seconds": 1.61,
+      "axiom_output": "'JonesRec.RowRecurrence.nextRow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.RowRecurrence.cramer_sys' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.RowRecurrence.cramerCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.RowRecurrence.Da_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.RowRecurrence.rec_colscale' depends on axioms: [propext, Quot.sound]\n'JonesRec.RowRecurrence.rowsRec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/Engine/SigmaPower.lean",
+      "sha256": "0ff5c04d72118ed6f2a662cb1203acca16a4db0e4520af37e9597c51868ce28c",
+      "seconds": 1.26,
+      "axiom_output": "'JonesRec.SigmaPower.sigma_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SigmaPower.sigma_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/Engine/TraceWord.lean",
+      "sha256": "2dd5d902539b9c5b808ebf8b6c5d056560b2512faa9e4c1b5d45a3a58f1a58fb",
+      "seconds": 1.46,
+      "axiom_output": "'JonesRec.TraceWord.Factor.toMat_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TraceWord.Factor.finalTrace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TraceWord.traceWord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TraceWord.traceWord_runs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/Engine/Algorithm.lean",
+      "sha256": "5bc26d5c0c0bd9fa74f1f95f0e4309a37845ed0cc16aa0383cb5f7738b3ab437",
+      "seconds": 1.72,
+      "axiom_output": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Engine/Algorithm.lean:200:0: warning: automatically included section variable(s) unused in theorem `JonesRec.Engine.ofTbl_toTbl`:\n  [Field K]\n  [DecidableEq K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Field K] [DecidableEq K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'JonesRec.Engine.sixjRec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.ofTbl_toTbl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.sixjRecTbl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.ofTbl_wordTbl' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.sigma2Tbl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.closureEval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.Engine.jonesEval_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/QuantumInteger.lean",
+      "sha256": "b46e6906aa627afca824ecded6faba38877a4ec9777d32f3a579ac117a4562b7",
+      "seconds": 1.57,
+      "axiom_output": "'JonesRec.qint_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.qint_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.qint_mul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.qint_rec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.twist_mul_inv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.kink_eq_twist_inv' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Labels.lean",
+      "sha256": "9b5fe4b770f90a65075517f3f8fb3852f94bf24b95eecd770d8dd4b7e7170dba",
+      "seconds": 1.37,
+      "axiom_output": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/SkeinUV/Labels.lean:49:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'JonesRec.SkeinUV.Label.power_specialize' depends on axioms: [propext]\n'JonesRec.SkeinUV.Label.power_add' depends on axioms: [propext, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Coefficients.lean",
+      "sha256": "a0943d66f3ebd05741e89bed0b92bfba1bd2315c1124a4bd0a863b9163b285c0",
+      "seconds": 1.33,
+      "axiom_output": "'JonesRec.SkeinUV.balanced_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.genericQi_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/FactorialCancellation.lean",
+      "sha256": "cc97afe2ae395a089236ff6b44b2ac9c6802abd4a573a27aa26f3ef7e761a990",
+      "seconds": 1.26,
+      "axiom_output": "'JonesRec.SkeinUV.cancel_common_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.factorial_group_to_tails' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/QuantumFactorial.lean",
+      "sha256": "67dd5ed62a889c8adb991e103e8a804dc02add77115d07218653d0a4f7e56749",
+      "seconds": 1.37,
+      "axiom_output": "'JonesRec.SkeinUV.quantumFactorial_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.quantumFactorial_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.quantumFactorial_div' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.quantumFactorial_balanced_group' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.quantumFactorial_ne_zero_of_powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/RuntimeFactorials.lean",
+      "sha256": "b38062d51ce927ddbc68c4920e6f564459d6e1a3730cd0c13404da1172b47037",
+      "seconds": 1.27,
+      "axiom_output": "'JonesRec.SkeinUV.genericConstantFactorial_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.genericTail_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.genericFactorialGroup_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Parity.lean",
+      "sha256": "f54848a34ed8f1fedbfcc4f1016baf2ad8a86131a81ce61a453c2ad6c54c86ba",
+      "seconds": 1.3,
+      "axiom_output": "'JonesRec.SkeinUV.Label.sign_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Halving.lean",
+      "sha256": "e6451fdfd3d4f913cc19c3b3e2c1386734e2aafb2c952052040328781eedf1bc",
+      "seconds": 1.31,
+      "axiom_output": "'JonesRec.SkeinUV.Label.half_evaluate' depends on axioms: [propext, Quot.sound]\n'JonesRec.SkeinUV.Label.allEven_evaluate' depends on axioms: [propext]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Twist.lean",
+      "sha256": "81b520ce955af3177ed018e39ce86f20141173f4ce58058f9dd9bc9c391055cb",
+      "seconds": 1.38,
+      "axiom_output": "'JonesRec.SkeinUV.Twist.exponent_correct' depends on axioms: [propext, Quot.sound]\n'JonesRec.SkeinUV.Twist.scalar_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/EngineBridge.lean",
+      "sha256": "5c1ac5d4b1c5584a8d7af99fb20ada9aa14bbf89c7f0ccddb766718b9f61d3e8",
+      "seconds": 1.35,
+      "axiom_output": "'JonesRec.SkeinUV.balanced_eq_engine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.quantumFactorial_eq_engine' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/IntegerRecoupling.lean",
+      "sha256": "1ddfc3695ebff1e19c654e0cf3ecc5348e062553acd0630d0e23df75f25b9dfb",
+      "seconds": 1.63,
+      "axiom_output": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/SkeinUV/IntegerRecoupling.lean:19:0: warning: automatically included section variable(s) unused in theorem `JonesRec.SkeinUV.IntegerRecoupling.thetaArms_eq`:\n  [DecidableEq K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/drakezhard/Projects/JonesRec/lean/JonesRec/SkeinUV/IntegerRecoupling.lean:31:0: warning: automatically included section variable(s) unused in theorem `JonesRec.SkeinUV.IntegerRecoupling.delta_ratio_eq`:\n  [DecidableEq K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/drakezhard/Projects/JonesRec/lean/JonesRec/SkeinUV/IntegerRecoupling.lean:43:0: warning: automatically included section variable(s) unused in theorem `JonesRec.SkeinUV.IntegerRecoupling.sum_normalization`:\n  [DecidableEq K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n/Users/drakezhard/Projects/JonesRec/lean/JonesRec/SkeinUV/IntegerRecoupling.lean:97:0: warning: automatically included section variable(s) unused in theorem `JonesRec.SkeinUV.IntegerRecoupling.loopEigen_specialize`:\n  [DecidableEq K]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq K] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n'JonesRec.SkeinUV.IntegerRecoupling.thetaArms_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.IntegerRecoupling.delta_ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.IntegerRecoupling.runtimeRecouple_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.IntegerRecoupling.loopEigen_specialize' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Framing.lean",
+      "sha256": "c7086f47a9007e98993a1990c892559bc8781b0477a706e5f0bd5ebc5a51d710",
+      "seconds": 1.3,
+      "axiom_output": "'JonesRec.SkeinUV.Framing.combined_correction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Framing.mirror_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/DescentExamples.lean",
+      "sha256": "365d7519b7d7cd0d820e9671c3961c4702124707b82f5e3a54c0821b2f992db4",
+      "seconds": 1.45,
+      "axiom_output": "'JonesRec.SkeinUV.CharacterDescent.Examples.zero_orbit_not_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Gluing.lean",
+      "sha256": "c7881e6619135f2b7418a29c117a714726b7fa14f289822e96794ce566257435",
+      "seconds": 1.36,
+      "axiom_output": "'JonesRec.SkeinUV.Gluing.moment_is_closure' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Gluing.framed_moment' depends on axioms: [propext, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/GluingExamples.lean",
+      "sha256": "d9f2d74d80940433316d92081ef0e3a1ea96072750207ade7e3eb93beda8a425",
+      "seconds": 1.43,
+      "axiom_output": "'JonesRec.SkeinUV.Gluing.Examples.two_loops' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Gluing.Examples.overwriting_channel_is_wrong' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/SlideReduction.lean",
+      "sha256": "2e14ddaab8282e007a42ff4e72acdbe69f4f0b86448c4f762c77679be28d2560",
+      "seconds": 1.43,
+      "axiom_output": "'JonesRec.SkeinUV.NormalizedSlides.cancel_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.NormalizedSlides.reduce_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.NormalizedSlides.reduce_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Columns.lean",
+      "sha256": "32cd4d11dc2a37482e0287b9d5b2c9b92c1bf4dc788a04ac9f13a466738cf1ed",
+      "seconds": 1.31,
+      "axiom_output": "'JonesRec.SkeinUV.NormalizedSlides.column_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.NormalizedSlides.column_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/PeripheralColumns.lean",
+      "sha256": "0e07b5ba98dcd32639c45e982862de15b90d978c6bfef2678bb69f09819be22a",
+      "seconds": 1.29,
+      "axiom_output": "'JonesRec.SkeinUV.NormalizedSlides.insertion_column_coordinates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.NormalizedSlides.peripheral_UV_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/FramedColumns.lean",
+      "sha256": "1d7374c7c0acebcdfaff8ac55ba5adde5638eac1d30ff9162afe3a82173255db",
+      "seconds": 1.3,
+      "axiom_output": "'JonesRec.SkeinUV.NormalizedSlides.framed_column_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.NormalizedSlides.framed_insertion_coordinates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Channels.lean",
+      "sha256": "e6b3a260124bf0761241838e7908aefdfe60b475f51fb58104ab312f84fb37dd",
+      "seconds": 1.37,
+      "axiom_output": "'JonesRec.SkeinUV.channel_admissible' depends on axioms: [propext, Quot.sound]\n'JonesRec.SkeinUV.admissible_channel' depends on axioms: [propext, Quot.sound]\n'JonesRec.SkeinUV.mem_channelSet_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Chamber.lean",
+      "sha256": "d3b987f366be1820e037552cec4e174ac30e941d303f06b19a4d00f2a056c9e4",
+      "seconds": 1.27,
+      "axiom_output": "'JonesRec.SkeinUV.Label.nonnegative_in_chamber' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Label.finite_nonnegative_in_chamber' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Frontier.lean",
+      "sha256": "75be1d2b6557b01bbc7fd8576c2250c20510d18a8cfbb1990455c838ac4fad17",
+      "seconds": 1.42,
+      "axiom_output": "'JonesRec.SkeinUV.Frontier.foldl_collect' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Frontier.collect_perm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Frontier.expand_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Scheduling.lean",
+      "sha256": "20b6a82ecb2afba11fc222d271314b4334019f2791543ef42e791de248b630d8",
+      "seconds": 1.37,
+      "axiom_output": "'JonesRec.SkeinUV.Frontier.distributed_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Frontier.resume_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/Ore/StateSequenceCore.lean",
+      "sha256": "a962ccea9179928ee00f77131fa7d7cc89c7c569515344098b129ad28b7d1c86",
+      "seconds": 1.24,
+      "axiom_output": "/Users/drakezhard/Projects/JonesRec/lean/JonesRec/Ore/StateSequenceCore.lean:31:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\n'JonesRec.Ore.StateSequence.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/Ore/ZeroWindowCore.lean",
+      "sha256": "d4208967c270f6bdead78b68bbaf9ce7a78c3217e2506d22da88defda569ff02",
+      "seconds": 1.08,
+      "axiom_output": "",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/HVerification.lean",
+      "sha256": "4bdf7531c2fe1ecdb377d69de171f88c2489db69f5415e4611d6eb28b8a0cb2d",
+      "seconds": 1.39,
+      "axiom_output": "'JonesRec.SkeinUV.HVerification.certificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.HVerification.finite_orbit_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/RowNormalization.lean",
+      "sha256": "dec65adf9fc34db17d8ae4f99d860f5b16d24c1e8adbd0d46f9d578cfac6b4ec",
+      "seconds": 1.25,
+      "axiom_output": "'JonesRec.SkeinUV.normalizeRow_monic' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.normalizeRow_relation' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Semantics.lean",
+      "sha256": "85c03b54ef60680aec8db6bc2455d2b530af5d3cd91e8d69aefe860ea4a734b0",
+      "seconds": 1.32,
+      "axiom_output": "'JonesRec.SkeinUV.Frontier.step_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Frontier.execute_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/AnnihilationCertificate.lean",
+      "sha256": "09a411630418fd9e2ad9cbbcbd9f441bce744d0ad272aede48083ba48df652da",
+      "seconds": 1.31,
+      "axiom_output": "'JonesRec.SkeinUV.AnnihilationCertificate.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.AnnihilationCertificate.check_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.AnnihilationCertificate.advance_Q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.AnnihilationCertificate.check_sound_pairing' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/CertificateExamples.lean",
+      "sha256": "479c15d32280fa4ecc059c6815b0a74534391b1efffa2ec294a31064b5a2f3db",
+      "seconds": 1.76,
+      "axiom_output": "'JonesRec.SkeinUV.AnnihilationCertificate.Examples.scalar_accepts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.AnnihilationCertificate.Examples.matrix_accepts' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.AnnihilationCertificate.Examples.transposed_matrix_rejected' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "status": "passed"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/Examples.lean",
+      "sha256": "78b332c2792c97798e4eaa653e5678051c066592749fbe3431af563b61bb40d7",
+      "seconds": 1.31,
+      "axiom_output": "",
+      "status": "passed"
+    }
+  ]
+}

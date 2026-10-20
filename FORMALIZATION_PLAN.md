@@ -33,6 +33,35 @@ examples as kernel verification of large outputs. A source hash proves identity,
 not implementation correctness; a test proves its tested instance, not a
 universal refinement theorem about arbitrary Python executions.
 
+### Clarified end-to-end target — 2026-10-20
+
+The target is the production chain **input marked diagram → enhanced marked
+diagram → TL evaluation and Lê slide presentation → constructed U/V → normalized
+semilinear E-action → stored Â annihilation**. Ĥ verification is a separate
+computation, not a prerequisite, hypothesis or replacement for this theorem.
+
+Enhancement must be certified, not treated as harmless by definition. The
+actual `enhanced_certification.select_plan` calls `structural_envelope.minimize`
+and replays `structural_burden.replay_moves`. The recorded topological steps are
+admissible marked R3 moves followed by deterministic R1/R2 reductions. The
+runtime also changes the crossing evaluation order; prove that separately by
+finite-sum/scheduling invariance. Preserve boundary endpoints, winding/marking,
+peripheral slopes and the carried framing factor. In particular, R1 preserves
+the unframed knot type but changes the bracket unless its recorded scalar
+correction is included. A successful Python replay is execution evidence;
+formalization still owes correctness of the local marked graph rewrites.
+
+Use the existing `TL/Faithful.tensorIso` and recoupling development to establish
+that the evaluated coefficients are the same skein elements, then prove that
+column assembly in the Lê basis gives the specified peripheral insertions U/V.
+The TL isomorphism alone neither identifies the peripheral slopes nor proves
+Lê's slide-kernel/basis theorem. Under the agreed trust boundary, the named
+geometric identification and Lê presentation/basis input remain explicit;
+the algorithmic realization and the transformations from those inputs must be
+proved. Do not substitute numerical rank checks or assumed U/V correctness for
+these obligations. The final claim is stored Â annihilation, with E the forward
+shift, Q multiplication by q^n and EQ=qQE, not Ĥ or minimality.
+
 ## 2. Exact target and existing foundations
 
 Before implementing proofs, create a versioned correspondence manifest recording
@@ -241,6 +270,140 @@ small kernel computations and the trusted Sage execution of the actual 8_11
 source snapshot. Reuse existing durable output; no default expensive replay or
 new cloud work is authorized by this plan. Checksums support provenance only.
 
+### U/V construction from valid marked diagrams — 2026-10-20
+
+The user requested the construction proof assuming valid input diagrams. The
+stepwise argument and exact remaining boundary are recorded in
+`lean/UV_CONSTRUCTION_VALIDITY.md`. New `SkeinUV/Gluing.lean` formalizes the
+runtime's channel weights and power moments: the grouped moment is the bilinear
+closure of the two fused halves with the loop operator applied j times, under
+the explicit diagonal fusion-tree pairing and eigenvalue identities. It also
+proves that the framing scalar on every channel applies once to the whole
+closure. The corresponding local TL identities must still be instantiated.
+
+`SkeinUV/FramedColumns.lean` proves that the scalar correction after reduction
+produces the coordinates of the corrected insertion, using linearity of the
+Lê basis map rather than an assumed algebra structure on the slide quotient.
+`GluingExamples.lean` checks channel collisions and loop moments, including a
+negative example ruling out overwriting a channel's previous contribution.
+Remaining construction work includes local recoupling/indexed tree norms,
+loop eigenvalues, Weyl character descent and exact framing bindings. Valid
+geometry does not discharge those algorithmic obligations.
+
+### Descent, 6j scalars and framing progress — 2026-10-20
+
+`CharacterDescent.lean` now proves the signed Chebyshev evaluation, the singleton
+zero orbit, independent two-variable products, finite orbit sums and exact
+exponent-lattice transport. `IntegerRecoupling.lean` matches integer-arm theta,
+the regular delta factorial ratio, the normalized per-summand 6j expression and
+the specialized loop scalar to the Engine definitions. `Framing.lean` proves
+combination/cancellation of the carried and final scalar powers, and their
+inversion under A -> A^-1. These do not yet discharge the production generic
+factorial grouping, arbitrary dictionary-to-Weyl-orbit partition, arbitrary
+fusion-tree TL identities or geometric writhe/sign binding.
+
+The existing TL recoupling endpoint theorems use the equal-external-color table;
+the runtime needs the general external-label version. Record that distinction
+rather than treating a scalar formula match as a geometric recoupling proof.
+Twenty-eight exact Sage differential checks pass, with receipts in
+`lean/validation/skeinuv-sage-descent-recoupling-2026-10-20.json`.
+
+### General-colour TL fusion proof — 2026-10-20
+
+Added `TL/GeneralTrees.lean`: left- and right-associated trees for arbitrary
+external colours x,b,c, their mixed tetrahedron pairing, diagonal norms derived
+from the TL bubble identity, and spanning of the right-associated tree family
+in the projected generated space. No equality b=c is required.
+`TL/GeneralRecoupling.lean` derives the local expansion from that spanning and
+pairing, extends it through arbitrary linear tangle contexts, and proves the
+weighted sum formula used by a fusion stage. Its coefficients are the native
+TL tetrahedron pairing divided by the target norm. Loop-value nonvanishing and
+regularity of nonzero target trees are explicit coefficient-domain conditions;
+the change-of-basis identity is not an assumed field of a structure.
+
+`TL/FusionDerivation.lean` supplies a finite proof object generated only by
+these local moves, addition, scalar multiplication and composition. Its
+soundness theorem proves preservation of the actual TL denotation for every
+such finite weighted sequence. It is not yet a parser/refinement theorem for
+the production's tuple slicing and serialized tree indices, nor a proof that
+all affine scalar specializations match the native coefficients.
+
+All 27 modules in this dedicated dependency graph compile with 2048 MiB and
+one thread. Printed dependencies contain only standard Lean axioms; the record
+is `lean/validation/general-trees-2026-10-20.json`. Narrowed the JonesWenzl
+umbrella import and made Kappa's linear-combination tactic import explicit to
+compile the existing foundations within that memory limit; their mathematical
+statements and proofs are unchanged. The general native-tree proof now exists;
+remaining work is its production coefficient/index binding, long-tree norm
+bookkeeping and other end-to-end obligations already listed.
+
+### Completed general finite-tree TL layer — 2026-10-20
+
+The tree result now goes beyond the local three-strand change of basis.
+`TL/BinaryFusionTree.lean` defines finite labelled binary trees, their actual
+TL evaluation, and recursive vertex factors. A composition lemma derives the
+parent Gram operator from its two child Gram operators. Structural induction
+therefore computes the norm of every admissible finite binary tree.
+
+`TL/FusionTreeFamily.lean` separates fixed shape from internal labelling. It
+proves, by shape induction, that distinct admissible labellings have zero mixed
+Gram operator, including unequal root labels. At a fixed root this yields the
+full diagonal pairing, and the self norm is exactly the product of one
+native theta/Delta factor per vertex, multiplied by the root Delta on closing.
+No full-tree norm or orthogonality field is assumed.
+
+`SkeinUV/TreeGluing.lean` derives coefficient extraction, uniqueness under
+nonzero computed norms, and weighted gluing from those identities. Its
+`fusion_and_gluing` theorem composes the previously proved finite native TL
+recoupling derivations with the computed tree pairing. This completes the
+native finite-tree norm/orthogonality/recoupling-soundness layer under the stated
+admissibility and regularity conditions. It does not assert that every binary
+tree family spans an arbitrary unspecified skein module, or that production
+serialization is already formally refined to this tree datatype.
+
+The dedicated graph has 32 passing modules, with source hashes and only
+standard Lean axioms recorded in `lean/validation/general-trees-2026-10-20.json`.
+Three-leaf and balanced four-leaf fixtures check admissibility, distinct left
+and right subtree channels, and their norm factors. The next U/V work is the
+production indexing/affine-scalar binding, followed by the remaining descent,
+framing and peripheral-action connections; the tree induction itself is no
+longer an open obligation.
+
+### Certificate interface and scope — 2026-10-20
+
+The user confirmed that the algorithm should emit a certificate Lean can check,
+with complete small executions as the next target and arbitrary supported finite
+instances admitted by the theorem. This accompanies the function-by-function
+formalization; it does not replace the production algorithm with an unrelated
+evaluator. A complete certificate must connect the marked input and enhancement
+moves, local TL evaluations, independent slide rows and basis, U/V columns,
+coefficient/framing/index transport, exact orbit residual and specialization
+regularity. A saved JSON success flag or source hash is never an accepted proof.
+
+Implemented `SkeinUV/AnnihilationCertificate.lean` for the last finite algebraic
+portion of `certify_knot.sage:check`: data consists of the initial vector, exact
+matrix and coefficient homomorphism, operator coefficients, and r+1 orbit
+vectors. The Boolean checker verifies the initial vector, all r semilinear
+steps, a nonzero leading coefficient and exact zero residual. `check_sound`
+proves accepted data annihilates the supplied vector; `check_complete` proves
+any such finite exact annihilation admits a witness. `check_sound_pairing`
+transports that zero through an arbitrary linear pairing. `advance_Q` proves
+EQ=qQE when sigma(Q)=qQ. None of these assumes the stored operator annihilates.
+They are uniform in rank and order; no knot-specific constants occur.
+
+This does not assert that every knot currently has a supported Lê presentation,
+that every requested operator annihilates, or that every certificate can be
+checked within practical memory/time. Current U/V producer geometry is the
+specified two-bridge/Lê setting. The remaining end-to-end obligations above
+must still be discharged to turn residual acceptance into the claimed colored
+Jones annihilation result.
+
+`CertificateExamples.lean` provides two accepting and six rejecting exact
+rational fixtures (including matrix orientation and order zero). They use
+kernel-checked arithmetic proofs, not native evaluation axioms. They are not
+yet an end-to-end certificate for a named small knot. The exact rational-function
+export/normalization bridge from production data remains to be implemented.
+
 ## 5. Completion and reporting policy
 
 ### Initial M0 audit — 2026-10-20
@@ -277,6 +440,87 @@ operator, including coefficient ordering, q powers and index normalization,
 before being identified with the new result. Cyclic minimality in the localized
 skein action does not by itself prove scalar Jones minimality or pairing
 nondegeneracy. Hhat remains pending while its local verification runs.
+
+### First M1 implementation — 2026-10-20
+
+Implemented `SkeinUV/Labels.lean` and `SkeinUV/Coefficients.lean`, with small
+kernel-checked boundary fixtures in `SkeinUV/Examples.lean`. Affine label
+addition/negation commute with integer-color evaluation; generic label powers
+multiply correctly and specialize under u=A^a, v=A^b to the intended monomial.
+The production `qi` quotient specializes to the existing balanced Laurent
+quantum integer for every nonnegative evaluated label, with an explicit
+nonzero-denominator hypothesis. The implementation correspondence is to the
+displayed formula in `generic.py`; this does not verify the Python interpreter.
+
+Run `python3 lean/gen/check_skeinuv.py`. All four targeted modules, including
+the existing `QuantumInteger` dependency, compiled successfully with one thread
+and a 4096 MiB cap. Printed dependencies of the new public bridge theorems use
+only `propext`, `Classical.choice`, and `Quot.sound`. Source hashes and results
+are recorded in `lean/validation/skeinuv-bridge-2026-10-20.json`. The dependency's
+umbrella Mathlib import was narrowed to the libraries actually required; its
+existing proofs were recompiled. The full aggregate library was not rebuilt.
+
+The next implementation step added `SkeinUV/Parity.lean` and
+`SkeinUV/Halving.lean`. These prove that the accepted even affine coefficients
+justify the runtime's constant-coefficient sign, and that exact coefficientwise
+division by two commutes with color evaluation. Positive and rejection fixtures
+include negative even coefficients and rejected odd coefficients. All six
+targeted modules now compile under a 2048 MiB cap with one thread; the printed
+new theorem dependencies contain only standard Lean axioms. The validation
+record above has been updated to these sources and limits.
+
+Further implemented `Channels.lean`, `Chamber.lean`, and
+`FactorialCancellation.lean`. The integer channel set is sound and complete
+under nonnegative-small and big-at-least-small hypotheses; its parametrization
+is injective. Lexicographic nonnegativity is proved in a nested integer chamber,
+including a common chamber for any finite set of accepted inequalities. A
+negative fixture demonstrates why arbitrary small-color specialization is not
+covered. Balanced integer exponents cancel a shared factorial prefix when all
+factors are units. The necessary unit and finite-tail factorization hypotheses
+are explicit. All nine targeted modules compile and pass the axiom audit with
+the same 2048 MiB, one-thread limit.
+
+Added `QuantumFactorial.lean` and `RuntimeFactorials.lean`: quantum-factorial
+recursion and prefix/tail decomposition, nonvanishing from individual factors
+or sufficient non-root-of-unity conditions, exact regular factorial ratios,
+and the specialization theorem for an entire balanced generic factorial group.
+The latter connects the actual generic-qi tail products to the original
+factorial ratio; it is no longer just an abstract common-prefix identity.
+The eleven-module targeted build and axiom audit pass at 2048 MiB. Nine exact
+Sage tests cover constant factorials, affine groups with negative offsets, and
+rejection of an unbalanced group. Their source-pinned results are in
+`lean/validation/skeinuv-sage-factorials-2026-10-20.json`; these tests support
+implementation correspondence and are not universal Python correctness proofs.
+
+### Algebraic assembly progress — 2026-10-20
+
+Implemented sparse contribution accumulation and collision/zero handling in
+`Frontier.lean`; owner partition and finite event scheduling/recovery identities
+in `Scheduling.lean`; degree-decreasing monic slide reduction and relation
+preservation in `SlideReduction.lean`; and column orientation/reconstruction
+and semantic preservation in `Columns.lean`. `RowNormalization.lean` justifies
+normalizing a valid nonzero relation. `Semantics.lean` composes locally proved
+transition semantics; its local proofs must still be supplied for production
+moves. `PeripheralColumns.lean` connects the computed reduced columns to the
+coordinates of each U/V insertion under the specified Lê basis equivalence.
+These conditional assembly theorems do not supply the missing local graph
+rewrite, TL recoupling, geometric marking or insertion-diagram proofs.
+
+Additional coefficient bridges cover twist exponents and the existing Engine
+quantum-integer/factorial definitions. Thirteen source-pinned finite Sage checks
+cover emitted transitions versus serial accumulation and slide-row validation;
+see `lean/validation/skeinuv-sage-transitions-2026-10-20.json`. As before,
+differential tests are not universal implementation proofs. The ancillary
+`HVerification.lean` result is not part of the U/V→Â completion criterion.
+All 27 modules in the targeted dependency graph compile with a 2048 MiB
+limit and one thread; printed dependencies contain no nonstandard axioms.
+This is not a full aggregate-library build. Results are retained in
+`lean/validation/skeinuv-bridge-2026-10-20.json`.
+
+M1 remains partial: connect the runtime's generic admissibility filter to these
+chamber and integer-color theorems, prove its dictionary/group partition matches
+the finite-product model, and then prove the local theta/recoupling bridges.
+M0's complete production/geometry audit also remains open.
 
 Work in dependency order: M0, M1–M3, M4, M5, M6, M7; M8 geometric work can proceed
 independently where appropriate. First implementation task is M0 plus the
@@ -364,3 +608,14 @@ Deliverable: a second function-to-theorem manifest for `minimality/`, selected
 `aj/mincert_check.py` routes and `lean/JonesRec/Ore/`, showing which exact Sage
 minimality claims are fully kernel checked on small cases, conditional on
 annihilation, conditional on external completeness, or still open.
+
+Latest targeted validation: 29 modules pass with no unexpected axioms; see
+`lean/validation/skeinuv-bridge-2026-10-20.json`. This does not complete M0–M8.
+
+U/V assembly validation: all 32 targeted modules pass with only standard
+Lean axioms; gluing fixtures include shared-channel addition and zero/two-loop
+moments. Full construction correctness is still conditional as recorded above.
+
+Descent/scalar-link validation: 36 targeted modules pass after source-hash
+checks; no nonstandard axioms. The 28 additional Sage tests are finite exact
+checks, not replacements for the remaining general TL and grouping proofs.

@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Polynomial.Laurent
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.NormNum
 
 /-!
 # Quantum integers, loop values and twist units, for every colour

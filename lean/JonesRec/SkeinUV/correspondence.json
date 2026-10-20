@@ -5,14 +5,14 @@
   "source_policy": "Hashes bind current working files, including uncommitted changes; not the historical AWS snapshot.",
   "lean_toolchain": "leanprover/lean4:v4.32.2",
   "mathlib_requirement": "v4.32.2",
-  "build_status": "not compiled in this audit",
+  "build_status": "36 targeted modules pass, no nonstandard axioms, 2048 MiB/one thread. 28 additional exact Sage descent/recoupling checks pass.",
   "notation": {
     "E": "forward shift",
     "Q": "multiplication by q^index",
     "relation": "E Q = q Q E",
-    "H_internal_conversion": "q=t^-4, s=Q"
+    "runtime_conversion": "q=t^-4, s=Q"
   },
-  "assurance": "Initial M0 inventory only. Reuse candidates were read; no new theorem or end-to-end correctness is claimed.",
+  "assurance": "Partial M1-M5 algebraic bridges. Local marked Reidemeister rewrites, full production TL semantics, and end-to-end U/V-to-A correctness remain incomplete.",
   "entries": [
     {
       "source": "twobridge/symbolic_fusion_runtime/generic.py",
@@ -31,7 +31,7 @@
       "existing_Lean_ingredients": [
         {
           "path": "lean/JonesRec/QuantumInteger.lean",
-          "sha256": "8dcb476969f234f1e64fcf8e46855b1ba70208460cfd6cbd92b215c06a67f511"
+          "sha256": "b46e6906aa627afca824ecded6faba38877a4ec9777d32f3a579ac117a4562b7"
         },
         {
           "path": "lean/JonesRec/SixJFormula.lean",
@@ -43,8 +43,59 @@
         }
       ],
       "milestone": "M1-M2",
-      "correspondence_status": "open",
-      "gap": "Generic affine-label specialization and relative event correspondence remain open."
+      "correspondence_status": "partial: label/chamber/channel bridges and regular quantum-factorial group specialization proved",
+      "gap": "Prove runtime dictionary/group partition and generic admissibility correspondence, then theta/recoupling and diagram semantics. General Python execution remains an audited assumption.",
+      "proved_bridges": [
+        "JonesRec.SkeinUV.Label.evaluate_add",
+        "JonesRec.SkeinUV.Label.evaluate_neg",
+        "JonesRec.SkeinUV.Label.evaluate_constant",
+        "JonesRec.SkeinUV.Label.power_add",
+        "JonesRec.SkeinUV.Label.power_neg",
+        "JonesRec.SkeinUV.Label.power_specialize",
+        "JonesRec.SkeinUV.balanced_mul",
+        "JonesRec.SkeinUV.genericQi_specialize",
+        "JonesRec.SkeinUV.Label.evaluate_even_offset",
+        "JonesRec.SkeinUV.Label.sign_specialize",
+        "JonesRec.SkeinUV.Label.signAccepted_add",
+        "JonesRec.SkeinUV.Label.signAccepted_neg",
+        "JonesRec.SkeinUV.Label.exists_double",
+        "JonesRec.SkeinUV.Label.half_double",
+        "JonesRec.SkeinUV.Label.half_evaluate",
+        "JonesRec.SkeinUV.Label.allEven_evaluate",
+        "JonesRec.SkeinUV.channel_admissible",
+        "JonesRec.SkeinUV.admissible_channel",
+        "JonesRec.SkeinUV.channel_injective",
+        "JonesRec.SkeinUV.mem_channelSet_iff",
+        "JonesRec.SkeinUV.Label.nonnegative_in_chamber",
+        "JonesRec.SkeinUV.Label.finite_nonnegative_in_chamber",
+        "JonesRec.SkeinUV.prod_fixed_zpow",
+        "JonesRec.SkeinUV.cancel_common_prefix",
+        "JonesRec.SkeinUV.factorial_group_to_tails",
+        "JonesRec.SkeinUV.quantumFactorial_zero",
+        "JonesRec.SkeinUV.quantumFactorial_succ",
+        "JonesRec.SkeinUV.quantumFactorial_add",
+        "JonesRec.SkeinUV.quantumFactorial_split",
+        "JonesRec.SkeinUV.quantumFactorial_ne_zero",
+        "JonesRec.SkeinUV.quantumTail_ne_zero",
+        "JonesRec.SkeinUV.quantumFactorial_div",
+        "JonesRec.SkeinUV.balanced_ne_zero_of_numerator",
+        "JonesRec.SkeinUV.balanced_ne_zero_of_power",
+        "JonesRec.SkeinUV.quantumFactorial_ne_zero_of_powers",
+        "JonesRec.SkeinUV.quantumFactorial_balanced_group",
+        "JonesRec.SkeinUV.genericConstantFactorial_specialize",
+        "JonesRec.SkeinUV.genericTail_specialize",
+        "JonesRec.SkeinUV.genericFactorialGroup_specialize"
+      ],
+      "bridge_hypotheses": [
+        "A,u,v are units; power_specialize sets u=A^a and v=A^b",
+        "Label evaluated at (a,b) is n, with n a natural number",
+        "Quantum-integer quotient denominator A^2-A^(-2) is nonzero",
+        "Channel theorem assumes nonnegative small and big>=small",
+        "Lexicographic inequalities hold only after the proved nested chamber thresholds",
+        "Common-prefix cancellation assumes unit factors and zero total integer exponent",
+        "Quantum factorial factors nonzero through finite bound N; sufficient condition A^(4k)!=1 for 1<=k<=N."
+      ],
+      "differential_tests": "lean/validation/skeinuv-sage-factorials-2026-10-20.json"
     },
     {
       "source": "twobridge/symbolic_fusion_runtime/kernels.py",
@@ -174,5 +225,130 @@
     "JonesRec.Ore.ann_eq_span",
     "JonesRec.Ore.minimum_order_eq_finrank"
   ],
-  "next_gate": "Audit coefficient/label hypotheses and choose the smallest missing relative-event bridge; compile and print axioms for reused dependencies under bounded resources."
+  "next_gate": "Audit coefficient/label hypotheses and choose the smallest missing relative-event bridge; compile and print axioms for reused dependencies under bounded resources.",
+  "validation": "lean/validation/skeinuv-bridge-2026-10-20.json",
+  "primary_target": "Marked diagram -> certified enhancement -> TL evaluation and Le basis -> U/V -> normalized E-action -> stored A annihilation. H verification is ancillary.",
+  "latest_bridges": {
+    "finite_frontiers": [
+      "Frontier.foldl_collect",
+      "Frontier.collect_perm",
+      "Frontier.expand_correct",
+      "Frontier.execute_correct"
+    ],
+    "partition_recovery": [
+      "Frontier.partition_sum",
+      "Frontier.distributed_step",
+      "Frontier.resume_correct"
+    ],
+    "slides_columns": [
+      "NormalizedSlides.cancel_decreases",
+      "NormalizedSlides.reduce_degree",
+      "NormalizedSlides.reduce_difference",
+      "NormalizedSlides.column_semantics",
+      "NormalizedSlides.insertion_column_coordinates",
+      "NormalizedSlides.peripheral_UV_coordinates"
+    ],
+    "qualification": "Conditional on explicit local semantics, supplied valid slide rows, Le basis and insertion meanings. Does not assume computed U/V correctness; does not prove these input hypotheses.",
+    "stored_A_residual": [
+      "AnnihilationCertificate.advance_smul",
+      "AnnihilationCertificate.advance_Q",
+      "AnnihilationCertificate.states_eq_orbit",
+      "AnnihilationCertificate.check_sound",
+      "AnnihilationCertificate.check_sound_pairing",
+      "AnnihilationCertificate.check_complete"
+    ],
+    "gluing": [
+      "Gluing.moment_regroup",
+      "Gluing.power_basis",
+      "Gluing.power_combination",
+      "Gluing.diagonal_pairing",
+      "Gluing.moment_is_closure",
+      "Gluing.framed_moment"
+    ],
+    "framed_columns": [
+      "NormalizedSlides.framed_column_semantics",
+      "NormalizedSlides.framed_insertion_coordinates"
+    ],
+    "character_descent": [
+      "CharacterDescent.tracePair_eval",
+      "CharacterDescent.orbitPolynomial_eval",
+      "CharacterDescent.orbit_product_eval",
+      "CharacterDescent.lattice_transport",
+      "CharacterDescent.finite_orbit_descent"
+    ],
+    "recoupling_scalars": [
+      "IntegerRecoupling.thetaArms_eq",
+      "IntegerRecoupling.delta_ratio_eq",
+      "IntegerRecoupling.runtimeRecouple_eq",
+      "IntegerRecoupling.loopEigen_specialize"
+    ],
+    "framing_powers": [
+      "Framing.factor_add",
+      "Framing.factor_cancel",
+      "Framing.combined_correction",
+      "Framing.mirror_factor"
+    ],
+    "general_native_TL_trees": [
+      "TLC.TLCat.pair_treeLeft_treeRight",
+      "TLC.TLCat.pair_treeLeft",
+      "TLC.TLCat.pair_treeRight",
+      "TLC.TLCat.treeRight_span",
+      "TLC.TLCat.recouple_general",
+      "TLC.TLCat.recouple_general_in_context",
+      "TLC.TLCat.recouple_general_sum",
+      "TLC.FusionDerivation.sound"
+    ],
+    "full_binary_tree_TL": [
+      "TLC.BinaryFusionTree.eval_gram",
+      "TLC.BinaryFusionTree.eval_closed_norm",
+      "TLC.FusionShape.eval_gram",
+      "TLC.FusionShape.eval_orthogonal",
+      "TLC.FusionShape.rooted_pairing",
+      "TLC.FusionShape.norm_eq_vertex_product",
+      "SkeinUV.tree_gluing_correct",
+      "SkeinUV.tree_expansion_unique",
+      "SkeinUV.fusion_and_gluing"
+    ]
+  },
+  "enhancement_sources": [
+    {
+      "path": "twobridge/enhanced_certification.py",
+      "sha256": "0c79c045a3b95d7afe6c4573a9c328401e9ee0609d09b30fdfcd34279427e7e2"
+    },
+    {
+      "path": "twobridge/structural_envelope.py",
+      "sha256": "c3889608d4a1c4443828913b84798f57fbace0c1b15580f8f92c7f226c2a7df2"
+    },
+    {
+      "path": "twobridge/structural_burden.py",
+      "sha256": "04960871a57f21dd303e8dd49e8247f2d0cb775ad486af6379f9235a426a10c1"
+    },
+    {
+      "path": "twobridge/graph_bracket.py",
+      "sha256": "d5bcca62bcaedd06bacc07b036dbbe4061eb8a1acf322322ee11f1d71ac9fc35"
+    }
+  ],
+  "residual_certificate": {
+    "source": "twobridge/certify_knot.sage:check",
+    "advance_source": "twobridge/quantum_longitude.py:semilinear_apply",
+    "checked": "initial vector; every semilinear step; nonzero leading coefficient; exact zero residual",
+    "generality": "Any finite rank/order over a field with decidable equality and specified coefficient homomorphism; existence and correctness of knot presentation not asserted.",
+    "fixtures": "Two accepting and six rejecting rational algebraic fixtures; not named-knot certificates.",
+    "remaining": "Production rational-function serialization and coefficient/index/regularity transport; geometry and local evaluator binding; all-color pairing."
+  },
+  "UV_construction_status": {
+    "argument": "lean/UV_CONSTRUCTION_VALIDITY.md",
+    "given": "Valid marked peripheral and slide diagrams and the agreed Le basis input.",
+    "proved_this_step": "Finite diagonal gluing, channel grouping and loop power moments under local TL identities; framing scalar placement after column reduction.",
+    "remaining": "General external-label TL change-of-basis and indexed-tree norm/encircling proofs; affine factorial-group assembly and generic specialization; dictionary-to-Weyl-orbit partition; exact geometric framing/sign binding."
+  },
+  "general_TL_tree_validation": {
+    "modules": 32,
+    "receipt": "lean/validation/general-trees-2026-10-20.json",
+    "memory_MiB": 2048,
+    "axioms": "Only standard Lean axioms",
+    "proved": "Arbitrary finite binary tree norm/Gram induction; distinct-label orthogonality; root-typed diagonal pairing; computed vertex-product norms; finite native recoupling and gluing; unique coefficients under nonzero norms.",
+    "conditions": "Admissible labels and nonzero loop values through tree width; local recoupling divides only by regular nonzero target norms.",
+    "remaining": "Production tuple/tree-index correspondence, affine scalar specialization and exact framing/geometric bindings are outside this native TL proof."
+  }
 }

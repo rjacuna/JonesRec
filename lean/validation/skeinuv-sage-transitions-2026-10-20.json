@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-20",
+  "time": 1792487271.8733702,
+  "checks": [
+    "('crossing', 1, 1)",
+    "('crossing', 1, -1)",
+    "('cup', 0)",
+    "('cap', 0)",
+    "reverse ('cup', 0)",
+    "('cup', 1)",
+    "('cap', 1)",
+    "reverse ('cup', 1)",
+    "('crossing', 2, 1)",
+    "('crossing', 2, -1)"
+  ],
+  "slide_checks": 3,
+  "source_hashes": {
+    "twobridge/symbolic_fusion_runtime/generic.py": "d0bc7f34d7ac3e4bf908ae5961790506c7f505f904fc3027414dff047eaed87d",
+    "twobridge/symbolic_fusion_runtime/kernels.py": "2faa6392d2d279eeae15b79f43826726ccad9d6a9d1c48c3895917c30a9a8ae6",
+    "twobridge/quantum_longitude.py": "d4a062df3d5c03ad927af1e5c2ef25b0d19712ecc8532fd22c57da805ac33528"
+  },
+  "status": "passed",
+  "scope": "Finite exact implementation comparisons; not a universal Python proof or 8_11 geometry certificate."
+}

@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "checks": [
+    "recouple_(2, 2, 2, 2, 2, 2)",
+    "recouple_(2, 2, 0, 2, 2, 2)",
+    "recouple_(2, 2, 2, 2, 2, 0)",
+    "recouple_(1, 1, 0, 1, 1, 2)",
+    "recouple_(2, 2, 4, 2, 2, 2)",
+    "descent_orbit_0_0",
+    "descent_orbit_0_1",
+    "descent_orbit_0_2",
+    "descent_orbit_0_3",
+    "descent_orbit_1_0",
+    "descent_orbit_1_1",
+    "descent_orbit_1_2",
+    "descent_orbit_1_3",
+    "descent_orbit_2_0",
+    "descent_orbit_2_1",
+    "descent_orbit_2_2",
+    "descent_orbit_2_3",
+    "descent_orbit_3_0",
+    "descent_orbit_3_1",
+    "descent_orbit_3_2",
+    "descent_orbit_3_3",
+    "descent_orbit_4_0",
+    "descent_orbit_4_1",
+    "descent_orbit_4_2",
+    "descent_orbit_4_3",
+    "odd_lattice_rejected",
+    "not_weyl_invariant_rejected",
+    "not_laurent_rejected"
+  ],
+  "sources": {
+    "twobridge/symbolic_fusion_runtime/generic.py": "d0bc7f34d7ac3e4bf908ae5961790506c7f505f904fc3027414dff047eaed87d",
+    "twobridge/symbolic_fusion_runtime/descent.py": "19bd945a1a83776f0e7d34b10a78ffd86546cd17e6694cc3fa744981b83bd471"
+  },
+  "assurance": "Finite exact Sage differential checks, not a general execution proof."
+}

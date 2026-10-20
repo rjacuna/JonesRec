@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Algebra.Operations
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Abel
 import JonesRec.Engine.Algorithm
 
 /-!
