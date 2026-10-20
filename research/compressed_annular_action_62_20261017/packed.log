@@ -1,0 +1,45 @@
+{"stage": "U_geometry", "seconds": 0.18762387498281896}
+Packed open tangle 1 / 81 states 2
+Packed open tangle 11 / 81 states 4
+Packed open tangle 21 / 81 states 200
+Packed open tangle 31 / 81 states 2708
+Packed open tangle 41 / 81 states 11489
+Packed open tangle 51 / 81 states 40577
+Packed open tangle 61 / 81 states 82379
+Packed open tangle 71 / 81 states 100989
+Packed open tangle 81 / 81 states 107355
+{"stage": "U_fixed_tangles", "seconds": 81.18675345898373}
+{"stage": "V_geometry", "seconds": 0.19509816699428484}
+Packed open tangle 1 / 96 states 2
+Packed open tangle 11 / 96 states 2
+Packed open tangle 21 / 96 states 34
+Packed open tangle 31 / 96 states 44
+Packed open tangle 41 / 96 states 742
+Packed open tangle 51 / 96 states 8414
+Packed open tangle 61 / 96 states 37271
+Packed open tangle 71 / 96 states 55874
+Packed open tangle 81 / 96 states 85855
+Packed open tangle 91 / 96 states 104513
+Traceback (most recent call last):
+  File "/Users/drakezhard/Projects/JonesRec/research/compressed_annular_action_62_20261017/run.py", line 90, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/drakezhard/Projects/JonesRec/research/compressed_annular_action_62_20261017/run.py", line 34, in main
+    vp,nn,vv=fresh_parts('V',1)
+             ~~~~~~~~~~~^^^^^^^
+  File "/Users/drakezhard/Projects/JonesRec/research/compressed_annular_action_62_20261017/run.py", line 31, in fresh_parts
+    values[key],stats[key]=A.evaluate_piece(parts[key]);dump(side+'_'+key+'.json',{'values':C.encode(values[key]),'stats':stats[key]})
+                           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/drakezhard/Projects/JonesRec/research/compressed_annular_action_62_20261017/packed_piece.py", line 15, in evaluate_piece
+    plan=B.make_plan(edges,done,v);f,stats=P.step(f,plan);done.add(v);peak=max(peak,len(f.states))
+                                           ~~~~~~^^^^^^^^
+  File "/Users/drakezhard/Projects/JonesRec/twobridge/compact_packed.py", line 72, in step
+    if coefficient:updates+=K.add_shift(new.setdefault(target,{}),frontier.polynomials[ident],shift,coefficient)
+                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/drakezhard/Projects/JonesRec/twobridge/packed_polynomial_burden.py", line 75, in add_shift
+    new=normalize(offset,value,width)
+  File "/Users/drakezhard/Projects/JonesRec/twobridge/packed_polynomial_burden.py", line 17, in normalize
+    zeros=((abs(value)&-abs(value)).bit_length()-1)//bits
+                        ~~~^^^^^^^
+  File "cysignals/signals.pyx", line 357, in cysignals.signals.python_check_interrupt
+KeyboardInterrupt

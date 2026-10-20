@@ -7,6 +7,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--design',required=True);parser.add_argument('--out',required=True)
     parser.add_argument('--workers',type=int)
+    parser.add_argument('--backend',choices=('resident','central'),default='resident',help='worker-owned frontiers (default), or the previous central evaluator')
     parser.add_argument('--reserve-gib',type=float,default=2)
     parser.add_argument('--memory-gib',type=float)
     parser.add_argument('--checkpoint-seconds',type=float,default=480)
@@ -19,6 +20,6 @@ def main():
         interval=args.checkpoint_seconds,reserve=int(args.reserve_gib*2**30),
         ceiling=None if args.memory_gib is None else int(args.memory_gib*2**30),
         half_first=args.half_first,task_cache=False,transport='native',
-        parallel_stage='fuse',reuse_prefixes=True,through=args.through)
+        parallel_stage='fuse',reuse_prefixes=True,through=args.through,backend=args.backend)
 
 if __name__=='__main__':main()

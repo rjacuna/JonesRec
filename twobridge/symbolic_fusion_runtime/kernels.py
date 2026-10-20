@@ -148,7 +148,7 @@ class EventPool:
             return G.serial_step(colors,values,event,reverse)
         # Tiny events use the proven serial path; no topology/IPC cost.
         if self.mode=='ordinary' and (self.workers==1 or len(values)<self.threshold):return G.serial_step(colors,values,event,reverse)
-        if self.transport=='native' and self.workers>1 and len(values)>=self.threshold and memory_snapshot()['available_bytes']>2*self.reserve:
+        if self.transport=='native' and self.workers>1 and len(values)>=self.threshold:
             from native_transport import step
             return step(self,colors,values,event,reverse)
         if self.partition=='source' and self.workers>1 and len(values)>=self.threshold and memory_snapshot()['available_bytes']>2*self.reserve:

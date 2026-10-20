@@ -639,3 +639,140 @@ also belongs to that opt-in verification phase. Default certification still
 checks exact annihilation; result metadata must distinguish that check from
 export replay. Tests cover default and explicit replay, and historical timing
 receipts remain unchanged.
+
+## 17. Cloud-init bootstrap must finish before an SSM fallback (2026-10-17)
+
+On the first R8a 6_3 launch, the SSM agent became available before cloud-init
+had created the bootstrap log. Treating the temporarily absent log as evidence
+that user-data had not run led to starting a second bootstrap through SSM.
+The duplicate transient shutdown timer failed, and the fallback's ERR trap
+shut down the instance during the original bootstrap. No certification result
+was produced. The same instance was restarted with the original absolute
+budget deadline, cloud-init was confirmed done, and only the prepared job was
+started. Never dispatch a bootstrap fallback based solely on an absent early
+log: inspect cloud-init completion and service state first. Bootstrap setup
+and timer installation must also be idempotent across duplicate dispatches.
+
+## 18. Backup conditional-write compatibility was not tested on the host (2026-10-17)
+
+The 8_11 shutdown retained its checkpoint files on EBS, but its S3 export failed
+before uploading a complete generation. The host's botocore 1.34.46 service
+model did not accept `PutObject.IfNoneMatch`. The original test used a fake
+client that accepted the keyword, so it missed request validation on the real
+SDK. Do not infer backup success from local durability or partial uploads.
+
+The exporter now sends the same conditional HTTP header through a scoped,
+pre-signing hook on older SDKs, retaining atomic create-only writes and SHA-256
+checks. The regression test uses real SDK serialization and signing, including
+conflicts, races, retries, and restoration. A backup-only command refuses active
+compute processes, exports the source alongside checkpoints, and publishes a
+separate completion receipt. Verify this path on the actual host SDK before a
+new computation; never fix compatibility by removing overwrite protection.
+
+## 19. Direct fusion interpolation did not make 6_2 preparation competitive (2026-10-17)
+
+The direct fusion-coordinate experiment avoided the 12,870 planar boundary
+states, but support-bounded generic reconstruction required 227 separate
+boundary-color evaluations. Large-color rational-function contractions were
+expensive: only 11 nodes completed in roughly 165 seconds before the user
+stopped the experiment, already beyond the saved 125-second parallel U/V
+baseline and before interpolation or full verification. This is a performance
+failure, not evidence that the fusion identities are false. Do not present a
+small fusion frontier or a fast cached coordinate application as a cold U/V
+speedup. Include all color evaluations, reconstruction, and exact verification.
+Preserve the failed trial under research/fusion_initial_coordinates_62_20261017
+and do not resume it automatically.
+
+## 20. Symbolic fusion publication and recovery were overclaimed (2026-10-17)
+
+The first resumable 6_3 symbolic runner saved U columns before V but only
+constructed the U matrix after V. Saying it published U first was incorrect.
+It also serialized entire frontiers as expression strings and restored each
+through Sage's field parser, repeating costly normalization. The first restore
+was stopped after about 16 minutes without new contraction progress. A final
+completed event was recorded as incomplete before a peak-RSS stop; historical
+peak pressure could trigger repeat pauses, and the Linux RSS units were wrong.
+
+The successor runtime separates verified structural polynomial encoding from
+arithmetic, commits final-event completion atomically, uses current memory for
+pressure and platform-normalized peaks for reports, verifies reused results and
+local dependency pins, and publishes the U matrix before starting V. The old
+experiment and checkpoints remain unchanged. Small-knot parallel overhead is
+not evidence that parallelism cannot help larger frontiers; test a bounded
+larger workload including all transport, recovery and merge costs first.
+
+## 20. Symbolic fusion recovery and publication were not production-safe (2026-10-17)
+
+The first local 6_3 symbolic runner saved 214,416 U-left states at event 60,
+then hit a guard based on historical peak RSS. It marked that final event
+incomplete and tried to restore coefficients by feeding their printed rational
+expressions back through the Sage field parser. A subsequent restore consumed
+more than 16 minutes without reaching another event and was stopped. Marking
+an event complete alone does not remove this parsing cost. Stream structural
+polynomial numerator/denominator terms instead, with checked schemas, pinned
+producer/runtime dependencies, content hashes and atomic manifest publication.
+Retain the old checkpoint and source when migrating; never silently weaken
+source checks or restart expensive arithmetic to repair a storage format.
+
+The runner also computed V before publishing the U matrix. Saved U columns
+are not a saved U matrix. Obtain slide relations, construct/reduce U and publish
+it durably before publishing V; verify publication ordering in workflow tests.
+The memory guard used macOS ru_maxrss byte units on Linux, which reports KiB.
+Normalize peak reporting and use current process/cgroup pressure for admission.
+Do not apply the former 190/214 GiB thresholds unchanged to a 768 GiB machine.
+Independent result files need dependency/digest checks on reuse, not existence
+checks. Mathematical and integrity preconditions must survive Python -O.
+
+The corrected local symbolic-fusion tests also rejected assuming that more
+parallelism helps every phase. On the 6_2 workload with 18 exact generic
+polynomials checked, ordinary serial arithmetic took 44.834 seconds;
+denominator-cleared arithmetic took 52.760 seconds, and simultaneous raw
+halves took 47.078 seconds. All-event parallel variants exceeded their test
+budgets. Bounded recoupling-only workers, a cheaper verified Morse direction,
+and exact identical-prefix reuse together took 23.45–23.70 seconds with eight
+workers. Sixteen workers did not improve this. Keep arithmetic/transport
+alternatives measured and optional; do not infer speedup from CPU occupancy.
+See research/symbolic_fusion_runtime_20261017/RESULTS.md and its saved receipts.
+
+## 21. Fusion admission must be adaptive within a phase (2026-10-17)
+
+The symbolic 6_3 run selected serial fusion once when available memory was below
+8 GiB, even though two workers could fit. Replace the phase-wide Boolean with
+bounded admission reevaluated between completed groups, a separate emergency
+reserve, and hysteresis. Drain work to reduce concurrency rather than killing
+and restarting groups. A requested stop also exposed duplicate serialization:
+the fusion exception handler wrote the same checkpoint that the boundary had
+just committed. Verify the existing generation and skip the duplicate write.
+The adaptive successor retains old source/checkpoints and has exact forced-
+parallel 5_2 and 6_1 U/V checks plus admission and stop-regression tests.
+
+
+### 2026-10-18: r8a frontier replication, serial restoration, and untested guest backup
+
+The first symbolic 8_11 AWS attempt launched frontier-sized event batches across 32 workers without bounding aggregate worker memory. It exhausted the 232 GiB container allowance; disabling swap removed a temporary overflow option. Serial checkpoint decoding took 2365.88 seconds. The host backup then failed because its older botocore model rejected IfNoneMatch. A local test against another SDK was insufficient.
+
+The renewed attempt uses bounded 32-row source batches, a bounded pending queue, worker cache release, 32-worker chunk restoration passing polynomial pairs without fraction normalization, and 64 GiB guest swap with an explicit Docker swap allowance. A full 5_2 U/V comparison against saved matrices and a real guest S3 upload/checksum/restore/immutable-repeat test precede resumption. Both original checkpoints remain immutable. Final cleanup requires a completed export plus same-AWS-instance restoration and primary/helper checkpoint validation.
+
+Testing the source partition also exposed a latent generator variable-shadowing bug: the input rows variable was overwritten by returned rows while pending jobs still referenced it. Tiny serial/few-batch tests missed this; complete forced-parallel 5_2 verification caught it before 8_11 resumed. Input and result row variables are now distinct.
+
+
+### 2026-10-18: worker-owned peer shuffles are not automatically faster
+
+The experimental resident-frontier backend removed bulk frontier transfer through the coordinator for cold 6_2 U/V construction. All 18 columns and 72 matrix entries exactly matched saved results; worker restart restoration and an interrupted global-layer publication test passed. Nevertheless, a four-worker Mac run took 23.84 seconds against the saved 22.51-second fresh-process-plus-verification baseline with the same saved presentation, about 5.9% slower. Peak summed RSS rose from 1.31 to 1.68 GiB, about 28%. The prototype wrote 286.8 MiB of local peer-shuffle data. The historical baseline's separate 1.44-second projection-preparation cost must not be counted against a new run that simply reads that saved presentation. This remains experimental, not a default or an AWS deployment. Evidence: research/resident_62_20261018/comparison.json.
+
+
+### 2026-10-18: concurrent resident trial needs an aggregate memory budget
+
+The isolated 8_11 worker-owned trial restored U-left324 directly in83.30 seconds versus1010.31 seconds for central reconstruction. However, running its32 actors alongside the original main and right helper exhausted the trial's allowed aggregate headroom during event325. Its guard stopped only trial actors at209.27GiB shared cgroup usage; trial process-tree RSS was101.30GiB. No new event was committed. This does not show that the worker-owned method cannot fit alone, or establish its event speed or exact output equality. The prototype retains source, output and peer serialization data during a map; future trials need bounded streaming and a joint budget for the existing workloads, not just a worker count. Do not promote on restoration speed alone. Original324 and ordinary progress remained intact. Evidence: research/resident_811_20261018/outcome.json.
+
+### 2026-10-18: backup scratch files and ignoring available swap
+
+The first r8a attempt today ran without swap despite the user's instruction to use all available resources. That was an operator error: memory pressure stopped useful work without an available overflow buffer. Configure and verify a bounded swap allowance and Docker's matching memory-plus-swap limit before starting a memory-intensive run; adapt concurrency to avoid thrashing instead of treating swap as a replacement for RAM.
+
+The final backup also indiscriminately included resident/shuffle trees, including abandoned partial event files. These are recomputable inter-worker transport, not resumable checkpoints. Including them inflated upload and restore work, while a serial restore wasted available concurrency. Exclude resident/shuffle and .jonesrec-ipc trees by default. Retain committed actor payloads, global/shard manifests, required source snapshots and inputs, and completed results. Verify the retained backup with bounded parallel file restoration plus exact checkpoint decoding before deleting EBS. For today's existing export, publish a derived immutable manifest excluding only known scratch paths; verify every retained file and all resumable checkpoint/result stores against that manifest.
+
+### 2026-10-20: progress reporting and failures require continued recovery work
+
+The user explicitly requires a live report every 11 minutes, including normal progress: U-left reduction p/32 durably saved, V-left reduction p/32 durably saved, exact matrices p/2, and annihilation certificate p/1. Count validated durable receipts and results separately from running or RAM-only task counters. Include current RAM and container limit, headroom and reserve, swap, paging and memory-pressure stalls, OOM events, CPU use, free disk, and time remaining. Label stale measurements clearly.
+
+A failure report must initiate diagnosis and safe repair, not become the final action followed by silence. Inspect fresh process/container state, run logs, host journal, and S3 error/backup_error; identify the cause, test a bounded fix, and resume only from verified durable state within the authorized instance, scope, and absolute deadline. Preserve EBS and checkpoints. After two unsuccessful repairs for the same cause, or when IAM or a user decision blocks progress, stop unsafe retries and report the concrete blocker and required action while continuing the 11-minute monitoring reports. Do not disable monitoring merely because computation failed. Never extend the budget, launch a replacement, change identity/IAM, or resume mathematics after its deadline without explicit authorization. Completed backup and final shutdown may end monitoring only under the user's existing completion instructions.

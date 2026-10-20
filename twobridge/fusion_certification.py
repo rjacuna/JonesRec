@@ -12,7 +12,7 @@ from skein_store import Store,digest
 from annihilation_checks import implementation_manifest,preserve_sources
 from parallel_backend import parallel
 
-VERSION='symbolic-fusion-certification-v1.0.0'
+VERSION='symbolic-fusion-certification-v1.1.0'
 CATALOG=ROOT/'twobridge/data/symbolic_fusion'
 RUNTIME=ROOT/'twobridge/symbolic_fusion_runtime'
 
@@ -49,12 +49,13 @@ def prepare(name,geometry,path):
     return design
 
 
-def construct(name,directory,geometry,workers=2,through='V'):
+def construct(name,directory,geometry,workers=2,through='V',uv_backend='resident'):
     directory=Path(directory).resolve();directory.mkdir(parents=True,exist_ok=True)
     if workers<1:raise ValueError('workers must be positive')
+    if uv_backend not in ('resident','central'):raise ValueError('unknown fusion evaluator')
     design=prepare(name,geometry,directory)
     command=['sage','-python',str(RUNTIME/'optimized.py'),'--design',str(directory/'design.json'),
-             '--out',str(directory),'--workers',str(workers),'--half-first','--through',through]
+             '--out',str(directory),'--workers',str(workers),'--half-first','--through',through,'--backend',uv_backend]
     print('SYMBOLIC_FUSION_STARTED',name,directory,flush=True)
     with (directory/'run.log').open('ab') as log:
         subprocess.run(command,check=True,stdout=log,stderr=subprocess.STDOUT,
@@ -72,14 +73,14 @@ def construct(name,directory,geometry,workers=2,through='V'):
     return result
 
 
-def run(name,directory,through='A',replay=False,workers=2):
+def run(name,directory,through='A',replay=False,workers=2,uv_backend='resident'):
     """Complete direct certification, retaining the packed implementation as an option."""
     directory=Path(directory).resolve();directory.mkdir(parents=True,exist_ok=True)
     engine=runpy.run_path(str(ROOT/'twobridge/certify_knot.sage'))
     geometry_path=directory/'geometry.json'
     geo=json.loads(geometry_path.read_text()) if geometry_path.exists() else engine['geometry'](name)
     export(geometry_path,geo)
-    source=construct(name,directory/'fusion',geo,workers,'U' if through=='U' else 'V')
+    source=construct(name,directory/'fusion',geo,workers,'U' if through=='U' else 'V',uv_backend)
     for side in ('U','V'):
         if side in source:export(directory/(side+'.json.gz'),{'matrix':source[side],'dependencies':source['dependencies'][side]})
     if through in ('U','V'):return source

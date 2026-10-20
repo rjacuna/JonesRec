@@ -1,0 +1,1 @@
+{"admission_tests_passed": 4, "baseline_rerun": false, "completed_fused_resume_52_exact_equal": true, "duplicate_checkpoint_write_regression": "passed", "exact_parallel_workflow_knots": ["5_2", "6_1"], "forced_parallel_threshold": 1, "matrices_and_all_generic_polynomials_equal": true, "runtime_tests_passed": 20, "validation_directory": "validation_1792231906032626000"}

@@ -1,5 +1,11 @@
 # Verification and formalization plan: repaired mathematical statements
 
+> **Superseded for the U/V formalization workstream (2026-10-20):** see
+> [FORMALIZATION_PLAN.md](FORMALIZATION_PLAN.md), the active plan to formalize
+> the exact Sage skein/fusion/slide algorithm. The older character-variety and
+> minimality material below is retained as historical and independent context.
+
+
 Revised 2026-10-09 on branch `newplan`. This replaces the incorrect polynomial,
 component-count and minimality assertions in the previous version. Exact
 computations are recorded in `aj/data/riley_census.json`; their scope is

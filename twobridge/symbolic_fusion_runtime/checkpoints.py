@@ -76,6 +76,45 @@ def labels(value):
         out.append(L(*row))
     return tuple(out)
 
+def decode_native_chunk(job):
+    path,item=job;path=Path(path)
+    if digest_file(path)!=item['sha256']:raise ValueError('checkpoint chunk checksum mismatch')
+    pool=[];states=[]
+    with gzip.open(path,'rt') as stream:
+        for line in stream:
+            row=json.loads(line)
+            if row[0]=='c':
+                if row[1]!=len(pool):raise ValueError('coefficient ID order')
+                n,d=map(decode_poly,row[2])
+                if not d:raise ValueError('zero denominator')
+                pool.append((n,d))
+            elif row[0]=='s':
+                if not 0<=row[2]<len(pool):raise ValueError('coefficient ID')
+                states.append((tuple(tuple(v) for v in labels(row[1])),row[2]))
+            else:raise ValueError('checkpoint record')
+    if len(states)!=item['rows']:raise ValueError('checkpoint row count mismatch')
+    return states,pool
+
+def parallel_native_rows(store,head,workers):
+    from concurrent.futures import ProcessPoolExecutor
+    from collections import deque
+    import multiprocessing
+    # One chunk per worker in flight; parent performs no fraction normalization.
+    jobs=iter((str(store.path/item['file']),item) for item in head['chunks'])
+    completed=0
+    with ProcessPoolExecutor(workers,mp_context=multiprocessing.get_context('spawn')) as executor:
+        queue=deque();done=False
+        while queue or not done:
+            while not done and len(queue)<workers:
+                try:queue.append(executor.submit(decode_native_chunk,next(jobs)))
+                except StopIteration:done=True
+            if queue:
+                states,coefficients=queue.popleft().result()
+                completed+=1
+                if completed%32==0:print(json.dumps({'phase':'checkpoint_restore_chunks','completed':completed,'total':len(head['chunks']),'workers':workers}),flush=True)
+                values=[FractionFieldElement(F,n,d,coerce=False,reduce=False) for n,d in coefficients]
+                for state,index in states:yield tuple(L(*v) for v in state),values[index]
+
 class Store:
     def __init__(self,path,pin,chunk_rows=128,lock=True):
         self.path=Path(path);self.path.mkdir(parents=True,exist_ok=True)
@@ -144,7 +183,10 @@ class Store:
         if not self._head(key).exists():return None
         head=json.loads(self._head(key).read_text());out=dict(head['meta'])
         rows={}
-        for state,co in self.iter_rows(head):
+        workers=int(os.environ.get('FUSION_RESTORE_WORKERS','1'))
+        self._verify_manifest(head)
+        iterator=parallel_native_rows(self,head,workers) if workers>1 and len(head['chunks'])>=workers else self.iter_rows(head)
+        for state,co in iterator:
             if state in rows:raise ValueError('duplicate checkpoint state')
             rows[state]=co
         if len(rows)!=head['rows']:raise ValueError('checkpoint total mismatch')

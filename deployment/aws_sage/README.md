@@ -59,6 +59,52 @@ New host deployments need `checkpoint_export.py` beside `cloud_benchmark_job.py`
 Final `output_key` now points to a checksum-verified chunk manifest; existing
 tar archives remain readable as before.
 
+The exporter supports older host boto3/botocore models that do not recognize
+`PutObject.IfNoneMatch`: it injects the same `If-None-Match: *` HTTP header
+through the documented before-call hook, before request signing. The hook
+applies only to that upload stream and is removed afterwards. Conditional
+writes, SHA-256 verification, and manifest-last publication remain mandatory;
+there is no unconditional-overwrite fallback.
+
+Backup export excludes known recomputable `resident/shuffle` and `.jonesrec-ipc`
+trees by default, at every nesting level. These are event transport scratch,
+not checkpoint dependencies. Actor checkpoint payloads, global/shard manifests,
+source snapshots, inputs and completed results remain included. An interrupted
+event resumes from its committed frontier and recreates shuffle data.
+
+`backup_only.py` exports a quiescent run, including its source and checkpoints,
+without launching a supervisor or computation. Stop Docker first. Pass the
+run `--root`, a separate `--workspace`, the original `--bucket` and `--prefix`,
+and an absolute Unix `--deadline`. Its separate `backup_status.json` records
+the manifest only after all objects have been verified. Partial exports are
+safe to retry. This command does not stop the host; the operator must arrange
+a bounded shutdown. Keep the EBS volume until a complete export is verified.
+
+Before retiring the source EBS volume, use `backup_and_verify.py` with one or
+more `--root alias=/path` inputs and a new `--restore-to` directory. It downloads
+the published manifest, restores every file with chunk and whole-file SHA-256
+checks, compares the complete file inventory, and runs SQLite `quick_check`
+on the restored databases. Only `state=verified` together with
+`restoration_verified=true` in `verified_backup_status.json` confirms this
+stronger check. Neither export nor restoration starts the computation or
+deletes its source. The caller must stop the helper and separately delete only
+the explicitly authorized volumes after retaining the verified manifest and
+receipt outside those volumes.
+
+`compact_checkpoints.py` creates a separate store containing only the latest
+`packed_commit` for each task, all packed/compact pieces it references, and
+the non-checkpoint input/source/result bindings. It verifies every retained
+object hash, publishes checkpoint manifests last, and never edits the source
+store. Unsupported checkpoint formats fail closed. Retain the originals
+until the compact stores have been restored from S3 and verified. Databases
+with no complete checkpoint retain only their input/source metadata; orphan
+pieces do not constitute resumable progress.
+
+Test with `PYTHONPATH=deployment/aws_sage python3 -m unittest
+deployment/aws_sage/test_checkpoint_export.py`. Install boto3 in the test
+environment to include actual SDK serialization, signing, conditional-write
+race, checksum, and restore tests; otherwise the SDK test is explicitly skipped.
+
 ## Certification replay policy
 
 `run_frozen_benchmark.py` constructs U/V and checks exact annihilation by
@@ -143,3 +189,51 @@ after restart. The test instance and original builder were both verified
 stopped. No benchmark or annihilation computation ran. The older
 `ami_receipt.json` records the earlier image-creation/dry-run stage; this later
 lifecycle receipt supplies the actual boot and operation checks.
+
+### U/V admission default
+
+Use `column_policy.ColumnAdmission` for U/V orchestration. Initial admission
+fills the available CPU slots across U and V, subject to the configured memory
+ceiling; this is independent of knot. A memory-stopped column is held until a
+different column completes after that stop. Checkpoints and transient free RAM
+do not unlock it. Duplicate completion notices do not count. Persist the policy
+state with the work store. If no runnable column remains, preserve checkpoints
+and report capacity exhaustion instead of restarting indefinitely. Completed
+U is still published before V.
+
+A sole remaining worker is exempt from the normal 190 GiB concurrency stop:
+on the 232 GiB container it can use up to a 224 GiB soft threshold, with a
+228 GiB emergency threshold. The 232 GiB hard cgroup ceiling leaves host RAM
+outside the container. These are safeguards, not a proof that an arbitrarily
+large frontier will fit. If the single worker exhausts guarded capacity,
+checkpoint/controlled-stop handling still takes precedence over an OOM.
+
+### Checkpoint retention default (all knots)
+
+The packed, compact, scalar-shared, and Laurent U/V checkpoint writers retain
+only the latest verified, resumable generation per task by default. Writers
+serialize publication, verify the replacement's complete hashed dependency
+closure, publish it durably, and then atomically retire older manifests and
+unshared payloads. A failed or interrupted save leaves the previous committed
+checkpoint available. Mathematical inputs, results, and retained facts remain
+immutable. Explicitly pinned migration/reuse source checkpoints are also kept
+so their provenance remains recoverable.
+
+Set `JONESREC_CHECKPOINT_RETENTION=all` only when checkpoint history is wanted.
+Changing the default does not immediately rewrite existing stores: the next
+successful checkpoint retires their superseded generations. New databases use
+incremental vacuum to reclaim file space; old databases reuse freed pages and
+need one-time offline compaction to shrink physically. The
+`compact_checkpoints.py` utility supports the packed/compact stores used by this
+8_11 backup; it also removes their interrupted-write orphan pieces. Other
+legacy stores need format-aware compaction (or VACUUM after safe retirement).
+Readers that must keep a historical checkpoint across subsequent saves must
+pin it first. Backups must use a quiescent store or a consistent SQLite snapshot.
+
+For 8_11, the verified compact backup holds about 29.4 GiB. The per-column
+linear-growth scenario projects about 331 GiB of retained frontier databases
+near the target layers; allow roughly 662–993 GiB of temporary working capacity
+for replacement generations and SQLite WAL. These are planning scenarios, not
+measured peak bounds: frontier size can grow nonlinearly or shrink, and V:1 and
+V:2 have no committed sample and are interpolated from neighboring columns.
+See `research/r8a_811_20261017/latest_retention_storage_estimate.json`.

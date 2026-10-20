@@ -1,0 +1,190 @@
+{
+  "unit_tests_passed": 28,
+  "exact_workflow_checks": [
+    {
+      "entry_count": 32,
+      "exact_columns_equal": true,
+      "exact_matrices_equal": true,
+      "fresh_process_seconds": 3.6550516249844804,
+      "generic_polynomials_verified": 8,
+      "kernel_seconds": 2.1054589999839664,
+      "knot": "5_2",
+      "peak_rss_bytes": 261029888,
+      "preparation_seconds": 0.1805176250054501,
+      "publication_order": [
+        "U",
+        "V"
+      ],
+      "summed_process_rss_peak_bytes": 771293184,
+      "summed_unique_memory_peak_bytes": null,
+      "total_seconds": 3.855553000001237,
+      "variant": "weights2",
+      "verification_seconds": 0.019983750011306256
+    },
+    {
+      "entry_count": 50,
+      "exact_columns_equal": true,
+      "exact_matrices_equal": true,
+      "fresh_process_seconds": 3.905657000024803,
+      "generic_polynomials_verified": 10,
+      "kernel_seconds": 2.3525517089874484,
+      "knot": "6_1",
+      "peak_rss_bytes": 260947968,
+      "preparation_seconds": 0.23285162495449185,
+      "publication_order": [
+        "U",
+        "V"
+      ],
+      "summed_process_rss_peak_bytes": 770899968,
+      "summed_unique_memory_peak_bytes": null,
+      "total_seconds": 4.176731583953369,
+      "variant": "weights2",
+      "verification_seconds": 0.03822295897407457
+    }
+  ],
+  "AWS_used": false,
+  "migration": {
+    "changed_control_files": [
+      [
+        "local",
+        "run.py"
+      ],
+      [
+        "local",
+        "test_weight_batches.py"
+      ],
+      [
+        "local",
+        "weight_batches.py"
+      ]
+    ],
+    "original_retained": true,
+    "phases": [
+      {
+        "complete": true,
+        "index": 12740,
+        "phase": "U-left-fused"
+      },
+      {
+        "complete": true,
+        "index": 60,
+        "phase": "U-left"
+      },
+      {
+        "complete": true,
+        "index": 14848,
+        "phase": "U-right-fused"
+      },
+      {
+        "complete": true,
+        "index": 175,
+        "phase": "U-right"
+      },
+      {
+        "complete": true,
+        "index": 215440,
+        "phase": "U-weights"
+      },
+      {
+        "complete": false,
+        "index": 752,
+        "phase": "V-left-fused"
+      },
+      {
+        "complete": true,
+        "index": 61,
+        "phase": "V-left"
+      },
+      {
+        "complete": false,
+        "index": 175,
+        "phase": "V-right"
+      },
+      {
+        "complete": true,
+        "index": 60,
+        "phase": "left-left-fused"
+      },
+      {
+        "complete": true,
+        "index": 18,
+        "phase": "left-left"
+      },
+      {
+        "complete": true,
+        "index": 96,
+        "phase": "left-right-fused"
+      },
+      {
+        "complete": true,
+        "index": 75,
+        "phase": "left-right"
+      },
+      {
+        "complete": true,
+        "index": 192,
+        "phase": "left-weights"
+      },
+      {
+        "complete": true,
+        "index": 60,
+        "phase": "right-left-fused"
+      },
+      {
+        "complete": true,
+        "index": 18,
+        "phase": "right-left"
+      },
+      {
+        "complete": true,
+        "index": 96,
+        "phase": "right-right-fused"
+      },
+      {
+        "complete": true,
+        "index": 84,
+        "phase": "right-right"
+      },
+      {
+        "complete": true,
+        "index": 192,
+        "phase": "right-weights"
+      }
+    ],
+    "source": "research/symbolic_fusion_adaptive_20261017/resume_63",
+    "source_identity": "92e89d40f09096d50849e503cf8795bfebb9410c7f62d7ddf7b7ca0983cf1a1d",
+    "target_identity": "2a9831607dcf04e7100ef778b133bf4b0d6e5420e09d3bf4e37dbc15ff29ba6f"
+  },
+  "launch": {
+    "AWS_used": false,
+    "adaptive": true,
+    "command": [
+      "sage",
+      "-python",
+      "/Users/drakezhard/Projects/JonesRec/research/symbolic_weight_parallel_20261017/optimized.py",
+      "--design",
+      "/Users/drakezhard/Projects/JonesRec/research/symbolic_weight_parallel_20261017/resume_63/design.json",
+      "--out",
+      "/Users/drakezhard/Projects/JonesRec/research/symbolic_weight_parallel_20261017/resume_63",
+      "--workers",
+      "2",
+      "--reserve-gib",
+      "2",
+      "--memory-gib",
+      "18",
+      "--half-first"
+    ],
+    "maximum_workers": 2,
+    "pid": 48649,
+    "reserve_gib": 2,
+    "run_directory": "/Users/drakezhard/Projects/JonesRec/research/symbolic_weight_parallel_20261017/resume_63",
+    "source_preserved": true,
+    "started_unix": 1792243334.958943,
+    "previous_pid": 45950,
+    "prefix_extension": "/Users/drakezhard/Projects/JonesRec/research/symbolic_fusion_adaptive_20261017/resume_63/prefix_extension_receipt.json",
+    "previous_run_directory": "/Users/drakezhard/Projects/JonesRec/research/symbolic_fusion_adaptive_20261017/resume_63",
+    "weight_workers": 2,
+    "weight_soft_reserve_gib": 4,
+    "weight_input_batch_mib": 4
+  }
+}

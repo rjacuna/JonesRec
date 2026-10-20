@@ -1,0 +1,14 @@
+{
+  "requested_by_user": true,
+  "signal": "SIGTERM with SIGKILL fallback",
+  "target_root_pid": 86157,
+  "targeted_pids": [
+    86157,
+    86356,
+    86357,
+    86358,
+    86359,
+    86360
+  ],
+  "time_unix": 1792208693.36415
+}

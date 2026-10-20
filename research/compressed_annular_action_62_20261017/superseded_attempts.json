@@ -1,0 +1,42 @@
+[
+  {
+    "attempt": "scalar arithmetic",
+    "complete": false,
+    "stopped_for": "poor preparation cost; superseded by thinner isotopic contour",
+    "wall_seconds": 64.26,
+    "peak_rss_bytes": 1736425472,
+    "time_receipt": "research/compressed_annular_action_62_20261017/scalar_pilot/process.time"
+  },
+  {
+    "attempt": "packed broad cut",
+    "complete": false,
+    "stopped_for": "poor preparation cost; superseded by thinner isotopic contour",
+    "wall_seconds": 141.66,
+    "peak_rss_bytes": 3140026368,
+    "time_receipt": "research/compressed_annular_action_62_20261017/packed_process.time"
+  },
+  {
+    "attempt": "thin per-state reverse compilation",
+    "complete": false,
+    "stopped_for": "explicit images for 12870 states were too costly",
+    "wall_seconds": 54.7,
+    "peak_rss_bytes": 798179328,
+    "time_receipt": "thin_process.time"
+  },
+  {
+    "attempt": "per-state forward compilation",
+    "complete": false,
+    "stopped_for": "forward reachable support expanded sharply",
+    "wall_seconds": 67.06,
+    "peak_rss_bytes": 2920480768,
+    "time_receipt": "forward_process.time"
+  },
+  {
+    "attempt": "whole-vector forward action",
+    "complete": false,
+    "stopped_for": "forward support grew from 16 to 7385 to 40946",
+    "wall_seconds": 29.11,
+    "peak_rss_bytes": 961527808,
+    "time_receipt": "vector_process.time"
+  }
+]

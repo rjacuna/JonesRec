@@ -23,7 +23,7 @@ from annihilation_inputs import stored_operator
 from annihilation_checks import implementation_manifest,preserve_sources
 from parallel_backend import parallel,diagram_schedule
 
-VERSION='enhanced-direct-certification-v1.2.0'
+VERSION='enhanced-direct-certification-v1.3.0'
 SCHEMA='enhanced-direct-certification-v1'
 
 
@@ -212,8 +212,9 @@ def run_packed(name,directory,through='A',replay=False):
 
 def run(name,directory,through='A',replay=False,backend='fusion',workers=2):
     if backend=='packed':return run_packed(name,directory,through,replay)
-    if backend!='fusion':raise ValueError('unknown U/V backend')
+    if backend not in ('fusion','fusion-central'):raise ValueError('unknown U/V backend')
     from fusion_certification import run as fusion_run
+    if backend=='fusion-central':return fusion_run(name,directory,through,replay,workers,uv_backend='central')
     return fusion_run(name,directory,through,replay,workers)
 
 
@@ -222,7 +223,7 @@ def main(argv=None):
     ap.add_argument('--knot',required=True);ap.add_argument('--directory',required=True)
     ap.add_argument('--through',choices=['U','V','A'],default='A')
     ap.add_argument('--replay',action='store_true',help='recheck the exported certificate and run the altered-operator negative control')
-    ap.add_argument('--backend',choices=('fusion','packed'),default='fusion')
+    ap.add_argument('--backend',choices=('fusion','fusion-central','packed'),default='fusion')
     ap.add_argument('--workers',type=int,default=2,help='maximum processes for fusion and independent algebra checks')
     a=ap.parse_args(argv)
     with parallel(a.workers,['exact-checks']):

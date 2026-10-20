@@ -47,6 +47,8 @@ class Preparation(unittest.TestCase):
             self.assertEqual(P.evaluate(spec,store,kernel="scalar",sources=sources),(poly,result))
             with self.assertRaises(ValueError):store.put(task,'result',0,{})
             with self.assertRaises(RuntimeError):P.evaluate(spec,store,kernel="scalar",sources={})
+            layer=max(map(int,store.slots(task,'checkpoint_commit')))
+            self.assertEqual(store.slots(task,'checkpoint_commit'),[str(layer)])
             manifest=store.get(task,'laurent_frontier',layer)
             with self.assertRaises(ValueError):
                 from skein_checkpoints import load_frontier

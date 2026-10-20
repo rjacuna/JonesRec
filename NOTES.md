@@ -3809,3 +3809,93 @@ user's instruction, the only integration knot test was 5_2: one complete q=2
 search with exact identities and residual checks, minimal E-order 4 in 4.29 s.
 Packet `out/minimality/5_2_726df061e3ca1cf1.json`; no repeated discovery or large
 knot test was run for this change. Repository release version is v1.36.0.
+
+## Peripheral diagrams, U/V, and oriented longitude — 2026-10-20
+
+Discussion retained for the later geometric audit of the 8_11 computation.
+This records the construction and proposed checks; it does not claim that the
+PLink/SnapPy audit below has already been performed.
+
+### Mathematical roles and the two meanings of reduction
+
+Our Temperley–Lieb/Jones–Wenzl and normalized quantum 6j implementation evaluates
+framed diagrams. Fusion mapping groups contributions by their destination
+recoupling group; fusion reducers combine them and perform exact 6j arithmetic.
+These reducers are part of fusion, not the later quotient reduction. After
+joining completed left/right frontiers, the runtime forms insertion moments,
+applies framing corrections, and reduces columns using handle-slide relations
+to construct U and V. Lê's two-bridge handlebody and slide-quotient construction
+provides the geometric/module framework; it does not itself supply our explicit
+8_11 matrix entries. This presentation has localized rank 14. The subsequent
+stored-operator certificate must still check exact annihilation.
+
+### The meridian is essential to U/V
+
+The geometric construction in `twobridge/le_geometry.py` builds a parallel
+push-off and adjusts meridional turns. U is intended to represent the preferred
+longitude slope (linking number zero); V represents longitude plus one meridian
+(linking number one). Thus V is not a second copy of the longitude alone.
+The meridian also enters through the trace variable x and its eigenvalue
+extension. With intermediate oriented longitude action \(\mathcal L\) and
+meridian eigenvalue \(m\), the outward-boundary convention in
+`quantum_longitude.oriented_longitude` reads, after coefficient extension,
+
+\[
+ U=\mathcal L+\mathcal L^{-1},\qquad
+ V=t^{-1}(m\mathcal L+m^{-1}\mathcal L^{-1}),\qquad
+ \mathcal L=\frac{tV-m^{-1}U}{m-m^{-1}}.
+\]
+
+These are action matrices with semilinear coefficient shifts; the inverse is
+not an ordinary matrix inverse over fixed coefficients. The implementation
+uses explicit trace/boundary signs and later transports/normalizes this action
+to the sequence convention \(E f(n)=f(n+1)\), \(Q f(n)=q^n f(n)\),
+\(EQ=qQE\). Internal names L/M must not be mistaken for our E/Q convention.
+
+### What handedness calibration checks
+
+`twobridge/certify_knot.sage:calibrate` tries the original and t-inverted U
+coefficients. For each, `ForwardTrace` derives a predicted color-two Jones
+polynomial and compares it exactly with independently stored honest J(2), using
+q=t^-4. A unique match selects handedness; no match fails. An ambiguous match
+requires compatible explicit handedness or the implemented two-bridge
+amphichirality criterion. The candidate recurrence is not used to select the
+mirror. This fixes handedness relative to the stored Jones convention; it does
+not by itself prove peripheral marking, longitude orientation, or framing.
+Exact semilinear inverse tests likewise do not alone identify the geometric
+longitude.
+
+### User's diagram-first PLink/SnapPy proposal
+
+Literal correspondence with the longitude word in SnapPy's pre-existing census
+presentation is NOT a requirement. Different generators, basepoints, and
+simplification can yield different words for the same curve. Instead, retain
+our own oriented knot diagram, longitude push-off, meridian and framing; draw
+or import that geometry into PLink and send it to SnapPy. Use the resulting
+manifold and record its marking relative to those same geometric curves.
+The relevant target is that U and V encode our chosen lambda and lambda+mu
+with the signs/framing assumed by the algebra, not equality with census words.
+
+PLink documents “send to SnapPy” and blackboard framing coordinates. SnapPy's
+`M.fundamental_group(simplify_presentation=False)` provides an unsimplified
+triangulation presentation; `G.longitude()` gives the current marked longitude
+word up to conjugacy. This option does not promise the original diagram's
+Wirtinger generator names, nor does disabling presentation simplification
+necessarily prevent every free reduction of a word.
+
+Implementation detail to resolve in that audit: drawing the push-off as an
+extra closed link component produces another cusp, rather than automatically
+setting the original component's longitude marking. Carry the curve as
+framing/peripheral data, or explicitly track the auxiliary component and its
+filling. Record orientation and framing transport. The inspected construction
+checks knot-complement identification and linking numbers 0/1, but no explicit
+peripheral-marking transport certificate was found. Linking numbers support
+the intended slopes within a valid parallel-push-off construction; they alone
+are not a complete certificate of that construction or its marked orientation.
+
+References: Lê, math/0407521, §§4.4 and 5.2–5.7
+(https://arxiv.org/html/math/0407521v4);
+PLink (https://snappy.computop.org/plink.html);
+SnapPy group/peripheral APIs
+(https://snappy.computop.org/manifold.html#snappy.Manifold.fundamental_group,
+https://snappy.computop.org/additional_classes.html).

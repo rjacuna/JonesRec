@@ -22,7 +22,7 @@ from newton_trace_intertwiner import orbit_nonzero
 ENTRY_PATH=Path(__file__).resolve()
 ENTRY_SOURCE=ENTRY_PATH.read_text()
 ENTRY_HASH=hashlib.sha256(ENTRY_SOURCE.encode()).hexdigest()
-VERSION='longitude-certification-v2.2.0'
+VERSION='longitude-certification-v2.3.0'
 
 
 def source_barrier(manifest):
@@ -269,7 +269,7 @@ def longitude(name,store,rebuild=False,operator_db=None,operator_revision=None,
            checkpoint_every=checkpoint_every)
     location=Path(fusion_directory) if fusion_directory else ROOT/'out'/'fusion-longitude'/name
     prior=location/'presentation.json'
-    geo=json.loads(prior.read_text())['geometry'] if backend=='fusion' and prior.exists() else geometry(name)
+    geo=json.loads(prior.read_text())['geometry'] if backend in ('fusion','fusion-central') and prior.exists() else geometry(name)
     if geo['knot']!=name:raise ValueError('run directory knot mismatch')
     source=None
     if not rebuild:
@@ -278,10 +278,10 @@ def longitude(name,store,rebuild=False,operator_db=None,operator_revision=None,
                '5_2':'twist52_quantum_longitude_071db4f22c9015cb.json'}
         if name in files:source=json.loads((ROOT/'aj/data'/files[name]).read_text())
     with stage('longitude_matrix_inputs',knot=name):
-        if backend=='fusion':
+        if backend in ('fusion','fusion-central'):
             from fusion_certification import construct
             location=Path(fusion_directory) if fusion_directory else ROOT/'out'/'fusion-longitude'/name
-            source=construct(name,location,geo,workers=max(1,width('exact-checks')))
+            source=construct(name,location,geo,workers=max(1,width('exact-checks')),uv_backend='central' if backend=='fusion-central' else 'resident')
         elif source is None:source=build(geo,store,manifest,backend,checkpoint_every,reuse_workers=reuse_workers)
         else:publish_u_matrix(store,launch_task,geo,source['U'],source.get('framings',source.get('surface_framing_exponents',{})).get('U'),source.get('dependencies',{}))
         E,calibration=forward(source,name,honest,geo,handedness)
@@ -325,7 +325,7 @@ if __name__=='__main__':
     ap.add_argument('--db',default=str(DEFAULT_DB));ap.add_argument('--workers',type=int,default=2)
     ap.add_argument('--verbose',action='store_true');ap.add_argument('--rebuild-longitude',action='store_true')
     ap.add_argument('--operator-db');ap.add_argument('--operator-revision',type=int)
-    ap.add_argument('--backend',choices=('fusion','merged','unmerged','v2'),default='fusion')
+    ap.add_argument('--backend',choices=('fusion','fusion-central','merged','unmerged','v2'),default='fusion')
     ap.add_argument('--directory',help='symbolic fusion run directory (one knot per directory)')
     ap.add_argument('--checkpoint-every',type=int,default=5)
     ap.add_argument('--reuse-diagram-workers',action='store_true',help='retain one worker pool across longitude columns and slides')

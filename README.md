@@ -66,11 +66,14 @@ stages free.
 PYTHONPATH=twobridge sage -python twobridge/certify_knot.sage --knot 6_3
 ```
 
-The default longitude route constructs U/V with the symbolic fusion evaluator,
+The default longitude route constructs U/V with worker-owned symbolic fusion,
 keeping the boundary variables symbolic and reusing identical raw event prefixes.
+Workers retain their frontier partitions and exchange contributions directly
+through local peer files, avoiding central transfer of the full frontier.
 It checkpoints verified frontiers, publishes U before V, and then checks the
-stored annihilator exactly. Two workers are the default; V weight accumulation
-uses bounded batches and adapts to available memory.
+stored annihilator exactly. Two workers are the public default; select a worker
+limit appropriate to available memory. Large symbolic events can still exceed
+RAM. Durable worker-owned recovery uses the same source, inputs and shard count.
 
 For an explicit run directory and worker limit:
 
@@ -78,7 +81,8 @@ For an explicit run directory and worker limit:
 PYTHONPATH=twobridge sage -python twobridge/certify_knot.sage --knot 6_3 --directory out/fusion-6_3 --workers 2
 ```
 
-The previous Laurent evaluator remains available with `--backend merged`
+The previous central fusion evaluator remains available with
+`--backend fusion-central`. The Laurent evaluator remains available with `--backend merged`
 (or `unmerged`/`v2`). `--route U` explicitly selects the separate legacy Hhat
 route; ordinary U/V certification never starts it.
 

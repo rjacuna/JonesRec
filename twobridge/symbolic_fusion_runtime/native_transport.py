@@ -5,7 +5,7 @@ Sage polynomials in their native representation avoids walking every term in
 Python twice per event. Disk artifacts always use the checked structural codec.
 """
 from concurrent.futures import ProcessPoolExecutor
-import multiprocessing,time
+import multiprocessing,time,os
 import generic as G
 from generic import F,L
 import checkpoints as CP
@@ -28,6 +28,13 @@ def destination_task(rows):
     return out
 
 def source_task(payload):
+    import psutil,ctypes
+    # A warm worker must not retain a frontier-sized algebra cache forever.
+    if psutil.Process().memory_info().rss>int(os.environ.get('FUSION_WORKER_CACHE_BYTES',str(1024**3))):
+        G.clear_caches()
+        if os.name=='posix':
+            try:ctypes.CDLL(None).malloc_trim(0)
+            except AttributeError:pass
     colors,rows,event,reverse=payload
     colors=tuple(L(*c) for c in colors);values={tuple(L(*v) for v in s):c for s,c in rows}
     rc,result=G.serial_step(colors,values,event,reverse)
@@ -43,16 +50,19 @@ def evaluate(pool,fn,jobs):
     from collections import deque
     queue=deque();jobs=iter(jobs);done=False
     while queue or not done:
-        while not done and len(queue)<2*pool.workers:
+        if CP.STOP:raise SystemExit(75)
+        while not done and len(queue)<max(1,min(pool.workers,(memory_snapshot()['available_bytes']-pool.reserve)//(256*2**20))):
             try:queue.append(pool.pool.submit(fn,next(jobs)))
             except StopIteration:done=True
         if queue:yield pool.wait_future(queue.popleft())
 
 def step(pool,colors,values,event,reverse):
     start=time.monotonic();out={}
+    if memory_snapshot()['available_bytes']<pool.reserve:
+        CP.STOP=True;CP.REQUEST=True;raise SystemExit(75)
     if pool.partition=='source':
-        rows=list(values.items());chunk=max(1,(len(rows)+2*pool.workers-1)//(2*pool.workers))
-        jobs=(([tuple(c) for c in colors],[(tuple(tuple(v) for v in s),c) for s,c in rows[i:i+chunk]],event,reverse) for i in range(0,len(rows),chunk))
+        input_rows=list(values.items());chunk=max(1,min(int(os.environ.get('FUSION_SOURCE_BATCH_ROWS','32')),(len(input_rows)+pool.workers-1)//pool.workers))
+        jobs=(([tuple(c) for c in colors],[(tuple(tuple(v) for v in s),c) for s,c in input_rows[i:i+chunk]],event,reverse) for i in range(0,len(input_rows),chunk))
         expected=next_colors(colors,event,reverse)
         for rc,rows in evaluate(pool,source_task,jobs):
             if tuple(L(*c) for c in rc)!=expected:raise ValueError('source boundary mismatch')
