@@ -1,0 +1,88 @@
+{
+  "schema": "JonesRec-native-diagram-semantics-v1",
+  "date": "2026-10-21",
+  "scope": "All accepted typed native sources; complete TL character reconstruction, not Python execution verification.",
+  "source_correspondence": "Operation map reviewed; Python AST parsing and function presence checked. Not a mechanically proved Python-to-Lean translation.",
+  "operations": [
+    {
+      "python": "twobridge/punctured_fusion.py",
+      "function": "compile_morse",
+      "line": 77,
+      "sha256": "5090154d446eacd46eb20a86b1e68bed551e252fbb18a100632919eca32b2de6",
+      "lean": "Projection.SweepDiagram.compileMorse_correct"
+    },
+    {
+      "python": "twobridge/symbolic_fusion_runtime/generic.py",
+      "function": "serial_step",
+      "line": 131,
+      "sha256": "c35cb0b210741f218bb34a8b51a118fa1c78506a614bb305f45e542a954461f5",
+      "lean": "Producer.Syntax.serialRows / Producer.serialRows_native"
+    },
+    {
+      "python": "twobridge/symbolic_fusion_runtime/kernels.py",
+      "function": "transitions",
+      "line": 13,
+      "sha256": "c5ed757708c9b31bc02f751c401703132eeb4625c0d581184ff1b6a350c21750",
+      "lean": "Producer.Syntax.serialRows"
+    },
+    {
+      "python": "twobridge/symbolic_fusion_runtime/run.py",
+      "function": "fuse",
+      "line": 80,
+      "sha256": "ec2aa406ada2a66ef3adf73d3fe4917032b56e529bcb1a5c3b75051929a01c99",
+      "lean": "Producer.Syntax.fusionStages / Producer.Syntax.fuse"
+    },
+    {
+      "python": "twobridge/symbolic_fusion_runtime/run.py",
+      "function": "block_channel",
+      "line": 123,
+      "sha256": "ec2aa406ada2a66ef3adf73d3fe4917032b56e529bcb1a5c3b75051929a01c99",
+      "lean": "Producer.Syntax.blockChannel"
+    },
+    {
+      "python": "twobridge/symbolic_fusion_runtime/run.py",
+      "function": "fused_norm",
+      "line": 127,
+      "sha256": "ec2aa406ada2a66ef3adf73d3fe4917032b56e529bcb1a5c3b75051929a01c99",
+      "lean": "Producer.nativeScalars.norm"
+    }
+  ],
+  "lean_source": "lean/JonesRec/SkeinUV/NativeDiagramSemantics.lean",
+  "lean_sha256": "52122cd883fa8622c76c3189df6c9591e9eac6e66658b939c10c1b14aac548fc",
+  "lean_validation": {
+    "status": "passed",
+    "command": "lake env lean -j 1 -M 8192 -DmaxHeartbeats=600000 -o .lake/build/lib/lean/JonesRec/SkeinUV/NativeDiagramSemantics.olean JonesRec/SkeinUV/NativeDiagramSemantics.lean",
+    "exit_code": 0,
+    "audited_theorems": [
+      "Input.Produced.native_diagrams",
+      "Input.Produced.reconstructed_tl",
+      "Input.Produced.classes_character",
+      "Input.Produced.interpreted_tl"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "new_axioms": false,
+    "sorry": false
+  },
+  "dependencies": [
+    {
+      "path": "lean/JonesRec/SkeinUV/NativeReconstruction.lean",
+      "sha256": "1c5b5e3d1433cf2dd95f8f5c2e38d60361c25be7d21847de26938528a0e4ff44"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/NativeColumnBinding.lean",
+      "sha256": "203f8ba5933d29beb22e7fc96196ae303daf675c423c44a992fd8a401c24a71c"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/ProducerReconstruction.lean",
+      "sha256": "fc55d259ef8cd79f12e3282c20e9dd8cfc44d892a37a5cd938f64a3d84131264"
+    },
+    {
+      "path": "lean/JonesRec/SkeinUV/CharacterReconstruction.lean",
+      "sha256": "fbb2853a6677497da438db895362637c9271d939d8b924d09d59a8d00f6c950e"
+    }
+  ]
+}

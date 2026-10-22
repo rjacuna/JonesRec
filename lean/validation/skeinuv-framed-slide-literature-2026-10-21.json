@@ -1,0 +1,22 @@
+[
+  {
+    "source": "JonesRec/SkeinUV/FramedHandleSlideLiterature.lean",
+    "sha256": "3e92e973c463ef5156e275190bed11a2c84ebda7f12ac14bbb9a8b934e48abbf",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.27,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-FramedHandleSlideLiterature.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlideRowRealization.lean",
+    "sha256": "995233d9db6a7d46015295f58ca773fae0bbd5aa051d69c3e90af3faaadbb1bc",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 10.74,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideRowRealization.log"
+  }
+]

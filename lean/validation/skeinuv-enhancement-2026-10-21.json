@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-21",
+  "module": "lean/JonesRec/SkeinUV/Enhancement.lean",
+  "sha256": "d85de6a06b82a2c37d60b1e62271fc1b56ac1e46309fda6fd5cab11be25beda9",
+  "command": "lake env lean -j 1 -M 8192 -o .lake/build/lib/lean/JonesRec/SkeinUV/Enhancement.olean JonesRec/SkeinUV/Enhancement.lean",
+  "cwd": "lean",
+  "exit_code": 0,
+  "axiom_audit": [
+    "'JonesRec.SkeinUV.Enhancement.Step.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'JonesRec.SkeinUV.Enhancement.Trace.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'JonesRec.SkeinUV.Enhancement.family_preserves' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "scope": "Finite typed native TL enhancement sequences, with accumulated R1 factors and arbitrary linear exterior contexts.",
+  "existing_local_theorems": [
+    "TLCat.X_cup_kink",
+    "TLCat.X_mul_X_inv",
+    "TLCat.Xab_YB"
+  ],
+  "new_axioms": [],
+  "remaining_source_binding": [
+    "Initial compile_diagram simplification and subsequent graph rewrites to typed local replacements",
+    "Graph evaluator crossing-order invariance"
+  ],
+  "trusted_input": "The supplied b(p,q) geometry and geometric identifications of insertions."
+}

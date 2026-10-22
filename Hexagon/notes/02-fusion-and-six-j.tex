@@ -1,0 +1,121 @@
+\section{Projectors, fusion, and the six-j coefficients}\label{sec:fusion}
+
+Work first over $F=\QQ(t)$. Write
+\[
+ [r]=\frac{t^{2r}-t^{-2r}}{t^2-t^{-2}},\qquad
+ \Delta_r=(-1)^r[r+1],\qquad [r]!=\prod_{i=1}^r[i].
+\]
+The same formulas specialize to a field whenever the denominators used in
+the calculation are nonzero. The diagram-category isomorphism of
+\S\ref{sec:tl} holds more generally; the denominators below belong to the
+additional fusion decomposition.
+
+\subsection{Jones--Wenzl projectors}
+The projector $f_n\in\TL_n$ has identity coefficient $1$ and satisfies
+$e_i f_n=f_n e_i=0$ for $1\le i<n$. Put $f_0=f_1=1$, and write $F_n=f_n\otimes1$.
+For $n\ge1$ the recursion is
+\[
+ f_{n+1}=F_n-\frac{\Delta_{n-1}}{\Delta_n}F_ne_nF_n.
+\]
+\begin{proposition}
+Where this recursion is defined, $f_n^2=f_n$, $f_n$ kills every turnback,
+and its closure has value $\Delta_n$.
+\end{proposition}
+\begin{pf}
+Assume the assertions for $f_n$. The sandwich $F_ne_nF_n$ has square
+$\Delta_n/\Delta_{n-1}$ times itself, by closing the innermost pair and
+using the induction hypothesis. Expansion of the displayed recursion proves
+idempotence and the final turnback identity. Earlier turnbacks are killed
+by $F_n$. Closing the recursion gives
+$\tr(f_{n+1})=\delta\Delta_n-\Delta_{n-1}=\Delta_{n+1}$.
+The identity coefficient remains $1$, which also gives uniqueness by
+subtracting two possible projectors and reducing their nonidentity words.
+\end{pf}
+
+A color $n$ means $n$ parallel strands carrying $f_n$. This color is one
+less than the representation dimension $N=n+1$.
+
+\subsection{Vertices and completeness of fusion}
+A triple $(a,b,c)$ is admissible when its sum is even and each entry is
+at most the sum of the other two. Set
+\[
+ u=(a+b-c)/2,\quad v=(a+c-b)/2,\quad w=(b+c-a)/2.
+\]
+The trivalent vertex joins the three projectors with $u,v,w$ groups of
+parallel arcs. Its theta closure is
+\[
+ \theta(a,b,c)=(-1)^{u+v+w}
+ \frac{[u+v+w+1]![u]![v]![w]!}
+ {[u+v]![u+w]![v+w]!}.
+\]
+If $V_c:c\to a\otimes b$ denotes the vertex and $V_c^*$ its reflection,
+the bubble identity reads
+\[
+ V_c^*V_c=\frac{\theta(a,b,c)}{\Delta_c}f_c.
+\]
+Different admissible colors are orthogonal: joining unequal projectors
+forces a turnback. Hence the summands
+$(\Delta_c/\theta(a,b,c))V_cV_c^*$ are mutually orthogonal idempotents.
+Their sum is $f_a\otimes f_b$. One can prove this last identity by induction
+using the projector recursion; it is the completeness of fusion
+\cite{KL,MV}. The channels are exactly
+\[
+ c=|a-b|,|a-b|+2,\ldots,a+b.
+\]
+There are $\min(a,b)+1$ of them. This exact range is used in the algorithm.
+
+\subsection{Six-j coefficients as a change of basis}
+Fix four boundary colors. Combining three of them with an internal color
+$i$ gives the tree $((a b)_i c)_d$; combining them with internal color $j$
+gives $(a(b c)_j)_d$. Fusion completeness makes both admissible families
+bases of the same morphism space. Define $F^{abc}_d[i,j]$ by
+\[
+ |((a b)_i c)_d\rangle
+   =\sum_jF^{abc}_d[i,j]\,|(a(b c)_j)_d\rangle.
+\]
+The name six-j refers to $a,b,c,d,i,j$. Pairing with the reflected target
+tree and dividing by its nonzero norm computes this coefficient. In the
+Kauffman--Lins normalization used here it is a tetrahedron evaluation times
+a loop factor divided by two theta factors. The six edge labels of the
+tetrahedron must follow the chosen vertex convention.
+
+The tetrahedron is a finite Racah sum. If $s_1,\ldots,s_4$ are its four
+vertex half-perimeters and $r_1,r_2,r_3$ its opposite-pair half-sums, its
+summation part is
+\[
+ \sum_{z=\max s_i}^{\min r_j}
+ \frac{(-1)^z[z+1]!}
+ {\prod_{i=1}^4[z-s_i]!\prod_{j=1}^3[r_j-z]!},
+\]
+multiplied by the tetrahedron's factorial prefactor \cite{KL,MV}.
+Thus every coefficient is exact rational arithmetic in $t$.
+
+\subsection{Crossings}
+When colors $a,b$ have already fused to $c$, a positive crossing acts by
+\[
+ R^{ab}_c=(-1)^{(a+b-c)/2}
+ t^{\{c(c+2)-a(a+2)-b(b+2)\}/2}.
+\]
+The negative crossing acts by its inverse. In a different tree basis, the
+crossing matrix is obtained by changing to this basis, applying $R$, and
+changing back. Therefore the algorithm's six-j sandwich is the original
+crossing morphism, not an approximation to it. Orthogonality gives inverse
+changes of basis; associativity of the underlying diagrams gives their
+coherence. Cups, caps, bubbles, and crossings can consequently be contracted
+in any order allowed by the common boundary.
+
+\subsection{Recurrences for recoupling tables}
+The same coefficients can be computed without evaluating every Racah sum
+separately. An encircling operator is diagonal in one tree basis and
+tridiagonal in the other. Its matrix identity gives a three-term relation
+\[
+ a_iF[i-2,j]+b_iF[i,j]+c_iF[i+2,j]=\chi_jF[i,j].
+\]
+The bubble and tetrahedron identities determine the coefficients and
+initial rows. On a chart where the required $c_i$ are nonzero, induction
+therefore identifies the recursively computed table with the Racah table.
+At other specializations one uses the finite expression or another
+verified chart. Factorial and Newton expansions provide further exact
+representations of the same coefficients. These are evaluation methods
+for the existing change of basis; they do not change the represented
+morphism.

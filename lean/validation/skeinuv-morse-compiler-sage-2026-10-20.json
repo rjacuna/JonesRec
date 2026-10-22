@@ -1,0 +1,757 @@
+{
+  "status": "passed",
+  "diagram_checks": 30,
+  "event_checks": 5724,
+  "rejections": 7,
+  "checks": [
+    {
+      "file": "twobridge/data/symbolic_fusion/5_2.json",
+      "side": "U",
+      "a": 0,
+      "left_events": 13,
+      "right_events": 48,
+      "boundary": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/5_2.json",
+      "side": "U",
+      "a": 4,
+      "left_events": 13,
+      "right_events": 48,
+      "boundary": [
+        1,
+        1,
+        4,
+        1,
+        1,
+        4,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/5_2.json",
+      "side": "U",
+      "a": 9,
+      "left_events": 13,
+      "right_events": 48,
+      "boundary": [
+        1,
+        1,
+        9,
+        1,
+        1,
+        9,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/5_2.json",
+      "side": "V",
+      "a": 0,
+      "left_events": 12,
+      "right_events": 47,
+      "boundary": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/5_2.json",
+      "side": "V",
+      "a": 4,
+      "left_events": 12,
+      "right_events": 47,
+      "boundary": [
+        1,
+        1,
+        1,
+        4,
+        1,
+        4,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/5_2.json",
+      "side": "V",
+      "a": 9,
+      "left_events": 12,
+      "right_events": 47,
+      "boundary": [
+        1,
+        1,
+        1,
+        9,
+        1,
+        9,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_1.json",
+      "side": "U",
+      "a": 0,
+      "left_events": 9,
+      "right_events": 56,
+      "boundary": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_1.json",
+      "side": "U",
+      "a": 4,
+      "left_events": 9,
+      "right_events": 56,
+      "boundary": [
+        1,
+        1,
+        4,
+        1,
+        1,
+        4,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_1.json",
+      "side": "U",
+      "a": 9,
+      "left_events": 9,
+      "right_events": 56,
+      "boundary": [
+        1,
+        1,
+        9,
+        1,
+        1,
+        9,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_1.json",
+      "side": "V",
+      "a": 0,
+      "left_events": 10,
+      "right_events": 57,
+      "boundary": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_1.json",
+      "side": "V",
+      "a": 4,
+      "left_events": 10,
+      "right_events": 57,
+      "boundary": [
+        1,
+        1,
+        1,
+        4,
+        1,
+        4,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_1.json",
+      "side": "V",
+      "a": 9,
+      "left_events": 10,
+      "right_events": 57,
+      "boundary": [
+        1,
+        1,
+        1,
+        9,
+        1,
+        9,
+        1,
+        1
+      ],
+      "block": [
+        2,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_2.json",
+      "side": "U",
+      "a": 0,
+      "left_events": 23,
+      "right_events": 57,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_2.json",
+      "side": "U",
+      "a": 4,
+      "left_events": 23,
+      "right_events": 57,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_2.json",
+      "side": "U",
+      "a": 9,
+      "left_events": 23,
+      "right_events": 57,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        9,
+        1,
+        1,
+        9,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_2.json",
+      "side": "V",
+      "a": 0,
+      "left_events": 22,
+      "right_events": 56,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_2.json",
+      "side": "V",
+      "a": 4,
+      "left_events": 22,
+      "right_events": 56,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_2.json",
+      "side": "V",
+      "a": 9,
+      "left_events": 22,
+      "right_events": 56,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        9,
+        1,
+        9,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "U",
+      "a": 0,
+      "left_events": 60,
+      "right_events": 175,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "U",
+      "a": 4,
+      "left_events": 60,
+      "right_events": 175,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "U",
+      "a": 9,
+      "left_events": 60,
+      "right_events": 175,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        9,
+        1,
+        1,
+        9,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "V",
+      "a": 0,
+      "left_events": 61,
+      "right_events": 176,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "V",
+      "a": 4,
+      "left_events": 61,
+      "right_events": 176,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        1,
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "V",
+      "a": 9,
+      "left_events": 61,
+      "right_events": 176,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        9,
+        1,
+        9,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        4
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "left",
+      "a": 0,
+      "left_events": 18,
+      "right_events": 75,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        2
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "left",
+      "a": 4,
+      "left_events": 18,
+      "right_events": 75,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        2
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "left",
+      "a": 9,
+      "left_events": 18,
+      "right_events": 75,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        9,
+        9,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        2
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "right",
+      "a": 0,
+      "left_events": 18,
+      "right_events": 84,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        2
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "right",
+      "a": 4,
+      "left_events": 18,
+      "right_events": 84,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        2
+      ]
+    },
+    {
+      "file": "twobridge/data/symbolic_fusion/6_3.json",
+      "side": "right",
+      "a": 9,
+      "left_events": 18,
+      "right_events": 84,
+      "boundary": [
+        1,
+        1,
+        1,
+        1,
+        9,
+        9,
+        1,
+        1,
+        1,
+        1
+      ],
+      "block": [
+        4,
+        2
+      ]
+    }
+  ],
+  "sources": {
+    "twobridge/symbolic_fusion_runtime/generic.py": "e20a4e2495a0e2407d8ad69363c08bc76f5e16bc520fbb0d7e67d66f7f94c803",
+    "twobridge/symbolic_fusion_runtime/kernels.py": "c5ed757708c9b31bc02f751c401703132eeb4625c0d581184ff1b6a350c21750",
+    "twobridge/punctured_fusion.py": "6a40cec6892f83270523d3fc5b967b59861312526c74633dd5b1595d49fae15c",
+    "lean/gen/test_skeinuv_morse_compiler.py": "49b7fd10f39a2b89eac8ff4dd02fa677ce93e00b3cd52549fe9c685f2ae97d5a",
+    "twobridge/data/symbolic_fusion/5_2.json": "82dc7ca5790087d9b6a3a40304bb9a801ce146e277ef14039c1b4224a3b2cfde",
+    "twobridge/data/symbolic_fusion/6_1.json": "4ec4d479c6f20f0e2de78b2c4c1d2cafb76d2be2580168b7451d7afe6c670fa2",
+    "twobridge/data/symbolic_fusion/6_2.json": "71e62aee66cae8d2c5d6c01f8f54ad89d8ad3fee67d7300844df36f70cce7491",
+    "twobridge/data/symbolic_fusion/6_3.json": "329fcabdbbc8d5091a7f2e60f125c6cb2a37ed1a0bb0002f107cba6b6f89c765"
+  },
+  "scope": "Exact catalog event-boundary and native-operation reversal correspondence. Does not prove rational-curve isotopy, sparse TL coefficient correctness, or marked enhancement moves."
+}

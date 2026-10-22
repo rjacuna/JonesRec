@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-21T02:43:57.537135+00:00",
+  "scope": "Scoped literature assumptions and their derived reconstruction/attachment results; existing certified Jones normalization, arbitrary extra framing. Not a proof of Python execution or completion of sparse-to-network assembly.",
+  "checks": [
+    {
+      "module": "LiteratureInputs",
+      "sha256": "312e14d87f4245d76c49af761c82b59028e1994003c155547503a5da70e98dd1",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=300000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/LiteratureInputs.olean",
+        "JonesRec/SkeinUV/LiteratureInputs.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.LiteratureInputs.checked_polygon_regular' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.planarRegularNeighborhoods]\n'JonesRec.SkeinUV.LiteratureInputs.checked_boundary_transport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.jordanNesting,\n JonesRec.SkeinUV.LiteratureInputs.planarRegularNeighborhoods]\n'JonesRec.SkeinUV.LiteratureInputs.diagram_to_morse_relative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.relativeTangleNormalForm]\n'JonesRec.SkeinUV.LiteratureInputs.FramedAttachment.exterior_slide' depends on axioms: [propext, Quot.sound]\n'JonesRec.SkeinUV.LiteratureInputs.checked_polygon_marked' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.planarRegularNeighborhoods]\n'JonesRec.SkeinUV.LiteratureInputs.peripheral_source_relative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.relativeIsotopyExtension]\n"
+    },
+    {
+      "module": "SkeinInterpretationLiterature",
+      "sha256": "6f4e237e934a4db813900e45c6a71bda38628a69a6415bb6e1ae62f314249ae3",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=300000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/SkeinInterpretationLiterature.olean",
+        "JonesRec/SkeinUV/SkeinInterpretationLiterature.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.LiteratureInputs.FramedBracket.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.LiteratureInputs.FramedBracket.slides' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.LiteratureInputs.FramedBracket.produced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "JonesConvention",
+      "sha256": "1fd6ac9ac00027f8bb0acc2fa0cc956a5672355bf2b035011afe8a1d20550ae3",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=300000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/JonesConvention.olean",
+        "JonesRec/SkeinUV/JonesConvention.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.JonesConvention.engine_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.JonesConvention.engine_framed' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}

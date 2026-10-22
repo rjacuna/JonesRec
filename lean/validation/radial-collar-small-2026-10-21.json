@@ -1,0 +1,155 @@
+{
+  "sources": {
+    "twobridge/peripheral_collar.py": "2b347b2098dabac61643c25c6edd4856ed6d741919f009bfae5d0fb050739c1f",
+    "twobridge/le_geometry.py": "6fc00abf016a0d1aa4b5a72ba80560ce7e6ffe8968118c6d36e3d873b20541d2",
+    "twobridge/geometry_certificate.py": "305ec5bbd6754560457822fe7de58d59cccfaaec93fd443dc6243af928152e56"
+  },
+  "cases": [
+    {
+      "schema": "jonesrec.radial-collar.v1",
+      "source_sha256": "f50aac2eeb69937e749aaf243a4f785037dbfc2d3075246bcd5f1e3a32c7d7ca",
+      "boundary_sha256": "ce14c11b45205830245236e24aac13514d54d0bcf645e63589927698d944a49d",
+      "center": [
+        "3",
+        "1",
+        "1/2"
+      ],
+      "epsilon": "1/1000",
+      "maximum_L1_displacement": "31/10000",
+      "vertices": 24,
+      "local_corner_checks": 24,
+      "coplanar_opposite_side_corners": 0,
+      "exact_nonadjacent_distance_checks": 0,
+      "box_separated_pairs": 197,
+      "separating_axis_certificates": 61,
+      "dyadic_width_reductions": 0,
+      "coordinate_grid_denominator": "220",
+      "whole_radial_annulus_embedded": true,
+      "independent_radial_depths_checked": true,
+      "formal_Lean_certificate": false,
+      "framing_convention_identified": false,
+      "meridional_patch": {
+        "square_radius": "1/500",
+        "bottom": "1/2000",
+        "top": "1999/2000",
+        "other_radial_faces_excluded": 23,
+        "isolated_open_height_prism": true
+      },
+      "presentation": [
+        3,
+        1
+      ],
+      "same_as_legacy_shrink": true
+    },
+    {
+      "schema": "jonesrec.radial-collar.v1",
+      "source_sha256": "1412fa298f92e712511fb9b5d464b0d7edc6508009dcfa3e2d3d3436ab6c4e50",
+      "boundary_sha256": "b9b44e29f5066f427ebb683286db7d387fda379a7b984ee2b8d6b2ed6e13c10a",
+      "center": [
+        "3",
+        "1",
+        "1/2"
+      ],
+      "epsilon": "1/1000",
+      "maximum_L1_displacement": "9/2800",
+      "vertices": 36,
+      "local_corner_checks": 36,
+      "coplanar_opposite_side_corners": 0,
+      "exact_nonadjacent_distance_checks": 0,
+      "box_separated_pairs": 447,
+      "separating_axis_certificates": 161,
+      "dyadic_width_reductions": 0,
+      "coordinate_grid_denominator": "210",
+      "whole_radial_annulus_embedded": true,
+      "independent_radial_depths_checked": true,
+      "formal_Lean_certificate": false,
+      "framing_convention_identified": false,
+      "meridional_patch": {
+        "square_radius": "1/500",
+        "bottom": "1/2000",
+        "top": "1999/2000",
+        "other_radial_faces_excluded": 35,
+        "isolated_open_height_prism": true
+      },
+      "presentation": [
+        5,
+        3
+      ],
+      "same_as_legacy_shrink": true
+    },
+    {
+      "schema": "jonesrec.radial-collar.v1",
+      "source_sha256": "89de7ba5a34811375ad368fa46aa1319f9ab4e7560e397d78b605b6c1a68400a",
+      "boundary_sha256": "ee3a49d04a19e782609c5d9fd60a6030b7b8bab849d2fa996f496a8d4a5f02e1",
+      "center": [
+        "3",
+        "1",
+        "1/2"
+      ],
+      "epsilon": "1/1000",
+      "maximum_L1_displacement": "223/66000",
+      "vertices": 108,
+      "local_corner_checks": 108,
+      "coplanar_opposite_side_corners": 0,
+      "exact_nonadjacent_distance_checks": 0,
+      "box_separated_pairs": 4071,
+      "separating_axis_certificates": 1647,
+      "dyadic_width_reductions": 0,
+      "coordinate_grid_denominator": "17094",
+      "whole_radial_annulus_embedded": true,
+      "independent_radial_depths_checked": true,
+      "formal_Lean_certificate": false,
+      "framing_convention_identified": false,
+      "meridional_patch": {
+        "square_radius": "1/500",
+        "bottom": "1/2000",
+        "top": "1999/2000",
+        "other_radial_faces_excluded": 107,
+        "isolated_open_height_prism": true
+      },
+      "presentation": [
+        13,
+        5
+      ],
+      "same_as_legacy_shrink": true
+    },
+    {
+      "schema": "jonesrec.radial-collar.v1",
+      "source_sha256": "d2b1099854b97387806ae1446aec3664eafb20d2924a00831061eb54a3cb5967",
+      "boundary_sha256": "243bd5fd3d64aa1fc08c4444e9e7830cb2c09d66cb145551dca4ec34338451fd",
+      "center": [
+        "3",
+        "1",
+        "1/2"
+      ],
+      "epsilon": "1/1000",
+      "maximum_L1_displacement": "213/62000",
+      "vertices": 200,
+      "local_corner_checks": 200,
+      "coplanar_opposite_side_corners": 0,
+      "exact_nonadjacent_distance_checks": 0,
+      "box_separated_pairs": 13818,
+      "separating_axis_certificates": 5957,
+      "dyadic_width_reductions": 0,
+      "coordinate_grid_denominator": "58156",
+      "whole_radial_annulus_embedded": true,
+      "independent_radial_depths_checked": true,
+      "formal_Lean_certificate": false,
+      "framing_convention_identified": false,
+      "meridional_patch": {
+        "square_radius": "1/500",
+        "bottom": "1/2000",
+        "top": "1999/2000",
+        "other_radial_faces_excluded": 199,
+        "isolated_open_height_prism": true
+      },
+      "presentation": [
+        27,
+        17
+      ],
+      "same_as_legacy_shrink": true
+    }
+  ],
+  "elapsed_seconds": 0.09824099997058511,
+  "scope": "complete radial annulus and isolated meridional patch; not linking/framing or Lean certificate instantiation"
+}

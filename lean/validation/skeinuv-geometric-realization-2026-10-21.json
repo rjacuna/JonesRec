@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "Constructed and uniquely characterized the basis-link realization and reduced source identification to the existing geometric relation space. Actual source-identification membership is not proved.",
+  "source": "lean/JonesRec/SkeinUV/GeometricRealization.lean",
+  "sha256": "8d8173b7fc3290dc79f194b12aec1b46dc562100e2def22bc39f85fb0038b017",
+  "command": "lake env lean -j 1 -M 8192 -DmaxHeartbeats=600000 -o .lake/build/lib/lean/JonesRec/SkeinUV/GeometricRealization.olean JonesRec/SkeinUV/GeometricRealization.lean",
+  "exit_code": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audited": [
+    "realize_X_pow",
+    "realize_unique",
+    "realize_relation_combination",
+    "realize_eq_class_iff",
+    "Geometry.Attachment.leftSource_iff",
+    "Geometry.Attachment.rightSource_iff"
+  ],
+  "new_axioms": false
+}

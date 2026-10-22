@@ -1,8 +1,8 @@
 {
   "date": "2026-10-20",
-  "time": 1792486706.79289,
+  "time": 1792494946.660753,
   "source": "twobridge/symbolic_fusion_runtime/generic.py",
-  "sha256": "d0bc7f34d7ac3e4bf908ae5961790506c7f505f904fc3027414dff047eaed87d",
+  "sha256": "f256316030a3ec6a8deeb6d8ad61f7065795ac124a2048d9f1d7dac2a140a0e1",
   "checks": [
     "constant_factorial_0",
     "constant_factorial_1",

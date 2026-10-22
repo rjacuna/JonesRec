@@ -1,0 +1,31 @@
+{
+  "scope": "Polygon-to-marked-word and accepted native source evaluation; not the complete slide/peripheral attachment binding.",
+  "records": [
+    {
+      "source": "JonesRec/SkeinUV/GeometricSource.lean",
+      "sha256": "ab685869d0aa514cc5e7baabc490f6d9f498e5db1d8e444c1b7823ad94f655d9",
+      "source_changed": false,
+      "exit_code": 0,
+      "rejected_trust": false,
+      "unexpected_axioms": [],
+      "adopted_literature_axioms": [
+        "JonesRec.SkeinUV.LiteratureInputs.relativeTangleNormalForm"
+      ],
+      "seconds": 3.58,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/GeometricSource.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/PolygonSource.lean",
+      "sha256": "7dd64bf9b0172a3c8c2f8480b6b72cdae0f2d0a6f68e80716f8e48b2ac9096a5",
+      "source_changed": false,
+      "exit_code": 0,
+      "rejected_trust": false,
+      "unexpected_axioms": [],
+      "adopted_literature_axioms": [
+        "JonesRec.SkeinUV.LiteratureInputs.relativeTangleNormalForm"
+      ],
+      "seconds": 3.18,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/PolygonSource.log"
+    }
+  ]
+}

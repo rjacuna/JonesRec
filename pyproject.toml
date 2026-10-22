@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jonesrec"
+version = "0.1.0"
+description = "Notebook interface to JonesRec's exact knot and operator certifiers"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+diagrams = ["GridPythonModule==0.1.2", "reportlab>=4"]
+
+[tool.setuptools]
+packages = ["jonesrec"]

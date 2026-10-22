@@ -1,0 +1,1217 @@
+{
+  "status": "passed",
+  "exact_dictionary_cases": 227,
+  "zero_and_cancellation_cases": 5,
+  "chebyshev_cases": 15,
+  "rejection_cases": 9,
+  "oracle": "Exact equality in QQ(A,u,v) after direct character substitution; independent of dictionary partition and Chebyshev recurrence.",
+  "cases": [
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 0,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 0,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 0,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 1,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 1,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 1,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 2,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 2,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 2,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 3,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 3,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 3,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 4,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 4,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 4,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 5,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 5,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 5,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 6,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 6,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 0,
+      "j": 6,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 0,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 0,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 0,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 1,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 1,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 1,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 2,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 2,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 2,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 3,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 3,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 3,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 4,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 4,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 4,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 5,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 5,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 5,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 6,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 6,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 1,
+      "j": 6,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 0,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 0,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 0,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 1,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 1,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 1,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 2,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 2,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 2,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 3,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 3,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 3,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 4,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 4,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 4,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 5,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 5,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 5,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 6,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 6,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 2,
+      "j": 6,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 0,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 0,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 0,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 1,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 1,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 1,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 2,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 2,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 2,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 3,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 3,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 3,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 4,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 4,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 4,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 5,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 5,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 5,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 6,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 6,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 3,
+      "j": 6,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 0,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 0,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 0,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 1,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 1,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 1,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 2,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 2,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 2,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 3,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 3,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 3,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 4,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 4,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 4,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 5,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 5,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 5,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 6,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 6,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 4,
+      "j": 6,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 0,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 0,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 0,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 1,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 1,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 1,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 2,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 2,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 2,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 3,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 3,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 3,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 4,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 4,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 4,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 5,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 5,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 5,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 6,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 6,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 5,
+      "j": 6,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 0,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 0,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 0,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 1,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 1,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 1,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 2,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 2,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 2,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 3,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 3,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 3,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 4,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 4,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 4,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 5,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 5,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 5,
+      "e": 6
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 6,
+      "e": -5
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 6,
+      "e": 0
+    },
+    {
+      "kind": "orbit",
+      "i": 6,
+      "j": 6,
+      "e": 6
+    },
+    {
+      "kind": "mixed",
+      "trial": 0
+    },
+    {
+      "kind": "mixed",
+      "trial": 1
+    },
+    {
+      "kind": "mixed",
+      "trial": 2
+    },
+    {
+      "kind": "mixed",
+      "trial": 3
+    },
+    {
+      "kind": "mixed",
+      "trial": 4
+    },
+    {
+      "kind": "mixed",
+      "trial": 5
+    },
+    {
+      "kind": "mixed",
+      "trial": 6
+    },
+    {
+      "kind": "mixed",
+      "trial": 7
+    },
+    {
+      "kind": "mixed",
+      "trial": 8
+    },
+    {
+      "kind": "mixed",
+      "trial": 9
+    },
+    {
+      "kind": "mixed",
+      "trial": 10
+    },
+    {
+      "kind": "mixed",
+      "trial": 11
+    },
+    {
+      "kind": "mixed",
+      "trial": 12
+    },
+    {
+      "kind": "mixed",
+      "trial": 13
+    },
+    {
+      "kind": "mixed",
+      "trial": 14
+    },
+    {
+      "kind": "mixed",
+      "trial": 15
+    },
+    {
+      "kind": "mixed",
+      "trial": 16
+    },
+    {
+      "kind": "mixed",
+      "trial": 17
+    },
+    {
+      "kind": "mixed",
+      "trial": 18
+    },
+    {
+      "kind": "mixed",
+      "trial": 19
+    },
+    {
+      "kind": "mixed",
+      "trial": 20
+    },
+    {
+      "kind": "mixed",
+      "trial": 21
+    },
+    {
+      "kind": "mixed",
+      "trial": 22
+    },
+    {
+      "kind": "mixed",
+      "trial": 23
+    },
+    {
+      "kind": "mixed",
+      "trial": 24
+    },
+    {
+      "kind": "mixed",
+      "trial": 25
+    },
+    {
+      "kind": "mixed",
+      "trial": 26
+    },
+    {
+      "kind": "mixed",
+      "trial": 27
+    },
+    {
+      "kind": "mixed",
+      "trial": 28
+    },
+    {
+      "kind": "mixed",
+      "trial": 29
+    },
+    {
+      "kind": "mixed",
+      "trial": 30
+    },
+    {
+      "kind": "mixed",
+      "trial": 31
+    },
+    {
+      "kind": "mixed",
+      "trial": 32
+    },
+    {
+      "kind": "mixed",
+      "trial": 33
+    },
+    {
+      "kind": "mixed",
+      "trial": 34
+    },
+    {
+      "kind": "mixed",
+      "trial": 35
+    },
+    {
+      "kind": "mixed",
+      "trial": 36
+    },
+    {
+      "kind": "mixed",
+      "trial": 37
+    },
+    {
+      "kind": "mixed",
+      "trial": 38
+    },
+    {
+      "kind": "mixed",
+      "trial": 39
+    },
+    {
+      "kind": "mixed",
+      "trial": 40
+    },
+    {
+      "kind": "mixed",
+      "trial": 41
+    },
+    {
+      "kind": "mixed",
+      "trial": 42
+    },
+    {
+      "kind": "mixed",
+      "trial": 43
+    },
+    {
+      "kind": "mixed",
+      "trial": 44
+    },
+    {
+      "kind": "mixed",
+      "trial": 45
+    },
+    {
+      "kind": "mixed",
+      "trial": 46
+    },
+    {
+      "kind": "mixed",
+      "trial": 47
+    },
+    {
+      "kind": "mixed",
+      "trial": 48
+    },
+    {
+      "kind": "mixed",
+      "trial": 49
+    },
+    {
+      "kind": "mixed",
+      "trial": 50
+    },
+    {
+      "kind": "mixed",
+      "trial": 51
+    },
+    {
+      "kind": "mixed",
+      "trial": 52
+    },
+    {
+      "kind": "mixed",
+      "trial": 53
+    },
+    {
+      "kind": "mixed",
+      "trial": 54
+    },
+    {
+      "kind": "mixed",
+      "trial": 55
+    },
+    {
+      "kind": "mixed",
+      "trial": 56
+    },
+    {
+      "kind": "mixed",
+      "trial": 57
+    },
+    {
+      "kind": "mixed",
+      "trial": 58
+    },
+    {
+      "kind": "mixed",
+      "trial": 59
+    },
+    {
+      "kind": "mixed",
+      "trial": 60
+    },
+    {
+      "kind": "mixed",
+      "trial": 61
+    },
+    {
+      "kind": "mixed",
+      "trial": 62
+    },
+    {
+      "kind": "mixed",
+      "trial": 63
+    },
+    {
+      "kind": "mixed",
+      "trial": 64
+    },
+    {
+      "kind": "mixed",
+      "trial": 65
+    },
+    {
+      "kind": "mixed",
+      "trial": 66
+    },
+    {
+      "kind": "mixed",
+      "trial": 67
+    },
+    {
+      "kind": "mixed",
+      "trial": 68
+    },
+    {
+      "kind": "mixed",
+      "trial": 69
+    },
+    {
+      "kind": "mixed",
+      "trial": 70
+    },
+    {
+      "kind": "mixed",
+      "trial": 71
+    },
+    {
+      "kind": "mixed",
+      "trial": 72
+    },
+    {
+      "kind": "mixed",
+      "trial": 73
+    },
+    {
+      "kind": "mixed",
+      "trial": 74
+    },
+    {
+      "kind": "mixed",
+      "trial": 75
+    },
+    {
+      "kind": "mixed",
+      "trial": 76
+    },
+    {
+      "kind": "mixed",
+      "trial": 77
+    },
+    {
+      "kind": "mixed",
+      "trial": 78
+    },
+    {
+      "kind": "mixed",
+      "trial": 79
+    }
+  ],
+  "source_hashes": {
+    "twobridge/symbolic_fusion_runtime/descent.py": "19bd945a1a83776f0e7d34b10a78ffd86546cd17e6694cc3fa744981b83bd471",
+    "twobridge/symbolic_fusion_runtime/generic.py": "e20a4e2495a0e2407d8ad69363c08bc76f5e16bc520fbb0d7e67d66f7f94c803",
+    "lean/gen/test_skeinuv_dictionary_descent.py": "e9ac37fc577bf88e294a44ed6a2e5af8fd4429b1eb03c85aaa4376c856589922"
+  }
+}

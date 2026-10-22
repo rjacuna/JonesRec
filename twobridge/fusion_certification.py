@@ -12,13 +12,35 @@ from skein_store import Store,digest
 from annihilation_checks import implementation_manifest,preserve_sources
 from parallel_backend import parallel
 
-VERSION='symbolic-fusion-certification-v1.1.0'
+VERSION='symbolic-fusion-certification-v1.1.1'
 CATALOG=ROOT/'twobridge/data/symbolic_fusion'
 RUNTIME=ROOT/'twobridge/symbolic_fusion_runtime'
 
 
-def prepare(name,geometry,path):
-    """Use the saved validated presentation, or compile the peripheral geometry."""
+def runtime_design(design):
+    """Lower geometric cup annotations to the single-colored runtime syntax.
+
+    compile_morse retains a component index on cups. These designs contain
+    exactly one curve, so only component zero may be erased. Do not silently
+    reinterpret multi-component color data.
+    """
+    import copy
+    result=copy.deepcopy(design)
+    for data in result['designs'].values():
+        events=[]
+        for event in data['diagram']['instructions']:
+            if event[0]=='cup' and len(event)==3:
+                if type(event[2]) is not int or event[2]!=0:
+                    raise ValueError('symbolic fusion requires a single cup component')
+                event=event[:2]
+            events.append(event)
+        data['diagram']['instructions']=events
+    return result
+
+
+def prepared_design(name,geometry):
+    """Validate source geometry before lowering either input route to runtime syntax."""
+    witness=None
     catalog=CATALOG/(name+'.json')
     if catalog.exists():
         design=json.loads(catalog.read_text())
@@ -29,23 +51,30 @@ def prepare(name,geometry,path):
         origin={'kind':'validated-presentation','file':str(catalog.relative_to(ROOT)),
                 'sha256':hashlib.sha256(catalog.read_bytes()).hexdigest(),'construction_binding':binding}
     else:
-        from le_geometry import peripheral,as_curve
-        from slide_geometry import slide
-        from punctured_fusion import compile_morse
-        from u_support import writhe
-        p,b=geometry['presentation'];rank=(p+1)//2
-        curves={side:peripheral(p,b,slope)[0] for slope,side in enumerate(('U','V'))}
-        curves.update(zip(('left','right'),slide(p,b)))
-        designs={}
-        for side,curve in curves.items():
-            diagram=compile_morse([curve],horizontal_shear=Fraction(10),loop_slice=Fraction(1,2))
-            w=writhe(as_curve(curve))
-            designs[side]={'diagram':diagram,'framing':w-diagram['writhes'][0],'surface_writhe':w,
-                           'maximum_power':rank-1 if side in ('U','V') else 2*rank-3}
-        design={'rank':rank,'designs':designs}
+        from production_geometry import ProductionGeometry
+        p,b=geometry['presentation']
+        shared=ProductionGeometry.construct(p,b)
+        design=shared.compile_sources()
+        witness=shared.witness()
         origin={'kind':'compiled-peripheral','geometry':geometry}
+    original=digest(design)
+    design=runtime_design(design)
+    origin['runtime_lowering']={'schema':'single-component-cup-v1',
+                              'source_design_sha256':original,'runtime_design_sha256':digest(design)}
+    return design,{'knot':name,'geometry':geometry,'origin':origin},witness
+
+
+def publish_design(path,design,presentation,witness):
+    path=Path(path)
+    if witness is not None:export(path/'source_geometry.json',witness)
     export(path/'design.json',design)
-    export(path/'presentation.json',{'knot':name,'geometry':geometry,'origin':origin})
+    export(path/'presentation.json',presentation)
+
+
+def prepare(name,geometry,path):
+    """Publish a validated, runtime-ready presentation."""
+    design,presentation,witness=prepared_design(name,geometry)
+    publish_design(path,design,presentation,witness)
     return design
 
 
@@ -53,13 +82,24 @@ def construct(name,directory,geometry,workers=2,through='V',uv_backend='resident
     directory=Path(directory).resolve();directory.mkdir(parents=True,exist_ok=True)
     if workers<1:raise ValueError('workers must be positive')
     if uv_backend not in ('resident','central'):raise ValueError('unknown fusion evaluator')
-    design=prepare(name,geometry,directory)
+    design,presentation,witness=prepared_design(name,geometry)
+    from symbolic_fusion_runtime.resources import source_pin
+    sources=source_pin(RUNTIME/'optimized.py',[RUNTIME,ROOT/'twobridge',ROOT/'deployment/aws_sage'],[])
+    # Corrected inputs/code must not overwrite or restore a previous run's
+    # immutable artifacts. Identical calls retain the same resumable namespace.
+    identity=digest({'design':design,'sources':sources,'workers':workers,'backend':uv_backend})
+    directory=directory/'runs'/identity[:24]
+    directory.mkdir(parents=True,exist_ok=True)
+    publish_design(directory,design,presentation,witness)
     command=['sage','-python',str(RUNTIME/'optimized.py'),'--design',str(directory/'design.json'),
              '--out',str(directory),'--workers',str(workers),'--half-first','--through',through,'--backend',uv_backend]
     print('SYMBOLIC_FUSION_STARTED',name,directory,flush=True)
     with (directory/'run.log').open('ab') as log:
-        subprocess.run(command,check=True,stdout=log,stderr=subprocess.STDOUT,
-                       env={**os.environ,'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1'})
+        try:
+            subprocess.run(command,check=True,stdout=log,stderr=subprocess.STDOUT,
+                           env={**os.environ,'OPENBLAS_NUM_THREADS':'1','OMP_NUM_THREADS':'1'})
+        except subprocess.CalledProcessError as exc:
+            raise RuntimeError(f'Symbolic fusion failed; see {directory / "run.log"}') from exc
     result={'geometry':geometry,'dependencies':{}}
     identity=None
     for side in ('U',) if through=='U' else ('U','V'):

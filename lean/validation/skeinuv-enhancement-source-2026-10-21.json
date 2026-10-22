@@ -1,0 +1,246 @@
+{
+  "date": "2026-10-21",
+  "scope": "Source correspondence for typed local relative Reidemeister operations and framing preservation, not verification of execution.",
+  "reviewed_source": {
+    "scope": "Source-level correspondence to the typed relative Reidemeister model.\n\nThis reads and parses source; it never imports or executes the producer.\nThe input domain is an embedded marked diagram with reciprocal port edges.\nFull-module AST pins prevent unreviewed rebinding or extra mutations from\nsilently retaining this correspondence. This is not CPython verification.",
+    "input_domain": "Valid planar embedded marked diagram, with cyclic ports 0..3 and reciprocal edges carrying opposite integral winding labels. Selected simple face cycles have zero marked winding; the adopted planar Jordan theorem identifies their interiors as puncture-free disks. Initial b(p,q) identification and inserted-curve geometry are trusted inputs.",
+    "operations": [
+      {
+        "source": "graph_bracket.py:simplify",
+        "expression": "nxt==h and w==(0,0)",
+        "correspondence": "R1: an empty marked monogon"
+      },
+      {
+        "source": "graph_bracket.py:simplify",
+        "expression": "[(h,dest),tuple(others)]",
+        "correspondence": "R1 boundary reconnection"
+      },
+      {
+        "source": "graph_bracket.py:simplify",
+        "expression": "Poly.const(-1,-3 if a_loop else 3)",
+        "correspondence": "EnhancementPorts.r1_all"
+      },
+      {
+        "source": "relative_fusion.py:simplify_uncolored",
+        "expression": "metadata[h[0]]!=(1,1)",
+        "correspondence": "color-one guard"
+      },
+      {
+        "source": "relative_fusion.py:simplify_uncolored",
+        "expression": "metadata[nxt[0]]!=(1,1)",
+        "correspondence": "second color-one guard"
+      },
+      {
+        "source": "relative_fusion.py:simplify_uncolored",
+        "expression": "-3 if {h[1],dest[1]} in ({0,1},{2,3}) else 3",
+        "correspondence": "EnhancementPorts.r1_all"
+      },
+      {
+        "source": "graph_bracket.py:simplify",
+        "expression": "end==h and h[0]!=nxt[0] and add(w,w2)==(0,0) and h[1]%2==dest[1]%2",
+        "correspondence": "EnhancementPorts.r2_all"
+      },
+      {
+        "source": "relative_fusion.py:simplify_uncolored",
+        "expression": "end==h and h[0]!=nxt[0] and G.add(w,w2)==(0,0) and h[1]%2==dest[1]%2",
+        "correspondence": "EnhancementPorts.r2_all"
+      },
+      {
+        "source": "graph_bracket.py:r3_faces",
+        "expression": "cur!=h or len(face)!=3 or len({v for v,j in face})!=3 or w!=(0,0)",
+        "correspondence": "simple marked triangular face"
+      },
+      {
+        "source": "graph_bracket.py:r3_faces",
+        "expression": "sum(j%2 for v,j in heads) not in (1,2)",
+        "correspondence": "exclude cyclic over/under patterns"
+      },
+      {
+        "source": "graph_bracket.py:r3_faces",
+        "expression": "heads[1][1]%2!=0 or heads[2][1]%2!=1",
+        "correspondence": "EnhancementPorts.r3_all domain"
+      },
+      {
+        "source": "graph_bracket.py:r3",
+        "expression": "[H(C,c-1),H(C,c-2),H(A,a-1),H(A,a-2),H(B,b-1),H(B,b-2)]",
+        "correspondence": "EnhancementPorts.r3Before boundary"
+      },
+      {
+        "source": "graph_bracket.py:r3",
+        "expression": "[H(A,a),H(B,b+1),H(B,b),H(C,c+1),H(C,c),H(A,a+1)]",
+        "correspondence": "EnhancementPorts.r3After boundary"
+      },
+      {
+        "source": "graph_bracket.py:r3",
+        "expression": "[(H(A,a-1),H(B,b+2)),(H(B,b-1),H(C,c+2)),(H(C,c-1),H(A,a+2))]",
+        "correspondence": "EnhancementPorts.r3After internal edges"
+      },
+      {
+        "source": "graph_bracket.py:r3",
+        "expression": "add(add(w,pot.get(h[0],(0,0))),neg(pot.get(dest[0],(0,0))))",
+        "correspondence": "EnhancementPorts.transport_comp"
+      },
+      {
+        "source": "graph_bracket.py:reconnect",
+        "expression": "combine(total,w)",
+        "correspondence": "path-label concatenation"
+      },
+      {
+        "source": "graph_bracket.py:reconnect",
+        "expression": "(start,inverse(total))",
+        "correspondence": "reciprocal oriented boundary edge"
+      },
+      {
+        "source": "graph_bracket.py:simplify",
+        "expression": "factor*factor_loops(loops)",
+        "correspondence": "preserve detached-loop factors"
+      },
+      {
+        "source": "relative_fusion.py:simplify_uncolored",
+        "expression": "factor*G.factor_loops(loops)*Poly.const(-1,exponent)",
+        "correspondence": "R1 and detached-loop factors"
+      },
+      {
+        "source": "graph_bracket.py:level_simplify",
+        "expression": "f*ff",
+        "correspondence": "Enhancement.Trace.preserves"
+      },
+      {
+        "source": "u_laurent_engine.py:compile_diagram",
+        "expression": "F.simplify_uncolored(edges, metadata)",
+        "correspondence": "initial R1/R2 pass"
+      },
+      {
+        "source": "u_laurent_engine.py:compile_diagram",
+        "expression": "G.level_simplify(edges, iterations=r3)",
+        "correspondence": "initial R3 search and reductions"
+      },
+      {
+        "source": "u_laurent_engine.py:compile_diagram",
+        "expression": "factor*extra",
+        "correspondence": "retain initial accumulated multiplier"
+      },
+      {
+        "source": "structural_burden.py:replay_moves",
+        "expression": "face in G.r3_faces(e)",
+        "correspondence": "admissible-face replay guard"
+      },
+      {
+        "source": "structural_burden.py:replay_moves",
+        "expression": "U.encode((G.Poly(U.decode(current['factor']))*extra).d)",
+        "correspondence": "retain accumulated multiplier"
+      },
+      {
+        "source": "structural_envelope.py:children",
+        "expression": "U.encode((G.Poly(U.decode(spec['factor']))*extra).d)",
+        "correspondence": "retain accumulated multiplier"
+      },
+      {
+        "source": "enhanced_certification.py:select_plan",
+        "expression": "B.replay_moves(base,moves,selected)",
+        "correspondence": "complete selected move replay"
+      }
+    ],
+    "sha256": {
+      "graph_bracket.py": "d5bcca62bcaedd06bacc07b036dbbe4061eb8a1acf322322ee11f1d71ac9fc35",
+      "relative_fusion.py": "866534574436154d5c21dcf8b639aeedf89ff290a37ed16753afb8e925261e21",
+      "u_laurent_engine.py": "f19cd70a9b657ccb4736a1d0504cab6fccb52e889936bff837976e675d4d4699",
+      "structural_burden.py": "04960871a57f21dd303e8dd49e8247f2d0cb775ad486af6379f9235a426a10c1",
+      "structural_envelope.py": "c3889608d4a1c4443828913b84798f57fbace0c1b15580f8f92c7f226c2a7df2",
+      "enhanced_certification.py": "0c79c045a3b95d7afe6c4573a9c328401e9ee0609d09b30fdfcd34279427e7e2",
+      "skein2disk.py": "34b548f35c25aa915af28a228bf02454deece49852b6ef652c16dabf2b1f4c3f"
+    },
+    "contract": {
+      "schema": "relative-reidemeister-source-v1",
+      "input_domain": "Valid planar embedded marked diagram, with cyclic ports 0..3 and reciprocal edges carrying opposite integral winding labels. Selected simple face cycles have zero marked winding; the adopted planar Jordan theorem identifies their interiors as puncture-free disks. Initial b(p,q) identification and inserted-curve geometry are trusted inputs.",
+      "types": {
+        "Port": "vertex: Nat x local: Fin 4",
+        "Winding": "Int x Int",
+        "Edge": "Port -> Port x Winding, reciprocal",
+        "Factor": "Z[A,A^-1,x,xprime,y]",
+        "R1": "empty monogon; color one; 2 external ports",
+        "R2": "empty bigon; 2 distinct color-one vertices; opposite crossing types; 4 external ports",
+        "R3": "empty triangle; 3 distinct vertices; noncyclic height order; 6 external ports"
+      },
+      "module_ast_sha256": {
+        "graph_bracket.py": "8f9d2e4787153ebe04d8ed6d0e0b9fdd8b0b8ba6e59c8c3b7737318278f5cd11",
+        "relative_fusion.py": "b41d3af6d6248fa91b4e6b99c06496cf66b3be832a4a109f6ffda7e94bca88b7",
+        "u_laurent_engine.py": "c290501056944c17fdbdbf246dd953bef4cb9ed6e83a9fa4cac508957f5b9511",
+        "structural_burden.py": "7fb7da17c24fff3b89e0ace7a9f07521992b80cc37207c9e93dad6dd017f12f2",
+        "structural_envelope.py": "5cddb8c98cd0d32cd2d0ebf41eb57d30d77fc6a1e73c1445b4449b6e6350be87",
+        "enhanced_certification.py": "c8a554820ada9de20c0bef6968af57714b2bd9071a68fb75d6aeefa2c068c4e0",
+        "skein2disk.py": "04dd35f5ecc8e34cf6e0631c0ad7cdf82cc747abf135bdfecdce3f01ef292698"
+      }
+    }
+  },
+  "proof_sha256": {
+    "lean/JonesRec/SkeinUV/Enhancement.lean": "d85de6a06b82a2c37d60b1e62271fc1b56ac1e46309fda6fd5cab11be25beda9",
+    "lean/JonesRec/SkeinUV/EnhancementPorts.lean": "c943eecfc23fa7afb28434525c6660ac105b5fffcc618a18bdcdaf49126de6f7",
+    "lean/gen/check_enhancement_correspondence.py": "3030c33d1d6070da2b7cbdfdca192b47be604596f41064eb82f19c4d2e2167ef",
+    "lean/gen/enhancement_source_contract.json": "300931d989ed132a2c9aec00264fdce262327ae1aa5edbf41ea2e872b763426e",
+    "lean/gen/test_enhancement_correspondence.py": "abae94a1c9de3366b73ee5b16d3690d2d0a2f2dc796fb2258e01a71d3b5fb18c",
+    "lean/ENHANCEMENT_CORRESPONDENCE.md": "c088e554458d7241a4ff9930cfd11c2f18e8ecac2672266f47c1e2f3b57dfb95"
+  },
+  "local_configurations": {
+    "R1": 4,
+    "R2": 8,
+    "R3": 16,
+    "typed_open_graphs": 53,
+    "complete_smoothing_matchings": 305
+  },
+  "kernel": {
+    "cwd": "lean",
+    "command": "lake env lean -j 1 -M 8192 -o .lake/build/lib/lean/JonesRec/SkeinUV/EnhancementPorts.olean JonesRec/SkeinUV/EnhancementPorts.lean",
+    "exit_code": 0,
+    "axiom_audit": [
+      "'JonesRec.SkeinUV.EnhancementPorts.r1_all' depends on axioms: [propext, Quot.sound]",
+      "'JonesRec.SkeinUV.EnhancementPorts.r2_all' depends on axioms: [propext, Quot.sound]",
+      "'JonesRec.SkeinUV.EnhancementPorts.r3_all' depends on axioms: [propext, Quot.sound]",
+      "'JonesRec.SkeinUV.EnhancementPorts.equal_sound' depends on axioms: [propext, Quot.sound]",
+      "'JonesRec.SkeinUV.EnhancementPorts.all_wellTyped' depends on axioms: [propext]",
+      "'JonesRec.SkeinUV.EnhancementPorts.transport_path' depends on axioms: [propext]",
+      "'JonesRec.SkeinUV.EnhancementPorts.exterior_equal' depends on axioms: [propext, Quot.sound]",
+      "'JonesRec.SkeinUV.EnhancementPorts.all_smoothings_typed' depends on axioms: [propext, Quot.sound]"
+    ]
+  },
+  "source_contract": {
+    "command": "python3 lean/gen/check_enhancement_correspondence.py",
+    "exit_code": 0,
+    "operations": 27
+  },
+  "mutations": {
+    "command": "python3 -m unittest discover -s lean/gen -p test_enhancement_correspondence.py -v",
+    "exit_code": 0,
+    "tests": 14,
+    "log": [
+      "test_current_source (test_enhancement_correspondence.EnhancementCorrespondence.test_current_source) ... ok",
+      "test_global_rebinding_rejected (test_enhancement_correspondence.EnhancementCorrespondence.test_global_rebinding_rejected) ... ok",
+      "test_initial_color_guard_removed (test_enhancement_correspondence.EnhancementCorrespondence.test_initial_color_guard_removed) ... ok",
+      "test_initial_factor_overwritten (test_enhancement_correspondence.EnhancementCorrespondence.test_initial_factor_overwritten) ... ok",
+      "test_initial_wrong_sign (test_enhancement_correspondence.EnhancementCorrespondence.test_initial_wrong_sign) ... ok",
+      "test_potential_wrong_sign (test_enhancement_correspondence.EnhancementCorrespondence.test_potential_wrong_sign) ... ok",
+      "test_r1_double_loop (test_enhancement_correspondence.EnhancementCorrespondence.test_r1_double_loop) ... ok",
+      "test_r1_wrong_sign (test_enhancement_correspondence.EnhancementCorrespondence.test_r1_wrong_sign) ... ok",
+      "test_r2_parity_removed (test_enhancement_correspondence.EnhancementCorrespondence.test_r2_parity_removed) ... ok",
+      "test_r3_boundary_port_changed (test_enhancement_correspondence.EnhancementCorrespondence.test_r3_boundary_port_changed) ... ok",
+      "test_r3_marked_guard_removed (test_enhancement_correspondence.EnhancementCorrespondence.test_r3_marked_guard_removed) ... ok",
+      "test_reconnect_wrong_orientation (test_enhancement_correspondence.EnhancementCorrespondence.test_reconnect_wrong_orientation) ... ok",
+      "test_replay_guard_removed (test_enhancement_correspondence.EnhancementCorrespondence.test_replay_guard_removed) ... ok",
+      "test_search_factor_overwritten (test_enhancement_correspondence.EnhancementCorrespondence.test_search_factor_overwritten) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 14 tests in 0.262s",
+      "",
+      "OK"
+    ]
+  },
+  "framing": "R1: -A^(-3) or -A^3 with monogon removed exactly once; R2/R3: unchanged; accumulated factor multiplied at every stage.",
+  "marking": "Int x Int path labels, inverse on reverse edges, telescoping potentials preserve closed-path winding.",
+  "trusted_input": "Embedded marked source diagram and chosen geometric insertions; standard geometric interpretation of local Reidemeister identities.",
+  "excluded": [
+    "CPython/Sage execution",
+    "Persistence and checkpoint replay correctness",
+    "Termination or optimality of the enhancement search",
+    "Graph evaluation order independence"
+  ]
+}

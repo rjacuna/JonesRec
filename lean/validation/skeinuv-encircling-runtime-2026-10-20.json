@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-20",
+  "status": "passed",
+  "tests": 33,
+  "command": "sage -python -m unittest test_runtime test_weight_batches test_resident",
+  "directory": "twobridge/symbolic_fusion_runtime",
+  "change": "Select a singleton block channel from colors[p]; use the established p+n-3 internal slot for larger blocks in serial, batched and resident weights. Reject empty blocks.",
+  "regressions": [
+    "singleton and larger-block channel lookup",
+    "singleton worker accumulation",
+    "existing serial, event kernel, checkpoint and resident recovery tests"
+  ],
+  "source_hashes": {
+    "twobridge/symbolic_fusion_runtime/run.py": "ec2aa406ada2a66ef3adf73d3fe4917032b56e529bcb1a5c3b75051929a01c99",
+    "twobridge/symbolic_fusion_runtime/weight_batches.py": "963ccaa37eaa3e4662e684a9d71f1052de704990703030a6755281876a1eb8c8",
+    "twobridge/symbolic_fusion_runtime/resident.py": "dc0e0390fa29204bcd22f784818ef2eee90177f7a73123219755d0f58c836d75",
+    "twobridge/symbolic_fusion_runtime/test_runtime.py": "72652e5eacf22cc03c0ae49df7ebcf58d87094fa169ce87c012e3bba097aa90e",
+    "twobridge/symbolic_fusion_runtime/test_weight_batches.py": "49ed65c639f84df2329761bc90ecdb5d8e27b1a0a2388e197cf77d942d4abb87",
+    "twobridge/symbolic_fusion_runtime/test_resident.py": "58b8b2a5fb209ca0da9ffbda41ae973c766413e7c3a599ee2942ae837fe86c92"
+  }
+}

@@ -69,7 +69,8 @@ def children(spec):
     for face in G.r3_faces(U.edges_of(spec)):
         ee=G.r3(U.edges_of(spec),face);ee,extra,counts=G.simplify(ee)
         vertices=sorted({v for v,h in ee});ren={v:i for i,v in enumerate(vertices)}
-        child=copy.deepcopy(spec);child.update(edges=B.encoded(B.normalize(ee)),factor=U.encode((G.Poly(U.decode(spec['factor']))*extra).d),order=[ren[v] for v in spec['order'] if v in ren],contracted_crossings=len(vertices))
+        normalized=B.normalize(ee)
+        child=copy.deepcopy(spec);child.update(edges=B.encoded(normalized),factor=U.encode((G.Poly(U.decode(spec['factor']))*extra).d),order=[ren[v] for v in spec['order'] if v in ren],contracted_crossings=len(vertices),**G.component_data(normalized))
         move={'face':[list(h) for h in face],'R1_R2_counts':counts,'extra_factor':U.encode(extra.d),'result_edges_sha256':digest(child['edges']),'result_order':child['order']}
         yield child,move
 

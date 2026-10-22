@@ -1,22 +1,22 @@
 {
   "schema": "JonesRec-implementation-correspondence-v1",
-  "date": "2026-10-20",
+  "date": "2026-10-21",
   "repository_head": "15053254561c3b4a6eda3115f4d0f6579a4dfddc",
   "source_policy": "Hashes bind current working files, including uncommitted changes; not the historical AWS snapshot.",
   "lean_toolchain": "leanprover/lean4:v4.32.2",
   "mathlib_requirement": "v4.32.2",
-  "build_status": "36 targeted modules pass, no nonstandard axioms, 2048 MiB/one thread. 28 additional exact Sage descent/recoupling checks pass.",
+  "build_status": "255-module transitive SkeinUV graph: 33 dependency-affected modules freshly compiled; 222 unchanged source/dependency records reused from the previous audited graph. Complete accepted affine-to-native producer correspondence.",
   "notation": {
     "E": "forward shift",
     "Q": "multiplication by q^index",
     "relation": "E Q = q Q E",
     "runtime_conversion": "q=t^-4, s=Q"
   },
-  "assurance": "Partial M1-M5 algebraic bridges. Local marked Reidemeister rewrites, full production TL semantics, and end-to-end U/V-to-A correctness remain incomplete.",
+  "assurance": "The accepted source-pinned Lean producer has complete affine-to-native scalar, channel, support, serial, fusion, final pairing, and serialized-column correspondence. All four public source jobs and the published matrix assembly are bound. Python reader/interpreter execution and enhanced/peripheral input identification remain separate.",
   "entries": [
     {
       "source": "twobridge/symbolic_fusion_runtime/generic.py",
-      "sha256": "d0bc7f34d7ac3e4bf908ae5961790506c7f505f904fc3027414dff047eaed87d",
+      "sha256": "c35cb0b210741f218bb34a8b51a118fa1c78506a614bb305f45e542a954461f5",
       "functions": [
         "qi",
         "admissible",
@@ -40,11 +40,151 @@
         {
           "path": "lean/JonesRec/TL/Fusion.lean",
           "sha256": "0ca8fafcb9503214b535ae3eb578cdaaec3d602e31623799a8576c4bd7838592"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/AffineRat.lean",
+          "sha256": "3841c2591529f305a58dc77714ea6f9bccac01003ee2e8f26a76a6246cda1100"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/AffineNorm.lean",
+          "sha256": "d666f129ad2b18d1eef6ca773520febcc1a720eaeca82208fb5d37061692f0df"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/AffineRacah.lean",
+          "sha256": "72f742939bd3d1ba57fc87f9b0b3520d65023c28616be9a2c5ddba68f830ef2a"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/AffineRacahGuards.lean",
+          "sha256": "9ad5d24f0f190764d3c31a0af0d0218f75c9d648d95e8d87e682624cea0db69a"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/AffineRacahNative.lean",
+          "sha256": "4fdeedccdf17883a66de94619515357e172c2dc7da563c5606d57913a7967a7f"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/AffineRacahExamples.lean",
+          "sha256": "7317b122e025c751e9942264dd96bf9fffefecf6b5a861d0d8caa75fa0733d1f"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialRecoupling.lean",
+          "sha256": "c58f2bbf3c468015f2ce2a23495105264008c4aa59d4172edb02b147cdeb0aa1"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialCrossing.lean",
+          "sha256": "de76082355f17bcee1d757b132de4483edb326fcb3c17ac706b9f25fcd614f1e"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialCupCap.lean",
+          "sha256": "580b87ec238368dbe699a85a880e671b3fb2f57132eef64bf36650f189edf0a3"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialSparse.lean",
+          "sha256": "4618c80ab836df6704de91f8c95fd3ce0fb627fd559645e3b02253352da10d45"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialBoundary.lean",
+          "sha256": "91b7f8425794c1c3bd9da00c38a931dd16d3fd5159059009b73425d088390481"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialContext.lean",
+          "sha256": "66b82aca9be18d4e5a204897e56bf544972e1bd4cefc99c1ae44a147fc15bbe3"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialTuple.lean",
+          "sha256": "f00543c13cf520d1b9f2af569e56a8120b47be0a31ee66191950e3de720b757d"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialLift.lean",
+          "sha256": "f07ef76fef1427186bf87a482e625839fc1498749064931608160db159415424"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialWhole.lean",
+          "sha256": "1e59220704ece08a0c095b89e693f25a963b73f153437eeaa70624542a9aaedc"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialInsertion.lean",
+          "sha256": "a2502a23125ce64d1acb10a8aa58d44ae6cef1b8a81947b6afed424ba35ad75d"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialReadout.lean",
+          "sha256": "33b81e029e4d9e1c4ef86062bf8bd9fa200c74f45d5f403e3f7570a060204499"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialRuntime.lean",
+          "sha256": "a129c51ed15bef1b8ad65e869648b69517f95bdb284625d305db2140b9004172"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialCrossingCompiler.lean",
+          "sha256": "e3498cde100784a958f1d71f9007c119ee2fb140260c195198ce03b04c94fa61"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialInsertionReadout.lean",
+          "sha256": "dad0a7427df82b1f4c763b6151821def72cb2d75a6715a74755ca597f8842e51"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialInsertionCompiler.lean",
+          "sha256": "b91a50017a0359be4ace93b8b90a289d70be6191c2833afb5d9713836064adce"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialAction.lean",
+          "sha256": "665008ba8dd6c874b2374348c2ae5c73604459ff36144083d5d883718b4480ea"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialHead.lean",
+          "sha256": "11451b30057b8bda1cd470600e186d18f5c280b9dfe3d33af4078ea8dcb373ae"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialRejectedCap.lean",
+          "sha256": "15aa058f6528781e0614dc035d92d6ea94561cea2def471118e1ccf92f0f3da7"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialHeadCup.lean",
+          "sha256": "6ca73d732df189df108149d64fc7e2e7016fa6630d572ed4044c6e7bec0e7824"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialHeadCap.lean",
+          "sha256": "bc36ecdee67a52e50b1e347f49c5565effa2ec8ca93f3abf67dc4a6969faf307"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialLayoutCoverage.lean",
+          "sha256": "141edb6faeca7a801604c1f898d920111b23433e9d6cdd02732ede03ebd72116"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialComposition.lean",
+          "sha256": "eea99975a2c0fce15f0eb3be11395102d1683feaaf1f7b01d354b4352d3fabe5"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialInvariant.lean",
+          "sha256": "4634606bc2dd997a02d44852bc5e4313376a8b5d604c4ae44a23eddea4e8f850"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialAutomaticRows.lean",
+          "sha256": "2e953a32daf29e5382420985f0bf4797eb7a97e10c303405700c9669515ed279"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialSupport.lean",
+          "sha256": "6fb9ceb5849edcaafe15b22d68d35a5b58e5fb0a158f268626b5c04e98bb014a"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialCorrectness.lean",
+          "sha256": "212567586226d394da99c9b1772c61d53048a0d1b223c150524e1e89370bd9c6"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialAutomaticExamples.lean",
+          "sha256": "50fa0cdd78b074607c1ace5079e283a42303a65497ba9b7a56fe6b7973b3a49e"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/SerialCompositionExamples.lean",
+          "sha256": "72b112435089268120eab58b0bd7e7eb5c60b4e440e663463b566dd14b8f1599"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/Examples.lean",
+          "sha256": "9ee2568fce25266f16e33be319ef64662f806aadbe41a6ff3a4b2858953208a5"
         }
       ],
       "milestone": "M1-M2",
-      "correspondence_status": "partial: label/chamber/channel bridges and regular quantum-factorial group specialization proved",
-      "gap": "Prove runtime dictionary/group partition and generic admissibility correspondence, then theta/recoupling and diagram semantics. General Python execution remains an audited assumption.",
+      "correspondence_status": "partial: complete modeled Counter grouping, supported affine norms, and full regular finite affine Racah-sum specialization to native TL coefficients proved",
+      "gap": "Instantiate all accepted affine scalar certificates and record nonvanishing domains. Whole-tuple contexts, native serial composition, automatic traces and support preservation are proved.",
       "proved_bridges": [
         "JonesRec.SkeinUV.Label.evaluate_add",
         "JonesRec.SkeinUV.Label.evaluate_neg",
@@ -84,7 +224,20 @@
         "JonesRec.SkeinUV.quantumFactorial_balanced_group",
         "JonesRec.SkeinUV.genericConstantFactorial_specialize",
         "JonesRec.SkeinUV.genericTail_specialize",
-        "JonesRec.SkeinUV.genericFactorialGroup_specialize"
+        "JonesRec.SkeinUV.genericFactorialGroup_specialize",
+        "JonesRec.SkeinUV.AffineRat.value_specialize",
+        "JonesRec.SkeinUV.AffineRat.orders_in_chamber",
+        "JonesRec.SkeinUV.AffineNorm.Program.half_arm_decomposition",
+        "JonesRec.SkeinUV.AffineNorm.Program.theta_of_arms",
+        "JonesRec.SkeinUV.AffineNorm.Tree.generic_native_norm",
+        "JonesRec.SkeinUV.AffineNorm.Tree.normalized_generic_native",
+        "JonesRec.SkeinUV.AffineRacah.Bounds.eventually_chamber",
+        "JonesRec.SkeinUV.AffineRacah.Bounds.interval_at",
+        "JonesRec.SkeinUV.AffineRacah.summand_eval",
+        "JonesRec.SkeinUV.AffineRacah.value_specialize",
+        "JonesRec.SkeinUV.AffineRacah.triangle_eventually",
+        "JonesRec.SkeinUV.AffineRacah.checked_specialize",
+        "JonesRec.SkeinUV.AffineRacah.value_eq_native"
       ],
       "bridge_hypotheses": [
         "A,u,v are units; power_specialize sets u=A^a and v=A^b",
@@ -93,13 +246,17 @@
         "Channel theorem assumes nonnegative small and big>=small",
         "Lexicographic inequalities hold only after the proved nested chamber thresholds",
         "Common-prefix cancellation assumes unit factors and zero total integer exponent",
-        "Quantum factorial factors nonzero through finite bound N; sufficient condition A^(4k)!=1 for 1<=k<=N."
+        "Quantum factorial factors nonzero through finite bound N; sufficient condition A^(4k)!=1 for 1<=k<=N.",
+        "Full Racah theorem and Python runtime allow every finite nonnegative constant span; no fixed count limit.",
+        "Completed summand Counters have accepted signs, balanced affine fibers, and nonnegative specialized factorial orders; all natural quantum factorials are nonzero."
       ],
-      "differential_tests": "lean/validation/skeinuv-sage-factorials-2026-10-20.json"
+      "differential_tests": "lean/validation/skeinuv-sage-factorials-2026-10-20.json",
+      "racah_differential_tests": "lean/validation/skeinuv-affine-racah-sage-2026-10-20.json",
+      "serial_step_local_status": "Native whole-tuple semantics proved; RowCase and Trace are derived automatically, including support preservation, from initial admissibility for all checked programs."
     },
     {
       "source": "twobridge/symbolic_fusion_runtime/kernels.py",
-      "sha256": "2faa6392d2d279eeae15b79f43826726ccad9d6a9d1c48c3895917c30a9a8ae6",
+      "sha256": "c5ed757708c9b31bc02f751c401703132eeb4625c0d581184ff1b6a350c21750",
       "functions": [
         "transitions",
         "next_colors",
@@ -115,31 +272,198 @@
     },
     {
       "source": "twobridge/symbolic_fusion_runtime/resident.py",
-      "sha256": "8d1a29893c02b1f2d083d75a82d06ac39e4ec9952ef102e1b1d2a12b832f5ec5",
+      "sha256": "dc0e0390fa29204bcd22f784818ef2eee90177f7a73123219755d0f58c836d75",
       "functions": [
         "owner",
         "fuse_local",
         "Resident.fuse",
         "Resident.evaluate"
       ],
-      "existing_Lean_ingredients": [],
+      "existing_Lean_ingredients": [
+        {
+          "path": "lean/JonesRec/SkeinUV/FuseLocal.lean",
+          "sha256": "bf8159041ec9e63c6f0f2f9dee90b93dc9361ebf01fa84743fd8cabbdf907b52"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/FuseLocalScalar.lean",
+          "sha256": "4b3efb0964531075636f74963200bdcf1a10482cecdbfcae0bd4c3e5b13e685d"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/FusionSequence.lean",
+          "sha256": "155976f17677b6a74a9208458c05c94cf5b0a6b9a112a3c9816bb5c59788993e"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/FusionSchedule.lean",
+          "sha256": "d9576dc3db49b7b412c5917236a7220980ba876fde5d7d9ceb597d09ce9346af"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionFusion.lean",
+          "sha256": "7da6bbdfee188c41d2edf11253a3fd3733838bd8c2525128447f6473252d5108"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/DiagramFusion.lean",
+          "sha256": "7d8cd02914f8758427e03ff7996faca722a5bd0b3c414167aca669038123d32e"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/AffineFusion.lean",
+          "sha256": "e19b3601f2aa84dcf02abc5c3480590e5fe0c3b2d1546106b056b32dcbc7b7ee"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/FusionSequenceExamples.lean",
+          "sha256": "afa3a2fc377b08f0e47e6c3f474e6b6a6a689b53d1fde60a6f073b5600c64773"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingTrace.lean",
+          "sha256": "877384a6b97150c12aafee4054d455c9421bc72dfbcbb8fdc8abe7e38b60c0b5"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingScalar.lean",
+          "sha256": "e9d70e0fe9e54616a438a38644a03f41dd6f21c4300cafaf9f4e89eb850dca54"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingEigen.lean",
+          "sha256": "699a12a0fa1a4ea26e79685950d3f5de781a3b4f9bcfde6033886045931be8a7"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingNaturality.lean",
+          "sha256": "3830641b6113592eadfc547d87264c0b28bfb31bccd6d5eb4e255c2464b781b3"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingTrees.lean",
+          "sha256": "2bcbd95027c8a9ac2ded1cbe6d5b98b474ebb1c7f6f166f14a5d5391165be073"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingProduction.lean",
+          "sha256": "feddbb8c6b22cc97f2064dd0bc6db0e2079ad4dcb89bae41da066ee0979b5e86"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingExamples.lean",
+          "sha256": "d25c9f772d766169af65fc241b857adac17c0ce21d46629c5b328e6f6eb09423"
+        }
+      ],
       "milestone": "M3",
-      "correspondence_status": "open",
-      "gap": "Prove complete disjoint ownership and exact left/right matching sums; durability is an execution assumption."
+      "correspondence_status": "partial overall: full split/group/stages/join native soundness proved from parsed channel tuples and native prefix/exterior pieces",
+      "gap": "Identify the spatial/marked diagram with its emitted native word; OS/IPC/durability remain execution assumptions. Native compiled prefix/exterior composition is proved.",
+      "proved_bridges": [
+        "JonesRec.SkeinUV.FuseLocal.fuseLocal_correspondence",
+        "JonesRec.SkeinUV.FuseLocal.parameters_global_indices",
+        "JonesRec.SkeinUV.FuseLocal.groupMap_preserves_length",
+        "JonesRec.SkeinUV.FuseLocal.runtime_stage_sound",
+        "JonesRec.SkeinUV.FusionSequence.output_sound",
+        "JonesRec.SkeinUV.FusionSequence.schedule_eq_rows",
+        "JonesRec.SkeinUV.FusionSequence.group_sound",
+        "JonesRec.SkeinUV.FusionSequence.fuseLocal_diagram_sound",
+        "JonesRec.SkeinUV.FusionSequence.affine_coefficients"
+      ],
+      "fusion_sequence_tests": "lean/validation/skeinuv-fusion-sequence-sage-2026-10-20.json"
     },
     {
       "source": "twobridge/symbolic_fusion_runtime/run.py",
-      "sha256": "a0c03e97595dd1ff8a54ac9497eff4e9b056e48ca3be2a003d4f9f9e9bb43c27",
+      "sha256": "ec2aa406ada2a66ef3adf73d3fe4917032b56e529bcb1a5c3b75051929a01c99",
       "functions": [
         "fused_norm",
         "compute_central",
         "compute",
         "execute"
       ],
-      "existing_Lean_ingredients": [],
+      "existing_Lean_ingredients": [
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionTree.lean",
+          "sha256": "ab9d36f2ba87c33ff729e7ef082f6d9ec69c5d1cb920d3088c3bf98f5e7b8759"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionSlides.lean",
+          "sha256": "a850a2c25f4663ab8089a85352c0e647dc2b3e62514a80a712c3a125c23e5a7c"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionReduction.lean",
+          "sha256": "5414336da3f00b2611008896760874780b1c2b587dd94bbe354f3a79de9310be"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionConvention.lean",
+          "sha256": "a51f65d7d68cf9d7677ed09ee72644066bafb65a2d58bd18141d0a21a9c04e80"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionPolynomial.lean",
+          "sha256": "0fecf9faf2cabf044035ac33c2b55005543a2ef16022d7dc3fb74e38f2aa8d23"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionAssembly.lean",
+          "sha256": "8051ddb7598ad2bf5768d8597109f4035661a300ac19159698c52d06192558c6"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionUV.lean",
+          "sha256": "e2eadfb54a3112cda5dcf5a078b840214fe3440a05a7a76782f54fd212fd29ab"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionAssemblyExamples.lean",
+          "sha256": "2d4731135a9efd78b98c40264a83240551ae54d5e3e40f2425826da4de2bf202"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/WeylDictionary.lean",
+          "sha256": "0986b8d080029ee415b8fb30b8d4dddff3f50d69839991c8f5e910addb5cbe0b"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/LaurentDictionary.lean",
+          "sha256": "8090d21cfb319f07b25762be5645f5d3fb94514fcf12a0e8d947f7ff20f70eec"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/CharacterDictionary.lean",
+          "sha256": "3119c4dbb0afe0774c3f8a8d42c2e56c2083651bbdd0a643b8052336ea9d5659"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionDescent.lean",
+          "sha256": "c5ccd43be8e1f5f04093f278d0f71ee8d2af89084c7b4fc219e9f720217ec0f7"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/DictionaryDescentExamples.lean",
+          "sha256": "a7822ee9a6cb4688737239c5ff9e44542c7b1cacce3d01173d1acfd61282be88"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/DescentSerialization.lean",
+          "sha256": "6edb2703cc51f46a2f8795c49028cb2a8a08a3fbec791e8eaa9027e121621a24"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingTrace.lean",
+          "sha256": "877384a6b97150c12aafee4054d455c9421bc72dfbcbb8fdc8abe7e38b60c0b5"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingScalar.lean",
+          "sha256": "e9d70e0fe9e54616a438a38644a03f41dd6f21c4300cafaf9f4e89eb850dca54"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingEigen.lean",
+          "sha256": "699a12a0fa1a4ea26e79685950d3f5de781a3b4f9bcfde6033886045931be8a7"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingNaturality.lean",
+          "sha256": "3830641b6113592eadfc547d87264c0b28bfb31bccd6d5eb4e255c2464b781b3"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingTrees.lean",
+          "sha256": "2bcbd95027c8a9ac2ded1cbe6d5b98b474ebb1c7f6f166f14a5d5391165be073"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingProduction.lean",
+          "sha256": "feddbb8c6b22cc97f2064dd0bc6db0e2079ad4dcb89bae41da066ee0979b5e86"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/EncirclingExamples.lean",
+          "sha256": "d25c9f772d766169af65fc241b857adac17c0ce21d46629c5b328e6f6eb09423"
+        }
+      ],
       "milestone": "M3-M5",
-      "correspondence_status": "open",
-      "gap": "Prove weight, moment, descent, framing and column assembly correspondence."
+      "correspondence_status": "partial",
+      "gap": "Spatial/marked-input identification and general affine producer/export refinement remain. Native encircling, complete dictionary descent and final algebraic assembly are proved; singleton block channel selection is corrected.",
+      "proved_bridges": [
+        "JonesRec.SkeinUV.ProductionTree.decode_tree_binding",
+        "JonesRec.SkeinUV.ProductionTree.norm_eq_engine_product",
+        "JonesRec.SkeinUV.ProductionTree.fused_norm_eq_native",
+        "JonesRec.SkeinUV.ProductionTree.runtime_normalized_norm",
+        "JonesRec.SkeinUV.AffineNorm.Tree.generic_native_norm",
+        "JonesRec.SkeinUV.AffineNorm.Tree.normalized_generic_native"
+      ],
+      "differential_validation": "lean/validation/skeinuv-production-tree-sage-2026-10-20.json"
     },
     {
       "source": "twobridge/quantum_longitude.py",
@@ -152,10 +476,39 @@
         "shift_meridian",
         "semilinear_apply"
       ],
-      "existing_Lean_ingredients": [],
+      "existing_Lean_ingredients": [
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionSlides.lean",
+          "sha256": "a850a2c25f4663ab8089a85352c0e647dc2b3e62514a80a712c3a125c23e5a7c"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionReduction.lean",
+          "sha256": "5414336da3f00b2611008896760874780b1c2b587dd94bbe354f3a79de9310be"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionConvention.lean",
+          "sha256": "a51f65d7d68cf9d7677ed09ee72644066bafb65a2d58bd18141d0a21a9c04e80"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionPolynomial.lean",
+          "sha256": "0fecf9faf2cabf044035ac33c2b55005543a2ef16022d7dc3fb74e38f2aa8d23"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionAssembly.lean",
+          "sha256": "8051ddb7598ad2bf5768d8597109f4035661a300ac19159698c52d06192558c6"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionUV.lean",
+          "sha256": "e2eadfb54a3112cda5dcf5a078b840214fe3440a05a7a76782f54fd212fd29ab"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionAssemblyExamples.lean",
+          "sha256": "2d4731135a9efd78b98c40264a83240551ae54d5e3e40f2425826da4de2bf202"
+        }
+      ],
       "milestone": "M4-M5",
-      "correspondence_status": "open",
-      "gap": "Supply complete slide rows, basis and peripheral geometry; prove semilinear convention transport."
+      "correspondence_status": "partial",
+      "gap": "Identify the supplied raw slide and peripheral diagrams geometrically, establish the Le basis and geometric coefficient reflection. Actual slide normalization, bounded reduction, framing order and coordinate assembly are proved."
     },
     {
       "source": "twobridge/annihilation_trace.py",
@@ -171,7 +524,7 @@
       "existing_Lean_ingredients": [
         {
           "path": "lean/JonesRec/Ore/StateSequence.lean",
-          "sha256": "8d190df7e08bcbed1d9ec45cb27772a8c66ca066e92622837956ab929bf6c425"
+          "sha256": "511be0cb0ebf2059e1a5494840c15adf9cf899ac0e9b24300daffc9286cbaa61"
         },
         {
           "path": "lean/JonesRec/Ore/QShift.lean",
@@ -191,7 +544,7 @@
       "existing_Lean_ingredients": [
         {
           "path": "lean/JonesRec/Ore/ZeroWindow.lean",
-          "sha256": "0ecc76be2ece1d4f8e94809325207df3a66ffc81cfc10b5b88f1818290cd3d36"
+          "sha256": "75447ba0be89d182b1868fad1e12c78a15ae1aedfbe627b4b2186162f88d2821"
         }
       ],
       "milestone": "H companion",
@@ -209,12 +562,77 @@
       "existing_Lean_ingredients": [
         {
           "path": "lean/JonesRec/Ore/StateSequence.lean",
-          "sha256": "8d190df7e08bcbed1d9ec45cb27772a8c66ca066e92622837956ab929bf6c425"
+          "sha256": "511be0cb0ebf2059e1a5494840c15adf9cf899ac0e9b24300daffc9286cbaa61"
         }
       ],
       "milestone": "H companion",
       "correspondence_status": "open",
       "gap": "Match primitive-row scales and every orbit link; hashes alone do not establish identities."
+    },
+    {
+      "source": "twobridge/punctured_fusion.py",
+      "sha256": "6a40cec6892f83270523d3fc5b967b59861312526c74633dd5b1595d49fae15c",
+      "functions": [
+        "compile_morse"
+      ],
+      "existing_Lean_ingredients": [
+        {
+          "path": "lean/JonesRec/SkeinUV/MorseWord.lean",
+          "sha256": "18462cd822aab3f8ed65580310a549c21dc2848d1f9ad09442b228f63b4b6a66"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/MorseCompiler.lean",
+          "sha256": "6b493ed751d0d0e58d70b4e052994b008efa03aca4f87205b8e0da55dd794abe"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/CompiledFrontier.lean",
+          "sha256": "a5a40898d276f66f014df2c8c4a4367b9b2f5759e8bc0e1657a865e630b0f48f"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/MorseCompilerExamples.lean",
+          "sha256": "f48c540dd4c1846ab13b1931a571c3ef372ad2bc941a63371d3bbb213f5eca1a"
+        }
+      ],
+      "correspondence_status": "partial",
+      "proved": "Accepted emitted words construct native prefix/exterior maps at a checked common boundary. Right traversal is native dagger reflection; initial singleton is the trivalent vertex.",
+      "gap": "Spatial-isotopy identification of compile_morse and general affine certificate export remain open. Native serial semantics, support preservation and automatic trace derivation are proved."
+    },
+    {
+      "source": "twobridge/symbolic_fusion_runtime/descent.py",
+      "sha256": "19bd945a1a83776f0e7d34b10a78ffd86546cd17e6694cc3fa744981b83bd471",
+      "functions": [
+        "chebyshev",
+        "descend"
+      ],
+      "existing_Lean_ingredients": [
+        {
+          "path": "lean/JonesRec/SkeinUV/WeylDictionary.lean",
+          "sha256": "0986b8d080029ee415b8fb30b8d4dddff3f50d69839991c8f5e910addb5cbe0b"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/LaurentDictionary.lean",
+          "sha256": "8090d21cfb319f07b25762be5645f5d3fb94514fcf12a0e8d947f7ff20f70eec"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/CharacterDictionary.lean",
+          "sha256": "3119c4dbb0afe0774c3f8a8d42c2e56c2083651bbdd0a643b8052336ea9d5659"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/ProductionDescent.lean",
+          "sha256": "c5ccd43be8e1f5f04093f278d0f71ee8d2af89084c7b4fc219e9f720217ec0f7"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/DictionaryDescentExamples.lean",
+          "sha256": "a7822ee9a6cb4688737239c5ff9e44542c7b1cacce3d01173d1acfd61282be88"
+        },
+        {
+          "path": "lean/JonesRec/SkeinUV/DescentSerialization.lean",
+          "sha256": "6edb2703cc51f46a2f8795c49028cb2a8a08a3fbec791e8eaa9027e121621a24"
+        }
+      ],
+      "correspondence_status": "proved_algebraic_on_canonical_dictionaries",
+      "proved": "Monomial denominator checking; exact lattice reindexing with no supported-key collisions; complete finite-support orbit partition and independent reflection check; zero-exponent singleton orbits; Chebyshev coefficient accumulation and final integrality; equality with the original rational function over arbitrary formal units; five-field term serialization into U/V assembly.",
+      "gap": "Canonical numerator/denominator extraction and Python/Sage execution are the representation boundary. General affine producer/export refinement and geometric meaning of the raw moment remain separate."
     }
   ],
   "existing_theorems_read": [
@@ -225,7 +643,7 @@
     "JonesRec.Ore.ann_eq_span",
     "JonesRec.Ore.minimum_order_eq_finrank"
   ],
-  "next_gate": "Audit coefficient/label hypotheses and choose the smallest missing relative-event bridge; compile and print axioms for reused dependencies under bounded resources.",
+  "next_gate": "Python reader/interpreter binding and enhanced/peripheral diagram identification, retaining the documented topology and peripheral/basis literature inputs.",
   "validation": "lean/validation/skeinuv-bridge-2026-10-20.json",
   "primary_target": "Marked diagram -> certified enhancement -> TL evaluation and Le basis -> U/V -> normalized E-action -> stored A annihilation. H verification is ancillary.",
   "latest_bridges": {
@@ -248,7 +666,7 @@
       "NormalizedSlides.insertion_column_coordinates",
       "NormalizedSlides.peripheral_UV_coordinates"
     ],
-    "qualification": "Conditional on explicit local semantics, supplied valid slide rows, Le basis and insertion meanings. Does not assume computed U/V correctness; does not prove these input hypotheses.",
+    "qualification": "Algebraic assembly derives normalized relations from paired raw slide meanings and coordinates from the Le basis, raw peripheral operator meanings and coefficient reflection. These independent geometric inputs remain hypotheses; no computed-column or matrix correctness is assumed.",
     "stored_A_residual": [
       "AnnihilationCertificate.advance_smul",
       "AnnihilationCertificate.advance_Q",
@@ -308,6 +726,36 @@
       "SkeinUV.tree_gluing_correct",
       "SkeinUV.tree_expansion_unique",
       "SkeinUV.fusion_and_gluing"
+    ],
+    "production_assembly": [
+      "ProductionSlides.normalized_relation",
+      "ProductionSlides.normalized_coefficient",
+      "NormalizedSlides.reduce_eq_while",
+      "ProductionAssembly.Dataset.prepared_terms",
+      "ProductionAssembly.matrix_operator",
+      "ProductionAssembly.Checked.correct",
+      "ProductionAssembly.rowMajor_entry",
+      "ProductionAssembly.coordinates_action"
+    ],
+    "complete_dictionary_descent": [
+      "LaurentDictionary.restore_transport",
+      "LaurentDictionary.groups_lookup",
+      "WeylDictionary.partition",
+      "WeylDictionary.accepts_iff_reflections",
+      "CharacterDictionary.correctMap",
+      "CharacterDictionary.integerOutput_coeff",
+      "ProductionDescent.output_correct",
+      "ProductionDescent.Accepted.denominator_ne_zero",
+      "ProductionDescent.output_terms_correct"
+    ],
+    "native_encircling": [
+      "TLCat.encircle_eigen",
+      "TLCat.encircle_inverse",
+      "TLCat.meridian_natural",
+      "FusionShape.markedLoops_eigen",
+      "native_block_moment",
+      "native_block_runtime_moment",
+      "ProductionTree.FusedState.runtimeChannel_eq_middle"
     ]
   },
   "enhancement_sources": [
@@ -339,8 +787,8 @@
   "UV_construction_status": {
     "argument": "lean/UV_CONSTRUCTION_VALIDITY.md",
     "given": "Valid marked peripheral and slide diagrams and the agreed Le basis input.",
-    "proved_this_step": "Finite diagonal gluing, channel grouping and loop power moments under local TL identities; framing scalar placement after column reduction.",
-    "remaining": "General external-label TL change-of-basis and indexed-tree norm/encircling proofs; affine factorial-group assembly and generic specialization; dictionary-to-Weyl-orbit partition; exact geometric framing/sign binding."
+    "proved_this_step": "Native cup/double-crossing/cap meridian eigenvalue; derived cup/cap and generated-morphism naturality; arbitrary marked subtree and loop powers; native grouped runtime moment; source block-channel binding including corrected singleton case.",
+    "remaining": "Spatial/marked-input identification and general affine producer/export refinement, including geometric justification of the supplied basis and raw peripheral/slide meanings."
   },
   "general_TL_tree_validation": {
     "modules": 32,
@@ -349,6 +797,329 @@
     "axioms": "Only standard Lean axioms",
     "proved": "Arbitrary finite binary tree norm/Gram induction; distinct-label orthogonality; root-typed diagonal pairing; computed vertex-product norms; finite native recoupling and gluing; unique coefficients under nonzero norms.",
     "conditions": "Admissible labels and nonzero loop values through tree width; local recoupling divides only by regular nonzero target norms.",
-    "remaining": "Production tuple/tree-index correspondence, affine scalar specialization and exact framing/geometric bindings are outside this native TL proof."
+    "remaining": "Geometric/compiler identification of production frontiers and exact framing/encircling bindings; production fusion-stage contexts are now constructed separately."
+  },
+  "mathlib_refactor": {
+    "date": "2026-10-20",
+    "constructions": [
+      "Polynomial.Chebyshev.C composed with -X",
+      "List.sum of Finsupp.single contributions",
+      "List.foldl and List.foldl_append",
+      "LinearMap sigma-semilinear action and map_smul\u209b\u2097"
+    ],
+    "validation": "lean/validation/skeinuv-bridge-2026-10-20.json"
+  },
+  "affine_validation": "lean/validation/skeinuv-affine-norm-sage-2026-10-20.json",
+  "fuse_local_validation": "lean/validation/skeinuv-fuse-local-sage-2026-10-20.json",
+  "affine_racah_validation": "lean/validation/skeinuv-affine-racah-sage-2026-10-20.json",
+  "fusion_sequence_validation": "lean/validation/skeinuv-fusion-sequence-sage-2026-10-20.json",
+  "morse_compiler_validation": "lean/validation/skeinuv-morse-compiler-sage-2026-10-20.json",
+  "morse_compiler_status": {
+    "implemented": "Native mixed-colour word interpreter, dagger reversal, checked block cut/common boundary, initial singleton theorem, automatic admissible traces, support preservation and compiled runtime/production correctness.",
+    "open": "General affine certificate export and rational spatial-curve/marked-enhancement identification.",
+    "fixtures": "Ten saved production event streams accepted by Lean kernel reduction, with source-pinned regeneration."
+  },
+  "serial_native_validation": "lean/validation/skeinuv-serial-native-sage-2026-10-20.json",
+  "serial_native_status": {
+    "proved": "All whole-tuple native event rows; automatic RowCase derivation from admissibility; support, length, root and tree-admissibility preservation; Trace construction for every checked program; native runtime and production-prefix/exterior correctness. Empty closure/reopening included.",
+    "hypotheses": "Only admissible initial frontier (or admissible initial trivalent vertex for production), generic A and nonzero native quantum dimensions. No intermediate trace, support or semantic certificate.",
+    "open": "General affine certificate export and spatial/marked-diagram, framing and encircling identification; the automatic trace/support gap is closed."
+  },
+  "automatic_trace_validation": "lean/validation/skeinuv-automatic-trace-2026-10-20.json",
+  "uv_assembly_status": {
+    "proved": "Actual right-minus-left slide normalization; leading t-unit witnesses; terminating while-reduction correspondence; integer monomial realization and a -> -a mirror substitution; before/after framing order; slope defaults and overrides; matrix/operator coordinates for both U and V; row-major output orientation.",
+    "hypotheses": "Positive checked rank, complete independently supplied slide rows, bounded prepared columns; equality of raw slide meanings, raw peripheral insertion meanings, Le basis identification, and semilinear coefficient-reflection transport.",
+    "open": "The independent geometric input identifications and general producer/export refinement remain; complete character dictionary descent is now proved and serialized into the assembly term type.",
+    "validation": "lean/validation/skeinuv-production-assembly-sage-2026-10-20.json"
+  },
+  "production_assembly_validation": "lean/validation/skeinuv-production-assembly-sage-2026-10-20.json",
+  "dictionary_descent_status": {
+    "proved": "Monomial denominator checking; exact lattice reindexing with no supported-key collisions; complete finite-support orbit partition and independent reflection check; zero-exponent singleton orbits; Chebyshev coefficient accumulation and final integrality; equality with the original rational function over arbitrary formal units; five-field term serialization into U/V assembly.",
+    "input_boundary": "Canonical numerator/denominator extraction and Python/Sage execution are the representation boundary. General affine producer/export refinement and geometric meaning of the raw moment remain separate.",
+    "checks": "Only successful finite denominator/lattice/reflection/integrality checking is assumed; no supplied orbit decomposition or output equality.",
+    "validation": "lean/validation/skeinuv-dictionary-descent-sage-2026-10-20.json"
+  },
+  "dictionary_descent_validation": "lean/validation/skeinuv-dictionary-descent-sage-2026-10-20.json",
+  "encircling_status": {
+    "proved": "Native cup/double-crossing/cap meridian eigenvalue; derived cup/cap and generated-morphism naturality; arbitrary marked subtree and loop powers; native grouped runtime moment; source block-channel binding including corrected singleton case.",
+    "hypotheses": "Generic crossing parameter, nonzero native quantum dimensions and admissible tree family. No assumed loop action, naturality, diagonal pairing, or completed tree norm.",
+    "runtime_fix": "All serial, batched and resident weight paths use colors[p] for singleton blocks and state[p+n-3] otherwise.",
+    "remaining": "Spatial/marked-input identification and general affine producer/export refinement, including geometric justification of the supplied basis and raw peripheral/slide meanings."
+  },
+  "encircling_validation": "lean/validation/skeinuv-encircling-sage-2026-10-20.json",
+  "encircling_runtime_validation": "lean/validation/skeinuv-encircling-runtime-2026-10-20.json",
+  "affine_export": {
+    "scope": "Reported Counter and full Racah scalar fractions are checked against independent Lean expressions with derived finite denominator guards. The complete accepted affine serial/support, native fusion, final pairing, and serialized-column connection is now proved by AffineNativeUV; see affine_native_producer.",
+    "source": "lean/gen/export_affine.py",
+    "sha256": "7b2cb44d9b302317d9df562459a0ed37e37eeb197517e74c165d0efe6cbc64b4",
+    "modules": [
+      {
+        "path": "lean/JonesRec/SkeinUV/RationalReplay.lean",
+        "sha256": "bdf4eea46f414927883003ff2ccd2984305bd89993ddd742420d4851cf885c7c"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/RationalExpression.lean",
+        "sha256": "17ec2936aa57e461fd0cf2ad12ad3f1239d0205732316fb7c1c769a3137ec7f1"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/SparseLaurent.lean",
+        "sha256": "3b771e2b81016602e191822da135bc5242d2eaa42f859193d216b96fa0cc260d"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineExpression.lean",
+        "sha256": "19c0da49eb38791b3fdecb99246ac606fdde20035e2a21a5d648b7b42e72f5b7"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineCertificate.lean",
+        "sha256": "42c77a174657c6da18cb4478c7eb5ba772deed0a2a0a4c98ea83057c06078591"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineExport.lean",
+        "sha256": "8974db316e06a49df5c5b2064ea0dd64d11609939a67fb200c179e712a801879"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineExportTable.lean",
+        "sha256": "aa68fa4bb9ad8f3dde3431f7cabda592df2007952d52709f88c16596fb80ad87"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineExportExamples.lean",
+        "sha256": "0227d3f7f5d83ec3eec43bf284fc13f1a3d74cbe9d4c4b0ab38ec2d6bbc1d6af"
+      }
+    ],
+    "validation": "lean/validation/skeinuv-affine-export-2026-10-20.json",
+    "validation_limit": "Bounded suite: 15 checks passed; larger two-term multivariable export remains unvalidated within the development time budget.",
+    "limits_receipt": "lean/validation/skeinuv-affine-export-limits-2026-10-20.json"
+  },
+  "polygon_compiler_status": {
+    "date": "2026-10-21",
+    "input_boundary": "Closed polygonal curves in 3D, as accepted by punctured_fusion.compile_morse. Upstream planar-to-spatial construction and enhancement are separate.",
+    "validation": "lean/validation/skeinuv-relative-topology-2026-10-21.json",
+    "current_source_hashes": {
+      "twobridge/projection_genericity.py": "043578dc17e9147ec56b023f8200c68e81a0af9b8916e0ba5f4852778e01f9ab",
+      "twobridge/punctured_fusion.py": "f467a28d4965207c2746c0863a83b4399fb199dd3622b04dc279c90936dce205",
+      "twobridge/test_projection_genericity.py": "b0bd39510128f5580ec332bd31691f757f142e907508715f8e7ec208f1d2ac8b",
+      "twobridge/test_morse_geometry.py": "26dd531195b75d6fec3f33bb556d8038b8011ac94e7275e21fe294791ee374ab",
+      "twobridge/test_punctured_fusion.py": "3e59f634c7fea54e52db818e36a9a8b8faefbc4c48b621de3aee40f50f4a4701",
+      "twobridge/geometry_certificate.py": "305ec5bbd6754560457822fe7de58d59cccfaaec93fd443dc6243af928152e56",
+      "lean/RELATIVE_TOPOLOGY_ASSUMPTIONS.md": "ffdbca6b2a201e54e4de25bb51c060cf5d1676a87c6d92243eb014ce6a89e22d"
+    },
+    "proved": [
+      "Exact quadratic closest-point certificate implies separation of the complete segments.",
+      "Adjacent length and dot/cross guards preserve simple corners at every interpolation time.",
+      "Numerical polygon conditions give a jointly continuous isotopy of topological embeddings, including the chosen affine shear.",
+      "Exact rectangular point guards imply boundary avoidance and constant membership at every real time.",
+      "Correct active frontier remains correct throughout each event-free band.",
+      "Consecutive strictly sorted event entries enclose no other event.",
+      "Generated crossing absence and explicit projected-line genericity imply band frontier invariance, including parallel and skipped adjacent pairs.",
+      "Cup/cap/crossing/ordinary-vertex list-order preservation from local affine geometry, plus counted cup position and birth/death membership.",
+      "Ordered band straightening through embeddings fixes both boundary slices and vertical punctures.",
+      "Actual y-depth sign matches the native fundamental TL crossing and its inverse.",
+      "All four full frontier transitions and cap/crossing adjacency from explicit geometric validity.",
+      "Complete finite sweep existence with automatic initial/final puncture frontiers.",
+      "Every operationally emitted word equals the independently computed geometric Morse word.",
+      "Real-parameter reconstruction of the original spatial image by the complete event slab cover.",
+      "Executable geometric compiler has a whole operational run, a geometric Morse realization, and an accepted fundamental native Morse program.",
+      "Full emitted-word ambient-isotopy theorem, fixing cut planes, exterior and entire puncture lines, under the explicit local RelativeTopologyLiterature assumption; finite gluing is proved."
+    ],
+    "runtime_fixes": [
+      "Puncture obstacle segments span all original and physical perturbed heights.",
+      "Horizontal loop-edge contacts are rejected, including during straightening.",
+      "Closest-point distances are checked against exact optimality and their actual residual.",
+      "Mandatory exact genericity checks cover every edge pair, including punctures and adjacent edges; reject projected overlaps, nonincident endpoint contacts, horizontal edges, equal crossing depths, and coincident events."
+    ],
+    "open": [
+      "Binding the live Python polygon reader, perturbation and event producer to the explicit valid sliced diagram model.",
+      "Mechanizing the named local relative topology literature assumption; general Reidemeister invariance is separate.",
+      "Enhancement, framing and block_loop insertion in the geometric front-end."
+    ],
+    "whole_polygon_to_word_claim": false,
+    "valid_sliced_diagram_to_word_claim": true,
+    "python_reader_and_event_generator_bound": false,
+    "geometric_sweep_theorem": "JonesRec.SkeinUV.Projection.SweepDiagram.compileMorse_correct",
+    "realization_semantics": "Placed elementary representatives ambient isotopic to the original relative spatial tangle under the explicitly supplied local literature assumption.",
+    "relative_ambient_sweep_theorem": "JonesRec.SkeinUV.Projection.diagram_to_morse_relative",
+    "literature_assumption": "RelativeTopologyLiterature.isolated_slab_normalization (explicit theorem parameter)",
+    "assumption_document": "lean/RELATIVE_TOPOLOGY_ASSUMPTIONS.md"
+  },
+  "affine_native_producer": {
+    "theorems": [
+      "JonesRec.SkeinUV.Producer.Affine.compiled_produced_native",
+      "JonesRec.SkeinUV.Producer.Affine.Result.native",
+      "JonesRec.SkeinUV.Producer.Affine.Result.native_output"
+    ],
+    "input": "An accepted public Result from the source-pinned Lean checker. No supplied Trace, frontier, channel equality, scalar agreement, or global specialization injectivity.",
+    "proved": [
+      "Support preservation through every serial event, including equal-colour caps and the empty tensor unit.",
+      "Exact finite channel enumeration using the derived two-nonconstant-boundary-colour invariant.",
+      "Every full-tuple index update and all in-place fusion stages.",
+      "All six checked scalar kinds, complete Racah sums, and automatically decoded whole-tree normalized norms.",
+      "All scalar occurrences in the emitted circuit are supported.",
+      "Checked arithmetic replay including zero pruning without certificates for unreachable factors.",
+      "Complete final pairing and serialized descent for all four public jobs, retaining the actual matrix-output binding."
+    ],
+    "finiteness": "Structural finite event/stage/channel recursion. The variable-colour invariant is not a cutoff on support or channel count; no practical resource bound is used.",
+    "validation": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+    "remaining": "The Python reader/interpreter is not itself mechanized. Enhancing an arbitrary knot diagram and identifying peripheral/slide input and basis semantics remain under the separate documented trust boundary.",
+    "sources": [
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineNativeUV.lean",
+        "sha256": "b197a6ce8b3656d1bff834ace50e58d00b334fc62983ad670384f297af2d1f3b"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineNativeColumns.lean",
+        "sha256": "47177f462f4fc06899effa19e7ffb9ffddf9967dc590f727bf3a6f33ae288e43"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineReplayNative.lean",
+        "sha256": "856f94697e30c4fbba8c2bfa6d5fefc2b01e6fe17072f2f25b1bce097e9c306f"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineSyntaxSupport.lean",
+        "sha256": "1b8826e924b08b7a4e7502447f4a03467fe008675fc7d01d8a9c63aca2df1ed1"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffinePrimitiveTransport.lean",
+        "sha256": "fbc6dc93f74c1f3b609fe5fef79075887c3fa1b7fd321e9c2e9b50197c98302e"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineColumnTransport.lean",
+        "sha256": "7ecb7cd9cca5308a4635a198d50b5ebe13c264bae0075d27a735a9bff0a4992c"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineFullFusion.lean",
+        "sha256": "b183b607ddb4440810fd8efc8bc5aedcd8ff4ca517a97cee8ad11431ff117510"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineFiniteChannels.lean",
+        "sha256": "18198143d9f451f640d161cd7975d252cd5fc3cc02e3f5bad9fbc1f8333636dd"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineSerialTransport.lean",
+        "sha256": "2bdeddf8e5288a1e5864163548c56a4cdc1527ec5be2b9f3aaf2fee684cbac04"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineSerialSupport.lean",
+        "sha256": "dfd39a85500eeebb06dedc041c5f58afa501ac93b405c75a545fe49ee0ef6aa0"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/AffineNormTransport.lean",
+        "sha256": "214cdc1e64f084f388226c2cbc298f501d08a0f43819826dbb2a6dfc8bfae80a"
+      }
+    ]
+  },
+  "peripheral_slope_framing": {
+    "theorem": "PeripheralIdentification.certified_peripheral_identified",
+    "scope": "All integer slopes and both signs of the finite square-helix construction on a geometrically certified collar, under the explicit marked tubular-neighborhood, relative isotopy-extension, and spatial surface-linking literature inputs.",
+    "derived": [
+      "every signed polygon edge and its height match the complete generated source curve, including the zero-turn case",
+      "the complete generated source equals its marked-chart realization",
+      "relative ambient isotopy to the preferred (1,s) curve",
+      "spatial surface self-linking s and evaluator framing -s",
+      "projection and reference writhe cancel in the three actual framing factors"
+    ],
+    "geometric_input": "CertifiedCollar: finite polygonal core, whole radial annulus embedding, fixed production center, identified boundaries, oriented closing patch, isolated meridional prism, and initial classical linking.",
+    "literature_inputs": [
+      "CollarNeighborhoodLiterature",
+      "RelativeExtensionLiterature",
+      "SurfaceLinkingLaw on the spatial self-linking function, calibrated on the returned marked chart"
+    ],
+    "not_claimed": [
+      "kernel verification of Python receipt/interpreter",
+      "automatic construction of a CertifiedCollar proof from every Python-accepted input",
+      "slide-band identification",
+      "geometric-to-matrix assembly"
+    ],
+    "assumptions_document": "lean/PERIPHERAL_SLOPE_ASSUMPTIONS.md",
+    "audit": "lean/validation/skeinuv-peripheral-identification-2026-10-21.json",
+    "sources": [
+      {
+        "path": "lean/JonesRec/SkeinUV/PeripheralHelix.lean",
+        "sha256": "52fb0b072e31755169edbc0056a36e59144618df1a863e1ce372175b8eda893c"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/PeripheralSquare.lean",
+        "sha256": "0505f359f565e93324fba20156d2571eb2e488447344283c58275d25b93138ec"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/PeripheralIdentification.lean",
+        "sha256": "0874c72f1340a115f161cd2b2ac016640b662f01f037f7335a6cabfe805dd2ce"
+      },
+      {
+        "path": "lean/JonesRec/SkeinUV/PeripheralTopology.lean",
+        "sha256": "ea47aee42b0f9f6b332704054feefea6c257d804a3345be526928403ba0677c0"
+      },
+      {
+        "path": "twobridge/le_geometry.py",
+        "sha256": "6fc00abf016a0d1aa4b5a72ba80560ce7e6ffe8968118c6d36e3d873b20541d2"
+      },
+      {
+        "path": "twobridge/peripheral_collar.py",
+        "sha256": "2b347b2098dabac61643c25c6edd4856ed6d741919f009bfae5d0fb050739c1f"
+      },
+      {
+        "path": "twobridge/u_support.py",
+        "sha256": "1a3b106d6eaab1de79ad98dec33eb68e684e700c635e8259634a7c3dc735ca4b"
+      },
+      {
+        "path": "twobridge/fusion_certification.py",
+        "sha256": "1bbd848d20618cf1e477e6bf77634bf72332cfd7a61e1a62269b14960fd708e7"
+      },
+      {
+        "path": "twobridge/symbolic_fusion_runtime/run.py",
+        "sha256": "ec2aa406ada2a66ef3adf73d3fe4917032b56e529bcb1a5c3b75051929a01c99"
+      }
+    ]
+  },
+  "tuple_index_safety": {
+    "scope": "All serial tuple reads/splices and block-fusion/normalization indices on accepted inputs, independent of knot and tuple size.",
+    "theorems": [
+      "JonesRec.SkeinUV.TupleIndexSafety.production_safe",
+      "JonesRec.SkeinUV.TupleIndexSafety.production_fused_safe",
+      "JonesRec.SkeinUV.TupleIndexSafety.fusion_prefix_safe",
+      "JonesRec.SkeinUV.TupleIndexSafety.selected_channel",
+      "JonesRec.SkeinUV.TupleIndexSafety.norm_zip_lengths",
+      "JonesRec.SkeinUV.FuseLocal.parameters_global_indices"
+    ],
+    "runtime": "twobridge/symbolic_fusion_runtime/tuple_indices.py",
+    "source_check": "lean/gen/check_tuple_indices.py",
+    "source_receipt": "lean/validation/skeinuv-tuple-source-2026-10-21.json",
+    "admission": "state length equals max(0,boundary length-1); event and block bounds checked before reads; worker groups checked before recoupling",
+    "backends": [
+      "serial",
+      "destination",
+      "native transport",
+      "resident",
+      "central fusion",
+      "norm/channel readout"
+    ],
+    "trust_boundary": "Lean proves arbitrary-size list/index laws. AST correspondence and source hashes bind reviewed Python formulas; Python/CPython and the source-check program are not themselves verified in Lean.",
+    "reviewed_contract": "lean/gen/tuple_index_source_contract.json",
+    "validation": "lean/validation/skeinuv-tuple-index-2026-10-21.json"
+  },
+  "implemented_operations": {
+    "proof": "lean/JonesRec/SkeinUV/ImplementedOperations.lean",
+    "theorems": [
+      "serial",
+      "fusion",
+      "norm",
+      "channel",
+      "weight",
+      "decoded_weight",
+      "encircling",
+      "diagonal",
+      "normalized_moment"
+    ],
+    "source_check": "lean/gen/check_operation_correspondence.py",
+    "contract": "lean/gen/operation_source_contract.json",
+    "tests": "lean/gen/test_operation_correspondence.py",
+    "validation": "lean/validation/skeinuv-operation-correspondence-2026-10-21.json",
+    "scope_limit": "These are operation-level certificates and reviewed source correspondences. The complete tuple-family instantiation yielding cableColumns = Pieces.observation is not asserted."
+  },
+  "final_attached_assembly": {
+    "status": "Final composition proved from explicitly retained upstream source observations and adopted literature inputs.",
+    "proof": "lean/JonesRec/SkeinUV/AttachedUVCorrectness.lean",
+    "endpoint": "Producer.Affine.Result.attached_UV",
+    "validation": "lean/validation/skeinuv-attached-uv-composition-2026-10-21.json",
+    "remaining_upstream": "Items 1\u20132 still instantiate the source-observation inputs. This final-composition theorem does not claim those inputs follow solely from producer acceptance."
   }
 }

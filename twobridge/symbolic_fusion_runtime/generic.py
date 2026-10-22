@@ -5,6 +5,7 @@ identities obtained there extend wherever regular. A,u=A^a,v=A^b are formal.
 """
 from collections import Counter
 from functools import lru_cache
+import tuple_indices as TI
 from sage.all import QQ,PolynomialRing
 P=PolynomialRing(QQ,names=('A','u','v'));F=P.fraction_field();A,u,v=map(F,P.gens())
 class L(tuple):
@@ -79,17 +80,21 @@ def theta(a,b,c):
  return r
 def delta(n):
  r=Rat();r.parity=n;r.fact(n+1).fact(n,-1);return r
-@lru_cache(None)
-def recouple(a,b,i,c,d,j):
+def recouple_programs(a,b,i,c,d,j):
+ """Return the complete finite Counter programs used by recouple.
+
+ This is also the export boundary for independently checked affine values.
+ """
  a,b,i,c,d,j=map(label,(a,b,i,c,d,j))
- if not all(admissible(*tri) for tri in ((a,b,i),(c,d,i),(a,d,j),(b,c,j))):return F(0)
+ if not all(admissible(*tri) for tri in ((a,b,i),(c,d,i),(a,d,j),(b,c,j))):return []
  # KL tet(a,d,i,c,b,j).
  ta,tb,te,tc,td,tf=a,d,i,c,b,j
  low=[(ta+td+te)//2,(tb+tc+te)//2,(ta+tb+tf)//2,(tc+td+tf)//2]
  high=[(tb+td+te+tf)//2,(ta+tc+te+tf)//2,(ta+tb+tc+td)//2]
  lo=max(low);hi=min(high);count=(hi-lo).constant()
- if not 0<=count<=8:raise ValueError((lo,hi))
- out=F(0)
+ # A constant nonnegative span is finite; no arbitrary upper bound is needed.
+ if count<0:raise ValueError((lo,hi))
+ programs=[]
  for offset in range(count+1):
   k=lo+offset;r=Rat();r.parity=k
   for h in high:
@@ -99,8 +104,13 @@ def recouple(a,b,i,c,d,j):
   for l in low:r.fact(k-l,-1)
   for h in high:r.fact(h-k,-1)
   r.mul(delta(j)).mul(theta(a,d,j),-1).mul(theta(b,c,j),-1)
-  out+=r.value()
- return out
+  programs.append(r)
+ return programs
+
+@lru_cache(None)
+def recouple(a,b,i,c,d,j):
+ return sum((r.value() for r in recouple_programs(a,b,i,c,d,j)),F(0))
+
 @lru_cache(None)
 def twist(a,b,c,s=1):
  # Squared affine terms cancel to affine for a fundamental crossing.
@@ -120,43 +130,40 @@ def exchange(x,a,b,y,s):
  return out
 
 def serial_step(colors,values,event,reverse=False):
- kind,*args=event
- if reverse:
-  if kind=='cup':kind='cap'
-  elif kind=='cap':kind='cup'
+ kind,args=TI.event_layout(colors,event,reverse)
  out={}
  def add(s,c):
   old=out.get(s);out[s]=c if old is None else old+c
  if kind=='crossing':
   k,s=args;a,b=colors[k-1:k+1]
   for state,value in values.items():
-   if k==1:add(state,value*twist(a,b,state[0],s));continue
-   x=state[k-3] if k>=3 else colors[0];y=state[k-1];old=state[k-2]
+   old,x,y=TI.crossing_context(colors,state,k)
+   if k==1:add(state,value*twist(a,b,old,s));continue
    for (i,j),co in exchange(x,a,b,y,s).items():
-    if i==old:add(state[:k-2]+(j,)+state[k-1:],value*co)
-  colors=colors[:k-1]+(b,a)+colors[k+1:]
+    if i==old:add(TI.replace(state,k-2,j),value*co)
  elif kind=='cup':
   p=args[0];one=label(1)
   for state,value in values.items():
-   if p==0:add((ZERO,colors[0])+state,value)
+   if p==0:add(TI.cup_head(colors,state,ZERO),value)
    else:
-    x=state[p-2] if p>1 else colors[0]
-    for i in channels(x,one):add(state[:p-1]+(i,x)+state[p-1:],value*recouple(one,one,ZERO,x,x,i))
-  colors=colors[:p]+(one,one)+colors[p:]
+    x=TI.previous(colors,state,p)
+    for i in channels(x,one):add(TI.cup_insert(state,p,i,x),value*recouple(one,one,ZERO,x,x,i))
  elif kind=='cap':
   p=args[0];a=colors[p]
   if a!=colors[p+1]:raise ValueError('cap colors differ')
   for state,value in values.items():
+   x,i,y=TI.cap_context(colors,state,p)
    if p==0:
-    if state[0]==ZERO:add(state[2:] if len(colors)>2 else (),value*delta(a).value())
+    if i==ZERO:add(TI.cap_remove(colors,state,p),value*delta(a).value())
    else:
-    x=state[p-2] if p>1 else colors[0];i,y=state[p-1:p+1]
-    if y==x:add(state[:p-1]+state[p+1:],value*recouple(x,a,i,a,x,ZERO)*delta(a).value())
-  colors=colors[:p]+colors[p+2:]
+    if y==x:add(TI.cap_remove(colors,state,p),value*recouple(x,a,i,a,x,ZERO)*delta(a).value())
  else:raise ValueError(kind)
+ colors=TI.next_colors(colors,kind,args[0],label(1))
  return colors,{s:c for s,c in out.items() if c}
 
 def norm_ratio(colors,state):
+ TI.check_state(colors,state)
+ if not colors:raise ValueError('norm requires a nonempty boundary')
  r=Rat();previous=colors[0]
  for color,total in zip(colors[1:],state):r.mul(theta(previous,color,total)).mul(delta(total),-1);previous=total
  r.mul(theta(aa,aa,bb+bb),-1).mul(delta(bb+bb))

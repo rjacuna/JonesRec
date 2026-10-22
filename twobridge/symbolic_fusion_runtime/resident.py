@@ -4,10 +4,11 @@ Native pickle is private recomputable IPC only. Durable checkpoints use the
 existing verified structural codec and a manifest committed after all shards.
 The coordinator receives metadata and final channel weights, never frontiers.
 """
-import hashlib,json,multiprocessing,os,pickle,shutil,time,traceback
+import hashlib,json,multiprocessing,os,pickle,shutil,tempfile,time,traceback
 from multiprocessing.connection import wait
 from pathlib import Path
 import generic as G
+import tuple_indices as TI
 from generic import L,F,aa,bb
 import checkpoints as C
 from kernels import next_colors
@@ -43,20 +44,22 @@ def read_peers(directory,rank,workers,tag=''):
 
 
 def fuse_local(colors,states,p,n):
+    layout=TI.BlockLayout(colors,p,n)
     groups={};out={}
-    for s,v in states.items():groups.setdefault((s[:p-1],s[p+n-2:]),{})[s[p-1:p+n-2]]=v
+    for s,v in states.items():
+        prefix,local,suffix=layout.split(s)
+        groups.setdefault((prefix,suffix),{})[local]=v
     for (prefix,suffix),group in groups.items():
-        u=prefix[-1] if prefix else colors[0];total=suffix[0];block=colors[p:p+n]
         for stage in range(n-1):
             new={}
             for local,v in group.items():
-                prev=block[0] if stage==0 else local[stage-1];following=block[stage+1];terminal=total if stage==n-2 else local[stage+1]
+                u,prev,old,following,terminal=layout.parameters(prefix,local,suffix,stage)
                 for e in G.intersect(prev,following,u,terminal):
-                    co=G.recouple(u,prev,local[stage],following,terminal,e)
+                    co=G.recouple(u,prev,old,following,terminal,e)
                     if co:
-                        key=local[:stage]+(e,)+local[stage+1:];term=v*co;old=new.get(key);new[key]=term if old is None else old+term
+                        key=TI.replace(local,stage,e);term=v*co;prior=new.get(key);new[key]=term if prior is None else prior+term
             group={s:c for s,c in new.items() if c}
-        for local,v in group.items():out[prefix+local+suffix]=v
+        for local,v in group.items():out[layout.join(prefix,local,suffix)]=v
     return out
 
 
@@ -114,8 +117,11 @@ def actor(conn,rank,workers,root,pin):
                     pending[key]=rc;result={'states':count,'bytes_written':size};written_bytes+=size
                 else:
                     values=frontiers[key]
+                    layout=TI.BlockLayout(colors[key],command['p'],command['n']) if kind=='fusion' else None
                     for state,value in values.items():
-                        group=(state[:command['p']-1],state[command['p']+command['n']-2:]) if kind=='fusion' else state
+                        if layout is not None:
+                            prefix,_,suffix=layout.split(state);group=(prefix,suffix)
+                        else:group=state
                         bins[owner(group,workers)].append((state,value))
                     size=sum(write_peer(directory/f"{command.get('tag','')}{rank}-{dst}.bin",rows) for dst,rows in enumerate(bins))
                     written_bytes+=size;result={'states':len(values),'bytes_written':size};del values,bins
@@ -136,13 +142,13 @@ def actor(conn,rank,workers,root,pin):
                     frontiers[key]=fuse_local(colors[key],values,command['p'],command['n'])
                 result={'states':len(frontiers[key]),'index':indices[key],'bytes_read':size}
             elif op=='weights':
-                from run import fused_norm
+                from run import fused_norm,block_channel
                 left,size=read_peers(Path(command['directory']),rank,workers,'L');read_bytes+=size
                 right,size=read_peers(Path(command['directory']),rank,workers,'R');read_bytes+=size
                 p,n=command['p'],command['n'];weights={};rc=colors[command['left']]
                 for state,value in left.items():
                     if state in right:
-                        ch=state[p+n-3];term=value*right[state]*fused_norm(rc,state,p,n);old=weights.get(ch)
+                        ch=block_channel(rc,state,p,n);term=value*right[state]*fused_norm(rc,state,p,n);old=weights.get(ch)
                         weights[ch]=term if old is None else old+term
                 result={'weights':[(tuple(ch),c) for ch,c in weights.items()],'matched_states':sum(s in right for s in left)}
             elif op=='checkpoint':
@@ -242,7 +248,11 @@ class Resident:
         self.peer_bytes+=sum(r.get('bytes_written',0) for r in results)
         return results
     def directory(self):
-        self.epoch+=1;path=self.root/'shuffle'/str(self.epoch);path.mkdir(parents=True);return path
+        self.epoch+=1
+        root=self.root/'shuffle';root.mkdir(exist_ok=True)
+        # A crashed map/reduce may leave peer files behind. Never reopen that
+        # incomplete shuffle on restart or mistake it for the next event.
+        return Path(tempfile.mkdtemp(prefix=str(self.epoch)+'-',dir=root))
     def import_external(self,key,source):
         source=Path(source);pin=json.loads((source/'identity.json').read_text())
         store=C.Store(source,pin,lock=False)

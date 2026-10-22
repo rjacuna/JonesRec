@@ -1,0 +1,22 @@
+[
+  {
+    "source": "JonesRec/SkeinUV/PeripheralTorus.lean",
+    "sha256": "dd0e036b0388b6ec053f9cbc893e2af8c7677670e820c7aa80e992115023ae7a",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 1.65,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeripheralTorus.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/PeripheralObstruction.lean",
+    "sha256": "12ab4352d4a3b7d14f3bdf9846151cdd275f87751d08c93713b16ca6c7c1fa7f",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 1.11,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeripheralObstruction.log"
+  }
+]

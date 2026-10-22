@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-21T02:46:02.404617+00:00",
+  "scope": "Derive meridian-kernel theorem from the adopted full Le attachment presentation, and remove independent kernel premises from reconstruction and producer APIs.",
+  "checks": [
+    {
+      "file": "lean/JonesRec/SkeinUV/MeridianIdentification.lean",
+      "sha256": "10b150e935d9881abff92a5b0605286df1d6da2b6876775976217da3b0cb2661",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=300000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/MeridianIdentification.olean",
+        "JonesRec/SkeinUV/MeridianIdentification.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.MeridianIdentification.attachment_factors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.MeridianIdentification.LePresentation.meridian_kernel' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.MeridianIdentification.LePresentation.kernel_eq' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.MeridianIdentification.diagonal_not_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.MeridianIdentification.hslides' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.MeridianIdentification.produced_attached' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "lean/JonesRec/SkeinUV/SkeinInterpretationLiterature.lean",
+      "sha256": "6f0088c63388c5605b0569a9673f41aac7f186172115e878050dcdc3027badfc",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=300000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/SkeinInterpretationLiterature.olean",
+        "JonesRec/SkeinUV/SkeinInterpretationLiterature.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.LiteratureInputs.FramedBracket.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.LiteratureInputs.FramedBracket.slides' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.LiteratureInputs.FramedBracket.produced' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "module": "lean/JonesRec/SkeinUV/EmptySkeinCoordinates.lean",
+  "sha256": "56618c0f4759311ef9449ff690a1f230a1e5d5e1d8e0d09f0343dd7dbb5f3342",
+  "command": "lake env lean -j 1 -M 8192 -o .lake/build/lib/lean/JonesRec/SkeinUV/EmptySkeinCoordinates.olean JonesRec/SkeinUV/EmptySkeinCoordinates.lean",
+  "exit_code": 0,
+  "axiom_audit": [
+    "'JonesRec.SkeinUV.AttachedUV.basisMap_empty' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "statement": "The canonical monomial basis map sends e_0 to meaning(1), without an independently supplied empty-vector identification."
+}

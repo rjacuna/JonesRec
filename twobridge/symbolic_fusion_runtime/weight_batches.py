@@ -18,12 +18,12 @@ MAX_PAYLOAD=4*1024**2
 def task(payload):
     colors,p,n,rows=payload
     colors=tuple(L(*c) for c in colors)
-    from run import fused_norm
+    from run import fused_norm,block_channel
     weights={}
     for state,left,right in rows:
         state=tuple(L(*v) for v in state)
         if CP.STOP:raise SystemExit(75)
-        channel=state[p+n-3]
+        channel=block_channel(colors,state,p,n)
         weights[channel]=weights.get(channel,F(0))+left*right*fused_norm(colors,state,p,n)
     return {tuple(k):v for k,v in weights.items()}
 

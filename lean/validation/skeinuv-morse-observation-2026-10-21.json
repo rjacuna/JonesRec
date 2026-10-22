@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-21T02:32:55.367842+00:00",
+  "modules": [
+    {
+      "file": "JonesRec/SkeinUV/MorseObservation.lean",
+      "sha256": "42fb51c314d9174ca1e015899b253483988a2785d40dd7ea6735f08702986fe2",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=1200000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/MorseObservation.olean",
+        "JonesRec/SkeinUV/MorseObservation.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.Morse.Code.trace_eq_matching' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Morse.Cable.Program.map_native' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Morse.Cable.Pieces.trace_eq_matching' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Morse.Cable.Pieces.observation_eq_matching' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Morse.Code.eval_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Projection.MarkedSweep.observation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.relativeTangleNormalForm]\n"
+    },
+    {
+      "file": "JonesRec/SkeinUV/EqualMeridianObservation.lean",
+      "sha256": "f46cdd4ebc975a2be05fa032767d2d9c6037e5cff9f19d3abf2c1c49f8665930",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=1200000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/EqualMeridianObservation.olean",
+        "JonesRec/SkeinUV/EqualMeridianObservation.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.equal_meridian_input' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.equal_meridian_observation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "aggregate_check": {
+    "command": "lake env lean -j 1 -M 8192 -DmaxHeartbeats=1200000 -o .lake/build/lib/lean/JonesRec.olean JonesRec.lean",
+    "exit_code": 1,
+    "limitation": "Missing pre-existing JonesRec/Character.olean; aggregate check did not run to completion."
+  },
+  "scope": "Whole categorical network transport and equal-meridian observation; not sparse cableColumns correctness or the final geometric attachment source identities."
+}

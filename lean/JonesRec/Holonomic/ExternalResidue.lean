@@ -1,4 +1,4 @@
-import JonesRec.Holonomic.ExternalPower
+import Mathlib
 
 /-! Restriction of polynomial coefficients from K[Q] to K[Q^M], using the
 finite basis 1,Q,...,Q^(M-1). This avoids algebraic coefficient extensions. -/

@@ -4,6 +4,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 sys.path[:0]=[str(HERE),str(ROOT/'twobridge')]
 import generic as G
+import tuple_indices as TI
 from generic import L,label,aa,bb,F,A,Rat,theta,delta
 import checkpoints as CP
 from descent import descend
@@ -79,11 +80,14 @@ def contract(side,events,half,reverse=False):
 
 def fuse(side,colors,states,p,n,half):
  global PEAK
+ layout=TI.BlockLayout(colors,p,n)
  key=side+'-'+half+'-fused';STORE.last.setdefault(key,time.monotonic());old=STORE.load(key)
  if old and old['complete']:
   _,out=unpack(old);PEAK=max(PEAK,old['peak_states']);return out
  groups={}
- for s,v in states.items():groups.setdefault((s[:p-1],s[p+n-2:]),{})[s[p-1:p+n-2]]=v
+ for s,v in states.items():
+  prefix,local,suffix=layout.split(s)
+  groups.setdefault((prefix,suffix),{})[local]=v
  entries=sorted(groups.items());out={};start=0
  if old:_,out=unpack(old);start=old['index']
  emit(phase=key,status='fusion_started',completed_groups=start,total_groups=len(entries))
@@ -96,17 +100,17 @@ def fuse(side,colors,states,p,n,half):
     boundary(key,colors,out,index+1,index+1==len(entries))
   else:
    for index in range(start,len(entries)):
-    (prefix,suffix),group=entries[index];u=prefix[-1] if prefix else colors[0];total=suffix[0];block=colors[p:p+n]
+    (prefix,suffix),group=entries[index]
     for stage in range(n-1):
      new={}
      for local,v in group.items():
-      prev=block[0] if stage==0 else local[stage-1];following=block[stage+1];terminal=total if stage==n-2 else local[stage+1]
+      u,prev,old,following,terminal=layout.parameters(prefix,local,suffix,stage)
       for e in G.intersect(prev,following,u,terminal):
-       c=G.recouple(u,prev,local[stage],following,terminal,e)
+       c=G.recouple(u,prev,old,following,terminal,e)
        if c:
-        target=local[:stage]+(e,)+local[stage+1:];new[target]=new.get(target,F(0))+v*c
+        target=TI.replace(local,stage,e);new[target]=new.get(target,F(0))+v*c
      group={s:v for s,v in new.items() if v};PEAK=max(PEAK,len(group))
-    for local,v in group.items():out[prefix+local+suffix]=v
+    for local,v in group.items():out[layout.join(prefix,local,suffix)]=v
     committed=index+1
     boundary(key,colors,out,index+1,index+1==len(entries))
  except BaseException:
@@ -120,13 +124,16 @@ def fuse(side,colors,states,p,n,half):
  if start==len(entries):boundary(key,colors,out,len(entries),True)
  return out
 
+def block_channel(colors,state,p,n):
+ return TI.BlockLayout(colors,p,n).channel(state)
+
 def fused_norm(colors,state,p,n):
- r=Rat();previous=colors[0]
- for color,total in zip(colors[1:p],state[:p-1]):r.mul(theta(previous,color,total)).mul(delta(total),-1);previous=total
- block=colors[p:p+n];local=state[p-1:p+n-2];a=block[0]
- for b,total in zip(block[1:],local):r.mul(theta(a,b,total)).mul(delta(total),-1);a=total
- terminal=state[p+n-2];r.mul(theta(previous,a,terminal)).mul(delta(terminal),-1);previous=terminal
- for color,total in zip(colors[p+n:],state[p+n-1:]):r.mul(theta(previous,color,total)).mul(delta(total),-1);previous=total
+ previous,prefix,a,block,terminal,suffix=TI.BlockLayout(colors,p,n).norm_parts(state)
+ r=Rat()
+ for color,total in prefix:r.mul(theta(previous,color,total)).mul(delta(total),-1);previous=total
+ for b,total in block:r.mul(theta(a,b,total)).mul(delta(total),-1);a=total
+ r.mul(theta(previous,a,terminal)).mul(delta(terminal),-1);previous=terminal
+ for color,total in suffix:r.mul(theta(previous,color,total)).mul(delta(total),-1);previous=total
  r.mul(theta(aa,aa,bb+bb),-1).mul(delta(bb+bb));return r.value()
 def completed_fused_half(side,half):
  key=side+'-'+half+'-fused';path=STORE._head(key)
@@ -194,7 +201,7 @@ def compute_central(side,d):
     for i in range(start,len(items)):
      state,value=items[i]
      if state in right:
-      channel=state[p+n-3];weights[channel]=weights.get(channel,F(0))+value*right[state]*fused_norm(colors,state,p,n)
+      channel=block_channel(colors,state,p,n);weights[channel]=weights.get(channel,F(0))+value*right[state]*fused_norm(colors,state,p,n)
      if CP.REQUEST or time.monotonic()-STORE.last[key]>INTERVAL or i+1==len(items):
       STORE.save(key,{'weights':weights,'index':i+1,'complete':i+1==len(items)});CP.REQUEST=False;emit(side=side,phase='weights',checkpoint=i+1,total=len(items))
      if CP.STOP:raise SystemExit(75)

@@ -8,17 +8,42 @@ from fractions import Fraction as F
 
 def dot(a,b):return sum(x*y for x,y in zip(a,b))
 def sub(a,b):return tuple(x-y for x,y in zip(a,b))
-def d2(a,b,c,d):
+def closest_segment_parameters(a,b,c,d):
+ a,b,c,d=(tuple(map(F,p)) for p in (a,b,c,d))
  u,v,w=sub(b,a),sub(d,c),sub(a,c)
  aa,bb,cc,dd,ee=dot(u,u),dot(u,v),dot(v,v),dot(u,w),dot(v,w)
- assert aa and cc
+ if not aa or not cc:raise ValueError('degenerate segment in distance certificate')
  clamp=lambda x:max(F(0),min(F(1),x))
  pairs=[(s,clamp((ee+bb*s)/cc)) for s in (F(0),F(1))]+[(clamp((bb*t-dd)/aa),t) for t in (F(0),F(1))]
  det=aa*cc-bb*bb
  if det:
   s=(bb*ee-cc*dd)/det;t=(aa*ee-bb*dd)/det
   if 0<=s<=1 and 0<=t<=1:pairs.append((s,t))
- return min(sum((w[i]+s*u[i]-t*v[i])**2 for i in range(3)) for s,t in pairs)
+ distance=lambda st:sum((w[i]+st[0]*u[i]-st[1]*v[i])**2 for i in range(3))
+ s,t=min(pairs,key=distance)
+ return s,t,distance((s,t))
+
+def d2(a,b,c,d):
+ return closest_segment_parameters(a,b,c,d)[2]
+
+def certified_d2(a,b,c,d):
+ """Exact lower bound, checked by the box-constrained quadratic KKT rules.
+
+ The Lean distance theorem proves these inequalities certify the minimum
+ over both complete segments, not just over the candidate list.
+ """
+ a,b,c,d=(tuple(map(F,p)) for p in (a,b,c,d))
+ s,t,distance=closest_segment_parameters(a,b,c,d)
+ u,v,w=sub(b,a),sub(d,c),sub(a,c)
+ residual=tuple(w[i]+s*u[i]-t*v[i] for i in range(3))
+ gs=dot(u,residual);gt=-dot(v,residual)
+ def optimal(x,g):return g==0 or x==0 and g>=0 or x==1 and g<=0
+ if not (0<=s<=1 and 0<=t<=1 and optimal(s,gs) and optimal(t,gt)):
+  raise ValueError('segment distance optimality certificate failed')
+ if distance!=dot(residual,residual):
+  raise ValueError('segment distance value does not match closest-point witness')
+ return distance
+
 def certify_polygon(points,eps=F(1,10**11),verbose=False):
  # Every vertex moves by at most sqrt(2)*102*eps. Twice that displacement
  # bounds the change of distance between two linearly moving segments.

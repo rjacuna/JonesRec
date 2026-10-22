@@ -1,0 +1,22 @@
+{
+  "schema": "relative-reidemeister-source-v1",
+  "input_domain": "Valid planar embedded marked diagram, with cyclic ports 0..3 and reciprocal edges carrying opposite integral winding labels. Selected simple face cycles have zero marked winding; the adopted planar Jordan theorem identifies their interiors as puncture-free disks. Initial b(p,q) identification and inserted-curve geometry are trusted inputs.",
+  "types": {
+    "Port": "vertex: Nat x local: Fin 4",
+    "Winding": "Int x Int",
+    "Edge": "Port -> Port x Winding, reciprocal",
+    "Factor": "Z[A,A^-1,x,xprime,y]",
+    "R1": "empty monogon; color one; 2 external ports",
+    "R2": "empty bigon; 2 distinct color-one vertices; opposite crossing types; 4 external ports",
+    "R3": "empty triangle; 3 distinct vertices; noncyclic height order; 6 external ports"
+  },
+  "module_ast_sha256": {
+    "graph_bracket.py": "8f9d2e4787153ebe04d8ed6d0e0b9fdd8b0b8ba6e59c8c3b7737318278f5cd11",
+    "relative_fusion.py": "b41d3af6d6248fa91b4e6b99c06496cf66b3be832a4a109f6ffda7e94bca88b7",
+    "u_laurent_engine.py": "c290501056944c17fdbdbf246dd953bef4cb9ed6e83a9fa4cac508957f5b9511",
+    "structural_burden.py": "7fb7da17c24fff3b89e0ace7a9f07521992b80cc37207c9e93dad6dd017f12f2",
+    "structural_envelope.py": "5cddb8c98cd0d32cd2d0ebf41eb57d30d77fc6a1e73c1445b4449b6e6350be87",
+    "enhanced_certification.py": "c8a554820ada9de20c0bef6968af57714b2bd9071a68fb75d6aeefa2c068c4e0",
+    "skein2disk.py": "04dd35f5ecc8e34cf6e0631c0ad7cdf82cc747abf135bdfecdce3f01ef292698"
+  }
+}

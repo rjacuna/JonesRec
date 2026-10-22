@@ -1,0 +1,105 @@
+\section{Habiro coefficients and transport of operators}\label{sec:habiro}
+
+Use the reduced normalization $J_{\bigcirc}(N)=1$, and put $F(n)=J_K(n+1)$.
+Define
+\[
+ \xi_i=q^{i+1}+q^{-i-1},\qquad
+ B_k(Z)=\prod_{j=0}^{k-1}(Z-\xi_j).
+\]
+Our cyclotomic coefficients are characterized by
+\begin{equation}\label{eq:habiro}
+ F(n)=\sum_{k=0}^n C_K(k)B_k(\xi_n).
+\end{equation}
+Equivalently, the kernel is
+$\prod_{j=1}^k(q^{n+1}+q^{-n-1}-q^j-q^{-j})$.
+This fixes the sign and power convention when comparing different versions
+of the cyclotomic expansion. In particular $C_K(0)=1$.
+
+\subsection{Triangular inversion}
+The nodes $\xi_i$ are distinct over $\QQ(q)$. The matrix
+$T_{nk}=B_k(\xi_n)$ is lower triangular, with nonzero diagonal, and every
+row is finite. It defines an invertible linear map on sequences.
+Its inverse is given by divided differences:
+\begin{equation}\label{eq:habiro-inverse}
+ C_K(k)=\sum_{i=0}^k
+ \frac{F(i)}{\prod_{0\le j\le k,\ j\ne i}(\xi_i-\xi_j)}.
+\end{equation}
+\begin{pf}
+The polynomial interpolating $F(0),\ldots,F(k)$ at
+$\xi_0,\ldots,\xi_k$ is $\sum_{j=0}^k C_K(j)B_j(Z)$.
+Since $B_j$ is monic of degree $j$, its leading coefficient is $C_K(k)$.
+The leading coefficient in the Lagrange formula is exactly the right-hand
+side of \eqref{eq:habiro-inverse}.\end{pf}
+
+For an arbitrary sequence over $\QQ(q)$, this proves existence and
+uniqueness of rational coefficients. Habiro's theorem supplies the stronger
+statement that, for a zero-framed knot, the coefficients in this normalization
+are integral Laurent polynomials \cite{Habiro,Masbaum}. The integrality is
+a knot-theoretic theorem, not a consequence of triangular inversion alone.
+
+The generic recurrence of $C_K$ follows by \S\ref{sec:holonomic}. We denote
+its monic minimal generator in $\QQ(q,Q)[E;\sigma]$ by $\Hhat_K$.
+Here $Q$ acts by $q^k$, since $k$ is the index of $C_K$.
+
+\subsection{Conjugating the sequence action}
+Write $\mathscr T$ for the row-finite transform in \eqref{eq:habiro}.
+For a linear operator $H$ on coefficient sequences define
+\[
+ \mathscr T_*H=\mathscr T H\mathscr T^{-1}.
+\]
+All products are well-defined on sequences because each needed row is
+finite. This is a conjugation of sequence operators.
+
+\begin{proposition}
+If $HC=0$ and $F=\mathscr TC$, then $(\mathscr T_*H)F=0$.
+More generally, if a finite Ore operator $P$ satisfies
+\begin{equation}\label{eq:intertwiner}
+ P\mathscr T=\mathscr T H,
+\end{equation}
+then $PF=0$.
+\end{proposition}
+\begin{pf}
+Apply either identity to $C$. Every row contains only finite sums, so
+associativity gives $PF=\mathscr T(HC)=0$.\end{pf}
+
+The conjugated endomorphism need not be a finite-order element of the
+original Ore algebra merely because $H$ is. To produce a finite recurrence
+one checks \eqref{eq:intertwiner}, or derives a finite telescoping identity
+for the kernel. This distinction specifies exactly what an exported
+operator certificate must contain.
+
+For example, a kernel certificate, after finite summation by parts, has
+the form
+\[
+ (P_n K(n,k))C(k)=K(n,k)(HC)(k)
+                 +G_C(n,k+1)-G_C(n,k),
+\]
+where $G_C$ is an explicitly given linear combination of shifts of $C$.
+Summing leaves the two endpoint values of $G_C$. When these vanish for
+every sequence in the specified domain, the formula proves
+\eqref{eq:intertwiner} on that domain. For an individual $C$ with $HC=0$,
+vanishing endpoints suffice to prove $PF=0$. When they give a known
+nonzero term, the first output is an
+inhomogeneous recurrence. Applying an annihilator of that term gives a
+homogeneous recurrence. Minimality of $H$ does not assert minimality of the
+resulting homogeneous $P$.
+
+\subsection{Finite-state transport}
+There is also a matrix form. Let $z(n+1)=A(q^n)z(n)$ represent a known
+system, and suppose a checked matrix $B(Q)$ gives a transformed state
+$v(n)=B(q^n)z(n)$. A target system $v(n+1)=D(q^n)v(n)$ is intertwined when
+\[
+ B(qQ)A(Q)=D(Q)B(Q).
+\]
+Check the initial vector, the rational identity, and all denominators on
+the required orbit. Induction then proves the equality of the two
+trajectories. If the transformation uses backward shifts, its initial
+zero-extension equations must be checked as well. This is the form used
+by the finite-state Newton trace checks in the code.
+
+Finally, transport from $F(n)$ back to $J_K(N)$ includes $N=n+1$.
+An equation $\sum_jp_j(q,q^n)F(n+j)=0$ becomes
+$\sum_jp_j(q,q^{N-1})J_K(N+j)=0$. A scalar change of framing is another
+conjugation, by its diagonal sequence multiplier. Both transformations
+are recorded before comparing stored $\Hhat$, transferred operators, and
+$\Ahat$.

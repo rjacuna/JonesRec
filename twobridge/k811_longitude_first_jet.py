@@ -13,12 +13,9 @@ from sage.all import QQ,PolynomialRing,matrix,identity_matrix,vector
 from bracket_first_jet import R,x,y,jet
 from le_geometry import F,as_curve,peripheral
 from slide_geometry import slide
+from basis_geometry import basis
 ROOT=Path(__file__).resolve().parents[1]
 TARGET=ROOT/'aj/data/k811_longitude_first_jet.json'
-
-# Parallel y-copies lie in a collar disjoint from the curves at height 1/2.
-def basis(k):
- return [as_curve([(F(1,4)-F(i,1000),F(1,4)-F(i,1000),F(1,2)),(F(23,4)+F(i,1000),F(1,4)-F(i,1000),F(1,2)),(F(23,4)+F(i,1000),F(7,4)+F(i,1000),F(1,2)),(F(1,4)-F(i,1000),F(7,4)+F(i,1000),F(1,2))],i+1) for i in range(k)]
 
 def product_jet(curve,k):return jet([as_curve(curve)]+basis(k))
 

@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-21T03:03:17.900698+00:00",
+  "scope": "Complete accepted cable-program sparse/native correspondence and literal marked serial contraction. Does not establish the fused cableColumns diagonal readout equality.",
+  "lean": {
+    "cwd": "lean",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=300000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/SkeinUV/CableCorrectness.olean",
+      "JonesRec/SkeinUV/CableCorrectness.lean"
+    ],
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorems": [
+      "Morse.Cable.Program.run_correct",
+      "Morse.Cable.Pieces.contract_correct",
+      "Morse.Cable.Pieces.observation_serial"
+    ],
+    "output": "'JonesRec.SkeinUV.Morse.Cable.Program.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Morse.Cable.Pieces.contract_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Morse.Cable.Pieces.observation_serial' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "sha256": {
+    "lean/JonesRec/SkeinUV/CableCorrectness.lean": "b792727d048c0286d95c67bf5d21c969e0c6a4acfb396b2e71b76ccbf2e37f6f"
+  },
+  "new_trusted_assumptions": [],
+  "remaining": "Instantiate tuple-derived fused tree family, diagonal norm/eigenvalue gluing, and literal marked-map correspondence to derive cableColumns = Pieces.observation."
+}

@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "affineCounter",
+      "accepted": true,
+      "seconds": 14.034
+    },
+    {
+      "name": "constantCounter",
+      "accepted": true,
+      "seconds": 3.376
+    },
+    {
+      "name": "mixedCounter",
+      "accepted": true,
+      "seconds": 3.169
+    },
+    {
+      "name": "zeroRacah",
+      "accepted": true,
+      "seconds": 4.041
+    },
+    {
+      "name": "constantRacah",
+      "accepted": true,
+      "seconds": 5.134
+    },
+    {
+      "name": "affineRacah",
+      "accepted": true,
+      "seconds": 5.588
+    },
+    {
+      "name": "badCoefficient",
+      "accepted": false,
+      "seconds": 3.5
+    },
+    {
+      "name": "zeroDenominator",
+      "accepted": false,
+      "seconds": 3.48
+    },
+    {
+      "name": "wrongMetadata",
+      "accepted": false,
+      "seconds": 3.554
+    },
+    {
+      "name": "wrongRacahProgram",
+      "accepted": false,
+      "seconds": 5.426
+    },
+    {
+      "name": "missingSummand",
+      "accepted": false,
+      "seconds": 5.827
+    },
+    {
+      "name": "missingChild",
+      "accepted": false
+    },
+    {
+      "name": "unbalanced",
+      "accepted": false
+    },
+    {
+      "name": "negative",
+      "accepted": false
+    },
+    {
+      "name": "oddParity",
+      "accepted": false
+    }
+  ],
+  "source_hashes": {
+    "lean/gen/test_affine_export.py": "65678cf01f87f9e82a5265a1f796a9a9cd9492bc78772ec88a7a65505f526408",
+    "lean/gen/export_affine.py": "7b2cb44d9b302317d9df562459a0ed37e37eeb197517e74c165d0efe6cbc64b4",
+    "twobridge/symbolic_fusion_runtime/generic.py": "c35cb0b210741f218bb34a8b51a118fa1c78506a614bb305f45e542a954461f5",
+    "lean/JonesRec/SkeinUV/AffineExport.lean": "8974db316e06a49df5c5b2064ea0dd64d11609939a67fb200c179e712a801879",
+    "lean/JonesRec/SkeinUV/AffineExportExamples.lean": "0227d3f7f5d83ec3eec43bf284fc13f1a3d74cbe9d4c4b0ab38ec2d6bbc1d6af",
+    "lean/JonesRec/SkeinUV/AffineExportTable.lean": "aa68fa4bb9ad8f3dde3431f7cabda592df2007952d52709f88c16596fb80ad87",
+    "lean/JonesRec/SkeinUV/RationalReplay.lean": "bdf4eea46f414927883003ff2ccd2984305bd89993ddd742420d4851cf885c7c",
+    "lean/JonesRec/SkeinUV/RationalExpression.lean": "17ec2936aa57e461fd0cf2ad12ad3f1239d0205732316fb7c1c769a3137ec7f1",
+    "lean/JonesRec/SkeinUV/SparseLaurent.lean": "3b771e2b81016602e191822da135bc5242d2eaa42f859193d216b96fa0cc260d",
+    "lean/JonesRec/SkeinUV/AffineExpression.lean": "19c0da49eb38791b3fdecb99246ac606fdde20035e2a21a5d648b7b42e72f5b7",
+    "lean/JonesRec/SkeinUV/AffineCertificate.lean": "42c77a174657c6da18cb4478c7eb5ba772deed0a2a0a4c98ea83057c06078591"
+  },
+  "scope": "Exact scalar Counter and full Racah exports checked by Lean kernel. Does not certify whole Python serial execution or final matrix export."
+}

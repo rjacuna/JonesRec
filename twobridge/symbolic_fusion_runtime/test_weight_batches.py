@@ -8,6 +8,12 @@ from fusion_admission import GIB
 
 class Tests(unittest.TestCase):
  def setUp(self):CP.STOP=False;CP.REQUEST=False
+ def test_singleton_block_uses_leaf_color(self):
+  colors=(L(0,0,1),L(0,0,2),L(0,0,1))
+  state=(L(0,0,1),L(0,0,0))
+  payload=(tuple(tuple(c) for c in colors),1,1,[(tuple(tuple(c) for c in state),F(2),F(3))])
+  with patch('run.fused_norm',return_value=F(1)):
+   self.assertEqual(W.task(payload),{tuple(colors[1]):F(6)})
  def fake(self,fail_at=None):
   class Executor:
    def submit(self,fn,payload):return payload

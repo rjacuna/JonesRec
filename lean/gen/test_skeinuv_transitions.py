@@ -29,6 +29,13 @@ for event in [('crossing',1,1),('crossing',1,-1),('cup',0),('cup',1)]:
 colors,values=g.serial_step(base_colors,base_values,('cup',1))
 for sign in (1,-1):
  event=('crossing',2,sign);assert emitted(colors,values,event)==g.serial_step(colors,values,event);checks.append(str(event))
+# The tensor unit may be reopened after an accepted cap closes every strand.
+colors=();values={():g.F(1)}
+for event in [('cup',0),('cap',0),('cup',0)]:
+ expected=g.serial_step(colors,values,event)
+ assert emitted(colors,values,event)==expected
+ checks.append('empty-boundary '+str(event))
+ colors,values=expected
 # Module reduction must use distinct degree rows and reject missing ones.
 import sys
 sys.path.insert(0,str(ROOT/'twobridge'))

@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.RingTheory.Polynomial.Chebyshev
 import Mathlib.Tactic.Ring
 
 /-! Character descent used in symbolic_fusion_runtime/descent.py.
@@ -10,10 +10,19 @@ open Polynomial
 noncomputable section
 variable {K : Type*} [CommRing K]
 
-/-- Adjacent terms of the exact signed Chebyshev recurrence. -/
-def tracePair : ℕ → K[X] × K[X]
-  | 0 => (C 2, -X)
-  | n+1 => let p := tracePair n; (p.2, -X*p.2-p.1)
+/-- Adjacent signed rescaled Chebyshev polynomials from Mathlib. -/
+def tracePair (n : ℕ) : K[X] × K[X] :=
+  ((Chebyshev.C K (n : ℤ)).comp (-X),
+   (Chebyshev.C K ((n : ℤ)+1)).comp (-X))
+
+@[simp] theorem tracePair_zero : tracePair (K := K) 0 = (C 2, -X) := by
+  simp [tracePair, Polynomial.C_ofNat]
+
+@[simp] theorem tracePair_succ (n : ℕ) :
+    tracePair (K := K) (n+1) = ((tracePair n).2, -X*(tracePair n).2-(tracePair n).1) := by
+  simp only [tracePair, Nat.cast_add, Nat.cast_one]
+  rw [show (n : ℤ)+1+1 = (n : ℤ)+2 by ring, Chebyshev.C_add_two]
+  simp [sub_comp, mul_comp]
 
 def orbitPolynomial (n : ℕ) : K[X] := if n=0 then 1 else (tracePair n).1
 
@@ -27,11 +36,11 @@ theorem tracePair_eval (z w : K) (h : z*w=1) (n : ℕ) :
     (tracePair n).1.eval (-(z+w)) = z^n+w^n ∧
     (tracePair n).2.eval (-(z+w)) = z^(n+1)+w^(n+1) := by
   induction n with
-  | zero => constructor <;> simp [tracePair] <;> ring
+  | zero => constructor <;> simp <;> ring
   | succ n ih =>
     constructor
-    · simpa only [tracePair] using ih.2
-    · simp only [tracePair, eval_sub, eval_mul, eval_neg, eval_X]
+    · simpa only [tracePair_succ] using ih.2
+    · simp only [tracePair_succ, eval_sub, eval_mul, eval_neg, eval_X]
       rw [ih.1, ih.2]
       simpa only [neg_neg, Nat.add_assoc] using reciprocal_step z w h n
 

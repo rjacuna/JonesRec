@@ -1,9 +1,10 @@
 """Rational polygonal diagrams for Le's rectangular two-bridge presentation.
 
 Source: math/0407521 sections 5.1--5.4. The companion arc v is routed
-through the gaps between the u strands. Shrinking the resulting knot into
-the handlebody gives a peripheral push-off; a helix about the left vertical
-strand adjusts its linking number. These are geometric inputs, not evaluated
+through the gaps between the u strands. A homothetic shrink supplies a
+candidate push-off; it is not a universally valid peripheral collar. Exact
+disjointness is checked before computing linking numbers, and a helix about
+the left vertical strand adjusts the linking number. These are geometric inputs, not evaluated
 quantum skein matrices. Surface/blackboard framing conversion must still be
 performed when evaluating them.
 
@@ -11,6 +12,17 @@ Run: sage -python twobridge/le_geometry.py
 """
 from fractions import Fraction as F
 from math import gcd
+
+def exact_geometry_data(value):
+    """JSON-compatible, lossless rational construction witnesses."""
+    if isinstance(value,F):
+        return str(value)
+    if isinstance(value,dict):
+        return {key:exact_geometry_data(item) for key,item in value.items()}
+    if isinstance(value,(list,tuple)):
+        return [exact_geometry_data(item) for item in value]
+    return value
+
 
 def crosssection(s):
     s=s%6
@@ -118,10 +130,44 @@ def project_pd(points):
 
 
 def shrunk(points,epsilon=F(1,1000)):
+    """Raw homothety, not a certificate of disjointness or peripheral type."""
     center=(F(3),F(1),F(1,2))
     return [tuple((1-epsilon)*a+epsilon*c for a,c in zip(v,center)) for v in points]
 
+def require_disjoint_polygons(first,second):
+    """Reject any contact between the two closed polygons, in exact 3D.
+
+    Projection crossing counts miss endpoints and collinear overlaps. Check
+    closed segments instead, using bounding boxes followed by the certified
+    rational segment-distance routine. Disjointness is necessary, but does
+    not identify either polygon as a peripheral curve or prove its framing.
+    """
+    from geometry_certificate import certified_d2
+    def edges(points):
+        if len(points)<3:raise ValueError('closed polygon needs at least three vertices')
+        result=[]
+        for i,a in enumerate(points):
+            a=tuple(map(F,a));b=tuple(map(F,points[(i+1)%len(points)]))
+            if len(a)!=3 or len(b)!=3:raise ValueError('polygon points must be three-dimensional')
+            if a==b:raise ValueError('degenerate polygon segment')
+            result.append((i,a,b,tuple((min(x,y),max(x,y)) for x,y in zip(a,b))))
+        return result
+    left,right=edges(first),edges(second)
+    # Test the original closing strand first: it is a known obstruction to
+    # the fixed shrink, including the knot(1997,1) vertex-on-strand example.
+    for i,a,b,box in left[-1:]+left[:-1]:
+        for j,c,d,other in right:
+            if any(hi<lo2 or hi2<lo for (lo,hi),(lo2,hi2) in zip(box,other)):
+                continue
+            if certified_d2(a,b,c,d)==0:
+                raise ValueError('polygons intersect or touch: '
+                                 f'first segment {i}, second segment {j}; '
+                                 'linking number and peripheral push-off are undefined')
+
 def linking(first,second):
+    # This guard must precede projection/perturbation: moving a singular
+    # pair apart does not define its original linking number.
+    require_disjoint_polygons(first,second)
     from skein2disk import seg_intersection
     def proj(v,i,component):
         x,y,z=v;e=F(1,10**9)
@@ -143,9 +189,18 @@ def linking(first,second):
     assert sum(signs)%2==0
     return sum(signs)//2
 
-def peripheral_from_knot(k,slope):
-    sh=shrunk(k)
+def peripheral_with_certificate(k,slope,*,max_epsilon=F(1,1000)):
+    """Build from a checked embedded annulus and isolated meridional patch.
+
+    The geometric certificate covers the complete radial strip and the
+    local helix region. The Lean correspondence and evaluation-framing
+    identification remain separate obligations.
+    """
+    from peripheral_collar import radial_collar,isolated_closing_prism,DEFAULT_CENTER
+    sh,collar=radial_collar(k,max_epsilon=max_epsilon,center=DEFAULT_CENTER)
+    radial_boundary=list(sh)
     lk=linking(k,sh)
+    patch=isolated_closing_prism(k,sh)
     # The final edge is the left vertical segment, directed upwards.
     # One positive xy turn of an upward helix changes linking by +1.
     turns=slope-lk
@@ -160,6 +215,21 @@ def peripheral_from_knot(k,slope):
             sh.append((1+xx,1+yy,z))
     actual=linking(k,sh)
     assert actual==slope,(lk,turns,actual,slope)
+    certificate={'radial_annulus':collar,'meridional_patch':patch,
+                 'initial_linking':lk,'meridional_turns':turns,
+                 'construction': exact_geometry_data({
+                     'core':list(k), 'radial_boundary':radial_boundary,
+                     'helix_interior':sh[len(radial_boundary):],
+                     'slope':slope, 'radius':r, 'bottom':bottom, 'top':top}),
+                 'verified_final_linking':actual,
+                 'formal_Lean_correspondence':False,
+                 'evaluation_framing_identified':False}
+    return sh,lk,certificate
+
+
+def peripheral_from_knot(k,slope):
+    """Compatibility API; use peripheral_with_certificate for its witness."""
+    sh,lk,_=peripheral_with_certificate(k,slope)
     return sh,lk
 
 
@@ -169,13 +239,15 @@ def as_curve(points, offset=0, perturbation=F(1,10**11)):
     The supplied horizontal perturbation must be small enough to preserve
     the input embedding; this routine does not certify that geometric bound.
     The graph evaluator, rather than the constant-layer sweep, accepts the
-    resulting affine-height curve.
+    resulting affine-height curve. Displacements depend on coordinates and
+    offset, so reversing or reindexing a polygon preserves its perturbed
+    geometry. Use the same offset for shared geometry.
     """
     from skein2disk import Curve
-    e=perturbation;vs=[]
-    for i,(x,y,z) in enumerate(points):
-        vs.append((x+((i*17+3+offset*19)%101)*e,
-                   y+((i*i*13+7+offset*23)%103)*e,z))
+    from vertex_perturbation import horizontal_vertex
+    # A common geometric vertex must move identically in both slide
+    # closures, even when its list index or traversal direction differs.
+    vs=[horizontal_vertex(point, offset, perturbation) for point in points]
     return Curve([v[:2] for v in vs],
                  [(vs[i][2],vs[(i+1)%len(vs)][2]) for i in range(len(vs))])
 

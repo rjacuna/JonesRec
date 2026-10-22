@@ -77,6 +77,21 @@ class ResidentTests(unittest.TestCase):
     path=root/'U-left.manifest.json';data=json.loads(path.read_text());data['index']=200;path.write_text(json.dumps(data))
     with self.assertRaisesRegex(ValueError,'manifest hash'):restored.restore('U-left')
    finally:restored.close()
+ def test_restart_never_reuses_incomplete_shuffle(self):
+  with tempfile.TemporaryDirectory() as tmp:
+   r=Resident(tmp,{},1,reserve=1)
+   try:
+    directory=r.directory();(directory/'0-0.bin').write_bytes(b'partial stale data')
+   finally:r.close()
+   # Reproduce the previous numeric scratch directory as well.
+   old=Path(tmp)/'shuffle'/'1';old.mkdir();(old/'0-0.bin').write_bytes(b'old partial data')
+   resumed=Resident(tmp,{},1,reserve=1)
+   try:
+    fresh=resumed.directory()
+    self.assertNotEqual(fresh,directory);self.assertNotEqual(fresh,old)
+    self.assertEqual(list(fresh.iterdir()),[])
+    resumed.contract('U-left',[['cup',1]],False,{})
+   finally:resumed.close()
  def test_exclusive_coordinator(self):
   with tempfile.TemporaryDirectory() as tmp:
    r=Resident(tmp,{},1,reserve=1)

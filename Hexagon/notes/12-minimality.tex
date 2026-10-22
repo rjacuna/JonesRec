@@ -1,0 +1,120 @@
+\section{Certifying minimal order}\label{sec:minimality}
+
+The input is a pair $(P,f)$ over $F=\QQ(q,Q)$, where $P\ne0$ is already
+known to annihilate the nonzero sequence germ $f$. This argument does not
+depend on the sequence being a knot invariant. It applies equally to
+$(\Ahat,J)$, $(\Hhat,C)$, or another $q$-holonomic sequence.
+
+By Theorem~\ref{thm:principal}, the minimal annihilator right-divides $P$.
+Thus minimality is established by excluding every proper-order right
+factor which annihilates $f$. The operator itself may be reducible.
+Garoufalidis--Koutschan develop the factorization and exterior-power
+methods that make this approach effective \cite[\S\S4,6]{GK}.
+
+\subsection{Residuals and regular windows}
+Suppose exact Ore division verifies $P=TB$, and set $h=Bf$.
+Then $Th=0$. On a tail where both endpoint coefficients of $T$ are
+nonzero, an order-$d$ recurrence determines $h$ forwards and backwards
+from $d$ consecutive values. A zero window proves $Bf$ is zero as a germ;
+one nonzero value on that tail proves the germ is nonzero. The latter
+uses the trailing coefficient: an eventual zero tail propagates
+backwards to the alleged nonzero value.
+
+The regular starting index is computable. For a Laurent coefficient,
+substitution $Q=q^n$ gives terms $c_{ij}q^{i+jn}$. Outside the finite set
+of collision indices $i+jn=i'+j'n$, a selected nonzero term cannot cancel.
+Check those exceptional indices and the denominator separately. At a
+rational specialization $q=g$, exact polynomial roots of the form $g^n$
+provide the analogous test.
+
+\subsection{Classical and rational specializations}
+Normalize the coefficients at the valuation $q-1$. When both endpoints
+attain the minimum valuation, the Newton polygon is horizontal. Its
+factor polygons then preserve the orders of the factors at $q=1$.
+Factoring the resulting commutative polynomial restricts the order of
+a hypothetical right factor to a subset sum of classical factor degrees,
+with their multiplicities. Without the endpoint condition the algorithm
+retains every proper order.
+
+For $q=g\in\QQ\setminus\{0,\pm1\}$, the corresponding valuation argument
+also preserves the order of a normalized factorization under the checked
+endpoint hypotheses. Regularity of the sequence at $q=g$ and a proof
+that its specialized germ is nonzero are included. Excluding a factor
+after specialization then excludes the generic factor. A factor which
+appears only after specialization is not a generic factorization.
+
+\subsection{First-order families}
+A first-order right factor can be normalized to $E-r(Q)$. Complete
+$q$-hypergeometric solution algorithms describe these factors by finite
+families, often of the form
+\[
+ h\,\Span_{\QQ(q)}\{b_1,\ldots,b_s\},\qquad
+ \sigma(h)/h=a(Q).
+\]
+A nonzero $b$ in that span gives the ratio $r=a\sigma(b)/b$.
+The parameters in such a span must all be covered. Testing one basis
+vector does not exclude the family.
+
+For example, if a common left multiple of the basis factors does not
+annihilate $f$, no member of the family can be $f$. If it does, solve for
+the constant coordinates from a regular window, construct the resulting
+factor, and check exact right division and its residual. Formal adjoints
+give a corresponding test for complementary orders. Each translation
+back to $P$ is verified by an Ore product identity.
+
+\subsection{Middle orders and Casoratians}
+An order-$k$ right factor gives a $k$-dimensional invariant solution
+space. Its top exterior power is an invariant line. If
+$f_1,\ldots,f_k$ is a basis, the discrete determinant
+\[
+ W(n)=\det\bigl(f_j(n+i)\bigr)_{0\le i<k,\ 1\le j\le k}
+\]
+is its Casoratian coordinate. The invariant line supplies a first-order
+equation for the nonzero exterior vector. The exterior companion system
+has dimension $\binom{d}{k}$, where $d=\ord P$.
+
+The algorithm can discover a scalar exterior recurrence by modular
+interpolation. It then verifies the recurrence over $F$ in every universal
+minor coordinate. This proves an identity for all solution data of $P$,
+not just one sampled numerical solution. The verified scalar operator
+need not itself have minimal order.
+
+A scalar observation determines an exterior vector only when its
+observation matrix has full rank. For such a cyclic observation, lift
+each candidate first-order scalar solution uniquely, verify its
+semilinear invariance and the Pl\"ucker equations, and recover the
+corresponding factor. Exact right division confirms that factor. Failure
+of one of these identities rejects that candidate; a noncyclic
+observation requires more information. Finally evaluate each surviving
+factor on the original $f$ using its residual recurrence.
+
+Finite-field certificates can also exclude orders. A complete orbit
+product of the specialized companion matrix preserves any specialized
+invariant subspace. Its characteristic polynomial must consequently
+have a factor of the corresponding degree. A verified absence of such
+a degree excludes the order. The certificate includes the regularity
+and specialization conditions that retain the hypothetical subspace.
+Bounded exterior systems give another route: regenerate every admitted
+local class and verify full rank of its finite coefficient system.
+
+\subsection{Acceptance and termination}
+Maintain the invariant that the current operator annihilates the same
+nonzero germ. A factor accepted by the zero-window test preserves that
+invariant and strictly decreases the order. Otherwise, collect complete
+exclusions for every proper order left by the classical filter. The
+right-factor theorem then proves that the final operator is minimal and
+generates $\Ann(f)$.
+
+There are at most $\ord P$ strict reductions. Checking a supplied finite
+certificate uses finite exact arithmetic and terminates. The complete
+factor-search theorems are inputs to the selected backend; a finite list
+is an exclusion certificate only with its coverage justification.
+Adaptive discovery of supports, primes, or scalar observations is a
+separate search and has no claimed uniform completion bound.
+
+The extensions implemented here are the exact separation of discovery
+from universal verification, the treatment of complete parameter
+families, sequence-specific residual exclusions, and composition of all
+these routes into one accepted-result theorem. The final claim is
+minimality assuming the input annihilation theorem. When that theorem is
+provided by \S\ref{sec:annihilation}, the two certificates combine.

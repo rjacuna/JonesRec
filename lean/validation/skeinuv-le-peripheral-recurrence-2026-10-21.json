@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-21",
+  "source": "Le, math/0407521v4, section 4.4 Proposition 4.3; section 4.5 ideal extension",
+  "source_url": "https://arxiv.org/html/math/0407521v4#S4.SS4",
+  "external_mathematical_input": "GeometricKnot.Literature: peripheral ideal inclusion in the Jones recurrence ideal in the genuine normalized geometric representation, with faithful coefficient extension when localized.",
+  "geometric_boundary": "Coordinates identifies the actual empty skein and forward peripheral action; ht/hm identify coordinate parameters.",
+  "kernel_results": [
+    "GeometricKnot.Coordinates.certified_jones",
+    "TrefoilEmpty.Generic.stored_A_jones"
+  ],
+  "builds": [
+    {
+      "file": "lean/JonesRec/SkeinUV/PeripheralRecurrenceLiterature.lean",
+      "sha256": "2b59c4fdc1267b99914f4f6a49f396d3e8811f3f028b5133f6d590481a50234e",
+      "exit_code": 0,
+      "axiom_audit": [
+        "'JonesRec.SkeinUV.PeripheralRecurrence.GeometricKnot.Coordinates.certified_jones' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]"
+      ]
+    },
+    {
+      "file": "lean/JonesRec/SkeinUV/Instances/TrefoilJones.lean",
+      "sha256": "71bca3f946ec4c57ccc5165ecb3e66755a81bb3131602e7691ce422c304208d3",
+      "exit_code": 0,
+      "axiom_audit": [
+        "'JonesRec.SkeinUV.Instances.TrefoilEmpty.Generic.stored_A_jones' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]"
+      ]
+    }
+  ],
+  "not_claimed": "A proof of Le proposition from Lean foundations, or a recurrence theorem for arbitrary unrelated matrices and sequences."
+}

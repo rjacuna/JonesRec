@@ -6,42 +6,38 @@ from concurrent.futures import ProcessPoolExecutor
 import multiprocessing
 from collections import defaultdict
 import generic as G
+import tuple_indices as TI
 from generic import F,L,ZERO,label
 from checkpoints import encode_fraction,decode_fraction,canonical,Results
 from resources import memory_snapshot
 
 def transitions(colors,state,event,reverse=False):
-    kind,*args=event
-    if reverse:kind={'cup':'cap','cap':'cup'}.get(kind,kind)
+    kind,args=TI.event_layout(colors,event,reverse)
     if kind=='crossing':
         k,s=args;a,b=colors[k-1:k+1]
-        if k==1:yield state,G.twist(a,b,state[0],s);return
-        x=state[k-3] if k>=3 else colors[0];y=state[k-1];old=state[k-2]
+        old,x,y=TI.crossing_context(colors,state,k)
+        if k==1:yield state,G.twist(a,b,old,s);return
         for (i,j),co in G.exchange(x,a,b,y,s).items():
-            if i==old:yield state[:k-2]+(j,)+state[k-1:],co
+            if i==old:yield TI.replace(state,k-2,j),co
     elif kind=='cup':
         p=args[0];one=label(1)
-        if p==0:yield (ZERO,colors[0])+state,F(1)
+        if p==0:yield TI.cup_head(colors,state,ZERO),F(1)
         else:
-            x=state[p-2] if p>1 else colors[0]
-            for i in G.channels(x,one):yield state[:p-1]+(i,x)+state[p-1:],G.recouple(one,one,ZERO,x,x,i)
+            x=TI.previous(colors,state,p)
+            for i in G.channels(x,one):yield TI.cup_insert(state,p,i,x),G.recouple(one,one,ZERO,x,x,i)
     elif kind=='cap':
         p=args[0];a=colors[p]
         if a!=colors[p+1]:raise ValueError('cap colors differ')
+        x,i,y=TI.cap_context(colors,state,p)
         if p==0:
-            if state[0]==ZERO:yield state[2:] if len(colors)>2 else (),G.delta(a).value()
+            if i==ZERO:yield TI.cap_remove(colors,state,p),G.delta(a).value()
         else:
-            x=state[p-2] if p>1 else colors[0];i,y=state[p-1:p+1]
-            if y==x:yield state[:p-1]+state[p+1:],G.recouple(x,a,i,a,x,ZERO)*G.delta(a).value()
+            if y==x:yield TI.cap_remove(colors,state,p),G.recouple(x,a,i,a,x,ZERO)*G.delta(a).value()
     else:raise ValueError(kind)
 
 def next_colors(colors,event,reverse=False):
-    kind,*args=event
-    if reverse:kind={'cup':'cap','cap':'cup'}.get(kind,kind)
-    if kind=='crossing':
-        k=args[0];return colors[:k-1]+(colors[k],colors[k-1])+colors[k+1:]
-    p=args[0]
-    return colors[:p]+((label(1),label(1))+colors[p:] if kind=='cup' else colors[p+2:])
+    kind,args=TI.event_layout(colors,event,reverse)
+    return TI.next_colors(colors,kind,args[0],label(1))
 
 def cleared_sum(products):
     """Clear polynomial denominators only inside one destination dot product."""
@@ -201,17 +197,17 @@ def _recouple_task(payload):
     index,prefix,suffix,encoded,colors,p,n=payload
     prefix=tuple(L(*v) for v in prefix);suffix=tuple(L(*v) for v in suffix);colors=tuple(L(*v) for v in colors)
     group={tuple(L(*v) for v in s):decode_fraction(c) for s,c in encoded}
-    u=prefix[-1] if prefix else colors[0];total=suffix[0];block=colors[p:p+n];peak=len(group)
+    layout=TI.BlockLayout(colors,p,n);peak=len(group)
     for stage in range(n-1):
         new={}
         for local,value in group.items():
-            prev=block[0] if stage==0 else local[stage-1];following=block[stage+1];terminal=total if stage==n-2 else local[stage+1]
+            u,prev,old,following,terminal=layout.parameters(prefix,local,suffix,stage)
             for e in G.intersect(prev,following,u,terminal):
-                c=G.recouple(u,prev,local[stage],following,terminal,e)
+                c=G.recouple(u,prev,old,following,terminal,e)
                 if c:
-                    target=local[:stage]+(e,)+local[stage+1:];new[target]=new.get(target,F(0))+value*c
+                    target=TI.replace(local,stage,e);new[target]=new.get(target,F(0))+value*c
         group={s:c for s,c in new.items() if c};peak=max(peak,len(group))
-    return index,[[[list(v) for v in prefix+s+suffix],encode_fraction(c)] for s,c in group.items()],peak
+    return index,[[[list(v) for v in layout.join(prefix,s,suffix)],encode_fraction(c)] for s,c in group.items()],peak
 
 def fuse_groups(self,colors,entries,p,n,start=0):
     """Stream independent recoupling groups through the same global pool."""

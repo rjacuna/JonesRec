@@ -5,6 +5,10 @@ It evaluates generic boundary variables symbolically, recouples the punctured
 cut into fusion channels, forms insertion moments, and reduces the resulting
 columns against the slide relations. It publishes U before V.
 
+Racah sums accept any finite nonnegative constant-width interval; there is no
+fixed term-count cutoff. Nonconstant affine spans and negative intervals are
+rejected before summation.
+
 Worker-owned processing is the default in `optimized.py` and `run.execute`.
 `--backend central` selects the previous fusion evaluator; public certification
 commands expose it as `--backend fusion-central`. This implements the worker-owned
@@ -54,3 +58,56 @@ U for independent copies of the same contraction.
 The earlier evaluators remain in place: `certify_knot.sage --backend merged` and
 `enhanced_certification.py --backend packed`. No Hhat-only computation or optional
 independent replay is started by this runtime.
+
+### Checked affine scalar exports
+
+The live `Rat.value` and `recouple` results can be exported as exact Lean
+certificates using `lean/gen/export_affine.py`. For example, with a JSON request
+containing `{"kind":"counter","parity":[0,0,0],"facts":[[[1,0,2],1],[[1,0,0],-1]]}`:
+
+```sh
+sage -python lean/gen/export_affine.py request.json certificate.json
+sage -python lean/gen/export_affine.py --lean certificate.json certificate.lean
+cd lean
+lake env lean /absolute/path/to/certificate.lean
+```
+
+A Racah request uses `kind: "racah"` and `input`, a six-element list of affine
+labels in `(a,b,i,c,d,j)` order. `recouple_programs` is the shared producer
+routine for the complete finite summand list. The checker verifies this list
+against Lean's Racah compiler as well as checking all reported fractions.
+
+Packets contain only integer labels, exact rational coefficients, and a
+finite arithmetic tree. A malformed packet or a mismatched coefficient is
+rejected. The theorem applies at specializations where its explicit finite
+list of denominators is nonzero and the native specialization conditions
+hold. This scalar export tool does not yet certify a full serial run or its
+final U/V dictionaries.
+
+Run `sage -python lean/gen/test_affine_export.py` for the bounded scalar
+regressions. `--extended` also attempts a larger two-term multivariable
+certificate; that path remains unvalidated within the current 180-second
+verification budget. This is a proof-generation performance limitation,
+not a color or summation cutoff in the runtime.
+
+
+### Tuple-index contract
+
+All serial tuple contexts and splices, fusion-stage parameters, and final
+block-channel/norm reads now use `tuple_indices.py`. It checks event ranges,
+full state length, block placement and worker-group dimensions before reading
+entries. Malformed tuples are rejected instead of being silently truncated by
+Python slices or `zip`. Accepted-input arithmetic and channel enumeration are
+unchanged.
+
+`lean/JonesRec/SkeinUV/TupleIndexSafety.lean` proves the bounds and lengths for
+arbitrary sizes. `production_safe` covers both complete serial halves;
+`fusion_prefix_safe` covers every intermediate fusion stage; and
+`production_fused_safe` covers both complete output dictionaries. The selected
+channel is identified with the actual block-tree root, and all three norm
+zips are proved to have equal-length operands.
+
+Run `python3 lean/gen/check_tuple_indices.py` from the repository root to
+check the audited helper formulas/guards by AST equality and verify that the
+backends use them. This is a source-correspondence check, not a formalized
+Python interpreter. The normal runtime source pin includes the helper.

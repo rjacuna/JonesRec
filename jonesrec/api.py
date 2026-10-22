@@ -1,0 +1,740 @@
+"""Public, lazy notebook objects. Heavy work stays in the existing engines."""
+import copy
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import sqlite3
+
+from . import _backend
+from ._algebra import rings, read_coefficient, laurent, wire_laurent, matrix, operator_polynomial
+from ._display import Coefficient, fits, instruction
+
+
+def integer(value, label='index', minimum=0):
+    from sage.all import ZZ
+    if isinstance(value, (bool, float)):
+        raise ValueError(f'{label} must be an integer >= {minimum}.')
+    try:
+        result = int(ZZ(value))
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f'{label} must be an integer >= {minimum}.') from exc
+    if (minimum is not None and result < minimum) or result != value:
+        raise ValueError(f'{label} must be an integer >= {minimum}.')
+    return result
+
+
+def kind(value):
+    name = str(value).upper()
+    if name not in ('A', 'H', 'C'):
+        raise ValueError("operator_class must be 'A' (Jones) or 'H' (Habiro).")
+    return 'H' if name == 'C' else name
+
+
+def _load_json(value):
+    if isinstance(value, (str, Path)):
+        return json.loads(Path(value).expanduser().read_text())
+    return copy.deepcopy(value)
+
+
+def _stored_laurent(text):
+    """The database's flat integer Laurent format; no recursive expression parsing."""
+    values={}
+    for term in text.split(' + '):
+        if '*q^' in term:
+            coefficient,exponent=term.split('*q^')
+        else:
+            coefficient,exponent=term,'0'
+        exponent=int(exponent); values[exponent]=values.get(exponent,0)+int(coefficient)
+    return laurent(values)
+
+
+
+
+class Sequence:
+    """Memoized exact sequence. J uses colors N>=1; C uses indices k>=0."""
+    def __init__(self, name, evaluator, *, start=0, values=None, knot=None, operator_class=None):
+        self.name, self.start, self.knot = name, start, knot
+        self.operator_class = operator_class
+        self._evaluator = evaluator
+        self._values = {integer(n, minimum=start): laurent(v) for n, v in (values or {}).items()}
+
+    def __call__(self, n):
+        n = integer(n, minimum=self.start)
+        if n not in self._values:
+            value = self._evaluator(n)
+            self._values[n] = laurent(value) if self.operator_class in ('A','H') else value
+        return self._values[n]
+
+    def __getitem__(self, n):
+        return self(n)
+
+    def values(self, start=None, stop=None):
+        """Exact values on [start, stop); values(stop) starts at the natural first index."""
+        if stop is None:
+            start, stop = self.start, start
+        start = self.start if start is None else integer(start, minimum=self.start)
+        stop = integer(stop, minimum=start)
+        return [self(n) for n in range(start, stop)]
+
+    def __repr__(self):
+        return f'{self.name} (exact sequence, index >= {self.start}; {len(self._values)} cached values)'
+
+    def _latex_(self):
+        symbol, _, label = self.name.partition('_')
+        return symbol + r'_{\mathrm{' + label.replace('_', r'\_') + r'}}(n),\quad n\ge ' + str(self.start)
+
+    def _repr_latex_(self): return '$' + self._latex_() + '$'
+
+
+class OperatorApplication(Sequence):
+    """A lazy residual retaining the operator and the function it acts on."""
+    def __init__(self, operator, function):
+        self.operator=Operator(operator)
+        self.function=function
+        name=getattr(function,'name',getattr(function,'__name__','f'))
+        super().__init__(f'({operator.operator_class} {name})',
+                         lambda n:self.operator(self.function,n),
+                         start=getattr(function,'start',0))
+
+    def certify_minimality(self, *, backend='auto', specialization=2, start=None,
+                          workspace=None, timeout=None, max_degree=None, verbose=False):
+        """Check minimality of this operator for this function, assuming it annihilates it.
+
+        Use L(f).certify_minimality(). Calling L(f)(n) still evaluates (Lf)(n).
+        backend selects 'auto', 'ore-specialized', or 'qhyper'; specialization
+        selects q=2, 3 or 5. start defaults to f.start or zero. workspace,
+        timeout, max_degree and verbose are optional computation settings.
+        """
+        return self.operator._certify_minimality(self.function,backend=backend,
+            specialization=specialization,start=start,workspace=workspace,
+            timeout=timeout,max_degree=max_degree,verbose=verbose)
+
+
+class Certificate:
+    """A result with explicit scope. Never infer success from truthiness."""
+    def __init__(self, data):
+        self._data = copy.deepcopy(data)
+
+    @property
+    def status(self): return self._data['status']
+    @property
+    def verified(self): return self.status == 'certified'
+    @property
+    def scope(self): return self._data.get('scope', '')
+    @property
+    def path(self): return self._data.get('path')
+    @property
+    def details(self): return copy.deepcopy(self._data)
+
+    def __bool__(self):
+        raise TypeError('Use certificate.verified or certificate.status explicitly.')
+
+    def __repr__(self):
+        if self._data.get('kind')=='Minimality':
+            from ._minimality import checked_lines
+            return '\n'.join([f'Minimality assuming annihilation: {self.status}',
+                              *checked_lines(self._data)])
+        return f"{self._data.get('kind', 'Certificate')}: {self.status}" + (
+            '\n'+self._data['reason'] if self._data.get('reason') else '')
+
+    def _repr_html_(self):
+        if self._data.get('kind')=='Minimality':
+            return '<pre>'+html.escape(repr(self))+'</pre>'
+        color = '#247542' if self.verified else '#8b5a00'
+        reason=('<br>'+html.escape(self._data['reason'])) if self._data.get('reason') else ''
+        return f'<div><strong style="color:{color}">{html.escape(self._data.get("kind", "Certificate"))}: {html.escape(self.status)}</strong>{reason}</div>'
+
+    def minimal_operator(self):
+        raw = self._data.get('final_operator')
+        if raw is None: raise _backend.MissingDataError('This result contains no final operator.')
+        if 'public_coefficients' in self._data:
+            return Operator([read_coefficient(c) for c in self._data['public_coefficients']],
+                            operator_class=self._data.get('operator_class','A'))
+        return Operator.from_record(raw, operator_class=self._data.get('operator_class', 'A'))
+
+
+class Operator:
+    """An exact Ore operator in public coordinates EQ=qQE.
+
+    Coefficient lists are ordered by E-degree. Dictionary keys (b,j,e)
+    describe c*q^e*Q^j*E^b in public coordinates, not database coordinates.
+    """
+    def __init__(self, coefficients, *, operator_class=None, knot=None):
+        field, q, Q, algebra = rings()
+        selected=operator_class or (coefficients.operator_class if isinstance(coefficients, Operator) else 'A')
+        self.operator_class, self.knot = kind(selected), knot
+        self._stored = None
+        self._metadata = {}
+        if isinstance(coefficients, Operator):
+            if coefficients.operator_class != self.operator_class:
+                raise ValueError('Operator classes differ; explicitly supply coefficients to reinterpret them.')
+            if self.knot is None: self.knot=coefficients.knot
+            coefficients = coefficients.coefficients()
+        elif (hasattr(coefficients, 'parent') and hasattr(coefficients, 'list')
+              and coefficients.parent().variable_names() == ('E',)
+              and coefficients.parent().is_commutative()):
+            coefficients = coefficients.list()
+        if isinstance(coefficients, dict):
+            out = [field(0)]*(1+max((integer(k[0], 'E degree') for k in coefficients), default=0))
+            for (b, j, e), c in coefficients.items():
+                out[integer(b, 'E degree')] += field(c)*q**integer(e,'q exponent',None)*Q**integer(j,'Q exponent',None)
+        elif hasattr(coefficients, 'order') and hasattr(coefficients, 'list'):
+            # Coercion rejects incompatible coefficient variables or Ore relations.
+            try:
+                source=coefficients.parent()
+                if source.ngens() != 1 or source.gen()*source(Q) != source(q*Q)*source.gen():
+                    raise ValueError('The source Ore relation differs.')
+                out = list(algebra(coefficients).list())
+            except (TypeError, ValueError) as exc:
+                raise ValueError('Use an Ore operator with E*Q=q*Q*E and coefficient variables q,Q.') from exc
+        elif isinstance(coefficients, (list, tuple)):
+            out = [read_coefficient(c) for c in coefficients]
+        else:
+            out = [read_coefficient(coefficients)]
+        while out and not out[-1]: out.pop()
+        self._coefficients = tuple(out)
+        self._polynomial = operator_polynomial(self._coefficients)
+
+    @classmethod
+    def from_record(cls, record, *, operator_class=None, knot=None):
+        record = _backend.json_data(_load_json(record))
+        raw = record.get('coefficients', record.get('cells'))
+        if not isinstance(raw, list) or not raw:
+            raise ValueError('An operator record requires nonempty coefficient rows.')
+        selected = kind(operator_class or record.get('kind', 'A'))
+        if record.get('kind') is not None and kind(record['kind']) != selected:
+            raise ValueError('Record and requested operator classes differ.')
+        entries,stored = {},{}
+        for row in raw:
+            if len(row) != 4 or any(type(v) is not int for v in row):
+                raise ValueError('Each operator row must contain four integers [E-degree,Q-degree,q-exponent,coefficient].')
+            b, j, e, c = row
+            if b < 0: raise ValueError('E degree must be nonnegative.')
+            key = (b, j, e-(j if selected == 'A' else 0))
+            entries[key] = entries.get(key, 0)+c
+            stored[b,j,e]=stored.get((b,j,e),0)+c
+        result = cls(entries, operator_class=selected, knot=knot)
+        if not result._coefficients or record.get('order', result.order()) != result.order():
+            raise ValueError('Declared operator order differs from its nonzero coefficients.')
+        result._stored = copy.deepcopy(record)
+        result._stored['coefficients'] = [[*key,c] for key,c in sorted(stored.items()) if c]
+        result._stored.pop('cells',None)
+        result._metadata = {k: copy.deepcopy(v) for k, v in record.items() if k not in ('coefficients', 'cells')}
+        return result
+
+    @classmethod
+    def from_database(cls, knot, operator_class='A', *, revision=None, database=None):
+        knot = knot if isinstance(knot, Knot) else Knot(knot, operator_db=database)
+        return knot.operator(operator_class, revision=revision, database=database)
+
+    def order(self): return len(self._coefficients)-1
+    def coefficients(self): return tuple(self._polynomial.list())
+    def __getitem__(self, degree):
+        degree = integer(degree, 'E degree')
+        if degree > self.order(): raise IndexError('E degree exceeds the operator order.')
+        return self._polynomial[degree]
+    def coefficient(self, degree):
+        """Optional coefficient view with summary and JSON serialization helpers."""
+        degree = integer(degree, 'E degree')
+        if degree > self.order(): raise IndexError('E degree exceeds the operator order.')
+        return Coefficient(self._coefficients[degree], indices=(degree,))
+    def polynomial(self):
+        """Native Sage normal-form polynomial in E over Q-polynomials in q."""
+        return self._polynomial
+    def _sage_(self): return self.polynomial()
+    @property
+    def metadata(self): return copy.deepcopy(self._metadata)
+    def op(self): return rings()[3](list(self._coefficients))
+
+    def __call__(self, sequence, n=None):
+        """Apply to a function lazily, or evaluate its image at one integer.
+
+        Laurent-valued results are returned as native Sage Laurent polynomials;
+        rational operator coefficients may instead produce rational functions.
+        """
+        if not callable(sequence): raise TypeError('Expected a callable sequence, such as K.J() or K.C().')
+        if n is None:
+            return OperatorApplication(self,sequence)
+        n = integer(n, minimum=getattr(sequence, 'start', 0))
+        from sage.all import LaurentPolynomialRing, QQ
+        ring = LaurentPolynomialRing(QQ, 'q')
+        field = ring.fraction_field()
+        q = field.gen()
+        total = field(0)
+        for b, a in enumerate(self._coefficients):
+            if not a: continue
+            numerator = a.numerator()(q, q**n)
+            denominator = a.denominator()(q, q**n)
+            if not denominator: raise ZeroDivisionError(f'Operator coefficient has a pole at index {n}.')
+            total += field(numerator)/field(denominator) * field(sequence(n+b))
+        try:
+            return ring(total)
+        except (TypeError, ValueError):
+            return total
+
+    def _binary(self, other, operation):
+        if isinstance(other, Operator):
+            if other.operator_class != self.operator_class: raise ValueError('Operator classes differ.')
+            other = other.op()
+        elif hasattr(other, 'order') and hasattr(other, 'list'):
+            other = Operator(other, operator_class=self.operator_class).op()
+        return Operator(operation(self.op(), other), operator_class=self.operator_class, knot=self.knot)
+    def __add__(self, other): return self._binary(other, lambda a,b: a+b)
+    def __radd__(self, other): return self+other
+    def __sub__(self, other): return self._binary(other, lambda a,b: a-b)
+    def __rsub__(self, other): return -self+other
+    def __mul__(self, other): return self._binary(other, lambda a,b: a*b)
+    def __rmul__(self, other): return self._binary(other, lambda a,b: b*a)
+    def __neg__(self): return Operator(-self.op(), operator_class=self.operator_class, knot=self.knot)
+    def __pow__(self, exponent): return Operator(self.op()**integer(exponent, 'power'), operator_class=self.operator_class, knot=self.knot)
+
+    def _record(self):
+        """Clear a common coefficient denominator without changing the zero set."""
+        if self._stored is not None: return copy.deepcopy(self._stored), rings()[0](1)
+        if not self._coefficients: raise ValueError('The zero operator cannot be a minimality candidate.')
+        from sage.all import lcm
+        field, q, Q, _ = rings()
+        shift = q*Q if self.operator_class == 'A' else Q
+        coeff = [field(a.numerator()(q,shift))/field(a.denominator()(q,shift)) for a in self._coefficients]
+        common = lcm([a.denominator() for a in coeff])
+        polys = [field.ring()(a*common) for a in coeff]
+        scale = lcm([c.denominator() for p in polys for c in p.coefficients()] or [1])
+        rows = [[b,int(j),int(e),int(c*scale)] for b,p in enumerate(polys) for (e,j),c in sorted(p.dict().items())]
+        return {'order': self.order(), 'coefficients': rows}, field(common)*scale
+
+    def _display_summary(self, style):
+        formula = (rf'\sum_{{i=0}}^{{{self.order()}}} a_i(Q,q)E^i'
+                   if style == 'latex' else f'sum_{{i=0}}^{{{self.order()}}} a_i(Q,q) E^i')
+        return instruction(formula, 'Inspect operator[i] for an individual coefficient in Q and q.', style)
+
+    def summary(self, *, style='unicode'):
+        """Explicitly request the sum over indexed E-coefficients."""
+        if style not in ('unicode', 'ascii', 'EQ', 'latex'): raise ValueError('Unknown display style.')
+        return self._display_summary(style) if self._coefficients else '0'
+
+    def pretty(self, *, style='unicode', max_terms=None, max_chars=None):
+        """Native Sage printing, unrestricted unless limits are supplied."""
+        if style not in ('unicode', 'ascii', 'EQ', 'latex'): raise ValueError('Unknown display style.')
+        if not self._coefficients: return '0'
+        if not fits(self._coefficients, max_terms, max_chars):
+            return self._display_summary(style)
+        from sage.all import latex
+        text = latex(self.polynomial()) if style == 'latex' else str(self.polynomial())
+        if max_chars is not None and len(text) > max_chars:
+            return self._display_summary(style)
+        return text
+
+    def __repr__(self): return repr(self.polynomial())
+    def _latex_(self): return self.pretty(style='latex')
+    def _repr_latex_(self): return '$' + self._latex_() + '$'
+
+    def _target(self, knot, operator_class):
+        target = knot or self.knot
+        if not isinstance(target, Knot):
+            if target is None: raise ValueError('Supply knot=K, or construct the operator through K.operator().')
+            target = Knot(target)
+        if operator_class is not None and kind(operator_class) != self.operator_class:
+            raise ValueError('operator_class conflicts with the operator convention.')
+        return target
+
+    def certify_annihilation(self, knot=None, *, operator_class=None, timeout=None, verbose=False):
+        """Certify that this operator annihilates its knot's J or C sequence.
+
+        Operators loaded through K.operator() or K.peripheral_operator()
+        already retain K, so L.certify_annihilation() needs no arguments.
+        For an independently constructed operator, supply knot=K.
+        timeout and verbose optionally control the computation worker.
+        """
+        if not self._coefficients:
+            return Certificate({'kind':'Annihilation','status':'certified','scope':'The zero operator annihilates every sequence.','lean_checked':False})
+        target = self._target(knot, operator_class)
+        record, multiplier = self._record()
+        result=_backend.call('annihilation', target._payload(record=record,
+            operator_class=self.operator_class, independent_j2=wire_laurent(target.J()(2))
+            if self.operator_class=='A' else None), timeout=timeout, verbose=verbose)
+        return self._certification_result(result,multiplier)
+
+    def _certification_result(self, result, multiplier):
+        if multiplier != 1:
+            result['cleared_coefficient_denominator']=str(multiplier)
+            result['scope']+=' The original rational operator is interpreted where its coefficients are defined.'
+        return Certificate(result)
+
+    def _certify_minimality(self, sequence, *, backend='auto', specialization=2,
+                           start=None, workspace=None, timeout=None, max_degree=None,
+                           verbose=False):
+        if backend not in ('auto', 'ore-specialized', 'qhyper'):
+            raise ValueError('Unknown minimality backend.')
+        specialization=integer(specialization,'specialization',2)
+        if specialization not in (2,3,5): raise ValueError('specialization must be 2, 3 or 5.')
+        if max_degree is not None: max_degree=integer(max_degree,'max_degree',0)
+        offset=integer(getattr(sequence,'start',0) if start is None else start,'start')
+        from sage.all import PolynomialRing, QQ
+        scalar=PolynomialRing(QQ,'q').fraction_field()
+        field,q,Q,_=rings()
+        normalized=Operator([field(a.numerator()(q,q**offset*Q))/
+                             field(a.denominator()(q,q**offset*Q))
+                             for a in self._coefficients],operator_class='H')
+        record,multiplier=normalized._record()
+        values={str(i):str(scalar(sequence(i+offset))) for i in range(max(8,self.order()+2))}
+        tag=hashlib.sha256(json.dumps([record,values,offset],sort_keys=True).encode()).hexdigest()[:16]
+        owner=getattr(sequence,'knot',None)
+        directory=(owner.workspace if isinstance(owner,Knot) else
+                   _backend.root()/'out/notebooks/minimality'/tag)
+        if workspace is not None: directory=Path(workspace).expanduser().resolve()
+        payload=dict(descriptor={'type':'sequence','name':getattr(sequence,'name','f')},
+            workspace=str(directory),record=record,values=values,generic_sequence=True,
+            index_start=offset,operator_class=self.operator_class,backend=backend,
+            specialization=specialization,assume_annihilation=True,max_degree=max_degree)
+        result=_backend.call('minimality',payload,timeout=timeout,verbose=verbose)
+        return self._certification_result(result,multiplier)
+
+
+class Knot:
+    """Lazy knot descriptor, using SnapPy-style names and explicit data constructors."""
+    def __init__(self, specification, *, database=None, operator_db=None, workspace=None):
+        if not isinstance(specification, str) or not specification.strip():
+            raise ValueError('Use a knot name or a SnapPy-style specification; explicit data has named constructors.')
+        specification = specification.strip()
+        self.name = specification[1:] if re.fullmatch(r'K\d+_\d+', specification) else specification
+        self._descriptor = {'type':'name','specification':specification,'name':self.name}
+        self.database = Path(database or _backend.root()/'out/jonesrec.sqlite').expanduser().resolve()
+        self.operator_db = Path(operator_db or _backend.root()/'out/jonesrec_ops.sqlite').expanduser().resolve()
+        tag = hashlib.sha256(json.dumps(self._descriptor,sort_keys=True).encode()).hexdigest()[:12]
+        self._default_workspace = workspace is None
+        self.workspace = Path(workspace or _backend.root()/'out/notebooks'/tag).expanduser().resolve()
+        self._sequences, self._matrices = {}, None
+        self._supplied, self._receipt = {}, None
+
+    def _set_descriptor(self, descriptor):
+        self._descriptor=descriptor
+        if self._default_workspace:
+            tag=hashlib.sha256(json.dumps(descriptor,sort_keys=True).encode()).hexdigest()[:12]
+            self.workspace=(_backend.root()/'out/notebooks'/tag).resolve()
+
+    @classmethod
+    def from_database(cls, name, **kwargs):
+        result = cls(name, **kwargs)
+        if not result.database.is_file() and not result.operator_db.is_file():
+            raise _backend.MissingDataError('Neither the sequence database nor the operator database exists.')
+        return result
+
+    @classmethod
+    def from_braid(cls, word, strands=None, *, name=None, **kwargs):
+        letters = [integer(x,'braid generator',None) for x in word]
+        if any(x == 0 for x in letters): raise ValueError('Braid generators cannot be zero.')
+        strands = integer(strands if strands is not None else max(map(abs,letters),default=0)+1, 'strands', 1)
+        if any(abs(x)>=strands for x in letters): raise ValueError('Braid generator is outside the strand range.')
+        permutation=list(range(strands))
+        for letter in letters:
+            i=abs(letter)-1
+            permutation[i],permutation[i+1]=permutation[i+1],permutation[i]
+        seen=set();i=0
+        while i not in seen:
+            seen.add(i);i=permutation[i]
+        if len(seen)!=strands: raise ValueError('The braid closure has multiple components; Knot requires one.')
+        result = cls(name or 'braid:'+str(letters), **kwargs)
+        result._set_descriptor({'type':'braid','name':result.name,'word':letters,'strands':strands})
+        return result
+
+    @classmethod
+    def from_two_bridge(cls, p, m, *, name=None, **kwargs):
+        from math import gcd
+        p,m = integer(p,'p',3),integer(m,'m',1)
+        if p%2 != 1 or m>=p or gcd(p,m)!=1: raise ValueError('Require odd p>=3 and 0<m<p coprime to p.')
+        result = cls(name or f'b({p},{m})', **kwargs)
+        result._set_descriptor({'type':'two_bridge','name':result.name,'presentation':[p,m]})
+        return result
+
+    @classmethod
+    def two_bridge(cls, p, q, *, name=None, **kwargs):
+        """Construct b(p,q) in Lê's convention: coprime odd 0 < q < p."""
+        q=integer(q,'q',1)
+        if q%2!=1:
+            raise ValueError("Lê's two-bridge diagram convention requires odd q.")
+        return cls.from_two_bridge(p,q,name=name,**kwargs)
+
+    def basis_length(self):
+        """Number of basis elements 1,y,... for this two-bridge presentation."""
+        if self._descriptor['type']=='two_bridge':
+            p=self._descriptor['presentation'][0]
+        else:
+            from ._diagram_cache import ArtifactCache,family_binding,named_binding
+            named=named_binding(self,'U',0) is not None
+            if named:
+                cache=ArtifactCache(self.operator_db)
+                family=cache.get('DIAGRAM_FAMILY',family_binding(self.name))
+                if family is not None:return int(family['rank'])
+            p=self.plot_diagrams(basis=0).data['presentation'][0]
+            if named:
+                cache.compute('DIAGRAM_FAMILY',family_binding(self.name),lambda:{'rank':(int(p)+1)//2})
+        return (int(p)+1)//2
+
+    def is_two_bridge(self, *, timeout=None):
+        """Recognize a named knot with the box constructor's two-bridge test."""
+        if self._descriptor['type']=='two_bridge':return True
+        if self._descriptor['type']!='name':
+            raise NotImplementedError('Two-bridge recognition is available for named knots and explicit two-bridge presentations.')
+        if not hasattr(self,'_two_bridge_status'):
+            from ._cache import ArtifactCache
+            binding={'schema':'box-model-support-v1','descriptor':self._descriptor}
+            self._two_bridge_status=ArtifactCache(self.operator_db).compute(
+                'BOX_MODEL_SUPPORT',binding,
+                lambda:_backend.call('two_bridge_status',self._payload(),timeout=timeout))
+        return bool(self._two_bridge_status['two_bridge'])
+
+    def _require_box_model(self, method, *, timeout=None):
+        if self._descriptor['type']=='name' and not self.is_two_bridge(timeout=timeout):
+            raise NotImplementedError(
+                f'{self.name} is not a two-bridge knot. {method}() is not implemented for this knot.')
+
+    def plot3D(self, *, basis=0, timeout=None):
+        """Show the knot in its two-bridge box model."""
+        self._require_box_model('plot3D',timeout=timeout)
+        return self.plot_diagrams(basis=basis,timeout=timeout).interactive('knot')
+
+    def box_net(self, *, basis=0, format="svg", paper="A4", dpi=150, scale=25, timeout=None):
+        """Display SVG/PNG/JPEG inline, or a PDF download link on A4/letter paper."""
+        self._require_box_model('box_net',timeout=timeout)
+        return self.plot_diagrams(basis=basis,timeout=timeout).net(scale=scale,which='knot',format=format,paper=paper,dpi=dpi)
+
+    def _peripheral_diagram(self,side,index):
+        index=integer(index,'basis index',0)
+        length=self.basis_length()
+        if index>=length:
+            raise IndexError(f'Basis index must be in 0..{length-1}.')
+        if not hasattr(self,'_peripheral_diagrams'):self._peripheral_diagrams={}
+        key=(side,index)
+        if key not in self._peripheral_diagrams:
+            from .peripheral_diagram import PeripheralDiagram
+            self._peripheral_diagrams[key]=PeripheralDiagram(self,side,index)
+        return self._peripheral_diagrams[key]
+
+    def longitude(self, i):
+        """The longitude insertion together with i parallel basis loops γ."""
+        return self._peripheral_diagram('U',i)
+
+    def longitude_plus_meridian(self, i):
+        """The slope-one insertion together with i parallel basis loops γ."""
+        return self._peripheral_diagram('V',i)
+
+    @classmethod
+    def from_pd(cls, crossings, *, name=None, **kwargs):
+        return cls('PD:'+repr([list(row) for row in crossings]), **kwargs) if name is None else cls.from_data(
+            name, specification='PD:'+repr([list(row) for row in crossings]), **kwargs)
+
+    @classmethod
+    def from_data(cls, name, *, jones=None, habiro=None, peripheral=None, trace=None,
+                  specification=None, **kwargs):
+        result = cls(specification or name, **kwargs)
+        result.name = name; result._descriptor['name'] = name
+        result._descriptor['type'] = 'supplied' if specification is None else 'name'
+        result._set_descriptor(result._descriptor)
+        for label,value in [('A',jones),('H',habiro)]:
+            if value is not None:
+                start = 1 if label=='A' else 0
+                if callable(value): evaluator,values=value,{}
+                else:
+                    values = value if isinstance(value,dict) else dict(enumerate(value,start))
+                    def evaluator(n, label=label): raise _backend.MissingDataError(f'No supplied {label} value at index {n}.')
+                result._sequences[label] = Sequence(f'{"J" if label=="A" else "C"}_{name}',evaluator,
+                    start=start,values=values,knot=result,operator_class=label)
+        if peripheral is not None:
+            data=_load_json(peripheral)
+            matrices=data.get('source',data)
+            for key in ('U','V'):
+                if key in matrices:
+                    rows=matrices[key].rows() if hasattr(matrices[key],'rows') else matrices[key]
+                    matrices[key]=[[str(c) for c in row] for row in rows]
+            result._supplied['peripheral']=data
+        if trace is not None: result._supplied['trace']=_load_json(trace)
+        return result
+
+    @classmethod
+    def from_receipt(cls, path, **kwargs):
+        receipt = _load_json(path)
+        name = receipt['design'].get('knot',receipt['design'].get('geometry',{}).get('knot'))
+        if not name: raise ValueError('Receipt has no knot identity.')
+        result = cls(name, **kwargs)
+        result._receipt = str(Path(path).expanduser().resolve())
+        return result
+
+    def _payload(self, **extra):
+        return dict(descriptor=copy.deepcopy(self._descriptor), database=str(self.database),
+            operator_db=str(self.operator_db), workspace=str(self.workspace),
+            receipt=self._receipt, supplied=copy.deepcopy(self._supplied), **extra)
+
+    def _honest(self):
+        if self._descriptor['type']!='name' or not self.database.is_file(): return {},{}
+        with sqlite3.connect(self.database.as_uri()+'?mode=ro',uri=True) as db:
+            values=db.execute('SELECT n,value FROM honest WHERE knot=? AND n<=2 ORDER BY n',(self.name,)).fetchall()
+            row=db.execute('SELECT meta FROM knot_meta WHERE knot=? ORDER BY id DESC LIMIT 1',(self.name,)).fetchone()
+        return {n:_stored_laurent(value) for n,value in values}, json.loads(row[0]) if row else {}
+
+    def J(self):
+        if 'A' not in self._sequences:
+            values,meta=self._honest()
+            def evaluate(n):
+                if self._descriptor['type']=='name' and self.database.is_file():
+                    with sqlite3.connect(self.database.as_uri()+'?mode=ro',uri=True) as db:
+                        row=db.execute('SELECT value FROM honest WHERE knot=? AND n=?',(self.name,n)).fetchone()
+                    if row:return _stored_laurent(row[0])
+                data=_backend.call('jones',self._payload(index=n,presentation=meta))
+                return laurent(data)
+            self._sequences['A']=Sequence(f'J_{self.name}',evaluate,start=1,values=values,knot=self,operator_class='A')
+        return self._sequences['A']
+
+    def C(self):
+        if 'H' not in self._sequences:
+            def evaluate(k):
+                values={str(n):wire_laurent(self.J()(n)) for n in range(1,k+2)}
+                data=_backend.call('habiro',{'values':values})
+                for n,value in enumerate(data): self._sequences['H']._values[n]=laurent(value)
+                return laurent(data[k])
+            self._sequences['H']=Sequence(f'C_{self.name}',evaluate,knot=self,operator_class='H')
+        return self._sequences['H']
+
+    def operator(self, operator_class='A', *, revision=None, database=None):
+        selected=kind(operator_class); path=Path(database or self.operator_db).expanduser().resolve()
+        if self._receipt and revision is None and selected=='A':
+            record=_load_json(self._receipt)['design']['stored_A']
+            return Operator.from_record(record,operator_class=selected,knot=self)
+        if not path.is_file(): raise _backend.MissingDataError(f'Operator database does not exist: {path}')
+        with sqlite3.connect(path.as_uri()+'?mode=ro',uri=True) as db:
+            db.row_factory=sqlite3.Row
+            sql="SELECT * FROM ops WHERE knot=? AND kind=?"
+            args=[self.name,'C' if selected=='H' else 'A']
+            if revision is not None: sql+=' AND id=?';args.append(integer(revision,'revision',1))
+            row=db.execute(sql+' ORDER BY valid DESC,ord,terms,id DESC LIMIT 1',args).fetchone()
+        if row is None: raise _backend.MissingDataError(f'No stored {selected} operator for {self.name}.')
+        return Operator.from_record({'order':row['ord'],'coefficients':json.loads(row['coeffs']),
+            'revision':row['id'],'source':row['source'],'finite_window_valid':bool(row['valid'])},
+            operator_class=selected,knot=self)
+
+    def guess(self, operator_class='A', *, terms=32, max_order=6, max_degree=6,
+              primes=2, workers=1, timeout=None, verbose=False):
+        selected=kind(operator_class); sequence=self.J() if selected=='A' else self.C()
+        count=integer(terms,'terms',2)
+        values=[wire_laurent(sequence(n+sequence.start)) for n in range(count)]
+        result=_backend.call('guess',dict(values=values,max_order=integer(max_order,'max_order',1),
+            max_degree=integer(max_degree,'max_degree',1),primes=integer(primes,'primes',1),
+            workers=integer(workers,'workers',1)),timeout=timeout,verbose=verbose)
+        if result['record'] is None: raise _backend.MissingDataError('No candidate found within the requested data and search bounds.')
+        op=Operator.from_record(result['record'],operator_class=selected,knot=self)
+        op._metadata.update(status='guessed',search=result['info'])
+        return op
+
+    def _peripheral(self, *, rebuild=False, workers=1, timeout=None, verbose=False):
+        if self._matrices is None or rebuild:
+            from ._cache import ArtifactCache,matrix_binding
+            payload=self._payload(rebuild=rebuild,
+                independent_j2=wire_laurent(self.J()(2)),
+                workers=integer(workers,'workers',1))
+            self._matrices=ArtifactCache(self.operator_db).get('UV',matrix_binding(payload))
+            if self._matrices is None:
+                self._matrices=_backend.call('peripheral',payload,timeout=timeout,verbose=verbose)
+        return self._matrices
+
+    def U(self, **options): return matrix(self._peripheral(**options)['source']['U'])
+    def V(self, **options): return matrix(self._peripheral(**options)['source']['V'])
+    def peripheral_matrix(self, **options): return matrix(self._peripheral(**options)['forward_action'],peripheral=True)
+
+    def plot(self, presentation='standard', *, which='knot', view=None,
+             basis=0, context=True, timeout=None, **options):
+        """Draw a standard knot, a Jones plat, or Lê's production geometry.
+
+        presentation='standard' returns Sage's usual knot drawing.
+        presentation='plat' draws the braid with its Jones cups and caps.
+        presentation='le' selects the production knot, U, or V with which.
+        Standard and plat views return native Sage Graphics objects.
+        """
+        if presentation=='le':
+            if options: raise TypeError('Sage plot options apply to standard and plat views.')
+            return self.plot_diagram(which,view=view or '3d',basis=basis,context=context,timeout=timeout)
+        if presentation not in ('standard','plat'):
+            raise ValueError("presentation must be 'standard', 'plat', or 'le'.")
+        if which!='knot' or view not in (None,'2d') or basis:
+            raise ValueError('Use presentation="le" for insertions, basis links, and 3D views.')
+        if not hasattr(self,'_presentation_data'): self._presentation_data={}
+        if presentation not in self._presentation_data:
+            self._presentation_data[presentation]=_backend.call('knot_presentation',
+                self._payload(presentation=self._honest()[1], drawing=presentation),timeout=timeout)
+        from ._presentations import plot
+        return plot(self._presentation_data[presentation],**options)
+
+    def box_nets(self, count=14, *, scale=25, timeout=None):
+        """Yield (side, j, net) for lambda and lambda+mu acting on γ^j.
+
+        Each net keeps the original knot as reference. No matrices are computed.
+        """
+        self._require_box_model('box_nets',timeout=timeout)
+        count=integer(count,'count',1)
+        return self.plot_diagrams(basis=count-1,timeout=timeout).net_family(count=count,scale=scale)
+
+    def plot_diagrams(self, *, style='box', basis=0, context=True, timeout=None):
+        """Show Lê's two-bridge knot, longitude insertion U, and insertion V.
+
+        The default shows Lê's box with visible faces and far-side depth cues.
+        .faces() unfolds the boundary faces; view='3d' permits rotation.
+        style='grid' selects the grid and style='production' the raw projection.
+        None of these computes U/V matrices.
+        basis optionally includes independently placed basis components in the
+        insertion panels. A faint knot reference is shown when context=True.
+        The result displays as SVG in Sage and supports save('diagrams.svg').
+        Currently uses the producer's two-bridge presentations.
+        """
+        if style not in ('box','grid','production'):
+            raise ValueError('style must be "box", "grid", or "production" (raw PL projection).')
+        self._require_box_model('plot_diagrams',timeout=timeout)
+        count=integer(basis,'basis')
+        if style=='grid':
+            from ._production_grid import ProductionGrid
+            if not hasattr(self,'_production_grid_data'):self._production_grid_data={}
+            if count not in self._production_grid_data:
+                payload=self._payload(basis=count)
+                if self._matrices is not None:payload['geometry']=self._matrices['geometry']
+                self._production_grid_data[count]=_backend.call('production_grid',payload,timeout=timeout)
+            return ProductionGrid(self._production_grid_data[count],context=context)
+        from ._diagrams import PLDiagrams
+        if not hasattr(self,'_diagram_data'):self._diagram_data={}
+        if count not in self._diagram_data:
+            payload=self._payload(basis=count)
+            if self._matrices is not None:payload['geometry']=self._matrices['geometry']
+            self._diagram_data[count]=_backend.call('diagram_geometry',payload,timeout=timeout)
+        if style=='box':
+            from ._box_diagrams import BoxDiagrams
+            return BoxDiagrams(self._diagram_data[count],context=context)
+        return PLDiagrams(self._diagram_data[count],context=context)
+
+    def plot_diagram(self, which='knot', *, style='box', view='box', basis=0, context=True, timeout=None):
+        """Show Lê's box for 'knot', 'U', or 'V'.
+
+        view='faces' unfolds the knot's box faces; view='3d' returns native
+        Sage 3D graphics. view='grid' and view='patch' retain earlier views.
+        """
+        self._require_box_model('plot_diagram',timeout=timeout)
+        if view=='grid':style='grid';view='2d'
+        elif view in ('box','3d','sage3d','net','faces','unfolded'):style='box'
+        elif view=='patch':style='production'
+        elif which.lower() in ('knot','plat') and style=='grid':style='production'
+        return self.plot_diagrams(style=style,basis=basis,context=context,timeout=timeout).panel(which,view=view)
+
+    def peripheral_operator(self, operator_class='A', **options):
+        """Load or derive P_J ('A'/'J') or P_C ('H'/'C') from persisted matrices."""
+        selected=kind({'J':'A','P_J':'A','P_C':'H'}.get(str(operator_class).upper(),operator_class))
+        from ._cache import ArtifactCache,operator_binding
+        data=self._peripheral(**options)
+        payload=self._payload(matrices=data,operator_class=selected)
+        cache=ArtifactCache(self.operator_db)
+        result=cache.get('P_J' if selected=='A' else 'P_C',operator_binding(payload))
+        if result is None:
+            result=_backend.call('peripheral_operator',payload,timeout=options.get('timeout'),verbose=options.get('verbose',False))
+        operator=Operator([read_coefficient(c) for c in result['coefficients']],operator_class=selected,knot=self)
+        operator._metadata.update(peripheral=True,derivation=result.get('derivation'),
+                                  artifact_db=str(self.operator_db),matrix_artifact=data['artifact_key'])
+        return operator
+
+    def __repr__(self): return f'Knot({self.name!r})'
+    def _latex_(self): return r'K_{\mathrm{'+self.name.replace('_',r'\_')+'}}'

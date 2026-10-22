@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "allowed_literature_axioms": [
+    "JonesRec.SkeinUV.LiteratureInputs.jordanNesting",
+    "JonesRec.SkeinUV.LiteratureInputs.planarRegularNeighborhoods",
+    "JonesRec.SkeinUV.LiteratureInputs.relativeIsotopyExtension",
+    "JonesRec.SkeinUV.LiteratureInputs.relativeTangleNormalForm"
+  ],
+  "Le_slide_input": "The pair-scoped FramedAttachment.leFramedSlide parameter supplies the accepted local L\u00ea theorem. No global axiom equates arbitrary algebraic elements.",
+  "records": [
+    {
+      "source": "JonesRec/SkeinUV/NativeUVAssembly.lean",
+      "sha256": "920beacbfd8dedbdf986f5534570e11cde37643b96657eec1872ebe14625db86",
+      "exit_code": 0,
+      "source_changed": false,
+      "rejected_trust": false,
+      "unexpected_axioms": [],
+      "adopted_literature_axioms": [],
+      "seconds": 4.63,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-NativeUVAssembly-adopted.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/LiteratureInputs.lean",
+      "sha256": "572149fd622ed9fd6b768675efaf03fb14055a51710bf9d50c1e8cdc62513112",
+      "exit_code": 0,
+      "source_changed": false,
+      "rejected_trust": false,
+      "unexpected_axioms": [],
+      "adopted_literature_axioms": [
+        "JonesRec.SkeinUV.LiteratureInputs.jordanNesting",
+        "JonesRec.SkeinUV.LiteratureInputs.planarRegularNeighborhoods",
+        "JonesRec.SkeinUV.LiteratureInputs.relativeIsotopyExtension",
+        "JonesRec.SkeinUV.LiteratureInputs.relativeTangleNormalForm"
+      ],
+      "seconds": 3.11,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-LiteratureInputs-adopted.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/NativeUVLiterature.lean",
+      "sha256": "20a5fe377f78ebc4e31d670e488f8abf7b382b7daa5bbfd89f1fc07b5aa43a67",
+      "exit_code": 0,
+      "source_changed": false,
+      "rejected_trust": false,
+      "unexpected_axioms": [],
+      "adopted_literature_axioms": [],
+      "seconds": 3.62,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-NativeUVLiterature-adopted.log"
+    }
+  ],
+  "sources": {
+    "Le": "https://arxiv.org/html/math/0407521v4#S5.SS6.SSS2",
+    "Bryant": "https://webhomes.maths.ed.ac.uk/~v1ranick/papers/pltop.pdf",
+    "Cohen": "https://www.ams.org/journals/tran/1969-136-00/S0002-9947-1969-0248802-6/home.html"
+  },
+  "scope": "The imported signatures are adopted relative/PL specializations; source-to-attachment identifications remain explicit. Framed slide is not asserted for arbitrary pairs of elements."
+}

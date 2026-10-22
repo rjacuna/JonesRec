@@ -68,6 +68,7 @@ def adjoint_class(P,cls,seq):
     row=[at(b,n)*seq.residual(B,n) for b,B in zip(basis,Bs)]
     kernel=matrix(K,[row]).right_kernel()
     result={'kind':'adjoint','class':cls,'residual_index':n,'residual_row':list(map(str,row)),
+            'residual_factors':[encode_op(B) for B in Bs],
             'excluded':kernel.dimension()==0}
     if kernel.dimension()==0:return result,None
     c=kernel.basis()[0]

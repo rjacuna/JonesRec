@@ -10,15 +10,18 @@ namespace JonesRec.SkeinUV.Frontier
 noncomputable section
 variable {S T K : Type*} [Semiring K]
 
-def collect : List (S × K) → (S →₀ K)
-  | [] => 0
-  | (s,c)::xs => Finsupp.single s c + collect xs
+def collect (xs : List (S × K)) : S →₀ K :=
+  (xs.map (fun x => Finsupp.single x.1 x.2)).sum
+
+@[simp] theorem collect_nil : collect (S := S) (K := K) [] = 0 := rfl
+
+@[simp] theorem collect_cons (x : S × K) (xs : List (S × K)) :
+    collect (x::xs) = Finsupp.single x.1 x.2 + collect xs := by
+  simp [collect]
 
 theorem collect_append (xs ys : List (S × K)) :
     collect (xs++ys) = collect xs + collect ys := by
-  induction xs with
-  | nil => simp [collect]
-  | cons x xs ih => simp [collect, ih, add_assoc]
+  simp [collect, List.sum_append]
 
 /-- The production left-to-right dictionary accumulation has the same result. -/
 theorem foldl_collect (xs : List (S × K)) (start : S →₀ K) :
@@ -39,13 +42,12 @@ theorem collect_apply [DecidableEq S] (xs : List (S × K)) (t : S) :
   classical
   induction xs with
   | nil => simp [collect]
-  | cons x xs ih => simp [collect, Finsupp.single_apply, ih, eq_comm]
+  | cons x xs ih =>
+    simp only [collect_cons, Finsupp.add_apply, Finsupp.single_apply, ih]
+    simp [eq_comm]
 
 theorem collect_perm {xs ys : List (S × K)} (h : xs.Perm ys) : collect xs = collect ys := by
-  classical
-  ext t
-  rw [collect_apply, collect_apply]
-  exact (h.map (fun x => if x.1=t then x.2 else 0)).sum_eq
+  exact (h.map (fun x => Finsupp.single x.1 x.2)).sum_eq
 
 def weight (c : K) (xs : List (T × K)) : List (T × K) :=
   xs.map (fun x => (x.1,c*x.2))
@@ -70,7 +72,7 @@ theorem expand_correct (kernel : S → List (T × K)) (xs : List (S × K)) :
   induction xs with
   | nil => simp [expand, collect, step]
   | cons x xs ih =>
-    simp only [expand, List.flatMap_cons, collect_append, collect_weight, collect]
+    simp only [expand, List.flatMap_cons, collect_append, collect_weight, collect_cons]
     change x.2 • collect (kernel x.1) + collect (expand kernel xs) = _
     rw [ih]
     simp [step]

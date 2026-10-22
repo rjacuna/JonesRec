@@ -1,0 +1,32 @@
+[
+  {
+    "source": "JonesRec/SkeinUV/SlideExterior.lean",
+    "sha256": "a6163c6c286774b32b652b7fc6c4806744d4188aa18b8ae5e73f1124a00efe63",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.56,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideExterior.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SkeinGluing.lean",
+    "sha256": "0f8068b06caca6734e35c088769c705f97dafbbc65830d18bb0ca957f2b94762",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.3,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SkeinGluing.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlideRowRealization.lean",
+    "sha256": "17675ced360f7ca89b34aabcdc8c4cbecdb154215137cb36858c1677d57b6814",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.36,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideRowRealization.log"
+  }
+]

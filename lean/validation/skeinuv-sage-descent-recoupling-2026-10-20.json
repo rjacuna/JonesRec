@@ -31,7 +31,7 @@
     "not_laurent_rejected"
   ],
   "sources": {
-    "twobridge/symbolic_fusion_runtime/generic.py": "d0bc7f34d7ac3e4bf908ae5961790506c7f505f904fc3027414dff047eaed87d",
+    "twobridge/symbolic_fusion_runtime/generic.py": "f256316030a3ec6a8deeb6d8ad61f7065795ac124a2048d9f1d7dac2a140a0e1",
     "twobridge/symbolic_fusion_runtime/descent.py": "19bd945a1a83776f0e7d34b10a78ffd86546cd17e6694cc3fa744981b83bd471"
   },
   "assurance": "Finite exact Sage differential checks, not a general execution proof."

@@ -10,6 +10,66 @@ from kernels import EventPool,cleared_sum,ordinary_sum
 
 class RuntimeTests(unittest.TestCase):
     def setUp(self):C.STOP=False;C.REQUEST=False
+    def test_shared_fusion_indices_across_backends(self):
+        import kernels,native_transport,resident,run as R
+        from types import SimpleNamespace
+        colors,states=G.serial_step((aa,aa),{(bb+bb,):F(1)},['cup',1])
+        expected={}
+        # Fuse the two inserted fundamental strands in the native local context.
+        for (old,terminal,root),value in states.items():
+            for channel in G.intersect(G.label(1),G.label(1),aa,terminal):
+                key=(channel,terminal,root)
+                term=value*G.recouple(aa,G.label(1),old,G.label(1),terminal,channel)
+                expected[key]=expected.get(key,F(0))+term
+        expected={s:c for s,c in expected.items() if c}
+        self.assertEqual(resident.fuse_local(colors,states,1,2),expected)
+        group={s[:1]:c for s,c in states.items()}
+        suffix=next(iter(states))[1:]
+        rows=[([list(v) for v in s],C.encode_fraction(c)) for s,c in group.items()]
+        _,result,_=kernels._recouple_task((0,[],[list(v) for v in suffix],rows,
+                                         [list(c) for c in colors],1,2))
+        self.assertEqual({tuple(L(*v) for v in s):C.decode_fraction(c) for s,c in result},expected)
+        _,result,_=native_transport.recouple_task((0,[],[tuple(v) for v in suffix],
+            [(tuple(tuple(v) for v in s),c) for s,c in group.items()],
+            [tuple(c) for c in colors],1,2))
+        self.assertEqual({tuple(L(*v) for v in s):c for s,c in result},expected)
+        with patch.multiple(R,STORE=SimpleNamespace(last={},load=lambda key:None),
+                            POOL=SimpleNamespace(workers=1),PEAK=0,
+                            emit=lambda **kw:None,boundary=lambda *args:None):
+            self.assertEqual(R.fuse('test',colors,states,1,2,'left'),expected)
+
+    def test_malformed_tuples_rejected_in_runtime_paths(self):
+        from kernels import transitions
+        from run import fused_norm,block_channel
+        for state in ((),(bb,bb)):
+            with self.assertRaises(ValueError):G.serial_step((aa,aa),{state:F(1)},['crossing',1,1])
+            with self.assertRaises(ValueError):list(transitions((aa,aa),state,['crossing',1,1]))
+            with self.assertRaises(ValueError):block_channel((aa,aa),state,1,1)
+            with self.assertRaises(ValueError):fused_norm((aa,aa),state,1,1)
+    def test_block_channel_singleton_and_fused(self):
+        from run import block_channel
+        colors=(L(0,0,1),L(0,0,2),L(0,0,3),L(0,0,4))
+        state=(L(0,0,8),L(0,0,9),L(0,0,10))
+        self.assertEqual(block_channel(colors,state,1,1),colors[1])
+        self.assertEqual(block_channel(colors,state,2,1),colors[2])
+        self.assertEqual(block_channel(colors,state,1,2),state[0])
+        self.assertEqual(block_channel(colors,state,1,3),state[1])
+        with self.assertRaises(ValueError):block_channel(colors,state,1,0)
+
+    def test_empty_boundary_cup_and_reopening(self):
+        from kernels import transitions
+        self.assertEqual(list(transitions((),(),['cup',0])),[((G.ZERO,),F(1))])
+        one=G.label(1)
+        colors,states=G.serial_step((),{():F(1)},['cup',0])
+        self.assertEqual(colors,(one,one))
+        self.assertEqual(states,{(G.ZERO,):F(1)})
+        colors,states=G.serial_step(colors,states,['cap',0])
+        self.assertEqual(colors,())
+        self.assertEqual(states,{():G.delta(one).value()})
+        colors,states=G.serial_step(colors,states,['cup',0])
+        self.assertEqual(colors,(one,one))
+        self.assertEqual(states,{(G.ZERO,):G.delta(one).value()})
+
     def test_portable_memory(self):
         self.assertEqual(peak_bytes(123,'linux'),125952)
         self.assertEqual(peak_bytes(123,'darwin'),123)

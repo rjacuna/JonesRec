@@ -1,0 +1,736 @@
+{
+  "date": "2026-10-21",
+  "status": "passed",
+  "roots": [
+    "JonesRec.SkeinUV.PeripheralTopology"
+  ],
+  "module_count": 71,
+  "records": [
+    {
+      "source": "JonesRec/SkeinUV/PeripheralTorus.lean",
+      "sha256": "dd0e036b0388b6ec053f9cbc893e2af8c7677670e820c7aa80e992115023ae7a",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.6,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeripheralTorus.log"
+    },
+    {
+      "source": "JonesRec/QuantumInteger.lean",
+      "sha256": "b46e6906aa627afca824ecded6faba38877a4ec9777d32f3a579ac117a4562b7",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.61,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-QuantumInteger.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Labels.lean",
+      "sha256": "9b5fe4b770f90a65075517f3f8fb3852f94bf24b95eecd770d8dd4b7e7170dba",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.34,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-Labels.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Parity.lean",
+      "sha256": "f54848a34ed8f1fedbfcc4f1016baf2ad8a86131a81ce61a453c2ad6c54c86ba",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.27,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-Parity.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Halving.lean",
+      "sha256": "e6451fdfd3d4f913cc19c3b3e2c1386734e2aafb2c952052040328781eedf1bc",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.27,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-Halving.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Twist.lean",
+      "sha256": "81b520ce955af3177ed018e39ce86f20141173f4ce58058f9dd9bc9c391055cb",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.48,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-Twist.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Framing.lean",
+      "sha256": "c7086f47a9007e98993a1990c892559bc8781b0477a706e5f0bd5ebc5a51d710",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.32,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-Framing.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/PeripheralHelix.lean",
+      "sha256": "52fb0b072e31755169edbc0056a36e59144618df1a863e1ce372175b8eda893c",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.77,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeripheralHelix.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/PeripheralSquare.lean",
+      "sha256": "0505f359f565e93324fba20156d2571eb2e488447344283c58275d25b93138ec",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.93,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeripheralSquare.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/PeripheralIdentification.lean",
+      "sha256": "0874c72f1340a115f161cd2b2ac016640b662f01f037f7335a6cabfe805dd2ce",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.41,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeripheralIdentification.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Projection.lean",
+      "sha256": "76b50b63766f2d6a63be8e30c21caafa2f420e56b1490b12ff9db601e0dca720",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.11,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-Projection.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProjectionSweep.lean",
+      "sha256": "b57d6b5ed062db174cfd0695fc201082f6099f6b8be95281abccf3a25c5c080f",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.3,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProjectionSweep.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepLocal.lean",
+      "sha256": "46b7f413a3d56e8ea6c7165ce3cd7e5fd3d406c8f8d233fe337b0d23764bd7e0",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.88,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepLocal.log"
+    },
+    {
+      "source": "JonesRec/Engine/RowRecurrence.lean",
+      "sha256": "3668c6fccaf4085c479b80a41b8737130452980c0e1e635bc80f88504834b943",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.55,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Engine-RowRecurrence.log"
+    },
+    {
+      "source": "JonesRec/Engine/SigmaPower.lean",
+      "sha256": "0ff5c04d72118ed6f2a662cb1203acca16a4db0e4520af37e9597c51868ce28c",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.21,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Engine-SigmaPower.log"
+    },
+    {
+      "source": "JonesRec/Engine/TraceWord.lean",
+      "sha256": "2dd5d902539b9c5b808ebf8b6c5d056560b2512faa9e4c1b5d45a3a58f1a58fb",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.43,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Engine-TraceWord.log"
+    },
+    {
+      "source": "JonesRec/Engine/Algorithm.lean",
+      "sha256": "5bc26d5c0c0bd9fa74f1f95f0e4309a37845ed0cc16aa0383cb5f7738b3ab437",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.7,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Engine-Algorithm.log"
+    },
+    {
+      "source": "JonesRec/JonesWenzl.lean",
+      "sha256": "4ced9cbae4be7338524fab1331bf17bf9299b4b662748b039dfd5a3d7d7cf4d5",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.62,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-JonesWenzl.log"
+    },
+    {
+      "source": "JonesRec/TL/JWExt.lean",
+      "sha256": "867ac7c89d9ac2f400c646d23113680643809872c7d96526f4e30a8b4a225bb2",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.6,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-JWExt.log"
+    },
+    {
+      "source": "JonesRec/TL/Cat.lean",
+      "sha256": "8fbde95cae1c9427fa3e213cf743e9c27d57baaeec0fc5e6c4e557dc9c831a29",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.25,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Cat.log"
+    },
+    {
+      "source": "JonesRec/TL/Planar.lean",
+      "sha256": "d8252c1e19e1fbd23137bedcf916c58a0e73b183657ffc0a453ba751f0e52f95",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.6,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Planar.log"
+    },
+    {
+      "source": "JonesRec/TL/Idempotents.lean",
+      "sha256": "5feb8e39cf6d1a5dc4efbf785a6ebfb3865df5643f3fdb1f8225df9eea015e4d",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.98,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Idempotents.log"
+    },
+    {
+      "source": "JonesRec/TL/Vertex.lean",
+      "sha256": "b4483897f6ae94f40e6815bdd9d5009bbc0bbf0834eb8d1bdad0c50fba014881",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.5,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Vertex.log"
+    },
+    {
+      "source": "JonesRec/TL/Closure.lean",
+      "sha256": "af842ef6cba76c65c2820c11e430918f959a81eae7c4cc1495c9a835741872a3",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.99,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Closure.log"
+    },
+    {
+      "source": "JonesRec/TL/Kappa.lean",
+      "sha256": "71091dec14f588e054473f43ba7f98d67bb8b38498e18be8983d9e84769d770c",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.58,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Kappa.log"
+    },
+    {
+      "source": "JonesRec/TL/FirstStrand.lean",
+      "sha256": "cd27a4d7b664d5bef132358f7f4e41edbf1d5d57fbecf809b1ca1ca20b6bd116",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.38,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-FirstStrand.log"
+    },
+    {
+      "source": "JonesRec/TL/Key.lean",
+      "sha256": "74a1c4fcb493b00bda966691f89af1390d07b0a835c330529cd128fddfc70d3a",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.92,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Key.log"
+    },
+    {
+      "source": "JonesRec/TL/Theta.lean",
+      "sha256": "5082f289c7b31b90e2c7e86588a5914dcee908ba25d3f2e755b6b055654455bf",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.76,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Theta.log"
+    },
+    {
+      "source": "JonesRec/TL/Bubble.lean",
+      "sha256": "81754be55d2fd8c12cb2519886c3a9a3a6e2d9158722d6b836817ea9f8045549",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.49,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Bubble.log"
+    },
+    {
+      "source": "JonesRec/TL/Words.lean",
+      "sha256": "ed05fd528e3268891a2e0f27fe56f3523d40b3ea5ceedf6c7611638907fc7c0a",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.87,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Words.log"
+    },
+    {
+      "source": "JonesRec/TL/Schur.lean",
+      "sha256": "2e7dc865a01ea17ef24aaff462b3f37d7dcfb6dab53abbc1935ea1fe3a740f0e",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.43,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Schur.log"
+    },
+    {
+      "source": "JonesRec/TL/OneDim.lean",
+      "sha256": "80490972da5db56d07966bac316d653676ccffb31e81956d63650dcc67811230",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.8,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-OneDim.log"
+    },
+    {
+      "source": "JonesRec/TL/Fusion.lean",
+      "sha256": "0ca8fafcb9503214b535ae3eb578cdaaec3d602e31623799a8576c4bd7838592",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.07,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Fusion.log"
+    },
+    {
+      "source": "JonesRec/TL/ShiftL.lean",
+      "sha256": "0a14010a03d838c39f06d64f68fc5fbb7ae2c7a859dbadf8d794c5dbc7c3333a",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.6,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-ShiftL.log"
+    },
+    {
+      "source": "JonesRec/TL/Interchange.lean",
+      "sha256": "3906c1e67135fe096cbf0fb149be6c40bd3c80c04985f8ad35a133bff067e104",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.87,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Interchange.log"
+    },
+    {
+      "source": "JonesRec/TL/Dagger.lean",
+      "sha256": "00fdd986e8bbe88080b526a4ed84bb656d01ce96e52e8137bf112f4b6da39bd2",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 1.6,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Dagger.log"
+    },
+    {
+      "source": "JonesRec/TL/Trees.lean",
+      "sha256": "b2caf272ca42ad49199ad007124da47f1fad4113ee4b75a7c0a9e207798071fa",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.15,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Trees.log"
+    },
+    {
+      "source": "JonesRec/TL/TetNet.lean",
+      "sha256": "965ae8ae661c082d6aa58daa452cc3655a8561a7f633eb0c1ad74c0bf9a8234b",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.79,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-TetNet.log"
+    },
+    {
+      "source": "JonesRec/TL/TetPlanar.lean",
+      "sha256": "06b2f396c8b4586fb409d097178fad95a3e66a21def37aaafc0a75e7b29b1ca2",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.36,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-TetPlanar.log"
+    },
+    {
+      "source": "JonesRec/TL/TetLemma2.lean",
+      "sha256": "65888e8c595a63c8fc814d47b5d240ed8e20e1785d255340c32af5844efc385a",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 4.42,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-TetLemma2.log"
+    },
+    {
+      "source": "JonesRec/TL/TetLemma2s.lean",
+      "sha256": "59ed8fbafa25a28e73166881c6f019663c1df92b084eec5dc2ed05f7d906257b",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.72,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-TetLemma2s.log"
+    },
+    {
+      "source": "JonesRec/TL/TetAssembly.lean",
+      "sha256": "a51f4d97a1d5b7c82787033efd885c8b713c99d2eef9b4a3d59d75d6646909b8",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 11.26,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-TetAssembly.log"
+    },
+    {
+      "source": "JonesRec/QSeries/Basic.lean",
+      "sha256": "8aa85a50107103e622423fd3390e694db584d7917ad52d2a7a9248df6f7799ac",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.68,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-QSeries-Basic.log"
+    },
+    {
+      "source": "JonesRec/QSeries/RacahCert.lean",
+      "sha256": "af0f196f652dea75da744d42ea893a06c144e796feefc477d060118b02c0655f",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 178.29,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-QSeries-RacahCert.log"
+    },
+    {
+      "source": "JonesRec/QSeries/Racah.lean",
+      "sha256": "6f1d91b311ac5028eaad83fed36bffdf912aa9f2699d44afe8efc9a4634d9e9a",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 18.22,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-QSeries-Racah.log"
+    },
+    {
+      "source": "JonesRec/Engine/SixJTable.lean",
+      "sha256": "365cada12a65273a2ec1056ec8cf04018d80febde1ab0abc217b664dd1d46279",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 6.23,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-Engine-SixJTable.log"
+    },
+    {
+      "source": "JonesRec/TL/TetCert.lean",
+      "sha256": "0308fc559d2182a1e88fb6dbe950ae8f9a8502adee6ff91811b9a432dfb32da5",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 6.08,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-TetCert.log"
+    },
+    {
+      "source": "JonesRec/TL/TetEngine.lean",
+      "sha256": "de86f258bd0d580552c995b2040ebf96e2794c5db68afd1069c7136c7074a846",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 57.85,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-TetEngine.log"
+    },
+    {
+      "source": "JonesRec/TL/TetEngineRec.lean",
+      "sha256": "03764d689977aa09852f32612e09fb17f9003a4ef8f81ad3695c0a5a08e9c9db",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 37.33,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-TetEngineRec.log"
+    },
+    {
+      "source": "JonesRec/SixJ.lean",
+      "sha256": "b61030054c7d7aa6effa6c944110b8e7d22528bda4de6f9d95e8e3c5903e9445",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.35,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SixJ.log"
+    },
+    {
+      "source": "JonesRec/KauffmanLins.lean",
+      "sha256": "ea7d506fd77fdbb210639d3df25268513b0bb64750d6f695608a3ad54e1e0ae1",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.3,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-KauffmanLins.log"
+    },
+    {
+      "source": "JonesRec/SixJFormula.lean",
+      "sha256": "f23ad6605d3b086feabfb7ace3272a16331794e991eb4ae9f6791af6be7a26c4",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 4.53,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SixJFormula.log"
+    },
+    {
+      "source": "JonesRec/TL/EngineFacts.lean",
+      "sha256": "6e1259d2c7c17d705b1717691b3b87c1314956645b54581a4e8b68ad69c15d65",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 4.11,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-EngineFacts.log"
+    },
+    {
+      "source": "JonesRec/TL/Moves.lean",
+      "sha256": "5d0bf8e7cc3cbad15541c7a5d381c750d35d217fe95c96a9c1152340fc2f1d1b",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 4.37,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Moves.log"
+    },
+    {
+      "source": "JonesRec/TL/TetMain.lean",
+      "sha256": "de09ff663d706416f21690bd79a2eb3a90723d96650b53139fd9aa9bf9f75577",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 17.6,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-TetMain.log"
+    },
+    {
+      "source": "JonesRec/TL/Crossing.lean",
+      "sha256": "d211c2d23a64f3316d6624df04779b2599882467fc018b3f3e6a462f5975fbd4",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.9,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Crossing.log"
+    },
+    {
+      "source": "JonesRec/TL/Braid.lean",
+      "sha256": "201e0fbf55a0d834022a9c74f497a73df19066b2cfb6e599d78a0d2eb702416e",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 4.71,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-TL-Braid.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/MorseWord.lean",
+      "sha256": "18462cd822aab3f8ed65580310a549c21dc2848d1f9ad09442b228f63b4b6a66",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.41,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-MorseWord.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/MorseCompiler.lean",
+      "sha256": "6b493ed751d0d0e58d70b4e052994b008efa03aca4f87205b8e0da55dd794abe",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.51,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-MorseCompiler.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepCrossingConvention.lean",
+      "sha256": "0ee9fdd4c9bc150c02d14f1ce5e91f8d600ca9d51263a8d76a66ab499610297e",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.17,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepCrossingConvention.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepValidity.lean",
+      "sha256": "943a6c045fa19d856e25dec571b0c8a03a290e7e0930f06f6c67dc2c7a8f9224",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.39,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepValidity.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepGeometry.lean",
+      "sha256": "5d9c11e40b623f3e7d35bbcae9f538327532f725a120acc38e4ef71d93d04508",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.46,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepGeometry.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepStep.lean",
+      "sha256": "cb103fb4063f5ce8ea0b44ab0d8577bfb38ec9b04fa6d97df75f351a60518049",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 29.74,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepStep.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepCompiler.lean",
+      "sha256": "fe0c2ad6413ab16c9bef44344a7ba8a8104796bfc719cc60d8eb292dec380306",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.24,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepCompiler.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepInduction.lean",
+      "sha256": "0ce3cbeaea1af8bbd02e271a586c146146884c296a0714967148ac4dec9c01ae",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.2,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepInduction.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepRealization.lean",
+      "sha256": "44687011d0db4d5a7dbd70a697acc6e491b04a0f574bde936f4929a7d494904a",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.19,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepRealization.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepReconstruction.lean",
+      "sha256": "46fddc4fc135354465663cb86bba17bc2b990b6597b8a383fd19299710a4c237",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.08,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepReconstruction.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepNative.lean",
+      "sha256": "87370b8b8701c8d58e9835af06f69323863f7ca955bce400e639462730f73f56",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.2,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepNative.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SweepBandIsotopy.lean",
+      "sha256": "785d4a4718f5aca19d53ca73f42d49590377c2f087faae692c860837419bd112",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 2.43,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SweepBandIsotopy.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/RelativeAmbient.lean",
+      "sha256": "23fd22b51cfc723020ecfc7b434bda85cfd2b81d6e2e1fd9664a4f8fa786d0c1",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.34,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-RelativeAmbient.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/PeripheralTopology.lean",
+      "sha256": "ea47aee42b0f9f6b332704054feefea6c257d804a3345be526928403ba0677c0",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.61,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeripheralTopology.log"
+    }
+  ],
+  "proof_target": "JonesRec.SkeinUV.PeripheralIdentification.certified_peripheral_identified",
+  "final_theorem_axioms": "'JonesRec.SkeinUV.PeripheralIdentification.Data.peripheral_identified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.PeripheralIdentification.certified_peripheral_identified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+  "topology_parameters": [
+    "CollarNeighborhoodLiterature",
+    "RelativeExtensionLiterature",
+    "SurfaceLinkingLaw"
+  ],
+  "geometric_input": "CertifiedCollar: finite polygon, embedded radial annulus, identified boundaries, isolated oriented meridional patch, and classical initial linking.",
+  "assumptions_document": "lean/PERIPHERAL_SLOPE_ASSUMPTIONS.md",
+  "scope": "All integer slopes and signed square-helix turns for certified geometry; explicit literature inputs; not a proof of Python receipt interpretation or geometric-to-matrix assembly.",
+  "validation_note": "All 71 local dependencies compiled. The changed identification module was recompiled and its fresh record replaces its earlier pass. The unchanged TetEngine dependency was retried successfully at 12288 MiB after exceeding the initial 8192 MiB cap.",
+  "resource_retry": {
+    "source": "JonesRec/TL/TetEngine.lean",
+    "initial_memory_MiB": 8192,
+    "successful_memory_MiB": 12288
+  }
+}

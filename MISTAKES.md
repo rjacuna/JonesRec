@@ -776,3 +776,237 @@ The final backup also indiscriminately included resident/shuffle trees, includin
 The user explicitly requires a live report every 11 minutes, including normal progress: U-left reduction p/32 durably saved, V-left reduction p/32 durably saved, exact matrices p/2, and annihilation certificate p/1. Count validated durable receipts and results separately from running or RAM-only task counters. Include current RAM and container limit, headroom and reserve, swap, paging and memory-pressure stalls, OOM events, CPU use, free disk, and time remaining. Label stale measurements clearly.
 
 A failure report must initiate diagnosis and safe repair, not become the final action followed by silence. Inspect fresh process/container state, run logs, host journal, and S3 error/backup_error; identify the cause, test a bounded fix, and resume only from verified durable state within the authorized instance, scope, and absolute deadline. Preserve EBS and checkpoints. After two unsuccessful repairs for the same cause, or when IAM or a user decision blocks progress, stop unsafe retries and report the concrete blocker and required action while continuing the 11-minute monitoring reports. Do not disable monitoring merely because computation failed. Never extend the budget, launch a replacement, change identity/IAM, or resume mathematics after its deadline without explicit authorization. Completed backup and final shutdown may end monitoring only under the user's existing completion instructions.
+
+
+### 2026-10-21: underuse of available TL/6j theorems
+
+I treated a separate abstract skein quotient and its geometric interpretation as
+prerequisites for binding the produced columns to the compiled diagrams. The
+user had to remind me that the target is the existing native TL/6j algebra.
+This was underuse of available theorems: I presented a missing composition as a
+missing foundation and introduced an unnecessary dependency for the requested
+algebraic result.
+
+The correction was:
+
+> You’re right. I was treating a separate abstract skein quotient as a prerequisite. I’ll use the existing native TL/6j evaluation as the target and continue binding the produced columns to the compiled diagrams in that algebra.
+
+> The TL/6j target avoids the extra quotient interpretation. I’m adding a source-bound result that retains the accepted Morse instructions, recovers their compiled pieces, and proves each returned row is the corresponding native encircling column with the recorded framing.
+
+The available results already included `Producer.Native.produced_compiled_cable`
+and `Input.compile_source` in `lean/JonesRec/SkeinUV/ProducerNativeUV.lean`,
+which connect successful production to native cable columns and recover the
+compiled pieces from the original instructions. `Producer.Affine.Result.native`
+and `native_output` in `lean/JonesRec/SkeinUV/AffineNativeUV.lean` already give
+the common-chamber affine-to-native correspondence for all four source row
+families. These should have been inspected and composed before proposing a new
+semantic target.
+
+The repair in `NativeColumnBinding.lean` and `AffineColumnBinding.lean` retains
+the source compilation, identifies each actual returned row with its native
+column, and exposes the recorded framing. Both modules compiled with clean
+axiom audits. This establishes the algebraic binding; it does not by itself
+discharge the separate geometric identification or handle-slide obligations.
+
+Prevention rule: establish the intended target from the user's instructions,
+read the strongest existing endpoint theorems and their assumptions, and reuse
+them to prove the concrete source, index, and framing bindings. Do not demand a
+new quotient, interpreter, or foundational interface unless the requested
+conclusion actually requires it. Keep remaining geometric obligations distinct
+from an already available TL/6j evaluation theorem.
+
+
+### 2026-10-21: repeatedly treating adopted literature as unfinished proofs
+
+After the user had explicitly accepted Lê's framed handle-slide theorem as a
+literature input, I again listed the general slide relation as unfinished
+"item 2." I also repeatedly described standard relative regular-neighborhood
+and isotopy-extension results as if the user needed a new proof or an explicit
+numerical deformation. This was another underuse of available theorems and a
+failure to preserve the agreed trust boundary across turns.
+
+Lê, *The Colored Jones Polynomial and the A-Polynomial of Knots*,
+math/0407521v4 §§5.4–5.6.2, supplies the framed slide after handle attachment
+with compatible endpoint framings. Bryant's relative regular-neighborhood
+and isotopy results, together with the already adopted PL/tangle inputs,
+supply the standard local topology. These are accepted external theorems,
+not unfinished internal formalization tasks.
+
+The repair is `lean/JonesRec/SkeinUV/LiteratureInputs.lean`: named, explicitly
+trusted PL/Jordan/relative-topology inputs, an attachment-scoped Lê theorem,
+and uniform exterior/framing consequences. `NativeUVLiterature.lean` applies
+that accepted local theorem to the retained source identifications and then
+to U/V assembly, rather than requesting a separate production `hslides`
+proof. External axioms are identified in their audit; they must not be
+reported as theorems proved from standard Lean axioms alone.
+
+Prevention rule: distinguish three things in every status report: adopted
+literature, kernel-checked consequences, and concrete source identifications.
+Do not move an adopted theorem back into the task list. Do not replace a
+source-identification task with a demand to reprove topology, add runtime
+bands, or simulate a motion. Conversely, importing a general theorem does
+not automatically identify arbitrary output arrays with its geometric
+arguments; preserve the theorem's actual hypotheses and the source bindings.
+
+### 2026-10-21: claiming a missing semantic map was only an omitted composition
+
+I told the user the remaining shared-geometry-to-hslides gap was merely
+instantiating the existing slide theorem and composing proved facts. Reading
+its actual signature showed that `FramedHandleSlide.Literature` only stores
+`right = left` for already interpreted operands. It contains no constructor
+from checked geometry. Moreover, `Production.native` returns equalities with
+native scalar contractions, while `hslides` uses a polynomial-to-attached-
+module map. Those have different codomains. Matching polygon lists does not
+supply that map or its evaluation theorem.
+
+`SharedAttachment.lean` now fixes the local operands and the exterior maps to
+one geometry record and proves the adopted local relation for its exact
+polygon links, uniformly in the basis count. That removes independent local
+operands and closing-map assumptions. It must not be reported as proving the
+remaining evaluator-to-attached-model identity, or as an automatic derivation
+of the production `hslides`. Never manufacture that identity by inserting the
+computed slide rows as new relations and then call the resulting quotient a
+geometric correctness proof.
+
+Before calling a gap "just composition," compare the actual types of the
+adjacent theorem endpoints and identify the function carrying values between
+them. Distinguish the accepted geometric theorem, its concrete operands, and
+the interpretation of computed values. Do not promise completion by composition
+when the interpretation is not yet constructed.
+
+### 2026-10-21: overlooking the existing meridian identification during reconstruction
+
+I described production's univariate K[y] polynomial as potentially a faithful
+reconstruction of the full pre-attachment handlebody skein module. The code
+already merges b and bp, while that handlebody's skein algebra has distinct
+meridians x and x'. Equal-color observations cannot distinguish x-x'.
+`MeridianIdentification.diagonal_not_injective` now proves the obstruction.
+
+The correct route uses Lê's §5.6.4 kernel result: the genuine attachment map
+kills (x-x')S(H0), so it factors through the intermediate meridian-identified
+module. Faithful character reconstruction belongs in that intermediate module.
+This is a geometric relation already justified by the literature, not a
+quotient by computed slide rows. Keep this meridian identification distinct
+from localization and from the later slide reduction.
+
+### 2026-10-21: treating the native diagram interpretation as new evidence
+
+After fixing the target as native TL/6j, I still described `native_diagrams`
+as an independent mathematical condition. For that target the typed source's
+interpretation is the existing native contraction, so producer correctness
+and character reconstruction derive the equality. Keep a compiled source
+independent of output rows, prove compilation uniqueness, and apply those
+existing theorems. Do not confuse this with instantiating an independently
+chosen geometric quotient, and do not call dynamic Python code statically
+typechecked merely because its corresponding Lean algorithm typechecks.
+
+
+### 2026-10-21: overlooking certified Jones framing while discussing interpretation
+
+I again mixed the generic framed-diagram interpretation with verification
+against a particular knot name, handedness or preferred framing. A different
+valid diagram with a different recorded framing is a different legitimate
+target. The project already proves the Jones engine equals the categorical
+Kauffman--Lins invariant with its precise normalization:
+`TLCat.jonesP_eq_klJonesP_any` in `TL/KLJonesIndep.lean`.
+`SkeinUV/JonesConvention.lean` now applies that theorem and permits every
+additional integer framing. It is not a new literature assumption.
+
+Use the existing calibration. Treat the general framed TL/skein and
+attachment-kernel statements as the scoped literature inputs now recorded
+in `SkeinUV/SkeinInterpretationLiterature.lean`. Keep external Python tuple
+correspondence separate. Neither a familiar knot label nor a preferred
+framing is required to state correctness for the valid supplied source.
+Also keep the trust boundary honest: literature records state the accepted
+mathematics; their presence does not itself prove a source-to-output identity
+for the sparse program.
+
+
+### 2026-10-21: storing an adopted theorem's conclusion as a new obligation
+
+I represented Lê's meridian-kernel result by a `meridian_relation` argument,
+then by a `TwoHandle.meridian_kernel` field. The latter only relocated the
+same obligation. Lê's full attachment presentation is already accepted
+literature. It now supplies `LePresentation`; `kernel_eq` and
+`meridian_kernel` are derived from its quotient description, and the public
+reconstruction and producer APIs use those consequences automatically.
+Do not list this meridian-kernel consequence as unfinished again. Distinguish
+the accepted full geometric presentation from its proved algebraic
+consequences and from the separate source/implementation correspondence.
+
+
+### 2026-10-21: calling the full sparse/network connection just an induction
+
+I again described `cableColumns = Pieces.observation` as requiring only an
+omitted program induction without inspecting every intervening endpoint.
+`Serial.run_correct` was restricted to ordinary caps; the cable compiler
+accepts arbitrary colours. Moreover, composing the serial halves does not
+instantiate the fused tree family's diagonal Gram norm or identify its
+marked-tree action with the literal boundary meridian word.
+
+`CableCorrectness.lean` now closes the full cable serial induction and its
+literal marked contraction, with automatic support and no semantic-equality
+premises. This is a real part of the requested composition, but is not the
+full fused `cableColumns` equality. Report the exact endpoint proved and do
+not call the remaining tree-family instantiation already done merely because
+its local algebraic identities exist. None of this makes the adopted TL/6j
+or topology literature a new proof obligation.
+
+
+### 2026-10-21: treating Lê's peripheral-to-Jones theorem as a new gap
+
+After the empty-skein annihilation check was complete, I again listed the
+passage to the colored-Jones recurrence as a separate theorem still needing
+proof. Lê, math/0407521v4 §4.4 Proposition 4.3, already supplies the inclusion
+of the quantum peripheral ideal into the recurrence ideal, through the
+gluing pairing and the orthogonal ideal. Section 4.5 treats the corresponding
+ideal extension. This belongs with the explicitly adopted literature inputs.
+It must not be confused with the already kernel-proved Jones-engine framing
+calibration in `JonesConvention.lean`.
+
+`PeripheralRecurrenceLiterature.lean` now records that scoped literature input
+for the genuine geometric peripheral representation. It composes with the
+empty-skein checker through a coordinate map that preserves the empty skein
+and forward action. `Instances/TrefoilJones.lean` applies it to stored revision
+335. No fresh per-operator pairing identity, guessed recurrence, or zero
+residual hypothesis is required. The source geometry/coordinate identification
+remains the agreed boundary; this imported theorem is not a statement about
+arbitrary matrices or arbitrary sequences. Its literature record remains an
+explicit external mathematical input, not a proof from Lean's axioms alone.
+
+### 2026-10-21: confusing producer coverage with correctness
+
+I introduced an additional “admissibility boundary” without first checking
+which prerequisites follow from the construction. I then proposed universal
+successful production for every geometrically valid diagram, which is stronger
+than the user's requested scope. Both moves obscured the distinction between
+correctness of produced results and the range of presentations the current
+symbolic backend supports.
+
+The user corrected the two examples I had offered:
+
+* A chosen nongeneric projection is not a new mathematical obstruction.
+  Existence of a generic projection is covered by the adopted PL theory;
+  the implementation searches for an appropriate projection. Do not list
+  this already accepted existence theorem as an unfinished proof obligation.
+* A request involving two nonconstant symbolic input colors may be rejected
+  as an unsupported presentation. That does not invalidate a result produced
+  from another supported diagram of the same knot. We do not need to prove
+  that every diagram is supported, or even that every knot has a supported
+  diagram. If no supported presentation is available for a knot, report that
+  the current algorithm cannot produce D for that knot.
+
+The requested scope is finite termination and correctness of production on
+supported valid presentations, with explicit rejection of unsupported ones.
+Finite termination of a generic-projection search should use its specified
+search and the adopted existence result, rather than treating a failed fixed
+projection as a counterexample. Do not silently substitute a universal
+coverage theorem for this scope, or manufacture new geometric hypotheses
+from implementation restrictions.
+
+Prevention rule: check that the construction supplies its prerequisites before
+introducing another admissibility assumption. Separate (1) adopted geometric
+existence results, (2) invariants established by the construction, (3) explicit
+backend support restrictions, and (4) correctness of the result actually
+produced. None of the first three licenses an incorrect result; an explicit
+unsupported outcome is compatible with sound certification.

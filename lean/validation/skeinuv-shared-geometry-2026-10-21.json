@@ -1,0 +1,43 @@
+{
+  "schema": "jonesrec.shared-geometry-validation.v1",
+  "status": "passed",
+  "scope": "Uniform coordinate construction, cylinder path transport, helix edge identity, exact shared polygon sweeps and native source-family correspondence. Not a completed derivation of geometric hslides.",
+  "records": [
+    {
+      "module": "PolygonTransport",
+      "source_sha256": "0b9c69b9b82aca19c8e1e7d4b24132de5dff6f914e2157ab98702a612b0b0298",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.PolygonTransport.Piece.transport' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.PolygonTransport.liftQ_cast' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.PolygonTransport.path_transport' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "SharedGeometry",
+      "source_sha256": "f390c9e274921f879cb4d6a3c3b26983b657ff3632154b2caff7052cedd58c41",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "JonesRec.SkeinUV.LiteratureInputs.jordanNesting",
+        "JonesRec.SkeinUV.LiteratureInputs.planarRegularNeighborhoods",
+        "JonesRec.SkeinUV.LiteratureInputs.relativeTangleNormalForm",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.SharedGeometry.Geometry.closePair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.Production.native' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.Construction.ribbon_transport' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.jordanNesting,\n JonesRec.SkeinUV.LiteratureInputs.planarRegularNeighborhoods]\n'JonesRec.SkeinUV.SharedGeometry.Construction.produced_native' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.Geometry.exterior_coordinates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.Evaluation.relative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.relativeTangleNormalForm]\n"
+    },
+    {
+      "module": "PeripheralPolygonBinding",
+      "source_sha256": "9c7a308872c0473ef6351c47196d214cf84f95e887aeba07f1d0a5fd293bc3d6",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.SharedGeometry.helix_edge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.source_on_helix' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}

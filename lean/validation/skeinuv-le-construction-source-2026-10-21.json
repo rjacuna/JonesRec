@@ -1,0 +1,294 @@
+{
+  "date": "2026-10-21",
+  "scope": "Reviewed constructor source corresponds to Le insertion and slide operations on admitted valid b(p,m) geometry; not external execution.",
+  "source_correspondence": {
+    "scope": "Source correspondence from b(p,q) constructors to L\u00ea's insertion setup.\n\nOnly Python syntax is read. The input knot identification and the general\nPL/insertion/slide theorems are trusted as agreed; no execution is certified.\nThe contract connects the actual constructor operands, not sample polygons.",
+    "bindings": [
+      {
+        "source": "le_geometry.py:knot",
+        "expression": "arc(p,m,'u')",
+        "theorem": "same attaching arc as original knot"
+      },
+      {
+        "source": "le_geometry.py:knot",
+        "expression": "u+list(reversed(v))",
+        "theorem": "LeConstruction.initial"
+      },
+      {
+        "source": "slide_geometry.py:slide_with_certificate",
+        "expression": "arc(p,m,'u')",
+        "theorem": "same attaching arc as original knot"
+      },
+      {
+        "source": "slide_geometry.py:slide_with_certificate",
+        "expression": "unwrap(u)",
+        "theorem": "PeriodicRibbon boundary transport"
+      },
+      {
+        "source": "slide_geometry.py:_boundary",
+        "expression": "left+[(path[-1][0]+delta,path[-1][1])]+right[::-1]+[(path[0][0]-delta,path[0][1])]",
+        "theorem": "closed ribbon around the specified arc"
+      },
+      {
+        "source": "slide_geometry.py:slide_with_certificate",
+        "expression": "certify_ribbon(path,omega)",
+        "theorem": "Construction.RibbonValid"
+      },
+      {
+        "source": "slide_geometry.py:slide_with_certificate",
+        "expression": "collar_clearance(boundary)",
+        "theorem": "SlideClearance.certified_swept_clearance"
+      },
+      {
+        "source": "slide_geometry.py:slide_with_certificate",
+        "expression": "omega[i:j+1]",
+        "theorem": "SlideClosure.slice_a"
+      },
+      {
+        "source": "slide_geometry.py:slide_with_certificate",
+        "expression": "omega[j:]+omega[:i+1]",
+        "theorem": "SlideClosure.slice_b"
+      },
+      {
+        "source": "slide_geometry.py:close_pair",
+        "expression": "a[0] != b[-1] or a[-1] != b[0]",
+        "theorem": "SlideClosure.Runtime.closePair_cuts"
+      },
+      {
+        "source": "slide_geometry.py:close_pair",
+        "expression": "start[2]<F(3,4) or end[2]<F(3,4)",
+        "theorem": "SlideExterior.production_connector_disjoint_basis"
+      },
+      {
+        "source": "slide_geometry.py:close_pair",
+        "expression": "[(end[0]+F(1,1000000),end[1],F(3,4)),(start[0]+F(2,1000000),start[1],F(3,4))]",
+        "theorem": "SlideClosure.Runtime.connector"
+      },
+      {
+        "source": "slide_geometry.py:close_pair",
+        "expression": "(a+connector,b+list(reversed(connector)))",
+        "theorem": "SlideClosure.left_edges; right_edges; connector_reverse"
+      },
+      {
+        "source": "slide_geometry.py:xyz_with_witness",
+        "expression": "((1-depth)*X+3*depth,(1-depth)*y+depth,(1-depth)*z+depth/2)",
+        "theorem": "PolygonTransport.liftQ; LeConstruction.radial_subdivision"
+      },
+      {
+        "source": "slide_geometry.py:slide_with_certificate",
+        "expression": "framings[0]!=framings[1]",
+        "theorem": "common reference framing guard"
+      },
+      {
+        "source": "le_geometry.py:peripheral_with_certificate",
+        "expression": "radial_collar(k,max_epsilon=max_epsilon,center=DEFAULT_CENTER)",
+        "theorem": "RadialCollar; PeripheralIdentification.CertifiedCollar"
+      },
+      {
+        "source": "le_geometry.py:peripheral_with_certificate",
+        "expression": "isolated_closing_prism(k,sh)",
+        "theorem": "isolated meridional patch"
+      },
+      {
+        "source": "le_geometry.py:peripheral_with_certificate",
+        "expression": "slope-lk",
+        "theorem": "LeConstruction.helix_corrects_slope"
+      },
+      {
+        "source": "le_geometry.py:peripheral_with_certificate",
+        "expression": "bottom[0]-1",
+        "theorem": "LeConstruction.collar_endpoints"
+      },
+      {
+        "source": "le_geometry.py:peripheral_with_certificate",
+        "expression": "range(1,abs(turns)*4)",
+        "theorem": "LeConstruction.helix_vertices"
+      },
+      {
+        "source": "le_geometry.py:peripheral_with_certificate",
+        "expression": "circle[(j if turns>0 else -j)%4]",
+        "theorem": "PeripheralHelix.direction_abs"
+      },
+      {
+        "source": "le_geometry.py:peripheral_with_certificate",
+        "expression": "bottom[2]+F(j,abs(turns)*4)*(top[2]-bottom[2])",
+        "theorem": "PeripheralHelix.phase_matches_height"
+      },
+      {
+        "source": "le_geometry.py:peripheral_with_certificate",
+        "expression": "(1+xx,1+yy,z)",
+        "theorem": "PeripheralIdentification.Data.patch_segment"
+      },
+      {
+        "source": "basis_geometry.py:basis_offset",
+        "expression": "F(index, 1000 + 16*index)",
+        "theorem": "SlideBasis.offset_bounds; offset_strict"
+      },
+      {
+        "source": "basis_geometry.py:basis_polygon",
+        "expression": "[(F(1,4)-d,F(1,4)-d,F(1,2)),(F(23,4)+d,F(1,4)-d,F(1,2)),(F(23,4)+d,F(7,4)+d,F(1,2)),(F(1,4)-d,F(7,4)+d,F(1,2))]",
+        "theorem": "SlideBasis.vertex; LeConstruction.Basis.surrounds_punctures; disjoint_copies"
+      },
+      {
+        "source": "basis_geometry.py:basis",
+        "expression": "F(1,10**11*(i+1)*(i+2))",
+        "theorem": "SlideExterior.basisEpsilon_bound"
+      },
+      {
+        "source": "basis_geometry.py:basis",
+        "expression": "range(count)",
+        "theorem": "SlideExterior.BasisPerturbation.family"
+      },
+      {
+        "source": "vertex_perturbation.py:vertex_offsets",
+        "expression": "str(F(coordinate))",
+        "theorem": "coordinate-dependent shared vertex displacement"
+      },
+      {
+        "source": "vertex_perturbation.py:horizontal_vertex",
+        "expression": "(x + perturbation*dx, y + perturbation*dy, z)",
+        "theorem": "SlideExterior.BasisPerturbation.ofBoundedCoefficients"
+      },
+      {
+        "source": "le_geometry.py:as_curve",
+        "expression": "horizontal_vertex(point, offset, perturbation)",
+        "theorem": "shared conversion for both closures"
+      },
+      {
+        "source": "production_geometry.py:ProductionGeometry.construct",
+        "expression": "peripheral_with_certificate(core, 0)",
+        "theorem": "same core, U slope zero"
+      },
+      {
+        "source": "production_geometry.py:ProductionGeometry.construct",
+        "expression": "peripheral_with_certificate(core, 1)",
+        "theorem": "same core, V slope one"
+      },
+      {
+        "source": "production_geometry.py:ProductionGeometry.check_binding",
+        "expression": "c['core']",
+        "theorem": "retained original core identity"
+      },
+      {
+        "source": "production_geometry.py:ProductionGeometry.compile_sources",
+        "expression": "reference-diagram['writhes'][0]",
+        "theorem": "SharedGeometry.Evaluation.source_framing"
+      },
+      {
+        "source": "k811_longitude_first_jet.py:product_jet",
+        "expression": "[as_curve(curve)]+basis(k)",
+        "theorem": "independent basis links inserted before evaluation"
+      },
+      {
+        "source": "le_geometry.py:crosssection",
+        "expression": "s%6",
+        "theorem": "PeriodicRibbon periodic perimeter parameter"
+      },
+      {
+        "source": "le_geometry.py:crosssection",
+        "expression": "(s,F(1))",
+        "theorem": "PolygonTransport crosssection top edge"
+      },
+      {
+        "source": "le_geometry.py:crosssection",
+        "expression": "(F(2),3-s)",
+        "theorem": "PolygonTransport crosssection right edge"
+      },
+      {
+        "source": "le_geometry.py:crosssection",
+        "expression": "(5-s,F(0))",
+        "theorem": "PolygonTransport crosssection bottom edge"
+      },
+      {
+        "source": "le_geometry.py:crosssection",
+        "expression": "(F(0),s-5)",
+        "theorem": "PolygonTransport crosssection left edge"
+      },
+      {
+        "source": "slide_geometry.py:xyz_with_witness",
+        "expression": "j%6 in (0,2,3,5)",
+        "theorem": "face-corner subdivision before boundary transport"
+      },
+      {
+        "source": "slide_geometry.py:unwrap",
+        "expression": "s-out[-1][1]>3",
+        "theorem": "unwrap by full periods only"
+      },
+      {
+        "source": "slide_geometry.py:unwrap",
+        "expression": "s-out[-1][1]<-3",
+        "theorem": "unwrap by full periods only"
+      }
+    ],
+    "contract": {
+      "schema": "le-construction-source-v1",
+      "scope": "Constructor operands and formulas, for accepted valid geometric input; not external execution.",
+      "module_ast_sha256": {
+        "le_geometry.py": "ed62f8066324aac4f5d978dacd309a7aea1af34a87138e0c14de64ff5a6741df",
+        "slide_geometry.py": "9a457e8ed9b8b32c4d09b3385246eb4e1712ba2f7f513420bf2ffe8f9fd737db",
+        "basis_geometry.py": "57ea725edcef1c097a89b7f994aa68582dbd82c860b1486d1c52edf6ddd8b624",
+        "production_geometry.py": "989a18c2eadd8c53e0af6d20f65cb12b3a456f88973f93f5e1ced988af36fc55",
+        "vertex_perturbation.py": "3e0d5dd99ff96f31b82cc436229a49589e7aae9a68361c0165251d9aae02c8f6",
+        "k811_longitude_first_jet.py": "a9418a8dd5cffa15e69a2f6b399565424b6c2a749a5d6e840f458152e5e26cfc",
+        "slide_certificate.py": "1b1ba800b366885e1abdc321865906dc074ddc5538606700a7401a19d362918a",
+        "slide_clearance.py": "8be5d2d61ad894dc788ccb431baab2b813e432af3f0e088bbcfd370bf8ff0a7b",
+        "peripheral_collar.py": "97d59e28fbcfe2e97f201941ab3ca6d59680f5f8915051ac075c9edd815e0d60"
+      }
+    },
+    "source_sha256": {
+      "le_geometry.py": "93224a3795ec6e3a0c4ce766dbc19e6a29c7460409cfb6f7b6a12e270604a1b3",
+      "slide_geometry.py": "738e1c14db39e83249f943ad1abda34f7b937fa990d7c8dcab8e945ffd1125d0",
+      "basis_geometry.py": "4e7431fe443b9eb040286c28438c4b77da2b9050c247c022a855e21366def990",
+      "production_geometry.py": "bcc84cdc7741b9a53506e96af96e18684674e4add5179fb5f524d960bddfaef1",
+      "vertex_perturbation.py": "40c4a25a2ff7897a6113550269feaa905b8be0271e7425e9230a5032eee3d75f",
+      "k811_longitude_first_jet.py": "a862a8f88c28aa6a5adb8d6ee1d1d429e4967248752a3fea968133f8c7e445cc",
+      "slide_certificate.py": "824670f446afe1544ead23504844923d53369e993cebe97c413efa611e331984",
+      "slide_clearance.py": "70d2a2837ade6b8944f35d3eb652f854f8d88a84e3516ea6d09dcaf3a114461f",
+      "peripheral_collar.py": "2b347b2098dabac61643c25c6edd4856ed6d741919f009bfae5d0fb050739c1f"
+    }
+  },
+  "sha256": {
+    "lean/JonesRec/SkeinUV/LeConstructionCorrespondence.lean": "731ff78f51b58146f85f61bee294b16755a588bc5172fab59894e1608e773857",
+    "lean/gen/check_le_construction.py": "c1a7f79553f622d71ec5efdcc367d47048d4a8dab724cd91c37e1049539df720",
+    "lean/gen/le_construction_source_contract.json": "971d9f568d16f8708481ff737afbb78688cb6f6ac2fd48c859ba6af5a3a43a51",
+    "lean/gen/test_le_construction.py": "511162cb8980fc36d99f579947098b0bc6559ccf62e16126edf3f4c7f211c625",
+    "lean/LE_INSERTION_CORRESPONDENCE.md": "9acc9a7161e1cb6b159b3615cdec6846bf34837b2d5c74697ecd8bcbc75855fc"
+  },
+  "kernel": {
+    "command": "lake env lean -j 1 -M 8192 -o .lake/build/lib/lean/JonesRec/SkeinUV/LeConstructionCorrespondence.olean JonesRec/SkeinUV/LeConstructionCorrespondence.lean",
+    "cwd": "lean",
+    "exit_code": 0,
+    "axiom_audit": [
+      "'JonesRec.SkeinUV.LeConstruction.radial_subdivision' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JonesRec.SkeinUV.LeConstruction.helix_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JonesRec.SkeinUV.LeConstruction.Basis.surrounds_punctures' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'JonesRec.SkeinUV.LeConstruction.Basis.disjoint_copies' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "source_tests": {
+    "tests": 4,
+    "constructor_mutations_rejected": 18,
+    "global_rebinding_rejected": 1,
+    "exit_code": 0,
+    "log": [
+      "test_current_sources (test_le_construction.LeConstructionCorrespondence.test_current_sources) ... ok",
+      "test_formatting_is_not_semantics (test_le_construction.LeConstructionCorrespondence.test_formatting_is_not_semantics) ... ok",
+      "test_rebinding_rejected (test_le_construction.LeConstructionCorrespondence.test_rebinding_rejected) ... ok",
+      "test_reject_constructor_mutations (test_le_construction.LeConstructionCorrespondence.test_reject_constructor_mutations) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 4 tests in 0.272s",
+      "",
+      "OK"
+    ]
+  },
+  "trusted_inputs": [
+    "Initial b(p,m) knot identification",
+    "Adopted geometric regular-neighborhood, peripheral and framed-slide theorems"
+  ],
+  "not_claimed": [
+    "CPython/Sage execution correctness",
+    "Universal support of every presentation",
+    "Correctness inferred from linking numbers alone"
+  ]
+}

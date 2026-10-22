@@ -1,0 +1,237 @@
+{
+  "status": "passed",
+  "count": 29,
+  "checks": [
+    {
+      "width": 4,
+      "p": 1,
+      "n": 1,
+      "mode": "weighted",
+      "source_states": 4,
+      "target_states": 4
+    },
+    {
+      "width": 4,
+      "p": 1,
+      "n": 1,
+      "mode": "reversed",
+      "source_states": 4,
+      "target_states": 4
+    },
+    {
+      "width": 4,
+      "p": 1,
+      "n": 1,
+      "mode": "zero",
+      "source_states": 4,
+      "target_states": 0
+    },
+    {
+      "width": 4,
+      "p": 1,
+      "n": 2,
+      "mode": "weighted",
+      "source_states": 4,
+      "target_states": 4
+    },
+    {
+      "width": 4,
+      "p": 1,
+      "n": 2,
+      "mode": "reversed",
+      "source_states": 4,
+      "target_states": 4
+    },
+    {
+      "width": 4,
+      "p": 1,
+      "n": 2,
+      "mode": "zero",
+      "source_states": 4,
+      "target_states": 0
+    },
+    {
+      "width": 4,
+      "p": 1,
+      "n": 2,
+      "mode": "weighted",
+      "source_states": 4,
+      "target_states": 4
+    },
+    {
+      "width": 4,
+      "p": 1,
+      "n": 2,
+      "mode": "reversed",
+      "source_states": 4,
+      "target_states": 4
+    },
+    {
+      "width": 4,
+      "p": 1,
+      "n": 2,
+      "mode": "zero",
+      "source_states": 4,
+      "target_states": 0
+    },
+    {
+      "width": 4,
+      "case": "empty_frontier"
+    },
+    {
+      "width": 6,
+      "p": 1,
+      "n": 1,
+      "mode": "weighted",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 1,
+      "n": 1,
+      "mode": "reversed",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 1,
+      "n": 1,
+      "mode": "zero",
+      "source_states": 16,
+      "target_states": 0
+    },
+    {
+      "width": 6,
+      "p": 1,
+      "n": 2,
+      "mode": "weighted",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 1,
+      "n": 2,
+      "mode": "reversed",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 1,
+      "n": 2,
+      "mode": "zero",
+      "source_states": 16,
+      "target_states": 0
+    },
+    {
+      "width": 6,
+      "p": 1,
+      "n": 4,
+      "mode": "weighted",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 1,
+      "n": 4,
+      "mode": "reversed",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 1,
+      "n": 4,
+      "mode": "zero",
+      "source_states": 16,
+      "target_states": 0
+    },
+    {
+      "width": 6,
+      "p": 2,
+      "n": 2,
+      "mode": "weighted",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 2,
+      "n": 2,
+      "mode": "reversed",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 2,
+      "n": 2,
+      "mode": "zero",
+      "source_states": 16,
+      "target_states": 0
+    },
+    {
+      "width": 6,
+      "p": 2,
+      "n": 3,
+      "mode": "weighted",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 2,
+      "n": 3,
+      "mode": "reversed",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 2,
+      "n": 3,
+      "mode": "zero",
+      "source_states": 16,
+      "target_states": 0
+    },
+    {
+      "width": 6,
+      "p": 3,
+      "n": 2,
+      "mode": "weighted",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 3,
+      "n": 2,
+      "mode": "reversed",
+      "source_states": 16,
+      "target_states": 16
+    },
+    {
+      "width": 6,
+      "p": 3,
+      "n": 2,
+      "mode": "zero",
+      "source_states": 16,
+      "target_states": 0
+    },
+    {
+      "width": 6,
+      "case": "empty_frontier"
+    }
+  ],
+  "scalar_checks": 160,
+  "sources": {
+    "twobridge/symbolic_fusion_runtime/resident.py": "8d1a29893c02b1f2d083d75a82d06ac39e4ec9952ef102e1b1d2a12b832f5ec5",
+    "twobridge/symbolic_fusion_runtime/generic.py": "f256316030a3ec6a8deeb6d8ad61f7065795ac124a2048d9f1d7dac2a140a0e1",
+    "lean/gen/test_skeinuv_fuse_local.py": "83d79306aba168f04849ba3be52f403d023c26e805ad2cb1f9bf956068710cf3"
+  },
+  "assurance": "Exact symbolic algorithm comparisons plus independent factorial-sum checks of encountered coefficients at two specializations; not a universal Python execution proof."
+}

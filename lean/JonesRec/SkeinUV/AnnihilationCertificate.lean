@@ -14,18 +14,30 @@ namespace JonesRec.SkeinUV.AnnihilationCertificate
 open Matrix
 variable {K : Type*} [Field K] {n r : ℕ}
 
-/-- E acts by a matrix after shifting every coefficient. In the final convention
-σ(Q)=qQ, so this is the semilinear forward shift, not a K-linear action. -/
+/-- The coefficient shift followed by the matrix is a Mathlib semilinear map. -/
+def advanceMap (σ : K →+* K) (D : Matrix (Fin n) (Fin n) K) :
+    (Fin n → K) →ₛₗ[σ] (Fin n → K) where
+  toFun v := D *ᵥ (fun i => σ (v i))
+  map_add' v w := by
+    simp only [Pi.add_apply, map_add]
+    change D *ᵥ ((fun i => σ (v i)) + (fun i => σ (w i))) = _
+    exact Matrix.mulVec_add D _ _
+  map_smul' c v := by
+    have h : (fun i => σ ((c • v) i)) = σ c • (fun i => σ (v i)) := by
+      funext i
+      simp [Pi.smul_apply, smul_eq_mul, map_mul]
+    rw [h, Matrix.mulVec_smul]
+
+@[simp] theorem advanceMap_apply (σ : K →+* K) (D : Matrix (Fin n) (Fin n) K)
+    (v : Fin n → K) : advanceMap σ D v = D *ᵥ (fun i => σ (v i)) := rfl
+
+/-- E acts by a matrix after shifting every coefficient. -/
 def advance (σ : K →+* K) (D : Matrix (Fin n) (Fin n) K) (v : Fin n → K) : Fin n → K :=
-  D *ᵥ (fun i => σ (v i))
+  advanceMap σ D v
 
 theorem advance_smul (σ : K →+* K) (D : Matrix (Fin n) (Fin n) K)
-    (c : K) (v : Fin n → K) : advance σ D (c • v) = σ c • advance σ D v := by
-  have h : (fun i => σ ((c • v) i)) = σ c • (fun i => σ (v i)) := by
-    funext i
-    simp [Pi.smul_apply, smul_eq_mul, map_mul]
-  unfold advance
-  rw [h, Matrix.mulVec_smul]
+    (c : K) (v : Fin n → K) : advance σ D (c • v) = σ c • advance σ D v :=
+  (advanceMap σ D).map_smulₛₗ c v
 
 /-- Multiplication by Q followed by E obeys E Q = q Q E once the
 coefficient shift has been transported to σ(Q)=qQ. -/
@@ -122,3 +134,5 @@ end JonesRec.SkeinUV.AnnihilationCertificate
 
 #print axioms JonesRec.SkeinUV.AnnihilationCertificate.advance_Q
 #print axioms JonesRec.SkeinUV.AnnihilationCertificate.check_sound_pairing
+
+#print axioms JonesRec.SkeinUV.AnnihilationCertificate.advanceMap

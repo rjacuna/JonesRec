@@ -1,0 +1,281 @@
+{
+  "date": "2026-10-21T02:53:18.918029+00:00",
+  "scope": "Universal accepted-input tuple read bounds and splice/layout preservation, complete serial/fusion support propagation, and reviewed Python source correspondence.",
+  "lean": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=300000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/SkeinUV/TupleIndexSafety.olean",
+      "JonesRec/SkeinUV/TupleIndexSafety.lean"
+    ],
+    "cwd": "lean",
+    "exit_code": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorems": [
+      "production_safe",
+      "fusion_prefix_safe",
+      "production_fused_safe",
+      "selected_channel",
+      "norm_zip_lengths"
+    ]
+  },
+  "runtime_tests": {
+    "command": "sage -python -m unittest discover -p 'test_*.py'",
+    "cwd": "twobridge/symbolic_fusion_runtime",
+    "tests": 55,
+    "exit_code": 0,
+    "summary": "Ran 55 tests in 31.267s\n\nOK"
+  },
+  "source_checker_tests": {
+    "command": "python3 -m unittest test_tuple_source",
+    "cwd": "lean/gen",
+    "tests": 4,
+    "exit_code": 0,
+    "mutations": [
+      "off-by-one splice",
+      "weakened block guard",
+      "extra index assignment"
+    ]
+  },
+  "source_correspondence": {
+    "scope": "AST correspondence of shared index formulas and backend routing; Lean supplies universal bounds. Not a verified Python interpreter.",
+    "sources": {
+      "twobridge/symbolic_fusion_runtime/tuple_indices.py": "794160dea3f9fb2da4c76fc51d0963dbb529a9e79e260a2e1f437d4631cfbec9",
+      "twobridge/symbolic_fusion_runtime/generic.py": "c2afb568ad4696983e68738e746cdc01e431604a377524f393c8c76baba336b3",
+      "twobridge/symbolic_fusion_runtime/kernels.py": "a8188416174574bbceae1146bf9357091b42bb66f5b2a603f703f0c7677086cc",
+      "twobridge/symbolic_fusion_runtime/run.py": "58727fad75571812906026ce230a12fa7d737125f849bcd9e222620893e3d69b",
+      "twobridge/symbolic_fusion_runtime/resident.py": "e5ee30ba79ba0bd02cbf134c4ab448445714531a3fdad1bad7deb5258ceeb37d",
+      "twobridge/symbolic_fusion_runtime/native_transport.py": "cabbe6eeda5d0847b57d8c074b60376fb2f87780c313f51ac0aa5c9c67356c61"
+    },
+    "formulas": {
+      "next_colors": {
+        "expressions": [
+          "colors[:p-1] + (colors[p], colors[p-1]) + colors[p+1:]",
+          "colors[:p] + (one, one) + colors[p:]",
+          "colors[:p] + colors[p+2:]"
+        ],
+        "theorems": [
+          "Producer.nextColors_cableAction"
+        ]
+      },
+      "crossing_context": {
+        "expressions": [
+          "state[0], None, None",
+          "state[k-2], state[k-3] if k >= 3 else colors[0], state[k-1]"
+        ],
+        "theorems": [
+          "crossing_reads"
+        ]
+      },
+      "previous": {
+        "expressions": [
+          "state[p-2] if p > 1 else colors[0]"
+        ],
+        "theorems": [
+          "cup_reads",
+          "cap_reads"
+        ]
+      },
+      "replace": {
+        "expressions": [
+          "state[:position] + (value,) + state[position+1:]"
+        ],
+        "theorems": [
+          "FuseLocal.replace_length",
+          "replace_other"
+        ]
+      },
+      "cup_head": {
+        "expressions": [
+          "(zero, colors[0]) + state if colors else (zero,)"
+        ],
+        "theorems": [
+          "cup_reads"
+        ]
+      },
+      "cup_insert": {
+        "expressions": [
+          "state[:p-1] + (channel, previous_color) + state[p-1:]"
+        ],
+        "theorems": [
+          "insert_length"
+        ]
+      },
+      "cap_context": {
+        "expressions": [
+          "None, state[0], None",
+          "previous(colors, state, p), state[p-1], state[p]"
+        ],
+        "theorems": [
+          "cap_reads"
+        ]
+      },
+      "cap_remove": {
+        "expressions": [
+          "state[2:] if len(colors) > 2 else ()",
+          "state[:p-1] + state[p+1:]"
+        ],
+        "theorems": [
+          "cap_reads",
+          "terminal_cap",
+          "remove_length"
+        ]
+      },
+      "BlockLayout.split": {
+        "expressions": [
+          "state[:p-1], state[p-1:p+n-2], state[p+n-2:]"
+        ],
+        "theorems": [
+          "block_slices"
+        ]
+      },
+      "BlockLayout.parameters": {
+        "expressions": [
+          "(prefix[-1] if prefix else self.colors[0], self.block[0] if stage == 0 else local[stage-1], local[stage], self.block[stage+1], suffix[0] if stage == self.n-2 else local[stage+1])"
+        ],
+        "theorems": [
+          "stage_reads",
+          "integer_offsets",
+          "FuseLocal.parameters_global_indices"
+        ]
+      },
+      "BlockLayout.join": {
+        "expressions": [
+          "prefix + local + suffix"
+        ],
+        "theorems": [
+          "FuseLocal.join_split"
+        ]
+      },
+      "BlockLayout.channel": {
+        "expressions": [
+          "self.colors[self.p] if self.n == 1 else state[self.p+self.n-3]"
+        ],
+        "theorems": [
+          "block_channel_reads"
+        ]
+      },
+      "BlockLayout.norm_parts": {
+        "expressions": [
+          "(self.colors[0], zip(self.colors[1:self.p], prefix), self.block[0], zip(self.block[1:], local), suffix[0], zip(self.colors[self.p+self.n:], suffix[1:]))"
+        ],
+        "theorems": [
+          "norm_zip_lengths"
+        ]
+      }
+    },
+    "guards": {
+      "check_state": [
+        "len(state) != max(0, len(colors) - 1)"
+      ],
+      "event_layout": [
+        "not isinstance(event, (tuple, list)) or not event",
+        "kind not in ('crossing', 'cup', 'cap') or len(args) != arity",
+        "type(p) is not int",
+        "not 1 <= p < len(colors) or type(args[1]) is not int or args[1] not in (-1, 1)",
+        "not 0 <= p <= len(colors)",
+        "not 0 <= p or p + 1 >= len(colors)",
+        "colors[p] != colors[p + 1]"
+      ],
+      "previous": [
+        "type(p) is not int or not 1 <= p <= len(colors)"
+      ],
+      "replace": [
+        "not 0 <= position < len(state)"
+      ],
+      "cup_insert": [
+        "type(p) is not int or not 1 <= p <= len(state)+1"
+      ],
+      "BlockLayout.__init__": [
+        "type(p) is not int or type(n) is not int or not 1 <= p or not 1 <= n or p+n > len(colors)"
+      ],
+      "BlockLayout.check_group": [
+        "len(prefix) != self.p-1 or len(local) != self.n-1 or len(suffix) != len(self.colors)-self.p-self.n+1"
+      ],
+      "BlockLayout.parameters": [
+        "type(stage) is not int or not 0 <= stage < self.n-1"
+      ]
+    },
+    "helper_guard_calls": {
+      "next_colors": [
+        "event_layout"
+      ],
+      "crossing_context": [
+        "event_layout",
+        "check_state"
+      ],
+      "previous": [
+        "check_state"
+      ],
+      "cup_head": [
+        "check_state"
+      ],
+      "cap_context": [
+        "event_layout",
+        "check_state",
+        "previous"
+      ],
+      "cap_remove": [
+        "event_layout",
+        "check_state"
+      ],
+      "BlockLayout.split": [
+        "check_state"
+      ],
+      "BlockLayout.parameters": [
+        "self.check_group"
+      ],
+      "BlockLayout.join": [
+        "self.check_group"
+      ],
+      "BlockLayout.channel": [
+        "check_state"
+      ],
+      "BlockLayout.norm_parts": [
+        "self.split"
+      ]
+    },
+    "reviewed_source_contract": {
+      "schema": 1,
+      "review_note": "This source contract is part of the reviewed Python-to-Lean correspondence boundary. Changes require a renewed correspondence audit; do not regenerate solely to bypass a failing check.",
+      "lean_file": "lean/JonesRec/SkeinUV/TupleIndexSafety.lean",
+      "helper_ast_sha256": "d7221d08ada48d902d6f5b8c23ab6e5929272673eed9560c2acf3b39a170cb01",
+      "functions": {
+        "generic.py:serial_step": "90150cec7a6fd1b5ba6b224a467b4d23f575611c56a7f8f9f8a85a7c6bdf01c5",
+        "generic.py:norm_ratio": "f741a4f40976eb69eed1d077988e803ef4f203c0bcd8099f8d14650bc46f66b9",
+        "kernels.py:transitions": "373f02b9cfa1ee57dac92cab811ef6d8f7708f852feaceeaf6e1ee2757af9ac4",
+        "kernels.py:next_colors": "47a9f0bda3a83c4bdad189f785721d5796e0f2b063ed450d8c1b09781ea0c60d",
+        "kernels.py:_recouple_task": "50dc551e41639d1f6f0cee5744d757cca4b4316d822d2162d1c4722a50bcf9b8",
+        "run.py:fuse": "a05ce5099e45c93064baa5606f1cca18881a2e7101af8bb0bb05fdd588e6cf25",
+        "run.py:block_channel": "b346c68d32f0cca2d0686c143854bd2dcacf647eaf7f60485623ee1aba0ff36e",
+        "run.py:fused_norm": "316972fec73b93eb878fb95c0b442450a02a01ea4173cbad80cd30271add02ac",
+        "resident.py:fuse_local": "01883b6e5b246d0b0a9156b48111bfaa86f9b1c047f684afcee3d1ab5faf4a50",
+        "resident.py:actor": "c3ef09e4c658c6bfd736586eb24a304f09e2f021a75be914b1d2c90080be722b",
+        "native_transport.py:recouple_task": "eaf41464ac1d03e5168f87fec903355e7ddb71a7cc0f6247f66687aa31aa74aa"
+      }
+    },
+    "backend_functions": 11,
+    "proof_endpoints": [
+      "TupleIndexSafety.production_safe",
+      "TupleIndexSafety.fusion_prefix_safe"
+    ]
+  },
+  "source_sha256": {
+    "lean/JonesRec/SkeinUV/TupleIndexSafety.lean": "0310bb65e5e03a1ca4cc8bc907f0ed0c4b2762f6c9c596ce8dba4b176c79af89",
+    "lean/gen/check_tuple_indices.py": "2d606de32091e7d2f1fec67065260bb2ed5f795ebf083974a526a4cf1e2f74c4",
+    "lean/gen/tuple_index_source_contract.json": "49501ad8a7d8e56c7cc8c375461a964e0cc7ec531847eed736a3a27f29a4b189",
+    "lean/gen/test_tuple_source.py": "5814294d8b45a7e18a01c1e04570142542209c1ec323c391a75209b852f79996"
+  },
+  "trust_boundary": "The Python AST checker and interpreter are not formalized in Lean. AST equality and reviewed function-body pins bind the runtime source to the proved formulas. No claim of complete Python or scalar categorical correctness is added."
+}

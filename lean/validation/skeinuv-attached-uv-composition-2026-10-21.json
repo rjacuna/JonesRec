@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-21T03:20:05.012201+00:00",
+  "scope": "Item 3: final composition from upstream source-observation bindings and adopted framed bracket/attachment/slide literature to both serialized U/V matrix actions.",
+  "lean": {
+    "cwd": "lean",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=300000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/SkeinUV/AttachedUVCorrectness.olean",
+      "JonesRec/SkeinUV/AttachedUVCorrectness.lean"
+    ],
+    "exit_code": 0,
+    "theorems": [
+      "AttachedUV.reconstructed_action",
+      "Producer.Certificate.Result.attached_UV",
+      "Producer.Affine.Result.attached_UV"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "output": "'JonesRec.SkeinUV.AttachedUV.reconstructed_action' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Producer.Certificate.Result.attached_UV' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Producer.Affine.Result.attached_UV' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "sha256": {
+    "lean/JonesRec/SkeinUV/AttachedUVCorrectness.lean": "aa2afcf389d0b7c133a9fa48f65d3b8cbb09130ece33358146f91c6a0cb7c0ef"
+  },
+  "input_boundary": [
+    "Accepted producer result",
+    "FramedBracket and TwoHandle literature records for the actual geometric presentation",
+    "Upstream scalar observations of the prepared left/right and U/V source diagrams",
+    "Adopted framed slide on the attached geometric diagram classes"
+  ],
+  "not_assumed": [
+    "production hslides",
+    "leftSource or rightSource polynomial-class equality",
+    "output matrix correctness",
+    "reduced column correctness",
+    "extra degree or source-coverage bounds",
+    "independently chosen meaning map"
+  ],
+  "remaining_upstream": "Items 1\u20132 still instantiate the source-observation inputs. This final-composition theorem does not claim those inputs follow solely from producer acceptance."
+}

@@ -1,5 +1,9 @@
 *.sage.py
 __pycache__/
+.DS_Store
+.ipynb_checkpoints/
+.lake/
+/tmp/
 lean/.lake/
 out/*.log
 out/*_cjones_ext.json

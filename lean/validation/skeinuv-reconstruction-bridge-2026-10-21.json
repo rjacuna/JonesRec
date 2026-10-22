@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "scope": "General reconstruction and attachment bridge, with independent-variable character injectivity. Concrete manifold/basis and native diagram evaluation inputs are not instantiated.",
+  "records": [
+    {
+      "module": "SkeinReconstruction",
+      "sha256": "c9785f1aaf96dffd2100744a3acccfb454ef4e932667a444a8e8644203960fac",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.SkeinReconstruction.Inclusion.map_class' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.SkeinReconstruction.Reconstruction.reconstruct' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.SkeinReconstruction.Reconstruction.hslides' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "CharacterReconstruction",
+      "sha256": "5e45aa991d956f7d75fefb0dd7ba3fe10cddcb26ffd971a0b2bf232199dce57b",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.CharacterReconstruction.observe_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.CharacterReconstruction.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "AttachmentAssembly",
+      "sha256": "defca32580c00e42a9a6bda4337cd41c6619aa50e417aa47a2e56aee5ca262fc",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.Producer.Certificate.Result.reconstructed_hslides' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.Producer.Certificate.Result.actions_after_attachment' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  ]
+}

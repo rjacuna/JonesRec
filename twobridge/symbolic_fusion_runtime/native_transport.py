@@ -7,6 +7,7 @@ Python twice per event. Disk artifacts always use the checked structural codec.
 from concurrent.futures import ProcessPoolExecutor
 import multiprocessing,time,os
 import generic as G
+import tuple_indices as TI
 from generic import F,L
 import checkpoints as CP
 from resources import memory_snapshot
@@ -89,18 +90,18 @@ def step(pool,colors,values,event,reverse):
 def recouple_task(payload):
     index,prefix,suffix,rows,colors,p,n=payload
     prefix=tuple(L(*v) for v in prefix);suffix=tuple(L(*v) for v in suffix);colors=tuple(L(*v) for v in colors)
-    group={tuple(L(*v) for v in s):c for s,c in rows};u=prefix[-1] if prefix else colors[0];total=suffix[0];block=colors[p:p+n];peak=len(group)
+    group={tuple(L(*v) for v in s):c for s,c in rows};layout=TI.BlockLayout(colors,p,n);peak=len(group)
     for stage in range(n-1):
         if CP.STOP:raise SystemExit(75)
         new={}
         for local,value in group.items():
-            prev=block[0] if stage==0 else local[stage-1];following=block[stage+1];terminal=total if stage==n-2 else local[stage+1]
+            u,prev,old,following,terminal=layout.parameters(prefix,local,suffix,stage)
             for e in G.intersect(prev,following,u,terminal):
-                co=G.recouple(u,prev,local[stage],following,terminal,e)
+                co=G.recouple(u,prev,old,following,terminal,e)
                 if co:
-                    target=local[:stage]+(e,)+local[stage+1:];term=value*co;old=new.get(target);new[target]=term if old is None else old+term
+                    target=TI.replace(local,stage,e);term=value*co;prior=new.get(target);new[target]=term if prior is None else prior+term
         group={s:c for s,c in new.items() if c};peak=max(peak,len(group))
-    return index,[(tuple(tuple(v) for v in prefix+s+suffix),c) for s,c in group.items()],peak
+    return index,[(tuple(tuple(v) for v in layout.join(prefix,s,suffix)),c) for s,c in group.items()],peak
 
 def adaptive_groups(pool,jobs):
     """One in-flight group per admitted slot; retain deterministic result order."""

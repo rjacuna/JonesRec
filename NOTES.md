@@ -3899,3 +3899,48 @@ PLink (https://snappy.computop.org/plink.html);
 SnapPy group/peripheral APIs
 (https://snappy.computop.org/manifold.html#snappy.Manifold.fundamental_group,
 https://snappy.computop.org/additional_classes.html).
+
+## Planned feature: tangle simplification relative to a fixed wall — 2026-10-22
+
+Add a simplifier for a marked tangle in a polygonal region, relative to its
+boundary and any fixed punctures or strands. A region can be cut out of a
+production diagram, simplified with every boundary attachment fixed, and
+glued back into the unchanged exterior. Closed peripheral and γ-components
+must be retained. The objective is to reduce crossings and contraction cost
+beyond the current bounded Reidemeister search.
+
+Spherogram supplies useful algorithms: `Link.simplify('basic')` uses R-I/R-II,
+`'level'` adds R-III exploration, `'pickup'` reroutes overpassing or underpassing
+strands, and `'global'` combines these strategies. Its current `Tangle` API
+represents general boundary data but does not expose a tangle simplifier.
+The link simplifiers have no fixed-wall or protected-puncture argument, so
+they cannot be applied unrestricted to our marked diagrams.
+
+Regina's current `Tangle` class supports exactly two arcs with four boundary
+endpoints and no closed components. Its `simplifyToLocalMinimum()` uses
+crossing-reducing R-I/R-II moves; the stronger link simplification searches
+are not exposed for tangles. It can therefore serve selected local pieces,
+but does not directly represent the whole U/V input with its γ-components.
+
+Implementation plan:
+
+1. Represent the movable region with ordered, labelled boundary ports and
+   a fixed exterior; retain puncture faces, component identities, edge
+   winding data, and the recorded framing factor.
+2. Adapt or wrap local Reidemeister moves so that their support is contained
+   in the movable region. Extend this to region-constrained strand pickup
+   and R-III exploration, with bounded temporary crossing increases.
+3. Record the accepted moves and their boundary identifications. Replaying
+   the record must preserve the marked relative tangle and transport the
+   framing factor through each R-I move.
+4. Glue the result into the original graph, check the port pairing and
+   component labels, and compare exact evaluations on small regressions.
+   Render before/after diagrams with punctures visible.
+
+Acceptance means a verified reduction with the prescribed exterior fixed;
+it does not assert globally minimal crossing number. Start with all six
+4_1 peripheral diagrams, including zero, one, and two γ-insertions.
+
+References:
+https://snappy.computop.org/spherogram.html#spherogram.Link.simplify
+https://regina-normal.github.io/engine-docs/classregina_1_1Tangle.html

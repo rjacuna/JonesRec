@@ -30,9 +30,10 @@ def source_barrier(manifest):
         raise ValueError('source changed during computation')
 
 
-def geometry(name):
+def geometry(name, link=None):
     import snappy
-    link=snappy.Link(name); exterior=link.exterior(); word=list(map(int,link.braid_word()))
+    if link is None: link=snappy.Link(name)
+    exterior=link.exterior(); word=list(map(int,link.braid_word()))
     pair=exterior.is_two_bridge()
     if pair:
         b,p=map(int,pair); b%=p

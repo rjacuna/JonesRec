@@ -1,0 +1,82 @@
+\section{Annihilation by an empty-skein certificate}\label{sec:annihilation}
+
+Extend the meridian coefficient ring by an eigenvalue $M$, using the
+negative-trace convention $u=-(M+M^{-1})$. Let $U,V$ be the slope-zero and
+slope-one matrices of \S\ref{sec:uv}, after the recorded coefficient
+reflection and framing conversions. In the outward boundary convention,
+\[
+ \sigma(t)=t,\qquad \sigma(M)=t^{-2}M,\qquad q=t^{-4}.
+\]
+The normalized forward action used by the stored-operator checker is
+\begin{equation}\label{eq:forwardmatrix}
+ D=\frac{tV+M^{-1}U}{t^{-2}M-t^2M^{-1}},\qquad
+ \mathcal E(v)=D\sigma(v).
+\end{equation}
+The denominator is a nonzero element of the generic coefficient field.
+The recorded orientation and framing determine the normalization; they
+also determine the operator's sequence-index origin.
+
+In these coordinates the stored index operator is $Q=t^4M^2$. Consequently
+$\sigma(Q)=qQ$ and
+$\mathcal E(Qv)=qQ\mathcal E(v)$. This checks the required relation
+$EQ=qQE$ directly.
+
+\subsection{The finite certificate}
+Let $v_0=e_0$ be the coordinate vector of the empty skein and define
+\[
+ v_{j+1}=D\sigma(v_j).
+\]
+A proposed operator $P=\sum_{j=0}^d a_jE^j$ annihilates the empty skein if
+\begin{equation}\label{eq:emptycertificate}
+ \sum_{j=0}^d a_jv_j=0.
+\end{equation}
+Ordinary matrix powers $D^j$ do not give these vectors unless all relevant
+coefficients are fixed by $\sigma$.
+
+\begin{theorem}
+Suppose $U,V$ represent the identified geometric peripheral actions.
+An exact verification of \eqref{eq:forwardmatrix}, the orbit equations,
+and \eqref{eq:emptycertificate} proves that $P$ lies in the localized
+peripheral ideal. Through the normalized peripheral-to-Jones theorem it
+gives $PJ_K=0$.
+\end{theorem}
+\begin{pf}
+Induction gives $v_j=\mathcal E^je_0$. Substitution into
+\eqref{eq:emptycertificate} proves $P\cdot\varnothing=0$ in the geometric
+module. Apply the gluing pairing with every colored complementary solid
+torus, or equivalently L\^e's peripheral-to-recurrence inclusion from
+\S\ref{sec:le}. The framing and index conversion in
+\eqref{eq:forwardmatrix} are precisely those used to interpret $P$ on
+the normalized Jones sequence.\end{pf}
+
+For a stored monomial $c q^aQ^bE^j$, the coefficient checked in the
+$(t,M)$ field is
+\[
+ c\,t^{-4(a-b)}M^{2b}.
+\]
+Duplicate monomials add. The checker verifies the declared order bound,
+nonzero leading coefficient, all rational denominators, every orbit
+transition, and the final zero vector. After clearing denominators these
+are polynomial identities. A finite exact arithmetic checker can verify
+them without searching for the operator.
+
+\subsection{Other annihilation certificates}
+There are two other useful sources of all-index proofs. A telescoping
+certificate writes the action on a finite summand as a sum of internal
+differences and checks their boundary contributions. A recurrence-window
+certificate gives an independently proved recurrence for the residual
+$h=Pf$, finds a regular tail, and checks enough values to force $h=0$.
+In the second route the residual recurrence, rather than the candidate
+$P$ alone, is the propagation mechanism.
+
+If an order-$d$ recurrence for $h$ has nonzero leading coefficient for
+$n\ge n_0$, $d$ consecutive zeros from $n_0$ force a zero tail by
+induction. To conclude all-index equality, also check the remaining finite
+prefix. A nonzero value proves a nonzero germ only when a regular trailing
+coefficient allows propagation backwards from an eventual zero tail.
+
+These certificates prove membership in an annihilator. Minimality is the
+separate assertion of \S\ref{sec:minimality}. In particular the cyclic
+relation found from $U,V$ can have smaller degree than the ambient basis
+rank, and an arbitrary relation in the cyclic kernel can have larger
+degree than its generator.

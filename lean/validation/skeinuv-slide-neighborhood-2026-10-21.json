@@ -1,0 +1,32 @@
+[
+  {
+    "source": "JonesRec/SkeinUV/SlideAdmission.lean",
+    "sha256": "f8b5a93a4ad6196b894cf93409230b0226b787618fb97dd1d740e02751599d6c",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.47,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideAdmission.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlideNeighborhood.lean",
+    "sha256": "9e4b2270060177c94848ebd276c35965f088788ec5fb6a46d2a5b7dd07a0df6c",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.28,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideNeighborhood.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlideNeighborhoodExamples.lean",
+    "sha256": "d54671ca53192f23c4da9df2f7b445817130882df049ee2b4e8f85f2285810da",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 6.28,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideNeighborhoodExamples.log"
+  }
+]

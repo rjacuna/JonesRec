@@ -136,7 +136,8 @@ def run(P,anchors,annihilation,binding,g=2,progress=None):
     values={n:QQ(c.numerator()(g))/QQ(c.denominator()(g)) for n,c in anchors.items()}
     result['anchors']=[[int(n),str(c)] for n,c in sorted(values.items())]
     seq=Sequence(specialized,values,A,start);result['nonzero']=seq.nonzero()
-    admissible=classical(P)['admissible_orders'];r=len(P)-1
+    result['classical']=classical(P)
+    admissible=result['classical']['admissible_orders'];r=len(P)-1
     result['admissible_orders']=admissible
     OA=OreAlgebra(B,('E',{B.gen():g*B.gen()},{}))
     def ore(G):

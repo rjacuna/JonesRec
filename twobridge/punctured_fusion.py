@@ -8,8 +8,8 @@ Each evaluation is one exact dual pairing, not the full handlebody polynomial.
 from fractions import Fraction as F
 from math import prod
 from mixed_fusion_tree import KL,act,cup,cap
-from skein2disk import seg_intersection
-from geometry_certificate import d2,sub,dot
+from projection_genericity import compile_generic_events
+from geometry_certificate import certified_d2,sub,dot
 
 
 def certify_perturbation(original,perturbed,height_shear,horizontal_shear=F(0),height_y_shear=F(0)):
@@ -22,7 +22,11 @@ def certify_perturbation(original,perturbed,height_shear,horizontal_shear=F(0),h
     threshold=4*bound*bound
     segments=[(ci,i,tuple(map(F,p[i])),tuple(map(F,p[(i+1)%len(p)])))
               for ci,p in enumerate(original) for i in range(len(p))]
-    obstacles=[((F(x),F(1),F(0)),(F(x),F(1),F(1))) for x in (1,5)]
+    # The compiler's puncture strands extend across the complete sweep.
+    # Cover the complete physical vertex homotopy, not only the unit slab.
+    heights=[F(v[2]) for curves in (original,physical) for p in curves for v in p]
+    low,high=min(heights)-1,max(heights)+1
+    obstacles=[((F(x),F(1),low),(F(x),F(1),high)) for x in (1,5)]
     tested=0
     for n,(ci,i,a,b) in enumerate(segments):
         candidates=[]
@@ -33,7 +37,7 @@ def certify_perturbation(original,perturbed,height_shear,horizontal_shear=F(0),h
         for c,d in candidates:
             lower=sum(max(F(0),min(a[k],b[k])-max(c[k],d[k]),min(c[k],d[k])-max(a[k],b[k]))**2 for k in range(3))
             if lower>threshold:continue
-            if d2(a,b,c,d)<=threshold:raise ValueError('joint perturbation separation not certified')
+            if certified_d2(a,b,c,d)<=threshold:raise ValueError('joint perturbation separation not certified')
             tested+=1
     for p in original:
         for i,v in enumerate(p):
@@ -45,45 +49,50 @@ def certify_perturbation(original,perturbed,height_shear,horizontal_shear=F(0),h
     return {'displacement_L1_bound':str(bound),'close_pairs_checked':tested,'certified':True}
 
 
+def certify_block_straightening(coords,horizontal_shear):
+    """Return the contiguous enclosed block; reject any swept-boundary contact.
+
+    At a fixed y, inverse straightening interpolates linearly between
+    x-horizontal_shear*(y-1) and x. Horizontal boundary contacts must be
+    checked too: strict inside tests alone do not detect them.
+    """
+    lower,upper=F(1,4),F(23,4)
+    bottom,top=F(1,4),F(7,4)
+    selected=[i for i,(xx,yy) in enumerate(coords)
+              if bottom<yy<top and lower<xx-horizontal_shear*(yy-1)<upper]
+    straight=[i for i,(xx,yy) in enumerate(coords)
+              if bottom<yy<top and lower<xx<upper]
+    if not selected or selected!=straight or selected!=list(range(min(selected),max(selected)+1)):
+        raise ValueError('core loop is not a certified contiguous block')
+    for i,(xx,yy) in enumerate(coords):
+        before=xx-horizontal_shear*(yy-1)
+        same_outside_side=max(xx,before)<lower or min(xx,before)>upper
+        if yy in (bottom,top) and not same_outside_side:
+            raise ValueError('straightening would cross a strand on a horizontal loop edge')
+        if bottom<yy<top and i not in selected and not same_outside_side:
+            raise ValueError('straightening would cross a strand')
+    return selected
+
+
 def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),height_y_shear=F(0),loop_slice=None):
-    """Exact rational Morse diagram in projection (x,z), with y as height."""
-    eps=F(1,10**17);points=[];segments={};events=[];writhes=[];serial=0
-    for component,curve in enumerate(curves):
-        p=[]
-        for i,(x,y,z) in enumerate(curve):
-            serial+=1
-            p.append((F(x)+horizontal_shear*(F(y)-1)+eps*(17*serial+3),F(y),
-                      F(z)+height_shear*F(x)+height_y_shear*(F(y)-1)+eps*serial**2))
-        points.append(p)
-        for i,a in enumerate(p):segments[component,i]=(a,p[(i+1)%len(p)])
+    """Exact rational Morse diagram in projection (x,z), with y as height.
+
+    Perturbations depend on vertex coordinates, preserving common geometry
+    between separately compiled closures. Genericity is checked afterwards.
+    """
+    if not curves or any(len(curve)<3 for curve in curves):
+        raise ValueError('projection requires nonempty closed polygons with at least three vertices')
+    from vertex_perturbation import sweep_vertex
+    eps=F(1,10**17)
+    points=[[sweep_vertex(point, height_shear, horizontal_shear, height_y_shear)
+             for point in curve] for curve in curves]
     certificate=certify_perturbation(curves,points,height_shear,horizontal_shear,height_y_shear) if certify else {'certified':False}
-    # Fixed colors are assigned by evaluate; these are the two removed arcs.
-    low=min(v[2] for p in points for v in p)-1;high=max(v[2] for p in points for v in p)+1
-    segments[-1,0]=((F(1),F(1),low),(F(1),F(1),high))
-    segments[-2,0]=((F(5),F(1),low),(F(5),F(1),high))
-    for component,p in enumerate(points):
-        for i,v in enumerate(p):
-            before=(component,(i-1)%len(p));after=(component,i)
-            if p[i-1][2]>v[2] and p[(i+1)%len(p)][2]>v[2]:kind='cup'
-            elif p[i-1][2]<v[2] and p[(i+1)%len(p)][2]<v[2]:kind='cap'
-            else:kind='vertex'
-            events.append((v[2],kind,before,after,v[0]))
+    # Genericity is mandatory even when the separate perturbation-isotopy
+    # certificate is disabled. The checker also enumerates every event.
+    segments,events,genericity=compile_generic_events(points)
     def coordinates(edge,z):
         a,b=segments[edge];r=(z-a[2])/(b[2]-a[2])
         return a[0]+r*(b[0]-a[0]),a[1]+r*(b[1]-a[1])
-    keys=list(segments)
-    for n,e in enumerate(keys):
-        a,b=segments[e]
-        for f in keys[n+1:]:
-            c,d=segments[f]
-            if e[0]==f[0] and e[0]>=0 and (e[1]-f[1])%len(points[e[0]]) in (0,1,len(points[e[0]])-1):continue
-            lo=max(min(a[2],b[2]),min(c[2],d[2]));hi=min(max(a[2],b[2]),max(c[2],d[2]))
-            if lo>=hi:continue
-            cross=seg_intersection((a[0],a[2]),(b[0],b[2]),(c[0],c[2]),(d[0],d[2]))
-            if cross is None or not lo<cross[1]<hi:continue
-            z=cross[1];xe,ye=coordinates(e,z);xf,yf=coordinates(f,z)
-            if ye==yf:raise ValueError('non-generic overcrossing')
-            events.append((z,'crossing',e,f,e if ye>yf else f))
     if loop_slice is not None:
         if height_shear or height_y_shear:raise ValueError('loop slice requires unchanged physical height')
         events.append((F(loop_slice),'block_loop',None,None,None))
@@ -94,20 +103,7 @@ def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),he
         z,kind,e,f,data=event
         if kind=='block_loop':
             coords=[coordinates(edge,z) for edge in active]
-            selected=[i for i,(xx,yy) in enumerate(coords)
-                      if F(1,4)<yy<F(7,4) and
-                      F(1,4)<xx-horizontal_shear*(yy-1)<F(23,4)]
-            straight=[i for i,(xx,yy) in enumerate(coords)
-                      if F(1,4)<yy<F(7,4) and F(1,4)<xx<F(23,4)]
-            if selected!=straight or selected!=list(range(min(selected),max(selected)+1)):
-                raise ValueError('core loop is not a certified contiguous block')
-            # Each point remains strictly on the same side of both moving
-            # vertical edges during linear straightening of the sheared core.
-            for i,(xx,yy) in enumerate(coords):
-                if not F(1,4)<yy<F(7,4):continue
-                before=xx-horizontal_shear*(yy-1)
-                if i not in selected and not (max(xx,before)<F(1,4) or min(xx,before)>F(23,4)):
-                    raise ValueError('straightening would cross a strand')
+            selected=certify_block_straightening(coords,horizontal_shear)
             instructions.append(['block_loop',min(selected),len(selected)])
             loop_certificate={'slice':str(z),'contiguous_indices':selected,
                               'slice_points':[[str(xx),str(yy)] for xx,yy in coords],
@@ -138,7 +134,9 @@ def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),he
     result={'instructions':instructions,'writhes':writhes,'peak_objects':peak,
             'perturbation':str(eps),'height_shear':str(height_shear),
             'horizontal_shear':str(horizontal_shear),'height_y_shear':str(height_y_shear),'perturbation_certificate':certificate,
-            'geometric_perturbation_certified':certificate['certified']}
+            'geometric_perturbation_certified':certificate['certified'],
+            'projection_genericity_certificate':genericity,
+            'geometric_projection_certified':genericity['certified']}
     if loop_certificate is not None:result['block_loop_certificate']=loop_certificate
     return result
 

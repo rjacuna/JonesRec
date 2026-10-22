@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-21",
+  "knot": "3_1",
+  "stored_revision": 335,
+  "order": 2,
+  "rank": 2,
+  "stored_terms": 14,
+  "source": "aj/data/stored_A_longitude_3_1_981d64c798c7922e.json",
+  "sha256": {
+    "aj/data/stored_A_longitude_3_1_981d64c798c7922e.json": "c41dadacfb323045d6f9f4a753e158fb4ab9b62a6fe2cd5a31f56d3b21b613b3",
+    "lean/JonesRec/SkeinUV/AnnihilationCertificate.lean": "d524f8a356e5640f5900b776ec7c278f84568a78215a077158635e6d18e24b87",
+    "lean/JonesRec/SkeinUV/PeripheralAnnihilation.lean": "b1138def9c538530541aae5b9697cf4d2e4185ced6a09725dc84f1543dafa44d",
+    "lean/JonesRec/SkeinUV/GenericPeripheralField.lean": "abd47075ea48452977834f630889138e53499989c71eed7462215c286bbf9166",
+    "lean/JonesRec/SkeinUV/Instances/TrefoilEmptyData.lean": "f0787a9e46974acc080cf3b60cdc38dfb1722af12eea5c4de98445dc89054ced",
+    "lean/JonesRec/SkeinUV/Instances/TrefoilEmpty.lean": "c87734a1cc8ed9e6f6f60b698a1a4a7cb07c65a6e077a658ab0040335caa0b15",
+    "lean/gen/export_trefoil_empty.py": "7dadb4c61a99c35c7fdca09063e684d263f8d3312f5f3cad5634a03b0705e5f2"
+  },
+  "closed_theorem": "JonesRec.SkeinUV.Instances.TrefoilEmpty.Generic.stored_A_empty",
+  "realization_theorem": "JonesRec.SkeinUV.Instances.TrefoilEmpty.Generic.empty_skein_relation",
+  "coefficient_field": "RatFunc (RatFunc Q), i.e. Q(t)(M)",
+  "arithmetic_hypotheses": [],
+  "geometric_boundary": "Imported U/V and first coordinate identify the chosen oriented peripheral action and empty skein.",
+  "conventions": {
+    "E": "forward semilinear shift",
+    "q": "t^(-4)",
+    "Q": "t^4 M^2",
+    "sigma": "t -> t, M -> t^(-2) M",
+    "relation": "E Q = q Q E",
+    "reflection": "Reflect longitude in t and M, then divide by unreflected forward normalization"
+  },
+  "verification": {
+    "exporter": {
+      "command": "sage -python lean/gen/export_trefoil_empty.py --check",
+      "exit_code": 0
+    },
+    "kernel": {
+      "cwd": "lean",
+      "command": "lake env lean -j 1 -M 8192 -DmaxHeartbeats=2000000 -o .lake/build/lib/lean/JonesRec/SkeinUV/Instances/TrefoilEmpty.olean JonesRec/SkeinUV/Instances/TrefoilEmpty.lean",
+      "exit_code": 0,
+      "axiom_audit": [
+        "'JonesRec.SkeinUV.Instances.TrefoilEmpty.matrix_binding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JonesRec.SkeinUV.Instances.TrefoilEmpty.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JonesRec.SkeinUV.Instances.TrefoilEmpty.annihilates_empty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JonesRec.SkeinUV.Instances.TrefoilEmpty.Generic.verified' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'JonesRec.SkeinUV.Instances.TrefoilEmpty.Generic.stored_A_empty' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]",
+        "'JonesRec.SkeinUV.Instances.TrefoilEmpty.Generic.empty_skein_relation' depends on axioms: [propext,",
+        " Classical.choice,",
+        " Quot.sound]"
+      ]
+    }
+  },
+  "checked": [
+    "Exact U/V-derived forward matrix",
+    "All imported term shifts bounded by order",
+    "Stored coefficients including duplicate aggregation",
+    "Empty vector initialization",
+    "Both semilinear orbit transitions",
+    "Nonzero leading coefficient",
+    "Generic denominator conditions",
+    "Both zero residual coordinates"
+  ],
+  "not_claimed": [
+    "Minimality",
+    "A new colored-Jones intertwining theorem",
+    "Verification of CPython/Sage execution"
+  ]
+}

@@ -7,13 +7,25 @@ from skein_store import Store
 from quantum_longitude import K,t,x,Y
 
 class EnhancedCertificationTests(unittest.TestCase):
+    def test_production_compiler_uses_shared_connectivity_preparation(self):
+        import u_laurent_engine as U
+        from le_geometry import as_curve,peripheral
+        curves=[as_curve(peripheral(3,1,0)[0])]
+        with patch.object(U,'prepare_connectivity',wraps=U.prepare_connectivity) as prepare:
+            spec,_=U.compile_diagram(curves,r3=200,beam=50)
+        self.assertEqual(prepare.call_count,1)
+        self.assertEqual(prepare.call_args.kwargs,{'r3':200,'beam':50})
+        raw=prepare.call_args.args[0]
+        self.assertEqual(raw['factor'],[[0,0,0,0,1]])
+        self.assertGreaterEqual(raw['original_crossings'],len(spec['order']))
+
     def test_cli_replay_is_opt_in(self):
         with patch.object(enhanced_certification,'run') as run:
             enhanced_certification.main(['--knot','5_2','--directory','unused'])
-            run.assert_called_once_with('5_2','unused','A',replay=False)
+            run.assert_called_once_with('5_2','unused','A',replay=False,backend='fusion',workers=2)
         with patch.object(enhanced_certification,'run') as run:
             enhanced_certification.main(['--knot','5_2','--directory','unused','--replay'])
-            run.assert_called_once_with('5_2','unused','A',replay=True)
+            run.assert_called_once_with('5_2','unused','A',replay=True,backend='fusion',workers=2)
 
     def test_u_gate_requires_durable_matching_export_without_hhat(self):
         with tempfile.TemporaryDirectory() as d:

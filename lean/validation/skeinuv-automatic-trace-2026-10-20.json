@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-20",
+  "status": "passed",
+  "lean_modules": 149,
+  "fresh_lean_modules": 18,
+  "theorems": [
+    "row_case_of_valid",
+    "kernel_preserves",
+    "step_preserves",
+    "trace_of_admissible",
+    "run_preserves",
+    "run_correct",
+    "run_correct_of_supported",
+    "production_correct",
+    "output_invariants"
+  ],
+  "hypotheses": "Admissibility of the initial frontier only; native equality additionally uses the existing generic A and nonzero quantum-dimension hypotheses. No intermediate Trace or support certificate.",
+  "coverage": "Every checked Morse.Program, including empty tensor-unit boundaries and closing/reopening cups/caps.",
+  "runtime_regression": {
+    "tests": 45,
+    "status": "passed",
+    "command": "sage -python -m unittest discover -p 'test*.py'",
+    "directory": "twobridge/symbolic_fusion_runtime"
+  },
+  "native_comparisons": 197,
+  "native_receipt": "lean/validation/skeinuv-serial-native-sage-2026-10-20.json",
+  "source_hashes": {
+    "twobridge/symbolic_fusion_runtime/generic.py": "e20a4e2495a0e2407d8ad69363c08bc76f5e16bc520fbb0d7e67d66f7f94c803",
+    "twobridge/symbolic_fusion_runtime/kernels.py": "c5ed757708c9b31bc02f751c401703132eeb4625c0d581184ff1b6a350c21750",
+    "twobridge/symbolic_fusion_runtime/test_runtime.py": "3867a51d65a38cb3a6d2e36b61c446f49ac9776faa641d8e8b681f6b11e605e9",
+    "lean/gen/test_skeinuv_serial_native.py": "bb4f5d7df7e7dec009f26cdcc252e11a49902557c9a59f6f8c004e92918e8c0e",
+    "lean/gen/test_skeinuv_transitions.py": "da4412bbf1622f4e01b7c9de617f5970557722c6f2da880766e478e484769d56"
+  },
+  "lean_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+  "axioms": "Standard Lean axioms only; sorryAx and nonstandard axiom dependencies rejected."
+}

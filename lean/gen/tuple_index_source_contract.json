@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "review_note": "This source contract is part of the reviewed Python-to-Lean correspondence boundary. Changes require a renewed correspondence audit; do not regenerate solely to bypass a failing check.",
+  "lean_file": "lean/JonesRec/SkeinUV/TupleIndexSafety.lean",
+  "helper_ast_sha256": "d7221d08ada48d902d6f5b8c23ab6e5929272673eed9560c2acf3b39a170cb01",
+  "functions": {
+    "generic.py:serial_step": "90150cec7a6fd1b5ba6b224a467b4d23f575611c56a7f8f9f8a85a7c6bdf01c5",
+    "generic.py:norm_ratio": "f741a4f40976eb69eed1d077988e803ef4f203c0bcd8099f8d14650bc46f66b9",
+    "kernels.py:transitions": "373f02b9cfa1ee57dac92cab811ef6d8f7708f852feaceeaf6e1ee2757af9ac4",
+    "kernels.py:next_colors": "47a9f0bda3a83c4bdad189f785721d5796e0f2b063ed450d8c1b09781ea0c60d",
+    "kernels.py:_recouple_task": "50dc551e41639d1f6f0cee5744d757cca4b4316d822d2162d1c4722a50bcf9b8",
+    "run.py:fuse": "a05ce5099e45c93064baa5606f1cca18881a2e7101af8bb0bb05fdd588e6cf25",
+    "run.py:block_channel": "b346c68d32f0cca2d0686c143854bd2dcacf647eaf7f60485623ee1aba0ff36e",
+    "run.py:fused_norm": "316972fec73b93eb878fb95c0b442450a02a01ea4173cbad80cd30271add02ac",
+    "resident.py:fuse_local": "01883b6e5b246d0b0a9156b48111bfaa86f9b1c047f684afcee3d1ab5faf4a50",
+    "resident.py:actor": "c3ef09e4c658c6bfd736586eb24a304f09e2f021a75be914b1d2c90080be722b",
+    "native_transport.py:recouple_task": "eaf41464ac1d03e5168f87fec903355e7ddb71a7cc0f6247f66687aa31aa74aa"
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "scope": "Reviewed operation correspondence for accepted minimality certificates. Exact arithmetic and complete factor-search theorem inputs; no Python execution or universal discovery-termination claim.",
+  "bindings": [
+    {
+      "source": "minimality/algebra.py",
+      "operation": "product",
+      "ast_sha256": "8e784e66a95787082f1008f39cea77a2079744d74dcd09f6f3f1f4a627f354a1",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Skew.lean",
+          "declaration": "coeff_mul"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "divide",
+      "ast_sha256": "1fb06d0b1401acf2d0f4f6cfbcc80c6cd6836099e79dd0b691b2603aeafa8cb3",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Skew.lean",
+          "declaration": "exists_rightDiv"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "verify_product",
+      "ast_sha256": "4f4196b8c3e535669f7d95cf69230faa1cea836f5b60d99975b897c357d3c926",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/PolyAction.lean",
+          "declaration": "act_mul"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "monic",
+      "ast_sha256": "dc3f3f2516538fa11330e90f5875ecb98e3e33657f8cd3770f8c28524a8b7a99",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "normalize_iff"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "ordinary",
+      "ast_sha256": "23ca6fafa961834d1ba8f53762835f6c40420b69e4b0bab05364e037f09ba1fa",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "remove_shift_iff"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "adjoint",
+      "ast_sha256": "bc214be88dbe30c550ffebedcf6a79e1224126f43d91e20d1f9f063047bb0c1a",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Adj.lean",
+          "declaration": "coeff_adj"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "left_cofactor",
+      "ast_sha256": "9ac88bd041c84af3ed4e32c22a96946948f7c16ad78ac86bf4c417904878c986",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Adj.lean",
+          "declaration": "adj_rightFactor"
+        },
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "OrderCheck.adjoint"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "dual_right_factor",
+      "ast_sha256": "c280240f3bd4f5f93a07f11e1c979a16a974eb37db066c558cbca0970cf97687",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Adj.lean",
+          "declaration": "adj_mul"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "classical",
+      "ast_sha256": "ae0c076c6157aaa5e721dc52e6dc78088fe59fed911bb0464364002deec62681",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "OrderCheck.classical"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "casoratian_vectors",
+      "ast_sha256": "8fb7790f1f6ee10d9640c222a403c89ea24e22e8d73d733c19d519b980de2750",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/MinimizationCyclic.lean",
+          "declaration": "factor_observations"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "verify_universal",
+      "ast_sha256": "79770b7bd0c5708974944206be9f8c86540e66d9719517052708910679bc5db9",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "Universal.sound"
+        }
+      ]
+    },
+    {
+      "source": "minimality/algebra.py",
+      "operation": "lclm",
+      "ast_sha256": "59522a3a74de489f43cf83690e78a231de62718c018a68f04ddc878f7c59ed9f",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "family_reject_of_common_multiple"
+        }
+      ]
+    },
+    {
+      "source": "minimality/sequence.py",
+      "operation": "regular_from",
+      "ast_sha256": "1704dd21bddcf87c84fda0877a8cc10f0a65929df4e4c368b71bf9313154d257",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/SingularWindow.lean",
+          "declaration": "sparse_rat_eval_ne_zero"
+        }
+      ]
+    },
+    {
+      "source": "minimality/sequence.py",
+      "operation": "Sequence.test",
+      "ast_sha256": "b6c6a49298b168b468d89d0c9f92d750f40461999e4390762469faca90a79e57",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "Reduction.sound"
+        },
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "residual_ne_zero"
+        }
+      ]
+    },
+    {
+      "source": "minimality/sequence.py",
+      "operation": "Sequence.nonzero",
+      "ast_sha256": "c21cb58788669082e01869e261b8d359f541686e29d02c363548d16203140ebf",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Seq.lean",
+          "declaration": "germ_ne_zero_of_window"
+        }
+      ]
+    },
+    {
+      "source": "minimality/factors.py",
+      "operation": "direct_class",
+      "ast_sha256": "eec694d3157dedde589e563712d067b7ff03521265333a5f73a175457e516d77",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "excludes_of_families"
+        },
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "family_reject_of_common_multiple"
+        }
+      ]
+    },
+    {
+      "source": "minimality/factors.py",
+      "operation": "adjoint_class",
+      "ast_sha256": "da577a2488fc13439e00f4615095cadace0053c5e95ac9e93f429fa087b70d7f",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "OrderCheck.adjoint"
+        }
+      ]
+    },
+    {
+      "source": "minimality/factors.py",
+      "operation": "cyclic_lift",
+      "ast_sha256": "ee74eadbf3e07b663667384efb221df76c0008b8e344cd935203f0bc25d85b5f",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/MinimizationCyclic.lean",
+          "declaration": "lift_eq_factor"
+        },
+        {
+          "source": "lean/JonesRec/Ore/MinimizationCyclic.lean",
+          "declaration": "cyclic_candidate_excluded"
+        },
+        {
+          "source": "lean/JonesRec/Ore/MinimizationCyclic.lean",
+          "declaration": "OrderCheck.cyclic"
+        }
+      ]
+    },
+    {
+      "source": "minimality/qhyper.py",
+      "operation": "QHyper.search",
+      "ast_sha256": "8adf7f7b157e55beddaa68156969bd337f6882d7c57dad49bcbdb55a0258f528",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "FamilyCover"
+        }
+      ]
+    },
+    {
+      "source": "minimality/numeric.py",
+      "operation": "run",
+      "ast_sha256": "0f39547911ce6860eb79f3547d7aa77513d9dee435ad1fdbeb982139c2e5f283",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "OrderCheck.specialize"
+        }
+      ]
+    },
+    {
+      "source": "minimality/pipeline.py",
+      "operation": "run",
+      "ast_sha256": "81e182bbf80968d8ad554935db56edcfeadc015e0016cdb8ccab179badd64640",
+      "lean": [
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "covers_sound"
+        },
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "run_sound"
+        },
+        {
+          "source": "lean/JonesRec/Ore/Minimization.lean",
+          "declaration": "calls_le"
+        }
+      ]
+    }
+  ]
+}

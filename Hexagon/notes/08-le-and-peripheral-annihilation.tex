@@ -1,0 +1,99 @@
+\section{L\^e's peripheral construction for two-bridge knots}\label{sec:le}
+
+Let $K=\mathfrak b(p,m)$, with $p,m$ odd, $0<m<p$, and $(p,m)=1$.
+Put $r=(p+1)/2$. L\^e describes the exterior $X_K$ by attaching a two-handle
+to the genus-two handlebody $H_0$, the thickening of a two-punctured disk
+\cite[\S5]{Le}. Before attachment,
+\[
+\Sk_t(H_0)=\R[u,u',\gamma],\qquad \R=\CC[t^{\pm1}].
+\]
+The two small meridian loops give $u,u'$; the loop around both punctures
+gives $\gamma$. This notation leaves $(x,y,z)$ for spatial coordinates.
+
+\begin{theorem}[L\^e]
+The skein module of the two-bridge exterior is free over
+$\R[u]$ with basis
+\[
+ 1,\gamma,\ldots,\gamma^{r-1}.
+\]
+The attachment identifies $u'$ with $u$. Its other kernel generators are
+the differences produced by sliding a relative skein over the attaching
+two-handle.
+\end{theorem}
+
+The handle-slide statement is a statement in the attached manifold. Cut
+the attaching boundary at two points into complementary arcs $a,b$, and
+join the endpoints using the same exterior arc $c$. The curves
+$a\cup c$ and $b\cup c$ differ by a slide over the new core disk. With
+compatible framings they represent the same skein class. The slide can
+be supported in a neighborhood of that disk and the attaching collar,
+fixing any prescribed disjoint exterior link. Thus the relation applies
+uniformly after adjoining independently placed basis loops.
+
+The concrete formulas and certificates used here have rational
+coefficients; the complex coefficient ring is convenient for the
+comparison with character varieties.
+
+\subsection{Boundary action and the peripheral ideal}
+The boundary skein algebra acts on $\Sk_t(X_K)$ by gluing a collar. The
+empty link gives a map
+\[
+ \Theta:\Sk_t(\partial X_K\times I)\longrightarrow\Sk_t(X_K),
+ \qquad a\longmapsto a\cdot\varnothing.
+\]
+Its kernel is the quantum peripheral ideal $\mathcal P_K$. It is a left
+ideal, since $\Theta(ba)=b\Theta(a)$. The torus skein algebra embeds in
+the invariant part of a quantum torus \cite{FG,FGL}. Adjoin a meridian
+eigenvalue $M$ and localize the meridian coefficient ring. The extended
+peripheral ideal is principal. Write $\Phat_K$ for its monic generator,
+in a fixed longitude and framing convention.
+
+The action takes values in an $r$-dimensional vector space over the
+localized meridian field. Therefore the $r+1$ vectors
+$\varnothing,L\varnothing,\ldots,L^r\varnothing$ are dependent. The
+minimal such relation has degree at most $r$ and generates the localized
+kernel: divide any other kernel element by it and apply the remainder to
+the empty link.
+
+\begin{theorem}[Peripheral-to-recurrence inclusion]
+After the specified normalization of the quantum-torus variables,
+\[
+ \mathcal P_K\subseteq\Ann(J_K).
+\]
+Consequently $\Ahat_K$ right-divides $\Phat_K$, and
+$\ord\Ahat_K\le\ord\Phat_K\le r$.
+\end{theorem}
+\begin{pf}
+The gluing pairing with the colored complementary solid torus sends a
+boundary action on the empty link to the corresponding operator acting
+on the colored Jones sequence. A skein equal to zero pairs to zero with
+every color. This is L\^e's Proposition 4.3, followed by coefficient
+localization. The right divisibility follows from
+Theorem~\ref{thm:principal}.\end{pf}
+
+\subsection{Two conjectures}
+The quantum equality
+\[
+ \Phat_K=\Ahat_K
+\]
+means equality of the normalized generators of the two localized ideals.
+It is stronger than the inclusion just proved. An independently certified
+minimality result for a peripheral generator proves this equality for
+that knot.
+
+The AJ conjecture concerns specialization to the classical parameter.
+With $A_K(L,M)$ denoting the reduced nonabelian A-polynomial, its convention
+including the reducible branch is $(L-1)A_K$. L\^e's formulation says that
+the specialization of the recurrence polynomial is $(L-1)A_K$ up to a
+factor depending only on $M$. Our $q=1$ and L\^e's $t=-1$ describe the
+classical specialization after the variable conversion. Polynomial content
+must be normalized before specializing.
+
+L\^e proves the peripheral ideal specializes to the classical peripheral
+ideal for every two-bridge knot, and proves AJ under the stated maximal
+longitude-degree and irreducibility conditions on $A_K$
+\cite[Theorems 1 and 3]{Le}. These conditions include the twist-knot
+cases treated there. In general, the degree bound alone does not identify
+the minimal recurrence or remove multiplicities from a classical
+elimination polynomial. Those distinctions are developed in
+\S\ref{sec:characters}.

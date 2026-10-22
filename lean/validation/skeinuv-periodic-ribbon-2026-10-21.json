@@ -1,0 +1,32 @@
+[
+  {
+    "source": "JonesRec/SkeinUV/CylinderBoundary.lean",
+    "sha256": "a0fb19528003e4011ab638272e0bbdd179c2c9d2c0fc471d965af50cb80deb39",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.51,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-CylinderBoundary.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/PeriodicRibbon.lean",
+    "sha256": "f1c71daea3f2a3e3485940a7a8fbcc915d1604e7069a5761997c3ceb03a72a35",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 4.32,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeriodicRibbon.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/PeriodicRibbonExamples.lean",
+    "sha256": "1785cea1e7ef040d68b0b1cd0963de18269c4d7d5d190968c41f54a2e75147b7",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 7.36,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeriodicRibbonExamples.log"
+  }
+]

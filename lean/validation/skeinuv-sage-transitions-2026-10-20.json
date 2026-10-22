@@ -1,6 +1,6 @@
 {
   "date": "2026-10-20",
-  "time": 1792487271.8733702,
+  "time": 1792501150.318959,
   "checks": [
     "('crossing', 1, 1)",
     "('crossing', 1, -1)",
@@ -11,12 +11,15 @@
     "('cap', 1)",
     "reverse ('cup', 1)",
     "('crossing', 2, 1)",
-    "('crossing', 2, -1)"
+    "('crossing', 2, -1)",
+    "empty-boundary ('cup', 0)",
+    "empty-boundary ('cap', 0)",
+    "empty-boundary ('cup', 0)"
   ],
   "slide_checks": 3,
   "source_hashes": {
-    "twobridge/symbolic_fusion_runtime/generic.py": "d0bc7f34d7ac3e4bf908ae5961790506c7f505f904fc3027414dff047eaed87d",
-    "twobridge/symbolic_fusion_runtime/kernels.py": "2faa6392d2d279eeae15b79f43826726ccad9d6a9d1c48c3895917c30a9a8ae6",
+    "twobridge/symbolic_fusion_runtime/generic.py": "c35cb0b210741f218bb34a8b51a118fa1c78506a614bb305f45e542a954461f5",
+    "twobridge/symbolic_fusion_runtime/kernels.py": "c5ed757708c9b31bc02f751c401703132eeb4625c0d581184ff1b6a350c21750",
     "twobridge/quantum_longitude.py": "d4a062df3d5c03ad927af1e5c2ef25b0d19712ecc8532fd22c57da805ac33528"
   },
   "status": "passed",

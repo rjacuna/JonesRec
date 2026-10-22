@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "scope": "Source-driven native character reconstruction and diagonal attachment factorization. Genuine geometric diagram evaluation and attachment-kernel interpretation remain explicit model inputs, not proved instances.",
+  "records": [
+    {
+      "module": "ProducerGerm",
+      "sha256": "41af07f2c05e031789882a3680e5a742f125cf61b3eb9401de287899eb7bdec3",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "JonesRec/SkeinUV/ProducerGerm.lean:30:65: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n'JonesRec.SkeinUV.Producer.Affine.rational_identity_eventually' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.Producer.Affine.rational_identity_of_eventually' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "CharacterReconstruction",
+      "sha256": "fbb2853a6677497da438db895362637c9271d939d8b924d09d59a8d00f6c950e",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.CharacterReconstruction.observe_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.CharacterReconstruction.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.CharacterReconstruction.recover_observe' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "ProducerReconstruction",
+      "sha256": "fc55d259ef8cd79f12e3282c20e9dd8cfc44d892a37a5cd938f64a3d84131264",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.Producer.Certificate.Job.Produced.observed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Producer.Certificate.Job.Produced.reconstructed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.Producer.Certificate.Job.Produced.reconstructed_character' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.Producer.Certificate.Job.Produced.attached' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Producer.Certificate.Job.Produced.canonical_reconstruction' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.Producer.Certificate.Job.Produced.reconstruction_then_attachment' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "NativeReconstruction",
+      "sha256": "1c5b5e3d1433cf2dd95f8f5c2e38d60361c25be7d21847de26938528a0e4ff44",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.Producer.Native.produced_observed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.Producer.Native.produced_cable_observed' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "MeridianIdentification",
+      "sha256": "9ff8ca771218510a614b70a8482b13cdcbdcfe73935da0129b68fc18d3296a25",
+      "exit_code": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "output": "'JonesRec.SkeinUV.MeridianIdentification.attachment_factors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.MeridianIdentification.diagonal_not_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.MeridianIdentification.hslides' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.MeridianIdentification.produced_attached' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}

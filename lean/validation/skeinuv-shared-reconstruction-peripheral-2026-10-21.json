@@ -1,0 +1,68 @@
+{
+  "scope": "Four-source symbolic reconstruction and whole peripheral polygon/patch identification. Concrete attachment interpretation remains unimplemented; no end-to-end completion claim.",
+  "status": "passed",
+  "records": [
+    {
+      "module": "AffineReconstruction",
+      "source": "JonesRec/SkeinUV/AffineReconstruction.lean",
+      "sha256": "0626096af860f4410613fde1afaaaba9cb31b400f549df99ab124514e91e0efe",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=600000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/AffineReconstruction.olean",
+        "JonesRec/SkeinUV/AffineReconstruction.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.Producer.Affine.Result.reconstructed_sources' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.Producer.Affine.Result.reflected_sources' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.Production.reconstructed_native' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    },
+    {
+      "module": "PeripheralClosure",
+      "source": "JonesRec/SkeinUV/PeripheralClosure.lean",
+      "sha256": "6c91c299382dca8298cfdb5bc286ed2443e7772600a3a064d4e77cc33220e9f2",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=600000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/PeripheralClosure.olean",
+        "JonesRec/SkeinUV/PeripheralClosure.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.SharedGeometry.Peripheral.closed_edges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.source_on_closed_helix' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "PeripheralParametrization",
+      "source": "JonesRec/SkeinUV/PeripheralParametrization.lean",
+      "sha256": "58f5d16384f8199bedf2ecb10b953ee0e2628a5f4205d77e212d2a36a522ecd3",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-M",
+        "8192",
+        "-DmaxHeartbeats=600000",
+        "-o",
+        ".lake/build/lib/lean/JonesRec/SkeinUV/PeripheralParametrization.olean",
+        "JonesRec/SkeinUV/PeripheralParametrization.lean"
+      ],
+      "exit_code": 0,
+      "output": "'JonesRec.SkeinUV.SharedGeometry.Peripheral.BoundaryCoordinates.polygonMap_eq_source' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.Peripheral.BoundaryCoordinates.relative' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.relativeIsotopyExtension]\n'JonesRec.SkeinUV.SharedGeometry.Peripheral.BoundaryCoordinates.framed_identified' depends on axioms: [propext,\n Classical.choice,\n Quot.sound,\n JonesRec.SkeinUV.LiteratureInputs.relativeIsotopyExtension]\n"
+    }
+  ],
+  "new_axioms": false,
+  "existing_literature_dependency": "LiteratureInputs.relativeIsotopyExtension for the peripheral ambient-isotopy conclusions"
+}

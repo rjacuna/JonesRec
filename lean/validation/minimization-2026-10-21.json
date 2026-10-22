@@ -1,0 +1,58 @@
+{
+  "scope": "Reviewed operation correspondence for accepted minimality certificates. Exact arithmetic and complete factor-search theorem inputs; no Python execution or universal discovery-termination claim.",
+  "operation_bindings": 21,
+  "sources": [
+    "minimality/algebra.py",
+    "minimality/factors.py",
+    "minimality/numeric.py",
+    "minimality/pipeline.py",
+    "minimality/qhyper.py",
+    "minimality/sequence.py"
+  ],
+  "status": "reviewed-source-matches",
+  "tampered_multiplication_rejected": true,
+  "date": "2026-10-21",
+  "lean_build": {
+    "command": "lake build JonesRec.Ore.Minimization JonesRec.Ore.MinimizationCyclic",
+    "exit_code": 0
+  },
+  "theorem_axioms": {
+    "Universal.sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "run_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "calls_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "accepted_minimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "factor_observations": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OrderCheck.cyclic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "lean/JonesRec/Ore/Minimization.lean": "962e7763c5f65a0ef566e7cef420988a796d68481c4077219da742ab4af9ae42",
+    "lean/JonesRec/Ore/MinimizationCyclic.lean": "8735a642493bf4806b2cbb36893e139bd8f16c4df64e147b93f09ae82d6e0fb0",
+    "lean/gen/check_minimization.py": "7917a50df128c30da5cf5a9f3b5dca958bd8d00fdd6bda8e1a18ea89c4cd121e",
+    "minimality/correspondence.json": "f9b0a2d9b405d00144c056066a5eef6a07b64202cfccbf84c6bc6e64906c81c0",
+    "lean/MINIMIZATION_CERTIFIER.md": "741da6f40c290f15afd101683e289334ef554c2150a90685f36eec23002f566d"
+  }
+}

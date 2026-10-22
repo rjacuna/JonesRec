@@ -21,7 +21,29 @@ def wind(a,b):
 def add(a,b):return(a[0]+b[0],a[1]+b[1])
 def neg(a):return(-a[0],-a[1])
 
-def from_curves(curves, winding=wind, combine=add, inverse=neg, zero=(0,0)):
+class ComponentEdges(dict):
+    """Optional display provenance; arithmetic still reads the same edge pairs."""
+    def __init__(self, edges, roles):
+        super().__init__(edges)
+        self.roles=dict(roles)
+        assert set(self.roles)==set(self)
+        assert all(self.roles[h]==self.roles[d] for h,(d,w) in self.items())
+        assert all(self.roles[v,h]==self.roles[v,(h+2)%4] for v,h in self)
+
+
+def component_data(edges):
+    return ({'component_roles':[[v,h,role] for (v,h),role in sorted(edges.roles.items())]}
+            if isinstance(edges,ComponentEdges) else {})
+
+
+def relabel_edges(edges,ren):
+    out={(ren[v],h):((ren[u],k),w) for (v,h),((u,k),w) in edges.items()}
+    if isinstance(edges,ComponentEdges):
+        out=ComponentEdges(out,{(ren[v],h):role for (v,h),role in edges.roles.items()})
+    return out
+
+
+def from_curves(curves, winding=wind, combine=add, inverse=neg, zero=(0,0), *, component_roles=None):
     """Compile with additive windings or caller-supplied nonabelian edge words."""
     xs=[];visits=[[] for c in curves];crossing_points=set()
     segs=[(ci,i,a,b,lay) for ci,c in enumerate(curves) for i,(a,b,lay,_) in enumerate(c.segments())]
@@ -53,7 +75,9 @@ def from_curves(curves, winding=wind, combine=add, inverse=neg, zero=(0,0)):
             else:
                 hj=(0,2);hi=(3,1) if det>0 else (1,3)
             visits[ci].append((i,ti,idx,hi,X));visits[cj].append((j,tj,idx,hj,X))
-    edges={};loops=[]
+    edges={};loops=[];roles={}
+    if component_roles is not None and len(component_roles)!=len(curves):
+        raise ValueError('One component role is required per curve.')
     for ci,vs in enumerate(visits):
         verts=curves[ci].v;n=len(verts)
         if not vs:
@@ -76,7 +100,9 @@ def from_curves(curves, winding=wind, combine=add, inverse=neg, zero=(0,0)):
             A=(v,hout);B=(u,gin)
             assert A not in edges and B not in edges
             edges[A]=(B,w);edges[B]=(A,inverse(w))
+            if component_roles is not None:roles[A]=roles[B]=component_roles[ci]
     assert len(edges)==4*len(xs)
+    if component_roles is not None:edges=ComponentEdges(edges,roles)
     return edges,loops
 
 def canonical(edges):
@@ -119,6 +145,8 @@ def reconnect(edges,verts,pairs,combine=add,inverse=neg,zero=(0,0)):
             if cur==h:break
         loops.append(total)
     assert len(out)==4*(len(edges)//4-len(verts))
+    if isinstance(edges,ComponentEdges):
+        out=ComponentEdges(out,{h:edges.roles[h] for h in out})
     return out,loops
 
 def factor_loops(ws):
@@ -194,6 +222,10 @@ def r3(edges,face):
         assert h not in out and d not in out
         out[h]=(d,(0,0));out[d]=(h,(0,0))
     assert len(out)==len(edges) and all(out[d]==(h,neg(w)) for h,(d,w) in out.items())
+    if isinstance(edges,ComponentEdges):
+        roles={mp.get(h,h):role for h,role in edges.roles.items() if h[0] not in verts or h in mp}
+        for (v,j),role in list(roles.items()):roles[v,(j+2)%4]=role
+        out=ComponentEdges(out,roles)
     return out
 
 def level_simplify(edges,iterations=10000,seed=42,verbose=False):

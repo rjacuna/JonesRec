@@ -1,0 +1,169 @@
+{
+  "date": "2026-10-20",
+  "status": "model-verified; requested universal affine runtime refinement incomplete",
+  "graph_modules": 194,
+  "fresh_modules": 15,
+  "reused_modules": 179,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "examples_added": false,
+  "records": [
+    {
+      "source": "JonesRec/SkeinUV/ProducerKernel.lean",
+      "sha256": "aa9aa79503129b4e7782567ce7156b47e4c24b423b4552d11e74c18a471c6a40",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.89,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerKernel.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerNative.lean",
+      "sha256": "984adf09fcce4abf46ca0af63e13f9d9da7a96fc4c35654af6fecdbdaf6b1dc8",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.35,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerNative.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerSyntax.lean",
+      "sha256": "0d8d965ef323e60314971a858046ab54214c78430ec75ce84ceff0bf122714d0",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 4.01,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerSyntax.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerNativeExpression.lean",
+      "sha256": "b1e441d13841361f5d814cb3712dc743833e01a8d17f2805aeb49d1b9e9468de",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 4.38,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerNativeExpression.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerCertificate.lean",
+      "sha256": "82ace22be87ef23a6eb434fd23d757a44c43e8b5b4fdb2535ef5fe7515d1f4a1",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.58,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerCertificate.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerDescent.lean",
+      "sha256": "75d295f94ab3c84923fafe18178742d45fa8d0badbc042a5d81bddb8b66d627f",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.24,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerDescent.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerReplay.lean",
+      "sha256": "2d33fb7222af438edc9097d020157732d7b1cb8b3591a51bcd467ce0f01b6984",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.57,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerReplay.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerFormal.lean",
+      "sha256": "d37835f53c8c57a83c44566b92e92e44640fa291a48c5d98d95ce0b29d0c6015",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 4.29,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerFormal.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerFusion.lean",
+      "sha256": "3712b61414b1331faeac1d9d208fb264f9292bccb12790abb960256eea0da1a2",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.3,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerFusion.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerDictionary.lean",
+      "sha256": "48e8bbd725e50d1e4468a54fad3a9946af92e32d5a52a0e06fa703bc6014f678",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.32,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerDictionary.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerAssembly.lean",
+      "sha256": "d8729b2b9995a23dfcf55587f3e3c8398da1cb9c1e99278ddfbcb38a5d623e12",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.47,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerAssembly.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerAffine.lean",
+      "sha256": "f162cbb6a8cf7813de0c44cbd53864d90d504fca3eaee99261638f061a886754",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.23,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerAffine.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerUV.lean",
+      "sha256": "b7306d04199c74e26257e6009e26754400dbebe3b6d1eccb49a5ec6fd6941f3b",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.46,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerUV.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerNativeUV.lean",
+      "sha256": "835bc4b521e4665a9eb1d631a13114fb9140ac0796c845d0cfb5dcff4a1bc461",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.5,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-ProducerNativeUV.log"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Examples.lean",
+      "sha256": "e200f5508b5a1f3fa66df9102b786bbe4ef19f3ec06c39b8620741540ba0ec12",
+      "source_changed": false,
+      "unexpected_axioms": [],
+      "exit_code": 0,
+      "rejected_trust": false,
+      "seconds": 3.12,
+      "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-Examples.log"
+    }
+  ],
+  "remaining": [
+    "Bind actual full Python diagram exports to the checked model input format.",
+    "Prove affine channel enumeration and support specialization across the admitted chamber; do not replace this with sampled colors or assumed coefficient equalities."
+  ]
+}

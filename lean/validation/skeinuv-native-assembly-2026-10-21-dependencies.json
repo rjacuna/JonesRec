@@ -1,0 +1,1296 @@
+{
+  "status": "passed",
+  "root_modules": [
+    "JonesRec.SkeinUV.NativeUVAssembly"
+  ],
+  "module_count": 214,
+  "fresh_module_count": 2,
+  "reused_module_count": 212,
+  "verification": "Current source hashes match successful axiom-audited receipts; the two new modules were compiled afresh. This is not a fresh rebuild of every dependency.",
+  "records": [
+    {
+      "source": "JonesRec/QuantumInteger.lean",
+      "sha256": "b46e6906aa627afca824ecded6faba38877a4ec9777d32f3a579ac117a4562b7",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Labels.lean",
+      "sha256": "9b5fe4b770f90a65075517f3f8fb3852f94bf24b95eecd770d8dd4b7e7170dba",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Frontier.lean",
+      "sha256": "dd5d5f1dcb03fd55f649b817eeadca60af93a69ffad1cab6d0959cd96e5570b8",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Scheduling.lean",
+      "sha256": "8f7f5dc5b86d029c3ceee647517990d3b71ee0122b2f775f9cadc663b7ba7102",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Semantics.lean",
+      "sha256": "85c03b54ef60680aec8db6bc2455d2b530af5d3cd91e8d69aefe860ea4a734b0",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/RowRecurrence.lean",
+      "sha256": "3668c6fccaf4085c479b80a41b8737130452980c0e1e635bc80f88504834b943",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/SigmaPower.lean",
+      "sha256": "0ff5c04d72118ed6f2a662cb1203acca16a4db0e4520af37e9597c51868ce28c",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/TraceWord.lean",
+      "sha256": "2dd5d902539b9c5b808ebf8b6c5d056560b2512faa9e4c1b5d45a3a58f1a58fb",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/Algorithm.lean",
+      "sha256": "5bc26d5c0c0bd9fa74f1f95f0e4309a37845ed0cc16aa0383cb5f7738b3ab437",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/JonesWenzl.lean",
+      "sha256": "4ced9cbae4be7338524fab1331bf17bf9299b4b662748b039dfd5a3d7d7cf4d5",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/JWExt.lean",
+      "sha256": "867ac7c89d9ac2f400c646d23113680643809872c7d96526f4e30a8b4a225bb2",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Cat.lean",
+      "sha256": "8fbde95cae1c9427fa3e213cf743e9c27d57baaeec0fc5e6c4e557dc9c831a29",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Planar.lean",
+      "sha256": "d8252c1e19e1fbd23137bedcf916c58a0e73b183657ffc0a453ba751f0e52f95",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Idempotents.lean",
+      "sha256": "5feb8e39cf6d1a5dc4efbf785a6ebfb3865df5643f3fdb1f8225df9eea015e4d",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Vertex.lean",
+      "sha256": "b4483897f6ae94f40e6815bdd9d5009bbc0bbf0834eb8d1bdad0c50fba014881",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Closure.lean",
+      "sha256": "af842ef6cba76c65c2820c11e430918f959a81eae7c4cc1495c9a835741872a3",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Kappa.lean",
+      "sha256": "71091dec14f588e054473f43ba7f98d67bb8b38498e18be8983d9e84769d770c",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/FirstStrand.lean",
+      "sha256": "cd27a4d7b664d5bef132358f7f4e41edbf1d5d57fbecf809b1ca1ca20b6bd116",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Key.lean",
+      "sha256": "74a1c4fcb493b00bda966691f89af1390d07b0a835c330529cd128fddfc70d3a",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Theta.lean",
+      "sha256": "5082f289c7b31b90e2c7e86588a5914dcee908ba25d3f2e755b6b055654455bf",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Bubble.lean",
+      "sha256": "81754be55d2fd8c12cb2519886c3a9a3a6e2d9158722d6b836817ea9f8045549",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Words.lean",
+      "sha256": "ed05fd528e3268891a2e0f27fe56f3523d40b3ea5ceedf6c7611638907fc7c0a",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Schur.lean",
+      "sha256": "2e7dc865a01ea17ef24aaff462b3f37d7dcfb6dab53abbc1935ea1fe3a740f0e",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/OneDim.lean",
+      "sha256": "80490972da5db56d07966bac316d653676ccffb31e81956d63650dcc67811230",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Fusion.lean",
+      "sha256": "0ca8fafcb9503214b535ae3eb578cdaaec3d602e31623799a8576c4bd7838592",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/ShiftL.lean",
+      "sha256": "0a14010a03d838c39f06d64f68fc5fbb7ae2c7a859dbadf8d794c5dbc7c3333a",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Interchange.lean",
+      "sha256": "3906c1e67135fe096cbf0fb149be6c40bd3c80c04985f8ad35a133bff067e104",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Dagger.lean",
+      "sha256": "00fdd986e8bbe88080b526a4ed84bb656d01ce96e52e8137bf112f4b6da39bd2",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Trees.lean",
+      "sha256": "b2caf272ca42ad49199ad007124da47f1fad4113ee4b75a7c0a9e207798071fa",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/GeneralTrees.lean",
+      "sha256": "86f5b78d718f6bd20c7f3cd17ecb42f4a4f51b3d81b50fdcc66cf89dafa829d6",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/GeneralRecoupling.lean",
+      "sha256": "9242a838d54c04eb088d479444a227efc79ea0f9782e7e0f289bdf359e00ac45",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/FusionDerivation.lean",
+      "sha256": "9aae525693c7265805d9994af73b9ed12d8b2f0c6ba003c77efb1fc7a4d57b3b",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FuseLocal.lean",
+      "sha256": "bf8159041ec9e63c6f0f2f9dee90b93dc9361ebf01fa84743fd8cabbdf907b52",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Coefficients.lean",
+      "sha256": "a0943d66f3ebd05741e89bed0b92bfba1bd2315c1124a4bd0a863b9163b285c0",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FactorialCancellation.lean",
+      "sha256": "cc97afe2ae395a089236ff6b44b2ac9c6802abd4a573a27aa26f3ef7e761a990",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/QuantumFactorial.lean",
+      "sha256": "67dd5ed62a889c8adb991e103e8a804dc02add77115d07218653d0a4f7e56749",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/RuntimeFactorials.lean",
+      "sha256": "b38062d51ce927ddbc68c4920e6f564459d6e1a3730cd0c13404da1172b47037",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Parity.lean",
+      "sha256": "f54848a34ed8f1fedbfcc4f1016baf2ad8a86131a81ce61a453c2ad6c54c86ba",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Halving.lean",
+      "sha256": "e6451fdfd3d4f913cc19c3b3e2c1386734e2aafb2c952052040328781eedf1bc",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Twist.lean",
+      "sha256": "81b520ce955af3177ed018e39ce86f20141173f4ce58058f9dd9bc9c391055cb",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/EngineBridge.lean",
+      "sha256": "5c1ac5d4b1c5584a8d7af99fb20ada9aa14bbf89c7f0ccddb766718b9f61d3e8",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/IntegerRecoupling.lean",
+      "sha256": "1ddfc3695ebff1e19c654e0cf3ecc5348e062553acd0630d0e23df75f25b9dfb",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TetNet.lean",
+      "sha256": "965ae8ae661c082d6aa58daa452cc3655a8561a7f633eb0c1ad74c0bf9a8234b",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TetPlanar.lean",
+      "sha256": "06b2f396c8b4586fb409d097178fad95a3e66a21def37aaafc0a75e7b29b1ca2",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TetLemma2.lean",
+      "sha256": "65888e8c595a63c8fc814d47b5d240ed8e20e1785d255340c32af5844efc385a",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TetLemma2s.lean",
+      "sha256": "59ed8fbafa25a28e73166881c6f019663c1df92b084eec5dc2ed05f7d906257b",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TetAssembly.lean",
+      "sha256": "a51f4d97a1d5b7c82787033efd885c8b713c99d2eef9b4a3d59d75d6646909b8",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/QSeries/Basic.lean",
+      "sha256": "8aa85a50107103e622423fd3390e694db584d7917ad52d2a7a9248df6f7799ac",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/QSeries/RacahCert.lean",
+      "sha256": "af0f196f652dea75da744d42ea893a06c144e796feefc477d060118b02c0655f",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/QSeries/Racah.lean",
+      "sha256": "6f1d91b311ac5028eaad83fed36bffdf912aa9f2699d44afe8efc9a4634d9e9a",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/SixJTable.lean",
+      "sha256": "365cada12a65273a2ec1056ec8cf04018d80febde1ab0abc217b664dd1d46279",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TetCert.lean",
+      "sha256": "0308fc559d2182a1e88fb6dbe950ae8f9a8502adee6ff91811b9a432dfb32da5",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TetEngine.lean",
+      "sha256": "de86f258bd0d580552c995b2040ebf96e2794c5db68afd1069c7136c7074a846",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TetEngineRec.lean",
+      "sha256": "03764d689977aa09852f32612e09fb17f9003a4ef8f81ad3695c0a5a08e9c9db",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SixJ.lean",
+      "sha256": "b61030054c7d7aa6effa6c944110b8e7d22528bda4de6f9d95e8e3c5903e9445",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/KauffmanLins.lean",
+      "sha256": "ea7d506fd77fdbb210639d3df25268513b0bb64750d6f695608a3ad54e1e0ae1",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SixJFormula.lean",
+      "sha256": "f23ad6605d3b086feabfb7ace3272a16331794e991eb4ae9f6791af6be7a26c4",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/EngineFacts.lean",
+      "sha256": "6e1259d2c7c17d705b1717691b3b87c1314956645b54581a4e8b68ad69c15d65",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Moves.lean",
+      "sha256": "5d0bf8e7cc3cbad15541c7a5d381c750d35d217fe95c96a9c1152340fc2f1d1b",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TetMain.lean",
+      "sha256": "de09ff663d706416f21690bd79a2eb3a90723d96650b53139fd9aa9bf9f75577",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FuseLocalScalar.lean",
+      "sha256": "4b3efb0964531075636f74963200bdcf1a10482cecdbfcae0bd4c3e5b13e685d",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Crossing.lean",
+      "sha256": "d211c2d23a64f3316d6624df04779b2599882467fc018b3f3e6a462f5975fbd4",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Braid.lean",
+      "sha256": "201e0fbf55a0d834022a9c74f497a73df19066b2cfb6e599d78a0d2eb702416e",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/MorseWord.lean",
+      "sha256": "18462cd822aab3f8ed65580310a549c21dc2848d1f9ad09442b228f63b4b6a66",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialRecoupling.lean",
+      "sha256": "c58f2bbf3c468015f2ce2a23495105264008c4aa59d4172edb02b147cdeb0aa1",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Arc.lean",
+      "sha256": "22dde905e38099a03dbc848961512dc5ab29b8c8b2c82cd5e2d1948b1f9c4fbd",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/KLArith.lean",
+      "sha256": "eb7ebca075af83be2649cfdb0ff1761a390b41b3c2de9d4fe76244a2518a69d9",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/HalfTwist.lean",
+      "sha256": "1c3a29dd0001e937cd109b74aff33f4c57b09249ccbe21812bb6cfd3cf4c89b8",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialCrossing.lean",
+      "sha256": "de76082355f17bcee1d757b132de4483edb326fcb3c17ac706b9f25fcd614f1e",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/Tridiagonal.lean",
+      "sha256": "8fdf7717559e20be3536df7d099316dd575a7c33df0b73f7a550dfb2199250a3",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/SixJPoly.lean",
+      "sha256": "696bdf6b7765a285a5873b073181981df164c95b36040e249dc9b8afec1d1e0f",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/SixJOrth.lean",
+      "sha256": "b19cc52b8fb592efa4c5616a2205d8cf3fc7c9dd48a58dca430e839315134064",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/QSeries/VWP.lean",
+      "sha256": "f961dbd36e4ccf96a3b61fc065d4208198e7af3cc01c99bf3e5999e5dd39b8be",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/SixJWeights.lean",
+      "sha256": "73c033c31a55fb0ae774e1742047c405d6fcf65812678acdac6486a9eead658c",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/SixJFacts.lean",
+      "sha256": "273c7638a5ad06f95b35ca2d921e9d348a40153727386fca15c8f3011a1a1663",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TreeChange.lean",
+      "sha256": "a88983379a0b8c43e84b8bd554de69b281a0c4a539a87b8ce130a839c4513227",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/BraidRep.lean",
+      "sha256": "f8046ceef90d685fd28f984ff88d58a1a17f13e010aa6c676140ebe572a7fd41",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/TreeClosure.lean",
+      "sha256": "32133ed7250f695d0743f0c8164e5852d46e546383b162e5809fce7e692cc3a8",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/KLJones.lean",
+      "sha256": "bfe4587843293142fd0f3b3491fcc60d6dd798d04185b794f19d128df15a1f47",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/KLJonesM.lean",
+      "sha256": "46d1ac02f328e09cb3e86920a92b980922f90f0f0560096f15f1ede32bc0d434",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/Plat/Data.lean",
+      "sha256": "b540750834035d5fbf8a7034071f6a702574fd1026615038ccd3f00c381f57a7",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/Plat/Algorithm.lean",
+      "sha256": "f66a86ea54450b45c9e1dc0e0cec3f09605272dba486d7f24d6ee7fe83d0ad02",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Plat/RecoupleG.lean",
+      "sha256": "442cf3064b67083227cb9c11368fcc2431b1d85b56c0c1ff53f78ec8053e0d53",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/Plat/Comb.lean",
+      "sha256": "531f5ef8bc9096faae7e53296f2ee554195a0641bf9d4be93f8e19f8c93495ec",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialCupCap.lean",
+      "sha256": "580b87ec238368dbe699a85a880e671b3fb2f57132eef64bf36650f189edf0a3",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialSparse.lean",
+      "sha256": "4618c80ab836df6704de91f8c95fd3ce0fb627fd559645e3b02253352da10d45",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialBoundary.lean",
+      "sha256": "91b7f8425794c1c3bd9da00c38a931dd16d3fd5159059009b73425d088390481",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Chamber.lean",
+      "sha256": "d3b987f366be1820e037552cec4e174ac30e941d303f06b19a4d00f2a056c9e4",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineRat.lean",
+      "sha256": "3841c2591529f305a58dc77714ea6f9bccac01003ee2e8f26a76a6246cda1100",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/BinaryFusionTree.lean",
+      "sha256": "02ccfb828375b3154c669294ab4a1ea5b423d711e02df3734e33aa6718965441",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionTree.lean",
+      "sha256": "ab9d36f2ba87c33ff729e7ef082f6d9ec69c5d1cb920d3088c3bf98f5e7b8759",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineNorm.lean",
+      "sha256": "d666f129ad2b18d1eef6ca773520febcc1a720eaeca82208fb5d37061692f0df",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineRacah.lean",
+      "sha256": "72f742939bd3d1ba57fc87f9b0b3520d65023c28616be9a2c5ddba68f830ef2a",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineRacahGuards.lean",
+      "sha256": "9ad5d24f0f190764d3c31a0af0d0218f75c9d648d95e8d87e682624cea0db69a",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineRacahNative.lean",
+      "sha256": "4fdeedccdf17883a66de94619515357e172c2dc7da563c5606d57913a7967a7f",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FusionSequence.lean",
+      "sha256": "155976f17677b6a74a9208458c05c94cf5b0a6b9a112a3c9816bb5c59788993e",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FusionSchedule.lean",
+      "sha256": "d9576dc3db49b7b412c5917236a7220980ba876fde5d7d9ceb597d09ce9346af",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionFusion.lean",
+      "sha256": "7da6bbdfee188c41d2edf11253a3fd3733838bd8c2525128447f6473252d5108",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/DiagramFusion.lean",
+      "sha256": "7d8cd02914f8758427e03ff7996faca722a5bd0b3c414167aca669038123d32e",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialContext.lean",
+      "sha256": "66b82aca9be18d4e5a204897e56bf544972e1bd4cefc99c1ae44a147fc15bbe3",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/MorseCompiler.lean",
+      "sha256": "6b493ed751d0d0e58d70b4e052994b008efa03aca4f87205b8e0da55dd794abe",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/CompiledFrontier.lean",
+      "sha256": "a5a40898d276f66f014df2c8c4a4367b9b2f5759e8bc0e1657a865e630b0f48f",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialTuple.lean",
+      "sha256": "f00543c13cf520d1b9f2af569e56a8120b47be0a31ee66191950e3de720b757d",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/KLPlat.lean",
+      "sha256": "e81a8c2ca80d4d698ed6cb9ceb9e17ba7b3bd407a93092df0f54d9be5dbbcbcc",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialLift.lean",
+      "sha256": "f07ef76fef1427186bf87a482e625839fc1498749064931608160db159415424",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialWhole.lean",
+      "sha256": "1e59220704ece08a0c095b89e693f25a963b73f153437eeaa70624542a9aaedc",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialInsertion.lean",
+      "sha256": "a2502a23125ce64d1acb10a8aa58d44ae6cef1b8a81947b6afed424ba35ad75d",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialReadout.lean",
+      "sha256": "33b81e029e4d9e1c4ef86062bf8bd9fa200c74f45d5f403e3f7570a060204499",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialRuntime.lean",
+      "sha256": "a129c51ed15bef1b8ad65e869648b69517f95bdb284625d305db2140b9004172",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialCrossingCompiler.lean",
+      "sha256": "e3498cde100784a958f1d71f9007c119ee2fb140260c195198ce03b04c94fa61",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialInsertionReadout.lean",
+      "sha256": "dad0a7427df82b1f4c763b6151821def72cb2d75a6715a74755ca597f8842e51",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialInsertionCompiler.lean",
+      "sha256": "b91a50017a0359be4ace93b8b90a289d70be6191c2833afb5d9713836064adce",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialAction.lean",
+      "sha256": "665008ba8dd6c874b2374348c2ae5c73604459ff36144083d5d883718b4480ea",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialHead.lean",
+      "sha256": "11451b30057b8bda1cd470600e186d18f5c280b9dfe3d33af4078ea8dcb373ae",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialRejectedCap.lean",
+      "sha256": "15aa058f6528781e0614dc035d92d6ea94561cea2def471118e1ccf92f0f3da7",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialHeadCup.lean",
+      "sha256": "6ca73d732df189df108149d64fc7e2e7016fa6630d572ed4044c6e7bec0e7824",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialHeadCap.lean",
+      "sha256": "bc36ecdee67a52e50b1e347f49c5565effa2ec8ca93f3abf67dc4a6969faf307",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialLayoutCoverage.lean",
+      "sha256": "141edb6faeca7a801604c1f898d920111b23433e9d6cdd02732ede03ebd72116",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialComposition.lean",
+      "sha256": "eea99975a2c0fce15f0eb3be11395102d1683feaaf1f7b01d354b4352d3fabe5",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialInvariant.lean",
+      "sha256": "4634606bc2dd997a02d44852bc5e4313376a8b5d604c4ae44a23eddea4e8f850",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialAutomaticRows.lean",
+      "sha256": "2e953a32daf29e5382420985f0bf4797eb7a97e10c303405700c9669515ed279",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialSupport.lean",
+      "sha256": "6fb9ceb5849edcaafe15b22d68d35a5b58e5fb0a158f268626b5c04e98bb014a",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SerialCorrectness.lean",
+      "sha256": "212567586226d394da99c9b1772c61d53048a0d1b223c150524e1e89370bd9c6",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SlideReduction.lean",
+      "sha256": "2e14ddaab8282e007a42ff4e72acdbe69f4f0b86448c4f762c77679be28d2560",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Columns.lean",
+      "sha256": "32cd4d11dc2a37482e0287b9d5b2c9b92c1bf4dc788a04ac9f13a466738cf1ed",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/RowNormalization.lean",
+      "sha256": "dec65adf9fc34db17d8ae4f99d860f5b16d24c1e8adbd0d46f9d578cfac6b4ec",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionSlides.lean",
+      "sha256": "a850a2c25f4663ab8089a85352c0e647dc2b3e62514a80a712c3a125c23e5a7c",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionReduction.lean",
+      "sha256": "5414336da3f00b2611008896760874780b1c2b587dd94bbe354f3a79de9310be",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Framing.lean",
+      "sha256": "c7086f47a9007e98993a1990c892559bc8781b0477a706e5f0bd5ebc5a51d710",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionConvention.lean",
+      "sha256": "a51f65d7d68cf9d7677ed09ee72644066bafb65a2d58bd18141d0a21a9c04e80",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionPolynomial.lean",
+      "sha256": "0fecf9faf2cabf044035ac33c2b55005543a2ef16022d7dc3fb74e38f2aa8d23",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/PeripheralColumns.lean",
+      "sha256": "0e07b5ba98dcd32639c45e982862de15b90d978c6bfef2678bb69f09819be22a",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FramedColumns.lean",
+      "sha256": "1d7374c7c0acebcdfaff8ac55ba5adde5638eac1d30ff9162afe3a82173255db",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionAssembly.lean",
+      "sha256": "8051ddb7598ad2bf5768d8597109f4035661a300ac19159698c52d06192558c6",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionUV.lean",
+      "sha256": "e2eadfb54a3112cda5dcf5a078b840214fe3440a05a7a76782f54fd212fd29ab",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/EncirclingTrace.lean",
+      "sha256": "877384a6b97150c12aafee4054d455c9421bc72dfbcbb8fdc8abe7e38b60c0b5",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/EncirclingScalar.lean",
+      "sha256": "e9d70e0fe9e54616a438a38644a03f41dd6f21c4300cafaf9f4e89eb850dca54",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/EncirclingEigen.lean",
+      "sha256": "699a12a0fa1a4ea26e79685950d3f5de781a3b4f9bcfde6033886045931be8a7",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/CupSlide.lean",
+      "sha256": "f98ec735c7ce0c3dffcec7f7ade2117cfc92982a084852cb34f1da315629fdd9",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/EncirclingNaturality.lean",
+      "sha256": "3830641b6113592eadfc547d87264c0b28bfb31bccd6d5eb4e255c2464b781b3",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/TL/FusionTreeFamily.lean",
+      "sha256": "6af9ca7f956059f7bcfa6bd5979d0ca0ffe11d4ed9c8ea2712ff20685caf5750",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Gluing.lean",
+      "sha256": "c7881e6619135f2b7418a29c117a714726b7fa14f289822e96794ce566257435",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/TreeGluing.lean",
+      "sha256": "10509cb6ec34998ab2f30ce303207a0a5ca8b99f13a9dd9ba2fcf8b4bbd18562",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/EncirclingTrees.lean",
+      "sha256": "2bcbd95027c8a9ac2ded1cbe6d5b98b474ebb1c7f6f166f14a5d5391165be073",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/EncirclingProduction.lean",
+      "sha256": "feddbb8c6b22cc97f2064dd0bc6db0e2079ad4dcb89bae41da066ee0979b5e86",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerKernel.lean",
+      "sha256": "aa9aa79503129b4e7782567ce7156b47e4c24b423b4552d11e74c18a471c6a40",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerNative.lean",
+      "sha256": "984adf09fcce4abf46ca0af63e13f9d9da7a96fc4c35654af6fecdbdaf6b1dc8",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/RationalReplay.lean",
+      "sha256": "bdf4eea46f414927883003ff2ccd2984305bd89993ddd742420d4851cf885c7c",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/SparseLaurent.lean",
+      "sha256": "3b771e2b81016602e191822da135bc5242d2eaa42f859193d216b96fa0cc260d",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/RationalExpression.lean",
+      "sha256": "17ec2936aa57e461fd0cf2ad12ad3f1239d0205732316fb7c1c769a3137ec7f1",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineExpression.lean",
+      "sha256": "19c0da49eb38791b3fdecb99246ac606fdde20035e2a21a5d648b7b42e72f5b7",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineCertificate.lean",
+      "sha256": "42c77a174657c6da18cb4478c7eb5ba772deed0a2a0a4c98ea83057c06078591",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineExport.lean",
+      "sha256": "8974db316e06a49df5c5b2064ea0dd64d11609939a67fb200c179e712a801879",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerSyntax.lean",
+      "sha256": "0d8d965ef323e60314971a858046ab54214c78430ec75ce84ceff0bf122714d0",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerNativeExpression.lean",
+      "sha256": "b1e441d13841361f5d814cb3712dc743833e01a8d17f2805aeb49d1b9e9468de",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerCertificate.lean",
+      "sha256": "82ace22be87ef23a6eb434fd23d757a44c43e8b5b4fdb2535ef5fe7515d1f4a1",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/CharacterDescent.lean",
+      "sha256": "adca1b9b7bfa411ca0d144371801af75cca43e1588bd7e8d7a0e803ef8e2d951",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/WeylDictionary.lean",
+      "sha256": "0986b8d080029ee415b8fb30b8d4dddff3f50d69839991c8f5e910addb5cbe0b",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/LaurentDictionary.lean",
+      "sha256": "8090d21cfb319f07b25762be5645f5d3fb94514fcf12a0e8d947f7ff20f70eec",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/CharacterDictionary.lean",
+      "sha256": "3119c4dbb0afe0774c3f8a8d42c2e56c2083651bbdd0a643b8052336ea9d5659",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionDescent.lean",
+      "sha256": "c5ccd43be8e1f5f04093f278d0f71ee8d2af89084c7b4fc219e9f720217ec0f7",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/DescentSerialization.lean",
+      "sha256": "6edb2703cc51f46a2f8795c49028cb2a8a08a3fbec791e8eaa9027e121621a24",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerDescent.lean",
+      "sha256": "75d295f94ab3c84923fafe18178742d45fa8d0badbc042a5d81bddb8b66d627f",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerReplay.lean",
+      "sha256": "2d33fb7222af438edc9097d020157732d7b1cb8b3591a51bcd467ce0f01b6984",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerFormal.lean",
+      "sha256": "d37835f53c8c57a83c44566b92e92e44640fa291a48c5d98d95ce0b29d0c6015",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerFusion.lean",
+      "sha256": "3712b61414b1331faeac1d9d208fb264f9292bccb12790abb960256eea0da1a2",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerDictionary.lean",
+      "sha256": "48e8bbd725e50d1e4468a54fad3a9946af92e32d5a52a0e06fa703bc6014f678",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerAssembly.lean",
+      "sha256": "d8729b2b9995a23dfcf55587f3e3c8398da1cb9c1e99278ddfbcb38a5d623e12",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerAffine.lean",
+      "sha256": "f162cbb6a8cf7813de0c44cbd53864d90d504fca3eaee99261638f061a886754",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/Channels.lean",
+      "sha256": "e6b3a260124bf0761241838e7908aefdfe60b475f51fb58104ab312f84fb37dd",
+      "prior_receipt": "lean/validation/skeinuv-bridge-2026-10-20.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineChannels.lean",
+      "sha256": "c190829fb619775f8740f24e495c9dba5d7068624fac3bc8c91918dd7eb93ac7",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineChannelEnumeration.lean",
+      "sha256": "3bc785ceffc48fd45480c119a53be88753727110698a9ff2d259b445179bd425",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerAffineScalar.lean",
+      "sha256": "24fd8addf4d92d8e6bfe258a7bfd3a3e1f3b582d866d31dce13ce8f24952421e",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineSupport.lean",
+      "sha256": "910b8a17a4f302de909a0c693e8d05d371ea568ee1e1718e90f1dbcc01fbbf1e",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/Engine/TerminalChannel.lean",
+      "sha256": "25162477361e458e8d63ca9b97dafe319b81ce1a621173d153831f6c956a5d4f",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ColoredCap.lean",
+      "sha256": "e817442efae2cc935b14d58585419c307908c5c2c2b22dcfc6c29abb81101dca",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/CableCompiler.lean",
+      "sha256": "039da17a0ef057de2410d623b336506bb915bc9ad292343a13340c486332099e",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerCable.lean",
+      "sha256": "36ebb3ccebf1606f17b3c1e5d809746f75c879c3bd9e6169da47e1b3765ce613",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineBoundary.lean",
+      "sha256": "2a067c6aeb164e4b0e42c31948433c14a16cfab07a6e3d83ecb51e5b8551bd0c",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineSerialSupport.lean",
+      "sha256": "dfd39a85500eeebb06dedc041c5f58afa501ac93b405c75a545fe49ee0ef6aa0",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineSeparation.lean",
+      "sha256": "c0b49c1a552222d02c2ce25edbd4c7b70fd8678ff1a47bfbb7106f8f3172bc1f",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerSpecialization.lean",
+      "sha256": "fc1bd40211d3412d6466f585198a60dacd095043154fefe8b436697292f2c388",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineScalarTransport.lean",
+      "sha256": "ae087ff050e51d1d7b685a89a666ca257c584e04134b22efd7d76a6b7aa87ed3",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionTreeDecode.lean",
+      "sha256": "ecf59bdd08a9c61c6080bc1c2dcdb4ab5269db115ab849d7dc439d7678a2e997",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FusionRecursion.lean",
+      "sha256": "3239971cb2627d35f719797fd9326bb23e222ea8b542b2e25a11cbfa0da1214e",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineFusionSupport.lean",
+      "sha256": "470771a0e6248f5c04305d093153d8b3feddfffed20336e1ac8f2ffa70d9bef1",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineFiniteChannels.lean",
+      "sha256": "18198143d9f451f640d161cd7975d252cd5fc3cc02e3f5bad9fbc1f8333636dd",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineFusionTransport.lean",
+      "sha256": "45b921a4e16195050b08d73d6b5cd7cddc9f46745441c905d0716e60014ec9d5",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerGerm.lean",
+      "sha256": "c4eea233c8348f23d8d626e1d58c42ca9c74911b504a11852908fd8e81f38542",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerSpecializedColumns.lean",
+      "sha256": "6bf0aa4e54f44363349311263dd7a1b8d48ad64610902463cfc512b98366b7dc",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerUV.lean",
+      "sha256": "a648e8906dd05ccc35bd30fc0079465822461bbed79a9b2b34f745d0e494844d",
+      "prior_receipt": "lean/validation/skeinuv-polygon-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineBoundaryBudget.lean",
+      "sha256": "9ab5520f740fc99162578b7cb27ea8768711865b03e95728176fab6e0158c10b",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ColourTransport.lean",
+      "sha256": "fa401f50f87354f2d49346438b5705b924304a63fe8db42bb9decb557aa9f82f",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineSerialTransport.lean",
+      "sha256": "2bdeddf8e5288a1e5864163548c56a4cdc1527ec5be2b9f3aaf2fee684cbac04",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FusionLayout.lean",
+      "sha256": "c50bdee38cd93bd4efe0321fc87fbe4f33cdf397454fa361019aa39aa36ca0a9",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineNormTransport.lean",
+      "sha256": "214cdc1e64f084f388226c2cbc298f501d08a0f43819826dbb2a6dfc8bfae80a",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineTwistTransport.lean",
+      "sha256": "8fb43672aa6226eecc6e226912210b0c47a8fb785927813e5f2fe20ca37b6c95",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffinePrimitiveTransport.lean",
+      "sha256": "fbc6dc93f74c1f3b609fe5fef79075887c3fa1b7fd321e9c2e9b50197c98302e",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineSerialQuerySupport.lean",
+      "sha256": "cf508b8d5f8b411200109314a595fe7ee2609f510b7a4e9c8db3921326132209",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FusionPathSchedule.lean",
+      "sha256": "41b9d54733043a1e0521ae4a37f118cb8fd69357ee57b4fec51c9779db729962",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineFusionLayout.lean",
+      "sha256": "8b0ea6bc1200c74074adf94b9e3fc6617ca68f2b9a3e84b98df85caae61201ad",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/FusionLayoutSchedule.lean",
+      "sha256": "7338553be586dba1e192d092a05f4dce48ca8c9a8dfbd351162f962c0d1c8045",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineFullFusion.lean",
+      "sha256": "b183b607ddb4440810fd8efc8bc5aedcd8ff4ca517a97cee8ad11431ff117510",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProducerSupportKeys.lean",
+      "sha256": "450e619aeb3e7efc144596dd21059bb440dacd49eec080006dc7d03fc669acf8",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineFusionNonnegative.lean",
+      "sha256": "3700afeef8b2ca4e3b578ba50e0c4f05c3389ea779bf8bb4effba822983c3a72",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineSyntaxSupport.lean",
+      "sha256": "1b8826e924b08b7a4e7502447f4a03467fe008675fc7d01d8a9c63aca2df1ed1",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineReplayNative.lean",
+      "sha256": "856f94697e30c4fbba8c2bfa6d5fefc2b01e6fe17072f2f25b1bce097e9c306f",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineMomentTransport.lean",
+      "sha256": "bf9b3c9e6e563920d19769ed479433e9135a554b92e93945e5664a9d50d19878",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineColumnTransport.lean",
+      "sha256": "7ecb7cd9cca5308a4635a198d50b5ebe13c264bae0075d27a735a9bff0a4992c",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineNativeColumns.lean",
+      "sha256": "47177f462f4fc06899effa19e7ffb9ffddf9967dc590f727bf3a6f33ae288e43",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineNativeUV.lean",
+      "sha256": "b197a6ce8b3656d1bff834ace50e58d00b334fc62983ad670384f297af2d1f3b",
+      "prior_receipt": "lean/validation/skeinuv-affine-native-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/AffineColumnBinding.lean",
+      "sha256": "ba392e169551dc717771efd284b037b3d6abd213c4012d4c61024f9607f3649b",
+      "prior_receipt": "lean/validation/skeinuv-native-column-binding-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/ProductionSourceAction.lean",
+      "sha256": "b0cec1824a537633afebd964b02c3dc7f780e9d68bb2dd1684081ace1629ba10",
+      "prior_receipt": "lean/validation/skeinuv-native-assembly-2026-10-21.json",
+      "status": "passed"
+    },
+    {
+      "source": "JonesRec/SkeinUV/NativeUVAssembly.lean",
+      "sha256": "3fcd2c1a81af405aab969b7321fbb6059643fb2630664403228a3a8b4ad7b2e2",
+      "prior_receipt": "lean/validation/skeinuv-native-assembly-2026-10-21.json",
+      "status": "passed"
+    }
+  ]
+}

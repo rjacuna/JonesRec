@@ -1,0 +1,36 @@
+{
+  "schema": "jonesrec.peripheral-obstruction.v1",
+  "source": "twobridge/le_geometry.py",
+  "source_sha256": "742b7e9daab1419b2d7d9ffae19442b39e4d043d7a2d54ebe98fcb8ba69ed149",
+  "presentation": [
+    1997,
+    1
+  ],
+  "vertex_count": 19964,
+  "vertex_index": 19,
+  "original_vertex": [
+    "997/999",
+    "1",
+    "1"
+  ],
+  "shrunk_vertex": [
+    "1",
+    "1",
+    "1999/2000"
+  ],
+  "knot_closing_edge": [
+    [
+      "1",
+      "1",
+      "0"
+    ],
+    [
+      "1",
+      "1",
+      "1"
+    ]
+  ],
+  "collision": "shrunk vertex lies strictly inside the original knot closing edge",
+  "formal_theorem": "JonesRec.SkeinUV.PeripheralObstruction.contains_collision",
+  "scope": "source enumeration audited by Python; rational collision proved in Lean"
+}

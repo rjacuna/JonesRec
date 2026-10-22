@@ -7,15 +7,15 @@ namespace JonesRec.SkeinUV.CharacterDescent.Examples
 open Polynomial
 
 example : orbitPolynomial (K := ℚ) 0 = 1 := by simp [orbitPolynomial]
-example : orbitPolynomial (K := ℚ) 1 = -X := by simp [orbitPolynomial, tracePair, Polynomial.C_ofNat]
+example : orbitPolynomial (K := ℚ) 1 = -X := by simp [orbitPolynomial, tracePair_succ, tracePair_zero, Polynomial.C_ofNat]
 example : orbitPolynomial (K := ℚ) 2 = X^2-2 := by
-  simp [orbitPolynomial, tracePair, Polynomial.C_ofNat]
+  simp [orbitPolynomial, tracePair_succ, tracePair_zero, Polynomial.C_ofNat]
   ring
 example : orbitPolynomial (K := ℚ) 3 = -X^3+3*X := by
-  simp [orbitPolynomial, tracePair, Polynomial.C_ofNat]
+  simp [orbitPolynomial, tracePair_succ, tracePair_zero, Polynomial.C_ofNat]
   ring
 example : orbitPolynomial (K := ℚ) 4 = X^4-4*X^2+2 := by
-  simp [orbitPolynomial, tracePair, Polynomial.C_ofNat]
+  simp [orbitPolynomial, tracePair_succ, tracePair_zero, Polynomial.C_ofNat]
   ring
 
 /-- Incorrectly assigning a factor of two to a zero orbit changes the result. -/

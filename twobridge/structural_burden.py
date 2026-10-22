@@ -20,7 +20,7 @@ VERSION='structural-burden-v1'
 
 def normalize(e):
     ren={v:i for i,v in enumerate(sorted({v for v,h in e}))}
-    return {(ren[v],h):((ren[u],k),w) for (v,h),((u,k),w) in e.items()}
+    return G.relabel_edges(e,ren)
 
 def encoded(e):return [[v,h,u,k,*w] for (v,h),((u,k),w) in sorted(e.items())]
 
@@ -116,7 +116,7 @@ def variants(spec,rounds=8,neighbors=4,beam=50,budget=4000,seed=52):
         edges=U.edges_of(current);faces=G.r3_faces(edges);rng.shuffle(faces);children=[]
         for face in faces[:neighbors]:
             ee=G.r3(edges,face);ee,extra,counts=G.simplify(ee);ee=normalize(ee)
-            child=copy.deepcopy(current);child.update(edges=encoded(ee),factor=U.encode((G.Poly(U.decode(current['factor']))*extra).d),contracted_crossings=len(ee)//4)
+            child=copy.deepcopy(current);child.update(edges=encoded(ee),factor=U.encode((G.Poly(U.decode(current['factor']))*extra).d),contracted_crossings=len(ee)//4,**G.component_data(ee))
             child['order']=G.crossing_order(ee,beam_width=beam)
             # Random labels change the set of starting prefixes retained by beam.
             if step%2:
@@ -152,8 +152,9 @@ def replay_moves(source,moves,candidate):
         e=G.r3(e,face);e,extra,counts=G.simplify(e);e=normalize(e)
         assert counts==move['R1_R2_counts'] and U.encode(extra.d)==move['extra_factor']
         assert digest(encoded(e))==move['result_edges_sha256']
-        current.update(edges=encoded(e),factor=U.encode((G.Poly(U.decode(current['factor']))*extra).d),order=move['result_order'])
+        current.update(edges=encoded(e),factor=U.encode((G.Poly(U.decode(current['factor']))*extra).d),order=move['result_order'],**G.component_data(e))
     assert current['edges']==candidate['edges'] and current['factor']==candidate['factor'] and current['loops']==candidate['loops']
+    assert current.get('component_roles')==candidate.get('component_roles')
     profile(candidate)
     return True
 

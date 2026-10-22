@@ -23,16 +23,13 @@ theorem distributed_step {n : ℕ} (owner : S → Fin n) (kernel : S → T →�
     ∑ rank, step kernel (partition owner rank f) = step kernel f := by
   rw [← map_sum, partition_sum]
 
-/-- Structural recursion exposes the finite event count as its decreasing input. -/
-def run : List (S → S →₀ K) → (S →₀ K) → (S →₀ K)
-  | [], f => f
-  | kernel::rest, f => run rest (step kernel f)
+/-- Execute the finite event list with Mathlib’s left fold. -/
+def run (events : List (S → S →₀ K)) (f : S →₀ K) : S →₀ K :=
+  events.foldl (fun state kernel => step kernel state) f
 
 theorem run_append (firstSteps remainingSteps : List (S → S →₀ K)) (f : S →₀ K) :
     run (firstSteps++remainingSteps) f = run remainingSteps (run firstSteps f) := by
-  induction firstSteps generalizing f with
-  | nil => rfl
-  | cons kernel firstSteps ih => exact ih (step kernel f)
+  exact List.foldl_append
 
 /-- Reusing a checkpoint is sound when it is bound to the exact completed firstSteps. -/
 theorem resume_correct (firstSteps remainingSteps : List (S → S →₀ K)) (f saved : S →₀ K)
@@ -43,7 +40,7 @@ theorem run_add (events : List (S → S →₀ K)) (f g : S →₀ K) :
     run events (f+g) = run events f + run events g := by
   induction events generalizing f g with
   | nil => rfl
-  | cons kernel events ih => simpa only [run, map_add] using ih (step kernel f) (step kernel g)
+  | cons kernel events ih => simpa only [run, List.foldl_cons, map_add] using ih (step kernel f) (step kernel g)
 
 end
 end JonesRec.SkeinUV.Frontier

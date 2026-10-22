@@ -1,0 +1,272 @@
+[
+  {
+    "module": "JonesRec.TL.Plat.CupState",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/Plat/CupState.olean",
+      "JonesRec/TL/Plat/CupState.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.TLCat.PoutC_combT' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.dag_PoutC' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.dag_cupsOfK' depends on axioms: [propext, Quot.sound]\n'JonesRec.TLC.TLCat.PoutC_st' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.PoutC_cupsOfK' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.Plat.Orth",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/Plat/Orth.olean",
+      "JonesRec/TL/Plat/Orth.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.TLCat.orth_same' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.orth_root' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.orth_diff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.NT_eq_metric' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.Plat.Glue",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/Plat/Glue.olean",
+      "JonesRec/TL/Plat/Glue.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.TLCat.closureP_eq_platBracketPlan' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.closureP_eq_platBracketPlan_of_qint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.closureP_eq_platBracket' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.closureP_eq_platBracketPlan_nested' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.closureP_nested_eq_trM' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.klJonesM_eq_closureP' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.Tensor.Basic",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/Tensor/Basic.olean",
+      "JonesRec/TL/Tensor/Basic.lean"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "module": "JonesRec.TL.Tensor.Planar",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/Tensor/Planar.olean",
+      "JonesRec/TL/Tensor/Planar.lean"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "module": "JonesRec.TL.Tensor.Hom",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/Tensor/Hom.olean",
+      "JonesRec/TL/Tensor/Hom.lean"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "module": "JonesRec.TL.Tensor.Trace",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/Tensor/Trace.olean",
+      "JonesRec/TL/Tensor/Trace.lean"
+    ],
+    "exit_code": 0,
+    "output": ""
+  },
+  {
+    "module": "JonesRec.TL.Tensor",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/Tensor.olean",
+      "JonesRec/TL/Tensor.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.Tensor.tensorCat' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Tensor.e_two_not_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.TensorDagger",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/TensorDagger.olean",
+      "JonesRec/TL/TensorDagger.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.Tensor.dagM_cupP' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Tensor.qtr_dagM' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Tensor.dagM_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Tensor.tensorDagger' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.TensorGen",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/TensorGen.olean",
+      "JonesRec/TL/TensorGen.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.Tensor.gen_word' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Tensor.hom_mem_gen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Tensor.gen_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.ThetaTensor",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/ThetaTensor.olean",
+      "JonesRec/TL/ThetaTensor.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.theta_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.SixJTensor",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/SixJTensor.olean",
+      "JonesRec/TL/SixJTensor.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.tetNet_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.recouple_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.sixjDirect_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.KLJonesModels",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/KLJonesModels.olean",
+      "JonesRec/TL/KLJonesModels.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.TLCat.jones_eq_klJones_of_qint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.jones_eq_klJones_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.jones_eq_klJones_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.prod_X_expand' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Match.matchCat_tr_diag' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Match.matchCat_tr_prod_X' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.KLJonesP",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/KLJonesP.olean",
+      "JonesRec/TL/KLJonesP.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.Engine.Plat.EngineP.jones_normalisation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.jonesP_eq_klJonesP_of_qint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.jonesM_eq_klJonesM_of_qint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.jonesP_eq_klJonesP_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.jonesP_eq_klJonesP_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.jonesM_eq_klJonesM_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.jonesM_eq_klJonesM_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.jonesM_three_of_qint' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "module": "JonesRec.TL.KLJonesIndep",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "-M",
+      "8192",
+      "-DmaxHeartbeats=1200000",
+      "-o",
+      ".lake/build/lib/lean/JonesRec/TL/KLJonesIndep.olean",
+      "JonesRec/TL/KLJonesIndep.lean"
+    ],
+    "exit_code": 0,
+    "output": "'JonesRec.TLC.TLFun.klJones_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLFun.klJonesP_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Match.klJones_eq_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Match.klJonesM_eq_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.Match.klJonesP_eq_match' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.klJones_tensor_eq_match'' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.klJonesM_tensor_eq_match'' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.klJonesP_tensor_eq_match'' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.jones_eq_klJones_any' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.jonesM_eq_klJonesM_any' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JonesRec.TLC.TLCat.jonesP_eq_klJonesP_any' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+]

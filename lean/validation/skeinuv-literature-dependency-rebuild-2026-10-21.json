@@ -1,0 +1,92 @@
+[
+  {
+    "source": "JonesRec/SkeinUV/SlideBasis.lean",
+    "sha256": "e5908559e5207fdd26e3b7257fdd1c67a259a9087d62247407827bd5ef577609",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 5.91,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideBasis.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlidePolygon.lean",
+    "sha256": "51937edb8f1018fab591df8bdfe259c20ac56af7845e20de41ba3c2c6e6e0342",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.34,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlidePolygon.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlideAdmission.lean",
+    "sha256": "f8b5a93a4ad6196b894cf93409230b0226b787618fb97dd1d740e02751599d6c",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.44,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideAdmission.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlideNeighborhood.lean",
+    "sha256": "9e4b2270060177c94848ebd276c35965f088788ec5fb6a46d2a5b7dd07a0df6c",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.43,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideNeighborhood.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/PeriodicRibbon.lean",
+    "sha256": "f1c71daea3f2a3e3485940a7a8fbcc915d1604e7069a5761997c3ceb03a72a35",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.9,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-PeriodicRibbon.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlideClearance.lean",
+    "sha256": "7a2e34aa50c7a0e6f0d4e1291f1a46a97aac208eff36f9cfb058e141df4a4b86",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 6.46,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideClearance.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlideExterior.lean",
+    "sha256": "a6163c6c286774b32b652b7fc6c4806744d4188aa18b8ae5e73f1124a00efe63",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.56,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideExterior.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SkeinGluing.lean",
+    "sha256": "0f8068b06caca6734e35c088769c705f97dafbbc65830d18bb0ca957f2b94762",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.3,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SkeinGluing.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/SlideRowRealization.lean",
+    "sha256": "17675ced360f7ca89b34aabcdc8c4cbecdb154215137cb36858c1677d57b6814",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.27,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-SlideRowRealization.log"
+  }
+]

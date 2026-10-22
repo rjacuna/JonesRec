@@ -1,0 +1,22 @@
+[
+  {
+    "source": "JonesRec/SkeinUV/NativeColumnBinding.lean",
+    "sha256": "203f8ba5933d29beb22e7fc96196ae303daf675c423c44a992fd8a401c24a71c",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 4.27,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-NativeColumnBinding.log"
+  },
+  {
+    "source": "JonesRec/SkeinUV/AffineColumnBinding.lean",
+    "sha256": "ba392e169551dc717771efd284b037b3d6abd213c4012d4c61024f9607f3649b",
+    "source_changed": false,
+    "unexpected_axioms": [],
+    "exit_code": 0,
+    "rejected_trust": false,
+    "seconds": 3.4,
+    "log": "/Users/drakezhard/Projects/JonesRec/lean/.lake/character-check/JonesRec-SkeinUV-AffineColumnBinding.log"
+  }
+]

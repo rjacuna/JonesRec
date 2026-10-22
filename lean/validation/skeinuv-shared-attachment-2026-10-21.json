@@ -1,0 +1,7 @@
+{
+  "module": "JonesRec.SkeinUV.SharedAttachment",
+  "source_sha256": "af1f9c845d52272b02b50caa4f4164c7ba994df74d5a88dcba74f26d2b7445a3",
+  "status": "passed",
+  "output": "'JonesRec.SkeinUV.SharedGeometry.Geometry.Attachment.close_coordinates' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.Geometry.Attachment.polygon_slide' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'JonesRec.SkeinUV.SharedGeometry.Geometry.Attachment.framed_polygon_slide' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+  "scope": "Exact shared-record local operands and exterior polygon classes. Adopted framed-slide theorem remains an explicit parameter; no new axioms. Does not establish native evaluation compatibility with the attached-module interpretation."
+}

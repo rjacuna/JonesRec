@@ -1,0 +1,3012 @@
+{
+  "status": "passed",
+  "checks": 197,
+  "cases": [
+    {
+      "colors": [],
+      "root": 0,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cap",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cap",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 0
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cap",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 0
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cap",
+        1
+      ],
+      "source_states": 2,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cap",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 0
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        2,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 1,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 1,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 1,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 1,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 3,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 3,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 3,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 3,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 2,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 2,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 5,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 5,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 5,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 5,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        2
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 3,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 3,
+      "output_states": 5
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 3,
+      "output_states": 5
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "cup",
+        4
+      ],
+      "source_states": 3,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        3,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "crossing",
+        3,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 1,
+      "event": [
+        "cap",
+        0
+      ],
+      "source_states": 3,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 3,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 3,
+      "output_states": 5
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 3,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "cup",
+        4
+      ],
+      "source_states": 3,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        3,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "crossing",
+        3,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 3,
+      "event": [
+        "cap",
+        0
+      ],
+      "source_states": 3,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "cup",
+        4
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        3,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "crossing",
+        3,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "root": 5,
+      "event": [
+        "cap",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 0
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 3,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 3,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 3,
+      "output_states": 5
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        4
+      ],
+      "source_states": 3,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        5
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        3,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        3,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        4,
+        -1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "crossing",
+        4,
+        1
+      ],
+      "source_states": 3,
+      "output_states": 3
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cap",
+        1
+      ],
+      "source_states": 3,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cap",
+        2
+      ],
+      "source_states": 3,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cap",
+        3
+      ],
+      "source_states": 3,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 6,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 6,
+      "output_states": 12
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 6,
+      "output_states": 12
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 6,
+      "output_states": 11
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        4
+      ],
+      "source_states": 6,
+      "output_states": 12
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cup",
+        5
+      ],
+      "source_states": 6,
+      "output_states": 12
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 6,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 6,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 6,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 6,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        3,
+        -1
+      ],
+      "source_states": 6,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        3,
+        1
+      ],
+      "source_states": 6,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        4,
+        -1
+      ],
+      "source_states": 6,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "crossing",
+        4,
+        1
+      ],
+      "source_states": 6,
+      "output_states": 6
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cap",
+        1
+      ],
+      "source_states": 6,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cap",
+        2
+      ],
+      "source_states": 6,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 2,
+      "event": [
+        "cap",
+        3
+      ],
+      "source_states": 6,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 4,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 4,
+      "output_states": 8
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 4,
+      "output_states": 8
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 4,
+      "output_states": 8
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        4
+      ],
+      "source_states": 4,
+      "output_states": 8
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cup",
+        5
+      ],
+      "source_states": 4,
+      "output_states": 8
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 4,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 4,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 4,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 4,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        3,
+        -1
+      ],
+      "source_states": 4,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        3,
+        1
+      ],
+      "source_states": 4,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        4,
+        -1
+      ],
+      "source_states": 4,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "crossing",
+        4,
+        1
+      ],
+      "source_states": 4,
+      "output_states": 4
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cap",
+        1
+      ],
+      "source_states": 4,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cap",
+        2
+      ],
+      "source_states": 4,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 4,
+      "event": [
+        "cap",
+        3
+      ],
+      "source_states": 4,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "cup",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "cup",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "cup",
+        3
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "cup",
+        4
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "cup",
+        5
+      ],
+      "source_states": 1,
+      "output_states": 2
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "crossing",
+        1,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "crossing",
+        1,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "crossing",
+        2,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "crossing",
+        2,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "crossing",
+        3,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "crossing",
+        3,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "crossing",
+        4,
+        -1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "crossing",
+        4,
+        1
+      ],
+      "source_states": 1,
+      "output_states": 1
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "cap",
+        1
+      ],
+      "source_states": 1,
+      "output_states": 0
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "cap",
+        2
+      ],
+      "source_states": 1,
+      "output_states": 0
+    },
+    {
+      "colors": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 6,
+      "event": [
+        "cap",
+        3
+      ],
+      "source_states": 1,
+      "output_states": 0
+    },
+    {
+      "colors": [],
+      "root": 0,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1,
+      "sequence": "close-and-reopen-empty-boundary"
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1,
+      "sequence": "close-and-reopen-empty-boundary"
+    },
+    {
+      "colors": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cap",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1,
+      "sequence": "close-and-reopen-empty-boundary"
+    },
+    {
+      "colors": [
+        1,
+        1
+      ],
+      "root": 0,
+      "event": [
+        "cap",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1,
+      "sequence": "close-and-reopen-empty-boundary"
+    },
+    {
+      "colors": [],
+      "root": 0,
+      "event": [
+        "cup",
+        0
+      ],
+      "source_states": 1,
+      "output_states": 1,
+      "sequence": "close-and-reopen-empty-boundary"
+    }
+  ],
+  "oracle": "Independent exact rational planar matchings, JW recursion and native trivalent vertices at A=2; no recoupling formulas in oracle.",
+  "sources": {
+    "twobridge/symbolic_fusion_runtime/generic.py": "e20a4e2495a0e2407d8ad69363c08bc76f5e16bc520fbb0d7e67d66f7f94c803",
+    "lean/gen/test_skeinuv_serial_native.py": "bb4f5d7df7e7dec009f26cdcc252e11a49902557c9a59f6f8c004e92918e8c0e"
+  },
+  "scope": "Finite source correspondence evidence, not a universal proof of Python execution or affine specialization."
+}

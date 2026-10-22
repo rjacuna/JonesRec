@@ -1,0 +1,402 @@
+{
+  "status": "passed",
+  "assembly_cases": 48,
+  "matrices": 96,
+  "rejections": 5,
+  "asymmetric_orientation_witnesses": 72,
+  "mirror_order_witnesses": 30,
+  "cases": [
+    {
+      "rank": 1,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 1,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 1,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 1,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 1,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 1,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 1,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 1,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 1,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 1,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 1,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 1,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 2,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 2,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 2,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 2,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 2,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 2,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 2,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 2,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 2,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 2,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 2,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 2,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 3,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 3,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 3,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 3,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 3,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 3,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 3,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 3,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 3,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 3,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 3,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 3,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 4,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 4,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 4,
+      "mirror_U": false,
+      "mirror_V": false,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 4,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 4,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 4,
+      "mirror_U": true,
+      "mirror_V": false,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 4,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 4,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 4,
+      "mirror_U": false,
+      "mirror_V": true,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    },
+    {
+      "rank": 4,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": -2,
+      "framing_V": 3,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 4,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": 0,
+      "framing_V": 1,
+      "explicit_slopes": false
+    },
+    {
+      "rank": 4,
+      "mirror_U": true,
+      "mirror_V": true,
+      "framing_U": 3,
+      "framing_V": -2,
+      "explicit_slopes": true
+    }
+  ],
+  "oracle": "Independent dense basis solve in the quotient by separately supplied slide rows; source compute_central and execute used unchanged.",
+  "source_hashes": {
+    "twobridge/symbolic_fusion_runtime/run.py": "ec2aa406ada2a66ef3adf73d3fe4917032b56e529bcb1a5c3b75051929a01c99",
+    "twobridge/quantum_longitude.py": "d4a062df3d5c03ad927af1e5c2ef25b0d19712ecc8532fd22c57da805ac33528",
+    "twobridge/symbolic_fusion_runtime/descent.py": "19bd945a1a83776f0e7d34b10a78ffd86546cd17e6694cc3fa744981b83bd471",
+    "twobridge/symbolic_fusion_runtime/generic.py": "e20a4e2495a0e2407d8ad69363c08bc76f5e16bc520fbb0d7e67d66f7f94c803",
+    "lean/gen/test_skeinuv_production_assembly.py": "302e38531d42c1dfc85c97f2e1cdf29dd1fc177feaf2d9dbaf818cfc0bc00b2c"
+  }
+}

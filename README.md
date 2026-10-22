@@ -27,6 +27,13 @@ combinatorial.
 
 Requires SageMath with SnapPy (`sage -pip install snappy`), Singular's Plural.
 
+## Sage notebook interface
+
+Use `from jonesrec import Knot, Operator, q, Q, E` for callable Jones/Habiro
+sequences, native Sage operator display, U/V matrices, guessing and exact
+certification. See [the notebook guide](NOTEBOOK_API.md) and
+[example notebook](examples/notebook_api.ipynb).
+
 ## Closing a knot (2026-09-22)
 
 ```

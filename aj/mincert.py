@@ -1,7 +1,7 @@
 """Conditional order-exclusion certificates for a stored Ahat at q = g.
 
-aj/certify_minimal.py tests factor exclusions with ore_algebra's (patched) right-factor searches; its verdicts are only as
-good as those searches.  This script emits, per knot and per q = g, a certificate for every admissible order m < r
+The minimality package tests factor exclusions with complete factor searches.
+This script emits, per knot and per q = g, a certificate for every admissible order m < r
 (Garoufalidis-Koutschan, AGT 13 (2013); NOTES.md section 11) that a second program can re-check from the certificate
 plus the stored operator and J values, with no factor search at all.  The format is aj/MINCERT_FORMAT.md.
 
@@ -10,7 +10,7 @@ All-index annihilation remains an additional hypothesis; neither finite windows 
 Setting.  Ahat = sum_b a_b(q, x) Q^b, order r, x = q^N.  Ahat_g is Ahat at q = g over Q(x), E x = g x E, acting on
 sequences by (P s)(k) = sum_i p_i(g^k) s(k + i); J_g(k) = J(k + 1) at q = g (x = q^(N-1)).  If Ahat were not minimal,
 A_min (order m < r, admissible by the q -> 1 step) specialises to a right factor A_g of Ahat_g of order m that kills
-J_g (lc, tc of Ahat nonzero at q = g; certify_minimal.py's docstring).  Each m is excluded by ONE of:
+J_g (lc, tc of Ahat nonzero at q = g; minimality/CORRECTNESS.md). Each m is excluded by ONE of:
 
   common part  Ahat_g as a primitive integer list; lc and tc nonzero; Ahat_g kills the honest J_g values; an order-1
       left factor X and the cofactor R with the exact polynomial identity  L * Ahat_g = (c1 E + c0) R  (X = (c1 E + c0)
@@ -56,6 +56,7 @@ nonzero if any fails.  An independent checker (PLAN P2) must not share code with
 import sys, os, json, time, argparse, itertools, random, hashlib, math
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(REPO, 'skein'))
+sys.path.insert(0, REPO)
 import numpy as np
 from sage.all import (QQ, ZZ, GF, PolynomialRing, matrix, identity_matrix, binomial, prod, gcd, lcm, is_prime, Mod,
                       next_prime, prime_range, RealIntervalField, Integer, vector, factor)
@@ -144,7 +145,7 @@ def J_at(J, g):
 
 
 def eps_data(u, r):
-    """q -> 1 (GK Lemma 4.2 / Prop. 4.3), as in certify_minimal.eps_step, with the polynomial and its factors kept."""
+    """q -> 1 (GK Lemma 4.2 / Prop. 4.3), retaining the polynomial and its factors."""
     Pq = PolynomialRing(QQ, 'q'); q = Pq.gen()
     emin = min(e for (b, j, e) in u); jmin = min(j for (b, j, e) in u)
     acc = {}
@@ -177,22 +178,42 @@ def eps_data(u, r):
 
 
 def get_R(knot, g, u, A, s):
-    """The cofactor R (Ahat_g = X R, ord X = 1) as a primitive integer list: from the cache, else from
-    certify_minimal.factor_test (ore_algebra, patched).  How R is found does not matter: the identity is checked exactly."""
+    """Find a cofactor using current numeric arithmetic; witnesses are checked again by common_part."""
     os.makedirs(CACHE, exist_ok=True)
     fn = os.path.join(CACHE, 'R_%s_g%s.json' % (knot, g))
     if os.path.exists(fn):
         d = json.load(open(fn))
         return [Zx(c) for c in d['R']], 'cache (%s)' % d['source']
-    import certify_minimal as cm
-    L = cm.operator_at(u, QQ(g)); t = time.time()
-    ft, Rk = cm.factor_test(L, s, QQ(g))
-    if Rk is None: return None, 'factor_test found no usable order-1 left factor (%s)' % ft['left_factors']
-    co = [Kx(Rk[i]) for i in range(Rk.order() + 1)]
-    D = lcm([c.denominator() for c in co]); R, _ = primitive([Qx(c * D) for c in co])
-    src = 'certify_minimal.factor_test at q=%s, %.0fs' % (g, time.time() - t)
-    json.dump({'knot': knot, 'g': int(g), 'source': src, 'R': [ilist(c) for c in R]}, open(fn, 'w'))
-    return R, src
+    from minimality.numeric import Arithmetic, B, K, ore_patch
+    from ore_algebra import OreAlgebra
+    g = ore_patch.check_q(g); ore_patch.install(); t = time.time()
+    arithmetic = Arithmetic(g)
+    coefficients = [K(B(Qx(a).list())) for a in A]
+    dual = arithmetic.adjoint(coefficients)
+    denominator = lcm([a.denominator() for a in dual])
+    algebra = OreAlgebra(B, ('E', {B.gen(): g * B.gen()}, {}))
+    operator = algebra([B(a * denominator) for a in dual])
+    # Discovery needs only one checked witness, not completeness of this search.
+    for family in operator.right_factors(order=1):
+        for factor in family:
+            if operator.quo_rem(factor)[1]:
+                raise ValueError('cofactor search returned a nonfactor')
+            co = arithmetic.cofactor(coefficients, -K(factor[0]) / K(factor[1]))
+            D = lcm([c.denominator() for c in co])
+            R, _ = primitive([Qx(B(c * D).list()) for c in co])
+            relation = left_factor(A, R, g)
+            if relation is None:
+                raise ValueError('cofactor product identity failed')
+            c0, _, _ = relation
+            last = last_power_root(c0, g)
+            start = 0 if last is None else last + 1
+            if not any(v != 0 for v in seq_apply(R, s, g)[start:]):
+                continue
+            src = 'minimality.numeric cofactor discovery at q=%s, %.0fs' % (g, time.time() - t)
+            with open(fn, 'w') as handle:
+                json.dump({'knot': knot, 'g': int(g), 'source': src, 'R': [ilist(c) for c in R]}, handle)
+            return R, src
+    return None, 'no usable order-1 left-factor witness found'
 
 
 def left_factor(A, R, g):

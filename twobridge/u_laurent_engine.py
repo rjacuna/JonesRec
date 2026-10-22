@@ -58,26 +58,42 @@ def compile_diagram(curves, store=None, r3=0, beam=1000):
     if len(metadata) != len(edges)//4 or len(loopcolors) != len(loops):
         raise ValueError('crossing/loop enumeration mismatch')
     original = len(metadata)
+    raw = {'edges': [[v, h, u, j, *w] for (v, h), ((u, j), w) in sorted(edges.items())],
+           'loops': [list(w) for w in loops], 'factor': [[0,0,0,0,1]],
+           'order': list(range(original)), 'original_crossings': original,
+           'contracted_crossings': original, 'design': design}
+    spec = prepare_connectivity(raw, r3=r3, beam=beam)
+    if store:
+        store.put(task, 'diagram', 0, spec)
+    return spec, task
+
+
+def prepare_connectivity(spec, *, r3=200, beam=50):
+    """Production preparation of an existing color-one marked crossing graph.
+
+    Shared by compile_diagram and the public connectivity enhancement API.
+    """
+    edges = edges_of(spec)
+    metadata = {v:(1,1) for v,h in edges}
     edges, factor = F.simplify_uncolored(edges, metadata)
     if r3:
         edges, extra = G.level_simplify(edges, iterations=r3)
         factor = factor*extra
     vertices = sorted({v for v, h in edges})
     ren = {v: i for i, v in enumerate(vertices)}
-    edges = {(ren[v], h): ((ren[u], j), w)
-             for (v, h), ((u, j), w) in edges.items()}
+    edges = G.relabel_edges(edges,ren)
     order = G.crossing_order(edges, beam_width=beam)
-    spec = {'edges': [[v, h, u, j, *w] for (v, h), ((u, j), w) in sorted(edges.items())],
-            'loops': [list(w) for w in loops], 'factor': encode(factor.d),
-            'order': order, 'original_crossings': original,
-            'contracted_crossings': len(order), 'design': design}
-    if store:
-        store.put(task, 'diagram', 0, spec)
-    return spec, task
+    factor = G.Poly(decode(spec['factor']))*factor
+    return dict(spec, edges=[[v, h, u, j, *w] for (v, h), ((u, j), w) in sorted(edges.items())],
+                factor=encode(factor.d), order=order, contracted_crossings=len(order),
+                **G.component_data(edges))
 
 
 def edges_of(spec):
-    return {(v, h): ((u, j), (x, y)) for v, h, u, j, x, y in spec['edges']}
+    edges={(v, h): ((u, j), (x, y)) for v, h, u, j, x, y in spec['edges']}
+    if 'component_roles' in spec:
+        edges=G.ComponentEdges(edges,{(v,h):role for v,h,role in spec['component_roles']})
+    return edges
 
 
 def old_coefficient(record):

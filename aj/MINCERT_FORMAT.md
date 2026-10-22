@@ -12,7 +12,7 @@ Assume separately that Ahat annihilates the actual Jones sequence at every index
 Ahat has order r. If Ahat were not the minimal annihilator of J over Q(q, x), a right factor A_min of order m < r
 would kill J, m would be *admissible* (q -> 1, section 3), and at q = g its specialisation A_g would be a right factor
 of Ahat_g of exact order m that kills J_g (this needs lc and tc of Ahat nonzero at q = g; GK = Garoufalidis-Koutschan,
-AGT 13 (2013), and the docstring of `aj/certify_minimal.py`). The certificate excludes every admissible m by one
+AGT 13 (2013), and `minimality/CORRECTNESS.md`). The certificate excludes every admissible m by one
 record in `orders`. As corrected on 2026-10-08, a complete set has status
 `CONDITIONAL (annihilation unproved; q=g)`. The added metadata fields are
 `order_exclusions_complete`, `annihilation_proved: false`, and `certified_minimal: false`.
