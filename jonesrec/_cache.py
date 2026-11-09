@@ -19,16 +19,19 @@ def digest(value):
 def implementation(stage):
     from ._backend import root
     checkout=root()
-    names=['jonesrec/_worker.py','jonesrec/_algebra.py']
+    names=['jonesrec/_worker.py','jonesrec/_algebra.py','jonesrec/_geometry.py']
     if stage=='UV':
         names+=['twobridge/certify_knot.sage','twobridge/fusion_certification.py',
                 'twobridge/production_geometry.py','twobridge/punctured_fusion.py',
+                'twobridge/peripheral_cutouts.py','twobridge/tangle_words.py',
+                'twobridge/relative_tangle.py','twobridge/marked_pickup.py',
                 'twobridge/le_geometry.py','twobridge/slide_geometry.py']
         names += [str(p.relative_to(checkout)) for p in
                   (checkout/'twobridge/symbolic_fusion_runtime').glob('*.py') if not p.name.startswith('test_')]
     else:
         names+=['twobridge/figure_eight_pipeline.py','twobridge/annihilation_trace.py',
                 'twobridge/newton_trace_intertwiner.py','twobridge/annihilation_inputs.py']
+    names+=['twobridge/q_peripheral.py']
     return {name:hashlib.sha256((checkout/name).read_bytes()).hexdigest() for name in sorted(names)}
 
 
@@ -45,16 +48,23 @@ def matrix_binding(payload):
     binding={'schema':'peripheral-matrices-v1','descriptor':payload['descriptor'],
             'supplied':payload.get('supplied',{}),'receipt_sha256':receipt_hash,
             'independent_j2':payload.get('independent_j2'),'implementation':implementation('UV')}
+    if payload.get('construction')=='section24':
+        binding['construction']='section24'
+        for name in ('twobridge/section24.py','twobridge/projection_genericity.py','twobridge/vertex_perturbation.py'):
+            binding['implementation'][name]=hashlib.sha256((root()/name).read_bytes()).hexdigest()
     if payload.get('rebuild'):binding['rebuild']=True
+    if payload.get('recovery')=='Q':binding['recovery']='Q'
     return binding
 
 
 def operator_binding(payload):
     data=payload['matrices']
-    return {'schema':'peripheral-operator-v1','operator_class':payload.get('operator_class','A'),
+    binding={'schema':'peripheral-operator-v1','operator_class':payload.get('operator_class','A'),
             'knot':payload.get('descriptor',{}).get('name',data.get('geometry',{}).get('knot')),
             'matrices':data.get('artifact_key',digest(data)),
             'implementation':implementation('operator')}
+    if payload.get('recovery')=='Q':binding['recovery']='Q'
+    return binding
 
 
 class ArtifactCache:

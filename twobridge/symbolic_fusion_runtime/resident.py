@@ -13,7 +13,7 @@ from generic import L,F,aa,bb
 import checkpoints as C
 from kernels import next_colors
 from resident_admission import ResidentAdmission
-VERSION='worker-resident-v1.1.0'
+VERSION='worker-resident-v1.2.0'
 
 
 def owner(state,workers):
@@ -93,13 +93,18 @@ def actor(conn,rank,workers,root,pin):
                 result={'states':len(values),'index':indices[key],'rank':rank}
             elif op=='map':
                 directory=Path(command['directory']);kind=command['kind'];bins=[[] for _ in range(workers)]
-                if kind=='event':
+                if kind in ('event','meridian'):
                     import itertools
                     handles={};iterator=iter(frontiers[key].items());count=0
-                    rc=next_colors(colors[key],command['event'],command['reverse'])
+                    rc=(next_colors(colors[key],command['event'],command['reverse'])
+                        if kind=='event' else colors[key])
                     try:
                         while batch:=list(itertools.islice(iterator,int(os.environ.get('RESIDENT_BATCH_ROWS','32')))):
-                            actual,values=G.serial_step(colors[key],dict(batch),command['event'],command['reverse'])
+                            if kind=='event':
+                                actual,values=G.serial_step(colors[key],dict(batch),command['event'],command['reverse'])
+                            else:
+                                from meridian import full_twist
+                                actual,values=full_twist(colors[key],dict(batch),command['position'],command['sign'])
                             if actual!=rc:raise ValueError('streamed boundary mismatch')
                             bins=[[] for _ in range(workers)]
                             for state,value in values.items():bins[owner(state,workers)].append((tuple(tuple(v) for v in state),value))
@@ -137,6 +142,8 @@ def actor(conn,rank,workers,root,pin):
                 values,size=read_peers(Path(command['directory']),rank,workers);read_bytes+=size
                 if command['kind']=='event':
                     rc=pending.pop(key);frontiers[key]=values;colors[key]=rc;indices[key]+=1
+                elif command['kind']=='meridian':
+                    colors[key]=pending.pop(command['source']);frontiers[key]=values;indices[key]=1
                 else:
                     source=command['source'];colors[key]=colors[source];indices[key]=1
                     frontiers[key]=fuse_local(colors[key],values,command['p'],command['n'])
@@ -146,11 +153,18 @@ def actor(conn,rank,workers,root,pin):
                 left,size=read_peers(Path(command['directory']),rank,workers,'L');read_bytes+=size
                 right,size=read_peers(Path(command['directory']),rank,workers,'R');read_bytes+=size
                 p,n=command['p'],command['n'];weights={};rc=colors[command['left']]
-                for state,value in left.items():
-                    if state in right:
-                        ch=block_channel(rc,state,p,n);term=value*right[state]*fused_norm(rc,state,p,n);old=weights.get(ch)
-                        weights[ch]=term if old is None else old+term
-                result={'weights':[(tuple(ch),c) for ch,c in weights.items()],'matched_states':sum(s in right for s in left)}
+                if 'meridian_sign' in command:
+                    from nested_insertions import weights as nested_weights
+                    if rc!=colors[command['right']]:raise ValueError('Left and right frontier colors differ.')
+                    families=nested_weights(rc,left,right,p,n,command['meridian_sign'],fused_norm)
+                    result={'families':{s:[(tuple(ch),c) for ch,c in row.items()] for s,row in families.items()},
+                            'matched_states':sum(s in right for s in left)}
+                else:
+                    for state,value in left.items():
+                        if state in right:
+                            ch=block_channel(rc,state,p,n);term=value*right[state]*fused_norm(rc,state,p,n);old=weights.get(ch)
+                            weights[ch]=term if old is None else old+term
+                    result={'weights':[(tuple(ch),c) for ch,c in weights.items()],'matched_states':sum(s in right for s in left)}
             elif op=='checkpoint':
                 storage_key=key+'@'+str(indices[key])
                 h=store.save(storage_key,{'colors':[list(c) for c in colors[key]],'states':frontiers[key],
@@ -328,6 +342,60 @@ class Resident:
                 ch=L(*ch)
                 old=weights.get(ch);weights[ch]=value if old is None else old+value
         return {ch:c for ch,c in weights.items() if c}
+    def evaluate_nested(self,spec):
+        """One left/right contraction and one join for both peripheral inputs."""
+        p,n=spec['p'],spec['n']
+        left=self.contract('joint-left',spec['prefix'],False,{})
+        lf=self.fuse(left,p,n)
+        right=self.contract('joint-right',list(reversed(spec['right'])),True,{})
+        rf=self.fuse(right,p,n)
+        directory=self.directory()
+        self.all(op='map',key=lf,directory=str(directory),kind='join',tag='L')
+        self.all(op='map',key=rf,directory=str(directory),kind='join',tag='R')
+        reports=self.all(op='weights',directory=str(directory),left=lf,right=rf,
+                         p=p,n=n,meridian_sign=spec['sign'])
+        shutil.rmtree(directory);families={'U':{},'V':{}}
+        for report in reports:
+            for side,rows in report['families'].items():
+                for ch,value in rows:
+                    ch=L(*ch);old=families[side].get(ch)
+                    families[side][ch]=value if old is None else old+value
+        self.events.append({'phase':'joint_insertions','common_left_evaluations':1,
+                            'common_right_evaluations':1,'separate_V_left_evaluations':0,
+                            'insertion_recouplings':0})
+        return {s:{ch:c for ch,c in row.items() if c} for s,row in families.items()}
+    def evaluate_separate_insertions(self,spec):
+        """Recouple the meridian at the existing cut, without a joint tree."""
+        p,n=spec['p'],spec['n']
+        left=self.contract('algebraic-left',spec['prefix'],False,{})
+        twisted='algebraic-V-left'
+        if (self.root/(twisted+'.manifest.json')).exists():
+            self.restore(twisted)
+        else:
+            directory=self.directory()
+            self.all(op='map',key=left,directory=str(directory),kind='meridian',
+                     position=spec['position'],sign=spec['sign'])
+            reports=self.all(op='reduce',key=twisted,source=left,directory=str(directory),kind='meridian')
+            shutil.rmtree(directory);self.phases[twisted]={'index':1}
+            self.peak_states=max(self.peak_states,sum(r['states'] for r in reports))
+            self.checkpoint(twisted,True)
+        lefts={'U':self.fuse(left,p,n),'V':self.fuse(twisted,p,n)}
+        right=self.contract('algebraic-right',list(reversed(spec['right'])),True,{})
+        rf=self.fuse(right,p,n);families={}
+        for side,lf in lefts.items():
+            directory=self.directory()
+            self.all(op='map',key=lf,directory=str(directory),kind='join',tag='L')
+            self.all(op='map',key=rf,directory=str(directory),kind='join',tag='R')
+            reports=self.all(op='weights',directory=str(directory),left=lf,right=rf,p=p,n=n)
+            shutil.rmtree(directory);weights={}
+            for report in reports:
+                for ch,value in report['weights']:
+                    ch=L(*ch);weights[ch]=weights.get(ch,F(0))+value
+            families[side]={ch:c for ch,c in weights.items() if c}
+        self.events.append({'phase':'separate_tree_insertions','common_left_evaluations':1,
+                            'common_right_evaluations':1,'meridian_method':'recoupling',
+                            'single_tree_insertions':False})
+        return families
     def restore(self,key):
         manifest=json.loads((self.root/(key+'.manifest.json')).read_text())
         sha=manifest.pop('sha256')

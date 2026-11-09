@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jonesrec"
-version = "0.1.0"
+version = "0.2.0"
 description = "Notebook interface to JonesRec's exact knot and operator certifiers"
 requires-python = ">=3.10"
 

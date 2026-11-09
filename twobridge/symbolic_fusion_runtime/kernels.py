@@ -193,36 +193,44 @@ class EventPool:
         self.events.append({'input_states':len(values),'output_states':len(out),'topology_seconds':topology,'total_seconds':time.perf_counter()-start,'parallel':parallel,'mode':self.mode})
         return next_colors(colors,event,reverse),out
 
-def _recouple_task(payload):
+def _recouple_task(payload, observer=None):
     index,prefix,suffix,encoded,colors,p,n=payload
     prefix=tuple(L(*v) for v in prefix);suffix=tuple(L(*v) for v in suffix);colors=tuple(L(*v) for v in colors)
     group={tuple(L(*v) for v in s):decode_fraction(c) for s,c in encoded}
     layout=TI.BlockLayout(colors,p,n);peak=len(group)
+    if observer is not None:
+        observer({"kind":"block", "colors":colors, "position":p, "length":n, "block":layout.block})
     for stage in range(n-1):
         new={}
         for local,value in group.items():
             u,prev,old,following,terminal=layout.parameters(prefix,local,suffix,stage)
             for e in G.intersect(prev,following,u,terminal):
                 c=G.recouple(u,prev,old,following,terminal,e)
+                if observer is not None:
+                    observer({"kind":"recoupling", "stage":stage,
+                              "source":layout.join(prefix,local,suffix),
+                              "target":layout.join(prefix,TI.replace(local,stage,e),suffix),
+                              "arguments":(u,prev,old,following,terminal,e),
+                              "coefficient":c, "input":value, "contribution":value*c})
                 if c:
                     target=TI.replace(local,stage,e);new[target]=new.get(target,F(0))+value*c
         group={s:c for s,c in new.items() if c};peak=max(peak,len(group))
     return index,[[[list(v) for v in layout.join(prefix,s,suffix)],encode_fraction(c)] for s,c in group.items()],peak
 
-def fuse_groups(self,colors,entries,p,n,start=0):
-    """Stream independent recoupling groups through the same global pool."""
-    if self.transport=='native':
+def fuse_groups(self,colors,entries,p,n,start=0,observer=None):
+    """Stream recoupling groups; observer enables exact serial contribution tracing."""
+    if self.transport=='native' and observer is None:
         from native_transport import fuse_groups as native_fuse
         yield from native_fuse(self,colors,entries,p,n,start);return
     def tasks():
         for index in range(start,len(entries)):
             (prefix,suffix),group=entries[index]
             yield (index,[list(v) for v in prefix],[list(v) for v in suffix],[[[list(v) for v in s],encode_fraction(c)] for s,c in group.items()],[list(v) for v in colors],p,n)
-    parallel=self.workers>1 and sum(len(g) for _,g in entries[start:])>=self.threshold and memory_snapshot()['available_bytes']>2*self.reserve
+    parallel=observer is None and self.workers>1 and sum(len(g) for _,g in entries[start:])>=self.threshold and memory_snapshot()['available_bytes']>2*self.reserve
     if parallel:
         if self.pool is None:self.pool=ProcessPoolExecutor(self.workers,mp_context=multiprocessing.get_context('spawn'))
         answers=self.cached_map(_recouple_task,tasks())
-    else:answers=map(_recouple_task,tasks())
+    else:answers=(_recouple_task(payload, observer=observer) for payload in tasks())
     for index,rows,peak in answers:
         yield index,{tuple(L(*v) for v in s):decode_fraction(c) for s,c in rows},peak
 EventPool.fuse_groups=fuse_groups

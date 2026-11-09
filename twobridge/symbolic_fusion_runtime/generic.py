@@ -121,15 +121,20 @@ def twist(a,b,c,s=1):
  exponent=L(*q[3:])//2;out=sign((a+b-c)//2)*power(exponent)
  return out if s==1 else 1/out
 @lru_cache(None)
+def exchange_terms(x,a,b,y,i,j,s):
+ return tuple((e,recouple(x,a,i,b,y,e),twist(a,b,e,s),recouple(b,a,e,y,x,j))
+              for e in intersect(a,b,x,y))
+
+@lru_cache(None)
 def exchange(x,a,b,y,s):
  out={}
  for i in intersect(x,a,b,y):
   for j in intersect(x,b,a,y):
-   value=sum(recouple(x,a,i,b,y,e)*twist(a,b,e,s)*recouple(b,a,e,y,x,j) for e in intersect(a,b,x,y))
+   value=sum(f*r*g for e,f,r,g in exchange_terms(x,a,b,y,i,j,s))
    if value:out[i,j]=value
  return out
 
-def serial_step(colors,values,event,reverse=False):
+def serial_step(colors,values,event,reverse=False,observer=None):
  kind,args=TI.event_layout(colors,event,reverse)
  out={}
  def add(s,c):
@@ -138,25 +143,45 @@ def serial_step(colors,values,event,reverse=False):
   k,s=args;a,b=colors[k-1:k+1]
   for state,value in values.items():
    old,x,y=TI.crossing_context(colors,state,k)
-   if k==1:add(state,value*twist(a,b,old,s));continue
+   if k==1:
+    co=twist(a,b,old,s);add(state,value*co)
+    if observer is not None:observer(state,state,value,[('R',(a,b,old,s),co)])
+    continue
    for (i,j),co in exchange(x,a,b,y,s).items():
     if i==old:add(TI.replace(state,k-2,j),value*co)
+   if observer is not None:
+    for j in intersect(x,b,a,y):
+     for e,f,r,g in exchange_terms(x,a,b,y,old,j,s):
+      observer(state,TI.replace(state,k-2,j),value,[('F',(x,a,old,b,y,e),f),
+          ('R',(a,b,e,s),r),('F',(b,a,e,y,x,j),g)])
  elif kind=='cup':
   p=args[0];one=label(1)
   for state,value in values.items():
-   if p==0:add(TI.cup_head(colors,state,ZERO),value)
+   if p==0:
+    target=TI.cup_head(colors,state,ZERO);add(target,value)
+    if observer is not None:observer(state,target,value,[('identity',(),F(1))])
    else:
     x=TI.previous(colors,state,p)
-    for i in channels(x,one):add(TI.cup_insert(state,p,i,x),value*recouple(one,one,ZERO,x,x,i))
+    for i in channels(x,one):
+     target=TI.cup_insert(state,p,i,x);co=recouple(one,one,ZERO,x,x,i)
+     add(target,value*co)
+     if observer is not None:observer(state,target,value,[('F',(one,one,ZERO,x,x,i),co)])
  elif kind=='cap':
   p=args[0];a=colors[p]
   if a!=colors[p+1]:raise ValueError('cap colors differ')
   for state,value in values.items():
    x,i,y=TI.cap_context(colors,state,p)
    if p==0:
-    if i==ZERO:add(TI.cap_remove(colors,state,p),value*delta(a).value())
+    if i==ZERO:
+     target=TI.cap_remove(colors,state,p);co=delta(a).value();add(target,value*co)
+     if observer is not None:observer(state,target,value,[('Delta',(a,),co)])
+    elif observer is not None:observer(state,None,value,[('cap rejects channel',(i,),F(0))])
    else:
-    if y==x:add(TI.cap_remove(colors,state,p),value*recouple(x,a,i,a,x,ZERO)*delta(a).value())
+    if y==x:
+     target=TI.cap_remove(colors,state,p);f=recouple(x,a,i,a,x,ZERO);d=delta(a).value()
+     add(target,value*f*d)
+     if observer is not None:observer(state,target,value,[('F',(x,a,i,a,x,ZERO),f),('Delta',(a,),d)])
+    elif observer is not None:observer(state,None,value,[('cap requires equal labels',(x,y),F(0))])
  else:raise ValueError(kind)
  colors=TI.next_colors(colors,kind,args[0],label(1))
  return colors,{s:c for s,c in out.items() if c}
@@ -172,4 +197,4 @@ def norm_ratio(colors,state):
 def cache_stats():
  return {name:globals()[name].cache_info()._asdict() for name in ('qi','recouple','twist','exchange')}
 def clear_caches():
- for name in ('exchange','twist','recouple','qi'):globals()[name].cache_clear()
+ for name in ('exchange','exchange_terms','twist','recouple','qi'):globals()[name].cache_clear()

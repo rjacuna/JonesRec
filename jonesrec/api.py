@@ -626,20 +626,44 @@ class Knot:
         op._metadata.update(status='guessed',search=result['info'])
         return op
 
-    def _peripheral(self, *, rebuild=False, workers=1, timeout=None, verbose=False):
-        if self._matrices is None or rebuild:
+    def _peripheral(self, *, rebuild=False, workers=1, timeout=None, verbose=False, recovery='M', construction='default'):
+        if construction not in ('default','section24'):
+            raise ValueError("construction must be 'default' or 'section24'.")
+        if construction=='section24' and (self._receipt or self._supplied.get('peripheral')):
+            raise ValueError('section24 constructs peripheral data from a knot diagram.')
+        if recovery not in ('M','Q'):
+            raise ValueError("recovery must be 'M' or 'Q'.")
+        attribute='_q_matrices' if recovery=='Q' else '_matrices'
+        if construction=='section24':attribute+='_section24'
+        if getattr(self,attribute,None) is None or rebuild:
             from ._cache import ArtifactCache,matrix_binding
             payload=self._payload(rebuild=rebuild,
                 independent_j2=wire_laurent(self.J()(2)),
                 workers=integer(workers,'workers',1))
-            self._matrices=ArtifactCache(self.operator_db).get('UV',matrix_binding(payload))
-            if self._matrices is None:
-                self._matrices=_backend.call('peripheral',payload,timeout=timeout,verbose=verbose)
-        return self._matrices
+            if construction=='section24':payload['construction']=construction
+            if recovery=='Q':payload['recovery']='Q'
+            data=ArtifactCache(self.operator_db).get('UV',matrix_binding(payload))
+            if data is None:
+                data=_backend.call('peripheral',payload,timeout=timeout,verbose=verbose)
+            setattr(self,attribute,data)
+        return getattr(self,attribute)
 
-    def U(self, **options): return matrix(self._peripheral(**options)['source']['U'])
-    def V(self, **options): return matrix(self._peripheral(**options)['source']['V'])
-    def peripheral_matrix(self, **options): return matrix(self._peripheral(**options)['forward_action'],peripheral=True)
+    def U(self, **options):
+        """The peripheral matrix, with basis images in rows for construction='section24'."""
+        value=matrix(self._peripheral(**options)['source']['U'])
+        return value.transpose() if options.get('construction')=='section24' else value
+    def V(self, **options):
+        """The peripheral matrix, with basis images in rows for construction='section24'."""
+        value=matrix(self._peripheral(**options)['source']['V'])
+        return value.transpose() if options.get('construction')=='section24' else value
+    def peripheral_matrix(self, **options):
+        data=self._peripheral(**options)
+        if data.get('recovery')=='Q':
+            from sage.all import matrix as sage_matrix
+            from ._algebra import rings
+            return sage_matrix(rings()[0],[[read_coefficient(c) for c in row]
+                                          for row in data['forward_action']])
+        return matrix(data['forward_action'],peripheral=True)
 
     def plot(self, presentation='standard', *, which='knot', view=None,
              basis=0, context=True, timeout=None, **options):
@@ -721,12 +745,28 @@ class Knot:
         elif which.lower() in ('knot','plat') and style=='grid':style='production'
         return self.plot_diagrams(style=style,basis=basis,context=context,timeout=timeout).panel(which,view=view)
 
-    def peripheral_operator(self, operator_class='A', **options):
-        """Load or derive P_J ('A'/'J') or P_C ('H'/'C') from persisted matrices."""
+    def peripheral_operator(self, operator_class='A', *, recovery='M', **options):
+        """Recover P_J from U,V, or P_C from U.
+
+        construction='section24' selects the shortest side projections of the slides
+        and longitude, simplifies relative to the marked cut, and applies the
+        meridian algebraically. The forward matrix acts on coordinate columns.
+
+        recovery='Q' substitutes directly in U and V/alpha, without an
+        eigenvalue engine, and computes the forward action and its first dependence
+        directly over Q(q,Q), in the basis t^(2j)*gamma^j. The default 'M'
+        retains eigenvalue extension and subsequent coefficient descent.
+        Both return public Q=q^n, E f(n)=f(n+1). Q recovery applies to P_J.
+        """
         selected=kind({'J':'A','P_J':'A','P_C':'H'}.get(str(operator_class).upper(),operator_class))
+        if recovery not in ('M','Q'):
+            raise ValueError("recovery must be 'M' or 'Q'.")
+        if recovery=='Q' and selected!='A':
+            raise ValueError("recovery='Q' applies to the Jones peripheral operator P_J.")
         from ._cache import ArtifactCache,operator_binding
-        data=self._peripheral(**options)
+        data=self._peripheral(recovery=recovery,**options)
         payload=self._payload(matrices=data,operator_class=selected)
+        if recovery=='Q':payload['recovery']='Q'
         cache=ArtifactCache(self.operator_db)
         result=cache.get('P_J' if selected=='A' else 'P_C',operator_binding(payload))
         if result is None:
@@ -734,6 +774,9 @@ class Knot:
         operator=Operator([read_coefficient(c) for c in result['coefficients']],operator_class=selected,knot=self)
         operator._metadata.update(peripheral=True,derivation=result.get('derivation'),
                                   artifact_db=str(self.operator_db),matrix_artifact=data['artifact_key'])
+        if recovery=='Q':
+            operator._metadata.update(recovery='Q',coefficient_field=result['coefficient_field'],
+                                      basis_change=result['basis_change'])
         return operator
 
     def __repr__(self): return f'Knot({self.name!r})'

@@ -32,8 +32,11 @@ class ComponentEdges(dict):
 
 
 def component_data(edges):
-    return ({'component_roles':[[v,h,role] for (v,h),role in sorted(edges.roles.items())]}
+    data = ({'component_roles':[[v,h,role] for (v,h),role in sorted(edges.roles.items())]}
             if isinstance(edges,ComponentEdges) else {})
+    if hasattr(edges, 'strand_coloring'):
+        data['strand_coloring'] = edges.strand_coloring
+    return data
 
 
 def relabel_edges(edges,ren):
@@ -43,7 +46,7 @@ def relabel_edges(edges,ren):
     return out
 
 
-def from_curves(curves, winding=wind, combine=add, inverse=neg, zero=(0,0), *, component_roles=None):
+def from_curves(curves, winding=wind, combine=add, inverse=neg, zero=(0,0), *, component_roles=None, segment_roles=None):
     """Compile with additive windings or caller-supplied nonabelian edge words."""
     xs=[];visits=[[] for c in curves];crossing_points=set()
     segs=[(ci,i,a,b,lay) for ci,c in enumerate(curves) for i,(a,b,lay,_) in enumerate(c.segments())]
@@ -75,15 +78,33 @@ def from_curves(curves, winding=wind, combine=add, inverse=neg, zero=(0,0), *, c
             else:
                 hj=(0,2);hi=(3,1) if det>0 else (1,3)
             visits[ci].append((i,ti,idx,hi,X));visits[cj].append((j,tj,idx,hj,X))
-    edges={};loops=[];roles={}
+    edges={};loops=[];roles={};arc_colors=[];loop_colors=[]
     if component_roles is not None and len(component_roles)!=len(curves):
         raise ValueError('One component role is required per curve.')
+    if segment_roles is not None:
+        if component_roles is None or len(segment_roles)!=len(curves):
+            raise ValueError('Segment colors require component roles and one list per curve.')
+        if any(len(colors)!=len(c.v) or any(not isinstance(r,str) for r in colors)
+               for c,colors in zip(curves,segment_roles)):
+            raise ValueError('One string color role is required per source segment.')
+    def color_runs(ci, start, end):
+        runs=[];n=len(curves[ci].v)
+        while start<end:
+            index=start.numerator//start.denominator
+            stop=min(end,F(index+1));role=segment_roles[ci][index%n]
+            weight=stop-start
+            if runs and runs[-1][1]==role:runs[-1][0]+=weight
+            else:runs.append([weight,role])
+            start=stop
+        return [[str(weight),role] for weight,role in runs]
     for ci,vs in enumerate(visits):
         verts=curves[ci].v;n=len(verts)
         if not vs:
             w=zero
             for i,a in enumerate(verts):w=combine(w,winding(a,verts[(i+1)%n]))
-            loops.append(w);continue
+            loops.append(w)
+            if segment_roles is not None:loop_colors.append(color_runs(ci,F(0),F(n)))
+            continue
         vs.sort()
         for k,(i,ti,v,(hin,hout),X) in enumerate(vs):
             j,tj,u,(gin,gout),Z=vs[(k+1)%len(vs)]
@@ -91,7 +112,9 @@ def from_curves(curves, winding=wind, combine=add, inverse=neg, zero=(0,0), *, c
             if i!=j or tj<ti:
                 while True:
                     path.append(verts[h])
-                    if (h-1)%n==j:break
+                    # If i == j and tj < ti, this is the wraparound arc:
+                    # traverse the entire polygon before returning to j.
+                    # Stopping at j+1 would discard all other edges/windings.
                     if h==j:break
                     h=(h+1)%n
             path.append(Z)
@@ -101,8 +124,16 @@ def from_curves(curves, winding=wind, combine=add, inverse=neg, zero=(0,0), *, c
             assert A not in edges and B not in edges
             edges[A]=(B,w);edges[B]=(A,inverse(w))
             if component_roles is not None:roles[A]=roles[B]=component_roles[ci]
+            if segment_roles is not None:
+                start=F(i)+ti;end=F(j)+tj
+                if end<=start:end+=n
+                runs=color_runs(ci,start,end)
+                arc_colors.extend([[*A,runs],[*B,list(reversed(runs))]])
     assert len(edges)==4*len(xs)
     if component_roles is not None:edges=ComponentEdges(edges,roles)
+    if segment_roles is not None:
+        edges.strand_coloring={'schema':'strand-colors-v1','arcs':sorted(arc_colors),
+                               'loops':loop_colors}
     return edges,loops
 
 def canonical(edges):

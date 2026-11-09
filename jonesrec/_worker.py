@@ -36,10 +36,16 @@ def jones(p):
     elif meta.get('word'):
         word,strands,route=meta['word'],meta['strands'],meta['route']
     elif d['type']=='name':
-        from pipeline import parse_spec
-        link,_=parse_spec(d['specification'])
-        if len(link.link_components)!=1: raise ValueError('The supplied diagram is a link, not a knot.')
-        word=list(map(int,link.braid_word()));strands=max(map(abs,word),default=0)+1;route='markov'
+        # The small-knot braids fix the same handedness as the Jones database.
+        from annihilation_inputs import SMALL
+        if d['name'] in SMALL:
+            word = SMALL[d['name']][1]
+        else:
+            from pipeline import parse_spec
+            link,_=parse_spec(d['specification'])
+            if len(link.link_components)!=1: raise ValueError('The supplied diagram is a link, not a knot.')
+            word=list(map(int,link.braid_word()))
+        strands=max(map(abs,word),default=0)+1;route='markov'
     else:
         raise MissingDataError('Supply a diagram or more independent Jones values to evaluate this index.')
     if route not in ('markov','plat'):
@@ -292,8 +298,8 @@ def _source(p, e):
     receipt=None
     if p.get('receipt'):
         receipt=json.loads(Path(p['receipt']).read_text())
-    elif not supplied and p['descriptor']['type']=='name' and not p.get('rebuild'):
-        from minimality.inputs import DEFAULTS
+    elif not supplied and p['descriptor']['type']=='name' and not p.get('rebuild') and p.get('construction')!='section24':
+        from jonesrec._receipts import DEFAULTS
         name=p['descriptor']['name']
         if name in DEFAULTS: receipt=json.loads((ROOT/'aj/data'/DEFAULTS[name]).read_text())
     if receipt is not None:
@@ -314,7 +320,7 @@ def _source(p, e):
         else:
             from fusion_certification import construct
             source=construct(p['descriptor']['name'],Path(p['workspace'])/'fusion',geo,
-                             workers=p.get('workers',1))
+                             workers=p.get('workers',1),construction=p.get('construction','default'))
     # Parse all caller/file expressions using the restricted reader before
     # passing canonical strings to the legacy ring constructors.
     source=dict(source)
@@ -328,6 +334,16 @@ def _source(p, e):
 
 def _compute_peripheral(p):
     from jonesrec._algebra import matrix
+    if p.get('recovery')=='Q':
+        from jonesrec._geometry import geometry
+        from q_peripheral import forward_action,calibrate
+        source,geo,honest,hand=_source(p,{'geometry':geometry})
+        mirror,calibration=calibrate(source['U'],honest,geo,hand)
+        forward=forward_action(source,mirror=mirror)
+        return {'source':source,'geometry':geo,'calibration':dict(calibration,mirror=mirror),
+                'forward_action':[[str(c) for c in row] for row in forward.rows()],
+                'coefficient_field':'Q(q,Q)','basis_change':'gamma^j -> t^(2j) gamma^j',
+                'recovery':'Q'}
     e=engine()
     source,geo,honest,hand=_source(p,e)
     from parallel_backend import parallel
@@ -339,8 +355,8 @@ def _compute_peripheral(p):
     # solving the same symbolic cyclic system again. Uncertified DB guesses
     # are never used here.
     receipt=p.get('receipt')
-    if receipt is None and p['descriptor']['type']=='name' and not p.get('rebuild'):
-        from minimality.inputs import DEFAULTS
+    if receipt is None and p['descriptor']['type']=='name' and not p.get('rebuild') and p.get('construction')!='section24':
+        from jonesrec._receipts import DEFAULTS
         name=p['descriptor']['name']
         if name in DEFAULTS:receipt=ROOT/'aj/data'/DEFAULTS[name]
     if receipt:
@@ -374,6 +390,18 @@ def peripheral(p):
 
 
 def _compute_peripheral_operator(p):
+    if p.get('recovery')=='Q':
+        from sage.all import matrix as sage_matrix
+        from jonesrec._algebra import rings,read_coefficient
+        from q_peripheral import cyclic_relation
+        data=p['matrices']
+        action=sage_matrix(rings()[0],[[read_coefficient(c) for c in row]
+                                      for row in data['forward_action']])
+        coefficients,_=cyclic_relation(action)
+        return {'coefficients':list(map(str,coefficients)),
+                'derivation':'direct Q recovery from U,V and exact empty-skein dependence',
+                'recovery':'Q','coefficient_field':'Q(q,Q)',
+                'basis_change':data['basis_change']}
     from jonesrec._algebra import matrix,rings
     from figure_eight_pipeline import cyclic_relation
     from quantum_longitude import FM,tm,M

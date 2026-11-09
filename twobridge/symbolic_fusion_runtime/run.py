@@ -8,6 +8,7 @@ import tuple_indices as TI
 from generic import L,label,aa,bb,F,A,Rat,theta,delta
 import checkpoints as CP
 from descent import descend
+from gamma_insertions import moments as gamma_moments
 from resources import source_pin,memory_snapshot,pressure
 from kernels import EventPool
 from quantum_longitude import K,t,x,Y,SlideReducer
@@ -16,6 +17,8 @@ PEAK=0
 REUSE_PLAN={}
 BACKEND='central'
 RESIDENT=None
+NESTED_SPEC=None
+INSERTION_METHOD='ordinary'
 
 def emit(**kw):
     print(json.dumps(dict(kw,elapsed=time.monotonic()-START,**memory_snapshot())),flush=True)
@@ -209,12 +212,16 @@ def compute_central(side,d):
  if not (cached_weights and cached_weights['complete']):del left,right,items
  emit(side=side,phase='cache_metrics',caches=G.cache_stats())
  save_result(side+'_weights.json',[[list(ch),str(c)] for ch,c in sorted(weights.items())]);emit(side=side,phase='weights_complete',channels=len(weights))
+ pending=[j for j in range(d['maximum_power']+1)
+          if not (OUT/(side+f'_moment_{j}.json.receipt.json')).exists()]
+ insertions=iter(gamma_moments(weights,pending))
  columns=[]
  for j in range(d['maximum_power']+1):
   path=OUT/(side+f'_moment_{j}.json')
   if path.with_name(path.name+'.receipt.json').exists():raw={tuple(row[:4]):row[4] for row in RESULTS.load(side+f'_moment_{j}.json',validate=validate_polynomial)}
   else:
-   moment=sum(c*(-G.power(ch+ch+2)-1/G.power(ch+ch+2))**j for ch,c in weights.items())
+   power,moment=next(insertions)
+   if power!=j:raise RuntimeError('gamma insertion order mismatch')
    raw=descend(moment)
    if d.get('mirror_A'):raw={(-a,b,bp,dg):c for (a,b,bp,dg),c in raw.items()}
    save_result(side+f'_moment_{j}.json',[[*m,c] for m,c in sorted(raw.items())])
@@ -227,7 +234,49 @@ def compute(side,d):
     global RESIDENT,PEAK
     columns=OUT/(side+'_columns.json.receipt.json')
     weights=STORE._head(side+'-weights')
-    if BACKEND=='resident' and not columns.exists() and not weights.exists():
+    if NESTED_SPEC is not None and side in ('U','V') and not columns.exists() and not weights.exists():
+        if BACKEND=='resident':
+            from resident import Resident
+            if RESIDENT is None:
+                RESIDENT=Resident(RUN_ROOT/'resident',STORE.pin,POOL.workers,
+                                  reserve=RESERVE,interval=INTERVAL)
+                for rank in range(POOL.workers):
+                    freeze_sources(STORE.pin,RESIDENT.root/'actors'/str(rank)/'source')
+            families=(RESIDENT.evaluate_nested(NESTED_SPEC) if INSERTION_METHOD=='joint'
+                      else RESIDENT.evaluate_separate_insertions(NESTED_SPEC))
+            PEAK=max(PEAK,RESIDENT.peak_states)
+            RESIDENT.all(op='drop',prefix='joint-')
+            RESIDENT.all(op='drop',prefix='algebraic-')
+        else:
+            from nested_insertions import weights as nested_weights
+            p,n=NESTED_SPEC['p'],NESTED_SPEC['n']
+            colors,left=contract('joint',NESTED_SPEC['prefix'],'left')
+            if INSERTION_METHOD=='separate':
+                from meridian import full_twist
+                _,twisted=full_twist(colors,left,NESTED_SPEC['position'],NESTED_SPEC['sign'])
+                twisted=fuse('algebraic-V',colors,twisted,p,n,'left')
+            left=fuse('joint',colors,left,p,n,'left')
+            rc,right=contract('joint',list(reversed(NESTED_SPEC['right'])),'right',True)
+            if colors!=rc:raise ValueError('Left and right frontier colors differ.')
+            right=fuse('joint',rc,right,p,n,'right')
+            if INSERTION_METHOD=='joint':
+                families=nested_weights(colors,left,right,p,n,NESTED_SPEC['sign'],fused_norm)
+            else:
+                families={}
+                for member,frontier in (('U',left),('V',twisted)):
+                    row={}
+                    for state,value in frontier.items():
+                        if state in right:
+                            ch=block_channel(colors,state,p,n)
+                            row[ch]=row.get(ch,F(0))+value*right[state]*fused_norm(colors,state,p,n)
+                    families[member]={ch:c for ch,c in row.items() if c}
+                del twisted
+            del left,right
+        for member,values in families.items():
+            STORE.save(member+'-weights',{'weights':values,'index':1,'complete':True})
+        emit(phase=INSERTION_METHOD+'_insertions',common_left_evaluations=1,common_right_evaluations=1,
+             separate_V_left_evaluations=0,meridian_method='diagonal' if INSERTION_METHOD=='joint' else 'recoupling')
+    elif BACKEND=='resident' and not columns.exists() and not weights.exists():
         from resident import Resident
         if RESIDENT is None:
             RESIDENT=Resident(RUN_ROOT/'resident',STORE.pin,POOL.workers,
@@ -253,19 +302,59 @@ def freeze_sources(pin,directory):
     if target.exists() and json.loads(target.read_text())!=pin:raise ValueError('source archive conflict')
     if not target.exists():CP.atomic(target,CP.canonical(pin))
 
-def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=480,reserve=2*2**30,ceiling=None,half_first=False,legacy=None,partition='destination',half_workers=1,task_cache=True,transport='structural',parallel_stage='all',reuse_prefixes=False,through='V',backend='resident'):
-    global START,STORE,OUT,RESULTS,POOL,RESERVE,CEILING,INTERVAL,HALF_FIRST,design,PEAK,HALF_WORKERS,RUN_ROOT,REUSE_PLAN,BACKEND,RESIDENT
+def compute_slide_families(design):
+    """Evaluate each base closure once, then insert every gamma power.
+
+    compute retains the fused channel weights independently of the moment
+    outputs, so a restart or a missing moment never needs another contraction.
+    Catalogs containing only saved slides remain supported.
+    """
+    started=time.monotonic();count=2*design['rank']-2
+    if 'saved_slides' in design:
+        slides={}
+        for side in ('left','right'):
+            rows=design['saved_slides'][side];validate_columns(rows)
+            if len(rows)<count:raise ValueError('not enough saved slide powers')
+            slides[side]=decode_columns(rows)
+        method='saved-polynomials'
+    else:
+        for side in ('left','right'):
+            if design['designs'][side]['maximum_power']<count-1:
+                raise ValueError('not enough base-closure gamma powers')
+        slides={side:compute(side,design['designs'][side]) for side in ('left','right')}
+        method='base-closure-channel-weights'
+    info={'method':method,'base_closures':['left','right'],
+          'powers_per_closure':count,'seconds':time.monotonic()-started}
+    emit(phase='slides_complete',**info)
+    return slides,info
+
+def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=480,reserve=2*2**30,ceiling=None,half_first=False,legacy=None,partition='destination',half_workers=1,task_cache=True,transport='structural',parallel_stage='all',reuse_prefixes=None,through='V',backend='resident',algebraic_insertions=False):
+    global START,STORE,OUT,RESULTS,POOL,RESERVE,CEILING,INTERVAL,HALF_FIRST,design,PEAK,HALF_WORKERS,RUN_ROOT,REUSE_PLAN,BACKEND,RESIDENT,NESTED_SPEC,INSERTION_METHOD
     if backend not in ('resident','central'):raise ValueError('unknown fusion backend')
     if workers<1 or interval<0:raise ValueError('invalid worker/checkpoint setting')
     BACKEND=backend;RESIDENT=None
     START=time.monotonic();PEAK=0;RUN_ROOT=Path(out);HALF_WORKERS=half_workers;CP.STOP=False;CP.REQUEST=False
     design_path=Path(design_path).resolve();design=json.loads(design_path.read_text())
+    from nested_insertions import specification
+    if algebraic_insertions not in (False,True,'separate','joint'):
+        raise ValueError('Unknown algebraic insertion method.')
+    INSERTION_METHOD=('joint' if algebraic_insertions is True else algebraic_insertions or 'ordinary')
+    NESTED_SPEC=(specification(design,require_nested=INSERTION_METHOD=='joint')
+                 if INSERTION_METHOD!='ordinary' else None)
+    if INSERTION_METHOD!='ordinary' and NESTED_SPEC is None:
+        raise ValueError("Algebraic meridian insertion requires a compatible shared cut.")
+    if 'transported_meridian' in design:
+        if NESTED_SPEC is None:raise ValueError('Longitude-only design requires algebraic meridian insertion.')
+        reuse_prefixes=False  # Both slopes already share the same two contractions.
     from prefixes import plan
+    if reuse_prefixes is None:reuse_prefixes='cutouts' in design
     if reuse_prefixes and half_workers>1:raise ValueError('prefix reuse requires the single coordinator half schedule')
     REUSE_PLAN=plan(design) if reuse_prefixes else {}
     OUT=Path(out)/'results'
     pin=source_pin(__file__,[HERE,ROOT/'twobridge',ROOT/'deployment/aws_sage'],[design_path])
-    pin['execution']={'backend':backend,'resident_workers':workers if backend=='resident' else None}
+    pin['execution']={'backend':backend,'resident_workers':workers if backend=='resident' else None,
+                      'single_tree_insertions':NESTED_SPEC is not None and INSERTION_METHOD=='joint',
+                      'insertion_method':INSERTION_METHOD if NESTED_SPEC is not None else 'ordinary'}
     STORE=CP.Store(Path(out)/'checkpoints',pin);RESULTS=CP.Results(OUT,STORE.identity)
     POOL=EventPool(max(workers,half_workers),threshold,mode,reserve,partition,CP.Results(Path(out)/'tasks',STORE.identity) if task_cache else None,transport,parallel_stage);RESERVE=reserve;CEILING=ceiling;INTERVAL=interval;HALF_FIRST=half_first
     try:
@@ -278,13 +367,9 @@ def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=48
             for head in sorted((Path(legacy)/'checkpoints').glob('*.head.json')):
                 key=head.name[:-10]
                 if not STORE._head(key).exists():import_phase(legacy,key,STORE)
-        # Slides are prerequisites of U publication. Frozen slide inputs carry
-        # the same hash pin as geometry and their exact polynomials are validated.
-        if 'saved_slides' in design:
-            for side in ('left','right'):
-                validate_columns(design['saved_slides'][side])
-            slides={side:decode_columns(design['saved_slides'][side]) for side in ('left','right')}
-        else:slides={side:compute(side,design['designs'][side]) for side in ('left','right')}
+        # Each slide family uses its base closure's weights for every gamma
+        # power; slides remain prerequisites of U publication.
+        slides,slide_evaluation=compute_slide_families(design)
         def yp(p):return Y(sum(c*K(t)**a*K(x)**(b+bp)*Y.gen()**d for (a,b,bp,d),c in p.items()))
         rank=design['rank'];reducer=SlideReducer(rank,{rank+j:yp(slides['right'][j])-yp(slides['left'][j]) for j in range(2*rank-2)})
         matrices={};publication=[]
@@ -295,7 +380,8 @@ def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=48
             save_result(side+'_matrix.json',[[str(c) for c in row] for row in result.rows()]);matrices[side]=result;publication.append(side)
             emit(side=side,phase='matrix_saved')
             if through=='U':return matrices,{'through':'U','publication_order':publication}
-        receipt={'complete':True,'current_attempt_seconds':time.monotonic()-START,'publication_order':publication,'peak_fusion_states':PEAK,**memory_snapshot(),'source_pin':pin,'execution':{'backend':backend,'workers':workers,'half_workers':half_workers,'mode':mode,'transport':transport,'parallel_stage':parallel_stage,'task_cache':task_cache,'reuse_prefixes':reuse_prefixes,'threshold':threshold},'prefix_plan':REUSE_PLAN,'resumed_phases':STORE.resumed,'events':POOL.events+(RESIDENT.events if RESIDENT else []),'AWS_used':False,'annihilation_test_started':False}
+        receipt={'complete':True,'current_attempt_seconds':time.monotonic()-START,'publication_order':publication,'peak_fusion_states':PEAK,**memory_snapshot(),'source_pin':pin,'execution':{'backend':backend,'workers':workers,'half_workers':half_workers,'mode':mode,'transport':transport,'parallel_stage':parallel_stage,'task_cache':task_cache,'reuse_prefixes':reuse_prefixes,'threshold':threshold,'single_tree_insertions':NESTED_SPEC is not None and INSERTION_METHOD=='joint','insertion_method':INSERTION_METHOD if NESTED_SPEC is not None else 'ordinary'},'prefix_plan':REUSE_PLAN,'resumed_phases':STORE.resumed,'events':POOL.events+(RESIDENT.events if RESIDENT else []),'AWS_used':False,'annihilation_test_started':False}
+        receipt['slide_evaluation']=slide_evaluation
         save_result('result.json',receipt);emit(status='complete')
         return matrices,receipt
     finally:
@@ -309,7 +395,7 @@ def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=48
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--design',required=True);p.add_argument('--out',required=True)
     p.add_argument('--backend',choices=('resident','central'),default='resident')
-    p.add_argument('--reuse-prefixes',action='store_true')
+    p.add_argument('--reuse-prefixes',action='store_true',default=None)
     p.add_argument('--parallel-stage',choices=['all','fuse','crossing'],default='all')
     p.add_argument('--transport',choices=['structural','native'],default='structural')
     p.add_argument('--no-task-cache',action='store_true')

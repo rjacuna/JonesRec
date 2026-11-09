@@ -545,3 +545,41 @@ it runs the production Morse compiler on the peripheral polygon. It does
 not evaluate U/V or run enhancement.
 
 The basis insertion is denoted by γ (copies γ₁, γ₂, …); x, y, z remain the spatial coordinates. Historical internal algebra names and stored field names are unchanged.
+
+### Construct the peripheral matrices as in AJ §2.4
+
+```python
+from jonesrec import Knot
+K = Knot('5_2')
+options = dict(construction='section24', workers=1)
+U, V = K.U(**options), K.V(**options)
+forward = K.peripheral_matrix(**options)
+P = K.peripheral_operator('J', **options)
+```
+
+In this option row `j` of the public matrices `U,V` gives the coefficients of the
+image of the `j`-th basis skein, as in the paper. The forward matrix still
+acts on coordinate **columns**, with the coefficient shift applied first.
+The default construction and its matrix layout remain available. Section
+2.4 builds from geometry, with its own cache key. Calling it on a named
+knot does not substitute a stored reference recurrence for the calculation.
+
+The search fixes the box embedding, the vertical Morse sweep and the disk
+of γ at height 1/2. It starts from the rotated side view (tangent 1/4).
+For each slide and the longitude independently it finds the minimum initial
+number of letters over horizontal viewing directions for that sweep.
+The number of extrema is fixed. The engine counts changes of projected
+edge crossings and cut-point order with exact rational arithmetic, then
+compiles a regular view attaining the lower bound with a consecutive block
+of physical disk piercings. For the longitude the disk certificate identifies puncture 0 and the adjacent
+closing edge of its parallel at the selected cut. If it cannot certify a compatible representative
+at the lower bound it reports failure. The minimum refers to the initial
+word in this search, before simplification.
+
+Relative moves fix the ordered endpoints and strand colors at the one marked
+cut. Their recorded framing shifts
+are included in evaluation. Both slide families use algebraic γ insertion.
+The two longitude slopes share a right accumulator, and the extra meridian
+acts by recoupling the left accumulator and applying the full-twist scalars.
+Each run's `design.json` under `workspace/fusion/runs/` records the chosen
+directions, initial diagrams, block certificates and relative moves.

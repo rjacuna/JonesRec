@@ -6,7 +6,7 @@ the supplied projection, not merely the existence of a nearby generic one.
 from fractions import Fraction as F
 
 
-def compile_generic_events(points):
+def compile_generic_events(points, punctures=None):
     """Return (segments, sorted events, certificate) for closed 3D polygons.
 
     Fixed punctures are included in every pair test. Only the common endpoint
@@ -20,8 +20,8 @@ def compile_generic_events(points):
     low, high = min(heights)-1, max(heights)+1
     segments = {(ci, i): (p[i], p[(i+1) % len(p)])
                 for ci, p in enumerate(points) for i in range(len(p))}
-    segments[-1, 0] = ((F(1), F(1), low), (F(1), F(1), high))
-    segments[-2, 0] = ((F(5), F(1), low), (F(5), F(1), high))
+    for index, (x, y) in enumerate(punctures or ((1, 1), (5, 1)), 1):
+        segments[-index, 0] = ((F(x), F(y), low), (F(x), F(y), high))
     lines = {}
     for edge, (a, b) in segments.items():
         if a[2] == b[2]:
