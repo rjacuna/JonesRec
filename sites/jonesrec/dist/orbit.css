@@ -1,0 +1,45 @@
+.jr-orbit-plot {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.jr-orbit-plot:active {
+  cursor: grabbing;
+}
+.jr-orbit-plot.jr-orbit-armed {
+  touch-action: none;
+}
+.jr-orbit-canvas {
+  pointer-events: none;
+  visibility: hidden;
+}
+.jr-orbit-rendered .jr-orbit-canvas {
+  visibility: visible;
+}
+.jr-orbit-rendered img.knotart {
+  visibility: hidden;
+}
+.jr-orbit-controls {
+  position: absolute;
+  z-index: 2;
+  right: 13px;
+  top: 12px;
+  display: flex;
+  gap: 3px;
+}
+.jr-orbit-controls button {
+  font: 550 12px/1.4 var(--sans, system-ui);
+  color: #3e527f;
+  background: #ffffffde;
+  padding: 4px 8px;
+  border: 1px solid #bcc9e4;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.jr-orbit-controls button[aria-pressed='true'] {
+  background: #385bc0;
+  border-color: #385bc0;
+  color: white;
+}
+.jr-orbit-controls button[hidden] {
+  display: none;
+}

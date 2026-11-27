@@ -1,0 +1,350 @@
+<!doctype html><html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;color:#24313c;font:14px system-ui,sans-serif;background:white}
+main{height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:56% 44%}
+section{border:1px solid #d3dae0;padding:12px;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}
+section:first-child{grid-row:span 2}h3{margin:0;font-size:16px}iframe,svg{width:100%;flex:1;min-height:0;border:0}
+nav{display:flex;gap:6px;align-items:center}input{flex:1;min-width:25px}.word{overflow:auto;line-height:2}.word button{display:inline-flex;align-items:center;border:0;padding:3px 1px}.letter{width:42px;height:36px;flex:none}.colors{display:inline-flex;vertical-align:middle;flex-direction:column;font:italic 14px Georgia,serif}.colors span{border:1px solid #45515b;line-height:1.1;padding:2px 3px;text-align:center}.colors span+span{border-top:0}
+button{font:18px Georgia,serif;padding:2px 5px;background:white;border:1px solid #d3dae0;cursor:pointer}
+.cut-colors{display:inline-flex;gap:2px;margin-left:5px}.cut-colors span{padding:1px 4px;border:1px solid #ced4db}.cut-colors .pierces{color:#563482;background:#efe8ff;border-color:#6543a3}button[aria-current=true]{background:#fff2e8;border-right:3px solid #b64127}small{color:#44535c}
+@media(max-width:560px){main{grid-template-columns:1fr;grid-template-rows:34% 36% 30%}section:first-child{grid-row:auto}section{padding:6px}}
+</style><main><section><h3>Left slide in Lê’s box</h3><iframe id="box" title="Orbitable slide closure"></iframe></section>
+<section><h3>Projection from the current view</h3><svg viewBox="0 0 640 280"><g id="drawing"></g><path id="cut" stroke="#ae452d" stroke-dasharray="5 3"/><g id="piercings"></g></svg>
+<nav><label for="angle">Sweep angle</label><input id="angle" type="range" min="-75" max="75" step="0.1" value="0"><output id="degrees">Auto</output><button id="auto">Auto</button></nav>
+<nav><label for="step">Position</label><button id="prev" aria-label="Previous letter">‹</button><input id="step" type="range" min="0" max="1000" value="500"><button id="next" aria-label="Next letter">›</button><output id="count"></output></nav></section>
+<section><h3>Colored Morse word</h3>
+<div id="insertion" aria-live="polite"></div><div class="word"></div><small>Read left to right. The two puncture strands have color <i>a</i>. The closure and each inserted loop have color 1.</small></section></main>
+<script>
+const record={"schema": "jonesrec.slide-view.v1", "knot": "3_1", "options": {"fixed": "left", "show_knot": false, "show_strands": true, "show_gamma": false, "gamma_width": 4.2, "gamma_height": 0.3, "a1_width": 0.1, "a1_depth": 0.1, "colors": {"left": "#d6ac18", "right": "#903a79", "connector": "#d4ac67", "strings": "#8e7352", "ribbon": "#d4ac67", "knot": "#008981", "u": "#2676e2", "gamma": "#d55e00"}}, "curves": [[["3", "874897741/649000000", "199999/200000"], ["80699673/16000000", "799997/500000", "199999/200000"], ["2799987/500000", "1", "199999/200000"], ["5099979/1000000", "4100059/10000000", "199999/200000"], ["46699827/9800000", "1/100000", "199999/200000"], ["4699983/1000000", "1/100000", "4599979/5000000"], ["99099759/25000000", "1/100000", "1/200000"], ["3899991/1000000", "200023/2500000", "1/200000"], ["59100159/25000000", "199999/100000", "1/200000"], ["2300007/1000000", "199999/100000", "400021/5000000"], ["39100359/25000000", "199999/100000", "199999/200000"], ["300003/200000", "4799977/2500000", "199999/200000"], ["1100019/1000000", "14099959/10000000", "199999/200000"], ["75003/125000", "1", "199999/200000"], ["16700313/16000000", "150001/250000", "199999/200000"], ["3", "535100959/631000000", "199999/200000"], ["3000001/1000000", "1.0480455082206197", "0.899995"], ["1500001/500000", "1.1480455082206198", "0.899995"]]], "insertion_disk": [["0.8999999999999999", "0.85", "1/2"], ["5.1", "0.85", "1/2"], ["5.1", "1.15", "1/2"], ["0.8999999999999999", "1.15", "1/2"]]}, opts=record.options, drawing=document.querySelector('#drawing');
+const slider=document.querySelector('#step'), word=document.querySelector('.word'), cut=document.querySelector('#cut');
+const number=v=>{const [n,d=1]=String(v).split('/');return Number(n)/Number(d)};
+const curves=record.curves.map(path=>path.map(p=>p.map(number)));
+let levels=[], slope=0, frame=0, cameraState;
+function svg(tag,attrs,text){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+ if(text)el.textContent=text;drawing.append(el);return el;
+}
+const angle=document.querySelector('#angle'), degrees=document.querySelector('#degrees'), count=document.querySelector('#count');
+const prev=document.querySelector('#prev'), next=document.querySelector('#next');
+let manual=false, heights=[], passed=0;
+let inspectCut;
+function position(h){
+ const lo=-levels[0], hi=-levels[levels.length-1];
+ slider.value=(h-lo)/(hi-lo)*1000;
+ passed=heights.filter(x=>x<=h).length;
+ count.value=passed+' / '+heights.length;
+ prev.disabled=passed===0;next.disabled=passed===heights.length;
+ cut.setAttribute('d','M0 '+(-h)+' L640 '+(640*slope-h));
+ if(inspectCut)inspectCut(h);
+ Array.from(word.querySelectorAll("button")).forEach((b,i)=>b.setAttribute('aria-current',i+1===passed));
+}
+function show(n){position(-levels[n]);}
+slider.oninput=()=>position(-levels[0]+(+slider.value/1000)*(levels[0]-levels[levels.length-1]));
+prev.onclick=()=>show(passed-1);next.onclick=()=>show(passed+1);
+angle.oninput=()=>{manual=true;degrees.value=angle.value+'°';refresh();};
+document.querySelector('#auto').onclick=()=>{manual=false;refresh();};
+const cross=(u,v)=>u[0]*v[1]-u[1]*v[0], diff=(p,q)=>p.map((x,i)=>x-q[i]);
+const interp=(p,q,t)=>p.map((x,i)=>x+t*(q[i]-x));
+function colorBoxes(colors){
+ const stack=document.createElement('span');stack.className='colors';
+ const mixed=colors.some(v=>v!=='1');
+ for(let i=0;i<colors.length;){
+  let end=i+1;while(end<colors.length && colors[end]===colors[i])end++;
+  if(!mixed||colors[i]!=='1'){
+   const cell=document.createElement('span');cell.innerHTML=colors[i]+'<sub>'+(i+1)+'</sub>'+
+     (end-i>1?'<sup>'+(end-i)+'</sup>':'');stack.append(cell);
+  }i=end;
+ }
+ if(!colors.length)stack.textContent='∅';
+ return stack;
+}
+function letterSVG(kind,i){
+ const labels=(x,anchor)=>[i,i+1].map((v,k)=>
+   '<text x="'+x+'" y="'+(10+20*k)+'" text-anchor="'+anchor+'">'+v+'</text>').join('');
+ let path,ends;
+ if(kind==='∪'){path='M25 7 C9 7 9 27 25 27';ends=labels(27,'start');}
+ else if(kind==='∩'){path='M17 7 C33 7 33 27 17 27';ends=labels(15,'end');}
+ else{
+  path=kind==='over'?'M12 7L30 27 M12 27L19 19 M23 15L30 7':'M12 27L30 7 M12 7L19 15 M23 19L30 27';
+  ends=labels(10,'end')+labels(32,'start');
+ }
+ return '<svg class="letter" viewBox="0 0 44 34" font-size="11"><path d="'+path+
+  '" fill="none" stroke="currentColor" stroke-width="1.4"/>'+ends+'</svg>';
+}
+// Clip an edge to the vertical prism over the physical gamma rectangle.
+function prismInterval(p,q,bounds){
+ let lo=0,hi=1;
+ for(let axis=0;axis<2;axis++){
+  const d=q[axis]-p[axis], [min,max]=bounds[axis];
+  if(Math.abs(d)<1e-12){
+   if(p[axis]<min||p[axis]>max)return null;
+  }else{
+   const a=(min-p[axis])/d,b=(max-p[axis])/d;
+   lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+  }
+ }
+ return lo<=hi?[lo,hi]:null;
+}
+
+function diskGeometry(){
+ const gamma=record.insertion_disk.map(p=>p.map(number));
+ const bounds=[0,1].map(i=>[Math.min(...gamma.map(p=>p[i])),Math.max(...gamma.map(p=>p[i]))]);
+ const z=gamma[0][2], physical=[], hits=[],segments=[];
+ const inside=p=>bounds.every(([lo,hi],i)=>p[i]>lo&&p[i]<hi);
+ const closure=curves[0];
+ for(let j=0;j<closure.length;j++){
+  const p=closure[j],q=closure[(j+1)%closure.length];
+  const interval=prismInterval(p,q,bounds);
+  if(interval)segments.push(interval.map(t=>interp(p,q,t)));
+  if((p[2]<z)!==(q[2]<z))physical.push({i:0,j,p:interp(p,q,(z-p[2])/(q[2]-p[2]))});
+ }
+ for(const x of [1,5])physical.push({i:-x,j:0,p:[x,1,z]});
+ for(const obj of physical.filter(({p})=>inside(p))){
+  const name=obj.i===-1?'0':obj.i===-5?'0′':'closure edge '+(obj.j+1);
+  hits.push({...obj,name});
+ }
+ return {z,bounds,hits,closure,segments};
+}
+const geometry=diskGeometry();
+function drawPiercings(project){
+ const group=document.querySelector('#piercings');
+ group.replaceChildren();
+ for(const obj of geometry.hits){
+  const [x,y]=project(obj.p);
+  const marker=svg('circle',{cx:x,cy:y,r:5,fill:'white',stroke:'#6543a3','stroke-width':2});
+  const title=document.createElementNS(group.namespaceURI,'title');
+  title.textContent='Disk piercing on '+obj.name;
+  marker.append(title);group.append(marker);
+ }
+}
+function makeDiskInspector(project,H,active,siteLevels){
+ const status=document.querySelector('#insertion');
+ const {z,bounds,hits,closure,segments}=geometry;
+ const worldH=p=>H(project(p)),hz=worldH([0,0,1])-worldH([0,0,0]);
+ return h=>{
+  drawing.querySelectorAll('.piercing-position').forEach(el=>el.remove());
+  const row=active(h), base=row.filter(({e})=>e.i<=0);
+  const matched=hits.map(hit=>row.findIndex(({e})=>e.i===hit.i&&e.j===hit.j));
+  const positions=matched.filter(i=>i>=0);
+  for(const i of positions){
+   const x=row[i].x,y=slope*x-h;
+   const label=svg('text',{x:x+4,y:y-5,fill:'#6543a3',stroke:'white','stroke-width':3,'paint-order':'stroke','font-weight':700,'font-size':13},String(i+1));
+   label.classList.add('piercing-position');
+  }
+  word.querySelector('.cut-colors')?.remove();
+  const cells=document.createElement('span');cells.className='cut-colors';
+  cells.title='Strands at the selected cut. Purple marks disk piercings.';
+  row.forEach(({e},i)=>{
+   const cell=document.createElement('span');
+   cell.innerHTML=(e.i<0?'a':'1')+'<sub>'+(i+1)+'</sub>';
+   if(positions.includes(i))cell.className='pierces';
+   cells.append(cell);
+  });
+  const anchor=passed?word.querySelectorAll('button')[passed-1]:word.firstElementChild;
+  anchor.after(cells);
+  const names=hits.map((hit,k)=>hit.name+' → '+(matched[k]<0?'off cut':matched[k]+1)).join(', ');
+  const prefix='Disk piercings at this word cut: '+(names||'none')+'. ';
+  const report=message=>{status.textContent=prefix+message;};
+  if(siteLevels.some(v=>Math.abs(v-h)<1e-7))return report('Move to a regular cut between events.');
+  if(Math.abs(hz)<1e-8)return report('Insertion unverified: the cut is vertical.');
+  const atCut=([x,y])=>[x,y,(h-worldH([x,y,0]))/hz];
+  // Move the horizontal disk vertically onto the selected plane. At each
+  // clipped segment endpoint (wall or vertex), the two heights must lie
+  // strictly on the same side. This preserves every transverse piercing.
+  const eps=1e-8;
+  for(const ends of segments)for(const p of ends){
+   const before=p[2]-z,after=p[2]-atCut(p)[2];
+   if(Math.abs(before)<eps||Math.abs(after)<eps||Math.sign(before)!==Math.sign(after))
+    return report('Insertion unverified: moving the disk to this cut encounters a strand at its boundary or a closure vertex.');
+  }
+  if(!positions.length||positions.length!==hits.length)return report('No complete insertion block at this cut.');
+  const indices=positions.map(i=>base.indexOf(row[i])).sort((a,b)=>a-b);
+  if(indices.some((v,i)=>v!==indices[0]+i))return report('Direct insertion fails: another tangle strand separates the disk piercings.');
+  // Normalize screen x on the cut plane to x + shear*(y-1).
+  // This is the horizontal straightening tested by certify_block_straightening.
+  const screenX=(x,y)=>project(atCut([x,y]))[0],dx=screenX(1,1)-screenX(0,1);
+  if(Math.abs(dx)<eps)return report('Insertion unverified: the projected disk is edge-on in the strand ordering.');
+  const shear=(screenX(0,2)-screenX(0,1))/dx;
+  for(const {e} of base){
+   let p;
+   if(e.i<0)p=atCut([-e.i,1]);
+   else{
+    const a=closure[e.j],b=closure[(e.j+1)%closure.length];
+    p=interp(a,b,(h-worldH(a))/(worldH(b)-worldH(a)));
+   }
+   const [x,y]=p, xx=x+shear*(y-1), [[lo,hi],[bottom,top]]=bounds;
+   if(y<bottom-eps||y>top+eps)continue;
+   const outer=Math.max(x,xx)<lo-eps||Math.min(x,xx)>hi+eps;
+   const inner=Math.min(x,xx)>lo+eps&&Math.max(x,xx)<hi-eps&&y>bottom+eps&&y<top-eps;
+   if(!inner&&!outer)return report('Insertion unverified: straightening the rectangle meets a strand.');
+  }
+  report('Direct insertion works on '+(indices.length===1?'position ':'positions ')+indices.map(i=>i+1).join(', ')+' of the word with γ omitted.');
+ };
+}
+function update({matrix:m,scale,zoom,frustum:f}){
+
+ // Use a common scale on both axes. Nearer points have greater camera z.
+ const unit=Math.min(640/(f[1]-f[0]),280/(f[3]-f[2]))*zoom;
+ function project(p){
+  const [x,y,z]=p.map((v,i)=>v*scale[i]);
+  return [320+unit*(m[0]*x+m[4]*y+m[8]*z+m[12]),140-unit*(m[1]*x+m[5]*y+m[9]*z+m[13]),m[2]*x+m[6]*y+m[10]*z+m[14]];
+ }
+ drawPiercings(project);
+ const edges=[],sites=[],events=[],dots=[[1,1,1],[5,1,1]].map(project);
+ const points=curves.map(path=>path.map(project));
+ points.forEach((path,i)=>path.forEach((p,j)=>{
+  const q=path[(j+1)%path.length],id=edges.length;
+  edges.push({p,q,i,j,id,gaps:[],hits:[],ink:i?opts.colors.gamma:j>=path.length-3?opts.colors.connector:opts.colors[opts.fixed]});
+  sites.push(p);
+ }));
+ // Extend the two open puncture strands across the sweep, as in the relative
+ // tangle compiler. Their affine depth is needed at each under/over crossing.
+ const ys=sites.map(p=>p[1]), bottom=Math.max(280,...ys)+30, top=Math.min(0,...ys)-30;
+ for(const x of [1,5]){
+  const low=project([x,1,0]),high=project([x,1,1]),dy=high[1]-low[1];
+  if(Math.abs(dy)<1e-8){drawing.replaceChildren();throw Error('Rotate to separate the open puncture strands.');}
+  const at=y=>interp(low,high,(y-low[1])/dy);
+  edges.push({p:at(bottom),q:at(top),i:-x,j:0,id:edges.length,gaps:[],hits:[],ink:opts.colors.knot});
+ }
+ drawing.replaceChildren();word.replaceChildren();cut.removeAttribute('d');levels=[];
+ let ambiguous=false;
+ for(const e of edges)for(const g of edges.slice(0,e.id)){
+  const n=points[e.i]?.length, dist=Math.abs(e.j-g.j);
+  if(e.i===g.i && (dist===1||dist===n-1))continue;
+  const u=diff(e.q,e.p),v=diff(g.q,g.p),w=diff(g.p,e.p),det=cross(u,v);
+  if(Math.abs(det)<1e-12){
+   if(Math.abs(cross(w,u))<1e-9 && [0,1].every(k=>Math.max(Math.min(e.p[k],e.q[k]),Math.min(g.p[k],g.q[k]))<=Math.min(Math.max(e.p[k],e.q[k]),Math.max(g.p[k],g.q[k]))))ambiguous=true;
+   continue;
+  }
+  const t=cross(w,v)/det,s=cross(w,u)/det;
+  if(t<0||t>1||s<0||s>1)continue;
+  if(Math.min(t,1-t,s,1-s)<1e-11){ambiguous=true;continue;}
+  const p=interp(e.p,e.q,t),q=interp(g.p,g.q,s),under=p[2]<q[2]?e:g;
+  if(Math.abs(p[2]-q[2])<1e-12)ambiguous=true;
+  e.hits.push(t);g.hits.push(s);under.gaps.push(under===e?t:s);
+  events.push({p,edges:[e,g],over:under===e?g:e});sites.push(p);
+ }
+ for(const e of edges){
+  const length=Math.hypot(e.q[0]-e.p[0],e.q[1]-e.p[1]);let start=0;
+  function stroke(lo,hi){const a=interp(e.p,e.q,lo),b=interp(e.p,e.q,hi);
+   svg('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:e.ink,'stroke-width':2.5,'stroke-linecap':'round'});}
+  for(const t of e.gaps.sort((a,b)=>a-b)){
+   const r=Math.min(4/length,...[0,1,...e.hits.filter(s=>s!==t)].map(s=>.32*Math.abs(t-s)));
+   stroke(start,t-r);start=t+r;
+  }stroke(start,1);
+ }
+ dots.forEach((p,i)=>{svg('circle',{cx:p[0],cy:p[1],r:3.8,fill:'white',stroke:'#222'});
+  svg('text',{x:p[0]+6,y:p[1]-6,'font-size':14},i?'0′':'0');});
+ // Pick a regular, almost horizontal sweep of exactly these projected sites.
+ let H,sorted;
+ for(const tilt of manual?[Math.tan(Number(angle.value)*Math.PI/180)]:[0,.001,.003,.013,.073,.173,.37]){
+  H=p=>-p[1]+tilt*p[0];sorted=sites.map(H).sort((a,b)=>a-b);
+  if(sorted.every((v,i)=>!i||v-sorted[i-1]>1e-10)){slope=tilt;break;}
+  H=null;
+ }
+ if(!H&&!ambiguous)throw Error('Two projected events share a sweep level. Adjust the sweep angle or choose Auto.');
+ if(!H||ambiguous)throw Error('This view has coincident projected events. Rotate slightly.');
+ degrees.value=(manual?'':'Auto ')+(Math.atan(slope)*180/Math.PI).toFixed(1)+'°';
+ if(!manual)angle.value=Math.atan(slope)*180/Math.PI;
+ // The relative puncture strands continue through every sweep level.
+ for(const e of edges.filter(e=>e.i<0)){
+  const p=e.p,q=e.q,d=H(q)-H(p);
+  if(Math.abs(d)<1e-8)throw Error('Sweep parallel to a puncture strand. Adjust the angle.');
+  e.p=interp(p,q,(sorted[0]-5-H(p))/d);
+  e.q=interp(p,q,(sorted[sorted.length-1]+5-H(p))/d);
+ }
+ points.forEach((path,i)=>path.forEach((p,j)=>{
+  const prev=path[(j+path.length-1)%path.length],next=path[(j+1)%path.length];
+  if((H(prev)>H(p))===(H(next)>H(p)))events.push({p,kind:H(prev)>H(p)?'∪':'∩',i,j});
+ }));
+ events.sort((a,b)=>H(a.p)-H(b.p));
+ const active=h=>edges.filter(e=>(H(e.p)<h)!==(H(e.q)<h)).map(e=>({
+  e,x:interp(e.p,e.q,(h-H(e.p))/(H(e.q)-H(e.p)))[0]})).sort((a,b)=>a.x-b.x);
+ const cuts=[sorted[0]-3],tokens=[];
+ for(const event of events){
+  const h=H(event.p),k=sorted.indexOf(h);
+  const before=active(k?(sorted[k-1]+h)/2:h-3),afterH=k+1<sorted.length?(sorted[k+1]+h)/2:h+3;
+  if(event.edges){
+   const idx=event.edges.map(e=>before.findIndex(a=>a.e===e)).sort((a,b)=>a-b);
+   if(idx[0]<0||idx[1]!==idx[0]+1)throw Error('Unresolved crossing. Rotate slightly.');
+   tokens.push([before[idx[0]].e===event.over?'over':'under',idx[0]]);
+  }else{
+   const row=event.kind==='∪'?active(afterH):before, n=points[event.i].length;
+   const pos=row.findIndex(({e})=>e.i===event.i && (e.j===event.j||e.j===(event.j+n-1)%n));
+   if(pos<0)throw Error('Unresolved turn. Rotate slightly.');
+   tokens.push([event.kind,pos]);
+  }cuts.push(afterH);
+ }
+ levels=cuts.map(h=>-h);
+ const colors=['a','a'];
+ word.append(colorBoxes(colors));
+ tokens.forEach(([kind,pos],i)=>{
+  if(kind==='∪')colors.splice(pos,0,'1','1');
+  else if(kind==='∩'){
+   if(colors[pos]!=='1'||colors[pos+1]!=='1')throw Error('Unresolved cap. Rotate slightly.');
+   colors.splice(pos,2);
+  }else [colors[pos],colors[pos+1]]=[colors[pos+1],colors[pos]];
+  const sampled=active(cuts[i+1]).map(({e})=>e.i<0?'a':'1');
+  if(colors.join()!==sampled.join())throw Error('Unresolved strand order. Rotate slightly.');
+  const button=document.createElement('button');
+  button.title='Letter '+(i+1)+' at positions '+(pos+1)+' and '+(pos+2);
+  button.innerHTML=letterSVG(kind,pos+1);
+  button.append(colorBoxes(colors));button.onclick=()=>show(i+1);word.append(button,' ');
+ });
+ inspectCut=makeDiskInspector(project,H,active,sites.map(H));
+ heights=events.map(event=>H(event.p));slider.disabled=false;slider.oninput();
+}
+const box=document.getElementById('box');
+window.addEventListener('message',e=>{
+ if(e.source!==box.contentWindow||e.data?.type!=='slide-camera')return;
+ cameraState=e.data;refresh();
+});
+function refresh(){
+ if(!cameraState||frame)return;
+ frame=requestAnimationFrame(()=>{frame=0;try{update(cameraState)}catch(err){
+ levels=[];inspectCut=null;document.querySelector('#insertion').textContent='';word.textContent=err.message;cut.removeAttribute('d');slider.disabled=prev.disabled=next.disabled=true;count.value='';
+ }});
+}
+</script><template id="scene">&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Project and sweep the closure&lt;/title&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;background:#fcfcfb;font:14px system-ui;color:#23302e;height:100vh;display:flex;flex-direction:column}canvas{flex:1;min-height:0;width:100%;touch-action:none;cursor:grab}canvas:focus-visible{outline:3px solid #298580;outline-offset:-4px}
+footer{display:flex;align-items:center;justify-content:center;gap:.7em;padding:.5em;flex-wrap:wrap}button{color:inherit;background:white;border:1px solid #b4c6bd;border-radius:4px;padding:.3em .6em;cursor:pointer}input{max-width:35%;accent-color:#29786e}[hidden]{display:none}&lt;/style&gt;
+&lt;canvas tabindex=&quot;0&quot; aria-label=&quot;Rotate scene by dragging or using the arrow keys&quot;&gt;&lt;/canvas&gt;
+&lt;footer&gt;&lt;span&gt;Drag to rotate&lt;/span&gt;&lt;button type=&quot;button&quot; id=&quot;reset&quot;&gt;Reset view&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;play&quot; hidden&gt;Play&lt;/button&gt;&lt;input id=&quot;frame&quot; aria-label=&quot;Slide frame&quot; type=&quot;range&quot; min=&quot;0&quot; value=&quot;0&quot; hidden&gt;&lt;/footer&gt;
+&lt;script&gt;
+const shapes=[[-1,&quot;#8298af&quot;,1.0,[[1.0,0.0,0.0],[5.0,0.0,0.0],[5.0,2.0,0.0],[1.0,2.0,0.0],[1.0,0.0,0.0]],null],[-1,&quot;#8298af&quot;,1.0,[[1.0,0.0,1.0],[1.0,2.0,1.0],[5.0,2.0,1.0],[5.0,0.0,1.0],[1.0,0.0,1.0]],null],[-1,&quot;#8298af&quot;,1.0,[[1.0,0.0,0.0],[1.0,0.0,1.0],[5.0,0.0,1.0],[5.0,0.0,0.0],[1.0,0.0,0.0]],null],[-1,&quot;#8298af&quot;,1.0,[[1.0,2.0,0.0],[5.0,2.0,0.0],[5.0,2.0,1.0],[1.0,2.0,1.0],[1.0,2.0,0.0]],null],[-1,&quot;#8298af&quot;,1.0,[[1.0,0.0,0.0],[1.0,2.0,0.0],[1.0,2.0,1.0],[1.0,0.0,1.0],[1.0,0.0,0.0]],null],[-1,&quot;#8298af&quot;,1.0,[[5.0,0.0,0.0],[5.0,0.0,1.0],[5.0,2.0,1.0],[5.0,2.0,0.0],[5.0,0.0,0.0]],null],[-1,&quot;#8298af&quot;,1.0,[[0.0,0.0,1.0],[1.0,0.0,1.0],[1.0,2.0,1.0],[0.0,2.0,1.0],[0.0,0.0,1.0]],null],[-1,&quot;#8298af&quot;,1.0,[[5.0,0.0,1.0],[6.0,0.0,1.0],[6.0,2.0,1.0],[5.0,2.0,1.0],[5.0,0.0,1.0]],null],[-1,&quot;#92b3d4&quot;,0.1,[[1.0,0.0,0.0],[5.0,0.0,0.0],[5.0,2.0,0.0],[1.0,2.0,0.0]],[[0,1,2,3]]],[-1,&quot;#92b3d4&quot;,0.1,[[1.0,0.0,1.0],[1.0,2.0,1.0],[5.0,2.0,1.0],[5.0,0.0,1.0]],[[0,1,2,3]]],[-1,&quot;#92b3d4&quot;,0.1,[[1.0,0.0,0.0],[1.0,0.0,1.0],[5.0,0.0,1.0],[5.0,0.0,0.0]],[[0,1,2,3]]],[-1,&quot;#92b3d4&quot;,0.1,[[1.0,2.0,0.0],[5.0,2.0,0.0],[5.0,2.0,1.0],[1.0,2.0,1.0]],[[0,1,2,3]]],[-1,&quot;#92b3d4&quot;,0.1,[[1.0,0.0,0.0],[1.0,2.0,0.0],[1.0,2.0,1.0],[1.0,0.0,1.0]],[[0,1,2,3]]],[-1,&quot;#92b3d4&quot;,0.1,[[5.0,0.0,0.0],[5.0,0.0,1.0],[5.0,2.0,1.0],[5.0,2.0,0.0]],[[0,1,2,3]]],[-1,&quot;#92b3d4&quot;,0.1,[[0.0,0.0,1.0],[1.0,0.0,1.0],[1.0,2.0,1.0],[0.0,2.0,1.0]],[[0,1,2,3]]],[-1,&quot;#92b3d4&quot;,0.1,[[5.0,0.0,1.0],[6.0,0.0,1.0],[6.0,2.0,1.0],[5.0,2.0,1.0]],[[0,1,2,3]]],[-1,&quot;#d6ac18&quot;,1.0,[[5.0437,1.6,1.0],[5.0434,1.6026,0.9863],[5.042,1.6138,0.9983],[5.0452,1.5878,0.9932],[5.045,1.5898,1.0095],[5.043,1.6059,1.0127],[2.9997,1.3507,0.9863],[2.9983,1.3619,0.9983],[3.0015,1.3359,0.9932],[3.0013,1.3379,1.0095],[2.9993,1.3539,1.0127],[3.0,1.3481,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[5.6,1.0,1.0],[5.6093,1.0086,0.9941],[5.607,1.0065,1.0103],[5.5988,0.9989,0.9861],[5.5899,0.9907,0.9973],[5.595,0.9954,1.0122],[5.053,1.6086,0.9941],[5.0507,1.6065,1.0103],[5.0425,1.5989,0.9861],[5.0337,1.5907,0.9973],[5.0387,1.5954,1.0122],[5.0437,1.6,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[5.1,0.41,1.0],[5.1056,0.4052,1.0119],[5.0931,0.4159,1.0107],[5.1104,0.4012,0.9967],[5.1008,0.4093,0.986],[5.0901,0.4184,0.9947],[5.6056,0.9952,1.0119],[5.5931,1.0059,1.0107],[5.6103,0.9912,0.9967],[5.6008,0.9993,0.986],[5.5901,1.0084,0.9947],[5.6,1.0,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[4.7653,0.0,1.0],[4.7712,-0.0048,1.0118],[4.7584,0.0056,1.0108],[4.7758,-0.0086,0.9964],[4.7659,-0.0005,0.986],[4.7552,0.0083,0.9949],[5.1058,0.4052,1.0118],[5.0931,0.4156,1.0108],[5.1105,0.4014,0.9964],[5.1006,0.4095,0.986],[5.0899,0.4183,0.9949],[5.1,0.41,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[4.7,0.0,0.92],[4.6897,0.0043,0.9284],[4.7,0.014,0.92],[4.6936,-0.0113,0.9252],[4.7064,-0.0113,0.9148],[4.7103,0.0043,0.9116],[4.755,0.0043,1.0084],[4.7653,0.014,1.0],[4.7589,-0.0113,1.0052],[4.7717,-0.0113,0.9948],[4.7756,0.0043,0.9916],[4.7653,0.0,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[3.964,0.0,0.0],[3.9536,0.0043,0.0083],[3.964,0.014,0.0],[3.9576,-0.0113,0.0051],[3.9704,-0.0113,-0.0051],[3.9744,0.0043,-0.0083],[4.6896,0.0043,0.9283],[4.7,0.014,0.92],[4.6936,-0.0113,0.9251],[4.7064,-0.0113,0.9149],[4.7104,0.0043,0.9117],[4.7,0.0,0.92]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[3.9,0.08,0.0],[3.9102,0.0882,0.0049],[3.9068,0.0855,-0.0109],[3.8995,0.0796,0.014],[3.8894,0.0716,0.0037],[3.894,0.0752,-0.0117],[3.9742,0.0082,0.0049],[3.9708,0.0055,-0.0109],[3.9635,-0.0004,0.014],[3.9534,-0.0084,0.0037],[3.958,-0.0048,-0.0117],[3.964,0.0,0.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[2.364,2.0,0.0],[2.3742,2.0082,0.0049],[2.3708,2.0055,-0.0109],[2.3635,1.9996,0.014],[2.3535,1.9916,0.0037],[2.358,1.9952,-0.0117],[3.9102,0.0882,0.0049],[3.9068,0.0855,-0.0109],[3.8995,0.0796,0.014],[3.8894,0.0716,0.0037],[3.894,0.0752,-0.0117],[3.9,0.08,0.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[2.3,2.0,0.08],[2.3104,2.0043,0.0883],[2.3,2.014,0.08],[2.3064,1.9887,0.0851],[2.2936,1.9887,0.0749],[2.2896,2.0043,0.0717],[2.3744,2.0043,0.0083],[2.364,2.014,0.0],[2.3704,1.9887,0.0051],[2.3576,1.9887,-0.0051],[2.3536,2.0043,-0.0083],[2.364,2.0,0.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[1.564,2.0,1.0],[1.5744,2.0043,1.0083],[1.564,2.014,1.0],[1.5704,1.9887,1.0051],[1.5576,1.9887,0.9949],[1.5536,2.0043,0.9917],[2.3104,2.0043,0.0883],[2.3,2.014,0.08],[2.3064,1.9887,0.0851],[2.2936,1.9887,0.0749],[2.2896,2.0043,0.0717],[2.3,2.0,0.08]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[1.5,1.92,1.0],[1.506,1.9152,1.0117],[1.4932,1.9255,1.0109],[1.5106,1.9116,0.9963],[1.5005,1.9196,0.986],[1.4898,1.9282,0.9951],[1.57,1.9952,1.0117],[1.5572,2.0055,1.0109],[1.5746,1.9916,0.9963],[1.5645,1.9996,0.986],[1.5538,2.0082,0.9951],[1.564,2.0,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[1.1,1.41,1.0],[1.1062,1.4052,1.0116],[1.0932,1.4153,1.011],[1.1106,1.4017,0.9962],[1.1004,1.4097,0.986],[1.0897,1.4181,0.9952],[1.5062,1.9152,1.0116],[1.4932,1.9253,1.011],[1.5106,1.9117,0.9962],[1.5004,1.9197,0.986],[1.4897,1.9281,0.9952],[1.5,1.92,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[0.6,1.0,1.0],[0.6033,0.9961,1.013],[0.5932,1.0084,1.0089],[0.6089,0.9892,0.9992],[0.6023,0.9973,0.9865],[0.5925,1.0091,0.9924],[1.1033,1.4061,1.013],[1.0932,1.4184,1.0089],[1.1089,1.3992,0.9992],[1.1023,1.4073,0.9865],[1.0925,1.4191,0.9924],[1.1,1.41,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[1.0438,0.6,1.0],[1.0519,0.609,0.993],[1.0507,0.6077,1.0094],[1.0418,0.5978,0.9863],[1.0344,0.5897,0.9985],[1.04,0.5958,1.0128],[0.6081,1.009,0.993],[0.607,1.0077,1.0094],[0.5981,0.9978,0.9863],[0.5907,0.9897,0.9985],[0.5962,0.9958,1.0128],[0.6,1.0,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[3.0,0.848,1.0],[2.9997,0.8506,0.9862],[2.9983,0.8618,0.9982],[3.0015,0.8358,0.9933],[3.0013,0.8379,1.0096],[2.9992,0.8539,1.0127],[1.0434,0.6026,0.9862],[1.042,0.6138,0.9982],[1.0453,0.5878,0.9933],[1.0451,0.5899,1.0096],[1.043,0.6059,1.0127],[1.0438,0.6,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d6ac18&quot;,1.0,[[3.0,1.3481,0.986],[3.0035,1.3541,0.9879],[3.007,1.3481,0.9879],[2.9965,1.3541,0.9879],[2.993,1.3481,0.9879],[2.9965,1.342,0.9879],[3.0035,1.342,0.9879],[3.0061,1.3586,0.993],[3.0121,1.3481,0.993],[2.9939,1.3586,0.993],[2.9879,1.3481,0.993],[2.9939,1.3376,0.993],[3.0061,1.3376,0.993],[3.007,1.3602,1.0],[3.014,1.3481,1.0],[2.993,1.3602,1.0],[2.986,1.3481,1.0],[2.993,1.3359,1.0],[3.007,1.3359,1.0],[3.0061,1.3586,1.007],[3.0121,1.3481,1.007],[2.9939,1.3586,1.007],[2.9879,1.3481,1.007],[2.9939,1.3376,1.007],[3.0061,1.3376,1.007],[3.0035,1.3541,1.0121],[3.007,1.3481,1.0121],[2.9965,1.3541,1.0121],[2.993,1.3481,1.0121],[2.9965,1.342,1.0121],[3.0035,1.342,1.0121],[3.0,1.3481,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[5.0437,1.6,0.986],[5.0472,1.6061,0.9879],[5.0507,1.6,0.9879],[5.0402,1.6061,0.9879],[5.0367,1.6,0.9879],[5.0402,1.5939,0.9879],[5.0472,1.5939,0.9879],[5.0498,1.6105,0.993],[5.0559,1.6,0.993],[5.0377,1.6105,0.993],[5.0316,1.6,0.993],[5.0377,1.5895,0.993],[5.0498,1.5895,0.993],[5.0507,1.6121,1.0],[5.0577,1.6,1.0],[5.0367,1.6121,1.0],[5.0297,1.6,1.0],[5.0367,1.5879,1.0],[5.0507,1.5879,1.0],[5.0498,1.6105,1.007],[5.0559,1.6,1.007],[5.0377,1.6105,1.007],[5.0316,1.6,1.007],[5.0377,1.5895,1.007],[5.0498,1.5895,1.007],[5.0472,1.6061,1.0121],[5.0507,1.6,1.0121],[5.0402,1.6061,1.0121],[5.0367,1.6,1.0121],[5.0402,1.5939,1.0121],[5.0472,1.5939,1.0121],[5.0437,1.6,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[5.6,1.0,0.986],[5.6035,1.0061,0.9879],[5.607,1.0,0.9879],[5.5965,1.0061,0.9879],[5.593,1.0,0.9879],[5.5965,0.9939,0.9879],[5.6035,0.9939,0.9879],[5.606,1.0105,0.993],[5.6121,1.0,0.993],[5.5939,1.0105,0.993],[5.5878,1.0,0.993],[5.5939,0.9895,0.993],[5.606,0.9895,0.993],[5.607,1.0121,1.0],[5.614,1.0,1.0],[5.593,1.0121,1.0],[5.586,1.0,1.0],[5.593,0.9879,1.0],[5.607,0.9879,1.0],[5.606,1.0105,1.007],[5.6121,1.0,1.007],[5.5939,1.0105,1.007],[5.5878,1.0,1.007],[5.5939,0.9895,1.007],[5.606,0.9895,1.007],[5.6035,1.0061,1.0121],[5.607,1.0,1.0121],[5.5965,1.0061,1.0121],[5.593,1.0,1.0121],[5.5965,0.9939,1.0121],[5.6035,0.9939,1.0121],[5.6,1.0,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[5.1,0.41,0.986],[5.1035,0.4161,0.9879],[5.107,0.41,0.9879],[5.0965,0.4161,0.9879],[5.093,0.41,0.9879],[5.0965,0.4039,0.9879],[5.1035,0.4039,0.9879],[5.106,0.4205,0.993],[5.1121,0.41,0.993],[5.0939,0.4205,0.993],[5.0879,0.41,0.993],[5.0939,0.3995,0.993],[5.106,0.3995,0.993],[5.107,0.4221,1.0],[5.114,0.41,1.0],[5.093,0.4221,1.0],[5.086,0.41,1.0],[5.093,0.3979,1.0],[5.107,0.3979,1.0],[5.106,0.4205,1.007],[5.1121,0.41,1.007],[5.0939,0.4205,1.007],[5.0879,0.41,1.007],[5.0939,0.3995,1.007],[5.106,0.3995,1.007],[5.1035,0.4161,1.0121],[5.107,0.41,1.0121],[5.0965,0.4161,1.0121],[5.093,0.41,1.0121],[5.0965,0.4039,1.0121],[5.1035,0.4039,1.0121],[5.1,0.41,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[4.7653,0.0,0.986],[4.7688,0.0061,0.9879],[4.7723,0.0,0.9879],[4.7618,0.0061,0.9879],[4.7583,0.0,0.9879],[4.7618,-0.0061,0.9879],[4.7688,-0.0061,0.9879],[4.7714,0.0105,0.993],[4.7774,0.0,0.993],[4.7592,0.0105,0.993],[4.7532,0.0,0.993],[4.7592,-0.0105,0.993],[4.7714,-0.0105,0.993],[4.7723,0.0121,1.0],[4.7793,0.0,1.0],[4.7583,0.0121,1.0],[4.7513,0.0,1.0],[4.7583,-0.0121,1.0],[4.7723,-0.0121,1.0],[4.7714,0.0105,1.007],[4.7774,0.0,1.007],[4.7592,0.0105,1.007],[4.7532,0.0,1.007],[4.7592,-0.0105,1.007],[4.7714,-0.0105,1.007],[4.7688,0.0061,1.0121],[4.7723,0.0,1.0121],[4.7618,0.0061,1.0121],[4.7583,0.0,1.0121],[4.7618,-0.0061,1.0121],[4.7688,-0.0061,1.0121],[4.7653,0.0,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[4.7,0.0,0.906],[4.7035,0.0061,0.9079],[4.707,0.0,0.9079],[4.6965,0.0061,0.9079],[4.693,0.0,0.9079],[4.6965,-0.0061,0.9079],[4.7035,-0.0061,0.9079],[4.706,0.0105,0.913],[4.7121,0.0,0.913],[4.6939,0.0105,0.913],[4.6879,0.0,0.913],[4.6939,-0.0105,0.913],[4.706,-0.0105,0.913],[4.707,0.0121,0.92],[4.714,0.0,0.92],[4.693,0.0121,0.92],[4.686,0.0,0.92],[4.693,-0.0121,0.92],[4.707,-0.0121,0.92],[4.706,0.0105,0.927],[4.7121,0.0,0.927],[4.6939,0.0105,0.927],[4.6879,0.0,0.927],[4.6939,-0.0105,0.927],[4.706,-0.0105,0.927],[4.7035,0.0061,0.9321],[4.707,0.0,0.9321],[4.6965,0.0061,0.9321],[4.693,0.0,0.9321],[4.6965,-0.0061,0.9321],[4.7035,-0.0061,0.9321],[4.7,0.0,0.934]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[3.964,0.0,-0.014],[3.9675,0.0061,-0.0121],[3.971,0.0,-0.0121],[3.9605,0.0061,-0.0121],[3.957,0.0,-0.0121],[3.9605,-0.0061,-0.0121],[3.9675,-0.0061,-0.0121],[3.9701,0.0105,-0.007],[3.9761,0.0,-0.007],[3.9579,0.0105,-0.007],[3.9519,0.0,-0.007],[3.9579,-0.0105,-0.007],[3.9701,-0.0105,-0.007],[3.971,0.0121,0.0],[3.978,0.0,0.0],[3.957,0.0121,0.0],[3.95,0.0,0.0],[3.957,-0.0121,0.0],[3.971,-0.0121,0.0],[3.9701,0.0105,0.007],[3.9761,0.0,0.007],[3.9579,0.0105,0.007],[3.9519,0.0,0.007],[3.9579,-0.0105,0.007],[3.9701,-0.0105,0.007],[3.9675,0.0061,0.0121],[3.971,0.0,0.0121],[3.9605,0.0061,0.0121],[3.957,0.0,0.0121],[3.9605,-0.0061,0.0121],[3.9675,-0.0061,0.0121],[3.964,0.0,0.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[3.9,0.08,-0.014],[3.9035,0.0861,-0.0121],[3.907,0.08,-0.0121],[3.8965,0.0861,-0.0121],[3.893,0.08,-0.0121],[3.8965,0.0739,-0.0121],[3.9035,0.0739,-0.0121],[3.9061,0.0905,-0.007],[3.9121,0.08,-0.007],[3.8939,0.0905,-0.007],[3.8879,0.08,-0.007],[3.8939,0.0695,-0.007],[3.9061,0.0695,-0.007],[3.907,0.0921,0.0],[3.914,0.08,0.0],[3.893,0.0921,0.0],[3.886,0.08,0.0],[3.893,0.0679,0.0],[3.907,0.0679,0.0],[3.9061,0.0905,0.007],[3.9121,0.08,0.007],[3.8939,0.0905,0.007],[3.8879,0.08,0.007],[3.8939,0.0695,0.007],[3.9061,0.0695,0.007],[3.9035,0.0861,0.0121],[3.907,0.08,0.0121],[3.8965,0.0861,0.0121],[3.893,0.08,0.0121],[3.8965,0.0739,0.0121],[3.9035,0.0739,0.0121],[3.9,0.08,0.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[2.364,2.0,-0.014],[2.3675,2.0061,-0.0121],[2.371,2.0,-0.0121],[2.3605,2.0061,-0.0121],[2.357,2.0,-0.0121],[2.3605,1.9939,-0.0121],[2.3675,1.9939,-0.0121],[2.3701,2.0105,-0.007],[2.3761,2.0,-0.007],[2.3579,2.0105,-0.007],[2.3519,2.0,-0.007],[2.3579,1.9895,-0.007],[2.3701,1.9895,-0.007],[2.371,2.0121,0.0],[2.378,2.0,0.0],[2.357,2.0121,0.0],[2.35,2.0,0.0],[2.357,1.9879,0.0],[2.371,1.9879,0.0],[2.3701,2.0105,0.007],[2.3761,2.0,0.007],[2.3579,2.0105,0.007],[2.3519,2.0,0.007],[2.3579,1.9895,0.007],[2.3701,1.9895,0.007],[2.3675,2.0061,0.0121],[2.371,2.0,0.0121],[2.3605,2.0061,0.0121],[2.357,2.0,0.0121],[2.3605,1.9939,0.0121],[2.3675,1.9939,0.0121],[2.364,2.0,0.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[2.3,2.0,0.066],[2.3035,2.0061,0.0679],[2.307,2.0,0.0679],[2.2965,2.0061,0.0679],[2.293,2.0,0.0679],[2.2965,1.9939,0.0679],[2.3035,1.9939,0.0679],[2.3061,2.0105,0.073],[2.3121,2.0,0.073],[2.2939,2.0105,0.073],[2.2879,2.0,0.073],[2.2939,1.9895,0.073],[2.3061,1.9895,0.073],[2.307,2.0121,0.08],[2.314,2.0,0.08],[2.293,2.0121,0.08],[2.286,2.0,0.08],[2.293,1.9879,0.08],[2.307,1.9879,0.08],[2.3061,2.0105,0.087],[2.3121,2.0,0.087],[2.2939,2.0105,0.087],[2.2879,2.0,0.087],[2.2939,1.9895,0.087],[2.3061,1.9895,0.087],[2.3035,2.0061,0.0921],[2.307,2.0,0.0921],[2.2965,2.0061,0.0921],[2.293,2.0,0.0921],[2.2965,1.9939,0.0921],[2.3035,1.9939,0.0921],[2.3,2.0,0.094]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[1.564,2.0,0.986],[1.5675,2.0061,0.9879],[1.571,2.0,0.9879],[1.5605,2.0061,0.9879],[1.557,2.0,0.9879],[1.5605,1.9939,0.9879],[1.5675,1.9939,0.9879],[1.5701,2.0105,0.993],[1.5761,2.0,0.993],[1.558,2.0105,0.993],[1.5519,2.0,0.993],[1.558,1.9895,0.993],[1.5701,1.9895,0.993],[1.571,2.0121,1.0],[1.578,2.0,1.0],[1.557,2.0121,1.0],[1.55,2.0,1.0],[1.557,1.9879,1.0],[1.571,1.9879,1.0],[1.5701,2.0105,1.007],[1.5761,2.0,1.007],[1.558,2.0105,1.007],[1.5519,2.0,1.007],[1.558,1.9895,1.007],[1.5701,1.9895,1.007],[1.5675,2.0061,1.0121],[1.571,2.0,1.0121],[1.5605,2.0061,1.0121],[1.557,2.0,1.0121],[1.5605,1.9939,1.0121],[1.5675,1.9939,1.0121],[1.564,2.0,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[1.5,1.92,0.986],[1.5035,1.9261,0.9879],[1.507,1.92,0.9879],[1.4965,1.9261,0.9879],[1.493,1.92,0.9879],[1.4965,1.9139,0.9879],[1.5035,1.9139,0.9879],[1.5061,1.9305,0.993],[1.5121,1.92,0.993],[1.494,1.9305,0.993],[1.4879,1.92,0.993],[1.494,1.9095,0.993],[1.5061,1.9095,0.993],[1.507,1.9321,1.0],[1.514,1.92,1.0],[1.493,1.9321,1.0],[1.486,1.92,1.0],[1.493,1.9079,1.0],[1.507,1.9079,1.0],[1.5061,1.9305,1.007],[1.5121,1.92,1.007],[1.494,1.9305,1.007],[1.4879,1.92,1.007],[1.494,1.9095,1.007],[1.5061,1.9095,1.007],[1.5035,1.9261,1.0121],[1.507,1.92,1.0121],[1.4965,1.9261,1.0121],[1.493,1.92,1.0121],[1.4965,1.9139,1.0121],[1.5035,1.9139,1.0121],[1.5,1.92,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[1.1,1.41,0.986],[1.1035,1.4161,0.9879],[1.107,1.41,0.9879],[1.0965,1.4161,0.9879],[1.093,1.41,0.9879],[1.0965,1.4039,0.9879],[1.1035,1.4039,0.9879],[1.1061,1.4205,0.993],[1.1121,1.41,0.993],[1.094,1.4205,0.993],[1.0879,1.41,0.993],[1.094,1.3995,0.993],[1.1061,1.3995,0.993],[1.107,1.4221,1.0],[1.114,1.41,1.0],[1.093,1.4221,1.0],[1.086,1.41,1.0],[1.093,1.3979,1.0],[1.107,1.3979,1.0],[1.1061,1.4205,1.007],[1.1121,1.41,1.007],[1.094,1.4205,1.007],[1.0879,1.41,1.007],[1.094,1.3995,1.007],[1.1061,1.3995,1.007],[1.1035,1.4161,1.0121],[1.107,1.41,1.0121],[1.0965,1.4161,1.0121],[1.093,1.41,1.0121],[1.0965,1.4039,1.0121],[1.1035,1.4039,1.0121],[1.1,1.41,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[0.6,1.0,0.986],[0.6035,1.0061,0.9879],[0.607,1.0,0.9879],[0.5965,1.0061,0.9879],[0.593,1.0,0.9879],[0.5965,0.9939,0.9879],[0.6035,0.9939,0.9879],[0.6061,1.0105,0.993],[0.6121,1.0,0.993],[0.594,1.0105,0.993],[0.5879,1.0,0.993],[0.594,0.9895,0.993],[0.6061,0.9895,0.993],[0.607,1.0121,1.0],[0.614,1.0,1.0],[0.593,1.0121,1.0],[0.586,1.0,1.0],[0.593,0.9879,1.0],[0.607,0.9879,1.0],[0.6061,1.0105,1.007],[0.6121,1.0,1.007],[0.594,1.0105,1.007],[0.5879,1.0,1.007],[0.594,0.9895,1.007],[0.6061,0.9895,1.007],[0.6035,1.0061,1.0121],[0.607,1.0,1.0121],[0.5965,1.0061,1.0121],[0.593,1.0,1.0121],[0.5965,0.9939,1.0121],[0.6035,0.9939,1.0121],[0.6,1.0,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[1.0438,0.6,0.986],[1.0473,0.6061,0.9879],[1.0508,0.6,0.9879],[1.0403,0.6061,0.9879],[1.0368,0.6,0.9879],[1.0403,0.5939,0.9879],[1.0473,0.5939,0.9879],[1.0498,0.6105,0.993],[1.0559,0.6,0.993],[1.0377,0.6105,0.993],[1.0316,0.6,0.993],[1.0377,0.5895,0.993],[1.0498,0.5895,0.993],[1.0508,0.6121,1.0],[1.0578,0.6,1.0],[1.0368,0.6121,1.0],[1.0298,0.6,1.0],[1.0368,0.5879,1.0],[1.0508,0.5879,1.0],[1.0498,0.6105,1.007],[1.0559,0.6,1.007],[1.0377,0.6105,1.007],[1.0316,0.6,1.007],[1.0377,0.5895,1.007],[1.0498,0.5895,1.007],[1.0473,0.6061,1.0121],[1.0508,0.6,1.0121],[1.0403,0.6061,1.0121],[1.0368,0.6,1.0121],[1.0403,0.5939,1.0121],[1.0473,0.5939,1.0121],[1.0438,0.6,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d6ac18&quot;,1.0,[[3.0,0.848,0.986],[3.0035,0.8541,0.9879],[3.007,0.848,0.9879],[2.9965,0.8541,0.9879],[2.993,0.848,0.9879],[2.9965,0.842,0.9879],[3.0035,0.842,0.9879],[3.0061,0.8585,0.993],[3.0121,0.848,0.993],[2.9939,0.8585,0.993],[2.9879,0.848,0.993],[2.9939,0.8375,0.993],[3.0061,0.8375,0.993],[3.007,0.8601,1.0],[3.014,0.848,1.0],[2.993,0.8601,1.0],[2.986,0.848,1.0],[2.993,0.8359,1.0],[3.007,0.8359,1.0],[3.0061,0.8585,1.007],[3.0121,0.848,1.007],[2.9939,0.8585,1.007],[2.9879,0.848,1.007],[2.9939,0.8375,1.007],[3.0061,0.8375,1.007],[3.0035,0.8541,1.0121],[3.007,0.848,1.0121],[2.9965,0.8541,1.0121],[2.993,0.848,1.0121],[2.9965,0.842,1.0121],[3.0035,0.842,1.0121],[3.0,0.848,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d4ac67&quot;,1.0,[[3.0,1.048,0.9],[3.0133,1.0461,0.8961],[3.0,1.0418,0.8875],[3.0082,1.0531,0.9101],[2.9918,1.0531,0.9101],[2.9867,1.0461,0.8961],[3.0133,0.8461,0.9961],[3.0,0.8418,0.9875],[3.0082,0.8531,1.0101],[2.9918,0.8531,1.0101],[2.9867,0.8461,0.9961],[3.0,0.848,1.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d4ac67&quot;,1.0,[[3.0,1.148,0.9],[3.0133,1.148,0.8957],[3.0,1.148,0.886],[3.0082,1.148,0.9113],[2.9918,1.148,0.9113],[2.9867,1.148,0.8957],[3.0133,1.048,0.8957],[3.0,1.048,0.886],[3.0082,1.048,0.9113],[2.9918,1.048,0.9113],[2.9867,1.048,0.8957],[3.0,1.048,0.9]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d4ac67&quot;,1.0,[[3.0,1.3481,1.0],[3.0133,1.35,0.9961],[3.0,1.3543,0.9875],[3.0082,1.343,1.0101],[2.9918,1.343,1.0101],[2.9867,1.35,0.9961],[3.0133,1.15,0.8961],[3.0,1.1543,0.8875],[3.0082,1.143,0.9101],[2.9918,1.143,0.9101],[2.9867,1.15,0.8961],[3.0,1.148,0.9]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#d4ac67&quot;,1.0,[[3.0,0.848,0.986],[3.0035,0.8541,0.9879],[3.007,0.848,0.9879],[2.9965,0.8541,0.9879],[2.993,0.848,0.9879],[2.9965,0.842,0.9879],[3.0035,0.842,0.9879],[3.0061,0.8585,0.993],[3.0121,0.848,0.993],[2.9939,0.8585,0.993],[2.9879,0.848,0.993],[2.9939,0.8375,0.993],[3.0061,0.8375,0.993],[3.007,0.8601,1.0],[3.014,0.848,1.0],[2.993,0.8601,1.0],[2.986,0.848,1.0],[2.993,0.8359,1.0],[3.007,0.8359,1.0],[3.0061,0.8585,1.007],[3.0121,0.848,1.007],[2.9939,0.8585,1.007],[2.9879,0.848,1.007],[2.9939,0.8375,1.007],[3.0061,0.8375,1.007],[3.0035,0.8541,1.0121],[3.007,0.848,1.0121],[2.9965,0.8541,1.0121],[2.993,0.848,1.0121],[2.9965,0.842,1.0121],[3.0035,0.842,1.0121],[3.0,0.848,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d4ac67&quot;,1.0,[[3.0,1.048,0.886],[3.0035,1.0541,0.8879],[3.007,1.048,0.8879],[2.9965,1.0541,0.8879],[2.993,1.048,0.8879],[2.9965,1.042,0.8879],[3.0035,1.042,0.8879],[3.0061,1.0585,0.893],[3.0121,1.048,0.893],[2.9939,1.0585,0.893],[2.9879,1.048,0.893],[2.9939,1.0375,0.893],[3.0061,1.0375,0.893],[3.007,1.0602,0.9],[3.014,1.048,0.9],[2.993,1.0602,0.9],[2.986,1.048,0.9],[2.993,1.0359,0.9],[3.007,1.0359,0.9],[3.0061,1.0585,0.907],[3.0121,1.048,0.907],[2.9939,1.0585,0.907],[2.9879,1.048,0.907],[2.9939,1.0375,0.907],[3.0061,1.0375,0.907],[3.0035,1.0541,0.9121],[3.007,1.048,0.9121],[2.9965,1.0541,0.9121],[2.993,1.048,0.9121],[2.9965,1.042,0.9121],[3.0035,1.042,0.9121],[3.0,1.048,0.914]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d4ac67&quot;,1.0,[[3.0,1.148,0.886],[3.0035,1.1541,0.8879],[3.007,1.148,0.8879],[2.9965,1.1541,0.8879],[2.993,1.148,0.8879],[2.9965,1.142,0.8879],[3.0035,1.142,0.8879],[3.0061,1.1585,0.893],[3.0121,1.148,0.893],[2.9939,1.1585,0.893],[2.9879,1.148,0.893],[2.9939,1.1375,0.893],[3.0061,1.1375,0.893],[3.007,1.1602,0.9],[3.014,1.148,0.9],[2.993,1.1602,0.9],[2.986,1.148,0.9],[2.993,1.1359,0.9],[3.007,1.1359,0.9],[3.0061,1.1585,0.907],[3.0121,1.148,0.907],[2.9939,1.1585,0.907],[2.9879,1.148,0.907],[2.9939,1.1375,0.907],[3.0061,1.1375,0.907],[3.0035,1.1541,0.9121],[3.007,1.148,0.9121],[2.9965,1.1541,0.9121],[2.993,1.148,0.9121],[2.9965,1.142,0.9121],[3.0035,1.142,0.9121],[3.0,1.148,0.914]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#d4ac67&quot;,1.0,[[3.0,1.3481,0.986],[3.0035,1.3541,0.9879],[3.007,1.3481,0.9879],[2.9965,1.3541,0.9879],[2.993,1.3481,0.9879],[2.9965,1.342,0.9879],[3.0035,1.342,0.9879],[3.0061,1.3586,0.993],[3.0121,1.3481,0.993],[2.9939,1.3586,0.993],[2.9879,1.3481,0.993],[2.9939,1.3376,0.993],[3.0061,1.3376,0.993],[3.007,1.3602,1.0],[3.014,1.3481,1.0],[2.993,1.3602,1.0],[2.986,1.3481,1.0],[2.993,1.3359,1.0],[3.007,1.3359,1.0],[3.0061,1.3586,1.007],[3.0121,1.3481,1.007],[2.9939,1.3586,1.007],[2.9879,1.3481,1.007],[2.9939,1.3376,1.007],[3.0061,1.3376,1.007],[3.0035,1.3541,1.0121],[3.007,1.3481,1.0121],[2.9965,1.3541,1.0121],[2.993,1.3481,1.0121],[2.9965,1.342,1.0121],[3.0035,1.342,1.0121],[3.0,1.3481,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#008981&quot;,1.0,[[5.0,1.0,1.0],[5.0133,1.0043,1.0],[5.0,1.014,1.0],[5.0082,0.9887,1.0],[4.9918,0.9887,1.0],[4.9867,1.0043,1.0],[5.0133,1.0043,0.0],[5.0,1.014,0.0],[5.0082,0.9887,0.0],[4.9918,0.9887,0.0],[4.9867,1.0043,0.0],[5.0,1.0,0.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#008981&quot;,1.0,[[5.0,1.0,0.986],[5.0035,1.0061,0.9879],[5.007,1.0,0.9879],[4.9965,1.0061,0.9879],[4.993,1.0,0.9879],[4.9965,0.9939,0.9879],[5.0035,0.9939,0.9879],[5.0061,1.0105,0.993],[5.0121,1.0,0.993],[4.9939,1.0105,0.993],[4.9879,1.0,0.993],[4.9939,0.9895,0.993],[5.0061,0.9895,0.993],[5.007,1.0121,1.0],[5.014,1.0,1.0],[4.993,1.0121,1.0],[4.986,1.0,1.0],[4.993,0.9879,1.0],[5.007,0.9879,1.0],[5.0061,1.0105,1.007],[5.0121,1.0,1.007],[4.9939,1.0105,1.007],[4.9879,1.0,1.007],[4.9939,0.9895,1.007],[5.0061,0.9895,1.007],[5.0035,1.0061,1.0121],[5.007,1.0,1.0121],[4.9965,1.0061,1.0121],[4.993,1.0,1.0121],[4.9965,0.9939,1.0121],[5.0035,0.9939,1.0121],[5.0,1.0,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#008981&quot;,1.0,[[5.0,1.0,-0.014],[5.0035,1.0061,-0.0121],[5.007,1.0,-0.0121],[4.9965,1.0061,-0.0121],[4.993,1.0,-0.0121],[4.9965,0.9939,-0.0121],[5.0035,0.9939,-0.0121],[5.0061,1.0105,-0.007],[5.0121,1.0,-0.007],[4.9939,1.0105,-0.007],[4.9879,1.0,-0.007],[4.9939,0.9895,-0.007],[5.0061,0.9895,-0.007],[5.007,1.0121,0.0],[5.014,1.0,0.0],[4.993,1.0121,0.0],[4.986,1.0,0.0],[4.993,0.9879,0.0],[5.007,0.9879,0.0],[5.0061,1.0105,0.007],[5.0121,1.0,0.007],[4.9939,1.0105,0.007],[4.9879,1.0,0.007],[4.9939,0.9895,0.007],[5.0061,0.9895,0.007],[5.0035,1.0061,0.0121],[5.007,1.0,0.0121],[4.9965,1.0061,0.0121],[4.993,1.0,0.0121],[4.9965,0.9939,0.0121],[5.0035,0.9939,0.0121],[5.0,1.0,0.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#008981&quot;,1.0,[[1.0,1.0,1.0],[1.0133,1.0043,1.0],[1.0,1.014,1.0],[1.0082,0.9887,1.0],[0.9918,0.9887,1.0],[0.9867,1.0043,1.0],[1.0133,1.0043,0.0],[1.0,1.014,0.0],[1.0082,0.9887,0.0],[0.9918,0.9887,0.0],[0.9867,1.0043,0.0],[1.0,1.0,0.0]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,2,5],[2,1,6,7],[1,3,8,6],[3,4,9,8],[4,5,10,9],[5,2,7,10],[7,6,11],[6,8,11],[8,9,11],[9,10,11],[10,7,11]]],[-1,&quot;#008981&quot;,1.0,[[1.0,1.0,-0.014],[1.0035,1.0061,-0.0121],[1.007,1.0,-0.0121],[0.9965,1.0061,-0.0121],[0.993,1.0,-0.0121],[0.9965,0.9939,-0.0121],[1.0035,0.9939,-0.0121],[1.0061,1.0105,-0.007],[1.0121,1.0,-0.007],[0.9939,1.0105,-0.007],[0.9879,1.0,-0.007],[0.9939,0.9895,-0.007],[1.0061,0.9895,-0.007],[1.007,1.0121,0.0],[1.014,1.0,0.0],[0.993,1.0121,0.0],[0.986,1.0,0.0],[0.993,0.9879,0.0],[1.007,0.9879,0.0],[1.0061,1.0105,0.007],[1.0121,1.0,0.007],[0.9939,1.0105,0.007],[0.9879,1.0,0.007],[0.9939,0.9895,0.007],[1.0061,0.9895,0.007],[1.0035,1.0061,0.0121],[1.007,1.0,0.0121],[0.9965,1.0061,0.0121],[0.993,1.0,0.0121],[0.9965,0.9939,0.0121],[1.0035,0.9939,0.0121],[1.0,1.0,0.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]],[-1,&quot;#008981&quot;,1.0,[[1.0,1.0,0.986],[1.0035,1.0061,0.9879],[1.007,1.0,0.9879],[0.9965,1.0061,0.9879],[0.993,1.0,0.9879],[0.9965,0.9939,0.9879],[1.0035,0.9939,0.9879],[1.0061,1.0105,0.993],[1.0121,1.0,0.993],[0.9939,1.0105,0.993],[0.9879,1.0,0.993],[0.9939,0.9895,0.993],[1.0061,0.9895,0.993],[1.007,1.0121,1.0],[1.014,1.0,1.0],[0.993,1.0121,1.0],[0.986,1.0,1.0],[0.993,0.9879,1.0],[1.007,0.9879,1.0],[1.0061,1.0105,1.007],[1.0121,1.0,1.007],[0.9939,1.0105,1.007],[0.9879,1.0,1.007],[0.9939,0.9895,1.007],[1.0061,0.9895,1.007],[1.0035,1.0061,1.0121],[1.007,1.0,1.0121],[0.9965,1.0061,1.0121],[0.993,1.0,1.0121],[0.9965,0.9939,1.0121],[1.0035,0.9939,1.0121],[1.0,1.0,1.014]],[[0,1,2],[0,3,1],[0,4,3],[0,5,4],[0,6,5],[0,2,6],[2,1,7,8],[1,3,9,7],[3,4,10,9],[4,5,11,10],[5,6,12,11],[6,2,8,12],[8,7,13,14],[7,9,15,13],[9,10,16,15],[10,11,17,16],[11,12,18,17],[12,8,14,18],[14,13,19,20],[13,15,21,19],[15,16,22,21],[16,17,23,22],[17,18,24,23],[18,14,20,24],[20,19,25,26],[19,21,27,25],[21,22,28,27],[22,23,29,28],[23,24,30,29],[24,20,26,30],[26,25,31],[25,27,31],[27,28,31],[28,29,31],[29,30,31],[30,26,31]]]], canvas=document.querySelector(&#x27;canvas&#x27;), ctx=canvas.getContext(&#x27;2d&#x27;), slider=document.querySelector(&#x27;#frame&#x27;),play=document.querySelector(&#x27;#play&#x27;);
+const limit=Math.max(...shapes.map(s=&gt;s[0]));let az=.39, el=.46, handle=0;
+const mn=[Infinity,Infinity,Infinity],mx=mn.map(()=&gt;-Infinity);
+for(const s of shapes)for(const p of s[3])for(let i=0;i&lt;3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i])}
+const center=mn.map((m,i)=&gt;(mx[i]+m)/2), radius=Math.hypot(...mn.map((m,i)=&gt;mx[i]-m))/2 || 1;
+function draw(){
+ const box=canvas.getBoundingClientRect();if(!box.width||!box.height)return;
+ const ratio=Math.min(devicePixelRatio||1,2),w=box.width,h=box.height;
+ canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.scale(ratio,ratio);
+ const c=Math.cos(az),s=Math.sin(az),v=Math.sin(el),u=Math.cos(el);
+ const m=[c,-s*v,s*u,0,s,c*v,-c*u,0,0,u,v,0,0,0,0,1];
+ for(let i=0;i&lt;3;i++)m[12+i]=-center.reduce((sum,val,j)=&gt;sum+val*m[4*j+i],0);
+ const scale=Math.min(w,h*1.65)/radius/2.2, layers=[], active=Number(slider.value);
+ for(const [frame,color,alpha,points,faces] of shapes){
+   if(frame&gt;=0 &amp;&amp; frame!==active)continue;
+   const pp=points.map(([x,y,z])=&gt;[w/2+scale*(m[0]*x+m[4]*y+m[8]*z+m[12]),h/2-scale*(m[1]*x+m[5]*y+m[9]*z+m[13]),m[2]*x+m[6]*y+m[10]*z+m[14]]);
+   if(faces){for(const f of faces){const a=f.map(i=&gt;pp[i]);layers.push([a.reduce((sum,p)=&gt;sum+p[2],0)/a.length,color,alpha,a,true])}}
+   else for(let j=1;j&lt;pp.length;j++)layers.push([(pp[j-1][2]+pp[j][2])/2,color,alpha,[pp[j-1],pp[j]],false]);
+ }
+ layers.sort((a,b)=&gt;a[0]-b[0]);for(const [,color,alpha,pts,fill] of layers){
+   ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))ctx.lineTo(p[0],p[1]);
+   if(fill){ctx.closePath();ctx.fillStyle=color;ctx.fill();if(alpha&gt;=.95){ctx.lineWidth=.45;ctx.strokeStyle=color;ctx.stroke()}}
+   else{ctx.strokeStyle=color;ctx.lineWidth=1.15;ctx.stroke()}
+ }
+ if(parent!==window)parent.postMessage({type:&#x27;slide-camera&#x27;,matrix:m,scale:[1,1,1],zoom:1,frustum:[-w/(2*scale),w/(2*scale),-h/(2*scale),h/(2*scale)]},&#x27;*&#x27;);
+}
+let pointer;canvas.onpointerdown=e=&gt;{pointer=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=&gt;{if(pointer){az+=(e.clientX-pointer[0])*.009;el=Math.max(-1.54,Math.min(1.54,el-(e.clientY-pointer[1])*.009));pointer=[e.clientX,e.clientY];draw()}};
+canvas.onpointerup=canvas.onpointercancel=()=&gt;pointer=null;
+canvas.onkeydown=e=&gt;{if(![&#x27;ArrowLeft&#x27;,&#x27;ArrowRight&#x27;,&#x27;ArrowUp&#x27;,&#x27;ArrowDown&#x27;].includes(e.key))return;e.preventDefault();az+=e.key===&#x27;ArrowLeft&#x27;?-.1:e.key===&#x27;ArrowRight&#x27;?.1:0;el+=e.key===&#x27;ArrowUp&#x27;?.1:e.key===&#x27;ArrowDown&#x27;?-.1:0;draw()};
+document.querySelector(&#x27;#reset&#x27;).onclick=()=&gt;{az=.39;el=.46;draw()};
+if(limit&gt;0){slider.hidden=play.hidden=false;slider.max=limit;slider.oninput=draw;play.onclick=()=&gt;{if(handle){clearInterval(handle);handle=0;play.textContent=&#x27;Play&#x27;}else{play.textContent=&#x27;Pause&#x27;;handle=setInterval(()=&gt;{slider.value=(Number(slider.value)+1)%(limit+1);draw()},130)}}}
+addEventListener(&#x27;message&#x27;,e=&gt;{if(e.source===parent&amp;&amp;e.data===&#x27;request-slide-camera&#x27;)draw()});new ResizeObserver(draw).observe(canvas);draw();
+&lt;/script&gt;&lt;/html&gt;</template><script>
+box.onload=()=>box.contentWindow.postMessage('request-slide-camera','*');
+box.srcdoc=document.querySelector('#scene').content.textContent;
+</script></html>

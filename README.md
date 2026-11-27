@@ -34,6 +34,10 @@ sequences, native Sage operator display, U/V matrices, guessing and exact
 certification. See [the notebook guide](NOTEBOOK_API.md) and
 [example notebook](examples/notebook_api.ipynb).
 
+The [JonesRec knot explorer](sites/jonesrec/README.md) displays rotatable knots,
+exact sequence values and the Sage calls that produce them. Its notebook reader
+includes recorded figures and interactive slide views.
+
 JonesRec uses Hologuess for the Habiro recurrence and the Jones operator.
 Install the two checkouts in the same Sage environment.
 
