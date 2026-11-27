@@ -59,7 +59,7 @@ def jones_orientation(knot, jfile, pd=None):
     data/pd.txt, the crossing cospan behind `skeina group`): the N = 2 value is the Jones polynomial; equal to
     V(t = q) of that diagram -> 'plain', to V(t = 1/q) -> 'mirror'.  The N = 2 value comes from `jfile` when it exists,
     else from the store."""
-    from sage.all import Link, LaurentPolynomialRing, ZZ, var
+    from sage.all import Link, LaurentPolynomialRing, ZZ
     sys.path.insert(0, 'skein'); from import_cache import parse
     if pd is None: pd = knot_pd(knot)
     if pd is not None: pd = [[x + 1 for x in c] for c in pd]
@@ -68,7 +68,7 @@ def jones_orientation(knot, jfile, pd=None):
             ws = line.split()
             if len(ws) >= 3 and ws[0] == knot and ws[1] == '1': pd = [[int(x) + 1 for x in c.split(',')] for c in ws[2:]]
     if pd is None: return None
-    R = LaurentPolynomialRing(ZZ, 't'); V = R(Link(pd).jones_polynomial(variab='t').substitute(t=var('t')))
+    R = LaurentPolynomialRing(ZZ, 't'); V = R(Link(pd).jones_polynomial(variab=R.gen()))
     Vq = {int(e): int(c) for e, c in V.dict().items()}
     if os.path.exists(jfile): J2 = parse(json.load(open(jfile))['values']['2']['J_normalised_q'])
     else:

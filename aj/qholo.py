@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import qhsolve as qh
+from knot_solver import KERNEL_BACKENDS, knot_solver, point_sampler
 # Only what this module actually uses.  The previous list re-exported twenty-eight names to use five, which is how
 # an unused helper with an int64 overflow in it kept looking live.  Anything else: reach for it through `qh.`.
 from qhsolve import (PRIMES, GUARD, NUSE_EXTRA, MEM_FRAC, pow_mod, inv_mod, eval_laurent, nullspace_mod, point_matrices,
@@ -524,17 +525,23 @@ class HabiroSequence(qh.Sequence):
 class JonesSequence(qh.Sequence):
     """J(N), the coloured Jones values themselves, with the meridian acting as q^{N-1}.  Beyond the honest values the
     terms come from rec_C, which extends C(k) at a point in scalar arithmetic and rebuilds J from it."""
-    def __init__(self, knot, J, meta, rec, procs, nmax):
+    def __init__(self, knot, J, meta, rec, procs, nmax, sampler=None):
         self.knot, self.J, self.meta, self.rec, self.procs = knot, J, meta, rec, procs
         self._terms = nmax; self._cap = nmax
+        self.sampler = sampler
 
     def at(self, p, npts):
         n = self._cap
         ap = points_for(self.knot, p, max(npts, 2), n); q = pow_mod(ap, p - 1 - 4, p)
-        Jq = eval_laurent(self.J, q, p)
-        if n <= len(self.J): return q, Jq
-        Cq = habiro_C_at(Jq, q, p); Cq = extend_C_at(Cq, self.rec, q, p, n)
-        return q, J_from_C_at(Cq, q, p, n)
+        def evaluate(points):
+            Jq = eval_laurent(self.J, points, p)
+            if n <= len(self.J): return Jq
+            Cq = habiro_C_at(Jq, points, p)
+            Cq = extend_C_at(Cq, self.rec, points, p, n)
+            return J_from_C_at(Cq, points, p, n)
+        if self.sampler is None:
+            return q, evaluate(q)
+        return q, self.sampler.evaluate(p, q, (max(len(self.J), n),), evaluate)
 
     @property
     def terms(self): return self._terms
@@ -549,6 +556,11 @@ class JonesSequence(qh.Sequence):
 # drivers
 # ----------------------------------------------------------------------------------------------------------------------
 def cmd_recC(a):
+    with knot_solver(getattr(a, 'kernel_backend', None)) as (solver, backend):
+        return _recC(a, solver, backend)
+
+
+def _recC(a, solver, backend):
     J, meta = load_J(a.knot); NJ = len(J)
     # the DEEPEST two points, not the shallowest: detection only uses two, and their depth is what bounds the
     # degree horizon (see deepest_depth).  The extraction is sized separately, by restrict(), and capped down.
@@ -559,7 +571,7 @@ def cmd_recC(a):
     t0 = time.time(); C_exact = habiro_C_exact(J); print("  exact C(0..%d) in %.0fs" % (NJ - 1, time.time() - t0), flush=True)
     seq = HabiroSequence(a.knot, J, meta, a.procs, nmax, C_exact, chunk=a.chunk or 48)
     from jdb import JDB
-    u, info = qh.solve(seq, PRIMES[:a.primes], a.procs, a.max_order, a.max_degree,
+    u, info = solver.solve(seq, PRIMES[:a.primes], a.procs, a.max_order, a.max_degree,
                        band=None if not a.band else (-a.band, a.band), ref_mode=a.ref_mode,
                        grow_to=(a.max_colours if a.grow else 0), label='rec_C(%s)' % a.knot, min_primes=a.min_primes, max_points=a.max_points,
                        store=JDB().kernel_store())   # permanent: an interrupted extraction resumes, see qhsolve's kernel store
@@ -574,7 +586,8 @@ def cmd_recC(a):
         elif gaps: print("  data gaps %s" % gaps[:6])
         return
     r, d = info['corner']
-    ok, nwin = annihilates_exactly(u, C_exact); lau = ok and laurent_extension_ok(u, C_exact)
+    info['kernel_backend'] = backend
+    ok, nwin = solver.annihilates_exactly(u, C_exact); lau = ok and laurent_extension_ok(u, C_exact)
     print("  rec_C(%s): order %d, qk-degree %d, %d q-monomials; annihilates all %d honest C windows: %s; Laurent extension: %s; %.0fs" % (
         a.knot, r, d, len(u), nwin, ok, lau, time.time() - t0), flush=True)
     os.makedirs('out/qholo', exist_ok=True)
@@ -592,6 +605,19 @@ def load_recC(knot):
     return d['order'], cells
 
 def cmd_ahat(a):
+    with knot_solver(getattr(a, 'kernel_backend', None)) as (solver, backend):
+        return _ahat(a, solver, backend)
+
+
+def _verified_margin(dim_at, lo, tested, dimension):
+    if dimension:
+        candidate = max(lo, tested - dimension + 1)
+        if dim_at(candidate) == 1 and (candidate == lo or dim_at(candidate - 1) == 0):
+            return candidate
+    return None
+
+
+def _ahat(a, solver, backend):
     J, meta = load_J(a.knot); NJ = len(J)
     orient = 'box'
     if a.order and a.qdeg: cells = [(b, j) for b in range(a.order + 1) for j in range(a.qdeg + 1)]; order = a.order
@@ -604,13 +630,13 @@ def cmd_ahat(a):
         print("%s: SkeinA cells: order %d, margin %d, %d cells, orientation %s" % (a.knot, order, dM2, len(cells), orient), flush=True)
     rec = load_recC(a.knot) if os.path.exists('out/qholo/%s_recC.json' % a.knot) else None
     t0 = time.time()
-    def make_seq(cells):
+    def make_seq(cells, sampler=None):
         nrows = len(cells) + NUSE_EXTRA; nmax = nrows + order + 2
         if nmax > NJ and rec is None: raise ValueError("%d colours needed at the points, %d honest values and no certified rec_C" % (nmax, NJ))
-        return JonesSequence(a.knot, J, meta, rec, a.procs, nmax), nrows, nmax
+        return JonesSequence(a.knot, J, meta, rec, a.procs, nmax, sampler), nrows, nmax
     if a.margin_auto and not (a.order and a.qdeg):
-        # The content margin is a bound like any other, and deg_{M^2} A is only an estimate of it: scan the margin from
-        # below and take the SMALLEST box whose kernel at a point is a line.  Too small a box has no kernel; too large a
+        # The classical degree estimates the content margin. Seek the smallest box whose modular kernel is a line.
+        # Too small a box has no kernel; too large a
         # box holds a module -- every q^N-multiple of the operator fits, so the dimension grows with the margin (9_1 is
         # already at dimension 7 with the estimated margin) -- and any element picked out of it is non-minimal.
         # A probe is one nullspace at one point, seconds each.  At margin m the kernel holds (q^N)^i * Ahat for
@@ -626,8 +652,8 @@ def cmd_ahat(a):
         # 433). This is search evidence, not an epimorphism or minimality proof; see PLAN.md.
         # So when a shape holds nothing, the multiplicities are raised one factor at a time, least added
         # L-degree first, and the margin is scanned in the first shape that holds an operator.  A shape is judged by
-        # ONE probe at its cap: the boxes of one shape are nested in the margin, so an empty kernel at the cap means
-        # an empty kernel at every margin below it, and the 55-probe walk is spent only where there is something.
+        # first checking the classical margin estimate. If it misses, an empty kernel at the cap rules out
+        # every smaller margin in this shape, since the boxes are nested.
         facs = sorted([f for f, _ in Ared.factor()], key=lambda f: (f.degree(L), f.degree(M)))
         def shapes():
             yield (), Ared
@@ -644,25 +670,29 @@ def cmd_ahat(a):
             def dim_at(m, P=P, seen=seen):
                 if m not in seen:
                     cells, _, _ = cells_for(P, m, orient == 'mirror'); seq, nrows, nmax = make_seq(cells)
-                    seen[m] = probe_dim(seq.at, cells, PRIMES[0], nrows)
+                    seen[m] = solver.probe_dim(seq.at, cells, PRIMES[0], nrows)
                     print("  margin %d: %d cells, kernel dimension %d at a point" % (m, len(cells), seen[m]), flush=True)
                 return seen[m]
             lo, step, hi = max(0, a.margin_extra), 8, dP + 400
             if extra:
                 print("%s: raising the multiplicity of %s: order %d" % (a.knot, ' * '.join('(%s)' % facs[i] for i in extra), order), flush=True)
+            estimate = max(lo, dP)
+            chosen = _verified_margin(dim_at, lo, estimate, dim_at(estimate))
+            if chosen is not None:
+                Ared = P
+                break
             dcap = dim_at(hi)
             if dcap == 0:
                 print("  no operator in this shape at any margin up to %d" % hi, flush=True); continue
             # the cap probe names the minimal margin as the first probe of the walk would: hi - dim + 1, verified
-            m0 = max(lo, hi - dcap + 1)
-            if (m0 == lo or dim_at(m0 - 1) == 0) and dim_at(m0) == 1:
-                chosen = m0; Ared = P; break
+            chosen = _verified_margin(dim_at, lo, hi, dcap)
+            if chosen is not None:
+                Ared = P; break
             for m in range(lo, hi + 1, step):
                 d = dim_at(m)
                 if d == 0: continue
-                m0 = max(lo, m - d + 1)
-                if (m0 == lo or dim_at(m0 - 1) == 0) and dim_at(m0) == 1: chosen = m0
-                else:
+                chosen = _verified_margin(dim_at, lo, m, d)
+                if chosen is None:
                     for mm in range(max(lo, m - step + 1), m + 1):
                         dd = dim_at(mm)
                         if dd == 1: chosen = mm
@@ -673,17 +703,18 @@ def cmd_ahat(a):
             break
         if chosen is None: raise RuntimeError("no shape up to two extra factors of A_K gives an operator (factors %s)" % [str(f) for f in facs])
         dM2 = chosen; cells, _, _ = cells_for(Ared, dM2, orient == 'mirror')
-    seq, nrows, nmax = make_seq(cells)
+    seq, nrows, nmax = make_seq(cells, point_sampler(backend))
     if nmax > NJ: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)
     band = tuple(a.band) if a.band else None          # None: predicted from the degrees of J, then sharpened on the reference cell
-    if band is None: qh.plan(seq, cells, nrows)
+    if band is None: solver.plan(seq, cells, nrows)
     # points cost nullspaces here, not engine colours (rec_C extends J at a point in scalar arithmetic), so a wide
     # band is cheaper than a round per reference candidate
     from jdb import JDB
-    u, info = extract(seq.at, cells, PRIMES[:a.primes], band, a.procs, label='Ahat(%s)' % a.knot,
+    u, info = solver.extract(seq.at, cells, PRIMES[:a.primes], band, a.procs, label='Ahat(%s)' % a.knot,
                       nrows=nrows, ref_mode=a.ref_mode, polys=seq.polys, min_primes=a.min_primes, max_points=a.max_points,
                       store=JDB().kernel_store())
-    ok, nwin = annihilates_exactly(u, J)
+    info['kernel_backend'] = backend
+    ok, nwin = solver.annihilates_exactly(u, J)
     print("  Ahat(%s): order %d, qN-degree %d, %d q-monomials in %d cells; annihilates all %d honest J windows (exact over Z): %s; %.0fs" % (
         a.knot, max(b for (b, _, _) in u), max(j for (_, j, _) in u), len(u), len({(b, j) for (b, j, _) in u}), nwin, ok, time.time() - t0), flush=True)
     os.makedirs('out/qholo', exist_ok=True)
@@ -810,6 +841,9 @@ def main():
     h.add_argument('--min-primes', type=int, default=qh.MIN_PRIMES, help='primes whose reconstructions must agree before the extraction stops adding primes')
     h.add_argument('--max-points', type=int, default=8000, help='widest band tried with one reference cell before switching to the next (points cost nullspaces only here)')
     mg = sub.add_parser('merge', help='fold another store (a shard brought back from S3) into this one'); mg.add_argument('path')
+    for parser in (h, c):
+        parser.add_argument('--kernel-backend', choices=KERNEL_BACKENDS,
+                            help='default: JONESREC_KERNEL_BACKEND or auto (prefer Hologuess FLINT)')
     a = ap.parse_args()
     if a.cmd == 'merge': cmd_merge(a)
     elif a.cmd == 'precompute': cmd_precompute(a)

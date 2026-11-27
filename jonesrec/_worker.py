@@ -495,25 +495,8 @@ def cyclotomic_peripheral_operator(p):
 
 
 def guess(p):
-    import numpy as np
-    import qhsolve as qh
-    polys=[{int(e):int(c) for e,c in value.items()} for value in p['values']]
-    class FiniteSequence(qh.Sequence):
-        def __init__(self):self._cap=len(polys)
-        @property
-        def terms(self):return len(polys)
-        @property
-        def polys(self):return polys
-        def cap(self,n):self._cap=min(n,len(polys))
-        def at(self,prime,count):
-            if count+2>=prime:raise ValueError('Too many interpolation points for prime.')
-            points=np.arange(2,count+2,dtype=np.int64)
-            return points,qh.eval_laurent(polys[:self._cap],points,prime)
-    if p['primes']>len(qh.PRIMES):raise ValueError('Requested too many available reconstruction primes.')
-    candidate,info=qh.solve(FiniteSequence(),qh.PRIMES[:p['primes']],procs=p['workers'],
-        max_order=p['max_order'],max_degree=p['max_degree'],min_primes=p['primes'],verbose=False)
-    return {'record':None if candidate is None else {'order':max(b for b,j,e in candidate),
-        'coefficients':[[b,j,e,int(c)] for (b,j,e),c in sorted(candidate.items())]},'info':info}
+    from ._guess import run
+    return run(p)
 
 
 def _persist(p, value, label):

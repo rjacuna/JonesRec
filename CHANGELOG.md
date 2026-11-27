@@ -20,6 +20,17 @@ minimal and its stores could be corrupted by ordinary use.
 
 ---
 
+## Unreleased
+
+* Use Hologuess FLINT by default for the Habiro recurrence and Jones operator
+  when the bridge is installed. The pipeline and both reconstruction commands
+  accept `--kernel-backend`. The operator metadata records the selected engine.
+* Probe the classical degree estimate and check its neighbouring margin before
+  trying the full cap. Reuse Jones evaluations when the interpolation grid grows.
+  The four cold knot comparisons reproduced every stored operator coefficient.
+  On 6_1, reconstructing both the Habiro and Jones operators took 4.69 seconds
+  with the new default and 8.98 seconds with the previous one.
+
 ## v1.39.1 — adaptive resident concurrency and bounded event memory — 2026-10-18
 
 * Reuse the existing scaled memory thresholds for worker-owned evaluation.

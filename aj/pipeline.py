@@ -233,14 +233,22 @@ def op_done(k, kind):
     u, meta = JDB().op(k.name, kind)
     return bool(u) and bool((meta or {}).get('valid'))
 
+
+def _solver_option(a):
+    backend = getattr(a, 'kernel_backend', None)
+    return ['--kernel-backend', backend] if backend else []
+
+
 def stage_recC(k, a):
     ok, _ = _run(k.name, 'recC', ['sage', '-python', 'aj/qholo.py', 'recC', k.name, '--grow', '--max-colours', str(a.max_colours),
                                   '--max-order', str(a.max_order), '--primes', str(a.primes), '--procs', str(a.procs)]
-                                  + (['--max-points', str(a.max_points)] if a.max_points else []))
+                                  + (['--max-points', str(a.max_points)] if a.max_points else [])
+                                  + _solver_option(a))
     return ok and op_done(k, 'C')
 
 def stage_ahat(k, a):
-    ok, _ = _run(k.name, 'ahat', ['sage', '-python', 'aj/qholo.py', 'ahat', k.name, '--margin-auto', '--procs', str(a.procs)])
+    ok, _ = _run(k.name, 'ahat', ['sage', '-python', 'aj/qholo.py', 'ahat', k.name, '--margin-auto', '--procs', str(a.procs)]
+                 + _solver_option(a))
     return ok and op_done(k, 'A')
 
 def stage_aj(k, a):
@@ -284,6 +292,7 @@ def show(k, a):
         except Exception as e: print("  (%s: no pretty form: %s: %s)" % (kind, type(e).__name__, e), flush=True)
 
 def main(argv=None):
+    from knot_solver import KERNEL_BACKENDS
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('specs', nargs='+', help='knots, in any of the notations the module docstring lists')
     ap.add_argument('--name', default='', help='file the (single) knot under this name instead of the canonical one')
@@ -293,6 +302,7 @@ def main(argv=None):
     ap.add_argument('--points', type=int, default=180); ap.add_argument('--colours', type=int, default=400); ap.add_argument('--primes', type=int, default=3)
     ap.add_argument('--max-colours', type=int, default=1200); ap.add_argument('--max-order', type=int, default=20)
     ap.add_argument('--max-points', type=int, default=0, help="rec_C's widest band per prime (0: qholo's default, 8000)")
+    ap.add_argument('--kernel-backend', choices=KERNEL_BACKENDS, help='modular solver for recC and ahat (default: prefer Hologuess FLINT)')
     ap.add_argument('--stages', default=','.join(STAGES), help='comma-separated subset of %s, in this order' % ','.join(STAGES))
     ap.add_argument('--identify', action='store_true', help='resolve and print the knots, nothing else')
     ap.add_argument('--dry-run', action='store_true', help='say which stages would run')

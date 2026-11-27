@@ -5,7 +5,7 @@ runs the notebook (the existing Sage, SnapPy and Ore-algebra dependencies are
 still required):
 
 ```sh
-sage -pip install -e /absolute/path/to/JonesRec
+sage -pip install -e /absolute/path/to/Hologuess -e /absolute/path/to/JonesRec
 ```
 
 Use a **SageMath kernel**, then:

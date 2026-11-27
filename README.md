@@ -34,6 +34,22 @@ sequences, native Sage operator display, U/V matrices, guessing and exact
 certification. See [the notebook guide](NOTEBOOK_API.md) and
 [example notebook](examples/notebook_api.ipynb).
 
+JonesRec uses Hologuess for the Habiro recurrence and the Jones operator.
+Install the two checkouts in the same Sage environment.
+
+```sh
+sage -pip install -e ../Hologuess -e .
+```
+
+The default prefers the installed FLINT bridge. Hologuess uses NumPy when
+the bridge is absent. Select `--kernel-backend flint`, `numpy`, or `qhsolve`
+on the pipeline or the `qholo.py recC` and `ahat` commands. In a notebook,
+use `K.J().guess(kernel_backend='flint')`. To select a backend for the whole
+session, set `JONESREC_KERNEL_BACKEND`. The selected backend is saved with
+the operator. Hologuess 0.4 also reuses Jones evaluations across expanding
+point grids. Hologuess uses its own kernel-cache keys in the same database.
+See the [FLINT build instructions](https://github.com/rjacuna/Hologuess#flint-elimination).
+
 ## Closing a knot (2026-09-22)
 
 ```
@@ -46,6 +62,7 @@ One command takes a knot in any notation SnapPy accepts through the whole skein 
 recurrence of the Habiro coefficients, the non-commutative A-polynomial, and the AJ check against SkeinA, each stage
 skipped when the store already holds it, each logged under `out/pipeline/`.  The knot is identified against KnotInfo
 so that every notation of the same knot files under one name.  `aj/pipeline.py --help` lists the notations and knobs.
+Install Sage's KnotInfo data with `sage -pip install database-knotinfo` for this identification.
 
 ## Status (2026-09-15)
 

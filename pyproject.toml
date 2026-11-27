@@ -7,6 +7,7 @@ name = "jonesrec"
 version = "0.2.0"
 description = "Notebook interface to JonesRec's exact knot and operator certifiers"
 requires-python = ">=3.10"
+dependencies = ["hologuess>=0.3.0"]
 
 [project.optional-dependencies]
 diagrams = ["GridPythonModule==0.1.2", "reportlab>=4"]

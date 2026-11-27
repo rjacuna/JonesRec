@@ -78,6 +78,64 @@ class Sequence:
         stop = integer(stop, minimum=start)
         return [self(n) for n in range(start, stop)]
 
+    def guess(self, *, method='auto', terms=32, max_order=6, max_degree=0,
+              max_terms=None, primes=3, workers=1, max_points=8000,
+              timeout=None, verbose=False, kernel_backend=None):
+        """Guess a recurrence for this sequence, in public E,Q coordinates.
+
+        auto uses the stored modular Jones engine for a named knot with saved
+        Jones values and a presentation; otherwise it uses exact sequence values.
+        modular requests that engine explicitly; values uses `terms` exact values.
+        max_terms optionally lets modular detection grow beyond its initial data.
+        max_degree=0 lets the available terms determine the Q-degree search bound.
+        kernel_backend can select Hologuess flint or numpy, or the original qhsolve.
+        Modular evaluations and kernel solves are cached. The returned operator
+        is a guess; annihilation and minimality are separate checks.
+        """
+        if method not in ('auto', 'modular', 'values'):
+            raise ValueError("method must be 'auto', 'modular', or 'values'.")
+        count=integer(terms,'terms',2)
+        options=dict(terms=count,max_order=integer(max_order,'max_order',1),
+            max_degree=integer(max_degree,'max_degree',0),
+            max_terms=0 if max_terms is None else integer(max_terms,'max_terms',count),
+            primes=integer(primes,'primes',2),workers=integer(workers,'workers',1),
+            max_points=integer(max_points,'max_points',2),verbose=bool(verbose),
+            kernel_backend=kernel_backend)
+        knot=self.knot
+        native=(knot is not None and knot._descriptor['type']=='name'
+                and knot._sequences.get(self.operator_class) is self)
+        if native and knot.database.is_file():
+            with sqlite3.connect(knot.database.as_uri()+'?mode=ro',uri=True) as db:
+                native=bool(db.execute('SELECT 1 FROM honest WHERE knot=? AND n=1',
+                                       (knot.name,)).fetchone())
+                row=db.execute('SELECT meta FROM knot_meta WHERE knot=? ORDER BY id DESC LIMIT 1',
+                               (knot.name,)).fetchone()
+                native=native and bool(row and json.loads(row[0]).get('word'))
+        else:
+            native=False
+        if method=='modular' and not native:
+            raise _backend.MissingDataError('Modular guessing needs a named knot with stored Jones values and its presentation. Use method="values" for this sequence.')
+        selected=self.operator_class or 'A'
+        if native and method!='values':
+            payload=knot._payload(method='modular',operator_class=selected,**options)
+        else:
+            if max_terms is not None:
+                raise ValueError('max_terms applies to modular guessing; values uses exactly terms values.')
+            payload=dict(method='values',values=[wire_laurent(self(n+self.start))
+                                                for n in range(count)],**options)
+        result=_backend.call('guess',payload,timeout=timeout,verbose=verbose)
+        if result['record'] is None:
+            raise _backend.MissingDataError('No candidate found within the requested data and search bounds.')
+        record=copy.deepcopy(result['record'])
+        # The solver numbers its first value zero. Stored A records number J(1)
+        # zero too; from_record already removes one Q power for that convention.
+        for row in record['coefficients']:
+            row[2]+=row[1]*((1 if selected=='A' else 0)-self.start)
+        op=Operator.from_record(record,operator_class=selected,knot=knot)
+        op._metadata.update(status='guessed',search=result['info'],sequence=self.name,
+                            sequence_start=self.start,method=payload['method'])
+        return op
+
     def __repr__(self):
         return f'{self.name} (exact sequence, index >= {self.start}; {len(self._values)} cached values)'
 
@@ -613,18 +671,10 @@ class Knot:
             'revision':row['id'],'source':row['source'],'finite_window_valid':bool(row['valid'])},
             operator_class=selected,knot=self)
 
-    def guess(self, operator_class='A', *, terms=32, max_order=6, max_degree=6,
-              primes=2, workers=1, timeout=None, verbose=False):
+    def guess(self, operator_class='A', **options):
+        """Shortcut for J().guess(**options) or C().guess(**options)."""
         selected=kind(operator_class); sequence=self.J() if selected=='A' else self.C()
-        count=integer(terms,'terms',2)
-        values=[wire_laurent(sequence(n+sequence.start)) for n in range(count)]
-        result=_backend.call('guess',dict(values=values,max_order=integer(max_order,'max_order',1),
-            max_degree=integer(max_degree,'max_degree',1),primes=integer(primes,'primes',1),
-            workers=integer(workers,'workers',1)),timeout=timeout,verbose=verbose)
-        if result['record'] is None: raise _backend.MissingDataError('No candidate found within the requested data and search bounds.')
-        op=Operator.from_record(result['record'],operator_class=selected,knot=self)
-        op._metadata.update(status='guessed',search=result['info'])
-        return op
+        return sequence.guess(**options)
 
     def _peripheral(self, *, rebuild=False, workers=1, timeout=None, verbose=False, recovery='M', construction='default'):
         if construction not in ('default','section24'):
