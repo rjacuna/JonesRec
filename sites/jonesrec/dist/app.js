@@ -203,7 +203,7 @@
       return;
     }
     try {
-      await script('objects.js?v=20261202rolfsen');
+      await script('objects.js?v=20261202classical');
       await Promise.all([JRObjects.ready(), k.twoBridge ? script('assets/le/presentations.js') : null]);
       if (revision !== ticket) return;
       const pair = window.JRLePresentations?.[id];

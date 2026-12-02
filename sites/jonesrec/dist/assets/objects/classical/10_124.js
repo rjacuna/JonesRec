@@ -1,0 +1,1 @@
+JRObjectAsset("classical/10_124",{"A":[[0,0,"1"],[1,0,"-1"],[2,30,"-1"],[3,30,"1"]],"AFactors":{"content":[[0,0,"1"]],"factors":[{"degree":1,"power":1,"terms":[[1,0,"1"],[0,0,"-1"]]},{"degree":1,"power":1,"terms":[[1,15,"1"],[0,0,"1"]]},{"degree":1,"power":1,"terms":[[1,15,"1"],[0,0,"-1"]]}],"contentFactors":{"scalar":"1","factors":[]}}});

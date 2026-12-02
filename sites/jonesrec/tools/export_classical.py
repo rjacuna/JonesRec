@@ -48,6 +48,13 @@ def polynomial_record(kind, polynomial, executable):
                              'contentFactors': content_factors}}
 
 
+def write_classical(records):
+    """Write independently loadable classical records and their availability index."""
+    for knot, record in records.items():
+        asset('classical', knot, record)
+    asset('classical', 'index', sorted(records))
+
+
 def export(executable):
     catalog = json.loads((OUT / 'manifest.json').read_text())
     # X is the shift variable, Y the multiplication variable.
@@ -78,7 +85,7 @@ def export(executable):
                 terms = {(b,j,e): c for b,j,e,c in json.loads(row[0])}
                 specialization = ring({(b, 2*j): c for (b,j), c in eps(to_Q(terms, stored_kind)).items()})
                 data[knot].update(polynomial_record('eps'+kind,specialization,executable))
-    asset('', 'classical', data)
+    write_classical(data)
 
 
 def main():

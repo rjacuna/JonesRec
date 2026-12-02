@@ -44,7 +44,7 @@
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const source = new URL(key + '.js', directory);
-      if (key === 'classical') source.search = scriptURL.search;
+      if (key.startsWith('classical/')) source.search = scriptURL.search;
       script.src = source;
       function finish(error) {
         script.remove();
@@ -961,9 +961,24 @@
     unmount(host);
     const state = {};
     mounts.set(host,state);
-    const [records] = await Promise.all([load('classical'),ready()]);
-    if (mounts.get(host) !== state) return;
-    const rows = records[knot]?.[kind];
+    const current = () => mounts.get(host) === state;
+    let record;
+    try {
+      const [knots] = await Promise.all([load('classical/index'),ready()]);
+      if (!current()) return;
+      if (knots.includes(knot)) record = await load('classical/' + knot);
+    } catch (error) {
+      if (current()) {
+        host.className = 'sheet';
+        errorMessage(host,error,() => {
+          host.replaceChildren(node('p','busy','Loading…'));
+          return classical(host,knot,kind);
+        });
+      }
+      return;
+    }
+    if (!current()) return;
+    const rows = record?.[kind];
     const label = kind === 'A' ? 'A' : '\\varepsilon^*(\\widehat{' + kind.at(-1) + '})';
     if (!rows) {
       const message = kind === 'A' ? 'No A-polynomial recorded for this knot.' :
@@ -988,7 +1003,6 @@
       }
       if (first) yield '0';
     }
-    const current = () => mounts.get(host) === state;
     const formula = formulaRenderer(host);
     if (knot === '8_5' && kind === 'A') {
       const note = node('p','jr-note','Includes ');
@@ -1003,7 +1017,7 @@
       return render();
     }
     const renders = [renderPolynomial(expression,rows,kind,label,kind === 'A' ? 'A-polynomial' : kind === 'epsA' ? 'specialized A-annihilator' : 'specialized H-annihilator')];
-    const decomposition = records[knot][kind+'Factors'];
+    const decomposition = record[kind+'Factors'];
     if (decomposition) {
       const {content,factors,contentFactors} = decomposition;
       const nontrivialContent = content.length !== 1 || content[0].join(',') !== '0,0,1';
