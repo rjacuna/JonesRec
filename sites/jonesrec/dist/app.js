@@ -65,7 +65,7 @@
             scripts.delete(path);
             reject(Error('Could not load ' + path));
           };
-          el.src = path;
+          el.src = JRDownloads.url(path);
           document.head.append(el);
         }),
       );
@@ -195,7 +195,7 @@
     if (!same) {
       activeTab = '';
       window.scrollTo(0, 0);
-      main.innerHTML = '<p class="busy" role="status">Opening knot record…</p>';
+      main.replaceChildren(JRDownloads.progress());
     }
     if (!k) {
       main.innerHTML =
@@ -203,7 +203,7 @@
       return;
     }
     try {
-      await script('objects.js?v=20261202classical');
+      await script('objects.js?v=20261203progress');
       await Promise.all([JRObjects.ready(), k.twoBridge ? script('assets/le/presentations.js') : null]);
       if (revision !== ticket) return;
       const pair = window.JRLePresentations?.[id];
@@ -230,7 +230,7 @@
       }
       activeTab = tab;
       const host = main.querySelector('#panel');
-      if (!sameTab) host.innerHTML = '<p class="busy" role="status">Loading…</p>';
+      if (!sameTab) host.replaceChildren(JRDownloads.progress());
       host.className = 'sheet';
       JRObjects.setParameter(host,quantumParameter);
       cleanup = () => JRObjects.unmount(host);
@@ -258,6 +258,7 @@
     const ticket = ++revision;
     const [section, key, rawTab, rawChoice] = location.hash.slice(1).split('/');
     if (!['record', 'explorer'].includes(section) || !key) {
+      JRDownloads.select(null);
       showTable(section === 'table' ? key : null);
       return;
     }
@@ -271,6 +272,7 @@
     let tab = Object.hasOwn(labels,rawTab) ? rawTab : 'jones';
     if (rawTab === 'hpoly') tab = 'epsh';
     if (rawTab === 'operator' || rawChoice === 'annihilator') tab = rawTab === 'habiro' ? 'hhat' : 'ahat';
+    JRDownloads.select(id);
     showRecord(id, tab, ticket);
   }
   document.querySelector('.skip').addEventListener('click', (e) => {
@@ -280,4 +282,5 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', route);
   route();
+  JRDownloads.preload();
 })();

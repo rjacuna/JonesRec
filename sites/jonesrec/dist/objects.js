@@ -41,6 +41,19 @@
   function load(key, directory = base) {
     if (assets.has(key)) return Promise.resolve(assets.get(key));
     if (pending.has(key)) return pending.get(key);
+    if (!JRDownloads.offline && directory === base) {
+      const address = JRDownloads.url(new URL(key + '.js', base));
+      const promise = JRDownloads.request(address).then(buffer => {
+        const text = new TextDecoder().decode(buffer).trim();
+        const prefix = 'JRObjectAsset(' + JSON.stringify(key) + ',';
+        if (!text.startsWith(prefix) || !text.endsWith(');')) throw Error('Invalid atlas record.');
+        const value = JSON.parse(text.slice(prefix.length,-2));
+        JRObjectAsset(key,value);
+        return value;
+      }).finally(() => pending.delete(key));
+      pending.set(key,promise);
+      return promise;
+    }
     const promise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const source = new URL(key + '.js', directory);
@@ -175,15 +188,13 @@
 
   const binaryShards = new Map();
   async function objectBytes(key, index) {
-    if (location.protocol === 'file:' || document.querySelector('meta[name="jr-script-archive"]')) {
+    if (JRDownloads.offline) {
       const encoded = (await load(key,offlineBase))[index];
       return Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
     }
     if (!binaryShards.has(key)) {
-      const result = fetch(new URL(key+'.bin',base)).then(async response => {
-        if (!response.ok) throw Error('The stored coefficient shard could not be loaded.');
-        return response.arrayBuffer();
-      }).catch(error => { binaryShards.delete(key); throw error; });
+      const result = JRDownloads.request(JRDownloads.url(new URL(key+'.bin',base)))
+        .catch(error => { binaryShards.delete(key); throw error; });
       binaryShards.set(key,result);
       if (binaryShards.size>4) binaryShards.delete(binaryShards.keys().next().value);
     }
@@ -556,6 +567,7 @@
 
     async function appendTerms() {
       more.disabled = true;
+      more.before(JRDownloads.progress());
       try {
         const terms = rendered === 0 ? initial.slice() : [];
         const limit = Math.min(rendered+batchSize,count);
@@ -594,6 +606,7 @@
       } catch (error) {
         if (current()) errorMessage(expanded,error,retry);
       } finally {
+        expanded.querySelector('.jr-loading')?.remove();
         more.disabled = false;
       }
     }
@@ -620,7 +633,10 @@
     view.replaceChildren(node('p','jr-detail','Order ' + op.order + ' · ' + digits(op.terms) + ' terms'),row);
     const expression = exportRow(row,kind + '-annihilator',async check =>
       operatorExport(host,kind,await recurrenceGroups(knot,op,check)));
-    const render = () => showInline(expression,monomials(),op.terms+1,current,render,formula);
+    const render = () => {
+      expression.replaceChildren(JRDownloads.progress());
+      return showInline(expression,monomials(),op.terms+1,current,render,formula);
+    };
     await render();
 
     async function* monomials() {
@@ -662,7 +678,7 @@
     const root = node('div','jr-objects');
     root.append(view);
     host.replaceChildren(root);
-    view.append(node('p','jr-note','Loading mathematics…'));
+    view.append(JRDownloads.progress());
     const retry = () => mount(host,knot,options);
     const formula = formulaRenderer(host, mode === 'annihilator' ? bracketOperator : bracketParameter);
     function operatorCard() {
@@ -837,7 +853,7 @@
             }
           }
           async function render() {
-            display.replaceChildren(node('span','jr-note','Loading…'));
+            display.replaceChildren(JRDownloads.progress());
             try {
               await showInline(display,terms(),count+1,current,render,formula);
             } catch (error) {
@@ -859,6 +875,8 @@
           stop.hidden = false;
           const label = kind + '(' + color + ')';
           status.textContent = 'Evaluating ' + label + '…';
+          const progressBar = JRDownloads.progress();
+          status.before(progressBar);
           try {
             const evaluator = openEvaluator(host);
             const checkActive = () => {
@@ -941,6 +959,7 @@
             stopEvaluator(host);
             status.textContent = error.name === 'AbortError' ? 'Evaluation stopped.' : error.message;
           } finally {
+            progressBar.remove();
             if (current()) {
               evaluating = more.disabled = false;
               stop.hidden = true;
@@ -971,7 +990,7 @@
       if (current()) {
         host.className = 'sheet';
         errorMessage(host,error,() => {
-          host.replaceChildren(node('p','busy','Loading…'));
+          host.replaceChildren(JRDownloads.progress());
           return classical(host,knot,kind);
         });
       }
@@ -1004,11 +1023,6 @@
       if (first) yield '0';
     }
     const formula = formulaRenderer(host);
-    if (knot === '8_5' && kind === 'A') {
-      const note = node('p','jr-note','Includes ');
-      note.append(formula('LM^{12}-1'), ' from the trefoil-group quotient.');
-      host.prepend(note);
-    }
     function renderPolynomial(container, coefficients, name, tex = name, title = name) {
       const prefix = tex+'=';
       const display = exportRow(container,title,() => ({type:'polynomial',name,label:tex,variables:['L','M'],terms:coefficients}));

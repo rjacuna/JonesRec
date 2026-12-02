@@ -174,3 +174,14 @@
   box-sizing: border-box; font: .875rem/1.45 ui-monospace, monospace; resize: vertical;
 }
 .jr-copy-footer { flex-wrap: wrap; }
+
+.jr-loading {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .35rem 0;
+  color: #526074;
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+.jr-loading progress { width: min(10rem, 48%); height: .65rem; accent-color: #30438d; }

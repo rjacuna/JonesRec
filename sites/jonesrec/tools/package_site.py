@@ -2,6 +2,7 @@
 import argparse
 import base64
 import json
+import re
 import shutil
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -40,7 +41,7 @@ def site_files():
     table_script = (DIST / 'assets/table/index.js').read_text()
     table = json.loads(table_script.split('=',1)[1].strip().removesuffix(';'))
     paths = {Path(name) for name in ('index.html', 'credits.html', 'app.js', 'app.css',
-        'objects.js', 'objects.css', 'copy-export.js', 'le-explorer.js', 'assets/mark.svg', 'assets/table/index.js',
+        'objects.js', 'objects.css', 'downloads.js', 'copy-export.js', 'le-explorer.js', 'assets/mark.svg', 'assets/table/index.js',
         'assets/records/SOURCES.txt', 'assets/records/COPYING.txt')}
     paths.update(Path(entry['image']) for entry in table)
     paths.update(Path('assets/seifert') / (entry['id'] + '.webp') for entry in table)
@@ -56,6 +57,37 @@ def site_files():
         yield path, relative
 
 
+def download_manifest(files):
+    """Identify the hosted files to warm in Rolfsen order and their decoded sizes."""
+    groups = {}
+    shared = []
+    for path, relative in files:
+        name = relative.as_posix()
+        if not name.startswith(('assets/objects/', 'assets/le/', 'assets/seifert/', 'assets/knots/')):
+            continue
+        if name.endswith('/manifest.json'):
+            continue
+        record = (name, path.stat().st_size)
+        knot = re.search(r'/(\d+_\d+)(?:[/.-]|$)', name)
+        if knot:
+            groups.setdefault(knot[1], []).append(record)
+        else:
+            shared.append(record)
+    def knot_number(name):
+        return tuple(map(int, name.split('_')))
+    def order(record):
+        name = record[0]
+        if name.endswith('/meta.js'):
+            return 0, name
+        if name.startswith(('assets/objects/table/', 'assets/objects/classical/')):
+            return 1, name
+        if is_coefficient_shard(Path(name)):
+            return 3, name
+        return 2, name
+    knots = {knot: sorted(groups[knot], key=order) for knot in sorted(groups, key=knot_number)}
+    return json.dumps(dict(shared=shared, knots=knots), separators=(',', ':')).encode()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -63,7 +95,9 @@ def main():
     mode.add_argument("--prepare-local", action="store_true", help="prepare dist/index.html for direct offline browsing")
     args = parser.parse_args()
     if args.prepare_local:
-        for relative, content in offline_files(site_files()):
+        files = list(site_files())
+        (DIST / "assets/atlas-assets.json").write_bytes(download_manifest(files))
+        for relative, content in offline_files(files):
             target = DIST / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(content)
@@ -74,10 +108,12 @@ def main():
         static.mkdir(parents=True, exist_ok=True)
         if any(static.iterdir()):
             parser.error("the static destination must be empty")
-        for path, relative in site_files():
+        files = list(site_files())
+        for path, relative in files:
             target = static / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, target)
+        (static / "assets/atlas-assets.json").write_bytes(download_manifest(files))
         return
     target = ROOT / "release" / "JonesRec.zip"
     target.parent.mkdir(exist_ok=True)
