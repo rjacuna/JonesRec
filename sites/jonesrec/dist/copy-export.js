@@ -204,6 +204,14 @@ ${name} = ${value}
     }
   }
 
+  let touchCopy;
+  document.addEventListener('pointerdown', event => {
+    if (touchCopy && !touchCopy.contains(event.target)) {
+      touchCopy.classList.remove('jr-copy-touched');
+      touchCopy = null;
+    }
+  });
+
   function attach(container, label, read) {
     container.classList.add('jr-copyable');
     const button = element('button');
@@ -215,12 +223,20 @@ ${name} = ${value}
     button.onclick = () => open(label,read,button);
     container.append(button);
 
+    container.addEventListener('toggle', event => {
+      if (event.target.matches('.jr-operator')) {
+        container.classList.toggle('jr-copy-collapsed', !event.target.open);
+      }
+    }, true);
+    container.addEventListener('pointerleave', () => container.classList.remove('jr-copy-collapsed'));
+
     // Touch users can tap a short expression that has no disclosure triangle.
     container.addEventListener('pointerup',event => {
       if (event.pointerType === 'mouse' || event.target.closest('button, a')) return;
       const expression = container.querySelector('.jr-operator');
       if (!expression || expression.classList.contains('jr-operator-fits')) {
-        button.focus({preventScroll:true});
+        touchCopy = container;
+        container.classList.add('jr-copy-touched');
       }
     });
   }

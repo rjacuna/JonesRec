@@ -146,13 +146,14 @@
 }
 .jr-values .jr-copy-trigger { inset-block-start: .5rem; inset-inline-end: calc(100% - .4rem); }
 .jr-copy-trigger svg { width: 1rem; height: 1rem; }
-.jr-copyable:focus-within > .jr-copy-trigger,
+.jr-copy-trigger:focus-visible,
+.jr-copy-touched:not(:has(.jr-operator:not(.jr-operator-fits))) > .jr-copy-trigger,
 .jr-copyable:has(.jr-operator[open]) > .jr-copy-trigger {
   opacity: 1;
   pointer-events: auto;
 }
 @media (hover: hover) {
-  .jr-copyable:hover > .jr-copy-trigger { opacity: 1; pointer-events: auto; }
+  .jr-copyable:hover:not(.jr-copy-collapsed) > .jr-copy-trigger { opacity: 1; pointer-events: auto; }
 }
 .jr-copy-trigger, .jr-copy-dialog button {
   font: inherit; font-size: .875rem; cursor: pointer; color: inherit;
