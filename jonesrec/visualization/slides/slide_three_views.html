@@ -71,7 +71,7 @@ button.fullscreen-control svg{display:block;width:20px;height:20px}
 <nav><label for="step">Position</label><button id="prev" aria-label="Previous letter">‹</button><input id="step" type="range" min="0" max="1000" value="500"><button id="next" aria-label="Next letter">›</button><output id="count"></output></nav></section>
 <section><h3 id="word-heading">Colored Morse word</h3>
 <nav class="layout-controls"><label for="regular-cut">Regular cut after letter</label><select id="regular-cut"></select>
-<button id="lock" type="button" aria-pressed="false" disabled>Lock cut</button><button id="find-insertion" type="button" aria-pressed="false" hidden>Insertion cut</button><label><input id="fusion-view" type="checkbox"> Fusion diagram</label><button id="word-fullscreen" class="fullscreen" type="button" hidden>Fullscreen</button></nav>
+<button id="lock" type="button" aria-pressed="false" disabled>Lock cut</button><button id="find-insertion" type="button" aria-pressed="false" hidden>Insertion cut</button><label><input id="fusion-view" type="checkbox"> Fusion diagram</label><button id="word-fullscreen" class="fullscreen" type="button" hidden>Fullscreen</button><button id="save-insertion" type="button" hidden disabled>Download insertion cut</button></nav>
 <div id="insertion" aria-live="polite"></div><div class="word-row"><div class="word" id="morse-word"></div><button class="word-toggle" type="button" aria-label="Expand Morse word" aria-controls="morse-word" aria-expanded="false" hidden><span aria-hidden="true">…</span></button></div><div class="diagram-results" hidden></div><small>Read left to right. The two puncture strands have color <i>a</i>. The closure and each inserted loop have color 1.</small></section></main>
 <script>
 FUSION_TREE_JS
@@ -83,7 +83,9 @@ let record=config.views ? config.views[config.activeView] : config, opts=record.
 const drawing=document.querySelector('#drawing');
 const slider=document.querySelector('#step'), word=document.querySelector('.word'), cut=document.querySelector('#cut');
 const number=v=>{const [n,d=1]=String(v).split('/');return Number(n)/Number(d)};
-let curves=record.curves.map(path=>path.map(p=>p.map(number)));
+// The insertion theorem uses the base word with the drawn γ omitted.
+const baseCurves=()=>record.curves.slice(0,record.insertion_disk?1:undefined).map(path=>path.map(p=>p.map(number)));
+let curves=baseCurves();
 let levels=[], slope=0, frame=0, cameraState;
 function svg(tag,attrs,text){
  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -94,11 +96,26 @@ const angle=document.querySelector('#angle'), degrees=document.querySelector('#d
 const prev=document.querySelector('#prev'), next=document.querySelector('#next');
 let manual=false, heights=[], passed=null;
 let inspectCut, checkInsertion, automaticCut, insertionChoices=[], revealFoundCut=false;
+let selectedBlock=null;
 let rows=[], boundaries=[], locked=false, currentHeight;
 const lock=document.querySelector('#lock'), regular=document.querySelector('#regular-cut');
 const results=document.querySelector('.diagram-results'), fusion=document.querySelector('#fusion-view');
 const wordFullscreen=document.querySelector('#word-fullscreen');
 const findInsertion=document.querySelector('#find-insertion');
+const saveInsertion=document.querySelector('#save-insertion');
+saveInsertion.hidden=Boolean(config.views)||!record.knot;
+saveInsertion.onclick=()=>{
+ if(!selectedBlock)return;
+ const instructions=rows.map(({kind,position,sign})=>kind==='crossing'?[kind,position+1,sign]:[kind,position]);
+ instructions.splice(passed,0,['block_loop',...selectedBlock]);
+ const payload={schema:'jonesrec.insertion-cut.v1',knot:record.knot,side:opts.fixed,
+                cut:{index:passed,block:selectedBlock},instructions};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');
+ link.href=url;link.download=record.knot+'-'+opts.fixed+'-insertion-cut.json';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
 const wordRow=word.parentElement, wordToggle=wordRow.querySelector('.word-toggle');
 let insertionEnabled=Boolean(config.insertionCuts?.[config.activeView]);
 let lockOnView=Boolean(config.views), diagramMode='morse';
@@ -307,10 +324,10 @@ function position(h,index){
  cut.setAttribute('d','M0 '+(-h)+' L640 '+(640*slope-h));
  if(inspectCut)inspectCut(h);
  const letters=[word.firstElementChild,...word.querySelectorAll('button')];
- if(config.views){
-  const viable=automaticCut?insertionChoices[passed]:Boolean(checkInsertion?.(h));
-  letters[passed]?.classList.toggle('insertion-cut',viable);
- }
+ selectedBlock=automaticCut?insertionChoices[passed]:checkInsertion?.(h);
+ saveInsertion.disabled=!selectedBlock;
+ cut.setAttribute('stroke',selectedBlock?'#18754b':'#ae452d');
+ letters.forEach((letter,i)=>letter?.classList.toggle('insertion-cut',Boolean(selectedBlock)&&i===passed));
  letters.forEach((letter,i)=>letter?.setAttribute('aria-current',i===passed));
 }
 function show(n){position(-levels[n],n);}
@@ -374,19 +391,34 @@ function prismInterval(p,q,bounds){
 function diskGeometry(){
  const gamma=record.insertion_disk.map(p=>p.map(number));
  const bounds=[0,1].map(i=>[Math.min(...gamma.map(p=>p[i])),Math.max(...gamma.map(p=>p[i]))]);
- const z=gamma[0][2], physical=[], hits=[],segments=[];
- const inside=p=>bounds.every(([lo,hi],i)=>p[i]>lo&&p[i]<hi);
- const closure=curves[0];
- for(let j=0;j<closure.length;j++){
-  const p=closure[j],q=closure[(j+1)%closure.length];
-  const interval=prismInterval(p,q,bounds);
+ let z=gamma[0][2];
+ const hits=[], segments=[], closure=curves[0], eps=1e-8;
+ const inside=p=>bounds.every(([lo,hi],i)=>p[i]>lo+eps&&p[i]<hi-eps);
+ closure.forEach((p,j)=>{
+  const q=closure[(j+1)%closure.length], interval=prismInterval(p,q,bounds);
   if(interval)segments.push(interval.map(t=>interp(p,q,t)));
-  if((p[2]<z)!==(q[2]<z))physical.push({i:0,j,p:interp(p,q,(z-p[2])/(q[2]-p[2]))});
+ });
+ // A disk through the interior of a monotone vertex crosses that strand
+ // transversely. Move the reference height into the adjacent regular interval
+ // so the piercing has a unique edge ID (the longitude can hit such a vertex).
+ const onDisk=segments.flat().filter(p=>Math.abs(p[2]-z)<=eps);
+ if(onDisk.length&&onDisk.every(p=>inside(p)&&closure.some((v,j)=>
+  Math.hypot(...diff(p,v))<=eps&&
+  (closure[(j+closure.length-1)%closure.length][2]-z)*
+  (closure[(j+1)%closure.length][2]-z)<0))){
+  const gap=Math.min(...segments.flat().map(p=>p[2]-z).filter(d=>d>eps));
+  if(gap>4*eps)z+=Math.min(gap/2,1e-5);
  }
- for(const x of [1,5])physical.push({i:-x,j:0,p:[x,1,z]});
- for(const obj of physical.filter(({p})=>inside(p))){
-  const name=obj.i===-1?'0':obj.i===-5?'0′':'closure edge '+(obj.j+1);
-  hits.push({...obj,name});
+ closure.forEach((p,j)=>{
+  const q=closure[(j+1)%closure.length];
+  if((p[2]<z)!==(q[2]<z)){
+   const point=interp(p,q,(z-p[2])/(q[2]-p[2]));
+   if(inside(point))hits.push({i:0,j,p:point,name:'closure edge '+(j+1)});
+  }
+ });
+ for(const x of [1,5]){
+  const point=[x,1,z];
+  if(inside(point))hits.push({i:-x,j:0,p:point,name:x===1?'0':'0′'});
  }
  return {z,bounds,hits,closure,segments};
 }
@@ -405,7 +437,8 @@ function drawPiercings(project){
 function insertionChecker(project,H,active,siteLevels,sideView=false){
  const {z,bounds,hits,closure,segments}=geometry;
  const worldH=p=>H(project(p)),hz=worldH([0,0,1])-worldH([0,0,0]),eps=1e-8;
- if(Math.abs(hz)<eps||hits.length<2)return null;
+ const expected=opts.fixed==='longitude'?4:2;
+ if(Math.abs(hz)<eps||hits.length!==expected||!hits.some(e=>e.i===-1)||!hits.some(e=>e.i===-5))return null;
  // Moving the disk to the sweep plane must preserve which side of the disk
  // contains every vertex and every intersection with its vertical walls.
  let low=-Infinity,high=Infinity;
@@ -417,11 +450,12 @@ function insertionChecker(project,H,active,siteLevels,sideView=false){
   else low=Math.max(low,height);
  }
  if(low>=high)return null;
- function accepts(h){
+ function blockAt(h){
   if(h<=low+eps||h>=high-eps||siteLevels.some(v=>Math.abs(v-h)<1e-7))return false;
   const row=active(h),indices=hits.map(hit=>row.findIndex(({e})=>e.i===hit.i&&e.j===hit.j)).sort((a,b)=>a-b);
   if(indices[0]<0||indices.some((v,i)=>v!==indices[0]+i))return false;
-  if(sideView)return true;
+  const block=[indices[0],indices.length];
+  if(sideView)return block;
   const atCut=([x,y])=>[x,y,(h-worldH([x,y,0]))/hz];
   const screenX=(x,y)=>project(atCut([x,y]))[0],dx=screenX(1,1)-screenX(0,1);
   if(Math.abs(dx)<eps)return false;
@@ -438,7 +472,7 @@ function insertionChecker(project,H,active,siteLevels,sideView=false){
    const xx=x+shear*(y-1);
    return Math.max(x,xx)<lo-eps||Math.min(x,xx)>hi+eps||
     (Math.min(x,xx)>lo+eps&&Math.max(x,xx)<hi-eps&&y>bottom+eps&&y<top-eps);
-  });
+  })?block:null;
  }
  function between(start,end){
   const lower=Math.max(start,low),upper=Math.min(end,high);
@@ -450,13 +484,13 @@ function insertionChecker(project,H,active,siteLevels,sideView=false){
    if(height<=lower)continue;
    if(height>=upper)break;
    const candidate=(previous+height)/2;
-   if(accepts(candidate))return candidate;
+   if(blockAt(candidate))return candidate;
    previous=height;
   }
   const candidate=(previous+upper)/2;
-  return accepts(candidate)?candidate:null;
+  return blockAt(candidate)?candidate:null;
  }
- return {accepts,between};
+ return {blockAt,between};
 }
 function makeDiskInspector(project,H,active,siteLevels){
  const status=document.querySelector('#insertion');
@@ -519,6 +553,7 @@ function makeDiskInspector(project,H,active,siteLevels){
    const inner=Math.min(x,xx)>lo+eps&&Math.max(x,xx)<hi-eps&&y>bottom+eps&&y<top-eps;
    if(!inner&&!outer)return report('Insertion unverified: straightening the rectangle meets a strand.');
   }
+  if(!checkInsertion?.(h))return report('This cut does not give the required insertion block.');
   report('Direct insertion works on '+(indices.length===1?'position ':'positions ')+indices.map(i=>i+1).join(', ')+' of the word with γ omitted.');
  };
 }
@@ -624,10 +659,10 @@ function update({matrix:m,scale,zoom,frustum:f,productionCut}){
  siteCutLevels=sites.map(H);
  inspectCut=record.inspectInsertion===false?null:makeDiskInspector(project,H,active,siteCutLevels);
  heights=events.map(event=>H(event.p));
- const checker=config.views?insertionChecker(project,H,active,sorted):null;
- checkInsertion=checker?.accepts;
+ const checker=record.insertion_disk?insertionChecker(project,H,active,sorted):null;
+ checkInsertion=checker?.blockAt;
  cuts.forEach((h,i)=>{
-  const candidate=checker?.between(heights[i-1]??h,heights[i]??h);
+  const candidate=checker?.between(heights[i-1]??cuts[0],heights[i]??h);
   if(candidate!=null)cuts[i]=candidate;
  });
  levels=cuts.map(h=>-h);
@@ -671,7 +706,7 @@ function fillLetter(element,{kind,sign,position,after}){
  element.append(colorBoxes(after));
 }
 function showProductionCut(project,edges){
- const {index,heights:cutHeights,instructions}=automaticCut;
+ const {index,heights:cutHeights,instructions,blockStart,blockLength}=automaticCut;
  const selected=revealFoundCut?index:Math.min(passed??index,instructions.length);
  const H=p=>-p[1];
  const active=h=>edges.filter(({p,q})=>(H(p)<h)!==(H(q)<h)).map(e=>({
@@ -680,7 +715,7 @@ function showProductionCut(project,edges){
  slope=0;
  inspectCut=null;
  levels=cutHeights.map(h=>project([0,0,h])[1]);
- insertionChoices=levels.map((level,i)=>i===index||Boolean(checker?.accepts(-level)));
+ insertionChoices=levels.map((level,i)=>i===index?[blockStart,blockLength]:checker?.blockAt(-level));
  const tokens=instructions.map(([kind,position,sign])=>kind==='cup'?['∪',position]:
    kind==='cap'?['∩',position]:[sign===1?'over':'under',position-1]);
  buildWord(tokens,null);
@@ -713,7 +748,7 @@ function refresh(){
    lockCut(true);
   }
  }catch(err){
- levels=[];inspectCut=null;checkInsertion=null;document.querySelector('#insertion').textContent='';word.textContent=err.message;cut.removeAttribute('d');slider.disabled=prev.disabled=next.disabled=regular.disabled=lock.disabled=true;count.value='';
+ levels=[];inspectCut=null;checkInsertion=null;selectedBlock=null;saveInsertion.disabled=true;document.querySelector('#insertion').textContent='';word.textContent=err.message;cut.removeAttribute('d');slider.disabled=prev.disabled=next.disabled=regular.disabled=lock.disabled=true;count.value='';
  fitMorseWord();
  }});
 }
@@ -725,7 +760,7 @@ if(config.views) {
  const available=config.insertionCuts??{};
  function selectView(key){
   record=config.views[key];opts=record.options;
-  curves=record.curves.map(path=>path.map(p=>p.map(number)));
+  curves=baseCurves();
   geometry=diskGeometry();
   title.innerHTML='<span style="font-family:Georgia,serif">'+labels[key]+'</span> in Lê’s box';
   for(const option of tabs.children)option.setAttribute('aria-pressed',String(option.dataset.view===key));

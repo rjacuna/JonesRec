@@ -770,7 +770,18 @@ and rejects unsuccessful searches. It does not claim to find the shortest word.
 cut. Cut/block indices are zero-based. `projection` records the camera axes
 and rotation tangent. The two horizontal axes have a common norm, recorded as
 `axis_norm_squared`; their normalization is omitted for exact rational arithmetic.
-The existing recording-based `slide_morse_word(recording)` remains available.
+In the three-panel viewer, adjust the camera and select a regular cut.
+The selected letter and projection line turn green when the disk piercings
+form a valid insertion block. **Download insertion cut** saves the marked word.
+
+```python
+cut = K.slide_morse_word('3_1-left-insertion-cut.json')
+shorter = Tangle.from_morse(cut['instructions']).simplify(preserve_cut=True)
+shorter.instructions, shorter.framing_shift
+```
+
+The camera-based check uses the viewer's numerical projection. The side-view
+compiler above provides an exact geometric certificate.
 
 ### Construct the peripheral matrices as in AJ §2.4
 

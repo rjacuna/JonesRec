@@ -5,6 +5,26 @@ import io
 from ._notebook import NotebookObject
 
 
+def inserted_view_word(record):
+    """Validate the structure of a browser-marked slide word."""
+    word, cut, side = record.get('instructions'), record.get('cut'), record.get('side')
+    lengths = {'cup': 2, 'cap': 2, 'crossing': 3, 'block_loop': 3}
+    if not isinstance(word, list) or not isinstance(cut, dict) or side not in ('left', 'right'):
+        raise ValueError('Invalid downloaded insertion cut.')
+    for event in word:
+        if (not isinstance(event, list) or not event or not isinstance(event[0], str)
+                or len(event) != lengths.get(event[0]) or any(type(x) is not int for x in event[1:])):
+            raise ValueError('Invalid Morse instruction in downloaded cut.')
+    split = MorseSplit({'side': side, 'diagram': record}, title='Downloaded insertion cut')
+    if cut.get('index') != split.cut or cut.get('block') != list(split.block) or split.block[1] != 2:
+        raise ValueError('Insertion cut does not match the marked block.')
+    start, length = split.block
+    boundary = split._boundaries[split.cut]
+    if set(boundary[start:start+length]) != {'puncture 1', 'puncture 2'}:
+        raise ValueError('The slide insertion block must contain both punctures.')
+    return dict(record, left=word[:split.cut], right=word[split.cut+1:])
+
+
 class MorseSplit(NotebookObject):
     def __init__(self, record, *, title, power=0):
         self.record=deepcopy(record)

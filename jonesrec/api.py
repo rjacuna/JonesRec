@@ -589,6 +589,7 @@ class Knot:
         The side view rotates about z and certifies the consecutive strands
         piercing gamma's disk. The right word is in forward sweep order.
         The returned instructions retain a block_loop marker at the cut.
+        You can also load a marked cut downloaded from the three-panel viewer.
         Set fusion_tree=True to draw the composed local fusion vertices.
         """
         if view is not None:
@@ -602,9 +603,15 @@ class Knot:
             import json
             from pathlib import Path
             record = recording if isinstance(recording, dict) else json.loads(Path(recording).expanduser().read_text())
-            if record.get('schema') != 'jonesrec.slide-view.v1' or record.get('knot') != self.name:
+            if record.get('knot') != self.name:
                 raise ValueError('Use a slide view recorded for this knot.')
-            word = _backend.call('slide_view_morse', {'record': record}, timeout=timeout)
+            if record.get('schema') == 'jonesrec.insertion-cut.v1':
+                from .morse_diagram import inserted_view_word
+                word = inserted_view_word(record)
+            elif record.get('schema') == 'jonesrec.slide-view.v1':
+                word = _backend.call('slide_view_morse', {'record': record}, timeout=timeout)
+            else:
+                raise ValueError('Use a slide recording or a downloaded insertion cut.')
         if fusion_tree:
             from jonesrec.visualization.slides._fusion_tree_word import FusionTreeWord
             return FusionTreeWord(word['instructions'], cut=word['cut']['index'])
