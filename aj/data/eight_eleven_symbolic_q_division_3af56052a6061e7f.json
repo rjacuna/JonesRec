@@ -1,0 +1,25 @@
+{
+  "P_order": 41,
+  "R_order": 28,
+  "design": {
+    "A_revision": 401,
+    "A_sha256": "321d809eeca42fe3537c2245f6512316f764834d969fc33c41f72fc5dd675170",
+    "forcing_sha256": "56b25b122cd72ad038915f2c4942d88d20c47fa5fc06d4ccf55d30ab3195bb15",
+    "parent": "597a24279642dbfc29ddf7eb905dd99e864b8c9c47215e6605703d618451d20d",
+    "prime": 536870909,
+    "schema": "eight-eleven-symbolic-q-division-v1",
+    "sources": {
+      "eight_eleven_symbolic_crt.py": "2402958d09f25911026ad654786d0dfc38989d52846c0683f8a44d3ace343f5e",
+      "ore_crt_division.py": "3bee87faf04b99a0561c8bc587c9d4d527e51d26da6440ae8e632cdca22bcdea"
+    },
+    "strategy": "inhomogeneous-first"
+  },
+  "elapsed_seconds": 61168.985594034195,
+  "generic_factorization_proved": false,
+  "homogenized_remainder_verified": true,
+  "inhomogeneous_product_verified": true,
+  "product_verified": true,
+  "q_symbolic": true,
+  "remainder_zero": true,
+  "task": "67c5d5c72f838a15326cb99ce8ab69f49d8cd521ab50af8965a5c86ce4031bf5"
+}

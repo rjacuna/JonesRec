@@ -25,8 +25,8 @@ def read_values(values):
 
 def jones(p):
     from sage.all import LaurentPolynomialRing, ZZ
-    from recoupling import (A, markov_closure, plat_closure, framing_factor, qint, to_laurent)
-    from knot_sum import plat_writhe
+    from recoupling import (R, plat_closure, framing_factor, qint, to_laurent)
+    from modjones import markov_to_plat, plat_cup_plan, plat_writhe_general
     d=p['descriptor']; meta=p.get('presentation',{})
     if d['type']=='braid':
         word,strands,route=d['word'],d['strands'],'markov'
@@ -48,16 +48,89 @@ def jones(p):
         strands=max(map(abs,word),default=0)+1;route='markov'
     else:
         raise MissingDataError('Supply a diagram or more independent Jones values to evaluate this index.')
-    if route not in ('markov','plat'):
-        raise MissingDataError('This stored presentation requires its original general-plat evaluator; supply a braid instead.')
-    N=p['index']; color=N-1
-    writhe=plat_writhe(word,strands) if route=='plat' else sum(1 if x>0 else -1 for x in word)
-    value=(plat_closure if route=='plat' else markov_closure)(word,strands,color)
+    N = p['index']
+    color = N-1
+    if route == 'plat':
+        from knot_sum import plat_writhe
+        writhe = plat_writhe(word, strands)
+        value = plat_closure(word, strands, color)
+    else:
+        from mixed_fusion_tree import braid, cap, cup
+        if route == 'markov':
+            converted = markov_to_plat(word, strands)
+            bottom, top, writhe = converted['bottom'], converted['top'], converted['writhe']
+            strands *= 2
+        elif route == 'plat2b':
+            def pairs(values):
+                return values if values and isinstance(values[0], list) else list(zip(values[::2], values[1::2]))
+            bottom, top = pairs(meta['plat_bottom']), pairs(meta['plat_top'])
+            writhe = plat_writhe_general(word, bottom, top, strands)
+        else:
+            raise MissingDataError(f'No fusion evaluator for the {route} presentation.')
+        colors, vector = (), {(): R(1)}
+        for position in reversed(plat_cup_plan(bottom, strands)):
+            colors, vector = cup(colors, vector, position, color)
+        colors, vector = braid(colors, vector, word)
+        for position in plat_cup_plan(top, strands):
+            colors, vector = cap(colors, vector, position)
+        value = vector.get((), R(0))
     polynomial=to_laurent((-1)**color*value*framing_factor(color,writhe)/qint(N))
     if any(int(e)%4 for e in polynomial.dict()): raise ValueError('Jones value does not descend to q=A^-4.')
     ring=LaurentPolynomialRing(ZZ,'q')
     result=ring({-int(e)//4:int(c) for e,c in polynomial.dict().items()})
     return {str(e):int(c) for e,c in result.dict().items()}
+
+
+def identify_jones_formula(p):
+    """Identify the formula for a supplied diagram or an unlisted name."""
+    import re
+    from jonesrec._jones_evaluation import closed_form, presentations, takata_parameters
+    from pipeline import identify, parse_spec
+    import snappy  # registers the exterior constructor for spherogram links
+    from spherogram import Link
+
+    d = p['descriptor']
+    try:
+        if d['type']=='braid':
+            link = Link(braid_closure=d['word'])
+        else:
+            link, _ = parse_spec(d['specification'])
+    except ValueError:
+        return None
+    if len(link.link_components)!=1:
+        return None
+    spec = None
+    pair = link.exterior().is_two_bridge()
+    if pair:
+        m, l = map(int, pair)
+        m %= l
+        spec = takata_parameters(l, m if m%2 else l-m, 1)
+    else:
+        try:
+            known, _ = identify(link.PD_code())
+        except ValueError:
+            return None
+        if known is not None:
+            name = known.name.removeprefix('K')
+            spec = presentations().get(name)
+            if spec is None:
+                match = re.fullmatch(r'torus knot T\((\d+),(\d+)\)',
+                                     str(known[known.items.geometric_type]))
+                if match:
+                    s, t = map(int, match.groups())
+                    spec = dict(method='torus', s=s, t=t)
+    if spec is None:
+        return None
+    if p.get('independent_j2') is not None:
+        actual = {int(e):int(c) for e,c in p['independent_j2'].items()}
+    else:
+        actual = {int(e):int(c) for e,c in link.jones_polynomial(new_convention=False).dict().items()}
+    candidate = closed_form(2,spec)
+    if candidate == actual:
+        return spec, 1
+    if {-i:c for i,c in candidate.items()} == actual:
+        return spec, -1
+    return None
 
 
 def habiro(p):
@@ -112,6 +185,67 @@ def _honest_j2(p):
     return {int(e):int(c) for e,c in jones(dict(p,index=2)).items()}
 
 
+def slide_ribbon(p):
+    from fractions import Fraction
+    from slide_geometry import slide_with_certificate
+    from basis_geometry import basis_polygon
+    from le_geometry import exact_geometry_data, knot
+    import numpy as np
+    from jonesrec.visualization.box._pipe_stills import clearance_radius
+
+    width = Fraction(1, 10)
+    requested = .014
+    best_radius = 0.
+    # Narrow the display ribbon if its return bends crowd the opposite edge.
+    # Keep the best certified candidate when a tight presentation limits scale.
+    while True:
+        left, right, cert = slide_with_certificate(*p['presentation'], initial_width=width)
+        arcs = [left[:-2], right[:-2], left[-3:] + left[:1]]
+        paths = [(np.array(arc, dtype=float), None) for arc in arcs]
+        radius = clearance_radius(paths, requested)
+        if radius > best_radius:
+            best_radius = radius
+            best = dict(cert['construction'], pipe_radius=radius, ribbon_width=cert['width'])
+        width = Fraction(cert['width']) * 3/4
+        if radius >= requested or float(width) <= 2*best_radius:
+            # knot() orders its vertices along u from U to U′, then v in reverse.
+            vertices, _ = knot(*p['presentation'])
+            join = vertices.index((5, 1, 1))
+            best['knot_u'] = exact_geometry_data(vertices[:join+1])
+            best['knot_complement'] = exact_geometry_data(vertices[join:] + vertices[:1])
+            best['gamma'] = exact_geometry_data(basis_polygon(0))
+            return best
+
+
+def slide_side_morse(p):
+    from slide_geometry import slide
+    from side_insertion_cut import find_side_insertion_cut
+    if p['side'] not in ('left','right'):
+        raise ValueError('side must be left or right')
+    curve = slide(*map(int,p['presentation']))[0 if p['side']=='left' else 1]
+    return find_side_insertion_cut([curve])
+
+
+def slide_view_morse(p):
+    from fractions import Fraction as F
+    from punctured_fusion import compile_morse
+
+    record = p['record']
+    camera = record.get('cut_camera', record['camera'])
+    direction = [(F(str(x))-F(str(y)))/F(str(scale)) for x,y,scale in
+                 zip(camera['position'], camera['target'], camera['aspect'])]
+    dx, dy, dz = direction
+    if not dy or abs(dy) < max(map(abs, direction))/1000000:
+        raise ValueError('Rotate the box so the two vertical strands project separately.')
+    curves = [[tuple(map(F, point)) for point in curve] for curve in record['curves']]
+    diagram = compile_morse(curves, horizontal_shear=-dx/dy, height_y_shear=-dz/dy,
+                            cut_height=F(str(record['cut_height'])))
+    index = diagram['cut']['index']
+    diagram['left'] = diagram['instructions'][:index]
+    diagram['right'] = diagram['instructions'][index:]
+    return diagram
+
+
 def diagram_geometry(p):
     """Coordinates only: use production constructors without evaluating matrices."""
     from le_geometry import knot,peripheral_with_certificate,exact_geometry_data
@@ -122,7 +256,7 @@ def diagram_geometry(p):
         if not receipt and p['descriptor']['type']=='name':
             from ._receipts import DEFAULTS
             name=p['descriptor']['name']
-            if name in DEFAULTS:receipt=ROOT/'aj/data'/DEFAULTS[name]
+            if name in DEFAULTS:receipt=ROOT/DEFAULTS[name]
         if receipt:
             geo=json.loads(Path(receipt).read_text())['design']['geometry']
         else:geo=_geometry(p,engine())
@@ -136,13 +270,14 @@ def diagram_geometry(p):
         patches[side]={'points':[construction['bottom'],*construction['helix_interior'],construction['top']],
                        'turns':certificate['meridional_turns'],'slope':slope,
                        'radius':construction['radius']}
-    return exact_geometry_data({'schema':'jonesrec.pl-diagrams.v1',
+    from jonesrec.visualization.planar._strand_geometry import marked_peripheral_geometry
+    return marked_peripheral_geometry(exact_geometry_data({'schema':'jonesrec.pl-diagrams.v1',
         'knot':p['descriptor']['name'],'presentation':[a,b], 'curves':curves,
-        'patches':patches,'basis':[basis_polygon(i) for i in range(p['basis'])]})
+        'patches':patches,'basis':[basis_polygon(i) for i in range(p['basis'])]}))
 
 
 def grid_geometry(p):
-    from ._grid_diagrams import construct
+    from jonesrec.visualization.planar._grid_diagrams import construct
     import GridPythonModule as G
     name=p['descriptor']['name'];grid=G.load_knot(name)
     expected=_honest_j2(p)
@@ -173,7 +308,11 @@ def peripheral_connectivity(p):
     points=[tuple(Fraction(v) for v in point) for point in data['curves'][side]]
     curves=[as_curve(points)]+basis(len(data['basis']))
     roles=[side]+[f'basis:{i}' for i in range(len(data['basis']))]
-    edges,loops=G.from_curves(curves,component_roles=roles)
+    segment_roles=data.get('segment_roles',{}).get(side)
+    colored=None if segment_roles is None else [segment_roles]+[[role]*len(c.v) for role,c in zip(roles[1:],curves[1:])]
+    edges,loops=G.from_curves(curves,component_roles=roles,segment_roles=colored)
+    if colored is not None:
+        edges.strand_coloring['base_roles']=data.get('meridian_marking',{}).get('base_roles',{})
     visible=set(edges.roles.values())
     return {'edges':[[v,h,u,k,*w] for (v,h),((u,k),w) in sorted(edges.items())],
             'loops':[list(w) for w in loops], 'factor':[[0,0,0,0,1]],
@@ -186,18 +325,11 @@ def peripheral_connectivity(p):
 
 def peripheral_split(p):
     """Read the same single-curve Morse word that feeds the symbolic halves."""
-    from fractions import Fraction
-    from fusion_certification import CATALOG,prepared_design,runtime_design
-    from punctured_fusion import compile_morse
+    from fusion_certification import prepared_design
     data=p['geometry'];side=p['side'];name=data['knot']
-    if (CATALOG/(name+'.json')).exists():
-        design,origin,_=prepared_design(name,{'presentation':data['presentation']})
-        result=design['designs'][side]
-    else:
-        points=[tuple(Fraction(c) for c in vertex) for vertex in data['curves'][side]]
-        diagram=compile_morse([points],horizontal_shear=Fraction(10),loop_slice=Fraction(1,2))
-        result=runtime_design({'designs':{side:{'diagram':diagram}}})['designs'][side]
-        origin={'origin':{'kind':'compiled-peripheral','presentation':data['presentation']}}
+    design,origin,_=prepared_design(name,{'presentation':data['presentation']},
+                                    enhance=p.get('enhanced',True))
+    result=design['designs'][side]
     return dict(result,side=side,origin=origin)
 
 
@@ -215,13 +347,70 @@ def enhance_connectivity(p):
         'envelope_certificate':plan['envelope_certificate']}}
 
 
+def enhance_tangle(p):
+    from relative_tangle import enhance
+    return enhance(p['spec'], movable=p.get('movable'), max_states=p.get('max_states', 3113),
+                   max_extra_crossings=p.get('max_extra_crossings', 2), pickup=p.get('pickup', True))
+
+
+def longitude_insertion_word(p):
+    from jonesrec._geometry import geometry
+    from production_geometry import ProductionGeometry
+    from section24 import select_longitude
+    record = _geometry(p, {'geometry': geometry})
+    diagram, _ = select_longitude(ProductionGeometry.construct(*record['presentation']))
+    return {'instructions': diagram['instructions'],
+            'cut': diagram['block_loop_certificate'],
+            'meridian_position': diagram['meridian_position']}
+
+
+def morse_fusion_moments(p):
+    from u_moment_engine import evaluate
+    word = p['instructions']
+    if sum(event[0]=='block_loop' for event in word) != 1:
+        raise ValueError('Fusion moments require exactly one marked insertion cut.')
+    diagram = {'instructions': word, 'original_bracket_writhe': p['framing_shift'],
+               'writhes': [0], 'peak_objects': None}
+    moments, _ = evaluate(diagram, p['color'], p['channel']//2, method='bilinear')
+    return {int(e): str(c) for e, c in moments.dict().items()}
+
+
+def simplify_morse_tangle(p):
+    from tangle_words import simplify, simplify_preserving_cut
+    if p.get('preserve_cut'):
+        return simplify_preserving_cut(p['word'],max_states=p.get('max_states',3113),
+            max_extra_crossings=p.get('max_extra_crossings',2),pickup=p.get('pickup',True))
+    return simplify(p['word'],p.get('start',0),p.get('stop'),
+        max_states=p.get('max_states',3113),max_extra_crossings=p.get('max_extra_crossings',2),
+        pickup=p.get('pickup',True))
+
+
+def enhance_peripheral_family(p):
+    from production_geometry import ProductionGeometry
+    from section24 import longitude_design
+    geometry = ProductionGeometry.construct(*p['presentation'])
+    options = {k:p[k] for k in ('max_states','max_extra_crossings','pickup') if k in p}
+    design = longitude_design(geometry, **options)
+    u = design['designs']['U']
+    cut = u['simplification']['cut']
+    word = u['diagram']['instructions']
+    left, gamma, right = word[:cut], word[cut], word[cut+1:]
+    meridian = design['transported_meridian']
+    twist = [['crossing', meridian['position'], meridian['sign']]] * 2
+    # Draw the full twist only when exhibiting the slope-one word.
+    design['designs']['V']['diagram'] = dict(u['diagram'], instructions=left+twist+[gamma]+right)
+    design['cutouts'] = dict(common_prefix=left, common_middle=[], gamma=gamma, common_right=right,
+                             meridian=twist, simplification=u['simplification'])
+    return design
+
+
 def import_diagram_family(p):
     from .import_diagrams import _import_stored_family
     return _import_stored_family(p['source'],p['database'])
 
 
 def production_grid(p):
-    from ._production_grid import construct
+    from jonesrec.visualization.planar._production_grid import construct
     return construct(diagram_geometry(p))
 
 
@@ -301,7 +490,7 @@ def _source(p, e):
     elif not supplied and p['descriptor']['type']=='name' and not p.get('rebuild') and p.get('construction')!='section24':
         from jonesrec._receipts import DEFAULTS
         name=p['descriptor']['name']
-        if name in DEFAULTS: receipt=json.loads((ROOT/'aj/data'/DEFAULTS[name]).read_text())
+        if name in DEFAULTS: receipt=json.loads((ROOT/DEFAULTS[name]).read_text())
     if receipt is not None:
         geo=receipt['design']['geometry']
         if geo['knot']!=p['descriptor']['name']: raise ValueError('Receipt and knot identities differ.')
@@ -320,7 +509,7 @@ def _source(p, e):
         else:
             from fusion_certification import construct
             source=construct(p['descriptor']['name'],Path(p['workspace'])/'fusion',geo,
-                             workers=p.get('workers',1),construction=p.get('construction','default'))
+                             workers=p.get('workers',1),construction=p.get('construction','default'), projection=p.get('projection','first'))
     # Parse all caller/file expressions using the restricted reader before
     # passing canonical strings to the legacy ring constructors.
     source=dict(source)
@@ -358,7 +547,7 @@ def _compute_peripheral(p):
     if receipt is None and p['descriptor']['type']=='name' and not p.get('rebuild') and p.get('construction')!='section24':
         from jonesrec._receipts import DEFAULTS
         name=p['descriptor']['name']
-        if name in DEFAULTS:receipt=ROOT/'aj/data'/DEFAULTS[name]
+        if name in DEFAULTS:receipt=ROOT/DEFAULTS[name]
     if receipt:
         raw=Path(receipt).read_bytes();proof=json.loads(raw)
         if (proof.get('stored_A_in_Ann_J') is True and proof.get('residual')==['0']*forward.nrows()
@@ -618,13 +807,17 @@ def main():
     request,response=map(Path,sys.argv[1:])
     try:
         setup();data=json.loads(request.read_text())
-        handlers={'jones':jones,'habiro':habiro,'diagram_geometry':diagram_geometry,
+        from jonesrec.visualization.slides._slide_three_views import planar_slide_sweep
+        handlers={'slide_side_morse':slide_side_morse,'planar_slide_sweep':planar_slide_sweep,'slide_view_morse':slide_view_morse,'slide_ribbon':slide_ribbon,'jones':jones,'habiro':habiro,'diagram_geometry':diagram_geometry,
                   'two_bridge_status':two_bridge_status,
                   'peripheral_connectivity':peripheral_connectivity,'peripheral_split':peripheral_split,'enhance_connectivity':enhance_connectivity,
+                  'enhance_tangle':enhance_tangle,'simplify_morse_tangle':simplify_morse_tangle,
+                  'longitude_insertion_word':longitude_insertion_word,'morse_fusion_moments':morse_fusion_moments,
+                  'enhance_peripheral_family':enhance_peripheral_family,
                   'import_diagram_family':import_diagram_family,
                   'grid_geometry':grid_geometry,'production_grid':production_grid,
                   'knot_presentation':knot_presentation,'peripheral':peripheral,
-                  'peripheral_operator':peripheral_operator,'guess':guess,
+                  'peripheral_operator':peripheral_operator,'guess':guess,'identify_jones_formula':identify_jones_formula,
                   'annihilation':annihilation,'minimality':minimality}
         value=handlers[data['operation']](data['payload'])
         result={'ok':True,'value':value}

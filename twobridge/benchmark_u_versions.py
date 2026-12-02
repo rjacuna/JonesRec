@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from sage.all import binomial
 from le_geometry import peripheral, as_curve
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from skein_store import Store, digest
 from trefoil_pipeline import DEFAULT_DB, ROOT
 from annihilation_checks import implementation_manifest, preserve_sources

@@ -8,7 +8,7 @@ Recon/SharpSoundP.lean is missing.
 
   data        plat_writhe_general (the orientation walk, Lean's platWrithe) = plat_writhe on every stored 4-plat and
               every BRIDGE entry, = the recorded (spherogram) writhe on the stored 6-plat and on every entry of
-              out/bridge_presentations.json; all of them are plat knots (is_plat_knot); plat_anti and loops_bt
+              the bundled bridge database; all of them are plat knots (is_plat_knot); plat_anti and loops_bt
               (Lean's platAnti, loopsBT): the writhe differs from the exponent sum by twice the signed antiparallel
               letters, a nested plat has no antiparallel letter and m circles, the standard pairings b; the plat
               parity (wr + anti + c0 + 1 even: the q-variable phase is 1) on every stored and cached knot and on
@@ -70,6 +70,8 @@ import numpy as np
 import modjones as mj
 
 fails = []
+from bridgepres import bundled_presentations
+
 def check(name, ok, detail=''):
     print('  %-66s %s%s' % (name, 'ok' if ok else 'FAILED', (' ' + detail) if detail else ''), flush=True)
     if not ok: fails.append(name)
@@ -87,7 +89,7 @@ def parse_q(s):
 def stored_plats():
     """[(file, route, word, bottom, top, L, recorded writhe or None, values)] of every stored plat run."""
     out = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'out', '**', '*_cjones*.json'), recursive=True)):
+    for f in sorted(glob.glob(os.path.join(ROOT, 'skein', 'fixtures', '*_cjones.json'), recursive=True)):
         d = json.load(open(f)); r = d.get('route')
         if r not in ('plat', 'plat2b') or not d.get('word'): continue
         bo, to, L = mj.plat_pairings(d['word'], d['strands'], r, d.get('plat'))
@@ -96,8 +98,8 @@ def stored_plats():
 
 
 def cached_plats():
-    """{knot: (word, bottom, top, L, spherogram writhe)} of out/bridge_presentations.json."""
-    bp = json.load(open(os.path.join(ROOT, 'out', 'bridge_presentations.json')))
+    """{knot: (word, bottom, top, L, spherogram writhe)} of the bundled bridge database."""
+    bp = bundled_presentations()
     return {k: (w, bo, to, 2 * b, wr) for k, (w, bo, to, b, wr) in bp.items()}
 
 
@@ -136,7 +138,7 @@ def test_data():
     check('BRIDGE 4-plats: knots, walk writhe = plat_writhe', not bad, '%d entries%s' % (len(mj.BRIDGE), '' if not bad else ' ' + str(bad)))
     C = cached_plats()
     bad = [k for k, (w, bo, to, L, wr) in C.items() if not mj.is_plat_knot(w, bo, to, L) or mj.plat_writhe_general(w, bo, to, L) != wr]
-    check('bridge_presentations.json: knots, walk writhe = spherogram writhe', not bad, '%d entries%s' % (len(C), '' if not bad else ' ' + str(bad)))
+    check('Bridge catalog: knots, walk writhe = spherogram writhe', not bad, '%d entries%s' % (len(C), '' if not bad else ' ' + str(bad)))
     # anti and loops: wr = eps - 2 * (signed antiparallel letters)
     def signed_anti(w, bo, to, L):
         _, o = mj.plat_traverse(w, bo, to, L)
@@ -332,7 +334,7 @@ def test_cli():
             S = json.load(open(os.path.join(ROOT, stored)))['values']
             same = d is not None and all(v['J_normalised_q'] == S[k]['J_normalised_q'] for k, v in d['values'].items())
             return r, d, same
-        r, d, same = run_and_load(['--bridge', '4_1', '--nmax', '6', '--engine-mirror'], 'b41.json', 'out/4_1_cjones.json')
+        r, d, same = run_and_load(['--bridge', '4_1', '--nmax', '6', '--engine-mirror'], 'b41.json', 'skein/fixtures/4_1_cjones.json')
         eng = d and d['values']['6']['engine']
         check('--engine-mirror --bridge 4_1, N <= 6 = the stored run, sparse direct engine',
               same and eng['closure'] == 'plat_closure_sparse (direct 6j)' and eng.get('engine_mirror') is True
@@ -340,10 +342,10 @@ def test_cli():
         pr = d and d['presentation']
         check('the --out file records the plat data', pr is not None and pr.get('writhe_walk') == 0 and pr.get('anti') == 3
               and pr.get('loops_bt') == 2 and pr.get('sA') == 3 and pr.get('sB') == 3 and pr.get('eword') == 2, str(pr))
-        r, d, same = run_and_load(['--plat2b', '9_42', '--nmax', '4', '--engine-mirror'], 'p942.json', 'out/ladder/9_42_cjones.json')
+        r, d, same = run_and_load(['--plat2b', '9_42', '--nmax', '4', '--engine-mirror'], 'p942.json', 'skein/fixtures/ladder_9_42_cjones.json')
         check('--engine-mirror --plat2b 9_42, N <= 4 = the stored run, sparse direct engine',
               same and d['values']['4']['engine']['closure'] == 'plat_closure_sparse (direct 6j)', r.stderr[-300:] if not same else '')
-        r, d, same = run_and_load(['--bridge', '4_1', '--nmax', '4'], 'b41f.json', 'out/4_1_cjones.json')
+        r, d, same = run_and_load(['--bridge', '4_1', '--nmax', '4'], 'b41f.json', 'skein/fixtures/4_1_cjones.json')
         check('without the mirror --bridge still runs plat_closure_fast', same and d['values']['4']['engine']['closure'] == 'plat_closure_fast')
         r = run_main(['--braid', '1 -2 1 -2', '--strands', '3', '--nmax', '2', '--engine-mirror'])
         check('--engine-mirror on a 3-braid keeps the 3-strand engine', r.returncode == 0 and 'markov_closure_fast' in r.stdout,
@@ -355,7 +357,7 @@ def test_cli():
         check('without the mirror the record has no plat_sixj (plat_closure_fast builds no plat 6j family)',
               eng4 is not None and 'plat_sixj' not in eng4)
         r, d, same = run_and_load(['--plat', '1 -4 -3 5 -3 -4 -4 3 -2', '--bottom', '1 4, 2 3, 5 6', '--top', '[[1,2],[3,4],[5,6]]',
-                                   '--nmax', '4'], 'x942.json', 'out/ladder/9_42_cjones.json')
+                                   '--nmax', '4'], 'x942.json', 'skein/fixtures/ladder_9_42_cjones.json')
         check('--plat W --bottom --top (explicit pairings) = --plat2b 9_42 = the stored run',
               same and d['plat'] == {'bottom': [[1, 4], [2, 3], [5, 6]], 'top': [[1, 2], [3, 4], [5, 6]], 'writhe': 1}
               and d['route'] == 'plat2b' and d['values']['4']['window'] == list(mj.certify_window_p(*CHECK_P['9_42'], 3))
@@ -366,7 +368,7 @@ def test_cli():
         r = run_main(['--bridge', '4_1', '--nmin', '3', '--nmax', '3'], patch=shrink)
         okr = r.returncode != 0 and 'jonesQP_supportedIn_le' in r.stderr and 'RuntimeError' in r.stderr
         check('a plain plat run that fails on [qLoP, qHiP] raises', okr, '' if okr else r.stderr[-300:])
-        r, d, same = run_and_load(['--bridge', '4_1', '--nmin', '3', '--nmax', '3'], 'sym41.json', 'out/4_1_cjones.json',
+        r, d, same = run_and_load(['--bridge', '4_1', '--nmin', '3', '--nmax', '3'], 'sym41.json', 'skein/fixtures/4_1_cjones.json',
                                   patch=shrink + '\nplat_scope = lambda *a: False')
         check('out of the plat scope it falls back to the symmetric window', same and d['values']['3']['window_kind'] == 'sym',
               r.stderr[-300:] if not same else '')
@@ -453,9 +455,9 @@ CHECK_P = {'4_1': ([2, 2, -1, 2], STD4L, STD4L, 4), '5_2': ([2, 2, -1, -1, 2], S
            '8_5n': ([-1, 2, 2, 2, -1, 2, 2, 2], mj.nested_pairing(3), mj.nested_pairing(3), 6),
            'link': ([-1, 5], [[1, 4], [2, 3], [5, 6]], [[1, 4], [2, 3], [5, 6]], 6),
            'cross': ([2], [[1, 3], [2, 4]], STD4L, 4)}
-CHECK_P_SOURCE = {'4_1': 'out/4_1_cjones.json', '5_2': 'out/5_2_cjones.json', '6_1': 'out/6_1_cjones.json',
-                  '7_7': 'out/ladder/7_7_cjones.json', '8_9': 'out/8_9_cjones.json', '9_42': 'out/ladder/9_42_cjones.json',
-                  '8_5n': 'out/8_5_cjones.json'}
+CHECK_P_SOURCE = {'4_1': 'skein/fixtures/4_1_cjones.json', '5_2': 'skein/fixtures/5_2_cjones.json', '6_1': 'skein/fixtures/6_1_cjones.json',
+                  '7_7': 'skein/fixtures/ladder_7_7_cjones.json', '8_9': 'skein/fixtures/8_9_cjones.json', '9_42': 'skein/fixtures/ladder_9_42_cjones.json',
+                  '8_5n': 'skein/fixtures/8_5_cjones.json'}
 
 
 def is_plat(word, bottom, top, L):
@@ -542,10 +544,10 @@ def lean_failed_labels(text, labels):
 
 
 # --certify on plats: (name, argv, stored file, plat (word, bottom, top, L))
-CERTIFY_P = [('4_1 as a 4-plat', ['--bridge', '4_1', '--nmax', '12'], 'out/4_1_cjones.json', CHECK_P['4_1']),
-             ('9_42 as its stored 6-plat', ['--plat2b', '9_42', '--nmax', '6'], 'out/ladder/9_42_cjones.json', CHECK_P['9_42']),
+CERTIFY_P = [('4_1 as a 4-plat', ['--bridge', '4_1', '--nmax', '12'], 'skein/fixtures/4_1_cjones.json', CHECK_P['4_1']),
+             ('9_42 as its stored 6-plat', ['--plat2b', '9_42', '--nmax', '6'], 'skein/fixtures/ladder_9_42_cjones.json', CHECK_P['9_42']),
              ('9_42 by explicit pairings', ['--plat', '1 -4 -3 5 -3 -4 -4 3 -2', '--bottom', '1 4, 2 3, 5 6',
-                                            '--top', '1 2, 3 4, 5 6', '--nmax', '6'], 'out/ladder/9_42_cjones.json', CHECK_P['9_42'])]
+                                            '--top', '1 2, 3 4, 5 6', '--nmax', '6'], 'skein/fixtures/ladder_9_42_cjones.json', CHECK_P['9_42'])]
 
 
 def test_certify_p():
@@ -691,7 +693,7 @@ def test_certify_p():
                            '    return t, l')
         V = json.load(open(out))['values'] if r.returncode == 0 and os.path.exists(out) else {}
         if os.path.exists(out): os.remove(out)
-        S = json.load(open(os.path.join(ROOT, 'out/4_1_cjones.json')))['values']; p41 = CHECK_P['4_1']
+        S = json.load(open(os.path.join(ROOT, 'skein/fixtures/4_1_cjones.json')))['values']; p41 = CHECK_P['4_1']
         ok = len(V) == 2 and all(
             e.get('certified') is True and e.get('lean_checked') is True and e.get('cert_theorem') == 'pipeline_sound_q_leP'
             and e.get('cert_bound_level') == 'crude' and 'SharpSoundP.lean missing' in e.get('cert_fallback', '')

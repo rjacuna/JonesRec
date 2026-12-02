@@ -61,6 +61,8 @@ import numpy as np
 import modjones as mj
 
 fails = []
+from bridgepres import bundled_presentations
+
 def check(name, ok, detail=''):
     print('  %-60s %s%s' % (name, 'ok' if ok else 'FAILED', (' ' + detail) if detail else ''), flush=True)
     if not ok: fails.append(name)
@@ -257,7 +259,7 @@ def test_converter():
 
 def test_engines():
     import json
-    bp = json.load(open(os.path.join(ROOT, 'out', 'bridge_presentations.json')))['9_42']
+    bp = bundled_presentations()['9_42']
     cases = [('4_1 nested 6-plat', [1, -2, 1, -2], 3, nested(3), nested(3), 6, True),
              ('8_5 nested 6-plat', [-1, 2, 2, 2, -1, 2, 2, 2], 3, nested(3), nested(3), 6, True),
              ('5_2 nested 6-plat', [1, 1, 1, 2, -1, 2], 3, nested(3), nested(3), 5, True),
@@ -327,14 +329,14 @@ def test_sparse_genericity():
           str(bad) if bad else '%d cases, both 6j modes' % total)
 
 
-STORED_MARKOV = ['out/3_1_cjones.json', 'out/8_20_cjones.json', 'out/8_5_cjones.json', 'out/ladder/3_1_cjones.json',
-                 'out/ladder/8_10_cjones.json', 'out/ladder/8_5_cjones.json']
+STORED_MARKOV = ['skein/fixtures/3_1_cjones.json', 'skein/fixtures/8_20_cjones.json', 'skein/fixtures/8_5_cjones.json',
+                 'skein/fixtures/ladder_8_10_cjones.json']
 # (knot, word, strands, stored file, colours to recompute, stored chirality: 'same' or 'mirror' of the word's closure)
-BRAIDS_M = [('3_1', [1, 1, 1], 2, 'out/3_1_cjones.json', 10, 'same'),
-            ('6_1', [1, 1, 2, -1, -3, 2, -3], 4, 'out/6_1_cjones.json', 5, 'mirror'),
-            ('7_2', [1, 1, 1, 2, -1, 2, 3, -2, 3], 4, 'out/7_2_cjones.json', 4, 'same'),
-            ('9_42', [-1, -1, -1, 2, 1, 1, -3, 2, -3], 4, 'out/ladder/9_42_cjones.json', 4, 'mirror'),
-            ('8_1', [1, 1, 2, -1, 2, 3, -2, -4, 3, -4], 5, 'out/8_1_cjones.json', 4, 'mirror')]
+BRAIDS_M = [('3_1', [1, 1, 1], 2, 'skein/fixtures/3_1_cjones.json', 10, 'same'),
+            ('6_1', [1, 1, 2, -1, -3, 2, -3], 4, 'skein/fixtures/6_1_cjones.json', 5, 'mirror'),
+            ('7_2', [1, 1, 1, 2, -1, 2, 3, -2, 3], 4, 'skein/fixtures/7_2_cjones.json', 4, 'same'),
+            ('9_42', [-1, -1, -1, 2, 1, 1, -3, 2, -3], 4, 'skein/fixtures/ladder_9_42_cjones.json', 4, 'mirror'),
+            ('8_1', [1, 1, 2, -1, 2, 3, -2, -4, 3, -4], 5, 'skein/fixtures/8_1_cjones.json', 4, 'mirror')]
 
 
 def test_stored():
@@ -376,7 +378,7 @@ def test_stored():
 
 def test_mirrors():
     import json
-    bp = json.load(open(os.path.join(ROOT, 'out', 'bridge_presentations.json')))['9_42']
+    bp = bundled_presentations()['9_42']
     def J(w, m, route, n, pres=None):
         if route == 'plat2b':
             L = m; wr = mj.plat_writhe_general(w, pres['bottom'], pres['top'], L); pres = dict(pres, writhe=wr)
@@ -471,9 +473,9 @@ def test_window_lean():
 
 
 # --certify on m strands: (knot, word, strands, extra flags, colours, stored file, chirality of the stored run)
-CERTIFY_M = [('3_1', [1, 1, 1], 2, [], 6, 'out/3_1_cjones.json', 'same'),
-             ('6_1', [1, 1, 2, -1, -3, 2, -3], 4, [], 4, 'out/6_1_cjones.json', 'mirror'),
-             ('4_1', [1, -2, 1, -2], 3, ['--nested'], 5, 'out/4_1_cjones.json', 'same')]
+CERTIFY_M = [('3_1', [1, 1, 1], 2, [], 6, 'skein/fixtures/3_1_cjones.json', 'same'),
+             ('6_1', [1, 1, 2, -1, -3, 2, -3], 4, [], 4, 'skein/fixtures/6_1_cjones.json', 'mirror'),
+             ('4_1', [1, -2, 1, -2], 3, ['--nested'], 5, 'skein/fixtures/4_1_cjones.json', 'same')]
 
 
 def test_certify_m():

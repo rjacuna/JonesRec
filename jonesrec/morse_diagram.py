@@ -19,6 +19,11 @@ class MorseSplit(NotebookObject):
         self.right=deepcopy(self.instructions[self.cut+1:][::-1])
         self._rows,self._boundaries=self._layout()
 
+    def fusion_tree(self):
+        """Draw the composed fusion diagram of the Morse word."""
+        from jonesrec.visualization.slides._fusion_tree_word import FusionTreeWord
+        return FusionTreeWord(self.instructions, cut=self.cut)
+
     def __repr__(self):
         return f'{self.title}: {len(self.left)} left events, {len(self.right)} right events; block {self.block}'
 
@@ -46,18 +51,25 @@ class MorseSplit(NotebookObject):
         if active!=['puncture 1','puncture 2']:raise ValueError('The word does not close relative to the two punctures.')
         return rows,boundaries
 
-    def plot(self, *, figsize=None):
-        """Draw one cut, with all closed γ-loops included in the lower half."""
+    def plot(self, *, figsize=None, colors=None, linewidth=1.8, reference_width=2.0):
+        """Draw one cut, with all closed γ-loops in the lower half.
+
+        linewidth is in points; reference_width multiplies it for fixed strands.
+        """
         import matplotlib.pyplot as plt
         from matplotlib.patches import PathPatch
         from matplotlib.path import Path as MPath
-        color='#c75b12' if self.record['side']=='U' else '#7440ac'
+        from jonesrec.visualization._colors import resolve_colors
+        from jonesrec.visualization._rendering import positive
+        linewidth=positive(linewidth,'linewidth');reference_width=positive(reference_width,'reference_width')
+        palette=resolve_colors(colors)
+        color=palette[self.record['side']]
         levels=len(self.instructions)+2*self.power
         if figsize is None:figsize=(18,max(9,min(28,levels*.19)))
         fig,axes=plt.subplots(1,3,figsize=figsize)
         def slots(n):return [i-(n-1)/2 for i in range(n)]
-        def ink(role):return '#223b5b' if role.startswith('puncture') else color
-        def segment(ax,a,b,role):ax.plot([a[0],b[0]],[a[1],b[1]],color=ink(role),lw=1.6,solid_capstyle='round')
+        def ink(role):return palette['plat'] if role.startswith('puncture') else color
+        def segment(ax,a,b,role):ax.plot([a[0],b[0]],[a[1],b[1]],color=ink(role),lw=linewidth*(reference_width if role.startswith('puncture') else 1),solid_capstyle='round')
         def loops(ax,boundary,y):
             xs=slots(len(boundary));start,count=self.block
             height=2*self.power+1
@@ -72,11 +84,11 @@ class MorseSplit(NotebookObject):
             for j,center in enumerate(centers,1):
                 back,front=center-.32,center+.32;cursor=lo
                 for x in xs[start:start+count]:
-                    ax.plot([cursor,x-.12],[back,back],color='#087f83',lw=1.8)
+                    ax.plot([cursor,x-.12],[back,back],color=palette['basis'],lw=linewidth)
                     cursor=x+.12
-                ax.plot([cursor,hi],[back,back],color='#087f83',lw=1.8)
-                ax.plot([lo,lo,hi,hi],[back,front,front,back],color='#087f83',lw=1.8)
-                ax.text(lo-.2,center,rf'$\gamma_{{{j}}}$',ha='right',va='center',color='#087f83',fontsize=10)
+                ax.plot([cursor,hi],[back,back],color=palette['basis'],lw=linewidth)
+                ax.plot([lo,lo,hi,hi],[back,front,front,back],color=palette['basis'],lw=linewidth)
+                ax.text(lo-.2,center,rf'$\gamma_{{{j}}}$',ha='right',va='center',color=palette['basis'],fontsize=10)
             return height
         def draw(ax,rows):
             y=0
@@ -105,7 +117,7 @@ class MorseSplit(NotebookObject):
                     end=y+1 if kind=='cup' else y
                     tip=y+.15 if kind=='cup' else y+.85
                     vertices=[(pair[p],end),(pair[p],tip),(pair[p+1],tip),(pair[p+1],end)]
-                    ax.add_patch(PathPatch(MPath(vertices,[MPath.MOVETO,MPath.CURVE4,MPath.CURVE4,MPath.CURVE4]),fill=False,color=color,lw=1.6))
+                    ax.add_patch(PathPatch(MPath(vertices,[MPath.MOVETO,MPath.CURVE4,MPath.CURVE4,MPath.CURVE4]),fill=False,color=color,lw=linewidth))
                 y+=1
             panel_width=max((max(len(a),len(b)) for a,b,e in rows),default=2)
             ax.set_xlim(-panel_width/2-1,panel_width/2+1);ax.set_ylim(-1,max(1,y)+1)
@@ -121,11 +133,11 @@ class MorseSplit(NotebookObject):
         boundary=self._boundaries[self.cut]
         cut_height=self.cut+2*self.power+1
         for ax,y,above in ((axes[0],cut_height,True),(axes[1],heights[1],True),(axes[2],0,False)):
-            ax.axhline(y,color='#087f83',ls='--',lw=1)
+            ax.axhline(y,color=palette['basis'],ls='--',lw=1)
             font=min(8,225/(ax.get_xlim()[1]-ax.get_xlim()[0]))
             for i,x in enumerate(slots(len(boundary))):
                 ax.text(x,y+(.12 if above else -.12),f'C{i}',ha='center',
-                        va='bottom' if above else 'top',fontsize=font,color='#087f83',
+                        va='bottom' if above else 'top',fontsize=font,color=palette['basis'],
                         bbox=dict(facecolor='white',edgecolor='none',pad=.4))
         axes[1].annotate('sweep upward',xy=(.97,.8),xytext=(.97,.2),xycoords='axes fraction',ha='center',rotation=90,arrowprops=dict(arrowstyle='->'))
         axes[2].annotate('evaluate downward',xy=(.97,.2),xytext=(.97,.8),xycoords='axes fraction',ha='center',rotation=90,arrowprops=dict(arrowstyle='->'))
@@ -135,17 +147,109 @@ class MorseSplit(NotebookObject):
         fig.subplots_adjust(top=.94,bottom=.08,wspace=.24)
         return fig
 
-    def save(self,path,**options):
+    def plot_cut(self, *, figsize=(9, 2.8), colors=None, linewidth=1.8,
+                 reference_width=2.0):
+        """Plot the base colored Morse word as one image with a red cut.
+
+        Both halves use the same coordinate scale and meet at the marked cut.
+        The word reads from left to right. Drawn insertions require plot().
+        """
+        if self.power:
+            raise ValueError('plot_cut shows the base word; use power=0.')
         import matplotlib.pyplot as plt
-        path=Path(path);fig=self.plot();fig.savefig(path,bbox_inches='tight',**options);plt.close(fig)
+        from matplotlib.patches import PathPatch
+        from matplotlib.transforms import Affine2D
+        source=self.plot_halves(colors=colors, linewidth=linewidth,
+                                reference_width=reference_width, labels=('', ''))
+        fig, ax=plt.subplots(figsize=figsize)
+        offset=0
+        for panel, src in enumerate(source.axes):
+            end=src.get_xlim()[1]-1
+            for line in src.lines:
+                if line.get_color() == 'red':
+                    continue
+                ax.plot([x+offset for x in line.get_xdata()], line.get_ydata(),
+                        color=line.get_color(), linewidth=line.get_linewidth(),
+                        solid_capstyle='round')
+            for patch in src.patches:
+                ax.add_patch(PathPatch(Affine2D().translate(offset,0).transform_path(patch.get_path()),
+                    fill=False, edgecolor=patch.get_edgecolor(), linewidth=patch.get_linewidth()))
+            for text in src.texts:
+                x,y=text.get_position()
+                if (panel==0 and x<0) or (panel==1 and x>end):
+                    ax.text(x+offset,y,text.get_text(),ha=text.get_ha(),va='center',fontsize=11)
+            if panel==0:
+                cut=end
+            offset+=end
+        ax.axvline(cut,color='red',linewidth=1.2)
+        ax.set_xlim(-.5,offset+.5)
+        ax.set_ylim(source.axes[0].get_ylim())
+        ax.set_aspect('equal');ax.axis('off')
+        plt.close(source);fig.tight_layout(pad=.3)
+        return fig
+
+    def plot_halves(self, *, labels=(r'$L$', r'$R$'), figsize=(9, 2.8),
+                    colors=None, linewidth=1.8, reference_width=2.0):
+        """Show the two colored halves in left-to-right Morse order.
+
+        Reuses plot()'s strand paths and crossing gaps. Boundary colors are
+        labelled a for the fixed puncture strands and 1 for other strands.
+        This base-word view requires power=0 (no drawn insertion loops).
+        """
+        if self.power:
+            raise ValueError('plot_halves shows the base word; use power=0.')
+        if len(labels) != 2:
+            raise ValueError('Provide one label for each half.')
+        import matplotlib.pyplot as plt
+        from matplotlib.patches import PathPatch
+        from matplotlib.transforms import Affine2D
+        source=self.plot(colors=colors, linewidth=linewidth, reference_width=reference_width)
+        fig, axes=plt.subplots(1, 2, figsize=figsize)
+        rotation=Affine2D().rotate_deg(-90)
+        boundaries=((self._boundaries[0], self._boundaries[self.cut]),
+                    (self._boundaries[self.cut+1], self._boundaries[-1]))
+        for panel, (ax, src, title, ends) in enumerate(zip(axes, source.axes[1:], labels, boundaries)):
+            for line in src.lines:
+                if line.get_linestyle() == '--':
+                    continue
+                ax.plot(line.get_ydata(), -line.get_xdata(), color=line.get_color(),
+                        linewidth=line.get_linewidth(), solid_capstyle='round')
+            for patch in src.patches:
+                ax.add_patch(PathPatch(rotation.transform_path(patch.get_path()),
+                    fill=False, edgecolor=patch.get_edgecolor(), linewidth=patch.get_linewidth()))
+            lo, hi=src.get_ylim()
+            ax.set_xlim(lo, hi)
+            ax.set_ylim(*(-v for v in src.get_xlim()[::-1]))
+            for x, boundary, align in ((0, ends[0], 'right'), (hi-1, ends[1], 'left')):
+                for i, role in enumerate(boundary):
+                    ax.text(x+(-.12 if align=='right' else .12), (len(boundary)-1)/2-i,
+                            '$a$' if role.startswith('puncture') else '$1$',
+                            ha=align, va='center', fontsize=11)
+            ax.axvline(hi-1 if panel == 0 else 0, color='red', linewidth=1.2)
+            ax.set_aspect('equal'); ax.axis('off'); ax.set_title(title, fontsize=14)
+        plt.close(source)
+        fig.tight_layout(pad=.4, w_pad=2)
+        return fig
+
+    def save(self,path,*,figsize=None,linewidth=1.8,reference_width=2.0,**options):
+        import matplotlib.pyplot as plt
+        path=Path(path);fig=self.plot(figsize=figsize,linewidth=linewidth,reference_width=reference_width);fig.savefig(path,bbox_inches='tight',**options);plt.close(fig)
         return path
 
-    def _repr_svg_(self):
+    def _repr_svg_(self, *, cut=False):
         import matplotlib.pyplot as plt
-        output=io.StringIO();fig=self.plot()
-        fig.savefig(output,format='svg',bbox_inches='tight');plt.close(fig)
+        output = io.StringIO()
+        figure = self.plot_cut() if cut else self.plot()
+        try:
+            figure.savefig(output, format='svg', bbox_inches='tight')
+        finally:
+            plt.close(figure)
         return output.getvalue()
 
-    def _rich_repr_(self,display_manager,**kwargs):
-        if display_manager.types.OutputHtml in display_manager.supported_output():
-            return display_manager.types.OutputHtml(self._repr_svg_())
+    def _rich_repr_(self, display_manager, *, cut=False, **kwargs):
+        """Use Sage's show(self, cut=True) for the horizontal cut view."""
+        supported = display_manager.supported_output()
+        if cut and display_manager.types.OutputImageSvg in supported:
+            return display_manager.types.OutputImageSvg(self._repr_svg_(cut=True))
+        if display_manager.types.OutputHtml in supported:
+            return display_manager.types.OutputHtml(self._repr_svg_(cut=cut))

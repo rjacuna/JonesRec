@@ -15,6 +15,7 @@ agreement. It does not certify all-index annihilation or minimum order.
     u, meta = st.best('6_3', 'A'); st.revisions('6_3', 'A')
 
     python3 aj/opstore.py [revisions [KNOT [KIND]] | show KNOT [A|C] [unicode|ascii|latex]]
+    python3 aj/opstore.py export KNOT [A|C] [--database PATH]
     (show: the best operator in Garoufalidis' E, Q notation, aj/pretty.py)
 """
 import os, json, sqlite3, time
@@ -90,6 +91,21 @@ class OpStore:
 
 if __name__ == '__main__':
     import sys
+    if sys.argv[1:2] == ['export']:
+        import argparse
+        parser = argparse.ArgumentParser(description='Export the best stored operator as exact sparse JSON.')
+        parser.add_argument('knot')
+        parser.add_argument('kind', nargs='?', choices=('A', 'C'), default='A')
+        parser.add_argument('--database', default=DEFAULT, type=os.path.abspath)
+        args = parser.parse_args(sys.argv[2:])
+        if not os.path.isfile(args.database):
+            parser.error(f'Operator database does not exist: {args.database}')
+        operator, metadata = OpStore(args.database).best(args.knot, args.kind)
+        if operator is None:
+            parser.error(f'No {args.kind} operator stored for {args.knot}')
+        print(json.dumps({'knot': args.knot, 'kind': args.kind, 'revision': metadata['id'],
+                          'coefficients': [[*key, value] for key, value in sorted(operator.items())]}))
+        sys.exit(0)
     st = OpStore()
     if len(sys.argv) > 2 and sys.argv[1] == 'show':               # show KNOT [A|C] [unicode|ascii|latex]
         from pretty import pretty, action_legend

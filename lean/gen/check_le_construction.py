@@ -46,7 +46,7 @@ BINDINGS = [
  ('production_geometry.py','ProductionGeometry.construct','peripheral_with_certificate(core, 1)','same core, V slope one'),
  ('production_geometry.py','ProductionGeometry.check_binding',"c['core']",'retained original core identity'),
  ('production_geometry.py','ProductionGeometry.compile_sources',"reference-diagram['writhes'][0]",'SharedGeometry.Evaluation.source_framing'),
- ('k811_longitude_first_jet.py','product_jet','[as_curve(curve)]+basis(k)','independent basis links inserted before evaluation'),
+ ('bracket_first_jet.py','product_jet','[as_curve(curve)]+basis(k)','independent basis links inserted before evaluation'),
  ('le_geometry.py','crosssection','s%6','PeriodicRibbon periodic perimeter parameter'),
  ('le_geometry.py','crosssection','(s,F(1))','PolygonTransport crosssection top edge'),
  ('le_geometry.py','crosssection','(F(2),3-s)','PolygonTransport crosssection right edge'),

@@ -1,0 +1,89 @@
+{
+  "dependencies": {
+    "U:0": {
+      "sha256": "a701bbf8deadaae198d5acf68af933c65e080c8687bdba3a09575cd242db35ea",
+      "task": "ef561645e0b87ae876cebf4b4e55ce385a8feae466be125357cf3cd473763583"
+    },
+    "U:1": {
+      "sha256": "b3a12942b1597396f21f999ecefdf36dd3698041f6d70b6de94d6e8055655c10",
+      "task": "0755171de02a5dc8e03c56ff3ba79ce9412036dfa142fd0ce1e31d4e118bd007"
+    },
+    "left:0": {
+      "sha256": "4627599177768ce7a6b8c090c393bbfd54850bbee91d6e2faf7f9b90e62e3c4a",
+      "task": "6b0dd635e8ac5573172023a261ebe6c14ae55fe64fcdd0a922e022ce6e66e7f0"
+    },
+    "left:1": {
+      "sha256": "02d6a37b2f78cbe52ed7489424e1938a1bab428d7b1ebabc2104f8c1c16990d8",
+      "task": "0fb81f71b50faea4c5916d8b59d29c6b53a377559d5eb9312e7514714afccf50"
+    },
+    "right:0": {
+      "sha256": "24de30d4f07a6e43152b10ba370ca645f30431cc50fde11d943d7d9ed0398e83",
+      "task": "2e8723f2ca68272b880f7095566bc9adc529d61fc8de500677f11d9a13556021"
+    },
+    "right:1": {
+      "sha256": "05f4dbc0dba3a666564020af66feb81cb858e902852cd98141489335bd4132c0",
+      "task": "92472d7a2089b4efdac8d1c930387932a12f453a238be52cf8afb67294d325d8"
+    }
+  },
+  "design_sha256": "068b5d93b2cdc5d87f54d5edc7f715d14893154c169386555a2ca1f9cb08eaa8",
+  "framing": -2,
+  "geometry": {
+    "PD": [
+      [
+        5,
+        2,
+        0,
+        3
+      ],
+      [
+        3,
+        0,
+        4,
+        1
+      ],
+      [
+        1,
+        4,
+        2,
+        5
+      ]
+    ],
+    "braid": [
+      -1,
+      -1,
+      -1
+    ],
+    "generators": [
+      "a",
+      "b"
+    ],
+    "geometry_scope": "trusted SnapPy identification and Le rectangular peripheral construction",
+    "knot": "3_1",
+    "method": "SnapPy two-strand torus braid",
+    "peripheral_curves": [
+      [
+        "BA",
+        "BaBABABABABA"
+      ]
+    ],
+    "presentation": [
+      3,
+      1
+    ],
+    "relators": [
+      "aabbb"
+    ],
+    "snappy_version": "3.3.2"
+  },
+  "matrix": [
+    [
+      "-2*t^6*x^4 + 5*t^6*x^2 - t^6 + t^2*x^2 - t^2",
+      "2*t^8*x^6 - 9*t^8*x^4 + 9*t^8*x^2 - t^8 + t^4*x^4 - 3*t^4*x^2 + 1"
+    ],
+    [
+      "-t^8*x^4 + 3*t^8*x^2 - t^8 + t^4",
+      "t^10*x^6 - 5*t^10*x^4 + 6*t^10*x^2 - t^10 + t^6*x^4 - 4*t^6*x^2 + 2*t^6 + t^2*x^2 - 3*t^2"
+    ]
+  ],
+  "rank": 2
+}

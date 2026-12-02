@@ -6,7 +6,7 @@ from unittest.mock import patch
 from relative_fusion import (R,A,P,xx,xp,yy,KL,jw,vertex,dagger,compose,
                              crossing,braiding_eigenvalue,evaluate,decode_poly)
 from le_geometry import peripheral,as_curve
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from graph_bracket import bracket
 from skein_store import Store
 from trefoil_pipeline import ROOT,DEFAULT_DB

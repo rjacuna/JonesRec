@@ -9,7 +9,7 @@ from sage.all import binomial
 from parallel_backend import ordered_map
 from le_geometry import peripheral, as_curve
 from slide_geometry import slide
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from skein_store import digest
 from u_laurent_engine import compile_diagram, evaluate, to_legacy
 from u_laurent_crt import reconstruct as crt

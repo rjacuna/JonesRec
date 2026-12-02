@@ -1,8 +1,0 @@
-{"diagram": "U", "core_power": 0, "task": "3bc6f50452d5655cf3866192446ff1ef927a2da4e959f148532f3844a743bdfa", "seconds": 1.2527756250055972, "original_crossings": 208, "peak_cut": 22, "cut_area": 2888, "crossings": 170}
-{"diagram": "U", "core_power": 5, "task": "be4fb66693d078c6dda4ea9fbf1b51ecee5c13e6d3482d0e88f63b0d28603297", "seconds": 4.588041792012518, "original_crossings": 408, "peak_cut": 34, "cut_area": 8758, "crossings": 330}
-{"diagram": "V", "core_power": 0, "task": "b153e475e2cc4f5e19f25e98d3119ea3c6bc59db0caab52e9c1bf9e16a2b5206", "seconds": 1.227290874987375, "original_crossings": 197, "peak_cut": 22, "cut_area": 2856, "crossings": 169}
-{"diagram": "V", "core_power": 5, "task": "58df5c8fb90bbf6d6621f9ff87f860ae10d893100288a0ff12546ae9abe535b8", "seconds": 4.544096458994318, "original_crossings": 397, "peak_cut": 34, "cut_area": 8632, "crossings": 329}
-{"diagram": "left", "core_power": 0, "task": "774d2d39675825e1c50ed61a745542ce397a7f08dcadd336be2f6c1029b3db76", "seconds": 0.11108454200439155, "original_crossings": 55, "peak_cut": 10, "cut_area": 212, "crossings": 33}
-{"diagram": "left", "core_power": 5, "task": "e0209b931a6ba97ac8c04bbe21b1188ff348d13ee8bdf259c973af1df2f80be5", "seconds": 0.5896162080171052, "original_crossings": 175, "peak_cut": 22, "cut_area": 1746, "crossings": 119}
-{"diagram": "right", "core_power": 0, "task": "360aa1b81a7d4e0f7f1a0441497e97c848b9856880ec8feebbaa70306391ce3a", "seconds": 0.1583888329914771, "original_crossings": 65, "peak_cut": 12, "cut_area": 408, "crossings": 48}
-{"diagram": "right", "core_power": 5, "task": "c3480c7aeac04b48b50402c48a623382f7c8b8da2b0ad53930d90016d2aa06ae", "seconds": 0.666491792013403, "original_crossings": 185, "peak_cut": 20, "cut_area": 1886, "crossings": 128}

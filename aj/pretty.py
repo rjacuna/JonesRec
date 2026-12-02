@@ -9,7 +9,7 @@
     from pretty import pretty, parse, load
     u, kind = load('3_1', 'A'); print(pretty(u, kind))
 
-CONVENTIONS (see aj/qhsolve.py and aj/qholo.py).  An operator is stored as {(b, j, e): c}, the monomial c q^e x^j E^b
+CONVENTIONS (see aj/qholo.py).  An operator is stored as {(b, j, e): c}, the monomial c q^e x^j E^b
 with x to the left of E, acting on a sequence s(k) by (E s)(k) = s(k+1), (x s)(k) = q^k s(k).  Garoufalidis writes
 operators as sum_b a_b(Q, q) E^b with (E f)(n) = f(n+1), (Q f)(n) = q^n f(n), EQ = qQE, and they are printed that way:
 

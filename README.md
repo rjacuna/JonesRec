@@ -1,42 +1,22 @@
-# JonesRec — the quantum A-ideal of Brown–Jordan, with our elimination step
+# JonesRec
 
-Brown–Jordan (*Parabolic skein modules*, arXiv:2505.14836) build, from an ideal
-triangulation of a knot complement, a quantum torus with generators
-`M, L` (meridian, longitude), thread monodromies `r_i` and skeletal variables
-`Y_j`, and a left ideal of "bulk" relations (one per tetrahedron). Their
-localised quantum A-ideal is `C_q[M^±,L^±] ∩ (I_thr + I_bulk)` (their Thm 1.6),
-obtained by eliminating the `Y_j`, specialising the `r_i` to scalars and
-eliminating the inverses. Their code ([vendor/quantum-A-polynomial](vendor/quantum-A-polynomial),
-no licence file; used here as a submodule, not copied) produces the ideal in
-minutes for up to 11 tetrahedra and does the elimination in one shot, which
-finishes for 3₁ and 4₁ and stalls on 5₂.
+JonesRec evaluates colored Jones functions and Habiro coefficients, guesses recurrence
+operators with Hologuess, and checks annihilation and minimality. It also includes
+the Lean formalization and the Rolfsen atlas.
 
-This repository keeps their setup and replaces the elimination by the staged
-one that made Dimofte's construction work in
-[~/Projects/apoly/dimofte](../apoly/dimofte): eliminate one skeletal variable
-at a time, and specialise every thread monodromy the moment it has become
-central. Optionally the coefficients are specialised to `q^{1/2} = q₀ ∈ GF(p)`
-and reconstructed (the CRT recipe of `apoly/dimofte_hc`), although
-`apoly/Dimofte.md` §8.3 measured that this does not pay when the cost is
-combinatorial.
-
-* `bj_export.sage KNOT` — run Brown–Jordan's setup and dump the G-algebra
-  (generators, q-commutation exponents, bulk relations, thread relations) to
-  `out/KNOT.json`.
-* `elim.sage out/KNOT.json` — staged elimination; prints the ideal in `M, L`.
-
-Requires SageMath with SnapPy (`sage -pip install snappy`), Singular's Plural.
+See the [repository map](docs/STRUCTURE.md) for the implementation and data layout.
 
 ## Sage notebook interface
 
 Use `from jonesrec import Knot, Operator, q, Q, E` for callable Jones/Habiro
 sequences, native Sage operator display, U/V matrices, guessing and exact
-certification. See [the notebook guide](NOTEBOOK_API.md) and
-[example notebook](examples/notebook_api.ipynb).
+certification. See [the notebook guide](docs/NOTEBOOK_API.md) and
+[example notebook](examples/notebook_api.ipynb). The [worked $5_2$ example](examples/peripheral_operator_5_2.ipynb)
+follows the longitude cut through fusion, peripheral reconstruction, and minimality.
 
-The [JonesRec knot explorer](sites/jonesrec/README.md) displays rotatable knots,
-exact sequence values and the Sage calls that produce them. Its notebook reader
-includes recorded figures and interactive slide views.
+Browse [Rolfsen’s Table](https://rjacuna.github.io/JonesRec/) for colored
+Jones functions, Habiro coefficients, their annihilators, classical specializations, and
+spatial knot stills. An offline edition includes the drawings and mathematical data.
 
 JonesRec uses Hologuess for the Habiro recurrence and the Jones operator.
 Install the two checkouts in the same Sage environment.
@@ -46,13 +26,46 @@ sage -pip install -e ../Hologuess -e .
 ```
 
 The default prefers the installed FLINT bridge. Hologuess uses NumPy when
-the bridge is absent. Select `--kernel-backend flint`, `numpy`, or `qhsolve`
+the bridge is absent. Select `--kernel-backend flint` or `numpy`
 on the pipeline or the `qholo.py recC` and `ahat` commands. In a notebook,
 use `K.J().guess(kernel_backend='flint')`. To select a backend for the whole
 session, set `JONESREC_KERNEL_BACKEND`. The selected backend is saved with
 the operator. Hologuess 0.4 also reuses Jones evaluations across expanding
 point grids. Hologuess uses its own kernel-cache keys in the same database.
 See the [FLINT build instructions](https://github.com/rjacuna/Hologuess#flint-elimination).
+
+## Sage checkout release
+
+The supported source release is a SageMath checkout. Install JonesRec in
+editable mode with Hologuess 0.4 or later. The notebook interface uses stored
+Jones and Habiro values first, then tries recurrence extension, a supported
+closed formula, or fusion. To select one engine explicitly, pass
+`engine='operator'`, `engine='closed formula'`, or `engine='fusion'` to
+`K.J()` or `K.C()`. The Sage and browser closed forms share the atlas
+presentation parameters.
+
+The release smoke tests use checked-in fixtures in place of the experiment
+databases. They require SageMath and ore_algebra for the minimality replay.
+
+```sh
+sage -python -m pytest -q aj/test_knot_solver.py tests/test_sequence_guess.py tests/test_minimality_application.py tests/test_release_core.py
+```
+
+AWS and Runpod scripts are checkout-local. Previous U/V checkpoints carry
+their original source identity and snapshots under each run's `source/`.
+Recover a historical run using its archived source and the recorded runtime.
+
+`out/` contains local stores and generated results. The three working databases
+retain the paths `out/jonesrec.sqlite`, `out/jonesrec_ops.sqlite`, and
+`out/skein_longitude.sqlite`. Known bridge presentations and small exact
+regression fixtures live under `skein/`. Jones and Habiro operator readers
+can use the working operator database after legacy JSON dumps are archived.
+
+Archives keep their old paths relative to `out/` and record SHA-256 hashes in
+`manifest.json`. Restore a historical run to its original path only when that
+path is free. Keep its SQLite database and sidecars together. Disposable
+benchmark scratch is listed separately from the saved inputs, timings, and
+exact results.
 
 ## Closing a knot (2026-09-22)
 
@@ -68,25 +81,16 @@ skipped when the store already holds it, each logged under `out/pipeline/`.  The
 so that every notation of the same knot files under one name.  `aj/pipeline.py --help` lists the notations and knobs.
 Install Sage's KnotInfo data with `sage -pip install database-knotinfo` for this identification.
 
-## Status (2026-09-15)
+## Compare saved operators
 
-| knot | tetrahedra | Brown–Jordan's own elimination | ours (Dimofte engine, exact over Q(q^{1/2})) |
-|---|---|---|---|
-| 3₁ | 2 | 4 s, principal ideal (their (1.7)) | 0.0 s, same generator up to a left unit, by substitution |
-| 4₁ | 2 | 3 s, two generators (their (1.9)) | 0.1 s, same two generators, Plural on a 3-generator torus |
-| 5₂ | 3 | stalls (> 12 min, killed) | stage 1 by substitution instantly; stage 2 has no unit pivot: Euclid nothing, linear ansatz empty at m = 0, 1, Plural fallback > 10 min |
-| 8₉ | 8 | never attempted by them | stages 1–6 by substitution and Euclid in seconds; the last skeletal variable has no unit pivot (16 generators of up to 600 terms) — the same wall as Dimofte's 6₁ |
+Export a stored operator as sparse JSON, then compare it with another exact
+export or a modular output from `pmbasis.py`. The comparison aligns the
+multiplier and parameter exponent origins and checks proportionality.
 
-Two things to know about the input. First, the exporter shows that for three or
-more tetrahedra the thread relations assign *different* q-powers to the same
-generator (5₂: r₁ = q³ and r₁ = q⁴), because the paired thread monodromies of
-their Lemma 4.5 are identified in the quotient lattice without their q-shift;
-their code silently keeps the last assignment (`--threads last` reproduces it,
-`--threads first` the other choice). The classical limit is unaffected, the
-quantum ideal is not. Second, `elim.sage` (plain Plural on their full algebra
-with inverse generators, one skeletal variable at a time) stalls on 5₂ exactly
-like their one-shot elimination; the torus engine is what makes the early
-stages free.
+```sh
+python3 aj/opstore.py export 5_1 A > /tmp/jonesrec-5_1-operator.json
+python3 aj/compare_operators.py /tmp/jonesrec-5_1-operator.json path/to/other.json
+```
 
 ## Direct U/V annihilation certification
 

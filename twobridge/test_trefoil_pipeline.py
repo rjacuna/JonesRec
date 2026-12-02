@@ -6,7 +6,7 @@ from fusion_tangle import (annular_basis_matrix, chebyshev, compile_curves,
                            contract, fusion_rules)
 from skein_store import Store
 from le_geometry import peripheral, as_curve
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from graph_bracket import bracket
 import graph_bracket as G
 from trefoil_pipeline import reconstruct, polynomial

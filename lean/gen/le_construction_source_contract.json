@@ -3,11 +3,11 @@
   "scope": "Constructor operands and formulas, for accepted valid geometric input; not external execution.",
   "module_ast_sha256": {
     "le_geometry.py": "ed62f8066324aac4f5d978dacd309a7aea1af34a87138e0c14de64ff5a6741df",
-    "slide_geometry.py": "9a457e8ed9b8b32c4d09b3385246eb4e1712ba2f7f513420bf2ffe8f9fd737db",
+    "slide_geometry.py": "c6955e1933aba8761792e9a34d2ab8c4d8422e02939e7d8042a863e94725de45",
     "basis_geometry.py": "57ea725edcef1c097a89b7f994aa68582dbd82c860b1486d1c52edf6ddd8b624",
     "production_geometry.py": "989a18c2eadd8c53e0af6d20f65cb12b3a456f88973f93f5e1ced988af36fc55",
     "vertex_perturbation.py": "3e0d5dd99ff96f31b82cc436229a49589e7aae9a68361c0165251d9aae02c8f6",
-    "k811_longitude_first_jet.py": "a9418a8dd5cffa15e69a2f6b399565424b6c2a749a5d6e840f458152e5e26cfc",
+    "bracket_first_jet.py": "914880a397e7d6a0aa66881bebc5e073c40b363c44eedafa8e654c29ce1f8e7e",
     "slide_certificate.py": "1b1ba800b366885e1abdc321865906dc074ddc5538606700a7401a19d362918a",
     "slide_clearance.py": "8be5d2d61ad894dc788ccb431baab2b813e432af3f0e088bbcfd370bf8ff0a7b",
     "peripheral_collar.py": "97d59e28fbcfe2e97f201941ab3ca6d59680f5f8915051ac075c9edd815e0d60"

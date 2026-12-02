@@ -60,7 +60,7 @@ else: print("  SkeinA binary missing: the supplied-diagram check is skipped")
 # serial ones, for fresh points and for cached points grown further, on the 3-braid and the plat routes.  Each run gets
 # its own temporary store, so nothing is read back from a cache and the permanent store is not touched.
 import tempfile, numpy as np, jdb, qholo as qo
-from qhsolve import PRIMES
+from hologuess._qhsolve import PRIMES
 real, tmp, same = jdb.DEFAULT, tempfile.mkdtemp(prefix='jr-slices-'), []
 for knot, n in (('8_10', 60), ('8_9', 60)):
     jdb.DEFAULT = real; J, meta = qo.load_J(knot)

@@ -1,9 +1,0 @@
-{"event": "phase_started", "phase": "slides", "dispatch": ["right:9", "left:9", "left:8", "right:8", "right:7", "left:7", "left:6", "right:6", "left:5", "right:5", "right:4", "left:4", "right:3", "left:3", "right:2", "left:2", "right:1", "left:1", "right:0", "left:0"]}
-{"event": "phase_evaluated", "phase": "slides", "seconds": 0.9612930910000017, "worker_pids": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115]}
-{"event": "phase_started", "phase": "U", "dispatch": ["U:5", "U:4", "U:3", "U:2", "U:1", "U:0"]}
-{"event": "phase_evaluated", "phase": "U", "seconds": 95.927250899, "worker_pids": [118, 119, 120, 121, 122, 123]}
-U_STORED_AND_EXPORTED
-{"event": "phase_started", "phase": "V", "dispatch": ["V:5", "V:4", "V:3", "V:2", "V:1", "V:0"]}
-{"event": "phase_evaluated", "phase": "V", "seconds": 89.76067924099999, "worker_pids": [126, 127, 128, 129, 130, 131]}
-V_STORED_AND_EXPORTED
-{"warm": false, "workers": 16, "longest_first": true, "stages": [{"phase": "slides", "seconds": 0.9612930910000017, "worker_pids": [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115]}, {"phase": "U", "seconds": 95.927250899, "worker_pids": [118, 119, 120, 121, 122, 123]}, {"phase": "V", "seconds": 89.76067924099999, "worker_pids": [126, 127, 128, 129, 130, 131]}], "diagram_and_matrix_seconds": 187.982946401, "algebra_seconds": 7.752911781999984, "total_seconds": 195.735863161, "all_32_polynomials_equal": true, "U_V_equal": true, "residual": ["0", "0", "0", "0", "0", "0"], "replay": false}

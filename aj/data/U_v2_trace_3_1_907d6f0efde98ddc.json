@@ -1,0 +1,47 @@
+{
+  "U_polynomial_in_z": [
+    [
+      "-2/t^6*z^2 + ((t^4 - 3)/t^6)*z + (t^4 + 1)/t^6",
+      "2/t^8*z^3 + ((t^4 + 3)/t^8)*z^2 + ((t^4 - 3)/t^8)*z + (t^8 - 2*t^4 - 3)/t^8"
+    ],
+    [
+      "-1/t^8*z^2 - 1/t^8*z + (t^4 + 1)/t^8",
+      "1/t^10*z^3 + ((t^4 + 1)/t^10)*z^2 + ((t^8 - 2)/t^10)*z + (-t^8 - 2*t^4 - 1)/t^10"
+    ]
+  ],
+  "dependencies": {
+    "U": [
+      "3ea77f5b68c947ad007cf08ff3bc199ee7e89ebe50587d5a6b2fc422fd65f5a8",
+      "12d826a3edbf53467202d5774fb0f048deb3624404e7b143f6cb16d8a5abacfa"
+    ],
+    "left": [
+      "557ba103b9ceb328c7d3401a1df87f1b44611afefb2aaedcbb7431a280fbefb0",
+      "168a9776c5f13fa3e4a14c94fddccc9a903583227e0223ab15b5c5a89562d6c5"
+    ],
+    "right": [
+      "ae806f531ba4f3c1f9c8fd8bc9b6bd36efb6b91d966438019d678ee00ae7d93a",
+      "7c619f145aa9c47950098f0d97d3a509ed58b2f79885760ccda0c24eb853327b"
+    ]
+  },
+  "geometric_provenance_scope": "algebraic certificate relative to independently identified framed geometric inputs; not an independent geometric proof",
+  "handedness_ambiguous_at_J2": false,
+  "independent_braid": [
+    1,
+    1,
+    1
+  ],
+  "initial": [
+    "1",
+    "(-t^4 - 1)/t^2"
+  ],
+  "knot": "3_1",
+  "mirror": true,
+  "presentation": [
+    3,
+    1
+  ],
+  "producer": "af2f529a1080897c146bb3c11184c495ab69d7992386d7b13467d0a67aaded30",
+  "q": "t^-4",
+  "release": "u-evaluator-v2.0.0",
+  "schema": "geometric-inverse-Habiro-trace-input-v2"
+}

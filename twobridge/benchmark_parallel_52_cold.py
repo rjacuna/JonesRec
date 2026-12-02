@@ -11,7 +11,7 @@ def child(case,workers):
     from u_optimized_pipeline import fused_trace,curve_for,moment_columns
     from u_laurent_engine import compile_diagram,evaluate,encode
     from u_laurent_crt import reconstruct
-    from k811_longitude_first_jet import basis
+    from basis_geometry import basis
     from le_geometry import as_curve
     stages=None
     temporary=None

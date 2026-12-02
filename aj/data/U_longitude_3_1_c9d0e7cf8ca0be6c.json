@@ -1,0 +1,64 @@
+{
+  "dependencies": {},
+  "design_sha256": "fdd0e8c466f78ba5ec338668a948ebac910c3736a12b90cddce987a0273d578e",
+  "framing": null,
+  "geometry": {
+    "PD": [
+      [
+        5,
+        2,
+        0,
+        3
+      ],
+      [
+        3,
+        0,
+        4,
+        1
+      ],
+      [
+        1,
+        4,
+        2,
+        5
+      ]
+    ],
+    "braid": [
+      -1,
+      -1,
+      -1
+    ],
+    "generators": [
+      "a",
+      "b"
+    ],
+    "geometry_scope": "trusted SnapPy identification and Le rectangular peripheral construction",
+    "knot": "3_1",
+    "method": "SnapPy two-strand torus braid",
+    "peripheral_curves": [
+      [
+        "BA",
+        "BaBABABABABA"
+      ]
+    ],
+    "presentation": [
+      3,
+      1
+    ],
+    "relators": [
+      "aabbb"
+    ],
+    "snappy_version": "3.3.2"
+  },
+  "matrix": [
+    [
+      "-2*t^6*x^4 + 5*t^6*x^2 - t^6 + t^2*x^2 - t^2",
+      "2*t^8*x^6 - 9*t^8*x^4 + 9*t^8*x^2 - t^8 + t^4*x^4 - 3*t^4*x^2 + 1"
+    ],
+    [
+      "-t^8*x^4 + 3*t^8*x^2 - t^8 + t^4",
+      "t^10*x^6 - 5*t^10*x^4 + 6*t^10*x^2 - t^10 + t^6*x^4 - 4*t^6*x^2 + 2*t^6 + t^2*x^2 - 3*t^2"
+    ]
+  ],
+  "rank": 2
+}

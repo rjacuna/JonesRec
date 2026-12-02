@@ -1,18 +1,15 @@
-"""Select the reconstruction backend used by JonesRec's knot-specific callers."""
+"""Select the Hologuess kernel for JonesRec's knot-specific callers."""
 from contextlib import contextmanager
 import os
 
+from hologuess import PointSampler, _qhsolve
+from hologuess._kernels import kernel_scope
 
-KERNEL_BACKENDS = ('auto', 'flint', 'numpy', 'qhsolve')
+KERNEL_BACKENDS = ('auto', 'flint', 'numpy')
 
 
-def point_sampler(backend):
-    """Hologuess 0.4 can reuse point images with JonesRec's own choice of points."""
-    if backend == 'qhsolve':
-        return None
-    import hologuess
-    sampler = getattr(hologuess, 'PointSampler', None)
-    return sampler() if sampler is not None else None
+def point_sampler():
+    return PointSampler()
 
 
 @contextmanager
@@ -21,16 +18,5 @@ def knot_solver(backend=None):
         backend = os.environ.get('JONESREC_KERNEL_BACKEND', 'auto')
     if backend not in KERNEL_BACKENDS:
         raise ValueError(f'Unknown knot kernel backend {backend!r}. Choose from {KERNEL_BACKENDS}.')
-    if backend != 'qhsolve':
-        try:
-            from hologuess import _qhsolve as solver
-            from hologuess._kernels import kernel_scope
-        except ModuleNotFoundError as exc:
-            if exc.name != 'hologuess' or backend != 'auto':
-                raise
-        else:
-            with kernel_scope(backend) as kernel:
-                yield solver, 'numpy' if kernel is None else 'flint'
-            return
-    import qhsolve
-    yield qhsolve, 'qhsolve'
+    with kernel_scope(backend) as kernel:
+        yield _qhsolve, 'numpy' if kernel is None else 'flint'

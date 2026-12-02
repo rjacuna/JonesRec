@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 from le_geometry import peripheral,as_curve
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from u_laurent_engine import compile_diagram,encode
 from longitude_laurent_engine import evaluate
 from computation_resources import Resources

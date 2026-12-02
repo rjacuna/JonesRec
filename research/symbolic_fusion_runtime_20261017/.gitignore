@@ -1,6 +1,0 @@
-__pycache__/
-# Immutable run receipts, matrices and source snapshots are retained separately.
-# Large local frontier and recomputable IPC payloads are not Git objects.
-**/checkpoints/
-**/halves/
-**/tasks/

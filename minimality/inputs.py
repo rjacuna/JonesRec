@@ -22,9 +22,26 @@ def receipt(path):
 
 def assumed_input(entry):
     """Pin a stored operator; do not promote its fitted range to annihilation."""
+    entry = str(entry)
     path=Path(entry)
     if not path.exists():path=ROOT/'out/qholo'/(entry+'_ahat.json')
-    path=path.resolve();raw=path.read_bytes();d=json.loads(raw)
+    if path.is_file():
+        raw=path.read_bytes()
+        d=json.loads(raw)
+    elif Path(entry).name == entry and not Path(entry).suffix:
+        from aj.opstore import OpStore
+        store = ROOT/'out/jonesrec_ops.sqlite'
+        if not store.is_file():
+            raise FileNotFoundError(store)
+        terms, revision = OpStore(store).best(entry,'A')
+        if not terms:
+            raise FileNotFoundError(f'No stored Jones operator for {entry}')
+        d={'knot':entry,'kind':'A','order':revision['ord'],
+           'coefficients':[[b,j,e,c] for (b,j,e),c in sorted(terms.items())],
+           'provenance':{'store':'out/jonesrec_ops.sqlite','revision':revision['id']}}
+        raw=(json.dumps(d,sort_keys=True,separators=(',',':'))+'\n').encode()
+    else:
+        raise FileNotFoundError(path)
     if d.get('kind')!='A':raise ValueError('an assumed input must be a stored A operator')
     record={'order':int(d['order']),'coefficients':d['coefficients']}
     import hashlib

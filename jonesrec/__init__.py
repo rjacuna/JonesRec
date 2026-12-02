@@ -14,9 +14,10 @@ from .api import Knot, Operator, Sequence, OperatorApplication, Certificate
 from ._backend import BackendError, MissingDataError
 from .connectivity import ConnectivityDiagram, Diagram
 from .peripheral_diagram import PeripheralDiagram
+from .tangle import Tangle
 
 __all__ = ['Knot', 'Operator', 'Sequence', 'OperatorApplication', 'Certificate',
-           'BackendError', 'MissingDataError', 'Diagram', 'ConnectivityDiagram', 'PeripheralDiagram', 'q', 'Q', 'E']
+           'BackendError', 'MissingDataError', 'Diagram', 'ConnectivityDiagram', 'PeripheralDiagram', 'Tangle', 'q', 'Q', 'E']
 
 
 def __getattr__(name):

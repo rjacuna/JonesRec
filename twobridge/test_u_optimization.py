@@ -4,7 +4,8 @@ from pathlib import Path
 from sage.all import PolynomialRing
 from le_geometry import peripheral, as_curve
 from slide_geometry import slide
-from k811_longitude_first_jet import basis, product_jet
+from basis_geometry import basis
+from bracket_first_jet import product_jet
 from skein_store import Store, digest
 import relative_fusion as F
 from mixed_fusion_tree import trees, KL

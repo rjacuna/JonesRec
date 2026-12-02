@@ -70,7 +70,7 @@ def simplify_polygon(points,obstacles=(),verbose=False):
 
 if __name__=='__main__':
     from le_geometry import peripheral,as_curve
-    from k811_longitude_first_jet import basis
+    from basis_geometry import basis
     import graph_bracket as G
     points=peripheral(13,5,0)[0]
     obstacles=[((F(x),F(1),F(0)),(F(x),F(1),F(1))) for x in (1,5)]

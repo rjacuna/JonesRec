@@ -1,0 +1,768 @@
+<!doctype html><html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;color:#24313c;font:14px system-ui,sans-serif;background:white}
+main{height:100vh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:56% 44%}
+section{border:1px solid #d3dae0;padding:12px;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}
+section:first-child{grid-row:span 2}section[hidden]{display:none}h3{margin:0;font-size:16px}iframe,svg{width:100%;flex:1;min-height:0;border:0}
+nav{display:flex;gap:6px;align-items:center}input{flex:1;min-width:25px}.word{overflow:auto;line-height:2}.word button{display:inline-flex;align-items:center;gap:4px;border:0;padding:3px}.letter{height:36px;flex:none}.colors{display:inline-flex;vertical-align:middle;flex-direction:column;font:italic 14px Georgia,serif}.colors span{border:1px solid #45515b;line-height:1.1;padding:2px 3px;text-align:center}.colors span+span{border-top:0}
+button{font:18px Georgia,serif;padding:2px 5px;background:white;border:1px solid #d3dae0;cursor:pointer}
+.word > .colors,.word > button,.cut-colors{vertical-align:middle}.cut-colors{display:inline-flex;gap:2px;margin-left:5px}.cut-colors span{padding:1px 4px;border:1px solid #ced4db}.cut-colors .pierces{color:#563482;background:#efe8ff;border-color:#6543a3}button[aria-current=true]{background:#fff2e8;border-right:3px solid #b64127}small{color:#44535c}
+.layout-controls{flex-wrap:wrap}.diagram-results{overflow:auto;min-height:0}.diagram-results:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:12px}.diagram-results.fusion-view:not([hidden]){display:block}.diagram-results div{min-width:0}.diagram-results svg{display:block;width:100%;height:auto;flex:none}.diagram-results h4{margin:2px 0 6px}.view-tabs[hidden]{display:none}.layout-controls button{font:inherit}
+@media(max-width:640px){main{height:auto;display:block}section:first-child{height:260px}section:nth-child(2){height:340px}section:last-child{min-height:240px}.diagram-results{max-height:390px}}
+.atlas-layout{height:auto;grid-template-rows:410px auto;row-gap:12px}
+.atlas-layout section:first-child{grid-row:auto;border-radius:18px 0 0 18px}
+.atlas-layout section:nth-child(2){border-left:0;border-radius:0 18px 18px 0}
+.atlas-layout > section:nth-child(n+3){grid-column:1/-1;border-radius:18px}
+.atlas-layout .diagram-results{flex:1;max-height:500px}
+.layout-controls button[aria-pressed=true]{background:#e8f1f6;border-color:#557590}
+.atlas-layout :is(#lock,#find-insertion,#auto){font:inherit;padding:.2rem .6rem;border-radius:999px}
+.atlas-layout :is(#prev,#next){font:inherit;min-width:28px;min-height:28px;padding:0;border:0;background:transparent;color:#536277}
+.atlas-layout :is(#prev,#next):enabled:hover{color:#2f4288}
+.atlas-layout :is(#prev,#next):disabled{opacity:.5;cursor:default}
+.atlas-layout .locked-cut{position:relative;padding:0;gap:0;overflow:hidden}
+.locked-cut .cut-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #d3dae0}
+.segmented-options{display:inline-flex;gap:0;border:1px solid #d3dae0;border-radius:999px;overflow:hidden}
+.segmented-options button{background:white;color:#24313c;border:0;padding:.25rem .65rem;font:inherit}
+.segmented-options button + button{border-left:1px solid #d3dae0}
+.segmented-options button[aria-pressed=true]{background:#2f4288;color:white}
+.segmented-options button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.view-tabs{align-self:flex-start}
+.view-tabs button{min-width:44px;font:italic 1rem Georgia,serif}
+.atlas-layout .locked-cut .diagram-results:not([hidden]){gap:0;max-height:none;overflow:visible}
+.locked-cut .cut-half{padding:12px}
+.locked-cut .cut-half + .cut-half{border-left:1px solid #d3dae0}
+.locked-cut .cut-diagram{overflow:auto;max-height:360px;margin-bottom:8px}
+.locked-cut .fullscreen-control{flex:none;border-radius:4px}
+.word-row:not([hidden]){display:flex;flex-direction:column;min-height:0}
+.atlas-layout .word-row:not([hidden]){flex-direction:row;align-items:flex-start;gap:.55rem}
+.atlas-layout .word{display:flex;align-items:center;gap:.28em;flex:1;min-width:0;overflow:clip}
+.atlas-layout .word > *{flex:none}
+.word .word-letter{display:inline-flex;align-items:center;gap:4px;padding:3px}
+.atlas-layout .word-row.expanded .word{flex-wrap:wrap}
+.atlas-layout .word-toggle{display:inline-flex;align-items:center;gap:.55rem;min-height:28px;padding:0 4px;border:0;font:inherit;color:#536277}
+.atlas-layout .word-toggle[hidden]{display:none}
+.word-toggle::after{content:'▸'}
+.word-toggle[aria-expanded=true]::after{transform:rotate(90deg)}
+.word-toggle[aria-expanded=true] span{visibility:hidden}
+.atlas-copy-source .atlas-copy{opacity:0;font:inherit;font-size:.875rem;padding:.25rem .5rem;border-radius:.5rem}
+.atlas-copy-source:hover .atlas-copy,.atlas-copy-source:focus-within .atlas-copy{opacity:1}
+@media(hover:none),(pointer:coarse){.atlas-copy-source .atlas-copy{opacity:1}}
+.cut-half h4.atlas-copy-source{display:flex;justify-content:space-between;align-items:center}
+
+.word [aria-current=true].insertion-cut{background:#e4f4e9;border-right:3px solid #18754b}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel-heading button,.layout-controls button.fullscreen{font:inherit;padding:4px 8px;border-radius:4px}
+button.fullscreen-control{padding:5px}
+button.fullscreen-control svg{display:block;width:20px;height:20px}
+.atlas-layout section.le-expanded{position:fixed;inset:0;margin:0;width:100%;height:100%;min-height:0;z-index:1;border:0;border-radius:0;background:white;overflow:auto}
+.atlas-layout section.le-expanded .word-row{flex:none}
+.atlas-layout section.le-expanded .diagram-results{max-height:none;min-height:200px}
+@media(max-width:640px){
+ .atlas-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:300px 340px auto;row-gap:0}
+ .atlas-layout section:first-child,.atlas-layout section:nth-child(2),.atlas-layout > section:nth-child(n+3){height:auto;min-height:0}
+ .atlas-layout section:first-child{border-radius:18px 18px 0 0}
+ .atlas-layout section:nth-child(2){border-left:1px solid #d3dae0;border-top:0;border-radius:0 0 18px 18px}
+ .atlas-layout > section:nth-child(n+3){margin-top:12px}
+ .locked-cut .diagram-results:not([hidden]){grid-template-columns:minmax(0,1fr)}
+ .locked-cut .cut-half + .cut-half{border-left:0;border-top:1px solid #d3dae0}
+}
+</style><main><section><div class="panel-heading"><h3>SLIDE_NAME</h3><button id="box-fullscreen" type="button" hidden>Fullscreen</button></div><nav class="view-tabs segmented-options" aria-label="Curve" hidden></nav><iframe id="box" title="Orbitable slide closure"></iframe></section>
+<section><h3>Projection from the current view</h3><svg viewBox="0 0 640 280"><g id="drawing"></g><path id="cut" stroke="#ae452d" stroke-dasharray="5 3"/><g id="piercings"></g></svg>
+<nav><label for="angle">Sweep angle</label><input id="angle" type="range" min="-75" max="75" step="0.1" value="0"><output id="degrees">Auto</output><button id="auto">Auto</button></nav>
+<nav><label for="step">Position</label><button id="prev" aria-label="Previous letter">‹</button><input id="step" type="range" min="0" max="1000" value="500"><button id="next" aria-label="Next letter">›</button><output id="count"></output></nav></section>
+<section><h3 id="word-heading">Colored Morse word</h3>
+<nav class="layout-controls"><label for="regular-cut">Regular cut after letter</label><select id="regular-cut"></select>
+<button id="lock" type="button" aria-pressed="false" disabled>Lock cut</button><button id="find-insertion" type="button" aria-pressed="false" hidden>Insertion cut</button><label><input id="fusion-view" type="checkbox"> Fusion diagram</label><button id="word-fullscreen" class="fullscreen" type="button" hidden>Fullscreen</button></nav>
+<div id="insertion" aria-live="polite"></div><div class="word-row"><div class="word" id="morse-word"></div><button class="word-toggle" type="button" aria-label="Expand Morse word" aria-controls="morse-word" aria-expanded="false" hidden><span aria-hidden="true">…</span></button></div><div class="diagram-results" hidden></div><small>Read left to right. The two puncture strands have color <i>a</i>. The closure and each inserted loop have color 1.</small></section></main>
+<script>
+FUSION_TREE_JS
+/* ATLAS_FULLSCREEN_JS */
+const config=RECORD_JSON;
+const layout=document.querySelector('main');
+if(config.views)layout.classList.add('atlas-layout');
+let record=config.views ? config.views[config.activeView] : config, opts=record.options;
+const drawing=document.querySelector('#drawing');
+const slider=document.querySelector('#step'), word=document.querySelector('.word'), cut=document.querySelector('#cut');
+const number=v=>{const [n,d=1]=String(v).split('/');return Number(n)/Number(d)};
+let curves=record.curves.map(path=>path.map(p=>p.map(number)));
+let levels=[], slope=0, frame=0, cameraState;
+function svg(tag,attrs,text){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+ if(text)el.textContent=text;drawing.append(el);return el;
+}
+const angle=document.querySelector('#angle'), degrees=document.querySelector('#degrees'), count=document.querySelector('#count');
+const prev=document.querySelector('#prev'), next=document.querySelector('#next');
+let manual=false, heights=[], passed=null;
+let inspectCut, checkInsertion, automaticCut, insertionChoices=[], revealFoundCut=false;
+let rows=[], boundaries=[], locked=false, currentHeight;
+const lock=document.querySelector('#lock'), regular=document.querySelector('#regular-cut');
+const results=document.querySelector('.diagram-results'), fusion=document.querySelector('#fusion-view');
+const wordFullscreen=document.querySelector('#word-fullscreen');
+const findInsertion=document.querySelector('#find-insertion');
+const wordRow=word.parentElement, wordToggle=wordRow.querySelector('.word-toggle');
+let insertionEnabled=Boolean(config.insertionCuts?.[config.activeView]);
+let lockOnView=Boolean(config.views), diagramMode='morse';
+let lockedPanel;
+let exitWordFullscreen;
+let wordObserver;
+if(config.views){
+ const boxFullscreen=document.querySelector('#box-fullscreen');
+ boxFullscreen.hidden=false;
+ bindFullscreen(boxFullscreen,boxFullscreen.closest('section'));
+ lockedPanel=document.createElement('section');
+ lockedPanel.className='locked-cut';
+ lockedPanel.setAttribute('aria-label','Colored Morse words at the locked cut');
+ lockedPanel.hidden=true;
+ fusion.closest('label').hidden=true;
+ const toolbar=document.createElement('div');
+ toolbar.className='cut-toolbar';
+ const options=document.createElement('div');
+ options.className='segmented-options';
+ options.setAttribute('role','group');
+ options.setAttribute('aria-label','Diagram type');
+ for(const [mode,label] of [['morse','Colored Morse word'],['fusion','Fusion tree']]){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label;
+  button.setAttribute('aria-pressed',String(mode===diagramMode));
+  button.onclick=()=>{
+   if(mode===diagramMode)return;
+   diagramMode=mode;
+   for(const item of options.children)item.setAttribute('aria-pressed',String(item===button));
+   renderLockedDiagrams();
+  };
+  options.append(button);
+ }
+ toolbar.append(options,wordFullscreen);
+ lockedPanel.append(toolbar,results);
+ layout.append(lockedPanel);
+ exitWordFullscreen=bindFullscreen(wordFullscreen,lockedPanel);
+ wordObserver=new ResizeObserver(entries=>entries.forEach(({target})=>fitMorseWord(target)));
+ bindWordToggle(wordRow,'Morse word');
+ addCopyButton(document.querySelector('#word-heading').nextElementSibling,'colored Morse word',() => ({
+  rows, boundary:boundaries[0], cut:passed ?? undefined
+ }));
+
+ new ResizeObserver(()=>{
+  if(!document.querySelector('.le-expanded')){
+   parent.postMessage({type:'le-layout-height',height:Math.ceil(layout.getBoundingClientRect().height)},'*');
+  }
+ }).observe(layout);
+}else document.querySelector('label[for=regular-cut]').textContent='Regular cut';
+function addCopyButton(container,label,read){
+ container.classList.add('atlas-copy-source');
+ const button=document.createElement('button');
+ button.className='atlas-copy';
+ button.type='button';
+ button.textContent='Copy';
+ button.setAttribute('aria-haspopup','dialog');
+ button.setAttribute('aria-label','Copy '+label);
+ button.onclick=()=>{
+  const word=read();
+  if(word.boundary)parent.postMessage({type:'le-copy-word',label,word:{type:'morse',...word}},'*');
+ };
+ container.append(button);
+}
+function bindWordToggle(row,label){
+ const [content,toggle]=row.children;
+ toggle.setAttribute('aria-controls',content.id);
+ toggle.setAttribute('aria-label','Expand '+label);
+ toggle.onclick=()=>{
+  const expanded=row.classList.toggle('expanded');
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.setAttribute('aria-label',(expanded?'Collapse ':'Expand ')+label);
+  fitMorseWord(row);
+ };
+ wordObserver.observe(row);
+}
+function fitMorseWord(row=wordRow){
+ if(!config.views||row.hidden)return;
+ const [content,toggle]=row.children;
+ const expanded=row.classList.contains('expanded');
+ if(!expanded)toggle.hidden=content.scrollWidth<=row.clientWidth;
+ const right=content.getBoundingClientRect().right;
+ for(const letter of content.children){
+  if(letter.tagName==='BUTTON')letter.inert=!expanded&&letter.getBoundingClientRect().right>right;
+ }
+}
+function showLockedWords(){
+ const curve={longitude:'<mi>λ</mi>',left:'<msub><mi>ℒ</mi><mn>0</mn></msub>',
+  right:'<msub><mi>ℛ</mi><mn>0</mn></msub>'}[opts.fixed];
+ const cutWords=[
+  ['L',rows.slice(0,passed),boundaries[0]],
+  ['R',rows.slice(passed),boundaries[passed]],
+ ];
+ results.replaceChildren();
+ for(const [label,part,boundary] of cutWords){
+  const half=document.createElement('div'),heading=document.createElement('h4');
+  half.className='cut-half';
+  heading.innerHTML='<math><mi>'+label+'</mi><mo>(</mo>'+curve+'<mo>)</mo></math>';
+  const row=wordRow.cloneNode(false);
+  row.className='word-row';
+  const content=document.createElement('div');
+  content.className='word';
+  content.id='morse-word-'+label.toLowerCase();
+  content.append(colorBoxes(boundary));
+  for(const letter of part){
+   const item=document.createElement('span');
+   item.className='word-letter';
+   fillLetter(item,letter);
+   content.append(item);
+  }
+  const toggle=wordToggle.cloneNode(true);
+  toggle.hidden=true;
+  toggle.setAttribute('aria-expanded','false');
+  row.append(content,toggle);
+  const diagram=document.createElement('div');
+  diagram.className='cut-diagram';
+  half.append(heading,diagram,row);
+  const exportLabel=label+'('+{longitude:'λ',left:'ℒ₀',right:'ℛ₀'}[opts.fixed]+')';
+  addCopyButton(heading,exportLabel,() => {
+   const image=diagram.querySelector('svg');
+   return {rows:part,boundary,svg:image?new XMLSerializer().serializeToString(image):undefined};
+  });
+
+  results.append(half);
+  bindWordToggle(row,label==='L'?'left Morse word':'right Morse word');
+ }
+ renderLockedDiagrams();
+}
+function renderLockedDiagrams(){
+ const [left,right]=results.querySelectorAll('.cut-diagram');
+ for(const [diagram,part,boundary] of [
+  [left,rows.slice(0,passed),boundaries[0]],
+  [right,rows.slice(passed),boundaries[passed]],
+ ]){
+  diagram.replaceChildren();
+  JRMorseViews[diagramMode](part,diagram,boundary);
+ }
+}
+function showCutDiagrams() {
+ if(lockedPanel){
+  results.querySelectorAll('.word-row').forEach(row=>wordObserver.unobserve(row));
+  showLockedWords();
+  return;
+ }
+ wordRow.hidden=true;
+ document.querySelector("#word-heading").textContent=fusion.checked?"Fusion diagram":"Colored Morse diagrams";
+ results.replaceChildren();
+ results.classList.toggle('fusion-view',fusion.checked);
+ if(fusion.checked){
+  const legend=document.createElement('small');
+  legend.textContent='Read top to bottom. Each e is summed independently over the admissible colors at its crossing.';
+  results.append(legend);
+  JRMorseViews.fusion(rows,results,boundaries[0],passed);
+  return;
+ }
+ for (const [label,section] of [['Before cut',rows.slice(0,passed)],['After cut',rows.slice(passed)]]) {
+  const container=document.createElement('div'), h=document.createElement('h4');
+  h.textContent=label;container.append(h);results.append(container);
+  JRMorseViews.morse(section,container,boundaries[passed]);
+ }
+}
+function lockCut(state) {
+ locked=state;
+ lock.textContent=state?'Unlock cut':'Lock cut';
+ lock.setAttribute('aria-pressed',String(state));
+ wordRow.hidden=state&&!lockedPanel;results.hidden=!state;
+ if(config.views){
+  box.contentWindow.postMessage({type:'le-cut-lock',key:opts.fixed,locked:state},'*');
+  if(!state)exitWordFullscreen();
+  lockedPanel.hidden=!state;
+  wordFullscreen.hidden=!state;
+  findInsertion.disabled=state;
+ }
+ [slider,regular].forEach(el=>el.disabled=state);
+ [angle,document.querySelector('#auto')].forEach(el=>el.disabled=state||Boolean(automaticCut));
+ if(state){prev.disabled=next.disabled=true;showCutDiagrams();}
+ else{
+  document.querySelector("#word-heading").textContent="Colored Morse word";
+  if(automaticCut)show(passed);
+  else position(currentHeight);
+  refresh();
+ }
+}
+lock.onclick=()=>lockCut(!locked);
+fusion.onchange=()=>{
+ if(!locked && !lock.disabled)lockCut(true);
+ else if(locked)showCutDiagrams();
+};
+regular.onchange=()=>{
+ show(Number(regular.value));
+ if(config.views)revealSelectedLetter();
+};
+function revealSelectedLetter(){
+ if(word.children[passed]?.inert)wordToggle.click();
+}
+function position(h,index){
+ if(locked||!levels.length)return;
+ currentHeight=h;
+ const lo=-levels[0], hi=-levels[levels.length-1];
+ passed=index??heights.filter(x=>x<=h).length;
+ slider.value=automaticCut?1000*passed/rows.length:(h-lo)/(hi-lo)*1000;
+ count.value=passed+' / '+rows.length;
+ regular.value=String(passed);
+ lock.disabled=!Number.isFinite(h)||!rows.length||(!automaticCut&&siteCutLevels.some(v=>Math.abs(v-h)<1e-7));
+ prev.disabled=passed===0;next.disabled=passed===rows.length;
+ cut.setAttribute('d','M0 '+(-h)+' L640 '+(640*slope-h));
+ if(inspectCut)inspectCut(h);
+ const letters=[word.firstElementChild,...word.querySelectorAll('button')];
+ if(config.views){
+  const viable=automaticCut?insertionChoices[passed]:Boolean(checkInsertion?.(h));
+  letters[passed]?.classList.toggle('insertion-cut',viable);
+ }
+ letters.forEach((letter,i)=>letter?.setAttribute('aria-current',i===passed));
+}
+function show(n){position(-levels[n],n);}
+slider.oninput=()=>{
+ const fraction=+slider.value/1000;
+ if(automaticCut)show(Math.round(fraction*rows.length));
+ else position(-levels[0]+fraction*(levels[0]-levels[levels.length-1]));
+};
+prev.onclick=()=>show(passed-1);next.onclick=()=>show(passed+1);
+angle.oninput=()=>{manual=true;degrees.value=angle.value+'°';refresh();};
+document.querySelector('#auto').onclick=()=>{manual=false;refresh();};
+const cross=(u,v)=>u[0]*v[1]-u[1]*v[0], diff=(p,q)=>p.map((x,i)=>x-q[i]);
+const interp=(p,q,t)=>p.map((x,i)=>x+t*(q[i]-x));
+function colorBoxes(colors){
+ const stack=document.createElement('span');stack.className='colors';
+ const mixed=colors.some(v=>v!=='1');
+ for(let i=0;i<colors.length;){
+  let end=i+1;while(end<colors.length && colors[end]===colors[i])end++;
+  if(!mixed||colors[i]!=='1'){
+   const cell=document.createElement('span');cell.innerHTML=colors[i]+'<sub>'+(i+1)+'</sub>'+
+     (end-i>1?'<sup>'+(end-i)+'</sup>':'');stack.append(cell);
+  }i=end;
+ }
+ if(!colors.length)stack.textContent='∅';
+ return stack;
+}
+function letterSVG(kind,i){
+ const labels=(x,anchor)=>[i,i+1].map((v,k)=>
+   '<text x="'+x+'" y="'+(10+20*k)+'" text-anchor="'+anchor+'">'+v+'</text>').join('');
+ const labelWidth=7*String(i+1).length+2;
+ let path,ends,left=0,right=44;
+ if(kind==='∪'){path='M25 7 C9 7 9 27 25 27';ends=labels(27,'start');}
+ else if(kind==='∩'){path='M17 7 C33 7 33 27 17 27';ends=labels(15,'end');}
+ else{
+  path=kind==='over'?'M12 7L30 27 M12 27L19 19 M23 15L30 7':'M12 27L30 7 M12 7L19 15 M23 19L30 27';
+  ends=labels(10,'end')+labels(32,'start');
+  left=Math.min(left,10-labelWidth);
+  right=Math.max(right,32+labelWidth);
+ }
+ if(kind==='∪')right=Math.max(right,27+labelWidth);
+ if(kind==='∩')left=Math.min(left,15-labelWidth);
+ const width=right-left;
+ return '<svg class="letter" style="width:'+width+'px" viewBox="'+left+' 0 '+width+' 34" font-size="11"><path d="'+path+
+  '" fill="none" stroke="currentColor" stroke-width="1.4"/>'+ends+'</svg>';
+}
+// Clip an edge to the vertical prism over the physical gamma rectangle.
+function prismInterval(p,q,bounds){
+ let lo=0,hi=1;
+ for(let axis=0;axis<2;axis++){
+  const d=q[axis]-p[axis], [min,max]=bounds[axis];
+  if(Math.abs(d)<1e-12){
+   if(p[axis]<min||p[axis]>max)return null;
+  }else{
+   const a=(min-p[axis])/d,b=(max-p[axis])/d;
+   lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+  }
+ }
+ return lo<=hi?[lo,hi]:null;
+}
+
+function diskGeometry(){
+ const gamma=record.insertion_disk.map(p=>p.map(number));
+ const bounds=[0,1].map(i=>[Math.min(...gamma.map(p=>p[i])),Math.max(...gamma.map(p=>p[i]))]);
+ const z=gamma[0][2], physical=[], hits=[],segments=[];
+ const inside=p=>bounds.every(([lo,hi],i)=>p[i]>lo&&p[i]<hi);
+ const closure=curves[0];
+ for(let j=0;j<closure.length;j++){
+  const p=closure[j],q=closure[(j+1)%closure.length];
+  const interval=prismInterval(p,q,bounds);
+  if(interval)segments.push(interval.map(t=>interp(p,q,t)));
+  if((p[2]<z)!==(q[2]<z))physical.push({i:0,j,p:interp(p,q,(z-p[2])/(q[2]-p[2]))});
+ }
+ for(const x of [1,5])physical.push({i:-x,j:0,p:[x,1,z]});
+ for(const obj of physical.filter(({p})=>inside(p))){
+  const name=obj.i===-1?'0':obj.i===-5?'0′':'closure edge '+(obj.j+1);
+  hits.push({...obj,name});
+ }
+ return {z,bounds,hits,closure,segments};
+}
+let geometry=diskGeometry(), siteCutLevels=[];
+function drawPiercings(project){
+ const group=document.querySelector('#piercings');
+ group.replaceChildren();
+ for(const obj of geometry.hits){
+  const [x,y]=project(obj.p);
+  const marker=svg('circle',{cx:x,cy:y,r:5,fill:'white',stroke:'#6543a3','stroke-width':2});
+  const title=document.createElementNS(group.namespaceURI,'title');
+  title.textContent='Disk piercing on '+obj.name;
+  marker.append(title);group.append(marker);
+ }
+}
+function insertionChecker(project,H,active,siteLevels,sideView=false){
+ const {z,bounds,hits,closure,segments}=geometry;
+ const worldH=p=>H(project(p)),hz=worldH([0,0,1])-worldH([0,0,0]),eps=1e-8;
+ if(Math.abs(hz)<eps||hits.length<2)return null;
+ // Moving the disk to the sweep plane must preserve which side of the disk
+ // contains every vertex and every intersection with its vertical walls.
+ let low=-Infinity,high=Infinity;
+ for(const p of segments.flat()){
+  const side=p[2]-z;
+  if(Math.abs(side)<eps)return null;
+  const height=worldH(p);
+  if(side*hz>0)high=Math.min(high,height);
+  else low=Math.max(low,height);
+ }
+ if(low>=high)return null;
+ function accepts(h){
+  if(h<=low+eps||h>=high-eps||siteLevels.some(v=>Math.abs(v-h)<1e-7))return false;
+  const row=active(h),indices=hits.map(hit=>row.findIndex(({e})=>e.i===hit.i&&e.j===hit.j)).sort((a,b)=>a-b);
+  if(indices[0]<0||indices.some((v,i)=>v!==indices[0]+i))return false;
+  if(sideView)return true;
+  const atCut=([x,y])=>[x,y,(h-worldH([x,y,0]))/hz];
+  const screenX=(x,y)=>project(atCut([x,y]))[0],dx=screenX(1,1)-screenX(0,1);
+  if(Math.abs(dx)<eps)return false;
+  const shear=(screenX(0,2)-screenX(0,1))/dx;
+  const [[lo,hi],[bottom,top]]=bounds;
+  return row.every(({e})=>{
+   const slicePoint=()=>{
+    if(e.i<0)return atCut([-e.i,1]);
+    const a=closure[e.j],b=closure[(e.j+1)%closure.length];
+    return interp(a,b,(h-worldH(a))/(worldH(b)-worldH(a)));
+   };
+   const [x,y]=slicePoint();
+   if(y<bottom-eps||y>top+eps)return true;
+   const xx=x+shear*(y-1);
+   return Math.max(x,xx)<lo-eps||Math.min(x,xx)>hi+eps||
+    (Math.min(x,xx)>lo+eps&&Math.max(x,xx)<hi-eps&&y>bottom+eps&&y<top-eps);
+  });
+ }
+ function between(start,end){
+  const lower=Math.max(start,low),upper=Math.min(end,high);
+  if(lower>=upper)return null;
+  // Monotone vertices can divide the interval between two Morse letters.
+  // Try each regular subinterval within the swept disk's admissible range.
+  let previous=lower;
+  for(const height of siteLevels){
+   if(height<=lower)continue;
+   if(height>=upper)break;
+   const candidate=(previous+height)/2;
+   if(accepts(candidate))return candidate;
+   previous=height;
+  }
+  const candidate=(previous+upper)/2;
+  return accepts(candidate)?candidate:null;
+ }
+ return {accepts,between};
+}
+function makeDiskInspector(project,H,active,siteLevels){
+ const status=document.querySelector('#insertion');
+ const {z,bounds,hits,closure,segments}=geometry;
+ const worldH=p=>H(project(p)),hz=worldH([0,0,1])-worldH([0,0,0]);
+ return h=>{
+  drawing.querySelectorAll('.piercing-position').forEach(el=>el.remove());
+  const row=active(h), base=row.filter(({e})=>e.i<=0);
+  const matched=hits.map(hit=>row.findIndex(({e})=>e.i===hit.i&&e.j===hit.j));
+  const positions=matched.filter(i=>i>=0);
+  for(const i of positions){
+   const x=row[i].x,y=slope*x-h;
+   const label=svg('text',{x:x+4,y:y-5,fill:'#6543a3',stroke:'white','stroke-width':3,'paint-order':'stroke','font-weight':700,'font-size':13},String(i+1));
+   label.classList.add('piercing-position');
+  }
+  word.querySelector('.cut-colors')?.remove();
+  const cells=document.createElement('span');cells.className='cut-colors';
+  cells.title='Strands at the selected cut. Purple marks disk piercings.';
+  row.forEach(({e},i)=>{
+   const cell=document.createElement('span');
+   cell.innerHTML=(e.i<0?'a':'1')+'<sub>'+(i+1)+'</sub>';
+   if(positions.includes(i))cell.className='pierces';
+   cells.append(cell);
+  });
+  const anchor=passed?word.querySelectorAll('button')[passed-1]:word.firstElementChild;
+  anchor.after(cells);
+  const names=hits.map((hit,k)=>hit.name+' → '+(matched[k]<0?'off cut':matched[k]+1)).join(', ');
+  const prefix='Disk piercings at this word cut: '+(names||'none')+'. ';
+  const report=message=>{status.textContent=prefix+message;};
+  if(siteLevels.some(v=>Math.abs(v-h)<1e-7))return report('Move to a regular cut between events.');
+  if(Math.abs(hz)<1e-8)return report('Insertion unverified: the cut is vertical.');
+  const atCut=([x,y])=>[x,y,(h-worldH([x,y,0]))/hz];
+  // Move the horizontal disk vertically onto the selected plane. At each
+  // clipped segment endpoint (wall or vertex), the two heights must lie
+  // strictly on the same side. This preserves every transverse piercing.
+  const eps=1e-8;
+  for(const ends of segments)for(const p of ends){
+   const before=p[2]-z,after=p[2]-atCut(p)[2];
+   if(Math.abs(before)<eps||Math.abs(after)<eps||Math.sign(before)!==Math.sign(after))
+    return report('Insertion unverified: moving the disk to this cut encounters a strand at its boundary or a closure vertex.');
+  }
+  if(!positions.length||positions.length!==hits.length)return report('No complete insertion block at this cut.');
+  const indices=positions.map(i=>base.indexOf(row[i])).sort((a,b)=>a-b);
+  if(indices.some((v,i)=>v!==indices[0]+i))return report('Direct insertion fails: another tangle strand separates the disk piercings.');
+  // Normalize screen x on the cut plane to x + shear*(y-1).
+  // This is the horizontal straightening tested by certify_block_straightening.
+  const screenX=(x,y)=>project(atCut([x,y]))[0],dx=screenX(1,1)-screenX(0,1);
+  if(Math.abs(dx)<eps)return report('Insertion unverified: the projected disk is edge-on in the strand ordering.');
+  const shear=(screenX(0,2)-screenX(0,1))/dx;
+  for(const {e} of base){
+   let p;
+   if(e.i<0)p=atCut([-e.i,1]);
+   else{
+    const a=closure[e.j],b=closure[(e.j+1)%closure.length];
+    p=interp(a,b,(h-worldH(a))/(worldH(b)-worldH(a)));
+   }
+   const [x,y]=p, xx=x+shear*(y-1), [[lo,hi],[bottom,top]]=bounds;
+   if(y<bottom-eps||y>top+eps)continue;
+   const outer=Math.max(x,xx)<lo-eps||Math.min(x,xx)>hi+eps;
+   const inner=Math.min(x,xx)>lo+eps&&Math.max(x,xx)<hi-eps&&y>bottom+eps&&y<top-eps;
+   if(!inner&&!outer)return report('Insertion unverified: straightening the rectangle meets a strand.');
+  }
+  report('Direct insertion works on '+(indices.length===1?'position ':'positions ')+indices.map(i=>i+1).join(', ')+' of the word with γ omitted.');
+ };
+}
+function update({matrix:m,scale,zoom,frustum:f,productionCut}){
+ automaticCut=productionCut?config.insertionCuts?.[opts.fixed]:null;
+
+ // Use a common scale on both axes. Nearer points have greater camera z.
+ const unit=Math.min(640/(f[1]-f[0]),280/(f[3]-f[2]))*zoom;
+ function project(p){
+  const [x,y,z]=p.map((v,i)=>v*scale[i]);
+  const depth=m[2]*x+m[6]*y+m[10]*z+m[14];
+  return [320+unit*(m[0]*x+m[4]*y+m[8]*z+m[12]),140-unit*(m[1]*x+m[5]*y+m[9]*z+m[13]),automaticCut?-depth:depth];
+ }
+ if(record.inspectInsertion!==false)drawPiercings(project);
+ const edges=[],sites=[],events=[],dots=[[1,1,1],[5,1,1]].map(project);
+ const points=curves.map(path=>path.map(project));
+ points.forEach((path,i)=>path.forEach((p,j)=>{
+  const q=path[(j+1)%path.length],id=edges.length;
+  const connector=!config.views && opts.fixed!=='longitude' && j>=path.length-3;
+  edges.push({p,q,i,j,id,gaps:[],hits:[],ink:i?opts.colors.gamma:connector?opts.colors.connector:opts.colors[opts.fixed]});
+  sites.push(p);
+ }));
+ // Extend the two open puncture strands across the sweep, as in the relative
+ // tangle compiler. Their affine depth is needed at each under/over crossing.
+ const ys=sites.map(p=>p[1]), bottom=Math.max(280,...ys)+30, top=Math.min(0,...ys)-30;
+ for(const x of [1,5]){
+  const low=project([x,1,0]),high=project([x,1,1]),dy=high[1]-low[1];
+  if(Math.abs(dy)<1e-8){drawing.replaceChildren();throw Error('Rotate to separate the open puncture strands.');}
+  const at=y=>interp(low,high,(y-low[1])/dy);
+  edges.push({p:at(bottom),q:at(top),i:-x,j:0,id:edges.length,gaps:[],hits:[],ink:opts.colors.knot});
+ }
+ drawing.replaceChildren();word.replaceChildren();cut.removeAttribute('d');levels=[];
+ let ambiguous=false;
+ for(const e of edges)for(const g of edges.slice(0,e.id)){
+  const n=points[e.i]?.length, dist=Math.abs(e.j-g.j);
+  if(e.i===g.i && (dist===1||dist===n-1))continue;
+  const u=diff(e.q,e.p),v=diff(g.q,g.p),w=diff(g.p,e.p),det=cross(u,v);
+  if(Math.abs(det)<1e-12){
+   if(Math.abs(cross(w,u))<1e-9 && [0,1].every(k=>Math.max(Math.min(e.p[k],e.q[k]),Math.min(g.p[k],g.q[k]))<=Math.min(Math.max(e.p[k],e.q[k]),Math.max(g.p[k],g.q[k]))))ambiguous=true;
+   continue;
+  }
+  const t=cross(w,v)/det,s=cross(w,u)/det;
+  if(t<0||t>1||s<0||s>1)continue;
+  if(Math.min(t,1-t,s,1-s)<1e-11){ambiguous=true;continue;}
+  const p=interp(e.p,e.q,t),q=interp(g.p,g.q,s),under=p[2]<q[2]?e:g;
+  if(Math.abs(p[2]-q[2])<1e-12)ambiguous=true;
+  e.hits.push(t);g.hits.push(s);under.gaps.push(under===e?t:s);
+  events.push({p,edges:[e,g],over:under===e?g:e});sites.push(p);
+ }
+ for(const e of edges){
+  const length=Math.hypot(e.q[0]-e.p[0],e.q[1]-e.p[1]);let start=0;
+  function stroke(lo,hi){const a=interp(e.p,e.q,lo),b=interp(e.p,e.q,hi);
+   svg('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:e.ink,'stroke-width':2.5,'stroke-linecap':'round'});}
+  for(const t of e.gaps.sort((a,b)=>a-b)){
+   const r=Math.min(4/length,...[0,1,...e.hits.filter(s=>s!==t)].map(s=>.32*Math.abs(t-s)));
+   stroke(start,t-r);start=t+r;
+  }stroke(start,1);
+ }
+ dots.forEach((p,i)=>{svg('circle',{cx:p[0],cy:p[1],r:3.8,fill:'white',stroke:'#222'});
+  svg('text',{x:p[0]+6,y:p[1]-6,'font-size':14},i?'0′':'0');});
+ if(automaticCut){showProductionCut(project,edges);return;}
+ angle.disabled=document.querySelector('#auto').disabled=false;
+ // Pick a regular, almost horizontal sweep of exactly these projected sites.
+ let H,sorted;
+ for(const tilt of manual?[Math.tan(Number(angle.value)*Math.PI/180)]:[0,.001,.003,.013,.073,.173,.37]){
+  H=p=>-p[1]+tilt*p[0];sorted=sites.map(H).sort((a,b)=>a-b);
+  if(sorted.every((v,i)=>!i||v-sorted[i-1]>1e-10)){slope=tilt;break;}
+  H=null;
+ }
+ if(!H&&!ambiguous)throw Error('Two projected events share a sweep level. Adjust the sweep angle or choose Auto.');
+ if(!H||ambiguous)throw Error('This view has coincident projected events. Rotate slightly.');
+ degrees.value=(manual?'':'Auto ')+(Math.atan(slope)*180/Math.PI).toFixed(1)+'°';
+ if(!manual)angle.value=Math.atan(slope)*180/Math.PI;
+ // The relative puncture strands continue through every sweep level.
+ for(const e of edges.filter(e=>e.i<0)){
+  const p=e.p,q=e.q,d=H(q)-H(p);
+  if(Math.abs(d)<1e-8)throw Error('Sweep parallel to a puncture strand. Adjust the angle.');
+  e.p=interp(p,q,(sorted[0]-5-H(p))/d);
+  e.q=interp(p,q,(sorted[sorted.length-1]+5-H(p))/d);
+ }
+ points.forEach((path,i)=>path.forEach((p,j)=>{
+  const prev=path[(j+path.length-1)%path.length],next=path[(j+1)%path.length];
+  if((H(prev)>H(p))===(H(next)>H(p)))events.push({p,kind:H(prev)>H(p)?'∪':'∩',i,j});
+ }));
+ events.sort((a,b)=>H(a.p)-H(b.p));
+ const active=h=>edges.filter(e=>(H(e.p)<h)!==(H(e.q)<h)).map(e=>({
+  e,x:interp(e.p,e.q,(h-H(e.p))/(H(e.q)-H(e.p)))[0]})).sort((a,b)=>a.x-b.x);
+ const cuts=[sorted[0]-3],tokens=[];
+ for(const event of events){
+  const h=H(event.p),k=sorted.indexOf(h);
+  const before=active(k?(sorted[k-1]+h)/2:h-3),afterH=k+1<sorted.length?(sorted[k+1]+h)/2:h+3;
+  if(event.edges){
+   const idx=event.edges.map(e=>before.findIndex(a=>a.e===e)).sort((a,b)=>a-b);
+   if(idx[0]<0||idx[1]!==idx[0]+1)throw Error('Unresolved crossing. Rotate slightly.');
+   tokens.push([before[idx[0]].e===event.over?'over':'under',idx[0]]);
+  }else{
+   const row=event.kind==='∪'?active(afterH):before, n=points[event.i].length;
+   const pos=row.findIndex(({e})=>e.i===event.i && (e.j===event.j||e.j===(event.j+n-1)%n));
+   if(pos<0)throw Error('Unresolved turn. Rotate slightly.');
+   tokens.push([event.kind,pos]);
+  }cuts.push(afterH);
+ }
+ siteCutLevels=sites.map(H);
+ inspectCut=record.inspectInsertion===false?null:makeDiskInspector(project,H,active,siteCutLevels);
+ heights=events.map(event=>H(event.p));
+ const checker=config.views?insertionChecker(project,H,active,sorted):null;
+ checkInsertion=checker?.accepts;
+ cuts.forEach((h,i)=>{
+  const candidate=checker?.between(heights[i-1]??h,heights[i]??h);
+  if(candidate!=null)cuts[i]=candidate;
+ });
+ levels=cuts.map(h=>-h);
+ buildWord(tokens, i=>active(cuts[i+1]).map(({e})=>e.i<0?'a':'1'));
+ setCutOptions();
+ if(!inspectCut)document.querySelector('#insertion').textContent='';
+ show(Math.min(passed ?? Math.floor(heights.length/2),heights.length));
+ fitMorseWord();
+}
+function setCutOptions(){
+ regular.replaceChildren(...levels.map((_,i)=>{
+  if(config.views)return new Option(String(i),i);
+  const label=i===0?'Before first letter':i===heights.length?'After last letter':'After letter '+i;
+  return new Option(label,i);
+ }));
+ regular.disabled=slider.disabled=false;
+}
+function buildWord(tokens, sample){
+ const colors=['a','a'];rows=[];boundaries=[colors.slice()];
+ word.append(colorBoxes(colors));
+ tokens.forEach(([kind,pos],i)=>{
+  const before=colors.slice();
+  if(kind==='∪')colors.splice(pos,0,'1','1');
+  else if(kind==='∩'){
+   if(colors[pos]!=='1'||colors[pos+1]!=='1')throw Error('Unresolved cap. Rotate slightly.');
+   colors.splice(pos,2);
+  }else [colors[pos],colors[pos+1]]=[colors[pos+1],colors[pos]];
+  if(sample&&colors.join()!==sample(i).join())throw Error('Unresolved strand order. Rotate slightly.');
+  const row={before,after:colors.slice(),kind:kind==='∪'?'cup':kind==='∩'?'cap':'crossing',
+             position:pos,sign:kind==='over'?1:-1};
+  rows.push(row);boundaries.push(row.after);
+  const button=document.createElement('button');
+  button.title='Letter '+(i+1)+' at positions '+(pos+1)+' and '+(pos+2);
+  fillLetter(button,row);
+  button.onclick=()=>show(i+1);word.append(button,' ');
+ });
+}
+function fillLetter(element,{kind,sign,position,after}){
+ const symbol=kind==='cup'?'∪':kind==='cap'?'∩':sign===1?'over':'under';
+ element.innerHTML=letterSVG(symbol,position+1);
+ element.append(colorBoxes(after));
+}
+function showProductionCut(project,edges){
+ const {index,heights:cutHeights,instructions}=automaticCut;
+ const selected=revealFoundCut?index:Math.min(passed??index,instructions.length);
+ const H=p=>-p[1];
+ const active=h=>edges.filter(({p,q})=>(H(p)<h)!==(H(q)<h)).map(e=>({
+  e,x:interp(e.p,e.q,(h-H(e.p))/(H(e.q)-H(e.p)))[0]})).sort((a,b)=>a.x-b.x);
+ const checker=insertionChecker(project,H,active,[],true);
+ slope=0;
+ inspectCut=null;
+ levels=cutHeights.map(h=>project([0,0,h])[1]);
+ insertionChoices=levels.map((level,i)=>i===index||Boolean(checker?.accepts(-level)));
+ const tokens=instructions.map(([kind,position,sign])=>kind==='cup'?['∪',position]:
+   kind==='cap'?['∩',position]:[sign===1?'over':'under',position-1]);
+ buildWord(tokens,null);
+ setCutOptions();
+ [angle,document.querySelector('#auto')].forEach(el=>el.disabled=true);
+ degrees.value='Side view';
+ document.querySelector('#insertion').textContent='';
+ show(selected);
+ fitMorseWord();
+ if(revealFoundCut)revealSelectedLetter();
+ revealFoundCut=false;
+}
+const box=document.getElementById('box');
+window.addEventListener('message',e=>{
+ if(e.source!==box.contentWindow||e.data?.type!=='slide-camera')return;
+ if(config.views&&e.data.curve!==opts.fixed)return;
+ if(cameraState?.productionCut&&!e.data.productionCut){
+  insertionEnabled=false;
+  findInsertion.setAttribute('aria-pressed','false');
+ }
+ cameraState=e.data;refresh();
+});
+function refresh(){
+ if(!cameraState||frame||locked)return;
+ frame=requestAnimationFrame(()=>{frame=0;if(locked||(config.views&&cameraState.curve!==opts.fixed))return;try{
+  if(lockOnView&&insertionEnabled&&config.insertionCuts?.[opts.fixed]&&!cameraState.productionCut)return;
+  update(cameraState);
+  if(lockOnView&&!lock.disabled){
+   lockOnView=false;
+   lockCut(true);
+  }
+ }catch(err){
+ levels=[];inspectCut=null;checkInsertion=null;document.querySelector('#insertion').textContent='';word.textContent=err.message;cut.removeAttribute('d');slider.disabled=prev.disabled=next.disabled=regular.disabled=lock.disabled=true;count.value='';
+ fitMorseWord();
+ }});
+}
+</script><template id="scene">SCENE_HTML</template><script>
+if(config.views) {
+ const tabs=document.querySelector('.view-tabs');
+ const title=document.querySelector('section h3');
+ const labels={longitude:'λ',left:'ℒ<sub>0</sub>',right:'ℛ<sub>0</sub>'};
+ const available=config.insertionCuts??{};
+ function selectView(key){
+  record=config.views[key];opts=record.options;
+  curves=record.curves.map(path=>path.map(p=>p.map(number)));
+  geometry=diskGeometry();
+  title.innerHTML='<span style="font-family:Georgia,serif">'+labels[key]+'</span> in Lê’s box';
+  for(const option of tabs.children)option.setAttribute('aria-pressed',String(option.dataset.view===key));
+  findInsertion.hidden=!available[key];
+  findInsertion.setAttribute('aria-pressed',String(insertionEnabled&&Boolean(available[key])));
+ }
+ function requestView(){
+  const key=opts.fixed,tangent=available[key]?.tangent;
+  const message=insertionEnabled&&available[key]?
+   {type:'le-insertion-view',key,tangent}:{type:'le-curve',key};
+  box.contentWindow.postMessage(message,'*');
+ }
+ for(const [key,label] of Object.entries(labels)){
+  const button=document.createElement('button');
+  button.dataset.view=key;
+  button.innerHTML=label;
+  button.setAttribute('aria-pressed',String(key===config.activeView));
+  button.onclick=()=>{
+   if(record===config.views[key])return;
+   lockOnView=locked||lockOnView;
+   if(locked)lockCut(false);
+   passed=null;
+   selectView(key);
+   requestView();
+  };
+  tabs.append(button);
+ }
+ selectView(config.activeView);
+ findInsertion.onclick=()=>{
+  if(!available[opts.fixed]||locked)return;
+  insertionEnabled=!insertionEnabled;
+  revealFoundCut=insertionEnabled;
+  findInsertion.setAttribute('aria-pressed',String(insertionEnabled));
+  requestView();
+ };
+ tabs.hidden=false;
+ box.onload=requestView;
+}else box.onload=()=>box.contentWindow.postMessage('request-slide-camera','*');
+box.srcdoc=document.querySelector('#scene').content.textContent;
+</script></html>

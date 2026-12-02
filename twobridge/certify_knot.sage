@@ -100,7 +100,8 @@ def publish_u_matrix(store,task,geo,value,framing,dependencies):
 def build(geo,store,manifest,backend='merged',checkpoint_every=5,reuse_workers=False):
     from le_geometry import peripheral,as_curve
     from slide_geometry import slide
-    from k811_longitude_first_jet import basis,product_jet
+    from basis_geometry import basis
+    from bracket_first_jet import product_jet
     from u_laurent_engine import compile_diagram,to_legacy,decode
     if backend=='v2':
         from u_laurent_engine import evaluate,VERSION as ENGINE

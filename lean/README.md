@@ -1,13 +1,13 @@
 # Lean formalisation
 
-Active U/V implementation-matching roadmap: [FORMALIZATION_PLAN.md](../FORMALIZATION_PLAN.md)
+Active U/V implementation-matching roadmap: [FORMALIZATION_PLAN.md](../docs/plans/FORMALIZATION_PLAN.md)
 (2026-10-20). Existing proof descriptions below are an inventory, not evidence
 that the symbolic relative-skein U/V pipeline is already formalized.
 
 ## Riley algebra and repaired plan (2026-10-08)
 
 `JonesRec/Character.lean` is the entry point for the algebraic development in
-[`../PLAN.md`](../PLAN.md). It contains the Schubert-word evaluator, the
+[`../docs/plans/PLAN.md`](../docs/plans/PLAN.md). It contains the Schubert-word evaluator, the
 Laurent eigenvalue family, the general symmetry theorem, actual SL2
 representations from roots, and a matrix-coordinate representation ideal.
 General theorems prove the degree and unit leading coefficient for every
@@ -59,7 +59,7 @@ After the usual Lake/mathlib setup, run `python3 gen/check_character.py --memory
 from this directory to compile the development and local dependencies in
 order. It runs one Lean process at a time, bounds resources, and records
 source hashes and logs under `.lake/character-check*`. Generator and
-regression-test commands are in `../PLAN.md`.
+regression-test commands are in `../docs/plans/PLAN.md`.
 
 ## Existing Jones and recoupling development
 
@@ -389,8 +389,7 @@ All of them depend on nothing beyond Lean's three standard axioms; each file pri
     table is the direct one — no hypothesis left. `sixj_inverse_generic`: the identity `Uᵀ D U G = 1` that
     `SigmaPower.sigma_pow` takes as input, for `U = sixjRec`, from the explicit formulas alone.
   * `Check.lean` — the `#eval`s, deliberately outside the library build so that `lake build` is proofs only: runs
-    all of the above over `ZMod 65537` at `A = 2376`, and `skein/test_lean_engine.py` (the `lean` layer of
-    `tests/run.py`) compares every printed value with the Python engine at the same point.
+    all of the above over `ZMod 65537` at `A = 2376`, and `skein/test_lean_engine.py` compares every printed value with the Python engine at the same point.
 
 ### What `Engine/` assumes, and what it proves
 

@@ -38,13 +38,14 @@ def runtime_design(design):
     return result
 
 
-def prepared_design(name,geometry,*,enhance=True,construction="default"):
+def prepared_design(name,geometry,*,enhance=True,construction="default",projection="first"):
     """Validate source geometry before lowering either input route to runtime syntax."""
     if construction=="section24":
         from production_geometry import ProductionGeometry
         from section24 import prepare as prepare_section24
         shared=ProductionGeometry.construct(*geometry["presentation"])
-        design=prepare_section24(shared)
+        if projection not in ("first","shortest"):raise ValueError("Unknown projection selection")
+        design=prepare_section24(shared,shortest=projection=="shortest")
         return design,{"knot":name,"geometry":geometry,"origin":{"kind":"section24",
                     "projection_search":design["projection_search"]}},shared.witness()
     if construction!="default": raise ValueError("Unknown peripheral construction")
@@ -89,18 +90,18 @@ def publish_design(path,design,presentation,witness):
 
 def prepare(name,geometry,path):
     """Publish a validated, runtime-ready presentation."""
-    design,presentation,witness=prepared_design(name,geometry)
+    design,presentation,witness=prepared_design(name,geometry,construction="section24")
     publish_design(path,design,presentation,witness)
     return design
 
 
-def construct(name,directory,geometry,workers=2,through='V',uv_backend='resident',construction='default'):
+def construct(name,directory,geometry,workers=2,through='V',uv_backend='resident',construction='section24',projection='first'):
     directory=Path(directory).resolve();directory.mkdir(parents=True,exist_ok=True)
     if workers<1:raise ValueError('workers must be positive')
     if uv_backend not in ('resident','central'):raise ValueError('unknown fusion evaluator')
-    design,presentation,witness=prepared_design(name,geometry,construction=construction)
+    design,presentation,witness=prepared_design(name,geometry,construction=construction,projection=projection)
     from symbolic_fusion_runtime.resources import source_pin
-    sources=source_pin(RUNTIME/'optimized.py',[RUNTIME,ROOT/'twobridge',ROOT/'deployment/aws_sage'],[])
+    sources=source_pin(RUNTIME/'optimized.py',[RUNTIME,ROOT/'twobridge'],[])
     # Corrected inputs/code must not overwrite or restore a previous run's
     # immutable artifacts. Identical calls retain the same resumable namespace.
     identity=digest({'design':design,'sources':sources,'workers':workers,'backend':uv_backend})

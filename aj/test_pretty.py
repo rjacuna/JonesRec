@@ -4,7 +4,7 @@ styles, in Garoufalidis' Q and in the stored x, gauge-normalised, and at q = 1 (
 whole over Z[M, L] when Sage is there).
 
     sage -python aj/test_pretty.py                   # everything (the largest operators take a few minutes)
-    sage -python aj/test_pretty.py --max-terms 5000  # the operators up to 5000 q-monomials (tests/run.py's unit layer)
+    sage -python aj/test_pretty.py --max-terms 5000  # the operators up to 5000 q-monomials
     python3 aj/test_pretty.py                        # without Sage: the pure-Python paths only
 """
 import sys, os, glob, json, time, argparse, random

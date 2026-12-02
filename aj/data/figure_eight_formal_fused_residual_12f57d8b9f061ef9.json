@@ -1,0 +1,89 @@
+{
+  "design": {
+    "coefficient_field": "Q(t,M)",
+    "longitude_matrix_input": false,
+    "numerical_probes": false,
+    "operator_revision": {
+      "created": 1789989156.379622,
+      "deg": 8,
+      "id": 336,
+      "info": {
+        "cells": 28,
+        "certificates": {
+          "annihilates_windows": 77
+        },
+        "info": {
+          "band": [
+            -38,
+            38
+          ],
+          "band_predicted": true,
+          "denominator_cleared": false,
+          "points_per_prime": 85,
+          "primes": [
+            2130706433,
+            2113929217
+          ],
+          "ref": [
+            1,
+            0
+          ],
+          "ref_mode": "measured",
+          "terms": 64
+        },
+        "n_values": 80,
+        "orientation": "plain"
+      },
+      "ord": 3,
+      "source": "qholo",
+      "terms": 64,
+      "valid": 1
+    },
+    "operator_sha256": "d4008cf606c4702c766c9d6fcbae8ef5a5222b42bdc1a301972d173ffee65946",
+    "output_coordinates": [
+      "x",
+      "xprime",
+      "y"
+    ],
+    "schema": "4_1-formal-fused-residual-v1",
+    "sources": {
+      "figure_eight_formal_residual.py": "9a81800d46dbbdf8329d6c4e61757f595eafe9b6f42acd0009fe7d1cfa34291f",
+      "graph_bracket.py": "d5bcca62bcaedd06bacc07b036dbbe4061eb8a1acf322322ee11f1d71ac9fc35",
+      "recoupling.py": "b64a07a3c2d327e92924fdbd633f882dd54b63ab210c288082d2546a5abf0c8b",
+      "relative_fusion.py": "c4aaf912c80f23de600d456417271801ae60245c533a83857a5e31ff3db748da"
+    }
+  },
+  "generic_identity_over_Q_t_M": true,
+  "jones_minimality_claimed": false,
+  "kernel_dependencies": {
+    "U:0": "5497049dd8d2d55c200af8419687b72f411ef8c8e81e4b89844ae42dd41387f8",
+    "U:1": "bbb68984c7cf9d35af6618867d1c83740224a21004d1e94de30157982363de58",
+    "U:2": "fe32178dc1183580bc013d06702babc7dc9fb51b892f47caba84e3780c55b570",
+    "V:0": "c2c50f8ffe112bd099986381aa30efa65d3b395465ac204164866040f7b820e2",
+    "V:1": "9a86d6008ca1b13793c484b121156393d362d8f98ad76e9c4278aff45279881b",
+    "V:2": "78c7eab95ddc0bcfb24a7c45b6ae0ca87abbb224fdabeeb7a1167dee712e6688"
+  },
+  "lean_certified": false,
+  "longitude_matrix_constructed": false,
+  "method": "6j fusion-channel kernels, shared relative TL frontier, exact skew Horner and slide reduction",
+  "residual": [
+    "0",
+    "0",
+    "0"
+  ],
+  "slide_dependencies": {
+    "left:0": "4fbfad42015e96f97361969bcd06e2ef2c047c624ad8bbbe57ff01ea0cd81813",
+    "left:1": "c1a5c553c311d67d591b8266248cccd138b14cc75369789ca46ff0525e19eeb1",
+    "left:2": "c93168f0dbf3717b5cd7071639c5725ea66de19fab74918d05b92cbe3e531ec0",
+    "left:3": "264a0781c981321583d5080eba57b7ce004b94cb1016ccf311b35bffcfaf10f9",
+    "right:0": "edfb88fe3717758995d62908b5681791ae2d45eb0493957d54730e0a7026b390",
+    "right:1": "62fcabd3df24e7d0b80efecbc01083c9a8c7e187bb181d77edc56b555f7e7cc0",
+    "right:2": "68c3b2512264fca9f511146d2fac59e3a135484f5e698085f779224de6a23931",
+    "right:3": "c8a96e61d2c5800cc58493fd1985a2d916291b301598cb9118b8feaff8f5a9e6"
+  },
+  "surface_framing_exponents": {
+    "U": -2,
+    "V": -1
+  },
+  "zero": true
+}

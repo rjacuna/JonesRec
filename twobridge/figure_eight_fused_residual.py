@@ -17,7 +17,8 @@ from skein_store import Store,digest
 from figure_eight_pipeline import RUN as SLIDE_RUN, immutable_export
 from trefoil_pipeline import ROOT, DEFAULT_DB
 from le_geometry import peripheral,as_curve
-from k811_longitude_first_jet import basis,product_jet
+from basis_geometry import basis
+from bracket_first_jet import product_jet
 
 
 def diagram_record(curves):

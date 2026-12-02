@@ -1,4 +1,5 @@
 """Run with sage -python -m unittest discover -s tests -p test_sequence_guess.py."""
+import gzip
 import json
 import sqlite3
 import tempfile
@@ -8,7 +9,7 @@ from unittest.mock import patch
 
 from jonesrec import Knot, E, Q, q
 from jonesrec.api import Sequence
-from jonesrec._backend import MissingDataError, root
+from jonesrec._backend import MissingDataError
 
 
 class SequenceGuess(unittest.TestCase):
@@ -53,11 +54,10 @@ class SequenceGuess(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             database = Path(directory)/'values.sqlite'
             operators = Path(directory)/'operators.sqlite'
-            with sqlite3.connect(root()/'out/jonesrec.sqlite') as source, sqlite3.connect(database) as dest:
-                for table in ('honest','knot_meta'):
-                    schema=source.execute('SELECT sql FROM sqlite_master WHERE name=?',(table,)).fetchone()[0]
+            fixture = Path(__file__).parent/'fixtures/figure_eight_guess.json.gz'
+            with gzip.open(fixture,'rt') as source, sqlite3.connect(database) as dest:
+                for table,schema,rows in json.load(source):
                     dest.execute(schema)
-                    rows=source.execute('SELECT * FROM '+table+' WHERE knot=?',('4_1',)).fetchall()
                     dest.executemany('INSERT INTO '+table+' VALUES ('+','.join('?' for _ in rows[0])+')',rows)
             K = Knot('4_1', database=database, operator_db=operators)
             J, C = K.J(), K.C()

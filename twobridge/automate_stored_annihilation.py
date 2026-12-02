@@ -98,7 +98,7 @@ def _run(knot,presentation=None,braid=None,manifest=None,witness=None,max_states
                     candidate=reconstruct(cohort,store)
                     if candidate is not None:
                         # Candidate binding is separate from verified mathematical output.
-                        candidate_path=immutable_export('automatic_orbit_witness',candidate)
+                        candidate_path=immutable_export('orbit_CRT_exact_left_multiple',candidate)
                         result=certify_pinned(candidate_path)
                         store.put(task,'checked_result',digest(candidate),result)
                         return result

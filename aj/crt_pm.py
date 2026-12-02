@@ -1,6 +1,6 @@
 """Chinese-remainder several pmbasis.py outputs (the same operator mod different primes) into an integer operator.
 Each JSON has 'p' and 'terms' [[b,j,e,c]].  The supports must agree; the operators are normalised by the coefficient
-of a reference term, CRT'd, rationally reconstructed, and denominators/content cleared.  Output in rec_a.py's format.
+of a reference term, CRT'd, rationally reconstructed, and denominators/content cleared.  Output uses sparse [shift degree, multiplier degree, q exponent, coefficient] rows.
 
     sage -python crt_pm.py OUT.json IN1.json IN2.json ...
 """

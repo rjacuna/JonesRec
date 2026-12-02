@@ -16,7 +16,8 @@ from prepare_packed import capacity
 from skein_store import Store,digest
 from le_geometry import peripheral,as_curve,knot,project_pd
 from slide_geometry import slide
-from k811_longitude_first_jet import basis,product_jet
+from basis_geometry import basis
+from bracket_first_jet import product_jet
 from quantum_longitude import K,t,x,Y,SlideReducer
 from trefoil_pipeline import ROOT,encode_matrix
 from annihilation_inputs import stored_operator

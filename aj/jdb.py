@@ -43,8 +43,9 @@ CREATE TRIGGER IF NOT EXISTS meta_ao_u BEFORE UPDATE ON knot_meta BEGIN SELECT R
 CREATE TRIGGER IF NOT EXISTS meta_ao_d BEFORE DELETE ON knot_meta BEGIN SELECT RAISE(ABORT, 'append-only'); END;
 """
 # The solver's kernel store lives here too: every point a rec_C or Ahat extraction solves, keyed by its content, so an
-# interrupted reconstruction resumes instead of re-solving.  The DDL is the solver's own (qhsolve.KERNEL_SCHEMA).
-from qhsolve import KERNEL_SCHEMA, SQLiteKernelStore
+# interrupted reconstruction resumes instead of re-solving.  The DDL is the solver's own (Hologuess KERNEL_SCHEMA).
+from hologuess import SQLiteKernelStore
+from hologuess._qhsolve import KERNEL_SCHEMA
 SCHEMA += KERNEL_SCHEMA
 
 
@@ -102,17 +103,38 @@ class JDB:
             if n not in rows: break
             out.append(parse_poly(rows[n]))
         return out
-    def put_honest(self, knot, n, poly, **attrs):
+    def has_honest_prefix(self, knot, length):
         with self._con() as con:
-            con.execute("INSERT OR IGNORE INTO honest (knot, n, value, terms, source, created) VALUES (?,?,?,?,?,?)",
-                        (knot, int(n), fmt_poly(poly), len(poly), str(attrs.get('source', '')), time.time()))
+            return con.execute("SELECT count(*) FROM honest WHERE knot=? AND n BETWEEN 1 AND ?",
+                               (knot, int(length))).fetchone()[0] == length
+
+    def put_honest(self, knot, n, poly, **attrs):
+        value = fmt_poly(poly)
+        with self._con() as con:
+            con.execute("BEGIN IMMEDIATE")
+            row = con.execute("SELECT value FROM honest WHERE knot=? AND n=?", (knot, int(n))).fetchone()
+            if row is not None:
+                if parse_poly(row['value']) != poly:
+                    raise ValueError(f"Conflicting Jones value for {knot} at color {n}")
+                return
+            con.execute("INSERT INTO honest (knot, n, value, terms, source, created) VALUES (?,?,?,?,?,?)",
+                        (knot, int(n), value, len(poly), str(attrs.get('source', '')), time.time()))
 
     # ---- engine values at points, as immutable (point, colour range) blocks
     def points(self, knot, p, apts=None):
         """(points (K,), values (colours, K) int64 with -1 where a point has not been computed that far)."""
+        query = "SELECT apt, nlo, nhi, data FROM jblocks WHERE knot=? AND prime=?"
+        args = (knot, int(p))
         with self._con() as con:
-            rows = list(con.execute("SELECT apt, nlo, nhi, data FROM jblocks WHERE knot=? AND prime=? ORDER BY apt, nlo",
-                                    (knot, int(p))))
+            if apts is None:
+                rows = list(con.execute(query + " ORDER BY apt, nlo", args))
+            else:
+                requested = sorted(set(map(int, apts)))
+                rows = []
+                for start in range(0, len(requested), 500):
+                    batch = requested[start:start + 500]
+                    marks = ','.join('?' for _ in batch)
+                    rows.extend(con.execute(query + f" AND apt IN ({marks}) ORDER BY apt, nlo", (*args, *batch)))
         if not rows: return None, None
         per = {}
         for r in rows: per.setdefault(r['apt'], []).append((r['nlo'], r['nhi'], r['data']))
@@ -124,56 +146,50 @@ class JDB:
             for nlo, nhi, blob in per[a]: J[nlo:nhi, i] = np.frombuffer(blob, dtype=np.int64)
         return np.array(keep, dtype=np.int64), J
 
-    def put_points(self, knot, p, a, J, **attrs):
-        """Store whatever of J is new: per point, the contiguous colours beyond what that point already holds."""
-        a = np.asarray(a, dtype=np.int64); J = np.asarray(J, dtype=np.int64); n = 0
+    def _write_point_blocks(self, knot, p, apts, nlo, arr, backend, prefix_only):
+        arr = np.asarray(arr, dtype=np.int64)
+        apts = np.asarray(apts, dtype=np.int64)
+        if arr.ndim != 2 or apts.ndim != 1 or arr.shape[1] != len(apts):
+            raise ValueError("Point block needs one column per evaluation point")
+        start = int(nlo)
+        if start < 0:
+            raise ValueError("Negative point-block start")
+        writes = 0
         with self._con() as con:
-            # One transaction: read what each point holds and insert the extension inside it.  Reading `have` outside
-            # would let two writers both see the same top, and the second block -- possibly the longer one -- would be
-            # dropped by INSERT OR IGNORE on the (apt, nlo) key, silently losing the colours it alone had.
             con.execute("BEGIN IMMEDIATE")
-            # The CONTIGUOUS top, not MAX(nhi).  `points` fills gaps with the -1 sentinel and readers stop at the
-            # first one, so a point holding [0,10) and [20,30) holds ten colours, not thirty.  Taking MAX here meant
-            # that after one lost checkpoint the parent's own write was computed against 30, so it either wrote
-            # nothing or wrote another block above the gap -- stranding the colours it had just computed, while
-            # points_status went on reporting the higher figure.
-            chain = {}
-            for r in con.execute("SELECT apt, nlo, nhi FROM jblocks WHERE knot=? AND prime=? ORDER BY apt, nlo",
-                                 (knot, int(p))):
-                t = chain.get(r['apt'], 0)
-                if r['nlo'] <= t: chain[r['apt']] = max(t, r['nhi'])
-            have = chain
-            now = time.time(); rows = []
-            for i, pt in enumerate(a):
-                col = J[:, i]; valid = int(np.argmax(col < 0)) if bool((col < 0).any()) else int(col.shape[0])
-                lo = int(have.get(int(pt), 0))
-                if valid > lo:
-                    rows.append((knot, int(p), int(pt), lo, valid, col[lo:valid].tobytes(), str(attrs.get('backend', '')), now))
-            if rows:
-                con.executemany("INSERT OR IGNORE INTO jblocks (knot, prime, apt, nlo, nhi, data, backend, created)"
-                                " VALUES (?,?,?,?,?,?,?,?)", rows)
-            n = len(rows)
-        return n
+            for apt, column in zip(apts, arr.T):
+                if prefix_only:
+                    missing = np.flatnonzero(column < 0)
+                    if len(missing):
+                        column = column[:missing[0]]
+                if not len(column):
+                    continue
+                end = start + len(column)
+                covered = np.zeros(len(column), dtype=bool)
+                for row in con.execute(
+                    "SELECT nlo, nhi, data FROM jblocks WHERE knot=? AND prime=? AND apt=? AND nlo<? AND nhi>? ORDER BY nlo",
+                    (knot, int(p), int(apt), end, start),
+                ):
+                    lo, hi = max(start, row['nlo']), min(end, row['nhi'])
+                    stored = np.frombuffer(row['data'], dtype=np.int64)
+                    if not np.array_equal(stored[lo-row['nlo']:hi-row['nlo']], column[lo-start:hi-start]):
+                        raise ValueError(f"Conflicting Jones point block for {knot}, prime {p}, point {apt}, indices [{lo}, {hi})")
+                    covered[lo-start:hi-start] = True
+                gaps = np.flatnonzero(np.diff(np.r_[True, covered, True]))
+                for lo, hi in zip(gaps[::2], gaps[1::2]):
+                    con.execute("INSERT INTO jblocks (knot, prime, apt, nlo, nhi, data, backend, created) VALUES (?,?,?,?,?,?,?,?)",
+                                (knot, int(p), int(apt), start+int(lo), start+int(hi), column[lo:hi].tobytes(),
+                                 str(backend), time.time()))
+                    writes += 1
+        return writes
+
+    def put_points(self, knot, p, a, J, **attrs):
+        """Store the available prefix per point, verifying every overlap."""
+        return self._write_point_blocks(knot, p, a, 0, J, attrs.get('backend', ''), True)
 
     def put_blocks(self, knot, p, apts, nlo, arr, backend=''):
-        """Store one colour range for many points at once: arr is (nhi - nlo, K) for the points apts.
-
-        This is what lets a long engine run checkpoint inside a colour range instead of only when a whole batch of
-        points is finished.  Blocks must stay contiguous per point -- `points` fills gaps with the -1 sentinel and
-        `J_at_points` treats the first -1 as the end of what a point holds, so a block written above a gap would be
-        ignored rather than trusted.  Insertion is idempotent on (knot, prime, apt, nlo), so a worker that is killed
-        and re-run costs nothing."""
-        arr = np.asarray(arr, dtype=np.int64); apts = np.asarray(apts, dtype=np.int64)
-        if arr.ndim != 2 or arr.shape[1] != apts.shape[0]:      # too few columns raises later, too many truncates
-            raise ValueError("put_blocks: values are %s but %d points were given" % (arr.shape, apts.shape[0]))
-        nhi = int(nlo) + arr.shape[0]
-        if nhi <= int(nlo): return 0
-        now = time.time()
-        rows = [(knot, int(p), int(pt), int(nlo), nhi, arr[:, i].tobytes(), backend, now) for i, pt in enumerate(apts)]
-        with self._con() as con:
-            con.executemany("INSERT OR IGNORE INTO jblocks (knot, prime, apt, nlo, nhi, data, backend, created)"
-                            " VALUES (?,?,?,?,?,?,?,?)", rows)
-        return len(rows)
+        """Publish a color range transactionally, without replacing existing values."""
+        return self._write_point_blocks(knot, p, apts, nlo, arr, backend, False)
 
     def points_status(self, knot, p):
         """(colours every point actually holds, number of points).  Contiguous top per point, for the reason in

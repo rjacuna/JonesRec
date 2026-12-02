@@ -145,6 +145,10 @@ GF(p) evaluation with interpolation (the CRT machine) is the way past N ≈ 25.
 
 ## 6. Faster than Levitt's Mathematica code, and the coloured Jones function of 8₅ (2026-09-15)
 
+**Timing attribution corrected 2026-11-10:** the old table below measures
+Sage, not the Mathematica implementation. See the appended audit.
+
+
 `skein/modjones.py` runs the same recoupling evaluation with the Kauffman variable
 specialised to K points of GF(p) at once (numpy int64 vectors, p < 2³¹ so products stay
 exact), interpolates J_K(N)/[N] as a Laurent polynomial in q = A⁻⁴ from 2E + 9 points with
@@ -282,7 +286,7 @@ right factor transformed in column chunks, and at the top level only the candida
 
 ## 8. Brown–Jordan's ideal in J-coordinates: the dictionary, and a bug in the elimination driver (2026-09-16)
 
-Testing the eliminated elements on the coloured Jones data (`aj/jcoords.py`, `aj/bj_normalise.py`)
+Testing the eliminated elements on the coloured Jones data (`research/brown_jordan/jcoords.py`, `research/brown_jordan/bj_normalise.py`)
 instead of trusting the classical limit:
 
 * **The exporter is right, `torus_elim.sage` was wrong.** Redoing the trefoil elimination by hand in
@@ -2374,8 +2378,8 @@ Ore twist q=t^-4 in every image; do not evaluate t or the meridian variable.
 The prior fixed P12 direct calculation did complete over GF(1000003)(M)
 at t=2: all seven residual coordinates are zero, receipt
 six_three_direct_unboiled_8c5db0485250204f.json. Independent forward-orbit
-replay agrees with skew Horner and the literal source operator, receipt
-six_three_direct_replay_e62f3d54482c10d5.json. The exact QQ(M) classical
+replay agrees with skew Horner and the literal source operator. The exact
+QQ(M) classical
 identity also vanishes, receipt
 six_three_direct_classical_check_09c774075ef92d4a.json. Its first quantum
 jet vanishes modulo (t+1)^2 over QQ(M), receipt
@@ -3944,3 +3948,602 @@ it does not assert globally minimal crossing number. Start with all six
 References:
 https://snappy.computop.org/spherogram.html#spherogram.Link.simplify
 https://regina-normal.github.io/engine-docs/classregina_1_1Tangle.html
+
+
+## Completed 8_11 annihilation and peripheral operator: evidence index (2026-10-23)
+
+The 20 October 2026 x8aedz run completed the exact U/V annihilation check
+and the minimal peripheral relation. The later unfinished H/P_C work is
+separate. Do not infer missing A/P_J certification from that later status.
+
+Canonical local records are under `research/x8aedz_finish_811_20261019/`:
+
+* `A_S3_independent_checks.json` and `A_backup_verified_receipt.json`: all
+  14 exact residual coordinates are zero, all 210 regularity checks pass,
+  and all 15 archived proof files were restored with matching SHA256 hashes.
+* `P_J_completion_receipt.json`: order 13, equality with monic stored A,
+  and independence of the first 13 empty-skein orbit vectors. At prime
+  1000003, t=2 and M=3, a denominator-safe 13-by-13 minor is 596534.
+* `P_J_backup_manifest.json` and `predeletion_completed_proof_recheck.json`:
+  immutable archive identities and restoration checks for both proofs.
+
+The S3 bucket is `jonesrec-037997917226-usw2`. The exact A certificate is
+`benchmarks/x8aedz-finish811-20261019/A-verification-v1/files/A_certificate.json`,
+SHA256 `dc38a7cf4eb41272c5bfc12f966bd8288d51509c3642ec1ccb05b6b88e5797f9`.
+The peripheral certificate is
+`benchmarks/x8aedz-finish811-20261019/P-J-verification-v1/files/results/P_J.json`,
+SHA256 `2e72d5c62fb42562e95b9d803904b0bb51d0a6ceaf1657f15415ea2cc1fc1ab7`.
+The first archive also retains the exact U/V matrices, input operator,
+checker source and certificate database.
+
+The local `research/symbolic_fusion_811_20261018/inputs.json` is byte-identical
+to the archived input: SHA256
+`6afd7b6a3199cddf26869b75fd3fd982ec6f25fbdcabcc066a270a5f760cf6b6`.
+It identifies stored A revision 401, order 13. All 457100 coefficients were
+compared exactly with the current database on 23 October; the paper retains
+that receipt as `AJ/build/astra/evidence/8_11_current_operator_binding.json`.
+The scalar minimality packet
+`out/minimality/8_11_modular_2f15183fa93b1f00.json` was freshly replayed
+against revision 401 on 23 October; its annihilation premise is supplied by
+the completed A certificate above. The geometric input and adopted literature
+are those already specified by the production formalization.
+
+## Relative tangle enhancement implementation — 2026-10-24
+
+The bounded relative search is implemented in `twobridge/relative_tangle.py`
+and exposed as `D.enhance(method='tangle', movable=None, max_states=2000,
+max_extra_crossings=2)`. It has its own durable diagram cache, leaving the
+existing production enhancement and stored diagrams intact. `movable` selects
+crossing labels; omitted means the whole marked diagram. The fixed exterior
+crossings and edges are retained, with labelled cut ports and boundary cycles
+in the move receipt. Results retain γ-components even when their last crossing
+is removed, and R-I framing changes remain explicit.
+
+The search explores marked R-I/R-II reductions, R-III moves across plateaux,
+and bounded R-II births in empty disk faces. A raised diagram is explored
+before its new bigon is immediately reduced. At most eight birth candidates
+are considered per state. The explicit state cap bounds both search work and
+queued states. Every returned move sequence is replayed against the source;
+replay checks local admissibility, the fixed exterior, component inventory,
+framing changes and the exact result hash. It does not claim a global minimum.
+
+A segment joining the punctures can be used as a slit: a thin neighbourhood
+of it gives the inner boundary of an annular working region. One further cut
+to the outer boundary produces a disk if desired. All strand intersections
+with a cut become paired labelled ports. The implementation currently selects
+the region combinatorially; automatic extraction from a user-drawn PL wall remains a future extension.
+The subsequent strand-pickup implementation is recorded below.
+
+`examples/tangle_enhancement.ipynb` demonstrates all six 4_1 inputs and fixed
+exteriors. `twobridge/test_relative_tangle.py` exercises the moves, exact
+framed evaluation, puncture protection, component retention and rejected
+receipts; `tests/geometry/test_tangle_api.py` checks dispatch and caching. The first
+2,000-state searches of the six already production-enhanced inputs found no
+additional crossing reductions; this is a search result, not a minimality
+claim. Exact checks and move receipts are under `out/relative_tangle_4_1/`.
+
+## Spherogram strand pickup for marked tangles — 2026-10-24
+
+`twobridge/marked_pickup.py` now adapts Spherogram's over/under-strand
+enumeration, dual graph, strand removal and crossing insertion. It is enabled
+by default in `D.enhance(method='tangle')`; `pickup=False` selects only the
+Reidemeister search. Version-three cache keys distinguish these results from
+the earlier implementation and invalidate older R-II-birth results. Automatic
+extraction from a drawn PL wall remains separate from this operation.
+
+Each puncture is represented temporarily by a fixed collar, with alternative
+collar locations tried to avoid pinning a useful strand unnecessarily. Routes
+cannot cross its fixed edges. The old arc and proposed replacement must lie
+in the regular neighbourhood of a connected face complex with Euler
+characteristic one and zero puncture charges. The edge cochains are checked to
+be exact there. Fixed exterior crossings and edges remain fixed. These
+conditions allow the usual over/under-strand isotopy inside the disk.
+
+The route record retains the actual primal edge for every dual step, since
+parallel dual edges are not interchangeable. Replay checks the strand,
+endpoint attachment, supporting disk, component identities, old and new
+straightened connections, and coefficient transport. Exterior tails retain
+their original cochain contributions. Any blackboard writhe change contributes
+the corresponding framing correction. The temporary collars are removed
+exactly, and no unlink component is silently discarded.
+
+The bounded search tries up to sixteen collar placements and 128 shortest
+simple routes per candidate arc, including subarcs of maximal over/under
+strands. Pickup descent runs before and after the bounded Reidemeister search.
+The tests include multi-crossing and writhe-changing pickups, a punctured
+example with a retained γ-component, exact collar removal, fixed-wall
+and puncture negative controls, and tampered-route rejection. The first
+2,000-state searches still found no further reductions on the six already
+production-enhanced 4_1 inputs; this does not assert that those diagrams have
+minimal crossing number.
+
+Validation also corrected the earlier temporary R-II insertion: both cut
+edges now use a single potential on the empty face, so the new faces cannot
+acquire spurious puncture winding. A dedicated regression checks the face
+charges and the exact evaluation. Version-three caches replace the earlier
+relative-search caches, and old receipts containing an R-II birth require
+recomputation. This change does not alter the existing production enhancer.
+
+## Relative enhancement budget — 2026-10-24
+
+The public `D.enhance(method='tangle', max_states=...)` option now defaults
+to 111 stored Reidemeister-search states. The worker fallback and the core
+engine use the same default. An explicit `max_states=2000` requests the
+larger search. Pickup descent runs before and after this search, so this
+parameter is not a wall-clock bound.
+
+Budget comparisons start independently from the unenhanced original
+`Knot('3_1')` U/V diagrams, requested with `diagram(enhanced=False)`.
+Inputs, replayable move receipts, and exact two-puncture skein comparisons
+are saved under `out/relative_tangle_3_1/budget_comparison/`. Testing these
+raw inputs also exposed proposed pickup routes whose reconnections were
+not reciprocal. The pickup adapter now rejects these candidates before
+native splicing; accepted results still pass replay and exact evaluation.
+
+| Input | Original crossings | 111 states | 2,000 states |
+| --- | ---: | ---: | ---: |
+| Longitude | 43 | 10 | 10 |
+| Longitude with one γ | 51 | 20 | 18 |
+| Longitude + meridian | 28 | 9 | 9 |
+| Longitude + meridian with one γ | 36 | 19 | 17 |
+
+For longitude + meridian without γ, the larger budget also reduces the
+maximum frontier from 10 to 8. All eight results passed move replay and
+exact two-puncture skein evaluation against their original inputs. Both
+budgets reached their state limits; these are best-found results, not
+proofs of minimal crossing number. The three API tests and five marked
+pickup tests pass.
+
+### Additional trefoil budgets: 1,111 and 3,113 states
+
+Both budgets were run independently on the same four saved unenhanced
+originals. Crossing counts for (U0, U1, V0, V1) are (10, 18, 9, 17)
+at both budgets, matching 2,000 states. At 3,113, V0 improves its total
+frontier from 52 to 48, with maximum frontier 8 unchanged. All eight
+additional results pass replay and exact two-puncture skein evaluation.
+All searches reach their state limits. Full results are in
+`out/relative_tangle_3_1/budget_comparison/summary_all.json`.
+
+### Default 3,113 and the paper trefoil example
+
+The public tangle enhancement default, worker fallback, and core default
+are now 3,113 states; explicit budgets remain supported. The API default
+dispatch regression passes. The trefoil section of `../AJ/aj_sol.tex` now
+uses the saved 3,113-state diagrams. It displays the trefoil box, original
+and enhanced U/V diagrams with zero or one γ, labelled enhanced Morse
+words, and the genuine production U-left/U-right and V-left/V-right cuts.
+The planar enhanced sweep and production geometric sweep are identified
+separately. Literal instruction lists are exported from both records.
+
+The example describes the two half contractions, common-channel pairing,
+and moments of the γ eigenvalue for j=0,1, followed by independent slide
+reduction, matrix assembly, extraction of the oriented longitude, Jones
+normalization, semilinear action, and the t-to-q/index conversions. The
+empty link and its coordinate vector are defined. Exact checks identify
+all four enhanced evaluations with the existing raw column polynomials;
+the existing trefoil checker verifies the matrix entries and recurrence.
+The paper's source and figure data are under `../AJ/sol_sections/trefoil.tex`,
+`../AJ/sol_figures/trefoil_construction.py`, and `../AJ/build/sol/`.
+
+## Shared peripheral tangles and insertion cutouts — 2026-10-24
+
+The missing connection between diagram simplification and symbolic U/V
+production is now implemented. `jonesrec.Tangle.simplify()` is the relative
+simplifier; `Diagram.enhance()` on a peripheral source constructs and simplifies
+the shared U/V family. Named peripheral diagrams and `.split()` use that same
+family. `fusion_certification.prepared_design` supplies its words to the existing
+symbolic runtime. The old source route remains available with `enhance=False`.
+
+`peripheral_cutouts.py` confines all common closing-strand turns to a lower
+window and the optional positive meridian to a second window, both below the
+fixed gamma slice. It checks complete-segment radial clearance of the closing
+cylinder. U has an identity in the meridian slot; V has one full twist. Both
+have the same left part, gamma block and right part. The meridional winding
+and all boundary attachments are retained. The gamma block has no internal
+Morse events and acts by its existing fused-channel eigenvalue to power j.
+
+`tangle_words.py` marks each open boundary port with a fixed artificial curl
+in the auxiliary closed graph. These markers never occur in the emitted
+word. It invokes the existing marked R-I/R-II/R-III/pickup engine, then peels
+the resulting open graph into a typed Morse word. The round-trip checker
+verifies every boundary wire, crossing, overpass and strand colour. The two
+symbolic puncture colours are retained; their R-I moves and births crossing
+two nonconstant colours are excluded. Graph framing factors are transported
+by t -> t^-1 to match the native F/R convention. Crossing-free components
+are assigned to their own piece and preserved. The gamma slot is protected,
+and a simplification interval that contains it is rejected.
+
+Family caches include source hashes and all simplification options. U/V and
+all gamma powers share them. The symbolic runtime enables exact prefix reuse
+by default for cutout designs. This reuses the common right contraction and
+the U-left prefix when constructing V-left. Completed historical matrix and
+operator receipts are retained rather than forcibly recomputed.
+
+### Exact benchmark
+
+The same original and enhanced designs were run with one worker and fresh
+contraction checkpoints, first using the central backend and then the default
+worker-owned backend. All U/V entries agreed exactly in both runs. The
+benchmark inputs, receipts, matrices and scripts are under
+`out/peripheral_cutouts_benchmark/` and `out/peripheral_cutouts_benchmark_4_1/`.
+The combined table is `out/peripheral_cutouts_benchmark/comparison.json`.
+
+| Knot | Default backend, original | Default backend, shared enhanced | Peak states |
+| --- | ---: | ---: | ---: |
+| 3_1 | 6.28 s | 2.80 s | 944 → 64 |
+| 4_1 | 108.24 s | 4.24 s | 7,216 → 220 |
+
+Central-backend times were 1.30 → 0.52 s and 16.88 → 0.96 s. On the same
+simplified designs, disabling common-piece reuse gave 0.57 s and 1.24 s,
+so these tests separately measure the benefit of simplification and sharing.
+One-time preparation took 18.67 s and 28.91 s; it is cached. In particular,
+the first trefoil computation is slower overall, while the first 4_1
+computation is already faster. These measurements do not quantify historical
+financial waste or establish a speedup for 8_11.
+
+Validation: 35 focused graph/tangle/API tests pass, together with 7 runtime
+prefix/tuple-index tests. Complete central and worker-owned production runs
+reproduced every U/V matrix entry for 3_1 and 4_1. A direct API check confirmed
+that notebook enhancement and prepared_design supply identical Morse words.
+The 8_11 geometry was also passed through the shared-cutout construction and
+open-word round-trip checks with max_states=1 and pickup=False (14.46 s).
+It produced supported U/V words with 368/370 instructions. This is a geometry
+and interface check, not an 8_11 matrix benchmark or a default-budget timing.
+
+
+## 2026-10-24 — trefoil whole-half enhancement comparison
+
+At the user’s request, stopped the 6_1 benchmark and did not start 6_2. Then tested only 3_1 with the original gamma cut fixed, retaining both puncture strands. The ordinary left/right evaluator is unchanged.
+
+| Variant | Preparation (s) | U/V evaluation (s) | Peak states | Measurement |
+|---|---:|---:|---:|---|
+| Original, no enhancement | — | 6.28 | 944 | archived |
+| Original halves, independently enhanced | 47.47 | 3.44 | 64 | new |
+| Localized meridian, whole halves enhanced | 36.21 | 2.94 | 64 | new |
+| Meridian isolated during enhancement | 18.67 | 2.80 | 64 | archived |
+
+All U/V entries agree exactly with the stored trefoil matrices. Old timings were read from receipts, not rerun. Preparation is cached. Whole-half enhancement uses no extra meridian boundary; the localized version moves the meridian first but still enhances the whole halves. The 2.80 versus 2.94 second difference does not establish a meaningful speed advantage from isolating the meridian. The driver, source-bound inputs, move certificates and result receipts are under `research/trefoil_half_enhancement_20261024/`. Production defaults remain unchanged.
+
+
+## 2026-10-24 — whole halves versus isolated meridian through 6_2
+
+The two methods use the same single-worker resident left/right evaluator. Completed historical cases were reused; no unenhanced implementation was rerun. All completed new U/V matrices match their independent saved references entry by entry. Original cut endpoints and puncture strands are retained by the relative simplifier.
+
+| Knot | Whole-half evaluation (s) | Isolated-meridian evaluation (s) | Peak states: whole / isolated | Exact U/V: whole / isolated |
+|---|---:|---:|---:|---|
+| 3_1 | 3.44 | 2.80 | 64 / 64 | yes / yes |
+| 4_1 | 6.19 | 4.24 | 248 / 220 | yes / yes |
+| 5_1 | 58.06 | 48.39 | 976 / 976 | yes / yes |
+| 5_2 | 3.45 | 49.64 | 64 / 3288 | yes / yes |
+| 6_1 | 3.71 | ∞ | 64 / ∞ | yes / stopped |
+| 6_2 | 55.81 | ∞ | 1024 / ∞ | yes / stopped |
+
+The user changed the stopping rule to first-to-finish: the unfinished option is marked infinity, which denotes a stopped run, not nontermination. The 6_1 isolated-meridian run was stopped; its whole-half run took 3.71 seconds. Both 6_2 options were raced concurrently; whole halves won after 168.37 seconds including 110.82 seconds preparation and 55.81 seconds evaluation. The other process group was terminated.
+
+The source-bound drivers, checkpoints, exact checks and race receipt are in `research/half_vs_meridian_20261024/`; `BASELINE_COMPARISON.md` compares the winning choices with the saved unenhanced timings and records differences in timing scope. Enhancement is not a uniform improvement over the earlier best implementations. Production defaults are unchanged.
+
+
+## 2026-10-24 — 8_11 presentation and projection crossing counts
+
+Counted exact unreduced diagrams for the Schubert residue classes 8,17 and mirror classes 10,19, with p=27. The existing constructor only accepts odd m, so q=8 is constructed by z-reflecting m=19, and q=10 by z-reflecting m=17; reflected V uses source slope -1. The planar and Morse projections are distinguished in `research/presentation_811_20261024/RESULTS.md`. Every Morse projection passed exact genericity and perturbation checks; no fusion evaluation or simplification was run.
+
+At Morse shear +10, q=17 has U/V crossing counts 493/495, while q=8 has 411/413. At shear -10, these are 254/256 and 220/222. The paper’s planar one-gamma pictures have 680/681 crossings at q=17 and 554/555 at q=8. This shows that the selected box presentation and projection were not crossing-optimal. All four ordinary rational continued-fraction diagrams have eight crossings. No claim of global minimality, timing speedup, or an independently implemented even-q box constructor is made. The paper was not changed in this measurement.
+
+### Planned feature: choose the two-bridge presentation and projection before evaluation
+
+For a supplied b(p,q), enumerate the equivalent residues q and q^{-1} modulo
+p. Offer the mirror residues -q and -q^{-1} as explicitly marked alternatives,
+transporting the peripheral slopes, handedness and framing conventions when
+reflection is used. Support even q explicitly; the current odd-parameter box
+constructor must not silently truncate the shift (p-q)/2. The current
+reflection construction is a valid route for the measured even-q cases, but
+an independent even-q box construction remains to be implemented.
+
+Screen candidate presentations and generic projections before expensive U/V
+contraction. Record planar crossing counts separately from Morse crossing
+counts, together with peak active strands and the shared gamma cut. Use these
+as screening measures, then compare actual evaluation costs for promising
+candidates: crossing count alone does not determine fusion support or runtime.
+Preserve the punctures, cut-boundary data, peripheral slopes and framing
+corrections throughout. Expose presentation/projection overrides in the API
+and retain the selected construction and its certificates in the cache.
+
+Motivating example: for 8_11, the same-handed residues are 8 and 17; residues
+10 and 19 give the mirror. The measured q=8 representative at shear -10 has
+220/222 U/V Morse crossings, versus 493/495 for q=17 at shear +10. The current
+paper's planar diagrams with one gamma have 680/681 crossings; the q=8
+representative has 554/555. Full measurements and the exact reflection used
+are in `research/presentation_811_20261024/RESULTS.md`. This feature is planned;
+these measurements establish neither a globally optimal diagram nor a
+runtime speedup. Do not change the production default solely from these
+crossing counts.
+
+
+## 2026-10-24 — trefoil q comparison at fixed projection
+
+For p=3, q=1 is its own inverse modulo 3; q=2 is the mirror, represented with the existing odd constructor by z-reflecting q=1 and reversing the source peripheral slope. No enhancement or projection search was used. Planar knot/U/V counts are 11/43/28 for q=1 and 9/46/47 for q=2. The production shear +10 gives U/V Morse counts 33/31 versus 33/35, with peak 12 active strands in both cases. Thus varying q does not improve the required U/V inputs for this trefoil construction. One gamma adds eight planar crossings to either peripheral diagram in these tests. Both ordinary rational diagrams have three crossings. Full exact results and assumptions are in `research/presentation_31_20261024/RESULTS.md`.
+
+## 2026-10-24 — trefoil horizontal shear improves crossing counts
+
+With b(3,1) geometry fixed, scanned 85 horizontal shears (half-integers -20 through 20 and ±50, ±100). The production compiler uses x'=x+s(y-1), leaving physical z unchanged, so the existing gamma slice is retained. Shear -5 reduces U/V Morse crossings from the +10 baseline 33/31 to 22/20, a combined reduction of 34.375%; peak active strands stays 12. Every tested half-integer from -7.5 through -3 attains this sampled minimum. Accepted words pass genericity, perturbation separation, and gamma block-straightening checks. Ten sampled shears near zero are rejected by the contiguous-block check. The compiler writhe changes from -3/-3 to -4/-4, so the matching framing correction must be retained during evaluation. No fusion evaluation or default change was made, and no global optimum or speedup is claimed. Reproducible scan and exact results: `research/shear_31_20261024/`.
+
+Trefoil shear timing follow-up: three fresh single-worker resident runs per shear, rotated order, no enhancement, task cache disabled, half-first and prefix reuse enabled. Median U/V evaluation times: +10 = 6.158 s, -10 = 2.731 s, -5 = 2.542 s. Peak fusion states: 944, 128, 112 respectively. Geometric compilation took about 0.038 s per shear separately. All nine runs exactly reproduce both stored matrices with matching framing corrections. Thus -5 is 2.42 times faster than +10 in this matched benchmark. Receipts and driver are in `research/shear_31_20261024/`; no production default changed.
+
+
+### 2026-10-24: 8_10 restart and sequence-level guessing
+
+The operator database had no A or C entry for `8_10`. Its stored source is
+an eight-crossing, three-strand Markov closure with braid word
+`[-1,-1,-1,2,-1,-1,2,2]`. Thirty exact Jones values and the modular point
+blocks are present. The first reconstruction prime has points reaching
+color 877, which the restart reuses rather than computing a new exact prefix.
+
+Restart command, run from the checkout:
+
+```sh
+sage -python aj/pipeline.py 8_10 --name 8_10 --stages recC,ahat,aj --procs 4
+```
+
+The explicit name is necessary on this installation: automatic KnotInfo
+identification fell back to `knot_f38c6246`, which would not find the existing
+`8_10` cache. That first attempt exited before doing new work. The corrected
+restart has launcher PID 95031 and receipt
+`out/restarts/8_10_20261024_063217/restart.json`. Its main log is beside the
+receipt; stage logs are `out/pipeline/8_10_recC.log`, then
+`out/pipeline/8_10_ahat.log`. At the last inspection the Habiro reconstruction
+was running: the detected corner has order 19 and Q-degree 35, with 514
+occupied cells and 551 required terms per point. This is a search result,
+not a completed operator or a minimality certificate. The next pipeline
+stage reconstructs A; the last compares its classical specialization.
+
+The public API now exposes `K.J().guess()` and `K.C().guess()`, with
+`K.guess('A')` / `K.guess('H')` delegating to them. The default modular path
+binds the existing `qholo` sequence sources to `qhsolve.solve`, reuses the
+selected database's point/kernel cache, and appends reconstructed operators
+to the selected operator database. J may use a stored C recurrence for
+modular extension; C is reconstructed from diagram evaluations and Habiro
+inversion. `method='values'` retains guessing from supplied exact sequence
+values, including non-knot sequences. Index transport uses the actual
+sequence start, so returned operators always act with Q=q^n.
+
+The new `examples/guess_operators.ipynb` executes both 4_1 searches and shows
+the operators, exact-window counts and residuals. Options include `terms`,
+`max_terms`, `max_order`, `max_degree`, `primes`, `max_points`, `workers`, and
+`timeout`. `max_degree=0` uses the data-dependent degree search. A guess is
+labelled `guessed`; finite-window validation does not certify all-index
+annihilation or minimality.
+
+8_10 concurrency update: at the user’s request the four-worker group was
+stopped and restarted with `--procs 8`, keeping the default 30% RAM budget.
+Completed point blocks and kernels remain in the database. Restart receipt:
+`out/restarts/8_10_20261024_064035/restart.json` (launcher PID 97606).
+Previous stage logs were archived beside that receipt.
+
+8_10 concurrency increased from 8 to 12 workers at the user’s request.
+The default 30% memory budget remains unchanged; completed point blocks
+and kernel solves remain reusable. Restart receipt:
+`out/restarts/8_10_20261024_065716/restart.json` (launcher PID 99432).
+
+8_10 stopped at the user’s explicit request on 2026-10-24T11:21:52.202540.
+No 8_10 pipeline/recC/ahat processes remain. Saved point blocks, kernels
+and logs were retained. Stop receipt: `out/restarts/8_10_stopped_20261024_112152.json`.
+
+
+## 2026-10-29 — one fusion tree for meridian and gamma insertions
+
+Production now evaluates one shared left word and one shared right word for
+adapted cutout designs. The pair is fused first, inside the gamma block, so
+both insertions are diagonal. U,V channel weights are accumulated together
+without constructing a V frontier or recoupling for the meridian. Both
+resident and central backends use this path. Existing non-adapted designs
+retain the ordinary evaluator, and word evaluation can still recouple.
+
+All 76 U,V entries for 3_1, 4_1, 5_1 and 5_2 match the independent stored
+matrices in both backends and the standalone reconstruction. Original-crossing
+checks pass, along with 37 focused/runtime tests including two-worker
+sharding and checkpoint restart. Source pinning and U-before-V publication
+are preserved.
+
+Seconds with one resident worker, fresh checkpoints, and the same archived
+geometry/slide inputs as the earlier benchmark. Preparation and Sage startup
+are excluded; worker startup and the full U,V evaluation/reduction are included.
+One sample per cell, so small changes are not evidence of repeatable speedup.
+
+| Knot | Notes, isolated | Matched old-method control | Single tree | Peak states |
+|---|---:|---:|---:|---:|
+| 3_1 | 2.80 | 2.56 | 2.48 | 64 |
+| 4_1 | 4.24 | 3.73 | 3.68 | 220 |
+| 5_1 | 48.39 | 46.19 | 37.07 | 976 |
+| 5_2 | 49.64 | 47.81 | 48.69 | 3,288 |
+
+The 5_1 matched comparison saves about 20%. The other matched differences
+are only 1-3%. The historical whole-half 5_2 result remains faster at 3.45 s;
+the new isolated 5_2 calculation spends 46.49 s in the common right-word
+events, which the insertion change does not shorten. No enhancement strategy
+or default backend changed. See `out/single_tree_insertions_20261029/REPORT.md`
+and its source-bound receipts, plus `docs/algebraic_meridian.md` for reproduction.
+
+
+## 2026-10-29 — common-tree rollback and 5_2 separate-tree test
+
+At the user’s request, disabled the common-tree production default and restored
+the PDF to its preceding algebraic-insertions formulation with meridian
+recoupling. The ordinary runtime evaluator is again the default. The separate
+algebraic method is available with `algebraic_insertions='separate'`.
+
+Reused the fast archived whole-half 5_2 diagram and its existing gamma cut,
+without a cut or enhancement search. A checked local word identity factors
+the additional meridional full twist at that cut. The two left coefficient
+vectors use local recoupling for the meridian and separate conversion to the
+gamma tree; only one common left and one right word are evaluated.
+
+All 32 U,V entries agree with the independent saved result in three resident
+runs and the central-backend run. 38 regression tests pass, including worker
+sharding and restart. Peak states remain 64.
+
+Resident times were 3.423, 3.476, 3.320 s (median 3.423 s). The matched ordinary
+whole-half control took 3.306, 3.596, 3.620 s (median 3.596 s). The earlier note
+was 3.450 s. Ranges overlap, so no clear speedup is claimed. The 48.694 s
+common-tree experiment used a different isolated-meridian diagram and is not
+a controlled timing comparison of the insertion formulas alone.
+
+See `out/separate_insertions_52_20261029/REPORT.md` and `summary.json` for
+source-bound results, the local factorization and reproduction commands.
+
+## 2026-10-29 — base slide closures and algebraic gamma families
+
+Made the two base slide-closure evaluations explicit in
+`symbolic_fusion_runtime.run.compute_slide_families`. The shared
+`gamma_insertions.moments` routine advances retained channel weights by
+successive gamma-character multiplication for both slides and peripheral
+inputs. Missing cached moments reuse the completed base weights. Framing,
+descent, reduction, separate-tree meridian insertion and U-before-V publication
+are unchanged. The existing symbolic runtime already shared each base
+contraction; this change does not eliminate previously repeated contractions.
+
+Fresh 5_2 tests include the slide stage, rather than supplying the saved slide
+polynomials used by the recent benchmarks. All twelve reconstructed slide
+polynomials and all 32 U,V entries match the archived results exactly in three
+baseline and three updated resident runs. A separate central run and the
+saved-slide compatibility run also match. The five new regression tests and
+34 existing runtime/meridian/resident tests pass, including missing-moment
+resume and worker sharding.
+
+With identical geometry, one resident worker, fresh processes/checkpoints,
+no task cache and no prefix reuse, baseline times were 21.056, 19.516, 18.794 s;
+updated times were 18.735, 19.032, 18.779 s. The medians are 19.516 and 18.779 s.
+Ranges overlap; no clear speedup is established. The updated slide stage
+takes 16.61–16.91 s and dominates the full calculation. Peak states are 1,880.
+The historical 3.423 s figure excluded slides and is not a full-run comparator.
+
+See `out/slide_base_reuse_20261029/REPORT.md` and `summary.json` for the
+source-bound comparison. Reproduce with
+`sage -python twobridge/benchmark_slide_reuse.py --out out/fresh-slide-reuse-52`.
+
+
+### 2026-10-30: direct Q recovery of the peripheral Jones operator
+
+`Knot(...).peripheral_operator(recovery='Q')` now recovers the action and
+first empty-skein dependence directly over Q(q,Q). The default M route is
+retained. Source U is even in the meridian trace alpha and V is odd. The
+identities alpha^2=(1+Q)^2/Q and M*alpha=-(1+Q), followed by the basis
+change gamma^j -> t^(2j)*gamma^j and q=t^-4, remove M before elimination.
+The Q option checks parity and parameter descent, uses a separate cache
+binding, and bypasses completed-operator shortcuts.
+
+Exact comparison with the independently saved M-action matrices and
+operator records passes for 3_1, 4_1, 5_1 and 5_2, with first-dependence
+orders 2, 3, 2 and 4. This reuses the recorded U/V inputs and does not
+recompute their geometric contractions. Results and source backups are
+in out/direct_q_recovery_20261030. The new recovery tests and existing
+peripheral cache tests pass.
+
+### 2026-10-30: keep the peripheral operator fixed; present the Jones sequence in t
+
+For the AJ trefoil calculation, there is no conversion to a different Jones
+index after recovering the cyclic operator. Keep the computed monic operator
+`Phat = E^2 - c1*E - c0` unchanged and specify the sequence presentation on
+which it acts:
+
+\[
+J_{\mathfrak c}(n;t)=J(n;q)\big|_{q=t^{-4}}.
+\]
+
+The index remains `n`. Our forward shift is `E f(n)=f(n+1)` and
+`Q f(n)=q^n f(n)`, with `EQ=qQE`. In the paper's geometric notation,
+`L=E` and `M f(n)=t^(-2n) f(n)`, so `Q=M^2` and `LM=t^(-2)ML`.
+The coefficient embedding `Phi: q -> t^(-4)` acts on sequence values and
+satisfies
+
+\[
+\Phi(Ef)=E\Phi(f),\qquad \Phi(Qf)=M^2\Phi(f).
+\]
+
+This change of sequence presentation is reversible on its image. For Laurent
+polynomials, replace each exponent `-4k` of `t` by exponent `k` of `q`;
+the coefficient-field embedding has the corresponding inverse on its image.
+The peripheral-relation theorem therefore gives `Phat in Ann(J_c)` in the
+fixed geometric operator realization. Writing its coefficients using
+`q=t^(-4), Q=M^2` is only a coefficient abbreviation, not a modification of
+the recovered operator.
+
+The former AJ sentence “After conversion to the Jones index” and its claimed
+`J(n+1)` explanation were incorrect for this trefoil calculation. Direct
+calculation from the displayed peripheral matrix gives
+`-c0=p0/p2` and `-c1=p1/p2` with the displayed `p_i` exactly as written,
+without shifting `Q`. The unchanged operator annihilates `J(n;t^(-4))`;
+using `J(n+1)` instead fails the tested residuals. This corrects the index
+conversion claim, rather than introducing another operator adjustment.
+
+Validation: `AJ/scripts/check_trefoil_sequence_presentation.py` constructs
+the cyclic coefficients from the displayed matrix, checks both coefficient
+identities, and evaluates eight exact residuals directly in `t,M`. All vanish.
+It also reverses the substitution on all eight Jones values exactly. The
+script uses `Knot('3_1').J()` for Jones values and does not load a stored
+annihilating operator. The numerical checks support the presentation; the
+annihilation proof is the peripheral-relation theorem and the intertwining
+identities above. Other choices of framing, handedness, normalization, or
+index must likewise be stated explicitly on the sequence side before
+claiming that a fixed operator annihilates that presentation.
+
+### 2026-11-05 — Future work: insertion transport to an arbitrary regular cut
+
+Automate transport of the actual gamma curve to an arbitrary requested cut.
+For a disk containing precisely the two selected strand endpoints, choose a
+connecting arc whose regular-neighborhood boundary is gamma. Construct a braid
+W carrying this arc to the standard arc between adjacent endpoints, preserving
+the transported surface framing. Insert the cancelling pair W and W inverse,
+recouple the enclosed block, and conjugate its diagonal insertion back to the
+requested basis. Endpoint adjacency alone is not the transport certificate.
+This is future work, not an existing arbitrary-cut feature.
+
+The current geometric path instead uses a specified insertion-collar height
+(loop_slice, 1/2 in the trefoil audit). The horizontal shear changes the planar
+projection, not that height. The compiler enumerates the Morse word, certifies
+that gamma's enclosed strands form a contiguous block at that regular slice,
+and emits a block_loop marker. The evaluator contracts the two halves and
+recouples that block to an edge. Its channel supplies chi_e for algebraic
+insertion, and the fusion-tree norms supply left-right recombination. Thus the
+edge is created by recoupling after compilation, not found as an existing
+geometric edge. Both routes were checked against direct explicit-loop
+calculations for L_0 and L_1 in research/trefoil_cut_insertion_audit.
+
+## 2026-11-10 — correction to §6 and the 8_5 Hajij–Levitt race
+
+The §6 table's “Levitt” column was mislabeled. Those times came from Sage's
+`colored_jones_polynomial`, as explicitly recorded in the original
+`apoly/Jones Recurrence/Habiro_Factorization_8_5.ipynb`, its saved table and
+`jones_worker.py`. Preserve the numbers as Sage measurements.
+
+The user requested first-to-finish races ending at the first Hajij–Levitt
+infinity, plus reuse of genuine existing Mathematica timings. Fresh 8_5
+results, excluding runtime initialization, are
+
+| Jones index | Modular fusion (s) | Mathematica (s) |
+|---|---:|---:|
+| 2 | 0.00416575 | 0.057402 |
+| 3 | 0.00625075 | ∞ |
+
+At N=2, stopping the launcher did not stop its kernel, which completed
+later. Its actual finite time replaces the initial infinity label. At N=3,
+both the kernel and subkernel PIDs were killed. An immediate monitor check
+misread their transient macOS E state; recovery confirmed both gone and no
+late result. No monotonic cutoff time is asserted for this recovered case.
+No higher colors were run. Every completed output matches the independent
+Sage polynomial coefficient for coefficient.
+
+The existing BENCH1 Mathematica measurements for 3_1,4_1,5_1,5_2 were reused.
+They compute the complete Jones prefix and then C(0)..C(kmax), kmax=3,5.
+Fresh numerators match that workload and were independently checked by
+rational recoupling. Their current arithmetic caches are fresh, while the
+archived Mathematica kernel was warm. Both wins and losses are retained.
+
+The measured evaluator is `skein/modjones.py`, not the public `K.J()`
+cache-miss rational-function fallback. Raw results, source snapshots,
+audited timing reports, code and provenance are in
+`research/jones_85_hajij_levitt_20261110/`.
+
+
+## 2026-11-10 — finite-interval Jones plat benchmark
+
+For the manuscript's revised convention, use a declared 100 ms grace interval before stopping the unfinished competitor. This is a different protocol from the earlier immediate-stop race. Recomputed only Jones colors 2 and 3 with the actual sparse single-vector nested-six-plat evaluator, not the earlier three-strand Markov trace. All returned coefficients agree with the independent historical Sage values. Hajij–Levitt/fusion ratios are 5.85573 and 8.12892, respectively; both implementations finish inside 100 ms, so neither entry is infinity under this convention. Exact sources, receipts, runtime hashes and four protocol tests are in `research/jones_85_hajij_levitt_20261110/threshold-plat/`. No higher colors were run.

@@ -351,7 +351,7 @@ def execute(design_path,out,workers=1,mode='ordinary',threshold=4096,interval=48
     if reuse_prefixes and half_workers>1:raise ValueError('prefix reuse requires the single coordinator half schedule')
     REUSE_PLAN=plan(design) if reuse_prefixes else {}
     OUT=Path(out)/'results'
-    pin=source_pin(__file__,[HERE,ROOT/'twobridge',ROOT/'deployment/aws_sage'],[design_path])
+    pin=source_pin(__file__,[HERE,ROOT/'twobridge'],[design_path])
     pin['execution']={'backend':backend,'resident_workers':workers if backend=='resident' else None,
                       'single_tree_insertions':NESTED_SPEC is not None and INSERTION_METHOD=='joint',
                       'insertion_method':INSERTION_METHOD if NESTED_SPEC is not None else 'ordinary'}

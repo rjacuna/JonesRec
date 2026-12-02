@@ -39,7 +39,7 @@ def load_inputs(knot, store):
         return result
     # These framings are checked against geometry by the original pipelines.
     from le_geometry import peripheral
-    from k811_longitude_first_jet import product_jet
+    from bracket_first_jet import product_jet
     p,q = (5,3) if knot == '4_1' else (7,5)
     powers = {}
     for slope, name in enumerate(('U','V')):

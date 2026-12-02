@@ -1,6 +1,5 @@
 """Run with sage -python aj/test_knot_solver.py."""
 import os
-import sys
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -25,21 +24,9 @@ class KnotSolverTests(unittest.TestCase):
                     self.assertEqual(name, 'numpy')
                     self.assertIsNone(active_kernel())
                 self.assertIs(active_kernel(), installed)
-        with patch.dict(os.environ, JONESREC_KERNEL_BACKEND='qhsolve'):
-            with knot_solver() as (solver, name):
-                self.assertEqual(solver.__name__, name)
-                self.assertEqual(name, 'qhsolve')
         with self.assertRaises(ValueError):
-            with knot_solver('other'):
+            with knot_solver('qhsolve'):
                 pass
-
-    def test_standalone_fallback_and_explicit_selection(self):
-        with patch.dict(sys.modules, {'hologuess':None}):
-            with knot_solver('auto') as (solver, name):
-                self.assertEqual(name, 'qhsolve')
-            with self.assertRaises(ModuleNotFoundError):
-                with knot_solver('flint'):
-                    pass
 
     def test_margin_evidence(self):
         dim = lambda margin: max(0, margin - 5)

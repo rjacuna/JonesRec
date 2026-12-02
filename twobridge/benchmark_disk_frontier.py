@@ -21,7 +21,7 @@ def run(storage, terms, figure_eight):
                        memory_limit_gib=2):
             if figure_eight:
                 from le_geometry import peripheral,as_curve
-                from k811_longitude_first_jet import basis
+                from basis_geometry import basis
                 from u_laurent_engine import compile_diagram,encode
                 from longitude_laurent_engine import evaluate
                 spec,_=compile_diagram([as_curve(peripheral(5,3,0)[0])]+basis(1),r3=200,beam=50)

@@ -1,0 +1,7 @@
+KnotInfo, by Charles Livingston and Allison H. Moore, https://knotinfo.org/
+Snapshot database_knotinfo 2026.9.1, packaged by Sören Oehms, https://github.com/soehms/database_knotinfo (GPLv3).
+SnapPy 3.3.2, by Marc Culler, Nathan Dunfield, Matthias Goerner, and Jeffrey Weeks, https://snappy.computop.org/.
+snappy_manifolds 1.4, https://github.com/3-manifolds/snappy_manifolds. Manifold censuses and per-table author references: https://snappy.computop.org/censuses.html.
+HTW knot tables: Jim Hoste, Morwen Thistlethwaite, Jeff Weeks. Distributed with SnapPy in manifolds/HTWKnots; SnapPy and snappy_manifolds are GPLv2 or later.
+This catalog reindexes and compresses the source records. The HTW extension stores projections only. Classical projection layouts are derived from the KnotInfo PD using Spherogram’s PLink grid embedding.
+Dataset redistribution under GPLv3; see COPYING.txt. The original source datasets and exporter are sufficient to reproduce these shards.

@@ -17,8 +17,8 @@ class AlgebraChecks(unittest.TestCase):
 
     def test_parallel_exact_check_and_altered_operator(self):
         engine=runpy.run_path(str(ROOT/'twobridge/certify_knot.sage'))
-        data=json.loads(gzip.decompress((ROOT/'research/cloud_benchmark_20261016/frozen_inputs.json.gz').read_bytes()))
-        f=next(row for row in data['families'] if row['knot']=='4_1')
+        with gzip.open(ROOT/'tests/fixtures/algebra_check_4_1.json.gz', 'rt') as fixture:
+            f=json.load(fixture)
         source={k:f['reference_matrices'][k] for k in ('U','V')}
         before=copy.deepcopy(source);answers=[]
         with tempfile.TemporaryDirectory() as directory:

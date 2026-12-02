@@ -11,7 +11,8 @@ from pathlib import Path
 from sage.all import PolynomialRing,ZZ,binomial
 from punctured_fusion import compile_morse,evaluate,KL
 from slide_geometry import slide
-from k811_longitude_first_jet import basis,product_jet
+from basis_geometry import basis
+from bracket_first_jet import product_jet
 from skein2disk import seg_intersection
 from polygon_simplify import meets_triangle
 from skein_store import Store,digest

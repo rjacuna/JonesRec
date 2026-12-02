@@ -175,13 +175,13 @@ PLAT_ENGINES = (('dense', mj.plat_closure_general),
                 ('sparse recurrence', lambda *a: mj.plat_closure_sparse(*a, direct=False)))
 def nested_pairs(b): return [(i, 2 * b + 1 - i) for i in range(1, b + 1)]
 # (Check.lean tag, knot, b, word, cups, caps, colours n = 0..nn-1, stored run, stored chirality: +1 same, -1 mirror)
-PLATS = (('4_1 4-plat', '4_1', 2, [2, 2, -1, 2], [(1, 2), (3, 4)], [(1, 2), (3, 4)], 5, 'out/4_1_cjones.json', 1),
+PLATS = (('4_1 4-plat', '4_1', 2, [2, 2, -1, 2], [(1, 2), (3, 4)], [(1, 2), (3, 4)], 5, 'skein/fixtures/4_1_cjones.json', 1),
          ('8_5 nested', '8_5', 3, [-1, 2, 2, 2, -1, 2, 2, 2], nested_pairs(3), nested_pairs(3), 4,
-          'out/8_5_cjones.json', 1),
+          'skein/fixtures/8_5_cjones.json', 1),
          ('9_42 6-plat', '9_42', 3, [1, -4, -3, 5, -3, -4, -4, 3, -2], [(1, 4), (2, 3), (5, 6)],
-          [(1, 2), (3, 4), (5, 6)], 4, 'out/ladder/9_42_cjones.json', 1),
+          [(1, 2), (3, 4), (5, 6)], 4, 'skein/fixtures/ladder_9_42_cjones.json', 1),
          ('6_1 nested', '6_1', 4, [1, 1, 2, -1, -3, 2, -3], nested_pairs(4), nested_pairs(4), 3,
-          'out/6_1_cjones.json', -1))
+          'skein/fixtures/6_1_cjones.json', -1))
 
 LP = lean_values('JonesRec/Engine/Plat/Check.lean')
 print("\nPython plat engines vs lean/JonesRec/Engine/Plat/Check.lean at p=%d, A=%d (%d Lean values)" % (P, A, len(LP)))

@@ -45,10 +45,10 @@ class AlgebraTests(unittest.TestCase):
         loader=importlib.machinery.SourceFileLoader('minimality_longitude_optimization_test',str(ROOT/'twobridge/certify_knot.sage'))
         spec=importlib.util.spec_from_loader(loader.name,loader)
         module=importlib.util.module_from_spec(spec);loader.exec_module(module)
-        receipt=json.loads((ROOT/'aj/data'/DEFAULTS['4_1']).read_text())
+        receipt=json.loads((ROOT/DEFAULTS['4_1']).read_text())
         design=receipt['design'];cal=design['calibration']
         handedness=('mirror' if cal['mirror'] else 'plain') if 'explicit' in cal.get('justification','') else None
-        with patch.object(module,'semilinear_apply',wraps=module.semilinear_apply) as counted:
+        with patch.object(module,'inverse_identity_column',wraps=module.inverse_identity_column) as counted:
             E,_=module.forward(receipt['matrix_source'],'4_1',dict(cal['honest_J2']),design['geometry'],handedness)
             self.assertEqual(counted.call_count,2*E.nrows())
         self.assertEqual(module.encode_matrix(E),receipt['forward_action'])

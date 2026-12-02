@@ -57,3 +57,18 @@ def source_pin(entry,roots,inputs):
                     if candidate.is_file():pending.append(candidate.resolve());break
     import sage.env
     return {'schema':'fusion-runtime-v2','sources':seen,'inputs':{str(Path(p).resolve()):hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in inputs},'runtime':{'python':sys.version,'sage':sage.env.SAGE_VERSION,'platform':platform.system(),'machine':platform.machine()}}
+
+
+def memory_thresholds(worker_count, memory_limit=232*2**30):
+    """Soft stop and emergency thresholds inside the container's hard limit.
+
+    A sole worker is not evicted at the concurrency threshold. Leave reserve
+    for the coordinator/serialization; the hard cgroup limit protects the host.
+    These thresholds reduce OOM risk, not bound arbitrary single allocations.
+    """
+    if worker_count<1 or memory_limit<=0:raise ValueError('positive workers and memory limit required')
+    reserve=min(8*2**30,memory_limit//8)
+    if worker_count==1:return memory_limit-reserve,memory_limit-reserve//2
+    # Preserve the calibrated 232 GiB profile while scaling larger/smaller
+    # containers proportionally. Do not cap 768 GiB machines at 190 GiB.
+    return memory_limit*190//232, min(memory_limit*214//232,memory_limit-reserve)

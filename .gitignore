@@ -14,3 +14,12 @@ out/ladder/ck_*
 out/qholo/*.npz
 out/snapshots/
 /aws/*credentials*.csv
+
+# Local deployment tooling and generated package metadata.
+/aws/
+/deployment/aws_sage/
+/jonesrec.egg-info/
+
+# Local generated data, caches, and run outputs.
+/out/
+/sites/jonesrec/dist/assets/offline-objects/

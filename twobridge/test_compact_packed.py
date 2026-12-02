@@ -13,7 +13,7 @@ class CompactPackedTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         root=Path(__file__).resolve().parents[1]
-        cls.rows=json.loads(gzip.decompress((root/'research/burden_expanded_52_20261015/final.json.gz').read_bytes()))['records']
+        cls.rows=json.loads(gzip.decompress((root/'tests/fixtures/preparation_5_2.json.gz').read_bytes()))['records']
 
     def test_all_5_2_layers_and_inputs_are_unchanged(self):
         for row in self.rows:

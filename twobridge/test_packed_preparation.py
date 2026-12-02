@@ -20,14 +20,14 @@ class PackedPreparation(unittest.TestCase):
         self.assertEqual(packed,{})
 
     def test_twenty_reference_polynomials(self):
-        path=Path(__file__).resolve().parents[1]/'research/burden_expanded_52_20261015/final.json.gz'
+        path=Path(__file__).resolve().parents[1]/'tests/fixtures/preparation_5_2.json.gz'
         for row in json.loads(gzip.decompress(path.read_bytes()))['records']:
             spec=copy.deepcopy(row['selected_spec']);poly,stats=K.audit(spec)
             self.assertEqual(K.B.U.encode(poly),row['polynomial'])
             self.assertEqual(spec,row['selected_spec'])
 
     def test_default_kernel_and_recovery(self):
-        path=Path(__file__).resolve().parents[1]/'research/burden_expanded_52_20261015/final.json.gz'
+        path=Path(__file__).resolve().parents[1]/'tests/fixtures/preparation_5_2.json.gz'
         rows=json.loads(gzip.decompress(path.read_bytes()))['records']
         row=min(rows,key=lambda r:len(r['selected_spec']['order']));spec=row['selected_spec']
         with tempfile.TemporaryDirectory() as temp:

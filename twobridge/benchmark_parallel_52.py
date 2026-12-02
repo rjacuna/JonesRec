@@ -7,7 +7,7 @@ from skein_store import Store,digest
 from u_optimized_pipeline import fused_trace,laurent_columns,moment_columns,curve_for
 from u_laurent_engine import compile_diagram,evaluate,encode
 from u_laurent_crt import reconstruct
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from le_geometry import as_curve
 from annihilation_division_crt import reconstruct_division,exact_product_with_remainder
 from ore_crt_division import product,divide

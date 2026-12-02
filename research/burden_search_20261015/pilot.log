@@ -1,5 +1,0 @@
-PROFILE {'peak_cut': 10, 'cut_area': 396, 'crossings': 52, 'cuts': [2, 2, 2, 4, 4, 6, 6, 8, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 8, 8, 8, 8, 8, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 8, 8, 8, 10, 8, 8, 8, 8, 8, 6, 6, 4, 4, 0]}
-{'layer': 20, 'states': 816, 'terms': 4717, 'live_slots': 8377, 'scalar_updates': 7834}
-{'layer': 40, 'states': 342, 'terms': 9182, 'live_slots': 18844, 'scalar_updates': 20984}
-{'layer': 52, 'states': 1, 'terms': 310, 'live_slots': 3718, 'scalar_updates': 10742}
-AUDIT {'peak_live_monomial_slots': 60692, 'scalar_updates': 997903, 'peak_states': 1351, 'layers': 52, 'final_terms': 310, 'seconds': 0.3147158329957165, 'domain': 'ZZ[A^+-1,x,y], xprime=x', 'metric_version': 'structural-burden-v1'}

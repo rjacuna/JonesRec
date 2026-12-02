@@ -12,7 +12,7 @@ from pathlib import Path
 
 from sage.all import QQ, PolynomialRing, matrix, vector, lcm
 from bracket_first_jet import y
-from k811_longitude_first_jet import product_jet
+from bracket_first_jet import product_jet
 from le_geometry import peripheral
 from slide_geometry import slide
 from six_three_unboil import read_operator

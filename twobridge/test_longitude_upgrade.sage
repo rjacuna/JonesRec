@@ -8,7 +8,7 @@ from annihilation_inputs import validate_operator,stored_operator
 from u_laurent_engine import compile_diagram,evaluate as legacy
 from longitude_laurent_engine import evaluate,quotient,migrate_frontier
 from le_geometry import peripheral,as_curve
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from parallel_backend import parallel
 E=runpy.run_path(str(ROOT/'twobridge/certify_knot.sage'))
 

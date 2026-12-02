@@ -6,7 +6,7 @@ from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from le_geometry import peripheral,as_curve
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from exact_relative_frontier import compile_exact,contract_exact
 from skein_store import Store,digest
 from graph_bracket import bracket

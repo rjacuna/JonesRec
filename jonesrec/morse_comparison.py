@@ -31,7 +31,18 @@ class MorseDiagram:
     def __init__(self, diagram):
         self.title=diagram.title
         self.spec=diagram.spec
-        layout=diagram.layout()
+        self._sweep_layout(diagram.layout())
+
+    @classmethod
+    def from_layout(cls, layout, *, crossing_count, title):
+        """Sweep an explicit drawing containing all components, including free loops."""
+        word = cls.__new__(cls)
+        word.title = title
+        word.spec = {'order': list(range(crossing_count))}
+        word._sweep_layout(layout)
+        return word
+
+    def _sweep_layout(self, layout):
         points=[tuple(Fraction(x) for x in p) for p in layout['points']]
         arrows=[tuple(a) for a in layout['arrows']]
         roles=list(layout['arrow_roles'])
@@ -95,6 +106,7 @@ class MorseDiagram:
                     out.append((x,i))
             return [i for x,i in sorted(out)]
         self.events=[]
+        self.event_heights=[]
         for k,(h,kind,key) in enumerate(events):
             before=active((events[k-1][0]+h)/2 if k else h-1)
             after=active((events[k+1][0]+h)/2 if k+1<len(events) else h+1)
@@ -147,6 +159,7 @@ class MorseDiagram:
                         raise ValueError('Ordinary vertex changes strand order or component.')
                     continue
             self.events.append(item)
+            self.event_heights.append(h)
         if self.events and (self.events[0]['before'] or self.events[-1]['after']):
             raise ValueError('The Morse word does not close.')
         if sum(e['kind']=='crossing' for e in self.events)!=len(self.spec['order']):
@@ -185,10 +198,11 @@ class MorseComparison:
         self.matched=sum(equal and original.events[a]['kind']!='puncture'
                          for a,_,equal in self.rows if a is not None)
 
-    def plot(self, *, figsize=None):
+    def plot(self, *, figsize=None, colors=None):
         import matplotlib.pyplot as plt
         from matplotlib.lines import Line2D
-        from ._diagrams import COLORS
+        from jonesrec.visualization._colors import resolve_colors
+        COLORS=resolve_colors(colors)
         n=max(1,len(self.rows))
         if figsize is None:
             figsize=(16,max(8,n*.25+2))
@@ -245,10 +259,10 @@ class MorseComparison:
                 if kind=='puncture':
                     x=(xs[p-1]+xs[p])/2 if 0<p<len(xs) else (
                         xs[0]-1 if p==0 and xs else xs[-1]+1 if xs else 0)
-                    ax.scatter([x],[row+.5],s=35,c='#d62728',zorder=6)
+                    ax.scatter([x],[row+.5],s=35,c=COLORS['puncture'],zorder=6)
                     ax.annotate(f"P{event['puncture']}",(x,row+.5),
                                 xytext=(5,4),textcoords='offset points',
-                                fontsize=9,color='#b31b1b')
+                                fontsize=9,color=COLORS['puncture'])
                 if event and kind!='puncture':
                     number+=1
                     label={'cup':'cup','cap':'cap','crossing':'cross'}[kind]+f" {p}"
@@ -269,7 +283,7 @@ class MorseComparison:
             Line2D([],[],color=COLORS['U'],label='Longitude'),
             Line2D([],[],color=COLORS['V'],label='Longitude + meridian'),
             Line2D([],[],color=COLORS['basis'],label='γ-copies'),
-            Line2D([],[],color='#d62728',marker='o',linestyle='',label='Punctures'),
+            Line2D([],[],color=COLORS['puncture'],marker='o',linestyle='',label='Punctures'),
             Line2D([],[],color='#ebad48',lw=7,label='Original-only event run'),
             Line2D([],[],color='#68bda5',lw=7,label='Enhanced-only event run'),
         ],loc='lower center',ncol=3,fontsize=9)

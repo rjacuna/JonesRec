@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from sage.all import GF
 import relative_fusion as F
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from le_geometry import peripheral, as_curve
 from skein_store import Store
 from symbolic_prime_fusion import evaluate

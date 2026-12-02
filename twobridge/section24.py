@@ -130,14 +130,37 @@ def select_projection(polygon, expected, compile_candidate):
                      f'rejected rotations: {rejected}')
 
 
-def select_longitude(geometry):
+def first_projection(expected, compile_candidate):
+    """Use the ordinary projection if possible, then try certified side views in order."""
+    rejected = {}
+    for tangent in (None, *(F(1, 4 * 2**k) for k in range(16))):
+        view = 'original' if tangent is None else str(tangent)
+        try:
+            diagram, word = compile_candidate(tangent)
+            marker = next(event for event in word if event[0] == 'block_loop')
+            edges = diagram['block_loop_certificate']['pierced_edges']
+            if marker[1] == 0 or marker[2] != expected or not {(-1, 0), (-2, 0)}.issubset(edges):
+                raise ValueError('The marked block is unsuitable for insertion.')
+        except ValueError as exc:
+            rejected[view] = str(exc)
+            continue
+        return diagram, dict(initial_letters=len(word)-1, side_tangent=None if tangent is None else view,
+                             compiled_directions=len(rejected)+1, rejected=rejected)
+    raise ValueError(f'No valid insertion cut in the attempted views: {rejected}')
+
+
+def select_longitude(geometry, *, shortest=False):
     """Compile the longitude alone and locate the ribbon pair at its gamma cut."""
     polygon = geometry.polygon('U')
     first_closing_edge = len(geometry.u_certificate['construction']['radial_boundary']) - 1
+    return select_longitude_projection(polygon, first_closing_edge, shortest=shortest)
 
+
+def select_longitude_projection(polygon, first_closing_edge, *, shortest=False, include_event_heights=False):
+    """Select a certified projection for a longitude polygon with a closing strand."""
     def compile_longitude(tangent):
         diagram = compile_morse([polygon], side_tangent=tangent, expected_disk_strands=4,
-                                loop_slice=F(1,2))
+                                loop_slice=F(1,2), include_event_heights=include_event_heights)
         certificate = diagram['block_loop_certificate']
         edges = certificate['pierced_edges']
         # The closing strand is the helical part of the push-off about puncture 0.
@@ -149,22 +172,26 @@ def select_longitude(geometry):
         diagram['meridian_position'] = 1 + certificate['contiguous_indices'][min(puncture, parallels[0])]
         return diagram, diagram['instructions']
 
-    return select_projection(polygon, 4, compile_longitude)
+    if shortest:
+        return select_projection(polygon, 4, compile_longitude)
+    return first_projection(4, compile_longitude)
 
 
 
-def select_slide(polygon):
-    """Select the shortest initial slide word with both punctures in the disk."""
+def select_slide(polygon, *, shortest=False):
+    """Select an initial slide word with both punctures in the disk."""
     def compile_slide(tangent):
         diagram = compile_morse([polygon], side_tangent=tangent, loop_slice=F(1,2))
         return diagram, diagram['instructions']
 
-    return select_projection(polygon, 2, compile_slide)
+    if shortest:
+        return select_projection(polygon, 2, compile_slide)
+    return first_projection(2, compile_slide)
 
 
-def simplify_at_gamma(polygon, diagram, maximum_power):
+def simplify_at_gamma(polygon, diagram, maximum_power, **options):
     """Keep the marked cut and restore both relative and projection framing."""
-    result = simplify_preserving_cut(diagram['instructions'])
+    result = simplify_preserving_cut(diagram['instructions'], **options)
     reference = writhe(as_curve(polygon))
     simplified_writhe = diagram['writhes'][0] - result['framing_shift']
     return dict(diagram=dict(instructions=result['instructions'], writhes=[simplified_writhe],
@@ -173,12 +200,12 @@ def simplify_at_gamma(polygon, diagram, maximum_power):
                 maximum_power=maximum_power)
 
 
-def prepare(geometry):
-    """Select all three initial projections, then simplify their marked words."""
+def longitude_design(geometry, *, shortest=False, **options):
+    """Prepare the shared longitude for symbolic evaluation or plotting."""
     geometry.check_binding()
     rank = (geometry.p+1)//2
-    longitude, search = select_longitude(geometry)
-    u = simplify_at_gamma(geometry.u, longitude, rank-1)
+    longitude, search = select_longitude(geometry, shortest=shortest)
+    u = simplify_at_gamma(geometry.u, longitude, rank-1, **options)
     # A meridional turn crosses only the puncture. The push-off's self-writhe
     # in this diagram is unchanged. Restore each reference framing separately.
     reference = writhe(as_curve(geometry.v))
@@ -187,9 +214,15 @@ def prepare(geometry):
     design = dict(rank=rank, presentation=[geometry.p,geometry.m], designs={'U':u,'V':v},
                   transported_meridian={'position':longitude['meridian_position'],'sign':-1},
                   projection_search={'longitude':search})
+    return design
+
+
+def prepare(geometry, *, shortest=False):
+    design = longitude_design(geometry, shortest=shortest)
+    rank = design['rank']
     for side in ('left','right'):
         polygon = geometry.polygon(side)
-        diagram, search = select_slide(polygon)
+        diagram, search = select_slide(polygon, shortest=shortest)
         design['designs'][side] = simplify_at_gamma(polygon, diagram, 2*rank-3)
         design['projection_search'][side] = search
     return design

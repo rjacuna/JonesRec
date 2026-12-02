@@ -198,7 +198,7 @@ the words "certified", "minimal", or "AJ holds".
 |---|---|
 | `NOTES.md` §§10–11; `out/casmin/orestudy/guess.md` | Keep modular discovery, sparse support and measured normalization. A line kernel in a bounded box does not establish minimal order. |
 | `out/casmin/orestudy/eff.md`; `eff/fastpoly.py` | Dense rational nullspaces and expanded scalar operators were measured bottlenecks. The banded coefficient equation is reusable, but the prototype explicitly falls back for nonempty RHS; it cannot simply replace this telescoping solve. |
-| `aj/qhsolve.py`: `best_reference`, `clear_denominator`, `extract_one` | Check witness ratios at held-out points. Failed reconstruction means unknown complexity, not a monomial reference. Do not widen forever when normalization is the problem. |
+| Retired qhsolve: `best_reference`, `clear_denominator`, `extract_one` | Check witness ratios at held-out points. Failed reconstruction means unknown complexity, not a monomial reference. Do not widen forever when normalization is the problem. |
 | `aj/ore_patch.py`; `out/casmin/orestudy/work/FIX.md` | Empty package output is not automatically a complete exclusion. The factor patch is restricted to q=2,3,5; it does not repair symbolic-q rational solutions. Germ nonvanishing needs the trailing-coefficient condition. |
 | [apoly July 2](../../apoly/JournalEntry(2026-07-02).md), [July 6](../../apoly/JournalEntry(2026-07-06).md) | Read corrections chronologically: July 6 retracts sufficiency of 14 values for 8_5 and the claim that recovered 6_2 coefficients exceed 10^9. Lower order can require higher Q-degree (6_3: C order 5→4; A order 8→7). |
 | [apoly extractor](../../apoly/Jones%20Recurrence/aj_reconstruction/scripts/ahat_extract.py) | A canonical kernel slice introduces a reference-minor denominator. Collect witnesses across generators and verify off-node; reconstruction at its own nodes is vacuous. |
@@ -258,7 +258,7 @@ regularity must precede application of the residual-window theorem.
 ### 5_2 benchmark scope
 
 Replay inputs/results: `out/profiles/5_2/`; Sage replay:
-`aj/bench/profile_52.py`. Timings exclude package startup. On 32 supplied
+the retired qhsolve profiler. Timings exclude package startup. On 32 supplied
 exact C-values, warm JonesRec took 0.030–0.031 s, ore_algebra 0.135–0.137 s;
 both matched the stored seven-term order-two operator exactly (about 4.5x).
 Given the short Habiro summand, qZeil took 0.0056 s and HolonomicFunctions

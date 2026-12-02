@@ -1,8 +1,0 @@
-PASS symbolic F ((0, 0, 1), (0, 0, 1), (0, 0, 0), (1, 0, 0), (1, 0, 0), (1, 0, 1))
-PASS symbolic F ((1, 0, 0), (0, 0, 1), (1, 0, 1), (1, 0, 0), (0, 2, 0), (1, 0, 1))
-PASS symbolic F ((1, 0, 0), (0, 0, 1), (1, 0, -1), (1, 0, 0), (0, 2, 0), (1, 0, 1))
-event ('cup', 0) states 1
-event ('cup', 3) states 2
-event ('crossing', 2, 1) states 4
-event ('crossing', 4, -1) states 4
-PASS affine symbolic operations

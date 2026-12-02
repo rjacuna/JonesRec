@@ -75,8 +75,7 @@ theorem kernel_to_vertex (v : K) (n : ℕ) :
   intro k3 hk3
   ring
 
-/-- The explicit finite formula for J_8_11(n+1), with q = v^(-2).
-The Python implementation is aj/jones_811.py, using color n+1. -/
+/-- The explicit finite formula for J_8_11(n+1), with q = v^(-2). -/
 theorem jones_vertex_source (n : ℕ) :
     PlatSymbolic.jones Ore.Check.PlatSources.p811 n = vertexSource (RatFunc.X^2) n := by
   rw [jones_kernel_source,kernel_to_vertex]

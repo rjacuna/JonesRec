@@ -1,12 +1,6 @@
 """Completion-gated hysteresis for warm, fixed-owner actors."""
 from dataclasses import dataclass,replace
-from pathlib import Path
-import sys
-try:
- from column_policy import memory_thresholds
-except ImportError:
- sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'deployment/aws_sage'))
- from column_policy import memory_thresholds
+from resources import memory_thresholds
 
 GIB=2**30
 @dataclass(frozen=True)

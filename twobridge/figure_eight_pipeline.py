@@ -15,7 +15,8 @@ from skein_store import Store, digest
 from fusion_tangle import compile_curves, fusion_rules
 from le_geometry import as_curve, peripheral
 from slide_geometry import slide
-from k811_longitude_first_jet import basis, product_jet
+from basis_geometry import basis
+from bracket_first_jet import product_jet
 from graph_bracket import bracket
 from quantum_longitude import (K, t, x, y, SlideReducer, from_bracket,
     oriented_longitude, FM, M, tm, semilinear_apply, eigenvalue_extension)

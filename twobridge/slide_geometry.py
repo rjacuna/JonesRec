@@ -81,7 +81,7 @@ def _boundary(path,delta):
     return left,right,omega
 
 
-def slide_with_certificate(p,m):
+def slide_with_certificate(p,m, *, initial_width=F(1,10000)):
     """Construct and check the attaching ribbon before returning either closure."""
     from slide_certificate import certify_core,certify_ribbon,reference_writhe
     from slide_clearance import collar_clearance
@@ -95,7 +95,10 @@ def slide_with_certificate(p,m):
             nx,ns=v[0]-base[0],v[1]-base[1]
             if dx*ns-ds*nx<=0:
                 raise ValueError('offset normal does not give a transverse ribbon')
-    delta=F(1,10000);reductions=0
+    delta=F(initial_width)
+    if delta <= 0:
+        raise ValueError("Ribbon width must be positive")
+    reductions=0
     while True:
         left,right,omega=_boundary(path,delta)
         try:

@@ -15,13 +15,14 @@ class Section24PipelineTests(unittest.TestCase):
             workspace = Path(directory)
             knot = Knot(name,workspace=workspace,database=workspace/'absent.sqlite',operator_db=workspace/'operators.sqlite')
             opts = dict(construction='section24',workers=1)
-            reference = json.loads((Path(__file__).resolve().parents[1]/'aj/data'/DEFAULTS[name]).read_text())
+            reference = json.loads((Path(__file__).resolve().parents[1]/DEFAULTS[name]).read_text())
             for side in ('U','V'):
                 self.assertEqual(getattr(knot,side)(**opts),
                                  matrix(reference['matrix_source'][side]).transpose())
             self.assertEqual(knot.peripheral_matrix(**opts),matrix(reference['forward_action'],peripheral=True))
-            actual = knot.peripheral_operator(**opts).coefficients()
-            expected = knot.peripheral_operator().coefficients()
+            actual = knot.peripheral_operator().coefficients()
+            self.assertEqual(knot.peripheral_matrix(), knot.peripheral_matrix(**opts))
+            expected = knot.peripheral_operator(construction='legacy').coefficients()
             self.assertEqual([x/actual[-1] for x in actual],[x/expected[-1] for x in expected])
             result, = workspace.glob('fusion/runs/*/results/result.json')
             receipt = json.loads(result.read_text())

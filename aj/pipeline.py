@@ -159,7 +159,7 @@ def presentation_for(k):
     from jdb import JDB
     import modjones as mj
     db = JDB(); meta = db.knot_meta(k.name)
-    if meta and meta.get('word') and db.honest(k.name):
+    if meta and meta.get('word') and db.has_honest_prefix(k.name, 1):
         extra = {}
         if meta.get('route') == 'plat2b':
             import numpy as np
@@ -190,7 +190,7 @@ def _run(name, stage, cmd):
 
 def honest_done(k, a):
     from jdb import JDB
-    return len(JDB().honest(k.name)) >= a.honest
+    return JDB().has_honest_prefix(k.name, a.honest)
 
 def stage_honest(k, a):
     from jdb import JDB
@@ -212,7 +212,7 @@ def stage_honest(k, a):
         v = d['values'].get(str(N))
         if v is None: break
         db.put_honest(k.name, N, parse(v['J_normalised_q']), source='skein engine', seconds=v.get('seconds'))
-    return len(db.honest(k.name)) >= a.honest
+    return db.has_honest_prefix(k.name, a.honest)
 
 def points_done(k, a):
     """The points exist to seed rec_C's corner search: a certified rec_C makes the stage moot (the extraction adds

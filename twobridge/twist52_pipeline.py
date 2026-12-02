@@ -16,7 +16,8 @@ from skein_store import Store, digest
 from fusion_tangle import compile_curves, fusion_rules
 from le_geometry import as_curve, peripheral, knot, project_pd
 from slide_geometry import slide
-from k811_longitude_first_jet import basis, product_jet
+from basis_geometry import basis
+from bracket_first_jet import product_jet
 from graph_bracket import bracket
 from geometry_certificate import certify_polygon
 from k811_quantum_slide import ambient
@@ -54,7 +55,7 @@ def compute(path):
                               'trefoil_pipeline.py', 'fusion_tangle.py', 'skein_store.py',
                               'le_geometry.py', 'slide_geometry.py', 'graph_bracket.py',
                               'quantum_longitude.py', 'geometry_certificate.py',
-                              'k811_longitude_first_jet.py')})
+                              'basis_geometry.py', 'bracket_first_jet.py')})
     import snappy
     diagram = snappy.Link(project_pd(knot(7,5)[0]))
     diagram.simplify('global')

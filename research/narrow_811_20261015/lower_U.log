@@ -1,3 +1,0 @@
-{"k": 107, "status": 1, "message": "Time limit reached. (HiGHS Status 13: Time limit reached)", "objective": 32.0, "dual_bound": 4.0, "nodes": 611, "verified_cut": 32}
-{"k": 143, "status": 1, "message": "Time limit reached. (HiGHS Status 13: Time limit reached)", "objective": 34.0, "dual_bound": 3.0, "nodes": 549, "verified_cut": 34}
-{"k": 215, "status": 1, "message": "Time limit reached. (HiGHS Status 13: Time limit reached)", "objective": 32.000000000000036, "dual_bound": 3.0, "nodes": 614, "verified_cut": 32}

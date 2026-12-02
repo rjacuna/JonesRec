@@ -1010,3 +1010,398 @@ existence results, (2) invariants established by the construction, (3) explicit
 backend support restrictions, and (4) correctness of the result actually
 produced. None of the first three licenses an incorrect result; an explicit
 unsupported outcome is compatible with sound certification.
+
+
+### 2026-10-23: overlooking completed 8_11 certificates when drafting the paper
+
+I changed the new paper's main result to a conditional claim after failing
+to locate the completed 8_11 annihilation certificate. I relied on older
+incomplete-run notes and did not follow the successor run's final proof
+archives. The completed records were already available under
+`research/x8aedz_finish_811_20261019/`: `A_S3_independent_checks.json`,
+`A_backup_verified_receipt.json`, `P_J_completion_receipt.json`, and
+`P_J_backup_manifest.json`. They record the exact zero residual, regularity,
+and peripheral independence checks. The later unfinished H/P_C computation
+must not be confused with the completed A/P_J work.
+
+The correction restores the unconditional computational result in
+`aj_astra`, supplies its actual certificate argument, and records the exact
+archive locations and digests in NOTES.md and the paper's source inventory.
+Before declaring a result absent, trace successor runs, final manifests,
+restoration receipts, and input bindings. Absence of a large certificate from
+local working storage is not absence from the project's verified archive.
+Do not turn a retrieval failure into a mathematical proof gap.
+
+### 2026-10-24: leaving simplification disconnected from U/V production
+
+I added relative tangle simplification and exposed enhanced diagrams in the
+notebook API, but the symbolic U/V producer continued to compile the original
+polygonal curves or load their original Morse words. The enhanced diagrams
+shown in the paper were not the words consumed by that producer. Consequently
+simplifying a plotted diagram did not reduce the producer's computation.
+The potential wasted computation has not been measured; it must not be
+reported as a quantified financial saving.
+
+The missing connection is structural: the generic family needs its cut,
+meridian insertion, gamma insertion region, component colours and framing
+transport retained through simplification. A separately simplified closed
+picture for each gamma power does not supply those common interfaces.
+The corrected API separates `Tangle.simplify` (relative Reidemeister
+simplification with fixed boundary) from diagram enhancement (decomposition,
+simplification of the common pieces, and reassembly). Production and plotting
+must consume the same resulting decomposition. Benchmark the shared
+insertion-cutout composition against the existing two-half contraction,
+checking exact outputs as well as elapsed time and state counts. Do not
+infer a speedup merely from fewer crossings.
+
+
+### 2026-10-27: writing the AJ paper as a verification report rather than an exposition
+
+The user finished the introduction through detailed corrections and asked for
+an assessment of the remaining manuscript against that introduction and the
+CriticalValues paper. The body repeatedly says that a calculation, bound,
+normalization, or certificate was checked without putting the mathematical
+object and the decisive argument in front of the reader. Shortening this
+language alone would not repair the exposition.
+
+The user then clarified the scope of the proposed rewrite. Do not rework or
+reprove mathematics that is already understood and published. Cite the exact
+results and recall their arguments only where the reader needs them to
+understand our improvements. This is an exposition plan, not a request for new
+formalization, new algorithms, or another audit of completed certificates.
+
+Specific findings to retain for the next draft:
+
+* Separate adopted literature, short recalled arguments, our computational
+  improvements, and the exact computations for 8_11. Lê's attachment/basis
+  results and peripheral-to-Jones implication, standard PL/Morse theory,
+  Temperley--Lieb recoupling and Jones--Wenzl identities, Habiro integrality,
+  q-holonomic closure, and published qHyper and GK results should not be
+  presented as unfinished mathematics. Existing source-correspondence work
+  must not be erased by a new exposition plan.
+* Present mathematical inputs, outputs, and identities, rather than software
+  phrases such as 'accepted symbolic request', 'same destination', 'the
+  production calculation records', or 'the checker verifies'. Explain a
+  normalization by the chosen framing and orientation, not by a program flag.
+* The peripheral computation needs its actual reconstruction procedure,
+  finite degree bounds, and use of the published slide relations. Do not
+  demand a new proof of Lê's presentation. State precisely which consequences
+  are used to identify the reconstructed columns with peripheral action.
+* The trefoil calculation is the strongest model for the rewritten body.
+  Keep a single worked example close to the general algorithm. Its announced
+  polynomial F_{U,0} should be connected to actual evaluations/interpolation,
+  so that 'a complete column' includes the step currently hidden by 'gives'.
+* The minimality exposition must explain the passage from all kth Casoratians
+  to a universal exterior relation before explaining modular interpolation
+  and CRT reconstruction. Agreement on a single sequence or sampled points
+  is not universal annihilation. State the exact identity in all minor
+  coordinates that certifies the reconstruction.
+* Recall the right-division argument and the GK exterior-factor implication
+  briefly, with precise citations. Focus the added argument on using them
+  for reducible annihilators, testing factors on the intended sequence, and
+  making the local-bound, modular-degree, and orbit exclusions exhaustive.
+  A first-order exterior factor is only a candidate for an order-k factor.
+  Neither irreducibility of the input operator nor success of every search
+  is required to prove minimality for the given sequence.
+* The 8_11 proof needs a transparent explanation of the computations behind
+  '210 checks', the allowed factor orders, and the bounds in the exclusion
+  table. A database revision, hash, count of checks, or claim of exactness
+  cannot replace that explanation. Conversely, missing exposition or a
+  locally absent large file does not mean the completed archived mathematics
+  is missing or merely conjectural.
+* The user rejected a separate derivation of the classical character algebra
+  and longitude norm. Read the classical A-polynomial from Culler's table,
+  state the conversion to the paper's normalization, and compare it with
+  the specialization of the computed operator. Do not require the ranks
+  1, 3, and 10 or the characteristic polynomial as a preliminary section.
+  A shared boundary equation is not evidence of a fundamental-group
+  quotient onto the trefoil.
+* Use E for the shift, Q for q to the sequence index, gamma for basis loops,
+  and hats consistently for the named operators. Distinguish the ambient
+  module dimension from the first-dependence order. Convert stored indexing
+  once and use a fixed paper convention thereafter.
+* Prefer the user's pattern of an explicit object, a short calculation, and
+  its consequence. Avoid artificial methodological commentary, unnecessary
+  caveats, colons and em dashes in paper prose, and bullet lists of displayed
+  polynomial coefficients. Do not cut mathematical details just to shorten
+  the paper; cut repetition and routine published derivations instead.
+* Figures and tables are pedagogical parts of the exposition and should be
+  interspersed with it. Do not move useful explanatory material into an
+  appendix merely because it is supporting material. Repeated attempts at
+  typographic placement failed. The user explicitly instructed us to put
+  the material in the draft and let them direct its subsequent placement.
+  Do not make float optimization or pagination a prerequisite for drafting.
+  Raw coefficient files and machine-readable certificates still need an
+  accessible archive.
+
+The current introduction's section order is not a constraint. Plan the full
+exposition from the mathematical dependencies and the improvements, then
+revise the introduction around the final paper. The user requested the plan
+for review before implementing any rewrite of the remaining sections.
+
+
+### 2026-10-27: revising the exposition plan around the proof machinery
+
+The user rejected the proposed opening section deriving the classical
+A-polynomial of 8_11. It is available in Culler's table. The main body should
+start by introducing the Temperley--Lieb category and recalling our
+isomorphism between the cabling TL algebra and the 6j/fusion TL algebra.
+Do not replace this starting point with an unexplained appeal to fusion or
+with a new project to reprove all standard recoupling theory.
+
+The agreed priorities and expository dependencies are:
+
+1. TL category, the cabling/fusion isomorphism, and the common evaluation
+   method, including the relevant computational improvements.
+2. Computing the peripheral operator Phat using Lê's construction, worked
+   through for the trefoil 3_1. This is the first priority for the rewrite.
+3. Minimality and our extensions of GK, worked through for 7_4 with the
+   actual explicit right factors and the tests on the intended sequence.
+   This is the second priority. Together with the peripheral construction,
+   it is the machinery for the proof.
+4. The proof for 8_11, using that machinery and the classical polynomial from
+   Culler's table, without a separate character-variety calculation.
+5. Computing J and C and guessing/extending their recurrences, last, as an
+   account of discovery and for completeness. This is the last drafting
+   priority and must not delay the proof machinery.
+
+The introduction can be rearranged after the body is settled. Figures and
+Tables belong throughout the explanation; place them provisionally and
+accept the user's later directions rather than repeatedly trying to solve
+pagination first. These instructions revise the plan only. The user has not
+yet instructed implementation of the new body.
+
+
+### 2026-10-27: authorization to implement the revised exposition
+
+The user approved implementation of the revised plan and explicitly
+corrected the classical-polynomial convention. Culler's table omits L-1.
+The full A-polynomial in this manuscript is (L-1) times the tabulated
+nonabelian polynomial, after the stated orientation/variable conversion.
+Use this table comparison in the 8_11 proof, not a new derivation of the
+character algebra. The earlier note that implementation was not yet
+authorized is superseded by this approval.
+
+
+### 2026-10-27: keep the rewritten body in v4
+
+The user redirected the approved rewrite to a new version. Keep it in
+AJ/aj_solv4.tex, with independent solv4_sections and solv4_references.bib.
+Preserve aj_solv3 and the canonical v3 baseline. Culler's table excludes
+L-1; restore it in the definition of the full classical A-polynomial.
+The new body follows the approved mathematical dependencies, while the
+introduction may be revised around the settled body later. Explicit
+coefficient tables should retain integer coefficients, not introduce
+fractions by making every polynomial factor monic. State the bounds
+behind finite exclusions as formulas rather than hiding them in a
+certificate count. The 8_11 bounded systems have full rank in all 9, 8,
+and 8 classes; do not add a generic unresolved/resolved-class caveat.
+
+
+### 2026-10-27: introduce the TL category through immediate examples
+
+The user requested a diagram immediately after defining planar matchings,
+then diagrams for boundary-fixed deformation (including forbidden cases),
+stacking, circle removal, and tensor product. Put each example where its
+operation is introduced, not in one illustration after the whole paragraph.
+Use the displayed matching examples to give a concrete linear combination
+as a morphism. Use \mathbb{1} for identity morphisms, including the cable
+algebra identity and the identity term in a crossing.
+
+
+### 2026-10-27: distinguish diagrams from their linear evaluations
+
+Do not write cup(1) without first defining the tensor functor. State that
+the TL object n maps to V tensor n, object 0 maps to F, and the diagram
+cup:0->2 maps to a linear map F->V tensor V. Its argument 1_F is a scalar,
+not the TL object 1. Give source and target for both cup and cap and
+distinguish identity morphisms from scalar units.
+
+
+### 2026-10-27: modules and integrality in TL evaluation
+
+Use free F-modules for the target of the generic TL tensor functor. F is
+a field, but the module terminology matches the coefficient-ring viewpoint.
+Do not assert that all colored fusion maps have integral coefficients.
+The generic field allows projector denominators; Habiro's integral expansion
+places the normalized closed-knot values and cyclotomic coefficients in
+Z[q^{+/-1}], hence in the paper's R under q=t^{-4}.
+
+
+### 2026-10-27: restore vector-space terminology
+
+The user withdrew the module-terminology change after noting that F is a
+field. Use F-vector spaces in the TL tensor-functor exposition and omit
+the added discussion distinguishing F from R at this level. This supersedes
+the preceding instruction to use free F-modules. Retain the explicit
+functor, the cup/cap source and target, and the distinction between the
+scalar 1_F and the TL object 1.
+
+The scalar input of the cup map is simply 1, not 1_F. The user requested
+C(1) and deletion of the explanatory scalar-unit sentence. This supersedes
+the earlier notation 1_F; retain mathbb{1} for identity morphisms.
+
+Use Cup=T(cup) and Cap=T(cap) for the linear maps assigned to the
+TL cup and cap, including their composites and the images of e_i.
+
+Define every TL generator e_i explicitly, with numbered boundary points,
+before using the generator relations or T(e_i). An example labeled e_1
+is not a definition of all e_i. Explain its cup-after-cap decomposition
+before applying the tensor functor.
+
+Introduce the cup and cap morphisms before defining the general e_i,
+then give e_i inline as identities tensor (cup composed with cap) tensor
+identities. Define a turnback explicitly as an arc joining adjacent
+boundary points on the same edge before saying a projector kills it.
+
+The author uses bold type, not italics, for terms being defined inline.
+The turnback definition now follows this convention and has a second
+example inside a 4-to-2 matching, with the turnback highlighted.
+
+A turnback may join nonadjacent points on one edge, enclosing nested
+turnbacks. Reserve elementary turnback for adjacent endpoints. The
+author chose the nested pairing 2-5 and 3-4 as the illustrative example,
+replacing the earlier 4-to-2 example and its adjacency-only definition.
+
+When the author asks to illustrate a calculation, carry out the algebra
+or diagrammatic reduction. A picture with the asserted final value is
+not the calculation. The f_3 closure example now expands the projector,
+counts circles in each basis term, and derives delta^3-2 delta=Delta_3.
+
+Keep the diagram, its image under T, and a scalar evaluation distinct.
+In the f_3 example cl(D) is a morphism 0->0; T(cl(D)) is an endomorphism
+of F; its value on 1 is the displayed scalar. Show where T is applied
+instead of silently redefining the closure as a number.
+
+For an admissible triple (a,b,c), introduce the inclusion as i_{c,a,b}
+and specify its cabled matching. Define star as reflection in a horizontal
+line with coefficients fixed before using reflected trivalent diagrams.
+
+The author prefers figures at the left or right with surrounding text
+wrapping around them throughout the manuscript. Keep the bubble and
+fusion identities inline, and distinguish them by name and figure
+references. Full-scale printable folding templates remain separate
+from the wrapped narrative figures.
+
+The author found manuscript-wide wrapping confusing and retracted that
+layout preference. Restore the original layouts elsewhere; use optional
+wrapping only for bubble and fusion. Keep their equations inline. Provide
+a switchable environment so wrapping can be enabled or disabled without
+rewriting the figure or its prose. The broad experiment is archived in
+AJ/layout_variants/wrapped_all and is not the active layout.
+
+Current placement preference: keep figures in normal document flow,
+with wrapping disabled. Retain the switchable layout environments for
+later placement decisions; do not resume wrapping unless requested.
+
+
+### 2026-10-28: repeat failure to deliver the AFK review artifact
+
+The user was reviewing AJ v5 from a phone and had explicitly requested artifact
+publication for AFK mode. After the gamma-basis update and again after the
+introductory cabling update, the assistant returned a local PDF citation instead
+of completing the agreed AFK delivery. The user identified the latest occurrence
+as the second failure. A successful LaTeX build and a local copy under output/pdf
+are not evidence that a remotely accessible artifact was published.
+
+Earlier attempts also used a nested Page wrapper and an internal library-file
+link that the user reported did not open. A later local source-file reference
+timed out. Do not repeat these rejected delivery routes or describe them as a
+working standalone artifact.
+
+AFK review requirement: after each requested manuscript revision, complete the
+established remote artifact publishing step, verify that the published bytes match
+the latest PDF, and return the remotely usable artifact. Preserve this requirement
+across notation-only edits and successive turns. Do not silently fall back to a
+local file citation, a nested Page, or an unverified internal link. If the agreed
+publishing command or target cannot be recovered from the session, state that
+specific gap and ask for it rather than inventing another delivery method or
+claiming publication succeeded.
+
+### 2026-11-04: substituted a different construction for algebraic insertion
+
+In the AJ trefoil example, the assistant introduced auxiliary braids T and B
+and transported the cut accumulators through them instead of presenting the
+existing algebraic insertion algorithm. The actual symbolic evaluator takes the
+specified insertion block, recouples both base-half accumulators with `fuse`,
+contracts their coefficients with `fused_norm` while retaining the fused color,
+and uses `gamma_insertions.moments` to multiply each channel weight by chi_e^j.
+It does not introduce those auxiliary braids in that routine or evaluate a new
+Morse word for each inserted copy of gamma.
+
+The assistant then changed to a cut before the final cap and applied chi_e to
+the first two colored strands without establishing that this was the same
+insertion input. The resulting mismatch with the directly evaluated L_1 was
+wrongly presented as evidence that the algebraic insertion theorem was missing
+a hypothesis. This compared different constructions, not a faithful execution
+of the theorem with its expected result. It did not establish an error in the
+algebraic insertion theorem as written. Retract that diagnosis rather than
+modify the theorem to accommodate an assistant-created implementation mismatch.
+
+When illustrating this theorem, trace the existing evaluator's block indices,
+recoupling coefficients, pairing norms, and channel weights, and typeset that
+calculation. Keep its input fixed when comparing results. Do not substitute an
+extra geometric or braid construction and then blame the theorem for a failure
+of that substitute. A numerical or symbolic mismatch is evidence about the
+specific implementations compared; identify their inputs and operations before
+claiming it refutes the mathematical statement.
+
+### 2026-11-04: changed the cut instead of recombining the displayed accumulators
+
+When asked to supply the missing step for the existing (a,1,1,a) trefoil
+accumulators, the assistant substituted a different (1,a,a,1) cut and its
+coefficients. This did not answer the request. It also confused left-right
+recombination with the additional representation of a gamma insertion.
+Recombination itself needs no new cut or fused channel: expand both halves in
+the same cut basis, multiply matching entries by their fusion-tree norms,
+sum, and divide by the input inclusion norm. The implementation in
+u_moment_engine.evaluate (bilinear branch) performs precisely this weighted
+pairing; generic.norm_ratio supplies the normalized norm in the symbolic
+left-associated basis. For the original trefoil cut, this pairing has now been
+checked exactly against the direct L_0 evaluation. Keep the requested cut and
+basis. Do not replace an unfinished derivation with a calculation in another
+cut, or present that replacement as completion of the requested step.
+
+### 2026-11-05: conceded an insertion claim before checking the actual comparison
+
+Do not infer a code bug or correctness from a plausible discussion of cut labels.
+The exact audit in research/trefoil_cut_insertion_audit now freshly evaluates
+both original slide diagrams, with and without an explicit gamma loop. The
+existing sheared block-insertion evaluator agrees with both. A matrix transported
+back to the unchanged third-letter cut also agrees exactly, on the four labels
+(a-1,a-2,c), (a-1,a,c), (a+1,a,c), (a+1,a+2,c).
+The missing provenance was the evaluator's projection shear. Its crossing order
+is derived from exact slice coordinates (2,3,1, all positive), rather than chosen
+to fit a result. The old proposed order (2,1,3) differs by commuting disjoint
+crossings, but that observation does not excuse having omitted its derivation.
+Keep geometric transport, the block kernel's actual recoupling, and the final
+matrix on the requested basis explicit. Agreement for this example is not a
+proof of every insertion path or of the general theorem.
+
+### 2026-11-10: historical timing attribution and incomplete process termination
+
+NOTES §6 mislabeled historical Sage timings as Levitt's Mathematica timings.
+The original 8_5 notebook identifies Sage's `colored_jones_polynomial` as
+the producer and contains the exact same timings. Keep those archived
+numbers with their Sage provenance. Genuine archived Mathematica timings
+are available for other knots in BENCH1 and can be reused with matching
+workload and warm-cache scope clearly stated.
+
+The first new 8_5 race then exposed an implementation mistake in our
+monitor. Terminating the `wolframscript` launcher did not terminate its
+kernel. N=2 completed later in 0.057402 seconds; use this finite result,
+not the initial infinity classification. The revised worker publishes its
+kernel and subkernel PIDs, and the monitor kills those exact PIDs.
+The N=3 immediate termination check falsely treated macOS E (exiting) as
+still running; both PIDs were subsequently confirmed gone, with no result.
+The recovered receipt reports infinity but does not invent a missing
+monotonic cutoff time. The monitor now polls for final process exit and
+saves a stop request before signaling. Preserve initial and audited records.
+
+Also read the actual stable-CRT branch before describing its checks:
+`coloured_jones_mod` returns on stability before the separate
+`lift_reduces` call. These outputs were checked at every interpolation
+point and independently coefficient by coefficient, but the run did not
+execute that separate CRT check. No additional color was run after N=3,
+the first genuine infinity. All evidence is in
+`research/jones_85_hajij_levitt_20261110/`.

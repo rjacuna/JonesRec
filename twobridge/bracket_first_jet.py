@@ -15,6 +15,8 @@ import time
 from functools import lru_cache
 from sage.all import QQ,PolynomialRing
 import graph_bracket as G
+from basis_geometry import basis
+from le_geometry import as_curve
 
 R=PolynomialRing(QQ,names=('x','y'));x,y=R.gens()
 def wadd(a,b):
@@ -67,3 +69,8 @@ def jet(curves,verbose=False):
    derivative+=sign*classical(e,loops+ll)
   if verbose and v%50==0:print('jet',v,'of',len(edges)//4,'seconds',time.time()-st,flush=True)
  return p,derivative
+
+
+def product_jet(curve, k):
+    """Evaluate the bracket jet with k independently placed basis loops."""
+    return jet([as_curve(curve)] + basis(k))

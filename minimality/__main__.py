@@ -39,7 +39,7 @@ def main():
             saved=None
             if args.command=='verify':
                 saved=json.loads(Path(entry).read_text());path=Path(saved['binding']['receipt'])
-            else:path=ROOT/'aj/data'/DEFAULTS[entry] if entry in DEFAULTS else Path(entry)
+            else:path=ROOT/DEFAULTS[entry] if entry in DEFAULTS else Path(entry)
             if (saved is not None and saved['annihilation'].get('assumed')) or (saved is None and args.assume_annihilation):
                 P,binding,ann=assumed_input(path if saved else entry)
             else:

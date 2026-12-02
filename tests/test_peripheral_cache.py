@@ -26,13 +26,13 @@ from unittest.mock import patch
 import sys
 from jonesrec import Knot
 K = Knot('6_3', operator_db='operators.sqlite', workspace='.')
-P = K.peripheral_operator('J', timeout=120)
+P = K.peripheral_operator('J', construction='legacy', timeout=120)
 assert P.order() == 7
 assert 'minimality' not in sys.modules
 with patch('jonesrec._backend.call', side_effect=AssertionError('cache miss')):
     fresh = Knot('6_3', operator_db='operators.sqlite', workspace='.')
-    assert fresh.peripheral_operator('J').op() == P.op()
-    assert fresh.U().dimensions() == (7, 7)
+    assert fresh.peripheral_operator('J', construction='legacy').op() == P.op()
+    assert fresh.U(construction='legacy').dimensions() == (7, 7)
 '''],cwd=directory,env=env,capture_output=True,text=True,timeout=180)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 
@@ -84,13 +84,13 @@ with patch('jonesrec._backend.call', side_effect=AssertionError('cache miss')):
         with tempfile.TemporaryDirectory() as directory:
             database=Path(directory)/'operators.sqlite'
             K=Knot('6_3',operator_db=database,workspace=directory)
-            P=K.peripheral_operator(timeout=120)
+            P=K.peripheral_operator(construction="legacy",timeout=120)
             self.assertEqual(P.order(),7)
             self.assertEqual(P.metadata['derivation'],'completed exact empty-skein relation for these matrices')
             with patch('jonesrec._backend.call',side_effect=AssertionError('no fusion or elimination on cache hit')):
                 fresh=Knot('6_3',operator_db=database,workspace=directory)
-                self.assertEqual(fresh.U().dimensions(),(7,7))
-                self.assertEqual(fresh.peripheral_operator().op(),P.op())
+                self.assertEqual(fresh.U(construction="legacy").dimensions(),(7,7))
+                self.assertEqual(fresh.peripheral_operator(construction="legacy").op(),P.op())
 
 
 if __name__=='__main__':unittest.main()

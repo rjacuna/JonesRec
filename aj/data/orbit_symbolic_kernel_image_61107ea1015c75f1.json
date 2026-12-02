@@ -1,0 +1,14 @@
+{
+  "characteristic_zero_claimed": false,
+  "design": {
+    "input_task": "9eb19a32b4fdd32c31df5e049dd68109c4b8ca50b6003bb5d4645bba84ad3bd8",
+    "method": "field",
+    "prepared_sha256": "0c448657dfc14531d66458a854f8be6cf5346db8ba61894f70968c36545266bd",
+    "prime": 536870879,
+    "schema": "symbolic-orbit-kernel-image-v1"
+  },
+  "full_symbolic_modular_identity": true,
+  "normalization": "last coefficient = 1",
+  "order": 14,
+  "task": "4b72f168ee125c71c7bbf1b90de1b703a8292b97cbec1838e1a3bafca7ae702a"
+}

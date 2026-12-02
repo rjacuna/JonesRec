@@ -9,7 +9,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from ._diagram_cache import ArtifactCache,enhancement_binding,family_binding
+from jonesrec.visualization._diagram_cache import ArtifactCache,enhancement_binding,family_binding
 
 
 def _label_saved_components(spec,side,power):

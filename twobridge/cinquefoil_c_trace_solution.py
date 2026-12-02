@@ -13,7 +13,8 @@ from figure_eight_fused_residual import diagram_record
 from figure_eight_pipeline import immutable_export
 from le_geometry import peripheral, as_curve, knot
 from slide_geometry import slide
-from k811_longitude_first_jet import basis, product_jet
+from basis_geometry import basis
+from bracket_first_jet import product_jet
 from quantum_longitude import K as TX, t as tx, x as xx, Y, y, SlideReducer
 from graph_bracket import bracket
 from k811_quantum_slide import ambient

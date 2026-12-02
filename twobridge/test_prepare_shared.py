@@ -15,7 +15,7 @@ from skein_store import Store
 class Preparation(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path=Path(__file__).resolve().parents[1]/'research/burden_expanded_52_20261015/final.json.gz'
+        path=Path(__file__).resolve().parents[1]/'tests/fixtures/preparation_5_2.json.gz'
         cls.rows=json.loads(gzip.decompress(path.read_bytes()))['records']
 
     def test_all_twenty_exact_outputs_and_shared_counters(self):

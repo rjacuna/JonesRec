@@ -2,9 +2,12 @@
 
 Run with sage -python sites/jonesrec/tools/export_knots.py from the JonesRec checkout.
 """
+import argparse
+from concurrent.futures import ProcessPoolExecutor
 import io
 import json
 from pathlib import Path
+import sqlite3
 from xml.etree import ElementTree as ET
 
 import numpy as np
@@ -39,7 +42,7 @@ def native_figure(knot, name, style):
     ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
     xml = ET.fromstring(data.getvalue())
     xml.insert(0, ET.Element("{http://www.w3.org/2000/svg}title"))
-    xml[0].text = f"{NAMES[name]} — {style} diagram"
+    xml[0].text = f"{NAMES.get(name, name)} — {style} diagram"
     # Sage leaves its axes rectangle as a clip path, even when axes are hidden.
     (OUT / f"{name}-{style}.svg").write_bytes(ET.tostring(xml, encoding="utf-8"))
     return fig, ax
@@ -92,7 +95,8 @@ def standard_curve(ax):
     assert tip(walk[-1][-1]) == tip(walk[0][0])
     xy = np.concatenate([part[:-1] for part in walk] + [walk[-1][-1:]])
     arclen = np.r_[0, np.cumsum(np.linalg.norm(np.diff(xy, axis=0), axis=1))]
-    dist = np.linspace(0, arclen[-1], 3200, endpoint=False)
+    samples = max(3200, int(np.ceil(arclen[-1] / .015)))
+    dist = np.linspace(0, arclen[-1], samples, endpoint=False)
     xy = np.stack([np.interp(dist, arclen, a) for a in xy.T], axis=1)
     deriv = np.roll(xy,-1,axis=0) - np.roll(xy,1,axis=0)
     deriv /= np.linalg.norm(deriv,axis=1)[:,None]
@@ -118,13 +122,12 @@ def trefoil_curve(writhe):
                             np.sign(writhe)*.61*np.sin(3*t)))
 
 
-def crossing_signs(curve):
-    """Read oriented double points from the projected space curve as a separate check."""
-    # A rotated starting sample keeps grid vertices away from true double points.
-    a = curve[2::7]
-    v = np.roll(a, -1, axis=0)-a
-    determinant = lambda x, y: x[...,0]*y[...,1]-x[...,1]*y[...,0]
-    signs = []
+def projected_crossings(curve, stride):
+    """For every crossing return under-arc time, over-arc time, and their determinant."""
+    a = curve[2::stride] if stride != 1 else curve
+    v = np.roll(a, -1, axis=0) - a
+    determinant = lambda x, y: x[...,0]*y[...,1] - x[...,1]*y[...,0]
+    crossings = []
     for i in range(len(a)-2):
         following = v[i+2:]
         delta = a[i+2:] - a[i]
@@ -133,13 +136,37 @@ def crossing_signs(curve):
         f, g = determinant(delta, following)/divisor, determinant(delta, v[i])/divisor
         at = np.flatnonzero((np.abs(det)>1e-10) & (f>0) & (f<1) & (g>0) & (g<1))
         for j in at:
-            first_depth = a[i,2] + f[j]*v[i,2]
-            second_depth = a[i+2+j,2] + g[j]*following[j,2]
-            signs.append(int(np.sign(det[j]*(first_depth-second_depth))))
-    return signs
+            second = i+2+j
+            if i == 0 and second == len(a)-1:
+                continue
+            t, u = i+f[j], second+g[j]
+            z = a[i,2] + f[j]*v[i,2]
+            w = a[second,2] + g[j]*following[j,2]
+            if abs(z-w) < 1e-7:
+                raise ValueError("Intersecting branches in space curve")
+            crossings.append((t,u,det[j]) if z < w else (u,t,-det[j]))
+    return crossings
 
 
-def export_space_curve(name, curve, radius):
+def verify_projected_jones(curve, expected):
+    """Independently recover an oriented PD from the rounded orbit coordinates."""
+    crossings = projected_crossings(curve, stride=1)
+    along = sorted(t for under,over,_ in crossings for t in (under,over))
+    index = {t:i for i,t in enumerate(along)}
+    size = len(along)
+    pd = []
+    for under,over,det in crossings:
+        u, v = index[under], index[over]
+        # PD starts on the incoming underpass and continues counterclockwise.
+        left, right = ((v-1) % size, v) if det > 0 else (v, (v-1) % size)
+        pd.append(((u-1) % size,left,u,right))
+    jones = Link(pd).jones_polynomial(new_convention=False)
+    if jones.dict() != expected.dict():
+        raise ValueError("The space curve disagrees with the stored J(2).")
+    return [-int(np.sign(det)) for _,_,det in crossings]
+
+
+def export_space_curve(name, curve, radius, signs, expected):
     """Compact equal-length samples of the same closed curve used by the renderer."""
     closed = np.vstack((curve, curve[0]))
     length = np.r_[0, np.cumsum(np.linalg.norm(np.diff(closed,axis=0),axis=1))]
@@ -149,6 +176,8 @@ def export_space_curve(name, curve, radius):
     points[:,:2] -= center
     extent = float(np.max(np.ptp(curve[:,:2],axis=0))) + 2*radius
     geometry = dict(points=points.round(5).tolist(),radius=radius,extent=extent)
+    published = np.asarray(geometry["points"])
+    assert sorted(verify_projected_jones(published, expected)) == sorted(signs), name
     (OUT/f"{name}-space.json").write_text(json.dumps(geometry,separators=(",",":"))+"\n")
 
 
@@ -195,39 +224,79 @@ def render_tube(name, curve, radius):
     image.save(OUT/f"{name}-ribbon.webp",quality=94,method=5)
 
 
-def main():
+def verify_plat(presentation, expected):
+    """Close the actual drawn word using the cups and caps in the Jones presentation."""
+    from spherogram.links.tangles import BraidTangle, join_strands
+    strands = presentation["strands"]
+    braid = BraidTangle(presentation["word"], strands)
+    for end, offset in [("bottom", 0), ("top", strands)]:
+        for a, b in presentation[end]:
+            join_strands(braid.adjacent[offset+a-1], braid.adjacent[offset+b-1])
+    closed = Link(braid.crossings)
+    if len(closed.link_components) != 1 or closed.jones_polynomial(new_convention=False).dict() != expected.dict():
+        raise ValueError("Plat closure disagrees with the stored knot and J(2).")
+
+
+def export_one(name):
     from matplotlib import pyplot
-    OUT.mkdir(parents=True,exist_ok=True)
-    items=[]
-    for name,label in NAMES.items():
-        k=Knot(name)
-        fig,ax=native_figure(k,name,"standard")
+    knot = Knot(name)
+    result = {"knot": name, "name": NAMES.get(name, name)}
+    try:
+        fig, ax = native_figure(knot, name, "standard")
+        data = knot._presentation_data["standard"]
+        result.update(standard=f"{name}-standard.svg", standard_pd=data["pd"],
+                      standard_mirrored_from_catalogue=data["mirror"])
+        writhe = int(Link(data["pd"]).writhe())
+        result.update(standard_writhe=writhe, crossings=len(data["pd"]))
         curve,crossings=standard_curve(ax)
-        pyplot.close(fig)
-        data=k._presentation_data["standard"]
-        writhe=int(Link(data["pd"]).writhe())
-        assert crossings==len(data["pd"])==int(name.split('_')[0])
-        if name=="3_1":
-            curve=trefoil_curve(writhe)
-            radius=.219
+        assert crossings == len(data["pd"]) == int(name.split('_')[0]), name
+        if name == "3_1":
+            curve, radius = trefoil_curve(writhe), .219
         else:
-            # Rotate the native presentation slightly as on an illustration plate.
-            a=np.deg2rad(16); R=np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
-            curve[:,:2]=curve[:,:2]@R.T
-            radius=.115
-        signs=crossing_signs(curve)
-        assert len(signs)==crossings and sum(signs)==writhe, (name, signs, writhe)
-        export_space_curve(name,curve,radius)
+            a=np.deg2rad(16)
+            rotation=np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
+            curve[:,:2] = curve[:,:2] @ rotation.T
+            radius = .115
+        signs = [-int(np.sign(det)) for _,_,det in projected_crossings(curve,stride=7)]
+        assert len(signs) == crossings and sum(signs) == writhe, (name, signs, writhe)
+        export_space_curve(name,curve,radius,signs,knot.J()(2))
         render_tube(name,curve,radius)
-        fig,_=native_figure(k,name,"plat");pyplot.close(fig)
-        items.append(dict(knot=name,name=label,crossings=crossings,
-                          standard_pd=data["pd"],standard_writhe=writhe,ribbon_crossing_signs=signs,
-                          standard_mirrored_from_catalogue=data["mirror"],
-                          standard=f"{name}-standard.svg",plat=f"{name}-plat.svg",
-                          ribbon=f"{name}-ribbon.webp",space=f"{name}-space.json"))
-        print(f"{name}: wrote two Sage figures and checked tube",flush=True)
-    (OUT/"manifest.json").write_text(json.dumps(items,indent=2)+"\n")
+        result.update(ribbon_crossing_signs=signs, ribbon=f"{name}-ribbon.webp", space=f"{name}-space.json")
+    except (ValueError, RuntimeError, AssertionError) as exc:
+        print(f"{name}: {type(exc).__name__} in standard or spatial diagram: {exc}", flush=True)
+    finally:
+        pyplot.close("all")
+    try:
+        native_figure(knot,name,"plat")
+        verify_plat(knot._presentation_data["plat"], knot.J()(2))
+        result.update(plat=f"{name}-plat.svg", plat_source=knot._presentation_data["plat"]["source"])
+    except (ValueError, RuntimeError) as exc:
+        print(f"{name}: plat unavailable: {exc}", flush=True)
+    finally:
+        pyplot.close("all")
+    print(name, [s for s in ["standard","plat","ribbon"] if s in result],flush=True)
+    return result
 
 
-if __name__=="__main__":
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--refresh", action="store_true", help="Rebuild already validated diagrams")
+    options = parser.parse_args()
+    OUT.mkdir(parents=True,exist_ok=True)
+    db = Path(__file__).resolve().parents[3] / "out/jonesrec.sqlite"
+    with sqlite3.connect(db.as_uri()+"?mode=ro",uri=True) as con:
+        names = [row[0] for row in con.execute("SELECT DISTINCT knot FROM honest")]
+    names.sort(key=lambda name: tuple(map(int,name.split("_"))))
+    manifest = OUT / "manifest.json"
+    existing = {r["knot"]:r for r in json.loads(manifest.read_text())} if manifest.exists() else {}
+    todo = [k for k in names if options.refresh or not all((OUT/existing.get(k,{}).get(mode,"")).is_file()
+                                                           for mode in ("standard","space","plat","ribbon"))]
+    with ProcessPoolExecutor(max_workers=options.workers) as pool:
+        for record in pool.map(export_one,todo):
+            existing[record["knot"]] = record
+    manifest.write_text(json.dumps([existing[k] for k in names],indent=2)+"\n")
+
+
+if __name__ == "__main__":
     main()

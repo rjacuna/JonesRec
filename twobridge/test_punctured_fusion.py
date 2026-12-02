@@ -4,7 +4,7 @@ from pathlib import Path
 from fractions import Fraction as F
 from sage.all import PolynomialRing
 from punctured_fusion import compile_morse,evaluate,KL
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from six_three_fused_slide import reconstruct,cut_bound,annulus_certificate
 from skein_store import Store
 

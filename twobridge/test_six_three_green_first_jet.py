@@ -5,7 +5,7 @@ from quantum_longitude import K, t, x, SlideReducer
 from skein_store import Store
 from trefoil_pipeline import DEFAULT_DB, polynomial
 from six_three_trace_inputs import RUN
-from k811_longitude_first_jet import product_jet
+from bracket_first_jet import product_jet
 from le_geometry import peripheral
 from slide_geometry import slide
 from bracket_first_jet import y

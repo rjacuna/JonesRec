@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns2="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" width="330.834192pt" height="328.699778pt" viewBox="0 0 330.834192 328.699778" version="1.1">
+ <title>6_2 — standard diagram</title><metadata>
+  <rdf:RDF>
+   <ns2:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <ns2:Agent>
+      <dc:title>JonesRec with SageMath</dc:title>
+     </ns2:Agent>
+    </dc:creator>
+   </ns2:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 328.699778  L 330.834192 328.699778  L 330.834192 0  L 0 0  L 0 328.699778  z " style="fill: none" />
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M -1 321.526527  L 322.534361 321.526527  L 322.534361 -1  " style="fill: none" />
+   </g>
+   <g id="matplotlib.axis_1" />
+   <g id="matplotlib.axis_2" />
+   <g id="patch_3">
+    <path d="M 169.008208 75.244988  Q 236.1759 75.244988 236.1759 155.206527  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linejoin: miter" />
+   </g>
+   <g id="line2d_1">
+    <path d="M 236.1759 155.206527  L 236.1759 155.206527  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="patch_4">
+    <path d="M 156.214361 75.244988  C 156.214361 -4.71655 76.252823 -4.71655 76.252823 62.451142  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linejoin: miter" />
+   </g>
+   <g id="line2d_2">
+    <path d="M 76.252823 62.451142  L 76.252823 62.451142  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="line2d_3">
+    <path d="M 143.420515 75.244988  L 76.252823 75.244988  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="line2d_4">
+    <path d="M 156.214361 75.244988  L 156.214361 142.412681  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="line2d_5">
+    <path d="M 223.382054 155.206527  L 156.214361 155.206527  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="patch_5">
+    <path d="M 236.1759 155.206527  Q 236.1759 235.168065 169.008208 235.168065  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linejoin: miter" />
+   </g>
+   <g id="line2d_6">
+    <path d="M 169.008208 235.168065  L 169.008208 235.168065  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="patch_6">
+    <path d="M 248.969746 155.206527  Q 316.137438 155.206527 316.137438 235.168065  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linejoin: miter" />
+   </g>
+   <g id="line2d_7">
+    <path d="M 316.137438 235.168065  L 316.137438 235.168065  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="patch_7">
+    <path d="M 316.137438 235.168065  Q 316.137438 315.129604 236.1759 315.129604  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linejoin: miter" />
+   </g>
+   <g id="line2d_8">
+    <path d="M 236.1759 315.129604  L 236.1759 315.129604  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="patch_8">
+    <path d="M 236.1759 315.129604  Q 156.214361 315.129604 156.214361 235.168065  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linejoin: miter" />
+   </g>
+   <g id="line2d_9">
+    <path d="M 156.214361 235.168065  L 156.214361 235.168065  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="patch_9">
+    <path d="M 76.252823 75.244988  C -3.708715 75.244988 -3.708715 155.206527 63.458977 155.206527  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linejoin: miter" />
+   </g>
+   <g id="line2d_10">
+    <path d="M 63.458977 155.206527  L 63.458977 155.206527  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="line2d_11">
+    <path d="M 76.252823 88.038835  L 76.252823 155.206527  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="line2d_12">
+    <path d="M 156.214361 168.000373  L 156.214361 235.168065  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="line2d_13">
+    <path d="M 156.214361 155.206527  L 89.046669 155.206527  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+   <g id="patch_10">
+    <path d="M 143.420515 235.168065  Q 76.252823 235.168065 76.252823 155.206527  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linejoin: miter" />
+   </g>
+   <g id="line2d_14">
+    <path d="M 76.252823 155.206527  L 76.252823 155.206527  " clip-path="url(#pdf8a10cdd2)" style="fill: none; stroke: #364cb7; stroke-width: 2.8; stroke-linecap: square" />
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdf8a10cdd2">
+   <rect x="-10.105639" y="-11.113473" width="332.64" height="332.64" />
+  </clipPath>
+ </defs>
+</svg>

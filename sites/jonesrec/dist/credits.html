@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data sources · JonesRec</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="icon" href="assets/mark.svg?v=8_11-plat" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="atlas-heading" href="index.html">Rolfsen’s table</a>
+      </div>
+    </header>
+    <main class="credits">
+      <h1>Data sources</h1>
+      <h2>Knot records</h2>
+      <p>
+        Charles Livingston and Allison H. Moore maintain KnotInfo. The atlas uses Sören Oehms’s packaged
+        snapshot for knot classifications and signed planar diagrams. Spatial stills for knots beyond the
+        JonesRec collection use the signed planar diagrams in KnotInfo.
+        <a href="https://knotinfo.org">KnotInfo</a> ·
+        <a href="assets/records/SOURCES.txt">Data provenance</a> ·
+        <a href="assets/records/COPYING.txt">Catalogue license</a>
+      </p>
+      <h2>JonesRec</h2>
+      <p>
+        JonesRec supplies the exact colored Jones polynomials, Habiro coefficients, Jones and Habiro
+        operators, and spatial knot stills. Colors marked
+        as recurrence extensions were computed from the stored recurrence. Operator coefficients use
+        JonesRec’s public <i>E</i>, <i>Q</i> ordering.
+      </p>
+      <p>
+        Browser evaluation uses exact arithmetic with the FLINT WebAssembly build from Flintell.
+        When a closed form is unavailable, JonesRec evaluates the Markov closure of a KnotInfo braid
+        using its fusion basis.
+        <a href="https://github.com/rjacuna/flintell">Flintell source</a> ·
+        <a href="assets/objects/evaluator/LICENSE">License</a>
+      </p>
+      <h2>Typesetting</h2>
+      <p>
+        The atlas uses KaTeX for mathematical notation and Inter for interface text.
+        <a href="assets/objects/vendor/KaTeX-LICENSE.txt">KaTeX license</a> ·
+        <a href="assets/fonts/Inter-LICENSE.txt">Inter license</a>
+      </p>
+    </main>
+  </body>
+</html>

@@ -7,10 +7,14 @@ name = "jonesrec"
 version = "0.2.0"
 description = "Notebook interface to JonesRec's exact knot and operator certifiers"
 requires-python = ">=3.10"
-dependencies = ["hologuess>=0.3.0"]
+dependencies = ["hologuess>=0.4.0"]
 
 [project.optional-dependencies]
 diagrams = ["GridPythonModule==0.1.2", "reportlab>=4"]
 
-[tool.setuptools]
-packages = ["jonesrec"]
+[tool.setuptools.packages.find]
+include = ["jonesrec", "jonesrec.*"]
+
+[tool.setuptools.package-data]
+jonesrec = ["formula_presentations.json", "habiro_values.json"]
+"jonesrec.visualization.slides" = ["slide_three_views.html", "fusion_tree.js"]

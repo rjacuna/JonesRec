@@ -11,11 +11,12 @@ import subprocess
 import zipfile
 
 
-def export_box_nets(knot, directory, *, count=14, scale=25, previews=True):
+def export_box_nets(knot, directory, *, count=14, scale=25, previews=True, face_labels=False):
     """Write SVG/PDF nets, optional PNG previews, and an HTML gallery.
 
     ``knot`` can be a Knot instance or a standard knot name. Rendering the
     preview images uses Poppler's pdftoppm; SVG and PDF need no external viewer.
+    Face names, seam letters, and fold-back annotations require face_labels=True.
     """
     from .api import Knot
     if isinstance(knot,str):knot=Knot(knot)
@@ -24,7 +25,7 @@ def export_box_nets(knot, directory, *, count=14, scale=25, previews=True):
     if previews and not shutil.which('pdftoppm'):
         raise RuntimeError('PNG previews require pdftoppm; use previews=False for SVG/PDF only.')
     rows=[]
-    for side,power,net in knot.box_nets(count=count,scale=scale):
+    for side,power,net in knot.box_nets(count=count,scale=scale,face_labels=face_labels):
         stem=f'{side}_{power:02d}_net'
         net.save(directory/(stem+'.svg'))
         net.save(directory/(stem+'.pdf'))
@@ -35,7 +36,7 @@ def export_box_nets(knot, directory, *, count=14, scale=25, previews=True):
         row=dict(side=side,power=power,stem=stem,page_size_mm=net.page_size)
         rows.append(row)
         print(f'{side}: {power} γ-copies exported',flush=True)
-    metadata=dict(count=count,panels=rows,
+    metadata=dict(count=count,face_labels=bool(face_labels),panels=rows,
                   reference='Original knot shown in blue on every net.',
                   basis_display='Parallel γ-copies separated vertically by a display isotopy; source coordinates unchanged.')
     (directory/'manifest.json').write_text(json.dumps(metadata,indent=2)+'\n')
@@ -73,11 +74,15 @@ def export_box_nets(knot, directory, *, count=14, scale=25, previews=True):
     return directory/'index.html'
 
 
-if __name__=='__main__':
+def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('knot')
     parser.add_argument('--count',type=int,default=14)
     parser.add_argument('--output',type=Path)
-    args=parser.parse_args()
+    parser.add_argument('--face-labels',action='store_true',help='Show face names, seam letters, and fold-back annotations.')
+    args=parser.parse_args(argv)
     output=args.output or Path('out/diagrams')/(args.knot+'_box_net_family')
-    print(export_box_nets(args.knot,output,count=args.count))
+    print(export_box_nets(args.knot,output,count=args.count,face_labels=args.face_labels))
+
+
+if __name__=='__main__':main()

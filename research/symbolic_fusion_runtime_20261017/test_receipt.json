@@ -1,1 +1,0 @@
-{"final_small_workflow_validation": "release_validation_1792213688330063000/summary.json", "memory_policy_command": "cd deployment/aws_sage && python3 -m unittest test_column_policy", "memory_policy_result": "pass", "memory_policy_tests": 5, "runtime_log_sha256": "06009f67eaffb0d0e3ca72ade9620f93fa2e3f425542bc9021fcb1f648e67bad", "runtime_result": "pass", "runtime_tests": 19}

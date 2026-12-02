@@ -56,9 +56,9 @@ After these bounded tests, the user instructed that state limits must default
 to infinity and that the 6_3 calculation must finish. Production defaults now
 use `None` (unlimited), including the CLI and downstream certificate stages.
 Explicit finite limits remain available for checkpoint regression tests.
-`run_six_three_parallel.py` resumes the seven exact column frontiers in
-`out/parallel_63/unbounded.sqlite`, then runs trace calibration and the stored-A
-certificate checker. Reuse checks every compiled diagram/order field and
+The retired parallel launcher resumed the seven exact column frontiers in
+`out/parallel_63/unbounded.sqlite` before trace calibration and the stored-A
+certificate check. Reuse checks every compiled diagram/order field and
 retains original sources and checkpoint provenance; no history is erased.
 The original 8_11 worker is preserved. The unlimited run is a computation in
 progress, not an already established 6_3 certificate.

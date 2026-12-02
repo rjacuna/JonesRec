@@ -1,4 +1,4 @@
-"""Coloured Jones recurrences for knots, on top of the general q-holonomic solver in aj/qhsolve.py.
+"""Coloured Jones recurrences for knots, using Hologuess.
 
 The solver knows nothing about knots: it takes a `Sequence` -- something it can evaluate at specialisations q -> g in
 GF(p) -- and returns the minimal operator annihilating it.  What lives here is everything that IS about knots: where the
@@ -26,11 +26,11 @@ import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skein'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import qhsolve as qh
+from hologuess import _qhsolve as qh
 from knot_solver import KERNEL_BACKENDS, knot_solver, point_sampler
 # Only what this module actually uses.  The previous list re-exported twenty-eight names to use five, which is how
 # an unused helper with an int64 overflow in it kept looking live.  Anything else: reach for it through `qh.`.
-from qhsolve import (PRIMES, GUARD, NUSE_EXTRA, MEM_FRAC, pow_mod, inv_mod, eval_laurent, nullspace_mod, point_matrices,
+from hologuess._qhsolve import (PRIMES, GUARD, NUSE_EXTRA, MEM_FRAC, pow_mod, inv_mod, eval_laurent, nullspace_mod, point_matrices,
                      annihilates_exactly, to_sage, probe_dim, extract, predict_band)
 
 
@@ -574,7 +574,7 @@ def _recC(a, solver, backend):
     u, info = solver.solve(seq, PRIMES[:a.primes], a.procs, a.max_order, a.max_degree,
                        band=None if not a.band else (-a.band, a.band), ref_mode=a.ref_mode,
                        grow_to=(a.max_colours if a.grow else 0), label='rec_C(%s)' % a.knot, min_primes=a.min_primes, max_points=a.max_points,
-                       store=JDB().kernel_store())   # permanent: an interrupted extraction resumes, see qhsolve's kernel store
+                       store=JDB().kernel_store())   # permanent: an interrupted extraction resumes, see Hologuess's kernel store
     if u is None:
         print("  no rec_C with a one-dimensional kernel within order <= %d%s; orders proved empty %s" % (
             a.max_order, '' if a.max_degree <= 0 else ', degree <= %d' % a.max_degree, info['proved_empty']))
@@ -599,10 +599,24 @@ def _recC(a, solver, backend):
     show_op(u, 'C', a.knot)
 
 def load_recC(knot):
-    d = json.load(open('out/qholo/%s_recC.json' % knot)); assert d['valid'], "rec_C(%s) is not certified" % knot
+    from opstore import OpStore
+    coefficients, revision = OpStore().best(knot, 'C')
+    if coefficients and revision['valid']:
+        rows = ((b, j, e, c) for (b, j, e), c in coefficients.items())
+        order = revision['ord']
+    else:
+        path = 'out/qholo/%s_recC.json' % knot
+        if not os.path.exists(path):
+            return None
+        with open(path) as source:
+            rec = json.load(source)
+        if not rec['valid']:
+            return None
+        rows, order = rec['cells'], rec['order']
     cells = {}
-    for b, j, e, c in d['cells']: cells.setdefault((b, j), {})[e] = c
-    return d['order'], cells
+    for b, j, e, c in rows:
+        cells.setdefault((b, j), {})[e] = c
+    return order, cells
 
 def cmd_ahat(a):
     with knot_solver(getattr(a, 'kernel_backend', None)) as (solver, backend):
@@ -628,7 +642,7 @@ def _ahat(a, solver, backend):
         orient = a.orient if a.orient != 'auto' else (jones_orientation(a.knot, jf) or 'plain')
         cells, _, _ = cells_for(Ared, dM2, orient == 'mirror')
         print("%s: SkeinA cells: order %d, margin %d, %d cells, orientation %s" % (a.knot, order, dM2, len(cells), orient), flush=True)
-    rec = load_recC(a.knot) if os.path.exists('out/qholo/%s_recC.json' % a.knot) else None
+    rec = load_recC(a.knot)
     t0 = time.time()
     def make_seq(cells, sampler=None):
         nrows = len(cells) + NUSE_EXTRA; nmax = nrows + order + 2
@@ -703,7 +717,7 @@ def _ahat(a, solver, backend):
             break
         if chosen is None: raise RuntimeError("no shape up to two extra factors of A_K gives an operator (factors %s)" % [str(f) for f in facs])
         dM2 = chosen; cells, _, _ = cells_for(Ared, dM2, orient == 'mirror')
-    seq, nrows, nmax = make_seq(cells, point_sampler(backend))
+    seq, nrows, nmax = make_seq(cells, point_sampler())
     if nmax > NJ: print("  %d honest J values; colours to %d from rec_C(%s) (order %d) at the points" % (NJ, nmax, a.knot, rec[0]), flush=True)
     band = tuple(a.band) if a.band else None          # None: predicted from the degrees of J, then sharpened on the reference cell
     if band is None: solver.plan(seq, cells, nrows)

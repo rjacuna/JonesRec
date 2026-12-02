@@ -1,5 +1,0 @@
-{"stage": "direct_action_and_exact_root_charpoly_verification", "seconds": 0.05373658298049122}
-{"stage": "load_convert_certified_projected_cache", "seconds": 1.2836741659557447}
-{"stage": "generate_11_columns_each_side", "seconds": 0.5677529579843394}
-{"stage": "exact_12_polynomial_and_72_matrix_entry_verification", "seconds": 0.7497253339970484}
-{"complete": true, "seconds": 2.7420818749815226, "stages": [{"stage": "direct_action_and_exact_root_charpoly_verification", "seconds": 0.05373658298049122}, {"stage": "load_convert_certified_projected_cache", "seconds": 1.2836741659557447}, {"stage": "generate_11_columns_each_side", "seconds": 0.5677529579843394}, {"stage": "exact_12_polynomial_and_72_matrix_entry_verification", "seconds": 0.7497253339970484}], "peak_rss_bytes": 325435392, "boundary_states_constructed": 0, "boundary_tensors_loaded": false, "projected_cache_reused": true, "cold_projection_solved": false, "projection_cache_sha256": "7587882bc052082ba8504d1f2dd8454c0dfef0468cd2e7d24e3da321da417a10", "exact_generic_polynomials_checked": 12, "exact_matrix_entries_checked": 72, "generated_columns_per_side": 11, "baseline_rerun": false, "aws_used": false}

@@ -73,7 +73,7 @@ Validation on 2026-10-14: 17 Sage tests passed. Actual trefoil and 5_1
 certificates passed fresh independent replay. Bounded 30-second qHyper
 diagnostics on 4_1, 5_2 and 6_1 returned open; fast completion of those
 searches has not been demonstrated. The independent implementation audit is
-[`IMPLEMENTATION_REVIEW.md`](../research/minimality_literature_20261014/IMPLEMENTATION_REVIEW.md).
+available in Git history at `2069b067:research/minimality_literature_20261014/IMPLEMENTATION_REVIEW.md`.
 The validation receipt and source archives are under `out/minimality/`.
 
 The classical root filter also rejects candidate numerator/denominator pairs

@@ -34,7 +34,7 @@ class LeConstructionCorrespondence(unittest.TestCase):
             ('basis_geometry.py', '10**11*(i+1)*(i+2)', '10**11'),
             ('production_geometry.py', 'peripheral_with_certificate(core, 0)', 'peripheral_with_certificate(core, 1)'),
             ('production_geometry.py', "reference-diagram['writhes'][0]", "reference+diagram['writhes'][0]"),
-            ('k811_longitude_first_jet.py', '[as_curve(curve)]+basis(k)', '[as_curve(curve)]'),
+            ('bracket_first_jet.py', '[as_curve(curve)] + basis(k)', '[as_curve(curve)]'),
             ('vertex_perturbation.py', 'str(F(coordinate))', 'str(F(0))'),
         ]
         for name, old, new in changes:

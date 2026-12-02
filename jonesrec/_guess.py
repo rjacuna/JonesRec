@@ -1,4 +1,4 @@
-"""Notebook bindings to the existing qhsolve/qholo reconstruction machinery.
+"""Notebook bindings to the Hologuess and the knot reconstruction pipeline.
 
 This module runs only in the isolated JSON worker, where legacy store defaults
 can be bound to the notebook's chosen databases without changing its process.
@@ -59,8 +59,8 @@ def _guess(p, qh, backend):
                     self._terms = self._cap = min(n, p['max_terms'])
                     return self._terms
 
-            seq = Jones(name, J, meta, rec, p['workers'], terms, point_sampler(backend))
-        # qhsolve may request a growth step beyond grow_to; enforce the user's
+            seq = Jones(name, J, meta, rec, p['workers'], terms, point_sampler())
+        # Hologuess may request a growth step beyond grow_to; enforce the user's
         # actual cap in the source as well as in the detector.
         if p['max_terms'] and p['operator_class'] == 'H':
             grow = seq.grow
@@ -69,7 +69,7 @@ def _guess(p, qh, backend):
         source.update(initial_terms=terms, knot=name)
     else:
         polys = [{int(e): int(c) for e, c in value.items()} for value in p['values']]
-        sampler = point_sampler(backend)
+        sampler = point_sampler()
 
         class FiniteSequence(qh.Sequence):
             def __init__(self): self._cap = len(polys)

@@ -88,7 +88,7 @@ class Sequence:
         modular requests that engine explicitly; values uses `terms` exact values.
         max_terms optionally lets modular detection grow beyond its initial data.
         max_degree=0 lets the available terms determine the Q-degree search bound.
-        kernel_backend can select Hologuess flint or numpy, or the original qhsolve.
+        kernel_backend can select Hologuess flint or numpy.
         Modular evaluations and kernel solves are cached. The returned operator
         is a guess; annihilation and minimality are separate checks.
         """
@@ -412,6 +412,9 @@ class Operator:
         result=_backend.call('annihilation', target._payload(record=record,
             operator_class=self.operator_class, independent_j2=wire_laurent(target.J()(2))
             if self.operator_class=='A' else None), timeout=timeout, verbose=verbose)
+        if result['status']=='certified' and record['order']>0:
+            from ._jones_evaluation import recurrence_groups
+            target._recurrences[self.operator_class] = recurrence_groups(record)
         return self._certification_result(result,multiplier)
 
     def _certification_result(self, result, multiplier):
@@ -464,6 +467,7 @@ class Knot:
         self._default_workspace = workspace is None
         self.workspace = Path(workspace or _backend.root()/'out/notebooks'/tag).expanduser().resolve()
         self._sequences, self._matrices = {}, None
+        self._recurrences = {}
         self._supplied, self._receipt = {}, None
 
     def _set_descriptor(self, descriptor):
@@ -519,7 +523,7 @@ class Knot:
         if self._descriptor['type']=='two_bridge':
             p=self._descriptor['presentation'][0]
         else:
-            from ._diagram_cache import ArtifactCache,family_binding,named_binding
+            from jonesrec.visualization._diagram_cache import ArtifactCache,family_binding,named_binding
             named=named_binding(self,'U',0) is not None
             if named:
                 cache=ArtifactCache(self.operator_db)
@@ -548,15 +552,76 @@ class Knot:
             raise NotImplementedError(
                 f'{self.name} is not a two-bridge knot. {method}() is not implemented for this knot.')
 
-    def plot3D(self, *, basis=0, timeout=None):
+    def animate_slide(self, fixed='left', *, show_knot=False, show_strands=False, show_gamma=False,
+                      gamma_width=None, gamma_height=None, a1_width=None, a1_depth=None, record_view=False, three_views=False,
+                      colors=None, timeout=None):
+        """Collapse onto the left or right boundary arc in an interactive Sage box.
+
+        Set show_knot=True to mark the core arc from 0 to 0′ and both joins on the whole knot.
+        Set show_strands=True to draw just the two vertical knot segments when the whole knot is hidden.
+        Set show_gamma=True to draw the inserted basis loop around those segments.
+        In box units, gamma_width and gamma_height are its x and y spans.
+        a1_width sets the y span between the two lower bends of the common connector.
+        a1_depth is their vertical drop below its fixed endpoints. Omit sizes for the original geometry.
+        record_view=True shows a fixed cut plane and its numbered intersections.
+        three_views=True shows the selected closure, its live camera projection, and the planar Morse word.
+        colors accepts left, right, connector, ribbon, strings, knot, u and gamma.
+        """
+        from jonesrec.visualization.slides._slide_animation import slide_animation
+        if record_view and three_views:
+            raise ValueError("Choose either the fixed 3D cut or the three-panel planar sweep.")
+        fixed = {'teal': 'left', 'purple': 'right'}.get(fixed, fixed)
+        if fixed not in ('left', 'right'):
+            raise ValueError("fixed must be 'left' or 'right'")
+        if not hasattr(self, '_slide_ribbon'):
+            presentation = self.plot_diagrams(timeout=timeout).data['presentation']
+            self._slide_ribbon = _backend.call('slide_ribbon', {'presentation': presentation}, timeout=timeout)
+        return slide_animation(self._slide_ribbon, fixed, colors=colors, show_knot=show_knot,
+                               show_strands=show_strands, show_gamma=show_gamma,
+                               gamma_width=gamma_width, gamma_height=gamma_height,
+                               a1_width=a1_width, a1_depth=a1_depth,
+                               record_knot=self.name if record_view or three_views else None,
+                               three_views=three_views)
+
+    def slide_morse_word(self, recording=None, *, view=None, side='left', fusion_tree=False, timeout=None):
+        """Compile a recording, or find an insertion cut with view='side'.
+
+        The side view rotates about z and certifies the consecutive strands
+        piercing gamma's disk. The right word is in forward sweep order.
+        The returned instructions retain a block_loop marker at the cut.
+        Set fusion_tree=True to draw the composed local fusion vertices.
+        """
+        if view is not None:
+            if view != 'side' or recording is not None or side not in ('left','right'):
+                raise ValueError("Use view='side', side='left' or 'right', without a recording.")
+            presentation = self.plot_diagrams(timeout=timeout).data['presentation']
+            word = _backend.call('slide_side_morse', {'presentation':presentation, 'side':side}, timeout=timeout)
+        else:
+            if recording is None:
+                raise ValueError("Supply a recording or use view='side'.")
+            import json
+            from pathlib import Path
+            record = recording if isinstance(recording, dict) else json.loads(Path(recording).expanduser().read_text())
+            if record.get('schema') != 'jonesrec.slide-view.v1' or record.get('knot') != self.name:
+                raise ValueError('Use a slide view recorded for this knot.')
+            word = _backend.call('slide_view_morse', {'record': record}, timeout=timeout)
+        if fusion_tree:
+            from jonesrec.visualization.slides._fusion_tree_word import FusionTreeWord
+            return FusionTreeWord(word['instructions'], cut=word['cut']['index'])
+        return word
+
+    def plot3D(self, *, basis=0, colors=None, timeout=None):
         """Show the knot in its two-bridge box model."""
         self._require_box_model('plot3D',timeout=timeout)
-        return self.plot_diagrams(basis=basis,timeout=timeout).interactive('knot')
+        return self.plot_diagrams(basis=basis,colors=colors,timeout=timeout).interactive('knot')
 
-    def box_net(self, *, basis=0, format="svg", paper="A4", dpi=150, scale=25, timeout=None):
-        """Display SVG/PNG/JPEG inline, or a PDF download link on A4/letter paper."""
+    def box_net(self, *, basis=0, format="svg", paper="A4", dpi=150, scale=25, colors=None, face_labels=False, timeout=None):
+        """Display a net; face names and seam letters require face_labels=True.
+
+        SVG/PNG/JPEG display inline; PDF provides an A4/letter download link.
+        """
         self._require_box_model('box_net',timeout=timeout)
-        return self.plot_diagrams(basis=basis,timeout=timeout).net(scale=scale,which='knot',format=format,paper=paper,dpi=dpi)
+        return self.plot_diagrams(basis=basis,colors=colors,timeout=timeout).net(scale=scale,which='knot',format=format,paper=paper,dpi=dpi,face_labels=face_labels)
 
     def _peripheral_diagram(self,side,index):
         index=integer(index,'basis index',0)
@@ -569,6 +634,12 @@ class Knot:
             from .peripheral_diagram import PeripheralDiagram
             self._peripheral_diagrams[key]=PeripheralDiagram(self,side,index)
         return self._peripheral_diagrams[key]
+
+    def longitude_insertion_cut(self, *, timeout=None):
+        """Return the raw §2.4 longitude word, marked at the disk of γ."""
+        from .morse_diagram import MorseSplit
+        data = _backend.call('longitude_insertion_word', self._payload(), timeout=timeout)
+        return MorseSplit({'side':'U', 'diagram':data}, title=f'{self.name} longitude')
 
     def longitude(self, i):
         """The longitude insertion together with i parallel basis loops γ."""
@@ -631,28 +702,166 @@ class Knot:
             row=db.execute('SELECT meta FROM knot_meta WHERE knot=? ORDER BY id DESC LIMIT 1',(self.name,)).fetchone()
         return {n:_stored_laurent(value) for n,value in values}, json.loads(row[0]) if row else {}
 
-    def J(self):
-        if 'A' not in self._sequences:
-            values,meta=self._honest()
-            def evaluate(n):
-                if self._descriptor['type']=='name' and self.database.is_file():
-                    with sqlite3.connect(self.database.as_uri()+'?mode=ro',uri=True) as db:
-                        row=db.execute('SELECT value FROM honest WHERE knot=? AND n=?',(self.name,n)).fetchone()
-                    if row:return _stored_laurent(row[0])
-                data=_backend.call('jones',self._payload(index=n,presentation=meta))
-                return laurent(data)
-            self._sequences['A']=Sequence(f'J_{self.name}',evaluate,start=1,values=values,knot=self,operator_class='A')
-        return self._sequences['A']
+    def _stored_jones(self, first, stop):
+        if self._descriptor['type'] != 'name' or not self.database.is_file():
+            return {}
+        with sqlite3.connect(self.database.as_uri()+'?mode=ro', uri=True) as db:
+            rows = db.execute('SELECT n,value FROM honest WHERE knot=? AND n>=? AND n<?',
+                              (self.name, first, stop)).fetchall()
+        return {n: _stored_laurent(value) for n, value in rows}
 
-    def C(self):
-        if 'H' not in self._sequences:
-            def evaluate(k):
-                values={str(n):wire_laurent(self.J()(n)) for n in range(1,k+2)}
-                data=_backend.call('habiro',{'values':values})
-                for n,value in enumerate(data): self._sequences['H']._values[n]=laurent(value)
-                return laurent(data[k])
-            self._sequences['H']=Sequence(f'C_{self.name}',evaluate,knot=self,operator_class='H')
-        return self._sequences['H']
+    def _sequence_recurrence(self, label):
+        from ._jones_evaluation import recurrence_groups
+        if label not in self._recurrences:
+            groups = None
+            if label=='A' and self._receipt:
+                proof = _load_json(self._receipt)
+                record = proof['design']['stored_A']
+                if record['order']>0 and proof.get('stored_A_in_Ann_J') is True:
+                    groups = recurrence_groups(record)
+            if groups is None and self._descriptor['type'] == 'name' and self.operator_db.is_file():
+                with sqlite3.connect(self.operator_db.as_uri()+'?mode=ro', uri=True) as db:
+                    row = db.execute("""SELECT ord,coeffs FROM ops
+                        WHERE knot=? AND kind=? AND valid=1 AND ord>0
+                        ORDER BY ord,terms,id DESC LIMIT 1""",
+                        (self.name, 'A' if label=='A' else 'C')).fetchone()
+                if row:
+                    groups = recurrence_groups(dict(order=row[0], coefficients=json.loads(row[1])))
+            self._recurrences[label] = groups
+        return self._recurrences[label]
+
+    def _extend_sequence(self, label, n, values, habiro_seeds):
+        from ._jones_evaluation import habiro_value, recurrence_step
+        groups = self._sequence_recurrence(label)
+        if not groups:
+            raise _backend.MissingDataError(f'No usable stored or certified {label} operator for {self.name}.')
+        order = len(groups)-1
+        start = int(label == 'A')
+        if label=='A':
+            first, stop = (start, start+order) if n<start+order else (n-order,n)
+            if not all(i in values for i in range(first,stop)):
+                for i, value in self._stored_jones(first,stop).items():
+                    values.setdefault(i, value)
+        else:
+            for i in range(order):
+                if i in habiro_seeds:
+                    values.setdefault(i, habiro_seeds[i])
+            if any(i not in values for i in range(order)):
+                stored = self._stored_jones(1, order+1)
+                for i in range(order):
+                    if i not in values:
+                        if i+1 not in stored:
+                            break
+                        values[i] = laurent(habiro_value(stored[i+1], [values[j] for j in range(i)]))
+        if n < start+order and n in values:
+            return values[n]
+        available = set(values)
+        if label=='A' and not all(i in available for i in range(n-order,n)):
+            if self._descriptor['type']=='name' and self.database.is_file():
+                with sqlite3.connect(self.database.as_uri()+'?mode=ro', uri=True) as db:
+                    available.update(i for i, in db.execute(
+                        'SELECT n FROM honest WHERE knot=? AND n<?', (self.name,n)))
+        window = next((end for end in sorted((i for i in available if i<n), reverse=True)
+                       if end>=start+order-1 and all(i in available for i in range(end-order+1, end+1))), None)
+        if window is None:
+            raise _backend.MissingDataError(f'Missing {order} consecutive seeds for the {label} operator at index {n}.')
+        if label=='A' and not all(i in values for i in range(window-order+1,window+1)):
+            for i, value in self._stored_jones(window-order+1,window+1).items():
+                values.setdefault(i, value)
+        for i in range(window+1, n+1):
+            if i in values:
+                continue
+            try:
+                result = recurrence_step(i, groups, [values[j].dict() for j in range(i-order,i)],
+                                         index_origin=start)
+            except ArithmeticError as exc:
+                raise ArithmeticError(f'The {label} operator cannot extend {self.name} at index {i}: {exc}') from exc
+            values[i] = laurent(result)
+        return values[n]
+
+    def _evaluation_sequence(self, label, engine):
+        from ._jones_evaluation import closed_form, formula_for, habiro_values, habiro_value
+        if engine not in ('auto', 'operator', 'closed formula', 'fusion'):
+            raise ValueError("engine must be 'auto', 'operator', 'closed formula', or 'fusion'.")
+        key = label if engine=='auto' else (label, engine)
+        if key in self._sequences:
+            return self._sequences[key]
+        is_jones = label=='A'
+        seeds = {}
+        if not is_jones and self._descriptor['type']=='name' and self.database == _backend.root()/'out/jonesrec.sqlite':
+            seeds = {int(i): laurent(v) for i,v in habiro_values().get(self.name, {}).items()}
+        # Keep forced recurrence seeds separate from the default cache. An auto
+        # value obtained by fallback must not bypass a forced recurrence step.
+        operator_values = {}
+        inverse = []
+
+        def evaluate(n):
+            values = sequence._values if engine=='auto' else operator_values
+            if engine=='auto' and is_jones:
+                stored = self._stored_jones(n,n+1)
+                if stored:
+                    return stored[n]
+            if engine in ('auto', 'operator'):
+                try:
+                    return self._extend_sequence(label, n, values, seeds)
+                except (_backend.MissingDataError, ArithmeticError):
+                    if engine=='operator':
+                        raise
+            if not is_jones:
+                jones = self.J(engine=engine)
+                while len(inverse)<=n:
+                    i = len(inverse)
+                    if engine=='auto' and i in values:
+                        inverse.append(values[i])
+                    else:
+                        value = laurent(habiro_value(jones(i+1), inverse))
+                        inverse.append(value)
+                        if engine=='auto':
+                            values[i] = value
+                return inverse[n]
+            if engine in ('auto', 'closed formula'):
+                if not hasattr(self, '_evaluation_formula'):
+                    initial, _ = self._honest()
+                    self._evaluation_formula = formula_for(self._descriptor, initial.get(2))
+                    if self._evaluation_formula is None and self._descriptor['type'] in ('name','braid'):
+                        identified = _backend.call('identify_jones_formula', self._payload(
+                            independent_j2=wire_laurent(initial[2]) if 2 in initial else None))
+                        if identified:
+                            self._evaluation_formula = identified
+                if self._evaluation_formula:
+                    spec, reflection = self._evaluation_formula
+                    try:
+                        return laurent({reflection*i:c for i,c in closed_form(n,spec).items()})
+                    except ArithmeticError:
+                        if engine=='closed formula':
+                            raise
+                elif engine=='closed formula':
+                    raise _backend.MissingDataError(f'No closed Jones formula for {self.name}.')
+            if not hasattr(self, '_fusion_presentation'):
+                self._fusion_presentation = self._honest()[1]
+            return laurent(_backend.call('jones',self._payload(index=n,presentation=self._fusion_presentation)))
+
+        title = 'J' if is_jones else 'C'
+        sequence = Sequence(f'{title}_{self.name}', evaluate, start=int(is_jones),
+                            values=seeds if engine=='auto' else None, knot=self, operator_class=label)
+        self._sequences[key] = sequence
+        return sequence
+
+    def J(self, *, engine='auto'):
+        """Reduced colored Jones sequence J(n), for n >= 1.
+
+        Auto reads stored values, then tries a recurrence, a closed formula,
+        and fusion. Explicit engines evaluate by the requested method.
+        """
+        return self._evaluation_sequence('A', engine)
+
+    def C(self, *, engine='auto'):
+        """Habiro coefficients C(k), for k >= 0, with the same engine choices as J.
+
+        The closed formula and fusion engines compute C by cyclotomic inversion
+        of the Jones values from that engine.
+        """
+        return self._evaluation_sequence('H', engine)
 
     def operator(self, operator_class='A', *, revision=None, database=None):
         selected=kind(operator_class); path=Path(database or self.operator_db).expanduser().resolve()
@@ -676,21 +885,26 @@ class Knot:
         selected=kind(operator_class); sequence=self.J() if selected=='A' else self.C()
         return sequence.guess(**options)
 
-    def _peripheral(self, *, rebuild=False, workers=1, timeout=None, verbose=False, recovery='M', construction='default'):
-        if construction not in ('default','section24'):
-            raise ValueError("construction must be 'default' or 'section24'.")
+    def _peripheral(self, *, rebuild=False, workers=1, timeout=None, verbose=False, recovery='M', construction='default', projection='first'):
+        if projection not in ('first', 'shortest'):
+            raise ValueError("projection must be 'first' or 'shortest'.")
+        if construction == 'default':
+            construction = 'legacy' if self._receipt or self._supplied.get('peripheral') else 'section24'
+        if construction not in ('legacy','section24'):
+            raise ValueError("construction must be 'default', 'legacy' or 'section24'.")
         if construction=='section24' and (self._receipt or self._supplied.get('peripheral')):
             raise ValueError('section24 constructs peripheral data from a knot diagram.')
         if recovery not in ('M','Q'):
             raise ValueError("recovery must be 'M' or 'Q'.")
         attribute='_q_matrices' if recovery=='Q' else '_matrices'
-        if construction=='section24':attribute+='_section24'
+        if construction=='section24':attribute += '_section24_' + projection
+        elif projection!='first':raise ValueError('Projection search requires a geometric construction.')
         if getattr(self,attribute,None) is None or rebuild:
             from ._cache import ArtifactCache,matrix_binding
             payload=self._payload(rebuild=rebuild,
                 independent_j2=wire_laurent(self.J()(2)),
                 workers=integer(workers,'workers',1))
-            if construction=='section24':payload['construction']=construction
+            if construction=='section24':payload.update(construction=construction, projection=projection)
             if recovery=='Q':payload['recovery']='Q'
             data=ArtifactCache(self.operator_db).get('UV',matrix_binding(payload))
             if data is None:
@@ -716,17 +930,21 @@ class Knot:
         return matrix(data['forward_action'],peripheral=True)
 
     def plot(self, presentation='standard', *, which='knot', view=None,
-             basis=0, context=True, timeout=None, **options):
+             basis=0, context=True, colors=None, face_labels=False, timeout=None, **options):
         """Draw a standard knot, a Jones plat, or Lê's production geometry.
 
         presentation='standard' returns Sage's usual knot drawing.
         presentation='plat' draws the braid with its Jones cups and caps.
         presentation='le' selects the production knot, U, or V with which.
+        For view='net', face_labels=True adds face names and matching letters.
         Standard and plat views return native Sage Graphics objects.
         """
         if presentation=='le':
             if options: raise TypeError('Sage plot options apply to standard and plat views.')
-            return self.plot_diagram(which,view=view or '3d',basis=basis,context=context,timeout=timeout)
+            return self.plot_diagram(which,view=view or '3d',basis=basis,context=context,colors=colors,face_labels=face_labels,timeout=timeout)
+        if colors is not None:
+            from jonesrec.visualization._colors import resolve_colors
+            options.setdefault('color',resolve_colors(colors)['plat'])
         if presentation not in ('standard','plat'):
             raise ValueError("presentation must be 'standard', 'plat', or 'le'.")
         if which!='knot' or view not in (None,'2d') or basis:
@@ -738,16 +956,17 @@ class Knot:
         from ._presentations import plot
         return plot(self._presentation_data[presentation],**options)
 
-    def box_nets(self, count=14, *, scale=25, timeout=None):
+    def box_nets(self, count=14, *, scale=25, colors=None, face_labels=False, timeout=None):
         """Yield (side, j, net) for lambda and lambda+mu acting on γ^j.
 
         Each net keeps the original knot as reference. No matrices are computed.
+        Face names, seam letters, and fold-back annotations are opt-in.
         """
         self._require_box_model('box_nets',timeout=timeout)
         count=integer(count,'count',1)
-        return self.plot_diagrams(basis=count-1,timeout=timeout).net_family(count=count,scale=scale)
+        return self.plot_diagrams(basis=count-1,colors=colors,timeout=timeout).net_family(count=count,scale=scale,face_labels=face_labels)
 
-    def plot_diagrams(self, *, style='box', basis=0, context=True, timeout=None):
+    def plot_diagrams(self, *, style='box', basis=0, context=True, colors=None, timeout=None):
         """Show Lê's two-bridge knot, longitude insertion U, and insertion V.
 
         The default shows Lê's box with visible faces and far-side depth cues.
@@ -764,42 +983,45 @@ class Knot:
         self._require_box_model('plot_diagrams',timeout=timeout)
         count=integer(basis,'basis')
         if style=='grid':
-            from ._production_grid import ProductionGrid
+            from jonesrec.visualization.planar._production_grid import ProductionGrid
             if not hasattr(self,'_production_grid_data'):self._production_grid_data={}
             if count not in self._production_grid_data:
                 payload=self._payload(basis=count)
                 if self._matrices is not None:payload['geometry']=self._matrices['geometry']
                 self._production_grid_data[count]=_backend.call('production_grid',payload,timeout=timeout)
-            return ProductionGrid(self._production_grid_data[count],context=context)
-        from ._diagrams import PLDiagrams
+            return ProductionGrid(self._production_grid_data[count],context=context,colors=colors)
+        from jonesrec.visualization.planar._diagrams import PLDiagrams
         if not hasattr(self,'_diagram_data'):self._diagram_data={}
         if count not in self._diagram_data:
             payload=self._payload(basis=count)
             if self._matrices is not None:payload['geometry']=self._matrices['geometry']
             self._diagram_data[count]=_backend.call('diagram_geometry',payload,timeout=timeout)
         if style=='box':
-            from ._box_diagrams import BoxDiagrams
-            return BoxDiagrams(self._diagram_data[count],context=context)
-        return PLDiagrams(self._diagram_data[count],context=context)
+            from jonesrec.visualization.box._box_diagrams import BoxDiagrams
+            return BoxDiagrams(self._diagram_data[count],context=context,colors=colors)
+        return PLDiagrams(self._diagram_data[count],context=context,colors=colors)
 
-    def plot_diagram(self, which='knot', *, style='box', view='box', basis=0, context=True, timeout=None):
+    def plot_diagram(self, which='knot', *, style='box', view='box', basis=0, context=True, colors=None, face_labels=False, timeout=None):
         """Show Lê's box for 'knot', 'U', or 'V'.
 
         view='faces' unfolds the knot's box faces; view='3d' returns native
         Sage 3D graphics. view='grid' and view='patch' retain earlier views.
+        Net face names and matching letters require face_labels=True.
         """
         self._require_box_model('plot_diagram',timeout=timeout)
         if view=='grid':style='grid';view='2d'
         elif view in ('box','3d','sage3d','net','faces','unfolded'):style='box'
         elif view=='patch':style='production'
         elif which.lower() in ('knot','plat') and style=='grid':style='production'
-        return self.plot_diagrams(style=style,basis=basis,context=context,timeout=timeout).panel(which,view=view)
+        diagrams=self.plot_diagrams(style=style,basis=basis,context=context,colors=colors,timeout=timeout)
+        if style=='box':return diagrams.panel(which,view=view,face_labels=face_labels)
+        return diagrams.panel(which,view=view)
 
     def peripheral_operator(self, operator_class='A', *, recovery='M', **options):
         """Recover P_J from U,V, or P_C from U.
 
-        construction='section24' selects the shortest side projections of the slides
-        and longitude, simplifies relative to the marked cut, and applies the
+        Geometric construction takes the first valid gamma cut, simplifies
+        relative to that cut (projection='shortest' searches first), and applies the
         meridian algebraically. The forward matrix acts on coordinate columns.
 
         recovery='Q' substitutes directly in U and V/alpha, without an

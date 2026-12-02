@@ -74,7 +74,7 @@ def certify_block_straightening(coords,horizontal_shear):
     return selected
 
 
-def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),height_y_shear=F(0),loop_slice=None,cut_height=None,side_tangent=None,expected_disk_strands=2):
+def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),height_y_shear=F(0),loop_slice=None,cut_height=None,side_tangent=None,expected_disk_strands=2,include_event_heights=False):
     """Exact rational Morse diagram in projection (x,z), with y as depth.
 
     side_tangent selects an orthogonal side-view camera rotated about z.
@@ -121,8 +121,11 @@ def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),he
     events.sort(key=lambda event:event[0])
     if len({event[0] for event in events})!=len(events):raise ValueError('coincident Morse events')
     active=[(-1,0),(-2,0)];instructions=[];writhes=[0]*len(points);peak=2;loop_certificate=None
+    event_heights = []
     for n,event in enumerate(events):
         z,kind,e,f,data=event
+        if include_event_heights and kind not in ('cut', 'vertex'):
+            event_heights.append(str(z))
         if kind == 'cut':
             cut = {'height': str(z), 'index': len(instructions),
                    'colors': ['a' if edge[0] < 0 else 1 for edge in active]}
@@ -145,7 +148,8 @@ def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),he
             instructions.append(['block_loop',min(selected),len(selected)])
             loop_certificate={'slice':str(z),'contiguous_indices':selected,
                               'slice_points':[[str(xx),str(yy)] for xx,yy in coords],
-                              'linear_straightening_avoids_every_strand':True} if side_tangent is None else {
+                              'linear_straightening_avoids_every_strand':True,
+                              'pierced_edges':[active[i] for i in selected], 'certified':True} if side_tangent is None else {
                                   'slice':str(z), 'contiguous_indices':selected,
                                   'physical_slice_points':[[str(x),str(y)] for x,y in physical_coords],
                                   'disk_bounds':['1/4','23/4','1/4','7/4'],
@@ -185,6 +189,7 @@ def compile_morse(curves,height_shear=F(0),certify=True,horizontal_shear=F(0),he
             'vertical_axis':['0','0','1'], 'axis_norm_squared':str(1+N*N)}
     if cut_height is not None:result['cut'] = cut
     if loop_certificate is not None:result['block_loop_certificate']=loop_certificate
+    if include_event_heights:result['event_heights']=event_heights
     return result
 
 

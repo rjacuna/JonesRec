@@ -1,0 +1,123 @@
+{
+  "dependencies": {
+    "U:0": {
+      "sha256": "4b0a9c19c2b192c1b3e7625c1881716e7b39dbcb4c5f8af468b5586312bf4c23",
+      "task": "1fd6bafeeaac0c7993993ce5abc0984de4b873e4c14c579312c24823f7ee54e0"
+    },
+    "U:1": {
+      "sha256": "6caed6d6541e1fabaf4312d6dba3165f32526c05783cd0f8c483389b218f9bd5",
+      "task": "d57df0e211ce64c9437fc9ffb945c19a17c74648187bda270801f5d34f9cfd4d"
+    },
+    "U:2": {
+      "sha256": "75fe96991b5ed93141e270f94f37006199b6482b0357d246406dd6877ba8f594",
+      "task": "4cdb6ee87937622a44df3f10d229ba144ade09c4426156740ef2c8d76cad0df6"
+    },
+    "left:0": {
+      "sha256": "996f7dc16b4467e6cbce4dec4d830b4dc2de7a46d572c38b83eb42e2c1b9eb77",
+      "task": "829a17f72cc044d9e5188e95536a9690cb5039311a5c6081e6c75821e4aaca94"
+    },
+    "left:1": {
+      "sha256": "8d1e6338790753de486ce77a827e9d0043f1b14ac1b3ad3aae033c79a550b3ef",
+      "task": "6d024cd092da6ffd86f0e8e59f0378a2306dcb8b439967f6d1a1199def87a8b5"
+    },
+    "left:2": {
+      "sha256": "2360aa52c72988b4e0b4bd98e0a0103dd4f44b4b596ccf77253ea8c2208a7eaa",
+      "task": "9a5fa039032cd26714d7a6ea2e2262e5559f36e56b6c0f02a99cbbdddae1f856"
+    },
+    "left:3": {
+      "sha256": "ad9b9c6f2bffb808e3d4c9b1c2a2457efb159e691453d3af0cbf9bb3c6d8a20b",
+      "task": "7d915ca60c867ab471e6239bd1555c3378d17cc7730d748d091027e7d18f745b"
+    },
+    "right:0": {
+      "sha256": "22fa63b7d9ed44ceeec725927927ac4a31be4ebc9c0b8892b2f76d7311ad900f",
+      "task": "b257ea6e6e4f7418020abf5917f7fab5c42e021fa55a06b129f3235e5fc0b6cf"
+    },
+    "right:1": {
+      "sha256": "b38858f626bd4d345fa8e302b4488fca5e26d9d34fdb7e9a8374d81d07854fd6",
+      "task": "23f9f5021bead1e29f8285991a6a75416fdf8f6d6c61ff856fa970e76ee7bedd"
+    },
+    "right:2": {
+      "sha256": "13617553431dbf33d2ca09dd659a3d59d5c8668d34fde836adb7f4ae82b51663",
+      "task": "8eeeff14343d4113eecd920159676af64cadb7b264bce1ae4ad939304170e4a6"
+    },
+    "right:3": {
+      "sha256": "a7858252985c42b3d459218b4d28af56a48b90b0b570c92774dc80df0de2cf9b",
+      "task": "e22d261af163dd2d1fcb0c5f5839d10d8527fea81973ff6d6a28a9eaaf1f4a50"
+    }
+  },
+  "design_sha256": "3aedcd26e692761acc1ac0dcae6bdfd8fe6e3800d2f361f69c17b1ba4f10d692",
+  "framing": -2,
+  "geometry": {
+    "PD": [
+      [
+        7,
+        4,
+        0,
+        5
+      ],
+      [
+        3,
+        0,
+        4,
+        1
+      ],
+      [
+        1,
+        7,
+        2,
+        6
+      ],
+      [
+        5,
+        3,
+        6,
+        2
+      ]
+    ],
+    "braid": [
+      1,
+      -2,
+      1,
+      -2
+    ],
+    "generators": [
+      "a",
+      "b"
+    ],
+    "geometry_scope": "trusted SnapPy identification and Le rectangular peripheral construction",
+    "knot": "4_1",
+    "method": "SnapPy is_two_bridge",
+    "peripheral_curves": [
+      [
+        "Ba",
+        "BabABAba"
+      ]
+    ],
+    "presentation": [
+      5,
+      3
+    ],
+    "relators": [
+      "aaaBAbbAB"
+    ],
+    "snappy_version": "3.3.2"
+  },
+  "matrix": [
+    [
+      "(t^8 + t^4*x^2 - t^4 - 2*x^4 + 5*x^2 - 2)/t^2",
+      "(t^12*x^2 - t^12 - 2*t^8*x^2 + 2*t^8 - 2*t^4*x^2 + t^4 - 2*x^4 + 5*x^2 - 2)/(-t^4)",
+      "(-t^16*x^4 + 3*t^16*x^2 - t^16 + 2*t^12*x^4 - 5*t^12*x^2 + t^12 + t^8*x^4 - 3*t^8*x^2 + t^8 + 2*t^4*x^4 - t^4*x^2 - t^4 + 2*x^2)/(-t^6)"
+    ],
+    [
+      "-t^4 - x^4 + x^2 + 1",
+      "(-2*t^8*x^2 + t^8 - 2*t^4*x^2 - x^4 + x^2 + 1)/(-t^2)",
+      "(2*t^12*x^4 - 5*t^12*x^2 + t^12 + t^8*x^4 - 2*t^8*x^2 + t^8 + t^4*x^4 + 2*t^4*x^2 - 3*t^4 + x^2 + 1)/(-t^4)"
+    ],
+    [
+      "-t^6 - t^2*x^2 + t^2",
+      "t^8*x^2 - t^8 + 2*t^4 + x^2 - 1",
+      "(t^12*x^4 - 3*t^12*x^2 + t^12 + t^8*x^2 - t^8 + t^4*x^2 + t^4 + 1)/(-t^2)"
+    ]
+  ],
+  "rank": 3
+}

@@ -1,13 +1,64 @@
 """Plat (bridge) presentations of knots for the general plat closure: a 2b-strand braid word between a bottom and a top
 non-crossing pairing, from spherogram's Morse-number linear program.  Knots of bridge index 2 have the classical 4-plat
 of their two-bridge fraction; the rest are searched over diagram variants (SnapPy's, KnotInfo's PD, then randomised
-backtrack-and-simplify) until one Morse function is a bridge position.  Results are cached in out/bridge_presentations.json.
+backtrack-and-simplify) until one Morse function is a bridge position. The source
+tree ships known presentations. New searches are cached in out/.
 
     sage -python skein/bridgepres.py 9_42 8_15 ...      # compute and print presentations
 """
-import os, sys, json, random
+import sys, json, random, sqlite3
+from contextlib import closing
+from pathlib import Path
 
-CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'out', 'bridge_presentations.json')
+CACHE = Path(__file__).resolve().parents[1] / 'out' / 'jonesrec.sqlite'
+BUILTIN = Path(__file__).with_name('data') / 'bridge_presentations.sqlite3'
+
+
+def _decode(row):
+    word, bottom, top, bridges, writhe = row
+    return json.loads(word), json.loads(bottom), json.loads(top), bridges, writhe
+
+
+def bundled_presentations():
+    """Return the named presentations shipped with the evaluator."""
+    with closing(sqlite3.connect(BUILTIN.as_uri()+'?mode=ro&immutable=1',uri=True)) as db:
+        return {name:_decode(row) for name,*row in db.execute(
+            'SELECT knot, word, bottom, top, bridges, writhe FROM bridge_presentations ORDER BY knot')}
+
+
+def _lookup(path,name):
+    if not path.is_file():
+        return None
+    with closing(sqlite3.connect(path.resolve().as_uri()+'?mode=ro',uri=True)) as db:
+        if db.execute("SELECT 1 FROM sqlite_master WHERE name='bridge_presentations'").fetchone():
+            row = db.execute('SELECT word, bottom, top, bridges, writhe FROM bridge_presentations WHERE knot=?',
+                             (name,)).fetchone()
+            if row is not None:
+                return _decode(row)
+    return None
+
+
+def _remember(name,presentation):
+    CACHE.parent.mkdir(parents=True,exist_ok=True)
+    with closing(sqlite3.connect(CACHE,timeout=30)) as db, db:
+        db.executescript("""
+            CREATE TABLE IF NOT EXISTS bridge_presentations (
+                knot TEXT PRIMARY KEY, word TEXT NOT NULL, bottom TEXT NOT NULL,
+                top TEXT NOT NULL, bridges INTEGER NOT NULL CHECK (bridges > 0), writhe INTEGER NOT NULL
+            ) WITHOUT ROWID;
+            CREATE TRIGGER IF NOT EXISTS bridge_presentations_no_update BEFORE UPDATE ON bridge_presentations
+                BEGIN SELECT RAISE(ABORT, 'append-only'); END;
+            CREATE TRIGGER IF NOT EXISTS bridge_presentations_no_delete BEFORE DELETE ON bridge_presentations
+                BEGIN SELECT RAISE(ABORT, 'append-only'); END;
+            CREATE TRIGGER IF NOT EXISTS bridge_presentations_no_replace BEFORE INSERT ON bridge_presentations
+                WHEN EXISTS (SELECT 1 FROM bridge_presentations WHERE knot = NEW.knot)
+                BEGIN SELECT RAISE(IGNORE); END;
+        """)
+        db.execute('INSERT INTO bridge_presentations VALUES (?, ?, ?, ?, ?, ?)',
+                   (name,*(json.dumps(item,separators=(',',':')) for item in presentation[:3]),
+                    *map(int,presentation[3:])))
+        return _decode(db.execute('SELECT word, bottom, top, bridges, writhe FROM bridge_presentations WHERE knot=?',
+                                  (name,)).fetchone())
 
 def _from_diagram(L):
     """(word, bottom, top, b, writhe) from a spherogram link whose Morse function is a bridge position, else None.
@@ -28,10 +79,10 @@ def bridge_presentation(name, tries=24, seed=1, use_cache=True, link=None):
     """(word, bottom, top, b, writhe) for the knot, searching diagram variants; cached under `name`.  With `link` (a
     spherogram Link) the variants start from that diagram rather than from spherogram's table entry for the name,
     which is how a knot the tables do not have (or a chosen diagram of one they do) gets a presentation."""
-    cache = {}
-    if use_cache and os.path.exists(CACHE):
-        cache = json.load(open(CACHE))
-        if name in cache: return tuple(cache[name][:3]) + tuple(cache[name][3:])
+    if use_cache and link is None:
+        stored = _lookup(CACHE,name) or _lookup(BUILTIN,name)
+        if stored is not None:
+            return stored
     import spherogram
     base = (lambda: spherogram.Link(link.PD_code())) if link is not None else (lambda: spherogram.Link(name))
     variants = [base()]
@@ -48,8 +99,8 @@ def bridge_presentation(name, tries=24, seed=1, use_cache=True, link=None):
         if r is not None and (best is None or r[3] < best[3] or (r[3] == best[3] and len(r[0]) < len(best[0]))): best = r
         if best is not None and best[3] <= 3 and len(best[0]) <= 12: break
     if best is None: return None
-    cache[name] = list(best)
-    os.makedirs(os.path.dirname(CACHE), exist_ok=True); json.dump(cache, open(CACHE, 'w'), indent=1)
+    if use_cache and link is None:
+        return _remember(name,best)
     return best
 
 if __name__ == '__main__':

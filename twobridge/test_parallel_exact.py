@@ -8,7 +8,7 @@ from u_moment_engine import compile_curve,evaluate as moment
 from u_laurent_engine import compile_diagram,evaluate,encode
 from u_laurent_crt import reconstruct
 from le_geometry import as_curve
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from annihilation_trace import ForwardTrace
 from annihilation_inputs import load
 from trefoil_pipeline import ROOT

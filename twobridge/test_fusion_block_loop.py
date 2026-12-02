@@ -5,7 +5,7 @@ from mixed_fusion_tree import KL,trees
 from fusion_block_loop import apply_loop,colored_weight
 from punctured_fusion import compile_morse,evaluate
 from le_geometry import peripheral
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from six_three_core_moments import run
 
 

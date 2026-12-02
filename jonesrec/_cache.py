@@ -25,7 +25,8 @@ def implementation(stage):
                 'twobridge/production_geometry.py','twobridge/punctured_fusion.py',
                 'twobridge/peripheral_cutouts.py','twobridge/tangle_words.py',
                 'twobridge/relative_tangle.py','twobridge/marked_pickup.py',
-                'twobridge/le_geometry.py','twobridge/slide_geometry.py']
+                'twobridge/le_geometry.py','twobridge/slide_geometry.py','twobridge/section24.py',
+                'twobridge/projection_genericity.py','twobridge/vertex_perturbation.py']
         names += [str(p.relative_to(checkout)) for p in
                   (checkout/'twobridge/symbolic_fusion_runtime').glob('*.py') if not p.name.startswith('test_')]
     else:
@@ -44,14 +45,13 @@ def matrix_binding(payload):
         from ._receipts import DEFAULTS
         name=payload['descriptor']['name']
         if name in DEFAULTS:
-            receipt_hash=hashlib.sha256((root()/'aj/data'/DEFAULTS[name]).read_bytes()).hexdigest()
+            receipt_hash=hashlib.sha256((root()/DEFAULTS[name]).read_bytes()).hexdigest()
     binding={'schema':'peripheral-matrices-v1','descriptor':payload['descriptor'],
             'supplied':payload.get('supplied',{}),'receipt_sha256':receipt_hash,
             'independent_j2':payload.get('independent_j2'),'implementation':implementation('UV')}
     if payload.get('construction')=='section24':
         binding['construction']='section24'
-        for name in ('twobridge/section24.py','twobridge/projection_genericity.py','twobridge/vertex_perturbation.py'):
-            binding['implementation'][name]=hashlib.sha256((root()/name).read_bytes()).hexdigest()
+        binding['projection']=payload.get('projection','first')
     if payload.get('rebuild'):binding['rebuild']=True
     if payload.get('recovery')=='Q':binding['recovery']='Q'
     return binding

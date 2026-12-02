@@ -16,7 +16,7 @@ from u_tree_engine import evaluate,VERSION
 from u_laurent_engine import compile_diagram,to_legacy
 from u_optimized_pipeline import curve_for
 from le_geometry import as_curve
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from quantum_longitude import K,t,x,Y,y,SlideReducer
 from u_support import writhe
 

@@ -25,7 +25,7 @@ def load_trace(store):
     rows={3+j:read('right',j)-read('left',j) for j in range(4)}
     U=SlideReducer(3,rows).columns([read('U',j) for j in range(3)])
     from le_geometry import peripheral
-    from k811_longitude_first_jet import product_jet
+    from bracket_first_jet import product_jet
     from quantum_longitude import t as tx
     first=product_jet(peripheral(5,3,0)[0],0)[1]
     framing=first(x=-2,y=-2)/6
@@ -103,7 +103,7 @@ def solve():
             print('boundary',k,list(map(str,lhs-rhs)),flush=True)
         delta=-t**2-t**-2
         from graph_bracket import bracket
-        from k811_longitude_first_jet import basis
+        from basis_geometry import basis
         from k811_quantum_slide import ambient
         initial=vector(T,[sum(T(c)*t**e for e,c in ambient(bracket(basis(j))).items()) for j in range(3)])
         assert initial==vector(T,[1,delta,delta**2])

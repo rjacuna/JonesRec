@@ -1,5 +1,7 @@
 """Applied minimality retains its operands and displays the actual checked data."""
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from jonesrec import Knot, Operator, E, Q, q
 from jonesrec._algebra import rings
@@ -7,7 +9,12 @@ from jonesrec._algebra import rings
 
 class AppliedMinimalityTests(unittest.TestCase):
     def test_four_one_displays_replayable_numeric_witness(self):
-        K=Knot('4_1')
+        temporary = TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(__file__).resolve().parents[1]
+        K=Knot.from_receipt(root/'aj/data/stored_A_longitude_4_1_679c9022e7bb02f0.json',
+                            database=Path(temporary.name)/'missing.sqlite',
+                            workspace=temporary.name)
         application=K.operator()(K.J())
         result=application.certify_minimality(backend='ore-specialized',timeout=120)
         self.assertEqual(result.status,'conditional')

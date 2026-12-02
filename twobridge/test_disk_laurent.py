@@ -7,7 +7,7 @@ from unittest.mock import patch
 from computation_resources import resources
 from disk_frontier import DiskFrontier
 from le_geometry import peripheral, as_curve
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from u_laurent_engine import compile_diagram, evaluate as legacy
 from longitude_laurent_engine import evaluate as longitude
 from parallel_backend import parallel, ordered_map

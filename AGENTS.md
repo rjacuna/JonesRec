@@ -14,3 +14,7 @@ Use this convention consistently in explanations and new mathematical documentat
 Denote the basis-loop insertion by γ (\(\gamma\)), with copies γ₁, γ₂, … .
 Reserve x, y, z for spatial coordinates in geometric explanations and plots.
 Keep existing internal algebra identifiers and stored field names when needed for compatibility; explain their correspondence to γ.
+
+# PDF delivery
+
+Give the user a direct Markdown link to the current local PDF using its absolute path, for example `[aj_sol.pdf](/Users/drakezhard/Projects/AJ/aj_sol.pdf)`. Use this standard link instead of custom `:codex-file-citation{...}` markup, so the user can open and annotate the PDF. Keep the link label equal to the PDF filename across revisions. Publish through Sites only when the user explicitly asks for an AFK site; do not publish automatically or treat an older AFK preference as the current default. For AJ manuscripts, follow the corresponding instructions in `/Users/drakezhard/Projects/AJ/AGENTS.md`.

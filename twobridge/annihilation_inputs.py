@@ -69,7 +69,8 @@ def fused_trace(p,b,store,max_states=None):
     from figure_eight_fused_residual import diagram_record
     from le_geometry import peripheral,as_curve
     from slide_geometry import slide
-    from k811_longitude_first_jet import basis,product_jet
+    from basis_geometry import basis
+    from bracket_first_jet import product_jet
     from quantum_longitude import K,t,x,Y,y,SlideReducer
     if p<3 or p%2!=1:raise ValueError('odd two-bridge numerator >=3 required')
     rank=(p+1)//2

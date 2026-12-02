@@ -5,7 +5,7 @@ from sage.all import GF
 from colored_relative import KLField,FusionState,compile_tangle,evaluate
 from le_geometry import as_curve,peripheral,F
 from graph_bracket import bracket
-from k811_longitude_first_jet import basis
+from basis_geometry import basis
 from figure_eight_fused_residual import run
 from trefoil_pipeline import ROOT
 

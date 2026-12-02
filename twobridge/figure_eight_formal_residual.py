@@ -16,7 +16,8 @@ from figure_eight_pipeline import RUN as SLIDE_RUN,immutable_export
 from trefoil_pipeline import ROOT,DEFAULT_DB
 from skein_store import Store,digest
 from le_geometry import peripheral,as_curve
-from k811_longitude_first_jet import basis,product_jet
+from basis_geometry import basis
+from bracket_first_jet import product_jet
 from quantum_longitude import FM,tm,M
 
 
@@ -31,7 +32,7 @@ def run(db=DEFAULT_DB,operator_override=None):
     started=time.time();store=Store(db)
     sources={name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
              for name in ('relative_fusion.py','figure_eight_formal_residual.py','graph_bracket.py',
-                          'skein2disk.py','le_geometry.py','k811_longitude_first_jet.py')}
+                          'skein2disk.py','le_geometry.py','basis_geometry.py', 'bracket_first_jet.py')}
     sources['recoupling.py']=hashlib.sha256((ROOT/'skein/recoupling.py').read_bytes()).hexdigest()
     sys.path.insert(0,str(ROOT/'aj'))
     from opstore import OpStore

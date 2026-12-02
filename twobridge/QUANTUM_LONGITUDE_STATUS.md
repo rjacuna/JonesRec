@@ -4,10 +4,9 @@ Status 2026-10-09: the **14 by 14 quantum longitude matrix is computed
 modulo (q-1)^2**, in `aj/data/k811_longitude_first_jet.json`. The
 untruncated matrix over Q(q,M) is **not computed**.
 
-Run:
+The first-jet data remain in the record above. Run the shared implementation checks:
 
 ```
-sage -python twobridge/k811_longitude_first_jet.py --compute --compare-store --check
 sage -python twobridge/k811_quantum_slide.py --check
 sage -python twobridge/test_bracket_first_jet.py
 python3 twobridge/test_graph_bracket.py
